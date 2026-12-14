@@ -12,6 +12,14 @@ on:
         type: choice
         options: [staging, production]
         default: staging
+      closed_pack:
+        description: Also deploy the closed-tier pack from the private repository (off unless ticked)
+        type: boolean
+        default: false
+      closed_pack_ref:
+        description: Branch, tag or commit of the private repository to deploy
+        type: string
+        default: main
 
 permissions:
   contents: read
@@ -24,6 +32,8 @@ env:
   TARGET: ${{ inputs.environment || 'staging' }}
   CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
   CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+  # Only a manual run can ask for the closed-tier pack; a push to main never includes it.
+  WITH_CLOSED_PACK: ${{ inputs.closed_pack && '1' || '' }}
 
 jobs:
   deploy:
@@ -54,9 +64,23 @@ jobs:
         run: |
           uv sync --locked
           uv run pytest
+      - name: Fetch the closed-tier pack (manual runs that ask for it only)
+        if: steps.secrets.outputs.ready == 'true' && inputs.closed_pack
+        uses: actions/checkout@v4
+        with:
+          repository: CalcBasis/calcbasis-pro
+          ref: ${{ inputs.closed_pack_ref }}
+          token: ${{ secrets.CALCBASIS_PRO_READ_TOKEN }}
+          path: calcbasis-pro
+          persist-credentials: false
       - name: Bundle the engine packages into the Python Worker
         if: steps.secrets.outputs.ready == 'true'
-        run: python3 scripts/bundle_engine.py
+        run: |
+          if [ -n "$WITH_CLOSED_PACK" ]; then
+            python3 scripts/bundle_engine.py --extra-src calcbasis-pro/src/calcbasis_pro
+          else
+            python3 scripts/bundle_engine.py
+          fi
       - name: Deploy the engine (Python Worker)
         if: steps.secrets.outputs.ready == 'true'
         working-directory: workers/engine
@@ -76,7 +100,8 @@ jobs:
           if [ "$TARGET" = "production" ]; then URL=https://mcp.calcbasis.com; else URL=https://staging-mcp.calcbasis.com; fi
           # Wait until the build just uploaded is the one answering: a new custom domain can take a moment
           # to get its certificate, and a new Worker version takes a moment to replace the old one everywhere.
-          EXPECTED=$(uv run python -c "import calcbasis_mechanical; from calcbasis import api; print(api.ping()['catalog_fingerprint'])")
+          # The expected fingerprint comes from the same packs that were bundled (see extra_packs.py).
+          EXPECTED=$(PYTHONPATH="workers/engine/src${WITH_CLOSED_PACK:+:calcbasis-pro/src}" uv run python -c "import importlib, calcbasis_mechanical; from extra_packs import EXTRA_PACKS; [importlib.import_module(m) for m in EXTRA_PACKS]; from calcbasis import api; print(api.ping()['catalog_fingerprint'])")
           LIVE=none
           for i in $(seq 1 36); do
             if BODY=$(curl -sf -w '\n%{time_total}' "$URL/healthz"); then

@@ -78,4 +78,8 @@ private repository). Nothing in this repository imports such a pack by name.
 - A calculation registered by such a pack takes the place of the catalog-only ("planned") entry with the
   same id, whichever pack is imported first. From then on it is listed, described and run like any other.
 
-The deploy workflow does not fetch any private repository yet.
+The deploy workflow can include the closed-tier pack, but only when a person asks for it: run the workflow by
+hand and tick "closed_pack" (and set "closed_pack_ref" to the branch, tag or commit of the private repository).
+It needs the repository secret `CALCBASIS_PRO_READ_TOKEN`: a fine-grained personal access token limited to the
+private repository with read-only "Contents" permission. A deploy triggered by a push to main never includes
+the pack, so the next such deploy to the same environment replaces a deployment that had it.
