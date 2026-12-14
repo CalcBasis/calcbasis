@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "calcbasis"
+version = "0.1.0.dev0"
+description = "Auditable engineering calculations for AI agents: enforced units, applicability checks, provenance, verified cases."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "AGPL-3.0-or-later"
+authors = [{ name = "CalcBasis" }]
+dependencies = ["pint>=0.24"]
+
+[project.optional-dependencies]
+validation = ["pyyaml>=6"]
+
+[project.urls]
+Homepage = "https://calcbasis.com"
+Repository = "https://github.com/calcbasis/calcbasis"
+
+[project.scripts]
+calcbasis-validate = "calcbasis.validation:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/calcbasis"]

@@ -1,0 +1,137 @@
+"""JSON-in, JSON-out facade used by every transport (stdio MCP, Workers, containers).
+
+Functions here never raise for a bad request: they return
+``{"status": "error", "error": {code, message, hint, details}}`` so the agent
+can read what to fix.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Mapping
+from typing import Any
+
+from . import errors, units
+from ._version import DISCLAIMER, ENGINE_VERSION
+from .errors import CalcError
+from .registry import Registry, default_registry
+from .runner import run
+
+
+def _safe(fn: Callable[[], dict[str, Any]]) -> dict[str, Any]:
+    try:
+        return fn()
+    except CalcError as exc:
+        return {"status": "error", "error": exc.to_dict(), "engine_version": ENGINE_VERSION}
+    except Exception as exc:  # defect in a formula or the engine; never leak a traceback
+        return {
+            "status": "error",
+            "error": {
+                "code": errors.INTERNAL_ERROR,
+                "message": f"Unexpected engine error ({type(exc).__name__}).",
+                "hint": "This is a defect. Please report it at https://github.com/calcbasis/calcbasis/issues.",
+            },
+            "engine_version": ENGINE_VERSION,
+        }
+
+
+def ping() -> dict[str, Any]:
+    return {"status": "ok", "engine": "calcbasis", "engine_version": ENGINE_VERSION}
+
+
+def search_calculations(
+    query: str = "", limit: int = 10, pack: str | None = None, registry: Registry | None = None
+) -> dict[str, Any]:
+    reg = registry or default_registry
+    return _safe(
+        lambda: {
+            "status": "ok",
+            "query": query,
+            "calculations": reg.search(query or "", limit=limit, pack=pack),
+            "total_available": len(reg.ids()),
+            "next_step": "Call describe_calculation with an id before run_calculation.",
+        }
+    )
+
+
+def describe_calculation(
+    calculation_id: str, version: str | None = None, registry: Registry | None = None
+) -> dict[str, Any]:
+    reg = registry or default_registry
+
+    def _do() -> dict[str, Any]:
+        calc = reg.get(calculation_id, version)
+        return {
+            "status": "ok",
+            **calc.describe(),
+            "available_versions": reg.versions(calculation_id),
+            "engine_version": ENGINE_VERSION,
+            "disclaimer": DISCLAIMER,
+        }
+
+    return _safe(_do)
+
+
+def run_calculation(
+    calculation_id: str,
+    inputs: Mapping[str, Any] | None = None,
+    output_units: Mapping[str, str] | None = None,
+    calculation_version: str | None = None,
+    engine_version: str | None = None,
+    registry: Registry | None = None,
+) -> dict[str, Any]:
+    return _safe(
+        lambda: run(
+            calculation_id,
+            inputs or {},
+            output_units=output_units,
+            calculation_version=calculation_version,
+            engine_version=engine_version,
+            registry=registry,
+        )
+    )
+
+
+def convert_units(value: Any, from_unit: str, to_unit: str) -> dict[str, Any]:
+    def _do() -> dict[str, Any]:
+        converted = units.convert(value, from_unit, to_unit)
+        return {
+            "status": "ok",
+            "input": {"value": value, "unit": from_unit},
+            "result": {"value": converted, "unit": to_unit},
+            "dimensionality": units.dimensionality(to_unit),
+        }
+
+    return _safe(_do)
+
+
+METHODS: dict[str, Callable[..., dict[str, Any]]] = {
+    "ping": ping,
+    "search_calculations": search_calculations,
+    "describe_calculation": describe_calculation,
+    "run_calculation": run_calculation,
+    "convert_units": convert_units,
+}
+
+
+def dispatch(method: str, params: Mapping[str, Any] | None = None) -> dict[str, Any]:
+    """Call an API method by name with keyword parameters (used by RPC transports)."""
+    fn = METHODS.get(method)
+    if fn is None:
+        return {
+            "status": "error",
+            "error": {
+                "code": "unknown_method",
+                "message": f'Unknown method "{method}".',
+                "hint": "Available: " + ", ".join(METHODS),
+            },
+        }
+    try:
+        return fn(**dict(params or {}))
+    except TypeError as exc:
+        return {
+            "status": "error",
+            "error": {
+                "code": errors.INVALID_VALUE,
+                "message": f"Bad parameters for {method}: {exc}",
+            },
+        }

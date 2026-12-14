@@ -1,0 +1,199 @@
+"""Unit layer: the only place that touches pint.
+
+Calculations themselves work on plain floats in each parameter's canonical unit.
+Pint is used at the boundary to parse, check dimensions and convert. That keeps
+formula code fast, deterministic and independent of the unit library.
+"""
+
+from __future__ import annotations
+
+import math
+import re
+from typing import Any
+
+from . import errors
+from .errors import CalcError
+
+DIMENSIONLESS = "1"
+
+_ureg = None
+
+# Spellings agents commonly produce that pint does not parse (or parses wrongly).
+_ALIASES = {
+    "Nm": "N*m",
+    "Nmm": "N*mm",
+    "kNm": "kN*m",
+    "kNmm": "kN*mm",
+    "N/mm2": "N/mm**2",
+    "mm2": "mm**2",
+    "mm3": "mm**3",
+    "mm4": "mm**4",
+    "m2": "m**2",
+    "m3": "m**3",
+    "cm2": "cm**2",
+    "in2": "in**2",
+    "lbf.ft": "lbf*ft",
+    "lbf.in": "lbf*in",
+    "ft.lbf": "ft*lbf",
+    "in.lbf": "in*lbf",
+    "ft-lb": "ft*lbf",
+    "in-lb": "in*lbf",
+    "ft-lbf": "ft*lbf",
+    "in-lbf": "in*lbf",
+    "-": DIMENSIONLESS,
+    "": DIMENSIONLESS,
+    "1": DIMENSIONLESS,
+    "dimensionless": DIMENSIONLESS,
+}
+
+_NUMBER_THEN_UNIT = re.compile(r"^\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)\s*(.*?)\s*$")
+_MAX_UNIT_LENGTH = 40
+
+
+def get_ureg():
+    """Return the shared pint registry, creating it on first use."""
+    global _ureg
+    if _ureg is None:
+        import pint
+
+        # cache_folder=None: no disk access, required in sandboxed runtimes.
+        _ureg = pint.UnitRegistry(cache_folder=None)
+    return _ureg
+
+
+def warm_up() -> None:
+    """Build the registry and exercise the hot path (called at Worker import time)."""
+    convert(1.0, "MPa", "N/mm**2")
+    convert(1.0, "N*m", "N*mm")
+    convert(1.0, "mm", "m")
+
+
+def _unit(unit: str, *, param: str | None = None):
+    if not isinstance(unit, str):
+        raise CalcError(
+            errors.UNKNOWN_UNIT,
+            f"Unit must be a string, got {type(unit).__name__}.",
+            hint='Write units as text, for example "mm", "kN", "MPa", "N*m".',
+            details={"param": param} if param else None,
+        )
+    text = unit.strip()
+    if len(text) > _MAX_UNIT_LENGTH:
+        raise CalcError(errors.UNKNOWN_UNIT, "Unit string is too long.", details={"unit": text[:60]})
+    text = _ALIASES.get(text, text)
+    if text == DIMENSIONLESS:
+        return get_ureg().Unit("dimensionless")
+    try:
+        return get_ureg().Unit(text)
+    except Exception:
+        raise CalcError(
+            errors.UNKNOWN_UNIT,
+            f'Unknown unit "{unit}"' + (f' for input "{param}".' if param else "."),
+            hint='Use standard symbols such as "mm", "m", "N", "kN", "MPa", "N*m", "lbf", "in", "psi". '
+            'Write products with "*" and powers with "**", for example "N*mm" or "mm**2".',
+            details={"unit": unit, **({"param": param} if param else {})},
+        ) from None
+
+
+def _check_number(value: Any, *, param: str | None = None) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise CalcError(
+            errors.INVALID_VALUE,
+            f"Value must be a number, got {type(value).__name__}" + (f' for input "{param}".' if param else "."),
+            hint='Pass numbers as JSON numbers, for example {"value": 12, "unit": "mm"}.',
+            details={"param": param} if param else None,
+        )
+    number = float(value)
+    if not math.isfinite(number):
+        raise CalcError(
+            errors.INVALID_VALUE,
+            "Value must be finite (not NaN or infinity)" + (f' for input "{param}".' if param else "."),
+            details={"param": param} if param else None,
+        )
+    return number
+
+
+def split_quantity(raw: Any, *, param: str | None = None, example_unit: str = "mm") -> tuple[float, str | None]:
+    """Split a raw input into (number, unit text or None when no unit was given).
+
+    Accepted forms: ``{"value": 12, "unit": "mm"}``, ``"12 mm"`` and a bare number
+    (which the caller only accepts for dimensionless parameters).
+    """
+    if isinstance(raw, dict):
+        unknown = set(raw) - {"value", "unit"}
+        if "value" not in raw or unknown:
+            raise CalcError(
+                errors.INVALID_VALUE,
+                'A quantity object must have exactly the keys "value" and "unit"'
+                + (f' (input "{param}").' if param else "."),
+                hint=f'Example: {{"value": 12, "unit": "{example_unit}"}}',
+                details={"param": param} if param else None,
+            )
+        number = _check_number(raw["value"], param=param)
+        unit = raw.get("unit")
+        return number, unit
+    if isinstance(raw, str):
+        match = _NUMBER_THEN_UNIT.match(raw)
+        if not match:
+            raise CalcError(
+                errors.INVALID_VALUE,
+                f'Cannot read "{raw[:60]}" as a number followed by a unit' + (f' (input "{param}").' if param else "."),
+                hint=f'Write it as "12 {example_unit}" or {{"value": 12, "unit": "{example_unit}"}}.',
+                details={"param": param} if param else None,
+            )
+        number = _check_number(float(match.group(1)), param=param)
+        unit_text = match.group(2)
+        return number, (unit_text if unit_text else None)
+    return _check_number(raw, param=param), None
+
+
+def to_canonical(raw: Any, canonical_unit: str, *, param: str) -> tuple[float, dict[str, Any]]:
+    """Convert a raw input to a float in ``canonical_unit``.
+
+    Returns the magnitude and an echo of what was given (for the audit trail).
+    Raises ``missing_unit`` for a dimensioned parameter given without a unit (PRD FR-1).
+    """
+    number, unit_text = split_quantity(raw, param=param, example_unit=canonical_unit)
+    target = _unit(canonical_unit)
+    if unit_text is None:
+        if not target.dimensionless:
+            raise CalcError(
+                errors.MISSING_UNIT,
+                f'Input "{param}" has no unit. Every dimensioned input must carry a unit.',
+                hint=f'Write it as {{"value": {number:g}, "unit": "{canonical_unit}"}} '
+                f'or "{number:g} {canonical_unit}" (any compatible unit is accepted).',
+                details={"param": param, "expected_unit": canonical_unit},
+            )
+        return number, {"value": number, "unit": DIMENSIONLESS}
+    given = _unit(unit_text, param=param)
+    if given.dimensionality != target.dimensionality:
+        raise CalcError(
+            errors.WRONG_DIMENSION,
+            f'Input "{param}" was given in "{unit_text}", which is not compatible with "{canonical_unit}".',
+            hint=f'Give "{param}" in "{canonical_unit}" or a unit of the same kind.',
+            details={"param": param, "given_unit": unit_text, "expected_unit": canonical_unit},
+        )
+    magnitude = float(get_ureg().Quantity(number, given).to(target).magnitude)
+    return magnitude, {"value": number, "unit": unit_text.strip()}
+
+
+def convert(value: float, from_unit: str, to_unit: str, *, param: str | None = None) -> float:
+    """Convert a number between two compatible units."""
+    number = _check_number(value, param=param)
+    source = _unit(from_unit, param=param)
+    target = _unit(to_unit, param=param)
+    if source.dimensionality != target.dimensionality:
+        raise CalcError(
+            errors.WRONG_DIMENSION,
+            f'Cannot convert "{from_unit}" to "{to_unit}": the units measure different things.',
+            hint="Check both units. Dimensions: "
+            f'"{from_unit}" is {source.dimensionality or "dimensionless"}, '
+            f'"{to_unit}" is {target.dimensionality or "dimensionless"}.',
+            details={"from_unit": from_unit, "to_unit": to_unit, **({"param": param} if param else {})},
+        )
+    return float(get_ureg().Quantity(number, source).to(target).magnitude)
+
+
+def dimensionality(unit: str) -> str:
+    """Human-readable dimensionality, for example ``[length]``."""
+    dim = _unit(unit).dimensionality
+    return str(dim) if dim else "dimensionless"
