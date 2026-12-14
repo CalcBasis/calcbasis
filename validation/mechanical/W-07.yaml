@@ -141,3 +141,21 @@ cases:
       manganese: "1.40 %"
       plate_thickness: {value: 40, unit: mm}
     expect_error: missing_input
+  - id: W-07-P1
+    title: CET of an SA-36 plate analysis (Journal of Welding Technology, 2026)
+    kind: published
+    source: >-
+      R. R. Pambudi and Ayende, "Numerical Framework for Multi-Pass SMAW Pre-WPS Development on SA-36 Low Carbon
+      Steel", Journal of Welding Technology 8(1), 2026
+      (https://e-jurnal.pnl.ac.id/Welding_Technology/article/download/9252/6180 ), section 3.1:
+      C 0.16, Mn 1.28, Mo 0.24, Cr 0.16, Cu 0.08, Ni 0.4 % gives CET = 0.334 %.
+    inputs:
+      carbon: {value: 0.16, unit: percent}
+      manganese: {value: 1.28, unit: percent}
+      molybdenum: {value: 0.24, unit: percent}
+      chromium: {value: 0.16, unit: percent}
+      copper: {value: 0.08, unit: percent}
+      nickel: {value: 0.4, unit: percent}
+    expect:
+      results:
+        cet: {value: 0.334, unit: percent, rel_tol: 1.0e-6}

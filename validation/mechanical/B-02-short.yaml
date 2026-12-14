@@ -100,3 +100,16 @@ cases:
       nut_factor: 0.2
       preload: {value: 40, unit: kN}
     expect_error: unknown_input
+  - id: B-02S-P1
+    title: 5/8 in bolt, K = 0.2, 14,400 lbf preload (Sandia bolted-joint guideline)
+    kind: published
+    source: >-
+      Sandia National Laboratories report SAND2008-0371, "Guideline for Bolted Joint Design and Analysis: Version 1.0" (K. H. Brown, C. Morrow, S. Durbin, A. Baca, 2008), Appendix C, https://www.osti.gov/servlets/purl/929124 .
+      The example states that with a nut factor of 0.2 a 5/8 in bolt needs 1800 in-lbf for a preload of 14,400 lbf.
+    inputs:
+      nominal_diameter: {value: 0.625, unit: in}
+      nut_factor: 0.2
+      preload: {value: 14400, unit: lbf}
+    expect:
+      results:
+        torque: {value: 1800, unit: in*lbf, rel_tol: 1.0e-6}

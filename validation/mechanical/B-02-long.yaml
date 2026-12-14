@@ -135,3 +135,23 @@ cases:
       hole_diameter: {value: 13.5, unit: mm}
       preload: 40000
     expect_error: missing_unit
+  - id: B-02L-P1
+    title: M12 class 8.8 at friction 0.14, 41.9 kN preload (Bossard reference value)
+    kind: published
+    source: >-
+      Bossard, "Preload and tightening torques: how to use reference values" (technical resources,
+      https://media.bossard.com/en/assembly-technology-expert/technical-information-and-tools/technical-resources/preload-and-tightening-torques/how-to-use-reference-values/ ).
+      The worked reading for an M12 hexagon head screw, class 8.8, with thread and head friction both 0.14 is a
+      tightening torque of 93 N·m for an installation preload of 41.9 kN. The page does not state the head bearing
+      dimensions; the bearing diameter 16.63 mm (hexagon head, product grade A) and the 13.5 mm clearance hole are
+      our assumption, and the source rounds the torque to a whole newton metre, hence the 1 % tolerance.
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      thread_friction: 0.14
+      bearing_friction: 0.14
+      bearing_outer_diameter: {value: 16.63, unit: mm}
+      hole_diameter: {value: 13.5, unit: mm}
+      preload: {value: 41.9, unit: kN}
+    expect:
+      results:
+        torque: {value: 93, unit: N*m, rel_tol: 0.01}

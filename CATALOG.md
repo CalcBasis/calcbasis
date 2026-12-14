@@ -17,22 +17,22 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | ID | Calculation | Tier | Status | Version | Verification cases |
 | --- | --- | --- | --- | --- | --- |
 | [`mechanical/B-01`](#mechanicalb-01) | ISO metric thread geometry and tensile stress area | `open` | available | 1.0.0 | 14 |
-| [`mechanical/B-02-long`](#mechanicalb-02-long) | Torque–preload, long form with separate thread and bearing friction | `open` | available | 1.0.0 | 9 |
-| [`mechanical/B-02-short`](#mechanicalb-02-short) | Torque–preload, nut-factor (short) form | `open` | available | 1.0.0 | 10 |
+| [`mechanical/B-02-long`](#mechanicalb-02-long) | Torque–preload, long form with separate thread and bearing friction | `open` | available | 1.0.0 | 10 |
+| [`mechanical/B-02-short`](#mechanicalb-02-short) | Torque–preload, nut-factor (short) form | `open` | available | 1.0.0 | 11 |
 | [`mechanical/B-03`](#mechanicalb-03) | Preload scatter of a torque-controlled joint | `open` | available | 1.0.0 | 7 |
 | [`mechanical/B-04`](#mechanicalb-04) | Bolt and clamped-part stiffness, load factor | `cloud` | planned | — | — |
-| [`mechanical/B-05`](#mechanicalb-05) | Bolt stress under working load and yield safety factor | `open` | available | 1.0.0 | 11 |
+| [`mechanical/B-05`](#mechanicalb-05) | Bolt stress under working load and yield safety factor | `open` | available | 1.0.0 | 12 |
 | [`mechanical/B-06`](#mechanicalb-06) | Joint separation and transverse slip checks | `cloud` | planned | — | — |
-| [`mechanical/B-07`](#mechanicalb-07) | Thread stripping strength and engagement length | `open` | available | 1.0.0 | 6 |
+| [`mechanical/B-07`](#mechanicalb-07) | Thread stripping strength and engagement length | `open` | available | 1.0.0 | 7 |
 | [`mechanical/B-08`](#mechanicalb-08) | Bolt fatigue check | `cloud` | planned | — | — |
 | [`mechanical/B-09`](#mechanicalb-09) | Bolt group load distribution | `cloud` | planned | — | — |
 | [`mechanical/W-01`](#mechanicalw-01) | Fillet weld throat thickness and effective area | `open` | available | 1.0.0 | 6 |
-| [`mechanical/W-02`](#mechanicalw-02) | Weld group properties (welds treated as lines) | `open` | available | 1.0.0 | 8 |
-| [`mechanical/W-03`](#mechanicalw-03) | Combined stress in a fillet weld group | `open` | available | 1.0.0 | 9 |
-| [`mechanical/W-04`](#mechanicalw-04) | Fillet weld resistance check, directional method (EN 1993-1-8) | `open` | available | 1.0.0 | 8 |
-| [`mechanical/W-05`](#mechanicalw-05) | Butt weld stress | `open` | available | 1.0.0 | 7 |
+| [`mechanical/W-02`](#mechanicalw-02) | Weld group properties (welds treated as lines) | `open` | available | 1.0.0 | 9 |
+| [`mechanical/W-03`](#mechanicalw-03) | Combined stress in a fillet weld group | `open` | available | 1.0.0 | 10 |
+| [`mechanical/W-04`](#mechanicalw-04) | Fillet weld resistance check, directional method (EN 1993-1-8) | `open` | available | 1.0.0 | 9 |
+| [`mechanical/W-05`](#mechanicalw-05) | Butt weld stress | `open` | available | 1.0.0 | 8 |
 | [`mechanical/W-06`](#mechanicalw-06) | Required fillet weld size for a weld group | `open` | available | 1.0.0 | 7 |
-| [`mechanical/W-07`](#mechanicalw-07) | Carbon equivalents and preheat temperature | `open` | available | 1.0.0 | 9 |
+| [`mechanical/W-07`](#mechanicalw-07) | Carbon equivalents and preheat temperature | `open` | available | 1.0.0 | 10 |
 | [`mechanical/W-08`](#mechanicalw-08) | Weld fatigue check (FAT class method) | `cloud` | planned | — | — |
 
 ## mechanical/B-01
@@ -170,7 +170,7 @@ Relates tightening torque and bolt preload for ISO metric threads using separate
 - VDI 2230 Part 1, Systematic calculation of highly stressed bolted joints (VDI). Status: method_cited. Method cited only; no text, tables or friction-class data are reproduced.
 - ISO 68-1, ISO general purpose screw threads — Basic profile — Part 1: Metric screw threads (ISO). Status: method_cited. Basic profile relations for the 60° metric thread. Method cited; standard text not reproduced.
 
-**Verification**: 9 cases (2 boundary, 2 hand_calculation, 5 reject), in [`validation/mechanical/B-02-long.yaml`](validation/mechanical/B-02-long.yaml).
+**Verification**: 10 cases (2 boundary, 2 hand_calculation, 1 published, 5 reject), in [`validation/mechanical/B-02-long.yaml`](validation/mechanical/B-02-long.yaml).
 
 Related: `mechanical/B-01`, `mechanical/B-02-short`, `mechanical/B-03`, `mechanical/B-05`
 
@@ -221,7 +221,7 @@ Relates tightening torque and bolt preload with a single experimental nut factor
 - NASA Reference Publication 1228, Fastener Design Manual (R. T. Barrett) (NASA Lewis Research Center, 1990). Status: public_domain. <https://ntrs.nasa.gov/citations/19900009424>
 - Standard machine-design theory of preloaded bolted joints (for example Shigley's Mechanical Engineering Design, chapter on screws and fasteners). Status: method_cited. Textbook method, restated in our own words.
 
-**Verification**: 10 cases (2 boundary, 3 hand_calculation, 5 reject), in [`validation/mechanical/B-02-short.yaml`](validation/mechanical/B-02-short.yaml).
+**Verification**: 11 cases (2 boundary, 3 hand_calculation, 1 published, 5 reject), in [`validation/mechanical/B-02-short.yaml`](validation/mechanical/B-02-short.yaml).
 
 Related: `mechanical/B-02-long`, `mechanical/B-05`
 
@@ -379,7 +379,7 @@ Static check of one preloaded bolt under an external tensile load along its axis
 - NASA Reference Publication 1228, Fastener Design Manual (R. T. Barrett) (NASA Lewis Research Center, 1990). Status: public_domain. <https://ntrs.nasa.gov/citations/19900009424>
 - VDI 2230 Part 1, Systematic calculation of highly stressed bolted joints (VDI). Status: method_cited. Method cited only; no text, tables or friction-class data are reproduced.
 
-**Verification**: 11 cases (3 boundary, 3 hand_calculation, 5 reject), in [`validation/mechanical/B-05.yaml`](validation/mechanical/B-05.yaml).
+**Verification**: 12 cases (3 boundary, 3 hand_calculation, 1 published, 5 reject), in [`validation/mechanical/B-05.yaml`](validation/mechanical/B-05.yaml).
 
 Related: `mechanical/B-01`, `mechanical/B-02-long`
 
@@ -468,7 +468,7 @@ Force at which the engaged threads of a bolt and nut (or tapped hole) strip by s
 - FED-STD-H28/2B, Screw-Thread Standards for Federal Services, Section 2: Unified Inch Screw Threads (appendix on thread strength: shear areas of external and internal threads) (U.S. General Services Administration, 1991). Status: public_domain. Geometric shear-area formulas for 60° threads at the tolerance limits. Restated in our own words.
 - ASME B1.1, Unified Inch Screw Threads (non-mandatory appendix on thread strength design formulas) (ASME). Status: method_cited. Gives the same shear-area formulas. Method cited; text and tables not reproduced.
 
-**Verification**: 6 cases (2 boundary, 1 cross_check, 1 hand_calculation, 2 reject), in [`validation/mechanical/B-07.yaml`](validation/mechanical/B-07.yaml).
+**Verification**: 7 cases (2 boundary, 1 cross_check, 1 hand_calculation, 1 published, 2 reject), in [`validation/mechanical/B-07.yaml`](validation/mechanical/B-07.yaml).
 
 Related: `mechanical/B-01`, `mechanical/B-05`
 
@@ -603,7 +603,7 @@ Geometric properties of a group of straight welds treated as lines of unit throa
 - Treating a weld group as a line (unit-throat section properties), as in O. W. Blodgett, Design of Welded Structures, and Shigley's Mechanical Engineering Design, chapter on welded joints. Status: method_cited. Textbook method, restated in our own words. Section properties are computed here by direct integration over straight segments, not taken from tables.
 - Plane geometry and statics (own derivation). Status: own_derivation. Derived from first principles; see the formulas listed with the calculation.
 
-**Verification**: 8 cases (1 boundary, 3 cross_check, 1 hand_calculation, 3 reject), in [`validation/mechanical/W-02.yaml`](validation/mechanical/W-02.yaml).
+**Verification**: 9 cases (1 boundary, 3 cross_check, 1 hand_calculation, 1 published, 3 reject), in [`validation/mechanical/W-02.yaml`](validation/mechanical/W-02.yaml).
 
 Related: `mechanical/W-01`, `mechanical/W-03`
 
@@ -682,7 +682,7 @@ Largest stress on the throat of a fillet weld group under any combination of for
 - Treating a weld group as a line (unit-throat section properties), as in O. W. Blodgett, Design of Welded Structures, and Shigley's Mechanical Engineering Design, chapter on welded joints. Status: method_cited. Textbook method, restated in our own words. Section properties are computed here by direct integration over straight segments, not taken from tables.
 - Plane geometry and statics (own derivation). Status: own_derivation. Derived from first principles; see the formulas listed with the calculation.
 
-**Verification**: 9 cases (1 boundary, 2 cross_check, 3 hand_calculation, 3 reject), in [`validation/mechanical/W-03.yaml`](validation/mechanical/W-03.yaml).
+**Verification**: 10 cases (1 boundary, 2 cross_check, 3 hand_calculation, 1 published, 3 reject), in [`validation/mechanical/W-03.yaml`](validation/mechanical/W-03.yaml).
 
 Related: `mechanical/W-01`, `mechanical/W-02`, `mechanical/W-04`, `mechanical/W-06`
 
@@ -740,7 +740,7 @@ Checks a fillet weld against the directional method of EN 1993-1-8 from the thre
 
 - EN 1993-1-8, Eurocode 3: Design of steel structures — Part 1-8: Design of joints, design resistance of fillet welds (directional method and simplified method) (CEN). Status: method_cited. The two resistance conditions are cited and restated. The table of correlation factors is not reproduced: the correlation factor is an input.
 
-**Verification**: 8 cases (2 boundary, 1 cross_check, 2 hand_calculation, 3 reject), in [`validation/mechanical/W-04.yaml`](validation/mechanical/W-04.yaml).
+**Verification**: 9 cases (2 boundary, 1 cross_check, 2 hand_calculation, 1 published, 3 reject), in [`validation/mechanical/W-04.yaml`](validation/mechanical/W-04.yaml).
 
 Related: `mechanical/W-01`, `mechanical/W-03`, `mechanical/W-06`
 
@@ -804,7 +804,7 @@ Nominal stresses in a butt (groove) weld between plates in one plane: normal str
 - Plane geometry and statics (own derivation). Status: own_derivation. Derived from first principles; see the formulas listed with the calculation.
 - EN 1993-1-8, Eurocode 3: Design of steel structures — Part 1-8: Design of joints (welded connections) (CEN). Status: method_cited. Definitions of effective throat thickness and effective length of fillet welds, and minimum sizes. Method cited; text and tables not reproduced.
 
-**Verification**: 7 cases (2 boundary, 2 hand_calculation, 3 reject), in [`validation/mechanical/W-05.yaml`](validation/mechanical/W-05.yaml).
+**Verification**: 8 cases (2 boundary, 2 hand_calculation, 1 published, 3 reject), in [`validation/mechanical/W-05.yaml`](validation/mechanical/W-05.yaml).
 
 Related: `mechanical/W-01`, `mechanical/W-03`
 
@@ -934,7 +934,7 @@ Carbon equivalents of a steel from its chemical composition: CE (IIW), CET (EN 1
 - International Institute of Welding carbon equivalent CE(IIW), as used in EN 1011-2 (Welding — Recommendations for welding of metallic materials — Part 2: Arc welding of ferritic steels), method A (IIW / CEN). Status: method_cited. Formula cited. Preheat diagrams of method A are not reproduced and not evaluated here.
 - Y. Ito and K. Bessyo, Weldability formula of high strength steels related to heat-affected zone cracking (cracking parameter Pcm), IIW Doc. IX-576-68 (IIW, 1968). Status: method_cited. Formula cited.
 
-**Verification**: 9 cases (3 boundary, 2 hand_calculation, 4 reject), in [`validation/mechanical/W-07.yaml`](validation/mechanical/W-07.yaml).
+**Verification**: 10 cases (3 boundary, 2 hand_calculation, 1 published, 4 reject), in [`validation/mechanical/W-07.yaml`](validation/mechanical/W-07.yaml).
 
 Related: `mechanical/W-04`, `mechanical/W-05`
 

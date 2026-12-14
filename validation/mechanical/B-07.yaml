@@ -114,3 +114,31 @@ cases:
       external_shear_strength: 480
       internal_shear_strength: {value: 300, unit: MPa}
     expect_error: missing_unit
+  - id: B-07-P1
+    title: 5/8-11 UNC steel bolt in a cast-iron tapped hole (Sandia bolted-joint guideline)
+    kind: published
+    source: >-
+      Sandia National Laboratories report SAND2008-0371, "Guideline for Bolted Joint Design and Analysis: Version 1.0" (K. H. Brown, C. Morrow, S. Durbin, A. Baca, 2008), Appendix C, https://www.osti.gov/servlets/purl/929124 .
+      Thread limits from its Table C2 (external pitch diameter min 0.5561 in, external major diameter min
+      0.6052 in, internal minor diameter max 0.5460 in, internal pitch diameter max 0.5767 in, 11 threads per
+      inch, tensile stress area 0.226 in²) and strengths from Table C1 (bolt 120 ksi, cast iron 45 ksi ultimate).
+      The report states that 0.9 in of engaged thread is required and that the available 5/8 in is not enough.
+      It does not print the intermediate numbers: the force (stress area x bolt ultimate strength) and the
+      shear strengths (half of each ultimate tensile strength, as implied by the equal-strength engagement
+      formula it uses) are our reading of its method. The source gives one significant figure, so the
+      tolerance is the rounding band of "0.9".
+    inputs:
+      nominal_diameter: {value: 0.625, unit: in}
+      pitch: {value: 0.09090909090909091, unit: in}
+      engagement_length: {value: 0.625, unit: in}
+      external_shear_strength: {value: 60, unit: ksi}
+      internal_shear_strength: {value: 22.5, unit: ksi}
+      axial_force: {value: 27120, unit: lbf}
+      external_pitch_diameter_min: {value: 0.5561, unit: in}
+      external_major_diameter_min: {value: 0.6052, unit: in}
+      internal_minor_diameter_max: {value: 0.5460, unit: in}
+      internal_pitch_diameter_max: {value: 0.5767, unit: in}
+    expect:
+      warnings: [threads_strip]
+      results:
+        engagement_length_required: {value: 0.9, unit: in, rel_tol: 0.055}

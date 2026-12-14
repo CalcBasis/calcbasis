@@ -115,3 +115,21 @@ cases:
       ultimate_strength: {value: 360, unit: MPa}
       correlation_factor: 0.8
     expect_error: missing_unit
+  - id: W-04-P1
+    title: S355 plate weld under bending, axial force and shear (course example to EN 1993-1-8)
+    kind: published
+    source: >-
+      "Application nr. 6 (Connections): Strength of welded connections to EN 1993-1-8", course material, Politehnica University of Timisoara, https://www.ct.upt.ro/studenti/cursuri/neagu/Application6.pdf , second problem (plate 20 x 500 mm, S355, welded all round with two fillet welds of throat 10 mm).
+      Printed stresses: normal 2261 daN/cm², parallel shear 120 daN/cm², no perpendicular shear; printed
+      equivalent stress 2271 daN/cm² against a limit of 4622 daN/cm² with fu = 520 N/mm², correlation factor 0.9
+      and partial factor 1.25. The source's second check uses a limit without the factor 0.9 and is not used here.
+    inputs:
+      normal_stress_perpendicular: {value: 226.1, unit: MPa}
+      shear_stress_perpendicular: {value: 0, unit: MPa}
+      shear_stress_parallel: {value: 12, unit: MPa}
+      ultimate_strength: {value: 520, unit: MPa}
+      correlation_factor: 0.9
+    expect:
+      results:
+        equivalent_stress: {value: 227.1, unit: MPa, rel_tol: 5.0e-4}
+        design_strength: {value: 462.2, unit: MPa, rel_tol: 5.0e-4}

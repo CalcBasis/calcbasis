@@ -133,3 +133,26 @@ cases:
       segments:
         - {x1: "0 mm", y1: "0 mm", x2: "150 m", y2: "0 mm"}
     expect_error: out_of_scope
+  - id: W-02-P1
+    title: L-shaped weld run 120 mm x 180 mm (Wright, fillet weld worked example)
+    kind: published
+    source: >-
+      D. Wright, "Design and Analysis of Machine Elements" (DANotes), University of Western Australia, 2005, fillet welded joints, worked example of the traditional analysis
+      (https://www-mdp.eng.cam.ac.uk/web/library/enginfo/textbooks_dvd_only/DAN/welds/traditional/example.html ).
+      Run with b = 120 mm and d = 180 mm, L = 300 mm; corner at (-24, 54) mm from the centroid;
+      Ixx = 1.0692e6, Iyy = 0.4032e6, Ixy = 0.3888e6, Jzz = 1.4724e6 mm³; radius to the free end of the
+      180 mm leg 128.3 mm.
+    inputs:
+      segments:
+        - {x1: "0 mm", y1: "0 mm", x2: "0 mm", y2: "180 mm"}
+        - {x1: "0 mm", y1: "180 mm", x2: "120 mm", y2: "180 mm"}
+    expect:
+      results:
+        total_length: {value: 300, unit: mm, rel_tol: 1.0e-9}
+        centroid_x: {value: 24, unit: mm, rel_tol: 1.0e-9}
+        centroid_y: {value: 126, unit: mm, rel_tol: 1.0e-9}
+        unit_inertia_x: {value: 1.0692e6, unit: mm**3, rel_tol: 1.0e-6}
+        unit_inertia_y: {value: 0.4032e6, unit: mm**3, rel_tol: 1.0e-6}
+        unit_product_of_inertia: {value: 0.3888e6, unit: mm**3, rel_tol: 1.0e-6}
+        unit_polar_inertia: {value: 1.4724e6, unit: mm**3, rel_tol: 1.0e-6}
+        extreme_radius: {value: 128.3, unit: mm, rel_tol: 5.0e-4}
