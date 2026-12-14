@@ -180,3 +180,36 @@ cases:
       throat_thickness: {value: 5, unit: mm}
       force_y: -15000
     expect_error: missing_unit
+  - id: W-03-P1
+    title: L-shaped weld run under a general force (Wright, fillet weld worked examples)
+    kind: published
+    source: >-
+      D. Wright, "Design and Analysis of Machine Elements" (DANotes), University of Western Australia, 2005, fillet welded joints, worked examples of the traditional and the unified analysis
+      (https://www-mdp.eng.cam.ac.uk/web/library/enginfo/textbooks_dvd_only/DAN/welds/traditional/example.html and
+      https://www-mdp.eng.cam.ac.uk/web/library/enginfo/textbooks_dvd_only/DAN/welds/unified/example.html ).
+      Force [-4, 3, 12] kN applied at [-24, 54, 400] mm from the centroid of the 120 mm x 180 mm L-shaped run.
+      At the free end C of the 120 mm leg the source gives in-plane intensities of 18.6 and 19.4 N/mm. For the
+      normal intensity the source says its traditional figure is wrong because the run is asymmetric; its
+      unified analysis gives -231.1 N/mm at A and 240.0 N/mm at B. The normal intensity varies linearly over
+      the joint plane and its mean is 12 kN / 300 mm = 40 N/mm, so those two values fix the value at C:
+      453.4 N/mm. The source reports the reaction on the weld, so its signs are opposite to ours. Intensities
+      are divided by the 4 mm throat used here to give stresses.
+    inputs:
+      segments:
+        - {x1: "0 mm", y1: "0 mm", x2: "0 mm", y2: "180 mm"}
+        - {x1: "0 mm", y1: "180 mm", x2: "120 mm", y2: "180 mm"}
+      throat_thickness: {value: 4, unit: mm}
+      force_x: {value: -4, unit: kN}
+      force_y: {value: 3, unit: kN}
+      force_z: {value: 12, unit: kN}
+      load_point_x: {value: 0, unit: mm}
+      load_point_y: {value: 180, unit: mm}
+      load_point_z: {value: 400, unit: mm}
+    expect:
+      warnings: [compression_carried_by_weld]
+      results:
+        location_x: {value: 120, unit: mm, rel_tol: 1.0e-9}
+        location_y: {value: 180, unit: mm, rel_tol: 1.0e-9}
+        shear_stress_x: {value: -4.65, unit: MPa, rel_tol: 0.005}
+        shear_stress_y: {value: 4.85, unit: MPa, rel_tol: 0.005}
+        normal_stress_z: {value: 113.35, unit: MPa, rel_tol: 0.002}

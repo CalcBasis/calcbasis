@@ -161,3 +161,22 @@ cases:
       stress_area: {value: 58, unit: mm}
       yield_strength: {value: 940, unit: MPa}
     expect_error: wrong_dimension
+  - id: B-05-P1
+    title: Ten preloaded bolts sharing a 20 kN external load (Wright, threaded fastener problem 3)
+    kind: published
+    source: >-
+      D. Wright, "Design and Analysis of Machine Elements" (DANotes), University of Western Australia, 2005, threaded fastener problems, problem 3
+      (https://www-mdp.eng.cam.ac.uk/web/library/enginfo/textbooks_dvd_only/DAN/threads/problems/problems.html ).
+      Ten bolts, each tightened to 5 kN, bolt stiffness one quarter of the stiffness of the clamped parts
+      (bolt load fraction 1/5), external load 20 kN in total: the stated maximum bolt load is 5.4 kN.
+      The stress area and yield strength are not part of the problem; they are filled in only because the
+      calculation needs them, and no stress result is checked.
+    inputs:
+      preload: {value: 5, unit: kN}
+      external_axial_load: {value: 2, unit: kN}
+      bolt_load_fraction: 0.2
+      stress_area: {value: 36.6, unit: mm**2}
+      yield_strength: {value: 640, unit: MPa}
+    expect:
+      results:
+        bolt_force: {value: 5.4, unit: kN, rel_tol: 1.0e-9}

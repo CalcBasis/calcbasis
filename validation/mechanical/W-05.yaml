@@ -102,3 +102,23 @@ cases:
       penetration: full
       bending_moment: {value: 2, unit: kN}
     expect_error: wrong_dimension
+  - id: W-05-P1
+    title: 500 mm weld section under axial force and bending (course example to EN 1993-1-8)
+    kind: published
+    source: >-
+      "Application nr. 6 (Connections): Strength of welded connections to EN 1993-1-8", course material, Politehnica University of Timisoara, https://www.ct.upt.ro/studenti/cursuri/neagu/Application6.pdf , second problem (plate 20 x 500 mm, S355, welded all round with two fillet welds of throat 10 mm).
+      The source works with the section of the two 10 mm throats (area 10,000 mm², section modulus about
+      833,000 mm³) under N = 100 kN and M = 150 kN x 1.2 m = 180 kN·m and prints a normal stress of
+      100 + 2161 = 2261 daN/cm². The welds there are fillet welds; the section formulas are the same as for
+      a butt weld of 20 mm throat, which is what is checked here. The shear in the example is left out
+      because the printed shear stress does not match the printed weld area.
+    inputs:
+      throat_thickness: {value: 20, unit: mm}
+      weld_length: {value: 500, unit: mm}
+      penetration: full
+      normal_force: {value: 100, unit: kN}
+      bending_moment: {value: 180, unit: kN*m}
+    expect:
+      results:
+        weld_area: {value: 10000, unit: mm**2, rel_tol: 1.0e-9}
+        normal_stress_max: {value: 226.1, unit: MPa, rel_tol: 1.0e-3}
