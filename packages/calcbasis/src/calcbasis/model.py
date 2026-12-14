@@ -231,6 +231,7 @@ class Calculation:
             "name": self.name,
             "version": self.version,
             "tier": self.tier,
+            "availability": "available",
             "summary": self.summary,
         }
 
@@ -253,4 +254,37 @@ class Calculation:
                 "Any compatible unit is accepted. Dimensionless inputs may be plain numbers. "
                 'Table inputs are a list of objects, one per row, for example [{"x1": "0 mm", "y1": "0 mm"}].'
             ),
+        }
+
+
+@dataclass(frozen=True)
+class PlannedCalculation:
+    """A catalog entry for a calculation that cannot be run from this engine yet.
+
+    The public catalog lists every calculation, including closed-tier ones (PRD section 11.5),
+    so that an agent knows what exists and where it will be offered. No code is attached.
+    """
+
+    id: str
+    name: str
+    tier: Tier
+    summary: str
+    methods: tuple[str, ...] = ()
+    keywords: tuple[str, ...] = ()
+    related: tuple[str, ...] = ()
+
+    @property
+    def pack(self) -> str:
+        return self.id.split("/", 1)[0]
+
+    def summary_dict(self) -> dict[str, Any]:
+        return {"id": self.id, "name": self.name, "tier": self.tier, "availability": "planned", "summary": self.summary}
+
+    def describe(self) -> dict[str, Any]:
+        return {
+            **self.summary_dict(),
+            "methods": list(self.methods),
+            "related": list(self.related),
+            "note": "Planned. This calculation cannot be run yet; inputs, outputs, limits and verification cases "
+            "will be published in the catalog when it is released.",
         }

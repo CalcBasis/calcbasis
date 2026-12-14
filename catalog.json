@@ -1,0 +1,3176 @@
+{
+  "schema_version": 1,
+  "engine_version": "0.1.0.dev0",
+  "tiers": {
+    "open": "Open source (AGPL-3.0). Runs in the self-hosted engine and in the cloud service.",
+    "cloud": "Closed source. Offered through the CalcBasis cloud service.",
+    "enterprise": "Closed source. Offered in the enterprise edition or private deployment package."
+  },
+  "counts": {
+    "available": 13,
+    "planned": 5
+  },
+  "calculations": [
+    {
+      "id": "mechanical/B-01",
+      "name": "ISO metric thread geometry and tensile stress area",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Basic dimensions of an ISO metric (M) 60° thread from nominal diameter and pitch: pitch diameter d2, minor diameter d1, root diameter d3 and the nominal tensile stress area As used for bolt stress calculations. Not for unified inch (UN), trapezoidal or pipe threads.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "nominal_diameter",
+          "description": "Nominal (major) thread diameter d, for example 12 mm for M12.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 1.0,
+            "soft_max": 64.0,
+            "unit": "mm",
+            "reason": "The built-in ISO coarse-pitch series covers M1 to M64."
+          }
+        },
+        {
+          "name": "pitch",
+          "description": "Thread pitch P. Optional: defaults to the ISO coarse pitch for standard sizes. Give it explicitly for fine-pitch threads.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stress_area",
+          "description": "Nominal tensile stress area As.",
+          "unit": "mm**2",
+          "symbol": "As"
+        },
+        {
+          "name": "pitch_diameter",
+          "description": "Basic pitch diameter d2.",
+          "unit": "mm",
+          "symbol": "d2"
+        },
+        {
+          "name": "minor_diameter",
+          "description": "Basic minor diameter d1 (D1 of the internal thread).",
+          "unit": "mm",
+          "symbol": "d1"
+        },
+        {
+          "name": "root_diameter",
+          "description": "Minor (root) diameter of the external thread d3.",
+          "unit": "mm",
+          "symbol": "d3"
+        },
+        {
+          "name": "root_area",
+          "description": "Cross-section area at the root diameter d3.",
+          "unit": "mm**2",
+          "symbol": "A3"
+        },
+        {
+          "name": "pitch",
+          "description": "Pitch used (given, or the ISO coarse default).",
+          "unit": "mm",
+          "symbol": "P"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "fundamental_triangle_height",
+          "description": "Height of the fundamental triangle H.",
+          "unit": "mm",
+          "symbol": "H"
+        },
+        {
+          "name": "stress_diameter",
+          "description": "Stress diameter ds = (d2 + d3)/2.",
+          "unit": "mm",
+          "symbol": "ds"
+        }
+      ],
+      "formulas": [
+        "H = (√3 / 2) · P",
+        "d2 = d − 0.75 · H = d − 0.649519 · P",
+        "d1 = d − 1.25 · H = d − 1.082532 · P",
+        "d3 = d1 − H / 6 = d − 1.226869 · P",
+        "ds = (d2 + d3) / 2",
+        "As = (π / 4) · ds²",
+        "A3 = (π / 4) · d3²"
+      ],
+      "assumptions": [
+        "ISO metric thread with the 60° basic profile (ISO 68-1).",
+        "Nominal (basic) dimensions; tolerances and coatings are not included."
+      ],
+      "limitations": [
+        "Not valid for unified inch (UN/UNR), Whitworth, trapezoidal, buttress or pipe threads.",
+        "Fine-pitch values are computed as given and are not checked against the standard fine-pitch series."
+      ],
+      "applicability_checks": [
+        {
+          "id": "pitch_too_large",
+          "severity": "hard",
+          "description": "pitch must not exceed 0.3 × nominal_diameter (no ISO metric thread is that coarse)",
+          "hint": "Check that pitch and nominal_diameter are not swapped and that both carry the right unit."
+        }
+      ],
+      "sources": [
+        {
+          "title": "ISO 68-1, ISO general purpose screw threads — Basic profile — Part 1: Metric screw threads",
+          "license_status": "method_cited",
+          "publisher": "ISO",
+          "note": "Basic profile relations for the 60° metric thread. Method cited; standard text not reproduced."
+        },
+        {
+          "title": "ISO 898-1, Mechanical properties of fasteners made of carbon steel and alloy steel — Part 1",
+          "license_status": "method_cited",
+          "publisher": "ISO",
+          "note": "Definition of the nominal stress area from the pitch and root diameters. Formula cited; tables not reproduced."
+        },
+        {
+          "title": "ISO 261, ISO general purpose metric screw threads — General plan",
+          "license_status": "method_cited",
+          "publisher": "ISO",
+          "note": "Source of the coarse-pitch diameter/pitch combinations used as the default pitch."
+        }
+      ],
+      "related": [
+        "mechanical/B-02-long",
+        "mechanical/B-05"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 6,
+          "reject": 5
+        },
+        "file": "validation/mechanical/B-01.yaml"
+      }
+    },
+    {
+      "id": "mechanical/B-02-long",
+      "name": "Torque–preload, long form with separate thread and bearing friction",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Relates tightening torque and bolt preload for ISO metric threads using separate friction coefficients in the thread and under the head or nut. Splits the torque into the part that stretches the bolt (pitch), thread friction and bearing friction, and returns the equivalent nut factor K. Works in both directions (torque → preload or preload → torque).",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "nominal_diameter",
+          "description": "Nominal (major) thread diameter d, for example 12 mm for M12.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "pitch",
+          "description": "Thread pitch P. Optional: defaults to the ISO coarse pitch for standard sizes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "thread_friction",
+          "description": "Coefficient of friction in the thread μ_th. No default: it depends on coating and lubrication.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_th",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "soft_min": 0.04,
+            "soft_max": 0.4,
+            "unit": "1",
+            "reason": "Friction coefficients of fastener surfaces usually lie between about 0.04 and 0.40."
+          }
+        },
+        {
+          "name": "bearing_friction",
+          "description": "Coefficient of friction under the turned head or nut μ_b. No default: it depends on coating and lubrication.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "soft_min": 0.04,
+            "soft_max": 0.4,
+            "unit": "1",
+            "reason": "Friction coefficients of fastener surfaces usually lie between about 0.04 and 0.40."
+          }
+        },
+        {
+          "name": "bearing_outer_diameter",
+          "description": "Outer diameter of the bearing surface under the turned head or nut d_w (for a hexagon head roughly the width across flats; use the washer-face diameter if known).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Inner diameter of the bearing surface: the clearance-hole diameter d_h (or washer bore).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "torque",
+          "description": "Tightening torque T applied to the nut or head. Give either this or preload.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          }
+        },
+        {
+          "name": "preload",
+          "description": "Bolt preload (clamp force) F. Give either this or torque.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "torque",
+          "description": "Tightening torque T.",
+          "unit": "N*m",
+          "symbol": "T"
+        },
+        {
+          "name": "preload",
+          "description": "Bolt preload F.",
+          "unit": "N",
+          "symbol": "F"
+        },
+        {
+          "name": "equivalent_nut_factor",
+          "description": "Equivalent nut factor K = T / (F·d).",
+          "unit": "1",
+          "symbol": "K"
+        },
+        {
+          "name": "thread_torque",
+          "description": "Torque carried by the thread (pitch + thread friction). This twists the bolt shank; pass it to mechanical/B-05 for the as-tightened equivalent stress.",
+          "unit": "N*m",
+          "symbol": "M_th"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "torque_pitch",
+          "description": "Torque share that stretches the bolt.",
+          "unit": "N*m"
+        },
+        {
+          "name": "torque_thread_friction",
+          "description": "Torque share lost to thread friction.",
+          "unit": "N*m"
+        },
+        {
+          "name": "torque_bearing_friction",
+          "description": "Torque share lost to under-head friction.",
+          "unit": "N*m"
+        },
+        {
+          "name": "pitch",
+          "description": "Pitch used (given, or the ISO coarse default).",
+          "unit": "mm",
+          "symbol": "P"
+        },
+        {
+          "name": "pitch_diameter",
+          "description": "Basic pitch diameter d2.",
+          "unit": "mm",
+          "symbol": "d2"
+        },
+        {
+          "name": "bearing_mean_diameter",
+          "description": "Mean bearing diameter D_km = (d_w + d_h)/2.",
+          "unit": "mm",
+          "symbol": "D_km"
+        }
+      ],
+      "formulas": [
+        "T = F · [ P / (2π) + μ_th · d2 / (2 · cos 30°) + μ_b · D_km / 2 ]",
+        "d2 = d − 0.649519 · P",
+        "D_km = (d_w + d_h) / 2",
+        "M_th = F · [ P / (2π) + μ_th · d2 / (2 · cos 30°) ]",
+        "K = T / (F · d)"
+      ],
+      "assumptions": [
+        "ISO metric thread, 60° flank angle (half angle 30°).",
+        "Small-lead-angle (linearised) form of the screw torque equation.",
+        "Bearing friction acts at the mean bearing diameter D_km = (d_w + d_h)/2.",
+        "Friction coefficients are constant during tightening.",
+        "Friction varies from joint to joint, so the preload actually reached by torque control scatters widely around this value. Evaluate the minimum and maximum friction you expect, not just one value."
+      ],
+      "limitations": [
+        "Elastic tightening only; not valid for yield-controlled or angle-controlled tightening.",
+        "No prevailing torque (locking elements) is included; add it to the torque separately.",
+        "Not valid for non-60° threads (trapezoidal, buttress) without changing the flank angle."
+      ],
+      "applicability_checks": [
+        {
+          "id": "torque_xor_preload",
+          "severity": "hard",
+          "description": "give exactly one of \"torque\" or \"preload\"; the other one is calculated",
+          "hint": "To find the preload from a tightening torque pass only \"torque\". To find the tightening torque for a target preload pass only \"preload\"."
+        },
+        {
+          "id": "pitch_too_large",
+          "severity": "hard",
+          "description": "pitch must not exceed 0.3 × nominal_diameter (no ISO metric thread is that coarse)",
+          "hint": "Check that pitch and nominal_diameter are not swapped and that both carry the right unit."
+        },
+        {
+          "id": "bearing_annulus",
+          "severity": "hard",
+          "description": "bearing_outer_diameter must be larger than hole_diameter (the bearing surface is an annulus)",
+          "hint": "d_w is the outside of the contact ring under the head or nut, d_h the hole it sits over."
+        },
+        {
+          "id": "hole_smaller_than_bolt",
+          "severity": "hard",
+          "description": "hole_diameter must not be smaller than nominal_diameter (the bolt has to pass through)",
+          "hint": "Use the clearance-hole diameter, for example 13.5 mm for M12 medium fit."
+        },
+        {
+          "id": "bearing_surface_unusually_large",
+          "severity": "soft",
+          "description": "bearing_outer_diameter is more than 3 × nominal_diameter, which is unusual for a head, nut or washer.",
+          "hint": "Confirm d_w is the contact diameter under the turned element, not a plate or flange dimension."
+        }
+      ],
+      "sources": [
+        {
+          "title": "N. Motosh, Development of Design Charts for Bolts Preloaded up to the Plastic Range, Journal of Engineering for Industry 98(3)",
+          "license_status": "method_cited",
+          "publisher": "ASME",
+          "year": 1976,
+          "note": "Three-term torque equation (pitch, thread friction, bearing friction). Equation cited, restated in our own words."
+        },
+        {
+          "title": "ISO 16047, Fasteners — Torque/clamp force testing",
+          "license_status": "method_cited",
+          "publisher": "ISO",
+          "note": "Uses the same three-term relation between tightening torque and clamp force. Method cited; text not reproduced."
+        },
+        {
+          "title": "VDI 2230 Part 1, Systematic calculation of highly stressed bolted joints",
+          "license_status": "method_cited",
+          "publisher": "VDI",
+          "note": "Method cited only; no text, tables or friction-class data are reproduced."
+        },
+        {
+          "title": "ISO 68-1, ISO general purpose screw threads — Basic profile — Part 1: Metric screw threads",
+          "license_status": "method_cited",
+          "publisher": "ISO",
+          "note": "Basic profile relations for the 60° metric thread. Method cited; standard text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/B-01",
+        "mechanical/B-02-short",
+        "mechanical/B-03",
+        "mechanical/B-05"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 5
+        },
+        "file": "validation/mechanical/B-02-long.yaml"
+      }
+    },
+    {
+      "id": "mechanical/B-02-short",
+      "name": "Torque–preload, nut-factor (short) form",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Relates tightening torque and bolt preload with a single experimental nut factor K: T = K·F·d. Use when only an overall nut factor is known. Works in both directions (torque → preload or preload → torque). If thread and bearing friction coefficients are known separately, use mechanical/B-02-long instead.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "nominal_diameter",
+          "description": "Nominal (major) thread diameter d, for example 12 mm for M12.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "nut_factor",
+          "description": "Nut factor (torque coefficient) K. It lumps thread friction, bearing friction and thread geometry and depends strongly on finish and lubrication. There is no safe default: take it from tests or supplier data for the actual fastener condition.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "soft_min": 0.08,
+            "soft_max": 0.35,
+            "unit": "1",
+            "reason": "Nut factors of real fasteners usually lie between about 0.08 (well lubricated) and 0.35 (dry or galled)."
+          }
+        },
+        {
+          "name": "torque",
+          "description": "Tightening torque T applied to the nut or head. Give either this or preload.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          }
+        },
+        {
+          "name": "preload",
+          "description": "Bolt preload (clamp force) F. Give either this or torque.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "torque",
+          "description": "Tightening torque T.",
+          "unit": "N*m",
+          "symbol": "T"
+        },
+        {
+          "name": "preload",
+          "description": "Bolt preload F.",
+          "unit": "N",
+          "symbol": "F"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        "T = K · F · d"
+      ],
+      "assumptions": [
+        "K is constant and was determined for the same thread size, finish and lubrication.",
+        "Friction varies from joint to joint, so the preload actually reached by torque control scatters widely around this value. Evaluate the minimum and maximum friction you expect, not just one value."
+      ],
+      "limitations": [
+        "Does not separate thread and bearing friction; cannot predict the effect of changing only one of them.",
+        "Elastic tightening only; not valid for yield-controlled or angle-controlled tightening."
+      ],
+      "applicability_checks": [
+        {
+          "id": "torque_xor_preload",
+          "severity": "hard",
+          "description": "give exactly one of \"torque\" or \"preload\"; the other one is calculated",
+          "hint": "To find the preload from a tightening torque pass only \"torque\". To find the tightening torque for a target preload pass only \"preload\"."
+        }
+      ],
+      "sources": [
+        {
+          "title": "NASA Reference Publication 1228, Fastener Design Manual (R. T. Barrett)",
+          "license_status": "public_domain",
+          "publisher": "NASA Lewis Research Center",
+          "year": 1990,
+          "url": "https://ntrs.nasa.gov/citations/19900009424"
+        },
+        {
+          "title": "Standard machine-design theory of preloaded bolted joints (for example Shigley's Mechanical Engineering Design, chapter on screws and fasteners)",
+          "license_status": "method_cited",
+          "note": "Textbook method, restated in our own words."
+        }
+      ],
+      "related": [
+        "mechanical/B-02-long",
+        "mechanical/B-05"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 5
+        },
+        "file": "validation/mechanical/B-02-short.yaml"
+      }
+    },
+    {
+      "id": "mechanical/B-03",
+      "name": "Preload scatter of a torque-controlled joint",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Lowest and highest bolt preload that a given tightening torque can produce, from the expected range of thread and under-head friction and the accuracy of the tightening tool. Returns the preload range, the tightening factor αA = F_max / F_min and the ± scatter. Use the minimum for clamp-force and slip checks and the maximum for bolt-stress checks (mechanical/B-05). ISO metric threads.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "nominal_diameter",
+          "description": "Nominal (major) thread diameter d, for example 12 mm for M12.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "pitch",
+          "description": "Thread pitch P. Optional: defaults to the ISO coarse pitch for standard sizes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "thread_friction_min",
+          "description": "Lowest coefficient of friction in the thread expected over the production lot. No default: it depends on coating and lubrication; take the range from tests or supplier data.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_th,min",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "soft_min": 0.04,
+            "soft_max": 0.4,
+            "unit": "1",
+            "reason": "Friction coefficients of fastener surfaces usually lie between about 0.04 and 0.40."
+          }
+        },
+        {
+          "name": "thread_friction_max",
+          "description": "Highest coefficient of friction in the thread expected over the production lot. No default: it depends on coating and lubrication; take the range from tests or supplier data.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_th,max",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "soft_min": 0.04,
+            "soft_max": 0.4,
+            "unit": "1",
+            "reason": "Friction coefficients of fastener surfaces usually lie between about 0.04 and 0.40."
+          }
+        },
+        {
+          "name": "bearing_friction_min",
+          "description": "Lowest coefficient of friction under the turned head or nut expected over the production lot. No default: it depends on coating and lubrication; take the range from tests or supplier data.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_b,min",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "soft_min": 0.04,
+            "soft_max": 0.4,
+            "unit": "1",
+            "reason": "Friction coefficients of fastener surfaces usually lie between about 0.04 and 0.40."
+          }
+        },
+        {
+          "name": "bearing_friction_max",
+          "description": "Highest coefficient of friction under the turned head or nut expected over the production lot. No default: it depends on coating and lubrication; take the range from tests or supplier data.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_b,max",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "soft_min": 0.04,
+            "soft_max": 0.4,
+            "unit": "1",
+            "reason": "Friction coefficients of fastener surfaces usually lie between about 0.04 and 0.40."
+          }
+        },
+        {
+          "name": "bearing_outer_diameter",
+          "description": "Outer diameter of the bearing surface under the turned head or nut d_w.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Inner diameter of the bearing surface: the clearance-hole diameter d_h (or washer bore).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "torque",
+          "description": "Nominal tightening torque T set on the tool.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          }
+        },
+        {
+          "name": "torque_tolerance",
+          "description": "Accuracy of the applied torque as a ± fraction of the nominal torque, for example 0.05 for ±5 %. No default: it depends on the tool and its calibration. Give 0 only to study friction alone.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "soft_max": 0.3,
+            "unit": "1",
+            "reason": "Tightening tools are usually within about ±3 % to ±25 % of the set torque."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "preload_min",
+          "description": "Lowest preload: highest friction and lowest torque.",
+          "unit": "N",
+          "symbol": "F_min"
+        },
+        {
+          "name": "preload_max",
+          "description": "Highest preload: lowest friction and highest torque.",
+          "unit": "N",
+          "symbol": "F_max"
+        },
+        {
+          "name": "preload_nominal",
+          "description": "Preload at nominal torque and mean friction.",
+          "unit": "N",
+          "symbol": "F_nom"
+        },
+        {
+          "name": "tightening_factor",
+          "description": "Tightening factor αA = F_max / F_min.",
+          "unit": "1",
+          "symbol": "αA"
+        },
+        {
+          "name": "scatter",
+          "description": "Preload scatter as a ± fraction about the middle of the range: (F_max − F_min) / (F_max + F_min).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "nut_factor_min",
+          "description": "Equivalent nut factor K at lowest friction.",
+          "unit": "1",
+          "symbol": "K_min"
+        },
+        {
+          "name": "nut_factor_max",
+          "description": "Equivalent nut factor K at highest friction.",
+          "unit": "1",
+          "symbol": "K_max"
+        },
+        {
+          "name": "pitch",
+          "description": "Pitch used (given, or the ISO coarse default).",
+          "unit": "mm",
+          "symbol": "P"
+        },
+        {
+          "name": "pitch_diameter",
+          "description": "Basic pitch diameter d2.",
+          "unit": "mm",
+          "symbol": "d2"
+        },
+        {
+          "name": "bearing_mean_diameter",
+          "description": "Mean bearing diameter D_km = (d_w + d_h)/2.",
+          "unit": "mm",
+          "symbol": "D_km"
+        }
+      ],
+      "formulas": [
+        "arm(μ_th, μ_b) = P / (2π) + μ_th · d2 / (2 · cos 30°) + μ_b · D_km / 2",
+        "F_max = T · (1 + Δ) / arm(μ_th,min, μ_b,min)",
+        "F_min = T · (1 − Δ) / arm(μ_th,max, μ_b,max)",
+        "F_nom = T / arm(mean μ_th, mean μ_b)",
+        "αA = F_max / F_min",
+        "scatter = (F_max − F_min) / (F_max + F_min)"
+      ],
+      "assumptions": [
+        "Worst-case combination: lowest thread friction, lowest bearing friction and highest torque occur together, and the reverse. This is an envelope, not a statistical tolerance.",
+        "ISO metric thread, 60° flank angle; same torque equation as mechanical/B-02-long.",
+        "Friction coefficients are constant during tightening."
+      ],
+      "limitations": [
+        "Only friction and tool accuracy are covered. Preload loss after tightening (embedding, relaxation, thermal effects) is not included and lowers the minimum further.",
+        "No prevailing torque (locking elements) is included.",
+        "Elastic torque-controlled tightening only; not for yield- or angle-controlled tightening."
+      ],
+      "applicability_checks": [
+        {
+          "id": "thread_friction_range",
+          "severity": "hard",
+          "description": "thread_friction_min must not be larger than thread_friction_max",
+          "hint": "Swap the two values, or give the same value twice if thread friction is known exactly."
+        },
+        {
+          "id": "bearing_friction_range",
+          "severity": "hard",
+          "description": "bearing_friction_min must not be larger than bearing_friction_max",
+          "hint": "Swap the two values, or give the same value twice if bearing friction is known exactly."
+        },
+        {
+          "id": "pitch_too_large",
+          "severity": "hard",
+          "description": "pitch must not exceed 0.3 × nominal_diameter (no ISO metric thread is that coarse)",
+          "hint": "Check that pitch and nominal_diameter are not swapped and that both carry the right unit."
+        },
+        {
+          "id": "bearing_annulus",
+          "severity": "hard",
+          "description": "bearing_outer_diameter must be larger than hole_diameter (the bearing surface is an annulus)",
+          "hint": "d_w is the outside of the contact ring under the head or nut, d_h the hole it sits over."
+        },
+        {
+          "id": "hole_smaller_than_bolt",
+          "severity": "hard",
+          "description": "hole_diameter must not be smaller than nominal_diameter (the bolt has to pass through)",
+          "hint": "Use the clearance-hole diameter, for example 13.5 mm for M12 medium fit."
+        }
+      ],
+      "sources": [
+        {
+          "title": "N. Motosh, Development of Design Charts for Bolts Preloaded up to the Plastic Range, Journal of Engineering for Industry 98(3)",
+          "license_status": "method_cited",
+          "publisher": "ASME",
+          "year": 1976,
+          "note": "Three-term torque equation (pitch, thread friction, bearing friction). Equation cited, restated in our own words."
+        },
+        {
+          "title": "ISO 16047, Fasteners — Torque/clamp force testing",
+          "license_status": "method_cited",
+          "publisher": "ISO",
+          "note": "Uses the same three-term relation between tightening torque and clamp force. Method cited; text not reproduced."
+        },
+        {
+          "title": "VDI 2230 Part 1, Systematic calculation of highly stressed bolted joints",
+          "license_status": "method_cited",
+          "publisher": "VDI",
+          "note": "Method cited only; no text, tables or friction-class data are reproduced."
+        },
+        {
+          "title": "ISO 68-1, ISO general purpose screw threads — Basic profile — Part 1: Metric screw threads",
+          "license_status": "method_cited",
+          "publisher": "ISO",
+          "note": "Basic profile relations for the 60° metric thread. Method cited; standard text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/B-02-long",
+        "mechanical/B-05"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/B-03.yaml"
+      }
+    },
+    {
+      "id": "mechanical/B-04",
+      "name": "Bolt and clamped-part stiffness, load factor",
+      "tier": "cloud",
+      "availability": "planned",
+      "summary": "Axial stiffness of the bolt and of the clamped parts, and the load factor Φ: the share of an external axial load that the bolt carries. Φ is the input bolt_load_fraction of mechanical/B-05.",
+      "methods": [
+        "Pressure-cone (frustum) model of the clamped parts, standard machine-design theory."
+      ],
+      "related": [
+        "mechanical/B-05"
+      ],
+      "note": "Planned. This calculation cannot be run yet; inputs, outputs, limits and verification cases will be published in the catalog when it is released."
+    },
+    {
+      "id": "mechanical/B-05",
+      "name": "Bolt stress under working load and yield safety factor",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Static check of one preloaded bolt under an external tensile load along its axis: bolt force (preload plus the share of the external load taken by the bolt), tensile stress on the stress area and safety factor against yield. Optionally adds the as-tightened equivalent (von Mises) stress from thread torque. Not a fatigue, shear or bending check.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "preload",
+          "description": "Bolt preload F_i in the assembled joint (after any expected loss).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_i",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          }
+        },
+        {
+          "name": "external_axial_load",
+          "description": "External tensile load on this bolt along its axis, F_ext. Use 0 N for the preload-only state.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_ext",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N",
+            "reason": "Only tensile (joint-opening) loads are covered; compressive loads need a different check."
+          }
+        },
+        {
+          "name": "bolt_load_fraction",
+          "description": "Fraction Φ of the external load that is added to the bolt force (load factor, joint stiffness constant C). It follows from bolt and clamped-part stiffness. No default: stiff clamped steel parts typically give small values; using 1.0 is a conservative upper bound for the bolt stress.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          }
+        },
+        {
+          "name": "stress_area",
+          "description": "Tensile stress area of the thread As (from mechanical/B-01).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "As",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          }
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength (0.2 % proof stress) of the bolt material Rp0.2. For ISO property classes the nominal value follows from the designation: first number × 100 MPa × second number / 10 (class 8.8 → 800 × 0.8 = 640 MPa).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Rp0.2",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 100.0,
+            "soft_max": 2000.0,
+            "unit": "MPa",
+            "reason": "Bolt materials normally have a yield strength between 100 and 2000 MPa; check the unit."
+          }
+        },
+        {
+          "name": "thread_torque",
+          "description": "Optional. Torque carried by the thread during tightening M_th (output of mechanical/B-02-long). When given, the as-tightened equivalent stress is also checked.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_th",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*m"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "yield_safety_factor",
+          "description": "Safety factor against yield under working load, Rp0.2 / σ.",
+          "unit": "1",
+          "symbol": "S_F"
+        },
+        {
+          "name": "tensile_stress",
+          "description": "Tensile stress on the stress area under working load.",
+          "unit": "MPa",
+          "symbol": "σ"
+        },
+        {
+          "name": "bolt_force",
+          "description": "Total bolt force under working load.",
+          "unit": "N",
+          "symbol": "F_b"
+        },
+        {
+          "name": "external_load_safety_factor",
+          "description": "Factor by which the external load could grow before the bolt yields (preload unchanged). Only returned when the bolt takes part of an external load.",
+          "unit": "1",
+          "symbol": "n_L"
+        },
+        {
+          "name": "assembly_equivalent_stress",
+          "description": "As-tightened von Mises stress from preload and thread torque (returned when thread_torque is given).",
+          "unit": "MPa",
+          "symbol": "σ_red,M"
+        },
+        {
+          "name": "assembly_utilization",
+          "description": "As-tightened equivalent stress divided by the yield strength.",
+          "unit": "1",
+          "symbol": "ν"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "assembly_torsional_stress",
+          "description": "Torsional shear stress in the thread cross-section during tightening.",
+          "unit": "MPa",
+          "symbol": "τ"
+        }
+      ],
+      "formulas": [
+        "F_b = F_i + Φ · F_ext        (joint closed: F_i − (1 − Φ) · F_ext > 0)",
+        "F_b = F_ext                  (joint separated)",
+        "σ = F_b / As",
+        "S_F = Rp0.2 / σ",
+        "n_L = (Rp0.2 · As − F_i) / (Φ · F_ext)",
+        "τ = M_th / W_p,  W_p = π · ds³ / 16,  ds = √(4 · As / π)",
+        "σ_red,M = √[ (F_i / As)² + 3 · τ² ]"
+      ],
+      "assumptions": [
+        "Static load, pure tension along the bolt axis; no bending, shear or prying.",
+        "Linear-elastic joint with a constant load fraction Φ while the joint is closed.",
+        "The working-load safety factor uses tensile stress only; residual torsion after tightening is neglected.",
+        "The as-tightened check uses the preload and thread torque present during tightening (no external load)."
+      ],
+      "limitations": [
+        "Not a fatigue check and not a thread-stripping check.",
+        "Does not calculate Φ; it must come from a joint stiffness calculation or a conservative assumption.",
+        "Temperature effects, embedding loss and relaxation must already be included in the preload."
+      ],
+      "applicability_checks": [
+        {
+          "id": "no_load",
+          "severity": "hard",
+          "description": "preload and external_axial_load are both zero, so there is no stress to evaluate",
+          "hint": "Give the preload, the external load, or both."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Standard machine-design theory of preloaded bolted joints (for example Shigley's Mechanical Engineering Design, chapter on screws and fasteners)",
+          "license_status": "method_cited",
+          "note": "Textbook method, restated in our own words."
+        },
+        {
+          "title": "NASA Reference Publication 1228, Fastener Design Manual (R. T. Barrett)",
+          "license_status": "public_domain",
+          "publisher": "NASA Lewis Research Center",
+          "year": 1990,
+          "url": "https://ntrs.nasa.gov/citations/19900009424"
+        },
+        {
+          "title": "VDI 2230 Part 1, Systematic calculation of highly stressed bolted joints",
+          "license_status": "method_cited",
+          "publisher": "VDI",
+          "note": "Method cited only; no text, tables or friction-class data are reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/B-01",
+        "mechanical/B-02-long"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 3,
+          "reject": 5
+        },
+        "file": "validation/mechanical/B-05.yaml"
+      }
+    },
+    {
+      "id": "mechanical/B-06",
+      "name": "Joint separation and transverse slip checks",
+      "tier": "cloud",
+      "availability": "planned",
+      "summary": "Checks that a preloaded joint does not open under the external axial load and does not slip under the transverse load, using the minimum preload and the friction in the joint faces.",
+      "methods": [
+        "Standard machine-design theory of preloaded joints."
+      ],
+      "related": [
+        "mechanical/B-03",
+        "mechanical/B-05"
+      ],
+      "note": "Planned. This calculation cannot be run yet; inputs, outputs, limits and verification cases will be published in the catalog when it is released."
+    },
+    {
+      "id": "mechanical/B-07",
+      "name": "Thread stripping strength and engagement length",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Force at which the engaged threads of a bolt and nut (or tapped hole) strip by shear, for 60° threads (ISO metric, unified). Computes the shear area of the external and of the internal thread over the engagement length, the strip force of each from its material shear strength, which one fails first, and for a given axial force the safety factor and the engagement length needed. Use it to check a tapped hole in a weaker material or a short engagement. Simple geometric method: no nut dilation or thread bending corrections.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "nominal_diameter",
+          "description": "Nominal (basic major) thread diameter d, for example 12 mm for M12.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "pitch",
+          "description": "Thread pitch P (1 / threads per inch for unified threads). Optional for ISO coarse sizes: defaults to the ISO coarse pitch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "engagement_length",
+          "description": "Length of full thread engagement Le. Exclude chamfers, countersinks and incomplete threads.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Le",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "external_shear_strength",
+          "description": "Ultimate shear strength of the external-thread (bolt, screw, stud) material. No default: it depends on the material. If only the tensile strength is known, a ratio must be chosen and justified by the engineer (often about 0.6 for steels).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ_s",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1500.0,
+            "unit": "MPa"
+          }
+        },
+        {
+          "name": "internal_shear_strength",
+          "description": "Ultimate shear strength of the internal-thread (nut or tapped part) material. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ_n",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1500.0,
+            "unit": "MPa"
+          }
+        },
+        {
+          "name": "axial_force",
+          "description": "Axial force the threads must carry (for example the maximum bolt force). Optional: if given, the safety factor and the required engagement length are returned.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          }
+        },
+        {
+          "name": "internal_minor_diameter_max",
+          "description": "Maximum minor diameter of the internal thread. Optional: defaults to the basic dimension, which overstates the strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Kn_max",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "external_pitch_diameter_min",
+          "description": "Minimum pitch diameter of the external thread. Optional: defaults to the basic dimension, which overstates the strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Es_min",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "external_major_diameter_min",
+          "description": "Minimum major diameter of the external thread. Optional: defaults to the basic dimension, which overstates the strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Ds_min",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "internal_pitch_diameter_max",
+          "description": "Maximum pitch diameter of the internal thread. Optional: defaults to the basic dimension, which overstates the strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "En_max",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "strip_force",
+          "description": "Governing strip force: the smaller of the two below.",
+          "unit": "N",
+          "symbol": "F_strip"
+        },
+        {
+          "name": "strip_force_external",
+          "description": "Force that strips the external (bolt) thread.",
+          "unit": "N",
+          "symbol": "F_s"
+        },
+        {
+          "name": "strip_force_internal",
+          "description": "Force that strips the internal (nut, tapped hole) thread.",
+          "unit": "N",
+          "symbol": "F_n"
+        },
+        {
+          "name": "strength_ratio",
+          "description": "F_n / F_s. Below 1 the internal thread strips first; above 1 the external thread strips first.",
+          "unit": "1"
+        },
+        {
+          "name": "safety_factor",
+          "description": "strip_force / axial_force (only when axial_force is given).",
+          "unit": "1",
+          "symbol": "S"
+        },
+        {
+          "name": "engagement_length_required",
+          "description": "Engagement length at which strip_force equals axial_force, without any safety factor (only when axial_force is given). Multiply by the required safety factor.",
+          "unit": "mm",
+          "symbol": "Le_req"
+        },
+        {
+          "name": "shear_area_external",
+          "description": "Shear area of the external thread AS_s.",
+          "unit": "mm**2",
+          "symbol": "AS_s"
+        },
+        {
+          "name": "shear_area_internal",
+          "description": "Shear area of the internal thread AS_n.",
+          "unit": "mm**2",
+          "symbol": "AS_n"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "pitch",
+          "description": "Pitch used (given, or the ISO coarse default).",
+          "unit": "mm",
+          "symbol": "P"
+        },
+        {
+          "name": "internal_minor_diameter_used",
+          "description": "Kn_max used.",
+          "unit": "mm",
+          "symbol": "Kn_max"
+        },
+        {
+          "name": "external_pitch_diameter_used",
+          "description": "Es_min used.",
+          "unit": "mm",
+          "symbol": "Es_min"
+        },
+        {
+          "name": "external_major_diameter_used",
+          "description": "Ds_min used.",
+          "unit": "mm",
+          "symbol": "Ds_min"
+        },
+        {
+          "name": "internal_pitch_diameter_used",
+          "description": "En_max used.",
+          "unit": "mm",
+          "symbol": "En_max"
+        }
+      ],
+      "formulas": [
+        "AS_s = π · Le · Kn_max · [ 1/2 + tan 30° · (Es_min − Kn_max) / P ]",
+        "AS_n = π · Le · Ds_min · [ 1/2 + tan 30° · (Ds_min − En_max) / P ]",
+        "F_s = τ_s · AS_s ;  F_n = τ_n · AS_n ;  F_strip = min(F_s, F_n)",
+        "S = F_strip / F ;  Le_req = Le · F / F_strip",
+        "With basic dimensions: AS_s = 0.75 · π · Le · D1 and AS_n = 0.875 · π · Le · d, D1 = d − 1.082532 · P"
+      ],
+      "assumptions": [
+        "60° symmetrical thread profile (ISO metric or unified).",
+        "The external thread shears on the cylinder at the internal thread's minor diameter; the internal thread shears on the cylinder at the external thread's major diameter.",
+        "All engaged threads share the load equally at failure (full plastic redistribution).",
+        "Shear strengths are ultimate values; the result is a failure load, not an allowable load."
+      ],
+      "limitations": [
+        "No reduction for nut dilation, thread bending or the strength ratio of the two materials. These effects lower the real strip force, noticeably for thin-walled nuts and for mating materials of similar strength. Standard nuts of a matching property class are already proven by test; this method is for tapped holes and non-standard engagements.",
+        "Static loading only; no fatigue, no temperature effects, no thread inserts.",
+        "Does not check that the bolt shank breaks before the threads strip; compare strip_force with the bolt's tensile breaking load (stress area from mechanical/B-01 × tensile strength)."
+      ],
+      "applicability_checks": [
+        {
+          "id": "pitch_too_large",
+          "severity": "hard",
+          "description": "pitch must not exceed 0.3 × nominal_diameter (no standard 60° thread is that coarse)",
+          "hint": "Check that pitch and nominal_diameter are not swapped and that both carry the right unit."
+        },
+        {
+          "id": "long_engagement",
+          "severity": "soft",
+          "description": "engagement_length is more than 1.5 × nominal_diameter. The first engaged threads carry most of the load, so strength does not keep growing in proportion to length; the calculated strip force is optimistic for long engagements."
+        },
+        {
+          "id": "short_engagement",
+          "severity": "soft",
+          "description": "engagement_length is less than 3 pitches. With so few threads engaged, chamfers, incomplete threads and pitch errors dominate and the result is unreliable."
+        }
+      ],
+      "sources": [
+        {
+          "title": "FED-STD-H28/2B, Screw-Thread Standards for Federal Services, Section 2: Unified Inch Screw Threads (appendix on thread strength: shear areas of external and internal threads)",
+          "license_status": "public_domain",
+          "publisher": "U.S. General Services Administration",
+          "year": 1991,
+          "note": "Geometric shear-area formulas for 60° threads at the tolerance limits. Restated in our own words."
+        },
+        {
+          "title": "ASME B1.1, Unified Inch Screw Threads (non-mandatory appendix on thread strength design formulas)",
+          "license_status": "method_cited",
+          "publisher": "ASME",
+          "note": "Gives the same shear-area formulas. Method cited; text and tables not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/B-01",
+        "mechanical/B-05"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/B-07.yaml"
+      }
+    },
+    {
+      "id": "mechanical/B-08",
+      "name": "Bolt fatigue check",
+      "tier": "cloud",
+      "availability": "planned",
+      "summary": "Alternating stress amplitude in the bolt thread under a varying external load, compared with a permissible amplitude.",
+      "methods": [
+        "Stress-amplitude method for preloaded bolts; the source of permissible values is under review."
+      ],
+      "related": [
+        "mechanical/B-05"
+      ],
+      "note": "Planned. This calculation cannot be run yet; inputs, outputs, limits and verification cases will be published in the catalog when it is released."
+    },
+    {
+      "id": "mechanical/B-09",
+      "name": "Bolt group load distribution",
+      "tier": "cloud",
+      "availability": "planned",
+      "summary": "Forces on the individual bolts of a bolt pattern under an eccentric load: direct shear, shear from the in-plane moment, and tension from the out-of-plane moment.",
+      "methods": [
+        "Elastic bolt-group analysis, standard machine-design theory."
+      ],
+      "related": [
+        "mechanical/W-03"
+      ],
+      "note": "Planned. This calculation cannot be run yet; inputs, outputs, limits and verification cases will be published in the catalog when it is released."
+    },
+    {
+      "id": "mechanical/W-01",
+      "name": "Fillet weld throat thickness and effective area",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective throat thickness, effective length and effective (throat) area of a fillet weld between parts at 90°, from the leg size (or two unequal legs) and the weld length. The effective area is what weld stress is calculated on (mechanical/W-03). Not for butt welds, partial-penetration welds, deep-penetration fillets or fusion faces that are not at 90°.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "leg_size",
+          "description": "Leg length z of the fillet weld (the side of the largest triangle inscribed in the weld cross-section, measured along the fusion face).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 40.0,
+            "unit": "mm",
+            "reason": "Fillet legs above about 40 mm are unusual; check the unit."
+          }
+        },
+        {
+          "name": "second_leg_size",
+          "description": "Second leg length for an unequal-leg fillet. Optional: defaults to an equal-leg fillet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 40.0,
+            "unit": "mm",
+            "reason": "Fillet legs above about 40 mm are unusual; check the unit."
+          }
+        },
+        {
+          "name": "weld_length",
+          "description": "Overall length of the weld run L.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "end_condition",
+          "description": "How the ends of the run are treated. full_size_ends: the weld is full size over its whole length (run-on/run-off tabs, returned ends, or a continuous closed weld). deduct_end_craters: start and stop craters are not full size, so one throat thickness is deducted at each end. No default: it depends on how the weld is made.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "full_size_ends",
+            "deduct_end_craters"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "throat_thickness",
+          "description": "Effective throat thickness a.",
+          "unit": "mm",
+          "symbol": "a"
+        },
+        {
+          "name": "effective_length",
+          "description": "Effective length of the weld.",
+          "unit": "mm",
+          "symbol": "L_eff"
+        },
+        {
+          "name": "effective_area",
+          "description": "Effective (throat) area a · L_eff.",
+          "unit": "mm**2",
+          "symbol": "A_w"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "second_leg_size",
+          "description": "Second leg used.",
+          "unit": "mm",
+          "symbol": "z2"
+        }
+      ],
+      "formulas": [
+        "a = z1 · z2 / √(z1² + z2²)   (equal legs: a = z / √2 = 0.7071 · z)",
+        "L_eff = L   (full_size_ends)   or   L_eff = L − 2 · a   (deduct_end_craters)",
+        "A_w = a · L_eff"
+      ],
+      "assumptions": [
+        "Fusion faces at 90°. The throat is the height of the inscribed right triangle, measured from the root perpendicular to its outer side.",
+        "No root penetration is counted and no root gap exists between the parts.",
+        "Flat (mitre) weld face; convexity is not counted."
+      ],
+      "limitations": [
+        "Not for fusion faces at angles other than 90°, deep-penetration fillet welds, butt welds or partial-penetration welds.",
+        "Minimum size and length rules differ between codes; the warnings follow EN 1993-1-8 only.",
+        "The reduction for long welds in lap joints is not applied."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Plane geometry and statics (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Derived from first principles; see the formulas listed with the calculation."
+        },
+        {
+          "title": "EN 1993-1-8, Eurocode 3: Design of steel structures — Part 1-8: Design of joints (welded connections)",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "note": "Definitions of effective throat thickness and effective length of fillet welds, and minimum sizes. Method cited; text and tables not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/W-02",
+        "mechanical/W-03"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/W-01.yaml"
+      }
+    },
+    {
+      "id": "mechanical/W-02",
+      "name": "Weld group properties (welds treated as lines)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Geometric properties of a group of straight welds treated as lines of unit throat: total length, centroid, second moments about the centroidal x and y axes, product of inertia and polar moment, plus the distances to the farthest weld point. Works for any layout given as segments (box, C, L, parallel lines, arbitrary). Multiply the unit properties by the throat thickness to get section properties in mm⁴, or use mechanical/W-03 to get stresses directly.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "segments",
+          "description": "Straight weld runs in the plane of the joint (the x–y plane), each given by its two end points. Any origin may be used. Approximate curved welds by short straight runs.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "x1",
+              "description": "x of the start point.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": -100000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100000.0,
+                "unit": "mm",
+                "reason": "Coordinates are limited to ±100 m."
+              }
+            },
+            {
+              "name": "y1",
+              "description": "y of the start point.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": -100000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100000.0,
+                "unit": "mm",
+                "reason": "Coordinates are limited to ±100 m."
+              }
+            },
+            {
+              "name": "x2",
+              "description": "x of the end point.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": -100000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100000.0,
+                "unit": "mm",
+                "reason": "Coordinates are limited to ±100 m."
+              }
+            },
+            {
+              "name": "y2",
+              "description": "y of the end point.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": -100000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100000.0,
+                "unit": "mm",
+                "reason": "Coordinates are limited to ±100 m."
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 100
+        }
+      ],
+      "outputs": [
+        {
+          "name": "total_length",
+          "description": "Total weld length.",
+          "unit": "mm",
+          "symbol": "L"
+        },
+        {
+          "name": "centroid_x",
+          "description": "x of the centroid of the weld group.",
+          "unit": "mm",
+          "symbol": "x̄"
+        },
+        {
+          "name": "centroid_y",
+          "description": "y of the centroid of the weld group.",
+          "unit": "mm",
+          "symbol": "ȳ"
+        },
+        {
+          "name": "unit_inertia_x",
+          "description": "Unit second moment about the centroidal x axis, ∫ y² dL. Resists bending about x.",
+          "unit": "mm**3",
+          "symbol": "I_x,u"
+        },
+        {
+          "name": "unit_inertia_y",
+          "description": "Unit second moment about the centroidal y axis, ∫ x² dL. Resists bending about y.",
+          "unit": "mm**3",
+          "symbol": "I_y,u"
+        },
+        {
+          "name": "unit_product_of_inertia",
+          "description": "Unit product of inertia ∫ x·y dL about the centroid. Zero for a group with an axis of symmetry parallel to x or y.",
+          "unit": "mm**3",
+          "symbol": "I_xy,u"
+        },
+        {
+          "name": "unit_polar_inertia",
+          "description": "Unit polar moment J_u = I_x,u + I_y,u. Resists torsion.",
+          "unit": "mm**3",
+          "symbol": "J_u"
+        },
+        {
+          "name": "extreme_distance_x",
+          "description": "Largest |x − x̄| of any weld point.",
+          "unit": "mm",
+          "symbol": "c_x"
+        },
+        {
+          "name": "extreme_distance_y",
+          "description": "Largest |y − ȳ| of any weld point.",
+          "unit": "mm",
+          "symbol": "c_y"
+        },
+        {
+          "name": "extreme_radius",
+          "description": "Largest distance of any weld point from the centroid.",
+          "unit": "mm",
+          "symbol": "r_max"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        "L = Σ L_i ;  x̄ = Σ L_i · x_m,i / L ;  ȳ = Σ L_i · y_m,i / L   (x_m, y_m: segment midpoint)",
+        "I_x,u = Σ L_i · [ Δy_i² / 12 + (y_m,i − ȳ)² ]",
+        "I_y,u = Σ L_i · [ Δx_i² / 12 + (x_m,i − x̄)² ]",
+        "I_xy,u = Σ L_i · [ Δx_i · Δy_i / 12 + (x_m,i − x̄)(y_m,i − ȳ) ]",
+        "J_u = I_x,u + I_y,u"
+      ],
+      "assumptions": [
+        "Each weld is a line with no width; the throat thickness is small compared with the size of the group.",
+        "The second moment of a weld about its own length axis is neglected.",
+        "All welds have the same throat thickness (needed for the centroid to be purely geometric)."
+      ],
+      "limitations": [
+        "Straight segments only; approximate curved welds with short segments.",
+        "Not valid for groups whose welds have different throat thicknesses.",
+        "Geometric properties only: no stresses or strength. Use mechanical/W-03 for stresses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Treating a weld group as a line (unit-throat section properties), as in O. W. Blodgett, Design of Welded Structures, and Shigley's Mechanical Engineering Design, chapter on welded joints",
+          "license_status": "method_cited",
+          "note": "Textbook method, restated in our own words. Section properties are computed here by direct integration over straight segments, not taken from tables."
+        },
+        {
+          "title": "Plane geometry and statics (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Derived from first principles; see the formulas listed with the calculation."
+        }
+      ],
+      "related": [
+        "mechanical/W-01",
+        "mechanical/W-03"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "reject": 3
+        },
+        "file": "validation/mechanical/W-02.yaml"
+      }
+    },
+    {
+      "id": "mechanical/W-03",
+      "name": "Combined stress in a fillet weld group",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest stress on the throat of a fillet weld group under any combination of forces and moments: in-plane shear (F_x, F_y), force normal to the joint plane (F_z), torsion (M_z) and bending (M_x, M_y), including the moments from a load applied away from the centroid. Elastic weld-as-line method: direct stresses, torsion and bending are superposed and combined vectorially at each weld end point, and the largest resultant is returned with its location. The result is compared with an allowable weld stress chosen by the engineer; no code resistance check is made.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "segments",
+          "description": "Straight weld runs in the plane of the joint (the x–y plane), each given by its two end points. Any origin may be used. Approximate curved welds by short straight runs.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "x1",
+              "description": "x of the start point.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": -100000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100000.0,
+                "unit": "mm",
+                "reason": "Coordinates are limited to ±100 m."
+              }
+            },
+            {
+              "name": "y1",
+              "description": "y of the start point.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": -100000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100000.0,
+                "unit": "mm",
+                "reason": "Coordinates are limited to ±100 m."
+              }
+            },
+            {
+              "name": "x2",
+              "description": "x of the end point.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": -100000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100000.0,
+                "unit": "mm",
+                "reason": "Coordinates are limited to ±100 m."
+              }
+            },
+            {
+              "name": "y2",
+              "description": "y of the end point.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": -100000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100000.0,
+                "unit": "mm",
+                "reason": "Coordinates are limited to ±100 m."
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 100
+        },
+        {
+          "name": "throat_thickness",
+          "description": "Effective throat thickness a, the same for all welds (from mechanical/W-01).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 3.0,
+            "soft_max": 30.0,
+            "unit": "mm",
+            "reason": "Load-carrying fillet welds usually have throats between 3 mm and about 30 mm."
+          }
+        },
+        {
+          "name": "force_x",
+          "description": "Force on the joint in x: shear in the joint plane. Optional: omit if zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_x",
+          "unit": "N",
+          "range": {
+            "hard_min": -1000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "N"
+          }
+        },
+        {
+          "name": "force_y",
+          "description": "Force on the joint in y: shear in the joint plane. Optional: omit if zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_y",
+          "unit": "N",
+          "range": {
+            "hard_min": -1000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "N"
+          }
+        },
+        {
+          "name": "force_z",
+          "description": "Force on the joint in z: normal to the joint plane, positive pulling the attached part away (tension). Optional: omit if zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_z",
+          "unit": "N",
+          "range": {
+            "hard_min": -1000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "N"
+          }
+        },
+        {
+          "name": "moment_x",
+          "description": "Moment applied to the joint about the x axis, in addition to the moment of the forces about the centroid: bending. Right-hand rule. Optional: omit if zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_x",
+          "unit": "N*m",
+          "range": {
+            "hard_min": -1000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "N*m"
+          }
+        },
+        {
+          "name": "moment_y",
+          "description": "Moment applied to the joint about the y axis, in addition to the moment of the forces about the centroid: bending. Right-hand rule. Optional: omit if zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_y",
+          "unit": "N*m",
+          "range": {
+            "hard_min": -1000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "N*m"
+          }
+        },
+        {
+          "name": "moment_z",
+          "description": "Moment applied to the joint about the z axis, in addition to the moment of the forces about the centroid: torsion in the joint plane. Right-hand rule. Optional: omit if zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_z",
+          "unit": "N*m",
+          "range": {
+            "hard_min": -1000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "N*m"
+          }
+        },
+        {
+          "name": "load_point_x",
+          "description": "x coordinate of the point where the forces act, in the same coordinate system as the segments. Optional: defaults to the centroid of the weld group.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": -100000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "load_point_y",
+          "description": "y coordinate of the point where the forces act, in the same coordinate system as the segments. Optional: defaults to the centroid of the weld group.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": -100000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "load_point_z",
+          "description": "z (distance from the weld plane) coordinate of the point where the forces act, in the same coordinate system as the segments. Optional: defaults to 0, the weld plane.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": -100000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress on the weld throat for this resultant. Optional and without default: it depends on the design code, filler metal and load type. If given, the utilization is returned.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "max_stress",
+          "description": "Largest resultant stress on the throat.",
+          "unit": "MPa",
+          "symbol": "f_max"
+        },
+        {
+          "name": "max_force_per_length",
+          "description": "Largest force per unit weld length, f_max · a.",
+          "unit": "N/mm",
+          "symbol": "q_max"
+        },
+        {
+          "name": "utilization",
+          "description": "max_stress / allowable_stress (only when allowable_stress is given).",
+          "unit": "1"
+        },
+        {
+          "name": "location_x",
+          "description": "x of the weld point with the largest stress.",
+          "unit": "mm"
+        },
+        {
+          "name": "location_y",
+          "description": "y of the weld point with the largest stress.",
+          "unit": "mm"
+        },
+        {
+          "name": "shear_stress_x",
+          "description": "In-plane stress component in x at that point.",
+          "unit": "MPa",
+          "symbol": "τ_x"
+        },
+        {
+          "name": "shear_stress_y",
+          "description": "In-plane stress component in y at that point.",
+          "unit": "MPa",
+          "symbol": "τ_y"
+        },
+        {
+          "name": "normal_stress_z",
+          "description": "Component normal to the joint plane at that point (tension +).",
+          "unit": "MPa",
+          "symbol": "σ_z"
+        },
+        {
+          "name": "weld_area",
+          "description": "Total throat area a · L.",
+          "unit": "mm**2",
+          "symbol": "A"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "centroid_x",
+          "description": "x of the weld group centroid.",
+          "unit": "mm",
+          "symbol": "x̄"
+        },
+        {
+          "name": "centroid_y",
+          "description": "y of the weld group centroid.",
+          "unit": "mm",
+          "symbol": "ȳ"
+        },
+        {
+          "name": "moment_x_at_centroid",
+          "description": "Total bending moment about x at the centroid.",
+          "unit": "N*m"
+        },
+        {
+          "name": "moment_y_at_centroid",
+          "description": "Total bending moment about y at the centroid.",
+          "unit": "N*m"
+        },
+        {
+          "name": "moment_z_at_centroid",
+          "description": "Total torsional moment at the centroid.",
+          "unit": "N*m"
+        },
+        {
+          "name": "inertia_x",
+          "description": "Second moment of the throat area about the centroidal x axis.",
+          "unit": "mm**4",
+          "symbol": "I_x"
+        },
+        {
+          "name": "inertia_y",
+          "description": "Second moment of the throat area about the centroidal y axis.",
+          "unit": "mm**4",
+          "symbol": "I_y"
+        },
+        {
+          "name": "product_of_inertia",
+          "description": "Product of inertia of the throat area.",
+          "unit": "mm**4",
+          "symbol": "I_xy"
+        },
+        {
+          "name": "polar_inertia",
+          "description": "Polar moment of the throat area, I_x + I_y.",
+          "unit": "mm**4",
+          "symbol": "J"
+        }
+      ],
+      "formulas": [
+        "M_c = M + r × F,  r = load point − centroid   (all moments taken about the centroid of the group)",
+        "A = a · L ;  I_x = a · I_x,u ;  I_y = a · I_y,u ;  I_xy = a · I_xy,u ;  J = I_x + I_y",
+        "τ_x = F_x / A − M_z,c · y / J ;  τ_y = F_y / A + M_z,c · x / J",
+        "σ_z = F_z / A + [ (M_x,c · I_y + M_y,c · I_xy) · y − (M_y,c · I_x + M_x,c · I_xy) · x ] / (I_x · I_y − I_xy²)",
+        "f = √(τ_x² + τ_y² + σ_z²), evaluated at every segment end point (x, y measured from the centroid)"
+      ],
+      "assumptions": [
+        "The joined parts are rigid compared with the welds and stresses are elastic and linear over the group.",
+        "Welds are lines of uniform throat thickness; stress is uniform across the throat.",
+        "The stress resultant is treated as acting on the throat regardless of its direction (no distinction between longitudinal and transverse loading), which is the conservative textbook convention.",
+        "The largest stress occurs at a segment end point, which holds because each component varies linearly."
+      ],
+      "limitations": [
+        "Not a code check: no directional method (EN 1993-1-8), no instantaneous-centre method (AISC), no partial safety factors. Compare with an allowable stress appropriate to your code.",
+        "Static strength only: no fatigue, no residual stresses, no base-metal or heat-affected-zone check.",
+        "All welds must have the same throat thickness.",
+        "A group on one straight line cannot take bending about that line; such requests are refused."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Treating a weld group as a line (unit-throat section properties), as in O. W. Blodgett, Design of Welded Structures, and Shigley's Mechanical Engineering Design, chapter on welded joints",
+          "license_status": "method_cited",
+          "note": "Textbook method, restated in our own words. Section properties are computed here by direct integration over straight segments, not taken from tables."
+        },
+        {
+          "title": "Plane geometry and statics (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Derived from first principles; see the formulas listed with the calculation."
+        }
+      ],
+      "related": [
+        "mechanical/W-01",
+        "mechanical/W-02",
+        "mechanical/W-04",
+        "mechanical/W-06"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/W-03.yaml"
+      }
+    },
+    {
+      "id": "mechanical/W-04",
+      "name": "Fillet weld resistance check, directional method (EN 1993-1-8)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks a fillet weld against the directional method of EN 1993-1-8 from the three design stress components on the throat section: normal stress perpendicular to the throat, shear perpendicular to the weld axis and shear parallel to the weld axis. Returns the equivalent stress, the design strength f_u / (β_w · γ_M2), both utilizations and, for comparison, the design shear strength of the simplified method. The steel's ultimate strength and correlation factor are inputs. For structural steels within the scope of EN 1993-1-8.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "normal_stress_perpendicular",
+          "description": "Normal stress perpendicular to the throat section. Design value. Optional: omit if zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ⊥",
+          "unit": "MPa",
+          "range": {
+            "hard_min": -10000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10000.0,
+            "unit": "MPa"
+          }
+        },
+        {
+          "name": "shear_stress_perpendicular",
+          "description": "Shear stress in the plane of the throat, perpendicular to the weld axis. Design value. Optional: omit if zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ⊥",
+          "unit": "MPa",
+          "range": {
+            "hard_min": -10000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10000.0,
+            "unit": "MPa"
+          }
+        },
+        {
+          "name": "shear_stress_parallel",
+          "description": "Shear stress in the plane of the throat, parallel to the weld axis. Design value. Optional: omit if zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ∥",
+          "unit": "MPa",
+          "range": {
+            "hard_min": -10000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10000.0,
+            "unit": "MPa"
+          }
+        },
+        {
+          "name": "ultimate_strength",
+          "description": "Nominal ultimate tensile strength f_u of the weaker part joined. No default: it depends on the steel grade and thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 300.0,
+            "soft_max": 750.0,
+            "unit": "MPa",
+            "reason": "Structural steels covered by EN 1993-1-8 have f_u roughly between 300 and 750 MPa."
+          }
+        },
+        {
+          "name": "correlation_factor",
+          "description": "Correlation factor β_w for the steel grade, from EN 1993-1-8 (between 0.8 for the lowest grades and 1.0 for high-strength grades). No default: it depends on the steel grade.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "β_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "soft_min": 0.8,
+            "soft_max": 1.0,
+            "unit": "1",
+            "reason": "EN 1993-1-8 gives correlation factors between 0.8 and 1.0."
+          }
+        },
+        {
+          "name": "partial_factor",
+          "description": "Partial factor γ_M2 for the resistance of welds.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M2",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "Value recommended in EN 1993-1-8; the National Annex of the country of use may set a different value.",
+            "unit": "1"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Governing utilization: the larger of the two below. Must not exceed 1.",
+          "unit": "1"
+        },
+        {
+          "name": "equivalent_stress",
+          "description": "√(σ⊥² + 3·(τ⊥² + τ∥²)).",
+          "unit": "MPa",
+          "symbol": "σ_eq"
+        },
+        {
+          "name": "design_strength",
+          "description": "f_u / (β_w · γ_M2).",
+          "unit": "MPa"
+        },
+        {
+          "name": "utilization_equivalent",
+          "description": "equivalent_stress / design_strength.",
+          "unit": "1"
+        },
+        {
+          "name": "normal_stress_limit",
+          "description": "0.9 · f_u / γ_M2.",
+          "unit": "MPa"
+        },
+        {
+          "name": "utilization_normal",
+          "description": "|σ⊥| / normal_stress_limit.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "simplified_shear_strength",
+          "description": "Design shear strength of the simplified method, f_vw,d = f_u / (√3 · β_w · γ_M2). The resultant throat stress from mechanical/W-03 may be compared with this value regardless of its direction.",
+          "unit": "MPa",
+          "symbol": "f_vw,d"
+        }
+      ],
+      "formulas": [
+        "√(σ⊥² + 3·(τ⊥² + τ∥²)) ≤ f_u / (β_w · γ_M2)",
+        "σ⊥ ≤ 0.9 · f_u / γ_M2",
+        "f_vw,d = f_u / (√3 · β_w · γ_M2)   (simplified method)"
+      ],
+      "assumptions": [
+        "Stresses are design values (factored loads) acting on the throat section, uniformly over the throat.",
+        "The normal stress parallel to the weld axis is not considered, as in EN 1993-1-8.",
+        "For a symmetric equal-leg fillet loaded by a force perpendicular to one leg, the throat plane is at 45°, so a throat stress f (force / throat area) splits into σ⊥ = τ⊥ = f / √2."
+      ],
+      "limitations": [
+        "Decomposing the load into σ⊥, τ⊥ and τ∥ is the user's task; this calculation only applies the resistance conditions.",
+        "Static resistance only: no fatigue, and no check of the parent metal.",
+        "The reduction for long welds and the rules for minimum weld size and length are not applied here.",
+        "Only for steels and welds within the scope of EN 1993-1-8; not for aluminium or stainless steel."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-8, Eurocode 3: Design of steel structures — Part 1-8: Design of joints, design resistance of fillet welds (directional method and simplified method)",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "note": "The two resistance conditions are cited and restated. The table of correlation factors is not reproduced: the correlation factor is an input."
+        }
+      ],
+      "related": [
+        "mechanical/W-01",
+        "mechanical/W-03",
+        "mechanical/W-06"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/W-04.yaml"
+      }
+    },
+    {
+      "id": "mechanical/W-05",
+      "name": "Butt weld stress",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Nominal stresses in a butt (groove) weld between plates in one plane: normal stress from a force across the weld and from in-plane bending, shear stress from a force along the weld, and the von Mises equivalent stress, with the utilization against an allowable stress if one is given. For full-penetration welds the throat is the thickness of the thinner plate; for partial-penetration welds it is the penetration depth.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "throat_thickness",
+          "description": "Effective throat t. Full penetration: thickness of the thinner plate (reinforcement is not counted). Partial penetration: the effective penetration depth.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 150.0,
+            "unit": "mm",
+            "reason": "Throats above about 150 mm are unusual; check the unit."
+          }
+        },
+        {
+          "name": "weld_length",
+          "description": "Effective length of the weld L (full-size weld only; exclude start and stop craters unless run-on and run-off tabs are used).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "penetration",
+          "description": "full: complete joint penetration. partial: the weld does not go through the full thickness. No default: it changes how the result may be used.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "full",
+            "partial"
+          ]
+        },
+        {
+          "name": "normal_force",
+          "description": "Force across the weld, perpendicular to its length; tension positive. Optional: omit if zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "N",
+          "range": {
+            "hard_min": -1000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "N"
+          }
+        },
+        {
+          "name": "shear_force",
+          "description": "Force along the weld length, in the plane of the plates. Optional: omit if zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "N",
+          "range": {
+            "hard_min": -1000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "N"
+          }
+        },
+        {
+          "name": "bending_moment",
+          "description": "In-plane bending moment (about the axis normal to the plates), which puts one end of the weld in tension and the other in compression. Optional: omit if zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "N*m",
+          "range": {
+            "hard_min": -1000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "N*m"
+          }
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable equivalent stress for the weld. Optional and without default: it depends on the design code, the materials, the weld quality level and the load type.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "equivalent_stress",
+          "description": "Von Mises equivalent stress at the most stressed end.",
+          "unit": "MPa",
+          "symbol": "σ_eq"
+        },
+        {
+          "name": "normal_stress",
+          "description": "Normal stress of largest magnitude (tension +).",
+          "unit": "MPa",
+          "symbol": "σ"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Average shear stress along the weld.",
+          "unit": "MPa",
+          "symbol": "τ"
+        },
+        {
+          "name": "utilization",
+          "description": "equivalent_stress / allowable_stress (only when allowable_stress is given).",
+          "unit": "1"
+        },
+        {
+          "name": "normal_stress_max",
+          "description": "Normal stress at the end where bending adds tension.",
+          "unit": "MPa"
+        },
+        {
+          "name": "normal_stress_min",
+          "description": "Normal stress at the opposite end.",
+          "unit": "MPa"
+        },
+        {
+          "name": "weld_area",
+          "description": "Throat area t · L.",
+          "unit": "mm**2",
+          "symbol": "A"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "membrane_stress",
+          "description": "N / A.",
+          "unit": "MPa"
+        },
+        {
+          "name": "bending_stress",
+          "description": "6 · |M| / (t · L²).",
+          "unit": "MPa"
+        }
+      ],
+      "formulas": [
+        "A = t · L",
+        "σ = N / A ± 6 · |M| / (t · L²)",
+        "τ = |V| / A",
+        "σ_eq = √(σ² + 3 · τ²), with the σ of largest magnitude"
+      ],
+      "assumptions": [
+        "The plates lie in one plane and the weld is straight; stress is uniform through the throat.",
+        "The bending stress is linear along the weld length (rectangular throat section t × L).",
+        "The shear stress is taken as uniform along the weld.",
+        "A sound full-penetration weld made with matching filler metal is at least as strong as the weaker plate, so for such welds this is in effect a check of the plate section at the joint."
+      ],
+      "limitations": [
+        "Nominal stresses only: no stress concentration at the weld toe or root, no fatigue assessment.",
+        "No out-of-plane bending, no misalignment or angular distortion effects.",
+        "Not a code check; weld quality level, inspection class and joint efficiency factors are not applied."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Elementary mechanics of materials applied to a butt weld (for example Shigley's Mechanical Engineering Design, chapter on welded joints: stress in butt welds)",
+          "license_status": "method_cited",
+          "note": "Textbook method, restated in our own words."
+        },
+        {
+          "title": "Plane geometry and statics (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Derived from first principles; see the formulas listed with the calculation."
+        },
+        {
+          "title": "EN 1993-1-8, Eurocode 3: Design of steel structures — Part 1-8: Design of joints (welded connections)",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "note": "Definitions of effective throat thickness and effective length of fillet welds, and minimum sizes. Method cited; text and tables not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/W-01",
+        "mechanical/W-03"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/W-05.yaml"
+      }
+    },
+    {
+      "id": "mechanical/W-06",
+      "name": "Required fillet weld size for a weld group",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Smallest throat thickness, and the matching equal-leg size, for which the largest stress in a fillet weld group stays at the allowable stress, for any combination of forces and moments. Inverse of mechanical/W-03 (same elastic weld-as-line method): it finds the largest force per unit length in the group and divides by the allowable stress. The result is a calculated minimum; round up to a standard size and respect code minimum sizes.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "segments",
+          "description": "Straight weld runs in the plane of the joint (the x–y plane), each given by its two end points. Any origin may be used. Approximate curved welds by short straight runs.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "x1",
+              "description": "x of the start point.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": -100000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100000.0,
+                "unit": "mm",
+                "reason": "Coordinates are limited to ±100 m."
+              }
+            },
+            {
+              "name": "y1",
+              "description": "y of the start point.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": -100000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100000.0,
+                "unit": "mm",
+                "reason": "Coordinates are limited to ±100 m."
+              }
+            },
+            {
+              "name": "x2",
+              "description": "x of the end point.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": -100000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100000.0,
+                "unit": "mm",
+                "reason": "Coordinates are limited to ±100 m."
+              }
+            },
+            {
+              "name": "y2",
+              "description": "y of the end point.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": -100000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100000.0,
+                "unit": "mm",
+                "reason": "Coordinates are limited to ±100 m."
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 100
+        },
+        {
+          "name": "force_x",
+          "description": "Force on the joint in x: shear in the joint plane. Optional: omit if zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_x",
+          "unit": "N",
+          "range": {
+            "hard_min": -1000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "N"
+          }
+        },
+        {
+          "name": "force_y",
+          "description": "Force on the joint in y: shear in the joint plane. Optional: omit if zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_y",
+          "unit": "N",
+          "range": {
+            "hard_min": -1000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "N"
+          }
+        },
+        {
+          "name": "force_z",
+          "description": "Force on the joint in z: normal to the joint plane, positive pulling the attached part away (tension). Optional: omit if zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_z",
+          "unit": "N",
+          "range": {
+            "hard_min": -1000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "N"
+          }
+        },
+        {
+          "name": "moment_x",
+          "description": "Moment applied to the joint about the x axis, in addition to the moment of the forces about the centroid: bending. Right-hand rule. Optional: omit if zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_x",
+          "unit": "N*m",
+          "range": {
+            "hard_min": -1000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "N*m"
+          }
+        },
+        {
+          "name": "moment_y",
+          "description": "Moment applied to the joint about the y axis, in addition to the moment of the forces about the centroid: bending. Right-hand rule. Optional: omit if zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_y",
+          "unit": "N*m",
+          "range": {
+            "hard_min": -1000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "N*m"
+          }
+        },
+        {
+          "name": "moment_z",
+          "description": "Moment applied to the joint about the z axis, in addition to the moment of the forces about the centroid: torsion in the joint plane. Right-hand rule. Optional: omit if zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_z",
+          "unit": "N*m",
+          "range": {
+            "hard_min": -1000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "N*m"
+          }
+        },
+        {
+          "name": "load_point_x",
+          "description": "x coordinate of the point where the forces act, in the same coordinate system as the segments. Optional: defaults to the centroid of the weld group.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": -100000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "load_point_y",
+          "description": "y coordinate of the point where the forces act, in the same coordinate system as the segments. Optional: defaults to the centroid of the weld group.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": -100000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "load_point_z",
+          "description": "z (distance from the weld plane) coordinate of the point where the forces act, in the same coordinate system as the segments. Optional: defaults to 0, the weld plane.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": -100000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress on the weld throat. No default: it depends on the design code, filler metal and load type. With EN 1993-1-8 the simplified-method strength from mechanical/W-04 can be used.",
+          "kind": "quantity",
+          "required": true,
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_throat",
+          "description": "Required effective throat thickness.",
+          "unit": "mm",
+          "symbol": "a_req"
+        },
+        {
+          "name": "required_leg_size",
+          "description": "Leg size of an equal-leg fillet with that throat, √2 · a_req.",
+          "unit": "mm",
+          "symbol": "z_req"
+        },
+        {
+          "name": "max_force_per_length",
+          "description": "Largest force per unit weld length in the group.",
+          "unit": "N/mm",
+          "symbol": "q_max"
+        },
+        {
+          "name": "location_x",
+          "description": "x of the weld point that governs.",
+          "unit": "mm"
+        },
+        {
+          "name": "location_y",
+          "description": "y of the weld point that governs.",
+          "unit": "mm"
+        },
+        {
+          "name": "total_length",
+          "description": "Total weld length.",
+          "unit": "mm",
+          "symbol": "L"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "centroid_x",
+          "description": "x of the weld group centroid.",
+          "unit": "mm",
+          "symbol": "x̄"
+        },
+        {
+          "name": "centroid_y",
+          "description": "y of the weld group centroid.",
+          "unit": "mm",
+          "symbol": "ȳ"
+        },
+        {
+          "name": "moment_x_at_centroid",
+          "description": "Total bending moment about x at the centroid.",
+          "unit": "N*m"
+        },
+        {
+          "name": "moment_y_at_centroid",
+          "description": "Total bending moment about y at the centroid.",
+          "unit": "N*m"
+        },
+        {
+          "name": "moment_z_at_centroid",
+          "description": "Total torsional moment at the centroid.",
+          "unit": "N*m"
+        }
+      ],
+      "formulas": [
+        "q_max = largest resultant force per unit length in the group (mechanical/W-03 with unit throat)",
+        "a_req = q_max / allowable stress",
+        "z_req = √2 · a_req   (equal-leg fillet, fusion faces at 90°)"
+      ],
+      "assumptions": [
+        "Same as mechanical/W-03: rigid parts, elastic linear stress distribution, welds as lines of uniform throat, resultant stress on the throat regardless of direction.",
+        "All welds in the group get the same size."
+      ],
+      "limitations": [
+        "The result is not rounded and ignores minimum and maximum weld sizes set by codes and plate thickness.",
+        "Not a code check and not a fatigue design.",
+        "A group on one straight line cannot take bending about that line; such requests are refused."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Treating a weld group as a line (unit-throat section properties), as in O. W. Blodgett, Design of Welded Structures, and Shigley's Mechanical Engineering Design, chapter on welded joints",
+          "license_status": "method_cited",
+          "note": "Textbook method, restated in our own words. Section properties are computed here by direct integration over straight segments, not taken from tables."
+        },
+        {
+          "title": "Plane geometry and statics (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Derived from first principles; see the formulas listed with the calculation."
+        }
+      ],
+      "related": [
+        "mechanical/W-01",
+        "mechanical/W-03",
+        "mechanical/W-04"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/W-06.yaml"
+      }
+    },
+    {
+      "id": "mechanical/W-07",
+      "name": "Carbon equivalents and preheat temperature",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Carbon equivalents of a steel from its chemical composition: CE (IIW), CET (EN 1011-2 method B) and Pcm (Ito-Bessyo). If plate thickness, weld-metal hydrogen content and heat input are also given, returns the preheat temperature from the EN 1011-2 method B formula to avoid hydrogen (cold) cracking. For unalloyed, fine-grain and low-alloy ferritic steels; not for stainless steels. A guide for welding-procedure planning, not a replacement for a qualified welding procedure.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "carbon",
+          "description": "Carbon content (C) in percent by mass, for example \"0.18 %\". The unit must be written; a bare number is refused.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "soft_min": 0.05,
+            "soft_max": 0.32,
+            "unit": "percent",
+            "reason": "The carbon-equivalent formulas are for unalloyed, fine-grain and low-alloy steels; EN 1011-2 states CET for 0.05 to 0.32 % C."
+          }
+        },
+        {
+          "name": "manganese",
+          "description": "Manganese content (Mn) in percent by mass, for example \"0.3 %\". The unit must be written; a bare number is refused.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Mn",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "soft_min": 0.5,
+            "soft_max": 1.9,
+            "unit": "percent",
+            "reason": "The carbon-equivalent formulas are for unalloyed, fine-grain and low-alloy steels; EN 1011-2 states CET for 0.5 to 1.9 % Mn."
+          }
+        },
+        {
+          "name": "silicon",
+          "description": "Silicon content (Si) in percent by mass, for example \"0.3 %\". Optional: counted as 0 % if omitted, with a warning. The unit must be written; a bare number is refused.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Si",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "soft_max": 0.8,
+            "unit": "percent",
+            "reason": "The carbon-equivalent formulas are for unalloyed, fine-grain and low-alloy steels; EN 1011-2 states CET for up to 0.8 % Si."
+          }
+        },
+        {
+          "name": "chromium",
+          "description": "Chromium content (Cr) in percent by mass, for example \"0.3 %\". Optional: counted as 0 % if omitted, with a warning. The unit must be written; a bare number is refused.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Cr",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "soft_max": 1.5,
+            "unit": "percent",
+            "reason": "The carbon-equivalent formulas are for unalloyed, fine-grain and low-alloy steels; EN 1011-2 states CET for up to 1.5 % Cr."
+          }
+        },
+        {
+          "name": "molybdenum",
+          "description": "Molybdenum content (Mo) in percent by mass, for example \"0.3 %\". Optional: counted as 0 % if omitted, with a warning. The unit must be written; a bare number is refused.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Mo",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "soft_max": 0.75,
+            "unit": "percent",
+            "reason": "The carbon-equivalent formulas are for unalloyed, fine-grain and low-alloy steels; EN 1011-2 states CET for up to 0.75 % Mo."
+          }
+        },
+        {
+          "name": "vanadium",
+          "description": "Vanadium content (V) in percent by mass, for example \"0.3 %\". Optional: counted as 0 % if omitted, with a warning. The unit must be written; a bare number is refused.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "soft_max": 0.18,
+            "unit": "percent",
+            "reason": "The carbon-equivalent formulas are for unalloyed, fine-grain and low-alloy steels; EN 1011-2 states CET for up to 0.18 % V."
+          }
+        },
+        {
+          "name": "nickel",
+          "description": "Nickel content (Ni) in percent by mass, for example \"0.3 %\". Optional: counted as 0 % if omitted, with a warning. The unit must be written; a bare number is refused.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Ni",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "soft_max": 2.5,
+            "unit": "percent",
+            "reason": "The carbon-equivalent formulas are for unalloyed, fine-grain and low-alloy steels; EN 1011-2 states CET for up to 2.5 % Ni."
+          }
+        },
+        {
+          "name": "copper",
+          "description": "Copper content (Cu) in percent by mass, for example \"0.3 %\". Optional: counted as 0 % if omitted, with a warning. The unit must be written; a bare number is refused.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Cu",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "soft_max": 0.7,
+            "unit": "percent",
+            "reason": "The carbon-equivalent formulas are for unalloyed, fine-grain and low-alloy steels; EN 1011-2 states CET for up to 0.7 % Cu."
+          }
+        },
+        {
+          "name": "boron",
+          "description": "Boron content (B) in percent by mass, for example \"0.3 %\". Optional: counted as 0 % if omitted, with a warning. The unit must be written; a bare number is refused.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.05,
+            "soft_max": 0.005,
+            "unit": "percent",
+            "reason": "The carbon-equivalent formulas are for unalloyed, fine-grain and low-alloy steels; EN 1011-2 states CET for up to 0.005 % B."
+          }
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Plate thickness d. Optional: give it together with hydrogen_content and heat_input to get the preheat temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "mm",
+            "reason": "The EN 1011-2 method B preheat formula is valid for 10 mm to 90 mm."
+          }
+        },
+        {
+          "name": "hydrogen_content",
+          "description": "Diffusible hydrogen content of the weld metal HD, in ml per 100 g of deposited metal. It depends on the consumable and its condition; no default.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "HD",
+          "unit": "ml/100g",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "ml/100g",
+            "reason": "The EN 1011-2 method B preheat formula is valid for 1 to 20 ml/100 g."
+          }
+        },
+        {
+          "name": "heat_input",
+          "description": "Heat input Q of the welding process per unit length of weld (arc energy times thermal efficiency).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "kJ/mm",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 4.0,
+            "unit": "kJ/mm",
+            "reason": "The EN 1011-2 method B preheat formula is valid for 0.5 to 4.0 kJ/mm."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ce_iiw",
+          "description": "Carbon equivalent CE (IIW), also written CEV.",
+          "unit": "percent",
+          "symbol": "CE"
+        },
+        {
+          "name": "cet",
+          "description": "Carbon equivalent CET (EN 1011-2 method B).",
+          "unit": "percent",
+          "symbol": "CET"
+        },
+        {
+          "name": "pcm",
+          "description": "Cracking parameter Pcm (Ito-Bessyo).",
+          "unit": "percent",
+          "symbol": "Pcm"
+        },
+        {
+          "name": "preheat_temperature",
+          "description": "Preheat temperature from the method B formula (only when thickness, hydrogen content and heat input are given). Values at or below room temperature mean no preheat is indicated.",
+          "unit": "degC",
+          "symbol": "T_p"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        "CE = C + Mn/6 + (Cr + Mo + V)/5 + (Ni + Cu)/15",
+        "CET = C + (Mn + Mo)/10 + (Cr + Cu)/20 + Ni/40",
+        "Pcm = C + Si/30 + (Mn + Cu + Cr)/20 + Ni/60 + Mo/15 + V/10 + 5·B",
+        "T_p = 697·CET + 160·tanh(d/35) + 62·HD^0.35 + (53·CET − 32)·Q − 328   (T_p in °C, CET in %, d in mm, HD in ml/100 g, Q in kJ/mm)"
+      ],
+      "assumptions": [
+        "Composition in percent by mass; elements not given are counted as zero (with a warning).",
+        "The preheat formula assumes residual stresses up to the yield strength of the parent and weld metal, as in EN 1011-2 method B; it gives the temperature needed to avoid hydrogen cracking only.",
+        "The CET of the parent metal governs. If the weld metal has a higher CET, EN 1011-2 requires the preheat to be based on the weld metal; that comparison is not made here."
+      ],
+      "limitations": [
+        "Preheat by formula only for CET 0.2 % to 0.5 %, thickness 10 mm to 90 mm, hydrogen 1 to 20 ml/100 g and heat input 0.5 to 4.0 kJ/mm; outside these ranges no preheat temperature is returned.",
+        "Method A of EN 1011-2 (preheat from CE with diagrams) is not implemented; only CE itself is returned.",
+        "No interpass temperature limits, post-heating, or lamellar-tearing and solidification-cracking checks.",
+        "Does not replace a qualified welding procedure specification or the steel maker's recommendations."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1011-2, Welding — Recommendations for welding of metallic materials — Part 2: Arc welding of ferritic steels, method B (carbon equivalent CET and preheat temperature formula)",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "note": "CET formula, combined preheat formula and their stated ranges of validity are cited and restated; no text, diagrams or tables are reproduced."
+        },
+        {
+          "title": "International Institute of Welding carbon equivalent CE(IIW), as used in EN 1011-2 (Welding — Recommendations for welding of metallic materials — Part 2: Arc welding of ferritic steels), method A",
+          "license_status": "method_cited",
+          "publisher": "IIW / CEN",
+          "note": "Formula cited. Preheat diagrams of method A are not reproduced and not evaluated here."
+        },
+        {
+          "title": "Y. Ito and K. Bessyo, Weldability formula of high strength steels related to heat-affected zone cracking (cracking parameter Pcm), IIW Doc. IX-576-68",
+          "license_status": "method_cited",
+          "publisher": "IIW",
+          "year": 1968,
+          "note": "Formula cited."
+        }
+      ],
+      "related": [
+        "mechanical/W-04",
+        "mechanical/W-05"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 2,
+          "reject": 4
+        },
+        "file": "validation/mechanical/W-07.yaml"
+      }
+    },
+    {
+      "id": "mechanical/W-08",
+      "name": "Weld fatigue check (FAT class method)",
+      "tier": "cloud",
+      "availability": "planned",
+      "summary": "Fatigue assessment of a welded detail from its nominal stress range and its fatigue class, giving the permissible stress range or the number of cycles.",
+      "methods": [
+        "Nominal-stress FAT class method of the IIW fatigue recommendations; licensing of the detail-category tables is under review."
+      ],
+      "related": [
+        "mechanical/W-03",
+        "mechanical/W-05"
+      ],
+      "note": "Planned. This calculation cannot be run yet; inputs, outputs, limits and verification cases will be published in the catalog when it is released."
+    }
+  ]
+}

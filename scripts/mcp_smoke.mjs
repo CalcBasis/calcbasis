@@ -143,6 +143,13 @@ if (!mock) {
 		preheat.data,
 	);
 
+	const planned = await tool("run_calculation", { calculation_id: "mechanical/B-09", inputs: {} });
+	check(
+		planned.isError && planned.data.error?.code === "not_available",
+		"a planned calculation is listed but refused with not_available",
+		planned.data,
+	);
+
 	const convert = await tool("convert_units", { value: 50, from_unit: "lbf*ft", to_unit: "N*m" });
 	check(Math.abs(convert.data.result?.value - 67.7909) < 0.001, "convert 50 lbf·ft = 67.79 N·m", convert.data);
 }

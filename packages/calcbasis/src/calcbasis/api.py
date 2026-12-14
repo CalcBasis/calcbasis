@@ -66,7 +66,9 @@ def search_calculations(
             "query": query,
             "calculations": reg.search(query or "", limit=limit, pack=pack),
             "total_available": len(reg.ids()),
-            "next_step": "Call describe_calculation with an id before run_calculation.",
+            "total_planned": len(reg.planned()),
+            "next_step": "Call describe_calculation with an id before run_calculation. "
+            'Entries with availability "planned" are listed for information and cannot be run yet.',
         }
     )
 
@@ -77,6 +79,9 @@ def describe_calculation(
     reg = registry or default_registry
 
     def _do() -> dict[str, Any]:
+        planned = reg.planned_entry(calculation_id)
+        if planned is not None:
+            return {"status": "ok", **planned.describe(), "engine_version": ENGINE_VERSION, "disclaimer": DISCLAIMER}
         calc = reg.get(calculation_id, version)
         return {
             "status": "ok",
