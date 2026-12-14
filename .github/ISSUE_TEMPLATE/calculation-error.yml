@@ -1,0 +1,56 @@
+name: Calculation error
+description: A CalcBasis calculation returned a wrong value, accepted an input it should refuse, or cites the wrong method.
+title: "[calc] <calculation id>: <short description>"
+labels: ["calculation-error"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Reports like this are the most valuable contribution to CalcBasis.
+        Please do not include confidential design data.
+  - type: input
+    id: calculation
+    attributes:
+      label: Calculation id and version
+      description: As returned in the result, for example `mechanical/B-02-long` version `1.0.0`.
+      placeholder: mechanical/B-02-long 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: result_hash
+    attributes:
+      label: result_hash (if you have it)
+      placeholder: "sha256:..."
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Inputs, with units
+      description: The exact inputs you sent.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What CalcBasis returned
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: The expected value(s) with units.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Where the expected value comes from
+      description: Publication and page or clause, a public worked example, or your hand calculation step by step.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else

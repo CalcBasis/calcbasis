@@ -1,0 +1,109 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  engine:
+    name: Engine (lint, tests, verification cases)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Unit tests and verification cases (pytest)
+        run: uv run pytest
+      - name: Verification report
+        run: uv run python -m calcbasis.validation validation --pack calcbasis_mechanical | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Packages build
+        run: |
+          uv build --package calcbasis
+          uv build --package calcbasis-mechanical
+
+  open-core-guard:
+    name: No closed-source code in the public repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Public code must not import calcbasis_pro
+        run: |
+          if grep -rnE "^\s*(import|from)\s+calcbasis_pro" --include="*.py" .; then
+            echo "::error::The public repository must not import the closed-source calcbasis_pro package."
+            exit 1
+          fi
+
+  gateway:
+    name: Gateway (typecheck, MCP smoke with mock engine)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: workers/gateway
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: workers/gateway/package-lock.json
+      - run: npm ci
+      - run: npx wrangler types
+      - run: npm run typecheck
+      - name: MCP smoke test against a mock engine
+        run: |
+          npx wrangler dev -c wrangler.jsonc -c test/mock-engine/wrangler.jsonc --port 8787 > /tmp/gateway.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8787/ > /dev/null && break; sleep 1; done
+          node ../../scripts/mcp_smoke.mjs http://127.0.0.1:8787 --mock || { cat /tmp/gateway.log; exit 1; }
+
+  workers-e2e:
+    name: Workers end to end (TS gateway -> Python engine in workerd)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Bundle the engine packages into the Python Worker
+        run: python3 scripts/bundle_engine.py
+      - name: Install Worker dependencies
+        run: |
+          (cd workers/engine && npm ci && uv sync && uv run pywrangler sync)
+          (cd workers/gateway && npm ci)
+      - name: Start both Workers locally
+        run: |
+          cd workers/gateway
+          npx wrangler dev -c wrangler.jsonc -c ../engine/wrangler.jsonc --port 8787 > /tmp/workers.log 2>&1 &
+          for i in $(seq 1 180); do
+            curl -sf http://127.0.0.1:8787/healthz > /tmp/health.json && break
+            sleep 1
+          done
+          cat /tmp/health.json || { cat /tmp/workers.log; exit 1; }
+      - name: MCP smoke test through the real engine
+        run: node scripts/mcp_smoke.mjs http://127.0.0.1:8787
+      - name: Local latency measurement
+        run: node scripts/measure.mjs http://127.0.0.1:8787 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Worker logs
+        if: always()
+        run: tail -n 200 /tmp/workers.log || true

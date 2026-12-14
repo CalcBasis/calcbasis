@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Production gateway: MCP over Streamable HTTP. The engine is reached through a Service Binding.
+  "name": "calcbasis-gateway",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "workers_dev": false,
+  "preview_urls": false,
+  "services": [{ "binding": "ENGINE", "service": "calcbasis-engine" }],
+  "routes": [{ "pattern": "mcp.calcbasis.com", "custom_domain": true }],
+  "vars": { "ENVIRONMENT": "production" },
+  "env": {
+    "staging": {
+      "name": "calcbasis-gateway-staging",
+      "workers_dev": true,
+      "services": [{ "binding": "ENGINE", "service": "calcbasis-engine-staging" }],
+      "routes": [{ "pattern": "staging-mcp.calcbasis.com", "custom_domain": true }],
+      "vars": { "ENVIRONMENT": "staging" }
+    }
+  }
+}
