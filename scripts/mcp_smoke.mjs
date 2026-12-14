@@ -145,8 +145,8 @@ if (!mock) {
 
 	const planned = await tool("run_calculation", { calculation_id: "mechanical/B-09", inputs: {} });
 	check(
-		planned.isError && planned.data.error?.code === "not_available",
-		"a planned calculation is listed but refused with not_available",
+		planned.isError && planned.data.error?.code === "unknown_calculation",
+		"a planned (catalog-only) calculation is unknown to callers",
 		planned.data,
 	);
 

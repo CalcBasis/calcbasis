@@ -48,15 +48,7 @@ class Registry:
 
     def get(self, calc_id: str, version: str | None = None) -> Calculation:
         versions = self._calcs.get(calc_id)
-        if not versions and calc_id in self._planned:
-            entry = self._planned[calc_id]
-            raise CalcError(
-                errors.NOT_AVAILABLE,
-                f"{calc_id} ({entry.name}) is planned for the {entry.tier} tier and cannot be run yet.",
-                hint="Call describe_calculation for what it will cover, or search_calculations for calculations "
-                "that are available now." + (" Related: " + ", ".join(entry.related) + "." if entry.related else ""),
-                details={"tier": entry.tier, "availability": "planned", "related": list(entry.related)},
-            )
+        # Planned entries are catalog-only: to callers they do not exist until they can be run.
         if not versions:
             matches = self.search(calc_id, limit=3)
             raise CalcError(
@@ -83,17 +75,16 @@ class Registry:
     def search(self, query: str, limit: int = 10, pack: str | None = None) -> list[dict[str, Any]]:
         """Keyword search over id, name, summary and keywords. Empty query lists everything.
 
-        Planned entries are included and marked ``"availability": "planned"``; at equal relevance
-        the calculations that can be run come first.
+        Only calculations that can be run are returned. Planned entries appear in the generated
+        catalog files, not here.
         """
         tokens = [t for t in re.split(r"[^0-9a-zA-Z一-鿿]+", query.lower()) if t]
-        scored: list[tuple[float, int, str, Calculation | PlannedCalculation]] = []
-        for calc in [*self.latest(), *self.planned()]:
-            rank = int(isinstance(calc, PlannedCalculation))
+        scored: list[tuple[float, str, Calculation]] = []
+        for calc in self.latest():
             if pack and calc.pack != pack:
                 continue
             if not tokens:
-                scored.append((0.0, rank, calc.id, calc))
+                scored.append((0.0, calc.id, calc))
                 continue
             fields = (
                 (calc.id.lower(), 4.0),
@@ -107,8 +98,8 @@ class Registry:
                     if token in text:
                         score += weight
             if score > 0:
-                scored.append((-score, rank, calc.id, calc))
-        scored.sort(key=lambda item: item[:3])
+                scored.append((-score, calc.id, calc))
+        scored.sort(key=lambda item: item[:2])
         return [calc.summary_dict() for *_, calc in scored[: max(1, limit)]]
 
 

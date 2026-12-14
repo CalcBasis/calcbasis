@@ -68,7 +68,7 @@ def test_engine_errors_are_flagged_as_tool_errors():
     )
     assert is_error and refused["error"]["code"] == "missing_unit" and "results" not in refused
     is_error, planned = _call("run_calculation", {"calculation_id": "mechanical/B-09", "inputs": {}})
-    assert is_error and planned["error"]["code"] == "not_available"
+    assert is_error and planned["error"]["code"] == "unknown_calculation"
     is_error, converted = _call("convert_units", {"value": 1, "from_unit": "N", "to_unit": "N*m"})
     assert is_error and converted["error"]["code"] == "wrong_dimension"
 
