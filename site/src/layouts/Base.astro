@@ -7,7 +7,9 @@ import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import '@fontsource/ibm-plex-mono/latin-600.css';
 import '../styles/global.css';
-import { LAUNCHED } from '../site.config';
+import sans400 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
+import sans700 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-700-normal.woff2?url';
+import { LAUNCHED, CONTACT_EMAIL } from '../site.config';
 import { t, locales, localePath, defaultLocale, GITHUB_ORG, GITHUB_REPO, type Locale } from '../i18n';
 
 interface Props {
@@ -38,13 +40,16 @@ const jsonLd = {
       name: 'CalcBasis',
       url: site.href,
       logo: new URL('/icon-512.png', site).href,
+      email: CONTACT_EMAIL,
       sameAs: [GITHUB_ORG],
     },
     {
       '@type': 'WebSite',
       '@id': `${site.href}#website`,
       name: 'CalcBasis',
+      alternateName: 'calcbasis.com',
       url: site.href,
+      description,
       inLanguage: s.lang,
       publisher: { '@id': `${site.href}#org` },
     },
@@ -53,6 +58,8 @@ const jsonLd = {
       name: 'CalcBasis',
       description,
       codeRepository: GITHUB_REPO,
+      programmingLanguage: 'Python',
+      url: site.href,
       license: 'https://www.gnu.org/licenses/agpl-3.0.html',
       author: { '@id': `${site.href}#org` },
     },
@@ -73,6 +80,8 @@ const jsonLd = {
     {!noindex && alternates.length > 1 && (
       <link rel="alternate" hreflang="x-default" href={new URL(localePath(defaultLocale, path), site).href} />
     )}
+    <link rel="preload" href={sans700} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sans400} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -85,7 +94,12 @@ const jsonLd = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="CalcBasis: engineering calculations an AI agent can show its work for." />
+    <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {!noindex && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
@@ -108,9 +122,11 @@ const jsonLd = {
         <span>{s.footer.line}</span>
         <nav aria-label="Footer">
           <a href={GITHUB_ORG}>{s.footer.github}</a>
+          <a href={`mailto:${CONTACT_EMAIL}`}>{s.footer.contact}</a>
           <a href="/llms.txt">llms.txt</a>
         </nav>
       </footer>
+      <p class="disclaimer">{s.footer.disclaimer}</p>
     </div>
   </body>
 </html>

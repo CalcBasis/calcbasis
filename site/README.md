@@ -24,7 +24,9 @@ npm run build    # writes dist/
 
 `.github/workflows/site.yml` builds on every pull request that touches `site/`, and deploys on pushes to `main`. The deploy needs two repository secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Without them the deploy step is skipped.
 
-The site is not launched yet. Deploys go to the Worker's workers.dev preview address, and every page carries `noindex`. To launch, add `domains: ['calcbasis.com']` in `cloudflare.config.ts` and set `LAUNCHED` to `true` in `src/site.config.ts`.
+The site is live at calcbasis.com. `cloudflare.config.ts` names the Worker and attaches the domain; `www` redirects to the apex through a Cloudflare redirect rule. `LAUNCHED` in `src/site.config.ts` controls `noindex`.
+
+`public/_headers` sets long-lived caching for hashed assets and a few security headers.
 
 ## Content rules
 
