@@ -81,8 +81,9 @@ jobs:
         run: |
           pkill -f "wrangler dev" || true
           sleep 2
-          npx wrangler dev -c wrangler.jsonc -c test/mock-engine/wrangler.jsonc --port 8788 \
-            --var GITHUB_ISSUES_TOKEN:test-token --var GITHUB_API_URL:http://127.0.0.1:8799 > /tmp/gateway-report.log 2>&1 &
+          # Throwaway GitHub App key and settings for the local gateway (.dev.vars is not committed).
+          node ../../scripts/report_issue_test.mjs --prepare
+          npx wrangler dev -c wrangler.jsonc -c test/mock-engine/wrangler.jsonc --port 8788 > /tmp/gateway-report.log 2>&1 &
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:8788/ > /dev/null && break; sleep 1; done
           node ../../scripts/report_issue_test.mjs http://127.0.0.1:8788 || { cat /tmp/gateway-report.log; exit 1; }
 

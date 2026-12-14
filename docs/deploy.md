@@ -67,20 +67,35 @@ node scripts/mcp_smoke.mjs http://127.0.0.1:8787
 ## Letting the gateway file problem reports
 
 The `report_issue` tool turns a report from an agent into a public issue in this repository (see
-[reporting-problems.md](reporting-problems.md)). Without a token the tool still answers: it returns a link to
-the pre-filled issue form, and the user submits it. To let the gateway file the issue itself:
+[reporting-problems.md](reporting-problems.md)). Without credentials the tool still answers: it returns a link
+to the pre-filled issue form, and the user submits it. To let the gateway file the issue itself, give it a
+GitHub App. Issues then appear under the App's bot name, not under a person's account, and the gateway only
+ever holds a token that lasts one hour and can do nothing but read and write issues.
 
-1. Create a fine-grained personal access token on GitHub: profile picture, **Settings**, **Developer
-   settings**, **Personal access tokens**, **Fine-grained tokens**, **Generate new token**.
-   - Resource owner: the organization that owns the repository.
-   - Repository access: **Only select repositories**, and pick this repository alone.
-   - Permissions: **Repository permissions**, **Issues**: **Read and write**. Nothing else (GitHub adds
+1. Create a private repository for the contacts that reporters choose to leave, named `report-contacts`, in
+   the organization. Nothing else goes there. (A different name needs `CONTACT_REPOSITORY` changed in
+   `workers/gateway/wrangler.jsonc`.)
+2. Create the App: organization **Settings**, **Developer settings**, **GitHub Apps**, **New GitHub App**.
+   - **GitHub App name**: for example `CalcBasis Reports`. Issues will show as `calcbasis-reports[bot]`.
+   - **Homepage URL**: the project site.
+   - **Webhook**: untick **Active**.
+   - **Permissions**, **Repository permissions**, **Issues**: **Read and write**. Nothing else (GitHub adds
      read access to metadata by itself).
-   - Issues filed with the token appear under the account that created it. A separate bot account keeps
-     them apart from a person's own issues.
-2. Add it as the repository secret `ISSUE_REPORTS_GITHUB_TOKEN` (**Settings**, **Secrets and variables**,
-   **Actions**). Do not paste it anywhere else.
-3. The next deployment copies it into the gateway as the Worker secret `GITHUB_ISSUES_TOKEN`.
+   - **Where can this GitHub App be installed?**: **Only on this account**.
+   - **Create GitHub App**.
+3. On the App's page, note the **App ID**, then under **Private keys** press **Generate a private key**. A
+   `.pem` file is downloaded.
+4. **Install App** (left menu), choose the organization, **Only select repositories**, and pick this
+   repository and `report-contacts`. **Install**.
+5. Add two repository secrets here (**Settings**, **Secrets and variables**, **Actions**):
+   `ISSUE_REPORTS_APP_ID` with the App ID, and `ISSUE_REPORTS_APP_PRIVATE_KEY` with the whole text of the
+   `.pem` file. Do not paste the key anywhere else, and delete the downloaded file afterwards.
+6. Run the **Deploy** workflow with **file_test_report** ticked. It copies the secrets into the gateway, files
+   one test issue and checks that the contact reached the private repository. Close the test issue.
+
+A fine-grained personal access token (this repository only, **Issues: Read and write**) in the secret
+`ISSUE_REPORTS_GITHUB_TOKEN` works as a fallback when no App is configured. Issues then appear under the
+account that created the token.
 
 Limits that keep the tracker usable: three reports a minute from one address (the `REPORT_LIMITER` binding in
 `workers/gateway/wrangler.jsonc`), 40 issues in any 24 hours over all callers and no second issue for a report
