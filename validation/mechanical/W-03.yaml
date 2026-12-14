@@ -1,0 +1,182 @@
+calculation: mechanical/W-03
+cases:
+  - id: W-03-V1
+    title: Two parallel welds, eccentric in-plane load (direct shear plus torsion)
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Two vertical welds 200 mm long, 100 mm apart, a = 5 mm: A = 2 000 mm²,
+      J = 5 × d(3b² + d²)/6 = 5 × 2 333 333 = 11 666 667 mm⁴, centroid (50, 100).
+      F_y = −20 kN at x = 300: M_z = 250 × (−20 000) = −5 000 N·m. Direct shear τ_y = −10 MPa.
+      At the corners on x = 100 (r = (50, ±100)): torsion gives |τ_x| = 5e6 × 100 / 11 666 667 = 42.857 MPa and
+      τ_y = −5e6 × 50 / 11 666 667 = −21.429 MPa. Resultant = √(42.857² + 31.429²) = 53.146 MPa.
+    inputs:
+      segments:
+        - {x1: "0 mm", y1: "0 mm", x2: "0 mm", y2: "200 mm"}
+        - {x1: "100 mm", y1: "0 mm", x2: "100 mm", y2: "200 mm"}
+      throat_thickness: {value: 5, unit: mm}
+      force_y: {value: -20, unit: kN}
+      load_point_x: {value: 300, unit: mm}
+      load_point_y: {value: 100, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        max_stress: {value: 53.146, unit: MPa, rel_tol: 1.0e-5}
+        max_force_per_length: {value: 265.730, unit: N/mm, rel_tol: 1.0e-5}
+        shear_stress_y: {value: -31.4286, unit: MPa, rel_tol: 1.0e-5}
+        normal_stress_z: {value: 0.0, unit: MPa, abs_tol: 1.0e-9}
+        location_x: {value: 100, unit: mm, rel_tol: 1.0e-12}
+        weld_area: {value: 2000, unit: mm**2, rel_tol: 1.0e-12}
+        moment_z_at_centroid: {value: -5000, unit: N*m, rel_tol: 1.0e-12}
+        polar_inertia: {value: 11666667, unit: mm**4, rel_tol: 1.0e-7}
+  - id: W-03-V2
+    title: Box weld under tension and bending
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Box 100 mm x 200 mm, a = 4 mm: A = 2 400 mm², I_x = 4 × d²(3b + d)/6 = 13 333 333 mm⁴.
+      F_z = 30 kN gives 12.5 MPa; M_x = 8 kN·m gives 8e6 × 100 / 13 333 333 = 60 MPa at y = 200.
+      Largest stress 72.5 MPa on the top weld; the bottom weld is in compression (12.5 − 60 < 0), so the
+      compression warning must be present.
+    inputs:
+      segments:
+        - {x1: "0 mm", y1: "0 mm", x2: "100 mm", y2: "0 mm"}
+        - {x1: "100 mm", y1: "0 mm", x2: "100 mm", y2: "200 mm"}
+        - {x1: "100 mm", y1: "200 mm", x2: "0 mm", y2: "200 mm"}
+        - {x1: "0 mm", y1: "200 mm", x2: "0 mm", y2: "0 mm"}
+      throat_thickness: {value: 4, unit: mm}
+      force_z: {value: 30, unit: kN}
+      moment_x: {value: 8, unit: kN*m}
+    expect:
+      warnings: [compression_carried_by_weld]
+      results:
+        max_stress: {value: 72.5, unit: MPa, rel_tol: 1.0e-9}
+        normal_stress_z: {value: 72.5, unit: MPa, rel_tol: 1.0e-9}
+        location_y: {value: 200, unit: mm, rel_tol: 1.0e-12}
+        inertia_x: {value: 13333333, unit: mm**4, rel_tol: 1.0e-7}
+  - id: W-03-V3
+    title: L-shaped weld under a general 3D load at an offset point (unsymmetrical bending)
+    kind: cross_check
+    source: >-
+      Independent numerical solution (separate script, not the engine): the weld was split into 40 000 point
+      elements, the linear normal-stress field was solved from the three equilibrium equations (F_z, M_x, M_y)
+      and torsion from the summed polar moment. Legs 80 mm and 150 mm, a = 6 mm, F = (4, −12, 9) kN acting at
+      (120, 60, 40) mm, M = (500, −300, 200) N·m. Moments at the centroid (13.913, 48.913): (1 079.78, −1 094.78,
+      −1 117.39) N·m. Largest resultant 140.299 MPa at (80, 0) with τ_x = −10.098, τ_y = −26.256, σ_z = 137.450 MPa.
+    inputs:
+      segments:
+        - {x1: "0 mm", y1: "0 mm", x2: "80 mm", y2: "0 mm"}
+        - {x1: "0 mm", y1: "0 mm", x2: "0 mm", y2: "150 mm"}
+      throat_thickness: {value: 6, unit: mm}
+      force_x: {value: 4, unit: kN}
+      force_y: {value: -12, unit: kN}
+      force_z: {value: 9, unit: kN}
+      moment_x: {value: 500, unit: N*m}
+      moment_y: {value: -300, unit: N*m}
+      moment_z: {value: 200, unit: N*m}
+      load_point_x: {value: 120, unit: mm}
+      load_point_y: {value: 60, unit: mm}
+      load_point_z: {value: 40, unit: mm}
+    expect:
+      results:
+        max_stress: {value: 140.299, unit: MPa, rel_tol: 1.0e-5}
+        location_x: {value: 80, unit: mm, rel_tol: 1.0e-12}
+        location_y: {value: 0, unit: mm, abs_tol: 1.0e-12}
+        shear_stress_x: {value: -10.0983, unit: MPa, rel_tol: 1.0e-5}
+        shear_stress_y: {value: -26.2559, unit: MPa, rel_tol: 1.0e-5}
+        normal_stress_z: {value: 137.450, unit: MPa, rel_tol: 1.0e-5}
+        moment_x_at_centroid: {value: 1079.783, unit: N*m, rel_tol: 1.0e-6}
+        moment_y_at_centroid: {value: -1094.783, unit: N*m, rel_tol: 1.0e-6}
+        moment_z_at_centroid: {value: -1117.391, unit: N*m, rel_tol: 1.0e-6}
+        weld_area: {value: 1380, unit: mm**2, rel_tol: 1.0e-12}
+  - id: W-03-V4
+    title: Single straight weld with a pull applied off-centre along the weld
+    kind: hand_calculation
+    source: >-
+      Hand calculation, beam formula along the weld line. Weld from x = 0 to 100 mm, a = 5 mm: A = 500 mm²,
+      I = 5 × 100³/12 = 416 667 mm⁴. F_z = 10 kN at x = 80 (30 mm from the centroid): M = 300 N·m.
+      σ = 10 000/500 + 300 000 × 50 / 416 667 = 20 + 36 = 56 MPa at the end nearer the load (x = 100).
+    inputs:
+      segments:
+        - {x1: "0 mm", y1: "0 mm", x2: "100 mm", y2: "0 mm"}
+      throat_thickness: {value: 5, unit: mm}
+      force_z: {value: 10, unit: kN}
+      load_point_x: {value: 80, unit: mm}
+    expect:
+      warnings: [compression_carried_by_weld]
+      results:
+        max_stress: {value: 56.0, unit: MPa, rel_tol: 1.0e-9}
+        location_x: {value: 100, unit: mm, rel_tol: 1.0e-12}
+        normal_stress_z: {value: 56.0, unit: MPa, rel_tol: 1.0e-9}
+  - id: W-03-V5
+    title: C-shaped bracket weld with an eccentric vertical load and an allowable stress
+    kind: cross_check
+    source: >-
+      Closed-form channel-weld properties (x̄ = 15 mm, J_u = 666 000 mm³, see W-02-V2) with a = 5 mm:
+      A = 1 200 mm², J = 3 330 000 mm⁴. F_y = −15 kN at x = 200: M_z = 185 × (−15 000) = −2 775 N·m.
+      At the flange tips (r = (45, ±60)): |τ_x| = 2.775e6 × 60 / 3.33e6 = 50 MPa,
+      τ_y = −12.5 − 2.775e6 × 45 / 3.33e6 = −50 MPa. Resultant 70.711 MPa; utilization against 100 MPa = 0.70711.
+    inputs:
+      segments:
+        - {x1: "60 mm", y1: "0 mm", x2: "0 mm", y2: "0 mm"}
+        - {x1: "0 mm", y1: "0 mm", x2: "0 mm", y2: "120 mm"}
+        - {x1: "0 mm", y1: "120 mm", x2: "60 mm", y2: "120 mm"}
+      throat_thickness: {value: 5, unit: mm}
+      force_y: {value: -15, unit: kN}
+      load_point_x: {value: 200, unit: mm}
+      load_point_y: {value: 60, unit: mm}
+      allowable_stress: {value: 100, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        max_stress: {value: 70.7107, unit: MPa, rel_tol: 1.0e-6}
+        utilization: {value: 0.707107, rel_tol: 1.0e-6}
+        shear_stress_y: {value: -50.0, unit: MPa, rel_tol: 1.0e-9}
+        location_x: {value: 60, unit: mm, rel_tol: 1.0e-12}
+        moment_z_at_centroid: {value: -2775, unit: N*m, rel_tol: 1.0e-9}
+  - id: W-03-V6
+    title: Load through the centroid gives uniform stress F / A
+    kind: boundary
+    source: >-
+      Limit case with no eccentricity. Box 100 mm x 200 mm, a = 4 mm, A = 2 400 mm², F_y = −24 kN with no load
+      point given (acts through the centroid): stress is 10 MPa everywhere, no moments.
+    inputs:
+      segments:
+        - {x1: "0 mm", y1: "0 mm", x2: "100 mm", y2: "0 mm"}
+        - {x1: "100 mm", y1: "0 mm", x2: "100 mm", y2: "200 mm"}
+        - {x1: "100 mm", y1: "200 mm", x2: "0 mm", y2: "200 mm"}
+        - {x1: "0 mm", y1: "200 mm", x2: "0 mm", y2: "0 mm"}
+      throat_thickness: {value: 4, unit: mm}
+      force_y: {value: -24, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        max_stress: {value: 10.0, unit: MPa, rel_tol: 1.0e-12}
+        shear_stress_y: {value: -10.0, unit: MPa, rel_tol: 1.0e-12}
+        moment_z_at_centroid: {value: 0.0, unit: N*m, abs_tol: 1.0e-9}
+  - id: W-03-V7
+    title: No load at all is refused
+    kind: reject
+    inputs:
+      segments:
+        - {x1: "0 mm", y1: "0 mm", x2: "100 mm", y2: "0 mm"}
+        - {x1: "0 mm", y1: "50 mm", x2: "100 mm", y2: "50 mm"}
+      throat_thickness: {value: 5, unit: mm}
+    expect_error: out_of_scope
+  - id: W-03-V8
+    title: A single weld line bent about its own axis is refused
+    kind: reject
+    inputs:
+      segments:
+        - {x1: "0 mm", y1: "0 mm", x2: "100 mm", y2: "0 mm"}
+      throat_thickness: {value: 5, unit: mm}
+      moment_x: {value: 100, unit: N*m}
+    expect_error: out_of_scope
+  - id: W-03-V9
+    title: A force without a unit is refused
+    kind: reject
+    inputs:
+      segments:
+        - {x1: "0 mm", y1: "0 mm", x2: "100 mm", y2: "0 mm"}
+        - {x1: "0 mm", y1: "50 mm", x2: "100 mm", y2: "50 mm"}
+      throat_thickness: {value: 5, unit: mm}
+      force_y: -15000
+    expect_error: missing_unit

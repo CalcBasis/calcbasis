@@ -1,3 +1,9 @@
 """Threaded fasteners (PRD section 6.1)."""
 
-from . import b01_thread_geometry, b02_torque_preload, b05_bolt_stress  # noqa: F401
+from . import (  # noqa: F401
+    b01_thread_geometry,
+    b02_torque_preload,
+    b03_preload_scatter,
+    b05_bolt_stress,
+    b07_thread_stripping,
+)

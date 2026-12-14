@@ -1,0 +1,135 @@
+calculation: mechanical/W-02
+cases:
+  - id: W-02-V1
+    title: Rectangular box weld 100 mm x 200 mm
+    kind: cross_check
+    source: >-
+      Closed-form line-weld formulas for a rectangle of width b and depth d, as tabulated in standard welding
+      design texts: I_x,u = d²(3b + d)/6 = 200² × 500/6 = 3 333 333 mm³; I_y,u = b²(3d + b)/6 = 1 166 667 mm³;
+      J_u = (b + d)³/6 = 4 500 000 mm³. L = 600 mm, centroid at (50, 100), r_max = √(50² + 100²) = 111.803 mm.
+    inputs:
+      segments:
+        - {x1: "0 mm", y1: "0 mm", x2: "100 mm", y2: "0 mm"}
+        - {x1: "100 mm", y1: "0 mm", x2: "100 mm", y2: "200 mm"}
+        - {x1: "100 mm", y1: "200 mm", x2: "0 mm", y2: "200 mm"}
+        - {x1: "0 mm", y1: "200 mm", x2: "0 mm", y2: "0 mm"}
+    expect:
+      no_warnings: true
+      results:
+        total_length: {value: 600, unit: mm, rel_tol: 1.0e-12}
+        centroid_x: {value: 50, unit: mm, rel_tol: 1.0e-12}
+        centroid_y: {value: 100, unit: mm, rel_tol: 1.0e-12}
+        unit_inertia_x: {value: 3333333.3, unit: mm**3, rel_tol: 1.0e-7}
+        unit_inertia_y: {value: 1166666.7, unit: mm**3, rel_tol: 1.0e-7}
+        unit_polar_inertia: {value: 4500000, unit: mm**3, rel_tol: 1.0e-9}
+        unit_product_of_inertia: {value: 0.0, unit: mm**3, abs_tol: 1.0e-6}
+        extreme_distance_x: {value: 50, unit: mm, rel_tol: 1.0e-12}
+        extreme_distance_y: {value: 100, unit: mm, rel_tol: 1.0e-12}
+        extreme_radius: {value: 111.803, unit: mm, rel_tol: 1.0e-5}
+  - id: W-02-V2
+    title: C-shaped weld, flanges 60 mm, web 120 mm
+    kind: cross_check
+    source: >-
+      Closed-form line-weld formulas for a channel shape (two flanges b, one web d), as tabulated in standard
+      welding design texts: x̄ = b²/(2b + d) = 3600/240 = 15 mm from the web;
+      J_u = (8b³ + 6bd² + d³)/12 − b⁴/(2b + d) = 720 000 − 54 000 = 666 000 mm³.
+      I_x,u = d³/12 + 2b(d/2)² = 144 000 + 432 000 = 576 000 mm³, so I_y,u = 90 000 mm³.
+    inputs:
+      segments:
+        - {x1: "60 mm", y1: "0 mm", x2: "0 mm", y2: "0 mm"}
+        - {x1: "0 mm", y1: "0 mm", x2: "0 mm", y2: "120 mm"}
+        - {x1: "0 mm", y1: "120 mm", x2: "60 mm", y2: "120 mm"}
+    expect:
+      no_warnings: true
+      results:
+        total_length: {value: 240, unit: mm, rel_tol: 1.0e-12}
+        centroid_x: {value: 15, unit: mm, rel_tol: 1.0e-9}
+        centroid_y: {value: 60, unit: mm, rel_tol: 1.0e-9}
+        unit_inertia_x: {value: 576000, unit: mm**3, rel_tol: 1.0e-9}
+        unit_inertia_y: {value: 90000, unit: mm**3, rel_tol: 1.0e-9}
+        unit_polar_inertia: {value: 666000, unit: mm**3, rel_tol: 1.0e-9}
+        unit_product_of_inertia: {value: 0.0, unit: mm**3, abs_tol: 1.0e-6}
+  - id: W-02-V3
+    title: L-shaped weld given in centimetres (non-zero product of inertia)
+    kind: cross_check
+    source: >-
+      Closed-form line-weld formulas for an angle shape with legs b = 80 mm and d = 150 mm, as tabulated in standard
+      welding design texts: x̄ = b²/(2(b + d)) = 13.9130 mm, ȳ = d²/(2(b + d)) = 48.9130 mm,
+      J_u = [(b + d)⁴ − 6b²d²] / [12(b + d)] = 700 873.2 mm³. I_x,u = 574 728.3, I_y,u = 126 144.9 and
+      I_xy,u = −156 521.7 mm³ were cross-checked by numerical integration over 400 000 points in a separate script.
+    inputs:
+      segments:
+        - {x1: "0 cm", y1: "0 cm", x2: "8 cm", y2: "0 cm"}
+        - {x1: "0 cm", y1: "0 cm", x2: "0 cm", y2: "15 cm"}
+    expect:
+      no_warnings: true
+      results:
+        total_length: {value: 230, unit: mm, rel_tol: 1.0e-9}
+        centroid_x: {value: 13.9130, unit: mm, rel_tol: 1.0e-5}
+        centroid_y: {value: 48.9130, unit: mm, rel_tol: 1.0e-5}
+        unit_inertia_x: {value: 574728.3, unit: mm**3, rel_tol: 1.0e-6}
+        unit_inertia_y: {value: 126144.9, unit: mm**3, rel_tol: 1.0e-6}
+        unit_product_of_inertia: {value: -156521.7, unit: mm**3, rel_tol: 1.0e-6}
+        unit_polar_inertia: {value: 700873.2, unit: mm**3, rel_tol: 1.0e-6}
+  - id: W-02-V4
+    title: Single inclined weld (3-4-5 triangle)
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Line from (0, 0) to (30, 40): L = 50 mm, sin θ = 0.8, cos θ = 0.6. About its midpoint
+      (15, 20): I_x,u = L³/12 × sin²θ = 10 416.67 × 0.64 = 6 666.67 mm³; I_y,u = 10 416.67 × 0.36 = 3 750 mm³;
+      I_xy,u = 10 416.67 × 0.48 = 5 000 mm³; J_u = 10 416.67 mm³. A single line must carry the collinear warning.
+    inputs:
+      segments:
+        - {x1: "0 mm", y1: "0 mm", x2: "30 mm", y2: "40 mm"}
+    expect:
+      warnings: [collinear_group]
+      results:
+        total_length: {value: 50, unit: mm, rel_tol: 1.0e-12}
+        centroid_x: {value: 15, unit: mm, rel_tol: 1.0e-12}
+        centroid_y: {value: 20, unit: mm, rel_tol: 1.0e-12}
+        unit_inertia_x: {value: 6666.667, unit: mm**3, rel_tol: 1.0e-6}
+        unit_inertia_y: {value: 3750, unit: mm**3, rel_tol: 1.0e-9}
+        unit_product_of_inertia: {value: 5000, unit: mm**3, rel_tol: 1.0e-9}
+        unit_polar_inertia: {value: 10416.667, unit: mm**3, rel_tol: 1.0e-6}
+  - id: W-02-V5
+    title: Box weld at the edge of the coordinate range gives the same properties
+    kind: boundary
+    source: >-
+      Coordinates at the allowed limit of 100 m. The box of W-02-V1 shifted so that its right edge is at
+      x = 100 000 mm must give the same centroidal properties (translation invariance): I_x,u = 3 333 333 mm³,
+      I_y,u = 1 166 667 mm³, J_u = 4 500 000 mm³, centroid at (99 950, 100).
+    inputs:
+      segments:
+        - {x1: "99900 mm", y1: "0 mm", x2: "100000 mm", y2: "0 mm"}
+        - {x1: "100000 mm", y1: "0 mm", x2: "100000 mm", y2: "200 mm"}
+        - {x1: "100000 mm", y1: "200 mm", x2: "99900 mm", y2: "200 mm"}
+        - {x1: "99900 mm", y1: "200 mm", x2: "99900 mm", y2: "0 mm"}
+    expect:
+      no_warnings: true
+      results:
+        centroid_x: {value: 99950, unit: mm, rel_tol: 1.0e-12}
+        unit_inertia_x: {value: 3333333.3, unit: mm**3, rel_tol: 1.0e-7}
+        unit_inertia_y: {value: 1166666.7, unit: mm**3, rel_tol: 1.0e-7}
+        unit_polar_inertia: {value: 4500000, unit: mm**3, rel_tol: 1.0e-7}
+  - id: W-02-V6
+    title: A zero-length segment is refused
+    kind: reject
+    inputs:
+      segments:
+        - {x1: "0 mm", y1: "0 mm", x2: "100 mm", y2: "0 mm"}
+        - {x1: "50 mm", y1: "20 mm", x2: "50 mm", y2: "20 mm"}
+    expect_error: out_of_scope
+  - id: W-02-V7
+    title: A coordinate without a unit is refused
+    kind: reject
+    inputs:
+      segments:
+        - {x1: 0, y1: 0, x2: 100, y2: 0}
+    expect_error: missing_unit
+  - id: W-02-V8
+    title: A coordinate beyond 100 m is refused
+    kind: reject
+    inputs:
+      segments:
+        - {x1: "0 mm", y1: "0 mm", x2: "150 m", y2: "0 mm"}
+    expect_error: out_of_scope

@@ -106,6 +106,22 @@ def pitch_diameter(d_mm: float, pitch_mm: float) -> float:
     return d_mm - 0.75 * H_OVER_P * pitch_mm
 
 
+HALF_FLANK_ANGLE = math.radians(30.0)  # ISO metric thread: 60° included angle
+
+
+def torque_lever_arms(
+    d2_mm: float, pitch_mm: float, thread_friction: float, bearing_friction: float, d_km_mm: float
+) -> tuple[float, float, float]:
+    """Torque per unit preload (mm) for pitch, thread friction and bearing friction.
+
+    T = F · (arm_pitch + arm_thread + arm_bearing), the three-term (Motosh) torque equation.
+    """
+    arm_pitch = pitch_mm / (2.0 * math.pi)
+    arm_thread = thread_friction * d2_mm / (2.0 * math.cos(HALF_FLANK_ANGLE))
+    arm_bearing = bearing_friction * d_km_mm / 2.0
+    return arm_pitch, arm_thread, arm_bearing
+
+
 def pitch_plausible(values) -> bool:
     pitch = values.get("pitch")
     return pitch is None or pitch <= 0.3 * values["nominal_diameter"]

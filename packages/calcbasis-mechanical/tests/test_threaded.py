@@ -18,7 +18,17 @@ def _values(result):
 
 def test_pack_registers_open_calculations_with_sources():
     ids = [i for i in default_registry.ids() if i.startswith("mechanical/")]
-    assert ids == ["mechanical/B-01", "mechanical/B-02-long", "mechanical/B-02-short", "mechanical/B-05"]
+    assert ids == [
+        "mechanical/B-01",
+        "mechanical/B-02-long",
+        "mechanical/B-02-short",
+        "mechanical/B-03",
+        "mechanical/B-05",
+        "mechanical/B-07",
+        "mechanical/W-01",
+        "mechanical/W-02",
+        "mechanical/W-03",
+    ]
     for calc_id in ids:
         info = api.describe_calculation(calc_id)
         assert info["tier"] == "open" and info["sources"] and info["formulas"] and info["assumptions"]
@@ -75,3 +85,90 @@ def test_chain_geometry_to_torque_to_stress():
 def test_torque_and_energy_units_are_not_confused_with_force():
     result = api.run_calculation("mechanical/B-02-long", {**LONG, "torque": "80 N"})
     assert result["error"]["code"] == "wrong_dimension"
+
+
+SCATTER = {
+    **LONG,
+    "thread_friction_min": 0.10,
+    "thread_friction_max": 0.16,
+    "bearing_friction_min": 0.10,
+    "bearing_friction_max": 0.16,
+    "torque": "80 N*m",
+    "torque_tolerance": 0.1,
+}
+for _key in ("thread_friction", "bearing_friction"):
+    SCATTER.pop(_key)
+
+
+def test_preload_scatter_limits_match_the_long_form():
+    scatter = _values(api.run_calculation("mechanical/B-03", SCATTER))
+    low = _values(
+        api.run_calculation(
+            "mechanical/B-02-long", {**LONG, "thread_friction": 0.16, "bearing_friction": 0.16, "torque": "72 N*m"}
+        )
+    )
+    high = _values(
+        api.run_calculation(
+            "mechanical/B-02-long", {**LONG, "thread_friction": 0.10, "bearing_friction": 0.10, "torque": "88 N*m"}
+        )
+    )
+    assert scatter["preload_min"] == pytest.approx(low["preload"], rel=1e-12)
+    assert scatter["preload_max"] == pytest.approx(high["preload"], rel=1e-12)
+    assert scatter["preload_min"] < scatter["preload_nominal"] < scatter["preload_max"]
+    assert scatter["tightening_factor"] == pytest.approx(high["preload"] / low["preload"], rel=1e-12)
+
+
+STRIP = {
+    "nominal_diameter": "12 mm",
+    "engagement_length": "10 mm",
+    "external_shear_strength": "480 MPa",
+    "internal_shear_strength": "300 MPa",
+}
+
+
+def test_thread_stripping_defaults_are_declared_and_tolerances_reduce_strength():
+    basic = api.run_calculation("mechanical/B-07", STRIP)
+    assert {d["param"] for d in basic["defaults_used"]} == {
+        "pitch",
+        "internal_minor_diameter_max",
+        "external_pitch_diameter_min",
+        "external_major_diameter_min",
+        "internal_pitch_diameter_max",
+    }
+    assert "basic_dimensions_used" in [w["code"] for w in basic["warnings"]]
+    assert "safety_factor" not in basic["results"]
+    toleranced = api.run_calculation(
+        "mechanical/B-07",
+        {
+            **STRIP,
+            "internal_minor_diameter_max": "10.441 mm",
+            "external_pitch_diameter_min": "10.679 mm",
+            "external_major_diameter_min": "11.701 mm",
+            "internal_pitch_diameter_max": "11.063 mm",
+        },
+    )
+    assert _values(toleranced)["strip_force"] < _values(basic)["strip_force"]
+    assert basic["result_hash"] != toleranced["result_hash"]
+
+
+def test_thread_stripping_scales_linearly_with_engagement_and_inch_input_works():
+    one = _values(api.run_calculation("mechanical/B-07", STRIP))
+    two = _values(api.run_calculation("mechanical/B-07", {**STRIP, "engagement_length": "15 mm"}))
+    assert two["strip_force"] == pytest.approx(1.5 * one["strip_force"], rel=1e-12)
+    inch = api.run_calculation(
+        "mechanical/B-07",
+        {
+            "nominal_diameter": "0.5 in",
+            "pitch": {"value": 1 / 13, "unit": "in"},
+            "engagement_length": "0.5 in",
+            "external_shear_strength": "70 ksi",
+            "internal_shear_strength": "40 ksi",
+        },
+        output_units={"strip_force": "lbf"},
+    )
+    assert inch["status"] == "ok" and inch["results"]["strip_force"]["unit"] == "lbf"
+
+
+def test_thread_stripping_rejects_implausible_limit_diameters():
+    result = api.run_calculation("mechanical/B-07", {**STRIP, "external_major_diameter_min": "10.5 mm"})
+    assert result["status"] == "error" and result["error"]["code"] == "out_of_scope" and result["error"]["hint"]

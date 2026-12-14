@@ -22,7 +22,7 @@ cases, but have not yet been reviewed by an independent engineer.
 | Path | What |
 | --- | --- |
 | `packages/calcbasis` | Core engine: units, input validation, applicability checks, provenance, versions, `result_hash`, verification runner. Plain Python, no cloud dependencies. |
-| `packages/calcbasis-mechanical` | Mechanical domain pack: threaded fasteners (welds next). |
+| `packages/calcbasis-mechanical` | Mechanical domain pack: threaded fasteners and welds. |
 | `validation/` | Verification cases (YAML) for every calculation. |
 | `workers/engine` | Cloudflare Python Worker that hosts the engine. |
 | `workers/gateway` | Cloudflare TypeScript Worker: MCP server (Streamable HTTP) that calls the engine through a Service Binding. |
@@ -35,7 +35,12 @@ cases, but have not yet been reviewed by an independent engineer.
 | `mechanical/B-01` | ISO metric thread geometry and tensile stress area |
 | `mechanical/B-02-short` | Torque–preload, nut-factor form `T = K·F·d` |
 | `mechanical/B-02-long` | Torque–preload with separate thread and bearing friction |
+| `mechanical/B-03` | Preload scatter of a torque-controlled joint (friction range, tool accuracy) |
 | `mechanical/B-05` | Bolt stress under working load and yield safety factor |
+| `mechanical/B-07` | Thread stripping strength and engagement length |
+| `mechanical/W-01` | Fillet weld throat thickness and effective area |
+| `mechanical/W-02` | Weld group properties (welds treated as lines) |
+| `mechanical/W-03` | Combined stress in a fillet weld group |
 
 ## Try it locally
 

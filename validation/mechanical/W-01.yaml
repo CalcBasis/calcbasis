@@ -1,0 +1,81 @@
+calculation: mechanical/W-01
+cases:
+  - id: W-01-V1
+    title: 6 mm equal-leg fillet, 100 mm long, full-size ends
+    kind: hand_calculation
+    source: >-
+      Hand calculation. a = 6 / √2 = 4.24264 mm; L_eff = 100 mm; A_w = 424.264 mm².
+    inputs:
+      leg_size: {value: 6, unit: mm}
+      weld_length: {value: 100, unit: mm}
+      end_condition: full_size_ends
+    expect:
+      no_warnings: true
+      results:
+        throat_thickness: {value: 4.24264, unit: mm, rel_tol: 1.0e-5}
+        effective_length: {value: 100, unit: mm, rel_tol: 1.0e-12}
+        effective_area: {value: 424.264, unit: mm**2, rel_tol: 1.0e-5}
+  - id: W-01-V2
+    title: Unequal legs 8 mm and 6 mm, 150 mm long, end craters deducted
+    kind: hand_calculation
+    source: >-
+      Hand calculation. The inscribed triangle is a 6-8-10 right triangle, so a = 8 × 6 / 10 = 4.8 mm;
+      L_eff = 150 − 2 × 4.8 = 140.4 mm; A_w = 4.8 × 140.4 = 673.92 mm².
+    inputs:
+      leg_size: {value: 8, unit: mm}
+      second_leg_size: {value: 0.6, unit: cm}
+      weld_length: {value: 0.15, unit: m}
+      end_condition: deduct_end_craters
+    expect:
+      no_warnings: true
+      results:
+        throat_thickness: {value: 4.8, unit: mm, rel_tol: 1.0e-9}
+        effective_length: {value: 140.4, unit: mm, rel_tol: 1.0e-9}
+        effective_area: {value: 673.92, unit: mm**2, rel_tol: 1.0e-9}
+  - id: W-01-V3
+    title: Throat of exactly 3 mm and length of exactly 30 mm give no warning
+    kind: boundary
+    source: >-
+      Lower edge of the size and length recommendations. Legs 5 mm and 3.75 mm form a 3-4-5 triangle scaled by 1.25:
+      a = 5 × 3.75 / 6.25 = 3 mm. L_eff = 30 mm = max(30 mm, 6 × 3 mm). A_w = 90 mm².
+    inputs:
+      leg_size: {value: 5, unit: mm}
+      second_leg_size: {value: 3.75, unit: mm}
+      weld_length: {value: 30, unit: mm}
+      end_condition: full_size_ends
+    expect:
+      no_warnings: true
+      results:
+        throat_thickness: {value: 3.0, unit: mm, rel_tol: 1.0e-12}
+        effective_area: {value: 90.0, unit: mm**2, rel_tol: 1.0e-12}
+  - id: W-01-V4
+    title: Small, short weld is computed but flagged
+    kind: boundary
+    source: >-
+      Below the size and length recommendations. a = 4 / √2 = 2.82843 mm (< 3 mm);
+      L_eff = 25 − 2 × 2.82843 = 19.3431 mm (< 30 mm); A_w = 54.7107 mm².
+    inputs:
+      leg_size: {value: 4, unit: mm}
+      weld_length: {value: 25, unit: mm}
+      end_condition: deduct_end_craters
+    expect:
+      warnings: [throat_below_minimum, weld_too_short]
+      results:
+        throat_thickness: {value: 2.82843, unit: mm, rel_tol: 1.0e-5}
+        effective_length: {value: 19.3431, unit: mm, rel_tol: 1.0e-5}
+        effective_area: {value: 54.7107, unit: mm**2, rel_tol: 1.0e-5}
+  - id: W-01-V5
+    title: Weld shorter than the crater deduction is refused
+    kind: reject
+    inputs:
+      leg_size: {value: 6, unit: mm}
+      weld_length: {value: 8, unit: mm}
+      end_condition: deduct_end_craters
+    expect_error: out_of_scope
+  - id: W-01-V6
+    title: End condition must be stated
+    kind: reject
+    inputs:
+      leg_size: {value: 6, unit: mm}
+      weld_length: {value: 100, unit: mm}
+    expect_error: missing_input
