@@ -44,7 +44,9 @@ cases, but have not yet been reviewed by an independent engineer.
 | `mechanical/B-16` | Bolt stress during tightening and permissible assembly preload |
 | `mechanical/B-17` | Surface pressure under the bolt head or nut |
 | `mechanical/B-18` | Bolt under combined tension and shear |
+| `mechanical/B-19` | Bolt design resistances in shear and tension (EN 1993-1-8) |
 | `mechanical/B-20` | Preload from the turn angle of the nut (elastic) |
+| `mechanical/B-21` | Hole spacing, edge distances and bearing resistance (EN 1993-1-8) |
 | `mechanical/W-01` | Fillet weld throat thickness and effective area |
 | `mechanical/W-02` | Weld group properties (welds treated as lines) |
 | `mechanical/W-03` | Combined stress in a fillet weld group |
