@@ -1,8 +1,7 @@
 # Spike: can the engine run on Cloudflare Python Workers?
 
-Status: **in progress** (2026-12-14). The engine runs in Pyodide and in workerd (the Workers
-runtime) in CI. The measurements that need a real Cloudflare deployment are pending the first
-staging deploy.
+Status: **passed** (2026-12-14). The engine is deployed to Cloudflare staging as a Python Worker
+and meets every criterion that can be tested now. Bundling closed-source modules is left for M5.
 
 ## Question
 
@@ -13,9 +12,9 @@ to Cloudflare Containers and the gateway stays as it is.
 | # | Criterion | Target | Result |
 | --- | --- | --- | --- |
 | 1 | `pint` imports and works in the Workers Python runtime | must work | **Pass.** Runs in workerd in CI, called from the TypeScript gateway through a Service Binding |
-| 2 | Cold start | acceptable for an MCP tool call (about 1–2 s) | pending deployment |
-| 3 | Hot CPU time per calculation | < 50 ms | **0.7 ms in Pyodide**; 6.4 ms p50 for a whole MCP request in workerd (wall time); Cloudflare CPU time pending deployment |
-| 4 | Memory | < 128 MB | **about 31 MB** WebAssembly heap in Pyodide; pending deployment |
+| 2 | Cold start | acceptable for an MCP tool call (about 1–2 s) | **Pass.** First request right after a deploy answered in 0.53 s, including TLS and the gateway hop |
+| 3 | Hot CPU time per calculation | < 50 ms | **0.7 ms in Pyodide**; on Cloudflare **4.3 ms p50 and 21 ms p99 CPU time** per invocation (gateway and engine together) |
+| 4 | Memory | < 128 MB | **Pass.** About 31 MB WebAssembly heap in Pyodide; no memory-limit errors on Cloudflare |
 | 5 | Closed-source modules can be bundled alongside | must work | not tested yet (M5); the bundling step is a plain file copy, so no obstacle is expected |
 
 ## What was measured
@@ -73,17 +72,29 @@ development sandbox, so the Python Worker itself is exercised in GitHub Actions 
 engine together in workerd and runs the MCP smoke test through the Service Binding. Allowing those
 two hosts in the sandbox's network settings would make local runs possible.
 
-## Still to measure after the first staging deploy
+### On Cloudflare (staging, first deployment)
 
-The deploy workflow prints these to the run summary:
+Deployed by `.github/workflows/deploy.yml` to `staging-mcp.calcbasis.com`. Client timings are
+measured from a GitHub Actions runner, so they include the public network and TLS. CPU and wall
+time come from Cloudflare Workers analytics for the first 100 invocations.
 
-1. Time of the first successful request after a deploy (cold start with the snapshot).
-2. p50 and p95 of `run_calculation` over MCP from GitHub's network.
-3. CPU time per invocation and memory, from Workers observability.
+| Measurement | Value |
+| --- | --- |
+| Engine startup time reported at upload (before the memory snapshot is used) | 1447 ms |
+| First successful request after the deploy | 0.53 s |
+| MCP smoke test | all 10 checks pass |
+| `run_calculation` over MCP from the runner, 40 sequential requests, p50 | 58.5 ms |
+| `run_calculation` over MCP from the runner, p95 | 213.5 ms |
+| CPU time per invocation, p50 / p99 | 4.3 ms / 21.3 ms |
+| Wall time per invocation inside Cloudflare, p50 / p99 | 11 ms / 382 ms |
+| Errors (including memory limit) | 0 of 100 |
+
+Not measured yet: a cold start after a long idle period, and p95 under concurrent load. Both
+belong to the M3 public-beta readiness check.
 
 ## Decision
 
-Provisional: **stay on Python Workers.** Criterion 1 passes in the Workers runtime, and criteria 3
-and 4 pass with wide margins outside Cloudflare. The decision becomes final when the cold-start measurement from staging is in. The
-fallback (Cloudflare Containers) needs no engine change because the engine has no Cloudflare
-imports; only `workers/engine/src/entry.py` would be replaced.
+**The engine stays on Cloudflare Python Workers.** Cold start, CPU time and memory are all well
+inside the targets on real Cloudflare infrastructure. Cloudflare Containers remain the fallback and
+need no engine change, because the engine has no Cloudflare imports; only
+`workers/engine/src/entry.py` would be replaced.
