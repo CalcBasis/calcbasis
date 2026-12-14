@@ -1,6 +1,5 @@
-import json
-
 import dataclasses
+import json
 
 import pytest
 from calcbasis import (
