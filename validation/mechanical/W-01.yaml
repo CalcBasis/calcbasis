@@ -79,3 +79,21 @@ cases:
       leg_size: {value: 6, unit: mm}
       weld_length: {value: 100, unit: mm}
     expect_error: missing_input
+  - id: W-01-P1
+    title: Leg and throat of the intermittent fillet welds of a T-joint (NPTEL, welded joints lecture)
+    kind: published
+    source: >-
+      NPTEL course 112107090, module 6, lecture 4, worked example with four double
+      fillet weld segments of 40 mm (https://archive.nptel.ac.in/content/storage2/courses/112107090/module6/lecture4/lecture4.pdf ).
+      The source gives a leg of 15.45 mm for a throat of 10.93 mm, and a load-resisting length of
+      40 × 4 × 2 = 320 mm, so that the area is 350 000 N / 100 MPa = 3500 mm². The source rounds between its
+      steps, hence the tolerance of 0.2 %.
+    inputs:
+      leg_size: {value: 15.45, unit: mm}
+      weld_length: {value: 320, unit: mm}
+      end_condition: full_size_ends
+    expect:
+      results:
+        throat_thickness: {value: 10.93, unit: mm, rel_tol: 2.0e-3}
+        effective_length: {value: 320, unit: mm, rel_tol: 1.0e-9}
+        effective_area: {value: 3500, unit: mm**2, rel_tol: 2.0e-3}

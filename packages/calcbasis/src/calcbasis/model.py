@@ -259,10 +259,13 @@ class Calculation:
 
 @dataclass(frozen=True)
 class PlannedCalculation:
-    """A catalog entry for a calculation that cannot be run from this engine yet.
+    """A catalog entry for a calculation that this open-source engine cannot run by itself.
 
     The public catalog lists every calculation, including closed-tier ones (PRD section 11.5),
-    so that an agent knows what exists and where it will be offered. No code is attached.
+    so that an agent knows what exists and where it is offered. No code is attached.
+
+    ``availability`` is "planned" (not released anywhere yet) or "hosted" (released on the hosted
+    service, where the closed-tier pack is loaded next to the open one).
     """
 
     id: str
@@ -272,19 +275,35 @@ class PlannedCalculation:
     methods: tuple[str, ...] = ()
     keywords: tuple[str, ...] = ()
     related: tuple[str, ...] = ()
+    availability: str = "planned"
+
+    def __post_init__(self) -> None:
+        if self.availability not in ("planned", "hosted"):
+            raise ValueError(f"{self.id}: availability must be 'planned' or 'hosted'.")
 
     @property
     def pack(self) -> str:
         return self.id.split("/", 1)[0]
 
     def summary_dict(self) -> dict[str, Any]:
-        return {"id": self.id, "name": self.name, "tier": self.tier, "availability": "planned", "summary": self.summary}
+        return {
+            "id": self.id,
+            "name": self.name,
+            "tier": self.tier,
+            "availability": self.availability,
+            "summary": self.summary,
+        }
 
     def describe(self) -> dict[str, Any]:
         return {
             **self.summary_dict(),
             "methods": list(self.methods),
             "related": list(self.related),
-            "note": "Planned. This calculation cannot be run yet; inputs, outputs, limits and verification cases "
-            "will be published in the catalog when it is released.",
+            "note": (
+                "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, "
+                "formulas, limits and sources; the implementation is closed-source."
+                if self.availability == "hosted"
+                else "Planned. This calculation cannot be run yet; inputs, outputs, limits and verification cases "
+                "will be published in the catalog when it is released."
+            ),
         }

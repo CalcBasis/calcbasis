@@ -8,7 +8,8 @@
   },
   "counts": {
     "available": 15,
-    "planned": 5
+    "hosted": 5,
+    "planned": 3
   },
   "calculations": [
     {
@@ -898,7 +899,7 @@
       "id": "mechanical/B-04",
       "name": "Bolt and clamped-part stiffness, load factor",
       "tier": "cloud",
-      "availability": "planned",
+      "availability": "hosted",
       "summary": "Axial stiffness of the bolt and of the clamped parts, and the load factor Φ: the share of an external axial load that the bolt carries. Φ is the input bolt_load_fraction of mechanical/B-05.",
       "methods": [
         "Pressure-cone (frustum) model of the clamped parts, standard machine-design theory."
@@ -906,7 +907,7 @@
       "related": [
         "mechanical/B-05"
       ],
-      "note": "Planned. This calculation cannot be run yet; inputs, outputs, limits and verification cases will be published in the catalog when it is released."
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source."
     },
     {
       "id": "mechanical/B-05",
@@ -1117,7 +1118,7 @@
       "id": "mechanical/B-06",
       "name": "Joint separation and transverse slip checks",
       "tier": "cloud",
-      "availability": "planned",
+      "availability": "hosted",
       "summary": "Checks that a preloaded joint does not open under the external axial load and does not slip under the transverse load, using the minimum preload and the friction in the joint faces.",
       "methods": [
         "Standard machine-design theory of preloaded joints."
@@ -1126,7 +1127,7 @@
         "mechanical/B-03",
         "mechanical/B-05"
       ],
-      "note": "Planned. This calculation cannot be run yet; inputs, outputs, limits and verification cases will be published in the catalog when it is released."
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source."
     },
     {
       "id": "mechanical/B-07",
@@ -1425,21 +1426,21 @@
       "id": "mechanical/B-08",
       "name": "Bolt fatigue check",
       "tier": "cloud",
-      "availability": "planned",
+      "availability": "hosted",
       "summary": "Alternating stress amplitude in the bolt thread under a varying external load, compared with a permissible amplitude.",
       "methods": [
-        "Stress-amplitude method for preloaded bolts; the source of permissible values is under review."
+        "Stress-amplitude method for preloaded bolts."
       ],
       "related": [
         "mechanical/B-05"
       ],
-      "note": "Planned. This calculation cannot be run yet; inputs, outputs, limits and verification cases will be published in the catalog when it is released."
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source."
     },
     {
       "id": "mechanical/B-09",
       "name": "Bolt group load distribution",
       "tier": "cloud",
-      "availability": "planned",
+      "availability": "hosted",
       "summary": "Forces on the individual bolts of a bolt pattern under an eccentric load: direct shear, shear from the in-plane moment, and tension from the out-of-plane moment.",
       "methods": [
         "Elastic bolt-group analysis, standard machine-design theory."
@@ -1447,7 +1448,7 @@
       "related": [
         "mechanical/W-03"
       ],
-      "note": "Planned. This calculation cannot be run yet; inputs, outputs, limits and verification cases will be published in the catalog when it is released."
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source."
     },
     {
       "id": "mechanical/B-10",
@@ -1747,6 +1748,39 @@
       }
     },
     {
+      "id": "mechanical/B-13",
+      "name": "Preload change in service (embedding and temperature)",
+      "tier": "cloud",
+      "availability": "planned",
+      "summary": "Loss of preload from embedding of the contact surfaces and change of preload from a temperature difference between the bolt and the clamped parts, from the stiffness of both.",
+      "methods": [
+        "Resilience model of the preloaded joint, standard machine-design theory."
+      ],
+      "related": [
+        "mechanical/B-04",
+        "mechanical/B-03"
+      ],
+      "note": "Planned. This calculation cannot be run yet; inputs, outputs, limits and verification cases will be published in the catalog when it is released."
+    },
+    {
+      "id": "mechanical/B-14",
+      "name": "Complete bolted joint check",
+      "tier": "cloud",
+      "availability": "planned",
+      "summary": "One call that runs the steps of a systematic bolted-joint calculation in sequence: thread geometry, tightening torque and preload scatter, stiffness and load factor, preload change in service, bolt stress, bearing pressure, joint separation, slip and fatigue.",
+      "methods": [
+        "Chains mechanical/B-01, B-02-long, B-04, B-05, B-06, B-08 and B-13."
+      ],
+      "related": [
+        "mechanical/B-04",
+        "mechanical/B-05",
+        "mechanical/B-06",
+        "mechanical/B-08",
+        "mechanical/B-13"
+      ],
+      "note": "Planned. This calculation cannot be run yet; inputs, outputs, limits and verification cases will be published in the catalog when it is released."
+    },
+    {
       "id": "mechanical/W-01",
       "name": "Fillet weld throat thickness and effective area",
       "version": "1.0.0",
@@ -1874,10 +1908,11 @@
         "1.0.0"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 7,
         "by_kind": {
           "boundary": 2,
           "hand_calculation": 2,
+          "published": 1,
           "reject": 2
         },
         "file": "validation/mechanical/W-01.yaml"
@@ -3168,11 +3203,12 @@
         "1.0.0"
       ],
       "verification": {
-        "cases": 7,
+        "cases": 8,
         "by_kind": {
           "boundary": 1,
           "cross_check": 1,
           "hand_calculation": 2,
+          "published": 1,
           "reject": 3
         },
         "file": "validation/mechanical/W-06.yaml"
@@ -3467,14 +3503,28 @@
       "id": "mechanical/W-08",
       "name": "Weld fatigue check (FAT class method)",
       "tier": "cloud",
-      "availability": "planned",
+      "availability": "hosted",
       "summary": "Fatigue assessment of a welded detail from its nominal stress range and its fatigue class, giving the permissible stress range or the number of cycles.",
       "methods": [
-        "Nominal-stress FAT class method of the IIW fatigue recommendations; licensing of the detail-category tables is under review."
+        "Nominal-stress FAT class method of the IIW fatigue recommendations."
       ],
       "related": [
         "mechanical/W-03",
         "mechanical/W-05"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source."
+    },
+    {
+      "id": "mechanical/W-09",
+      "name": "Weld fatigue under a variable-amplitude load spectrum",
+      "tier": "cloud",
+      "availability": "planned",
+      "summary": "Cumulative fatigue damage of a welded detail under a spectrum of stress ranges and cycle counts, with the equivalent constant-amplitude stress range.",
+      "methods": [
+        "Linear damage accumulation (Palmgren-Miner) with the S-N curves of the IIW fatigue recommendations."
+      ],
+      "related": [
+        "mechanical/W-08"
       ],
       "note": "Planned. This calculation cannot be run yet; inputs, outputs, limits and verification cases will be published in the catalog when it is released."
     }
