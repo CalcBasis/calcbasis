@@ -77,6 +77,14 @@ jobs:
           npx wrangler dev -c wrangler.jsonc -c test/mock-engine/wrangler.jsonc --port 8787 > /tmp/gateway.log 2>&1 &
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:8787/ > /dev/null && break; sleep 1; done
           node ../../scripts/mcp_smoke.mjs http://127.0.0.1:8787 --mock || { cat /tmp/gateway.log; exit 1; }
+      - name: report_issue against a stand-in for the GitHub API
+        run: |
+          pkill -f "wrangler dev" || true
+          sleep 2
+          npx wrangler dev -c wrangler.jsonc -c test/mock-engine/wrangler.jsonc --port 8788 \
+            --var GITHUB_ISSUES_TOKEN:test-token --var GITHUB_API_URL:http://127.0.0.1:8799 > /tmp/gateway-report.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8788/ > /dev/null && break; sleep 1; done
+          node ../../scripts/report_issue_test.mjs http://127.0.0.1:8788 || { cat /tmp/gateway-report.log; exit 1; }
 
   workers-e2e:
     name: Workers end to end (TS gateway -> Python engine in workerd)

@@ -28,7 +28,14 @@ def test_tools_match_the_hosted_service():
             return (await client.list_tools()).tools
 
     tools = {tool.name: tool for tool in anyio.run(run)}
-    assert sorted(tools) == ["convert_units", "describe_calculation", "ping", "run_calculation", "search_calculations"]
+    assert sorted(tools) == [
+        "convert_units",
+        "describe_calculation",
+        "ping",
+        "report_issue",
+        "run_calculation",
+        "search_calculations",
+    ]
     schema = tools["run_calculation"].input_schema
     assert schema["required"] == ["calculation_id", "inputs"]
     assert all(tool.annotations.read_only_hint for tool in tools.values())
@@ -49,6 +56,23 @@ def test_search_describe_run_round_trip():
     )
     assert not is_error and ran["results"]["stress_area"]["value"] == pytest.approx(84.2665 / 645.16, rel=1e-5)
     assert ran["result_hash"].startswith("sha256:")
+
+
+def test_report_issue_returns_a_link_and_sends_nothing():
+    is_error, report = _call(
+        "report_issue",
+        {
+            "summary": "Hint for a missing unit is unclear",
+            "category": "documentation",
+            "calculation_id": "mechanical/B-01",
+            "inputs": {"nominal_diameter": "12.3456 mm"},
+        },
+    )
+    assert not is_error and report["submitted"] is False
+    assert report["submit_url"].startswith("https://github.com/calcbasis/calcbasis/issues/new?")
+    assert report["inputs_attached"] is False and "12.3456" not in report["issue_body"]
+    is_error, refused = _call("report_issue", {"summary": "x", "category": "wrong_result"})
+    assert is_error and refused["error"]["code"] == "missing_input"
 
 
 def test_table_inputs_pass_through():

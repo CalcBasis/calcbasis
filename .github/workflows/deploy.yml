@@ -113,6 +113,20 @@ jobs:
         run: |
           npm ci
           if [ "$TARGET" = "production" ]; then npx wrangler deploy --env=""; else npx wrangler deploy --env staging; fi
+      - name: Give the gateway the token for filing problem reports
+        if: steps.secrets.outputs.ready == 'true'
+        working-directory: workers/gateway
+        env:
+          ISSUE_REPORTS_GITHUB_TOKEN: ${{ secrets.ISSUE_REPORTS_GITHUB_TOKEN }}
+        run: |
+          # Without the secret, report_issue still works: it returns a link for the user to submit.
+          if [ -z "$ISSUE_REPORTS_GITHUB_TOKEN" ]; then
+            echo "report_issue: no token, callers get a pre-filled link" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ "$TARGET" = "production" ]; then ENV=""; else ENV=staging; fi
+          printf '%s' "$ISSUE_REPORTS_GITHUB_TOKEN" | npx wrangler secret put GITHUB_ISSUES_TOKEN --env="$ENV"
+          echo "report_issue: files issues directly" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Smoke test and latency measurement
         if: steps.secrets.outputs.ready == 'true'
         run: |

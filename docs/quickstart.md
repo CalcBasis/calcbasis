@@ -27,7 +27,7 @@ enter the endpoint above. No authentication is needed.
 **Run it yourself instead:** see "Run it locally (stdio)" in the [README](../README.md) for the local
 stdio server, which needs no network access.
 
-## The five tools
+## The tools
 
 | Tool | What it is for |
 | --- | --- |
@@ -35,6 +35,7 @@ stdio server, which needs no network access.
 | `describe_calculation` | Inputs with units and limits, outputs, formulas, assumptions, limitations and sources. |
 | `run_calculation` | Run one calculation. Returns results, warnings, the sources and a `result_hash`. |
 | `convert_units` | Convert a value between compatible units. |
+| `report_issue` | Report a problem to the maintainers. See [reporting-problems.md](reporting-problems.md). |
 | `ping` | Check that the engine answers, and which catalog it serves. |
 
 ## Prompts to try

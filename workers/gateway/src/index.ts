@@ -3,11 +3,13 @@
  *
  * A thin TypeScript Worker that speaks MCP (Streamable HTTP, stateless) and forwards every tool
  * call to the Python engine Worker through a Service Binding. All engineering logic lives in the
- * engine; the gateway owns transport, and later authentication, rate limiting and metering.
+ * engine; the gateway owns transport, filing problem reports, and later authentication, rate
+ * limiting and metering.
  */
 import { McpServer } from "@modelcontextprotocol/server";
 import { createMcpHandler } from "agents/mcp/server";
 import { z } from "zod";
+import { type ReportEnv, fileReport, reportLimited } from "./report";
 
 const SERVER_VERSION = "0.1.0";
 
@@ -19,7 +21,7 @@ interface EngineRpc {
 	call(method: string, paramsJson: string): Promise<string>;
 }
 
-interface GatewayEnv {
+interface GatewayEnv extends ReportEnv {
 	ENGINE: EngineRpc;
 	ENVIRONMENT?: string;
 }
@@ -61,7 +63,7 @@ function compact(params: Record<string, unknown>): Record<string, unknown> {
 	return Object.fromEntries(Object.entries(params).filter(([, value]) => value !== undefined));
 }
 
-function createServer(env: GatewayEnv) {
+function createServer(env: GatewayEnv, request: Request) {
 	const server = new McpServer({ name: "calcbasis", version: SERVER_VERSION });
 
 	server.registerTool(
@@ -149,6 +151,73 @@ function createServer(env: GatewayEnv) {
 	);
 
 	server.registerTool(
+		"report_issue",
+		{
+			description:
+				"Report a problem with CalcBasis to its maintainers: a result that disagrees with a trusted reference, a " +
+				"wrong formula or source, a case that was wrongly accepted or refused, a unit problem, unclear " +
+				"documentation, or a calculation that is missing. Use it whenever you or the user find such a problem; " +
+				"reports are how the calculations get corrected. The report becomes a PUBLIC GitHub issue, so write " +
+				"it in English if you can and leave out names, companies, project details and anything confidential. " +
+				"The inputs of the calculation are NOT attached unless the user has agreed to publish them: ask the " +
+				"user first, and only then pass inputs with user_consented_to_share_inputs = true. Afterwards give " +
+				"the user the issue link from the result.",
+			inputSchema: {
+				summary: z.string().describe("One line that says what is wrong (at most 120 characters)."),
+				category: z
+					.enum([
+						"wrong_result",
+						"wrong_formula_or_source",
+						"applicability",
+						"units",
+						"documentation",
+						"missing_calculation",
+						"other",
+					])
+					.describe("Kind of problem. 'wrong_result' also needs expected_value and expected_basis."),
+				calculation_id: z
+					.string()
+					.optional()
+					.describe("Calculation the report is about, for example 'mechanical/B-02-long'. Omit only for a missing calculation or a general remark."),
+				calculation_version: z.string().optional().describe("Version from the result. Omit for the latest."),
+				result_hash: z
+					.string()
+					.optional()
+					.describe("result_hash of the run_calculation result in question, copied unchanged."),
+				details: z
+					.string()
+					.optional()
+					.describe("What happened and why it is wrong, with the steps of your check (at most 4000 characters)."),
+				reported_value: z.string().optional().describe("Value CalcBasis returned, with unit, for example '93.1 N*m'."),
+				expected_value: z.string().optional().describe("Value you expected, with unit."),
+				expected_basis: z
+					.string()
+					.optional()
+					.describe("Where the expected value comes from: standard and clause, textbook and page, hand calculation, or another tool."),
+				inputs: z
+					.record(z.string(), z.unknown())
+					.optional()
+					.describe("Inputs that reproduce the problem. Published only together with user_consented_to_share_inputs = true."),
+				user_consented_to_share_inputs: z
+					.boolean()
+					.default(false)
+					.describe("True only if the user explicitly agreed to publish the inputs in a public issue."),
+				client: z.string().optional().describe("Name of the reporting agent or application, for example 'Claude Code'."),
+			},
+		},
+		async (report) => {
+			const limited = await reportLimited(env, request);
+			if (limited) return toolResult(limited);
+			const prepared = await callEngine(
+				env,
+				"prepare_issue_report",
+				compact({ ...report, channel: `hosted-${env.ENVIRONMENT ?? "unknown"}` }),
+			);
+			return toolResult(await fileReport(env, prepared));
+		},
+	);
+
+	server.registerTool(
 		"ping",
 		{
 			description: "Check that the CalcBasis gateway and calculation engine are reachable. Returns versions.",
@@ -183,7 +252,7 @@ export default {
 		const url = new URL(request.url);
 
 		if (url.pathname === "/mcp") {
-			const handler = createMcpHandler(() => createServer(env), { route: "/mcp" });
+			const handler = createMcpHandler(() => createServer(env, request), { route: "/mcp" });
 			return handler(request, env, ctx);
 		}
 

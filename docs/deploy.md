@@ -64,6 +64,29 @@ python3 scripts/bundle_engine.py
 node scripts/mcp_smoke.mjs http://127.0.0.1:8787
 ```
 
+## Letting the gateway file problem reports
+
+The `report_issue` tool turns a report from an agent into a public issue in this repository (see
+[reporting-problems.md](reporting-problems.md)). Without a token the tool still answers: it returns a link to
+the pre-filled issue form, and the user submits it. To let the gateway file the issue itself:
+
+1. Create a fine-grained personal access token on GitHub: profile picture, **Settings**, **Developer
+   settings**, **Personal access tokens**, **Fine-grained tokens**, **Generate new token**.
+   - Resource owner: the organization that owns the repository.
+   - Repository access: **Only select repositories**, and pick this repository alone.
+   - Permissions: **Repository permissions**, **Issues**: **Read and write**. Nothing else (GitHub adds
+     read access to metadata by itself).
+   - Issues filed with the token appear under the account that created it. A separate bot account keeps
+     them apart from a person's own issues.
+2. Add it as the repository secret `ISSUE_REPORTS_GITHUB_TOKEN` (**Settings**, **Secrets and variables**,
+   **Actions**). Do not paste it anywhere else.
+3. The next deployment copies it into the gateway as the Worker secret `GITHUB_ISSUES_TOKEN`.
+
+Limits that keep the tracker usable: three reports a minute from one address (the `REPORT_LIMITER` binding in
+`workers/gateway/wrangler.jsonc`), 40 issues in any 24 hours over all callers and no second issue for a report
+that is already open (`workers/gateway/src/report.ts`), and length limits on every field
+(`calcbasis/issue_report.py`). Past a limit the caller gets the link instead.
+
 ## Loading a pack from outside this repository
 
 The engine can load packs that are not part of this repository (for example a closed-tier pack kept in a
