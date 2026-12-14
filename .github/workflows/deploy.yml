@@ -13,9 +13,9 @@ on:
         options: [staging, production]
         default: staging
       closed_pack:
-        description: Also deploy the closed-tier pack from the private repository (off unless ticked)
+        description: Also deploy the closed-tier pack from the private repository
         type: boolean
-        default: false
+        default: true
       closed_pack_ref:
         description: Branch, tag or commit of the private repository to deploy
         type: string
@@ -32,8 +32,9 @@ env:
   TARGET: ${{ inputs.environment || 'staging' }}
   CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
   CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-  # Only a manual run can ask for the closed-tier pack; a push to main never includes it.
-  WITH_CLOSED_PACK: ${{ inputs.closed_pack && '1' || '' }}
+  # The closed-tier pack is deployed with every push to main, and with a manual run unless unticked.
+  # Without the read token (for example in a fork) the open packs are deployed alone.
+  WANT_CLOSED_PACK: ${{ (github.event_name == 'push' || inputs.closed_pack) && '1' || '' }}
 
 jobs:
   deploy:
@@ -64,12 +65,30 @@ jobs:
         run: |
           uv sync --locked
           uv run pytest
-      - name: Fetch the closed-tier pack (manual runs that ask for it only)
-        if: steps.secrets.outputs.ready == 'true' && inputs.closed_pack
+      - name: Decide whether the closed-tier pack is deployed
+        id: closed
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          CALCBASIS_PRO_READ_TOKEN: ${{ secrets.CALCBASIS_PRO_READ_TOKEN }}
+        run: |
+          if [ -n "$WANT_CLOSED_PACK" ] && [ -n "$CALCBASIS_PRO_READ_TOKEN" ]; then
+            echo "WITH_CLOSED_PACK=1" >> "$GITHUB_ENV"
+            echo "include=true" >> "$GITHUB_OUTPUT"
+            echo "Closed-tier pack: included" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            if [ -n "$WANT_CLOSED_PACK" ]; then
+              echo "::warning::CALCBASIS_PRO_READ_TOKEN is not set. Deploying the open packs only."
+            fi
+            echo "WITH_CLOSED_PACK=" >> "$GITHUB_ENV"
+            echo "include=false" >> "$GITHUB_OUTPUT"
+            echo "Closed-tier pack: not included" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Fetch the closed-tier pack
+        if: steps.secrets.outputs.ready == 'true' && steps.closed.outputs.include == 'true'
         uses: actions/checkout@v4
         with:
           repository: CalcBasis/calcbasis-pro
-          ref: ${{ inputs.closed_pack_ref }}
+          ref: ${{ inputs.closed_pack_ref || 'main' }}
           token: ${{ secrets.CALCBASIS_PRO_READ_TOKEN }}
           path: calcbasis-pro
           persist-credentials: false
