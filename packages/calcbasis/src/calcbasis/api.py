@@ -35,13 +35,20 @@ def _safe(fn: Callable[[], dict[str, Any]]) -> dict[str, Any]:
         }
 
 
+# Bump when the behaviour of the API changes without any calculation id or version changing, so that
+# the fingerprint below still tells a new build from the one it replaces.
+API_REVISION = 2
+
+
 def catalog_fingerprint(registry: Registry | None = None) -> str:
-    """Short hash of every registered calculation id and version.
+    """Short hash of the API revision and every registered calculation id and version.
 
     Lets a deployment check that the build it just uploaded is the one answering.
     """
     reg = registry or default_registry
-    listing = "\n".join(f"{calc_id}@{version}" for calc_id in reg.ids() for version in reg.versions(calc_id))
+    listing = f"api@{API_REVISION}\n" + "\n".join(
+        f"{calc_id}@{version}" for calc_id in reg.ids() for version in reg.versions(calc_id)
+    )
     return hashlib.sha256(listing.encode("utf-8")).hexdigest()[:16]
 
 
