@@ -264,3 +264,11 @@ def test_percent_inputs_need_an_explicit_unit():
 def test_offset_temperatures_and_hydrogen_alias_convert():
     assert units.convert(100.0, "degC", "degF") == pytest.approx(212.0)
     assert units.convert(5.0, "ml/100g", "cm**3/kg") == pytest.approx(50.0)
+
+
+def test_ping_fingerprint_changes_when_the_catalog_changes(reg):
+    before = api.ping(reg)
+    assert before["calculations"] == 1 and len(before["catalog_fingerprint"]) == 16
+    assert api.ping(reg) == before
+    reg.register(_rect(version="1.1.0", factor=2.0))
+    assert api.ping(reg)["catalog_fingerprint"] != before["catalog_fingerprint"]

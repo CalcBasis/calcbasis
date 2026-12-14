@@ -74,13 +74,25 @@ jobs:
         if: steps.secrets.outputs.ready == 'true'
         run: |
           if [ "$TARGET" = "production" ]; then URL=https://mcp.calcbasis.com; else URL=https://staging-mcp.calcbasis.com; fi
-          # A new custom domain can take a moment to get its certificate.
-          for i in $(seq 1 30); do
-            if FIRST=$(curl -sf -o /dev/null -w '%{time_total}' "$URL/healthz"); then
-              echo "First successful request after deploy (includes cold start): ${FIRST}s" | tee -a "$GITHUB_STEP_SUMMARY"
-              break
+          # Wait until the build just uploaded is the one answering: a new custom domain can take a moment
+          # to get its certificate, and a new Worker version takes a moment to replace the old one everywhere.
+          EXPECTED=$(uv run python -c "import calcbasis_mechanical; from calcbasis import api; print(api.ping()['catalog_fingerprint'])")
+          LIVE=none
+          for i in $(seq 1 36); do
+            if BODY=$(curl -sf -w '\n%{time_total}' "$URL/healthz"); then
+              if [ -z "${FIRST:-}" ]; then
+                FIRST=$(echo "$BODY" | tail -n 1)
+                echo "First successful request after deploy (includes cold start): ${FIRST}s" | tee -a "$GITHUB_STEP_SUMMARY"
+              fi
+              LIVE=$(echo "$BODY" | head -n 1 | jq -r '.engine.catalog_fingerprint // "none"')
+              if [ "$LIVE" = "$EXPECTED" ]; then break; fi
             fi
             sleep 10
           done
+          if [ "$LIVE" != "$EXPECTED" ]; then
+            echo "::error::The deployed engine reports catalog $LIVE, expected $EXPECTED. The new version is not live."
+            exit 1
+          fi
+          echo "New engine version live after about $(( (i - 1) * 10 )) s (catalog $EXPECTED)" | tee -a "$GITHUB_STEP_SUMMARY"
           node scripts/measure.mjs "$URL" | tee -a "$GITHUB_STEP_SUMMARY"
           node scripts/mcp_smoke.mjs "$URL"
