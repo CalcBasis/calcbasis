@@ -1,0 +1,90 @@
+calculation: mechanical/W-15
+cases:
+  - id: W-15-V1
+    title: 6 mm fillet, 2 m long
+    kind: hand_calculation
+    source: >-
+      Hand calculation. A = 6²/2 = 18 mm². V = 18 × 2 000 = 36 000 mm³ = 3.6e-5 m³. Mass = 3.6e-5 × 7 850
+      = 0.2826 kg; per metre 0.1413 kg/m.
+    inputs:
+      joint_type: fillet
+      leg_size: {value: 6, unit: mm}
+      weld_length: {value: 2, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        cross_section: {value: 18, unit: mm**2, rel_tol: 1.0e-12}
+        volume: {value: 36000, unit: mm**3, rel_tol: 1.0e-12}
+        deposited_mass: {value: 0.2826, unit: kg, rel_tol: 1.0e-9}
+        mass_per_length: {value: 0.1413, unit: kg/m, rel_tol: 1.0e-9}
+  - id: W-15-V2
+    title: Single-V butt joint with root gap, root face, reinforcement and filler efficiency
+    kind: hand_calculation
+    source: >-
+      Hand calculation. t = 12, g = 2, c = 2 mm, α = 60°: gap 2 × 12 = 24 mm²; bevels (12 − 2)² × tan 30°
+      = 100 × 0.577350 = 57.7350 mm²; sum 81.7350 mm². Excess 1.15: 93.9953 mm². Per metre:
+      93.9953e-6 × 7 850 = 0.737863 kg. Filler at 60 % deposition: 1.22977 kg.
+    inputs:
+      joint_type: single_v
+      plate_thickness: {value: 12, unit: mm}
+      root_gap: {value: 2, unit: mm}
+      included_angle: {value: 60, unit: deg}
+      root_face: {value: 2, unit: mm}
+      weld_length: {value: 1, unit: m}
+      excess_factor: 1.15
+      deposition_efficiency: 0.6
+    expect:
+      results:
+        cross_section: {value: 93.9953, unit: mm**2, rel_tol: 1.0e-5}
+        deposited_mass: {value: 0.737863, unit: kg, rel_tol: 1.0e-5}
+        filler_mass: {value: 1.22977, unit: kg, rel_tol: 1.0e-5}
+  - id: W-15-V3
+    title: Double-V butt joint
+    kind: hand_calculation
+    source: >-
+      Hand calculation. t = 20, g = 3 mm, α = 60°, no root face: gap 60 mm²; two V's of depth 10 mm:
+      2 × 10² × tan 30° = 115.470 mm²; total 175.470 mm². Per metre 175.470e-6 × 7 850 = 1.37744 kg.
+    inputs:
+      joint_type: double_v
+      plate_thickness: {value: 20, unit: mm}
+      root_gap: {value: 3, unit: mm}
+      included_angle: {value: 60, unit: deg}
+      weld_length: {value: 1000, unit: mm}
+    expect:
+      results:
+        cross_section: {value: 175.470, unit: mm**2, rel_tol: 1.0e-5}
+        mass_per_length: {value: 1.37744, unit: kg/m, rel_tol: 1.0e-5}
+  - id: W-15-V4
+    title: Square butt joint is the gap times the thickness
+    kind: boundary
+    source: >-
+      Simplest butt joint. t = 6, g = 3 mm: A = 18 mm², the same as a 6 mm fillet, so 0.1413 kg/m.
+    inputs:
+      joint_type: square_butt
+      plate_thickness: {value: 6, unit: mm}
+      root_gap: {value: 3, unit: mm}
+      weld_length: {value: 500, unit: mm}
+    expect:
+      results:
+        cross_section: {value: 18, unit: mm**2, rel_tol: 1.0e-12}
+        mass_per_length: {value: 0.1413, unit: kg/m, rel_tol: 1.0e-9}
+        deposited_mass: {value: 0.07065, unit: kg, rel_tol: 1.0e-9}
+  - id: W-15-V5
+    title: V joint without its angle and gap is refused
+    kind: reject
+    inputs:
+      joint_type: single_v
+      plate_thickness: {value: 12, unit: mm}
+      weld_length: {value: 1, unit: m}
+    expect_error: missing_input
+  - id: W-15-V6
+    title: Root face as large as the plate is refused
+    kind: reject
+    inputs:
+      joint_type: single_v
+      plate_thickness: {value: 10, unit: mm}
+      root_gap: {value: 2, unit: mm}
+      included_angle: {value: 60, unit: deg}
+      root_face: {value: 10, unit: mm}
+      weld_length: {value: 1, unit: m}
+    expect_error: out_of_scope

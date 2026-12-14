@@ -1,0 +1,67 @@
+calculation: mechanical/W-12
+cases:
+  - id: W-12-V1
+    title: Ordinary weld that meets the rules
+    kind: hand_calculation
+    source: >-
+      Hand calculation. a = 6 mm: minimum length max(30, 6 × 6) = 36 mm; 100/36 = 2.77778. Long-joint
+      limit 150 × 6 = 900 mm; a 500 mm joint is below it, so the factor is 1.
+    inputs:
+      throat_thickness: {value: 6, unit: mm}
+      weld_length: {value: 100, unit: mm}
+      joint_length: {value: 500, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        minimum_length: {value: 36, unit: mm, rel_tol: 1.0e-12}
+        length_to_minimum: {value: 2.77778, rel_tol: 1.0e-5}
+        long_joint_limit: {value: 900, unit: mm, rel_tol: 1.0e-12}
+        long_joint_factor: {value: 1.0, rel_tol: 1.0e-12}
+  - id: W-12-V2
+    title: Long lap joint gets the reduction factor
+    kind: hand_calculation
+    source: >-
+      Hand calculation. a = 5 mm: limit 750 mm. L_j = 1 000 mm: β = 1.2 − 0.2 × 1 000/750 = 0.933333.
+      Minimum length max(30, 30) = 30 mm.
+    inputs:
+      throat_thickness: {value: 5, unit: mm}
+      weld_length: {value: 1000, unit: mm}
+      joint_length: {value: 1, unit: m}
+    expect:
+      warnings: [long_joint_reduction]
+      results:
+        minimum_length: {value: 30, unit: mm, rel_tol: 1.0e-12}
+        long_joint_limit: {value: 750, unit: mm, rel_tol: 1.0e-12}
+        long_joint_factor: {value: 0.933333, rel_tol: 1.0e-6}
+  - id: W-12-V3
+    title: Weld shorter than 30 mm is flagged
+    kind: boundary
+    source: >-
+      a = 4 mm: 6a = 24 mm, so the 30 mm floor governs. 25/30 = 0.833333; too_short_to_carry_load.
+    inputs:
+      throat_thickness: {value: 4, unit: mm}
+      weld_length: {value: 25, unit: mm}
+    expect:
+      warnings: [too_short_to_carry_load]
+      results:
+        minimum_length: {value: 30, unit: mm, rel_tol: 1.0e-12}
+        length_to_minimum: {value: 0.833333, rel_tol: 1.0e-6}
+  - id: W-12-V4
+    title: Throat below 3 mm is flagged
+    kind: boundary
+    source: >-
+      a = 2.5 mm is below the 3 mm minimum. Minimum length 30 mm; 60/30 = 2.
+    inputs:
+      throat_thickness: {value: 2.5, unit: mm}
+      weld_length: {value: 60, unit: mm}
+    expect:
+      warnings: [throat_below_minimum]
+      results:
+        length_to_minimum: {value: 2.0, rel_tol: 1.0e-12}
+  - id: W-12-V5
+    title: Zero throat is refused
+    kind: reject
+    inputs:
+      throat_thickness: {value: 0, unit: mm}
+      weld_length: {value: 60, unit: mm}
+    expect_error: out_of_scope

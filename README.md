@@ -52,11 +52,17 @@ cases, but have not yet been reviewed by an independent engineer.
 | `mechanical/W-05` | Butt weld stress |
 | `mechanical/W-06` | Required fillet weld size for a weld group |
 | `mechanical/W-07` | Carbon equivalents (CE, CET, Pcm) and preheat temperature |
+| `mechanical/W-10` | Fillet weld resistance, simplified method (EN 1993-1-8) |
+| `mechanical/W-11` | Fillet weld strength per unit length (AISC 360 / AWS D1.1) |
+| `mechanical/W-12` | Fillet weld size and length rules (EN 1993-1-8) |
+| `mechanical/W-14` | Heat input and cooling time t8/5 |
+| `mechanical/W-15` | Weld metal cross-section, volume and mass |
 
 Inputs, outputs, limits, sources and verification cases of every calculation are in the
 [capability catalog](CATALOG.md) ([`catalog.json`](catalog.json) for programs). The catalog also lists the
 closed-source calculations that the hosted service adds (joint stiffness and load factor, joint separation and
-slip, bolt fatigue, bolt groups, weld fatigue) and the ones that are planned.
+slip, embedding and thermal preload change, the complete bolted joint check, bolt fatigue, bolt groups, weld
+fatigue including variable-amplitude load spectra) and any that are planned.
 
 To try it from an AI assistant, see the [quick start](docs/quickstart.md). Two step-by-step sessions (a
 preloaded bolt in a tapped housing, a bracket welded on three sides) are in the

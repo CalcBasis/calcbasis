@@ -8,4 +8,9 @@ from . import (  # noqa: F401
     w05_butt_weld,
     w06_required_size,
     w07_carbon_equivalent,
+    w10_simplified_method,
+    w11_aisc_fillet_strength,
+    w12_fillet_rules,
+    w14_heat_input_cooling,
+    w15_weld_metal,
 )
