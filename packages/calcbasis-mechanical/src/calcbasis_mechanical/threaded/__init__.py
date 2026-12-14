@@ -12,5 +12,7 @@ from . import (  # noqa: F401
     b16_assembly_stress,
     b17_bearing_pressure,
     b18_tension_shear,
+    b19_en1993_bolt_resistance,
     b20_angle_tightening,
+    b21_hole_spacing_bearing,
 )

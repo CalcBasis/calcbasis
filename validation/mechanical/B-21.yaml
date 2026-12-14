@@ -1,0 +1,119 @@
+calculation: mechanical/B-21
+cases:
+  - id: B-21-V1
+    title: M20 in a 10 mm S235 plate, end bolt governs
+    kind: hand_calculation
+    source: >-
+      Hand calculation. d = 20, d_0 = 22, t = 10 mm, e_1 = 40, e_2 = 35, p_1 = 60, p_2 = 70 mm, f_u = 360,
+      f_ub = 800 MPa. Minima: 26.4, 26.4, 48.4, 52.8 mm, all met. k_1 = min(2.8 × 35/22 − 1.7,
+      1.4 × 70/22 − 1.7, 2.5) = min(2.7545, 2.7545, 2.5) = 2.5. End: α_b = 40/66 = 0.606061;
+      inner: 60/66 − 0.25 = 0.659091. k_1 f_u d t/γ = 2.5 × 360 × 20 × 10/1.25 = 144 000 N.
+      End 87 272.7 N, inner 94 909.1 N; the end bolt governs. Force 60 kN: 0.6875.
+    inputs:
+      bolt_diameter: {value: 20, unit: mm}
+      hole_diameter: {value: 22, unit: mm}
+      plate_thickness: {value: 10, unit: mm}
+      end_distance: {value: 40, unit: mm}
+      edge_distance: {value: 35, unit: mm}
+      pitch: {value: 60, unit: mm}
+      gauge: {value: 70, unit: mm}
+      plate_ultimate_strength: {value: 360, unit: MPa}
+      bolt_ultimate_strength: {value: 800, unit: MPa}
+      bearing_force: {value: 60, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        min_end_distance: {value: 26.4, unit: mm, rel_tol: 1.0e-9}
+        min_pitch: {value: 48.4, unit: mm, rel_tol: 1.0e-9}
+        min_gauge: {value: 52.8, unit: mm, rel_tol: 1.0e-9}
+        k1: {value: 2.5, rel_tol: 1.0e-12}
+        alpha_b_end: {value: 0.606061, rel_tol: 1.0e-5}
+        alpha_b_inner: {value: 0.659091, rel_tol: 1.0e-5}
+        bearing_resistance_end: {value: 87272.7, unit: N, rel_tol: 1.0e-5}
+        bearing_resistance_inner: {value: 94909.1, unit: N, rel_tol: 1.0e-5}
+        bearing_resistance: {value: 87272.7, unit: N, rel_tol: 1.0e-5}
+        utilization: {value: 0.6875, rel_tol: 1.0e-5}
+  - id: B-21-V2
+    title: Generous distances reach the upper limit 2.5 f_u d t
+    kind: boundary
+    source: >-
+      With e_1 ≥ 3 d_0 and e_2 ≥ 1.5 d_0 both factors are at their caps: α_b = 1, k_1 = 2.5.
+      d = 16, d_0 = 18, t = 8 mm, e_1 = 60, e_2 = 30 mm, f_u = 430 MPa:
+      2.5 × 430 × 16 × 8/1.25 = 110 080 N.
+    inputs:
+      bolt_diameter: {value: 16, unit: mm}
+      hole_diameter: {value: 18, unit: mm}
+      plate_thickness: {value: 8, unit: mm}
+      end_distance: {value: 60, unit: mm}
+      edge_distance: {value: 30, unit: mm}
+      plate_ultimate_strength: {value: 430, unit: MPa}
+      bolt_ultimate_strength: {value: 800, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        k1: {value: 2.5, rel_tol: 1.0e-12}
+        alpha_b_end: {value: 1.0, rel_tol: 1.0e-12}
+        bearing_resistance: {value: 110080, unit: N, rel_tol: 1.0e-9}
+  - id: B-21-V3
+    title: Bolt weaker than the plate limits α_b
+    kind: boundary
+    source: >-
+      Class 4.6 bolt (f_ub = 400 MPa) in S355 plate (f_u = 470 MPa): α_b = min(1, 400/470) = 0.851064.
+      Same geometry as V2: 0.851064 × 2.5 × 470 × 16 × 8/1.25 = 102 400 N.
+    inputs:
+      bolt_diameter: {value: 16, unit: mm}
+      hole_diameter: {value: 18, unit: mm}
+      plate_thickness: {value: 8, unit: mm}
+      end_distance: {value: 60, unit: mm}
+      edge_distance: {value: 30, unit: mm}
+      plate_ultimate_strength: {value: 470, unit: MPa}
+      bolt_ultimate_strength: {value: 400, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        alpha_b_end: {value: 0.851064, rel_tol: 1.0e-5}
+        bearing_resistance: {value: 102400, unit: N, rel_tol: 1.0e-6}
+  - id: B-21-V4
+    title: End distance and pitch below the minimum are flagged
+    kind: boundary
+    source: >-
+      d_0 = 22 mm: minimum end distance 26.4 mm and pitch 48.4 mm. With e_1 = 25 and p_1 = 45 mm both are
+      short. The numbers are still returned: α_b,end = 25/66 = 0.378788, k_1 = 2.5,
+      F_b,Rd,end = 0.378788 × 144 000 = 54 545.5 N.
+    inputs:
+      bolt_diameter: {value: 20, unit: mm}
+      hole_diameter: {value: 22, unit: mm}
+      plate_thickness: {value: 10, unit: mm}
+      end_distance: {value: 25, unit: mm}
+      edge_distance: {value: 35, unit: mm}
+      pitch: {value: 45, unit: mm}
+      plate_ultimate_strength: {value: 360, unit: MPa}
+      bolt_ultimate_strength: {value: 800, unit: MPa}
+    expect:
+      warnings: [below_minimum_spacing]
+      results:
+        bearing_resistance_end: {value: 54545.5, unit: N, rel_tol: 1.0e-5}
+  - id: B-21-V5
+    title: Hole smaller than the bolt is refused
+    kind: reject
+    inputs:
+      bolt_diameter: {value: 20, unit: mm}
+      hole_diameter: {value: 18, unit: mm}
+      plate_thickness: {value: 10, unit: mm}
+      end_distance: {value: 40, unit: mm}
+      edge_distance: {value: 35, unit: mm}
+      plate_ultimate_strength: {value: 360, unit: MPa}
+      bolt_ultimate_strength: {value: 800, unit: MPa}
+    expect_error: out_of_scope
+  - id: B-21-V6
+    title: Edge distance too small for the formula is refused
+    kind: reject
+    inputs:
+      bolt_diameter: {value: 20, unit: mm}
+      hole_diameter: {value: 22, unit: mm}
+      plate_thickness: {value: 10, unit: mm}
+      end_distance: {value: 40, unit: mm}
+      edge_distance: {value: 12, unit: mm}
+      plate_ultimate_strength: {value: 360, unit: MPa}
+      bolt_ultimate_strength: {value: 800, unit: MPa}
+    expect_error: out_of_scope

@@ -7,7 +7,7 @@
     "enterprise": "Closed source. Offered in the enterprise edition or private deployment package."
   },
   "counts": {
-    "available": 25,
+    "available": 27,
     "hosted": 8,
     "planned": 0
   },
@@ -2398,6 +2398,328 @@
       }
     },
     {
+      "id": "mechanical/B-19",
+      "name": "Bolt design resistances in shear and tension (EN 1993-1-8)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design resistances of one bolt to Eurocode 3: shear resistance per bolt (threads or shank in the shear plane, one or more shear planes), tension resistance, and, when a slip factor is given, the preloading force and the slip resistance of a preloaded joint. With the design forces it also returns the utilizations and the combined shear-and-tension check. The bolt strength comes from the property class. Bearing on the plate and the hole spacing rules are in mechanical/B-21.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "property_class",
+          "description": "Property class of the bolt. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "4.6",
+            "4.8",
+            "5.6",
+            "5.8",
+            "6.8",
+            "8.8",
+            "10.9"
+          ]
+        },
+        {
+          "name": "bolt_diameter",
+          "description": "Nominal bolt diameter d.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "soft_min": 12.0,
+            "soft_max": 36.0,
+            "unit": "mm",
+            "reason": "Structural bolting normally uses M12 to M36."
+          }
+        },
+        {
+          "name": "stress_area",
+          "description": "Tensile stress area of the thread, from mechanical/B-01.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_s",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          }
+        },
+        {
+          "name": "shear_plane",
+          "description": "threads: the shear plane passes through the threaded part (uses A_s). shank: it passes through the unthreaded shank (uses the gross area). No default: it depends on the bolt length and the grip.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "threads",
+            "shank"
+          ]
+        },
+        {
+          "name": "shear_planes",
+          "description": "Number of shear planes through the bolt.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 6.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Single shear, the lower resistance.",
+            "unit": "1"
+          }
+        },
+        {
+          "name": "head_type",
+          "description": "standard, or countersunk (lower tension resistance).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "standard",
+            "countersunk"
+          ],
+          "default": {
+            "value": "standard",
+            "reason": "Hexagon head bolts are the usual case."
+          }
+        },
+        {
+          "name": "partial_factor",
+          "description": "Partial factor γ_M2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M2",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "Recommended value of EN 1993-1-8; the National Annex may set another.",
+            "unit": "1"
+          }
+        },
+        {
+          "name": "slip_factor",
+          "description": "Slip factor μ of the faying surfaces, from tests or from the surface class (preloaded joints only).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "soft_min": 0.2,
+            "soft_max": 0.5,
+            "unit": "1",
+            "reason": "Surface classes A to D give 0.5 to 0.2."
+          }
+        },
+        {
+          "name": "friction_surfaces",
+          "description": "Number of friction surfaces.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 6.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "One friction surface, the lower resistance.",
+            "unit": "1"
+          }
+        },
+        {
+          "name": "hole_factor",
+          "description": "Factor k_s for the hole type: 1.0 for normal holes, lower for oversized and slotted holes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Normal round holes.",
+            "unit": "1"
+          }
+        },
+        {
+          "name": "slip_partial_factor",
+          "description": "Partial factor γ_M3 for slip at the ultimate limit state (use γ_M3,ser for a serviceability check).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M3",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "Recommended value of EN 1993-1-8 for the ultimate limit state.",
+            "unit": "1"
+          }
+        },
+        {
+          "name": "shear_force",
+          "description": "Design shear force on the bolt.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_v,Ed",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          }
+        },
+        {
+          "name": "tension_force",
+          "description": "Design tension in the bolt, including prying.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_t,Ed",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shear_resistance",
+          "description": "Design shear resistance of the bolt, all shear planes.",
+          "unit": "N",
+          "symbol": "F_v,Rd"
+        },
+        {
+          "name": "tension_resistance",
+          "description": "Design tension resistance.",
+          "unit": "N",
+          "symbol": "F_t,Rd"
+        },
+        {
+          "name": "slip_resistance",
+          "description": "Design slip resistance (when slip_factor is given).",
+          "unit": "N",
+          "symbol": "F_s,Rd"
+        },
+        {
+          "name": "preload_force",
+          "description": "Design preloading force 0.7 · f_ub · A_s (when slip_factor is given).",
+          "unit": "N",
+          "symbol": "F_p,C"
+        },
+        {
+          "name": "shear_utilization",
+          "description": "F_v,Ed / F_v,Rd.",
+          "unit": "1"
+        },
+        {
+          "name": "tension_utilization",
+          "description": "F_t,Ed / F_t,Rd.",
+          "unit": "1"
+        },
+        {
+          "name": "combined_utilization",
+          "description": "max(F_v,Ed / F_v,Rd + F_t,Ed / (1.4 · F_t,Rd), F_t,Ed / F_t,Rd).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "shear_factor",
+          "description": "α_v used.",
+          "unit": "1",
+          "symbol": "α_v"
+        },
+        {
+          "name": "ultimate_strength",
+          "description": "Nominal f_ub of the property class.",
+          "unit": "MPa",
+          "symbol": "f_ub"
+        },
+        {
+          "name": "shear_area",
+          "description": "Area in the shear plane.",
+          "unit": "mm**2"
+        }
+      ],
+      "formulas": [
+        "F_v,Rd = n · α_v · f_ub · A / γ_M2   (A = A_s through the threads, π·d²/4 through the shank)",
+        "α_v = 0.6 for classes 4.6, 5.6, 8.8 and for the shank; 0.5 for 4.8, 5.8, 6.8, 10.9 through the threads",
+        "F_t,Rd = k_2 · f_ub · A_s / γ_M2   (k_2 = 0.9; 0.63 countersunk)",
+        "F_p,C = 0.7 · f_ub · A_s,   F_s,Rd = k_s · n_f · μ · F_p,C / γ_M3"
+      ],
+      "assumptions": [
+        "f_ub is the nominal value of the property class, as EN 1993-1-8 uses it.",
+        "The slip resistance is for a joint without applied tension."
+      ],
+      "limitations": [
+        "Bearing resistance, punching shear of the plate and block tearing are not included (bearing: mechanical/B-21).",
+        "Long joints, packing plates and injection bolts are not covered.",
+        "Slip resistance under combined tension and shear is not covered.",
+        "Prying forces must already be in tension_force."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-8, Eurocode 3: Design of steel structures — Part 1-8: Design of joints",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "note": "Interaction criterion for combined shear and tension. Method cited; standard text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/B-01",
+        "mechanical/B-12",
+        "mechanical/B-18",
+        "mechanical/B-21"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/B-19.yaml"
+      }
+    },
+    {
       "id": "mechanical/B-20",
       "name": "Preload from the turn angle of the nut (elastic)",
       "version": "1.0.0",
@@ -2583,6 +2905,276 @@
           "reject": 3
         },
         "file": "validation/mechanical/B-20.yaml"
+      }
+    },
+    {
+      "id": "mechanical/B-21",
+      "name": "Hole spacing, edge distances and bearing resistance (EN 1993-1-8)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks the layout of bolt holes in a plate against the minimum end distance, edge distance, pitch and gauge of Eurocode 3, and returns the design bearing resistance of the plate at an end bolt and at an inner bolt. The bearing resistance depends on the layout, so both are done together. Distances are measured from hole centres; end distance and pitch are in the direction of the force, edge distance and gauge across it.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "bolt_diameter",
+          "description": "Nominal bolt diameter d.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Hole diameter d_0. No default: the clearance depends on the hole class.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 110.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the plate being checked.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "end_distance",
+          "description": "Hole centre to the end of the plate, in the direction of the force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "edge_distance",
+          "description": "Hole centre to the edge of the plate, across the force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "pitch",
+          "description": "Spacing of holes in the direction of the force (when there is more than one row).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "gauge",
+          "description": "Spacing of holes across the force (when there is more than one line).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "plate_ultimate_strength",
+          "description": "Ultimate tensile strength of the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 300.0,
+            "soft_max": 750.0,
+            "unit": "MPa",
+            "reason": "Structural steels S235 to S460 lie in this range."
+          }
+        },
+        {
+          "name": "bolt_ultimate_strength",
+          "description": "Ultimate tensile strength of the bolt (mechanical/B-10).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_ub",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 400.0,
+            "soft_max": 1000.0,
+            "unit": "MPa",
+            "reason": "Classes 4.6 to 10.9."
+          }
+        },
+        {
+          "name": "partial_factor",
+          "description": "Partial factor γ_M2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M2",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "Recommended value of EN 1993-1-8; the National Annex may set another.",
+            "unit": "1"
+          }
+        },
+        {
+          "name": "bearing_force",
+          "description": "Design force on the plate from one bolt.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_v,Ed",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bearing_resistance",
+          "description": "Governing design bearing resistance per bolt.",
+          "unit": "N",
+          "symbol": "F_b,Rd"
+        },
+        {
+          "name": "utilization",
+          "description": "bearing_force / bearing_resistance (when the force is given).",
+          "unit": "1"
+        },
+        {
+          "name": "bearing_resistance_end",
+          "description": "Bearing resistance at an end bolt.",
+          "unit": "N"
+        },
+        {
+          "name": "bearing_resistance_inner",
+          "description": "Bearing resistance at an inner bolt (when pitch is given).",
+          "unit": "N"
+        },
+        {
+          "name": "min_end_distance",
+          "description": "Minimum end distance, 1.2 · d_0.",
+          "unit": "mm"
+        },
+        {
+          "name": "min_edge_distance",
+          "description": "Minimum edge distance, 1.2 · d_0.",
+          "unit": "mm"
+        },
+        {
+          "name": "min_pitch",
+          "description": "Minimum pitch, 2.2 · d_0.",
+          "unit": "mm"
+        },
+        {
+          "name": "min_gauge",
+          "description": "Minimum gauge, 2.4 · d_0.",
+          "unit": "mm"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "k1",
+          "description": "Factor k_1 for the distances across the force.",
+          "unit": "1",
+          "symbol": "k_1"
+        },
+        {
+          "name": "alpha_b_end",
+          "description": "Factor α_b at an end bolt.",
+          "unit": "1"
+        },
+        {
+          "name": "alpha_b_inner",
+          "description": "Factor α_b at an inner bolt.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        "F_b,Rd = k_1 · α_b · f_u · d · t / γ_M2",
+        "α_b = min(α_d, f_ub / f_u, 1);   α_d = e_1 / (3·d_0) at an end bolt, p_1 / (3·d_0) − 1/4 at an inner bolt",
+        "k_1 = min(2.8 · e_2 / d_0 − 1.7, 1.4 · p_2 / d_0 − 1.7, 2.5)",
+        "minima: e_1, e_2 ≥ 1.2·d_0;   p_1 ≥ 2.2·d_0;   p_2 ≥ 2.4·d_0"
+      ],
+      "assumptions": [
+        "Normal round holes; the plate is in bearing in the direction of end_distance and pitch.",
+        "k_1 is taken for a bolt next to the edge, the lower value; it is used for all bolts."
+      ],
+      "limitations": [
+        "Maximum spacings (for corrosion and local buckling), staggered holes and slotted holes are not checked.",
+        "Block tearing and the net-section resistance of the plate are not included.",
+        "Single lap joints with one bolt row and countersunk bolts have further limits that are not applied."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-8, Eurocode 3: Design of steel structures — Part 1-8: Design of joints",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "note": "Interaction criterion for combined shear and tension. Method cited; standard text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/B-12",
+        "mechanical/B-19"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/B-21.yaml"
       }
     },
     {

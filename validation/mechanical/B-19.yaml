@@ -1,0 +1,114 @@
+calculation: mechanical/B-19
+cases:
+  - id: B-19-V1
+    title: M20 class 10.9 in double shear with tension and slip resistance
+    kind: hand_calculation
+    source: >-
+      Hand calculation. f_ub = 1 000 MPa, A_s = 245 mm², threads in the shear plane: α_v = 0.5.
+      F_v,Rd = 2 × 0.5 × 1 000 × 245/1.25 = 196 000 N. F_t,Rd = 0.9 × 1 000 × 245/1.25 = 176 400 N.
+      F_p,C = 0.7 × 1 000 × 245 = 171 500 N; F_s,Rd = 1 × 1 × 0.5 × 171 500/1.25 = 68 600 N.
+      Forces 100 kN and 80 kN: 0.510204 and 0.453515; combined 0.510204 + 0.453515/1.4 = 0.834143.
+    inputs:
+      property_class: "10.9"
+      bolt_diameter: {value: 20, unit: mm}
+      stress_area: {value: 245, unit: mm**2}
+      shear_plane: threads
+      shear_planes: 2
+      slip_factor: 0.5
+      shear_force: {value: 100, unit: kN}
+      tension_force: {value: 80, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        shear_resistance: {value: 196000, unit: N, rel_tol: 1.0e-9}
+        tension_resistance: {value: 176400, unit: N, rel_tol: 1.0e-9}
+        preload_force: {value: 171.5, unit: kN, rel_tol: 1.0e-9}
+        slip_resistance: {value: 68600, unit: N, rel_tol: 1.0e-9}
+        shear_utilization: {value: 0.510204, rel_tol: 1.0e-5}
+        tension_utilization: {value: 0.453515, rel_tol: 1.0e-5}
+        combined_utilization: {value: 0.834143, rel_tol: 1.0e-5}
+  - id: B-19-V2
+    title: Shank in the shear plane uses the gross area
+    kind: hand_calculation
+    source: >-
+      Hand calculation. M16 class 4.6, shank in the shear plane: A = π × 16²/4 = 201.062 mm², α_v = 0.6.
+      F_v,Rd = 0.6 × 400 × 201.062/1.25 = 38 603.9 N. F_t,Rd = 0.9 × 400 × 157/1.25 = 45 216 N.
+    inputs:
+      property_class: "4.6"
+      bolt_diameter: {value: 16, unit: mm}
+      stress_area: {value: 157, unit: mm**2}
+      shear_plane: shank
+    expect:
+      no_warnings: true
+      results:
+        shear_resistance: {value: 38603.9, unit: N, rel_tol: 1.0e-5}
+        tension_resistance: {value: 45216, unit: N, rel_tol: 1.0e-9}
+  - id: B-19-V3
+    title: Countersunk bolt and overload are reported
+    kind: boundary
+    source: >-
+      M20 class 8.8 countersunk: F_t,Rd = 0.63 × 800 × 245/1.25 = 98 784 N. Tension 120 kN: utilization
+      1.21477, resistance_exceeded warning.
+    inputs:
+      property_class: "8.8"
+      bolt_diameter: {value: 20, unit: mm}
+      stress_area: {value: 245, unit: mm**2}
+      shear_plane: threads
+      head_type: countersunk
+      tension_force: {value: 120, unit: kN}
+    expect:
+      warnings: [resistance_exceeded]
+      results:
+        tension_resistance: {value: 98784, unit: N, rel_tol: 1.0e-9}
+        tension_utilization: {value: 1.21477, rel_tol: 1.0e-5}
+  - id: B-19-V4
+    title: Slip resistance asked for a class that is not preloaded
+    kind: boundary
+    source: >-
+      M16 class 5.6 with a slip factor: F_p,C = 0.7 × 500 × 157 = 54 950 N, F_s,Rd = 0.3 × 54 950/1.25
+      = 13 188 N. The class_not_for_preloading warning must be present.
+    inputs:
+      property_class: "5.6"
+      bolt_diameter: {value: 16, unit: mm}
+      stress_area: {value: 157, unit: mm**2}
+      shear_plane: threads
+      slip_factor: 0.3
+    expect:
+      warnings: [class_not_for_preloading]
+      results:
+        slip_resistance: {value: 13188, unit: N, rel_tol: 1.0e-9}
+  - id: B-19-V5
+    title: Position of the shear plane must be stated
+    kind: reject
+    inputs:
+      property_class: "8.8"
+      bolt_diameter: {value: 20, unit: mm}
+      stress_area: {value: 245, unit: mm**2}
+    expect_error: missing_input
+  - id: B-19-V6
+    title: Class 12.9 is outside EN 1993-1-8
+    kind: reject
+    inputs:
+      property_class: "12.9"
+      bolt_diameter: {value: 20, unit: mm}
+      stress_area: {value: 245, unit: mm**2}
+      shear_plane: threads
+    expect_error: invalid_value
+  - id: B-19-P1
+    title: M20 class 8.8, tabulated resistances of non-preloaded bolts
+    kind: published
+    source: >-
+      SCI Publication P363, "Steel Building Design: Design Data" (the UK "Blue Book"), table of
+      non-preloaded class 8.8 hexagon head bolts: for M20 (tensile stress area 245 mm²) the tension
+      resistance is 141 kN and the single-shear resistance 94.1 kN. Recomputed: 0.9 × 800 × 245/1.25
+      = 141.1 kN and 0.6 × 800 × 245/1.25 = 94.08 kN.
+    inputs:
+      property_class: "8.8"
+      bolt_diameter: {value: 20, unit: mm}
+      stress_area: {value: 245, unit: mm**2}
+      shear_plane: threads
+    expect:
+      no_warnings: true
+      results:
+        tension_resistance: {value: 141, unit: kN, rel_tol: 2.0e-3}
+        shear_resistance: {value: 94.1, unit: kN, rel_tol: 1.0e-3}
