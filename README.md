@@ -41,6 +41,10 @@ cases, but have not yet been reviewed by an independent engineer.
 | `mechanical/W-01` | Fillet weld throat thickness and effective area |
 | `mechanical/W-02` | Weld group properties (welds treated as lines) |
 | `mechanical/W-03` | Combined stress in a fillet weld group |
+| `mechanical/W-04` | Fillet weld resistance check, directional method (EN 1993-1-8) |
+| `mechanical/W-05` | Butt weld stress |
+| `mechanical/W-06` | Required fillet weld size for a weld group |
+| `mechanical/W-07` | Carbon equivalents (CE, CET, Pcm) and preheat temperature |
 
 ## Try it locally
 

@@ -1,0 +1,104 @@
+calculation: mechanical/W-05
+cases:
+  - id: W-05-V1
+    title: Full-penetration weld under tension, shear and in-plane bending
+    kind: hand_calculation
+    source: >-
+      Hand calculation. t = 10 mm, L = 200 mm: A = 2 000 mm². N = 120 kN: 60 MPa. M = 2 kN·m:
+      6 × 2e6/(10 × 200²) = 30 MPa. σ = 90 MPa and 30 MPa at the two ends. V = 60 kN: τ = 30 MPa.
+      σ_eq = √(90² + 3 × 30²) = 103.923 MPa; utilization against 160 MPa = 0.649519.
+    inputs:
+      throat_thickness: {value: 10, unit: mm}
+      weld_length: {value: 200, unit: mm}
+      penetration: full
+      normal_force: {value: 120, unit: kN}
+      shear_force: {value: 60, unit: kN}
+      bending_moment: {value: 2, unit: kN*m}
+      allowable_stress: {value: 160, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        weld_area: {value: 2000, unit: mm**2, rel_tol: 1.0e-12}
+        normal_stress: {value: 90, unit: MPa, rel_tol: 1.0e-12}
+        normal_stress_max: {value: 90, unit: MPa, rel_tol: 1.0e-12}
+        normal_stress_min: {value: 30, unit: MPa, rel_tol: 1.0e-12}
+        shear_stress: {value: 30, unit: MPa, rel_tol: 1.0e-12}
+        equivalent_stress: {value: 103.923, unit: MPa, rel_tol: 1.0e-5}
+        utilization: {value: 0.649519, rel_tol: 1.0e-5}
+  - id: W-05-V2
+    title: Compression with bending, the compressive end governs
+    kind: hand_calculation
+    source: >-
+      Hand calculation. t = 8 mm, L = 150 mm: A = 1 200 mm². N = −150 kN: −125 MPa. M = 1 kN·m:
+      6 × 1e6/(8 × 150²) = 33.3333 MPa. Ends: −91.6667 MPa and −158.333 MPa; the latter governs. σ_eq = 158.333 MPa.
+    inputs:
+      throat_thickness: {value: 8, unit: mm}
+      weld_length: {value: 150, unit: mm}
+      penetration: full
+      normal_force: {value: -150, unit: kN}
+      bending_moment: {value: 1000, unit: N*m}
+    expect:
+      no_warnings: true
+      results:
+        normal_stress: {value: -158.333, unit: MPa, rel_tol: 1.0e-5}
+        normal_stress_max: {value: -91.6667, unit: MPa, rel_tol: 1.0e-5}
+        normal_stress_min: {value: -158.333, unit: MPa, rel_tol: 1.0e-5}
+        equivalent_stress: {value: 158.333, unit: MPa, rel_tol: 1.0e-5}
+  - id: W-05-V3
+    title: Partial penetration is computed on the stated throat and flagged
+    kind: boundary
+    source: >-
+      Partial-penetration case. Throat 6 mm, L = 100 mm, N = 60 kN: σ = 60 000/600 = 100 MPa.
+      The partial_penetration warning must be present.
+    inputs:
+      throat_thickness: {value: 6, unit: mm}
+      weld_length: {value: 100, unit: mm}
+      penetration: partial
+      normal_force: {value: 60, unit: kN}
+    expect:
+      warnings: [partial_penetration]
+      results:
+        normal_stress: {value: 100, unit: MPa, rel_tol: 1.0e-12}
+        equivalent_stress: {value: 100, unit: MPa, rel_tol: 1.0e-12}
+  - id: W-05-V4
+    title: Pure shear gives σ_eq = √3 · τ
+    kind: boundary
+    source: >-
+      Limit case with shear only. t = 10 mm, L = 100 mm, V = 100 kN: τ = 100 MPa, σ = 0, σ_eq = √3 × 100
+      = 173.205 MPa.
+    inputs:
+      throat_thickness: {value: 10, unit: mm}
+      weld_length: {value: 100, unit: mm}
+      penetration: full
+      shear_force: {value: -100, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        shear_stress: {value: 100, unit: MPa, rel_tol: 1.0e-12}
+        normal_stress: {value: 0.0, unit: MPa, abs_tol: 1.0e-12}
+        equivalent_stress: {value: 173.205, unit: MPa, rel_tol: 1.0e-5}
+  - id: W-05-V5
+    title: No load is refused
+    kind: reject
+    inputs:
+      throat_thickness: {value: 10, unit: mm}
+      weld_length: {value: 100, unit: mm}
+      penetration: full
+    expect_error: out_of_scope
+  - id: W-05-V6
+    title: Penetration type must be stated
+    kind: reject
+    inputs:
+      throat_thickness: {value: 10, unit: mm}
+      weld_length: {value: 100, unit: mm}
+      normal_force: {value: 60, unit: kN}
+    expect_error: missing_input
+  - id: W-05-V7
+    title: Moment given in a force unit is refused
+    kind: reject
+    inputs:
+      throat_thickness: {value: 10, unit: mm}
+      weld_length: {value: 100, unit: mm}
+      penetration: full
+      bending_moment: {value: 2, unit: kN}
+    expect_error: wrong_dimension

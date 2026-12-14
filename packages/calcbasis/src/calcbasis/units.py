@@ -40,6 +40,13 @@ _ALIASES = {
     "in-lb": "in*lbf",
     "ft-lbf": "ft*lbf",
     "in-lbf": "in*lbf",
+    "%": "percent",
+    "wt%": "percent",
+    "wt.%": "percent",
+    "ml/100g": "ml/hg",
+    "mL/100g": "ml/hg",
+    "ml/100 g": "ml/hg",
+    "mL/100 g": "ml/hg",
     "-": DIMENSIONLESS,
     "": DIMENSIONLESS,
     "1": DIMENSIONLESS,
@@ -151,11 +158,13 @@ def to_canonical(raw: Any, canonical_unit: str, *, param: str) -> tuple[float, d
 
     Returns the magnitude and an echo of what was given (for the audit trail).
     Raises ``missing_unit`` for a dimensioned parameter given without a unit (PRD FR-1).
+    A bare number is only accepted when the canonical unit is plain ``"1"``: a parameter
+    in percent must say so, because 0.2 and 0.2 % differ by a factor of 100.
     """
     number, unit_text = split_quantity(raw, param=param, example_unit=canonical_unit)
     target = _unit(canonical_unit)
     if unit_text is None:
-        if not target.dimensionless:
+        if not target.dimensionless or _ALIASES.get(canonical_unit, canonical_unit) != DIMENSIONLESS:
             raise CalcError(
                 errors.MISSING_UNIT,
                 f'Input "{param}" has no unit. Every dimensioned input must carry a unit.',

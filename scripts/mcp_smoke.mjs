@@ -126,6 +126,23 @@ if (!mock) {
 		weld.data,
 	);
 
+	const preheat = await tool("run_calculation", {
+		calculation_id: "mechanical/W-07",
+		inputs: {
+			carbon: "0.18 %",
+			manganese: "1.40 %",
+			silicon: "0.30 %",
+			plate_thickness: "40 mm",
+			hydrogen_content: "5 ml/100g",
+			heat_input: "1 kJ/mm",
+		},
+	});
+	check(
+		Math.abs(preheat.data.results?.preheat_temperature?.value - 119.361) < 0.001,
+		"preheat with percent and ml/100g units = 119.4 °C",
+		preheat.data,
+	);
+
 	const convert = await tool("convert_units", { value: 50, from_unit: "lbf*ft", to_unit: "N*m" });
 	check(Math.abs(convert.data.result?.value - 67.7909) < 0.001, "convert 50 lbf·ft = 67.79 N·m", convert.data);
 }

@@ -250,3 +250,17 @@ def test_table_soft_limit_warns_per_row(table_reg):
     result = run("test/polyline", {"runs": [{"dx": "1 mm"}, {"dx": "600 mm"}]}, registry=table_reg)
     assert [w["code"] for w in result["warnings"]] == ["outside_recommended_range"]
     assert "runs[1].dx" in result["warnings"][0]["message"]
+
+
+def test_percent_inputs_need_an_explicit_unit():
+    assert units.to_canonical("0.2 %", "percent", param="c")[0] == pytest.approx(0.2)
+    assert units.to_canonical({"value": 0.002, "unit": "1"}, "percent", param="c")[0] == pytest.approx(0.2)
+    with pytest.raises(CalcError) as exc:
+        units.to_canonical(0.2, "percent", param="c")
+    assert exc.value.code == "missing_unit"
+    assert units.to_canonical(0.2, "1", param="c")[0] == 0.2
+
+
+def test_offset_temperatures_and_hydrogen_alias_convert():
+    assert units.convert(100.0, "degC", "degF") == pytest.approx(212.0)
+    assert units.convert(5.0, "ml/100g", "cm**3/kg") == pytest.approx(50.0)
