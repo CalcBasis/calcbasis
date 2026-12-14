@@ -77,6 +77,9 @@ LOAD = {
 }
 
 
+LOADS_ONLY = {k: v for k, v in LOAD.items() if k != "throat_thickness"}
+
+
 def test_weld_stress_field_is_in_equilibrium_with_the_applied_load():
     """Integrate the stress field the calculation implies and compare with the applied force and moment."""
     from calcbasis.model import Context
@@ -174,3 +177,114 @@ def test_collinear_weld_takes_in_plane_moment_but_not_bending_about_its_axis():
     expected = 1000.0 / 500.0 + 1000.0 * 25.0 * 50.0 / (5.0 * 100.0**3 / 12.0)
     assert _values(on_line)["max_stress"] == pytest.approx(expected, rel=1e-9)
     assert _values(on_line)["location_x"] == pytest.approx(60.0)
+
+
+def test_required_size_reproduces_the_allowable_stress_when_fed_back_into_w03():
+    sized = _values(
+        api.run_calculation("mechanical/W-06", {"segments": L_SHAPE, **LOADS_ONLY, "allowable_stress": "120 MPa"})
+    )
+    check = _values(
+        api.run_calculation(
+            "mechanical/W-03",
+            {
+                "segments": L_SHAPE,
+                **LOADS_ONLY,
+                "throat_thickness": {"value": sized["required_throat"], "unit": "mm"},
+                "allowable_stress": "120 MPa",
+            },
+        )
+    )
+    assert check["max_stress"] == pytest.approx(120.0, rel=1e-12)
+    assert check["utilization"] == pytest.approx(1.0, rel=1e-12)
+    assert sized["required_leg_size"] == pytest.approx(sized["required_throat"] * math.sqrt(2))
+    throat = _values(
+        api.run_calculation(
+            "mechanical/W-01",
+            {
+                "leg_size": {"value": sized["required_leg_size"], "unit": "mm"},
+                "weld_length": "100 mm",
+                "end_condition": "full_size_ends",
+            },
+        )
+    )["throat_thickness"]
+    assert throat == pytest.approx(sized["required_throat"], rel=1e-12)
+
+
+def test_directional_method_is_never_less_strict_than_needed_and_matches_simplified_for_parallel_shear():
+    base = {"ultimate_strength": "430 MPa", "correlation_factor": 0.85}
+    strength = _values(api.run_calculation("mechanical/W-04", {**base, "shear_stress_parallel": "10 MPa"}))
+    fvw = strength["simplified_shear_strength"]
+    assert fvw == pytest.approx(430 / (math.sqrt(3) * 0.85 * 1.25))
+    # A throat stress equal to f_vw,d in any direction passes the directional check (the simplified method is safe).
+    for angle in range(0, 91, 15):
+        f = fvw * 0.999999
+        perp = f * math.cos(math.radians(angle))  # transverse part, split at 45° on the throat
+        result = _values(
+            api.run_calculation(
+                "mechanical/W-04",
+                {
+                    **base,
+                    "normal_stress_perpendicular": {"value": perp / math.sqrt(2), "unit": "MPa"},
+                    "shear_stress_perpendicular": {"value": perp / math.sqrt(2), "unit": "MPa"},
+                    "shear_stress_parallel": {"value": f * math.sin(math.radians(angle)), "unit": "MPa"},
+                },
+            )
+        )
+        assert result["utilization"] <= 1.0
+
+
+def test_directional_method_declares_the_default_partial_factor():
+    result = api.run_calculation(
+        "mechanical/W-04",
+        {"shear_stress_parallel": "100 MPa", "ultimate_strength": "360 MPa", "correlation_factor": 0.8},
+    )
+    assert [(d["param"], d["value"]) for d in result["defaults_used"]] == [("partial_factor", 1.25)]
+
+
+def test_butt_weld_sign_of_moment_and_shear_does_not_matter():
+    base = {"throat_thickness": "10 mm", "weld_length": "200 mm", "penetration": "full", "normal_force": "50 kN"}
+    a = _values(api.run_calculation("mechanical/W-05", {**base, "bending_moment": "1 kN*m", "shear_force": "20 kN"}))
+    b = _values(api.run_calculation("mechanical/W-05", {**base, "bending_moment": "-1 kN*m", "shear_force": "-20 kN"}))
+    assert a["equivalent_stress"] == pytest.approx(b["equivalent_stress"], rel=1e-15)
+
+
+COMPOSITION = {"carbon": "0.18 %", "manganese": "1.4 %", "silicon": "0.3 %"}
+WELDING = {"plate_thickness": "40 mm", "hydrogen_content": "5 ml/100g", "heat_input": "1 kJ/mm"}
+
+
+def test_carbon_equivalent_accepts_fractions_and_other_units_but_not_bare_numbers():
+    percent = _values(api.run_calculation("mechanical/W-07", {**COMPOSITION, **WELDING}))
+    fraction = api.run_calculation(
+        "mechanical/W-07",
+        {
+            "carbon": {"value": 0.0018, "unit": "1"},
+            "manganese": {"value": 14000, "unit": "ppm"},
+            "silicon": "0.3 wt%",
+            "plate_thickness": "0.04 m",
+            "hydrogen_content": {"value": 50, "unit": "cm**3/kg"},
+            "heat_input": "1000 J/mm",
+        },
+        output_units={"preheat_temperature": "degF", "ce_iiw": "1"},
+    )
+    assert fraction["status"] == "ok", fraction
+    assert fraction["results"]["ce_iiw"]["value"] == pytest.approx(percent["ce_iiw"] / 100.0)
+    assert fraction["results"]["preheat_temperature"]["value"] == pytest.approx(
+        percent["preheat_temperature"] * 1.8 + 32
+    )
+    bare = api.run_calculation("mechanical/W-07", {**COMPOSITION, "carbon": 0.18})
+    assert bare["error"]["code"] == "missing_unit" and "percent" in bare["error"]["hint"]
+
+
+def test_preheat_rises_with_thickness_hydrogen_and_carbon_and_falls_with_heat_input():
+    base = _values(api.run_calculation("mechanical/W-07", {**COMPOSITION, **WELDING}))["preheat_temperature"]
+
+    def preheat(**changes):
+        return _values(api.run_calculation("mechanical/W-07", {**COMPOSITION, **WELDING, **changes}))[
+            "preheat_temperature"
+        ]
+
+    assert preheat(plate_thickness="60 mm") > base
+    assert preheat(hydrogen_content="10 ml/100g") > base
+    assert preheat(carbon="0.20 %") > base
+    assert preheat(heat_input="2 kJ/mm") < base
+    assert "preheat_temperature" not in api.run_calculation("mechanical/W-07", COMPOSITION)["results"]

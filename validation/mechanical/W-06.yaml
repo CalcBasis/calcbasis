@@ -1,0 +1,124 @@
+calculation: mechanical/W-06
+cases:
+  - id: W-06-V1
+    title: Two parallel welds with an eccentric in-plane load, allowable 100 MPa
+    kind: hand_calculation
+    source: >-
+      Hand calculation, same joint as W-03-V1 with unit throat. A_u = 400 mm, J_u = d(3b² + d²)/6 = 2 333 333 mm³.
+      Direct shear 20 000/400 = 50 N/mm; torsion 5e6 × 100/2 333 333 = 214.286 N/mm (x) and
+      5e6 × 50/2 333 333 = 107.143 N/mm (y). q_max = √(214.286² + 157.143²) = 265.730 N/mm.
+      a_req = 265.730/100 = 2.65730 mm; z_req = √2 × 2.65730 = 3.75798 mm. Below 3 mm, so the minimum-size
+      warning must be present.
+    inputs:
+      segments:
+        - {x1: "0 mm", y1: "0 mm", x2: "0 mm", y2: "200 mm"}
+        - {x1: "100 mm", y1: "0 mm", x2: "100 mm", y2: "200 mm"}
+      force_y: {value: -20, unit: kN}
+      load_point_x: {value: 300, unit: mm}
+      load_point_y: {value: 100, unit: mm}
+      allowable_stress: {value: 100, unit: MPa}
+    expect:
+      warnings: [below_minimum_size]
+      results:
+        max_force_per_length: {value: 265.730, unit: N/mm, rel_tol: 1.0e-5}
+        required_throat: {value: 2.65730, unit: mm, rel_tol: 1.0e-5}
+        required_leg_size: {value: 3.75798, unit: mm, rel_tol: 1.0e-5}
+        total_length: {value: 400, unit: mm, rel_tol: 1.0e-12}
+  - id: W-06-V2
+    title: C-shaped bracket weld, allowable 90 MPa
+    kind: cross_check
+    source: >-
+      Closed-form channel-weld properties (x̄ = 15 mm, J_u = 666 000 mm³, L = 240 mm). F_y = −15 kN at x = 200:
+      M_z = −2 775 N·m. At the flange tips: q_x = 2.775e6 × 60/666 000 = 250 N/mm,
+      q_y = 15 000/240 + 2.775e6 × 45/666 000 = 62.5 + 187.5 = 250 N/mm; q_max = 353.553 N/mm.
+      a_req = 353.553/90 = 3.92837 mm; z_req = 5.55556 mm. Consistent with W-03-V5 (70.711 MPa at a = 5 mm).
+    inputs:
+      segments:
+        - {x1: "60 mm", y1: "0 mm", x2: "0 mm", y2: "0 mm"}
+        - {x1: "0 mm", y1: "0 mm", x2: "0 mm", y2: "120 mm"}
+        - {x1: "0 mm", y1: "120 mm", x2: "60 mm", y2: "120 mm"}
+      force_y: {value: -15, unit: kN}
+      load_point_x: {value: 200, unit: mm}
+      load_point_y: {value: 60, unit: mm}
+      allowable_stress: {value: 90, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        max_force_per_length: {value: 353.553, unit: N/mm, rel_tol: 1.0e-5}
+        required_throat: {value: 3.92837, unit: mm, rel_tol: 1.0e-5}
+        required_leg_size: {value: 5.55556, unit: mm, rel_tol: 1.0e-5}
+        location_x: {value: 60, unit: mm, rel_tol: 1.0e-12}
+  - id: W-06-V3
+    title: Box weld under tension and bending, allowable 140 MPa
+    kind: hand_calculation
+    source: >-
+      Hand calculation, same joint as W-03-V2 with unit throat. L = 600 mm, I_x,u = 3 333 333 mm³.
+      q = 30 000/600 + 8e6 × 100/3 333 333 = 50 + 240 = 290 N/mm. a_req = 290/140 = 2.07143 mm; z_req = 2.92944 mm.
+    inputs:
+      segments:
+        - {x1: "0 mm", y1: "0 mm", x2: "100 mm", y2: "0 mm"}
+        - {x1: "100 mm", y1: "0 mm", x2: "100 mm", y2: "200 mm"}
+        - {x1: "100 mm", y1: "200 mm", x2: "0 mm", y2: "200 mm"}
+        - {x1: "0 mm", y1: "200 mm", x2: "0 mm", y2: "0 mm"}
+      force_z: {value: 30, unit: kN}
+      moment_x: {value: 8, unit: kN*m}
+      allowable_stress: {value: 140, unit: MPa}
+    expect:
+      warnings: [below_minimum_size, compression_carried_by_weld]
+      results:
+        max_force_per_length: {value: 290, unit: N/mm, rel_tol: 1.0e-9}
+        required_throat: {value: 2.07143, unit: mm, rel_tol: 1.0e-5}
+        required_leg_size: {value: 2.92944, unit: mm, rel_tol: 1.0e-5}
+  - id: W-06-V4
+    title: Required throat of exactly 3 mm gives no minimum-size warning
+    kind: boundary
+    source: >-
+      Edge of the minimum-size warning. Box weld, L = 600 mm, F_y = −27 kN through the centroid:
+      q = 27 000/600 = 45 N/mm everywhere. With 15 MPa allowable a_req = 3 mm exactly; z_req = 4.24264 mm.
+    inputs:
+      segments:
+        - {x1: "0 mm", y1: "0 mm", x2: "100 mm", y2: "0 mm"}
+        - {x1: "100 mm", y1: "0 mm", x2: "100 mm", y2: "200 mm"}
+        - {x1: "100 mm", y1: "200 mm", x2: "0 mm", y2: "200 mm"}
+        - {x1: "0 mm", y1: "200 mm", x2: "0 mm", y2: "0 mm"}
+      force_y: {value: -27, unit: kN}
+      allowable_stress: {value: 15, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        required_throat: {value: 3.0, unit: mm, rel_tol: 1.0e-12}
+        required_leg_size: {value: 4.24264, unit: mm, rel_tol: 1.0e-5}
+  - id: W-06-V5
+    title: Allowable stress must be given
+    kind: reject
+    inputs:
+      segments:
+        - {x1: "0 mm", y1: "0 mm", x2: "100 mm", y2: "0 mm"}
+        - {x1: "100 mm", y1: "0 mm", x2: "100 mm", y2: "200 mm"}
+        - {x1: "100 mm", y1: "200 mm", x2: "0 mm", y2: "200 mm"}
+        - {x1: "0 mm", y1: "200 mm", x2: "0 mm", y2: "0 mm"}
+      force_y: {value: -27, unit: kN}
+    expect_error: missing_input
+  - id: W-06-V6
+    title: No load is refused
+    kind: reject
+    inputs:
+      segments:
+        - {x1: "0 mm", y1: "0 mm", x2: "100 mm", y2: "0 mm"}
+        - {x1: "100 mm", y1: "0 mm", x2: "100 mm", y2: "200 mm"}
+        - {x1: "100 mm", y1: "200 mm", x2: "0 mm", y2: "200 mm"}
+        - {x1: "0 mm", y1: "200 mm", x2: "0 mm", y2: "0 mm"}
+      allowable_stress: {value: 100, unit: MPa}
+    expect_error: out_of_scope
+  - id: W-06-V7
+    title: Allowable stress without a unit is refused
+    kind: reject
+    inputs:
+      segments:
+        - {x1: "0 mm", y1: "0 mm", x2: "100 mm", y2: "0 mm"}
+        - {x1: "100 mm", y1: "0 mm", x2: "100 mm", y2: "200 mm"}
+        - {x1: "100 mm", y1: "200 mm", x2: "0 mm", y2: "200 mm"}
+        - {x1: "0 mm", y1: "200 mm", x2: "0 mm", y2: "0 mm"}
+      force_y: {value: -27, unit: kN}
+      allowable_stress: 100
+    expect_error: missing_unit

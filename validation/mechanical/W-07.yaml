@@ -1,0 +1,143 @@
+calculation: mechanical/W-07
+cases:
+  - id: W-07-V1
+    title: C-Mn steel, 40 mm plate, 5 ml/100 g hydrogen, 1 kJ/mm
+    kind: hand_calculation
+    source: >-
+      Hand calculation. C 0.18, Mn 1.40, Si 0.30 %. CE = 0.18 + 1.40/6 = 0.413333; CET = 0.18 + 0.14 = 0.32;
+      Pcm = 0.18 + 0.30/30 + 1.40/20 = 0.26. T_p = 697 × 0.32 + 160 × tanh(40/35) + 62 × 5^0.35
+      + (53 × 0.32 − 32) × 1 − 328 = 223.04 + 130.447 + 108.914 − 15.04 − 328 = 119.361 °C.
+      Elements not given are counted as zero, which must be flagged.
+    inputs:
+      carbon: "0.18 %"
+      manganese: "1.40 %"
+      silicon: {value: 0.30, unit: percent}
+      plate_thickness: {value: 40, unit: mm}
+      hydrogen_content: {value: 5, unit: ml/100g}
+      heat_input: {value: 1, unit: kJ/mm}
+    expect:
+      warnings: [elements_assumed_zero]
+      results:
+        ce_iiw: {value: 0.413333, unit: percent, rel_tol: 1.0e-5}
+        cet: {value: 0.32, unit: percent, rel_tol: 1.0e-9}
+        pcm: {value: 0.26, unit: percent, rel_tol: 1.0e-9}
+        preheat_temperature: {value: 119.361, unit: degC, rel_tol: 1.0e-5}
+  - id: W-07-V2
+    title: Full composition of a fine-grain steel, 60 mm plate, heat input in J/mm
+    kind: hand_calculation
+    source: >-
+      Hand calculation. C 0.16, Mn 1.45, Si 0.35, Cr 0.20, Mo 0.08, V 0.05, Ni 0.30, Cu 0.25, B 0.0005 %.
+      CE = 0.16 + 0.241667 + 0.33/5 + 0.55/15 = 0.504333; CET = 0.16 + 1.53/10 + 0.45/20 + 0.30/40 = 0.343;
+      Pcm = 0.16 + 0.011667 + 1.90/20 + 0.005 + 0.005333 + 0.005 + 0.0025 = 0.2845.
+      T_p = 697 × 0.343 + 160 × tanh(60/35) + 62 × 10^0.35 + (53 × 0.343 − 32) × 1.5 − 328 = 179.088 °C.
+    inputs:
+      carbon: "0.16 %"
+      manganese: "1.45 %"
+      silicon: "0.35 %"
+      chromium: "0.20 %"
+      molybdenum: "0.08 %"
+      vanadium: "0.05 %"
+      nickel: "0.30 %"
+      copper: "0.25 %"
+      boron: "0.0005 %"
+      plate_thickness: {value: 6, unit: cm}
+      hydrogen_content: {value: 10, unit: ml/100g}
+      heat_input: {value: 1500, unit: J/mm}
+    expect:
+      no_warnings: true
+      results:
+        ce_iiw: {value: 0.504333, unit: percent, rel_tol: 1.0e-5}
+        cet: {value: 0.343, unit: percent, rel_tol: 1.0e-9}
+        pcm: {value: 0.2845, unit: percent, rel_tol: 1.0e-9}
+        preheat_temperature: {value: 179.088, unit: degC, rel_tol: 1.0e-5}
+  - id: W-07-V3
+    title: Upper edge of the preheat formula's range of validity
+    kind: boundary
+    source: >-
+      Upper limits of the EN 1011-2 method B formula: CET = 0.25 + 2.5/10 = 0.5 %, d = 90 mm, HD = 20 ml/100 g,
+      Q = 0.5 kJ/mm. T_p = 348.5 + 160 × tanh(90/35) + 62 × 20^0.35 + (26.5 − 32) × 0.5 − 328 = 352.802 °C.
+      The result is returned; manganese above the stated composition range is flagged.
+    inputs:
+      carbon: "0.25 %"
+      manganese: "2.5 %"
+      plate_thickness: {value: 90, unit: mm}
+      hydrogen_content: {value: 20, unit: ml/100g}
+      heat_input: {value: 0.5, unit: kJ/mm}
+    expect:
+      warnings: [outside_recommended_range]
+      results:
+        cet: {value: 0.5, unit: percent, rel_tol: 1.0e-12}
+        preheat_temperature: {value: 352.802, unit: degC, rel_tol: 1.0e-5}
+  - id: W-07-V4
+    title: Lower edge of the range of validity gives no preheat
+    kind: boundary
+    source: >-
+      Lower limits of the formula: CET = 0.10 + 1.0/10 = 0.2 %, d = 10 mm, HD = 1 ml/100 g, Q = 4 kJ/mm.
+      T_p = 139.4 + 160 × tanh(10/35) + 62 × 1 + (10.6 − 32) × 4 − 328 = −167.690 °C, far below room temperature:
+      the no_preheat_indicated note must be present.
+    inputs:
+      carbon: "0.10 %"
+      manganese: "1.0 %"
+      plate_thickness: {value: 10, unit: mm}
+      hydrogen_content: {value: 1, unit: ml/100g}
+      heat_input: {value: 4, unit: kJ/mm}
+    expect:
+      warnings: [no_preheat_indicated]
+      results:
+        cet: {value: 0.2, unit: percent, rel_tol: 1.0e-12}
+        preheat_temperature: {value: -167.690, unit: degC, rel_tol: 1.0e-5}
+  - id: W-07-V5
+    title: Composition only, high carbon equivalent is flagged
+    kind: boundary
+    source: >-
+      Same composition as W-07-V2 without welding parameters: CE = 0.504333 % is above 0.45 %, so the
+      high_carbon_equivalent hint must be present and no preheat temperature is returned.
+    inputs:
+      carbon: "0.16 %"
+      manganese: "1.45 %"
+      silicon: "0.35 %"
+      chromium: "0.20 %"
+      molybdenum: "0.08 %"
+      vanadium: "0.05 %"
+      nickel: "0.30 %"
+      copper: "0.25 %"
+      boron: "0.0005 %"
+    expect:
+      warnings: [high_carbon_equivalent]
+      results:
+        ce_iiw: {value: 0.504333, unit: percent, rel_tol: 1.0e-5}
+  - id: W-07-V6
+    title: CET below the formula's range is refused when a preheat is requested
+    kind: reject
+    inputs:
+      carbon: "0.08 %"
+      manganese: "0.60 %"
+      plate_thickness: {value: 40, unit: mm}
+      hydrogen_content: {value: 5, unit: ml/100g}
+      heat_input: {value: 1, unit: kJ/mm}
+    expect_error: out_of_scope
+  - id: W-07-V7
+    title: Composition as a bare number is refused (0.18 or 0.18 % is ambiguous)
+    kind: reject
+    inputs:
+      carbon: 0.18
+      manganese: "1.40 %"
+    expect_error: missing_unit
+  - id: W-07-V8
+    title: Plate thicker than the formula covers is refused
+    kind: reject
+    inputs:
+      carbon: "0.18 %"
+      manganese: "1.40 %"
+      plate_thickness: {value: 120, unit: mm}
+      hydrogen_content: {value: 5, unit: ml/100g}
+      heat_input: {value: 1, unit: kJ/mm}
+    expect_error: out_of_scope
+  - id: W-07-V9
+    title: Incomplete welding parameters are refused
+    kind: reject
+    inputs:
+      carbon: "0.18 %"
+      manganese: "1.40 %"
+      plate_thickness: {value: 40, unit: mm}
+    expect_error: missing_input

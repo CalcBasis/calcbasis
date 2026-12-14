@@ -1,0 +1,117 @@
+calculation: mechanical/W-04
+cases:
+  - id: W-04-V1
+    title: General stress state, f_u = 360 MPa, β_w = 0.8, default γ_M2
+    kind: hand_calculation
+    source: >-
+      Hand calculation with the two directional-method conditions. σ_eq = √(100² + 3 × (100² + 50²)) = √47 500
+      = 217.945 MPa; f_u/(β_w γ_M2) = 360/(0.8 × 1.25) = 360 MPa, utilization 0.605403;
+      0.9 f_u/γ_M2 = 259.2 MPa, utilization 100/259.2 = 0.385802. Governing 0.605403.
+    inputs:
+      normal_stress_perpendicular: {value: 100, unit: MPa}
+      shear_stress_perpendicular: {value: 100, unit: MPa}
+      shear_stress_parallel: {value: 50, unit: MPa}
+      ultimate_strength: {value: 360, unit: MPa}
+      correlation_factor: 0.8
+    expect:
+      no_warnings: true
+      results:
+        equivalent_stress: {value: 217.945, unit: MPa, rel_tol: 1.0e-5}
+        design_strength: {value: 360, unit: MPa, rel_tol: 1.0e-12}
+        utilization_equivalent: {value: 0.605403, rel_tol: 1.0e-5}
+        normal_stress_limit: {value: 259.2, unit: MPa, rel_tol: 1.0e-12}
+        utilization_normal: {value: 0.385802, rel_tol: 1.0e-5}
+        utilization: {value: 0.605403, rel_tol: 1.0e-5}
+  - id: W-04-V2
+    title: Symmetric fillet loaded transversely, throat stress 120 MPa split at 45°
+    kind: hand_calculation
+    source: >-
+      Hand calculation. A transverse throat stress f = 120 MPa on a 45° throat gives σ⊥ = τ⊥ = 120/√2 = 84.8528 MPa,
+      so σ_eq = √(σ⊥² + 3τ⊥²) = 2σ⊥ = 169.706 MPa. f_u = 490 MPa, β_w = 0.9: strength = 490/(0.9 × 1.25)
+      = 435.556 MPa, utilization 0.389630.
+    inputs:
+      normal_stress_perpendicular: {value: 84.8528, unit: N/mm**2}
+      shear_stress_perpendicular: {value: 84.8528, unit: N/mm**2}
+      ultimate_strength: {value: 490, unit: MPa}
+      correlation_factor: 0.9
+    expect:
+      no_warnings: true
+      results:
+        equivalent_stress: {value: 169.706, unit: MPa, rel_tol: 1.0e-5}
+        design_strength: {value: 435.556, unit: MPa, rel_tol: 1.0e-5}
+        utilization: {value: 0.389630, rel_tol: 1.0e-5}
+  - id: W-04-V3
+    title: Pure longitudinal shear agrees with the simplified method
+    kind: cross_check
+    source: >-
+      Consistency of the two methods of EN 1993-1-8. For shear parallel to the weld axis only, the directional
+      condition √3·τ∥ ≤ f_u/(β_w γ_M2) is identical to the simplified method τ ≤ f_vw,d = f_u/(√3 β_w γ_M2)
+      = 360/(√3 × 0.8 × 1.25) = 207.846 MPa. With τ∥ = 207.84 MPa the utilization is 207.84/207.846 = 0.999971.
+    inputs:
+      shear_stress_parallel: {value: 207.84, unit: MPa}
+      ultimate_strength: {value: 360, unit: MPa}
+      correlation_factor: 0.8
+    expect:
+      no_warnings: true
+      results:
+        simplified_shear_strength: {value: 207.846, unit: MPa, rel_tol: 1.0e-6}
+        utilization: {value: 0.999971, rel_tol: 1.0e-6}
+        utilization_normal: {value: 0.0, abs_tol: 1.0e-12}
+  - id: W-04-V4
+    title: Normal-stress condition governs and fails
+    kind: boundary
+    source: >-
+      Second condition of the directional method. σ⊥ = 300 MPa alone: σ_eq/strength = 300/360 = 0.833333 passes,
+      but σ⊥/(0.9 f_u/γ_M2) = 300/259.2 = 1.15741 fails, so the governing utilization is 1.15741 with a warning.
+    inputs:
+      normal_stress_perpendicular: {value: 300, unit: MPa}
+      ultimate_strength: {value: 360, unit: MPa}
+      correlation_factor: 0.8
+    expect:
+      warnings: [resistance_exceeded]
+      results:
+        utilization_equivalent: {value: 0.833333, rel_tol: 1.0e-6}
+        utilization_normal: {value: 1.15741, rel_tol: 1.0e-5}
+        utilization: {value: 1.15741, rel_tol: 1.0e-5}
+  - id: W-04-V5
+    title: Explicit partial factor replaces the default
+    kind: boundary
+    source: >-
+      Non-default γ_M2 = 1.5 with f_u = 510 MPa, β_w = 0.9 and the stresses of W-04-V1:
+      strength = 510/(0.9 × 1.5) = 377.778 MPa, utilization 217.945/377.778 = 0.576913; limit 0.9 × 510/1.5 = 306 MPa.
+    inputs:
+      normal_stress_perpendicular: {value: 100, unit: MPa}
+      shear_stress_perpendicular: {value: 100, unit: MPa}
+      shear_stress_parallel: {value: 50, unit: MPa}
+      ultimate_strength: {value: 510, unit: MPa}
+      correlation_factor: 0.9
+      partial_factor: 1.5
+    expect:
+      no_warnings: true
+      results:
+        design_strength: {value: 377.778, unit: MPa, rel_tol: 1.0e-5}
+        normal_stress_limit: {value: 306, unit: MPa, rel_tol: 1.0e-12}
+        utilization: {value: 0.576913, rel_tol: 1.0e-5}
+  - id: W-04-V6
+    title: No stress given is refused
+    kind: reject
+    inputs:
+      ultimate_strength: {value: 360, unit: MPa}
+      correlation_factor: 0.8
+    expect_error: out_of_scope
+  - id: W-04-V7
+    title: Implausible correlation factor is refused
+    kind: reject
+    inputs:
+      shear_stress_parallel: {value: 100, unit: MPa}
+      ultimate_strength: {value: 360, unit: MPa}
+      correlation_factor: 0.3
+    expect_error: out_of_scope
+  - id: W-04-V8
+    title: Stress without a unit is refused
+    kind: reject
+    inputs:
+      shear_stress_parallel: 100
+      ultimate_strength: {value: 360, unit: MPa}
+      correlation_factor: 0.8
+    expect_error: missing_unit

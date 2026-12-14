@@ -28,6 +28,10 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/W-01",
         "mechanical/W-02",
         "mechanical/W-03",
+        "mechanical/W-04",
+        "mechanical/W-05",
+        "mechanical/W-06",
+        "mechanical/W-07",
     ]
     for calc_id in ids:
         info = api.describe_calculation(calc_id)

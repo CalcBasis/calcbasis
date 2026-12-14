@@ -11,22 +11,23 @@ from ._group import OWN_GEOMETRY, SEGMENTS, WELD_AS_LINE, line_group
 CALC_ID = "mechanical/W-03"
 
 
-def _reject(problem: str, hint: str) -> CalcError:
+def _reject(calc_id: str, problem: str, hint: str) -> CalcError:
     return CalcError(
         "out_of_scope",
-        f"{CALC_ID} does not apply to these inputs: {problem}. No result is returned.",
+        f"{calc_id} does not apply to these inputs: {problem}. No result is returned.",
         hint=hint,
         details={"violations": [problem]},
     )
 
 
-def _formula(v, ctx):
-    group = line_group(v["segments"], CALC_ID, ctx)
-    throat = v["throat_thickness"]
+def evaluate(v, ctx, throat: float, calc_id: str) -> dict[str, float]:
+    """Stress state of the weld group for a given throat (shared with mechanical/W-06)."""
+    group = line_group(v["segments"], calc_id, ctx)
     fx, fy, fz = (v[name] or 0.0 for name in ("force_x", "force_y", "force_z"))
     mx, my, mz = ((v[name] or 0.0) * 1000.0 for name in ("moment_x", "moment_y", "moment_z"))  # N·mm
     if not any((fx, fy, fz, mx, my, mz)):
         raise _reject(
+            calc_id,
             "all forces and moments are zero or missing",
             "Give at least one of force_x, force_y, force_z, moment_x, moment_y, moment_z.",
         )
@@ -67,6 +68,7 @@ def _formula(v, ctx):
         along = mx_c * ux + my_c * uy
         if abs(along) > 1e-9 * max(scale, 1e-12):
             raise _reject(
+                calc_id,
                 "all welds lie on one straight line and the loading produces a bending moment about that line "
                 f"({along / 1000.0:g} N·m), which a line weld cannot resist in this method",
                 "Add welds off that line (for example a weld on the other side or returns), or move the load so "
@@ -122,7 +124,15 @@ def _formula(v, ctx):
         "inertia_y": inertia_y,
         "product_of_inertia": inertia_xy,
         "polar_inertia": polar,
+        "total_length": group.length,
     }
+    return out
+
+
+def _formula(v, ctx):
+    out = evaluate(v, ctx, v["throat_thickness"], CALC_ID)
+    out.pop("total_length")
+    resultant = out["max_stress"]
     if v["allowable_stress"] is not None:
         out["utilization"] = resultant / v["allowable_stress"]
         if out["utilization"] > 1.0:
@@ -131,6 +141,21 @@ def _formula(v, ctx):
                 f"The largest weld stress is {out['utilization']:.2f} times the allowable stress given.",
             )
     return out
+
+
+def load_params() -> tuple[Param, ...]:
+    """Force, moment and load-point inputs (shared with mechanical/W-06)."""
+    return (
+        _force("force_x", "x", "shear in the joint plane"),
+        _force("force_y", "y", "shear in the joint plane"),
+        _force("force_z", "z", "normal to the joint plane, positive pulling the attached part away (tension)"),
+        _moment("moment_x", "x", "bending"),
+        _moment("moment_y", "y", "bending"),
+        _moment("moment_z", "z", "torsion in the joint plane"),
+        _load_point("load_point_x", "x", "the centroid of the weld group"),
+        _load_point("load_point_y", "y", "the centroid of the weld group"),
+        _load_point("load_point_z", "z (distance from the weld plane)", "0, the weld plane"),
+    )
 
 
 def _force(name: str, axis: str, meaning: str) -> Param:
@@ -211,15 +236,7 @@ register(
                 soft_max=30.0,
                 range_reason="Load-carrying fillet welds usually have throats between 3 mm and about 30 mm.",
             ),
-            _force("force_x", "x", "shear in the joint plane"),
-            _force("force_y", "y", "shear in the joint plane"),
-            _force("force_z", "z", "normal to the joint plane, positive pulling the attached part away (tension)"),
-            _moment("moment_x", "x", "bending"),
-            _moment("moment_y", "y", "bending"),
-            _moment("moment_z", "z", "torsion in the joint plane"),
-            _load_point("load_point_x", "x", "the centroid of the weld group"),
-            _load_point("load_point_y", "y", "the centroid of the weld group"),
-            _load_point("load_point_z", "z (distance from the weld plane)", "0, the weld plane"),
+            *load_params(),
             Param(
                 "allowable_stress",
                 "Allowable stress on the weld throat for this resultant. Optional and without default: it depends on "
@@ -272,7 +289,7 @@ register(
             "A group on one straight line cannot take bending about that line; such requests are refused.",
         ),
         sources=(WELD_AS_LINE, OWN_GEOMETRY),
-        related=("mechanical/W-01", "mechanical/W-02"),
+        related=("mechanical/W-01", "mechanical/W-02", "mechanical/W-04", "mechanical/W-06"),
         formula=_formula,
     )
 )
