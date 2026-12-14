@@ -1,6 +1,7 @@
 /**
- * Launch switch. While false, every page carries `noindex` so the preview
- * deployment stays out of search engines. Set to true in the same change
- * that attaches calcbasis.com in cloudflare.config.ts.
+ * Launch switch. While false, every page carries `noindex`. It is true now
+ * that calcbasis.com is attached in cloudflare.config.ts.
  */
-export const LAUNCHED = false;
+export const LAUNCHED = true;
+
+export const CONTACT_EMAIL = 'hello@calcbasis.com';
