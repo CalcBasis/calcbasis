@@ -70,7 +70,9 @@ function createServer(env: GatewayEnv) {
 			description:
 				"Find engineering calculations by keyword (English or Chinese), for example 'bolt preload torque' or " +
 				"'螺纹 应力截面积'. Returns ids, names and a summary of what each calculation covers and does not cover. " +
-				"Always start here, then call describe_calculation before run_calculation. An empty query lists everything.",
+				"Always start here, then call describe_calculation before run_calculation. An empty query lists everything. " +
+				"Each result has a tier (open, cloud, enterprise) and an availability: 'available' can be run now, " +
+				"'planned' is listed for information only and cannot be run yet.",
 			inputSchema: {
 				query: z.string().default("").describe("Keywords describing the engineering problem."),
 				limit: z.number().int().min(1).max(50).default(10).describe("Maximum number of results."),

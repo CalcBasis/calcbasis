@@ -35,6 +35,8 @@ jobs:
         run: uv run pytest
       - name: Verification report
         run: uv run python -m calcbasis.validation validation --pack calcbasis_mechanical | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Catalog is complete and up to date
+        run: uv run python -m calcbasis.catalog --pack calcbasis_mechanical --cases validation --check
       - name: Packages build
         run: |
           uv build --package calcbasis

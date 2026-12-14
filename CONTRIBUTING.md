@@ -33,6 +33,13 @@ covered by a new verification case and recorded in [ERRATA.md](ERRATA.md) with c
 
 CI runs lint, unit tests and all verification cases; a failing case blocks the merge.
 
+`CATALOG.md` and `catalog.json` are generated from the code and the verification cases. After adding or
+changing a calculation, regenerate them and commit the result (CI fails if they are out of date):
+
+```
+uv run python -m calcbasis.catalog --pack calcbasis_mechanical --cases validation
+```
+
 ## Contributor License Agreement
 
 CalcBasis is open core and dual licensed, which requires that the project holds the rights to

@@ -18,6 +18,7 @@ OUT_OF_SCOPE = "out_of_scope"
 UNKNOWN_CALCULATION = "unknown_calculation"
 VERSION_NOT_AVAILABLE = "version_not_available"
 UNKNOWN_OUTPUT = "unknown_output"
+NOT_AVAILABLE = "not_available"
 INTERNAL_ERROR = "internal_error"
 
 

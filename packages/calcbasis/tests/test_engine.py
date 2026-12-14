@@ -1,7 +1,19 @@
 import json
 
 import pytest
-from calcbasis import CalcError, Calculation, Check, Output, Param, Registry, Source, api, run, units
+from calcbasis import (
+    CalcError,
+    Calculation,
+    Check,
+    Output,
+    Param,
+    PlannedCalculation,
+    Registry,
+    Source,
+    api,
+    run,
+    units,
+)
 
 SRC = Source(title="Test source", license_status="own_derivation")
 
@@ -272,3 +284,29 @@ def test_ping_fingerprint_changes_when_the_catalog_changes(reg):
     assert api.ping(reg) == before
     reg.register(_rect(version="1.1.0", factor=2.0))
     assert api.ping(reg)["catalog_fingerprint"] != before["catalog_fingerprint"]
+
+
+def test_planned_entries_are_listed_described_and_refused(reg):
+    reg.register_planned(
+        PlannedCalculation(
+            id="test/rect-pro", name="Rectangle, advanced", tier="cloud", summary="More.", methods=("Geometry.",)
+        )
+    )
+    found = api.search_calculations("rectangle", registry=reg)
+    assert [(c["id"], c["availability"]) for c in found["calculations"]] == [
+        ("test/rect", "available"),
+        ("test/rect-pro", "planned"),
+    ]
+    assert found["total_available"] == 1 and found["total_planned"] == 1
+    described = api.describe_calculation("test/rect-pro", registry=reg)
+    assert (
+        described["status"] == "ok"
+        and described["availability"] == "planned"
+        and described["tier"] == "cloud"
+        and "inputs" not in described
+    )
+    refused = api.run_calculation("test/rect-pro", {"width": "1 mm"}, registry=reg)
+    assert refused["status"] == "error" and refused["error"]["code"] == "not_available" and refused["error"]["hint"]
+    assert api.ping(reg)["calculations"] == 1
+    with pytest.raises(ValueError):
+        reg.register_planned(PlannedCalculation(id="test/rect", name="x", tier="cloud", summary="x"))

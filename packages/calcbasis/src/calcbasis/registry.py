@@ -7,7 +7,7 @@ from typing import Any
 
 from . import errors
 from .errors import CalcError
-from .model import Calculation
+from .model import Calculation, PlannedCalculation
 
 
 def _version_key(version: str) -> tuple[int, ...]:
@@ -17,8 +17,23 @@ def _version_key(version: str) -> tuple[int, ...]:
 class Registry:
     def __init__(self) -> None:
         self._calcs: dict[str, dict[str, Calculation]] = {}
+        self._planned: dict[str, PlannedCalculation] = {}
+
+    def register_planned(self, entry: PlannedCalculation) -> PlannedCalculation:
+        if entry.id in self._calcs or entry.id in self._planned:
+            raise ValueError(f"{entry.id} is already registered.")
+        self._planned[entry.id] = entry
+        return entry
+
+    def planned(self) -> list[PlannedCalculation]:
+        return [self._planned[calc_id] for calc_id in sorted(self._planned)]
+
+    def planned_entry(self, calc_id: str) -> PlannedCalculation | None:
+        return self._planned.get(calc_id)
 
     def register(self, calc: Calculation) -> Calculation:
+        if calc.id in self._planned:
+            raise ValueError(f"{calc.id} is registered as planned; remove the planned entry first.")
         versions = self._calcs.setdefault(calc.id, {})
         if calc.version in versions:
             raise ValueError(f"{calc.id} version {calc.version} is already registered.")
@@ -33,6 +48,15 @@ class Registry:
 
     def get(self, calc_id: str, version: str | None = None) -> Calculation:
         versions = self._calcs.get(calc_id)
+        if not versions and calc_id in self._planned:
+            entry = self._planned[calc_id]
+            raise CalcError(
+                errors.NOT_AVAILABLE,
+                f"{calc_id} ({entry.name}) is planned for the {entry.tier} tier and cannot be run yet.",
+                hint="Call describe_calculation for what it will cover, or search_calculations for calculations "
+                "that are available now." + (" Related: " + ", ".join(entry.related) + "." if entry.related else ""),
+                details={"tier": entry.tier, "availability": "planned", "related": list(entry.related)},
+            )
         if not versions:
             matches = self.search(calc_id, limit=3)
             raise CalcError(
@@ -57,14 +81,19 @@ class Registry:
         return [self.get(calc_id) for calc_id in self.ids()]
 
     def search(self, query: str, limit: int = 10, pack: str | None = None) -> list[dict[str, Any]]:
-        """Keyword search over id, name, summary and keywords. Empty query lists everything."""
+        """Keyword search over id, name, summary and keywords. Empty query lists everything.
+
+        Planned entries are included and marked ``"availability": "planned"``; at equal relevance
+        the calculations that can be run come first.
+        """
         tokens = [t for t in re.split(r"[^0-9a-zA-Z一-鿿]+", query.lower()) if t]
-        scored: list[tuple[float, str, Calculation]] = []
-        for calc in self.latest():
+        scored: list[tuple[float, int, str, Calculation | PlannedCalculation]] = []
+        for calc in [*self.latest(), *self.planned()]:
+            rank = int(isinstance(calc, PlannedCalculation))
             if pack and calc.pack != pack:
                 continue
             if not tokens:
-                scored.append((0.0, calc.id, calc))
+                scored.append((0.0, rank, calc.id, calc))
                 continue
             fields = (
                 (calc.id.lower(), 4.0),
@@ -78,9 +107,9 @@ class Registry:
                     if token in text:
                         score += weight
             if score > 0:
-                scored.append((-score, calc.id, calc))
-        scored.sort(key=lambda item: (item[0], item[1]))
-        return [calc.summary_dict() for _, _, calc in scored[: max(1, limit)]]
+                scored.append((-score, rank, calc.id, calc))
+        scored.sort(key=lambda item: item[:3])
+        return [calc.summary_dict() for *_, calc in scored[: max(1, limit)]]
 
 
 default_registry = Registry()
@@ -89,3 +118,8 @@ default_registry = Registry()
 def register(calc: Calculation) -> Calculation:
     """Register a calculation in the default registry."""
     return default_registry.register(calc)
+
+
+def register_planned(entry: PlannedCalculation) -> PlannedCalculation:
+    """Register a planned (not yet runnable) catalog entry in the default registry."""
+    return default_registry.register_planned(entry)

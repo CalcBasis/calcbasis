@@ -46,6 +46,9 @@ cases, but have not yet been reviewed by an independent engineer.
 | `mechanical/W-06` | Required fillet weld size for a weld group |
 | `mechanical/W-07` | Carbon equivalents (CE, CET, Pcm) and preheat temperature |
 
+Inputs, outputs, limits, sources and verification cases of every calculation, and the calculations that are
+planned, are in the [capability catalog](CATALOG.md) ([`catalog.json`](catalog.json) for programs).
+
 ## Try it locally
 
 Requires [uv](https://docs.astral.sh/uv/).
