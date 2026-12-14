@@ -1,0 +1,99 @@
+calculation: mechanical/B-20
+cases:
+  - id: B-20-V1
+    title: 30 degrees after a 5 kN snug, M12 pitch, stiffness 250 and 1000 kN/mm
+    kind: hand_calculation
+    source: >-
+      Travel 30/360 x 1.75 = 0.145833 mm; compliance 1/250,000 + 1/1,000,000 = 5e-6 mm/N;
+      increase 0.145833/5e-6 = 29,166.7 N; preload 34,166.7 N; per degree 972.222 N;
+      bolt stretch 29,166.7/250,000 = 0.116667 mm; parts 0.0291667 mm.
+    inputs:
+      pitch: {value: 1.75, unit: mm}
+      bolt_stiffness: {value: 250, unit: kN/mm}
+      clamped_stiffness: {value: 1000, unit: kN/mm}
+      snug_preload: {value: 5, unit: kN}
+      angle: {value: 30, unit: deg}
+    expect:
+      warnings: [elastic_estimate]
+      results:
+        preload_increase: {value: 29166.7, unit: N, rel_tol: 1.0e-5}
+        preload: {value: 34166.7, unit: N, rel_tol: 1.0e-5}
+        preload_per_degree: {value: 972.222, unit: N/deg, rel_tol: 1.0e-5}
+        bolt_elongation: {value: 0.116667, unit: mm, rel_tol: 1.0e-5}
+        clamped_compression: {value: 0.0291667, unit: mm, rel_tol: 1.0e-5}
+  - id: B-20-V2
+    title: Angle needed for 40 kN, same joint
+    kind: hand_calculation
+    source: "Increase 35,000 N; travel 35,000 x 5e-6 = 0.175 mm; angle 0.175/1.75 x 360 = 36 degrees."
+    inputs:
+      pitch: {value: 1.75, unit: mm}
+      bolt_stiffness: {value: 250, unit: kN/mm}
+      clamped_stiffness: {value: 1000, unit: kN/mm}
+      snug_preload: {value: 5, unit: kN}
+      target_preload: {value: 40, unit: kN}
+    expect:
+      results:
+        angle: {value: 36, unit: deg, rel_tol: 1.0e-9}
+        bolt_elongation: {value: 0.14, unit: mm, rel_tol: 1.0e-9}
+  - id: B-20-V3
+    title: A quarter turn in radians takes the bolt past yield
+    kind: hand_calculation
+    source: >-
+      pi/2 rad = 90 degrees; increase 90 x 972.222 = 87,500 N; preload 92,500 N.
+      Yield force 84.3 x 640 = 53,952 N, so the yield warning is expected.
+    inputs:
+      pitch: {value: 1.75, unit: mm}
+      bolt_stiffness: {value: 250, unit: kN/mm}
+      clamped_stiffness: {value: 1000, unit: kN/mm}
+      snug_preload: {value: 5, unit: kN}
+      angle: {value: 1.5707963268, unit: rad}
+      stress_area: {value: 84.3, unit: mm**2}
+      yield_strength: {value: 640, unit: MPa}
+    expect:
+      warnings: [beyond_elastic_range, elastic_estimate]
+      results:
+        preload: {value: 92500, unit: N, rel_tol: 1.0e-8}
+  - id: B-20-V4
+    title: No turn after snug
+    kind: boundary
+    source: "With an angle of zero the preload stays at the snug preload."
+    inputs:
+      pitch: {value: 1.75, unit: mm}
+      bolt_stiffness: {value: 250, unit: kN/mm}
+      clamped_stiffness: {value: 1000, unit: kN/mm}
+      snug_preload: {value: 5, unit: kN}
+      angle: {value: 0, unit: deg}
+    expect:
+      results:
+        preload: {value: 5000, unit: N, rel_tol: 1.0e-12}
+        preload_increase: {value: 0, unit: N, abs_tol: 1.0e-9}
+  - id: B-20-V5
+    title: Neither angle nor target preload
+    kind: reject
+    inputs:
+      pitch: {value: 1.75, unit: mm}
+      bolt_stiffness: {value: 250, unit: kN/mm}
+      clamped_stiffness: {value: 1000, unit: kN/mm}
+      snug_preload: {value: 5, unit: kN}
+    expect_error: missing_input
+  - id: B-20-V6
+    title: Both angle and target preload
+    kind: reject
+    inputs:
+      pitch: {value: 1.75, unit: mm}
+      bolt_stiffness: {value: 250, unit: kN/mm}
+      clamped_stiffness: {value: 1000, unit: kN/mm}
+      snug_preload: {value: 5, unit: kN}
+      angle: {value: 30, unit: deg}
+      target_preload: {value: 40, unit: kN}
+    expect_error: invalid_value
+  - id: B-20-V7
+    title: Target below the snug preload
+    kind: reject
+    inputs:
+      pitch: {value: 1.75, unit: mm}
+      bolt_stiffness: {value: 250, unit: kN/mm}
+      clamped_stiffness: {value: 1000, unit: kN/mm}
+      snug_preload: {value: 5, unit: kN}
+      target_preload: {value: 4, unit: kN}
+    expect_error: out_of_scope

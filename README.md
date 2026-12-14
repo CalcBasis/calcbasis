@@ -40,6 +40,11 @@ cases, but have not yet been reviewed by an independent engineer.
 | `mechanical/B-07` | Thread stripping strength and engagement length |
 | `mechanical/B-10` | Nominal bolt strength from the property class (8.8, 10.9, ...) |
 | `mechanical/B-12` | Bolt in shear and bearing on the hole wall |
+| `mechanical/B-15` | Unified inch (UNC, UNF) thread geometry and tensile stress area |
+| `mechanical/B-16` | Bolt stress during tightening and permissible assembly preload |
+| `mechanical/B-17` | Surface pressure under the bolt head or nut |
+| `mechanical/B-18` | Bolt under combined tension and shear |
+| `mechanical/B-20` | Preload from the turn angle of the nut (elastic) |
 | `mechanical/W-01` | Fillet weld throat thickness and effective area |
 | `mechanical/W-02` | Weld group properties (welds treated as lines) |
 | `mechanical/W-03` | Combined stress in a fillet weld group |
