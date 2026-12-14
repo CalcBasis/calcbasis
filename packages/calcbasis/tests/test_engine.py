@@ -179,3 +179,74 @@ def test_a_calculation_needs_a_source():
             id="test/nosrc", name="n", version="1", summary="s", inputs=(), outputs=(), sources=(),
             formula=lambda v, ctx: {},
         )  # fmt: skip
+
+
+def _polyline():
+    return Calculation(
+        id="test/polyline",
+        name="Polyline length",
+        version="1.0.0",
+        summary="Total length of straight runs.",
+        inputs=(
+            Param(
+                "runs",
+                "Straight runs.",
+                kind="table",
+                fields=(
+                    Param("dx", "Run in x.", unit="mm", hard_min=-1000.0, hard_max=1000.0, soft_max=500.0),
+                    Param("dy", "Run in y.", unit="mm", default=0.0, default_reason="Horizontal unless stated."),
+                ),
+                max_rows=3,
+            ),
+        ),
+        outputs=(Output("length", "Length.", "mm"),),
+        sources=(SRC,),
+        formula=lambda v, ctx: {"length": sum((r["dx"] ** 2 + r["dy"] ** 2) ** 0.5 for r in v["runs"])},
+    )
+
+
+@pytest.fixture
+def table_reg():
+    registry = Registry()
+    registry.register(_polyline())
+    return registry
+
+
+def test_table_rows_are_converted_echoed_and_hashed(table_reg):
+    first = run("test/polyline", {"runs": [{"dx": "3 cm", "dy": "40 mm"}, {"dx": "10 mm"}]}, registry=table_reg)
+    assert first["results"]["length"]["value"] == pytest.approx(60.0)
+    assert first["inputs"]["runs"] == {
+        "value": [{"dx": 30.0, "dy": 40.0}, {"dx": 10.0, "dy": 0.0}],
+        "units": {"dx": "mm", "dy": "mm"},
+    }
+    same = run("test/polyline", {"runs": [{"dx": "30 mm", "dy": "4 cm"}, {"dx": "1 cm"}]}, registry=table_reg)
+    other = run("test/polyline", {"runs": [{"dx": "30 mm", "dy": "4 cm"}, {"dx": "11 mm"}]}, registry=table_reg)
+    assert first["result_hash"] == same["result_hash"] != other["result_hash"]
+    described = table_reg.get("test/polyline").describe()["inputs"][0]
+    assert described["kind"] == "table" and [f["name"] for f in described["row_fields"]] == ["dx", "dy"]
+    json.dumps(first)
+
+
+@pytest.mark.parametrize(
+    ("rows", "code", "fragment"),
+    [
+        ({"dx": "3 mm"}, "invalid_value", "list of objects"),
+        ([], "invalid_value", "0 row(s)"),
+        ([{"dx": "1 mm"}] * 4, "invalid_value", "4 row(s)"),
+        ([{"dx": 3}], "missing_unit", "runs[0].dx"),
+        ([{"dx": "3 mm"}, {"dy": "1 mm"}], "missing_input", "runs[1]"),
+        ([{"dx": "3 mm", "dz": "1 mm"}], "unknown_input", "dz"),
+        ([{"dx": "3 mm"}, {"dx": "2 m"}], "out_of_scope", "runs[1].dx"),
+        ([{"dx": "3 kg"}], "wrong_dimension", "runs[0].dx"),
+    ],
+)
+def test_table_errors_name_the_row(table_reg, rows, code, fragment):
+    with pytest.raises(CalcError) as exc:
+        run("test/polyline", {"runs": rows}, registry=table_reg)
+    assert exc.value.code == code and fragment in exc.value.message
+
+
+def test_table_soft_limit_warns_per_row(table_reg):
+    result = run("test/polyline", {"runs": [{"dx": "1 mm"}, {"dx": "600 mm"}]}, registry=table_reg)
+    assert [w["code"] for w in result["warnings"]] == ["outside_recommended_range"]
+    assert "runs[1].dx" in result["warnings"][0]["message"]

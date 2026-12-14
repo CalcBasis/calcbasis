@@ -76,6 +76,10 @@ def _parse_inputs(calc: Calculation, raw_inputs: Mapping[str, Any], ctx: Context
                     )
                 values[param.name] = raw
                 echo[param.name] = {"value": raw}
+            elif param.kind == "table":
+                rows = _parse_table(calc, param, raw)
+                values[param.name] = rows
+                echo[param.name] = {"value": rows, "units": {f.name: f.unit for f in param.fields}}
             else:
                 magnitude, given = units.to_canonical(raw, param.unit, param=param.name)
                 values[param.name] = magnitude
@@ -115,12 +119,70 @@ def _parse_inputs(calc: Calculation, raw_inputs: Mapping[str, Any], ctx: Context
     return values, echo
 
 
+def _parse_table(calc: Calculation, param: Param, raw: Any) -> list[dict[str, float]]:
+    """Parse a table input into a list of rows of canonical floats."""
+    example = (
+        "[{" + ", ".join(f'"{f.name}": {{"value": ..., "unit": "{f.unit}"}}' for f in param.fields[:2]) + ", ...}]"
+    )
+    if not isinstance(raw, list) or any(not isinstance(row, Mapping) for row in raw):
+        raise CalcError(
+            errors.INVALID_VALUE,
+            f'Input "{param.name}" must be a list of objects, one per row.',
+            hint=f"Example: {example}",
+            details={"param": param.name},
+        )
+    if not param.min_rows <= len(raw) <= param.max_rows:
+        raise CalcError(
+            errors.INVALID_VALUE,
+            f'Input "{param.name}" has {len(raw)} row(s); it needs between {param.min_rows} and {param.max_rows}.',
+            hint=f"Example: {example}",
+            details={"param": param.name, "rows": len(raw), "min_rows": param.min_rows, "max_rows": param.max_rows},
+        )
+    known = [f.name for f in param.fields]
+    rows: list[dict[str, float]] = []
+    for index, raw_row in enumerate(raw):
+        label = f"{param.name}[{index}]"
+        unknown = [name for name in raw_row if name not in known]
+        if unknown:
+            raise CalcError(
+                errors.UNKNOWN_INPUT,
+                f"{calc.id}: {label} has no field named " + ", ".join(f'"{n}"' for n in unknown) + ".",
+                hint="Valid fields: " + ", ".join(known) + ".",
+                details={"unknown": [f"{label}.{n}" for n in unknown], "valid_fields": known},
+            )
+        row: dict[str, float] = {}
+        missing: list[str] = []
+        for fld in param.fields:
+            if raw_row.get(fld.name) is not None:
+                row[fld.name], _ = units.to_canonical(raw_row[fld.name], fld.unit, param=f"{label}.{fld.name}")
+            elif fld.default is not None:
+                row[fld.name] = float(fld.default)
+            else:
+                missing.append(fld.name)
+        if missing:
+            raise CalcError(
+                errors.MISSING_INPUT,
+                f"{calc.id}: {label} is missing field(s): " + ", ".join(missing) + ".",
+                hint=f"Every row needs: {', '.join(known)}. Example: {example}",
+                details={"missing": [f"{label}.{n}" for n in missing]},
+            )
+        rows.append(row)
+    return rows
+
+
 def _check_ranges(calc: Calculation, values: Mapping[str, Any], ctx: Context) -> None:
     violations: list[dict[str, Any]] = []
+    scalars: list[tuple[Param, str, float]] = []
     for param in calc.inputs:
         value = values.get(param.name)
-        if param.kind != "quantity" or value is None:
+        if value is None:
             continue
+        if param.kind == "quantity":
+            scalars.append((param, param.name, value))
+        elif param.kind == "table":
+            for index, row in enumerate(value):
+                scalars.extend((fld, f"{param.name}[{index}].{fld.name}", row[fld.name]) for fld in param.fields)
+    for param, label, value in scalars:
         below = param.hard_min is not None and (
             value <= param.hard_min if param.hard_min_exclusive else value < param.hard_min
         )
@@ -128,7 +190,7 @@ def _check_ranges(calc: Calculation, values: Mapping[str, Any], ctx: Context) ->
         if below or above:
             violations.append(
                 {
-                    "param": param.name,
+                    "param": label,
                     "value": value,
                     "unit": param.unit,
                     "allowed": _range_text(param, param.hard_min, param.hard_max, param.hard_min_exclusive),
@@ -142,7 +204,7 @@ def _check_ranges(calc: Calculation, values: Mapping[str, Any], ctx: Context) ->
             unit = "" if param.unit == units.DIMENSIONLESS else f" {param.unit}"
             ctx.warn(
                 "outside_recommended_range",
-                f'Input "{param.name}" = {value:g}{unit} is outside the recommended range '
+                f'Input "{label}" = {value:g}{unit} is outside the recommended range '
                 f"({_range_text(param, param.soft_min, param.soft_max)})."
                 + (f" {param.range_reason}" if param.range_reason else "")
                 + " The result is computed but should be reviewed.",

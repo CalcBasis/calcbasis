@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import math
-
 from calcbasis import Calculation, Check, Output, Param, Source, register
 
 from ._common import (
@@ -14,9 +12,8 @@ from ._common import (
     pitch_diameter,
     pitch_plausible,
     resolve_pitch,
+    torque_lever_arms,
 )
-
-HALF_FLANK_ANGLE = math.radians(30.0)  # ISO metric thread: 60° included angle
 
 MOTOSH = Source(
     title="N. Motosh, Development of Design Charts for Bolts Preloaded up to the Plastic Range, "
@@ -167,9 +164,7 @@ def _long(v, ctx):
     d_km = (v["bearing_outer_diameter"] + v["hole_diameter"]) / 2.0
 
     # Torque per unit preload, in mm (lever arms).
-    arm_pitch = pitch / (2.0 * math.pi)
-    arm_thread = v["thread_friction"] * d2 / (2.0 * math.cos(HALF_FLANK_ANGLE))
-    arm_bearing = v["bearing_friction"] * d_km / 2.0
+    arm_pitch, arm_thread, arm_bearing = torque_lever_arms(d2, pitch, v["thread_friction"], v["bearing_friction"], d_km)
     arm_total = arm_pitch + arm_thread + arm_bearing
 
     if v["torque"] is not None:
@@ -342,7 +337,7 @@ register(
             "Not valid for non-60° threads (trapezoidal, buttress) without changing the flank angle.",
         ),
         sources=(MOTOSH, ISO_16047, VDI_2230, ISO_68_1),
-        related=("mechanical/B-01", "mechanical/B-02-short", "mechanical/B-05"),
+        related=("mechanical/B-01", "mechanical/B-02-short", "mechanical/B-03", "mechanical/B-05"),
         formula=_long,
     )
 )

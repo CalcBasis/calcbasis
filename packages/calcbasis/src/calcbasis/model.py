@@ -41,6 +41,10 @@ class Param:
     ``unit`` is the canonical unit the formula receives the value in. Use
     ``"1"`` for dimensionless parameters; ``kind="choice"`` for enumerations.
 
+    ``kind="table"`` is a list of rows (for example weld segments). Each row is
+    an object whose fields are described by ``fields``; every field is a
+    quantity that is unit-checked and range-checked like a top-level input.
+
     ``hard_min``/``hard_max`` reject (``out_of_scope``); ``soft_min``/``soft_max``
     only warn. Bounds are inclusive unless ``hard_min_exclusive`` is set.
     """
@@ -49,8 +53,11 @@ class Param:
     description: str
     unit: str = DIMENSIONLESS
     symbol: str | None = None
-    kind: Literal["quantity", "choice"] = "quantity"
+    kind: Literal["quantity", "choice", "table"] = "quantity"
     choices: tuple[str, ...] = ()
+    fields: tuple[Param, ...] = ()
+    min_rows: int = 1
+    max_rows: int = 200
     required: bool = True
     default: float | str | None = None
     default_reason: str | None = None
@@ -66,6 +73,13 @@ class Param:
             raise ValueError(f'Param "{self.name}": a default needs a default_reason (PRD FR-3).')
         if self.kind == "choice" and not self.choices:
             raise ValueError(f'Param "{self.name}": kind="choice" needs choices.')
+        if self.kind == "table":
+            if not self.fields:
+                raise ValueError(f'Param "{self.name}": kind="table" needs fields.')
+            if any(f.kind != "quantity" for f in self.fields):
+                raise ValueError(f'Param "{self.name}": table fields must be quantities.')
+            if self.default is not None:
+                raise ValueError(f'Param "{self.name}": a table cannot have a default.')
 
     def to_dict(self) -> dict[str, Any]:
         out: dict[str, Any] = {
@@ -78,6 +92,10 @@ class Param:
             out["symbol"] = self.symbol
         if self.kind == "choice":
             out["choices"] = list(self.choices)
+        elif self.kind == "table":
+            out["row_fields"] = [f.to_dict() for f in self.fields]
+            out["min_rows"] = self.min_rows
+            out["max_rows"] = self.max_rows
         else:
             out["unit"] = self.unit
             limits: dict[str, Any] = {}
@@ -232,6 +250,7 @@ class Calculation:
             "related": list(self.related),
             "input_format": (
                 'Dimensioned inputs must carry a unit: {"value": 12, "unit": "mm"} or "12 mm". '
-                "Any compatible unit is accepted. Dimensionless inputs may be plain numbers."
+                "Any compatible unit is accepted. Dimensionless inputs may be plain numbers. "
+                'Table inputs are a list of objects, one per row, for example [{"x1": "0 mm", "y1": "0 mm"}].'
             ),
         }

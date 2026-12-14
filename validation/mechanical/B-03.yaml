@@ -1,0 +1,144 @@
+calculation: mechanical/B-03
+cases:
+  - id: B-03-V1
+    title: M10, friction 0.10 to 0.14, torque 50 N·m ± 5 %
+    kind: hand_calculation
+    source: >-
+      Hand calculation with the three-term torque equation. d2 = 10 − 0.649519 × 1.5 = 9.02572 mm, D_km = 13.5 mm.
+      Lever arm at μ = 0.10: 0.238732 + 0.521100 + 0.675000 = 1.434833 mm; at μ = 0.14: 0.238732 + 0.729540
+      + 0.945000 = 1.913273 mm; at μ = 0.12: 1.674053 mm.
+      F_max = 52 500 / 1.434833 = 36 589.6 N; F_min = 47 500 / 1.913273 = 24 826.6 N; F_nom = 50 000 / 1.674053
+      = 29 867.6 N; αA = 1.47381; scatter = (36 589.6 − 24 826.6) / (36 589.6 + 24 826.6) = 0.191530.
+    inputs:
+      nominal_diameter: {value: 10, unit: mm}
+      thread_friction_min: 0.10
+      thread_friction_max: 0.14
+      bearing_friction_min: 0.10
+      bearing_friction_max: 0.14
+      bearing_outer_diameter: {value: 16, unit: mm}
+      hole_diameter: {value: 11, unit: mm}
+      torque: {value: 50, unit: N*m}
+      torque_tolerance: 0.05
+    expect:
+      no_warnings: true
+      results:
+        preload_max: {value: 36589.6, unit: N, rel_tol: 1.0e-5}
+        preload_min: {value: 24826.6, unit: N, rel_tol: 1.0e-5}
+        preload_nominal: {value: 29867.6, unit: N, rel_tol: 1.0e-5}
+        tightening_factor: {value: 1.47381, rel_tol: 1.0e-5}
+        scatter: {value: 0.191530, rel_tol: 1.0e-5}
+        nut_factor_min: {value: 0.143483, rel_tol: 1.0e-5}
+        nut_factor_max: {value: 0.191327, rel_tol: 1.0e-5}
+  - id: B-03-V2
+    title: M16 x 2, different thread and bearing friction ranges, torque 0.2 kN·m ± 10 %
+    kind: hand_calculation
+    source: >-
+      Hand calculation. d2 = 16 − 0.649519 × 2 = 14.70096 mm, D_km = (24 + 17.5)/2 = 20.75 mm.
+      Lever arm at (0.08, 0.10): 0.318310 + 0.679008 + 1.037500 = 2.034818 mm; at (0.16, 0.20): 0.318310 + 1.358017
+      + 2.075000 = 3.751327 mm; at (0.12, 0.15): 2.893072 mm.
+      F_max = 220 000 / 2.034818 = 108 117.8 N; F_min = 180 000 / 3.751327 = 47 983.0 N;
+      F_nom = 200 000 / 2.893072 = 69 130.7 N; αA = 2.25325; scatter = 0.385230.
+    inputs:
+      nominal_diameter: {value: 16, unit: mm}
+      pitch: {value: 2, unit: mm}
+      thread_friction_min: 0.08
+      thread_friction_max: 0.16
+      bearing_friction_min: 0.10
+      bearing_friction_max: 0.20
+      bearing_outer_diameter: {value: 24, unit: mm}
+      hole_diameter: {value: 17.5, unit: mm}
+      torque: {value: 0.2, unit: kN*m}
+      torque_tolerance: 0.10
+    output_units: {preload_max: kN}
+    expect:
+      no_warnings: true
+      results:
+        preload_max: {value: 108.1178, unit: kN, rel_tol: 1.0e-5}
+        preload_min: {value: 47983.0, unit: N, rel_tol: 1.0e-5}
+        preload_nominal: {value: 69130.7, unit: N, rel_tol: 1.0e-5}
+        tightening_factor: {value: 2.25325, rel_tol: 1.0e-5}
+        scatter: {value: 0.385230, rel_tol: 1.0e-5}
+  - id: B-03-V3
+    title: No friction range and an exact torque give no scatter
+    kind: boundary
+    source: >-
+      Limit case. With equal minimum and maximum friction and zero torque tolerance the range collapses onto the
+      mechanical/B-02-long result. M12 x 1.75, μ = 0.12, D_km = 15.75 mm: lever arm = 0.278521 + 0.752634 + 0.945000
+      = 1.976156 mm, F = 80 000 / 1.976156 = 40 482.6 N, αA = 1, scatter = 0.
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      thread_friction_min: 0.12
+      thread_friction_max: 0.12
+      bearing_friction_min: 0.12
+      bearing_friction_max: 0.12
+      bearing_outer_diameter: {value: 18, unit: mm}
+      hole_diameter: {value: 13.5, unit: mm}
+      torque: {value: 80, unit: N*m}
+      torque_tolerance: 0
+    expect:
+      no_warnings: true
+      results:
+        preload_min: {value: 40482.6, unit: N, rel_tol: 1.0e-5}
+        preload_max: {value: 40482.6, unit: N, rel_tol: 1.0e-5}
+        tightening_factor: {value: 1.0, rel_tol: 1.0e-12}
+        scatter: {value: 0.0, abs_tol: 1.0e-12}
+  - id: B-03-V4
+    title: A wide friction range triggers the large-scatter warning
+    kind: boundary
+    source: >-
+      Warning threshold. Friction 0.06 to 0.20 with ± 15 % torque gives a tightening factor well above 2.5,
+      so the result must carry the large_preload_scatter warning.
+    inputs:
+      nominal_diameter: {value: 10, unit: mm}
+      thread_friction_min: 0.06
+      thread_friction_max: 0.20
+      bearing_friction_min: 0.06
+      bearing_friction_max: 0.20
+      bearing_outer_diameter: {value: 16, unit: mm}
+      hole_diameter: {value: 11, unit: mm}
+      torque: {value: 50, unit: N*m}
+      torque_tolerance: 0.15
+    expect:
+      warnings: [large_preload_scatter]
+  - id: B-03-V5
+    title: Minimum friction above maximum friction is refused
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 10, unit: mm}
+      thread_friction_min: 0.16
+      thread_friction_max: 0.10
+      bearing_friction_min: 0.10
+      bearing_friction_max: 0.14
+      bearing_outer_diameter: {value: 16, unit: mm}
+      hole_diameter: {value: 11, unit: mm}
+      torque: {value: 50, unit: N*m}
+      torque_tolerance: 0.05
+    expect_error: out_of_scope
+  - id: B-03-V6
+    title: Torque tolerance given in percent instead of a fraction is refused
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 10, unit: mm}
+      thread_friction_min: 0.10
+      thread_friction_max: 0.14
+      bearing_friction_min: 0.10
+      bearing_friction_max: 0.14
+      bearing_outer_diameter: {value: 16, unit: mm}
+      hole_diameter: {value: 11, unit: mm}
+      torque: {value: 50, unit: N*m}
+      torque_tolerance: 5
+    expect_error: out_of_scope
+  - id: B-03-V7
+    title: Torque without a unit is refused
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 10, unit: mm}
+      thread_friction_min: 0.10
+      thread_friction_max: 0.14
+      bearing_friction_min: 0.10
+      bearing_friction_max: 0.14
+      bearing_outer_diameter: {value: 16, unit: mm}
+      hole_diameter: {value: 11, unit: mm}
+      torque: 50
+      torque_tolerance: 0.05
+    expect_error: missing_unit

@@ -107,6 +107,25 @@ if (!mock) {
 		outOfScope.data,
 	);
 
+	const weld = await tool("run_calculation", {
+		calculation_id: "mechanical/W-03",
+		inputs: {
+			segments: [
+				{ x1: "0 mm", y1: "0 mm", x2: "0 mm", y2: "200 mm" },
+				{ x1: "100 mm", y1: "0 mm", x2: "100 mm", y2: "200 mm" },
+			],
+			throat_thickness: "5 mm",
+			force_y: "-20 kN",
+			load_point_x: "300 mm",
+			load_point_y: "100 mm",
+		},
+	});
+	check(
+		Math.abs(weld.data.results?.max_stress?.value - 53.146) < 0.001,
+		"weld group with a table input: max stress = 53.15 MPa",
+		weld.data,
+	);
+
 	const convert = await tool("convert_units", { value: 50, from_unit: "lbf*ft", to_unit: "N*m" });
 	check(Math.abs(convert.data.result?.value - 67.7909) < 0.001, "convert 50 lbf·ft = 67.79 N·m", convert.data);
 }

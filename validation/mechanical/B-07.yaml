@@ -1,0 +1,116 @@
+calculation: mechanical/B-07
+cases:
+  - id: B-07-V1
+    title: M12 x 1.75 with tolerance-limit diameters, 10 mm engagement
+    kind: hand_calculation
+    source: >-
+      Hand calculation with the FED-STD-H28/2B shear-area formulas, n = 1/P. Limit diameters used as inputs
+      (typical of a 6H/6g pair): Kn_max = 10.441, Es_min = 10.679, Ds_min = 11.701, En_max = 11.063 mm.
+      AS_s = π × 10 × 10.441 × [0.5 + 0.57735 × (10.679 − 10.441)/1.75] = 189.762 mm².
+      AS_n = π × 10 × 11.701 × [0.5 + 0.57735 × (11.701 − 11.063)/1.75] = 261.173 mm².
+      F_s = 480 × 189.762 = 91 085.9 N; F_n = 300 × 261.173 = 78 351.8 N (governs); ratio = 0.860197;
+      S = 78 351.8 / 40 000 = 1.95880; Le_req = 10 × 40 000 / 78 351.8 = 5.10518 mm.
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      pitch: {value: 1.75, unit: mm}
+      engagement_length: {value: 10, unit: mm}
+      external_shear_strength: {value: 480, unit: MPa}
+      internal_shear_strength: {value: 300, unit: MPa}
+      axial_force: {value: 40, unit: kN}
+      internal_minor_diameter_max: {value: 10.441, unit: mm}
+      external_pitch_diameter_min: {value: 10.679, unit: mm}
+      external_major_diameter_min: {value: 11.701, unit: mm}
+      internal_pitch_diameter_max: {value: 11.063, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        shear_area_external: {value: 189.762, unit: mm**2, rel_tol: 1.0e-5}
+        shear_area_internal: {value: 261.173, unit: mm**2, rel_tol: 1.0e-5}
+        strip_force_external: {value: 91085.9, unit: N, rel_tol: 1.0e-5}
+        strip_force_internal: {value: 78351.8, unit: N, rel_tol: 1.0e-5}
+        strip_force: {value: 78351.8, unit: N, rel_tol: 1.0e-5}
+        strength_ratio: {value: 0.860197, rel_tol: 1.0e-5}
+        safety_factor: {value: 1.95880, rel_tol: 1.0e-5}
+        engagement_length_required: {value: 5.10518, unit: mm, rel_tol: 1.0e-5}
+  - id: B-07-V2
+    title: Basic dimensions reduce to the closed forms 0.75·π·Le·D1 and 0.875·π·Le·d
+    kind: cross_check
+    source: >-
+      Closed forms that follow from the basic 60° profile (Es − Kn = 0.433013·P, Ds − En = 0.649519·P).
+      M10 x 1.5, Le = 8 mm: D1 = 10 − 1.082532 × 1.5 = 8.376202 mm; AS_s = 0.75 × π × 8 × 8.376202 = 157.888 mm²;
+      AS_n = 0.875 × π × 8 × 10 = 219.911 mm². With 400 MPa on both: F_s = 63 155.1 N, F_n = 87 964.6 N.
+    inputs:
+      nominal_diameter: {value: 10, unit: mm}
+      engagement_length: {value: 8, unit: mm}
+      external_shear_strength: {value: 400, unit: MPa}
+      internal_shear_strength: {value: 400, unit: N/mm**2}
+    expect:
+      warnings: [basic_dimensions_used]
+      results:
+        shear_area_external: {value: 157.888, unit: mm**2, rel_tol: 1.0e-5}
+        shear_area_internal: {value: 219.911, unit: mm**2, rel_tol: 1.0e-5}
+        strip_force: {value: 63155.1, unit: N, rel_tol: 1.0e-5}
+        strength_ratio: {value: 1.39283, rel_tol: 1.0e-5}
+  - id: B-07-V3
+    title: Engagement of exactly 1.5 d gives no long-engagement warning
+    kind: boundary
+    source: >-
+      Upper edge of the recommended engagement range. Same thread as B-07-V1 with Le = 18 mm = 1.5 × 12 mm;
+      areas scale with Le: AS_s = 1.8 × 189.762 = 341.572 mm², AS_n = 1.8 × 261.173 = 470.111 mm².
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      pitch: {value: 1.75, unit: mm}
+      engagement_length: {value: 18, unit: mm}
+      external_shear_strength: {value: 480, unit: MPa}
+      internal_shear_strength: {value: 300, unit: MPa}
+      internal_minor_diameter_max: {value: 10.441, unit: mm}
+      external_pitch_diameter_min: {value: 10.679, unit: mm}
+      external_major_diameter_min: {value: 11.701, unit: mm}
+      internal_pitch_diameter_max: {value: 11.063, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        shear_area_external: {value: 341.572, unit: mm**2, rel_tol: 1.0e-5}
+        shear_area_internal: {value: 470.111, unit: mm**2, rel_tol: 1.0e-5}
+  - id: B-07-V4
+    title: Engagement just above 1.5 d warns, and an overloaded thread is flagged
+    kind: boundary
+    source: >-
+      Just past the recommended engagement range (Le = 18.5 mm for M12), with an axial force above the strip force.
+      Internal thread governs: F_n = 300 × 261.173 × 1.85 = 144 951 N < 150 000 N.
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      pitch: {value: 1.75, unit: mm}
+      engagement_length: {value: 18.5, unit: mm}
+      external_shear_strength: {value: 480, unit: MPa}
+      internal_shear_strength: {value: 300, unit: MPa}
+      axial_force: {value: 150, unit: kN}
+      internal_minor_diameter_max: {value: 10.441, unit: mm}
+      external_pitch_diameter_min: {value: 10.679, unit: mm}
+      external_major_diameter_min: {value: 11.701, unit: mm}
+      internal_pitch_diameter_max: {value: 11.063, unit: mm}
+    expect:
+      warnings: [long_engagement, threads_strip]
+      results:
+        strip_force: {value: 144951, unit: N, rel_tol: 1.0e-5}
+  - id: B-07-V5
+    title: Limit diameters whose flanks do not overlap are refused
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      pitch: {value: 1.75, unit: mm}
+      engagement_length: {value: 10, unit: mm}
+      external_shear_strength: {value: 480, unit: MPa}
+      internal_shear_strength: {value: 300, unit: MPa}
+      internal_minor_diameter_max: {value: 10.9, unit: mm}
+      external_pitch_diameter_min: {value: 10.679, unit: mm}
+    expect_error: out_of_scope
+  - id: B-07-V6
+    title: Shear strength without a unit is refused
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      engagement_length: {value: 10, unit: mm}
+      external_shear_strength: 480
+      internal_shear_strength: {value: 300, unit: MPa}
+    expect_error: missing_unit
