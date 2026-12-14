@@ -8,12 +8,18 @@ This file is the only Cloudflare-specific Python code. The engine itself (``calc
 ``calcbasis_mechanical``) is a plain Python package copied in by scripts/bundle_engine.py.
 """
 
+import importlib
 import json
 
 import calcbasis_mechanical  # noqa: F401  (importing registers the calculations)
 from calcbasis import api, units
+from extra_packs import EXTRA_PACKS
 
 from workers import Response, WorkerEntrypoint
+
+# Packs bundled from outside this repository (see scripts/bundle_engine.py --extra-src).
+for _pack in EXTRA_PACKS:
+    importlib.import_module(_pack)
 
 units.warm_up()
 
