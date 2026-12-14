@@ -7,9 +7,9 @@
     "enterprise": "Closed source. Offered in the enterprise edition or private deployment package."
   },
   "counts": {
-    "available": 20,
-    "hosted": 5,
-    "planned": 3
+    "available": 25,
+    "hosted": 8,
+    "planned": 0
   },
   "calculations": [
     {
@@ -1751,7 +1751,7 @@
       "id": "mechanical/B-13",
       "name": "Preload change in service (embedding and temperature)",
       "tier": "cloud",
-      "availability": "planned",
+      "availability": "hosted",
       "summary": "Loss of preload from embedding of the contact surfaces and change of preload from a temperature difference between the bolt and the clamped parts, from the stiffness of both.",
       "methods": [
         "Resilience model of the preloaded joint, standard machine-design theory."
@@ -1760,13 +1760,13 @@
         "mechanical/B-04",
         "mechanical/B-03"
       ],
-      "note": "Planned. This calculation cannot be run yet; inputs, outputs, limits and verification cases will be published in the catalog when it is released."
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source."
     },
     {
       "id": "mechanical/B-14",
       "name": "Complete bolted joint check",
       "tier": "cloud",
-      "availability": "planned",
+      "availability": "hosted",
       "summary": "One call that runs the steps of a systematic bolted-joint calculation in sequence: thread geometry, tightening torque and preload scatter, stiffness and load factor, preload change in service, bolt stress, bearing pressure, joint separation, slip and fatigue.",
       "methods": [
         "Chains mechanical/B-01, B-02-long, B-04, B-05, B-06, B-08 and B-13."
@@ -1778,7 +1778,7 @@
         "mechanical/B-08",
         "mechanical/B-13"
       ],
-      "note": "Planned. This calculation cannot be run yet; inputs, outputs, limits and verification cases will be published in the catalog when it is released."
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source."
     },
     {
       "id": "mechanical/B-15",
@@ -4323,7 +4323,7 @@
       "id": "mechanical/W-09",
       "name": "Weld fatigue under a variable-amplitude load spectrum",
       "tier": "cloud",
-      "availability": "planned",
+      "availability": "hosted",
       "summary": "Cumulative fatigue damage of a welded detail under a spectrum of stress ranges and cycle counts, with the equivalent constant-amplitude stress range.",
       "methods": [
         "Linear damage accumulation (Palmgren-Miner) with the S-N curves of the IIW fatigue recommendations."
@@ -4331,7 +4331,888 @@
       "related": [
         "mechanical/W-08"
       ],
-      "note": "Planned. This calculation cannot be run yet; inputs, outputs, limits and verification cases will be published in the catalog when it is released."
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source."
+    },
+    {
+      "id": "mechanical/W-10",
+      "name": "Fillet weld resistance, simplified method (EN 1993-1-8)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks or sizes a fillet weld with the simplified method of EN 1993-1-8: the resultant design force per unit length of weld, whatever its direction, must not exceed the design shear strength f_u / (√3 · β_w · γ_M2) times the throat thickness. Takes the largest force per unit length of a weld group from mechanical/W-03 or W-06 directly. Always safe compared with the directional method (mechanical/W-04), which gives up to 22 % more resistance for transverse loading.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "force_per_length",
+          "description": "Resultant design force per unit length of weld (factored loads), for example max_force_per_length of mechanical/W-06. Optional if throat_thickness is given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_w,Ed",
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/mm"
+          }
+        },
+        {
+          "name": "throat_thickness",
+          "description": "Effective throat thickness a of the fillet weld. Optional if force_per_length is given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 3.0,
+            "unit": "mm",
+            "reason": "EN 1993-1-8 asks for a throat of at least 3 mm."
+          }
+        },
+        {
+          "name": "ultimate_strength",
+          "description": "Nominal ultimate tensile strength f_u of the weaker part joined. No default: it depends on the steel grade and thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 300.0,
+            "soft_max": 750.0,
+            "unit": "MPa",
+            "reason": "Structural steels covered by EN 1993-1-8 have f_u roughly between 300 and 750 MPa."
+          }
+        },
+        {
+          "name": "correlation_factor",
+          "description": "Correlation factor β_w for the steel grade, from EN 1993-1-8 (between 0.8 and 1.0). No default: it depends on the steel grade.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "β_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "soft_min": 0.8,
+            "soft_max": 1.0,
+            "unit": "1",
+            "reason": "EN 1993-1-8 gives correlation factors between 0.8 and 1.0."
+          }
+        },
+        {
+          "name": "partial_factor",
+          "description": "Partial factor γ_M2 for the resistance of welds.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M2",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "Value recommended in EN 1993-1-8; the National Annex of the country of use may set a different value.",
+            "unit": "1"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "force_per_length / resistance_per_length (when both are given).",
+          "unit": "1"
+        },
+        {
+          "name": "resistance_per_length",
+          "description": "Design resistance per unit length, f_vw,d · a (when the throat is given).",
+          "unit": "N/mm",
+          "symbol": "F_w,Rd"
+        },
+        {
+          "name": "required_throat",
+          "description": "Throat needed for the force (when the force is given).",
+          "unit": "mm"
+        },
+        {
+          "name": "required_leg_size",
+          "description": "Leg of an equal-leg fillet with that throat, √2 · a.",
+          "unit": "mm"
+        },
+        {
+          "name": "design_shear_strength",
+          "description": "f_u / (√3 · β_w · γ_M2).",
+          "unit": "MPa",
+          "symbol": "f_vw,d"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        "f_vw,d = f_u / (√3 · β_w · γ_M2)",
+        "F_w,Rd = f_vw,d · a",
+        "F_w,Ed ≤ F_w,Rd,   a_req = F_w,Ed / f_vw,d"
+      ],
+      "assumptions": [
+        "The force per unit length is a design value and is the resultant of all components at that point.",
+        "The throat is the effective throat of EN 1993-1-8 (see mechanical/W-01)."
+      ],
+      "limitations": [
+        "Static resistance only: no fatigue, and no check of the parent metal.",
+        "The minimum length and size rules and the reduction for long joints are in mechanical/W-12."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-8, Eurocode 3: Design of steel structures — Part 1-8: Design of joints, design resistance of fillet welds (directional method and simplified method)",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "note": "The two resistance conditions are cited and restated. The table of correlation factors is not reproduced: the correlation factor is an input."
+        }
+      ],
+      "related": [
+        "mechanical/W-03",
+        "mechanical/W-04",
+        "mechanical/W-06",
+        "mechanical/W-12"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/W-10.yaml"
+      }
+    },
+    {
+      "id": "mechanical/W-11",
+      "name": "Fillet weld strength per unit length (AISC 360 / AWS D1.1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Strength of an equal-leg fillet weld per unit length by AISC 360: nominal weld metal stress 0.60 · F_EXX on the effective throat 0.707 · w, with the optional increase for load direction, and the available strength for LRFD (φ = 0.75) or ASD (Ω = 2.00). For E70 electrodes this is the familiar 1.392 kip/in (LRFD) or 0.928 kip/in (ASD) per sixteenth of an inch of leg. Weld metal only; the base metal must be checked separately.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "leg_size",
+          "description": "Leg size w of the equal-leg fillet weld.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "electrode_strength",
+          "description": "Classification strength of the filler metal F_EXX, for example 70 ksi (483 MPa) for E70 electrodes. No default: it depends on the electrode.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_EXX",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 400.0,
+            "soft_max": 850.0,
+            "unit": "MPa",
+            "reason": "Common filler metals are between 60 ksi and 120 ksi."
+          }
+        },
+        {
+          "name": "load_angle",
+          "description": "Angle between the force and the weld axis: 0° for a longitudinal weld, 90° for a transverse weld.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No increase for load direction, which is the safe choice and the rule for groups whose welds are loaded at different angles.",
+            "unit": "deg"
+          }
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: available strength φ · R_n with φ = 0.75, to compare with factored loads. ASD: R_n / Ω with Ω = 2.00, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "force_per_length",
+          "description": "Force per unit length of weld on the same basis (factored for LRFD, service for ASD). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/mm"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength_per_length",
+          "description": "φ · R_n (LRFD) or R_n / Ω (ASD) per unit length.",
+          "unit": "N/mm"
+        },
+        {
+          "name": "nominal_strength_per_length",
+          "description": "R_n per unit length.",
+          "unit": "N/mm",
+          "symbol": "R_n"
+        },
+        {
+          "name": "throat_thickness",
+          "description": "Effective throat w / √2.",
+          "unit": "mm"
+        },
+        {
+          "name": "directional_increase",
+          "description": "1 + 0.50 · sin^1.5 θ.",
+          "unit": "1"
+        },
+        {
+          "name": "utilization",
+          "description": "force_per_length / available strength (when the force is given).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        "R_n = 0.60 · F_EXX · (1 + 0.50 · sin^1.5 θ) · (w / √2)   per unit length",
+        "LRFD: φ · R_n with φ = 0.75;   ASD: R_n / Ω with Ω = 2.00"
+      ],
+      "assumptions": [
+        "Equal-leg fillet between faces at 90°, made by a process for which the throat is w / √2.",
+        "The filler metal matches the base metal as the code requires."
+      ],
+      "limitations": [
+        "Weld metal only: shear and tension rupture of the base metal are not checked.",
+        "Minimum and maximum weld sizes, length limits and end returns are not checked.",
+        "Not for fatigue."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J (welds), and AWS D1.1 Structural Welding Code — Steel",
+          "license_status": "method_cited",
+          "publisher": "AISC / AWS",
+          "note": "Nominal weld metal strength, directional strength increase and resistance and safety factors. Method cited; text and tables not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/W-01",
+        "mechanical/W-03",
+        "mechanical/W-06"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/W-11.yaml"
+      }
+    },
+    {
+      "id": "mechanical/W-12",
+      "name": "Fillet weld size and length rules (EN 1993-1-8)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Detailing rules of EN 1993-1-8 for a fillet weld: minimum throat of 3 mm, minimum length to count as load-carrying (the larger of 30 mm and six times the throat), and the reduction factor for long lap joints, where the stress along the weld is uneven once the joint is longer than 150 times the throat. Use it next to a resistance check (mechanical/W-04 or W-10).",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "throat_thickness",
+          "description": "Effective throat thickness a.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "weld_length",
+          "description": "Length of the weld at full size (effective length, see mechanical/W-01).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_eff",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "joint_length",
+          "description": "Overall length of a lap joint in the direction of the force. Optional: give it for lap joints to get the long-joint factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_j",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_length",
+          "description": "Shortest weld that may be counted as load-carrying.",
+          "unit": "mm"
+        },
+        {
+          "name": "length_to_minimum",
+          "description": "weld_length / minimum_length; below 1 the weld is too short.",
+          "unit": "1"
+        },
+        {
+          "name": "long_joint_limit",
+          "description": "Joint length above which the reduction applies, 150 · a.",
+          "unit": "mm"
+        },
+        {
+          "name": "long_joint_factor",
+          "description": "Reduction factor β_Lw,1 for the weld resistance (when joint_length is given).",
+          "unit": "1",
+          "symbol": "β_Lw,1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        "l_min = max(30 mm, 6 · a)",
+        "β_Lw,1 = 1.2 − 0.2 · L_j / (150 · a),   not more than 1"
+      ],
+      "assumptions": [
+        "Lap joint with the force along the welds, for the long-joint factor."
+      ],
+      "limitations": [
+        "The long-joint factor does not apply where the stress along the weld matches the stress in the parent metal, for example a weld between flange and web of a plate girder.",
+        "Welds longer than 1.7 m that join transverse stiffeners have a different factor, not computed here.",
+        "Rules of other codes (minimum size by plate thickness, maximum size at an edge) are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-8, Eurocode 3: Design of steel structures — Part 1-8: Design of joints (welded connections)",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "note": "Definitions of effective throat thickness and effective length of fillet welds, and minimum sizes. Method cited; text and tables not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/W-01",
+        "mechanical/W-04",
+        "mechanical/W-10"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/W-12.yaml"
+      }
+    },
+    {
+      "id": "mechanical/W-14",
+      "name": "Heat input and cooling time t8/5",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Arc energy and heat input of an arc weld from voltage, current, travel speed and the thermal efficiency of the process, and, when the plate thickness is given, the cooling time from 800 °C to 500 °C (t8/5) by the EN 1011-2 formulas for two- and three-dimensional heat flow, with the transition thickness that decides which applies. t8/5 governs the hardness and toughness of the heat-affected zone of unalloyed and low-alloy steels.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "arc_voltage",
+          "description": "Arc voltage.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U",
+          "unit": "V",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "V"
+          }
+        },
+        {
+          "name": "welding_current",
+          "description": "Welding current.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "A",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "A"
+          }
+        },
+        {
+          "name": "travel_speed",
+          "description": "Travel speed of the arc along the joint.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v",
+          "unit": "mm/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "mm/s"
+          }
+        },
+        {
+          "name": "thermal_efficiency",
+          "description": "Thermal efficiency k of the process: the share of the arc energy that enters the work. EN 1011-1 uses about 1.0 for submerged arc, 0.8 for manual metal arc and MIG/MAG, 0.6 for TIG and plasma. No default: it depends on the process.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          }
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Plate thickness d. Optional: give it to get the cooling time.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "preheat_temperature",
+          "description": "Preheat or interpass temperature T_0 of the plate before the pass.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 400.0,
+            "unit": "degC",
+            "reason": "The formulas describe cooling to 500 °C, so the plate must be well below that."
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "Room temperature, that is, no preheat.",
+            "unit": "degC"
+          }
+        },
+        {
+          "name": "shape_factor_3d",
+          "description": "Shape factor F_3 of the joint for three-dimensional heat flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_3",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Run on plate. EN 1011-2 gives other values for fillet and butt joints.",
+            "unit": "1"
+          }
+        },
+        {
+          "name": "shape_factor_2d",
+          "description": "Shape factor F_2 of the joint for two-dimensional heat flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Run on plate. EN 1011-2 gives other values for fillet and butt joints.",
+            "unit": "1"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat_input",
+          "description": "Heat input Q = k · U · I / v.",
+          "unit": "kJ/mm",
+          "symbol": "Q"
+        },
+        {
+          "name": "arc_energy",
+          "description": "Arc energy U · I / v, without the efficiency.",
+          "unit": "kJ/mm",
+          "symbol": "E"
+        },
+        {
+          "name": "cooling_time",
+          "description": "Cooling time t8/5 for the plate thickness given.",
+          "unit": "s",
+          "symbol": "t8/5"
+        },
+        {
+          "name": "transition_thickness",
+          "description": "Thickness above which the heat flow is three-dimensional.",
+          "unit": "mm",
+          "symbol": "d_t"
+        },
+        {
+          "name": "heat_flow_dimensions",
+          "description": "3 or 2: which formula gave cooling_time.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "cooling_time_3d",
+          "description": "t8/5 by the three-dimensional formula.",
+          "unit": "s"
+        },
+        {
+          "name": "cooling_time_2d",
+          "description": "t8/5 by the two-dimensional formula.",
+          "unit": "s"
+        }
+      ],
+      "formulas": [
+        "Q = k · U · I / v   (kJ/mm with v in mm/s and U · I in kW)",
+        "3D: t8/5 = (6700 − 5·T_0) · Q · (1/(500 − T_0) − 1/(800 − T_0)) · F_3",
+        "2D: t8/5 = (4300 − 4.3·T_0) · 10⁵ · Q² / d² · (1/(500 − T_0)² − 1/(800 − T_0)²) · F_2",
+        "d_t = √[ (4300 − 4.3·T_0) / (6700 − 5·T_0) · 10⁵ · Q · (1/(500 − T_0) + 1/(800 − T_0)) ]"
+      ],
+      "assumptions": [
+        "Unalloyed or low-alloy steel; the constants in the formulas are for these steels.",
+        "Single pass on a plate that is large compared with the heated zone."
+      ],
+      "limitations": [
+        "Not for austenitic stainless steels, aluminium or other metals.",
+        "Near the transition thickness neither formula is exact; the result is an estimate.",
+        "Permissible ranges of t8/5 for a steel come from the steel maker or from procedure tests."
+      ],
+      "applicability_checks": [
+        {
+          "id": "shape_factors_default",
+          "severity": "soft",
+          "description": "The shape factors are 1 (run on plate). For a fillet or butt joint take F_2 and F_3 from EN 1011-2."
+        }
+      ],
+      "sources": [
+        {
+          "title": "EN 1011-1 and EN 1011-2, Welding — Recommendations for welding of metallic materials (heat input; cooling time t8/5 for unalloyed and low-alloy steels)",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "note": "Heat input formula and the two cooling-time formulas (three- and two-dimensional heat flow). Formulas cited; thermal efficiency and shape factor tables are not reproduced, both are inputs."
+        }
+      ],
+      "related": [
+        "mechanical/W-07"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/W-14.yaml"
+      }
+    },
+    {
+      "id": "mechanical/W-15",
+      "name": "Weld metal cross-section, volume and mass",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Amount of weld metal in a joint, for estimating filler consumption and cost: cross-section of the weld from the joint preparation (fillet, square butt, single-V or double-V), volume and deposited mass over the weld length, and the filler mass to buy when a deposition efficiency is given.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "joint_type",
+          "description": "Shape of the joint preparation. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "fillet",
+            "square_butt",
+            "single_v",
+            "double_v"
+          ]
+        },
+        {
+          "name": "weld_length",
+          "description": "Total length of weld.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "leg_size",
+          "description": "Leg size of an equal-leg fillet (fillet only).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Plate thickness (butt joints).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "root_gap",
+          "description": "Gap between the plates at the root (butt joints); 0 for a closed joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "included_angle",
+          "description": "Included angle of the V between the two bevels (V joints).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 120.0,
+            "unit": "deg"
+          }
+        },
+        {
+          "name": "root_face",
+          "description": "Unbevelled height at the root (V joints).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Sharp bevel edge, no root face.",
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "excess_factor",
+          "description": "Multiplier on the theoretical cross-section for the weld cap and convexity.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Theoretical cross-section without excess weld metal. Real welds carry about 10 % to 20 % more; set 1.1 to 1.2 for an estimate.",
+            "unit": "1"
+          }
+        },
+        {
+          "name": "density",
+          "description": "Density of the weld metal.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 1000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20000.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 7850.0,
+            "reason": "Carbon and low-alloy steel. Use about 7900 to 8000 for austenitic stainless steel and 2700 for aluminium.",
+            "unit": "kg/m**3"
+          }
+        },
+        {
+          "name": "deposition_efficiency",
+          "description": "Share of the filler that ends up in the weld (the rest is slag, spatter and stub ends). Optional and without default: it depends on the process and the consumable.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "1",
+          "range": {
+            "hard_min": 0.2,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "deposited_mass",
+          "description": "Mass of weld metal in the joint.",
+          "unit": "kg"
+        },
+        {
+          "name": "mass_per_length",
+          "description": "Mass of weld metal per metre of weld.",
+          "unit": "kg/m"
+        },
+        {
+          "name": "cross_section",
+          "description": "Cross-section of the weld metal, including the excess factor.",
+          "unit": "mm**2",
+          "symbol": "A"
+        },
+        {
+          "name": "volume",
+          "description": "Volume of weld metal.",
+          "unit": "mm**3",
+          "symbol": "V"
+        },
+        {
+          "name": "filler_mass",
+          "description": "Filler to supply, deposited_mass / deposition_efficiency (when it is given).",
+          "unit": "kg"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        "fillet: A = z² / 2",
+        "square butt: A = g · t",
+        "single V: A = g · t + (t − c)² · tan(α / 2)",
+        "double V (symmetric): A = g · t + (t − c)² · tan(α / 2) / 2",
+        "V = A · L · excess factor,   m = ρ · V"
+      ],
+      "assumptions": [
+        "Flat-faced equal-leg fillet between faces at 90°.",
+        "Symmetric bevels; a double V is bevelled equally from both sides."
+      ],
+      "limitations": [
+        "U, J and single-bevel preparations, backing runs and back-gouging are not covered.",
+        "Welding time and cost are not computed."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Plane geometry and statics (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Derived from first principles; see the formulas listed with the calculation."
+        }
+      ],
+      "related": [
+        "mechanical/W-01"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/W-15.yaml"
+      }
     }
   ]
 }

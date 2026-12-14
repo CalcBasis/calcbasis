@@ -1,0 +1,98 @@
+calculation: mechanical/W-14
+cases:
+  - id: W-14-V1
+    title: MAG run on 10 mm plate, two-dimensional heat flow
+    kind: hand_calculation
+    source: >-
+      Hand calculation. E = 25 × 250/5 = 1 250 J/mm = 1.25 kJ/mm; Q = 0.8 × 1.25 = 1.0 kJ/mm. T0 = 20 °C.
+      3D: (6 700 − 100) × 1.0 × (1/480 − 1/780) = 6 600 × 0.000801282 = 5.28846 s.
+      2D: (4 300 − 86) × 1e5 × 1.0²/10² × (1/480² − 1/780²) = 4.214e6 × 2.69662e-6 = 11.3636 s.
+      Transition: d_t² = 1e5 × 4 214/6 600 × 1.0 × (1/480 + 1/780) = 63 848.5 × 0.00336538 = 214.875,
+      d_t = 14.6586 mm. 10 mm is below it: 2D governs.
+    inputs:
+      arc_voltage: {value: 25, unit: V}
+      welding_current: {value: 250, unit: A}
+      travel_speed: {value: 5, unit: mm/s}
+      thermal_efficiency: 0.8
+      plate_thickness: {value: 10, unit: mm}
+    expect:
+      warnings: [shape_factors_default]
+      results:
+        heat_input: {value: 1.0, unit: kJ/mm, rel_tol: 1.0e-9}
+        arc_energy: {value: 1.25, unit: kJ/mm, rel_tol: 1.0e-9}
+        cooling_time_3d: {value: 5.28846, unit: s, rel_tol: 1.0e-5}
+        cooling_time_2d: {value: 11.3636, unit: s, rel_tol: 1.0e-5}
+        transition_thickness: {value: 14.6586, unit: mm, rel_tol: 1.0e-5}
+        cooling_time: {value: 11.3636, unit: s, rel_tol: 1.0e-5}
+        heat_flow_dimensions: {value: 2, rel_tol: 1.0e-12}
+  - id: W-14-V2
+    title: 40 mm plate preheated to 100 °C, three-dimensional heat flow
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Q = 1.0 kJ/mm, T0 = 100 °C. 3D: (6 700 − 500) × (1/400 − 1/700) = 6 200 ×
+      0.00107143 = 6.64286 s. Transition: d_t² = 1e5 × (4 300 − 430)/6 200 × (1/400 + 1/700) =
+      62 419.4 × 0.00392857 = 245.219, d_t = 15.6595 mm. 40 mm is above it: 3D governs.
+    inputs:
+      arc_voltage: {value: 25, unit: V}
+      welding_current: {value: 250, unit: A}
+      travel_speed: {value: 300, unit: mm/min}
+      thermal_efficiency: 0.8
+      plate_thickness: {value: 40, unit: mm}
+      preheat_temperature: {value: 100, unit: degC}
+    expect:
+      warnings: [shape_factors_default]
+      results:
+        cooling_time: {value: 6.64286, unit: s, rel_tol: 1.0e-5}
+        transition_thickness: {value: 15.6595, unit: mm, rel_tol: 1.0e-5}
+        heat_flow_dimensions: {value: 3, rel_tol: 1.0e-12}
+  - id: W-14-V3
+    title: Heat input only, no plate thickness
+    kind: boundary
+    source: >-
+      Without the thickness only the heat input is returned. TIG: 12 V × 150 A / 2 mm/s = 900 J/mm =
+      0.9 kJ/mm; k = 0.6: Q = 0.54 kJ/mm.
+    inputs:
+      arc_voltage: {value: 12, unit: V}
+      welding_current: {value: 150, unit: A}
+      travel_speed: {value: 2, unit: mm/s}
+      thermal_efficiency: 0.6
+    expect:
+      no_warnings: true
+      results:
+        heat_input: {value: 0.54, unit: kJ/mm, rel_tol: 1.0e-9}
+        arc_energy: {value: 0.9, unit: kJ/mm, rel_tol: 1.0e-9}
+  - id: W-14-V4
+    title: Shape factor for a fillet scales the cooling time
+    kind: boundary
+    source: >-
+      Same as V2 with F_3 = 0.67 and F_2 = 0.9 stated: 3D time 0.67 × 6.64286 = 4.45071 s. No
+      shape-factor warning because the factors were given.
+    inputs:
+      arc_voltage: {value: 25, unit: V}
+      welding_current: {value: 250, unit: A}
+      travel_speed: {value: 5, unit: mm/s}
+      thermal_efficiency: 0.8
+      plate_thickness: {value: 40, unit: mm}
+      preheat_temperature: {value: 100, unit: degC}
+      shape_factor_3d: 0.67
+      shape_factor_2d: 0.9
+    expect:
+      results:
+        cooling_time_3d: {value: 4.45071, unit: s, rel_tol: 1.0e-5}
+  - id: W-14-V5
+    title: Thermal efficiency above 1 is refused
+    kind: reject
+    inputs:
+      arc_voltage: {value: 25, unit: V}
+      welding_current: {value: 250, unit: A}
+      travel_speed: {value: 5, unit: mm/s}
+      thermal_efficiency: 1.2
+    expect_error: out_of_scope
+  - id: W-14-V6
+    title: Efficiency must be stated
+    kind: reject
+    inputs:
+      arc_voltage: {value: 25, unit: V}
+      welding_current: {value: 250, unit: A}
+      travel_speed: {value: 5, unit: mm/s}
+    expect_error: missing_input

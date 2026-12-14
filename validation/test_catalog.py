@@ -29,8 +29,7 @@ def test_catalog_lists_closed_tier_calculations_without_details():
     hosted = entries["mechanical/B-04"]
     assert hosted["availability"] == "hosted" and hosted["tier"] == "cloud"
     assert "inputs" not in hosted and "formulas" not in hosted
-    planned = entries["mechanical/B-14"]
-    assert planned["availability"] == "planned" and "inputs" not in planned
+    assert entries["mechanical/B-14"]["availability"] == "hosted"
     available = entries["mechanical/W-03"]
     assert available["availability"] == "available" and available["verification"]["cases"] >= 3
     assert available["verification"]["file"] == "validation/mechanical/W-03.yaml"

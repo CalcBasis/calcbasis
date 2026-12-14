@@ -1,0 +1,84 @@
+calculation: mechanical/W-10
+cases:
+  - id: W-10-V1
+    title: Check of a 5 mm throat in S235 under 800 N/mm
+    kind: hand_calculation
+    source: >-
+      Hand calculation. f_u = 360 MPa, β_w = 0.8, γ_M2 = 1.25: f_vw,d = 360/(√3 × 0.8 × 1.25) = 360/1.732051
+      = 207.846 MPa. a = 5 mm: resistance 1 039.23 N/mm. Utilization 800/1 039.23 = 0.769800. Required
+      throat 800/207.846 = 3.84900 mm, leg √2 × 3.84900 = 5.44331 mm.
+    inputs:
+      force_per_length: {value: 800, unit: N/mm}
+      throat_thickness: {value: 5, unit: mm}
+      ultimate_strength: {value: 360, unit: MPa}
+      correlation_factor: 0.8
+    expect:
+      no_warnings: true
+      results:
+        design_shear_strength: {value: 207.846, unit: MPa, rel_tol: 1.0e-5}
+        resistance_per_length: {value: 1039.23, unit: N/mm, rel_tol: 1.0e-5}
+        utilization: {value: 0.769800, rel_tol: 1.0e-5}
+        required_throat: {value: 3.84900, unit: mm, rel_tol: 1.0e-5}
+        required_leg_size: {value: 5.44331, unit: mm, rel_tol: 1.0e-5}
+  - id: W-10-V2
+    title: Sizing a weld in S355 from the force alone
+    kind: hand_calculation
+    source: >-
+      Hand calculation. f_u = 470 MPa, β_w = 0.9, γ_M2 = 1.25: f_vw,d = 470/(√3 × 1.125) = 470/1.948557
+      = 241.204 MPa. Force 0.8 kN/mm: a = 800/241.204 = 3.31669 mm, leg 4.69051 mm.
+    inputs:
+      force_per_length: {value: 0.8, unit: kN/mm}
+      ultimate_strength: {value: 470, unit: MPa}
+      correlation_factor: 0.9
+    expect:
+      no_warnings: true
+      results:
+        design_shear_strength: {value: 241.204, unit: MPa, rel_tol: 1.0e-5}
+        required_throat: {value: 3.31669, unit: mm, rel_tol: 1.0e-5}
+        required_leg_size: {value: 4.69051, unit: mm, rel_tol: 1.0e-5}
+  - id: W-10-V3
+    title: Force above the resistance is reported, not hidden
+    kind: boundary
+    source: >-
+      Same weld as V1 with 1 300 N/mm: utilization 1 300/1 039.23 = 1.25093. The resistance_exceeded
+      warning must be present.
+    inputs:
+      force_per_length: {value: 1300, unit: N/mm}
+      throat_thickness: {value: 5, unit: mm}
+      ultimate_strength: {value: 360, unit: MPa}
+      correlation_factor: 0.8
+    expect:
+      warnings: [resistance_exceeded]
+      results:
+        utilization: {value: 1.25093, rel_tol: 1.0e-5}
+  - id: W-10-V4
+    title: Partial factor of 1.0 gives the characteristic value
+    kind: boundary
+    source: >-
+      Lower end of the partial factor. f_u = 360 MPa, β_w = 0.8, γ = 1.0: 360/(√3 × 0.8) = 259.808 MPa;
+      a = 4 mm: 1 039.23 N/mm.
+    inputs:
+      throat_thickness: {value: 4, unit: mm}
+      ultimate_strength: {value: 360, unit: MPa}
+      correlation_factor: 0.8
+      partial_factor: 1.0
+    expect:
+      no_warnings: true
+      results:
+        design_shear_strength: {value: 259.808, unit: MPa, rel_tol: 1.0e-5}
+        resistance_per_length: {value: 1039.23, unit: N/mm, rel_tol: 1.0e-5}
+  - id: W-10-V5
+    title: Neither force nor throat is refused
+    kind: reject
+    inputs:
+      ultimate_strength: {value: 360, unit: MPa}
+      correlation_factor: 0.8
+    expect_error: missing_input
+  - id: W-10-V6
+    title: Correlation factor outside any steel grade is refused
+    kind: reject
+    inputs:
+      throat_thickness: {value: 5, unit: mm}
+      ultimate_strength: {value: 360, unit: MPa}
+      correlation_factor: 0.3
+    expect_error: out_of_scope

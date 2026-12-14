@@ -65,6 +65,7 @@ _PLANNED = (
         id="mechanical/B-13",
         name="Preload change in service (embedding and temperature)",
         tier="cloud",
+        availability="hosted",
         summary=(
             "Loss of preload from embedding of the contact surfaces and change of preload from a temperature "
             "difference between the bolt and the clamped parts, from the stiffness of both."
@@ -77,6 +78,7 @@ _PLANNED = (
         id="mechanical/B-14",
         name="Complete bolted joint check",
         tier="cloud",
+        availability="hosted",
         summary=(
             "One call that runs the steps of a systematic bolted-joint calculation in sequence: thread geometry, "
             "tightening torque and preload scatter, stiffness and load factor, preload change in service, bolt "
@@ -103,6 +105,7 @@ _PLANNED = (
         id="mechanical/W-09",
         name="Weld fatigue under a variable-amplitude load spectrum",
         tier="cloud",
+        availability="hosted",
         summary=(
             "Cumulative fatigue damage of a welded detail under a spectrum of stress ranges and cycle counts, "
             "with the equivalent constant-amplitude stress range."
