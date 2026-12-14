@@ -1,0 +1,63 @@
+calculation: mechanical/B-10
+cases:
+  - id: B-10-V1
+    title: Class 8.8
+    kind: published
+    source: >-
+      Designation system of ISO 898-1: property class 8.8 has a nominal tensile strength of 800 MPa and a
+      nominal yield strength of 640 MPa (single values quoted for verification).
+    inputs:
+      property_class: "8.8"
+    expect:
+      warnings: [nominal_values]
+      results:
+        nominal_tensile_strength: {value: 800, unit: MPa, rel_tol: 1.0e-12}
+        nominal_yield_strength: {value: 640, unit: MPa, rel_tol: 1.0e-12}
+        yield_ratio: {value: 0.8, unit: "1", rel_tol: 1.0e-12}
+  - id: B-10-V2
+    title: Class 10.9 with the M12 stress area
+    kind: hand_calculation
+    source: "1000 MPa and 0.9 x 1000 = 900 MPa; loads 1000 x 84.3 = 84,300 N and 900 x 84.3 = 75,870 N."
+    inputs:
+      property_class: "10.9"
+      stress_area: {value: 84.3, unit: mm**2}
+    expect:
+      results:
+        nominal_tensile_strength: {value: 1000, unit: MPa, rel_tol: 1.0e-12}
+        nominal_yield_strength: {value: 900, unit: MPa, rel_tol: 1.0e-12}
+        nominal_tensile_load: {value: 84.3, unit: kN, rel_tol: 1.0e-9}
+        nominal_yield_load: {value: 75.87, unit: kN, rel_tol: 1.0e-9}
+  - id: B-10-V3
+    title: Lowest class 4.6, stress area in square inches
+    kind: boundary
+    source: "400 MPa and 0.6 x 400 = 240 MPa; 0.1 in² = 64.516 mm², so the yield load is 240 x 64.516 = 15,483.84 N."
+    inputs:
+      property_class: "4.6"
+      stress_area: {value: 0.1, unit: in**2}
+    expect:
+      results:
+        nominal_tensile_strength: {value: 400, unit: MPa, rel_tol: 1.0e-12}
+        nominal_yield_strength: {value: 240, unit: MPa, rel_tol: 1.0e-12}
+        nominal_yield_load: {value: 15483.84, unit: N, rel_tol: 1.0e-9}
+  - id: B-10-V4
+    title: Highest class 12.9
+    kind: boundary
+    source: "1200 MPa and 0.9 x 1200 = 1080 MPa."
+    inputs:
+      property_class: "12.9"
+    expect:
+      results:
+        nominal_tensile_strength: {value: 1200, unit: MPa, rel_tol: 1.0e-12}
+        nominal_yield_strength: {value: 1080, unit: MPa, rel_tol: 1.0e-12}
+  - id: B-10-V5
+    title: A stainless steel grade is refused
+    kind: reject
+    inputs:
+      property_class: "A2-70"
+    expect_error: invalid_value
+  - id: B-10-V6
+    title: A class given as a number instead of text is refused
+    kind: reject
+    inputs:
+      property_class: 8.8
+    expect_error: invalid_value
