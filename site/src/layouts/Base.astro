@@ -7,6 +7,7 @@ import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import '@fontsource/ibm-plex-mono/latin-600.css';
 import '../styles/global.css';
+import { LAUNCHED } from '../site.config';
 import { t, locales, localePath, defaultLocale, GITHUB_ORG, GITHUB_REPO, type Locale } from '../i18n';
 
 interface Props {
@@ -18,7 +19,8 @@ interface Props {
   noindex?: boolean;
 }
 
-const { locale = defaultLocale, path = '/', noindex = false } = Astro.props;
+const { locale = defaultLocale, path = '/' } = Astro.props;
+const noindex = Astro.props.noindex === true || !LAUNCHED;
 const s = t(locale);
 const title = Astro.props.title ?? s.meta.title;
 const description = Astro.props.description ?? s.meta.description;
@@ -64,7 +66,7 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
     {!noindex && alternates.length > 1 && alternates.map((l) => (
       <link rel="alternate" hreflang={locales[l].lang} href={new URL(localePath(l, path), site).href} />
     ))}
