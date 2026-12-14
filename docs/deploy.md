@@ -63,3 +63,19 @@ python3 scripts/bundle_engine.py
 (cd workers/gateway && npm ci && npx wrangler dev -c wrangler.jsonc -c ../engine/wrangler.jsonc)
 node scripts/mcp_smoke.mjs http://127.0.0.1:8787
 ```
+
+## Loading a pack from outside this repository
+
+The engine can load packs that are not part of this repository (for example a closed-tier pack kept in a
+private repository). Nothing in this repository imports such a pack by name.
+
+- Locally and in the stdio server, a pack is found through the `calcbasis.packs` entry point group once it
+  is installed in the same environment.
+- For the Python Worker, pass the pack's package directory to the bundling script before deploying:
+  `python3 scripts/bundle_engine.py --extra-src /path/to/src/some_pack`. The directory is copied next to the
+  open packages and listed in `workers/engine/src/extra_packs.py`, which the Worker imports at start-up.
+  Do not commit the copied directory or the changed `extra_packs.py`.
+- A calculation registered by such a pack takes the place of the catalog-only ("planned") entry with the
+  same id, whichever pack is imported first. From then on it is listed, described and run like any other.
+
+The deploy workflow does not fetch any private repository yet.

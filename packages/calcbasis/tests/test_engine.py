@@ -1,5 +1,7 @@
 import json
 
+import dataclasses
+
 import pytest
 from calcbasis import (
     CalcError,
@@ -304,5 +306,16 @@ def test_planned_entries_are_hidden_from_callers(reg):
         assert answer["status"] == "error" and answer["error"]["code"] == "unknown_calculation"
         assert "cloud" not in str(answer) and "planned" not in str(answer)
     assert api.ping(reg)["calculations"] == 1
+    # A planned entry for an id that can already be run is ignored, whichever is registered first.
+    reg.register_planned(PlannedCalculation(id="test/rect", name="x", tier="cloud", summary="x"))
+    assert [p.id for p in reg.planned()] == ["test/rect-pro"]
+
+
+def test_a_real_calculation_takes_the_place_of_its_planned_entry(reg):
+    reg.register_planned(PlannedCalculation(id="test/later", name="Later", tier="cloud", summary="Soon."))
     with pytest.raises(ValueError):
-        reg.register_planned(PlannedCalculation(id="test/rect", name="x", tier="cloud", summary="x"))
+        reg.register_planned(PlannedCalculation(id="test/later", name="Later", tier="cloud", summary="Soon."))
+    released = dataclasses.replace(_rect("1.0.0"), id="test/later")
+    reg.register(released)
+    assert reg.planned() == [] and "test/later" in reg.ids()
+    assert api.describe_calculation("test/later", registry=reg)["status"] == "ok"

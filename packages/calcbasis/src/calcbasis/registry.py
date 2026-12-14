@@ -20,9 +20,11 @@ class Registry:
         self._planned: dict[str, PlannedCalculation] = {}
 
     def register_planned(self, entry: PlannedCalculation) -> PlannedCalculation:
-        if entry.id in self._calcs or entry.id in self._planned:
-            raise ValueError(f"{entry.id} is already registered.")
-        self._planned[entry.id] = entry
+        """Add a catalog-only entry. Ignored when a real calculation with that id is registered."""
+        if entry.id in self._planned:
+            raise ValueError(f"{entry.id} is already registered as planned.")
+        if entry.id not in self._calcs:
+            self._planned[entry.id] = entry
         return entry
 
     def planned(self) -> list[PlannedCalculation]:
@@ -32,8 +34,13 @@ class Registry:
         return self._planned.get(calc_id)
 
     def register(self, calc: Calculation) -> Calculation:
-        if calc.id in self._planned:
-            raise ValueError(f"{calc.id} is registered as planned; remove the planned entry first.")
+        """Add a calculation. It takes the place of a planned entry with the same id.
+
+        This is how a pack that ships later (for example a closed-tier pack loaded next to the
+        open one) turns a catalog-only entry into a calculation that can be run. The order in
+        which the packs are imported does not matter.
+        """
+        self._planned.pop(calc.id, None)
         versions = self._calcs.setdefault(calc.id, {})
         if calc.version in versions:
             raise ValueError(f"{calc.id} version {calc.version} is already registered.")
