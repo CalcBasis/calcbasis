@@ -63,8 +63,7 @@ def create_server():
             "Find engineering calculations by keyword (English or Chinese), for example 'bolt preload torque' or "
             "'螺纹 应力截面积'. Returns ids, names and a summary of what each calculation covers and does not cover. "
             "Always start here, then call describe_calculation before run_calculation. An empty query lists "
-            "everything. Each result has a tier (open, cloud, enterprise) and an availability: 'available' can be "
-            "run now, 'planned' is listed for information only and cannot be run yet."
+            "everything."
         ),
         annotations=read_only,
     )

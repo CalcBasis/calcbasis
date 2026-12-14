@@ -1,7 +1,8 @@
 """Catalog entries for calculations that are planned but not available from this open-source pack.
 
 The public catalog lists every calculation, including the closed-tier ones (PRD section 11.5).
-These entries describe what each one will do; no implementation is included here.
+These entries describe what each one will do; no implementation is included here. They feed
+CATALOG.md and catalog.json only: search, describe and run do not reveal them until they can be run.
 """
 
 from calcbasis import PlannedCalculation, register_planned

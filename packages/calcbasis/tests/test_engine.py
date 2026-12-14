@@ -286,27 +286,23 @@ def test_ping_fingerprint_changes_when_the_catalog_changes(reg):
     assert api.ping(reg)["catalog_fingerprint"] != before["catalog_fingerprint"]
 
 
-def test_planned_entries_are_listed_described_and_refused(reg):
+def test_planned_entries_are_hidden_from_callers(reg):
     reg.register_planned(
         PlannedCalculation(
             id="test/rect-pro", name="Rectangle, advanced", tier="cloud", summary="More.", methods=("Geometry.",)
         )
     )
-    found = api.search_calculations("rectangle", registry=reg)
-    assert [(c["id"], c["availability"]) for c in found["calculations"]] == [
-        ("test/rect", "available"),
-        ("test/rect-pro", "planned"),
-    ]
-    assert found["total_available"] == 1 and found["total_planned"] == 1
-    described = api.describe_calculation("test/rect-pro", registry=reg)
-    assert (
-        described["status"] == "ok"
-        and described["availability"] == "planned"
-        and described["tier"] == "cloud"
-        and "inputs" not in described
-    )
-    refused = api.run_calculation("test/rect-pro", {"width": "1 mm"}, registry=reg)
-    assert refused["status"] == "error" and refused["error"]["code"] == "not_available" and refused["error"]["hint"]
+    assert [p.id for p in reg.planned()] == ["test/rect-pro"]  # still there for the catalog files
+    found = api.search_calculations("rectangle advanced", registry=reg)
+    assert [c["id"] for c in found["calculations"]] == ["test/rect"]
+    assert found["total_available"] == 1 and "total_planned" not in found
+    assert "test/rect-pro" not in str(api.search_calculations("", registry=reg))
+    for answer in (
+        api.describe_calculation("test/rect-pro", registry=reg),
+        api.run_calculation("test/rect-pro", {"width": "1 mm"}, registry=reg),
+    ):
+        assert answer["status"] == "error" and answer["error"]["code"] == "unknown_calculation"
+        assert "cloud" not in str(answer) and "planned" not in str(answer)
     assert api.ping(reg)["calculations"] == 1
     with pytest.raises(ValueError):
         reg.register_planned(PlannedCalculation(id="test/rect", name="x", tier="cloud", summary="x"))
