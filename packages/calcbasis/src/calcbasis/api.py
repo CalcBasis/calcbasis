@@ -11,7 +11,7 @@ import hashlib
 from collections.abc import Callable, Mapping
 from typing import Any
 
-from . import errors, units
+from . import errors, issue_report, units
 from ._version import DISCLAIMER, ENGINE_VERSION
 from .errors import CalcError
 from .registry import Registry, default_registry
@@ -37,7 +37,7 @@ def _safe(fn: Callable[[], dict[str, Any]]) -> dict[str, Any]:
 
 # Bump when the behaviour of the API changes without any calculation id or version changing, so that
 # the fingerprint below still tells a new build from the one it replaces.
-API_REVISION = 2
+API_REVISION = 3
 
 
 def catalog_fingerprint(registry: Registry | None = None) -> str:
@@ -129,12 +129,29 @@ def convert_units(value: Any, from_unit: str, to_unit: str) -> dict[str, Any]:
     return _safe(_do)
 
 
+def prepare_issue_report(summary: str = "", **report: Any) -> dict[str, Any]:
+    """Validate a problem report and write the public issue for it. Sends nothing (see issue_report)."""
+
+    def _do() -> dict[str, Any]:
+        unknown = sorted(set(report) - issue_report.FIELDS)
+        if unknown:
+            raise CalcError(
+                errors.UNKNOWN_INPUT,
+                "Unknown report field(s): " + ", ".join(unknown) + ".",
+                hint="Allowed fields: summary, " + ", ".join(sorted(issue_report.FIELDS)) + ".",
+            )
+        return issue_report.prepare(summary, **report)
+
+    return _safe(_do)
+
+
 METHODS: dict[str, Callable[..., dict[str, Any]]] = {
     "ping": ping,
     "search_calculations": search_calculations,
     "describe_calculation": describe_calculation,
     "run_calculation": run_calculation,
     "convert_units": convert_units,
+    "prepare_issue_report": prepare_issue_report,
 }
 
 

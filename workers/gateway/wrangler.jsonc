@@ -10,6 +10,8 @@
   "preview_urls": false,
   "services": [{ "binding": "ENGINE", "service": "calcbasis-engine" }],
   "routes": [{ "pattern": "mcp.calcbasis.com", "custom_domain": true }],
+  // report_issue: at most 3 reports a minute from one address (approximate). The daily cap is in src/report.ts.
+  "ratelimits": [{ "name": "REPORT_LIMITER", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } }],
   "vars": { "ENVIRONMENT": "production" },
   "env": {
     "staging": {
@@ -17,6 +19,7 @@
       "workers_dev": true,
       "services": [{ "binding": "ENGINE", "service": "calcbasis-engine-staging" }],
       "routes": [{ "pattern": "staging-mcp.calcbasis.com", "custom_domain": true }],
+      "ratelimits": [{ "name": "REPORT_LIMITER", "namespace_id": "1002", "simple": { "limit": 3, "period": 60 } }],
       "vars": { "ENVIRONMENT": "staging" }
     }
   }

@@ -60,7 +60,7 @@ check(init.serverInfo?.name === "calcbasis", "initialize", init);
 
 const tools = (await rpc("tools/list", {})).tools.map((t) => t.name).sort();
 check(
-	["convert_units", "describe_calculation", "ping", "run_calculation", "search_calculations"].every((n) =>
+	["convert_units", "describe_calculation", "ping", "report_issue", "run_calculation", "search_calculations"].every((n) =>
 		tools.includes(n),
 	),
 	"tools/list has the expected tools",
@@ -158,6 +158,19 @@ if (!mock) {
 			planned.data,
 		);
 	}
+
+	// An incomplete report is refused by the engine before anything is filed, so this is safe to run
+	// against a deployment that files real issues.
+	const report = await tool("report_issue", {
+		summary: "smoke test",
+		category: "wrong_result",
+		calculation_id: "mechanical/B-01",
+	});
+	check(
+		report.isError && report.data.error?.code === "missing_input" && Boolean(report.data.error?.hint),
+		"report_issue refuses a wrong_result report without an expected value",
+		report.data,
+	);
 
 	const convert = await tool("convert_units", { value: 50, from_unit: "lbf*ft", to_unit: "N*m" });
 	check(Math.abs(convert.data.result?.value - 67.7909) < 0.001, "convert 50 lbf·ft = 67.79 N·m", convert.data);

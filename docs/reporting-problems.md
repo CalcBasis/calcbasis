@@ -1,0 +1,49 @@
+# Reporting problems
+
+CalcBasis gets better when wrong results are reported. Every report is a public issue in
+[this repository](https://github.com/calcbasis/calcbasis/issues), labelled `agent-report` when it comes from
+an agent, and corrections are recorded there.
+
+## From an agent: `report_issue`
+
+Any agent connected to CalcBasis can file a report with the `report_issue` tool. Ask it in plain words, for
+example: "That torque does not match the Bossard table. Report it to CalcBasis."
+
+| Field | Meaning |
+| --- | --- |
+| `summary` | One line that says what is wrong. Required. |
+| `category` | `wrong_result`, `wrong_formula_or_source`, `applicability`, `units`, `documentation`, `missing_calculation` or `other`. Required. |
+| `calculation_id`, `calculation_version` | The calculation the report is about. |
+| `result_hash` | Copied from the result. It identifies the calculation, its version and the inputs without revealing the inputs. |
+| `reported_value`, `expected_value`, `expected_basis` | What CalcBasis returned, what was expected, and where the expected value comes from. A `wrong_result` report needs the last two. |
+| `details` | What happened and how it was checked. |
+| `inputs`, `user_consented_to_share_inputs` | The inputs are published only when the second field is `true`. |
+
+What happens next:
+
+- On the hosted service the issue is filed at once and the agent gets its link. If the same problem is
+  already open, the agent gets the link of that issue instead.
+- A self-hosted server sends nothing. It returns a link that opens the pre-filled issue form, and you decide
+  whether to submit it.
+
+## What is published
+
+- The calculation id, version and tier, the engine version, the `result_hash` and the text of the report.
+- **Not the inputs**, unless you told the agent that they may be published. The service does not keep the
+  inputs of a calculation, so the maintainers cannot look them up either; they may ask for a reproducing case
+  in the issue.
+- Nothing about who you are. The address the report came from is used for rate limiting; it is not part of
+  the report and is never published.
+
+The issue is public, so leave out names, companies and project details.
+
+## Closed-tier calculations
+
+Reports about closed-tier calculations go through the same tool and the same public tracker. Their code is
+not public, but their inputs, outputs, methods, sources and limits are, and a wrong result is corrected in the
+open: the issue, the fix and the affected versions are recorded like for any other calculation.
+
+## By hand
+
+Open an issue at <https://github.com/calcbasis/calcbasis/issues/new> and include the calculation id, the
+version, the `result_hash` if you have one, the expected value and its source.

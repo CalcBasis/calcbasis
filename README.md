@@ -96,14 +96,19 @@ Leave the unit off (`"nominal_diameter": 12`) and the engine answers with
 | `describe_calculation` | Inputs, units, ranges, defaults, assumptions, limits and sources of one calculation |
 | `run_calculation` | Run a calculation and get the structured, auditable result |
 | `convert_units` | Unit conversion with a dimension check |
+| `report_issue` | Report a wrong result, formula, source or limit to the maintainers as a public issue |
 | `ping` | Health check |
+
+Found something wrong? Ask your agent to report it with `report_issue`, or open an issue by hand. Reports name
+the calculation, its version and the `result_hash`; the inputs are attached only if you agree. See
+[docs/reporting-problems.md](docs/reporting-problems.md).
 
 The hosted endpoint is not public yet. See [docs/deploy.md](docs/deploy.md) to run your own on Cloudflare.
 
 ### Run it locally (stdio)
 
-The same five tools are available as a local MCP server that talks over stdio. Nothing leaves your machine:
-no network access, no account, no metering.
+The same tools are available as a local MCP server that talks over stdio. Nothing leaves your machine:
+no network access, no account, no metering. Locally, `report_issue` only returns a link to a pre-filled issue.
 
 From a checkout of this repository:
 

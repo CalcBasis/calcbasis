@@ -1,10 +1,11 @@
 """Local MCP server over stdio, for self-hosting (PRD section 8.2).
 
-Exposes the same five tools as the hosted service, backed directly by the engine in this
+Exposes the same tools as the hosted service, backed directly by the engine in this
 process. Requires the optional dependency: ``pip install "calcbasis[mcp]"`` plus at least one
 domain pack such as ``calcbasis-mechanical``. Start it with ``calcbasis-mcp``.
 
 Nothing leaves the machine: there is no network access, account, metering or telemetry.
+``report_issue`` only writes the report and returns a link; the user decides whether to submit it.
 """
 
 # No "from __future__ import annotations" here: the MCP SDK reads the tool signatures at run time,
@@ -14,7 +15,7 @@ import sys
 from importlib import metadata
 from typing import Annotated, Any
 
-from . import api
+from . import api, issue_report
 from ._version import DISCLAIMER, ENGINE_VERSION
 
 INSTRUCTIONS = (
@@ -139,6 +140,86 @@ def create_server():
         to_unit: Annotated[str, Field(description="Unit to convert to, for example 'N*m'.")],
     ) -> CallToolResult:
         return result(api.convert_units(value, from_unit, to_unit))
+
+    @server.tool(
+        description=(
+            "Prepare a problem report for the CalcBasis maintainers: a result that disagrees with a trusted "
+            "reference, a wrong formula or source, a case that was wrongly accepted or refused, a unit problem, "
+            "unclear documentation, or a calculation that is missing. This local server sends nothing: it returns "
+            "submit_url, a link that opens the pre-filled PUBLIC GitHub issue for the user to submit. Leave out "
+            "names, companies and anything confidential. The inputs of the calculation are NOT included unless "
+            "the user has agreed to publish them (user_consented_to_share_inputs = true)."
+        ),
+        annotations=read_only,
+    )
+    def report_issue(
+        summary: Annotated[str, Field(description="One line that says what is wrong (at most 120 characters).")],
+        category: Annotated[
+            str,
+            Field(
+                description="One of: " + ", ".join(issue_report.CATEGORIES) + ". 'wrong_result' also needs "
+                "expected_value and expected_basis."
+            ),
+        ],
+        calculation_id: Annotated[
+            str | None,
+            Field(description="Calculation the report is about. Omit only for a missing calculation or a remark."),
+        ] = None,
+        calculation_version: Annotated[
+            str | None, Field(description="Version from the result. Omit for the latest.")
+        ] = None,
+        result_hash: Annotated[
+            str | None, Field(description="result_hash of the result in question, copied unchanged.")
+        ] = None,
+        details: Annotated[
+            str | None, Field(description="What happened and why it is wrong (at most 4000 characters).")
+        ] = None,
+        reported_value: Annotated[str | None, Field(description="Value CalcBasis returned, with unit.")] = None,
+        expected_value: Annotated[str | None, Field(description="Value you expected, with unit.")] = None,
+        expected_basis: Annotated[
+            str | None,
+            Field(description="Where the expected value comes from: standard and clause, textbook, hand calculation."),
+        ] = None,
+        inputs: Annotated[
+            dict[str, Any] | None,
+            Field(description="Inputs that reproduce the problem. Included only with the user's agreement."),
+        ] = None,
+        user_consented_to_share_inputs: Annotated[
+            bool, Field(description="True only if the user explicitly agreed to publish the inputs.")
+        ] = False,
+    ) -> CallToolResult:
+        prepared = api.prepare_issue_report(
+            summary,
+            category=category,
+            calculation_id=calculation_id,
+            calculation_version=calculation_version,
+            result_hash=result_hash,
+            details=details,
+            reported_value=reported_value,
+            expected_value=expected_value,
+            expected_basis=expected_basis,
+            inputs=inputs,
+            user_consented_to_share_inputs=user_consented_to_share_inputs,
+            channel="self-hosted",
+        )
+        if prepared.get("status") != "ok":
+            return result(prepared)
+        return result(
+            {
+                "status": "ok",
+                "submitted": False,
+                "reason": "A self-hosted server sends nothing.",
+                "submit_url": prepared["submit_url"],
+                "next_step": "Give submit_url to the user: opening it shows the pre-filled issue, and they press "
+                "Submit."
+                if prepared["submit_url_includes_body"]
+                else "Give submit_url to the user and ask them to paste issue_body into the form before pressing "
+                "Submit.",
+                "issue_title": prepared["title"],
+                "issue_body": prepared["body"],
+                "inputs_attached": prepared["inputs_attached"],
+            }
+        )
 
     @server.tool(
         description="Check that the local CalcBasis engine is loaded. Returns versions and the installed domain packs.",
