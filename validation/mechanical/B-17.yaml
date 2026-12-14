@@ -1,0 +1,70 @@
+calculation: mechanical/B-17
+cases:
+  - id: B-17-V1
+    title: M12 hexagon head (16.63 mm face) on a 13.5 mm hole at 42 kN
+    kind: hand_calculation
+    source: "A = 0.785398 x (16.63² - 13.5²) = 0.785398 x (276.5569 - 182.25) = 74.0685 mm²; p = 42,000/74.0685 = 567.043 MPa."
+    inputs:
+      bolt_force: {value: 42, unit: kN}
+      bearing_outer_diameter: {value: 16.63, unit: mm}
+      hole_diameter: {value: 13.5, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        bearing_area: {value: 74.0685, unit: mm**2, rel_tol: 1.0e-6}
+        bearing_pressure: {value: 567.043, unit: MPa, rel_tol: 1.0e-6}
+  - id: B-17-V2
+    title: Same joint with a 24 mm washer and a permissible pressure of 230 MPa at 60 kN
+    kind: hand_calculation
+    source: "A = 0.785398 x (576 - 182.25) = 309.251 mm²; p = 60,000/309.251 = 194.017 MPa; 194.017/230 = 0.843554."
+    inputs:
+      bolt_force: {value: 60, unit: kN}
+      bearing_outer_diameter: {value: 24, unit: mm}
+      hole_diameter: {value: 13.5, unit: mm}
+      permissible_pressure: {value: 230, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        bearing_pressure: {value: 194.017, unit: MPa, rel_tol: 1.0e-5}
+        utilization: {value: 0.843554, unit: "1", rel_tol: 1.0e-5}
+  - id: B-17-V3
+    title: Head directly on aluminium, permissible pressure exceeded
+    kind: hand_calculation
+    source: "p = 567.043 MPa as in B-17-V1; 567.043/230 = 2.46540."
+    inputs:
+      bolt_force: {value: 42, unit: kN}
+      bearing_outer_diameter: {value: 16.63, unit: mm}
+      hole_diameter: {value: 13.5, unit: mm}
+      permissible_pressure: {value: 230, unit: MPa}
+    expect:
+      warnings: [permissible_pressure_exceeded]
+      results:
+        utilization: {value: 2.46540, unit: "1", rel_tol: 1.0e-5}
+  - id: B-17-V4
+    title: Very narrow bearing ring (10 mm on a 9.99 mm hole)
+    kind: boundary
+    source: "A = 0.785398 x (100 - 99.8001) = 0.157001 mm²; p = 1000/0.157001 = 6369.38 MPa."
+    inputs:
+      bolt_force: {value: 1000, unit: N}
+      bearing_outer_diameter: {value: 10, unit: mm}
+      hole_diameter: {value: 9.99, unit: mm}
+    expect:
+      results:
+        bearing_area: {value: 0.157001, unit: mm**2, rel_tol: 1.0e-5}
+        bearing_pressure: {value: 6369.38, unit: MPa, rel_tol: 1.0e-5}
+  - id: B-17-V5
+    title: Hole as large as the bearing face
+    kind: reject
+    inputs:
+      bolt_force: {value: 42, unit: kN}
+      bearing_outer_diameter: {value: 13.5, unit: mm}
+      hole_diameter: {value: 13.5, unit: mm}
+    expect_error: out_of_scope
+  - id: B-17-V6
+    title: Force without a unit
+    kind: reject
+    inputs:
+      bolt_force: 42000
+      bearing_outer_diameter: {value: 16.63, unit: mm}
+      hole_diameter: {value: 13.5, unit: mm}
+    expect_error: missing_unit

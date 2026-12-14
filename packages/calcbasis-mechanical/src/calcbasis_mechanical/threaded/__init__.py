@@ -8,4 +8,9 @@ from . import (  # noqa: F401
     b07_thread_stripping,
     b10_property_class,
     b12_shear_bearing,
+    b15_unified_thread,
+    b16_assembly_stress,
+    b17_bearing_pressure,
+    b18_tension_shear,
+    b20_angle_tightening,
 )

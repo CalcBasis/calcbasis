@@ -1,0 +1,96 @@
+calculation: mechanical/B-15
+cases:
+  - id: B-15-V1
+    title: 1/2-13 UNC with the threads per inch given
+    kind: hand_calculation
+    source: >-
+      P = 1/13 = 0.0769231 in; D2 = 0.5 - 0.649519/13 = 0.450037 in; D1 = 0.5 - 1.082532/13 = 0.416728 in;
+      A_t = 0.785398 x (0.5 - 0.9743/13)² = 0.785398 x 0.425054² = 0.141898 in²;
+      A_r = 0.785398 x (0.5 - 0.1)² = 0.125664 in².
+    inputs:
+      nominal_diameter: {value: 0.5, unit: in}
+      threads_per_inch: 13
+    expect:
+      no_warnings: true
+      results:
+        pitch: {value: 0.0769231, unit: in, rel_tol: 1.0e-6}
+        pitch_diameter: {value: 0.450037, unit: in, rel_tol: 1.0e-6}
+        minor_diameter: {value: 0.416728, unit: in, rel_tol: 1.0e-6}
+        stress_area: {value: 0.141898, unit: in**2, rel_tol: 1.0e-5}
+        root_area: {value: 0.125664, unit: in**2, rel_tol: 1.0e-5}
+  - id: B-15-V2
+    title: 3/4 in UNC, threads per inch from the series, result in square millimetres
+    kind: hand_calculation
+    source: >-
+      UNC at 3/4 in has 10 threads per inch. A_t = 0.785398 x (0.75 - 0.09743)² = 0.785398 x 0.65257² = 0.334460 in²
+      = 0.334460 x 645.16 = 215.780 mm².
+    inputs:
+      nominal_diameter: {value: 0.75, unit: in}
+      series: UNC
+    output_units: {stress_area: "mm**2"}
+    expect:
+      results:
+        threads_per_inch: {value: 10, unit: "1", rel_tol: 1.0e-12}
+        stress_area: {value: 215.780, unit: mm**2, rel_tol: 1.0e-5}
+  - id: B-15-V3
+    title: 1/2-20 UNF from the series, diameter given in millimetres
+    kind: hand_calculation
+    source: >-
+      12.7 mm = 0.5 in; UNF at 1/2 in has 20 threads per inch.
+      A_t = 0.785398 x (0.5 - 0.048715)² = 0.785398 x 0.451285² = 0.159953 in².
+    inputs:
+      nominal_diameter: {value: 12.7, unit: mm}
+      series: UNF
+    expect:
+      results:
+        threads_per_inch: {value: 20, unit: "1", rel_tol: 1.0e-12}
+        stress_area: {value: 0.159953, unit: in**2, rel_tol: 1.0e-5}
+  - id: B-15-V4
+    title: Series given but a different thread count is used (1/2-13 called UNF)
+    kind: hand_calculation
+    source: "Same numbers as B-15-V1; the UNF series has 20 threads per inch at 1/2 in, so a warning is expected."
+    inputs:
+      nominal_diameter: {value: 0.5, unit: in}
+      threads_per_inch: 13
+      series: UNF
+    expect:
+      warnings: [not_the_series_pitch]
+      results:
+        stress_area: {value: 0.141898, unit: in**2, rel_tol: 1.0e-5}
+  - id: B-15-V5
+    title: Smallest diameter accepted, No. 0-80 (0.060 in)
+    kind: boundary
+    source: "A_t = 0.785398 x (0.06 - 0.9743/80)² = 0.785398 x 0.0478213² = 0.00179611 in²."
+    inputs:
+      nominal_diameter: {value: 0.06, unit: in}
+      threads_per_inch: 80
+    expect:
+      results:
+        stress_area: {value: 0.00179611, unit: in**2, rel_tol: 1.0e-5}
+  - id: B-15-V6
+    title: Neither threads per inch nor series
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 0.5, unit: in}
+    expect_error: missing_input
+  - id: B-15-V7
+    title: Numbered size has no series default
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 0.19, unit: in}
+      series: UNF
+    expect_error: missing_input
+  - id: B-15-V8
+    title: Pitch entered in place of threads per inch (2 per inch on a 1/2 in thread)
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 0.5, unit: in}
+      threads_per_inch: 2
+    expect_error: out_of_scope
+  - id: B-15-V9
+    title: Diameter without a unit
+    kind: reject
+    inputs:
+      nominal_diameter: 0.5
+      threads_per_inch: 13
+    expect_error: missing_unit

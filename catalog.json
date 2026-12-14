@@ -7,7 +7,7 @@
     "enterprise": "Closed source. Offered in the enterprise edition or private deployment package."
   },
   "counts": {
-    "available": 15,
+    "available": 20,
     "hosted": 5,
     "planned": 3
   },
@@ -1779,6 +1779,811 @@
         "mechanical/B-13"
       ],
       "note": "Planned. This calculation cannot be run yet; inputs, outputs, limits and verification cases will be published in the catalog when it is released."
+    },
+    {
+      "id": "mechanical/B-15",
+      "name": "Unified inch thread geometry and tensile stress area",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Basic dimensions of a unified inch (UN, UNC, UNF) 60° thread from the nominal diameter and the number of threads per inch: pitch, pitch diameter, basic minor diameter, tensile stress area and root area. The inch counterpart of mechanical/B-01. Not for metric, pipe, Acme or UNJ threads.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "nominal_diameter",
+          "description": "Nominal (major) diameter of the thread, for example 0.5 in for a 1/2-13 thread.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "in",
+          "range": {
+            "hard_min": 0.06,
+            "hard_min_exclusive": false,
+            "hard_max": 6.0,
+            "unit": "in",
+            "reason": "No. 0 (0.060 in) to 6 in."
+          }
+        },
+        {
+          "name": "threads_per_inch",
+          "description": "Number of threads in one inch of length, for example 13 for 1/2-13 UNC. If omitted, it is taken from the series for standard sizes from 1/4 in to 1 1/2 in.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "1"
+          }
+        },
+        {
+          "name": "series",
+          "description": "Thread series, used to find threads_per_inch when it is not given, and to check it when it is: UNC (coarse) or UNF (fine).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "UNC",
+            "UNF"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "threads_per_inch",
+          "description": "Threads per inch used.",
+          "unit": "1",
+          "symbol": "n"
+        },
+        {
+          "name": "pitch",
+          "description": "Pitch P = 1 / n.",
+          "unit": "in",
+          "symbol": "P"
+        },
+        {
+          "name": "pitch_diameter",
+          "description": "Basic pitch diameter.",
+          "unit": "in",
+          "symbol": "D2"
+        },
+        {
+          "name": "minor_diameter",
+          "description": "Basic minor diameter of the internal thread.",
+          "unit": "in",
+          "symbol": "D1"
+        },
+        {
+          "name": "stress_area",
+          "description": "Tensile stress area of the external thread.",
+          "unit": "in**2",
+          "symbol": "A_t"
+        },
+        {
+          "name": "root_area",
+          "description": "Area at the root (minor diameter) of the external thread.",
+          "unit": "in**2",
+          "symbol": "A_r"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        "P = 1 / n,   H = (√3 / 2) · P",
+        "D2 = D − 0.75 · H = D − 0.649519 / n",
+        "D1 = D − 1.25 · H = D − 1.082532 / n",
+        "A_t = (π / 4) · (D − 0.9743 / n)²",
+        "A_r = (π / 4) · (D − 1.3 / n)²"
+      ],
+      "assumptions": [
+        "Basic (nominal) profile; tolerances and allowances of the thread class are not applied.",
+        "The stress area formula is the one for steels up to about 100 ksi (690 MPa) tensile strength."
+      ],
+      "limitations": [
+        "For very high-strength bolts some specifications use a smaller stress area based on the minimum pitch diameter; that variant is not computed.",
+        "Standard series defaults cover 1/4 in to 1 1/2 in only; numbered sizes and larger sizes need threads_per_inch."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME B1.1, Unified Inch Screw Threads (UN, UNR and UNJ Thread Forms)",
+          "license_status": "method_cited",
+          "publisher": "ASME",
+          "note": "Basic profile relations and the tensile stress area formula. Method cited; tables not reproduced."
+        },
+        {
+          "title": "NASA Reference Publication 1228, Fastener Design Manual (R. T. Barrett)",
+          "license_status": "public_domain",
+          "publisher": "NASA Lewis Research Center",
+          "year": 1990,
+          "url": "https://ntrs.nasa.gov/citations/19900009424"
+        }
+      ],
+      "related": [
+        "mechanical/B-01",
+        "mechanical/B-02-short"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 4
+        },
+        "file": "validation/mechanical/B-15.yaml"
+      }
+    },
+    {
+      "id": "mechanical/B-16",
+      "name": "Bolt stress during tightening and permissible assembly preload",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "While a bolt is tightened with a wrench it carries tension from the preload and torsion from the thread torque. This gives the combined (von Mises) stress for a given preload, and the largest preload that keeps it at a chosen share of the yield strength (commonly 90 %). ISO metric threads. Use the maximum preload of mechanical/B-03 as the preload. Not for tensioner or heating methods, which apply no torque.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "nominal_diameter",
+          "description": "Nominal thread diameter d.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 300.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "pitch",
+          "description": "Thread pitch P. If omitted, the ISO coarse pitch for the diameter is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "thread_friction",
+          "description": "Friction coefficient in the thread. Use the smallest expected value: low friction gives the highest preload for a torque, but the highest torsion per preload comes with high friction, so check both ends if in doubt. No default: it depends on coating and lubrication.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.02,
+            "hard_min_exclusive": false,
+            "hard_max": 0.6,
+            "soft_min": 0.06,
+            "soft_max": 0.35,
+            "unit": "1",
+            "reason": "Typical thread friction is 0.08 to 0.20."
+          }
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength (0.2 % proof stress) of the bolt material, for example 640 MPa for class 8.8 up to M16 (see mechanical/B-10).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_p0.2",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2500.0,
+            "unit": "MPa"
+          }
+        },
+        {
+          "name": "utilization",
+          "description": "Share of the yield strength that the combined stress may reach during tightening.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.9,
+            "reason": "90 % of yield is the usual limit for torque-controlled tightening in the systematic bolted-joint method.",
+            "unit": "1"
+          }
+        },
+        {
+          "name": "preload",
+          "description": "Preload reached during tightening (use the maximum). Optional: when given, the stresses at this preload are returned as well.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_M",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "permissible_preload",
+          "description": "Largest assembly preload at the chosen utilization.",
+          "unit": "N",
+          "symbol": "F_M,perm"
+        },
+        {
+          "name": "permissible_tensile_stress",
+          "description": "Tensile stress at the permissible preload.",
+          "unit": "MPa"
+        },
+        {
+          "name": "torsion_to_tension_ratio",
+          "description": "Torsional stress divided by tensile stress while tightening.",
+          "unit": "1"
+        },
+        {
+          "name": "stress_area",
+          "description": "Tensile stress area used.",
+          "unit": "mm**2",
+          "symbol": "A_s"
+        },
+        {
+          "name": "tensile_stress",
+          "description": "Tensile stress at the given preload (only when preload is given).",
+          "unit": "MPa",
+          "symbol": "σ"
+        },
+        {
+          "name": "torsional_stress",
+          "description": "Torsional stress at the given preload (only when preload is given).",
+          "unit": "MPa",
+          "symbol": "τ"
+        },
+        {
+          "name": "equivalent_stress",
+          "description": "Von Mises stress at the given preload (only when preload is given).",
+          "unit": "MPa"
+        },
+        {
+          "name": "yield_utilization",
+          "description": "equivalent_stress / yield_strength (only when preload is given).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        "d_s = (d2 + d3) / 2,   A_s = π · d_s² / 4",
+        "M_G = F · (P / (2π) + μ_G · d2 / (2 · cos 30°))   (thread torque)",
+        "σ = F / A_s,   τ = M_G / (π · d_s³ / 12)",
+        "σ_red = √(σ² + 3 · τ²)",
+        "F_M,perm = ν · R_p0.2 · A_s / √(1 + 3 · (τ / σ)²)"
+      ],
+      "assumptions": [
+        "The torsional stress is taken as uniform over the section (fully plastic torsion), which is the state at the onset of overall yielding.",
+        "Only the thread torque twists the shank; the bearing friction torque is reacted at the head or nut.",
+        "Bending and stress concentration at the thread root are not included."
+      ],
+      "limitations": [
+        "ISO metric 60° threads with a full shank or a shank at least as large as the stress diameter; reduced-shank (waisted) bolts need the shank section instead.",
+        "After tightening, part of the torsion relaxes; this is the state during tightening only."
+      ],
+      "applicability_checks": [
+        {
+          "id": "pitch_plausible",
+          "severity": "hard",
+          "description": "The pitch must not exceed 0.3 times the nominal diameter.",
+          "hint": "Check the pitch; for M12 coarse it is 1.75 mm."
+        }
+      ],
+      "sources": [
+        {
+          "title": "VDI 2230 Part 1, Systematic calculation of highly stressed bolted joints",
+          "license_status": "method_cited",
+          "publisher": "VDI",
+          "note": "Method cited only; no text, tables or friction-class data are reproduced."
+        },
+        {
+          "title": "Standard machine-design theory of preloaded bolted joints (for example Shigley's Mechanical Engineering Design, chapter on screws and fasteners)",
+          "license_status": "method_cited",
+          "note": "Textbook method, restated in our own words."
+        },
+        {
+          "title": "ISO 68-1, ISO general purpose screw threads — Basic profile — Part 1: Metric screw threads",
+          "license_status": "method_cited",
+          "publisher": "ISO",
+          "note": "Basic profile relations for the 60° metric thread. Method cited; standard text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/B-02-long",
+        "mechanical/B-03",
+        "mechanical/B-05",
+        "mechanical/B-10"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 3
+        },
+        "file": "validation/mechanical/B-16.yaml"
+      }
+    },
+    {
+      "id": "mechanical/B-17",
+      "name": "Surface pressure under the bolt head or nut",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Average pressure between the bolt head (or nut, or washer) and the clamped part, from the bolt force and the ring-shaped bearing area, with a utilization if a permissible pressure is given. Important for soft clamped materials such as aluminium, where too much pressure makes the surface creep and the joint lose preload.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "bolt_force",
+          "description": "Largest force in the bolt: the maximum assembly preload, or the maximum bolt force in service if that is higher.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          }
+        },
+        {
+          "name": "bearing_outer_diameter",
+          "description": "Outer diameter of the bearing face of the head, nut or washer (the washer-face diameter d_w, not the width across corners).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Inner diameter of the bearing ring: the clearance hole diameter, including any chamfer at the hole edge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "permissible_pressure",
+          "description": "Permissible surface pressure of the softer of the two surfaces. Optional and without default: it depends on the material and its condition.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_G",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bearing_pressure",
+          "description": "Average surface pressure.",
+          "unit": "MPa",
+          "symbol": "p"
+        },
+        {
+          "name": "bearing_area",
+          "description": "Ring-shaped bearing area.",
+          "unit": "mm**2",
+          "symbol": "A_p"
+        },
+        {
+          "name": "utilization",
+          "description": "bearing_pressure / permissible_pressure (only when it is given).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        "A_p = (π / 4) · (d_w² − d_h²)",
+        "p = F / A_p"
+      ],
+      "assumptions": [
+        "The pressure is uniform over the bearing ring.",
+        "The whole ring is in contact (flat faces)."
+      ],
+      "limitations": [
+        "Permissible pressures are not supplied; they come from material data or tests.",
+        "Edge pressure from bending of the head or an inclined surface is not included."
+      ],
+      "applicability_checks": [
+        {
+          "id": "ring_exists",
+          "severity": "hard",
+          "description": "bearing_outer_diameter must be larger than hole_diameter.",
+          "hint": "The bearing face must be wider than the hole. Check which diameter is which."
+        }
+      ],
+      "sources": [
+        {
+          "title": "VDI 2230 Part 1, Systematic calculation of highly stressed bolted joints",
+          "license_status": "method_cited",
+          "publisher": "VDI",
+          "note": "Method cited only; no text, tables or friction-class data are reproduced."
+        },
+        {
+          "title": "Standard machine-design theory of preloaded bolted joints (for example Shigley's Mechanical Engineering Design, chapter on screws and fasteners)",
+          "license_status": "method_cited",
+          "note": "Textbook method, restated in our own words."
+        }
+      ],
+      "related": [
+        "mechanical/B-02-long",
+        "mechanical/B-03",
+        "mechanical/B-16"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/B-17.yaml"
+      }
+    },
+    {
+      "id": "mechanical/B-18",
+      "name": "Bolt under combined tension and shear",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Interaction check for one bolt that carries tension and shear together, from the two forces and the two capacities. Two criteria: the elliptical one of machine design and of several steel codes, (tension ratio)² + (shear ratio)² ≤ 1, and the linear one of EN 1993-1-8, shear ratio + tension ratio / 1.4 ≤ 1. Give both capacities on the same basis (both allowable, or both design resistances). Find the forces on the most loaded bolt first.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "tension_force",
+          "description": "Tension in the bolt.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_t",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          }
+        },
+        {
+          "name": "shear_force",
+          "description": "Shear force on the bolt.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_v",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          }
+        },
+        {
+          "name": "tension_capacity",
+          "description": "Tension capacity of the bolt alone (allowable force or design resistance).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_t,cap",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          }
+        },
+        {
+          "name": "shear_capacity",
+          "description": "Shear capacity of the bolt alone, on the same basis as tension_capacity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_v,cap",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          }
+        },
+        {
+          "name": "method",
+          "description": "elliptical: (F_t / F_t,cap)² + (F_v / F_v,cap)² ≤ 1. en_1993_1_8: F_v / F_v,cap + F_t / (1.4 · F_t,cap) ≤ 1 and F_t ≤ F_t,cap, with design resistances as capacities. No default: the criterion belongs to the design code in use.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "elliptical",
+            "en_1993_1_8"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Combined utilization; 1 is the limit. Loads may grow by 1 / utilization (elliptical) before the limit is reached.",
+          "unit": "1"
+        },
+        {
+          "name": "interaction",
+          "description": "Left-hand side of the interaction formula.",
+          "unit": "1"
+        },
+        {
+          "name": "tension_ratio",
+          "description": "F_t / F_t,cap.",
+          "unit": "1"
+        },
+        {
+          "name": "shear_ratio",
+          "description": "F_v / F_v,cap.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        "elliptical: I = (F_t / F_t,cap)² + (F_v / F_v,cap)²,   utilization = √I",
+        "en_1993_1_8: I = F_v / F_v,cap + F_t / (1.4 · F_t,cap),   utilization = max(I, F_t / F_t,cap)"
+      ],
+      "assumptions": [
+        "Both forces act on the same section of the bolt at the same time.",
+        "The capacities already contain the safety or partial factors of the design basis."
+      ],
+      "limitations": [
+        "The capacities are inputs; this is not a complete code check.",
+        "Preloaded slip-resistant joints, prying forces and fatigue are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Standard machine-design theory of preloaded bolted joints (for example Shigley's Mechanical Engineering Design, chapter on screws and fasteners)",
+          "license_status": "method_cited",
+          "note": "Textbook method, restated in our own words."
+        },
+        {
+          "title": "EN 1993-1-8, Eurocode 3: Design of steel structures — Part 1-8: Design of joints",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "note": "Interaction criterion for combined shear and tension. Method cited; standard text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/B-05",
+        "mechanical/B-12"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/B-18.yaml"
+      }
+    },
+    {
+      "id": "mechanical/B-20",
+      "name": "Preload from the turn angle of the nut (elastic)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Relates the angle through which a nut or screw is turned after the snug condition to the preload, in the elastic range: each turn advances the nut by one pitch, and that travel stretches the bolt and compresses the clamped parts. Give the angle to get the preload, or the target preload to get the angle. Needs the stiffness of bolt and clamped parts. Not for yield-controlled tightening.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "pitch",
+          "description": "Thread pitch (lead of a single-start thread).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "bolt_stiffness",
+          "description": "Axial stiffness of the bolt over the grip.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_b",
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/mm"
+          }
+        },
+        {
+          "name": "clamped_stiffness",
+          "description": "Axial stiffness of the clamped parts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_c",
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/mm"
+          }
+        },
+        {
+          "name": "snug_preload",
+          "description": "Preload at the snug condition from which the angle is counted (for example after the snug torque). No default: the angle only adds to it. Use 0 only if the parts are fully seated without preload.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_0",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          }
+        },
+        {
+          "name": "angle",
+          "description": "Turn angle after snug. Give this or target_preload.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3600.0,
+            "unit": "deg"
+          }
+        },
+        {
+          "name": "target_preload",
+          "description": "Preload to reach. Give this or angle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          }
+        },
+        {
+          "name": "stress_area",
+          "description": "Tensile stress area, optional, for the yield warning.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          }
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the bolt, optional, for the yield warning.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "preload",
+          "description": "Preload after turning through the angle.",
+          "unit": "N",
+          "symbol": "F"
+        },
+        {
+          "name": "angle",
+          "description": "Turn angle after snug.",
+          "unit": "deg",
+          "symbol": "θ"
+        },
+        {
+          "name": "preload_increase",
+          "description": "Preload added by the turn.",
+          "unit": "N",
+          "symbol": "ΔF"
+        },
+        {
+          "name": "preload_per_degree",
+          "description": "Preload gained per degree of turn.",
+          "unit": "N/deg"
+        },
+        {
+          "name": "bolt_elongation",
+          "description": "Stretch of the bolt caused by the turn.",
+          "unit": "mm"
+        },
+        {
+          "name": "clamped_compression",
+          "description": "Compression of the clamped parts caused by the turn.",
+          "unit": "mm"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        "(θ / 360°) · P = ΔF · (1 / k_b + 1 / k_c)",
+        "F = F_0 + ΔF",
+        "bolt elongation = ΔF / k_b,   compression of the parts = ΔF / k_c"
+      ],
+      "assumptions": [
+        "Bolt and clamped parts stay elastic and their stiffness is constant.",
+        "All of the nut travel goes into stretching the bolt and compressing the parts."
+      ],
+      "limitations": [
+        "Deformation of the engaged threads and of the nut, and settling of rough surfaces, are not included; they lower the preload reached for a given angle.",
+        "Not valid once the bolt yields (yield-controlled and torque-to-yield tightening)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Standard machine-design theory of preloaded bolted joints (for example Shigley's Mechanical Engineering Design, chapter on screws and fasteners)",
+          "license_status": "method_cited",
+          "note": "Textbook method, restated in our own words."
+        }
+      ],
+      "related": [
+        "mechanical/B-02-long",
+        "mechanical/B-03"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/B-20.yaml"
+      }
     },
     {
       "id": "mechanical/W-01",

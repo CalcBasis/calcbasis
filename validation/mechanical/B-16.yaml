@@ -1,0 +1,122 @@
+calculation: mechanical/B-16
+cases:
+  - id: B-16-V1
+    title: M12 coarse, friction 0.14, class 8.8, preload of 45 kN during tightening
+    kind: hand_calculation
+    source: >-
+      H = 0.866025 x 1.75 = 1.515544; d2 = 12 - 0.75 H = 10.863342; d3 = 12 - 1.25 H - H/6 = 9.852979;
+      ds = 10.358160; As = 84.2665 mm². Thread arm = 1.75/(2 pi) + 0.14 x 10.863342/(2 x 0.866025)
+      = 0.278521 + 0.878070 = 1.156591 mm. Wp = pi x 10.358160³/12 = 290.953 mm³.
+      tau/sigma = 1.156591 x 84.2665 / 290.953 = 0.334981; sqrt(1 + 3 x 0.334981²) = 1.156130.
+      Permissible: 0.9 x 640 / 1.156130 = 498.214 MPa, x 84.2665 = 41,982.8 N.
+      At 45 kN: sigma = 534.020 MPa, tau = 178.886 MPa, equivalent = 617.396 MPa, / 640 = 0.964682.
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      thread_friction: 0.14
+      yield_strength: {value: 640, unit: MPa}
+      preload: {value: 45, unit: kN}
+    expect:
+      warnings: [above_permissible_preload]
+      results:
+        stress_area: {value: 84.2665, unit: mm**2, rel_tol: 1.0e-6}
+        torsion_to_tension_ratio: {value: 0.334981, unit: "1", rel_tol: 1.0e-5}
+        permissible_tensile_stress: {value: 498.214, unit: MPa, rel_tol: 1.0e-5}
+        permissible_preload: {value: 41982.8, unit: N, rel_tol: 1.0e-5}
+        tensile_stress: {value: 534.020, unit: MPa, rel_tol: 1.0e-5}
+        torsional_stress: {value: 178.886, unit: MPa, rel_tol: 1.0e-5}
+        equivalent_stress: {value: 617.396, unit: MPa, rel_tol: 1.0e-5}
+        yield_utilization: {value: 0.964682, unit: "1", rel_tol: 1.0e-5}
+  - id: B-16-V2
+    title: M10 x 1.25 fine thread, friction 0.10, class 10.9
+    kind: hand_calculation
+    source: >-
+      H = 1.082532; d2 = 9.188101; d3 = 8.466413; ds = 8.827257; As = 61.1986 mm².
+      Thread arm = 1.25/(2 pi) + 0.10 x 9.188101/1.732051 = 0.198944 + 0.530475 = 0.729419 mm;
+      Wp = pi x 8.827257³/12 = 180.073 mm³; tau/sigma = 0.729419 x 61.1986/180.073 = 0.247898;
+      sqrt(1 + 3 x 0.247898²) = 1.088283; 0.9 x 900/1.088283 = 744.292 MPa; x 61.1986 = 45,549.6 N.
+    inputs:
+      nominal_diameter: {value: 10, unit: mm}
+      pitch: {value: 1.25, unit: mm}
+      thread_friction: 0.10
+      yield_strength: {value: 900, unit: MPa}
+    expect:
+      warnings: [non_coarse_pitch]
+      results:
+        torsion_to_tension_ratio: {value: 0.247898, unit: "1", rel_tol: 1.0e-5}
+        permissible_tensile_stress: {value: 744.292, unit: MPa, rel_tol: 1.0e-5}
+        permissible_preload: {value: 45549.6, unit: N, rel_tol: 1.0e-5}
+  - id: B-16-V3
+    title: M16 coarse at 100 kN, bolt yields during tightening
+    kind: hand_calculation
+    source: >-
+      As = 156.668 mm²; tau/sigma = 0.283955; sqrt(1 + 3 x 0.283955²) = 1.114402;
+      permissible 0.9 x 640/1.114402 x 156.668 = 80,977.1 N. At 100 kN: sigma = 638.291 MPa,
+      equivalent 711.312 MPa, / 640 = 1.111425.
+    inputs:
+      nominal_diameter: {value: 16, unit: mm}
+      thread_friction: 0.12
+      yield_strength: {value: 640, unit: MPa}
+      preload: {value: 100, unit: kN}
+    expect:
+      warnings: [yields_during_tightening]
+      results:
+        permissible_preload: {value: 80977.1, unit: N, rel_tol: 1.0e-5}
+        tensile_stress: {value: 638.291, unit: MPa, rel_tol: 1.0e-5}
+        equivalent_stress: {value: 711.312, unit: MPa, rel_tol: 1.0e-5}
+        yield_utilization: {value: 1.111425, unit: "1", rel_tol: 1.0e-5}
+  - id: B-16-V4
+    title: Smallest thread and friction accepted (M1, friction 0.02), full use of yield
+    kind: boundary
+    source: >-
+      M1 x 0.25: As = 0.460177 mm²; tau/sigma = 0.193849; sqrt(1 + 3 x 0.193849²) = 1.054861;
+      640/1.054861 = 606.715 MPa; x 0.460177 = 279.196 N.
+    inputs:
+      nominal_diameter: {value: 1, unit: mm}
+      thread_friction: 0.02
+      yield_strength: {value: 640, unit: MPa}
+      utilization: 1.0
+    expect:
+      warnings: [outside_recommended_range]
+      results:
+        permissible_tensile_stress: {value: 606.715, unit: MPa, rel_tol: 1.0e-5}
+        permissible_preload: {value: 279.196, unit: N, rel_tol: 1.0e-5}
+  - id: B-16-V5
+    title: Pitch of 5 mm on an M12 thread
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      pitch: {value: 5, unit: mm}
+      thread_friction: 0.14
+      yield_strength: {value: 640, unit: MPa}
+    expect_error: out_of_scope
+  - id: B-16-V6
+    title: Yield strength without a unit
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      thread_friction: 0.14
+      yield_strength: 640
+    expect_error: missing_unit
+  - id: B-16-V7
+    title: Friction not given
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      yield_strength: {value: 640, unit: MPa}
+    expect_error: missing_input
+  - id: B-16-P1
+    title: M12 class 8.8 at friction 0.14, installation preload 41.9 kN (Bossard reference value)
+    kind: published
+    source: >-
+      Bossard, "Preload and tightening torques: how to use reference values" (technical resources,
+      https://media.bossard.com/en/assembly-technology-expert/technical-information-and-tools/technical-resources/preload-and-tightening-torques/how-to-use-reference-values/ ).
+      The worked reading for an M12 screw, class 8.8, with friction 0.14 is an installation preload of 41.9 kN.
+      Reference preloads of this kind are for 90 % use of the minimum yield strength during tightening; that
+      basis, and 640 MPa for class 8.8 up to M16, are our reading of the source. The source rounds to 0.1 kN.
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      thread_friction: 0.14
+      yield_strength: {value: 640, unit: MPa}
+    expect:
+      results:
+        permissible_preload: {value: 41.9, unit: kN, rel_tol: 3.0e-3}

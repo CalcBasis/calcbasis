@@ -1,0 +1,83 @@
+calculation: mechanical/B-18
+cases:
+  - id: B-18-V1
+    title: Linear criterion of EN 1993-1-8, 20 kN tension and 15 kN shear
+    kind: hand_calculation
+    source: >-
+      Tension ratio 20/48.6 = 0.411523; shear ratio 15/32.4 = 0.462963;
+      I = 0.462963 + 0.411523/1.4 = 0.756908; larger than the tension ratio, so it governs.
+    inputs:
+      tension_force: {value: 20, unit: kN}
+      shear_force: {value: 15, unit: kN}
+      tension_capacity: {value: 48.6, unit: kN}
+      shear_capacity: {value: 32.4, unit: kN}
+      method: en_1993_1_8
+    expect:
+      no_warnings: true
+      results:
+        tension_ratio: {value: 0.411523, unit: "1", rel_tol: 1.0e-5}
+        shear_ratio: {value: 0.462963, unit: "1", rel_tol: 1.0e-5}
+        interaction: {value: 0.756908, unit: "1", rel_tol: 1.0e-5}
+        utilization: {value: 0.756908, unit: "1", rel_tol: 1.0e-5}
+  - id: B-18-V2
+    title: Elliptical criterion, same loads
+    kind: hand_calculation
+    source: "I = 0.411523² + 0.462963² = 0.169351 + 0.214335 = 0.383686; sqrt = 0.619424."
+    inputs:
+      tension_force: {value: 20, unit: kN}
+      shear_force: {value: 15, unit: kN}
+      tension_capacity: {value: 48.6, unit: kN}
+      shear_capacity: {value: 32.4, unit: kN}
+      method: elliptical
+    expect:
+      results:
+        interaction: {value: 0.383686, unit: "1", rel_tol: 1.0e-5}
+        utilization: {value: 0.619424, unit: "1", rel_tol: 1.0e-5}
+  - id: B-18-V3
+    title: Elliptical criterion exceeded, pound-force units
+    kind: hand_calculation
+    source: "Ratios 8000/10,000 = 0.8 and 4500/6000 = 0.75; I = 0.64 + 0.5625 = 1.2025; sqrt = 1.096586."
+    inputs:
+      tension_force: {value: 8000, unit: lbf}
+      shear_force: {value: 4500, unit: lbf}
+      tension_capacity: {value: 10000, unit: lbf}
+      shear_capacity: {value: 6000, unit: lbf}
+      method: elliptical
+    expect:
+      warnings: [interaction_exceeded]
+      results:
+        interaction: {value: 1.2025, unit: "1", rel_tol: 1.0e-9}
+        utilization: {value: 1.096586, unit: "1", rel_tol: 1.0e-6}
+  - id: B-18-V4
+    title: Tension only under the linear criterion, the tension limit governs
+    kind: boundary
+    source: "Tension ratio 45/48.6 = 0.925926; I = 0 + 0.925926/1.4 = 0.661376; the utilization is the larger, 0.925926."
+    inputs:
+      tension_force: {value: 45, unit: kN}
+      shear_force: {value: 0, unit: kN}
+      tension_capacity: {value: 48.6, unit: kN}
+      shear_capacity: {value: 32.4, unit: kN}
+      method: en_1993_1_8
+    expect:
+      results:
+        interaction: {value: 0.661376, unit: "1", rel_tol: 1.0e-5}
+        utilization: {value: 0.925926, unit: "1", rel_tol: 1.0e-5}
+  - id: B-18-V5
+    title: Criterion not chosen
+    kind: reject
+    inputs:
+      tension_force: {value: 20, unit: kN}
+      shear_force: {value: 15, unit: kN}
+      tension_capacity: {value: 48.6, unit: kN}
+      shear_capacity: {value: 32.4, unit: kN}
+    expect_error: missing_input
+  - id: B-18-V6
+    title: Zero shear capacity
+    kind: reject
+    inputs:
+      tension_force: {value: 20, unit: kN}
+      shear_force: {value: 15, unit: kN}
+      tension_capacity: {value: 48.6, unit: kN}
+      shear_capacity: {value: 0, unit: kN}
+      method: elliptical
+    expect_error: out_of_scope
