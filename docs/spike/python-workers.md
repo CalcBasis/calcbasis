@@ -1,7 +1,8 @@
 # Spike: can the engine run on Cloudflare Python Workers?
 
-Status: **in progress** (2026-12-14). Local and Pyodide measurements are done. The measurements
-that need a real Cloudflare deployment are pending the first staging deploy.
+Status: **in progress** (2026-12-14). The engine runs in Pyodide and in workerd (the Workers
+runtime) in CI. The measurements that need a real Cloudflare deployment are pending the first
+staging deploy.
 
 ## Question
 
@@ -11,9 +12,9 @@ to Cloudflare Containers and the gateway stays as it is.
 
 | # | Criterion | Target | Result |
 | --- | --- | --- | --- |
-| 1 | `pint` imports and works in the Workers Python runtime | must work | **Pass in Pyodide 3.14** (same runtime family as Workers); workerd run pending in CI |
+| 1 | `pint` imports and works in the Workers Python runtime | must work | **Pass.** Runs in workerd in CI, called from the TypeScript gateway through a Service Binding |
 | 2 | Cold start | acceptable for an MCP tool call (about 1–2 s) | pending deployment |
-| 3 | Hot CPU time per calculation | < 50 ms | **0.7 ms in Pyodide** (wall time); Cloudflare CPU time pending deployment |
+| 3 | Hot CPU time per calculation | < 50 ms | **0.7 ms in Pyodide**; 6.4 ms p50 for a whole MCP request in workerd (wall time); Cloudflare CPU time pending deployment |
 | 4 | Memory | < 128 MB | **about 31 MB** WebAssembly heap in Pyodide; pending deployment |
 | 5 | Closed-source modules can be bundled alongside | must work | not tested yet (M5); the bundling step is a plain file copy, so no obstacle is expected |
 
@@ -34,6 +35,20 @@ dependencies). One shared CPU core, so absolute numbers are conservative.
 | WebAssembly heap after import | about 31 MB |
 | `result_hash` equal to CPython 3.13 for the same request | yes |
 
+### In workerd (GitHub Actions, `workers-e2e` job, first run)
+
+Both Workers started with `wrangler dev`; requests go client → TypeScript gateway (MCP) → Service
+Binding → Python engine. Local workerd has no deploy-time memory snapshot, so the first request
+pays the full import.
+
+| Measurement | Value |
+| --- | --- |
+| MCP smoke test (search, describe, run, refusals, unit conversion) | all 10 checks pass |
+| First request, no memory snapshot | 3.4 s |
+| `run_calculation` over MCP, 40 sequential requests, p50 | 6.4 ms |
+| `run_calculation` over MCP, p95 | 22.7 ms |
+| Gateway → engine round trip for `ping` | 6 ms |
+
 ## Reading
 
 - **pint works unchanged.** It is pure Python and so are its dependencies (`flexcache`,
@@ -49,13 +64,14 @@ dependencies). One shared CPU core, so absolute numbers are conservative.
 - **Determinism across runtimes:** `result_hash` covers the calculation id, version and canonical
   inputs, not the outputs, so last-bit differences between math libraries cannot change it.
 
-## Constraint found: the Python runtime cannot be started in this development sandbox
+## Constraint found: the Python runtime cannot be started in the cloud development sandbox
 
 `wrangler dev` downloads the Pyodide runtime bundle from `pyodide-capnp-bin.edgeworker.net` and
 `pywrangler` resolves packages from `index.pyodide.org`. Neither host is reachable from the
 development sandbox, so the Python Worker itself is exercised in GitHub Actions instead
 (`workers-e2e` job in `.github/workflows/ci.yml`): it starts the TypeScript gateway and the Python
-engine together in workerd and runs the MCP smoke test through the Service Binding.
+engine together in workerd and runs the MCP smoke test through the Service Binding. Allowing those
+two hosts in the sandbox's network settings would make local runs possible.
 
 ## Still to measure after the first staging deploy
 
@@ -67,7 +83,7 @@ The deploy workflow prints these to the run summary:
 
 ## Decision
 
-Provisional: **stay on Python Workers.** Criteria 1, 3 and 4 pass with wide margins outside
-Cloudflare. The decision becomes final when the cold-start measurement from staging is in. The
+Provisional: **stay on Python Workers.** Criterion 1 passes in the Workers runtime, and criteria 3
+and 4 pass with wide margins outside Cloudflare. The decision becomes final when the cold-start measurement from staging is in. The
 fallback (Cloudflare Containers) needs no engine change because the engine has no Cloudflare
 imports; only `workers/engine/src/entry.py` would be replaced.
