@@ -26,9 +26,11 @@ def test_committed_catalog_is_up_to_date():
 
 def test_catalog_lists_closed_tier_calculations_without_details():
     entries = {e["id"]: e for e in _catalog()["calculations"]}
-    planned = entries["mechanical/B-04"]
-    assert planned["availability"] == "planned" and planned["tier"] == "cloud"
-    assert "inputs" not in planned and "formulas" not in planned
+    hosted = entries["mechanical/B-04"]
+    assert hosted["availability"] == "hosted" and hosted["tier"] == "cloud"
+    assert "inputs" not in hosted and "formulas" not in hosted
+    planned = entries["mechanical/B-14"]
+    assert planned["availability"] == "planned" and "inputs" not in planned
     available = entries["mechanical/W-03"]
     assert available["availability"] == "available" and available["verification"]["cases"] >= 3
     assert available["verification"]["file"] == "validation/mechanical/W-03.yaml"

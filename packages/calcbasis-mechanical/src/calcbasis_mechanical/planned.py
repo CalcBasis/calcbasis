@@ -1,8 +1,9 @@
-"""Catalog entries for calculations that are planned but not available from this open-source pack.
+"""Catalog entries for calculations that this open-source pack does not implement.
 
 The public catalog lists every calculation, including the closed-tier ones (PRD section 11.5).
-These entries describe what each one will do; no implementation is included here. They feed
-CATALOG.md and catalog.json only: search, describe and run do not reveal them until they can be run.
+These entries say what each one does; no implementation is included here. They feed CATALOG.md and
+catalog.json only. On the hosted service the closed-tier pack registers the real calculations
+under the same ids, and search, describe and run then serve those.
 """
 
 from calcbasis import PlannedCalculation, register_planned
@@ -12,6 +13,7 @@ _PLANNED = (
         id="mechanical/B-04",
         name="Bolt and clamped-part stiffness, load factor",
         tier="cloud",
+        availability="hosted",
         summary=(
             "Axial stiffness of the bolt and of the clamped parts, and the load factor Φ: the share of an external "
             "axial load that the bolt carries. Φ is the input bolt_load_fraction of mechanical/B-05."
@@ -24,6 +26,7 @@ _PLANNED = (
         id="mechanical/B-06",
         name="Joint separation and transverse slip checks",
         tier="cloud",
+        availability="hosted",
         summary=(
             "Checks that a preloaded joint does not open under the external axial load and does not slip under "
             "the transverse load, using the minimum preload and the friction in the joint faces."
@@ -36,11 +39,12 @@ _PLANNED = (
         id="mechanical/B-08",
         name="Bolt fatigue check",
         tier="cloud",
+        availability="hosted",
         summary=(
             "Alternating stress amplitude in the bolt thread under a varying external load, compared with a "
             "permissible amplitude."
         ),
-        methods=("Stress-amplitude method for preloaded bolts; the source of permissible values is under review.",),
+        methods=("Stress-amplitude method for preloaded bolts.",),
         keywords=("fatigue", "alternating stress", "stress amplitude", "疲劳", "应力幅"),
         related=("mechanical/B-05",),
     ),
@@ -48,6 +52,7 @@ _PLANNED = (
         id="mechanical/B-09",
         name="Bolt group load distribution",
         tier="cloud",
+        availability="hosted",
         summary=(
             "Forces on the individual bolts of a bolt pattern under an eccentric load: direct shear, shear from the "
             "in-plane moment, and tension from the out-of-plane moment."
@@ -57,17 +62,55 @@ _PLANNED = (
         related=("mechanical/W-03",),
     ),
     PlannedCalculation(
+        id="mechanical/B-13",
+        name="Preload change in service (embedding and temperature)",
+        tier="cloud",
+        summary=(
+            "Loss of preload from embedding of the contact surfaces and change of preload from a temperature "
+            "difference between the bolt and the clamped parts, from the stiffness of both."
+        ),
+        methods=("Resilience model of the preloaded joint, standard machine-design theory.",),
+        keywords=("preload loss", "embedding", "relaxation", "thermal", "预紧力损失", "嵌入"),
+        related=("mechanical/B-04", "mechanical/B-03"),
+    ),
+    PlannedCalculation(
+        id="mechanical/B-14",
+        name="Complete bolted joint check",
+        tier="cloud",
+        summary=(
+            "One call that runs the steps of a systematic bolted-joint calculation in sequence: thread geometry, "
+            "tightening torque and preload scatter, stiffness and load factor, preload change in service, bolt "
+            "stress, bearing pressure, joint separation, slip and fatigue."
+        ),
+        methods=("Chains mechanical/B-01, B-02-long, B-04, B-05, B-06, B-08 and B-13.",),
+        keywords=("bolted joint", "systematic calculation", "joint check", "螺栓连接校核"),
+        related=("mechanical/B-04", "mechanical/B-05", "mechanical/B-06", "mechanical/B-08", "mechanical/B-13"),
+    ),
+    PlannedCalculation(
         id="mechanical/W-08",
         name="Weld fatigue check (FAT class method)",
         tier="cloud",
+        availability="hosted",
         summary=(
             "Fatigue assessment of a welded detail from its nominal stress range and its fatigue class, giving the "
             "permissible stress range or the number of cycles."
         ),
-        methods=("Nominal-stress FAT class method of the IIW fatigue recommendations; licensing of the "
-                 "detail-category tables is under review.",),
+        methods=("Nominal-stress FAT class method of the IIW fatigue recommendations.",),
         keywords=("weld fatigue", "FAT class", "stress range", "S-N curve", "焊缝疲劳", "应力幅"),
         related=("mechanical/W-03", "mechanical/W-05"),
+    ),
+    PlannedCalculation(
+        id="mechanical/W-09",
+        name="Weld fatigue under a variable-amplitude load spectrum",
+        tier="cloud",
+        summary=(
+            "Cumulative fatigue damage of a welded detail under a spectrum of stress ranges and cycle counts, "
+            "with the equivalent constant-amplitude stress range."
+        ),
+        methods=("Linear damage accumulation (Palmgren-Miner) with the S-N curves of the IIW fatigue "
+                 "recommendations.",),
+        keywords=("weld fatigue", "load spectrum", "Miner", "cumulative damage", "累积损伤", "载荷谱"),
+        related=("mechanical/W-08",),
     ),
 )  # fmt: skip
 

@@ -48,8 +48,10 @@ cases, but have not yet been reviewed by an independent engineer.
 | `mechanical/W-06` | Required fillet weld size for a weld group |
 | `mechanical/W-07` | Carbon equivalents (CE, CET, Pcm) and preheat temperature |
 
-Inputs, outputs, limits, sources and verification cases of every calculation, and the calculations that are
-planned, are in the [capability catalog](CATALOG.md) ([`catalog.json`](catalog.json) for programs).
+Inputs, outputs, limits, sources and verification cases of every calculation are in the
+[capability catalog](CATALOG.md) ([`catalog.json`](catalog.json) for programs). The catalog also lists the
+closed-source calculations that the hosted service adds (joint stiffness and load factor, joint separation and
+slip, bolt fatigue, bolt groups, weld fatigue) and the ones that are planned.
 
 To try it from an AI assistant, see the [quick start](docs/quickstart.md). Two step-by-step sessions (a
 preloaded bolt in a tapped housing, a bracket welded on three sides) are in the

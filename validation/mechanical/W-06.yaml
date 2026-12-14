@@ -122,3 +122,33 @@ cases:
       force_y: {value: -27, unit: kN}
       allowable_stress: 100
     expect_error: missing_unit
+  - id: W-06-P1
+    title: Size of four double 40 mm fillet weld segments for 350 kN (NPTEL, welded joints lecture)
+    kind: published
+    source: >-
+      NPTEL course 112107090, module 6, lecture 4, worked example
+      (https://archive.nptel.ac.in/content/storage2/courses/112107090/module6/lecture4/lecture4.pdf ).
+      Four double fillet weld segments, each 40 mm long, at 100 mm intervals carry 350 kN at an allowable shear
+      stress of 100 MPa. The source gives a throat of 10.93 mm (350 000 / (320 × 100) = 10.94 mm) and a leg
+      of 15.45 mm. The load acts through the centroid of the welds, so the result does not depend on how far
+      apart the two rows are; 10 mm is assumed here. The source rounds between its steps, hence 0.2 %.
+    inputs:
+      segments:
+        - {x1: "0 mm", y1: "0 mm", x2: "40 mm", y2: "0 mm"}
+        - {x1: "100 mm", y1: "0 mm", x2: "140 mm", y2: "0 mm"}
+        - {x1: "200 mm", y1: "0 mm", x2: "240 mm", y2: "0 mm"}
+        - {x1: "300 mm", y1: "0 mm", x2: "340 mm", y2: "0 mm"}
+        - {x1: "0 mm", y1: "10 mm", x2: "40 mm", y2: "10 mm"}
+        - {x1: "100 mm", y1: "10 mm", x2: "140 mm", y2: "10 mm"}
+        - {x1: "200 mm", y1: "10 mm", x2: "240 mm", y2: "10 mm"}
+        - {x1: "300 mm", y1: "10 mm", x2: "340 mm", y2: "10 mm"}
+      force_x: {value: 350, unit: kN}
+      load_point_x: {value: 170, unit: mm}
+      load_point_y: {value: 5, unit: mm}
+      allowable_stress: {value: 100, unit: MPa}
+    expect:
+      results:
+        total_length: {value: 320, unit: mm, rel_tol: 1.0e-9}
+        max_force_per_length: {value: 1093.75, unit: N/mm, rel_tol: 1.0e-6}
+        required_throat: {value: 10.93, unit: mm, rel_tol: 2.0e-3}
+        required_leg_size: {value: 15.45, unit: mm, rel_tol: 2.0e-3}
