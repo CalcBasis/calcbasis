@@ -18,6 +18,7 @@ example: "That torque does not match the Bossard table. Report it to CalcBasis."
 | `reported_value`, `expected_value`, `expected_basis` | What CalcBasis returned, what was expected, and where the expected value comes from. A `wrong_result` report needs the last two. |
 | `details` | What happened and how it was checked. |
 | `inputs`, `user_consented_to_share_inputs` | The inputs are published only when the second field is `true`. |
+| `contact` | Optional. An email address or handle, if you want a maintainer to be able to ask you questions. Kept privately, never published. Hosted service only. |
 
 What happens next:
 
@@ -34,6 +35,10 @@ What happens next:
   in the issue.
 - Nothing about who you are. The address the report came from is used for rate limiting; it is not part of
   the report and is never published.
+- **Not your contact.** Leaving one is optional and the report is handled the same without it. If you leave
+  one, it is stored in a private repository that only the maintainers can read, next to a link to your
+  report, and is used only to ask you about that report. It is not in the public issue. Ask in the issue or
+  write to hello@calcbasis.com to have it deleted.
 
 The issue is public, so leave out names, companies and project details.
 

@@ -9,7 +9,7 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import { createMcpHandler } from "agents/mcp/server";
 import { z } from "zod";
-import { type ReportEnv, fileReport, reportLimited } from "./report";
+import { MAX_CONTACT, type ReportEnv, fileReport, reportLimited } from "./report";
 
 const SERVER_VERSION = "0.1.0";
 
@@ -160,8 +160,10 @@ function createServer(env: GatewayEnv, request: Request) {
 				"reports are how the calculations get corrected. The report becomes a PUBLIC GitHub issue, so write " +
 				"it in English if you can and leave out names, companies, project details and anything confidential. " +
 				"The inputs of the calculation are NOT attached unless the user has agreed to publish them: ask the " +
-				"user first, and only then pass inputs with user_consented_to_share_inputs = true. Afterwards give " +
-				"the user the issue link from the result.",
+				"user first, and only then pass inputs with user_consented_to_share_inputs = true. Also ask the user " +
+				"whether they want to leave a contact (email address or handle) so that a maintainer can ask " +
+				"follow-up questions: it is optional, it is kept privately and never appears in the public issue. " +
+				"Pass contact only if the user gives one. Afterwards give the user the issue link from the result.",
 			inputSchema: {
 				summary: z.string().describe("One line that says what is wrong (at most 120 characters)."),
 				category: z
@@ -203,9 +205,17 @@ function createServer(env: GatewayEnv, request: Request) {
 					.default(false)
 					.describe("True only if the user explicitly agreed to publish the inputs in a public issue."),
 				client: z.string().optional().describe("Name of the reporting agent or application, for example 'Claude Code'."),
+				contact: z
+					.string()
+					.max(MAX_CONTACT)
+					.optional()
+					.describe(
+						"Optional. How a maintainer may reach the user about this report (email address or handle), only if " +
+							"the user offered it. Kept privately; never published.",
+					),
 			},
 		},
-		async (report) => {
+		async ({ contact, ...report }) => {
 			const limited = await reportLimited(env, request);
 			if (limited) return toolResult(limited);
 			const prepared = await callEngine(
@@ -213,7 +223,8 @@ function createServer(env: GatewayEnv, request: Request) {
 				"prepare_issue_report",
 				compact({ ...report, channel: `hosted-${env.ENVIRONMENT ?? "unknown"}` }),
 			);
-			return toolResult(await fileReport(env, prepared));
+			// The contact stays in the gateway: the engine, and so the public issue text, never sees it.
+			return toolResult(await fileReport(env, prepared, contact?.trim() || undefined));
 		},
 	);
 

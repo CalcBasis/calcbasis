@@ -20,6 +20,10 @@ on:
         description: Branch, tag or commit of the private repository to deploy
         type: string
         default: main
+      file_test_report:
+        description: File one real test report afterwards, to check that report_issue can create issues
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -113,20 +117,27 @@ jobs:
         run: |
           npm ci
           if [ "$TARGET" = "production" ]; then npx wrangler deploy --env=""; else npx wrangler deploy --env staging; fi
-      - name: Give the gateway the token for filing problem reports
+      - name: Give the gateway its credentials for filing problem reports
         if: steps.secrets.outputs.ready == 'true'
         working-directory: workers/gateway
         env:
+          ISSUE_REPORTS_APP_ID: ${{ secrets.ISSUE_REPORTS_APP_ID }}
+          ISSUE_REPORTS_APP_PRIVATE_KEY: ${{ secrets.ISSUE_REPORTS_APP_PRIVATE_KEY }}
           ISSUE_REPORTS_GITHUB_TOKEN: ${{ secrets.ISSUE_REPORTS_GITHUB_TOKEN }}
         run: |
-          # Without the secret, report_issue still works: it returns a link for the user to submit.
-          if [ -z "$ISSUE_REPORTS_GITHUB_TOKEN" ]; then
-            echo "report_issue: no token, callers get a pre-filled link" | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
+          # Preferred: a GitHub App (issues appear under its bot name). Fallback: a personal access token.
+          # With neither, report_issue still works: it returns a link for the user to submit.
           if [ "$TARGET" = "production" ]; then ENV=""; else ENV=staging; fi
-          printf '%s' "$ISSUE_REPORTS_GITHUB_TOKEN" | npx wrangler secret put GITHUB_ISSUES_TOKEN --env="$ENV"
-          echo "report_issue: files issues directly" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ -n "$ISSUE_REPORTS_APP_ID" ] && [ -n "$ISSUE_REPORTS_APP_PRIVATE_KEY" ]; then
+            printf '%s' "$ISSUE_REPORTS_APP_ID" | npx wrangler secret put GITHUB_APP_ID --env="$ENV"
+            printf '%s' "$ISSUE_REPORTS_APP_PRIVATE_KEY" | npx wrangler secret put GITHUB_APP_PRIVATE_KEY --env="$ENV"
+            echo "report_issue: files issues as the GitHub App" | tee -a "$GITHUB_STEP_SUMMARY"
+          elif [ -n "$ISSUE_REPORTS_GITHUB_TOKEN" ]; then
+            printf '%s' "$ISSUE_REPORTS_GITHUB_TOKEN" | npx wrangler secret put GITHUB_ISSUES_TOKEN --env="$ENV"
+            echo "report_issue: files issues with a personal access token" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "report_issue: no credentials, callers get a pre-filled link" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Smoke test and latency measurement
         if: steps.secrets.outputs.ready == 'true'
         run: |
@@ -154,3 +165,10 @@ jobs:
           echo "New engine version live after about $(( (i - 1) * 10 )) s (catalog $EXPECTED)" | tee -a "$GITHUB_STEP_SUMMARY"
           node scripts/measure.mjs "$URL" | tee -a "$GITHUB_STEP_SUMMARY"
           node scripts/mcp_smoke.mjs "$URL"
+      - name: File one real test report
+        if: steps.secrets.outputs.ready == 'true' && inputs.file_test_report
+        run: |
+          if [ "$TARGET" = "production" ]; then URL=https://mcp.calcbasis.com; else URL=https://staging-mcp.calcbasis.com; fi
+          set -o pipefail
+          sleep 20  # let the gateway version with the new credentials take over everywhere
+          node scripts/report_issue_live.mjs "$URL" | tee -a "$GITHUB_STEP_SUMMARY"
