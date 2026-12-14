@@ -6,4 +6,6 @@ from . import (  # noqa: F401
     b03_preload_scatter,
     b05_bolt_stress,
     b07_thread_stripping,
+    b10_property_class,
+    b12_shear_bearing,
 )

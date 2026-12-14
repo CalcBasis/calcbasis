@@ -38,6 +38,8 @@ cases, but have not yet been reviewed by an independent engineer.
 | `mechanical/B-03` | Preload scatter of a torque-controlled joint (friction range, tool accuracy) |
 | `mechanical/B-05` | Bolt stress under working load and yield safety factor |
 | `mechanical/B-07` | Thread stripping strength and engagement length |
+| `mechanical/B-10` | Nominal bolt strength from the property class (8.8, 10.9, ...) |
+| `mechanical/B-12` | Bolt in shear and bearing on the hole wall |
 | `mechanical/W-01` | Fillet weld throat thickness and effective area |
 | `mechanical/W-02` | Weld group properties (welds treated as lines) |
 | `mechanical/W-03` | Combined stress in a fillet weld group |
@@ -48,6 +50,10 @@ cases, but have not yet been reviewed by an independent engineer.
 
 Inputs, outputs, limits, sources and verification cases of every calculation, and the calculations that are
 planned, are in the [capability catalog](CATALOG.md) ([`catalog.json`](catalog.json) for programs).
+
+To try it from an AI assistant, see the [quick start](docs/quickstart.md). Two step-by-step sessions (a
+preloaded bolt in a tapped housing, a bracket welded on three sides) are in the
+[worked examples](docs/examples.md).
 
 ## Try it locally
 

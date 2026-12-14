@@ -72,6 +72,7 @@ def _parse_inputs(calc: Calculation, raw_inputs: Mapping[str, Any], ctx: Context
                     raise CalcError(
                         errors.INVALID_VALUE,
                         f'Input "{param.name}" must be one of: ' + ", ".join(param.choices) + ".",
+                        hint="Pass one of the listed choices as text, in quotes, exactly as written.",
                         details={"param": param.name, "choices": list(param.choices)},
                     )
                 values[param.name] = raw
