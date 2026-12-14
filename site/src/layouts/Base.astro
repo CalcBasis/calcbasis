@@ -1,0 +1,116 @@
+---
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-sans/latin-700.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource/ibm-plex-mono/latin-600.css';
+import '../styles/global.css';
+import { LAUNCHED } from '../site.config';
+import { t, locales, localePath, defaultLocale, GITHUB_ORG, GITHUB_REPO, type Locale } from '../i18n';
+
+interface Props {
+  locale?: Locale;
+  title?: string;
+  description?: string;
+  /** Path of this page without the locale prefix, e.g. "/". */
+  path?: string;
+  noindex?: boolean;
+}
+
+const { locale = defaultLocale, path = '/' } = Astro.props;
+const noindex = Astro.props.noindex === true || !LAUNCHED;
+const s = t(locale);
+const title = Astro.props.title ?? s.meta.title;
+const description = Astro.props.description ?? s.meta.description;
+const site = Astro.site!;
+const canonical = new URL(localePath(locale, path), site).href;
+const ogImage = new URL('/og.png', site).href;
+const alternates = Object.keys(locales) as Locale[];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${site.href}#org`,
+      name: 'CalcBasis',
+      url: site.href,
+      logo: new URL('/icon-512.png', site).href,
+      sameAs: [GITHUB_ORG],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.href}#website`,
+      name: 'CalcBasis',
+      url: site.href,
+      inLanguage: s.lang,
+      publisher: { '@id': `${site.href}#org` },
+    },
+    {
+      '@type': 'SoftwareSourceCode',
+      name: 'CalcBasis',
+      description,
+      codeRepository: GITHUB_REPO,
+      license: 'https://www.gnu.org/licenses/agpl-3.0.html',
+      author: { '@id': `${site.href}#org` },
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang={s.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
+    {!noindex && alternates.length > 1 && alternates.map((l) => (
+      <link rel="alternate" hreflang={locales[l].lang} href={new URL(localePath(l, path), site).href} />
+    ))}
+    {!noindex && alternates.length > 1 && (
+      <link rel="alternate" hreflang="x-default" href={new URL(localePath(defaultLocale, path), site).href} />
+    )}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f3f5f4" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CalcBasis" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+      <header class="site-header">
+        <a class="wordmark" href={localePath(locale)} aria-label="CalcBasis home"><span>Calc</span><b>Basis</b></a>
+        <nav class="site-nav" aria-label="Main">
+          <a href={localePath(locale) + '#checks'}>{s.nav.checks}</a>
+          <a href={localePath(locale) + '#scope'}>{s.nav.scope}</a>
+          <a href={localePath(locale) + '#open'}>{s.nav.open}</a>
+          <a class="btn" href={GITHUB_REPO}>{s.nav.github}</a>
+        </nav>
+      </header>
+      <main id="main">
+        <slot />
+      </main>
+      <footer class="site-footer">
+        <span>{s.footer.line}</span>
+        <nav aria-label="Footer">
+          <a href={GITHUB_ORG}>{s.footer.github}</a>
+          <a href="/llms.txt">llms.txt</a>
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>

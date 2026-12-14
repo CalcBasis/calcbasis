@@ -1,0 +1,80 @@
+---
+import { t, GITHUB_REPO, type Locale } from '../i18n';
+import ScopeIcon from './ScopeIcon.astro';
+
+interface Props { locale: Locale }
+const s = t(Astro.props.locale);
+const letters = ['A', 'B', 'C', 'D', 'E'];
+---
+<section class="hero">
+  <div class="hero-copy">
+    <p class="status">{s.hero.status}</p>
+    <h1>{s.hero.title}</h1>
+    <p class="lead">{s.hero.lead}</p>
+    <div class="actions">
+      <a class="btn btn-solid" href={GITHUB_REPO}>{s.hero.primary}</a>
+      <a class="btn" href="#checks">{s.hero.secondary}</a>
+    </div>
+  </div>
+
+  <figure class="sheet">
+    <div class="sheet-head">
+      <div><span class="label">{s.sheet.methodLabel}</span><strong>{s.sheet.method}</strong></div>
+      <div><span class="label">{s.sheet.sheetLabel}</span><strong>{s.sheet.sheet}</strong></div>
+    </div>
+    <div class="sheet-body">
+      <div>
+        <span class="label">{s.sheet.inputsLabel}</span>
+        <dl>
+          {s.sheet.inputs.map(([k, v]) => <div class="sheet-row"><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+      </div>
+      <div>
+        <span class="label">{s.sheet.equationLabel}</span>
+        {s.sheet.equation.map((line) => <div>{line}</div>)}
+      </div>
+      <div class="sheet-result"><strong>{s.sheet.resultLabel}</strong><span>{s.sheet.result}</span></div>
+      <div class="sheet-note"><strong class="warn">{s.sheet.warnTag}</strong><span>{s.sheet.warn}</span></div>
+      <div class="sheet-note"><strong>{s.sheet.srcTag}</strong><span>{s.sheet.src}</span></div>
+    </div>
+    <figcaption>{s.sheet.caption}</figcaption>
+  </figure>
+</section>
+
+<section class="section" id="checks">
+  <div class="section-head"><span class="num">01</span><h2>{s.checks.title}</h2></div>
+  <ul class="checks">
+    {s.checks.items.map(([title, text], i) => (
+      <li><span class="tag" aria-hidden="true">{letters[i]}</span><h3>{title}</h3><p>{text}</p></li>
+    ))}
+  </ul>
+</section>
+
+<section class="section" id="scope">
+  <div class="section-head"><span class="num">02</span><h2>{s.scope.title}</h2></div>
+  <ul class="cards">
+    {s.scope.items.map((item) => (
+      <li><ScopeIcon name={item.icon} /><h3>{item.title}</h3><p>{item.text}</p></li>
+    ))}
+  </ul>
+</section>
+
+<section class="section split">
+  <div class="prose" id="use">
+    <span class="num">03</span>
+    <h2>{s.use.title}</h2>
+    {s.use.body.map((p) => <p>{p}</p>)}
+  </div>
+  <div id="open">
+    <span class="num">04</span>
+    <h2>{s.open.title}</h2>
+    <dl class="rows">
+      {s.open.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+    </dl>
+  </div>
+</section>
+
+<section class="cta">
+  <div><h2>{s.cta.title}</h2><p>{s.cta.text}</p></div>
+  <a class="btn btn-invert" href={GITHUB_REPO}>{s.cta.button}</a>
+</section>

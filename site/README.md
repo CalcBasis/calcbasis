@@ -1,0 +1,32 @@
+# calcbasis.com
+
+The CalcBasis website: a static [Astro](https://astro.build) site served from Cloudflare Workers static assets.
+
+People read this site; agents use CalcBasis through MCP. There is no calculator UI here.
+
+## Develop
+
+```sh
+cd site
+npm ci
+npm run dev      # local dev server
+npm run build    # writes dist/
+```
+
+## Layout
+
+- `src/i18n/` holds all copy. `en.ts` is the source; `index.ts` explains how to add a language.
+- `src/styles/global.css` holds the design tokens (colors, type) at the top.
+- `src/layouts/Base.astro` holds the `<head>`: title, description, canonical, hreflang, Open Graph and JSON-LD.
+- `public/` holds `robots.txt`, `llms.txt`, icons and the share image.
+
+## Deploy
+
+`.github/workflows/site.yml` builds on every pull request that touches `site/`, and deploys on pushes to `main`. The deploy needs two repository secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Without them the deploy step is skipped.
+
+The site is not launched yet. Deploys go to the Worker's workers.dev preview address, and every page carries `noindex`. To launch, add `domains: ['calcbasis.com']` in `cloudflare.config.ts` and set `LAUNCHED` to `true` in `src/site.config.ts`.
+
+## Content rules
+
+- Say what exists today. Mark anything planned as planned, and mark example output as illustrative.
+- No FAQ structured data (Google retired FAQ rich results in 2026) and no pages made only to match query variations.

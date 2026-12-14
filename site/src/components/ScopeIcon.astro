@@ -1,0 +1,14 @@
+---
+interface Props { name: 'bolt' | 'weld' | 'pipe' }
+const { name } = Astro.props;
+---
+<svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2">
+  {name === 'bolt' && <path d="M10 6h24v8H10zM16 14v24M28 14v24M16 20l12 4M16 26l12 4M16 32l12 4" />}
+  {name === 'weld' && (
+    <Fragment>
+      <path d="M4 36h36M14 36V8" />
+      <path d="M14 36h12L14 24z" fill="#b93a0a" stroke="#b93a0a" />
+    </Fragment>
+  )}
+  {name === 'pipe' && <path d="M4 14h22a8 8 0 0 1 8 8v18M4 26h14v14M30 40h8M14 40h8" />}
+</svg>
