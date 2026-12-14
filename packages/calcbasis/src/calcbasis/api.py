@@ -7,6 +7,7 @@ can read what to fix.
 
 from __future__ import annotations
 
+import hashlib
 from collections.abc import Callable, Mapping
 from typing import Any
 
@@ -34,8 +35,25 @@ def _safe(fn: Callable[[], dict[str, Any]]) -> dict[str, Any]:
         }
 
 
-def ping() -> dict[str, Any]:
-    return {"status": "ok", "engine": "calcbasis", "engine_version": ENGINE_VERSION}
+def catalog_fingerprint(registry: Registry | None = None) -> str:
+    """Short hash of every registered calculation id and version.
+
+    Lets a deployment check that the build it just uploaded is the one answering.
+    """
+    reg = registry or default_registry
+    listing = "\n".join(f"{calc_id}@{version}" for calc_id in reg.ids() for version in reg.versions(calc_id))
+    return hashlib.sha256(listing.encode("utf-8")).hexdigest()[:16]
+
+
+def ping(registry: Registry | None = None) -> dict[str, Any]:
+    reg = registry or default_registry
+    return {
+        "status": "ok",
+        "engine": "calcbasis",
+        "engine_version": ENGINE_VERSION,
+        "calculations": len(reg.ids()),
+        "catalog_fingerprint": catalog_fingerprint(reg),
+    }
 
 
 def search_calculations(
