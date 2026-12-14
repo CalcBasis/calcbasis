@@ -1,0 +1,137 @@
+calculation: mechanical/B-02-long
+cases:
+  - id: B-02L-V1
+    title: Torque to preload, M10, equal friction 0.12
+    kind: hand_calculation
+    source: >-
+      Hand calculation. d2 = 10 − 0.649519 × 1.5 = 9.02572 mm, D_km = (16 + 11)/2 = 13.5 mm.
+      Lever arm = 1.5/(2π) + 0.12 × 9.02572 × 0.577350 + 0.12 × 13.5/2
+      = 0.238732 + 0.625320 + 0.810000 = 1.674053 mm.
+      F = 50 000 N·mm / 1.674053 mm = 29 867.6 N; K = 1.674053/10 = 0.167405;
+      thread torque = 29 867.6 × (0.238732 + 0.625320) = 25.8072 N·m.
+    inputs:
+      nominal_diameter: {value: 10, unit: mm}
+      thread_friction: 0.12
+      bearing_friction: 0.12
+      bearing_outer_diameter: {value: 16, unit: mm}
+      hole_diameter: {value: 11, unit: mm}
+      torque: {value: 50, unit: N*m}
+    expect:
+      no_warnings: true
+      results:
+        preload: {value: 29867.6, unit: N, rel_tol: 1.0e-5}
+        equivalent_nut_factor: {value: 0.167405, rel_tol: 1.0e-5}
+        thread_torque: {value: 25.8072, unit: N*m, rel_tol: 1.0e-5}
+        torque_bearing_friction: {value: 24.1928, unit: N*m, rel_tol: 1.0e-5}
+  - id: B-02L-V2
+    title: Preload to torque, M12, different thread and bearing friction
+    kind: hand_calculation
+    source: >-
+      Hand calculation. d2 = 12 − 0.649519 × 1.75 = 10.86334 mm, D_km = (18 + 13.5)/2 = 15.75 mm.
+      Lever arm = 1.75/(2π) + 0.10 × 10.86334 × 0.577350 + 0.14 × 15.75/2
+      = 0.278521 + 0.627195 + 1.102500 = 2.008216 mm.
+      T = 40 000 N × 2.008216 mm = 80.3287 N·m; thread torque = 40 000 × 0.905716 = 36.2287 N·m.
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      pitch: {value: 1.75, unit: mm}
+      thread_friction: 0.10
+      bearing_friction: 0.14
+      bearing_outer_diameter: {value: 18, unit: mm}
+      hole_diameter: {value: 13.5, unit: mm}
+      preload: {value: 40, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        torque: {value: 80.3287, unit: N*m, rel_tol: 1.0e-5}
+        equivalent_nut_factor: {value: 0.167351, rel_tol: 1.0e-5}
+        thread_torque: {value: 36.2287, unit: N*m, rel_tol: 1.0e-5}
+  - id: B-02L-V3
+    title: Friction at the lower edge of the recommended range gives no warning
+    kind: boundary
+    source: >-
+      Hand calculation. M16 x 2: d2 = 14.70096 mm, D_km = (24 + 17.5)/2 = 20.75 mm.
+      Lever arm = 0.318310 + 0.04 × 14.70096 × 0.577350 + 0.04 × 20.75/2 = 1.072814 mm.
+      T = 100 000 N × 1.072814 mm = 107.2814 N·m.
+    inputs:
+      nominal_diameter: {value: 16, unit: mm}
+      thread_friction: 0.04
+      bearing_friction: 0.04
+      bearing_outer_diameter: {value: 24, unit: mm}
+      hole_diameter: {value: 17.5, unit: mm}
+      preload: {value: 100, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        torque: {value: 107.2814, unit: N*m, rel_tol: 1.0e-5}
+  - id: B-02L-V4
+    title: Friction above the recommended range is computed but flagged
+    kind: boundary
+    source: >-
+      Hand calculation. M8 x 1.25: d2 = 7.18810 mm, D_km = (13 + 9)/2 = 11 mm.
+      Lever arm = 0.198944 + 0.45 × 7.18810 × 0.577350 + 0.12 × 11/2 = 2.726467 mm.
+      F = 25 000 N·mm / 2.726467 mm = 9169.38 N.
+    inputs:
+      nominal_diameter: {value: 8, unit: mm}
+      thread_friction: 0.45
+      bearing_friction: 0.12
+      bearing_outer_diameter: {value: 13, unit: mm}
+      hole_diameter: {value: 9, unit: mm}
+      torque: {value: 25, unit: N*m}
+    expect:
+      warnings: [outside_recommended_range]
+      results:
+        preload: {value: 9169.38, unit: N, rel_tol: 1.0e-5}
+  - id: B-02L-R1
+    title: Clearance hole smaller than the bolt
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      thread_friction: 0.12
+      bearing_friction: 0.12
+      bearing_outer_diameter: {value: 18, unit: mm}
+      hole_diameter: {value: 11, unit: mm}
+      preload: {value: 40, unit: kN}
+    expect_error: out_of_scope
+  - id: B-02L-R2
+    title: Bearing outer diameter not larger than the hole
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      thread_friction: 0.12
+      bearing_friction: 0.12
+      bearing_outer_diameter: {value: 13, unit: mm}
+      hole_diameter: {value: 13.5, unit: mm}
+      preload: {value: 40, unit: kN}
+    expect_error: out_of_scope
+  - id: B-02L-R3
+    title: Friction coefficient missing
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      bearing_friction: 0.12
+      bearing_outer_diameter: {value: 18, unit: mm}
+      hole_diameter: {value: 13.5, unit: mm}
+      preload: {value: 40, unit: kN}
+    expect_error: missing_input
+  - id: B-02L-R4
+    title: Zero friction is refused
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      thread_friction: 0
+      bearing_friction: 0.12
+      bearing_outer_diameter: {value: 18, unit: mm}
+      hole_diameter: {value: 13.5, unit: mm}
+      preload: {value: 40, unit: kN}
+    expect_error: out_of_scope
+  - id: B-02L-R5
+    title: Preload without a unit
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      thread_friction: 0.12
+      bearing_friction: 0.12
+      bearing_outer_diameter: {value: 18, unit: mm}
+      hole_diameter: {value: 13.5, unit: mm}
+      preload: 40000
+    expect_error: missing_unit

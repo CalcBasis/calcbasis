@@ -1,0 +1,32 @@
+# Workspace for local development and CI. Each package under packages/ is published separately.
+[project]
+name = "calcbasis-workspace"
+version = "0"
+requires-python = ">=3.11"
+dependencies = ["calcbasis", "calcbasis-mechanical"]
+
+[dependency-groups]
+dev = ["pytest>=8", "pyyaml>=6", "ruff>=0.8"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[tool.uv.sources]
+calcbasis = { workspace = true }
+calcbasis-mechanical = { workspace = true }
+
+[tool.pytest.ini_options]
+testpaths = ["packages", "validation"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["workers/engine/src/calcbasis", "workers/engine/src/calcbasis_mechanical", "workers/engine/python_modules"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

@@ -1,0 +1,237 @@
+"""Calculation metadata schema.
+
+A :class:`Calculation` is declared once and drives everything else: input
+validation, applicability checks, ``describe_calculation``, the catalog and the
+audit trail in each result.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field
+from typing import Any, Literal
+
+from .units import DIMENSIONLESS
+
+Tier = Literal["open", "cloud", "enterprise"]
+LicenseStatus = Literal["public_domain", "method_cited", "own_derivation", "open_license"]
+ReviewStatus = Literal["pending_engineering_review", "reviewed"]
+
+
+@dataclass(frozen=True)
+class Source:
+    """Where a method comes from. We cite methods; we never copy standard text or tables."""
+
+    title: str
+    license_status: LicenseStatus
+    publisher: str | None = None
+    year: int | None = None
+    section: str | None = None
+    url: str | None = None
+    note: str | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        return {k: v for k, v in self.__dict__.items() if v is not None}
+
+
+@dataclass(frozen=True)
+class Param:
+    """One input.
+
+    ``unit`` is the canonical unit the formula receives the value in. Use
+    ``"1"`` for dimensionless parameters; ``kind="choice"`` for enumerations.
+
+    ``hard_min``/``hard_max`` reject (``out_of_scope``); ``soft_min``/``soft_max``
+    only warn. Bounds are inclusive unless ``hard_min_exclusive`` is set.
+    """
+
+    name: str
+    description: str
+    unit: str = DIMENSIONLESS
+    symbol: str | None = None
+    kind: Literal["quantity", "choice"] = "quantity"
+    choices: tuple[str, ...] = ()
+    required: bool = True
+    default: float | str | None = None
+    default_reason: str | None = None
+    hard_min: float | None = None
+    hard_max: float | None = None
+    hard_min_exclusive: bool = False
+    soft_min: float | None = None
+    soft_max: float | None = None
+    range_reason: str | None = None
+
+    def __post_init__(self) -> None:
+        if self.default is not None and not self.default_reason:
+            raise ValueError(f'Param "{self.name}": a default needs a default_reason (PRD FR-3).')
+        if self.kind == "choice" and not self.choices:
+            raise ValueError(f'Param "{self.name}": kind="choice" needs choices.')
+
+    def to_dict(self) -> dict[str, Any]:
+        out: dict[str, Any] = {
+            "name": self.name,
+            "description": self.description,
+            "kind": self.kind,
+            "required": self.required and self.default is None,
+        }
+        if self.symbol:
+            out["symbol"] = self.symbol
+        if self.kind == "choice":
+            out["choices"] = list(self.choices)
+        else:
+            out["unit"] = self.unit
+            limits: dict[str, Any] = {}
+            if self.hard_min is not None:
+                limits["hard_min"] = self.hard_min
+                limits["hard_min_exclusive"] = self.hard_min_exclusive
+            if self.hard_max is not None:
+                limits["hard_max"] = self.hard_max
+            if self.soft_min is not None:
+                limits["soft_min"] = self.soft_min
+            if self.soft_max is not None:
+                limits["soft_max"] = self.soft_max
+            if limits:
+                limits["unit"] = self.unit
+                if self.range_reason:
+                    limits["reason"] = self.range_reason
+                out["range"] = limits
+        if self.default is not None:
+            out["default"] = {"value": self.default, "reason": self.default_reason}
+            if self.kind == "quantity":
+                out["default"]["unit"] = self.unit
+        return out
+
+
+@dataclass(frozen=True)
+class Output:
+    """One result or intermediate value, returned in ``unit`` unless the caller asks otherwise."""
+
+    name: str
+    description: str
+    unit: str = DIMENSIONLESS
+    symbol: str | None = None
+    intermediate: bool = False
+
+    def to_dict(self) -> dict[str, Any]:
+        out: dict[str, Any] = {"name": self.name, "description": self.description, "unit": self.unit}
+        if self.symbol:
+            out["symbol"] = self.symbol
+        return out
+
+
+@dataclass(frozen=True)
+class Check:
+    """A cross-parameter applicability condition.
+
+    ``passes`` receives the canonical input values and returns True when the
+    condition holds. ``severity="hard"`` rejects the request; ``"soft"`` warns.
+    """
+
+    id: str
+    severity: Literal["hard", "soft"]
+    description: str
+    passes: Callable[[Mapping[str, Any]], bool]
+    hint: str | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        out = {"id": self.id, "severity": self.severity, "description": self.description}
+        if self.hint:
+            out["hint"] = self.hint
+        return out
+
+
+class Context:
+    """Passed to the formula so it can raise warnings and record defaults it resolved."""
+
+    def __init__(self) -> None:
+        self.warnings: list[dict[str, Any]] = []
+        self.defaults_used: list[dict[str, Any]] = []
+
+    def warn(self, code: str, message: str) -> None:
+        self.warnings.append({"code": code, "message": message})
+
+    def default_used(self, param: str, value: Any, unit: str | None, reason: str) -> None:
+        entry: dict[str, Any] = {"param": param, "value": value, "reason": reason}
+        if unit:
+            entry["unit"] = unit
+        self.defaults_used.append(entry)
+
+
+Formula = Callable[[Mapping[str, Any], Context], Mapping[str, float]]
+
+
+@dataclass(frozen=True)
+class Calculation:
+    """A versioned, documented, checkable calculation."""
+
+    id: str
+    name: str
+    version: str
+    summary: str
+    inputs: tuple[Param, ...]
+    outputs: tuple[Output, ...]
+    formula: Formula
+    sources: tuple[Source, ...]
+    formulas: tuple[str, ...] = ()
+    assumptions: tuple[str, ...] = ()
+    limitations: tuple[str, ...] = ()
+    checks: tuple[Check, ...] = ()
+    keywords: tuple[str, ...] = ()
+    tier: Tier = "open"
+    review_status: ReviewStatus = "pending_engineering_review"
+    related: tuple[str, ...] = field(default_factory=tuple)
+
+    def __post_init__(self) -> None:
+        if not self.sources:
+            raise ValueError(f"{self.id}: at least one source is required.")
+        names = [p.name for p in self.inputs]
+        if len(names) != len(set(names)):
+            raise ValueError(f"{self.id}: duplicate input names.")
+        out_names = [o.name for o in self.outputs]
+        if len(out_names) != len(set(out_names)):
+            raise ValueError(f"{self.id}: duplicate output names.")
+
+    @property
+    def pack(self) -> str:
+        return self.id.split("/", 1)[0]
+
+    def input(self, name: str) -> Param:
+        for param in self.inputs:
+            if param.name == name:
+                return param
+        raise KeyError(name)
+
+    def output(self, name: str) -> Output:
+        for out in self.outputs:
+            if out.name == name:
+                return out
+        raise KeyError(name)
+
+    def summary_dict(self) -> dict[str, Any]:
+        return {
+            "id": self.id,
+            "name": self.name,
+            "version": self.version,
+            "tier": self.tier,
+            "summary": self.summary,
+        }
+
+    def describe(self) -> dict[str, Any]:
+        """Everything an agent needs before calling ``run`` (describe_calculation)."""
+        return {
+            **self.summary_dict(),
+            "review_status": self.review_status,
+            "inputs": [p.to_dict() for p in self.inputs],
+            "outputs": [o.to_dict() for o in self.outputs if not o.intermediate],
+            "intermediates": [o.to_dict() for o in self.outputs if o.intermediate],
+            "formulas": list(self.formulas),
+            "assumptions": list(self.assumptions),
+            "limitations": list(self.limitations),
+            "applicability_checks": [c.to_dict() for c in self.checks],
+            "sources": [s.to_dict() for s in self.sources],
+            "related": list(self.related),
+            "input_format": (
+                'Dimensioned inputs must carry a unit: {"value": 12, "unit": "mm"} or "12 mm". '
+                "Any compatible unit is accepted. Dimensionless inputs may be plain numbers."
+            ),
+        }

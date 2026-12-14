@@ -1,0 +1,11 @@
+# Python Worker that hosts the CalcBasis engine on Cloudflare.
+# The engine packages themselves are copied into src/ by scripts/bundle_engine.py before
+# `pywrangler dev` or `pywrangler deploy`; only third-party dependencies are listed here.
+[project]
+name = "calcbasis-engine-worker"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["pint>=0.24"]
+
+[dependency-groups]
+dev = ["workers-py", "workers-runtime-sdk"]

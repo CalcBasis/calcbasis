@@ -1,0 +1,102 @@
+calculation: mechanical/B-02-short
+cases:
+  - id: B-02S-V1
+    title: Preload to torque, M12, K = 0.2
+    kind: hand_calculation
+    source: Hand calculation, T = K·F·d = 0.2 × 40 000 N × 0.012 m = 96 N·m.
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      nut_factor: 0.2
+      preload: {value: 40, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        torque: {value: 96, unit: N*m, rel_tol: 1.0e-9}
+  - id: B-02S-V2
+    title: Torque to preload is the exact inverse
+    kind: hand_calculation
+    source: Hand calculation, F = T / (K·d) = 96 N·m / (0.2 × 0.012 m) = 40 000 N.
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      nut_factor: 0.2
+      torque: {value: 96, unit: N*m}
+    expect:
+      results:
+        preload: {value: 40000, unit: N, rel_tol: 1.0e-9}
+  - id: B-02S-V3
+    title: Inch-pound inputs and output
+    kind: hand_calculation
+    source: >-
+      Hand calculation in US customary units, F = T / (K·d) = (50 lbf·ft × 12 in/ft) / (0.2 × 0.5 in) = 6000 lbf.
+    inputs:
+      nominal_diameter: {value: 0.5, unit: in}
+      nut_factor: 0.2
+      torque: {value: 50, unit: lbf*ft}
+    output_units: {preload: lbf}
+    expect:
+      results:
+        preload: {value: 6000, unit: lbf, rel_tol: 1.0e-9}
+  - id: B-02S-V4
+    title: Nut factor at the lower edge of the recommended range gives no warning
+    kind: boundary
+    source: Hand calculation, T = 0.08 × 10 000 N × 0.010 m = 8 N·m.
+    inputs:
+      nominal_diameter: {value: 10, unit: mm}
+      nut_factor: 0.08
+      preload: {value: 10000, unit: N}
+    expect:
+      no_warnings: true
+      results:
+        torque: {value: 8, unit: N*m, rel_tol: 1.0e-9}
+  - id: B-02S-V5
+    title: Unusually high nut factor is computed but flagged
+    kind: boundary
+    source: Hand calculation, T = 0.5 × 10 000 N × 0.010 m = 50 N·m.
+    inputs:
+      nominal_diameter: {value: 10, unit: mm}
+      nut_factor: 0.5
+      preload: {value: 10000, unit: N}
+    expect:
+      warnings: [outside_recommended_range]
+      results:
+        torque: {value: 50, unit: N*m, rel_tol: 1.0e-9}
+  - id: B-02S-R1
+    title: Both torque and preload given
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      nut_factor: 0.2
+      torque: {value: 96, unit: N*m}
+      preload: {value: 40, unit: kN}
+    expect_error: out_of_scope
+  - id: B-02S-R2
+    title: Neither torque nor preload given
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      nut_factor: 0.2
+    expect_error: out_of_scope
+  - id: B-02S-R3
+    title: Nut factor above 1 is not physical
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      nut_factor: 1.5
+      preload: {value: 40, unit: kN}
+    expect_error: out_of_scope
+  - id: B-02S-R4
+    title: Torque given in newtons
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      nut_factor: 0.2
+      torque: {value: 96, unit: N}
+    expect_error: wrong_dimension
+  - id: B-02S-R5
+    title: Misspelled input name
+    kind: reject
+    inputs:
+      diameter: {value: 12, unit: mm}
+      nut_factor: 0.2
+      preload: {value: 40, unit: kN}
+    expect_error: unknown_input

@@ -1,0 +1,114 @@
+#!/usr/bin/env node
+/**
+ * End-to-end smoke test of a CalcBasis MCP endpoint.
+ *
+ *   node scripts/mcp_smoke.mjs http://127.0.0.1:8787            # full check against the real engine
+ *   node scripts/mcp_smoke.mjs http://127.0.0.1:8787 --mock     # gateway only (mock engine)
+ *
+ * Talks plain JSON-RPC over Streamable HTTP, so it has no dependencies.
+ */
+const base = (process.argv[2] ?? "http://127.0.0.1:8787").replace(/\/$/, "");
+const mock = process.argv.includes("--mock");
+let nextId = 1;
+
+async function rpc(method, params) {
+	const response = await fetch(`${base}/mcp`, {
+		method: "POST",
+		headers: {
+			"content-type": "application/json",
+			accept: "application/json, text/event-stream",
+			"mcp-protocol-version": "2025-06-18",
+		},
+		body: JSON.stringify({ jsonrpc: "2.0", id: nextId++, method, params }),
+	});
+	const text = await response.text();
+	if (!response.ok) throw new Error(`${method}: HTTP ${response.status} ${text.slice(0, 300)}`);
+	const payload = (response.headers.get("content-type") ?? "").includes("text/event-stream")
+		? text
+				.split("\n")
+				.filter((line) => line.startsWith("data:"))
+				.map((line) => line.slice(5).trim())
+				.filter(Boolean)
+				.at(-1)
+		: text;
+	const message = JSON.parse(payload);
+	if (message.error) throw new Error(`${method}: ${JSON.stringify(message.error)}`);
+	return message.result;
+}
+
+async function tool(name, args = {}) {
+	const result = await rpc("tools/call", { name, arguments: args });
+	return { isError: Boolean(result.isError), data: JSON.parse(result.content[0].text) };
+}
+
+function check(condition, label, detail) {
+	if (!condition) {
+		console.error(`FAIL  ${label}`, detail === undefined ? "" : JSON.stringify(detail).slice(0, 600));
+		process.exitCode = 1;
+	} else {
+		console.log(`ok    ${label}`);
+	}
+}
+
+const started = Date.now();
+const init = await rpc("initialize", {
+	protocolVersion: "2025-06-18",
+	capabilities: {},
+	clientInfo: { name: "calcbasis-smoke", version: "0" },
+});
+check(init.serverInfo?.name === "calcbasis", "initialize", init);
+
+const tools = (await rpc("tools/list", {})).tools.map((t) => t.name).sort();
+check(
+	["convert_units", "describe_calculation", "ping", "run_calculation", "search_calculations"].every((n) =>
+		tools.includes(n),
+	),
+	"tools/list has the expected tools",
+	tools,
+);
+
+const ping = await tool("ping");
+check(ping.data.status === "ok", "ping reaches the engine through the service binding", ping.data);
+
+if (!mock) {
+	const search = await tool("search_calculations", { query: "thread stress area" });
+	check(search.data.calculations?.[0]?.id === "mechanical/B-01", "search finds mechanical/B-01", search.data);
+
+	const describe = await tool("describe_calculation", { calculation_id: "mechanical/B-02-long" });
+	check(describe.data.sources?.length > 0 && describe.data.inputs?.length > 0, "describe returns inputs and sources");
+
+	const run = await tool("run_calculation", {
+		calculation_id: "mechanical/B-01",
+		inputs: { nominal_diameter: { value: 12, unit: "mm" } },
+	});
+	const area = run.data.results?.stress_area?.value;
+	check(Math.abs(area - 84.2665) < 0.001, "M12 stress area = 84.27 mm²", run.data);
+	check(String(run.data.result_hash).startsWith("sha256:"), "result carries a result_hash");
+
+	const noUnit = await tool("run_calculation", {
+		calculation_id: "mechanical/B-01",
+		inputs: { nominal_diameter: 12 },
+	});
+	check(noUnit.isError && noUnit.data.error?.code === "missing_unit", "input without a unit is refused", noUnit.data);
+
+	const outOfScope = await tool("run_calculation", {
+		calculation_id: "mechanical/B-05",
+		inputs: {
+			preload: "30 kN",
+			external_axial_load: "-10 kN",
+			bolt_load_fraction: 0.2,
+			stress_area: "58 mm**2",
+			yield_strength: "940 MPa",
+		},
+	});
+	check(
+		outOfScope.isError && outOfScope.data.error?.code === "out_of_scope" && !("results" in outOfScope.data),
+		"out-of-scope input is refused without numbers",
+		outOfScope.data,
+	);
+
+	const convert = await tool("convert_units", { value: 50, from_unit: "lbf*ft", to_unit: "N*m" });
+	check(Math.abs(convert.data.result?.value - 67.7909) < 0.001, "convert 50 lbf·ft = 67.79 N·m", convert.data);
+}
+
+console.log(`${process.exitCode ? "FAILED" : "passed"} in ${Date.now() - started} ms against ${base}`);

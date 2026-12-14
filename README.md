@@ -1,0 +1,95 @@
+# CalcBasis
+
+**Auditable engineering calculations for AI agents.**
+
+CalcBasis is an open-core calculation engine and MCP server for mechanical engineering. It does not
+just hand an agent a formula. Every calculation
+
+- **enforces units** – a dimensioned input without a unit is refused, never guessed;
+- **checks applicability** – inputs outside the method's range are refused or flagged, not silently computed;
+- **cites its method** – each result lists the sources of the method;
+- **is verified** – each calculation ships with reproducible verification cases that run in CI;
+- **is reproducible** – results carry the calculation version and a `result_hash`.
+
+> Results are for reference only and must be reviewed by a qualified engineer.
+> CalcBasis provides no engineering certification or sign-off.
+
+Status: early development (milestones M0–M1). Calculations are implemented and verified against
+cases, but have not yet been reviewed by an independent engineer.
+
+## What is in this repository
+
+| Path | What |
+| --- | --- |
+| `packages/calcbasis` | Core engine: units, input validation, applicability checks, provenance, versions, `result_hash`, verification runner. Plain Python, no cloud dependencies. |
+| `packages/calcbasis-mechanical` | Mechanical domain pack: threaded fasteners (welds next). |
+| `validation/` | Verification cases (YAML) for every calculation. |
+| `workers/engine` | Cloudflare Python Worker that hosts the engine. |
+| `workers/gateway` | Cloudflare TypeScript Worker: MCP server (Streamable HTTP) that calls the engine through a Service Binding. |
+| `docs/` | Design notes, deployment guide, spike records. |
+
+## Calculations available now
+
+| ID | Calculation |
+| --- | --- |
+| `mechanical/B-01` | ISO metric thread geometry and tensile stress area |
+| `mechanical/B-02-short` | Torque–preload, nut-factor form `T = K·F·d` |
+| `mechanical/B-02-long` | Torque–preload with separate thread and bearing friction |
+| `mechanical/B-05` | Bolt stress under working load and yield safety factor |
+
+## Try it locally
+
+Requires [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync
+uv run pytest                                                                  # unit tests + verification cases
+uv run python -m calcbasis.validation validation --pack calcbasis_mechanical   # verification report
+```
+
+```python
+import calcbasis_mechanical  # registers the mechanical calculations
+from calcbasis import api
+
+result = api.run_calculation(
+    "mechanical/B-02-long",
+    {
+        "nominal_diameter": {"value": 12, "unit": "mm"},
+        "thread_friction": 0.12,
+        "bearing_friction": 0.12,
+        "bearing_outer_diameter": "18 mm",
+        "hole_diameter": "13.5 mm",
+        "torque": "80 N*m",
+    },
+    output_units={"preload": "kN"},
+)
+print(result["results"]["preload"])  # value, unit, description
+print(result["warnings"], result["sources"], result["result_hash"])
+```
+
+Leave the unit off (`"nominal_diameter": 12`) and the engine answers with
+`{"status": "error", "error": {"code": "missing_unit", "hint": ...}}` instead of a number.
+
+## MCP tools
+
+| Tool | Purpose |
+| --- | --- |
+| `search_calculations` | Find calculations by keyword |
+| `describe_calculation` | Inputs, units, ranges, defaults, assumptions, limits and sources of one calculation |
+| `run_calculation` | Run a calculation and get the structured, auditable result |
+| `convert_units` | Unit conversion with a dimension check |
+| `ping` | Health check |
+
+The hosted endpoint is not public yet. See [docs/deploy.md](docs/deploy.md) to run your own.
+
+## Contributing
+
+Corrections are very welcome, especially reports of calculation errors. Every change to a
+calculation must come with verification cases. See [CONTRIBUTING.md](CONTRIBUTING.md). Confirmed
+errors are recorded in [ERRATA.md](ERRATA.md).
+
+## License
+
+The code in this repository is licensed under the [GNU Affero General Public License v3.0](LICENSE)
+or later. Self-hosting the open core is free. A commercial license for organisations that cannot
+use AGPL software is planned.

@@ -1,0 +1,269 @@
+"""Run a calculation: validate inputs, check applicability, compute, build the audit trail."""
+
+from __future__ import annotations
+
+import difflib
+import hashlib
+import json
+import math
+from collections.abc import Mapping
+from typing import Any
+
+from . import errors, units
+from ._version import DISCLAIMER, ENGINE_VERSION
+from .errors import CalcError
+from .model import Calculation, Context, Param
+from .registry import Registry, default_registry
+
+
+def result_hash(calc: Calculation, canonical_inputs: Mapping[str, Any]) -> str:
+    """Hash of calculation id, version and canonical inputs (PRD section 13).
+
+    Same inputs and same version always give the same hash, so an auditor can
+    re-run the calculation and confirm they are looking at the same result.
+    """
+    payload = json.dumps(
+        {"calculation": calc.id, "version": calc.version, "inputs": dict(canonical_inputs)},
+        sort_keys=True,
+        separators=(",", ":"),
+        allow_nan=False,
+    )
+    return "sha256:" + hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _range_text(param: Param, lo: float | None, hi: float | None, exclusive_lo: bool = False) -> str:
+    unit = "" if param.unit == units.DIMENSIONLESS else f" {param.unit}"
+    if lo is not None and hi is not None:
+        return f"{'>' if exclusive_lo else '≥'} {lo:g}{unit} and ≤ {hi:g}{unit}"
+    if lo is not None:
+        return f"{'>' if exclusive_lo else '≥'} {lo:g}{unit}"
+    return f"≤ {hi:g}{unit}"
+
+
+def _parse_inputs(calc: Calculation, raw_inputs: Mapping[str, Any], ctx: Context):
+    if not isinstance(raw_inputs, Mapping):
+        raise CalcError(
+            errors.INVALID_VALUE,
+            "inputs must be an object mapping input names to values.",
+            hint='Example: {"nominal_diameter": {"value": 12, "unit": "mm"}}',
+        )
+    known = [p.name for p in calc.inputs]
+    unknown = [name for name in raw_inputs if name not in known]
+    if unknown:
+        suggestions = {name: difflib.get_close_matches(name, known, n=1) for name in unknown}
+        raise CalcError(
+            errors.UNKNOWN_INPUT,
+            f"{calc.id} has no input named " + ", ".join(f'"{n}"' for n in unknown) + ".",
+            hint="Valid inputs: "
+            + ", ".join(known)
+            + ". "
+            + " ".join(f'Did you mean "{s[0]}" instead of "{n}"?' for n, s in suggestions.items() if s),
+            details={"unknown": unknown, "valid_inputs": known},
+        )
+
+    values: dict[str, Any] = {}
+    echo: dict[str, Any] = {}
+    missing: list[Param] = []
+    for param in calc.inputs:
+        if param.name in raw_inputs and raw_inputs[param.name] is not None:
+            raw = raw_inputs[param.name]
+            if param.kind == "choice":
+                if not isinstance(raw, str) or raw not in param.choices:
+                    raise CalcError(
+                        errors.INVALID_VALUE,
+                        f'Input "{param.name}" must be one of: ' + ", ".join(param.choices) + ".",
+                        details={"param": param.name, "choices": list(param.choices)},
+                    )
+                values[param.name] = raw
+                echo[param.name] = {"value": raw}
+            else:
+                magnitude, given = units.to_canonical(raw, param.unit, param=param.name)
+                values[param.name] = magnitude
+                echo[param.name] = {"value": magnitude, "unit": param.unit, "given": given}
+        elif param.default is not None:
+            values[param.name] = param.default
+            echo[param.name] = {"value": param.default, "default": True}
+            if param.kind == "quantity":
+                echo[param.name]["unit"] = param.unit
+            ctx.default_used(
+                param.name,
+                param.default,
+                param.unit if param.kind == "quantity" and param.unit != units.DIMENSIONLESS else None,
+                param.default_reason or "",
+            )
+        elif param.required:
+            missing.append(param)
+        else:
+            values[param.name] = None
+    if missing:
+        raise CalcError(
+            errors.MISSING_INPUT,
+            f"{calc.id} is missing required input(s): " + ", ".join(p.name for p in missing) + ".",
+            hint="Add: "
+            + "; ".join(
+                f'"{p.name}" ({p.description.rstrip(".")}'
+                + (
+                    f', e.g. {{"value": ..., "unit": "{p.unit}"}}'
+                    if p.kind == "quantity" and p.unit != units.DIMENSIONLESS
+                    else ""
+                )
+                + ")"
+                for p in missing
+            ),
+            details={"missing": [p.name for p in missing]},
+        )
+    return values, echo
+
+
+def _check_ranges(calc: Calculation, values: Mapping[str, Any], ctx: Context) -> None:
+    violations: list[dict[str, Any]] = []
+    for param in calc.inputs:
+        value = values.get(param.name)
+        if param.kind != "quantity" or value is None:
+            continue
+        below = param.hard_min is not None and (
+            value <= param.hard_min if param.hard_min_exclusive else value < param.hard_min
+        )
+        above = param.hard_max is not None and value > param.hard_max
+        if below or above:
+            violations.append(
+                {
+                    "param": param.name,
+                    "value": value,
+                    "unit": param.unit,
+                    "allowed": _range_text(param, param.hard_min, param.hard_max, param.hard_min_exclusive),
+                    **({"reason": param.range_reason} if param.range_reason else {}),
+                }
+            )
+            continue
+        soft_below = param.soft_min is not None and value < param.soft_min
+        soft_above = param.soft_max is not None and value > param.soft_max
+        if soft_below or soft_above:
+            unit = "" if param.unit == units.DIMENSIONLESS else f" {param.unit}"
+            ctx.warn(
+                "outside_recommended_range",
+                f'Input "{param.name}" = {value:g}{unit} is outside the recommended range '
+                f"({_range_text(param, param.soft_min, param.soft_max)})."
+                + (f" {param.range_reason}" if param.range_reason else "")
+                + " The result is computed but should be reviewed.",
+            )
+    for check in calc.checks:
+        if check.passes(values):
+            continue
+        if check.severity == "hard":
+            violations.append(
+                {"check": check.id, "description": check.description, **({"hint": check.hint} if check.hint else {})}
+            )
+        else:
+            ctx.warn(check.id, check.description + (f" {check.hint}" if check.hint else ""))
+    if violations:
+        parts = []
+        for v in violations:
+            if "param" in v:
+                unit = "" if v["unit"] == units.DIMENSIONLESS else f" {v['unit']}"
+                parts.append(f'"{v["param"]}" = {v["value"]:g}{unit} must be {v["allowed"]}')
+            else:
+                parts.append(v["description"])
+        hints = [v["hint"] for v in violations if v.get("hint")]
+        raise CalcError(
+            errors.OUT_OF_SCOPE,
+            f"{calc.id} does not apply to these inputs: " + "; ".join(parts) + ". No result is returned.",
+            hint=" ".join(hints)
+            or "Correct the inputs, or use a method that covers this case. "
+            "Call describe_calculation to see the applicability limits.",
+            details={"violations": violations},
+        )
+
+
+def run(
+    calc_id: str,
+    inputs: Mapping[str, Any],
+    *,
+    output_units: Mapping[str, str] | None = None,
+    calculation_version: str | None = None,
+    engine_version: str | None = None,
+    registry: Registry | None = None,
+) -> dict[str, Any]:
+    """Run a calculation and return the structured, auditable result.
+
+    Raises :class:`CalcError` when the request is rejected; a rejected request
+    never returns numbers.
+    """
+    if engine_version is not None and engine_version != ENGINE_VERSION:
+        raise CalcError(
+            errors.VERSION_NOT_AVAILABLE,
+            f'Engine version "{engine_version}" is not available here; this engine is {ENGINE_VERSION}.',
+            hint="Omit engine_version to use the running engine, or self-host the pinned version.",
+            details={"available_versions": [ENGINE_VERSION]},
+        )
+    calc = (registry or default_registry).get(calc_id, calculation_version)
+    ctx = Context()
+    values, echo = _parse_inputs(calc, inputs or {}, ctx)
+    _check_ranges(calc, values, ctx)
+
+    output_units = dict(output_units or {})
+    known_outputs = {o.name for o in calc.outputs}
+    bad = [name for name in output_units if name not in known_outputs]
+    if bad:
+        raise CalcError(
+            errors.UNKNOWN_OUTPUT,
+            f"{calc.id} has no output named " + ", ".join(f'"{n}"' for n in bad) + ".",
+            hint="Valid outputs: " + ", ".join(sorted(known_outputs)) + ".",
+            details={"unknown": bad, "valid_outputs": sorted(known_outputs)},
+        )
+
+    computed = calc.formula(values, ctx)
+
+    # Hash the inputs as the formula saw them, including resolved defaults.
+    hash_inputs = {name: values.get(name) for name in (p.name for p in calc.inputs)}
+    for entry in ctx.defaults_used:
+        if hash_inputs.get(entry["param"]) is None:
+            hash_inputs[entry["param"]] = entry["value"]
+            echo[entry["param"]] = {
+                "value": entry["value"],
+                **({"unit": entry["unit"]} if entry.get("unit") else {}),
+                "default": True,
+            }
+
+    results: dict[str, Any] = {}
+    intermediates: dict[str, Any] = {}
+    for out in calc.outputs:
+        if out.name not in computed or computed[out.name] is None:
+            continue
+        value = float(computed[out.name])
+        if not math.isfinite(value):
+            raise CalcError(
+                errors.INTERNAL_ERROR,
+                f'{calc.id} produced a non-finite value for "{out.name}".',
+                hint="This is a defect. Please report it with report_issue or a GitHub issue.",
+            )
+        unit = out.unit
+        if out.name in output_units:
+            value = units.convert(value, out.unit, output_units[out.name], param=out.name)
+            unit = output_units[out.name]
+        entry = {"value": value, "unit": unit, "description": out.description}
+        if out.symbol:
+            entry["symbol"] = out.symbol
+        (intermediates if out.intermediate else results)[out.name] = entry
+
+    return {
+        "status": "ok",
+        "calculation": {
+            "id": calc.id,
+            "name": calc.name,
+            "version": calc.version,
+            "tier": calc.tier,
+            "review_status": calc.review_status,
+        },
+        "engine_version": ENGINE_VERSION,
+        "inputs": echo,
+        "defaults_used": ctx.defaults_used,
+        "results": results,
+        "intermediates": intermediates,
+        "formulas": list(calc.formulas),
+        "assumptions": list(calc.assumptions),
+        "warnings": ctx.warnings,
+        "sources": [s.to_dict() for s in calc.sources],
+        "result_hash": result_hash(calc, hash_inputs),
+        "disclaimer": DISCLAIMER,
+    }

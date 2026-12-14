@@ -1,0 +1,46 @@
+# Contributing to CalcBasis
+
+Thank you for helping. The value of CalcBasis is that its results can be trusted, so the rules
+below are strict on purpose.
+
+## Reporting a calculation error
+
+Open an issue with the **Calculation error** template. We need the calculation id and version, the
+inputs with units, the output you got, the value you expected, and where the expected value comes
+from (publication, public worked example or your hand calculation). Confirmed errors are fixed,
+covered by a new verification case and recorded in [ERRATA.md](ERRATA.md) with credit to the reporter.
+
+## Changing or adding a calculation
+
+1. **Verification cases are mandatory.** Each calculation needs at least three cases in
+   `validation/`, including one `boundary` case and one `reject` case. Before release it also needs
+   one `published` case from public literature or a public-domain source. See
+   [validation/README.md](validation/README.md).
+2. **Expected values must be independent** of the implementation: a publication, a hand calculation
+   or another implementation. Do not paste the engine's own output as the expected value.
+3. **Cite the method.** Every calculation lists its sources. Name the standard and clause or the
+   publication. Do not copy text or tables from standards or textbooks; restate methods in your own
+   words. Prefer public-domain sources (NASA, NIST, FAA, MIL-HDBK, FED-STD).
+4. **Every default needs a reason.** If there is no defensible default, make the input required.
+5. **Declare the applicability range.** Hard limits reject the request; soft limits add a warning.
+6. **A change that alters existing results** must say why and bump the calculation's version.
+7. Run before you push:
+
+   ```bash
+   uv run ruff check . && uv run ruff format --check .
+   uv run pytest
+   ```
+
+CI runs lint, unit tests and all verification cases; a failing case blocks the merge.
+
+## Contributor License Agreement
+
+CalcBasis is open core and dual licensed, which requires that the project holds the rights to
+relicense every contribution. All outside contributors therefore sign the
+[Contributor License Agreement](CLA.md) once. A bot asks you to sign by commenting on your first
+pull request.
+
+## Scope
+
+The public repository contains only the AGPL open core. Closed-source modules live elsewhere and
+must never be imported here; CI checks this.

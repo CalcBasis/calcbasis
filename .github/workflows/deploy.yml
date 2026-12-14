@@ -1,0 +1,86 @@
+name: Deploy
+
+# Staging deploys on every push to main. Production is deployed by hand:
+# Actions -> Deploy -> Run workflow -> environment: production.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Where to deploy
+        type: choice
+        options: [staging, production]
+        default: staging
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ inputs.environment || 'staging' }}
+  cancel-in-progress: false
+
+env:
+  TARGET: ${{ inputs.environment || 'staging' }}
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+jobs:
+  deploy:
+    name: Deploy to Cloudflare
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check that the Cloudflare secrets exist
+        id: secrets
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID are not set. Skipping deployment. See docs/deploy.md."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.secrets.outputs.ready == 'true'
+      - uses: astral-sh/setup-uv@v6
+        if: steps.secrets.outputs.ready == 'true'
+        with:
+          enable-cache: true
+      - uses: actions/setup-node@v4
+        if: steps.secrets.outputs.ready == 'true'
+        with:
+          node-version: 22
+      - name: Verification cases must pass before anything is deployed
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          uv sync --locked
+          uv run pytest
+      - name: Bundle the engine packages into the Python Worker
+        if: steps.secrets.outputs.ready == 'true'
+        run: python3 scripts/bundle_engine.py
+      - name: Deploy the engine (Python Worker)
+        if: steps.secrets.outputs.ready == 'true'
+        working-directory: workers/engine
+        run: |
+          npm ci
+          uv sync
+          if [ "$TARGET" = "production" ]; then uv run pywrangler deploy --env=""; else uv run pywrangler deploy --env staging; fi
+      - name: Deploy the gateway (TypeScript Worker)
+        if: steps.secrets.outputs.ready == 'true'
+        working-directory: workers/gateway
+        run: |
+          npm ci
+          if [ "$TARGET" = "production" ]; then npx wrangler deploy --env=""; else npx wrangler deploy --env staging; fi
+      - name: Smoke test and latency measurement
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          if [ "$TARGET" = "production" ]; then URL=https://mcp.calcbasis.com; else URL=https://staging-mcp.calcbasis.com; fi
+          # A new custom domain can take a moment to get its certificate.
+          for i in $(seq 1 30); do
+            if FIRST=$(curl -sf -o /dev/null -w '%{time_total}' "$URL/healthz"); then
+              echo "First successful request after deploy (includes cold start): ${FIRST}s" | tee -a "$GITHUB_STEP_SUMMARY"
+              break
+            fi
+            sleep 10
+          done
+          node scripts/measure.mjs "$URL" | tee -a "$GITHUB_STEP_SUMMARY"
+          node scripts/mcp_smoke.mjs "$URL"

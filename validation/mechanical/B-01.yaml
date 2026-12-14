@@ -1,0 +1,136 @@
+calculation: mechanical/B-01
+cases:
+  - id: B-01-V1
+    title: M12 coarse, pitch defaulted
+    kind: published
+    source: >-
+      Basic dimensions d2 and d1 as listed for M12 x 1.75 in ISO 724, and the nominal stress area
+      As,nom = 84.3 mm² listed for M12 in ISO 898-1 (single values quoted for verification).
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+    expect:
+      results:
+        pitch: {value: 1.75, unit: mm, rel_tol: 1.0e-12}
+        pitch_diameter: {value: 10.863, unit: mm, rel_tol: 1.0e-4}
+        minor_diameter: {value: 10.106, unit: mm, rel_tol: 1.0e-4}
+        stress_area: {value: 84.3, unit: mm**2, rel_tol: 0.003}
+  - id: B-01-V2
+    title: M8 coarse
+    kind: published
+    source: ISO 724 (d2, d1 for M8 x 1.25) and ISO 898-1 (As,nom = 36.6 mm²).
+    inputs:
+      nominal_diameter: {value: 8, unit: mm}
+      pitch: {value: 1.25, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        pitch_diameter: {value: 7.188, unit: mm, rel_tol: 1.0e-4}
+        minor_diameter: {value: 6.647, unit: mm, rel_tol: 1.0e-4}
+        stress_area: {value: 36.6, unit: mm**2, rel_tol: 0.003}
+  - id: B-01-V3
+    title: M16 coarse
+    kind: published
+    source: ISO 898-1 nominal stress area for M16 (157 mm²).
+    inputs:
+      nominal_diameter: "16 mm"
+    expect:
+      results:
+        stress_area: {value: 157, unit: mm**2, rel_tol: 0.003}
+  - id: B-01-V4
+    title: M20 coarse
+    kind: published
+    source: ISO 724 (d2, d1 for M20 x 2.5) and ISO 898-1 (As,nom = 245 mm²).
+    inputs:
+      nominal_diameter: {value: 20, unit: mm}
+    expect:
+      results:
+        pitch_diameter: {value: 18.376, unit: mm, rel_tol: 1.0e-4}
+        minor_diameter: {value: 17.294, unit: mm, rel_tol: 1.0e-4}
+        stress_area: {value: 245, unit: mm**2, rel_tol: 0.003}
+  - id: B-01-V5
+    title: M24 coarse
+    kind: published
+    source: ISO 898-1 nominal stress area for M24 (353 mm²).
+    inputs:
+      nominal_diameter: {value: 24, unit: mm}
+    expect:
+      results:
+        stress_area: {value: 353, unit: mm**2, rel_tol: 0.003}
+  - id: B-01-V6
+    title: M10 x 1.25 fine pitch warns that the pitch is not the coarse pitch
+    kind: published
+    source: ISO 898-1 nominal stress area for M10 x 1.25 (61.2 mm²).
+    inputs:
+      nominal_diameter: {value: 10, unit: mm}
+      pitch: {value: 1.25, unit: mm}
+    expect:
+      warnings: [non_coarse_pitch]
+      results:
+        stress_area: {value: 61.2, unit: mm**2, rel_tol: 0.003}
+  - id: B-01-V7
+    title: Inch input for a metric-profile thread (unit conversion, non-standard size warning)
+    kind: hand_calculation
+    source: >-
+      Hand calculation with the closed form As = (π/4)(d − 0.9382 P)²:
+      d = 0.5 in = 12.7 mm, P = 1.5 mm → As = 100.158 mm² = 0.155245 in².
+    inputs:
+      nominal_diameter: {value: 0.5, unit: in}
+      pitch: {value: 1.5, unit: mm}
+    output_units: {stress_area: in**2}
+    expect:
+      warnings: [non_standard_size]
+      results:
+        stress_area: {value: 0.155245, unit: in**2, rel_tol: 1.0e-4}
+        root_diameter: {value: 10.8597, unit: mm, rel_tol: 1.0e-5}
+  - id: B-01-V8
+    title: M64, upper end of the built-in coarse series
+    kind: boundary
+    source: Hand calculation with As = (π/4)(d − 0.9382 P)², d = 64 mm, P = 6 mm → 2675.97 mm².
+    inputs:
+      nominal_diameter: {value: 64, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        pitch: {value: 6, unit: mm, rel_tol: 1.0e-12}
+        stress_area: {value: 2675.97, unit: mm**2, rel_tol: 1.0e-4}
+  - id: B-01-V9
+    title: M1, lower end of the built-in coarse series
+    kind: boundary
+    source: Hand calculation with As = (π/4)(d − 0.9382 P)², d = 1 mm, P = 0.25 mm → 0.4602 mm².
+    inputs:
+      nominal_diameter: {value: 1, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        stress_area: {value: 0.4602, unit: mm**2, rel_tol: 5.0e-4}
+  - id: B-01-R1
+    title: Diameter without a unit is refused
+    kind: reject
+    inputs:
+      nominal_diameter: 12
+    expect_error: missing_unit
+  - id: B-01-R2
+    title: Pitch far too large for the diameter (swapped or wrong unit)
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      pitch: {value: 5, unit: mm}
+    expect_error: out_of_scope
+  - id: B-01-R3
+    title: Diameter given as a mass
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 12, unit: kg}
+    expect_error: wrong_dimension
+  - id: B-01-R4
+    title: Non-standard size without a pitch has no default
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 13, unit: mm}
+    expect_error: missing_input
+  - id: B-01-R5
+    title: Negative diameter
+    kind: reject
+    inputs:
+      nominal_diameter: {value: -12, unit: mm}
+    expect_error: out_of_scope

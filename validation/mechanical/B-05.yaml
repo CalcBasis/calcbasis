@@ -1,0 +1,163 @@
+calculation: mechanical/B-05
+cases:
+  - id: B-05-V1
+    title: Preload plus external load, with as-tightened equivalent stress
+    kind: hand_calculation
+    source: >-
+      Hand calculation. F_b = 30 000 + 0.2 × 10 000 = 32 000 N; σ = 32 000/58 = 551.724 MPa;
+      S_F = 940/551.724 = 1.70375; n_L = (940 × 58 − 30 000)/(0.2 × 10 000) = 12.26.
+      ds = √(4 × 58/π) = 8.59347 mm; W_p = π ds³/16 = 124.606 mm³; τ = 22 000/124.606 = 176.557 MPa;
+      σ_red,M = √(517.241² + 3 × 176.557²) = 600.879 MPa; utilisation = 0.639233.
+    inputs:
+      preload: {value: 30, unit: kN}
+      external_axial_load: {value: 10, unit: kN}
+      bolt_load_fraction: 0.2
+      stress_area: {value: 58, unit: mm**2}
+      yield_strength: {value: 940, unit: MPa}
+      thread_torque: {value: 22, unit: N*m}
+    expect:
+      no_warnings: true
+      results:
+        bolt_force: {value: 32000, unit: N, rel_tol: 1.0e-9}
+        tensile_stress: {value: 551.724, unit: MPa, rel_tol: 1.0e-5}
+        yield_safety_factor: {value: 1.70375, rel_tol: 1.0e-6}
+        external_load_safety_factor: {value: 12.26, rel_tol: 1.0e-9}
+        assembly_torsional_stress: {value: 176.557, unit: MPa, rel_tol: 1.0e-5}
+        assembly_equivalent_stress: {value: 600.879, unit: MPa, rel_tol: 1.0e-5}
+        assembly_utilization: {value: 0.639233, rel_tol: 1.0e-5}
+  - id: B-05-V2
+    title: US customary inputs and psi output
+    kind: hand_calculation
+    source: >-
+      Hand calculation in US customary units. F_b = 8000 + 0.25 × 2000 = 8500 lbf;
+      σ = 8500 lbf / 0.1419 in² = 59 901.3 psi; S_F = 92 000/59 901.3 = 1.53586.
+    inputs:
+      preload: {value: 8000, unit: lbf}
+      external_axial_load: {value: 2000, unit: lbf}
+      bolt_load_fraction: 0.25
+      stress_area: {value: 0.1419, unit: in**2}
+      yield_strength: {value: 92, unit: ksi}
+    output_units: {tensile_stress: psi, bolt_force: lbf}
+    expect:
+      warnings: [torsion_not_included]
+      results:
+        bolt_force: {value: 8500, unit: lbf, rel_tol: 1.0e-9}
+        tensile_stress: {value: 59901.3, unit: psi, rel_tol: 1.0e-5}
+        yield_safety_factor: {value: 1.53586, rel_tol: 1.0e-5}
+  - id: B-05-V3
+    title: Preload only (external load zero)
+    kind: boundary
+    source: Hand calculation. σ = 45 000/84.3 = 533.808 MPa; S_F = 640/533.808 = 1.19893.
+    inputs:
+      preload: {value: 45, unit: kN}
+      external_axial_load: {value: 0, unit: N}
+      bolt_load_fraction: 0.2
+      stress_area: {value: 84.3, unit: mm**2}
+      yield_strength: {value: 640, unit: MPa}
+    expect:
+      results:
+        bolt_force: {value: 45000, unit: N, rel_tol: 1.0e-12}
+        tensile_stress: {value: 533.808, unit: MPa, rel_tol: 1.0e-5}
+        yield_safety_factor: {value: 1.19893, rel_tol: 1.0e-5}
+  - id: B-05-V4
+    title: Load fraction at its upper bound (bolt takes the whole external load)
+    kind: boundary
+    source: >-
+      Hand calculation. F_b = 20 000 + 1.0 × 15 000 = 35 000 N; σ = 35 000/84.3 = 415.184 MPa;
+      S_F = 640/415.184 = 1.54149; n_L = (640 × 84.3 − 20 000)/15 000 = 2.26347.
+    inputs:
+      preload: {value: 20, unit: kN}
+      external_axial_load: {value: 15, unit: kN}
+      bolt_load_fraction: 1.0
+      stress_area: {value: 84.3, unit: mm**2}
+      yield_strength: {value: 640, unit: MPa}
+    expect:
+      results:
+        tensile_stress: {value: 415.184, unit: MPa, rel_tol: 1.0e-5}
+        yield_safety_factor: {value: 1.54149, rel_tol: 1.0e-5}
+        external_load_safety_factor: {value: 2.26347, rel_tol: 1.0e-5}
+  - id: B-05-V5
+    title: Joint separation is detected and the bolt carries the full external load
+    kind: boundary
+    source: >-
+      Hand calculation. Residual clamp force = 10 000 − (1 − 0.2) × 20 000 = −6000 N < 0, so the joint
+      separates and F_b = F_ext = 20 000 N; σ = 20 000/58 = 344.828 MPa; S_F = 640/344.828 = 1.856.
+    inputs:
+      preload: {value: 10, unit: kN}
+      external_axial_load: {value: 20, unit: kN}
+      bolt_load_fraction: 0.2
+      stress_area: {value: 58, unit: mm**2}
+      yield_strength: {value: 640, unit: MPa}
+    expect:
+      warnings: [joint_separated]
+      results:
+        bolt_force: {value: 20000, unit: N, rel_tol: 1.0e-12}
+        tensile_stress: {value: 344.828, unit: MPa, rel_tol: 1.0e-5}
+        yield_safety_factor: {value: 1.856, rel_tol: 1.0e-5}
+  - id: B-05-V6
+    title: Yield exceeded is reported as a warning with a safety factor below 1
+    kind: hand_calculation
+    source: >-
+      Hand calculation. F_b = 50 000 + 0.3 × 20 000 = 56 000 N; σ = 56 000/84.3 = 664.294 MPa;
+      S_F = 640/664.294 = 0.963429.
+    inputs:
+      preload: {value: 50, unit: kN}
+      external_axial_load: {value: 20, unit: kN}
+      bolt_load_fraction: 0.3
+      stress_area: {value: 84.3, unit: mm**2}
+      yield_strength: {value: 640, unit: MPa}
+    expect:
+      warnings: [yield_exceeded]
+      results:
+        tensile_stress: {value: 664.294, unit: MPa, rel_tol: 1.0e-5}
+        yield_safety_factor: {value: 0.963429, rel_tol: 1.0e-5}
+  - id: B-05-R1
+    title: Compressive external load is out of scope
+    kind: reject
+    inputs:
+      preload: {value: 30, unit: kN}
+      external_axial_load: {value: -10, unit: kN}
+      bolt_load_fraction: 0.2
+      stress_area: {value: 58, unit: mm**2}
+      yield_strength: {value: 940, unit: MPa}
+    expect_error: out_of_scope
+  - id: B-05-R2
+    title: Load fraction above 1
+    kind: reject
+    inputs:
+      preload: {value: 30, unit: kN}
+      external_axial_load: {value: 10, unit: kN}
+      bolt_load_fraction: 1.2
+      stress_area: {value: 58, unit: mm**2}
+      yield_strength: {value: 940, unit: MPa}
+    expect_error: out_of_scope
+  - id: B-05-R3
+    title: Yield strength without a unit (MPa or psi cannot be guessed)
+    kind: reject
+    inputs:
+      preload: {value: 30, unit: kN}
+      external_axial_load: {value: 10, unit: kN}
+      bolt_load_fraction: 0.2
+      stress_area: {value: 58, unit: mm**2}
+      yield_strength: 940
+    expect_error: missing_unit
+  - id: B-05-R4
+    title: No load at all
+    kind: reject
+    inputs:
+      preload: {value: 0, unit: N}
+      external_axial_load: {value: 0, unit: N}
+      bolt_load_fraction: 0.2
+      stress_area: {value: 58, unit: mm**2}
+      yield_strength: {value: 940, unit: MPa}
+    expect_error: out_of_scope
+  - id: B-05-R5
+    title: Stress area given as a length
+    kind: reject
+    inputs:
+      preload: {value: 30, unit: kN}
+      external_axial_load: {value: 10, unit: kN}
+      bolt_load_fraction: 0.2
+      stress_area: {value: 58, unit: mm}
+      yield_strength: {value: 940, unit: MPa}
+    expect_error: wrong_dimension
