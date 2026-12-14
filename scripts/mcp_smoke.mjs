@@ -144,11 +144,20 @@ if (!mock) {
 	);
 
 	const planned = await tool("run_calculation", { calculation_id: "mechanical/B-09", inputs: {} });
-	check(
-		planned.isError && planned.data.error?.code === "unknown_calculation",
-		"a planned (catalog-only) calculation is unknown to callers",
-		planned.data,
-	);
+	if (process.env.WITH_CLOSED_PACK) {
+		// The closed-tier pack is deployed: the calculation exists and complains about the missing inputs.
+		check(
+			planned.isError && planned.data.error?.code !== "unknown_calculation",
+			"with the closed-tier pack deployed, mechanical/B-09 exists",
+			planned.data,
+		);
+	} else {
+		check(
+			planned.isError && planned.data.error?.code === "unknown_calculation",
+			"a planned (catalog-only) calculation is unknown to callers",
+			planned.data,
+		);
+	}
 
 	const convert = await tool("convert_units", { value: 50, from_unit: "lbf*ft", to_unit: "N*m" });
 	check(Math.abs(convert.data.result?.value - 67.7909) < 0.001, "convert 50 lbf·ft = 67.79 N·m", convert.data);
