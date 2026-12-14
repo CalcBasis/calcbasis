@@ -92,7 +92,35 @@ Leave the unit off (`"nominal_diameter": 12`) and the engine answers with
 | `convert_units` | Unit conversion with a dimension check |
 | `ping` | Health check |
 
-The hosted endpoint is not public yet. See [docs/deploy.md](docs/deploy.md) to run your own.
+The hosted endpoint is not public yet. See [docs/deploy.md](docs/deploy.md) to run your own on Cloudflare.
+
+### Run it locally (stdio)
+
+The same five tools are available as a local MCP server that talks over stdio. Nothing leaves your machine:
+no network access, no account, no metering.
+
+From a checkout of this repository:
+
+```bash
+uv sync
+uv run calcbasis-mcp --help
+```
+
+Then point your MCP client at the command. For example, in a client that uses the `mcpServers` format:
+
+```json
+{
+  "mcpServers": {
+    "calcbasis": {
+      "command": "uv",
+      "args": ["run", "--directory", "/path/to/calcbasis", "calcbasis-mcp"]
+    }
+  }
+}
+```
+
+The packages are not on PyPI in a usable version yet. Once they are, the checkout will not be needed:
+`pip install "calcbasis[mcp]" calcbasis-mechanical` provides the `calcbasis-mcp` command.
 
 ## Contributing
 

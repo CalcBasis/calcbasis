@@ -19,8 +19,9 @@ PACKAGES = {
     "calcbasis": ROOT / "packages" / "calcbasis" / "src" / "calcbasis",
     "calcbasis_mechanical": ROOT / "packages" / "calcbasis-mechanical" / "src" / "calcbasis_mechanical",
 }
-# Not needed at runtime in the Worker: the verification runner and the catalog generator (PyYAML).
-EXCLUDE = shutil.ignore_patterns("__pycache__", "*.pyc", "validation.py", "catalog.py")
+# Not needed at runtime in the Worker: the verification runner and catalog generator (PyYAML)
+# and the local stdio MCP server (MCP SDK).
+EXCLUDE = shutil.ignore_patterns("__pycache__", "*.pyc", "validation.py", "catalog.py", "mcp_server.py")
 
 
 def main() -> None:
