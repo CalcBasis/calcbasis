@@ -1,0 +1,79 @@
+calculation: mechanical/B-703
+cases:
+  - id: B-703-V1
+    title: Bracket with two rows of two bolts, 10 kN at 200 mm from the wall
+    kind: hand_calculation
+    source: >-
+      Hand calculation. M = 10 000 × 200 = 2 000 000 N·mm. Σ n·h² = 2 × 50² + 2 × 250² = 130 000 mm².
+      Top row: 2 000 000 × 250 / 130 000 = 3 846.15 N. Shear 10 000 / 4 = 2 500 N. Heel compression
+      = 2 000 000 × (2 × 50 + 2 × 250) / 130 000 = 9 230.77 N. Utilizations 3 846.15/5 000 = 0.76923 and
+      2 500/4 000 = 0.625.
+    inputs:
+      bolt_rows:
+        - {distance: "50 mm", count: 2}
+        - {distance: "250 mm", count: 2}
+      shear_force: {value: 10, unit: kN}
+      load_arm: {value: 200, unit: mm}
+      bolt_tension_capacity: {value: 5, unit: kN}
+      bolt_shear_capacity: {value: 4, unit: kN}
+    expect:
+      warnings: [combine_tension_and_shear]
+      results:
+        max_bolt_tension: {value: 3846.154, unit: N, rel_tol: 1.0e-6}
+        tension_from_moment: {value: 3846.154, unit: N, rel_tol: 1.0e-6}
+        shear_per_bolt: {value: 2500, unit: N, rel_tol: 1.0e-12}
+        overturning_moment: {value: 2000, unit: N*m, rel_tol: 1.0e-12}
+        heel_compression: {value: 9230.769, unit: N, rel_tol: 1.0e-6}
+        tension_utilization: {value: 0.769231, unit: "1", rel_tol: 1.0e-6}
+        shear_utilization: {value: 0.625, unit: "1", rel_tol: 1.0e-12}
+  - id: B-703-V2
+    title: Same bracket with a pull-out force of 4 kN
+    kind: hand_calculation
+    source: "Pull-out adds 4 000 / 4 = 1 000 N per bolt: 4 846.15 N. Heel compression 9 230.77 − 4 000 = 5 230.77 N."
+    inputs:
+      bolt_rows:
+        - {distance: "50 mm", count: 2}
+        - {distance: "250 mm", count: 2}
+      shear_force: {value: 10, unit: kN}
+      load_arm: {value: 200, unit: mm}
+      pull_out_force: {value: 4, unit: kN}
+    expect:
+      warnings: [combine_tension_and_shear]
+      results:
+        max_bolt_tension: {value: 4846.154, unit: N, rel_tol: 1.0e-6}
+        heel_compression: {value: 5230.769, unit: N, rel_tol: 1.0e-6}
+  - id: B-703-V3
+    title: Small moment and large pull-out force (heel lifts off)
+    kind: boundary
+    source: >-
+      M = 1 000 × 10 = 10 000 N·mm, one row of 2 bolts at 100 mm: Σ = 20 000 mm², tension from moment 50 N each,
+      plus 1 000 / 2 = 500 N: 550 N. Heel compression 2 × 50 − 1 000 = −900 N, so the heel lifts.
+    inputs:
+      bolt_rows:
+        - {distance: "100 mm", count: 2}
+      shear_force: {value: 1, unit: kN}
+      load_arm: {value: 10, unit: mm}
+      pull_out_force: {value: 1, unit: kN}
+    expect:
+      warnings: [heel_lifts, combine_tension_and_shear]
+      results:
+        max_bolt_tension: {value: 550, unit: N, rel_tol: 1.0e-12}
+        heel_compression: {value: -900, unit: N, rel_tol: 1.0e-12}
+  - id: B-703-V4
+    title: All bolts on the heel line are refused
+    kind: reject
+    inputs:
+      bolt_rows:
+        - {distance: "0 mm", count: 4}
+      shear_force: {value: 10, unit: kN}
+      load_arm: {value: 200, unit: mm}
+    expect_error: out_of_scope
+  - id: B-703-V5
+    title: A fractional number of bolts in a row is refused
+    kind: reject
+    inputs:
+      bolt_rows:
+        - {distance: "100 mm", count: 1.5}
+      shear_force: {value: 10, unit: kN}
+      load_arm: {value: 200, unit: mm}
+    expect_error: out_of_scope

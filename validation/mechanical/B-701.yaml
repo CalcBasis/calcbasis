@@ -1,0 +1,86 @@
+calculation: mechanical/B-701
+cases:
+  - id: B-701-V1
+    title: Six bolts, vertical force 20 kN at 250 mm from the centroid
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Bolts at x = 0, 100 and y = 0, 80, 160 mm; centroid (50, 80); Σr² = 40 600 mm².
+      F_y = −20 kN at x = 300: M_z,c = 250 × (−20 000) = −5 000 000 N·mm. Direct share −3 333.33 N.
+      Corner bolt (100, 0), r = (50, −80): R_x = −(−5e6)(−80)/40 600 = −9 852.22 N;
+      R_y = −3 333.33 + (−5e6)(50)/40 600 = −9 490.97 N; R = 13 680.08 N. The bolt at (100, 160) has the same
+      resultant; the first in the table is reported (row 3).
+    inputs:
+      bolts:
+        - {x: "0 mm", y: "0 mm"}
+        - {x: "0 mm", y: "80 mm"}
+        - {x: "0 mm", y: "160 mm"}
+        - {x: "100 mm", y: "0 mm"}
+        - {x: "100 mm", y: "80 mm"}
+        - {x: "100 mm", y: "160 mm"}
+      force_y: {value: -20, unit: kN}
+      load_point_x: {value: 300, unit: mm}
+      load_point_y: {value: 80, unit: mm}
+    expect:
+      warnings: [elastic_method]
+      results:
+        max_bolt_force: {value: 13680.08, unit: N, rel_tol: 1.0e-6}
+        max_bolt_index: {value: 3, unit: "1", rel_tol: 1.0e-12}
+        location_x: {value: 100, unit: mm, rel_tol: 1.0e-12}
+        location_y: {value: 0, unit: mm, abs_tol: 1.0e-12}
+        bolt_force_x: {value: -9852.217, unit: N, rel_tol: 1.0e-6}
+        bolt_force_y: {value: -9490.969, unit: N, rel_tol: 1.0e-6}
+        direct_shear_per_bolt: {value: 3333.333, unit: N, rel_tol: 1.0e-6}
+        moment_z_at_centroid: {value: -5000, unit: N*m, rel_tol: 1.0e-12}
+        polar_sum: {value: 40600, unit: mm**2, rel_tol: 1.0e-12}
+  - id: B-701-V2
+    title: Four bolts on a 200 mm circle under a pure in-plane moment, with a bolt capacity
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Each bolt carries M / (n · r) = 4 000 000 / (4 × 100) = 10 000 N, perpendicular to its
+      radius. Utilization 10 000 / 12 500 = 0.8.
+    inputs:
+      bolts:
+        - {x: "100 mm", y: "0 mm"}
+        - {x: "0 mm", y: "100 mm"}
+        - {x: "-100 mm", y: "0 mm"}
+        - {x: "0 mm", y: "-100 mm"}
+      moment_z: {value: 4, unit: kN*m}
+      bolt_shear_capacity: {value: 12.5, unit: kN}
+    expect:
+      warnings: [elastic_method]
+      results:
+        max_bolt_force: {value: 10000, unit: N, rel_tol: 1.0e-12}
+        bolt_force_y: {value: 10000, unit: N, rel_tol: 1.0e-12}
+        torsion_force_at_extreme: {value: 10000, unit: N, rel_tol: 1.0e-12}
+        utilization: {value: 0.8, unit: "1", rel_tol: 1.0e-12}
+  - id: B-701-V3
+    title: Two bolts 1 mm apart, force of 1 N through the centroid (load point defaulted)
+    kind: boundary
+    source: "No moment about the centroid: each bolt carries F / n = 0.5 N."
+    inputs:
+      bolts:
+        - {x: "0 mm", y: "0 mm"}
+        - {x: "0 mm", y: "1 mm"}
+      force_x: {value: 1, unit: N}
+    expect:
+      warnings: [elastic_method]
+      results:
+        max_bolt_force: {value: 0.5, unit: N, rel_tol: 1.0e-12}
+        moment_z_at_centroid: {value: 0, unit: N*m, abs_tol: 1.0e-12}
+  - id: B-701-V4
+    title: No load at all is refused
+    kind: reject
+    inputs:
+      bolts:
+        - {x: "0 mm", y: "0 mm"}
+        - {x: "0 mm", y: "100 mm"}
+    expect_error: out_of_scope
+  - id: B-701-V5
+    title: Two bolts at the same position are refused
+    kind: reject
+    inputs:
+      bolts:
+        - {x: "0 mm", y: "0 mm"}
+        - {x: "0 mm", y: "0 mm"}
+      force_x: {value: 1, unit: kN}
+    expect_error: out_of_scope

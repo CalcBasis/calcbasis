@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 230,
+    "available": 237,
     "hosted": 24,
     "planned": 0
   },
@@ -9169,6 +9169,1913 @@
         }
       ],
       "featured_case": "B-59-V1"
+    },
+    {
+      "id": "mechanical/B-700",
+      "name": "Bolt group properties (identical bolts treated as points)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Geometric properties of a pattern of identical bolts given by their positions: number of bolts, centroid, the sums Σy², Σx² and Σxy about the centroid, the polar sum Σr², the distances to the farthest bolt, and the moduli Σy²/c_y, Σx²/c_x and Σr²/r_max. Multiply by the area of one bolt to get second moments of area. These are the quantities the elastic bolt-group methods use: mechanical/B-701 for loads in the plane of the group and mechanical/B-702 for tension and bending.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bolts",
+          "description": "Position of each bolt in the plane of the joint (the x–y plane), one row per bolt. Any origin may be used. All bolts are taken to be the same size and material.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "x",
+              "description": "x of the bolt axis.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": -100000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100000.0,
+                "unit": "mm",
+                "reason": "Coordinates are limited to ±100 m."
+              }
+            },
+            {
+              "name": "y",
+              "description": "y of the bolt axis.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": -100000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100000.0,
+                "unit": "mm",
+                "reason": "Coordinates are limited to ±100 m."
+              }
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 200
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bolt_count",
+          "description": "Number of bolts.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "centroid_x",
+          "description": "x of the centroid of the group.",
+          "unit": "mm",
+          "symbol": "x̄",
+          "symbol_latex": "\\bar{x}"
+        },
+        {
+          "name": "centroid_y",
+          "description": "y of the centroid of the group.",
+          "unit": "mm",
+          "symbol": "ȳ",
+          "symbol_latex": "\\bar{y}"
+        },
+        {
+          "name": "sum_y_squared",
+          "description": "Σ (y − ȳ)²: second moment about the centroidal x axis per unit bolt area. Resists a moment about x.",
+          "unit": "mm**2",
+          "symbol": "I_x,u",
+          "symbol_latex": "I_{x,u}"
+        },
+        {
+          "name": "sum_x_squared",
+          "description": "Σ (x − x̄)²: second moment about the centroidal y axis per unit bolt area. Resists a moment about y.",
+          "unit": "mm**2",
+          "symbol": "I_y,u",
+          "symbol_latex": "I_{y,u}"
+        },
+        {
+          "name": "sum_xy",
+          "description": "Σ (x − x̄)(y − ȳ): product of inertia per unit bolt area. Zero for a group with an axis of symmetry parallel to x or y.",
+          "unit": "mm**2",
+          "symbol": "I_xy,u",
+          "symbol_latex": "I_{\\mathrm{xy},u}"
+        },
+        {
+          "name": "polar_sum",
+          "description": "Σ r² = Σ (x − x̄)² + Σ (y − ȳ)². Resists a moment in the plane.",
+          "unit": "mm**2",
+          "symbol": "J_u",
+          "symbol_latex": "J_{u}"
+        },
+        {
+          "name": "extreme_distance_x",
+          "description": "Largest |x − x̄| of any bolt.",
+          "unit": "mm",
+          "symbol": "c_x",
+          "symbol_latex": "c_{x}"
+        },
+        {
+          "name": "extreme_distance_y",
+          "description": "Largest |y − ȳ| of any bolt.",
+          "unit": "mm",
+          "symbol": "c_y",
+          "symbol_latex": "c_{y}"
+        },
+        {
+          "name": "extreme_radius",
+          "description": "Largest distance of any bolt from the centroid.",
+          "unit": "mm",
+          "symbol": "r_max",
+          "symbol_latex": "r_{\\max}"
+        },
+        {
+          "name": "modulus_x",
+          "description": "I_x,u / c_y: a moment about x divided by this is the force on the farthest bolt (when Σxy = 0). Omitted when all bolts lie on the x axis through the centroid.",
+          "unit": "mm",
+          "symbol": "Z_x,u",
+          "symbol_latex": "Z_{x,u}"
+        },
+        {
+          "name": "modulus_y",
+          "description": "I_y,u / c_x: a moment about y divided by this is the force on the farthest bolt (when Σxy = 0). Omitted when all bolts lie on the y axis through the centroid.",
+          "unit": "mm",
+          "symbol": "Z_y,u",
+          "symbol_latex": "Z_{y,u}"
+        },
+        {
+          "name": "polar_modulus",
+          "description": "J_u / r_max: an in-plane moment divided by this is the shear force it puts on the farthest bolt.",
+          "unit": "mm",
+          "symbol": "Z_p,u",
+          "symbol_latex": "Z_{p,u}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "x̄ = Σ x_i / n ;  ȳ = Σ y_i / n",
+          "latex": "\\bar{x} = \\frac{\\sum x_i}{n}, \\quad \\bar{y} = \\frac{\\sum y_i}{n}"
+        },
+        {
+          "text": "I_x,u = Σ (y_i − ȳ)² ;  I_y,u = Σ (x_i − x̄)² ;  I_xy,u = Σ (x_i − x̄)(y_i − ȳ)",
+          "latex": "I_{x,u} = \\sum (y_i - \\bar{y})^2, \\quad I_{y,u} = \\sum (x_i - \\bar{x})^2, \\quad I_{xy,u} = \\sum (x_i - \\bar{x})(y_i - \\bar{y})"
+        },
+        {
+          "text": "J_u = I_x,u + I_y,u = Σ r_i²",
+          "latex": "J_u = I_{x,u} + I_{y,u} = \\sum r_i^2"
+        },
+        {
+          "text": "Z_x,u = I_x,u / c_y ;  Z_y,u = I_y,u / c_x ;  Z_p,u = J_u / r_max",
+          "latex": "Z_{x,u} = \\frac{I_{x,u}}{c_y}, \\quad Z_{y,u} = \\frac{I_{y,u}}{c_x}, \\quad Z_{p,u} = \\frac{J_u}{r_{\\max}}"
+        }
+      ],
+      "assumptions": [
+        "All bolts have the same cross-section and stiffness, so the centroid is the plain average of the positions.",
+        "Each bolt is a point: its own second moment of area is neglected against the group's."
+      ],
+      "limitations": [
+        "Not valid for groups that mix bolt sizes or materials.",
+        "Geometric properties only: no forces or strength. Use mechanical/B-701 or B-702 for bolt forces."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Elastic analysis of a bolt group with identical bolts on a rigid plate (for example Shigley's Mechanical Engineering Design, chapter on screws and fasteners: bolted joints loaded in shear and in tension by eccentric loads)",
+          "license_status": "method_cited",
+          "note": "Textbook method, restated in our own words. Group properties are computed here from the bolt positions, not taken from tables."
+        },
+        {
+          "title": "Plane geometry and statics (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Derived from first principles; see the formulas listed with the calculation."
+        }
+      ],
+      "related": [
+        "mechanical/B-701",
+        "mechanical/B-702",
+        "mechanical/B-09",
+        "mechanical/W-02"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/B-700.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-700-bolt-group-properties",
+      "guidance": "Use this to get the centroid and the sums Σx², Σy², Σxy and Σr² of a bolt pattern of identical bolts, with the moduli that turn a moment into the force on the farthest bolt. For the bolt forces under a load use mechanical/B-701 (in-plane) or B-702 (tension and bending).",
+      "updated": "2026-12-15T14:38:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 107,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/107"
+            }
+          ]
+        }
+      ],
+      "featured_case": "B-700-V1"
+    },
+    {
+      "id": "mechanical/B-701",
+      "name": "Bolt group in eccentric shear, elastic method",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear force on each bolt of a group of identical bolts loaded in the plane of the group by a force that does not pass through its centroid, and by an in-plane moment, by the elastic vector method: the direct share F/n plus a torsional share proportional to the distance from the centroid. Returns the most loaded bolt, its force components and position, and its utilization if a bolt shear capacity is given. Works for any bolt layout.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bolts",
+          "description": "Position of each bolt in the plane of the joint (the x–y plane), one row per bolt. Any origin may be used. All bolts are taken to be the same size and material.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "x",
+              "description": "x of the bolt axis.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": -100000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100000.0,
+                "unit": "mm",
+                "reason": "Coordinates are limited to ±100 m."
+              }
+            },
+            {
+              "name": "y",
+              "description": "y of the bolt axis.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": -100000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100000.0,
+                "unit": "mm",
+                "reason": "Coordinates are limited to ±100 m."
+              }
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 200
+        },
+        {
+          "name": "force_x",
+          "description": "Force on the joint in x, in the plane of the bolt group. Optional: omit if zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_x",
+          "unit": "N",
+          "range": {
+            "hard_min": -1000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "N"
+          },
+          "symbol_latex": "F_{x}"
+        },
+        {
+          "name": "force_y",
+          "description": "Force on the joint in y, in the plane of the bolt group. Optional: omit if zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_y",
+          "unit": "N",
+          "range": {
+            "hard_min": -1000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "N"
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "moment_z",
+          "description": "Moment applied in the plane of the group (about the z axis), in addition to the moment of the force about the centroid. Right-hand rule. Optional: omit if zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_z",
+          "unit": "N*m",
+          "range": {
+            "hard_min": -1000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "N*m"
+          },
+          "symbol_latex": "M_{z}"
+        },
+        {
+          "name": "load_point_x",
+          "description": "x coordinate of a point on the line of action of the force, in the same coordinate system as the bolts. Optional: defaults to the centroid of the bolt group.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": -100000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "load_point_y",
+          "description": "y coordinate of a point on the line of action of the force, in the same coordinate system as the bolts. Optional: defaults to the centroid of the bolt group.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": -100000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "bolt_shear_capacity",
+          "description": "Shear force one bolt may carry (allowable or design resistance, from mechanical/B-12, B-19, B-22 or B-28). Optional and without default.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "max_bolt_force",
+          "description": "Resultant shear force on the most loaded bolt.",
+          "unit": "N",
+          "symbol": "R_max",
+          "symbol_latex": "R_{\\max}"
+        },
+        {
+          "name": "max_bolt_index",
+          "description": "Row number of the most loaded bolt in the bolts table, counted from 0.",
+          "unit": "1"
+        },
+        {
+          "name": "location_x",
+          "description": "x of the most loaded bolt.",
+          "unit": "mm"
+        },
+        {
+          "name": "location_y",
+          "description": "y of the most loaded bolt.",
+          "unit": "mm"
+        },
+        {
+          "name": "bolt_force_x",
+          "description": "x component of the force on the most loaded bolt.",
+          "unit": "N",
+          "symbol": "R_x",
+          "symbol_latex": "R_{x}"
+        },
+        {
+          "name": "bolt_force_y",
+          "description": "y component of the force on the most loaded bolt.",
+          "unit": "N",
+          "symbol": "R_y",
+          "symbol_latex": "R_{y}"
+        },
+        {
+          "name": "moment_z_at_centroid",
+          "description": "In-plane moment about the centroid of the group, including the moment of the force.",
+          "unit": "N*m",
+          "symbol": "M_z,c",
+          "symbol_latex": "M_{z,c}"
+        },
+        {
+          "name": "utilization",
+          "description": "max_bolt_force / bolt_shear_capacity (only when it is given).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "direct_shear_per_bolt",
+          "description": "Direct share of the force, |F| / n.",
+          "unit": "N",
+          "symbol": "F/n",
+          "symbol_latex": "\\mathrm{F/n}"
+        },
+        {
+          "name": "torsion_force_at_extreme",
+          "description": "Torsional share on the bolt farthest from the centroid, |M_z,c| · r_max / Σr².",
+          "unit": "N"
+        },
+        {
+          "name": "centroid_x",
+          "description": "x of the centroid of the bolt group.",
+          "unit": "mm",
+          "symbol": "x̄",
+          "symbol_latex": "\\bar{x}"
+        },
+        {
+          "name": "centroid_y",
+          "description": "y of the centroid of the bolt group.",
+          "unit": "mm",
+          "symbol": "ȳ",
+          "symbol_latex": "\\bar{y}"
+        },
+        {
+          "name": "polar_sum",
+          "description": "Σ r² of the bolts about the centroid.",
+          "unit": "mm**2",
+          "symbol": "J_u",
+          "symbol_latex": "J_{u}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M_z,c = M_z + (x_F − x̄) · F_y − (y_F − ȳ) · F_x",
+          "latex": "M_{z,c} = M_z + (x_F - \\bar{x})\\, F_y - (y_F - \\bar{y})\\, F_x"
+        },
+        {
+          "text": "J_u = Σ [ (x_i − x̄)² + (y_i − ȳ)² ]",
+          "latex": "J_u = \\sum \\left[ (x_i - \\bar{x})^2 + (y_i - \\bar{y})^2 \\right]"
+        },
+        {
+          "text": "R_x,i = F_x / n − M_z,c · (y_i − ȳ) / J_u ;  R_y,i = F_y / n + M_z,c · (x_i − x̄) / J_u",
+          "latex": "R_{x,i} = \\frac{F_x}{n} - \\frac{M_{z,c}\\, (y_i - \\bar{y})}{J_u}, \\quad R_{y,i} = \\frac{F_y}{n} + \\frac{M_{z,c}\\, (x_i - \\bar{x})}{J_u}"
+        },
+        {
+          "text": "R_i = √(R_x,i² + R_y,i²) ;  R_max = max R_i",
+          "latex": "R_i = \\sqrt{R_{x,i}^2 + R_{y,i}^2}, \\quad R_{\\max} = \\max_i R_i"
+        }
+      ],
+      "assumptions": [
+        "All bolts are identical and share the direct force equally.",
+        "The connected plate is rigid and turns about the centroid of the bolt group; the force on each bolt from the moment is proportional to its distance from the centroid and perpendicular to the radius.",
+        "Friction between the plates is ignored: the bolts bear on the holes."
+      ],
+      "limitations": [
+        "Loads in the plane of the group only. For tension and bending out of the plane use mechanical/B-702 or B-703.",
+        "Gives bolt forces, not a code check: check the most loaded bolt with mechanical/B-12, B-19, B-22 or B-28.",
+        "Conservative for ductile bolts; the instantaneous-centre method (mechanical/B-31) gives higher group strengths."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Elastic analysis of a bolt group with identical bolts on a rigid plate (for example Shigley's Mechanical Engineering Design, chapter on screws and fasteners: bolted joints loaded in shear and in tension by eccentric loads)",
+          "license_status": "method_cited",
+          "note": "Textbook method, restated in our own words. Group properties are computed here from the bolt positions, not taken from tables."
+        },
+        {
+          "title": "Plane geometry and statics (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Derived from first principles; see the formulas listed with the calculation."
+        }
+      ],
+      "related": [
+        "mechanical/B-700",
+        "mechanical/B-702",
+        "mechanical/B-09",
+        "mechanical/B-31",
+        "mechanical/B-12"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/B-701.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-701-bolt-group-eccentric-shear",
+      "guidance": "Use this for a bolted plate or bracket loaded in the plane of the bolts by a force that misses the centroid of the group: it finds the force on the most loaded bolt by the elastic method, for any layout. Then check that bolt with mechanical/B-12, B-19, B-22 or B-28. The hosted mechanical/B-31 gives the less conservative instantaneous-centre result.",
+      "updated": "2026-12-15T14:38:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 107,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/107"
+            }
+          ]
+        }
+      ],
+      "featured_case": "B-701-V1"
+    },
+    {
+      "id": "mechanical/B-702",
+      "name": "Bolt group in tension and bending (rigid plate, no compression zone)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Axial force on each bolt of a group of identical bolts under a force along the bolt axes and moments about axes in the plane of the group, assuming a rigid plate that turns about the centroid of the bolt group, so that the bolts alone carry the load (no contact pressure between the plates). Works for any layout, including unsymmetric ones (uses Σxy). Returns the most loaded bolt and the lowest bolt force, with a warning when bolts would be in compression.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bolts",
+          "description": "Position of each bolt in the plane of the joint (the x–y plane), one row per bolt. Any origin may be used. All bolts are taken to be the same size and material.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "x",
+              "description": "x of the bolt axis.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": -100000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100000.0,
+                "unit": "mm",
+                "reason": "Coordinates are limited to ±100 m."
+              }
+            },
+            {
+              "name": "y",
+              "description": "y of the bolt axis.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": -100000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100000.0,
+                "unit": "mm",
+                "reason": "Coordinates are limited to ±100 m."
+              }
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 200
+        },
+        {
+          "name": "force_z",
+          "description": "Force along the bolt axes, positive pulling the plate off its support (tension in the bolts). Optional: omit if zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_z",
+          "unit": "N",
+          "range": {
+            "hard_min": -1000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "N"
+          },
+          "symbol_latex": "F_{z}"
+        },
+        {
+          "name": "moment_x",
+          "description": "Moment applied to the joint about the x axis (in the plane of the bolts), in addition to the moment of the axial force. Right-hand rule. Optional: omit if zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_x",
+          "unit": "N*m",
+          "range": {
+            "hard_min": -1000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "N*m"
+          },
+          "symbol_latex": "M_{x}"
+        },
+        {
+          "name": "moment_y",
+          "description": "Moment applied to the joint about the y axis (in the plane of the bolts), in addition to the moment of the axial force. Right-hand rule. Optional: omit if zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_y",
+          "unit": "N*m",
+          "range": {
+            "hard_min": -1000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "N*m"
+          },
+          "symbol_latex": "M_{y}"
+        },
+        {
+          "name": "load_point_x",
+          "description": "x coordinate of the point where the axial force acts, in the same coordinate system as the bolts. Optional: defaults to the centroid of the bolt group.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": -100000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "load_point_y",
+          "description": "y coordinate of the point where the axial force acts, in the same coordinate system as the bolts. Optional: defaults to the centroid of the bolt group.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": -100000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "bolt_tension_capacity",
+          "description": "Tensile force one bolt may carry (allowable or design resistance). Optional and without default.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "max_bolt_tension",
+          "description": "Largest axial force on any bolt from the external load.",
+          "unit": "N",
+          "symbol": "F_max",
+          "symbol_latex": "F_{\\max}"
+        },
+        {
+          "name": "max_bolt_index",
+          "description": "Row number of the most loaded bolt in the bolts table, counted from 0.",
+          "unit": "1"
+        },
+        {
+          "name": "location_x",
+          "description": "x of the most loaded bolt.",
+          "unit": "mm"
+        },
+        {
+          "name": "location_y",
+          "description": "y of the most loaded bolt.",
+          "unit": "mm"
+        },
+        {
+          "name": "min_bolt_force",
+          "description": "Lowest axial force on any bolt; negative means compression.",
+          "unit": "N",
+          "symbol": "F_min",
+          "symbol_latex": "F_{\\min}"
+        },
+        {
+          "name": "utilization",
+          "description": "max_bolt_tension / bolt_tension_capacity (only when it is given).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "direct_tension_per_bolt",
+          "description": "F_z / n.",
+          "unit": "N"
+        },
+        {
+          "name": "moment_x_at_centroid",
+          "description": "Moment about the centroidal x axis.",
+          "unit": "N*m",
+          "symbol": "M_x,c",
+          "symbol_latex": "M_{x,c}"
+        },
+        {
+          "name": "moment_y_at_centroid",
+          "description": "Moment about the centroidal y axis.",
+          "unit": "N*m",
+          "symbol": "M_y,c",
+          "symbol_latex": "M_{y,c}"
+        },
+        {
+          "name": "centroid_x",
+          "description": "x of the centroid of the bolt group.",
+          "unit": "mm",
+          "symbol": "x̄",
+          "symbol_latex": "\\bar{x}"
+        },
+        {
+          "name": "centroid_y",
+          "description": "y of the centroid of the bolt group.",
+          "unit": "mm",
+          "symbol": "ȳ",
+          "symbol_latex": "\\bar{y}"
+        },
+        {
+          "name": "sum_y_squared",
+          "description": "Σ (y − ȳ)².",
+          "unit": "mm**2",
+          "symbol": "I_x,u",
+          "symbol_latex": "I_{x,u}"
+        },
+        {
+          "name": "sum_x_squared",
+          "description": "Σ (x − x̄)².",
+          "unit": "mm**2",
+          "symbol": "I_y,u",
+          "symbol_latex": "I_{y,u}"
+        },
+        {
+          "name": "sum_xy",
+          "description": "Σ (x − x̄)(y − ȳ).",
+          "unit": "mm**2",
+          "symbol": "I_xy,u",
+          "symbol_latex": "I_{\\mathrm{xy},u}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M_x,c = M_x + (y_F − ȳ) · F_z ;  M_y,c = M_y − (x_F − x̄) · F_z",
+          "latex": "M_{x,c} = M_x + (y_F - \\bar{y})\\, F_z, \\quad M_{y,c} = M_y - (x_F - \\bar{x})\\, F_z"
+        },
+        {
+          "text": "F_i = F_z / n + [ (M_x,c · I_y,u + M_y,c · I_xy,u) · (y_i − ȳ) − (M_y,c · I_x,u + M_x,c · I_xy,u) · (x_i − x̄) ] / (I_x,u · I_y,u − I_xy,u²)",
+          "latex": "F_i = \\frac{F_z}{n} + \\frac{(M_{x,c} I_{y,u} + M_{y,c} I_{xy,u})(y_i - \\bar{y}) - (M_{y,c} I_{x,u} + M_{x,c} I_{xy,u})(x_i - \\bar{x})}{I_{x,u} I_{y,u} - I_{xy,u}^2}"
+        },
+        {
+          "text": "F_max = max F_i ;  F_min = min F_i",
+          "latex": "F_{\\max} = \\max_i F_i, \\quad F_{\\min} = \\min_i F_i"
+        }
+      ],
+      "assumptions": [
+        "All bolts are identical, and the plate is rigid and turns about the centroid of the bolt group, so each bolt's force varies linearly with its position.",
+        "The bolts alone carry the external load: no contact pressure between the plates. This fits a joint whose interface stays fully closed by preload, where the centroid of the bolts is close to the centroid of the contact area, or a joint on flexible supports; it does not fit a plate that tips about its edge.",
+        "Preload is not included: the result is the share of the external load. In a preloaded joint only a fraction of it (the load factor, mechanical/B-04) adds to the bolt force while the joint stays closed."
+      ],
+      "limitations": [
+        "When the plates are in contact on the compressed side, the method underestimates the tension in the outer bolts; use mechanical/B-703 or the hosted mechanical/B-34.",
+        "Loads along the bolt axes and moments only; for shear in the plane of the group use mechanical/B-701.",
+        "Gives bolt forces, not a code check."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Elastic analysis of a bolt group with identical bolts on a rigid plate (for example Shigley's Mechanical Engineering Design, chapter on screws and fasteners: bolted joints loaded in shear and in tension by eccentric loads)",
+          "license_status": "method_cited",
+          "note": "Textbook method, restated in our own words. Group properties are computed here from the bolt positions, not taken from tables."
+        },
+        {
+          "title": "Plane geometry and statics (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Derived from first principles; see the formulas listed with the calculation."
+        }
+      ],
+      "related": [
+        "mechanical/B-700",
+        "mechanical/B-701",
+        "mechanical/B-703",
+        "mechanical/B-34",
+        "mechanical/B-04"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/B-702.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-702-bolt-group-tension-bending",
+      "guidance": "Use this for a bolt group pulled along the bolt axes and bent about axes in its plane, when the bolts alone carry the load (plate turning about the bolt centroid, interface held closed or flexible supports). If the plate tips about an edge, use mechanical/B-703 or the hosted mechanical/B-34.",
+      "updated": "2026-12-15T14:38:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 107,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/107"
+            }
+          ]
+        }
+      ],
+      "featured_case": "B-702-V1"
+    },
+    {
+      "id": "mechanical/B-703",
+      "name": "Bracket bolt group: overturning about the heel and shear",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bolt forces in a bracket, angle or console bolted to a wall or column face and loaded by a force parallel to the face at a distance from it. The bracket is taken to tip about its heel (the edge on the compression side), so the bolt tensions grow with their distance from the heel; the force parallel to the face is shared equally as shear. Returns the tension in the farthest row, the shear per bolt, the heel compression and utilizations if capacities are given.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bolt_rows",
+          "description": "Rows of bolts parallel to the tipping edge (the heel), one row per line of bolts: the distance of the row from the heel and the number of bolts in it.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "distance",
+              "description": "Distance of the bolt row from the heel, measured on the mounting face perpendicular to the heel. Zero for a row on the heel line itself.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100000.0,
+                "unit": "mm"
+              }
+            },
+            {
+              "name": "count",
+              "description": "Number of bolts in this row.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100.0,
+                "unit": "1"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 50
+        },
+        {
+          "name": "shear_force",
+          "description": "Force on the bracket parallel to the mounting face and perpendicular to the heel (for example the weight hanging on a wall bracket).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000000.0,
+            "unit": "N"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "load_arm",
+          "description": "Distance from the mounting face to the line of action of the force, measured perpendicular to the face.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "pull_out_force",
+          "description": "Force pulling the bracket straight off the face, taken to be shared equally by the bolts. Optional: omit if zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "N"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "bolt_tension_capacity",
+          "description": "Tensile force one bolt may carry. Optional and without default.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          }
+        },
+        {
+          "name": "bolt_shear_capacity",
+          "description": "Shear force one bolt may carry. Optional and without default.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "max_bolt_tension",
+          "description": "Tension in a bolt of the row farthest from the heel.",
+          "unit": "N",
+          "symbol": "F_t,max",
+          "symbol_latex": "F_{t,\\max}"
+        },
+        {
+          "name": "tension_from_moment",
+          "description": "Part of max_bolt_tension caused by the overturning moment.",
+          "unit": "N"
+        },
+        {
+          "name": "shear_per_bolt",
+          "description": "V / n.",
+          "unit": "N",
+          "symbol": "F_v",
+          "symbol_latex": "F_{v}"
+        },
+        {
+          "name": "overturning_moment",
+          "description": "V · e.",
+          "unit": "N*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "heel_compression",
+          "description": "Compressive force on the heel: the sum of the bolt tensions from the moment minus the pull-out force.",
+          "unit": "N",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "tension_utilization",
+          "description": "max_bolt_tension / bolt_tension_capacity (only when it is given).",
+          "unit": "1"
+        },
+        {
+          "name": "shear_utilization",
+          "description": "shear_per_bolt / bolt_shear_capacity (only when it is given).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "bolt_count",
+          "description": "Total number of bolts.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "sum_distance_squared",
+          "description": "Σ n_j · h_j².",
+          "unit": "mm**2"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M = V · e",
+          "latex": "M = V\\, e"
+        },
+        {
+          "text": "F_t,i = M · h_i / Σ (n_j · h_j²) + P / n",
+          "latex": "F_{t,i} = \\frac{M\\, h_i}{\\sum n_j h_j^2} + \\frac{P}{n}"
+        },
+        {
+          "text": "F_v = V / n",
+          "latex": "F_v = \\frac{V}{n}"
+        },
+        {
+          "text": "C = Σ n_j · M · h_j / Σ (n_j · h_j²) − P",
+          "latex": "C = \\frac{M \\sum n_j h_j}{\\sum n_j h_j^2} - P"
+        }
+      ],
+      "assumptions": [
+        "The bracket is rigid and tips about its heel; the bolt elongations, and so their tensions, are proportional to their distance from the heel.",
+        "The contact force is concentrated on the heel line.",
+        "The shear force is shared equally by all bolts; friction is ignored.",
+        "Preload is not included; the method treats the bolts as carrying the whole overturning moment."
+      ],
+      "limitations": [
+        "A well preloaded joint whose interface stays closed behaves closer to rotation about the centroid of the bolts (mechanical/B-702); the heel method is the usual conservative choice for brackets.",
+        "Rows must be parallel to the heel; for a general layout or a moment in two directions use mechanical/B-702 or the hosted mechanical/B-34.",
+        "No prying from a flexible flange (see the hosted mechanical/B-30) and no code check."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Elastic analysis of a bolt group with identical bolts on a rigid plate (for example Shigley's Mechanical Engineering Design, chapter on screws and fasteners: bolted joints loaded in shear and in tension by eccentric loads)",
+          "license_status": "method_cited",
+          "note": "Textbook method, restated in our own words. Group properties are computed here from the bolt positions, not taken from tables."
+        },
+        {
+          "title": "Plane geometry and statics (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Derived from first principles; see the formulas listed with the calculation."
+        }
+      ],
+      "related": [
+        "mechanical/B-702",
+        "mechanical/B-701",
+        "mechanical/B-18",
+        "mechanical/B-34",
+        "mechanical/B-30"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/B-703.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-703-bracket-bolt-group",
+      "guidance": "Use this for a bracket, angle or console bolted to a wall or column and loaded at a distance from the face: the bracket tips about its heel and the farthest bolt row takes the most tension, while the load is shared as shear. Check the most loaded bolt for tension and shear together with mechanical/B-18 or a code check.",
+      "updated": "2026-12-15T14:38:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 107,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/107"
+            }
+          ]
+        }
+      ],
+      "featured_case": "B-703-V1"
+    },
+    {
+      "id": "mechanical/B-704",
+      "name": "Clevis pin: shear, bending and bearing",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Nominal stresses in a pin that joins a lug (eye) to a fork (clevis) with two plates: average shear stress in double shear, bending stress from the moment at mid-span, and bearing stress on the lug and on the clevis plates, with utilizations if allowable stresses are given. The bending moment uses either uniformly distributed bearing pressure or point loads at the plate mid-thicknesses.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "force",
+          "description": "Force carried by the pin, perpendicular to its axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000000.0,
+            "unit": "N"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "pin_diameter",
+          "description": "Pin diameter d.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "lug_thickness",
+          "description": "Thickness b of the lug (the middle plate, the eye).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "clevis_plate_thickness",
+          "description": "Thickness a of each of the two clevis plates.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "gap",
+          "description": "Clearance g between the lug and each clevis plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "The lug is taken to sit tight between the clevis plates.",
+            "unit": "mm"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "load_model",
+          "description": "distributed: bearing pressure uniform over each plate thickness (usual for close-fitting pins). concentrated: point loads at the mid-thickness of each plate, which gives a larger moment and suits loose fits or flexible plates. No default: it changes the moment.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "distributed",
+            "concentrated"
+          ]
+        },
+        {
+          "name": "allowable_shear_stress",
+          "description": "Allowable shear stress of the pin. Optional and without default: it depends on the material and the design code.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          }
+        },
+        {
+          "name": "allowable_bending_stress",
+          "description": "Allowable bending stress of the pin. Optional and without default: it depends on the material and the design code.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          }
+        },
+        {
+          "name": "allowable_bearing_stress",
+          "description": "Allowable bearing stress of the weaker of pin and plates. Optional and without default: it depends on the material and the design code.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shear_stress",
+          "description": "Average shear stress in the pin, F / (2 · π d² / 4).",
+          "unit": "MPa",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "max_shear_stress_solid",
+          "description": "Peak shear stress at the neutral axis of a solid round section, 4/3 of the average.",
+          "unit": "MPa",
+          "symbol": "τ_max",
+          "symbol_latex": "\\tau_{\\max}"
+        },
+        {
+          "name": "bending_moment",
+          "description": "Largest bending moment in the pin, at mid-span.",
+          "unit": "N*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Bending stress 32 · M / (π · d³).",
+          "unit": "MPa",
+          "symbol": "σ_b",
+          "symbol_latex": "\\sigma_{b}"
+        },
+        {
+          "name": "lug_bearing_stress",
+          "description": "Bearing stress on the lug, F / (d · b).",
+          "unit": "MPa",
+          "symbol": "p_lug",
+          "symbol_latex": "p_{\\mathrm{lug}}"
+        },
+        {
+          "name": "clevis_bearing_stress",
+          "description": "Bearing stress on each clevis plate, F / (2 · d · a).",
+          "unit": "MPa",
+          "symbol": "p_clevis",
+          "symbol_latex": "p_{\\mathrm{clevis}}"
+        },
+        {
+          "name": "shear_utilization",
+          "description": "shear_stress / allowable_shear_stress (only when it is given).",
+          "unit": "1"
+        },
+        {
+          "name": "bending_utilization",
+          "description": "bending_stress / allowable_bending_stress (only when it is given).",
+          "unit": "1"
+        },
+        {
+          "name": "bearing_utilization",
+          "description": "The larger bearing stress / allowable_bearing_stress (only when it is given).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "moment_arm",
+          "description": "Arm of the half load F/2 in the moment, M = F/2 · arm.",
+          "unit": "mm"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "τ = F / (2 · π · d² / 4)",
+          "latex": "\\tau = \\frac{F}{2 \\cdot \\pi d^2 / 4}"
+        },
+        {
+          "text": "M = F/2 · (a/2 + g + b/4) (distributed)  or  M = F/2 · (a/2 + g + b/2) (concentrated)",
+          "latex": "M = \\frac{F}{2}\\left(\\frac{a}{2} + g + \\frac{b}{4}\\right) \\ \\text{(distributed)}, \\quad M = \\frac{F}{2}\\left(\\frac{a}{2} + g + \\frac{b}{2}\\right) \\ \\text{(concentrated)}"
+        },
+        {
+          "text": "σ_b = 32 · M / (π · d³)",
+          "latex": "\\sigma_b = \\frac{32\\, M}{\\pi d^3}"
+        },
+        {
+          "text": "p_lug = F / (d · b) ;  p_clevis = F / (2 · d · a)",
+          "latex": "p_{lug} = \\frac{F}{d\\, b}, \\quad p_{clevis} = \\frac{F}{2\\, d\\, a}"
+        }
+      ],
+      "assumptions": [
+        "The pin is a simply supported beam: the clevis plates each carry F/2 and the lug loads the middle.",
+        "The lug sits centred between the two clevis plates, which have the same thickness.",
+        "Shear and bending are checked separately at their own critical sections, as is usual for pins."
+      ],
+      "limitations": [
+        "Double shear (fork and eye) only; a pin in single shear or cantilevered from one plate is not covered.",
+        "Strength of the lug plate itself (net section, tear-out) is a separate check: mechanical/B-705.",
+        "Static nominal stresses only: no wear, fretting or fatigue, and no design-code factors."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Standard machine-design theory of preloaded bolted joints (for example Shigley's Mechanical Engineering Design, chapter on screws and fasteners)",
+          "license_status": "method_cited",
+          "note": "Textbook method, restated in our own words."
+        },
+        {
+          "title": "Plane geometry and statics (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Derived from first principles; see the formulas listed with the calculation."
+        }
+      ],
+      "related": [
+        "mechanical/B-705",
+        "mechanical/B-12"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/B-704.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-704-clevis-pin",
+      "guidance": "Use this for a pin joining an eye to a fork (clevis): shear, bending at mid-span and bearing on the plates. Bending often governs for long pins, so the gap and plate thicknesses matter. For the lug plate itself use mechanical/B-705.",
+      "updated": "2026-12-15T14:38:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 107,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/107"
+            }
+          ]
+        }
+      ],
+      "featured_case": "B-704-V1"
+    },
+    {
+      "id": "mechanical/B-705",
+      "name": "Lug strength: net section, shear-out and bearing",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Nominal stresses in a flat pin-loaded lug (eye plate, pad eye) pulled along its axis: tension on the net section through the hole, shear on the two planes from the hole to the end of the lug (shear-out), and bearing of the pin on the hole. Utilizations if allowable stresses are given; warnings when the lug is too slender for this simple method.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "force",
+          "description": "Force on the lug along its axis, pulling the pin towards the end of the lug.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000000.0,
+            "unit": "N"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "lug_width",
+          "description": "Width w of the lug across the hole, perpendicular to the load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Diameter D of the hole.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "pin_diameter",
+          "description": "Diameter d of the pin. Optional: defaults to the hole diameter (pin filling the hole).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness t of the lug.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "edge_distance",
+          "description": "Distance e from the hole centre to the end of the lug, along the line of the load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "allowable_tensile_stress",
+          "description": "Allowable tensile stress of the lug material. Optional and without default.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          }
+        },
+        {
+          "name": "allowable_shear_stress",
+          "description": "Allowable shear stress of the lug material. Optional and without default.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          }
+        },
+        {
+          "name": "allowable_bearing_stress",
+          "description": "Allowable bearing stress of the weaker of lug and pin. Optional and without default.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "net_section_stress",
+          "description": "Tension on the net section, P / ((w − D) · t).",
+          "unit": "MPa",
+          "symbol": "σ_net",
+          "symbol_latex": "\\sigma_{\\mathrm{net}}"
+        },
+        {
+          "name": "shear_out_stress",
+          "description": "Shear on two planes from the hole to the end, P / (2 · (e − D/2) · t).",
+          "unit": "MPa",
+          "symbol": "τ_so",
+          "symbol_latex": "\\tau_{\\mathrm{so}}"
+        },
+        {
+          "name": "bearing_stress",
+          "description": "Bearing of the pin on the hole, P / (d · t).",
+          "unit": "MPa",
+          "symbol": "σ_br",
+          "symbol_latex": "\\sigma_{\\mathrm{br}}"
+        },
+        {
+          "name": "net_section_utilization",
+          "description": "net_section_stress / allowable_tensile_stress.",
+          "unit": "1"
+        },
+        {
+          "name": "shear_out_utilization",
+          "description": "shear_out_stress / allowable_shear_stress.",
+          "unit": "1"
+        },
+        {
+          "name": "bearing_utilization",
+          "description": "bearing_stress / allowable_bearing_stress.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "net_area",
+          "description": "(w − D) · t.",
+          "unit": "mm**2"
+        },
+        {
+          "name": "shear_out_area",
+          "description": "2 · (e − D/2) · t.",
+          "unit": "mm**2"
+        },
+        {
+          "name": "bearing_area",
+          "description": "d · t.",
+          "unit": "mm**2"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "σ_net = P / ((w − D) · t)",
+          "latex": "\\sigma_{net} = \\frac{P}{(w - D)\\, t}"
+        },
+        {
+          "text": "τ_so = P / (2 · (e − D/2) · t)",
+          "latex": "\\tau_{so} = \\frac{P}{2\\, (e - D/2)\\, t}"
+        },
+        {
+          "text": "σ_br = P / (d · t)",
+          "latex": "\\sigma_{br} = \\frac{P}{d\\, t}"
+        }
+      ],
+      "assumptions": [
+        "Stresses are uniform over each failure section; stress concentration at the hole is not included.",
+        "The shear-out planes run parallel to the load from the edge of the hole to the end of the lug; taking their length as e − D/2 is conservative for a rounded end.",
+        "The load acts along the lug axis, in the plane of the lug."
+      ],
+      "limitations": [
+        "Axial load only; transverse and oblique loads need the aerospace lug method.",
+        "Not a code check: design codes for lifting devices and pin-connected members (for example ASME BTH-1, AISC 360 section D5, EN 1993-1-8 section 3.13) add their own effective widths, factors and proportion limits.",
+        "No fatigue, no out-of-plane bending, no dishing of thin lugs."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Standard machine-design theory of preloaded bolted joints (for example Shigley's Mechanical Engineering Design, chapter on screws and fasteners)",
+          "license_status": "method_cited",
+          "note": "Textbook method, restated in our own words."
+        },
+        {
+          "title": "Plane geometry and statics (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Derived from first principles; see the formulas listed with the calculation."
+        }
+      ],
+      "related": [
+        "mechanical/B-704",
+        "mechanical/B-12",
+        "mechanical/B-25"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/B-705.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-705-lug-strength",
+      "guidance": "Use this for a quick check of a pin-loaded lug, pad eye or eye plate pulled along its axis: net section, shear-out to the end, and bearing. It warns when the lug is too slender for nominal stresses; lifting devices and aerospace lugs need their code methods.",
+      "updated": "2026-12-15T14:38:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 107,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/107"
+            }
+          ]
+        }
+      ],
+      "featured_case": "B-705-V1"
+    },
+    {
+      "id": "mechanical/B-706",
+      "name": "Flange coupling bolts: torque by friction or by bolt shear",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bolts of a rigid flange coupling (or any bolted flange on a shaft) transmitting a torque. Gives the tangential force per bolt on the bolt circle and, for a friction-type coupling, the clamp force each bolt must supply to just prevent slip and the slip safety factor for a given preload; for fitted bolts that carry the torque in shear, the shear stress in the bolt shank and the bearing stress on the flange.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "torque",
+          "description": "Torque to transmit (include any service or shock factor you need).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000000.0,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "bolt_circle_diameter",
+          "description": "Diameter D_b of the circle through the bolt centres.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{b}"
+        },
+        {
+          "name": "bolt_count",
+          "description": "Number of bolts n on the bolt circle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "friction_coefficient",
+          "description": "Coefficient of friction μ between the flange faces, for a friction-type coupling. Optional and without default: it depends on the surfaces.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "friction_interfaces",
+          "description": "Number of friction faces that transmit the torque.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "A flange coupling has one joint face between its two halves.",
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "clamp_force_per_bolt",
+          "description": "Lowest clamp force (preload remaining in service) of one bolt, to get the slip safety factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_K",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "F_{K}"
+        },
+        {
+          "name": "bolt_shank_diameter",
+          "description": "Shank diameter d of fitted (reamed-hole) bolts that carry the torque in shear.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 500.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness t of the thinner flange in contact with the bolt shank, for the bearing stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "allowable_shear_stress",
+          "description": "Allowable shear stress of the bolt. Optional and without default.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          }
+        },
+        {
+          "name": "allowable_bearing_stress",
+          "description": "Allowable bearing stress of the weaker of bolt and flange. Optional and without default.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tangential_force_per_bolt",
+          "description": "Force on one bolt along the bolt circle, 2T / (n · D_b).",
+          "unit": "N",
+          "symbol": "F_t",
+          "symbol_latex": "F_{t}"
+        },
+        {
+          "name": "clamp_force_to_slip",
+          "description": "Clamp force per bolt at which friction just carries the torque (no safety margin).",
+          "unit": "N",
+          "symbol": "F_K,slip",
+          "symbol_latex": "F_{K,\\mathrm{slip}}"
+        },
+        {
+          "name": "friction_torque_capacity",
+          "description": "Torque the friction can carry with the given clamp force.",
+          "unit": "N*m",
+          "symbol": "T_R",
+          "symbol_latex": "T_{R}"
+        },
+        {
+          "name": "slip_safety_factor",
+          "description": "friction_torque_capacity / torque.",
+          "unit": "1",
+          "symbol": "S_slip",
+          "symbol_latex": "S_{\\mathrm{slip}}"
+        },
+        {
+          "name": "bolt_shear_stress",
+          "description": "Shear stress in a fitted bolt shank, F_t / (π d² / 4).",
+          "unit": "MPa",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "bearing_stress",
+          "description": "Bearing stress of a fitted bolt on the flange, F_t / (d · t).",
+          "unit": "MPa",
+          "symbol": "σ_br",
+          "symbol_latex": "\\sigma_{\\mathrm{br}}"
+        },
+        {
+          "name": "shear_utilization",
+          "description": "bolt_shear_stress / allowable_shear_stress.",
+          "unit": "1"
+        },
+        {
+          "name": "bearing_utilization",
+          "description": "bearing_stress / allowable_bearing_stress.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_t = 2 · T / (n · D_b)",
+          "latex": "F_t = \\frac{2\\, T}{n\\, D_b}"
+        },
+        {
+          "text": "F_K,slip = F_t / (μ · m) ;  T_R = μ · m · n · F_K · D_b / 2 ;  S_slip = T_R / T",
+          "latex": "F_{K,slip} = \\frac{F_t}{\\mu\\, m}, \\quad T_R = \\frac{\\mu\\, m\\, n\\, F_K\\, D_b}{2}, \\quad S_{slip} = \\frac{T_R}{T}"
+        },
+        {
+          "text": "τ = F_t / (π · d² / 4) ;  σ_br = F_t / (d · t)",
+          "latex": "\\tau = \\frac{F_t}{\\pi d^2 / 4}, \\quad \\sigma_{br} = \\frac{F_t}{d\\, t}"
+        }
+      ],
+      "assumptions": [
+        "All bolts lie on one circle and share the torque equally.",
+        "The friction force of each bolt acts at the bolt circle radius. Friction actually spreads over the clamped annulus around each bolt; for bolts that are small compared with the bolt circle the difference is negligible.",
+        "Friction and bolt shear are alternative ways of carrying the torque; the calculation does not add them."
+      ],
+      "limitations": [
+        "Torque only: bending moment and axial force on the coupling (for example from misalignment) are not included.",
+        "Bolt tension from tightening is not checked here; use mechanical/B-02-short and B-05.",
+        "No fatigue or code check."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Standard machine-design theory of preloaded bolted joints (for example Shigley's Mechanical Engineering Design, chapter on screws and fasteners)",
+          "license_status": "method_cited",
+          "note": "Textbook method, restated in our own words."
+        },
+        {
+          "title": "Plane geometry and statics (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Derived from first principles; see the formulas listed with the calculation."
+        }
+      ],
+      "related": [
+        "mechanical/B-12",
+        "mechanical/B-701",
+        "mechanical/B-02-short",
+        "mechanical/B-05"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/B-706.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-706-flange-coupling-bolts",
+      "guidance": "Use this for the bolts of a flange coupling or any bolted flange on a shaft: force per bolt on the bolt circle, the clamp force needed for friction drive and the slip safety factor, or the shear and bearing stress of fitted bolts. For the preload from a tightening torque use mechanical/B-02-short.",
+      "updated": "2026-12-15T14:38:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 107,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/107"
+            }
+          ]
+        }
+      ],
+      "featured_case": "B-706-V1"
     },
     {
       "id": "mechanical/P-101",
@@ -25598,7 +27505,7 @@
       "group": "liquid-flow",
       "slug": "p-334-sprinkler-k-factor",
       "guidance": "Use this at the start of a fire sprinkler hydraulic calculation: the flow a sprinkler gives at a pressure, or the pressure the most remote sprinkler needs to deliver the design density over its coverage area. Take the K-factor from the sprinkler's listing.",
-      "updated": "2026-12-15T14:53:46+00:00",
+      "updated": "2026-12-15T14:58:19+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -31446,7 +33353,7 @@
       "group": "gas-steam-flow",
       "slug": "p-417-steam-condensate-load",
       "guidance": "Use this to find the condensate a steam main produces while it warms up from cold and once it is running, as the load for drain points and steam traps. Take the pipe mass from the pipe tables and the running heat loss from the bare or insulated pipe heat loss calculations.",
-      "updated": "2026-12-15T14:53:46+00:00",
+      "updated": "2026-12-15T14:58:19+00:00",
       "changes": [
         {
           "version": "1.0.0",

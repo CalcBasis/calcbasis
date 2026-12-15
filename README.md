@@ -66,6 +66,13 @@ done in the open: if a result looks wrong, report it with the `report_issue` too
 | `mechanical/B-57` | ISO metric thread tolerances and limits of size (ISO 965-1 formulas) |
 | `mechanical/B-58` | Embedding guide values of a bolted joint (VDI 2230 data) |
 | `mechanical/B-59` | Load introduction factor n by joint type SV 1 to SV 6 (VDI 2230 data) |
+| `mechanical/B-700` | Bolt group properties: centroid, Σx², Σy², Σxy, Σr² and moduli |
+| `mechanical/B-701` | Bolt group in eccentric shear, elastic vector method |
+| `mechanical/B-702` | Bolt group in tension and bending (rigid plate, no compression zone) |
+| `mechanical/B-703` | Bracket bolt group: overturning about the heel and shear |
+| `mechanical/B-704` | Clevis pin: shear, bending and bearing |
+| `mechanical/B-705` | Lug strength: net section, shear-out and bearing |
+| `mechanical/B-706` | Flange coupling bolts: torque by friction or by bolt shear |
 | `mechanical/W-01` | Fillet weld throat thickness and effective area |
 | `mechanical/W-02` | Weld group properties (welds treated as lines) |
 | `mechanical/W-03` | Combined stress in a fillet weld group |

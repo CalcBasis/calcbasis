@@ -1,0 +1,89 @@
+calculation: mechanical/B-704
+cases:
+  - id: B-704-V1
+    title: 20 mm pin, 40 kN, distributed bearing pressure
+    kind: hand_calculation
+    source: >-
+      Hand calculation. a = 15, b = 30, g = 2 mm. Arm = 7.5 + 2 + 7.5 = 17 mm, M = 20 000 × 17 = 340 000 N·mm.
+      σ_b = 32 × 340 000 / (π × 20³) = 432.901 MPa. τ = 40 000 / (2 × 314.159) = 63.662 MPa, peak 4/3 × = 84.883 MPa.
+      Bearing: lug 40 000 / (20 × 30) = 66.667 MPa, clevis 40 000 / (2 × 20 × 15) = 66.667 MPa.
+      Utilizations 0.63662, 0.86580, 0.66667.
+    inputs:
+      force: {value: 40, unit: kN}
+      pin_diameter: {value: 20, unit: mm}
+      lug_thickness: {value: 30, unit: mm}
+      clevis_plate_thickness: {value: 15, unit: mm}
+      gap: {value: 2, unit: mm}
+      load_model: distributed
+      allowable_shear_stress: {value: 100, unit: MPa}
+      allowable_bending_stress: {value: 500, unit: MPa}
+      allowable_bearing_stress: {value: 100, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        shear_stress: {value: 63.66198, unit: MPa, rel_tol: 1.0e-6}
+        max_shear_stress_solid: {value: 84.88264, unit: MPa, rel_tol: 1.0e-6}
+        bending_moment: {value: 340, unit: N*m, rel_tol: 1.0e-12}
+        bending_stress: {value: 432.9014, unit: MPa, rel_tol: 1.0e-6}
+        lug_bearing_stress: {value: 66.66667, unit: MPa, rel_tol: 1.0e-6}
+        clevis_bearing_stress: {value: 66.66667, unit: MPa, rel_tol: 1.0e-6}
+        shear_utilization: {value: 0.6366198, unit: "1", rel_tol: 1.0e-6}
+        bending_utilization: {value: 0.8658029, unit: "1", rel_tol: 1.0e-6}
+        bearing_utilization: {value: 0.6666667, unit: "1", rel_tol: 1.0e-6}
+  - id: B-704-V2
+    title: Same pin with point loads at the plate mid-thicknesses
+    kind: hand_calculation
+    source: >-
+      Arm = 7.5 + 2 + 15 = 24.5 mm, M = 490 000 N·mm, σ_b = 32 × 490 000 / (π × 8 000) = 623.887 MPa. The arm exceeds
+      the pin diameter, so the bending warning is given.
+    inputs:
+      force: {value: 40, unit: kN}
+      pin_diameter: {value: 20, unit: mm}
+      lug_thickness: {value: 30, unit: mm}
+      clevis_plate_thickness: {value: 15, unit: mm}
+      gap: {value: 2, unit: mm}
+      load_model: concentrated
+    expect:
+      warnings: [bending_governs]
+      results:
+        bending_moment: {value: 490, unit: N*m, rel_tol: 1.0e-12}
+        bending_stress: {value: 623.8874, unit: MPa, rel_tol: 1.0e-6}
+  - id: B-704-V3
+    title: Smallest pin, 1 N, gap defaulted to zero
+    kind: boundary
+    source: >-
+      d = a = b = 0.5 mm, g = 0 (default). Arm = 0.25 + 0.125 = 0.375 mm, M = 0.1875 N·mm,
+      σ_b = 32 × 0.1875 / (π × 0.125) = 15.2789 MPa; τ = 1 / (2 × 0.19635) = 2.54648 MPa;
+      bearing lug 1 / 0.25 = 4 MPa, clevis 1 / 0.5 = 2 MPa.
+    inputs:
+      force: {value: 1, unit: N}
+      pin_diameter: {value: 0.5, unit: mm}
+      lug_thickness: {value: 0.5, unit: mm}
+      clevis_plate_thickness: {value: 0.5, unit: mm}
+      load_model: distributed
+    expect:
+      no_warnings: true
+      results:
+        bending_stress: {value: 15.27887, unit: MPa, rel_tol: 1.0e-6}
+        shear_stress: {value: 2.546479, unit: MPa, rel_tol: 1.0e-6}
+        lug_bearing_stress: {value: 4, unit: MPa, rel_tol: 1.0e-12}
+        clevis_bearing_stress: {value: 2, unit: MPa, rel_tol: 1.0e-12}
+  - id: B-704-V4
+    title: Missing load model is refused
+    kind: reject
+    inputs:
+      force: {value: 40, unit: kN}
+      pin_diameter: {value: 20, unit: mm}
+      lug_thickness: {value: 30, unit: mm}
+      clevis_plate_thickness: {value: 15, unit: mm}
+    expect_error: missing_input
+  - id: B-704-V5
+    title: A pin diameter below 0.5 mm is refused
+    kind: reject
+    inputs:
+      force: {value: 1, unit: N}
+      pin_diameter: {value: 0.3, unit: mm}
+      lug_thickness: {value: 1, unit: mm}
+      clevis_plate_thickness: {value: 1, unit: mm}
+      load_model: distributed
+    expect_error: out_of_scope

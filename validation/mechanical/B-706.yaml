@@ -1,0 +1,73 @@
+calculation: mechanical/B-706
+cases:
+  - id: B-706-V1
+    title: Six bolts on a 200 mm circle, 2 kN·m, friction and fitted bolts
+    kind: hand_calculation
+    source: >-
+      Hand calculation. F_t = 2 × 2 000 000 / (6 × 200) = 3 333.33 N. Friction μ = 0.15, one face:
+      F_K,slip = 3 333.33 / 0.15 = 22 222.2 N. With F_K = 30 kN: T_R = 0.15 × 30 000 × 6 × 100 = 2 700 000 N·mm
+      = 2 700 N·m, S = 1.35. Fitted M12 shank: τ = 3 333.33 / 113.097 = 29.4731 MPa; bearing on 20 mm flange
+      3 333.33 / 240 = 13.8889 MPa.
+    inputs:
+      torque: {value: 2000, unit: N*m}
+      bolt_circle_diameter: {value: 200, unit: mm}
+      bolt_count: 6
+      friction_coefficient: 0.15
+      clamp_force_per_bolt: {value: 30, unit: kN}
+      bolt_shank_diameter: {value: 12, unit: mm}
+      flange_thickness: {value: 20, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        tangential_force_per_bolt: {value: 3333.333, unit: N, rel_tol: 1.0e-6}
+        clamp_force_to_slip: {value: 22222.22, unit: N, rel_tol: 1.0e-6}
+        friction_torque_capacity: {value: 2700, unit: N*m, rel_tol: 1.0e-12}
+        slip_safety_factor: {value: 1.35, unit: "1", rel_tol: 1.0e-12}
+        bolt_shear_stress: {value: 29.47314, unit: MPa, rel_tol: 1.0e-6}
+        bearing_stress: {value: 13.88889, unit: MPa, rel_tol: 1.0e-6}
+  - id: B-706-V2
+    title: Friction-type coupling with too little clamp force (slips)
+    kind: hand_calculation
+    source: "F_K = 20 kN: T_R = 0.15 × 20 000 × 6 × 100 = 1 800 N·m, S = 0.9 < 1, so the slip warning is given."
+    inputs:
+      torque: {value: 2000, unit: N*m}
+      bolt_circle_diameter: {value: 200, unit: mm}
+      bolt_count: 6
+      friction_coefficient: 0.15
+      clamp_force_per_bolt: {value: 20, unit: kN}
+    expect:
+      warnings: [coupling_slips]
+      results:
+        friction_torque_capacity: {value: 1800, unit: N*m, rel_tol: 1.0e-12}
+        slip_safety_factor: {value: 0.9, unit: "1", rel_tol: 1.0e-12}
+  - id: B-706-V3
+    title: One bolt on a 1 mm circle, fitted bolt of 0.5 mm
+    kind: boundary
+    source: "T = 1 N·mm: F_t = 2 × 1 / (1 × 1) = 2 N; τ = 2 / (π × 0.25 / 4) = 10.1859 MPa."
+    inputs:
+      torque: {value: 0.001, unit: N*m}
+      bolt_circle_diameter: {value: 1, unit: mm}
+      bolt_count: 1
+      bolt_shank_diameter: {value: 0.5, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        tangential_force_per_bolt: {value: 2, unit: N, rel_tol: 1.0e-12}
+        bolt_shear_stress: {value: 10.18592, unit: MPa, rel_tol: 1.0e-6}
+  - id: B-706-V4
+    title: Neither friction nor fitted bolts given is refused
+    kind: reject
+    inputs:
+      torque: {value: 2000, unit: N*m}
+      bolt_circle_diameter: {value: 200, unit: mm}
+      bolt_count: 6
+    expect_error: out_of_scope
+  - id: B-706-V5
+    title: A fractional number of bolts is refused
+    kind: reject
+    inputs:
+      torque: {value: 2000, unit: N*m}
+      bolt_circle_diameter: {value: 200, unit: mm}
+      bolt_count: 5.5
+      friction_coefficient: 0.15
+    expect_error: out_of_scope

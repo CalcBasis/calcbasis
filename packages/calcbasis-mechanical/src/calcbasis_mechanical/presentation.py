@@ -979,6 +979,114 @@ CALCULATIONS = {
             r"n = n\!\left(\text{SV},\ l_A/h,\ a_k/h\right) \ \text{by linear interpolation}",
         ],
     },
+    "mechanical/B-700": {
+        "group": "bolted-joints",
+        "slug": "b-700-bolt-group-properties",
+        "guidance": (
+            "Use this to get the centroid and the sums Σx², Σy², Σxy and Σr² of a bolt pattern of identical bolts, "
+            "with the moduli that turn a moment into the force on the farthest bolt. For the bolt forces under a "
+            "load use mechanical/B-701 (in-plane) or B-702 (tension and bending)."
+        ),
+        "formulas_latex": [
+            r"\bar{x} = \frac{\sum x_i}{n}, \quad \bar{y} = \frac{\sum y_i}{n}",
+            r"I_{x,u} = \sum (y_i - \bar{y})^2, \quad I_{y,u} = \sum (x_i - \bar{x})^2, \quad "
+            r"I_{xy,u} = \sum (x_i - \bar{x})(y_i - \bar{y})",
+            r"J_u = I_{x,u} + I_{y,u} = \sum r_i^2",
+            r"Z_{x,u} = \frac{I_{x,u}}{c_y}, \quad Z_{y,u} = \frac{I_{y,u}}{c_x}, \quad Z_{p,u} = \frac{J_u}{r_{\max}}",
+        ],
+    },
+    "mechanical/B-701": {
+        "group": "bolted-joints",
+        "slug": "b-701-bolt-group-eccentric-shear",
+        "guidance": (
+            "Use this for a bolted plate or bracket loaded in the plane of the bolts by a force that misses the "
+            "centroid of the group: it finds the force on the most loaded bolt by the elastic method, for any "
+            "layout. Then check that bolt with mechanical/B-12, B-19, B-22 or B-28. The hosted mechanical/B-31 "
+            "gives the less conservative instantaneous-centre result."
+        ),
+        "formulas_latex": [
+            r"M_{z,c} = M_z + (x_F - \bar{x})\, F_y - (y_F - \bar{y})\, F_x",
+            r"J_u = \sum \left[ (x_i - \bar{x})^2 + (y_i - \bar{y})^2 \right]",
+            r"R_{x,i} = \frac{F_x}{n} - \frac{M_{z,c}\, (y_i - \bar{y})}{J_u}, \quad "
+            r"R_{y,i} = \frac{F_y}{n} + \frac{M_{z,c}\, (x_i - \bar{x})}{J_u}",
+            r"R_i = \sqrt{R_{x,i}^2 + R_{y,i}^2}, \quad R_{\max} = \max_i R_i",
+        ],
+    },
+    "mechanical/B-702": {
+        "group": "bolted-joints",
+        "slug": "b-702-bolt-group-tension-bending",
+        "guidance": (
+            "Use this for a bolt group pulled along the bolt axes and bent about axes in its plane, when the bolts "
+            "alone carry the load (plate turning about the bolt centroid, interface held closed or flexible "
+            "supports). If the plate tips about an edge, use mechanical/B-703 or the hosted mechanical/B-34."
+        ),
+        "formulas_latex": [
+            r"M_{x,c} = M_x + (y_F - \bar{y})\, F_z, \quad M_{y,c} = M_y - (x_F - \bar{x})\, F_z",
+            r"F_i = \frac{F_z}{n} + \frac{(M_{x,c} I_{y,u} + M_{y,c} I_{xy,u})(y_i - \bar{y}) - "
+            r"(M_{y,c} I_{x,u} + M_{x,c} I_{xy,u})(x_i - \bar{x})}{I_{x,u} I_{y,u} - I_{xy,u}^2}",
+            r"F_{\max} = \max_i F_i, \quad F_{\min} = \min_i F_i",
+        ],
+    },
+    "mechanical/B-703": {
+        "group": "bolted-joints",
+        "slug": "b-703-bracket-bolt-group",
+        "guidance": (
+            "Use this for a bracket, angle or console bolted to a wall or column and loaded at a distance from "
+            "the face: the bracket tips about its heel and the farthest bolt row takes the most tension, while the "
+            "load is shared as shear. Check the most loaded bolt for tension and shear together with "
+            "mechanical/B-18 or a code check."
+        ),
+        "formulas_latex": [
+            r"M = V\, e",
+            r"F_{t,i} = \frac{M\, h_i}{\sum n_j h_j^2} + \frac{P}{n}",
+            r"F_v = \frac{V}{n}",
+            r"C = \frac{M \sum n_j h_j}{\sum n_j h_j^2} - P",
+        ],
+    },
+    "mechanical/B-704": {
+        "group": "bolted-joints",
+        "slug": "b-704-clevis-pin",
+        "guidance": (
+            "Use this for a pin joining an eye to a fork (clevis): shear, bending at mid-span and bearing on the "
+            "plates. Bending often governs for long pins, so the gap and plate thicknesses matter. For the lug "
+            "plate itself use mechanical/B-705."
+        ),
+        "formulas_latex": [
+            r"\tau = \frac{F}{2 \cdot \pi d^2 / 4}",
+            r"M = \frac{F}{2}\left(\frac{a}{2} + g + \frac{b}{4}\right) \ \text{(distributed)}, \quad "
+            r"M = \frac{F}{2}\left(\frac{a}{2} + g + \frac{b}{2}\right) \ \text{(concentrated)}",
+            r"\sigma_b = \frac{32\, M}{\pi d^3}",
+            r"p_{lug} = \frac{F}{d\, b}, \quad p_{clevis} = \frac{F}{2\, d\, a}",
+        ],
+    },
+    "mechanical/B-705": {
+        "group": "bolted-joints",
+        "slug": "b-705-lug-strength",
+        "guidance": (
+            "Use this for a quick check of a pin-loaded lug, pad eye or eye plate pulled along its axis: net "
+            "section, shear-out to the end, and bearing. It warns when the lug is too slender for nominal "
+            "stresses; lifting devices and aerospace lugs need their code methods."
+        ),
+        "formulas_latex": [
+            r"\sigma_{net} = \frac{P}{(w - D)\, t}",
+            r"\tau_{so} = \frac{P}{2\, (e - D/2)\, t}",
+            r"\sigma_{br} = \frac{P}{d\, t}",
+        ],
+    },
+    "mechanical/B-706": {
+        "group": "bolted-joints",
+        "slug": "b-706-flange-coupling-bolts",
+        "guidance": (
+            "Use this for the bolts of a flange coupling or any bolted flange on a shaft: force per bolt on the "
+            "bolt circle, the clamp force needed for friction drive and the slip safety factor, or the shear and "
+            "bearing stress of fitted bolts. For the preload from a tightening torque use mechanical/B-02-short."
+        ),
+        "formulas_latex": [
+            r"F_t = \frac{2\, T}{n\, D_b}",
+            r"F_{K,slip} = \frac{F_t}{\mu\, m}, \quad T_R = \frac{\mu\, m\, n\, F_K\, D_b}{2}, \quad S_{slip} = \frac{T_R}{T}",
+            r"\tau = \frac{F_t}{\pi d^2 / 4}, \quad \sigma_{br} = \frac{F_t}{d\, t}",
+        ],
+    },
     "mechanical/W-01": {
         "group": "welds",
         "slug": "w-01-fillet-weld-throat",
