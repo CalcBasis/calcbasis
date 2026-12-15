@@ -1,0 +1,112 @@
+calculation: mechanical/B-55
+cases:
+  - id: B-55-P1
+    title: Q355 plate 20 mm, 10.9 M20 high-strength bolt, shot blasted surface
+    kind: published
+    source: >-
+      IDEA StatiCa knowledge base, "Check of bolts and preloaded bolts according to Chinese standard": the
+      design pretension of a 10.9 M20 high-strength bolt is 155 kN, and the bolt strengths follow from the
+      ultimate strength (for 830 MPa and above, tension 40/83 of it). The steel values 295 / 170 MPa for
+      Q355 between 16 and 40 mm and the slip coefficient 0.40 are the entries of the standard as remembered.
+    inputs:
+      steel_grade: Q355
+      thickness: {value: 20, unit: mm}
+      bolt_type: HS-10.9
+      bolt_size: M20
+      faying_surface: shot_blasted
+    expect:
+      no_warnings: true
+      results:
+        design_strength: {value: 295, unit: MPa, rel_tol: 1.0e-12}
+        design_shear_strength: {value: 170, unit: MPa, rel_tol: 1.0e-12}
+        bolt_pretension: {value: 155, unit: kN, rel_tol: 1.0e-12}
+        bolt_tension_strength: {value: 500, unit: MPa, rel_tol: 1.0e-12}
+        bolt_shear_strength: {value: 310, unit: MPa, rel_tol: 1.0e-12}
+        bolt_bearing_strength: {value: 590, unit: MPa, rel_tol: 1.0e-12}
+        slip_coefficient: {value: 0.40, unit: "1", rel_tol: 1.0e-12}
+  - id: B-55-P2
+    title: Q235 plate 10 mm, E43 fillet weld, ordinary C-grade 4.6 bolt
+    kind: published
+    source: >-
+      IDEA StatiCa knowledge base, "Check of welds according to Chinese standard" (fillet weld design
+      strength 160 MPa for E43) and "Check of bolts ..." (ordinary bolts up to 400 MPa ultimate strength:
+      tension 0.425 x 400 = 170 MPa, shear 0.35 x 400 = 140 MPa). Steel 215 / 125 MPa for Q235 up to 16 mm
+      as remembered; grade 3 butt weld in tension 0.85 x 215 = 182.75, listed as 185 MPa.
+    inputs:
+      steel_grade: Q235
+      thickness: {value: 10, unit: mm}
+      electrode: E43
+      bolt_type: C-4.6
+    expect:
+      results:
+        design_strength: {value: 215, unit: MPa, rel_tol: 1.0e-12}
+        design_shear_strength: {value: 125, unit: MPa, rel_tol: 1.0e-12}
+        fillet_weld_strength: {value: 160, unit: MPa, rel_tol: 1.0e-12}
+        butt_weld_tension_strength_grade_3: {value: 185, unit: MPa, rel_tol: 1.0e-12}
+        bolt_tension_strength: {value: 170, unit: MPa, rel_tol: 1.0e-12}
+        bolt_shear_strength: {value: 140, unit: MPa, rel_tol: 1.0e-12}
+        bolt_bearing_strength: {value: 305, unit: MPa, rel_tol: 1.0e-12}
+  - id: B-55-V1
+    title: Thickness exactly at a step (16 mm) keeps the higher strength
+    kind: boundary
+    source: "The first range of Q390 runs up to and including 16 mm: 345 / 200 MPa; grade 3 butt weld 0.85 x 345 = 293.25, listed as 295 MPa."
+    inputs:
+      steel_grade: Q390
+      thickness: {value: 16, unit: mm}
+      electrode: E55
+    expect:
+      results:
+        design_strength: {value: 345, unit: MPa, rel_tol: 1.0e-12}
+        design_shear_strength: {value: 200, unit: MPa, rel_tol: 1.0e-12}
+        fillet_weld_strength: {value: 220, unit: MPa, rel_tol: 1.0e-12}
+        butt_weld_tension_strength_grade_3: {value: 295, unit: MPa, rel_tol: 1.0e-12}
+  - id: B-55-V2
+    title: Q345 is accepted as the old name of Q355, thick plate in inches
+    kind: hand_calculation
+    source: "3 in = 76.2 mm falls in the 63 to 80 mm range of Q355: 280 / 160 MPa. 8.8 M24 pretension 175 kN."
+    inputs:
+      steel_grade: Q345
+      thickness: {value: 3, unit: inch}
+      bolt_type: HS-8.8
+      bolt_size: M24
+      faying_surface: wire_brushed_or_clean_mill_scale
+    expect:
+      warnings: [grade_renamed]
+      results:
+        design_strength: {value: 280, unit: MPa, rel_tol: 1.0e-12}
+        design_shear_strength: {value: 160, unit: MPa, rel_tol: 1.0e-12}
+        bolt_pretension: {value: 175, unit: kN, rel_tol: 1.0e-12}
+        bolt_shear_strength: {value: 250, unit: MPa, rel_tol: 1.0e-12}
+        slip_coefficient: {value: 0.35, unit: "1", rel_tol: 1.0e-12}
+  - id: B-55-V3
+    title: Thickness above 100 mm is refused
+    kind: reject
+    inputs:
+      steel_grade: Q235
+      thickness: {value: 120, unit: mm}
+    expect_error: out_of_scope
+  - id: B-55-V4
+    title: E43 electrode with Q460 steel is refused
+    kind: reject
+    inputs:
+      steel_grade: Q460
+      thickness: {value: 12, unit: mm}
+      electrode: E43
+    expect_error: out_of_scope
+  - id: B-55-V5
+    title: Wire-brushed surface on Q460 has no tabulated slip coefficient
+    kind: reject
+    inputs:
+      steel_grade: Q460
+      thickness: {value: 12, unit: mm}
+      faying_surface: wire_brushed_or_clean_mill_scale
+    expect_error: out_of_scope
+  - id: B-55-V6
+    title: Pretension asked for an ordinary bolt
+    kind: reject
+    inputs:
+      steel_grade: Q235
+      thickness: {value: 12, unit: mm}
+      bolt_type: C-4.8
+      bolt_size: M20
+    expect_error: missing_input

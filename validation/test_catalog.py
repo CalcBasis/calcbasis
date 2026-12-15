@@ -141,11 +141,14 @@ def test_published_slugs_never_change():
         "mechanical/B-31": "b-31-bolt-group-instantaneous-centre",
         "mechanical/B-32": "b-32-eccentric-bolted-joint",
         "mechanical/B-33": "b-33-gasketed-flange-bolt-load",
+        "mechanical/B-34": "b-34-bolt-group-compression-zone",
+        "mechanical/B-35": "b-35-bolt-circle-external-loads",
         "mechanical/B-50": "b-50-preload-from-elongation",
         "mechanical/B-51": "b-51-friction-from-test",
         "mechanical/B-52": "b-52-nasa-preload-range",
         "mechanical/B-53": "b-53-nasa-bolt-margins",
         "mechanical/B-54": "b-54-power-screw-torque",
+        "mechanical/B-55": "b-55-gb50017-design-values",
         "mechanical/B-56": "b-56-iso898-property-data",
         "mechanical/B-57": "b-57-thread-tolerances",
         "mechanical/W-01": "w-01-fillet-weld-throat",
@@ -177,6 +180,12 @@ def test_published_slugs_never_change():
         "mechanical/W-31": "w-31-hot-spot-fatigue",
         "mechanical/W-32": "w-32-eurocode-fatigue-check",
         "mechanical/W-33": "w-33-fatigue-ratio-misalignment",
+        "mechanical/W-34": "w-34-effective-notch-stress-fatigue",
+        "mechanical/W-35": "w-35-post-weld-improvement-fatigue",
+        "mechanical/W-36": "w-36-aisc-fatigue-stress-range",
+        "mechanical/W-37": "w-37-combined-normal-shear-fatigue",
+        "mechanical/W-38": "w-38-fatigue-crack-growth-life",
+        "mechanical/W-39": "w-39-weld-toe-crack-growth",
     }
     slugs = {e["id"]: e["slug"] for e in _catalog()["calculations"]}
     for calc_id, slug in frozen.items():

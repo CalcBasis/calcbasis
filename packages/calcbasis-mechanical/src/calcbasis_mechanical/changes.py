@@ -98,6 +98,9 @@ CATALOG_CHANGES = {
     "mechanical/B-54": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 33},
     ],
+    "mechanical/B-55": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 40},
+    ],
     "mechanical/B-56": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 39},
     ],
@@ -180,5 +183,78 @@ CATALOG_CHANGES = {
     ],
     "mechanical/W-26": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 35},
+    ],
+    # Closed-source calculations on the hosted service: history as published by the closed pack.
+    "mechanical/B-04": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/B-06": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/B-08": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/B-09": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/B-13": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/B-14": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/B-30": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/B-31": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/B-32": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/B-33": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/B-34": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/B-35": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/W-08": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/W-09": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/W-30": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/W-31": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/W-32": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/W-33": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/W-34": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/W-35": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/W-36": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/W-37": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/W-38": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/W-39": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
     ],
 }  # fmt: skip

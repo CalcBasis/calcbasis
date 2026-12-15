@@ -533,6 +533,20 @@ CALCULATIONS = {
             "Use this for the bolt load and bolt area of a pressure flange with a ring gasket, by the ASME Appendix 2 rules with gasket factors m and y. It is part of the hosted service. It does not check the flange itself; for the tightening torque of the resulting bolt load use mechanical/B-02-long."
         ),
     },
+    "mechanical/B-34": {
+        "group": "bolted-joints",
+        "slug": "b-34-bolt-group-compression-zone",
+        "guidance": (
+            "Use this for a bracket, end plate or base plate with snug-tight bolts that is bent so that one edge bears on the support: it finds the neutral axis and the tension in the top bolts. It is part of the hosted service. For forces and moments in all directions without bearing use mechanical/B-09; for a round flange use mechanical/B-35."
+        ),
+    },
+    "mechanical/B-35": {
+        "group": "bolted-joints",
+        "slug": "b-35-bolt-circle-external-loads",
+        "guidance": (
+            "Use this for a round flange with equally spaced bolts under a bending moment, axial force, torque or shear: it gives the most loaded bolt and, for pressure flanges, the equivalent pressure of the external loads. It is part of the hosted service. For other bolt patterns use mechanical/B-09."
+        ),
+    },
     "mechanical/B-50": {
         "group": "bolted-joints",
         "slug": "b-50-preload-from-elongation",
@@ -618,6 +632,20 @@ CALCULATIONS = {
             r"T_c = \frac{F \mu_c d_c}{2}",
             r"e = \frac{F\, l}{2 \pi T_R}",
             r"\text{self-locking: } \pi \mu d_m \sec\alpha > l",
+        ],
+    },
+    "mechanical/B-55": {
+        "group": "bolted-joints",
+        "slug": "b-55-gb50017-design-values",
+        "guidance": (
+            "Use this to look up the design values a GB 50017 check needs: steel, weld and bolt design "
+            "strengths by grade and thickness, the pretension of a high-strength bolt and the slip coefficient "
+            "of the faying surface. Feed the results into mechanical/B-28, B-29, W-16 or W-24. Part of the data "
+            "was entered from memory, so confirm a value against the standard before relying on it."
+        ),
+        "formulas_latex": [
+            r"\text{look-up by steel grade and thickness } t",
+            r"f_t^w = 0.85\, f \ \text{(quality grade 3, rounded to 5 MPa)}",
         ],
     },
     "mechanical/B-56": {
@@ -1063,6 +1091,48 @@ CALCULATIONS = {
         "slug": "w-33-fatigue-ratio-misalignment",
         "guidance": (
             "Use this in place of mechanical/W-08 when the weld is stress relieved and the load cycle is partly compressive, or when the plates are offset: it applies the IIW stress ratio enhancement and the misalignment magnification before the fatigue check. It is part of the hosted service."
+        ),
+    },
+    "mechanical/W-34": {
+        "group": "welds",
+        "slug": "w-34-effective-notch-stress-fatigue",
+        "guidance": (
+            "Use this when you have a finite element model with the weld toe or root rounded to a 1 mm radius and want the fatigue life from the peak stress there; it also covers weld root failure. It is part of the hosted service. With nominal stress use mechanical/W-08; with hot-spot stress W-31."
+        ),
+    },
+    "mechanical/W-35": {
+        "group": "welds",
+        "slug": "w-35-post-weld-improvement-fatigue",
+        "guidance": (
+            "Use this to see how much fatigue life grinding, TIG dressing or peening of the weld toe adds to a steel detail under the IIW rules. It is part of the hosted service. The weld root is not improved by these treatments: check it with mechanical/W-08."
+        ),
+    },
+    "mechanical/W-36": {
+        "group": "welds",
+        "slug": "w-36-aisc-fatigue-stress-range",
+        "guidance": (
+            "Use this for fatigue design to the AISC specification when you know the stress category of the detail: it returns the allowable stress range for the number of cycles and the threshold. It is part of the hosted service. For the IIW or Eurocode methods use mechanical/W-08 or W-32."
+        ),
+    },
+    "mechanical/W-37": {
+        "group": "welds",
+        "slug": "w-37-combined-normal-shear-fatigue",
+        "guidance": (
+            "Use this when a weld sees a normal and a shear stress range in the same cycles, for example a shaft-to-flange weld in bending and torsion: it applies the IIW or the Eurocode interaction rule. It is part of the hosted service. With one stress component only use mechanical/W-08 or W-32."
+        ),
+    },
+    "mechanical/W-38": {
+        "group": "welds",
+        "slug": "w-38-fatigue-crack-growth-life",
+        "guidance": (
+            "Use this to estimate how many load cycles a known or assumed crack needs to grow to a critical size, for setting inspection intervals or judging a found flaw. It is part of the hosted service. It uses a constant geometry factor; for design of uncracked welds use mechanical/W-08."
+        ),
+    },
+    "mechanical/W-39": {
+        "group": "welds",
+        "slug": "w-39-weld-toe-crack-growth",
+        "guidance": (
+            "Use this to estimate the life of a crack growing from the toe of a transverse weld, where the weld shape raises the crack driving force of shallow cracks: for fitness-for-service of a found toe crack or inspection intervals. It is part of the hosted service. For a crack away from a weld use mechanical/W-38; for design of uncracked welds mechanical/W-08."
         ),
     },
 }
