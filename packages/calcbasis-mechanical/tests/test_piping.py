@@ -3576,3 +3576,59 @@ def test_p219_shapes_order_and_limits():
     # A cone of zero angle is the cylinder.
     cone = t("conical", half_apex_angle="0 deg")
     assert cone["pressure_design_thickness"] == pytest.approx(cone["cylinder_thickness"])
+
+
+def test_p241_tiers():
+    from calcbasis_mechanical.piping.p241_pressure_variation_allowance import permitted_percent
+
+    assert permitted_percent("owner_approved", 10, 100) == 33.0
+    assert permitted_percent("owner_approved", 10.5, 100) == 20.0
+    assert permitted_percent("owner_approved", 10, 101) == 20.0
+    assert permitted_percent("self_limiting", 1, 1) == 20.0
+    assert permitted_percent("self_limiting", 50, 500) == 20.0
+    assert permitted_percent("self_limiting", 51, 500) == 0.0
+    assert permitted_percent("owner_approved", 50, 501) == 0.0
+
+
+def test_p806_minimum_and_price_trends():
+    base = {
+        "outside_diameter": "168.3 mm",
+        "pipe_temperature": "200 degC",
+        "insulation_conductivity": "0.05 W/(m*K)",
+        "ambient_temperature": "15 degC",
+        "emissivity": 0.3,
+        "operating_hours": "6000 h",
+        "energy_price": "0.05 1/(kW*h)",
+        "insulation_price": "350 1/m**3",
+        "cladding_price": "30 1/m**2",
+        "annual_charge_rate": 0.12,
+    }
+    best = _values(api.run_calculation("mechanical/P-806", base))
+    assert best["total_annual_cost"] == pytest.approx(best["annual_energy_cost"] + best["annual_insulation_cost"])
+
+    def total_at(thickness_mm: float) -> float:
+        loss = _values(
+            api.run_calculation(
+                "mechanical/P-802",
+                {
+                    "outside_diameter": "168.3 mm",
+                    "pipe_temperature": "200 degC",
+                    "insulation_thickness": f"{thickness_mm} mm",
+                    "insulation_conductivity": "0.05 W/(m*K)",
+                    "ambient_temperature": "15 degC",
+                    "emissivity": 0.3,
+                },
+            )
+        )["heat_loss_per_length"]
+        outer = 0.1683 + 2 * thickness_mm / 1e3
+        invest = 350 * math.pi / 4 * (outer**2 - 0.1683**2) + 30 * math.pi * outer
+        return loss * 6000 * 0.05 / 1000 + 0.12 * invest
+
+    s = best["economic_thickness"]
+    assert total_at(s) == pytest.approx(best["total_annual_cost"], rel=1e-6)
+    assert total_at(0.9 * s) > best["total_annual_cost"]
+    assert total_at(1.1 * s) > best["total_annual_cost"]
+    # Dearer energy thickens the insulation; dearer insulation thins it.
+    dear_energy = _values(api.run_calculation("mechanical/P-806", {**base, "energy_price": "0.10 1/(kW*h)"}))
+    dear_insulation = _values(api.run_calculation("mechanical/P-806", {**base, "insulation_price": "700 1/m**3"}))
+    assert dear_energy["economic_thickness"] > s > dear_insulation["economic_thickness"]

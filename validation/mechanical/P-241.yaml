@@ -1,0 +1,98 @@
+calculation: mechanical/P-241
+cases:
+  - id: P-241-V1
+    title: 30 % excursion for 8 h, 60 h per year, owner approved
+    kind: hand_calculation
+    source: >-
+      Overpressure 100 x (2.6/2.0 − 1) = 30 %. 8 h ≤ 10 h and 60 h ≤ 100 h per year with the owner's approval,
+      so 33 % is permitted: P_max = 2.0 x 1.33 = 2.66 MPa. The percentages and durations are those of the
+      published summary of B31.3 para. 302.2.4 named in the source note.
+    inputs:
+      variation_pressure: {value: 2.6, unit: MPa}
+      allowable_pressure: {value: 2.0, unit: MPa}
+      event_duration: {value: 8, unit: h}
+      annual_duration: {value: 60, unit: h}
+      basis: owner_approved
+    expect:
+      warnings: [conditions_to_confirm]
+      results:
+        overpressure: {value: 30, unit: percent, rel_tol: 1.0e-9}
+        permitted_overpressure: {value: 33, unit: percent, rel_tol: 1.0e-9}
+        permitted_pressure: {value: 2.66, unit: MPa, rel_tol: 1.0e-9}
+  - id: P-241-V2
+    title: Relief accumulation, self-limiting, 15 %
+    kind: hand_calculation
+    source: >-
+      Overpressure 100 x (2.3/2.0 − 1) = 15 %. A self-limiting event of 2 h, 10 h per year may exceed the
+      allowable pressure by 20 %: P_max = 2.4 MPa. The 33 % tier is not open without the owner's approval.
+    inputs:
+      variation_pressure: {value: 2.3, unit: MPa}
+      allowable_pressure: {value: 2.0, unit: MPa}
+      event_duration: {value: 2, unit: h}
+      annual_duration: {value: 10, unit: h}
+      basis: self_limiting
+      test_pressure: {value: 3.0, unit: MPa}
+      lifetime_variations: {value: 200, unit: "1"}
+    expect:
+      warnings: [conditions_to_confirm]
+      results:
+        overpressure: {value: 15, unit: percent, rel_tol: 1.0e-9}
+        permitted_overpressure: {value: 20, unit: percent, rel_tol: 1.0e-9}
+        permitted_pressure: {value: 2.4, unit: MPa, rel_tol: 1.0e-9}
+  - id: P-241-B1
+    title: Same 30 % excursion lasting 20 h falls into the 20 % tier
+    kind: boundary
+    source: 20 h is more than 10 h at one time, so only 20 % is permitted and 30 % exceeds it.
+    inputs:
+      variation_pressure: {value: 2.6, unit: MPa}
+      allowable_pressure: {value: 2.0, unit: MPa}
+      event_duration: {value: 20, unit: h}
+      annual_duration: {value: 60, unit: h}
+      basis: owner_approved
+    expect:
+      warnings: [variation_exceeds_allowance, short_duration_tier_missed, conditions_to_confirm]
+      results:
+        permitted_overpressure: {value: 20, unit: percent, rel_tol: 1.0e-9}
+        permitted_pressure: {value: 2.4, unit: MPa, rel_tol: 1.0e-9}
+  - id: P-241-B2
+    title: Excursion of 80 h is not an occasional variation
+    kind: boundary
+    source: Beyond 50 h at one time no allowance applies; the permitted pressure is the allowable pressure.
+    inputs:
+      variation_pressure: {value: 2.2, unit: MPa}
+      allowable_pressure: {value: 2.0, unit: MPa}
+      event_duration: {value: 80, unit: h}
+      annual_duration: {value: 200, unit: h}
+      basis: owner_approved
+    expect:
+      warnings: [duration_outside_allowance, conditions_to_confirm]
+      results:
+        permitted_overpressure: {value: 0, unit: percent, abs_tol: 1.0e-12}
+        permitted_pressure: {value: 2.0, unit: MPa, rel_tol: 1.0e-9}
+  - id: P-241-B3
+    title: Above the test pressure and too many events
+    kind: boundary
+    source: 25 % is inside the 33 % tier, but 2.5 MPa is above the 2.4 MPa test pressure and 1500 events exceed the limit of fewer than 1000.
+    inputs:
+      variation_pressure: {value: 2.5, unit: MPa}
+      allowable_pressure: {value: 2.0, unit: MPa}
+      event_duration: {value: 8, unit: h}
+      annual_duration: {value: 60, unit: h}
+      basis: owner_approved
+      test_pressure: {value: 2.4, unit: MPa}
+      lifetime_variations: {value: 1500, unit: "1"}
+    expect:
+      warnings: [above_test_pressure, too_many_variations, conditions_to_confirm]
+      results:
+        overpressure: {value: 25, unit: percent, rel_tol: 1.0e-9}
+  - id: P-241-R1
+    title: More hours per year than a year has
+    kind: reject
+    source: 9000 h is more than the 8784 h of a leap year, so the input is refused.
+    inputs:
+      variation_pressure: {value: 2.2, unit: MPa}
+      allowable_pressure: {value: 2.0, unit: MPa}
+      event_duration: {value: 8, unit: h}
+      annual_duration: {value: 9000, unit: h}
+      basis: owner_approved
+    expect_error: out_of_scope

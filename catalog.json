@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 268,
+    "available": 270,
     "hosted": 35,
     "planned": 0
   },
@@ -16287,7 +16287,7 @@
       "group": "pipe-data",
       "slug": "p-121-plastic-pipe-sdr",
       "guidance": "Use this for polyethylene, PVC and other thermoplastic pressure pipe sold by outside diameter and SDR: it gives the wall, the bore for hydraulic calculations and the pressure class at 20 °C. Take MRS from the material designation and the design coefficient from the product standard for the fluid; derate for temperature separately.",
-      "updated": "2026-12-15T20:16:07+00:00",
+      "updated": "2026-12-15T20:22:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -21469,7 +21469,7 @@
       "group": "pressure-design",
       "slug": "p-218-flat-cover-thickness",
       "guidance": "Use this for a flat welded end plate on a pipe or header, or for a bolted flat cover that is not a standard blind flange. Read the factor C from the code figure for the actual attachment detail. For a bolted cover run it with the operating bolt load and again with the gasket seating load.",
-      "updated": "2026-12-15T20:16:07+00:00",
+      "updated": "2026-12-15T20:22:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -21722,7 +21722,7 @@
       "group": "pressure-design",
       "slug": "p-219-head-reducer-thickness",
       "guidance": "Use this for a fabricated end cap or a rolled conical reducer that is not a standard butt-welding fitting. Choose the shape, give inside dimensions and the piping allowable stress. For a reducer the junctions with the pipe at both ends still need their own check.",
-      "updated": "2026-12-15T20:16:07+00:00",
+      "updated": "2026-12-15T20:22:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -24182,7 +24182,7 @@
       "group": "pressure-design",
       "slug": "p-233-plastic-pipe-rating",
       "guidance": "Use this to rate PE, PVC, PP or other thermoplastic pipe from its SDR, or to see which SDR a pressure needs. Choose mrs for ISO and EN pipe (PE100, PE80, PN ratings) and hdb for pipe to ASTM and AWWA standards. Take the temperature factor from the pipe standard for service above 20 °C.",
-      "updated": "2026-12-15T20:16:07+00:00",
+      "updated": "2026-12-15T20:22:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -24706,6 +24706,202 @@
         }
       ],
       "featured_case": "P-239-V1"
+    },
+    {
+      "id": "mechanical/P-241",
+      "name": "ASME B31.3 allowance for occasional pressure variations",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks a short-time pressure excursion above the allowable pressure against ASME B31.3 para. 302.2.4: up to 33 % for at most 10 h at a time and 100 h per year or 20 % for at most 50 h at a time and 500 h per year with the owner's approval, and 20 % for self-limiting events.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "variation_pressure",
+          "description": "Gauge pressure during the variation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_v",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P_{v}"
+        },
+        {
+          "name": "allowable_pressure",
+          "description": "Pressure rating of the weakest component, or the pressure that gives the allowable stress, at the temperature during the variation (mechanical/P-202, P-113).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_a",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P_{a}"
+        },
+        {
+          "name": "event_duration",
+          "description": "Longest single variation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_e",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "h"
+          },
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "annual_duration",
+          "description": "Total time above the allowable pressure in a year.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_y",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 8784.0,
+            "unit": "h"
+          },
+          "symbol_latex": "t_{y}"
+        },
+        {
+          "name": "basis",
+          "description": "owner_approved: the variation is accepted by the owner and shown safe over the service life. self_limiting: the variation limits itself, as accumulation during a relieving event does. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "owner_approved",
+            "self_limiting"
+          ]
+        },
+        {
+          "name": "test_pressure",
+          "description": "Pressure of the leak test the system passed. Give it to check that the variation stays below it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_T",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P_{T}"
+        },
+        {
+          "name": "lifetime_variations",
+          "description": "Number of variations expected over the life of the system.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "N"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "overpressure",
+          "description": "Pressure above the allowable pressure.",
+          "unit": "percent"
+        },
+        {
+          "name": "permitted_overpressure",
+          "description": "Allowance for these durations and this basis.",
+          "unit": "percent"
+        },
+        {
+          "name": "permitted_pressure",
+          "description": "Highest pressure permitted during the variation.",
+          "unit": "MPa",
+          "symbol": "P_max",
+          "symbol_latex": "P_{\\max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "overpressure = 100·(P_v/P_a − 1)",
+          "latex": "\\text{overpressure} = 100\\left(\\frac{P_v}{P_a} - 1\\right)"
+        },
+        {
+          "text": "permitted = 33 % (owner approved, t_e ≤ 10 h, t_y ≤ 100 h); 20 % (t_e ≤ 50 h, t_y ≤ 500 h); otherwise 0",
+          "latex": "\\text{permitted} = 33\\,\\% \\ (t_e \\le 10\\ \\mathrm{h},\\ t_y \\le 100\\ \\mathrm{h}),\\quad 20\\,\\% \\ (t_e \\le 50\\ \\mathrm{h},\\ t_y \\le 500\\ \\mathrm{h})"
+        },
+        {
+          "text": "P_max = P_a·(1 + permitted/100)",
+          "latex": "P_{\\max} = P_a\\left(1 + \\frac{\\text{permitted}}{100}\\right)"
+        }
+      ],
+      "assumptions": [
+        "The allowable pressure is taken at the metal temperature during the variation, so a temperature excursion enters through a lower allowable pressure.",
+        "Metallic piping in the normal fluid service category, below the creep range."
+      ],
+      "limitations": [
+        "Only the percentage and duration limits are checked; the other conditions of the paragraph are listed in a note and remain with the designer.",
+        "Not for Category M, high pressure (Chapter IX) or elevated temperature fluid service, which have their own rules, and not for other codes: ASME B31.1 has different limits.",
+        "Does not replace the relief system design; accumulation limits of the protected equipment may be tighter."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME B31.3, Process Piping, para. 302.2.4, allowances for pressure and temperature variations",
+          "license_status": "method_cited",
+          "url": "https://www.littlepeng.com/single-post/2017/08/02/asme-b313-allowances-for-pressure-and-temperature-variations",
+          "note": "With the owner's approval the pressure rating or the allowable stress at the temperature of the variation may be exceeded by not more than 33 % for no more than 10 h at any one time and 100 h per year, or by not more than 20 % for no more than 50 h at any one time and 500 h per year. A self-limiting variation such as a relieving event may exceed it by 20 % within the 50 h and 500 h limits without that approval. Further conditions: no cast iron or other non-ductile pressure parts, nominal pressure stress below yield at temperature, longitudinal stresses within their limits, fewer than 1000 variations over the life of the system, and the pressure never above the test pressure. The code was not read; on 2026-12-15 the percentages, durations and conditions were checked against a published summary of the paragraph (Little P.Eng. Engineering)."
+        }
+      ],
+      "related": [
+        "mechanical/P-202",
+        "mechanical/P-201",
+        "mechanical/P-113",
+        "mechanical/P-227"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-241.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-241-pressure-variation-allowance",
+      "guidance": "Use this when an upset, a relieving event or a start-up takes a process line above its allowable pressure for a short time, to see whether ASME B31.3 accepts it without raising the design pressure. Take the allowable pressure at the temperature of the upset, and confirm the other conditions listed in the note.",
+      "updated": "2026-12-15T20:27:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 128,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/128"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-241-V1"
     },
     {
       "id": "mechanical/P-301",
@@ -50744,6 +50940,370 @@
         }
       ],
       "featured_case": "P-805-V1"
+    },
+    {
+      "id": "mechanical/P-806",
+      "name": "Economic insulation thickness of a pipe",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Insulation thickness on a horizontal pipe that gives the lowest total yearly cost per metre: the cost of the heat lost (from the heat balance of P-802, the operating hours and the energy price) plus the yearly charge on the installed insulation and cladding. Works for hot and cold lines.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe, which is the inside diameter of the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 5000.0,
+            "unit": "mm",
+            "reason": "the cylinder correlations are for pipe-sized cylinders; check the unit."
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "pipe_temperature",
+          "description": "Temperature of the pipe outer surface under the insulation. The pipe wall and the fluid film are taken to have no resistance, so this is the fluid temperature for liquids and condensing steam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_p",
+          "unit": "degC",
+          "range": {
+            "hard_min": -200.0,
+            "hard_min_exclusive": false,
+            "hard_max": 700.0,
+            "unit": "degC",
+            "reason": "outside the range intended for the surface model."
+          },
+          "symbol_latex": "T_{p}"
+        },
+        {
+          "name": "insulation_conductivity",
+          "description": "Thermal conductivity of the insulation at its mean temperature (the average of pipe and surface temperature). It rises with temperature: mineral wool is about 0.04 W/(m·K) near ambient and about 0.07 at a mean of 200 °C. Use the maker's curve. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.0,
+            "unit": "W/(m*K)",
+            "reason": "insulation materials lie below about 0.2 W/(m·K); check the unit."
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the surrounding air; the surroundings seen by radiation are taken at the same temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC",
+            "reason": "the air property fits are intended for ordinary ambient air."
+          },
+          "symbol_latex": "T_{a}"
+        },
+        {
+          "name": "emissivity",
+          "description": "Emissivity of the outer surface. Roughly 0.8 to 0.95 for oxidised or painted steel and most non-metallic coverings, 0.3 to 0.5 for weathered galvanised or stainless cladding, about 0.05 to 0.15 for bright aluminium cladding. It matters a great deal, so there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "ε"
+        },
+        {
+          "name": "operating_hours",
+          "description": "Hours per year the line is at temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 8784.0,
+            "unit": "h"
+          },
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "energy_price",
+          "description": "Cost of the heat lost (or, for a cold line, of the cooling) per kilowatt-hour delivered to the fluid, in any currency; all prices must use the same one. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_E",
+          "unit": "1/(kW*h)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/(kW*h)"
+          },
+          "symbol_latex": "c_{E}"
+        },
+        {
+          "name": "insulation_price",
+          "description": "Installed cost of the insulation per cubic metre of insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_V",
+          "unit": "1/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/m**3"
+          },
+          "symbol_latex": "c_{V}"
+        },
+        {
+          "name": "cladding_price",
+          "description": "Installed cost of cladding or jacketing per square metre of outer surface. Give 0 if there is none.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_A",
+          "unit": "1/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/m**2"
+          },
+          "symbol_latex": "c_{A}"
+        },
+        {
+          "name": "annual_charge_rate",
+          "description": "Share of the insulation investment charged to each year: capital recovery (interest and depreciation) plus maintenance. 0.15 means 15 % per year. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.0,
+            "unit": "1",
+            "reason": "a charge above 100 % per year writes the insulation off in under a year."
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "wind_speed",
+          "description": "Air speed across the pipe. Zero means still air (indoors).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 40.0,
+            "unit": "m/s",
+            "reason": "above storm wind speeds; check the unit."
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "still air, the indoor case; outdoors give the design wind speed",
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "air_pressure",
+          "description": "Absolute pressure of the surrounding air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_a",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 30.0,
+            "hard_min_exclusive": false,
+            "hard_max": 120.0,
+            "unit": "kPa",
+            "reason": "atmospheric air only."
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "standard atmosphere at sea level; lower it for sites at altitude",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "economic_thickness",
+          "description": "Thickness with the lowest total yearly cost, before rounding.",
+          "unit": "mm",
+          "symbol": "s_ec",
+          "symbol_latex": "s_{\\mathrm{ec}}"
+        },
+        {
+          "name": "total_annual_cost",
+          "description": "Energy plus insulation charge per metre and year.",
+          "unit": "1/m",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "annual_energy_cost",
+          "description": "Cost of the heat lost per metre and year.",
+          "unit": "1/m",
+          "symbol": "K_E",
+          "symbol_latex": "K_{E}"
+        },
+        {
+          "name": "annual_insulation_cost",
+          "description": "Yearly charge on the insulation per metre.",
+          "unit": "1/m",
+          "symbol": "K_I",
+          "symbol_latex": "K_{I}"
+        },
+        {
+          "name": "bare_annual_energy_cost",
+          "description": "Cost of the heat lost by the bare pipe per metre and year.",
+          "unit": "1/m",
+          "symbol": "K_0",
+          "symbol_latex": "K_{0}"
+        },
+        {
+          "name": "heat_loss_per_length",
+          "description": "Heat flow per metre at the economic thickness.",
+          "unit": "W/m",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "surface_temperature",
+          "description": "Outer surface temperature at the economic thickness.",
+          "unit": "degC",
+          "symbol": "T_s",
+          "symbol_latex": "T_{s}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "outer_diameter",
+          "description": "Diameter over the insulation.",
+          "unit": "mm",
+          "symbol": "D_o",
+          "symbol_latex": "D_{o}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "K_E = |q(s)|·τ·c_E/1000",
+          "latex": "K_E = \\frac{|q(s)|\\,\\tau\\,c_E}{1000}"
+        },
+        {
+          "text": "K_I = b·(c_V·π·(D_o² − D²)/4 + c_A·π·D_o), D_o = D + 2·s",
+          "latex": "K_I = b\\left(c_V\\,\\frac{\\pi\\,(D_o^2 - D^2)}{4} + c_A\\,\\pi\\,D_o\\right),\\quad D_o = D + 2s"
+        },
+        {
+          "text": "K(s) = K_E + K_I → minimum at s = s_ec",
+          "latex": "K(s) = K_E + K_I \\rightarrow \\min \\ \\text{at } s = s_{ec}"
+        }
+      ],
+      "assumptions": [
+        "Steady heat loss at the given temperatures for all operating hours; one layer of insulation of constant conductivity.",
+        "Insulation cost proportional to its volume and cladding cost to the outer surface; constant prices."
+      ],
+      "limitations": [
+        "The minimum is flat: thicknesses 20 % either side cost almost the same, so round to a commercial thickness and let other requirements (surface temperature, condensation, space) decide.",
+        "No fixed installation cost per metre, no discounting of rising energy prices and no carbon price unless they are put into the inputs.",
+        "The conductivity is not adjusted as the mean temperature changes with thickness."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Economic thickness of insulation: least sum of the yearly cost of the heat lost and the yearly charge on the installed insulation",
+          "license_status": "own_derivation",
+          "note": "The principle of the economic thickness methods in GB/T 8175, VDI 2055 and the insulation handbooks. Those documents give closed-form or tabulated solutions with their own cost terms and were not read; here the total cost is evaluated with the heat balance of mechanical/P-802 and minimised numerically, with all prices and the yearly charge rate as inputs."
+        },
+        {
+          "title": "Steady radial conduction through cylindrical layers, R = ln(D_o/D_i)/(2·π·k) per unit length",
+          "license_status": "public_domain",
+          "note": "Fourier's law for a hollow cylinder. This is the same thermal model as in ISO 12241 and ASTM C680 for pipe insulation; those standards were not read and their surface coefficient equations are not the ones used here."
+        },
+        {
+          "title": "Churchill, S.W. and Chu, H.H.S., Correlating equations for laminar and turbulent free convection from a horizontal cylinder, Int. J. Heat Mass Transfer 18 (1975)",
+          "license_status": "method_cited",
+          "note": "Nu = {0.60 + 0.387·Ra^(1/6)/[1 + (0.559/Pr)^(9/16)]^(8/27)}², for Ra up to about 1e12. The equation was checked against the implementation in the MIT-licensed 'ht' library; the paper itself was not read."
+        },
+        {
+          "title": "Churchill, S.W. and Bernstein, M., A correlating equation for forced convection from gases and liquids to a circular cylinder in crossflow, J. Heat Transfer 99 (1977)",
+          "license_status": "method_cited",
+          "note": "Nu = 0.3 + 0.62·Re^(1/2)·Pr^(1/3)/[1 + (0.4/Pr)^(2/3)]^(1/4)·[1 + (Re/282000)^(5/8)]^(4/5), for Re·Pr above 0.2. Checked against the 'ht' library; the paper itself was not read."
+        },
+        {
+          "title": "Combined natural and forced convection, Nu⁴ = Nu_forced⁴ + Nu_natural⁴ for a cylinder in transverse flow",
+          "license_status": "method_cited",
+          "note": "The blending form with exponent 4 for cylinders is the one given in heat transfer textbooks (for example Incropera and DeWitt, mixed convection). Written from memory; the exponent was not compared with the book."
+        },
+        {
+          "title": "Grey surface radiating to large surroundings, q = ε·σ·(T_s⁴ − T_a⁴)",
+          "license_status": "public_domain",
+          "note": "Stefan-Boltzmann law with the surroundings taken at the air temperature."
+        },
+        {
+          "title": "Dry air properties: ideal gas density, Sutherland viscosity and conductivity, quadratic heat capacity",
+          "license_status": "own_derivation",
+          "note": "μ = 1.716e-5·(T/273.15)^1.5·383.55/(T + 110.4) Pa·s; k = 0.0241·(T/273.15)^1.5·467.15/(T + 194) W/(m·K); c_p = 1002.5 + 275e-6·(T − 200)² J/(kg·K), T in kelvin. Within about 1 % of tabulated dry air values from 250 to 600 K, which is far inside the scatter of the convection correlations."
+        }
+      ],
+      "related": [
+        "mechanical/P-802",
+        "mechanical/P-805",
+        "mechanical/P-803",
+        "mechanical/P-127"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-806.yaml"
+      },
+      "group": "insulation",
+      "slug": "p-806-economic-insulation-thickness",
+      "guidance": "Use this to choose an insulation thickness on cost: it balances the yearly cost of the heat lost against the yearly charge on the installed insulation. Put all prices in one currency. The minimum is flat, so round to a commercial thickness and check surface temperature separately.",
+      "updated": "2026-12-15T20:27:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 128,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/128"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-806-V1"
     },
     {
       "id": "mechanical/P-807",
