@@ -26,4 +26,10 @@ from . import (  # noqa: F401
     w25_flare_groove,
     w26_arc_weld,
     w27_ec3_2024_fillet,
+    w100_weld_group_shapes,
+    w101_groove_geometry,
+    w200_full_strength_fillet,
+    w400_aisc_longitudinal_transverse,
+    w700_deposition_rate,
+    w800_transverse_shrinkage,
 )

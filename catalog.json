@@ -53,8 +53,8 @@
     }
   },
   "counts": {
-    "available": 237,
-    "hosted": 24,
+    "available": 243,
+    "hosted": 35,
     "planned": 0
   },
   "engine_changes": [
@@ -1278,7 +1278,7 @@
       "group": "bolted-joints",
       "slug": "b-04-joint-stiffness-load-factor",
       "guidance": "Use this to find how an external axial load is shared between the bolt and the clamped parts: it returns the bolt stiffness, the stiffness of the clamped parts and the load factor. That load factor is an input of mechanical/B-05. It is part of the hosted service.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:02:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1581,7 +1581,7 @@
       "group": "bolted-joints",
       "slug": "b-06-separation-and-slip",
       "guidance": "Use this to check that a preloaded joint stays closed under the axial load and does not slip under the transverse load, using the lowest preload that can occur. It is part of the hosted service. For the lowest preload itself see mechanical/B-03.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:02:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1974,7 +1974,7 @@
       "group": "bolted-joints",
       "slug": "b-08-bolt-fatigue",
       "guidance": "Use this when the external load on a preloaded bolt varies in service: it compares the stress amplitude in the bolt with what the thread can endure. It is part of the hosted service. It needs the load factor from mechanical/B-04.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:02:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -2004,7 +2004,7 @@
       "group": "bolted-joints",
       "slug": "b-09-bolt-group-loads",
       "guidance": "Use this to find the force on each bolt of a pattern under a load that does not pass through its centre, by the elastic method. Then check the most loaded bolt with mechanical/B-12, B-18 or B-19. It is part of the hosted service.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:02:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -2624,7 +2624,7 @@
       "group": "bolted-joints",
       "slug": "b-13-preload-loss-in-service",
       "guidance": "Use this to estimate how much preload a joint loses after tightening through embedding of the surfaces, and how it changes when bolt and parts warm up differently. It is part of the hosted service. Subtract the loss before checking clamping and slip.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:02:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -2661,7 +2661,7 @@
       "group": "bolted-joints",
       "slug": "b-14-bolted-joint-check",
       "guidance": "Use this for a complete check of one concentrically loaded preloaded bolt in a single call: tightening, stiffness, working stress, clamping, fatigue and preload loss together. It is part of the hosted service. Use the single calculations when only one of these questions is open.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:02:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -6427,7 +6427,38 @@
       "group": "bolted-joints",
       "slug": "b-30-prying-action",
       "guidance": "Use this when bolts are loaded in tension through a flange that can bend, such as a T-stub hanger or an angle: it gives the extra bolt force from prying and the flange thickness needed. It is part of the hosted service. For the tension strength of the bolt itself use mechanical/B-19 or B-05.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:02:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/B-300",
+      "name": "Bolt and clamped-part resiliences, variable cone angle (VDI 2230)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Elastic resiliences of a bolt and of the parts it clamps by the method of VDI 2230 Part 1: the bolt as a chain of head, plain shank sections, free thread, engaged thread and nut; the clamped parts as a pressure cone whose angle depends on the grip and on the width of the parts, turning into a sleeve where the parts are narrower than the cone. Returns both stiffnesses and the load factor. For a quick estimate with a fixed 30° cone and several materials use mechanical/B-04.",
+      "methods": [
+        "VDI 2230 Part 1, Systematic calculation of highly stressed bolted joints"
+      ],
+      "related": [
+        "mechanical/B-04",
+        "mechanical/B-32",
+        "mechanical/B-14",
+        "mechanical/B-59",
+        "mechanical/B-13"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "bolted-joints",
+      "slug": "b-300-vdi-variable-cone-resiliences",
+      "guidance": "Use this for the bolt and clamped-part stiffness of a single bolted joint by VDI 2230, with the cone angle that depends on grip and part width and the flexibility of head, nut and engaged thread. It is part of the hosted service. For several clamped materials use mechanical/B-04.",
+      "updated": "2026-12-15T15:02:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -6458,7 +6489,7 @@
       "group": "bolted-joints",
       "slug": "b-31-bolt-group-instantaneous-centre",
       "guidance": "Use this for the ultimate strength of a bolt group loaded in its plane by an eccentric force, as in structural steel design: it returns the coefficient C of the instantaneous-centre method. It is part of the hosted service. For the elastic bolt forces, slip-critical joints, fatigue or out-of-plane moments use mechanical/B-09.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:02:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -6489,7 +6520,7 @@
       "group": "bolted-joints",
       "slug": "b-32-eccentric-bolted-joint",
       "guidance": "Use this when the bolt or the working load is offset from the centre of the clamped parts, as in flanged covers, bearing caps and brackets: it gives the higher load factor, the preload needed to keep the interface from opening on one side and the bolt stress with bending. It is part of the hosted service. For a concentric joint use mechanical/B-14; for thin flexible flanges B-30.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:02:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -6519,7 +6550,7 @@
       "group": "bolted-joints",
       "slug": "b-33-gasketed-flange-bolt-load",
       "guidance": "Use this for the bolt load and bolt area of a pressure flange with a ring gasket, by the ASME Appendix 2 rules with gasket factors m and y. It is part of the hosted service. It does not check the flange itself; for the tightening torque of the resulting bolt load use mechanical/B-02-long.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:02:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -6556,7 +6587,7 @@
       "group": "bolted-joints",
       "slug": "b-34-bolt-group-compression-zone",
       "guidance": "Use this for a bracket, end plate or base plate with snug-tight bolts that is bent so that one edge bears on the support: it finds the neutral axis and the tension in the top bolts. It is part of the hosted service. For forces and moments in all directions without bearing use mechanical/B-09; for a round flange use mechanical/B-35.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:02:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -6586,7 +6617,37 @@
       "group": "bolted-joints",
       "slug": "b-35-bolt-circle-external-loads",
       "guidance": "Use this for a round flange with equally spaced bolts under a bending moment, axial force, torque or shear: it gives the most loaded bolt and, for pressure flanges, the equivalent pressure of the external loads. It is part of the hosted service. For other bolt patterns use mechanical/B-09.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:02:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/B-400",
+      "name": "T-stub flange in tension, three failure modes (EN 1993-1-8)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Design tension resistance of an equivalent T-stub flange by EN 1993-1-8 section 6.2.4, the basic component of end-plate and column-flange connections and of base plates in tension: mode 1 complete flange yielding (method 1 or 2), mode 2 bolt failure with flange yielding and prying, mode 3 bolt failure. It finds the governing mode, the prying force in mode 2, and whether prying can develop with long bolts. The effective lengths of the yield lines are inputs. For the AISC approach use mechanical/B-30.",
+      "methods": [
+        "EN 1993-1-8, Eurocode 3: Design of steel structures — Part 1-8: Design of joints, section 6.2.4 (equivalent T-stub in tension)"
+      ],
+      "related": [
+        "mechanical/B-30",
+        "mechanical/B-19",
+        "mechanical/B-34",
+        "mechanical/B-950"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "bolted-joints",
+      "slug": "b-400-ec3-t-stub-tension",
+      "guidance": "Use this for the tension resistance of an end plate, column flange or base plate bolt row by the Eurocode T-stub: it compares flange yielding, bolt failure with prying and bolt failure. It is part of the hosted service. The effective lengths come from EN 1993-1-8 tables 6.4 to 6.6.",
+      "updated": "2026-12-15T15:02:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -9372,7 +9433,7 @@
       "group": "bolted-joints",
       "slug": "b-700-bolt-group-properties",
       "guidance": "Use this to get the centroid and the sums Σx², Σy², Σxy and Σr² of a bolt pattern of identical bolts, with the moduli that turn a moment into the force on the farthest bolt. For the bolt forces under a load use mechanical/B-701 (in-plane) or B-702 (tension and bending).",
-      "updated": "2026-12-15T14:38:22+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -9669,7 +9730,7 @@
       "group": "bolted-joints",
       "slug": "b-701-bolt-group-eccentric-shear",
       "guidance": "Use this for a bolted plate or bracket loaded in the plane of the bolts by a force that misses the centroid of the group: it finds the force on the most loaded bolt by the elastic method, for any layout. Then check that bolt with mechanical/B-12, B-19, B-22 or B-28. The hosted mechanical/B-31 gives the less conservative instantaneous-centre result.",
-      "updated": "2026-12-15T14:38:22+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -9969,7 +10030,7 @@
       "group": "bolted-joints",
       "slug": "b-702-bolt-group-tension-bending",
       "guidance": "Use this for a bolt group pulled along the bolt axes and bent about axes in its plane, when the bolts alone carry the load (plate turning about the bolt centroid, interface held closed or flexible supports). If the plate tips about an edge, use mechanical/B-703 or the hosted mechanical/B-34.",
-      "updated": "2026-12-15T14:38:22+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -10225,7 +10286,7 @@
       "group": "bolted-joints",
       "slug": "b-703-bracket-bolt-group",
       "guidance": "Use this for a bracket, angle or console bolted to a wall or column and loaded at a distance from the face: the bracket tips about its heel and the farthest bolt row takes the most tension, while the load is shared as shear. Check the most loaded bolt for tension and shear together with mechanical/B-18 or a code check.",
-      "updated": "2026-12-15T14:38:22+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -10505,7 +10566,7 @@
       "group": "bolted-joints",
       "slug": "b-704-clevis-pin",
       "guidance": "Use this for a pin joining an eye to a fork (clevis): shear, bending at mid-span and bearing on the plates. Bending often governs for long pins, so the gap and plate thicknesses matter. For the lug plate itself use mechanical/B-705.",
-      "updated": "2026-12-15T14:38:22+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -10771,7 +10832,7 @@
       "group": "bolted-joints",
       "slug": "b-705-lug-strength",
       "guidance": "Use this for a quick check of a pin-loaded lug, pad eye or eye plate pulled along its axis: net section, shear-out to the end, and bearing. It warns when the lug is too slender for nominal stresses; lifting devices and aerospace lugs need their code methods.",
-      "updated": "2026-12-15T14:38:22+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -11059,7 +11120,7 @@
       "group": "bolted-joints",
       "slug": "b-706-flange-coupling-bolts",
       "guidance": "Use this for the bolts of a flange coupling or any bolted flange on a shaft: force per bolt on the bolt circle, the clamp force needed for friction drive and the slip safety factor, or the shear and bearing stress of fitted bolts. For the preload from a tightening torque use mechanical/B-02-short.",
-      "updated": "2026-12-15T14:38:22+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -11076,6 +11137,94 @@
         }
       ],
       "featured_case": "B-706-V1"
+    },
+    {
+      "id": "mechanical/B-800",
+      "name": "Flange stresses and rigidity (ASME VIII-1 Appendix 2)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Longitudinal hub stress, radial and tangential flange stress of a bolted flange with a ring gasket, for the operating and the gasket seating condition, by ASME VIII-1 Mandatory Appendix 2: integral flanges (weld neck, slip-on welded as integral), loose flanges with a hub and loose ring flanges. Checks the five stress limits and the rigidity index. Takes the bolt loads W_m1 and W and the gasket reaction diameter G from mechanical/B-33; the hub factors F, V, f are inputs for tapered hubs and built in for a hub of uniform thickness.",
+      "methods": [
+        "ASME Boiler and Pressure Vessel Code, Section VIII Division 1, Mandatory Appendix 2: rules for bolted flange connections with ring type gaskets (bolt loads and gasket seating)"
+      ],
+      "related": [
+        "mechanical/B-33",
+        "mechanical/B-35",
+        "mechanical/B-801"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "bolted-joints",
+      "slug": "b-800-asme-flange-stresses",
+      "guidance": "Use this to check a pressure flange by ASME VIII-1 Appendix 2: hub, radial and tangential stress for operating and seating, the five stress limits and the rigidity index. It is part of the hosted service. Get the bolt loads and G from mechanical/B-33 first.",
+      "updated": "2026-12-15T15:02:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/B-801",
+      "name": "Assembly bolt stress for a gasketed flange joint (after ASME PCC-1 Appendix O)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Chooses the assembly (target) bolt stress of a gasketed flange joint between the limits set by the bolts, the flanges and the gasket, in the way of ASME PCC-1 Appendix O: at least the bolt minimum, enough to seat the gasket, and enough that the gasket keeps its minimum operating stress after relaxation and pressure unloading; at most the bolt maximum, the flange limit and the gasket crushing stress. Gives the bolt force and, with a nut factor, the tightening torque (T = K·F·d).",
+      "methods": [
+        "ASME PCC-1, Guidelines for Pressure Boundary Bolted Flange Joint Assembly, Appendix O (assembly bolt stress determination) and Appendix K (nut factor torque calculation)"
+      ],
+      "related": [
+        "mechanical/B-33",
+        "mechanical/B-800",
+        "mechanical/B-02-long",
+        "mechanical/B-51"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "bolted-joints",
+      "slug": "b-801-pcc1-assembly-bolt-stress",
+      "guidance": "Use this to choose the assembly bolt stress and torque of a gasketed flange so that the gasket is seated, not crushed and still tight in operation, in the way of ASME PCC-1 Appendix O. It is part of the hosted service. The gasket data come from the gasket maker.",
+      "updated": "2026-12-15T15:02:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/B-950",
+      "name": "Column base plate under axial load and moment: anchor tension and bearing (AISC Design Guide 1)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Anchor rod tension and concrete bearing of a column base plate under an axial compression and a bending moment, by the uniform bearing stress method of AISC Design Guide 1. For a small moment the bearing block lies within the plate and the anchors carry no tension; for a large moment the bearing stress reaches its limit and the anchors on the tension side carry the rest. The concrete bearing limit follows AISC 360 J8 (LRFD or ASD). Also works for a pure moment.",
+      "methods": [
+        "AISC Design Guide 1, Base Connection Design for Steel Structures (2nd/3rd edition), design of base plates for axial load and moment with a uniform bearing stress distribution; concrete bearing strength from ANSI/AISC 360 section J8"
+      ],
+      "related": [
+        "mechanical/B-34",
+        "mechanical/B-400",
+        "mechanical/B-22"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "bolted-joints",
+      "slug": "b-950-base-plate-anchor-tension",
+      "guidance": "Use this for a moment-resisting column base: it finds whether the anchor rods are in tension, how much, and the concrete bearing length, by AISC Design Guide 1. It is part of the hosted service. Check the plate thickness and the anchors' own strength separately.",
+      "updated": "2026-12-15T15:02:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/P-101",
@@ -27505,7 +27654,7 @@
       "group": "liquid-flow",
       "slug": "p-334-sprinkler-k-factor",
       "guidance": "Use this at the start of a fire sprinkler hydraulic calculation: the flow a sprinkler gives at a pressure, or the pressure the most remote sprinkler needs to deliver the design density over its coverage area. Take the K-factor from the sprinkler's listing.",
-      "updated": "2026-12-15T14:58:19+00:00",
+      "updated": "2026-12-15T14:57:34+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -33353,7 +33502,7 @@
       "group": "gas-steam-flow",
       "slug": "p-417-steam-condensate-load",
       "guidance": "Use this to find the condensate a steam main produces while it warms up from cold and once it is running, as the load for drain points and steam traps. Take the pipe mass from the pipe tables and the running heat loss from the bare or insulated pipe heat loss calculations.",
-      "updated": "2026-12-15T14:58:19+00:00",
+      "updated": "2026-12-15T14:57:34+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -53811,7 +53960,7 @@
       "group": "welds",
       "slug": "w-08-weld-fatigue-fat-class",
       "guidance": "Use this for a welded detail under a repeated load of constant range: it compares the stress range with the S-N curve of the detail's FAT class. It is part of the hosted service. For a load spectrum with several stress ranges use mechanical/W-09.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:02:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -53848,7 +53997,7 @@
       "group": "welds",
       "slug": "w-09-weld-fatigue-spectrum",
       "guidance": "Use this when the stress range in a welded detail varies: it adds up the fatigue damage of a load spectrum by the Miner rule. It is part of the hosted service. For a single constant stress range mechanical/W-08 is enough.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:02:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -54057,6 +54206,495 @@
         }
       ],
       "featured_case": "W-10-V1"
+    },
+    {
+      "id": "mechanical/W-100",
+      "name": "Weld group properties of common shapes (box, C, L, H, parallel lines, circle)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Unit properties of the weld groups found in most machine and steel brackets, from the width and depth of the group: box, two vertical or two horizontal lines, C, L, H and circle. Gives the length, centroid, unit second moments, polar moment and the unit section moduli at the top, bottom and side, which turn a bending moment into force per unit length of weld. Same method as mechanical/W-02 without having to list the segments.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "box: closed rectangle b × d. two_vertical: two lines of length d, b apart. two_horizontal: two lines of length b, d apart. c_shape: two horizontal lines b and one vertical line d joining their left ends. l_shape: one horizontal line b and one vertical line d meeting at the corner. h_shape: two horizontal lines b, d apart, joined by a vertical line at mid-width. circle: a ring of diameter d.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "box",
+            "two_vertical",
+            "two_horizontal",
+            "c_shape",
+            "l_shape",
+            "h_shape",
+            "circle"
+          ]
+        },
+        {
+          "name": "width",
+          "description": "Width b of the group in x (the spacing of the lines for two_vertical). Not used for circle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "depth",
+          "description": "Depth d of the group in y (the diameter for circle).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "total_length",
+          "description": "Total weld length.",
+          "unit": "mm",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "centroid_x",
+          "description": "x of the centroid, from the left edge of the group.",
+          "unit": "mm",
+          "symbol": "x̄",
+          "symbol_latex": "\\bar{x}"
+        },
+        {
+          "name": "centroid_y",
+          "description": "y of the centroid, from the bottom of the group.",
+          "unit": "mm",
+          "symbol": "ȳ",
+          "symbol_latex": "\\bar{y}"
+        },
+        {
+          "name": "unit_inertia_x",
+          "description": "Unit second moment about the centroidal x axis.",
+          "unit": "mm**3",
+          "symbol": "I_x,u",
+          "symbol_latex": "I_{x,u}"
+        },
+        {
+          "name": "unit_inertia_y",
+          "description": "Unit second moment about the centroidal y axis.",
+          "unit": "mm**3",
+          "symbol": "I_y,u",
+          "symbol_latex": "I_{y,u}"
+        },
+        {
+          "name": "unit_polar_inertia",
+          "description": "Unit polar moment J_u = I_x,u + I_y,u.",
+          "unit": "mm**3",
+          "symbol": "J_u",
+          "symbol_latex": "J_{u}"
+        },
+        {
+          "name": "unit_modulus_x_top",
+          "description": "I_x,u divided by the distance from the centroid to the top weld. M / S gives the force per unit length there.",
+          "unit": "mm**2",
+          "symbol": "S_x,top",
+          "symbol_latex": "S_{x,\\mathrm{top}}"
+        },
+        {
+          "name": "unit_modulus_x_bottom",
+          "description": "I_x,u divided by the distance to the bottom weld.",
+          "unit": "mm**2",
+          "symbol": "S_x,bot",
+          "symbol_latex": "S_{x,\\mathrm{bot}}"
+        },
+        {
+          "name": "unit_modulus_y",
+          "description": "I_y,u divided by the largest horizontal distance to a weld.",
+          "unit": "mm**2",
+          "symbol": "S_y",
+          "symbol_latex": "S_{y}"
+        },
+        {
+          "name": "unit_polar_modulus",
+          "description": "J_u divided by the distance to the farthest weld point.",
+          "unit": "mm**2",
+          "symbol": "S_p",
+          "symbol_latex": "S_{p}"
+        },
+        {
+          "name": "unit_product_of_inertia",
+          "description": "Unit product of inertia (L shape only).",
+          "unit": "mm**3",
+          "symbol": "I_xy,u",
+          "symbol_latex": "I_{\\mathrm{xy},u}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "box: I_x,u = d² (3b + d) / 6 ;  J_u = (b + d)³ / 6",
+          "latex": "\\text{box: } I_{x,u} = \\frac{d^2 (3b + d)}{6}, \\quad J_u = \\frac{(b + d)^3}{6}"
+        },
+        {
+          "text": "two_vertical: I_x,u = d³ / 6 ;  J_u = d (3b² + d²) / 6 ;  two_horizontal: I_x,u = b d² / 2 ;  J_u = b (3d² + b²) / 6",
+          "latex": "\\text{two vertical: } I_{x,u} = \\frac{d^3}{6}, \\ J_u = \\frac{d (3b^2 + d^2)}{6}; \\quad \\text{two horizontal: } I_{x,u} = \\frac{b d^2}{2}, \\ J_u = \\frac{b (3d^2 + b^2)}{6}"
+        },
+        {
+          "text": "c_shape: x̄ = b² / (2b + d) ;  I_x,u = d² (6b + d) / 12 ;  J_u = (2b + d)³ / 12 − b² (b + d)² / (2b + d)",
+          "latex": "\\text{C: } \\bar{x} = \\frac{b^2}{2b + d}, \\ I_{x,u} = \\frac{d^2 (6b + d)}{12}, \\ J_u = \\frac{(2b + d)^3}{12} - \\frac{b^2 (b + d)^2}{2b + d}"
+        },
+        {
+          "text": "circle: I_x,u = π r³ ;  J_u = 2π r³ ;  S = π r²",
+          "latex": "\\text{circle: } I_{x,u} = \\pi r^3, \\quad J_u = 2 \\pi r^3, \\quad S = \\pi r^2"
+        },
+        {
+          "text": "S_x,top = I_x,u / (y_top − ȳ) ;  S_x,bot = I_x,u / (ȳ − y_bot) ;  S_p = J_u / r_max",
+          "latex": "S_{x,top} = \\frac{I_{x,u}}{y_{top} - \\bar{y}}, \\quad S_{x,bot} = \\frac{I_{x,u}}{\\bar{y} - y_{bot}}, \\quad S_p = \\frac{J_u}{r_{\\max}}"
+        }
+      ],
+      "assumptions": [
+        "Each weld is a line with no width and all welds have the same throat thickness.",
+        "The second moment of a weld about its own length axis is neglected."
+      ],
+      "limitations": [
+        "Properties only. For stresses use mechanical/W-03 (any group) or W-17 (circle).",
+        "Other layouts: list the segments in mechanical/W-02."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Treating a weld group as a line (unit-throat section properties), as in O. W. Blodgett, Design of Welded Structures, and Shigley's Mechanical Engineering Design, chapter on welded joints",
+          "license_status": "method_cited",
+          "note": "Textbook method, restated in our own words. Section properties are computed here by direct integration over straight segments, not taken from tables."
+        },
+        {
+          "title": "Plane geometry and statics (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Derived from first principles; see the formulas listed with the calculation."
+        }
+      ],
+      "related": [
+        "mechanical/W-02",
+        "mechanical/W-03",
+        "mechanical/W-06",
+        "mechanical/W-17"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "hand_calculation": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/W-100.yaml"
+      },
+      "group": "welds",
+      "slug": "w-100-weld-group-shapes",
+      "guidance": "Use this for the unit properties of a common weld group (box, C, L, H, two lines, circle) from its width and depth, without listing segments. Divide a moment by the unit modulus to get the force per unit length of weld. For other layouts use mechanical/W-02, for stresses W-03.",
+      "updated": "2026-12-15T15:02:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 111,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/111"
+            }
+          ]
+        }
+      ],
+      "featured_case": "W-100-V4"
+    },
+    {
+      "id": "mechanical/W-101",
+      "name": "Groove weld cross-section from the joint preparation (V, X, bevel, K, U, J)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Cross-section area of a full-penetration groove weld between two plates of equal thickness, from the joint preparation: square, single-V, double-V (X), single-bevel, double-bevel (K), single-U and single-J, with root gap, root face, groove angle, root radius and an optional weld cap. Gives the groove area, the cap area, the top width and the weld metal volume and mass per metre, which feed the filler and cost estimate (mechanical/W-22) and the shrinkage estimate (mechanical/W-800).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "preparation",
+          "description": "Joint preparation. single_v: both plates bevelled from one side; double_v: from both sides, symmetric; single_bevel and double_bevel: only one plate bevelled; single_u and single_j: U groove, or J groove on one plate, with a round bottom.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "square",
+            "single_v",
+            "double_v",
+            "single_bevel",
+            "double_bevel",
+            "single_u",
+            "single_j"
+          ]
+        },
+        {
+          "name": "thickness",
+          "description": "Plate thickness t.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "root_gap",
+          "description": "Root gap (root opening) g between the plates.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "root_face",
+          "description": "Root face (land) f: the unbevelled height at the root, in the middle for double preparations.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "A feather edge (no root face) unless given.",
+            "unit": "mm"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "groove_angle",
+          "description": "Included angle α between the two faces for single_v and double_v; bevel angle β of one face for the other grooved preparations (the U and J side walls). Not used for square.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α, β",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 120.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\mathrm{\\alpha, \\beta}"
+        },
+        {
+          "name": "root_radius",
+          "description": "Radius R at the bottom of a U or J groove.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "reinforcement_height",
+          "description": "Height of the weld cap above the plate surface, on each grooved face (and on the root side of square and double preparations).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No cap unless given; the cap adds weld metal but no strength.",
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{c}"
+        },
+        {
+          "name": "density",
+          "description": "Density of the weld metal.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 1000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20000.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 7850.0,
+            "reason": "Carbon and low-alloy steel; use about 7900 to 8000 kg/m³ for stainless steel and 2700 kg/m³ for aluminium.",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "groove_area",
+          "description": "Area between the plates up to their surfaces, including the root gap.",
+          "unit": "mm**2",
+          "symbol": "A_g",
+          "symbol_latex": "A_{g}"
+        },
+        {
+          "name": "reinforcement_area",
+          "description": "Area of the weld caps, 2/3 × width × height per cap.",
+          "unit": "mm**2",
+          "symbol": "A_c",
+          "symbol_latex": "A_{c}"
+        },
+        {
+          "name": "total_area",
+          "description": "Groove area plus caps.",
+          "unit": "mm**2",
+          "symbol": "A_w",
+          "symbol_latex": "A_{w}"
+        },
+        {
+          "name": "top_width",
+          "description": "Width of the groove at the top surface.",
+          "unit": "mm",
+          "symbol": "w_top",
+          "symbol_latex": "w_{\\mathrm{top}}"
+        },
+        {
+          "name": "bottom_width",
+          "description": "Width at the bottom surface (square and double preparations).",
+          "unit": "mm",
+          "symbol": "w_bot",
+          "symbol_latex": "w_{\\mathrm{bot}}"
+        },
+        {
+          "name": "volume_per_metre",
+          "description": "Weld metal volume per metre of weld.",
+          "unit": "cm**3/m",
+          "symbol": "V/L",
+          "symbol_latex": "\\mathrm{V/L}"
+        },
+        {
+          "name": "mass_per_metre",
+          "description": "Weld metal mass per metre of weld.",
+          "unit": "kg/m",
+          "symbol": "m/L",
+          "symbol_latex": "\\mathrm{m/L}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A_g = g · t + A_groove,  h = t − f",
+          "latex": "A_g = g\\, t + A_{groove}, \\quad h = t - f"
+        },
+        {
+          "text": "single_v: A = h² tan(α/2) ;  double_v: A = 2 (h/2)² tan(α/2) ;  single_bevel: A = h² tan β / 2 ;  double_bevel: A = (h/2)² tan β",
+          "latex": "\\text{V: } h^2 \\tan\\frac{\\alpha}{2}; \\quad \\text{X: } 2 \\left(\\frac{h}{2}\\right)^2 \\tan\\frac{\\alpha}{2}; \\quad \\text{bevel: } \\frac{h^2 \\tan\\beta}{2}; \\quad \\text{K: } \\left(\\frac{h}{2}\\right)^2 \\tan\\beta"
+        },
+        {
+          "text": "single_u: A = π R²/2 + 2R (h − R) + (h − R)² tan β ;  single_j: A = π R²/4 + R (h − R) + (h − R)² tan β / 2",
+          "latex": "\\text{U: } \\frac{\\pi R^2}{2} + 2R (h - R) + (h - R)^2 \\tan\\beta; \\quad \\text{J: } \\frac{\\pi R^2}{4} + R (h - R) + \\frac{(h - R)^2 \\tan\\beta}{2}"
+        },
+        {
+          "text": "A_c = 2/3 · w · h_c per cap ;  A_w = A_g + A_c ;  m/L = ρ · A_w",
+          "latex": "A_c = \\tfrac{2}{3}\\, w\\, h_c \\ \\text{per cap}, \\quad A_w = A_g + A_c, \\quad m/L = \\rho\\, A_w"
+        }
+      ],
+      "assumptions": [
+        "Plates of equal thickness, aligned, with straight bevel faces.",
+        "U and J grooves are idealised as a half (or quarter) circle of radius R at the bottom with straight walls from height R upwards; the real tangent transition adds a little area.",
+        "The cap is a parabolic segment as wide as the groove at the surface; the slight overlap onto the plates is ignored."
+      ],
+      "limitations": [
+        "No allowance for penetration into the plates, back-gouging or spatter; filler to buy also depends on the deposition efficiency (mechanical/W-22, W-700).",
+        "Double preparations are taken as symmetric about mid-thickness."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Plane geometry and statics (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Derived from first principles; see the formulas listed with the calculation."
+        }
+      ],
+      "related": [
+        "mechanical/W-15",
+        "mechanical/W-22",
+        "mechanical/W-700",
+        "mechanical/W-800"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/W-101.yaml"
+      },
+      "group": "welds",
+      "slug": "w-101-groove-weld-geometry",
+      "guidance": "Use this for the weld metal area of a butt weld from its joint preparation (V, X, bevel, K, U, J), with root gap, root face and cap. The area feeds the filler and cost estimate (mechanical/W-22), the travel speed (W-700) and the shrinkage estimate (W-800).",
+      "updated": "2026-12-15T15:02:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 111,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/111"
+            }
+          ]
+        }
+      ],
+      "featured_case": "W-101-V1"
     },
     {
       "id": "mechanical/W-11",
@@ -56289,6 +56927,185 @@
       "featured_case": "W-20-V1"
     },
     {
+      "id": "mechanical/W-200",
+      "name": "Full-strength double fillet weld of a T-joint",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Fillet weld size at which two equal fillet welds, one on each side of a plate welded square to another, carry as much as the plate itself when the plate is pulled along its plane (away from the base). Equates the plate force per unit length, σ_p · t, with the two throats at the weld allowable stress, 2 · a · τ_w. Also gives the strength ratio for a chosen leg size.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "plate_thickness",
+          "description": "Thickness t of the plate that is welded on (the stem of the T).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "plate_allowable_stress",
+          "description": "Allowable (or design) tensile stress of the plate σ_p. No default: it depends on the material and code.",
+          "kind": "quantity",
+          "required": true,
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "MPa"
+          }
+        },
+        {
+          "name": "weld_allowable_stress",
+          "description": "Allowable (or design) stress on the fillet weld throat τ_w, on the same basis as the plate stress. No default.",
+          "kind": "quantity",
+          "required": true,
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "MPa"
+          }
+        },
+        {
+          "name": "leg_size",
+          "description": "Chosen leg size of each fillet, to get the strength ratio. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_throat",
+          "description": "Throat of each fillet for equal strength.",
+          "unit": "mm",
+          "symbol": "a_req",
+          "symbol_latex": "a_{\\mathrm{req}}"
+        },
+        {
+          "name": "required_leg",
+          "description": "Equal leg of each fillet for equal strength, a · √2.",
+          "unit": "mm",
+          "symbol": "z_req",
+          "symbol_latex": "z_{\\mathrm{req}}"
+        },
+        {
+          "name": "leg_to_thickness_ratio",
+          "description": "z_req / t.",
+          "unit": "1"
+        },
+        {
+          "name": "weld_capacity_per_length",
+          "description": "2 · (z / √2) · τ_w for the chosen leg.",
+          "unit": "N/mm"
+        },
+        {
+          "name": "strength_ratio",
+          "description": "Weld capacity / plate capacity for the chosen leg.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "plate_capacity_per_length",
+          "description": "σ_p · t.",
+          "unit": "N/mm"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "a_req = σ_p · t / (2 · τ_w)",
+          "latex": "a_{req} = \\frac{\\sigma_p\\, t}{2\\, \\tau_w}"
+        },
+        {
+          "text": "z_req = √2 · a_req",
+          "latex": "z_{req} = \\sqrt{2}\\, a_{req}"
+        },
+        {
+          "text": "q_w = 2 · (z / √2) · τ_w ;  ratio = q_w / (σ_p · t)",
+          "latex": "q_w = 2 \\frac{z}{\\sqrt{2}} \\tau_w, \\quad \\text{ratio} = \\frac{q_w}{\\sigma_p\\, t}"
+        }
+      ],
+      "assumptions": [
+        "Two equal-leg fillets at 90°, one on each side, over the full length of the plate.",
+        "The plate is loaded in tension along its own plane; the weld throat stress is taken as the force divided by the throat area, whatever its direction, as most machine-design allowable stress rules do.",
+        "No penetration beyond the root is counted."
+      ],
+      "limitations": [
+        "Codes that allow a higher strength for transversely loaded fillets (AISC 360, EN 1993-1-8 directional method) give smaller required welds; use mechanical/W-04, W-10 or W-11 for those checks.",
+        "Bending of the plate about the weld line, and the base plate's own through-thickness strength (lamellar tearing), are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Full-strength fillet welds (welds designed to develop the strength of the connected plate), as treated in O. W. Blodgett, Design of Welded Structures, and machine-design texts on welded joints",
+          "license_status": "method_cited",
+          "note": "Equilibrium of a plate strip and its two welds, restated in our own words."
+        },
+        {
+          "title": "Plane geometry and statics (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Derived from first principles; see the formulas listed with the calculation."
+        }
+      ],
+      "related": [
+        "mechanical/W-01",
+        "mechanical/W-05",
+        "mechanical/W-06",
+        "mechanical/W-11"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/W-200.yaml"
+      },
+      "group": "welds",
+      "slug": "w-200-full-strength-fillet",
+      "guidance": "Use this to size the two fillet welds of a T-joint so that they are as strong as the plate they hold, or to see what fraction of the plate strength a chosen leg size develops. Allowable stresses are yours; for code checks with the transverse strength bonus use mechanical/W-04, W-10 or W-11.",
+      "updated": "2026-12-15T15:02:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 111,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/111"
+            }
+          ]
+        }
+      ],
+      "featured_case": "W-200-V1"
+    },
+    {
       "id": "mechanical/W-21",
       "name": "Intermittent fillet weld: segment pitch",
       "version": "1.0.0",
@@ -57894,7 +58711,7 @@
       "group": "welds",
       "slug": "w-30-weld-group-instantaneous-centre",
       "guidance": "Use this for the strength of a fillet weld group loaded in its plane by an eccentric force by the instantaneous-centre method of AISC 360, which gives more strength than the elastic method. It is part of the hosted service. For the elastic stress, out-of-plane bending or other design codes use mechanical/W-03.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:02:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -57923,7 +58740,7 @@
       "group": "welds",
       "slug": "w-31-hot-spot-fatigue",
       "guidance": "Use this to check a weld toe for fatigue from finite element or strain gauge results when the detail has no clear nominal stress or no matching FAT class. It is part of the hosted service. When a nominal stress and a FAT class exist, mechanical/W-08 is simpler; for weld root failure use W-08 too.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:02:41+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -57970,7 +58787,7 @@
       "group": "welds",
       "slug": "w-32-eurocode-fatigue-check",
       "guidance": "Use this for a fatigue check to Eurocode 3 Part 1-9 when you know the detail category: it handles constant amplitude and load spectra with the partial factors of the code. It is part of the hosted service. For the IIW FAT class method use mechanical/W-08 or W-09.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:02:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58000,7 +58817,7 @@
       "group": "welds",
       "slug": "w-33-fatigue-ratio-misalignment",
       "guidance": "Use this in place of mechanical/W-08 when the weld is stress relieved and the load cycle is partly compressive, or when the plates are offset: it applies the IIW stress ratio enhancement and the misalignment magnification before the fatigue check. It is part of the hosted service.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:02:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58036,7 +58853,7 @@
       "group": "welds",
       "slug": "w-34-effective-notch-stress-fatigue",
       "guidance": "Use this when you have a finite element model with the weld toe or root rounded to a 1 mm radius and want the fatigue life from the peak stress there; it also covers weld root failure. It is part of the hosted service. With nominal stress use mechanical/W-08; with hot-spot stress W-31.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:02:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58073,7 +58890,7 @@
       "group": "welds",
       "slug": "w-35-post-weld-improvement-fatigue",
       "guidance": "Use this to see how much fatigue life grinding, TIG dressing or peening of the weld toe adds to a steel detail under the IIW rules. It is part of the hosted service. The weld root is not improved by these treatments: check it with mechanical/W-08.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:02:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58102,7 +58919,7 @@
       "group": "welds",
       "slug": "w-36-aisc-fatigue-stress-range",
       "guidance": "Use this for fatigue design to the AISC specification when you know the stress category of the detail: it returns the allowable stress range for the number of cycles and the threshold. It is part of the hosted service. For the IIW or Eurocode methods use mechanical/W-08 or W-32.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:02:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58139,7 +58956,7 @@
       "group": "welds",
       "slug": "w-37-combined-normal-shear-fatigue",
       "guidance": "Use this when a weld sees a normal and a shear stress range in the same cycles, for example a shaft-to-flange weld in bending and torsion: it applies the IIW or the Eurocode interaction rule. It is part of the hosted service. With one stress component only use mechanical/W-08 or W-32.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:02:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58175,7 +58992,7 @@
       "group": "welds",
       "slug": "w-38-fatigue-crack-growth-life",
       "guidance": "Use this to estimate how many load cycles a known or assumed crack needs to grow to a critical size, for setting inspection intervals or judging a found flaw. It is part of the hosted service. It uses a constant geometry factor; for design of uncracked welds use mechanical/W-08.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:02:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58204,7 +59021,789 @@
       "group": "welds",
       "slug": "w-39-weld-toe-crack-growth",
       "guidance": "Use this to estimate the life of a crack growing from the toe of a transverse weld, where the weld shape raises the crack driving force of shallow cracks: for fitness-for-service of a found toe crack or inspection intervals. It is part of the hosted service. For a crack away from a weld use mechanical/W-38; for design of uncracked welds mechanical/W-08.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:02:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/W-400",
+      "name": "AISC 360 fillet weld group with longitudinal and transverse welds",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Nominal and available strength of a concentrically loaded group of fillet welds of uniform leg size in which some welds run along the load (longitudinal) and some across it (transverse), by AISC 360 section J2.4: the larger of the plain sum of both strengths, and 0.85 times the longitudinal plus 1.5 times the transverse strength. The second rule credits the higher strength of transverse welds while allowing for their lower deformation capacity. LRFD or ASD.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "electrode_strength",
+          "description": "Classification strength of the filler metal F_EXX, for example 70 ksi (483 MPa) for E70. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_EXX",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 200.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{EXX}"
+        },
+        {
+          "name": "longitudinal_throat",
+          "description": "Effective throat of the longitudinal welds (0.707 × leg for equal legs).",
+          "kind": "quantity",
+          "required": true,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "longitudinal_length",
+          "description": "Total effective length of the welds parallel to the load.",
+          "kind": "quantity",
+          "required": true,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "transverse_throat",
+          "description": "Effective throat of the transverse welds.",
+          "kind": "quantity",
+          "required": true,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "transverse_length",
+          "description": "Total effective length of the welds perpendicular to the load.",
+          "kind": "quantity",
+          "required": true,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: φ = 0.75 against factored loads. ASD: Ω = 2.00 against service loads. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "required_strength",
+          "description": "Force on the group on the same basis (factored for LRFD, service for ASD). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "nominal_longitudinal",
+          "description": "R_nwl = 0.60 F_EXX · A_wel (no directional increase).",
+          "unit": "N",
+          "symbol": "R_nwl",
+          "symbol_latex": "R_{\\mathrm{nwl}}"
+        },
+        {
+          "name": "nominal_transverse",
+          "description": "R_nwt = 0.60 F_EXX · A_wet (no directional increase).",
+          "unit": "N",
+          "symbol": "R_nwt",
+          "symbol_latex": "R_{\\mathrm{nwt}}"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "Larger of the two rules.",
+          "unit": "N",
+          "symbol": "R_n",
+          "symbol_latex": "R_{n}"
+        },
+        {
+          "name": "available_strength",
+          "description": "φ R_n (LRFD) or R_n / Ω (ASD).",
+          "unit": "N"
+        },
+        {
+          "name": "governing_rule",
+          "description": "1 when the plain sum governs, 2 when the 0.85 / 1.5 rule governs.",
+          "unit": "1"
+        },
+        {
+          "name": "utilization",
+          "description": "required_strength / available_strength (only when it is given).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "nominal_sum_rule",
+          "description": "R_nwl + R_nwt.",
+          "unit": "N"
+        },
+        {
+          "name": "nominal_combined_rule",
+          "description": "0.85 R_nwl + 1.5 R_nwt.",
+          "unit": "N"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "R_nwl = 0.60 · F_EXX · A_wel ;  R_nwt = 0.60 · F_EXX · A_wet",
+          "latex": "R_{nwl} = 0.60\\, F_{EXX}\\, A_{wel}, \\quad R_{nwt} = 0.60\\, F_{EXX}\\, A_{wet}"
+        },
+        {
+          "text": "R_n = max( R_nwl + R_nwt ;  0.85 · R_nwl + 1.5 · R_nwt )",
+          "latex": "R_n = \\max\\left(R_{nwl} + R_{nwt},\\ 0.85\\, R_{nwl} + 1.5\\, R_{nwt}\\right)"
+        },
+        {
+          "text": "LRFD: φ R_n, φ = 0.75 ;  ASD: R_n / Ω, Ω = 2.00",
+          "latex": "\\text{LRFD: } \\phi R_n,\\ \\phi = 0.75; \\quad \\text{ASD: } R_n / \\Omega,\\ \\Omega = 2.00"
+        }
+      ],
+      "assumptions": [
+        "The group is loaded concentrically (no moment) and all welds have the same leg size.",
+        "Longitudinal welds are parallel and transverse welds perpendicular to the load; welds at other angles are not covered."
+      ],
+      "limitations": [
+        "Weld metal only: the base metal along the fusion faces must be checked separately.",
+        "AISC 360-22 does not allow the directional increase for welds on the ends of square HSS members; use the plain sum (or mechanical/W-11 with load_angle 0) there.",
+        "Eccentric groups need the elastic method (mechanical/W-03) or the instantaneous-centre method (hosted mechanical/W-30)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J (welds), and AWS D1.1 Structural Welding Code — Steel",
+          "license_status": "method_cited",
+          "publisher": "AISC / AWS",
+          "note": "Nominal weld metal strength, directional strength increase and resistance and safety factors. Method cited; text and tables not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/W-11",
+        "mechanical/W-01",
+        "mechanical/W-03",
+        "mechanical/W-30"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/W-400.yaml"
+      },
+      "group": "welds",
+      "slug": "w-400-aisc-weld-group-combination",
+      "guidance": "Use this for an AISC 360 check of a concentrically loaded lap or end connection with fillet welds both along and across the load: it takes the larger of the plain sum and the 0.85 / 1.5 rule. For a single weld line use mechanical/W-11.",
+      "updated": "2026-12-15T15:02:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 111,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/111"
+            }
+          ]
+        }
+      ],
+      "featured_case": "W-400-V1"
+    },
+    {
+      "id": "mechanical/W-600",
+      "name": "Fatigue check of a welded joint (BS 7608)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Fatigue assessment of a welded steel joint by the S-N curves of BS 7608: the design curve is the mean curve of the joint class shifted down by d standard deviations of log N (d = 2 is the usual design curve). Constant amplitude ranges below S0, the stress at 10⁷ cycles, do no damage; for variable amplitude the curve continues below S0 with slope m + 2. Gives the Miner damage sum, the life, the knee stress and the strength at 2·10⁶ cycles, with the thickness correction for thick joints. The class constants (m, log C0, standard deviation) are inputs.",
+      "methods": [
+        "BS 7608:2014+A1:2015, Guide to fatigue design and assessment of steel products"
+      ],
+      "related": [
+        "mechanical/W-08",
+        "mechanical/W-09",
+        "mechanical/W-32",
+        "mechanical/W-601"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "welds",
+      "slug": "w-600-bs7608-fatigue-check",
+      "guidance": "Use this for the fatigue life of a welded steel joint designed to BS 7608, with the joint class constants and a stress spectrum. It is part of the hosted service. The class constants are given with the class, not looked up.",
+      "updated": "2026-12-15T15:02:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/W-601",
+      "name": "Fatigue check of a welded detail (DNV-RP-C203)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Fatigue damage of a welded or plain steel detail by the S-N curves of DNV-RP-C203, for offshore and other structures: a two-slope curve (in air or in seawater with cathodic protection) or the single-slope curve for free corrosion, with the thickness effect (t/t_ref)^k, a stress concentration factor and the design fatigue factor DFF. Gives the Miner damage sum, D·DFF, the knee of the curve and the strength at 10⁷ cycles. The curve constants of the detail class (B1 to W3, T) are inputs.",
+      "methods": [
+        "DNV-RP-C203, Fatigue design of offshore steel structures"
+      ],
+      "related": [
+        "mechanical/W-08",
+        "mechanical/W-31",
+        "mechanical/W-32",
+        "mechanical/W-600"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "welds",
+      "slug": "w-601-dnv-fatigue-check",
+      "guidance": "Use this for offshore and marine steel details checked to DNV-RP-C203: in air, in seawater with cathodic protection or in free corrosion, with the design fatigue factor. It is part of the hosted service. The curve constants are inputs.",
+      "updated": "2026-12-15T15:02:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/W-602",
+      "name": "Fatigue check of steel members and connections (GB 50017-2017)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Fatigue check by chapter 16 of the Chinese steel design standard GB 50017-2017: first the quick check against the stress range at 10⁸ cycles, then the allowable stress range [Δσ] for the number of cycles (slope β up to 5·10⁶ cycles, β + 2 up to 10⁸, cut-off beyond) for constant amplitude, or the equivalent stress range at 2·10⁶ cycles for variable amplitude. Normal stress (categories Z1 to Z14) and shear (J1 to J3). The category constants C and β and the thickness factor γ_t are inputs.",
+      "methods": [
+        "GB 50017-2017 钢结构设计标准 (Standard for design of steel structures), chapter 16 fatigue"
+      ],
+      "related": [
+        "mechanical/W-16",
+        "mechanical/W-24",
+        "mechanical/W-32",
+        "mechanical/W-600"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "welds",
+      "slug": "w-602-gb50017-fatigue-check",
+      "guidance": "Use this for the fatigue check of steel members and connections to GB 50017-2017 chapter 16, for constant or variable amplitude. It is part of the hosted service. The category constants C and β are inputs.",
+      "updated": "2026-12-15T15:02:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/W-603",
+      "name": "Root fatigue of load-carrying fillet welds (cruciform and T joints)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Fatigue of a cruciform or T joint where the load passes through two fillet welds (one on each side of the loaded plate): the stress range on the weld throat, Δσ_w = Δσ·t/(2a), is checked against the root detail category (36 in EN 1993-1-9 and IIW) on the EN 1993-1-9 curve, and, when a toe category is given, the toe is checked with the plate stress so that the governing failure mode is found. Also gives the throat needed for toe failure to govern. Partial penetration adds to the throat.",
+      "methods": [
+        "EN 1993-1-9, Eurocode 3: Design of steel structures — Part 1-9: Fatigue"
+      ],
+      "related": [
+        "mechanical/W-08",
+        "mechanical/W-32",
+        "mechanical/W-33",
+        "mechanical/W-37"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "welds",
+      "slug": "w-603-fillet-weld-root-fatigue",
+      "guidance": "Use this when the load of a cruciform or T joint passes through fillet welds, to see whether the weld root or the toe fails first in fatigue and how large the throat must be. It is part of the hosted service.",
+      "updated": "2026-12-15T15:02:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/W-660",
+      "name": "Failure assessment diagram for a crack-like flaw (BS 7910 Option 1 / API 579 Level 2)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Places a crack-like flaw on the failure assessment diagram: K_r from the primary and secondary stress intensity factors over the fracture toughness, with the plasticity interaction factor ρ, and L_r from the reference stress over the yield strength. Uses the Option 1 curve of BS 7910 (the Level 2 curve of API 579-1) with the cut-off L_r,max, says whether the flaw is acceptable, and gives the factor on the primary loads that brings the point onto the curve. Stress intensity factors and the reference stress are inputs from the flaw and geometry solutions.",
+      "methods": [
+        "BS 7910:2019, Guide to methods for assessing the acceptability of flaws in metallic structures"
+      ],
+      "related": [
+        "mechanical/W-38",
+        "mechanical/W-39"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "welds",
+      "slug": "w-660-failure-assessment-diagram",
+      "guidance": "Use this to decide whether a crack found in a weld or a component is acceptable, by the failure assessment diagram of BS 7910 Option 1 or API 579-1 Level 2, once the stress intensity factors and reference stress of the flaw are known. It is part of the hosted service.",
+      "updated": "2026-12-15T15:02:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/W-700",
+      "name": "Deposition rate and bead size from wire feed and travel speed",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mass balance of a continuous-wire process (GMAW/MIG-MAG, FCAW, SAW): the melting rate of the wire from its diameter and feed speed, the deposition rate with the deposition efficiency, the cross-section of weld metal laid per pass at a given travel speed, and the travel speed needed for a target bead area (for example the fillet or groove area from mechanical/W-101).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "wire_diameter",
+          "description": "Diameter of the filler wire d_w.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{w}"
+        },
+        {
+          "name": "wire_feed_speed",
+          "description": "Wire feed speed v_f.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_f",
+          "unit": "m/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 50.0,
+            "unit": "m/min"
+          },
+          "symbol_latex": "v_{f}"
+        },
+        {
+          "name": "deposition_efficiency",
+          "description": "Fraction of the melted wire that ends up in the weld (the rest is spatter, fume and slag). No default: it depends strongly on the process, wire type and settings; take it from the wire maker or a test.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "η_{d}"
+        },
+        {
+          "name": "travel_speed",
+          "description": "Travel speed of the torch along the joint. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_s",
+          "unit": "mm/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500.0,
+            "unit": "mm/s"
+          },
+          "symbol_latex": "v_{s}"
+        },
+        {
+          "name": "target_area",
+          "description": "Weld metal cross-section to lay in one pass, to get the travel speed needed. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_target",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10000.0,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{target}}"
+        },
+        {
+          "name": "density",
+          "description": "Density of the wire.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 1000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20000.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 7850.0,
+            "reason": "Carbon and low-alloy steel wire; use about 7900 to 8000 kg/m³ for stainless and 2700 kg/m³ for aluminium.",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "melting_rate",
+          "description": "Mass of wire melted per hour of arc time.",
+          "unit": "kg/h",
+          "symbol": "ṁ_m",
+          "symbol_latex": "\\dot{m}_m"
+        },
+        {
+          "name": "deposition_rate",
+          "description": "Mass deposited in the weld per hour of arc time.",
+          "unit": "kg/h",
+          "symbol": "ṁ_d",
+          "symbol_latex": "\\dot{m}_d"
+        },
+        {
+          "name": "bead_area",
+          "description": "Weld metal cross-section laid per pass at the travel speed.",
+          "unit": "mm**2",
+          "symbol": "A_b",
+          "symbol_latex": "A_{b}"
+        },
+        {
+          "name": "deposit_per_metre",
+          "description": "Weld metal mass per metre of pass.",
+          "unit": "kg/m"
+        },
+        {
+          "name": "travel_speed_for_target",
+          "description": "Travel speed that lays the target area.",
+          "unit": "mm/s",
+          "symbol": "v_s,req",
+          "symbol_latex": "v_{s,\\mathrm{req}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "wire_area",
+          "description": "Cross-section of the wire, π d_w² / 4.",
+          "unit": "mm**2",
+          "symbol": "A_w",
+          "symbol_latex": "A_{w}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ṁ_m = ρ · (π d_w² / 4) · v_f ;  ṁ_d = η_d · ṁ_m",
+          "latex": "\\dot{m}_m = \\rho\\, \\frac{\\pi d_w^2}{4}\\, v_f, \\quad \\dot{m}_d = \\eta_d\\, \\dot{m}_m"
+        },
+        {
+          "text": "A_b = η_d · (π d_w² / 4) · v_f / v_s",
+          "latex": "A_b = \\frac{\\eta_d\\, \\pi d_w^2 v_f}{4\\, v_s}"
+        },
+        {
+          "text": "v_s,req = η_d · (π d_w² / 4) · v_f / A_target",
+          "latex": "v_{s,req} = \\frac{\\eta_d\\, \\pi d_w^2 v_f}{4\\, A_{target}}"
+        }
+      ],
+      "assumptions": [
+        "Solid wire of full cross-section; for flux-cored or metal-cored wire, the deposition efficiency must also account for the fill ratio and slag.",
+        "Steady conditions: the deposit is spread evenly along the pass."
+      ],
+      "limitations": [
+        "Arc time only; for working time and cost use mechanical/W-22 with the operating factor.",
+        "The bead area includes the metal that ends up below the plate surface by penetration only as far as it came from the wire; melted base metal is not counted."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Plane geometry and statics (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Derived from first principles; see the formulas listed with the calculation."
+        }
+      ],
+      "related": [
+        "mechanical/W-101",
+        "mechanical/W-15",
+        "mechanical/W-22",
+        "mechanical/W-14"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/W-700.yaml"
+      },
+      "group": "welds",
+      "slug": "w-700-deposition-rate",
+      "guidance": "Use this for a wire process (MIG/MAG, flux-cored, submerged arc): how many kilograms per hour the wire feed deposits, how big a bead it lays at a travel speed, or how fast to travel for a target area. The deposition efficiency is yours to give.",
+      "updated": "2026-12-15T15:02:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 111,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/111"
+            }
+          ]
+        }
+      ],
+      "featured_case": "W-700-V1"
+    },
+    {
+      "id": "mechanical/W-800",
+      "name": "Transverse shrinkage of a butt weld (empirical)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Estimate of how much a butt-welded steel plate shortens across the weld when it cools: two tenths of the weld cross-section divided by the plate thickness, plus one twentieth of the root opening. Use it to add a shrinkage allowance to the cut length of parts that are butt welded, or to sum the shrinkage of several parallel welds. The weld area comes from mechanical/W-101 or W-15.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "weld_area",
+          "description": "Cross-section area of the weld metal A_w, cap included (from mechanical/W-101 or W-15).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_w",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000.0,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{w}"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Plate thickness t.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 300.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "root_opening",
+          "description": "Root opening (root gap) d.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "weld_count",
+          "description": "Number of parallel butt welds across the length considered, to sum their shrinkage.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "One weld unless given.",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "transverse_shrinkage",
+          "description": "Shrinkage across one weld.",
+          "unit": "mm",
+          "symbol": "S_t",
+          "symbol_latex": "S_{t}"
+        },
+        {
+          "name": "total_shrinkage",
+          "description": "n · S_t.",
+          "unit": "mm",
+          "symbol": "S_total",
+          "symbol_latex": "S_{\\mathrm{total}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "area_term",
+          "description": "0.2 · A_w / t.",
+          "unit": "mm"
+        },
+        {
+          "name": "gap_term",
+          "description": "0.05 · d.",
+          "unit": "mm"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "S_t = 0.2 · A_w / t + 0.05 · d",
+          "latex": "S_t = 0.2\\, \\frac{A_w}{t} + 0.05\\, d"
+        },
+        {
+          "text": "S_total = n · S_t",
+          "latex": "S_{total} = n\\, S_t"
+        }
+      ],
+      "assumptions": [
+        "Carbon or low-alloy steel plates, free to move across the weld (not restrained).",
+        "Arc welding with ordinary heat input and full-penetration butt welds."
+      ],
+      "limitations": [
+        "Empirical: expect scatter of the order of ±30 % or more; restraint reduces the shrinkage and builds up residual stress instead.",
+        "Transverse shrinkage only: longitudinal shrinkage and angular distortion are other calculations.",
+        "Not for fillet welds, aluminium or stainless steel without correction."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Empirical estimate of transverse shrinkage of butt welds in steel from the weld cross-section, plate thickness and root opening (after Spraragen and Ettinger), as given in O. W. Blodgett, Design of Welded Structures, section on shrinkage and distortion",
+          "license_status": "method_cited",
+          "note": "Restated in our own words. The relation is dimensionally consistent, so it holds in any consistent length unit. Cross-checked against the general shrinkage allowances published by TWI (1.5 to 3 mm per 60° V butt weld)."
+        }
+      ],
+      "related": [
+        "mechanical/W-101",
+        "mechanical/W-15",
+        "mechanical/W-14"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/W-800.yaml"
+      },
+      "group": "welds",
+      "slug": "w-800-transverse-shrinkage",
+      "guidance": "Use this for a shrinkage allowance across a steel butt weld from its weld area, plate thickness and root opening. It is an empirical estimate with wide scatter; restraint reduces the shrinkage.",
+      "updated": "2026-12-15T15:02:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 111,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/111"
+            }
+          ]
+        }
+      ],
+      "featured_case": "W-800-V1"
+    },
+    {
+      "id": "mechanical/W-900",
+      "name": "Nozzle attachment weld strength paths (ASME VIII-1 UG-41)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Checks the welds that attach a set-in nozzle (with or without a reinforcing pad) to a pressure vessel shell along the failure paths of ASME VIII-1 UG-41: the total load W the reinforcement must carry, the load along each path, and the strength of each path from fillet welds in shear (0.49 S), groove welds in tension (0.74 S) and the nozzle wall in shear (0.70 S_n), each over half the circumference. The reinforcement areas of UG-37 are inputs.",
+      "methods": [
+        "ASME Boiler and Pressure Vessel Code, Section VIII Division 1, UG-41 (strength of reinforcement), UW-15 and Nonmandatory Appendix L (examples)"
+      ],
+      "related": [
+        "mechanical/B-800",
+        "mechanical/W-01"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "welds",
+      "slug": "w-900-nozzle-weld-strength-paths",
+      "guidance": "Use this after the reinforcement areas of a pressure vessel nozzle are known, to check that the attachment welds and nozzle wall can carry the reinforcement load along every failure path of ASME VIII-1 UG-41. It is part of the hosted service.",
+      "updated": "2026-12-15T15:02:41+00:00",
       "changes": [
         {
           "version": "1.0.0",

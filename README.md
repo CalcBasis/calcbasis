@@ -81,6 +81,8 @@ done in the open: if a result looks wrong, report it with the `report_issue` too
 | `mechanical/W-06` | Required fillet weld size for a weld group |
 | `mechanical/W-07` | Carbon equivalents (CE, CET, Pcm) and preheat temperature |
 | `mechanical/W-10` | Fillet weld resistance, simplified method (EN 1993-1-8) |
+| `mechanical/W-100` | Weld group properties of common shapes (box, C, L, H, parallel lines, circle) |
+| `mechanical/W-101` | Groove weld cross-section from the joint preparation (V, X, bevel, K, U, J) |
 | `mechanical/W-11` | Fillet weld strength per unit length (AISC 360 / AWS D1.1) |
 | `mechanical/W-12` | Fillet weld size and length rules (EN 1993-1-8) |
 | `mechanical/W-13` | Partial-penetration groove weld: effective throat and strength (AISC 360) |
@@ -91,6 +93,7 @@ done in the open: if a result looks wrong, report it with the `report_issue` too
 | `mechanical/W-18` | Shear flow in a built-up beam and load on its welds |
 | `mechanical/W-19` | Fillet weld in a skewed T-joint: throat from leg and dihedral angle |
 | `mechanical/W-20` | Plug and slot welds: shear strength (AISC 360) |
+| `mechanical/W-200` | Full-strength double fillet weld of a T-joint |
 | `mechanical/W-21` | Intermittent fillet weld: segment pitch |
 | `mechanical/W-22` | Welding time and cost from weld metal mass |
 | `mechanical/W-23` | Fatigue class (FAT) of common welded details, nominal stress method (IIW data) |
@@ -98,6 +101,9 @@ done in the open: if a result looks wrong, report it with the `report_issue` too
 | `mechanical/W-25` | Flare groove weld: effective throat and strength (AISC 360) |
 | `mechanical/W-26` | Circular-arc weld line: length, centroid, section properties |
 | `mechanical/W-27` | Fillet weld resistance to EN 1993-1-8:2024, with the filler metal alternative for S460 and above |
+| `mechanical/W-400` | AISC 360 fillet weld group with longitudinal and transverse welds |
+| `mechanical/W-700` | Deposition rate and bead size from wire feed and travel speed |
+| `mechanical/W-800` | Transverse shrinkage of a butt weld (empirical) |
 
 Inputs, outputs, limits, sources and verification cases of every calculation are in the
 [capability catalog](CATALOG.md) ([`catalog.json`](catalog.json) for programs). The catalog also lists the

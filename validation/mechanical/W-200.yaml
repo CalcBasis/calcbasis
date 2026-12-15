@@ -1,0 +1,62 @@
+calculation: mechanical/W-200
+cases:
+  - id: W-200-V1
+    title: 10 mm plate, 160 MPa plate, 96 MPa weld, 8 mm legs
+    kind: hand_calculation
+    source: >-
+      Hand calculation. a = 10 × 160 / (2 × 96) = 8.3333 mm, z = 8.3333 × √2 = 11.785 mm (1.1785 t).
+      With 8 mm legs: 2 × 8/√2 × 96 = 1 086.12 N/mm against 1 600 N/mm, ratio 0.67882.
+    inputs:
+      plate_thickness: {value: 10, unit: mm}
+      plate_allowable_stress: {value: 160, unit: MPa}
+      weld_allowable_stress: {value: 96, unit: MPa}
+      leg_size: {value: 8, unit: mm}
+    expect:
+      warnings: [weld_weaker_than_plate, consider_groove_weld]
+      results:
+        required_throat: {value: 8.333333, unit: mm, rel_tol: 1.0e-6}
+        required_leg: {value: 11.78511, unit: mm, rel_tol: 1.0e-6}
+        plate_capacity_per_length: {value: 1600, unit: N/mm, rel_tol: 1.0e-12}
+        strength_ratio: {value: 0.6788225, unit: "1", rel_tol: 1.0e-6}
+  - id: W-200-V2
+    title: Weld allowable twice the plate's (small fillets suffice)
+    kind: hand_calculation
+    source: "a = 12 × 100 / (2 × 200) = 3 mm, z = 4.2426 mm; leg 5 mm gives 2 × 3.5355 × 200 / 1 200 = 1.1785."
+    inputs:
+      plate_thickness: {value: 12, unit: mm}
+      plate_allowable_stress: {value: 100, unit: MPa}
+      weld_allowable_stress: {value: 200, unit: MPa}
+      leg_size: {value: 5, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_throat: {value: 3, unit: mm, rel_tol: 1.0e-12}
+        required_leg: {value: 4.242641, unit: mm, rel_tol: 1.0e-6}
+        strength_ratio: {value: 1.178511, unit: "1", rel_tol: 1.0e-6}
+  - id: W-200-V3
+    title: Leg exactly equal to the plate thickness (no groove warning)
+    kind: boundary
+    source: "σ_p / τ_w = √2: a = t / √2, z = t exactly; the warning starts only above z = t."
+    inputs:
+      plate_thickness: {value: 10, unit: mm}
+      plate_allowable_stress: {value: 141.4213562373095, unit: MPa}
+      weld_allowable_stress: {value: 100, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        required_leg: {value: 10, unit: mm, rel_tol: 1.0e-9}
+  - id: W-200-V4
+    title: Missing weld allowable stress is refused
+    kind: reject
+    inputs:
+      plate_thickness: {value: 10, unit: mm}
+      plate_allowable_stress: {value: 160, unit: MPa}
+    expect_error: missing_input
+  - id: W-200-V5
+    title: Zero plate thickness is refused
+    kind: reject
+    inputs:
+      plate_thickness: {value: 0, unit: mm}
+      plate_allowable_stress: {value: 160, unit: MPa}
+      weld_allowable_stress: {value: 96, unit: MPa}
+    expect_error: out_of_scope

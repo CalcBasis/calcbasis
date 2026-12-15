@@ -30,12 +30,14 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/B-28` 1.0.0 · added · First release. ([#28](https://github.com/CalcBasis/calcbasis/pull/28))
 - `mechanical/B-29` 1.0.0 · added · First release. ([#28](https://github.com/CalcBasis/calcbasis/pull/28))
 - `mechanical/B-30` 1.0.0 · added · First release.
+- `mechanical/B-300` 1.0.0 · added · First release.
 - `mechanical/B-31` 1.0.0 · added · First release.
 - `mechanical/B-32` 1.0.0 · added · First release.
 - `mechanical/B-33` 1.0.0 · added · First release.
 - `mechanical/B-33` 1.0.0 · verification · Formula review: effective seating width, gasket reaction diameter, the bolt loads W_m1 and W_m2, the required bolt area and the flange design bolt load compared with a published worked calculation to ASME VIII-1 Appendix 2. No value changed.
 - `mechanical/B-34` 1.0.0 · added · First release.
 - `mechanical/B-35` 1.0.0 · added · First release.
+- `mechanical/B-400` 1.0.0 · added · First release.
 - `mechanical/B-50` 1.0.0 · added · First release. ([#30](https://github.com/CalcBasis/calcbasis/pull/30))
 - `mechanical/B-51` 1.0.0 · added · First release. ([#30](https://github.com/CalcBasis/calcbasis/pull/30))
 - `mechanical/B-52` 1.0.0 · added · First release. ([#31](https://github.com/CalcBasis/calcbasis/pull/31))
@@ -58,6 +60,9 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/B-704` 1.0.0 · added · First release. ([#107](https://github.com/CalcBasis/calcbasis/pull/107))
 - `mechanical/B-705` 1.0.0 · added · First release. ([#107](https://github.com/CalcBasis/calcbasis/pull/107))
 - `mechanical/B-706` 1.0.0 · added · First release. ([#107](https://github.com/CalcBasis/calcbasis/pull/107))
+- `mechanical/B-800` 1.0.0 · added · First release.
+- `mechanical/B-801` 1.0.0 · added · First release.
+- `mechanical/B-950` 1.0.0 · added · First release.
 - `mechanical/P-101` 1.0.0 · added · First release. ([#47](https://github.com/CalcBasis/calcbasis/pull/47))
 - `mechanical/P-102` 1.0.0 · added · First release. ([#47](https://github.com/CalcBasis/calcbasis/pull/47))
 - `mechanical/P-103` 1.0.0 · added · First release. ([#93](https://github.com/CalcBasis/calcbasis/pull/93))
@@ -230,6 +235,8 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/P-915` 1.0.0 · added · First release. ([#77](https://github.com/CalcBasis/calcbasis/pull/77))
 - `mechanical/P-916` 1.0.0 · added · First release. ([#92](https://github.com/CalcBasis/calcbasis/pull/92))
 - `mechanical/W-08` 1.0.0 · verification · Constants review: slopes 3 and 5, knee points at 10⁷ and 10⁸ cycles, slope 22 beyond the knee, the 25 mm reference thickness and the limit of 1.5·f_y on the nominal stress range compared with the public text of the IIW recommendations (IIW-1823-07). No value changed.
+- `mechanical/W-100` 1.0.0 · added · First release. ([#111](https://github.com/CalcBasis/calcbasis/pull/111))
+- `mechanical/W-101` 1.0.0 · added · First release. ([#111](https://github.com/CalcBasis/calcbasis/pull/111))
 - `mechanical/W-13` 1.0.0 · added · First release. ([#29](https://github.com/CalcBasis/calcbasis/pull/29))
 - `mechanical/W-16` 1.0.0 · added · First release. ([#28](https://github.com/CalcBasis/calcbasis/pull/28))
 - `mechanical/W-16` 1.0.1 · change · New warning long_weld when the effective length is more than 60 leg sizes. Reason: GB 50017 reduces the strength of long side fillet welds in lap joints. The calculation does not apply that reduction and did not say so in the result. Effect on results: Numbers unchanged. Results for welds longer than 60 leg sizes now carry a warning. ([#48](https://github.com/CalcBasis/calcbasis/pull/48))
@@ -238,6 +245,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/W-18` 1.0.0 · added · First release. ([#29](https://github.com/CalcBasis/calcbasis/pull/29))
 - `mechanical/W-19` 1.0.0 · added · First release. ([#32](https://github.com/CalcBasis/calcbasis/pull/32))
 - `mechanical/W-20` 1.0.0 · added · First release. ([#32](https://github.com/CalcBasis/calcbasis/pull/32))
+- `mechanical/W-200` 1.0.0 · added · First release. ([#111](https://github.com/CalcBasis/calcbasis/pull/111))
 - `mechanical/W-21` 1.0.0 · added · First release. ([#32](https://github.com/CalcBasis/calcbasis/pull/32))
 - `mechanical/W-22` 1.0.0 · added · First release. ([#33](https://github.com/CalcBasis/calcbasis/pull/33))
 - `mechanical/W-23` 1.0.0 · added · First release. ([#43](https://github.com/CalcBasis/calcbasis/pull/43))
@@ -262,6 +270,15 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/W-37` 1.0.0 · verification · Constants review: the comparison values CV of the IIW interaction formula (1.0 proportional, 0.5 non-proportional for steel, 1.0 for aluminium) and the Eurocode exponents 3 and 5 compared with a published review paper. No value changed.
 - `mechanical/W-38` 1.0.0 · added · First release.
 - `mechanical/W-39` 1.0.0 · added · First release.
+- `mechanical/W-400` 1.0.0 · added · First release. ([#111](https://github.com/CalcBasis/calcbasis/pull/111))
+- `mechanical/W-600` 1.0.0 · added · First release.
+- `mechanical/W-601` 1.0.0 · added · First release.
+- `mechanical/W-602` 1.0.0 · added · First release.
+- `mechanical/W-603` 1.0.0 · added · First release.
+- `mechanical/W-660` 1.0.0 · added · First release.
+- `mechanical/W-700` 1.0.0 · added · First release. ([#111](https://github.com/CalcBasis/calcbasis/pull/111))
+- `mechanical/W-800` 1.0.0 · added · First release. ([#111](https://github.com/CalcBasis/calcbasis/pull/111))
+- `mechanical/W-900` 1.0.0 · added · First release.
 
 ## 2026-12-14
 
