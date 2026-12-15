@@ -1,0 +1,66 @@
+calculation: mechanical/P-327
+cases:
+  - id: P-327-V1
+    title: Sand slurry in a 300 mm line
+    kind: hand_calculation
+    source: >-
+      s = 2650/1000 = 2.65. √(2 x 9.80665 x 0.3 x 1.65) = 3.11586 m/s; with F_L = 1.2 the deposition velocity is
+      3.73903 m/s. At C_v = 0.15 the slurry density is 0.15 x 2650 + 0.85 x 1000 = 1247.5 kg/m³ and the mass
+      concentration 397.5/1247.5 = 0.318637. Flow at V_L: 3.73903 x π/4 x 0.3² x 3600 = 951.468 m³/h. The
+      design velocity of 3.5 m/s is 0.936 of V_L, so solids would settle.
+    inputs:
+      inside_diameter: {value: 300, unit: mm}
+      solids_density: {value: 2650, unit: kg/m**3}
+      liquid_density: {value: 1000, unit: kg/m**3}
+      durand_coefficient: {value: 1.2, unit: "1"}
+      volume_concentration: {value: 0.15, unit: "1"}
+      velocity: {value: 3.5, unit: m/s}
+    expect:
+      warnings: [below_deposition_velocity]
+      results:
+        deposition_velocity: {value: 3.73903, unit: m/s, rel_tol: 1.0e-5}
+        slurry_density: {value: 1247.5, unit: kg/m**3, rel_tol: 1.0e-9}
+        mass_concentration: {value: 0.318637, unit: "1", rel_tol: 1.0e-5}
+        minimum_flow: {value: 951.468, unit: m**3/h, rel_tol: 1.0e-5}
+        velocity_ratio: {value: 0.936071, unit: "1", rel_tol: 1.0e-5}
+  - id: P-327-V2
+    title: Deposition velocity only
+    kind: hand_calculation
+    source: V_L = 1.2 x √(2 x 9.80665 x 0.3 x 1.65) = 3.73903 m/s.
+    inputs:
+      inside_diameter: {value: 300, unit: mm}
+      solids_density: {value: 2650, unit: kg/m**3}
+      liquid_density: {value: 1000, unit: kg/m**3}
+      durand_coefficient: {value: 1.2, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        deposition_velocity: {value: 3.73903, unit: m/s, rel_tol: 1.0e-5}
+  - id: P-327-B1
+    title: Concentration at the 60 % limit
+    kind: boundary
+    source: >-
+      C_v = 0.6 is the largest value accepted and is above the 30 % at which the warning is given.
+      ρ_m = 0.6 x 2650 + 0.4 x 1000 = 1990 kg/m³, C_w = 1590/1990 = 0.798995.
+    inputs:
+      inside_diameter: {value: 300, unit: mm}
+      solids_density: {value: 2650, unit: kg/m**3}
+      liquid_density: {value: 1000, unit: kg/m**3}
+      durand_coefficient: {value: 1.2, unit: "1"}
+      volume_concentration: {value: 0.6, unit: "1"}
+      velocity: {value: 5, unit: m/s}
+    expect:
+      warnings: [high_concentration]
+      results:
+        slurry_density: {value: 1990.0, unit: kg/m**3, rel_tol: 1.0e-9}
+        mass_concentration: {value: 0.798995, unit: "1", rel_tol: 1.0e-5}
+  - id: P-327-R1
+    title: Solids lighter than the liquid are refused
+    kind: reject
+    source: Particles lighter than the carrier float and do not settle.
+    inputs:
+      inside_diameter: {value: 300, unit: mm}
+      solids_density: {value: 900, unit: kg/m**3}
+      liquid_density: {value: 1000, unit: kg/m**3}
+      durand_coefficient: {value: 1.2, unit: "1"}
+    expect_error: invalid_value

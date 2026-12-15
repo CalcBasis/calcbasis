@@ -1,0 +1,56 @@
+calculation: mechanical/P-421
+cases:
+  - id: P-421-V1
+    title: Natural gas let-down from 70 to 25 bar
+    kind: hand_calculation
+    source: >-
+      Δp = 7000 − 2500 kPa = 45 bar. With μ_JT = 0.5 K/bar, ΔT = −22.5 K and T₂ = 15 − 22.5 = −7.5 °C, below
+      freezing, so the warning is given.
+    inputs:
+      upstream_pressure: {value: 7000, unit: kPa}
+      downstream_pressure: {value: 2500, unit: kPa}
+      upstream_temperature: {value: 15, unit: degC}
+      joule_thomson_coefficient: {value: 0.5, unit: K/bar}
+    expect:
+      warnings: [below_freezing]
+      results:
+        downstream_temperature: {value: -7.5, unit: degC, abs_tol: 1.0e-9}
+        temperature_change: {value: -22.5, unit: delta_degC, abs_tol: 1.0e-9}
+  - id: P-421-V2
+    title: Compressed air vented to atmosphere
+    kind: hand_calculation
+    source: Δp = (800 − 101.325)/100 = 6.98675 bar; ΔT = −0.22 x 6.98675 = −1.53709 K; T₂ = 18.4629 °C.
+    inputs:
+      upstream_pressure: {value: 800, unit: kPa}
+      downstream_pressure: {value: 101.325, unit: kPa}
+      upstream_temperature: {value: 20, unit: degC}
+      joule_thomson_coefficient: {value: 0.22, unit: K/bar}
+    expect:
+      no_warnings: true
+      results:
+        downstream_temperature: {value: 18.46291, unit: degC, abs_tol: 1.0e-4}
+  - id: P-421-B1
+    title: Hydrogen-like negative coefficient over a large drop
+    kind: boundary
+    source: >-
+      A negative coefficient warms the gas: −(−0.03) x 100 bar = +3 K. The 100 bar drop is above the 50 bar
+      at which a single mean coefficient is flagged.
+    inputs:
+      upstream_pressure: {value: 20000, unit: kPa}
+      downstream_pressure: {value: 10000, unit: kPa}
+      upstream_temperature: {value: 25, unit: degC}
+      joule_thomson_coefficient: {value: -0.03, unit: K/bar}
+    expect:
+      warnings: [large_pressure_drop]
+      results:
+        downstream_temperature: {value: 28.0, unit: degC, abs_tol: 1.0e-9}
+  - id: P-421-R1
+    title: Pressure rising across the throttle is refused
+    kind: reject
+    source: Throttling cannot raise the pressure.
+    inputs:
+      upstream_pressure: {value: 2000, unit: kPa}
+      downstream_pressure: {value: 2500, unit: kPa}
+      upstream_temperature: {value: 25, unit: degC}
+      joule_thomson_coefficient: {value: 0.5, unit: K/bar}
+    expect_error: invalid_value
