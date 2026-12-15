@@ -109,6 +109,8 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/P-213",
         "mechanical/P-214",
         "mechanical/P-217",
+        "mechanical/P-218",
+        "mechanical/P-219",
         "mechanical/P-220",
         "mechanical/P-222",
         "mechanical/P-225",

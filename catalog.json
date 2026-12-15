@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 266,
+    "available": 268,
     "hosted": 35,
     "planned": 0
   },
@@ -16247,7 +16247,7 @@
         "Water at 20 °C and a 50-year design life, the basis of MRS."
       ],
       "limitations": [
-        "No temperature derating, no surge or fatigue allowance and no chemical resistance factor.",
+        "No temperature derating, no surge or fatigue allowance and no chemical resistance factor; mechanical/P-233 rates the pipe with a temperature factor and by the North American HDB method.",
         "The wall thickness is d_n/SDR without the rounding and tolerances of the product standard's table; the real bore is smaller by the wall tolerance.",
         "Not for fittings, and not for glass-reinforced or multilayer pipe."
       ],
@@ -16266,6 +16266,7 @@
         }
       ],
       "related": [
+        "mechanical/P-233",
         "mechanical/P-101",
         "mechanical/P-103",
         "mechanical/P-304"
@@ -16286,8 +16287,21 @@
       "group": "pipe-data",
       "slug": "p-121-plastic-pipe-sdr",
       "guidance": "Use this for polyethylene, PVC and other thermoplastic pressure pipe sold by outside diameter and SDR: it gives the wall, the bore for hydraulic calculations and the pressure class at 20 °C. Take MRS from the material designation and the design coefficient from the product standard for the fluid; derate for temperature separately.",
-      "updated": "2026-12-15T20:08:48+00:00",
+      "updated": "2026-12-15T20:16:07+00:00",
       "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "maintenance",
+          "summary": "Points to mechanical/P-233 for temperature derating and the HDB method; results unchanged.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 127,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/127"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -20251,7 +20265,7 @@
       "group": "pressure-design",
       "slug": "p-212-bend-thinning-flattening",
       "guidance": "Use this when ordering pipe that will be bent, to choose a wall that still meets the required thickness at the outside of the bend, and to check a finished bend's measured flattening. The thinning is an estimate; accept the bend on measured thickness.",
-      "updated": "2026-12-15T20:08:48+00:00",
+      "updated": "2026-12-15T20:12:42+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -21247,6 +21261,484 @@
         }
       ],
       "featured_case": "P-217-V1"
+    },
+    {
+      "id": "mechanical/P-218",
+      "name": "Flat closure and bolted flat cover thickness",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Minimum thickness of a circular flat end closure by the ASME VIII-1 UG-34 formula t = d·√(C·P/(S·E)), and of a bolted flat cover or non-standard blind flange with the edge moment of the bolt load added, t = d·√(C·P/(S·E) + 1.9·W·h_G/(S·E·d³)).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Internal design gauge pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "cover_diameter",
+          "description": "d: inside diameter of the shell for a welded or integral flat head; diameter of the gasket load reaction for a bolted cover.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "attachment_factor",
+          "description": "Factor C for the way the head is attached, from the code figure for the actual detail (0.17 integral forged with corner radius, 0.20 to 0.33 welded details, 0.3 bolted cover). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.1,
+            "soft_max": 0.75,
+            "unit": "1",
+            "reason": "the code figure gives values between 0.10 and 0.75."
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress S of the material at the design temperature, from the code's stress table. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "quality_factor",
+          "description": "Longitudinal weld joint quality factor E (1.0 seamless, 0.85 ERW; mechanical/P-126). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "allowances",
+          "description": "Sum of mechanical allowances c: corrosion, erosion, and thread or groove depth. Give 0 if there are none; there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "bolt_load",
+          "description": "Total bolt load W for a bolted cover (the larger of the operating and gasket seating loads, each with its own allowable stress in a full check).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "gasket_moment_arm",
+          "description": "h_G: radial distance from the bolt circle to the gasket load reaction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_G",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{G}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_required_thickness",
+          "description": "Minimum required thickness including allowances.",
+          "unit": "mm",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "pressure_design_thickness",
+          "description": "Thickness before allowances.",
+          "unit": "mm",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "bolting_share",
+          "description": "Share of the term under the root that comes from the bolt load moment.",
+          "unit": "percent"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "t = d·√(C·P/(S·E))   (welded or integral flat head)",
+          "latex": "t = d\\,\\sqrt{\\frac{C\\,P}{S\\,E}}"
+        },
+        {
+          "text": "t = d·√(C·P/(S·E) + 1.9·W·h_G/(S·E·d³))   (bolted cover)",
+          "latex": "t = d\\,\\sqrt{\\frac{C\\,P}{S\\,E} + \\frac{1.9\\,W\\,h_G}{S\\,E\\,d^3}}"
+        },
+        {
+          "text": "t_m = t + c",
+          "latex": "t_m = t + c"
+        }
+      ],
+      "assumptions": [
+        "Circular, unstayed flat plate of uniform thickness under uniform pressure.",
+        "E is the joint efficiency of a weld within the plate itself; 1.0 for a cover cut from one plate."
+      ],
+      "limitations": [
+        "C must come from the code figure for the actual attachment; the weld sizes and corner radii that figure requires are not checked.",
+        "One bolt load only: the code checks operating and gasket seating conditions separately, each with its own allowable stress. Run it for both and take the thicker.",
+        "Not for noncircular covers, covers with openings, or standard blind flanges, which are used at their pressure-temperature rating (mechanical/P-113). Blanks between flanges are in mechanical/P-217."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII Division 1, UG-34, unstayed flat heads and covers",
+          "license_status": "method_cited",
+          "url": "https://faculty.washington.edu/vkumar/me356/pv_rules.pdf",
+          "note": "t = d·√(C·P/(S·E)) for welded and integral circular flat heads, and t = d·√(C·P/(S·E) + 1.9·W·h_G/(S·E·d³)) for a circular cover bolted on with a gasket inside the bolt circle, where W is the total bolt load and h_G the radial distance from the bolt circle to the gasket reaction. The factor C depends on the attachment detail (about 0.17 for an integral forged head with a generous corner radius, 0.33·m but not less than 0.20 for the common welded details, 0.3 for a bolted cover); it is a required input here because it must be read from the code figure for the actual detail. The first formula was checked on 2026-12-15 against a university summary of the code rules (University of Washington ME 356, Table 9.3); the bolted form and the C values are restated from general knowledge of the code and were not read against the current edition."
+        },
+        {
+          "title": "ASME B31.3, Process Piping, para. 304.4 (closures) and 304.5.2 (blind flanges)",
+          "license_status": "method_cited",
+          "note": "The piping code sends closures that are not listed components to the pressure vessel code rules for flat heads, with the piping allowable stress and the allowances added. Restated from general knowledge of the code, not read against the current edition."
+        }
+      ],
+      "related": [
+        "mechanical/P-217",
+        "mechanical/P-219",
+        "mechanical/P-113",
+        "mechanical/P-201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-218.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-218-flat-cover-thickness",
+      "guidance": "Use this for a flat welded end plate on a pipe or header, or for a bolted flat cover that is not a standard blind flange. Read the factor C from the code figure for the actual attachment detail. For a bolted cover run it with the operating bolt load and again with the gasket seating load.",
+      "updated": "2026-12-15T20:16:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 127,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/127"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-218-V1"
+    },
+    {
+      "id": "mechanical/P-219",
+      "name": "Formed head and conical reducer thickness",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Minimum thickness under internal pressure of a 2:1 ellipsoidal, torispherical or hemispherical end cap and of a cone or concentric conical reducer by the ASME VIII-1 UG-32 formulas, which the piping codes use for closures and reducers that are not listed components.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Internal design gauge pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "shape",
+          "description": "Shape of the head or reducer.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "ellipsoidal_2to1",
+            "torispherical",
+            "hemispherical",
+            "conical"
+          ]
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the head skirt; for a cone or reducer, the inside diameter at the large end (or at the section being checked).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress S of the material at the design temperature, from the code's stress table. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "quality_factor",
+          "description": "Longitudinal weld joint quality factor E (1.0 seamless, 0.85 ERW; mechanical/P-126). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "allowances",
+          "description": "Sum of mechanical allowances c: corrosion, erosion, and thread or groove depth. Give 0 if there are none; there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "crown_radius",
+          "description": "Inside crown (dish) radius of a torispherical head.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "knuckle_radius",
+          "description": "Inside knuckle radius of a torispherical head.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "half_apex_angle",
+          "description": "Half of the included angle of the cone, measured from the axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_required_thickness",
+          "description": "Minimum required thickness including allowances.",
+          "unit": "mm",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "pressure_design_thickness",
+          "description": "Thickness before allowances.",
+          "unit": "mm",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "stress_factor",
+          "description": "Factor M of the torispherical head.",
+          "unit": "1",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "cylinder_thickness",
+          "description": "Thickness of a cylinder of the same inside diameter, for comparison.",
+          "unit": "mm",
+          "symbol": "t_c",
+          "symbol_latex": "t_{c}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "t = P·D/(2·S·E − 0.2·P)   (2:1 ellipsoidal)",
+          "latex": "t = \\frac{P\\,D}{2\\,S\\,E - 0.2\\,P}"
+        },
+        {
+          "text": "t = P·L·M/(2·S·E − 0.2·P), M = (3 + √(L/r))/4   (torispherical)",
+          "latex": "t = \\frac{P\\,L\\,M}{2\\,S\\,E - 0.2\\,P},\\quad M = \\frac{3 + \\sqrt{L/r}}{4}"
+        },
+        {
+          "text": "t = P·(D/2)/(2·S·E − 0.2·P)   (hemispherical)",
+          "latex": "t = \\frac{P\\,D/2}{2\\,S\\,E - 0.2\\,P}"
+        },
+        {
+          "text": "t = P·D/(2·cos α·(S·E − 0.6·P))   (cone, α ≤ 30°)",
+          "latex": "t = \\frac{P\\,D}{2\\cos\\alpha\\,(S\\,E - 0.6\\,P)}"
+        },
+        {
+          "text": "t_m = t + c",
+          "latex": "t_m = t + c"
+        }
+      ],
+      "assumptions": [
+        "Internal pressure only; seamless or fully welded head of uniform thickness after forming.",
+        "D, L and r are inside dimensions in the corroded condition."
+      ],
+      "limitations": [
+        "No external pressure, no thinning allowance for forming, and no check of the cone-to-cylinder junctions or of a toriconical knuckle.",
+        "Standard butt-welding caps and reducers (ASME B16.9) are rated with the matching pipe and do not need this calculation.",
+        "Formulas of the pressure vessel code used with the piping allowable stress; EN 13480-3 and GB/T 20801 give their own formulas."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII Division 1, UG-32 and Appendix 1-4, formed heads and conical sections under internal pressure",
+          "license_status": "method_cited",
+          "url": "https://faculty.washington.edu/vkumar/me356/pv_rules.pdf",
+          "note": "2:1 ellipsoidal t = P·D/(2·S·E − 0.2·P); hemispherical t = P·L/(2·S·E − 0.2·P) with L = D/2; torispherical t = P·L·M/(2·S·E − 0.2·P) with M = (3 + √(L/r))/4, which for the standard knuckle r = 0.06·L is 1.77 (t = 0.885·P·L/(S·E − 0.1·P)); cone or conical reducer t = P·D/(2·cos α·(S·E − 0.6·P)) for a half apex angle up to 30°. D and L are inside dimensions. On 2026-12-15 the ellipsoidal, hemispherical, flanged-and-dished (1.77) and cylinder formulas were checked against a university summary of the code rules (University of Washington ME 356, Table 9.3); the M factor, the conical formula and the limits are restated from general knowledge of the code and were not read against the current edition."
+        },
+        {
+          "title": "ASME B31.3, Process Piping, para. 304.4 (closures) and 304.6 (reducers)",
+          "license_status": "method_cited",
+          "note": "The piping code allows closures and concentric reducers that are not listed components to be designed by the pressure vessel code rules for heads and conical sections. Restated from general knowledge of the code, not read against the current edition. EN 13480-3 has its own formulas, not implemented here."
+        }
+      ],
+      "related": [
+        "mechanical/P-201",
+        "mechanical/P-218",
+        "mechanical/P-217",
+        "mechanical/P-211"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-219.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-219-head-reducer-thickness",
+      "guidance": "Use this for a fabricated end cap or a rolled conical reducer that is not a standard butt-welding fitting. Choose the shape, give inside dimensions and the piping allowable stress. For a reducer the junctions with the pipe at both ends still need their own check.",
+      "updated": "2026-12-15T20:16:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 127,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/127"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-219-V1"
     },
     {
       "id": "mechanical/P-220",
@@ -23669,6 +24161,7 @@
         }
       ],
       "related": [
+        "mechanical/P-121",
         "mechanical/P-208",
         "mechanical/P-715",
         "mechanical/P-502"
@@ -23689,8 +24182,21 @@
       "group": "pressure-design",
       "slug": "p-233-plastic-pipe-rating",
       "guidance": "Use this to rate PE, PVC, PP or other thermoplastic pipe from its SDR, or to see which SDR a pressure needs. Choose mrs for ISO and EN pipe (PE100, PE80, PN ratings) and hdb for pipe to ASTM and AWWA standards. Take the temperature factor from the pipe standard for service above 20 °C.",
-      "updated": "2026-12-15T12:17:56+00:00",
+      "updated": "2026-12-15T20:16:07+00:00",
       "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "maintenance",
+          "summary": "Related calculations now include mechanical/P-121 (dimensions from SDR); results unchanged.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 127,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/127"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",

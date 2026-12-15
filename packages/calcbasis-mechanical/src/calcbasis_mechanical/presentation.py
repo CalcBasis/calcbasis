@@ -2712,6 +2712,36 @@ PIPING = {
             r"t_m = t + c",
         ],
     },
+    "mechanical/P-218": {
+        "group": "pressure-design",
+        "slug": "p-218-flat-cover-thickness",
+        "guidance": (
+            "Use this for a flat welded end plate on a pipe or header, or for a bolted flat cover that is not a "
+            "standard blind flange. Read the factor C from the code figure for the actual attachment detail. "
+            "For a bolted cover run it with the operating bolt load and again with the gasket seating load."
+        ),
+        "formulas_latex": [
+            r"t = d\,\sqrt{\frac{C\,P}{S\,E}}",
+            r"t = d\,\sqrt{\frac{C\,P}{S\,E} + \frac{1.9\,W\,h_G}{S\,E\,d^3}}",
+            r"t_m = t + c",
+        ],
+    },
+    "mechanical/P-219": {
+        "group": "pressure-design",
+        "slug": "p-219-head-reducer-thickness",
+        "guidance": (
+            "Use this for a fabricated end cap or a rolled conical reducer that is not a standard butt-welding "
+            "fitting. Choose the shape, give inside dimensions and the piping allowable stress. For a reducer "
+            "the junctions with the pipe at both ends still need their own check."
+        ),
+        "formulas_latex": [
+            r"t = \frac{P\,D}{2\,S\,E - 0.2\,P}",
+            r"t = \frac{P\,L\,M}{2\,S\,E - 0.2\,P},\quad M = \frac{3 + \sqrt{L/r}}{4}",
+            r"t = \frac{P\,D/2}{2\,S\,E - 0.2\,P}",
+            r"t = \frac{P\,D}{2\cos\alpha\,(S\,E - 0.6\,P)}",
+            r"t_m = t + c",
+        ],
+    },
     "mechanical/P-220": {
         "group": "pressure-design",
         "slug": "p-220-external-pressure-buckling",

@@ -181,7 +181,7 @@ register(
             "Inside-diameter-controlled pipe uses SIDR + 1 in place of SDR − 1.",
         ),
         sources=(ISO_MRS, PPI_HDB),
-        related=("mechanical/P-208", "mechanical/P-715", "mechanical/P-502"),
+        related=("mechanical/P-121", "mechanical/P-208", "mechanical/P-715", "mechanical/P-502"),
         formula=_formula,
     )
 )

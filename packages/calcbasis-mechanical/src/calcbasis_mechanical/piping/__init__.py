@@ -35,6 +35,8 @@ from . import (  # noqa: F401
     p213_miter_bend_pressure,
     p214_branch_reinforcement,
     p217_b313_blank_thickness,
+    p218_flat_cover_thickness,
+    p219_head_reducer_thickness,
     p220_external_pressure_buckling,
     p222_flange_equivalent_pressure,
     p225_flange_bolt_torque,

@@ -133,13 +133,14 @@ register(
             "Water at 20 °C and a 50-year design life, the basis of MRS.",
         ),
         limitations=(
-            "No temperature derating, no surge or fatigue allowance and no chemical resistance factor.",
+            "No temperature derating, no surge or fatigue allowance and no chemical resistance factor; "
+            "mechanical/P-233 rates the pipe with a temperature factor and by the North American HDB method.",
             "The wall thickness is d_n/SDR without the rounding and tolerances of the product standard's table; "
             "the real bore is smaller by the wall tolerance.",
             "Not for fittings, and not for glass-reinforced or multilayer pipe.",
         ),
         sources=(SDR_RATING, ISO_SERIES),
-        related=("mechanical/P-101", "mechanical/P-103", "mechanical/P-304"),
+        related=("mechanical/P-233", "mechanical/P-101", "mechanical/P-103", "mechanical/P-304"),
         formula=_formula,
     )
 )
