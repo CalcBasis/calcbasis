@@ -14,6 +14,10 @@ stable ``slug``, an ``updated`` date, LaTeX for formulas and symbols, hand-writt
      "calculations": {id: {"group": key, "slug": ..., "guidance": ..., "formulas_latex": [...],
                            "featured_case": optional case id, "symbols_latex": optional {symbol: latex}}}}
 
+Every calculation also carries ``keywords`` (English and Chinese search terms, including any a pack adds
+for search) and, where a pack gives one, ``name_zh``; groups may carry ``name_zh``. These are additions
+within schema 2.
+
 ``updated`` comes from git (the last commit that touched the source file or the case file; the time of
 generation for files with uncommitted changes), so ``--check`` does not compare it.
 """
@@ -157,6 +161,10 @@ def build(
 
     def present(entry: dict[str, Any], files: list[Path]) -> dict[str, Any]:
         extra = per_calc.get(entry["id"], {})
+        name_zh = reg.name_zh(entry["id"])
+        if name_zh:
+            entry["name_zh"] = name_zh
+        entry["keywords"] = list(reg.search_keywords(entry["id"]))
         for key in ("group", "slug", "guidance"):
             if extra.get(key):
                 entry[key] = extra[key]

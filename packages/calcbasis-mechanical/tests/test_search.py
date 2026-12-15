@@ -1,0 +1,116 @@
+"""search_calculations: query -> expected calculations (search_cases.yaml), filters and result shape."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import calcbasis_mechanical  # noqa: F401  (registers the calculations and search terms)
+import pytest
+import yaml
+from calcbasis import api
+from calcbasis.registry import default_registry
+from calcbasis.search import code_keys, tokenize, within_one_edit
+
+CASES = yaml.safe_load((Path(__file__).parent / "search_cases.yaml").read_text(encoding="utf-8"))
+
+
+def _full(short: str) -> str:
+    return short if "/" in short else f"mechanical/{short}"
+
+
+@pytest.mark.parametrize(
+    "case",
+    CASES,
+    ids=[
+        c["query"] + (f" [{c.get('group') or c.get('standard')}]" if c.get("group") or c.get("standard") else "")
+        for c in CASES
+    ],
+)
+def test_query_finds_expected(case: dict) -> None:
+    top = case.get("top", 3)
+    found = api.search_calculations(case["query"], limit=top, group=case.get("group"), standard=case.get("standard"))
+    assert found["status"] == "ok", found
+    ids = [c["id"] for c in found["calculations"]]
+    for expected in case["expect"]:
+        assert _full(expected) in ids, f"{expected} not in the first {top} for {case['query']!r}: {ids}"
+    for absent in case.get("absent", []):
+        assert _full(absent) not in ids, f"{absent} should not be returned for {case['query']!r}: {ids}"
+
+
+def test_enough_cases() -> None:
+    assert len(CASES) >= 50
+
+
+def test_designations_normalise() -> None:
+    assert tokenize("ASME B31.3").codes == tokenize("b31-3").codes == {"b31.3"}
+    assert tokenize("B 31.3").codes == {"b31.3"}
+    assert "1993.1.8" in tokenize("EN 1993-1-8").codes
+    assert "b31.3" not in tokenize("B31.1").codes
+    assert code_keys("gb50017") == {"gb50017", "50017"}
+
+
+def test_one_edit() -> None:
+    assert within_one_edit("torqe", "torque")
+    assert within_one_edit("pressrue", "pressure")
+    assert not within_one_edit("torque", "tongue2")
+
+
+def test_result_shape() -> None:
+    found = api.search_calculations("weld fatigue", limit=3)
+    first = found["calculations"][0]
+    assert first["group"] == "welds"
+    assert first["matched"] and all(isinstance(r, str) for r in first["matched"])
+    assert isinstance(first["related"], list) and first["related"]
+    assert {"id", "name", "why"} <= set(first["related"][0])
+    assert found["total_matches"] >= 3
+    assert "welds" in found["matches_by_group"]
+
+
+def test_spelling_correction_reported() -> None:
+    found = api.search_calculations("torqe")
+    assert found["spelling_corrections"] == [{"from": "torqe", "to": "torque"}]
+
+
+def test_hosted_entries_are_marked() -> None:
+    found = api.search_calculations("bolt fatigue", limit=3)
+    hosted = [c for c in found["calculations"] if c["id"] == "mechanical/B-08"]
+    assert hosted and hosted[0]["availability"] in ("hosted", "available")
+    if hosted[0]["availability"] == "hosted":
+        assert "hosted" in hosted[0]["note"]
+
+
+def test_unknown_group_is_an_error() -> None:
+    found = api.search_calculations("fatigue", group="no-such-group")
+    assert found["status"] == "error"
+    assert "welds" in found["error"]["details"]["groups"]
+
+
+def test_group_by_chinese_name() -> None:
+    found = api.search_calculations("", group="焊接接头", limit=50)
+    assert found["status"] == "ok"
+    assert {c["group"] for c in found["calculations"]} == {"welds"}
+
+
+def test_empty_query_lists_everything() -> None:
+    found = api.search_calculations("", limit=50)
+    assert len(found["calculations"]) == 50
+    assert found["total_matches"] == len(default_registry.index().documents)
+
+
+def test_every_calculation_has_chinese_keywords() -> None:
+    missing = [
+        doc.id
+        for doc in default_registry.index().documents
+        if not any("一" <= ch <= "鿿" for k in default_registry.search_keywords(doc.id) for ch in k)
+    ]
+    assert not missing, f"no Chinese keyword: {missing}"
+
+
+def test_every_calculation_has_a_chinese_name() -> None:
+    docs = default_registry.index().documents
+    missing = [doc.id for doc in docs if not default_registry.name_zh(doc.id)]
+    assert not missing, f"add these to names_zh.py: {missing}"
+    from calcbasis_mechanical.names_zh import NAMES_ZH
+
+    stale = sorted(set(NAMES_ZH) - {doc.id for doc in docs})
+    assert not stale, f"names_zh.py has ids that do not exist: {stale}"

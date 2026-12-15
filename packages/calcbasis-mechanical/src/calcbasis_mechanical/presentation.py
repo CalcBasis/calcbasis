@@ -15,55 +15,66 @@ from __future__ import annotations
 GROUPS = {
     "bolted-joints": {
         "name": "Threads and bolted joints",
+        "name_zh": "螺纹与螺栓连接",
         "description": "Thread geometry, tightening, preload, and strength checks of bolts and bolted joints.",
     },
     "welds": {
         "name": "Welded joints",
+        "name_zh": "焊接接头",
         "description": "Weld geometry, static strength of fillet and butt welds, weld groups, fatigue, and "
         "welding procedure quantities.",
     },
     "pipe-data": {
         "name": "Pipe data and fluid properties",
+        "name_zh": "管道数据与流体物性",
         "description": "Pipe dimensions by size and schedule, section properties and weights, wall roughness, "
         "and the fluid properties that piping calculations start from.",
     },
     "liquid-flow": {
         "name": "Liquid flow and pressure drop",
+        "name_zh": "液体流动与压降",
         "description": "Velocity and Reynolds number, friction factor, pressure drop in straight pipe and through "
         "fittings, and the flow or pipe size that a given pressure drop allows.",
     },
     "pressure-design": {
         "name": "Pressure design and testing",
+        "name_zh": "压力设计与试验",
         "description": "Wall thickness of pipe, bends and blanks for internal pressure, the pressure an existing "
         "wall allows, thick-wall stresses, and leak test pressures.",
     },
     "gas-steam-flow": {
         "name": "Gas and steam flow",
+        "name_zh": "气体与蒸汽流动",
         "description": "Gas density and flow conversion, speed of sound and choking, compressible pressure drop "
         "in pipes, flow through nozzles and orifices, and velocity limits.",
     },
     "surge": {
         "name": "Surge and water hammer",
+        "name_zh": "水锤与压力波",
         "description": "Pressure wave speed in liquid-filled pipes and first estimates of the pressure rise "
         "from valve closure and pump trip.",
     },
     "pipe-stress": {
         "name": "Thermal expansion, flexibility and pipe stress",
+        "name_zh": "热膨胀、柔性与管道应力",
         "description": "Thermal growth, restrained thermal loads, pressure stresses, the ASME B31.3 sustained and "
         "displacement stress checks with their factors, and hand methods for expansion legs and loops.",
     },
     "pipe-supports": {
         "name": "Pipe supports and spans",
+        "name_zh": "管道支架与跨距",
         "description": "Spans between pipe supports by bending stress and deflection, and the loads the "
         "supports carry.",
     },
     "insulation": {
         "name": "Pipe insulation and heat loss",
+        "name_zh": "管道保温与热损失",
         "description": "Heat loss from bare and insulated pipes, surface temperatures, and insulation thickness "
         "for personnel protection.",
     },
     "pressure-relief": {
         "name": "Pressure relief",
+        "name_zh": "安全泄放",
         "description": "Relief valve sizing for gas, steam and liquid in the form of API 520, standard orifice "
         "selection, and relief loads for the fire case and thermal expansion.",
     },
