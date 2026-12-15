@@ -64,7 +64,7 @@
     }
   },
   "counts": {
-    "available": 278,
+    "available": 279,
     "hosted": 35,
     "planned": 0
   },
@@ -26591,7 +26591,7 @@
       "group": "pressure-design",
       "slug": "p-242-handling-minimum-thickness",
       "guidance": "Use this after pressure design of large welded steel water pipe, to see whether the wall is also thick enough to be shipped and laid without damage. It is an empirical rule; lined pipe and current manual editions may ask for more.",
-      "updated": "2026-12-15T21:36:47+00:00",
+      "updated": "2026-12-15T21:47:40+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -52614,7 +52614,7 @@
       "group": "pipe-supports",
       "slug": "p-716-buried-pipe-buckling",
       "guidance": "Use this for thin-walled buried steel pipe below the water table or subject to vacuum, after the deflection check. Get the soil load from the earth load calculation and E′ from the embedment specification. Check vacuum and live load as separate cases.",
-      "updated": "2026-12-15T21:36:47+00:00",
+      "updated": "2026-12-15T21:47:40+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -56496,6 +56496,269 @@
         }
       ],
       "featured_case": "P-810-V1"
+    },
+    {
+      "id": "mechanical/P-811",
+      "name": "Steam tracing",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Number of steam tracers needed to hold an insulated pipe at a maintain temperature, the temperature the pipe settles at with a given number of tracers, and the steam they condense, from a steady heat balance.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "heat_loss",
+          "description": "Heat loss of the insulated pipe per metre with the pipe at the maintain temperature and the ambient at its design low (mechanical/P-802 or P-810), including any allowance for the oversized insulation around the tracers.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_m",
+          "unit": "W/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/m"
+          },
+          "symbol_latex": "q_{m}"
+        },
+        {
+          "name": "maintain_temperature",
+          "description": "Temperature the pipe must be kept at.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_m",
+          "unit": "degC",
+          "range": {
+            "hard_min": -50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 400.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{m}"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Design low ambient temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -70.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{a}"
+        },
+        {
+          "name": "steam_temperature",
+          "description": "Saturation temperature of the tracing steam at the tracer pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": 100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 374.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{s}"
+        },
+        {
+          "name": "tracer_conductance",
+          "description": "Heat passed from one tracer to the pipe per metre and per kelvin of difference between steam and pipe. Bare tracers tied to the pipe pass little; tracers bedded in heat transfer cement pass several times more. From the supplier or company standard; no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_t",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.1,
+            "soft_max": 50.0,
+            "unit": "W/(m*K)",
+            "reason": "Published conductances lie roughly between a few tenths of a W/(m·K) for bare tracers with poor contact and some tens for cemented or channel tracers."
+          },
+          "symbol_latex": "C_{t}"
+        },
+        {
+          "name": "number_of_tracers",
+          "description": "Number of tracers installed. Optional: when left out, the required number is used for the pipe temperature and the steam consumption.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 12.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "length",
+          "description": "Traced length served by the steam supply considered.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "latent_heat",
+          "description": "Latent heat of condensation of the steam at the tracer pressure (steam tables).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_fg",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 1400.0,
+            "soft_max": 2260.0,
+            "unit": "kJ/kg",
+            "reason": "Latent heat of steam falls from 2257 kJ/kg at atmospheric pressure to about 1900 kJ/kg at 15 bar."
+          },
+          "symbol_latex": "h_{fg}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_tracers",
+          "description": "Number of tracers needed, rounded up.",
+          "unit": "",
+          "symbol": "n_req",
+          "symbol_latex": "n_{\\mathrm{req}}"
+        },
+        {
+          "name": "pipe_temperature",
+          "description": "Temperature the pipe settles at with the tracers used.",
+          "unit": "degC",
+          "symbol": "T_p",
+          "symbol_latex": "T_{p}"
+        },
+        {
+          "name": "heat_input",
+          "description": "Heat delivered by the tracers per metre at that temperature.",
+          "unit": "W/m",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "steam_consumption",
+          "description": "Steam condensed in the traced length.",
+          "unit": "kg/h",
+          "symbol": "W_s",
+          "symbol_latex": "W_{s}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "required_tracers_exact",
+          "description": "Number of tracers before rounding.",
+          "unit": "",
+          "symbol": "n_0",
+          "symbol_latex": "n_{0}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "U_a = q_m/(T_m − T_a)",
+          "latex": "U_a = \\frac{q_m}{T_m - T_a}"
+        },
+        {
+          "text": "n_0 = q_m/(C_t·(T_s − T_m))",
+          "latex": "n_0 = \\frac{q_m}{C_t\\,(T_s - T_m)}"
+        },
+        {
+          "text": "T_p = (n·C_t·T_s + U_a·T_a)/(n·C_t + U_a)",
+          "latex": "T_p = \\frac{n\\,C_t\\,T_s + U_a\\,T_a}{n\\,C_t + U_a}"
+        },
+        {
+          "text": "q = U_a·(T_p − T_a)",
+          "latex": "q = U_a\\,(T_p - T_a)"
+        },
+        {
+          "text": "W_s = q·L/h_fg",
+          "latex": "W_s = \\frac{q\\,L}{h_{fg}}"
+        }
+      ],
+      "assumptions": [
+        "Steady state with no flow in the pipe, or flow at the pipe temperature.",
+        "Heat loss through the insulation is proportional to the difference between pipe and ambient temperature.",
+        "All heat leaving the tracers passes into the pipe; the steam condenses at constant temperature and the condensate leaves saturated."
+      ],
+      "limitations": [
+        "With the required number of tracers the pipe runs hotter than the maintain temperature in milder weather; temperature-sensitive fluids need controlled or isolated tracers.",
+        "Heat lost directly from the tracers through the insulation, warm-up load and trap losses add to the steam consumption and are not included.",
+        "The longest tracer run is limited by pressure drop and condensate drainage, which this calculation does not check."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Steady heat balance of a steam-traced, insulated pipe",
+          "license_status": "own_derivation",
+          "note": "Heat lost through the insulation, U_a·(T_p − T_a) per metre with U_a = q_m/(T_m − T_a), equals the heat passed from the tracers to the pipe, n·C_t·(T_s − T_p). This gives the number of tracers for a maintain temperature, the temperature the pipe settles at, and the steam condensed, q·L/h_fg. The tracer-to-pipe conductance C_t depends on tracer size, contact and heat transfer cement and comes from the tracing supplier or a company standard, so it is an input without a default."
+        }
+      ],
+      "related": [
+        "mechanical/P-802",
+        "mechanical/P-810",
+        "mechanical/P-417",
+        "mechanical/P-809"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-811.yaml"
+      },
+      "name_zh": "蒸汽伴热（伴热管根数与蒸汽耗量）",
+      "keywords": [
+        "steam tracing",
+        "number of tracers",
+        "steam tracer heat balance",
+        "tracing steam consumption",
+        "maintain temperature",
+        "winterization",
+        "蒸汽伴热",
+        "伴热管根数",
+        "伴热蒸汽耗量",
+        "维持温度"
+      ],
+      "group": "insulation",
+      "slug": "p-811-steam-tracing",
+      "guidance": "Use this to decide how many steam tracers a line needs and how much steam they use. First get the heat loss at the maintain temperature from the insulated pipe calculation. The tracer conductance is the uncertain number; take it from your tracing standard or supplier.",
+      "updated": "2026-12-15T21:49:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 134,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/134"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-811-V1"
     },
     {
       "id": "mechanical/P-812",

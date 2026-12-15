@@ -169,6 +169,7 @@ from . import (  # noqa: F401
     p808_fluid_temperature_drop,
     p809_cooling_freezing_time,
     p810_heat_tracing_power,
+    p811_steam_tracing,
     p812_buried_pipe_heat_loss,
     p813_internal_convection_coefficient,
     p815_solar_pipe_heating,

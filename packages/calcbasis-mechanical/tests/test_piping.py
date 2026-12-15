@@ -3858,3 +3858,30 @@ def test_p716_scaling_with_wall_soil_and_safety_factor():
     assert stiff["allowable_buckling_pressure"] == pytest.approx(base * 2.0, rel=1e-12)
     assert _values(low)["allowable_buckling_pressure"] == pytest.approx(base * 3.0 / 2.5, rel=1e-12)
     assert "shallow_cover_safety_factor" in {w["code"] for w in low["warnings"]}
+
+
+def _p811_base():
+    return {
+        "heat_loss": "140 W/m",
+        "maintain_temperature": "60 degC",
+        "ambient_temperature": "-10 degC",
+        "steam_temperature": "150 degC",
+        "tracer_conductance": "1.2 W/(m*K)",
+        "length": "100 m",
+        "latent_heat": "2114 kJ/kg",
+    }
+
+
+def test_p811_heat_balance_closes_and_more_tracers_run_hotter():
+    temps = []
+    for n in (1, 2, 3):
+        out = _values(api.run_calculation("mechanical/P-811", {**_p811_base(), "number_of_tracers": str(n)}))
+        t_p = out["pipe_temperature"]
+        assert n * 1.2 * (150.0 - t_p) == pytest.approx(out["heat_input"], rel=1e-10)
+        temps.append(t_p)
+    assert temps[0] < 60.0 < temps[1] < temps[2] < 150.0
+
+
+def test_p811_rejects_a_fractional_number_of_tracers():
+    bad = api.run_calculation("mechanical/P-811", {**_p811_base(), "number_of_tracers": "1.5"})
+    assert bad["status"] == "error" and bad["error"]["code"] == "invalid_value"

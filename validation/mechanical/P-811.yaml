@@ -1,0 +1,101 @@
+calculation: mechanical/P-811
+cases:
+  - id: P-811-V1
+    title: Small line, 35 W/m loss at 60 °C, steam at 150 °C
+    kind: hand_calculation
+    source: >-
+      U_a = 35/(60 + 10) = 0.5 W/(m K). n_0 = 35/(1.2 x (150 - 60)) = 0.324, so one tracer. With one tracer
+      T_p = (1.2 x 150 + 0.5 x (-10))/(1.2 + 0.5) = 175/1.7 = 102.94 °C. q = 0.5 x 112.94 = 56.47 W/m.
+      Steam = 56.47 x 100/2,114,000 x 3600 = 9.617 kg/h.
+    inputs:
+      heat_loss: {value: 35, unit: W/m}
+      maintain_temperature: {value: 60, unit: degC}
+      ambient_temperature: {value: -10, unit: degC}
+      steam_temperature: {value: 150, unit: degC}
+      tracer_conductance: {value: 1.2, unit: W/(m*K)}
+      length: {value: 100, unit: m}
+      latent_heat: {value: 2114, unit: kJ/kg}
+    expect:
+      no_warnings: true
+      results:
+        required_tracers: {value: 1, abs_tol: 1.0e-9}
+        required_tracers_exact: {value: 0.3240741, rel_tol: 1.0e-6}
+        pipe_temperature: {value: 102.94118, unit: degC, rel_tol: 1.0e-6}
+        heat_input: {value: 56.470588, unit: W/m, rel_tol: 1.0e-6}
+        steam_consumption: {value: 9.616562, unit: kg/h, rel_tol: 1.0e-6}
+  - id: P-811-V2
+    title: Larger line, 140 W/m loss, two tracers needed
+    kind: hand_calculation
+    source: >-
+      U_a = 140/70 = 2 W/(m K). n_0 = 140/(1.2 x 90) = 1.296, so two tracers.
+      T_p = (2.4 x 150 + 2 x (-10))/(2.4 + 2) = 340/4.4 = 77.27 °C. q = 2 x 87.27 = 174.55 W/m.
+      Steam = 174.55 x 100/2,114,000 x 3600 = 29.72 kg/h.
+    inputs:
+      heat_loss: {value: 140, unit: W/m}
+      maintain_temperature: {value: 60, unit: degC}
+      ambient_temperature: {value: -10, unit: degC}
+      steam_temperature: {value: 150, unit: degC}
+      tracer_conductance: {value: 1.2, unit: W/(m*K)}
+      length: {value: 100, unit: m}
+      latent_heat: {value: 2114, unit: kJ/kg}
+    expect:
+      no_warnings: true
+      results:
+        required_tracers: {value: 2, abs_tol: 1.0e-9}
+        pipe_temperature: {value: 77.272727, unit: degC, rel_tol: 1.0e-6}
+        heat_input: {value: 174.54545, unit: W/m, rel_tol: 1.0e-6}
+        steam_consumption: {value: 29.723918, unit: kg/h, rel_tol: 1.0e-6}
+  - id: P-811-V3
+    title: Same line with only one tracer installed
+    kind: hand_calculation
+    source: >-
+      With one tracer T_p = (1.2 x 150 - 20)/(1.2 + 2) = 50.0 °C, below the 60 °C required. q = 2 x 60 =
+      120 W/m; steam 20.435 kg/h.
+    inputs:
+      heat_loss: {value: 140, unit: W/m}
+      maintain_temperature: {value: 60, unit: degC}
+      ambient_temperature: {value: -10, unit: degC}
+      steam_temperature: {value: 150, unit: degC}
+      tracer_conductance: {value: 1.2, unit: W/(m*K)}
+      number_of_tracers: {value: 1}
+      length: {value: 100, unit: m}
+      latent_heat: {value: 2114, unit: kJ/kg}
+    expect:
+      warnings: [too_few_tracers]
+      results:
+        required_tracers: {value: 2, abs_tol: 1.0e-9}
+        pipe_temperature: {value: 50.0, unit: degC, rel_tol: 1.0e-9}
+        steam_consumption: {value: 20.435194, unit: kg/h, rel_tol: 1.0e-6}
+  - id: P-811-B1
+    title: Loss that one tracer exactly covers
+    kind: boundary
+    source: >-
+      With q_m = 1.2 x 90 = 108 W/m the exact number is 1.000 and one tracer holds the pipe at exactly the
+      maintain temperature of 60 °C.
+    inputs:
+      heat_loss: {value: 108, unit: W/m}
+      maintain_temperature: {value: 60, unit: degC}
+      ambient_temperature: {value: -10, unit: degC}
+      steam_temperature: {value: 150, unit: degC}
+      tracer_conductance: {value: 1.2, unit: W/(m*K)}
+      length: {value: 100, unit: m}
+      latent_heat: {value: 2114, unit: kJ/kg}
+    expect:
+      no_warnings: true
+      results:
+        required_tracers: {value: 1, abs_tol: 1.0e-9}
+        pipe_temperature: {value: 60.0, unit: degC, rel_tol: 1.0e-9}
+        heat_input: {value: 108, unit: W/m, rel_tol: 1.0e-9}
+  - id: P-811-R1
+    title: Maintain temperature above the steam temperature
+    kind: reject
+    source: A tracer cannot hold the pipe hotter than its steam.
+    inputs:
+      heat_loss: {value: 140, unit: W/m}
+      maintain_temperature: {value: 160, unit: degC}
+      ambient_temperature: {value: -10, unit: degC}
+      steam_temperature: {value: 150, unit: degC}
+      tracer_conductance: {value: 1.2, unit: W/(m*K)}
+      length: {value: 100, unit: m}
+      latent_heat: {value: 2114, unit: kJ/kg}
+    expect_error: invalid_value

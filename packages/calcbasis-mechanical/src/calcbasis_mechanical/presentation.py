@@ -4639,6 +4639,22 @@ PIPING = {
             r"P_{\mathrm{tot}} = P_{\mathrm{inst}}\,L",
         ],
     },
+    "mechanical/P-811": {
+        "group": "insulation",
+        "slug": "p-811-steam-tracing",
+        "guidance": (
+            "Use this to decide how many steam tracers a line needs and how much steam they use. First get "
+            "the heat loss at the maintain temperature from the insulated pipe calculation. The tracer "
+            "conductance is the uncertain number; take it from your tracing standard or supplier."
+        ),
+        "formulas_latex": [
+            r"U_a = \frac{q_m}{T_m - T_a}",
+            r"n_0 = \frac{q_m}{C_t\,(T_s - T_m)}",
+            r"T_p = \frac{n\,C_t\,T_s + U_a\,T_a}{n\,C_t + U_a}",
+            r"q = U_a\,(T_p - T_a)",
+            r"W_s = \frac{q\,L}{h_{fg}}",
+        ],
+    },
     "mechanical/P-812": {
         "group": "insulation",
         "slug": "p-812-buried-pipe-heat-loss",
