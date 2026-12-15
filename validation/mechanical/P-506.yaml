@@ -1,0 +1,72 @@
+calculation: mechanical/P-506
+cases:
+  - id: P-506-V1
+    title: 1000 m gravity line reaching 2 m/s under 20 m head
+    kind: hand_calculation
+    source: >-
+      τ = L·v_f/(g·H) = 1000 x 2/(9.80665 x 20) = 10.1972 s. Time to 99 % of the final velocity:
+      t = (τ/2)·ln(1.99/0.01) = 5.09858 x 5.29330 = 26.9883 s. Initial acceleration g·H/L = 0.196133 m/s².
+      A step-by-step integration of dv/dt = (gH/L)(1 − v²/v_f²) with 0.1 ms steps gives 26.988 s.
+    inputs:
+      length: {value: 1000, unit: m}
+      driving_head: {value: 20, unit: m}
+      final_velocity: {value: 2, unit: m/s}
+    expect:
+      no_warnings: true
+      results:
+        time_constant: {value: 10.1972, unit: s, rel_tol: 1.0e-5}
+        establishment_time: {value: 26.9883, unit: s, rel_tol: 1.0e-5}
+        initial_acceleration: {value: 0.196133, unit: m/s**2, rel_tol: 1.0e-5}
+  - id: P-506-V2
+    title: Same line, time to 90 % of the final velocity
+    kind: hand_calculation
+    source: t = (10.1972/2)·ln(1.9/0.1) = 5.09858 x 2.94444 = 15.0125 s.
+    inputs:
+      length: {value: 1000, unit: m}
+      driving_head: {value: 20, unit: m}
+      final_velocity: {value: 2, unit: m/s}
+      velocity_fraction: {value: 0.9, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        establishment_time: {value: 15.0125, unit: s, rel_tol: 1.0e-5}
+  - id: P-506-V3
+    title: Inertia head for slowing 1000 m of liquid by 2 m/s over 30 s
+    kind: hand_calculation
+    source: >-
+      h_i = L·Δv/(g·Δt) = 1000 x 2/(9.80665 x 30) = 6.79811 m. With a = 1200 m/s the reflection time 2L/a is
+      1.66667 s; 30 s is 18 reflection times, so rigid column theory applies and no warning is given.
+    inputs:
+      length: {value: 1000, unit: m}
+      velocity_change: {value: 2, unit: m/s}
+      change_time: {value: 30, unit: s}
+      wave_speed: {value: 1200, unit: m/s}
+    expect:
+      no_warnings: true
+      results:
+        inertia_head: {value: 6.79811, unit: m, rel_tol: 1.0e-5}
+        wave_period: {value: 1.66667, unit: s, rel_tol: 1.0e-5}
+  - id: P-506-B1
+    title: Change too fast for rigid column theory
+    kind: boundary
+    source: >-
+      500 m line, 1.5 m/s change in 5 s: h_i = 500 x 1.5/(9.80665 x 5) = 15.2957 m. With a = 1000 m/s the
+      reflection time is 1.0 s, so the change takes only five reflection times and the elastic-effects warning
+      is given.
+    inputs:
+      length: {value: 500, unit: m}
+      velocity_change: {value: 1.5, unit: m/s}
+      change_time: {value: 5, unit: s}
+      wave_speed: {value: 1000, unit: m/s}
+    expect:
+      warnings: [elastic_effects]
+      results:
+        inertia_head: {value: 15.2957, unit: m, rel_tol: 1.0e-5}
+  - id: P-506-R1
+    title: Driving head without the final velocity
+    kind: reject
+    source: The start-up time needs both the driving head and the steady velocity it produces.
+    inputs:
+      length: {value: 1000, unit: m}
+      driving_head: {value: 20, unit: m}
+    expect_error: missing_input
