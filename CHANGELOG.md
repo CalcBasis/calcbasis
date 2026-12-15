@@ -20,8 +20,12 @@ A calculation's version changes whenever a result or the accepted input range ca
 - **Engine** · Public change history: every calculation lists its changes in catalog.json, CHANGELOG.md is generated from them, and CI refuses a calculation whose definition changed without a new version. ([#37](https://github.com/CalcBasis/calcbasis/pull/37))
 - `mechanical/B-100` 1.0.0 · added · First release. ([#113](https://github.com/CalcBasis/calcbasis/pull/113))
 - `mechanical/B-101` 1.0.0 · added · First release. ([#113](https://github.com/CalcBasis/calcbasis/pull/113))
+- `mechanical/B-101` 1.0.1 · verification · Socket depth t and key size s for M14 to M64 compared with a second public table; the one-source warning is removed. No value changed. ([#118](https://github.com/CalcBasis/calcbasis/pull/118))
+- `mechanical/B-102` 1.0.0 · added · First release. ([#118](https://github.com/CalcBasis/calcbasis/pull/118))
 - `mechanical/B-103` 1.0.0 · added · First release. ([#113](https://github.com/CalcBasis/calcbasis/pull/113))
+- `mechanical/B-103` 1.0.1 · verification · A4-100 strengths confirmed with a second public source. The A-100 warning now says only the elongation factor rests on one source. No value changed. ([#118](https://github.com/CalcBasis/calcbasis/pull/118))
 - `mechanical/B-104` 1.0.0 · added · First release. ([#113](https://github.com/CalcBasis/calcbasis/pull/113))
+- `mechanical/B-104` 1.0.1 · verification · All SAE J429 rows compared with a second public table; the not-compared warning is removed. New warning: grade 2 values for diameters up to 3/4 in apply only to bolts up to 6 in long. ([#118](https://github.com/CalcBasis/calcbasis/pull/118))
 - `mechanical/B-11` 1.0.0 · added · First release in the open-source engine. The calculation was on the hosted service as a closed-source one since 2026-12-14; the dimension table is data and is now public. ([#36](https://github.com/CalcBasis/calcbasis/pull/36))
 - `mechanical/B-11` 1.0.0 · verification · Data review: pitch, head, nut, bearing diameter, washer and medium clearance hole dimensions compared with published supplier tables. No value changed. ([#46](https://github.com/CalcBasis/calcbasis/pull/46))
 - `mechanical/B-19` 1.1.0 · change · The slip resistance is now reduced for the tension in the bolt: F_s,Rd = k_s · n_f · μ · (F_p,C − 0.8 · F_t,Ed) / γ_M3. Reason: With slip_factor and tension_force both given, the slip resistance was returned for a bolt without tension, which is too high. The limitation said so, but the number could be read as valid for the forces given. Effect on results: slip_resistance is lower when tension_force is given, by the share 0.8 · F_t,Ed / F_p,C; it is zero, with a warning, when the tension reaches F_p,C / 0.8. Unchanged without tension_force. Shear and tension resistances are unchanged. ([#101](https://github.com/CalcBasis/calcbasis/pull/101))
@@ -48,8 +52,10 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/B-401` 1.0.0 · added · First release. ([#114](https://github.com/CalcBasis/calcbasis/pull/114))
 - `mechanical/B-402` 1.0.0 · added · First release. ([#114](https://github.com/CalcBasis/calcbasis/pull/114))
 - `mechanical/B-403` 1.0.0 · added · First release. ([#114](https://github.com/CalcBasis/calcbasis/pull/114))
+- `mechanical/B-403` 1.1.0 · change · Steel not exposed to weather or corrosion no longer gets maximum pitches for members in tension; EN 1993-1-8 table 3.3 gives those only for exposed steel (footnote 1). Reason: Footnote 1 of the table limits the tension pitches to steel exposed to weather or other corrosive influences; they had been given for all steel. Effect on results: For protected steel the outputs max_pitch_tension_outer and max_pitch_tension_inner are no longer returned. All other outputs unchanged. ([#118](https://github.com/CalcBasis/calcbasis/pull/118))
 - `mechanical/B-404` 1.0.0 · added · First release. ([#114](https://github.com/CalcBasis/calcbasis/pull/114))
 - `mechanical/B-50` 1.0.0 · added · First release. ([#30](https://github.com/CalcBasis/calcbasis/pull/30))
+- `mechanical/B-500` 1.0.0 · added · First release. ([#118](https://github.com/CalcBasis/calcbasis/pull/118))
 - `mechanical/B-51` 1.0.0 · added · First release. ([#30](https://github.com/CalcBasis/calcbasis/pull/30))
 - `mechanical/B-52` 1.0.0 · added · First release. ([#31](https://github.com/CalcBasis/calcbasis/pull/31))
 - `mechanical/B-53` 1.0.0 · added · First release. ([#31](https://github.com/CalcBasis/calcbasis/pull/31))
@@ -289,7 +295,9 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/W-602` 1.0.0 · added · First release.
 - `mechanical/W-603` 1.0.0 · added · First release.
 - `mechanical/W-604` 1.0.0 · added · First release. ([#112](https://github.com/CalcBasis/calcbasis/pull/112))
+- `mechanical/W-604` 1.0.1 · verification · All classes compared with a published offshore-rules table of BS 7608 curves; the not-compared warning is removed. No value changed. ([#118](https://github.com/CalcBasis/calcbasis/pull/118))
 - `mechanical/W-605` 1.0.0 · added · First release. ([#112](https://github.com/CalcBasis/calcbasis/pull/112))
+- `mechanical/W-605` 1.0.1 · correction · In free corrosion the thickness exponent k of curves C and C1 is now 0.15. All other curve constants were compared with DNVGL-RP-C203 (2016) and are unchanged; the not-compared warning is removed. Reason: The exponents for air (0.05 for C, 0.10 for C1) had been used in free corrosion too. The free corrosion table of the 2016 edition gives 0.15 for both. Effect on results: Only free corrosion with curve C or C1 and t above the reference thickness: the thickness factor grows, for a 50 mm plate from 1.035 to 1.110 (C) and from 1.072 to 1.110 (C1), so the allowed stress range was up to 7 % too high. Air, cathodic protection and other curves unchanged. Erratum E-0006. Reported by Found in our own review against DNVGL-RP-C203 (2016). ([#118](https://github.com/CalcBasis/calcbasis/pull/118))
 - `mechanical/W-606` 1.0.0 · added · First release. ([#112](https://github.com/CalcBasis/calcbasis/pull/112))
 - `mechanical/W-660` 1.0.0 · added · First release.
 - `mechanical/W-700` 1.0.0 · added · First release. ([#111](https://github.com/CalcBasis/calcbasis/pull/111))

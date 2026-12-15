@@ -45,16 +45,29 @@ cases:
       results:
         proof_stress: {value: 85, unit: ksi, rel_tol: 1.0e-12}
   - id: B-104-V5
-    title: Grade 5 above 1 inch, not compared
-    kind: boundary
-    source: "Grade 5 over 1 to 1-1/2 in: 74/81/105 ksi (not compared with a public source)."
+    title: Grade 5 above 1 inch
+    kind: published
+    source: "SAE J429 table (Portland Bolt): grade 5 over 1 to 1-1/2 in, proof 74, yield 81, tensile 105 ksi."
     inputs:
       grade: SAE_J429_grade_5
       diameter: {value: 1.25, unit: inch}
     expect:
-      warnings: [not_compared_with_source]
+      no_warnings: true
       results:
         tensile_strength: {value: 105, unit: ksi, rel_tol: 1.0e-12}
+  - id: B-104-P7
+    title: Grade 2, 1/2 inch
+    kind: published
+    source: "SAE J429 table (Portland Bolt): grade 2 from 1/4 to 3/4 in, proof 55, yield 57, tensile 74 ksi, for bolts up to 6 in long and studs."
+    inputs:
+      grade: SAE_J429_grade_2
+      diameter: {value: 0.5, unit: inch}
+    expect:
+      warnings: [grade_2_length_limit]
+      results:
+        proof_stress: {value: 55, unit: ksi, rel_tol: 1.0e-12}
+        yield_strength: {value: 57, unit: ksi, rel_tol: 1.0e-12}
+        tensile_strength: {value: 74, unit: ksi, rel_tol: 1.0e-12}
   - id: B-104-V6
     title: A490 larger than 1-1/2 inch is refused
     kind: reject

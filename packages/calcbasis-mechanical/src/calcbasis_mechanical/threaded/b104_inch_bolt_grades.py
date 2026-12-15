@@ -11,15 +11,15 @@ INCH_GRADES = Source(
     publisher="SAE International; ASTM International",
     license_status="method_cited",
     note="Minimum proof stress, yield strength and tensile strength by diameter range entered as data in our "
-    "own layout. Compared with the Fastenal reference Mechanical Properties of Inch Fasteners (2016). Not "
-    "found there and so not compared with a public source: the proof stress of grade 2 and the larger "
-    "diameter range of grades 2 and 5; the calculation warns when they are used.",
+    "own layout. Compared with the Fastenal reference Mechanical Properties of Inch Fasteners (2016); the SAE "
+    "J429 grades, including grade 2 and the larger diameter range of grades 2 and 5, also with the SAE J429 "
+    "table of Portland Bolt.",
 )
 
 # grade: list of (largest diameter in inch, proof, yield, tensile [ksi], compared with a public source)
 GRADES: dict[str, tuple[tuple[float, float | None, float | None, float, bool], ...]] = {
-    "SAE_J429_grade_2": ((0.75, 55.0, 57.0, 74.0, False), (1.5, 33.0, 36.0, 60.0, False)),
-    "SAE_J429_grade_5": ((1.0, 85.0, 92.0, 120.0, True), (1.5, 74.0, 81.0, 105.0, False)),
+    "SAE_J429_grade_2": ((0.75, 55.0, 57.0, 74.0, True), (1.5, 33.0, 36.0, 60.0, True)),
+    "SAE_J429_grade_5": ((1.0, 85.0, 92.0, 120.0, True), (1.5, 74.0, 81.0, 105.0, True)),
     "SAE_J429_grade_8": ((1.5, 120.0, 130.0, 150.0, True),),
     "ASTM_A307_grade_A": ((4.0, None, None, 60.0, True),),
     "ASTM_F3125_A325": ((1.5, 85.0, 92.0, 120.0, True),),
@@ -39,11 +39,12 @@ def _formula(v, ctx):
             f"{CALC_ID}: {grade} covers diameters from {lo:g} to {GRADES[grade][-1][0]:g} in; {d:g} in is outside.",
             hint="Pick a grade that covers the diameter, or take the values from the specification.",
         )
-    _, proof, yld, tensile, checked = next(r for r in GRADES[grade] if d <= r[0] + 1e-9)
-    if not checked:
+    _, proof, yld, tensile, _ = next(r for r in GRADES[grade] if d <= r[0] + 1e-9)
+    if grade == "SAE_J429_grade_2" and d <= 0.75 + 1e-9:
         ctx.warn(
-            "not_compared_with_source",
-            "The values for this grade and diameter range were not compared with a public source.",
+            "grade_2_length_limit",
+            "The grade 2 values up to 3/4 in apply to bolts up to 6 in long and to studs; longer bolts of these "
+            "sizes only have to meet the lower values of the larger sizes (33/36/60 ksi).",
         )
     if grade == "ASTM_A307_grade_A":
         ctx.warn("tensile_only", "A307 grade A specifies only a minimum tensile strength (no proof or yield).")
@@ -59,7 +60,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Inch bolt grades: proof, yield and tensile strength",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Gives the minimum proof stress, yield strength and tensile strength of a common inch bolt grade "
             "for a diameter: SAE J429 grades 2, 5 and 8, ASTM A307 grade A, ASTM F3125 grades A325 and A490 "
@@ -105,8 +106,8 @@ register(
         limitations=(
             "A490 also has a maximum tensile strength (173 ksi) and must not be galvanized; A193 B7 values are "
             "for the bolting material, its elevated temperature allowables come from the pressure code.",
-            "Grade 2 proof stress and the larger diameter range of grades 2 and 5 were not compared with a public "
-            "source.",
+            "Grade 2 bolts of 1/4 to 3/4 in longer than 6 in only have to meet the lower values of the larger "
+            "sizes; the calculation warns.",
         ),
         sources=(INCH_GRADES,),
         related=("mechanical/B-15", "mechanical/B-22", "mechanical/B-56", "mechanical/B-103"),

@@ -71,6 +71,11 @@ GROUPS = {
 
 # Symbols whose plain-text form does not follow the base_subscript pattern.
 SYMBOLS = {
+    "s_{pref}": r"s_{pref}",
+    "e_{min,std}": r"e_{min,std}",
+    "e_{min}": r"e_{min}",
+    "s_{max}": r"s_{max}",
+    "F/F_p": r"F / F_p",
     "F_{M,min}": r"F_{M,min}",
     "F_{M,max}": r"F_{M,max}",
     "F_{M,zul}": r"F_{M,zul}",
@@ -1060,6 +1065,18 @@ CALCULATIONS = {
         ),
         "formulas_latex": [r"(P,\ d_k,\ k,\ s,\ t) = f(d)"],
     },
+    "mechanical/B-102": {
+        "group": "bolted-joints",
+        "slug": "b-102-nut-proof-loads",
+        "guidance": (
+            "Use this to get the proof load of an ISO 898-2 coarse-thread nut (class 04 to 12) and check that "
+            "the nut is not the weak part when the bolt is loaded to its proof or tensile load."
+        ),
+        "formulas_latex": [
+            r"S_p = \frac{F_p}{A_s}, \quad A_s = \frac{\pi}{4} \left(\frac{d_2 + d_3}{2}\right)^2",
+            r"\eta = \frac{F}{F_p}",
+        ],
+    },
     "mechanical/B-103": {
         "group": "bolted-joints",
         "slug": "b-103-stainless-property-classes",
@@ -1157,6 +1174,18 @@ CALCULATIONS = {
             r"\Delta A_2 = t \left(n_2 d_0 - (n_2 - 1) \frac{s^2}{4 p}\right)",
             r"A_{net} = b\, t - \max(\Delta A_1,\ \Delta A_2)",
             r"N_{u,Rd} = \frac{0.9\, A_{net} f_u}{\gamma_{M2}}",
+        ],
+    },
+    "mechanical/B-500": {
+        "group": "bolted-joints",
+        "slug": "b-500-aisc-spacing-edge",
+        "guidance": (
+            "Use this to lay out inch bolt holes to AISC 360: least spacing, least edge distance for standard, "
+            "oversized and slotted holes, and the largest edge distance and spacing."
+        ),
+        "formulas_latex": [
+            r"s_{min} = 2\tfrac{2}{3} d, \quad e_{min} = e_{min,std}(d) + C_2",
+            r"e_{max} = \min(12 t,\ 6\ \text{in}), \quad s_{max} = \min(24 t,\ 12\ \text{in}) \text{ or } \min(14 t,\ 7\ \text{in})",
         ],
     },
     "mechanical/B-600": {

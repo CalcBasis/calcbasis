@@ -68,6 +68,7 @@ done in the open: if a result looks wrong, report it with the `report_issue` too
 | `mechanical/B-59` | Load introduction factor n by joint type SV 1 to SV 6 (VDI 2230 data) |
 | `mechanical/B-100` | ISO 262 fine pitch metric threads: pitch, diameters, stress area |
 | `mechanical/B-101` | ISO 4762 socket head cap screw dimensions |
+| `mechanical/B-102` | ISO 898-2 nut proof loads, coarse thread |
 | `mechanical/B-103` | ISO 3506-1 stainless steel bolt property classes |
 | `mechanical/B-104` | Inch bolt grades (SAE J429, A307, F3125, A193 B7): proof, yield, tensile |
 | `mechanical/B-200` | Tightening factor αA by tightening method (VDI 2230 data) |
@@ -77,6 +78,7 @@ done in the open: if a result looks wrong, report it with the `report_issue` too
 | `mechanical/B-402` | Long joint reduction factor β_Lf (EN 1993-1-8) |
 | `mechanical/B-403` | Bolt spacing and edge distance limits (EN 1993-1-8 table 3.3) |
 | `mechanical/B-404` | Net area with staggered holes, s²/4p rule (EN 1993-1-1) |
+| `mechanical/B-500` | AISC 360 bolt spacing and edge distances (inch) |
 | `mechanical/B-600` | Long joint reduction and bolt number increase (GB 50017 11.4.4, 11.4.5) |
 | `mechanical/B-601` | Bolt spacing, edge distances and hole sizes (GB 50017 tables 11.5.1, 11.5.2) |
 | `mechanical/B-700` | Bolt group properties: centroid, Σx², Σy², Σxy, Σr² and moduli |

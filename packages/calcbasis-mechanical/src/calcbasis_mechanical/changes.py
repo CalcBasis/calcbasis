@@ -194,12 +194,39 @@ CATALOG_CHANGES = {
     ],
     "mechanical/B-101": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 113},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-15",
+            "kind": "verification",
+            "summary": "Socket depth t and key size s for M14 to M64 compared with a second public table; the "
+            "one-source warning is removed. No value changed.",
+            "pr": 118,
+        },
+    ],
+    "mechanical/B-102": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 118},
     ],
     "mechanical/B-103": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 113},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-15",
+            "kind": "verification",
+            "summary": "A4-100 strengths confirmed with a second public source. The A-100 warning now says "
+            "only the elongation factor rests on one source. No value changed.",
+            "pr": 118,
+        },
     ],
     "mechanical/B-104": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 113},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-15",
+            "kind": "verification",
+            "summary": "All SAE J429 rows compared with a second public table; the not-compared warning is "
+            "removed. New warning: grade 2 values for diameters up to 3/4 in apply only to bolts up to 6 in long.",
+            "pr": 118,
+        },
     ],
     "mechanical/B-200": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 116},
@@ -218,9 +245,24 @@ CATALOG_CHANGES = {
     ],
     "mechanical/B-403": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 114},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-15",
+            "kind": "change",
+            "summary": "Steel not exposed to weather or corrosion no longer gets maximum pitches for members in "
+            "tension; EN 1993-1-8 table 3.3 gives those only for exposed steel (footnote 1).",
+            "reason": "Footnote 1 of the table limits the tension pitches to steel exposed to weather or other "
+            "corrosive influences; they had been given for all steel.",
+            "effect_on_results": "For protected steel the outputs max_pitch_tension_outer and "
+            "max_pitch_tension_inner are no longer returned. All other outputs unchanged.",
+            "pr": 118,
+        },
     ],
     "mechanical/B-404": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 114},
+    ],
+    "mechanical/B-500": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 118},
     ],
     "mechanical/B-600": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 115},
@@ -394,9 +436,34 @@ CATALOG_CHANGES = {
     ],
     "mechanical/W-604": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 112},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-15",
+            "kind": "verification",
+            "summary": "All classes compared with a published offshore-rules table of BS 7608 curves; the "
+            "not-compared warning is removed. No value changed.",
+            "pr": 118,
+        },
     ],
     "mechanical/W-605": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 112},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-15",
+            "kind": "correction",
+            "summary": "In free corrosion the thickness exponent k of curves C and C1 is now 0.15. All other "
+            "curve constants were compared with DNVGL-RP-C203 (2016) and are unchanged; the not-compared warning "
+            "is removed.",
+            "reason": "The exponents for air (0.05 for C, 0.10 for C1) had been used in free corrosion too. "
+            "The free corrosion table of the 2016 edition gives 0.15 for both.",
+            "effect_on_results": "Only free corrosion with curve C or C1 and t above the reference thickness: "
+            "the thickness factor grows, for a 50 mm plate from 1.035 to 1.110 (C) and from 1.072 to 1.110 (C1), "
+            "so the allowed stress range was up to 7 % too high. Air, cathodic protection and other curves "
+            "unchanged.",
+            "erratum": "E-0006",
+            "pr": 118,
+            "reported_by": "Found in our own review against DNVGL-RP-C203 (2016)",
+        },
     ],
     "mechanical/W-606": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 112},
