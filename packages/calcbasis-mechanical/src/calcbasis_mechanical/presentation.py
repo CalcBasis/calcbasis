@@ -32,6 +32,11 @@ GROUPS = {
         "description": "Velocity and Reynolds number, friction factor, pressure drop in straight pipe and through "
         "fittings, and the flow or pipe size that a given pressure drop allows.",
     },
+    "pressure-design": {
+        "name": "Pressure design and testing",
+        "description": "Wall thickness of pipe, bends and blanks for internal pressure, the pressure an existing "
+        "wall allows, thick-wall stresses, and leak test pressures.",
+    },
 }
 
 # Symbols whose plain-text form does not follow the base_subscript pattern.
@@ -59,6 +64,13 @@ SYMBOLS = {
     "Δz": r"\Delta z",
     "ṁ": r"\dot{m}",
     "K_∞": r"K_{\infty}",
+    "σ_θi": r"\sigma_{\theta i}",
+    "σ_θo": r"\sigma_{\theta o}",
+    "σ_ri": r"\sigma_{r i}",
+    "σ_z": r"\sigma_z",
+    "σ_e": r"\sigma_e",
+    "P_Tp": r"P_{T,p}",
+    "T_min": r"T_{\min}",
     "x̄": r"\bar{x}",
     "ȳ": r"\bar{y}",
     "σ⊥": r"\sigma_{\perp}",
@@ -1506,6 +1518,130 @@ PIPING = {
             r"K = \frac{2\times10^{5}\,(3600\,\pi/4)^2\,d^4}{1000\,K_v^2} \approx 1.599\times10^{9}\,\frac{d^4}{K_v^2}",
             r"Q = K_v\sqrt{\frac{\Delta p / 1\,\text{bar}}{\rho / 1000\,\text{kg/m}^3}}",
             r"\Delta p = \left(\frac{Q}{K_v}\right)^2 \frac{\rho}{1000\,\text{kg/m}^3}\cdot 1\,\text{bar}",
+        ],
+    },
+    "mechanical/P-126": {
+        "group": "pressure-design",
+        "slug": "p-126-b313-design-factors",
+        "guidance": (
+            "Use this to get the three factors that the ASME B31.3 wall thickness equations need: the quality "
+            "factor E from how the pipe was made, the weld joint strength reduction factor W and the coefficient "
+            "Y from the design temperature. Feed the results into P-201, P-202, P-211 and P-217. The allowable "
+            "stress S itself is not included; take it from the code's stress tables."
+        ),
+        "formulas_latex": [
+            r"E = E(\text{pipe type})",
+            r"W = 1 \ (T \le 510\,^\circ\mathrm{C});\quad W = 1 - 0.5\,\frac{T - 510}{815 - 510} \ (510 < T \le 815\,^\circ\mathrm{C})",
+            r"Y = Y(\text{material},\,T)",
+        ],
+    },
+    "mechanical/P-201": {
+        "group": "pressure-design",
+        "slug": "p-201-b313-wall-thickness",
+        "guidance": (
+            "Use this to size the wall of straight process pipe for internal pressure to ASME B31.3. Give the "
+            "design pressure, outside diameter, allowable stress at design temperature, quality factor and the "
+            "sum of corrosion, erosion and thread or groove allowances. Give nominal_size as well to have the "
+            "lightest schedule that is thick enough picked from the pipe table. It does not cover external "
+            "pressure, and it refuses walls of D/6 or more."
+        ),
+        "formulas_latex": [
+            r"t = \frac{P\,D}{2\,(S\,E\,W + P\,Y)}",
+            r"t_m = t + c",
+            r"T_{\min} = \frac{t_m}{1 - u}",
+        ],
+    },
+    "mechanical/P-202": {
+        "group": "pressure-design",
+        "slug": "p-202-b313-allowable-pressure",
+        "guidance": (
+            "Use this for the reverse of P-201: the highest internal pressure an existing pipe wall allows under "
+            "ASME B31.3, after taking off the mill under-tolerance and the corrosion allowance. Typical uses are "
+            "re-rating a line and checking a pipe class against a new design condition. Flanges and other "
+            "components may limit the line to a lower pressure."
+        ),
+        "formulas_latex": [
+            r"t = T\,(1 - u) - c",
+            r"P = \frac{2\,S\,E\,W\,t}{D - 2\,t\,Y}",
+        ],
+    },
+    "mechanical/P-208": {
+        "group": "pressure-design",
+        "slug": "p-208-barlow-formula",
+        "guidance": (
+            "Use this for a quick hoop stress from pressure, or the pressure that brings the wall to a given "
+            "stress: yield strength for a yield pressure, tensile strength for a burst estimate. Give either "
+            "pressure or stress. It uses the outside diameter and no code factors; for a code wall thickness use "
+            "P-201, and for thick walls use P-209."
+        ),
+        "formulas_latex": [
+            r"\sigma = \frac{P\,D}{2\,t}",
+            r"P = \frac{2\,\sigma\,t}{D}",
+        ],
+    },
+    "mechanical/P-209": {
+        "group": "pressure-design",
+        "slug": "p-209-lame-thick-cylinder",
+        "guidance": (
+            "Use this when the wall is too thick for the thin-wall formulas (roughly D/t below 10, or t at or "
+            "above D/6): high-pressure tubing, hydraulic cylinders, heavy-wall pipe. It gives the elastic hoop, "
+            "radial and axial stresses at the bore and the outside surface and the equivalent stress. It is "
+            "elastic only: no autofrettage, no plastic collapse, no thermal stress."
+        ),
+        "formulas_latex": [
+            r"A = \frac{p_i\,r_i^2 - p_o\,r_o^2}{r_o^2 - r_i^2}",
+            r"B = \frac{(p_i - p_o)\,r_i^2\,r_o^2}{r_o^2 - r_i^2}",
+            r"\sigma_\theta(r) = A + \frac{B}{r^2}",
+            r"\sigma_r(r) = A - \frac{B}{r^2}",
+            r"\sigma_z = A \ (\text{closed ends}),\quad 0 \ (\text{open ends}),\quad 2\,\nu\,A \ (\text{plane strain})",
+            r"\sigma_e = \sqrt{\tfrac{1}{2}\left[(\sigma_\theta - \sigma_r)^2 + (\sigma_r - \sigma_z)^2 + (\sigma_z - \sigma_\theta)^2\right]}",
+        ],
+    },
+    "mechanical/P-211": {
+        "group": "pressure-design",
+        "slug": "p-211-b313-bend-thickness",
+        "guidance": (
+            "Use this for the wall a pipe bend or elbow needs after bending, to ASME B31.3. The inside of the "
+            "bend (intrados) needs more wall than straight pipe and the outside (extrados) less. Compare the "
+            "results with the thickness left after bending, since bending thins the extrados. Mitre bends are "
+            "not covered."
+        ),
+        "formulas_latex": [
+            r"I_i = \frac{4\,(R_1/D) - 1}{4\,(R_1/D) - 2}",
+            r"I_e = \frac{4\,(R_1/D) + 1}{4\,(R_1/D) + 2}",
+            r"t = \frac{P\,D}{2\,(S\,E\,W/I + P\,Y)}",
+            r"t_m = t + c",
+        ],
+    },
+    "mechanical/P-217": {
+        "group": "pressure-design",
+        "slug": "p-217-b313-blank-thickness",
+        "guidance": (
+            "Use this for the thickness of a permanent blank, spade or the solid half of a spectacle blind "
+            "clamped between flanges, to ASME B31.3. Give the inside diameter of the gasket for raised or flat "
+            "face flanges, or the gasket pitch diameter for ring joint flanges. A blank is wetted on both sides "
+            "in some services; put the allowance for both sides into c."
+        ),
+        "formulas_latex": [
+            r"t = d_g\,\sqrt{\frac{3\,P}{16\,S\,E\,W}}",
+            r"t_m = t + c",
+        ],
+    },
+    "mechanical/P-227": {
+        "group": "pressure-design",
+        "slug": "p-227-b313-hydrotest-pressure",
+        "guidance": (
+            "Use this for the minimum hydrostatic leak test pressure of an ASME B31.3 line, and the pneumatic "
+            "test pressure if water cannot be used. Give the allowable stress at design temperature and at test "
+            "temperature. Give the pipe size, wall and yield strength as well to have the test pressure reduced "
+            "where it would take the pipe past yield. Check separately that flanges, valves and vessels in the "
+            "test circuit can take the test pressure."
+        ),
+        "formulas_latex": [
+            r"R_r = \frac{S_T}{S},\quad 1 \le R_r \le 6.5",
+            r"P_T = 1.5\,P\,R_r",
+            r"P_T\,\frac{D}{2\,t} > S_y \ \Rightarrow\ P_T = \frac{2\,S_y\,t}{D}",
+            r"P_{T,p} = 1.1\,P",
         ],
     },
 }

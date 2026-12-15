@@ -1,0 +1,80 @@
+calculation: mechanical/P-227
+cases:
+  - id: P-227-V1
+    title: Hot line tested cold
+    kind: hand_calculation
+    source: "R_r = 138/110 = 1.2545. P_T = 1.5 x 5 x 1.2545 = 9.4091 MPa. Pneumatic: 1.1 x 5 = 5.5 MPa."
+    inputs:
+      design_pressure: {value: 5, unit: MPa}
+      allowable_stress_design: {value: 110, unit: MPa}
+      allowable_stress_test: {value: 138, unit: MPa}
+    expect:
+      results:
+        stress_ratio: {value: 1.2545, unit: "1", rel_tol: 1.0e-4}
+        hydrostatic_test_pressure: {value: 9.4091, unit: MPa, rel_tol: 1.0e-4}
+        pneumatic_test_pressure: {value: 5.5, unit: MPa, rel_tol: 1.0e-12}
+  - id: P-227-V2
+    title: Test pressure reduced so the pipe does not yield
+    kind: hand_calculation
+    source: >-
+      P_T = 1.5 x 10 = 15 MPa would give a hoop stress of 15 x 168.3/(2 x 4) = 315.56 MPa, above the yield
+      strength of 240 MPa. The pressure is reduced to 2 x 240 x 4/168.3 = 11.408 MPa.
+    inputs:
+      design_pressure: {value: 10, unit: MPa}
+      allowable_stress_design: {value: 138, unit: MPa}
+      allowable_stress_test: {value: 138, unit: MPa}
+      outside_diameter: {value: 168.3, unit: mm}
+      wall_thickness: {value: 4, unit: mm}
+      yield_strength_test: {value: 240, unit: MPa}
+    expect:
+      warnings: [reduced_to_yield]
+      results:
+        hydrostatic_test_pressure: {value: 11.408, unit: MPa, rel_tol: 1.0e-4}
+  - id: P-227-V3
+    title: US customary units, design temperature equal to test temperature
+    kind: hand_calculation
+    source: "P_T = 1.5 x 285 psi = 427.5 psi; pneumatic 313.5 psi."
+    inputs:
+      design_pressure: {value: 285, unit: psi}
+      allowable_stress_design: {value: 20000, unit: psi}
+      allowable_stress_test: {value: 20000, unit: psi}
+    expect:
+      results:
+        hydrostatic_test_pressure: {value: 427.5, unit: psi, rel_tol: 1.0e-9}
+        pneumatic_test_pressure: {value: 313.5, unit: psi, rel_tol: 1.0e-9}
+  - id: P-227-B1
+    title: Stress ratio capped at 6.5
+    kind: boundary
+    source: "S_T/S = 138/10 = 13.8 is limited to 6.5: P_T = 1.5 x 1 x 6.5 = 9.75 MPa."
+    inputs:
+      design_pressure: {value: 1, unit: MPa}
+      allowable_stress_design: {value: 10, unit: MPa}
+      allowable_stress_test: {value: 138, unit: MPa}
+    expect:
+      warnings: [ratio_capped]
+      results:
+        stress_ratio: {value: 6.5, unit: "1", rel_tol: 1.0e-12}
+        hydrostatic_test_pressure: {value: 9.75, unit: MPa, rel_tol: 1.0e-12}
+  - id: P-227-B2
+    title: Stress ratio below one is taken as one
+    kind: boundary
+    source: "S_T/S = 100/138 is below 1 and is taken as 1: P_T = 1.5 x 2 = 3 MPa."
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      allowable_stress_design: {value: 138, unit: MPa}
+      allowable_stress_test: {value: 100, unit: MPa}
+    expect:
+      warnings: [ratio_below_one]
+      results:
+        stress_ratio: {value: 1.0, unit: "1", rel_tol: 1.0e-12}
+        hydrostatic_test_pressure: {value: 3.0, unit: MPa, rel_tol: 1.0e-12}
+  - id: P-227-R1
+    title: Yield check with only part of its inputs
+    kind: reject
+    source: "The yield check needs the outside diameter, wall thickness and yield strength together."
+    inputs:
+      design_pressure: {value: 5, unit: MPa}
+      allowable_stress_design: {value: 110, unit: MPa}
+      allowable_stress_test: {value: 138, unit: MPa}
+      outside_diameter: {value: 168.3, unit: mm}
+    expect_error: missing_input

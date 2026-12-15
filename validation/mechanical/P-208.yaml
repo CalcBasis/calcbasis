@@ -1,0 +1,57 @@
+calculation: mechanical/P-208
+cases:
+  - id: P-208-V1
+    title: Hoop stress in NPS 6 schedule 40 at 10 MPa
+    kind: hand_calculation
+    source: "σ = 10 x 168.3/(2 x 7.11) = 1683/14.22 = 118.35 MPa."
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      wall_thickness: {value: 7.11, unit: mm}
+      pressure: {value: 10, unit: MPa}
+    expect:
+      results:
+        hoop_stress: {value: 118.35, unit: MPa, rel_tol: 1.0e-4}
+  - id: P-208-V2
+    title: Burst estimate from the tensile strength
+    kind: hand_calculation
+    source: "P = 2 x 415 x 7.11/168.3 = 5901.3/168.3 = 35.064 MPa."
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      wall_thickness: {value: 7.11, unit: mm}
+      stress: {value: 415, unit: MPa}
+    expect:
+      results:
+        pressure: {value: 35.064, unit: MPa, rel_tol: 1.0e-4}
+  - id: P-208-V3
+    title: US customary units
+    kind: hand_calculation
+    source: "P = 2 x 35,000 x 0.375/12.75 = 26,250/12.75 = 2058.8 psi (yield pressure of NPS 12 standard wall, grade B)."
+    inputs:
+      outside_diameter: {value: 12.75, unit: inch}
+      wall_thickness: {value: 0.375, unit: inch}
+      stress: {value: 35000, unit: psi}
+    expect:
+      results:
+        pressure: {value: 2058.8, unit: psi, rel_tol: 1.0e-4}
+  - id: P-208-B1
+    title: Thick tube, D/t below 10
+    kind: boundary
+    source: "P = 2 x 415 x 10/50 = 166 MPa; D/t = 5, so the thin-wall formula is only a rough estimate."
+    inputs:
+      outside_diameter: {value: 50, unit: mm}
+      wall_thickness: {value: 10, unit: mm}
+      stress: {value: 415, unit: MPa}
+    expect:
+      warnings: [thick_wall]
+      results:
+        pressure: {value: 166, unit: MPa, rel_tol: 1.0e-12}
+  - id: P-208-R1
+    title: Both pressure and stress given
+    kind: reject
+    source: "Exactly one of pressure and stress is the unknown."
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      wall_thickness: {value: 7.11, unit: mm}
+      pressure: {value: 10, unit: MPa}
+      stress: {value: 415, unit: MPa}
+    expect_error: invalid_value

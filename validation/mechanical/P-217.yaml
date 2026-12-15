@@ -1,0 +1,58 @@
+calculation: mechanical/P-217
+cases:
+  - id: P-217-V1
+    title: Blank for a 6 inch flange at 5 MPa
+    kind: hand_calculation
+    source: >-
+      t = 168 x sqrt(3 x 5/(16 x 138)) = 168 x sqrt(0.0067935) = 168 x 0.082423 = 13.847 mm; t_m = 16.847 mm.
+    inputs:
+      design_pressure: {value: 5, unit: MPa}
+      gasket_diameter: {value: 168, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: 1.0
+      allowances: {value: 3, unit: mm}
+    expect:
+      warnings: [allowance_both_sides]
+      results:
+        minimum_required_thickness: {value: 16.847, unit: mm, rel_tol: 1.0e-4}
+  - id: P-217-V2
+    title: US customary units
+    kind: hand_calculation
+    source: >-
+      P = 300 psi, d_g = 12 in, S = 20,000 psi: t = 12 x sqrt(900/320,000) = 12 x 0.053033 = 0.63640 in.
+      With 0.125 in total allowance t_m = 0.76140 in.
+    inputs:
+      design_pressure: {value: 300, unit: psi}
+      gasket_diameter: {value: 12, unit: inch}
+      allowable_stress: {value: 20000, unit: psi}
+      quality_factor: 1.0
+      allowances: {value: 0.125, unit: inch}
+    expect:
+      warnings: [allowance_both_sides]
+      results:
+        minimum_required_thickness: {value: 0.76140, unit: inch, rel_tol: 1.0e-4}
+  - id: P-217-B1
+    title: Zero allowance and a quality factor below one
+    kind: boundary
+    source: "t = 100 x sqrt(3 x 1/(16 x 100 x 0.75)) = 100 x sqrt(0.0025) = 5 mm exactly."
+    inputs:
+      design_pressure: {value: 1, unit: MPa}
+      gasket_diameter: {value: 100, unit: mm}
+      allowable_stress: {value: 100, unit: MPa}
+      quality_factor: 0.75
+      allowances: {value: 0, unit: mm}
+    expect:
+      warnings: [allowance_both_sides]
+      results:
+        minimum_required_thickness: {value: 5.0, unit: mm, rel_tol: 1.0e-12}
+  - id: P-217-R1
+    title: Zero design pressure
+    kind: reject
+    source: "A design pressure of zero is not a design case."
+    inputs:
+      design_pressure: {value: 0, unit: MPa}
+      gasket_diameter: {value: 168, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: 1.0
+      allowances: {value: 3, unit: mm}
+    expect_error: out_of_scope

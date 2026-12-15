@@ -1,0 +1,63 @@
+calculation: mechanical/P-202
+cases:
+  - id: P-202-V1
+    title: NPS 6 schedule 40 with 3 mm corrosion allowance
+    kind: hand_calculation
+    source: >-
+      t = 7.11 x 0.875 - 3 = 3.22125 mm. P = 2 x 138 x 3.22125/(168.3 - 2 x 3.22125 x 0.4)
+      = 889.065/165.723 = 5.3648 MPa.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      nominal_thickness: {value: 7.11, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: 1.0
+      allowances: {value: 3, unit: mm}
+    expect:
+      results:
+        available_thickness: {value: 3.22125, unit: mm, rel_tol: 1.0e-9}
+        maximum_allowable_pressure: {value: 5.3648, unit: MPa, rel_tol: 1.0e-4}
+  - id: P-202-V2
+    title: Inverse of the wall thickness equation
+    kind: cross_check
+    source: >-
+      mechanical/P-201 gives t = 3.005357 mm for 5 MPa on this pipe. A wall with exactly that pressure design
+      thickness (no tolerance, no allowance) must return 5 MPa.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      nominal_thickness: {value: 3.0053571, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: 1.0
+      allowances: {value: 0, unit: mm}
+      mill_tolerance: 0
+    expect:
+      results:
+        maximum_allowable_pressure: {value: 5.0, unit: MPa, rel_tol: 1.0e-6}
+  - id: P-202-B1
+    title: Welded pipe with a weld strength reduction
+    kind: boundary
+    source: >-
+      E = 0.85, W = 0.8, Y = 0.7 (hot service). t = 12.7 x 0.875 - 1.5 = 9.6125 mm.
+      P = 2 x 138 x 0.85 x 0.8 x 9.6125/(323.85 - 2 x 9.6125 x 0.7) = 1804.07/310.39 = 5.8122 MPa.
+    inputs:
+      outside_diameter: {value: 323.85, unit: mm}
+      nominal_thickness: {value: 12.7, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: 0.85
+      weld_strength_reduction: 0.8
+      coefficient_y: 0.7
+      allowances: {value: 1.5, unit: mm}
+    expect:
+      results:
+        available_thickness: {value: 9.6125, unit: mm, rel_tol: 1.0e-9}
+        maximum_allowable_pressure: {value: 5.8122, unit: MPa, rel_tol: 1.0e-4}
+  - id: P-202-R1
+    title: Allowances use up the whole wall
+    kind: reject
+    source: "3.91 x 0.875 - 4 is negative; nothing is left to carry pressure."
+    inputs:
+      outside_diameter: {value: 60.3, unit: mm}
+      nominal_thickness: {value: 3.91, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: 1.0
+      allowances: {value: 4, unit: mm}
+    expect_error: out_of_scope

@@ -1,0 +1,97 @@
+calculation: mechanical/P-201
+cases:
+  - id: P-201-V1
+    title: 6 inch carbon steel line at 5 MPa
+    kind: hand_calculation
+    source: >-
+      t = 5 x 168.3/(2 x (138 x 1 x 1 + 5 x 0.4)) = 841.5/280 = 3.0054 mm. t_m = 3.0054 + 3 = 6.0054 mm.
+      With 12.5 % mill tolerance the nominal wall must be at least 6.0054/0.875 = 6.8633 mm.
+    inputs:
+      design_pressure: {value: 5, unit: MPa}
+      outside_diameter: {value: 168.3, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: 1.0
+      allowances: {value: 3, unit: mm}
+    expect:
+      results:
+        pressure_design_thickness: {value: 3.0054, unit: mm, rel_tol: 1.0e-4}
+        minimum_required_thickness: {value: 6.0054, unit: mm, rel_tol: 1.0e-4}
+        minimum_nominal_thickness: {value: 6.8633, unit: mm, rel_tol: 1.0e-4}
+  - id: P-201-V2
+    title: The same line with the schedule picked from the pipe table
+    kind: cross_check
+    source: >-
+      NPS 6 walls from mechanical/P-101: schedule 40 is 0.280 in = 7.112 mm, the lightest wall that is at least
+      6.8633 mm (schedule 10S at 3.404 mm and the lighter walls are too thin).
+    inputs:
+      design_pressure: {value: 5, unit: MPa}
+      outside_diameter: {value: 168.3, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: 1.0
+      allowances: {value: 3, unit: mm}
+      nominal_size: "6"
+    expect:
+      warnings: [selected_schedule]
+      results:
+        minimum_nominal_thickness: {value: 6.8633, unit: mm, rel_tol: 1.0e-4}
+        selected_wall_thickness: {value: 7.112, unit: mm, rel_tol: 1.0e-9}
+  - id: P-201-V3
+    title: US customary units, welded pipe
+    kind: hand_calculation
+    source: >-
+      P = 600 psi, D = 10.75 in, S = 20,000 psi, E = 0.85, c = 0.0625 in.
+      t = 600 x 10.75/(2 x (17,000 + 240)) = 6450/34,480 = 0.18706 in. t_m = 0.24956 in.
+      Nominal minimum = 0.24956/0.875 = 0.28522 in.
+    inputs:
+      design_pressure: {value: 600, unit: psi}
+      outside_diameter: {value: 10.75, unit: inch}
+      allowable_stress: {value: 20000, unit: psi}
+      quality_factor: 0.85
+      allowances: {value: 0.0625, unit: inch}
+    expect:
+      results:
+        pressure_design_thickness: {value: 0.18706, unit: inch, rel_tol: 1.0e-4}
+        minimum_required_thickness: {value: 0.24956, unit: inch, rel_tol: 1.0e-4}
+        minimum_nominal_thickness: {value: 0.28522, unit: inch, rel_tol: 1.0e-4}
+  - id: P-201-B1
+    title: No schedule in the table is heavy enough
+    kind: boundary
+    source: >-
+      At 30 MPa: t = 30 x 168.3/(2 x (138 + 12)) = 5049/300 = 16.83 mm, t_m = 19.83 mm, nominal minimum 22.663 mm.
+      The heaviest NPS 6 wall in the table (XXS, 21.95 mm) is thinner, so no wall is selected. t is below
+      D/6 = 28.05 mm, so the thin-wall equation still applies.
+    inputs:
+      design_pressure: {value: 30, unit: MPa}
+      outside_diameter: {value: 168.3, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: 1.0
+      allowances: {value: 3, unit: mm}
+      nominal_size: "6"
+    expect:
+      warnings: [no_schedule_thick_enough]
+      results:
+        pressure_design_thickness: {value: 16.83, unit: mm, rel_tol: 1.0e-9}
+        minimum_nominal_thickness: {value: 22.663, unit: mm, rel_tol: 1.0e-4}
+  - id: P-201-R1
+    title: Thick wall, t at or above D/6
+    kind: reject
+    source: "At 60 MPa t = 60 x 168.3/(2 x 162) = 31.17 mm, more than D/6 = 28.05 mm; the equation does not apply."
+    inputs:
+      design_pressure: {value: 60, unit: MPa}
+      outside_diameter: {value: 168.3, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: 1.0
+      allowances: {value: 3, unit: mm}
+    expect_error: out_of_scope
+  - id: P-201-R2
+    title: Nominal size that does not match the outside diameter
+    kind: reject
+    source: "NPS 4 has an outside diameter of 114.3 mm, not 168.3 mm."
+    inputs:
+      design_pressure: {value: 5, unit: MPa}
+      outside_diameter: {value: 168.3, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: 1.0
+      allowances: {value: 3, unit: mm}
+      nominal_size: "4"
+    expect_error: invalid_value
