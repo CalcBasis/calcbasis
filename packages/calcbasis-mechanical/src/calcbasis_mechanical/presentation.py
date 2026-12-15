@@ -1046,12 +1046,12 @@ CALCULATIONS = {
         "guidance": (
             "Use this to find the fatigue class (FAT) of a common welded steel detail before a nominal stress "
             "fatigue check, then pass the class to mechanical/W-08 or W-09. It covers a selection of details "
-            "only, and the classes were entered from memory, so confirm the class against the IIW document "
-            "before relying on it."
+            "only. The classes were compared with the 2008 IIW document; unwelded rolled material has an S-N "
+            "slope of 5 instead of 3."
         ),
         "formulas_latex": [
             r"\text{FAT} = \text{FAT}(\text{detail},\ l)",
-            r"m = 3 \ \text{(normal stress)}, \quad m = 5 \ \text{(shear stress)}",
+            r"m = 3 \ \text{(normal stress at a weld or cut edge)}, \quad m = 5 \ \text{(shear stress, unwelded rolled material)}",
         ],
     },
     "mechanical/W-24": {
