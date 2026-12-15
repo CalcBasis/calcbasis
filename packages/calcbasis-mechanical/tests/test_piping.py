@@ -3431,3 +3431,27 @@ def test_p126_weld_reduction_groups():
     for t in (538, 593, 649, 704, 760, 816):
         line = 1 - 0.5 * (t - 510) / (815 - 510)
         assert w("austenitic_stainless_or_nickel", f"{t} degC") == pytest.approx(line, abs=0.006)
+
+
+@pytest.mark.parametrize("equation", ["spitzglass_low", "igt"])
+def test_p410_flow_and_outlet_pressure_modes_are_inverse(equation):
+    base = {
+        "equation": equation,
+        "inside_diameter": "80 mm",
+        "length": "120 m",
+        "inlet_pressure": "104 kPa",
+        "reference_conditions": "normal_0C_101.325kPa",
+        "specific_gravity": 0.62,
+        "temperature": "10 degC",
+        "dynamic_viscosity": "0.011 mPa*s",
+    }
+    q = _values(api.run_calculation("mechanical/P-410", {**base, "outlet_pressure": "103.6 kPa"}))["standard_flow"]
+    back = _values(api.run_calculation("mechanical/P-410", {**base, "standard_flow": f"{q} m**3/h"}))
+    assert back["outlet_pressure"] == pytest.approx(103.6, rel=1e-9)
+
+
+def test_p411_sizing_inverts_the_pressure_drop():
+    base = {"free_air_delivery": "55 L/s", "length": "150 m", "inlet_pressure": "7.5 bar"}
+    d = _values(api.run_calculation("mechanical/P-411", {**base, "allowable_pressure_drop": "0.08 bar"}))
+    dp = _values(api.run_calculation("mechanical/P-411", {**base, "inside_diameter": f"{d['minimum_diameter']} mm"}))
+    assert dp["pressure_drop"] == pytest.approx(0.08)

@@ -3407,6 +3407,33 @@ PIPING = {
             r"F = \frac{2}{\sqrt{f}}",
         ],
     },
+    "mechanical/P-410": {
+        "group": "gas-steam-flow",
+        "slug": "p-410-low-pressure-gas-flow",
+        "guidance": (
+            "Use this for gas distribution mains and building gas piping at low pressure: Spitzglass when the "
+            "drop is a few percent of the absolute pressure, IGT for distribution mains with larger drops. For "
+            "long transmission lines use P-409."
+        ),
+        "formulas_latex": [
+            r"Q_n = 125.106\,\frac{T_b}{p_b}\,E\,d^{2.5}\sqrt{\frac{2\,(p_1 - p_2)\,(p_b + 1210)}{L\,S\,T\,Z\,(1 + 0.09144/d + 1.1811\,d)}}",
+            r"Q_n = 24.6241\,\frac{T_b}{p_b}\,E\left(\frac{p_1^2 - p_2^2}{T\,L\,Z}\right)^{5/9}\frac{d^{8/3}}{S^{4/9}\,\mu^{1/9}}",
+        ],
+    },
+    "mechanical/P-411": {
+        "group": "gas-steam-flow",
+        "slug": "p-411-compressed-air-pipe",
+        "guidance": (
+            "Use this to size a compressed air main or branch, or to check the drop of an existing one, from "
+            "the compressor's free air delivery. Add the equivalent length of fittings to the pipe length, and "
+            "keep the whole fixed network within about 0.1 bar."
+        ),
+        "formulas_latex": [
+            r"\Delta p = \frac{450\,q_c^{1.85}\,l}{d^5\,p}",
+            r"d_{\min} = \left(\frac{450\,q_c^{1.85}\,l}{\Delta p_{\mathrm{allow}}\,p}\right)^{1/5}",
+            r"v = \frac{q_c\,(1.01325/p)}{\pi d^2/4}",
+        ],
+    },
     "mechanical/P-412": {
         "group": "gas-steam-flow",
         "slug": "p-412-control-valve-gas",

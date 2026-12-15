@@ -1,0 +1,56 @@
+calculation: mechanical/P-411
+cases:
+  - id: P-411-P1
+    title: 20 L/s free air in 100 m of 32 mm pipe at 8 bar(a)
+    kind: published
+    source: >-
+      Worked example of the Firgelli Automations compressed-air pipe pressure drop calculator page, which cites
+      the Atlas Copco Compressed Air Manual: 450 x 20^1.85 x 100/(32^5 x 8) = 0.04278 bar.
+    inputs:
+      free_air_delivery: {value: 20, unit: L/s}
+      length: {value: 100, unit: m}
+      inlet_pressure: {value: 8, unit: bar}
+      inside_diameter: {value: 32, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        pressure_drop: {value: 0.04278, unit: bar, rel_tol: 2.0e-4}
+  - id: P-411-V1
+    title: Smallest bore for 100 L/s over 200 m with 0.1 bar allowed
+    kind: hand_calculation
+    source: >-
+      100^1.85 = 5011.87. d⁵ = 450 x 5011.87 x 200/(0.1 x 8) = 5.63836e8, so d = 56.264 mm.
+    inputs:
+      free_air_delivery: {value: 100, unit: L/s}
+      length: {value: 200, unit: m}
+      inlet_pressure: {value: 8, unit: bar}
+      allowable_pressure_drop: {value: 0.1, unit: bar}
+    expect:
+      no_warnings: true
+      results:
+        minimum_diameter: {value: 56.264, unit: mm, rel_tol: 1.0e-5}
+  - id: P-411-B1
+    title: Undersized pipe trips the drop and velocity warnings
+    kind: boundary
+    source: >-
+      With a 40 mm bore the same duty gives 450 x 5011.87 x 200/(40^5 x 8) = 0.55062 bar, above 0.1 bar, and
+      v = 0.1 x (1.01325/8)/(π/4 x 0.04²) = 10.079 m/s, above 6 m/s.
+    inputs:
+      free_air_delivery: {value: 100, unit: L/s}
+      length: {value: 200, unit: m}
+      inlet_pressure: {value: 8, unit: bar}
+      inside_diameter: {value: 40, unit: mm}
+    expect:
+      warnings: [pressure_drop_high, velocity_high]
+      results:
+        pressure_drop: {value: 0.55062, unit: bar, rel_tol: 1.0e-5}
+        velocity: {value: 10.079, unit: m/s, rel_tol: 1.0e-4}
+  - id: P-411-R1
+    title: Neither bore nor allowable drop given
+    kind: reject
+    source: One of the two is needed to have something to calculate.
+    inputs:
+      free_air_delivery: {value: 100, unit: L/s}
+      length: {value: 200, unit: m}
+      inlet_pressure: {value: 8, unit: bar}
+    expect_error: missing_input

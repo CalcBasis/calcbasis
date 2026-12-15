@@ -93,6 +93,8 @@ from . import (  # noqa: F401
     p407_crane_expansion_factor,
     p408_gas_nozzle_flow,
     p409_gas_transmission_flow,
+    p410_low_pressure_gas_flow,
+    p411_compressed_air_pipe,
     p412_control_valve_gas,
     p413_gas_orifice_flow,
     p414_steam_pipe_sizing,
