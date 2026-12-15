@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 128,
+    "available": 131,
     "hosted": 24,
     "planned": 0
   },
@@ -15060,7 +15060,7 @@
       "group": "liquid-flow",
       "slug": "p-308-manning-gravity-flow",
       "guidance": "Use this for drains, sewers and other sloping pipes that run under gravity, full or part full. Give the bore, the slope, the Manning n for the pipe material and the depth ratio. For a pipe under pressure use the Darcy-Weisbach calculation instead.",
-      "updated": "2026-12-15T08:41:50+00:00",
+      "updated": "2026-12-15T08:46:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -16482,7 +16482,7 @@
       "group": "liquid-flow",
       "slug": "p-322-system-head-curve",
       "guidance": "Use this to get the head a pump must deliver at a flow, from the static head and the friction head known at one flow. Run it at several flows to draw the system curve and compare it with the pump curve. Recalculate the friction head when the flow is far from the reference point.",
-      "updated": "2026-12-15T08:41:50+00:00",
+      "updated": "2026-12-15T08:46:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -16712,7 +16712,7 @@
       "group": "liquid-flow",
       "slug": "p-324-hydraulic-diameter",
       "guidance": "Use this before a friction calculation for a rectangular duct, a jacket or annulus, or any other non-circular section running full. Put the hydraulic diameter into the Reynolds number and the pressure drop calculation, but take the velocity from the true flow area.",
-      "updated": "2026-12-15T08:41:50+00:00",
+      "updated": "2026-12-15T08:46:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -16914,7 +16914,7 @@
       "group": "liquid-flow",
       "slug": "p-335-liquid-orifice-leak",
       "guidance": "Use this to estimate how fast a liquid escapes through a hole in a pipe or tank, or drains through an opening. Give the hole size, the liquid density and the pressure difference or liquid level. It does not apply to liquids that flash on release.",
-      "updated": "2026-12-15T08:41:50+00:00",
+      "updated": "2026-12-15T08:46:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -17775,7 +17775,7 @@
       "group": "liquid-flow",
       "slug": "p-340-pump-specific-speed",
       "guidance": "Use this to classify a pump by impeller type and to judge its suction design. Give speed, flow and head at the best efficiency point; add NPSHr for the suction specific speed. State the units when you quote the result, because the metric and US values differ by a factor of about 52.",
-      "updated": "2026-12-15T08:41:50+00:00",
+      "updated": "2026-12-15T08:46:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -19454,6 +19454,654 @@
         }
       ],
       "featured_case": "P-502-V1"
+    },
+    {
+      "id": "mechanical/P-503",
+      "name": "Surge pressure for slow valve closure (Michaud, Allievi)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Water hammer pressure rise when a valve closes more slowly than the pipe period 2L/a: the Michaud formula 2·L·v/(g·t), the rigid-column value, and with the static head the Allievi result for uniform gate closure. Compares them with the Joukowsky pressure for instant closure.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "density",
+          "description": "Fluid density at flowing conditions. No default: it must match the fluid and temperature (mechanical/P-122 for water).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 400.0,
+            "soft_max": 2000.0,
+            "unit": "kg/m**3",
+            "reason": "common liquids lie between about 400 and 2000 kg/m³; for a gas this incompressible calculation holds only while the pressure drop is a small fraction of the absolute pressure."
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "wave_speed",
+          "description": "Pressure wave speed in the pipe (mechanical/P-501). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1600.0,
+            "unit": "m/s",
+            "reason": "the wave speed cannot exceed the speed of sound in the liquid, about 1480 m/s for water."
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "length",
+          "description": "Length of pipe from the valve to the nearest reservoir, tank or other point of constant pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "velocity",
+          "description": "Liquid velocity before the valve starts to close.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_0",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_0"
+        },
+        {
+          "name": "closure_time",
+          "description": "Effective closure time of the valve; must exceed the pipe period 2L/a.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_c",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "static_head",
+          "description": "Head across the valve before closure: upstream head at the valve minus downstream head, as height of the liquid. For a valve discharging to atmosphere it is the gauge pressure head at the valve. Optional; gives the Allievi result.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_0",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "michaud_surge_pressure",
+          "description": "Pressure rise by the Michaud formula (upper estimate).",
+          "unit": "kPa",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "michaud_surge_head",
+          "description": "The same as head of the liquid.",
+          "unit": "m",
+          "symbol": "ΔH",
+          "symbol_latex": "\\Delta H"
+        },
+        {
+          "name": "allievi_surge_pressure",
+          "description": "Pressure rise for uniform gate closure, when static head is given.",
+          "unit": "kPa"
+        },
+        {
+          "name": "allievi_surge_head",
+          "description": "The same as head of the liquid.",
+          "unit": "m"
+        },
+        {
+          "name": "pipe_period",
+          "description": "Time for the wave to reach the reflection point and return, 2L/a.",
+          "unit": "s",
+          "symbol": "T_r",
+          "symbol_latex": "T_{r}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "rigid_column_surge_head",
+          "description": "Inertia head L·v/(g·t) for a linear fall of velocity.",
+          "unit": "m"
+        },
+        {
+          "name": "joukowsky_surge_pressure",
+          "description": "Pressure rise for instant closure, for comparison.",
+          "unit": "kPa"
+        },
+        {
+          "name": "closure_time_ratio",
+          "description": "Closure time over pipe period.",
+          "unit": "1"
+        },
+        {
+          "name": "allievi_parameter",
+          "description": "Allievi pipeline parameter a·v/(2·g·H).",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "T_r = 2*L/a",
+          "latex": "T_r = \\frac{2L}{a}"
+        },
+        {
+          "text": "dH_Michaud = 2*L*v_0/(g*t_c)",
+          "latex": "\\Delta H_{\\mathrm{Michaud}} = \\frac{2\\,L\\,v_0}{g\\,t_c}"
+        },
+        {
+          "text": "Allievi limit: dH/H_0 = N/2 + sqrt(N^2/4 + N), N = (L*v_0/(g*H_0*t_c))^2",
+          "latex": "\\frac{\\Delta H}{H_0} = \\frac{N}{2} + \\sqrt{\\frac{N^2}{4} + N},\\quad N = \\left(\\frac{L\\,v_0}{g\\,H_0\\,t_c}\\right)^2"
+        },
+        {
+          "text": "Allievi first phase: dH/H_0 = z^2 - 1, z^2 + 2*r*tau_1*z - (1 + 2*r) = 0, r = a*v_0/(2*g*H_0), tau_1 = 1 - T_r/t_c",
+          "latex": "\\frac{\\Delta H}{H_0} = \\zeta^2 - 1,\\quad \\zeta^2 + 2\\rho_A\\tau_1\\zeta - (1 + 2\\rho_A) = 0,\\quad \\rho_A = \\frac{a\\,v_0}{2\\,g\\,H_0},\\quad \\tau_1 = 1 - \\frac{T_r}{t_c}"
+        }
+      ],
+      "assumptions": [
+        "Single uniform pipe from a constant-head source to the valve, frictionless.",
+        "The valve opening closes linearly in time and its flow varies with the square root of the head across it.",
+        "The Allievi value is the larger of the first-phase and limiting results."
+      ],
+      "limitations": [
+        "Estimates only: no friction, branches, changes of section, pump trips, air or column separation.",
+        "Real valve characteristics make the effective closure time much shorter than the stroke time.",
+        "Not for closure within the pipe period (use mechanical/P-502)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Slow-closure water hammer estimates: rigid-column inertia, the Michaud formula, and Allievi's interlocked equations for uniform gate closure",
+          "license_status": "public_domain",
+          "note": "Classical results (Michaud 1878; Allievi 1902-1913) found in hydraulic transient texts. The Allievi first-phase and limiting-phase expressions were re-derived here from the characteristic equations with a valve whose opening closes linearly and whose flow varies with the square root of head, and checked against a frictionless method-of-characteristics model (agreement within about 5 % for closure times of two pipe periods or more). The original papers were not read."
+        }
+      ],
+      "related": [
+        "mechanical/P-501",
+        "mechanical/P-502",
+        "mechanical/P-504",
+        "mechanical/P-505"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-503.yaml"
+      },
+      "group": "surge",
+      "slug": "p-503-slow-closure-surge",
+      "guidance": "Use this when a valve closes more slowly than the pipe period, where the Joukowsky pressure is too pessimistic. Give the effective closure time, not the stroke time. The Michaud value is the upper estimate; with the static head the Allievi value for uniform closure is also returned.",
+      "updated": "2026-12-15T08:50:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 64,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/64"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-503-V1"
+    },
+    {
+      "id": "mechanical/P-504",
+      "name": "Valve closure time to limit surge pressure",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Minimum effective valve closure time that keeps the water hammer pressure rise within an allowable value, by inverting the Michaud formula and, with the static head, the Allievi result for uniform closure. Also gives the pipe period and the Joukowsky pressure for instant closure.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "density",
+          "description": "Fluid density at flowing conditions. No default: it must match the fluid and temperature (mechanical/P-122 for water).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 400.0,
+            "soft_max": 2000.0,
+            "unit": "kg/m**3",
+            "reason": "common liquids lie between about 400 and 2000 kg/m³; for a gas this incompressible calculation holds only while the pressure drop is a small fraction of the absolute pressure."
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "wave_speed",
+          "description": "Pressure wave speed in the pipe (mechanical/P-501). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1600.0,
+            "unit": "m/s",
+            "reason": "the wave speed cannot exceed the speed of sound in the liquid, about 1480 m/s for water."
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "length",
+          "description": "Length of pipe from the valve to the nearest reservoir, tank or other point of constant pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "velocity",
+          "description": "Liquid velocity before the valve starts to close.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_0",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_0"
+        },
+        {
+          "name": "allowable_surge_pressure",
+          "description": "Allowable pressure rise above the operating pressure at the valve.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp_allow",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "\\Delta p_{\\mathrm{allow}}"
+        },
+        {
+          "name": "static_head",
+          "description": "Head across the valve before closure: upstream head at the valve minus downstream head, as height of the liquid. For a valve discharging to atmosphere it is the gauge pressure head at the valve. Optional; gives the Allievi closure time.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_0",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "closure_time_michaud",
+          "description": "Closure time by the Michaud formula (the longer, safer value).",
+          "unit": "s",
+          "symbol": "t_c",
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "closure_time_allievi",
+          "description": "Closure time by the Allievi result, when static head is given.",
+          "unit": "s"
+        },
+        {
+          "name": "pipe_period",
+          "description": "Time for the wave to reach the reflection point and return, 2L/a.",
+          "unit": "s",
+          "symbol": "T_r",
+          "symbol_latex": "T_{r}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "joukowsky_surge_pressure",
+          "description": "Pressure rise for instant closure.",
+          "unit": "kPa"
+        },
+        {
+          "name": "surge_ratio",
+          "description": "Allowable rise over the Joukowsky pressure.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "T_r = 2*L/a; dp_J = rho*a*v_0",
+          "latex": "T_r = \\frac{2L}{a},\\quad \\Delta p_J = \\rho\\,a\\,v_0"
+        },
+        {
+          "text": "t_c = 2*L*rho*v_0/dp_allow (Michaud)",
+          "latex": "t_c = \\frac{2\\,L\\,\\rho\\,v_0}{\\Delta p_{\\mathrm{allow}}}"
+        },
+        {
+          "text": "Allievi: smallest t_c >= T_r for which the head rise of mechanical/P-503 does not exceed dp_allow/(rho*g)",
+          "latex": "\\text{Allievi: smallest } t_c \\ge T_r \\text{ with } \\Delta H(t_c) \\le \\frac{\\Delta p_{\\mathrm{allow}}}{\\rho\\,g}"
+        }
+      ],
+      "assumptions": [
+        "Single uniform pipe from a constant-head source to the valve, frictionless.",
+        "The valve opening closes linearly over the closure time.",
+        "The Allievi time is found by bisection on the larger of the first-phase and limiting head rise, and is not allowed below the pipe period."
+      ],
+      "limitations": [
+        "The stroke time of a real valve must be longer than the effective closure time found here.",
+        "The Allievi time is shorter than the Michaud time and is less conservative; it holds only for uniform closure of the valve area.",
+        "Not a substitute for a transient analysis of long or branched systems."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Slow-closure water hammer estimates: rigid-column inertia, the Michaud formula, and Allievi's interlocked equations for uniform gate closure",
+          "license_status": "public_domain",
+          "note": "Classical results (Michaud 1878; Allievi 1902-1913) found in hydraulic transient texts. The Allievi first-phase and limiting-phase expressions were re-derived here from the characteristic equations with a valve whose opening closes linearly and whose flow varies with the square root of head, and checked against a frictionless method-of-characteristics model (agreement within about 5 % for closure times of two pipe periods or more). The original papers were not read."
+        },
+        {
+          "title": "Joukowsky equation for the pressure change caused by an instantaneous change of velocity",
+          "license_status": "public_domain",
+          "note": "Δp = ρ·a·Δv (Joukowsky, 1898). It applies in full when the velocity changes within one pipe period 2·L/a. For slower changes the proportional estimate Δp·(2·L/a)/t_c is a rough textbook approximation."
+        }
+      ],
+      "related": [
+        "mechanical/P-501",
+        "mechanical/P-502",
+        "mechanical/P-503"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-504.yaml"
+      },
+      "group": "surge",
+      "slug": "p-504-closure-time-surge",
+      "guidance": "Use this to find how slowly a valve must close to keep the surge within an allowable pressure rise. The answer is an effective closure time; the actuator stroke time has to be longer. If the allowable rise already covers the Joukowsky pressure, any closure time will do.",
+      "updated": "2026-12-15T08:50:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 64,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/64"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-504-V1"
+    },
+    {
+      "id": "mechanical/P-505",
+      "name": "Unbalanced force on a pipe leg from a surge wave",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Axial force on a straight pipe leg between two elbows while a water hammer or slug pressure wave passes: pressure step times bore area, reduced when the wave front is longer than the leg, and multiplied by a dynamic load factor for support and restraint design.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "surge_pressure",
+          "description": "Pressure step carried by the wave (mechanical/P-502 or P-503).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "leg_length",
+          "description": "Length of the straight leg between the two changes of direction. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "wave_speed",
+          "description": "Pressure wave speed (mechanical/P-501). Optional; needed with leg_length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "rise_time",
+          "description": "Time over which the pressure rises at a point: the effective valve closure time, or the pipe period if the closure is faster than that. Optional; needed with leg_length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_r",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "t_{r}"
+        },
+        {
+          "name": "dynamic_load_factor",
+          "description": "Factor applied to the force for the dynamic response of the piping.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "DLF",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "upper bound for a suddenly applied load on an undamped elastic system; a lower value needs a dynamic analysis",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{DLF}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "unbalanced_force",
+          "description": "Largest net axial force on the leg.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "design_force",
+          "description": "Unbalanced force times the dynamic load factor.",
+          "unit": "kN",
+          "symbol": "F_d",
+          "symbol_latex": "F_d"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "full_force",
+          "description": "Pressure step times bore area.",
+          "unit": "kN"
+        },
+        {
+          "name": "force_fraction",
+          "description": "Share of the full force that acts on the leg.",
+          "unit": "1"
+        },
+        {
+          "name": "wave_front_length",
+          "description": "Length of the wave front, a·t_r.",
+          "unit": "m"
+        },
+        {
+          "name": "flow_area",
+          "description": "Bore area.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = pi/4*d^2",
+          "latex": "A = \\frac{\\pi}{4}\\,d^2"
+        },
+        {
+          "text": "F = dp*A*min(1, L/(a*t_r))",
+          "latex": "F = \\Delta p\\,A\\,\\min\\!\\left(1,\\ \\frac{L}{a\\,t_r}\\right)"
+        },
+        {
+          "text": "F_d = DLF*F",
+          "latex": "F_d = \\mathrm{DLF}\\cdot F"
+        }
+      ],
+      "assumptions": [
+        "The pressure rises linearly with time at any point as the wave passes.",
+        "The force acts along the leg, on the elbow the wave has already passed, until the front leaves the leg.",
+        "Friction and fluid momentum change in the leg are neglected."
+      ],
+      "limitations": [
+        "Every leg in the line sees its own force in turn; this gives one leg at a time, not the response of the system.",
+        "Column separation and slug impact give higher, sharper loads than the surge pressure alone.",
+        "The dynamic load factor is an envelope, not a dynamic analysis."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Unbalanced pressure force on a straight pipe leg between two changes of direction during a pressure transient, F = Δp·A, reduced when the wave front is longer than the leg",
+          "license_status": "own_derivation",
+          "note": "Force balance on the fluid in the leg: while a pressure wave front lies between the two elbows the pressures on them differ. For a front that rises linearly over a time t_r and so has a length a·t_r, the largest difference across a leg of length L is Δp·L/(a·t_r) when the leg is shorter than the front. The dynamic load factor of 2 for a suddenly applied load is the standard single-degree-of-freedom result."
+        }
+      ],
+      "related": [
+        "mechanical/P-502",
+        "mechanical/P-503",
+        "mechanical/P-603"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-505.yaml"
+      },
+      "group": "surge",
+      "slug": "p-505-surge-unbalanced-force",
+      "guidance": "Use this to size restraints and check supports for water hammer. Give the surge pressure and the bore; add the leg length, wave speed and pressure rise time to allow for a wave front longer than the leg. Apply the design force along each straight leg in turn.",
+      "updated": "2026-12-15T08:50:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 64,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/64"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-505-V1"
     },
     {
       "id": "mechanical/P-601",

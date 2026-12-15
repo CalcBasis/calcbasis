@@ -958,3 +958,74 @@ def test_specific_speed_is_unchanged_by_the_affinity_laws_and_system_curve_is_qu
         for q in (50, 100, 200)
     ]
     assert heads == pytest.approx([12.0, 18.0, 42.0])
+
+
+def _characteristics_peak_rise(length, wave, velocity, head, closure_time, reaches=120):
+    """Frictionless method of characteristics: reservoir, pipe, valve whose opening closes linearly."""
+    g = 9.80665
+    dt = length / reaches / wave
+    b = wave / g
+    heads = [head] * (reaches + 1)
+    vels = [velocity] * (reaches + 1)
+    peak, t = head, 0.0
+    while t < closure_time + 4 * length / wave:
+        t += dt
+        new_h, new_v = heads[:], vels[:]
+        for i in range(1, reaches):
+            cp = heads[i - 1] + b * vels[i - 1]
+            cm = heads[i + 1] - b * vels[i + 1]
+            new_h[i], new_v[i] = (cp + cm) / 2, (cp - cm) / (2 * b)
+        new_v[0] = (head - (heads[1] - b * vels[1])) / b
+        cp = heads[-2] + b * vels[-2]
+        k = (max(0.0, 1 - t / closure_time) * velocity) ** 2 / head
+        new_v[-1] = (-b * k + math.sqrt((b * k) ** 2 + 4 * k * cp)) / 2 if k > 0 else 0.0
+        new_h[-1] = cp - b * new_v[-1]
+        heads, vels = new_h, new_v
+        peak = max(peak, heads[-1])
+    return peak - head
+
+
+@pytest.mark.parametrize(
+    ("length", "wave", "velocity", "head", "closure_time"),
+    [(1000, 1000, 2.0, 100, 10), (500, 1200, 3.0, 60, 8), (2000, 1000, 1.5, 150, 20), (1000, 1000, 2.0, 100, 40)],
+)
+def test_slow_closure_surge_agrees_with_a_characteristics_model(length, wave, velocity, head, closure_time):
+    got = _values(
+        api.run_calculation(
+            "mechanical/P-503",
+            {
+                "density": "1000 kg/m**3",
+                "wave_speed": f"{wave} m/s",
+                "length": f"{length} m",
+                "velocity": f"{velocity} m/s",
+                "closure_time": f"{closure_time} s",
+                "static_head": f"{head} m",
+            },
+        )
+    )
+    model = _characteristics_peak_rise(length, wave, velocity, head, closure_time)
+    assert got["allievi_surge_head"] == pytest.approx(model, rel=0.05)
+    assert got["rigid_column_surge_head"] < got["allievi_surge_head"] < got["michaud_surge_head"]
+
+
+def test_closure_time_inverts_the_slow_closure_surge_and_force_scales_with_area():
+    line = {"density": "1000 kg/m**3", "wave_speed": "1100 m/s", "length": "800 m", "velocity": "2.5 m/s"}
+    need = _values(
+        api.run_calculation("mechanical/P-504", {**line, "allowable_surge_pressure": "600 kPa", "static_head": "80 m"})
+    )
+    for key, out in (
+        ("closure_time_michaud", "michaud_surge_pressure"),
+        ("closure_time_allievi", "allievi_surge_pressure"),
+    ):
+        back = _values(
+            api.run_calculation("mechanical/P-503", {**line, "closure_time": f"{need[key]} s", "static_head": "80 m"})
+        )
+        assert back[out] == pytest.approx(600.0, rel=1e-6)
+    assert need["pipe_period"] < need["closure_time_allievi"] < need["closure_time_michaud"]
+    small = _values(
+        api.run_calculation("mechanical/P-505", {"surge_pressure": "1000 kPa", "inside_diameter": "100 mm"})
+    )
+    large = _values(
+        api.run_calculation("mechanical/P-505", {"surge_pressure": "1000 kPa", "inside_diameter": "200 mm"})
+    )
+    assert large["unbalanced_force"] == pytest.approx(4 * small["unbalanced_force"])

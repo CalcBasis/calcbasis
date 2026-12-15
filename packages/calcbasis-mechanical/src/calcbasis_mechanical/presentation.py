@@ -102,6 +102,10 @@ SYMBOLS = {
     "P_Tp": r"P_{T,p}",
     "T_min": r"T_{\min}",
     "SE": r"SE",
+    "v_0": r"v_0",
+    "H_0": r"H_0",
+    "DLF": r"\mathrm{DLF}",
+    "F_d": r"F_d",
     "Δp_t": r"\Delta p_t",
     "Ω_s": r"\Omega_s",
     "y/d": r"y/d",
@@ -2036,6 +2040,49 @@ PIPING = {
             r"\Delta H = \frac{a\,\Delta v}{g}",
             r"T_r = \frac{2\,L}{a}",
             r"\Delta p_{\text{slow}} \approx \Delta p\,\frac{T_r}{t_c} \quad (t_c > T_r)",
+        ],
+    },
+    "mechanical/P-503": {
+        "group": "surge",
+        "slug": "p-503-slow-closure-surge",
+        "guidance": (
+            "Use this when a valve closes more slowly than the pipe period, where the Joukowsky pressure is too "
+            "pessimistic. Give the effective closure time, not the stroke time. The Michaud value is the upper "
+            "estimate; with the static head the Allievi value for uniform closure is also returned."
+        ),
+        "formulas_latex": [
+            r"T_r = \frac{2L}{a}",
+            r"\Delta H_{\mathrm{Michaud}} = \frac{2\,L\,v_0}{g\,t_c}",
+            r"\frac{\Delta H}{H_0} = \frac{N}{2} + \sqrt{\frac{N^2}{4} + N},\quad N = \left(\frac{L\,v_0}{g\,H_0\,t_c}\right)^2",
+            r"\frac{\Delta H}{H_0} = \zeta^2 - 1,\quad \zeta^2 + 2\rho_A\tau_1\zeta - (1 + 2\rho_A) = 0,\quad \rho_A = \frac{a\,v_0}{2\,g\,H_0},\quad \tau_1 = 1 - \frac{T_r}{t_c}",
+        ],
+    },
+    "mechanical/P-504": {
+        "group": "surge",
+        "slug": "p-504-closure-time-surge",
+        "guidance": (
+            "Use this to find how slowly a valve must close to keep the surge within an allowable pressure rise. "
+            "The answer is an effective closure time; the actuator stroke time has to be longer. If the "
+            "allowable rise already covers the Joukowsky pressure, any closure time will do."
+        ),
+        "formulas_latex": [
+            r"T_r = \frac{2L}{a},\quad \Delta p_J = \rho\,a\,v_0",
+            r"t_c = \frac{2\,L\,\rho\,v_0}{\Delta p_{\mathrm{allow}}}",
+            r"\text{Allievi: smallest } t_c \ge T_r \text{ with } \Delta H(t_c) \le \frac{\Delta p_{\mathrm{allow}}}{\rho\,g}",
+        ],
+    },
+    "mechanical/P-505": {
+        "group": "surge",
+        "slug": "p-505-surge-unbalanced-force",
+        "guidance": (
+            "Use this to size restraints and check supports for water hammer. Give the surge pressure and the "
+            "bore; add the leg length, wave speed and pressure rise time to allow for a wave front longer than "
+            "the leg. Apply the design force along each straight leg in turn."
+        ),
+        "formulas_latex": [
+            r"A = \frac{\pi}{4}\,d^2",
+            r"F = \Delta p\,A\,\min\!\left(1,\ \frac{L}{a\,t_r}\right)",
+            r"F_d = \mathrm{DLF}\cdot F",
         ],
     },
     "mechanical/P-601": {
