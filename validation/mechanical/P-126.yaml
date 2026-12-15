@@ -1,0 +1,65 @@
+calculation: mechanical/P-126
+cases:
+  - id: P-126-V1
+    title: Seamless carbon steel pipe at 300 °C
+    kind: hand_calculation
+    source: "Seamless pipe has E = 1. Below 510 °C, W = 1. Ferritic steel up to 482 °C has Y = 0.4."
+    inputs:
+      pipe_type: seamless
+      material: ferritic_steel
+      design_temperature: {value: 300, unit: degC}
+    expect:
+      results:
+        quality_factor: {value: 1.0, unit: "1", rel_tol: 1.0e-12}
+        weld_strength_reduction: {value: 1.0, unit: "1", rel_tol: 1.0e-12}
+        coefficient_y: {value: 0.4, unit: "1", rel_tol: 1.0e-12}
+  - id: P-126-V2
+    title: Electric resistance welded stainless pipe at 600 °C
+    kind: hand_calculation
+    source: >-
+      E = 0.85 for electric resistance welded pipe. W = 1 - 0.5 x (600 - 510)/(815 - 510) = 1 - 0.14754 = 0.85246.
+      Y for austenitic steel between 593 °C (0.5) and 621 °C (0.7): 0.5 + 0.2 x 7/28 = 0.55.
+    inputs:
+      pipe_type: electric_resistance_welded
+      material: austenitic_steel
+      design_temperature: {value: 600, unit: degC}
+    expect:
+      results:
+        quality_factor: {value: 0.85, unit: "1", rel_tol: 1.0e-12}
+        weld_strength_reduction: {value: 0.85246, unit: "1", rel_tol: 1.0e-5}
+        coefficient_y: {value: 0.55, unit: "1", rel_tol: 1.0e-9}
+  - id: P-126-V3
+    title: Temperature given in Fahrenheit
+    kind: cross_check
+    source: "950 °F is 510 °C, the last temperature with W = 1 and the point where Y of ferritic steel is 0.5."
+    inputs:
+      pipe_type: electric_fusion_welded_single_butt
+      material: ferritic_steel
+      design_temperature: {value: 950, unit: degF}
+    expect:
+      results:
+        quality_factor: {value: 0.80, unit: "1", rel_tol: 1.0e-12}
+        weld_strength_reduction: {value: 1.0, unit: "1", rel_tol: 1.0e-9}
+        coefficient_y: {value: 0.5, unit: "1", rel_tol: 1.0e-9}
+  - id: P-126-B1
+    title: Upper end of the W line at 815 °C
+    kind: boundary
+    source: "At 815 °C the linear rule ends at W = 0.5. Y of austenitic steel stays at 0.7 above 621 °C."
+    inputs:
+      pipe_type: electric_fusion_welded_fully_radiographed
+      material: austenitic_steel
+      design_temperature: {value: 815, unit: degC}
+    expect:
+      results:
+        quality_factor: {value: 1.0, unit: "1", rel_tol: 1.0e-12}
+        weld_strength_reduction: {value: 0.5, unit: "1", rel_tol: 1.0e-12}
+        coefficient_y: {value: 0.7, unit: "1", rel_tol: 1.0e-12}
+  - id: P-126-R1
+    title: Above 815 °C the linear W rule does not apply
+    kind: reject
+    source: "W above 815 °C is the designer's responsibility; the calculation refuses."
+    inputs:
+      pipe_type: seamless
+      material: austenitic_steel
+      design_temperature: {value: 900, unit: degC}
+    expect_error: out_of_scope

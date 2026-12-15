@@ -178,3 +178,111 @@ def test_valve_coefficient_round_trip_and_k_consistency():
     )
     velocity = 180 / 3600 / (math.pi / 4 * 0.15405**2)
     assert flow["pressure_drop"] * 1e3 == pytest.approx(first["k"] * 870 * velocity**2 / 2, rel=1e-9)
+
+
+_B313 = {
+    "design_pressure": "5 MPa",
+    "outside_diameter": "168.3 mm",
+    "allowable_stress": "138 MPa",
+    "quality_factor": 1.0,
+    "allowances": "3 mm",
+}
+
+
+def test_b313_wall_thickness_and_allowable_pressure_are_inverses():
+    for pressure in (0.5, 5.0, 20.0):
+        need = _values(api.run_calculation("mechanical/P-201", {**_B313, "design_pressure": f"{pressure} MPa"}))
+        back = _values(
+            api.run_calculation(
+                "mechanical/P-202",
+                {
+                    "outside_diameter": "168.3 mm",
+                    "nominal_thickness": f"{need['minimum_nominal_thickness']} mm",
+                    "allowable_stress": "138 MPa",
+                    "quality_factor": 1.0,
+                    "allowances": "3 mm",
+                },
+            )
+        )
+        assert back["maximum_allowable_pressure"] == pytest.approx(pressure, rel=1e-9)
+
+
+def test_b313_selected_schedule_is_the_lightest_adequate_wall():
+    out = _values(api.run_calculation("mechanical/P-201", {**_B313, "nominal_size": "6"}))
+    walls = sorted(wall * 25.4 for wall in p101.WALLS["6"].values())
+    adequate = [wall for wall in walls if wall >= out["minimum_nominal_thickness"]]
+    assert out["selected_wall_thickness"] == pytest.approx(adequate[0])
+
+
+def test_bend_thickness_brackets_straight_pipe_and_grows_as_the_bend_tightens():
+    straight = _values(api.run_calculation("mechanical/P-201", _B313))["minimum_required_thickness"]
+    previous = straight
+    for radius in (840.0, 252.45, 168.3):
+        bend = _values(api.run_calculation("mechanical/P-211", {**_B313, "bend_radius": f"{radius} mm"}))
+        assert bend["extrados_required_thickness"] < straight < bend["intrados_required_thickness"]
+        assert bend["side_required_thickness"] == pytest.approx(straight)
+        assert bend["intrados_required_thickness"] > previous
+        previous = bend["intrados_required_thickness"]
+
+
+def test_lame_meets_boundary_conditions_and_barlow_is_conservative_for_thin_walls():
+    thick = _values(
+        api.run_calculation(
+            "mechanical/P-209",
+            {
+                "outside_diameter": "100 mm",
+                "wall_thickness": "20 mm",
+                "internal_pressure": "80 MPa",
+                "external_pressure": "10 MPa",
+            },
+        )
+    )
+    assert thick["radial_stress_inner"] == pytest.approx(-80.0)
+    # hoop stress difference between bore and outside equals the pressure difference (Lamé identity)
+    assert thick["hoop_stress_inner"] - thick["hoop_stress_outer"] == pytest.approx(70.0)
+    thin = {"outside_diameter": "500 mm", "wall_thickness": "5 mm"}
+    lame = _values(api.run_calculation("mechanical/P-209", {**thin, "internal_pressure": "2 MPa"}))
+    barlow = _values(api.run_calculation("mechanical/P-208", {**thin, "pressure": "2 MPa"}))
+    assert lame["hoop_stress_inner"] < barlow["hoop_stress"] < 1.02 * lame["hoop_stress_inner"]
+
+
+def test_b313_factors_feed_the_thickness_equation():
+    factors = _values(
+        api.run_calculation(
+            "mechanical/P-126",
+            {
+                "pipe_type": "electric_resistance_welded",
+                "material": "austenitic_steel",
+                "design_temperature": "600 degC",
+            },
+        )
+    )
+    out = _values(
+        api.run_calculation(
+            "mechanical/P-201",
+            {
+                **_B313,
+                "quality_factor": factors["quality_factor"],
+                "weld_strength_reduction": factors["weld_strength_reduction"],
+                "coefficient_y": factors["coefficient_y"],
+            },
+        )
+    )
+    expected = 5 * 168.3 / (2 * (138 * 0.85 * factors["weld_strength_reduction"] + 5 * 0.55))
+    assert out["pressure_design_thickness"] == pytest.approx(expected)
+
+
+def test_hydrotest_pressure_never_below_one_and_a_half_times_design_without_yield_limit():
+    for design, test in ((138, 138), (110, 138), (138, 100), (10, 138)):
+        out = _values(
+            api.run_calculation(
+                "mechanical/P-227",
+                {
+                    "design_pressure": "4 MPa",
+                    "allowable_stress_design": f"{design} MPa",
+                    "allowable_stress_test": f"{test} MPa",
+                },
+            )
+        )
+        assert 6.0 - 1e-12 <= out["hydrostatic_test_pressure"] <= 6.0 * 6.5 + 1e-12
+        assert out["pneumatic_test_pressure"] == pytest.approx(4.4)
