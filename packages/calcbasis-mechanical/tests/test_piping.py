@@ -1270,9 +1270,9 @@ def test_p341_p342_pump_operating_points():
             "pump_curve": curve,
             "static_head": "0 m",
             "reference_flow": "100 m**3/h",
-            "reference_friction_head": "5 m",
+            "reference_friction_head": "1 m",
             "number_of_pumps": "2",
-            "arrangement": "series",
+            "arrangement": "parallel",
         },
     )
     assert runout["status"] == "ok"
