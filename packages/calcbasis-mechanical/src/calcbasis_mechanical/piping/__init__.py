@@ -30,4 +30,7 @@ from . import (  # noqa: F401
     p311_area_change_losses,
     p314_valve_cv_kv,
     p320_system_pressure_drop,
+    p337_npsh_available,
+    p338_pump_power,
+    p339_pump_affinity_laws,
 )

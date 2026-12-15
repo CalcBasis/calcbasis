@@ -341,3 +341,49 @@ def test_pipeline_codes_round_trip_and_gas_factor_falls_with_location_class():
         api.run_calculation("mechanical/P-204", {**line, "allowance": "0 mm", "nominal_thickness": "12.7 mm"})
     )
     assert same["design_pressure"] == pytest.approx(pressures[1])
+
+
+def test_npsh_falls_metre_for_metre_with_suction_lift_and_with_friction_head():
+    base = {"vapor_pressure": "2.339 kPa", "density": "998.2 kg/m**3", "suction_pressure_drop": "5 kPa"}
+    high = _values(api.run_calculation("mechanical/P-337", {**base, "static_height": "2 m"}))
+    low = _values(api.run_calculation("mechanical/P-337", {**base, "static_height": "-1.5 m"}))
+    assert high["npsh_available"] - low["npsh_available"] == pytest.approx(3.5)
+    more_loss = _values(
+        api.run_calculation("mechanical/P-337", {**base, "static_height": "2 m", "suction_pressure_drop": "15 kPa"})
+    )
+    assert high["npsh_available"] - more_loss["npsh_available"] == pytest.approx(10e3 / (998.2 * 9.80665))
+
+
+def test_pump_power_is_the_same_from_head_or_pressure_and_follows_the_affinity_cube():
+    duty = {"volumetric_flow": "120 m**3/h", "density": "880 kg/m**3", "pump_efficiency": 0.72}
+    by_head = _values(api.run_calculation("mechanical/P-338", {**duty, "head": "64 m"}))
+    by_pressure = _values(
+        api.run_calculation(
+            "mechanical/P-338", {**duty, "differential_pressure": f"{by_head['differential_pressure']} kPa"}
+        )
+    )
+    assert by_pressure["shaft_power"] == pytest.approx(by_head["shaft_power"])
+    assert by_pressure["head"] == pytest.approx(64.0)
+    scaled = _values(
+        api.run_calculation(
+            "mechanical/P-339",
+            {
+                "volumetric_flow_1": "120 m**3/h",
+                "head_1": "64 m",
+                "power_1": f"{by_head['shaft_power']} kW",
+                "speed_1": "2900 rpm",
+                "speed_2": "2320 rpm",
+            },
+        )
+    )
+    at_new_speed = _values(
+        api.run_calculation(
+            "mechanical/P-338",
+            {
+                **duty,
+                "volumetric_flow": f"{scaled['volumetric_flow_2']} m**3/h",
+                "head": f"{scaled['head_2']} m",
+            },
+        )
+    )
+    assert at_new_speed["shaft_power"] == pytest.approx(scaled["power_2"])
