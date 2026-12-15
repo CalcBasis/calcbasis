@@ -64,7 +64,7 @@
     }
   },
   "counts": {
-    "available": 280,
+    "available": 281,
     "hosted": 35,
     "planned": 0
   },
@@ -40738,7 +40738,7 @@
       "group": "gas-steam-flow",
       "slug": "p-416-condensate-line-sizing",
       "guidance": "Use this for the line between steam traps and the condensate receiver or flash vessel. The flash steam, not the water, fills the pipe, so the line is much larger than a liquid line for the same flow. Pumped condensate lines are sized as liquid lines instead.",
-      "updated": "2026-12-15T22:00:07+00:00",
+      "updated": "2026-12-15T22:09:18+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -51888,6 +51888,281 @@
         }
       ],
       "featured_case": "P-711-V1"
+    },
+    {
+      "id": "mechanical/P-712",
+      "name": "Restrained joint length",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Length of pipe with welded or harnessed joints needed on each side of a horizontal bend, or behind a dead end, valve or tee, so that soil friction carries the pressure thrust without a thrust block.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "fitting",
+          "description": "bend (horizontal bend: the length applies to each leg) or dead_end (dead end, closed valve, tee branch or reducer-free end with the full thrust P·A). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "bend",
+            "dead_end"
+          ]
+        },
+        {
+          "name": "bend_angle",
+          "description": "Deflection angle of the bend. Needed for a bend.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\Delta"
+        },
+        {
+          "name": "internal_pressure",
+          "description": "Highest internal pressure, gauge: the test or surge pressure where it governs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "cover_depth",
+          "description": "Depth of fill from the ground surface to the top of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "soil_unit_weight",
+          "description": "Unit weight of the backfill above the pipe. Use the buoyant weight below the water table. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ",
+          "unit": "kN/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 8.0,
+            "soft_max": 23.0,
+            "unit": "kN/m**3",
+            "reason": "Backfill weighs about 16 to 21 kN/m³ dry or moist and 8 to 11 kN/m³ submerged."
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "pipe_weight",
+          "description": "Weight of the pipe with lining and coating, per unit length.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_p",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "W_{p}"
+        },
+        {
+          "name": "contents_weight",
+          "description": "Weight of the fluid in the pipe per unit length; 0 if the line may be tested or stand empty under pressure with gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_w",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "W_{w}"
+        },
+        {
+          "name": "friction_coefficient",
+          "description": "Coefficient of friction between the pipe coating and the soil. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.15,
+            "soft_max": 0.6,
+            "unit": "1",
+            "reason": "Values near 0.25 to 0.4 are usual; smooth tape or polyethylene coatings in wet clay are lower."
+          },
+          "symbol_latex": "\\mu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "restrained_length",
+          "description": "Length to restrain on each leg, or behind the dead end.",
+          "unit": "m",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "thrust_along_leg",
+          "description": "Unbalanced force carried by one leg.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "friction_resistance",
+          "description": "Friction available per unit length of pipe.",
+          "unit": "kN/m",
+          "symbol": "f",
+          "symbol_latex": "f"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "resultant_thrust",
+          "description": "Resultant thrust on the fitting.",
+          "unit": "kN",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "earth_load",
+          "description": "Weight of the soil prism per unit length.",
+          "unit": "kN/m",
+          "symbol": "W_e",
+          "symbol_latex": "W_{e}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = π·D²/4, W_e = γ·H·D",
+          "latex": "A = \\frac{\\pi D^2}{4},\\quad W_e = \\gamma\\,H\\,D"
+        },
+        {
+          "text": "F = P·A·(1 − cos Δ) for a bend, F = P·A for a dead end",
+          "latex": "F = P A\\,(1 - \\cos\\Delta) \\ \\text{(bend)},\\quad F = P A \\ \\text{(dead end)}"
+        },
+        {
+          "text": "f = μ·(2·W_e + W_p + W_w)",
+          "latex": "f = \\mu\\,(2 W_e + W_p + W_w)"
+        },
+        {
+          "text": "L = F/f",
+          "latex": "L = \\frac{F}{f}"
+        },
+        {
+          "text": "T = 2·P·A·sin(Δ/2)",
+          "latex": "T = 2\\,P A\\,\\sin\\frac{\\Delta}{2}"
+        }
+      ],
+      "assumptions": [
+        "The area is that of the joint outside diameter, where the pressure thrust acts.",
+        "Only friction along the restrained legs resists the thrust; passive soil pressure against the bend and the legs is neglected.",
+        "Uniform cover and soil over the restrained length, with the trench backfilled before pressure is applied."
+      ],
+      "limitations": [
+        "Horizontal bends only. Vertical bends, especially downward ones that lift the pipe, need the weight components treated separately.",
+        "The restrained joints and the pipe wall must also carry the axial force; that is not checked.",
+        "Apply the design factor of the project to the length; none is included here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Force balance of a buried pipe leg held by soil friction",
+          "license_status": "own_derivation",
+          "note": "Along each leg of a horizontal bend the unbalanced pressure force is P·A·(1 − cos Δ); at a dead end, closed valve or tee branch it is P·A. Friction on the leg per unit length is μ times the normal forces: the soil prism on top, an equal reaction below, the pipe and its contents, μ·(2·W_e + W_p + W_w), with W_e = γ·H·D. The restrained length is the force divided by this resistance."
+        },
+        {
+          "title": "AWWA Manual M11, Steel Pipe: A Guide for Design and Installation, thrust restraint chapter",
+          "license_status": "method_cited",
+          "note": "The manual gives the same expression, L = P·A·(1 − cos Δ)/(μ·(2·W_e + W_p + W_w)), for horizontal bends. Not checked against the manual: no readable public copy was found, and the expression is quoted from memory of its fourth edition. Friction coefficients for coated pipe against soil come from the manual or from tests, so μ is an input without a default."
+        }
+      ],
+      "related": [
+        "mechanical/P-711",
+        "mechanical/P-713",
+        "mechanical/P-717",
+        "mechanical/P-603"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-712.yaml"
+      },
+      "name_zh": "约束接头长度（土摩擦承受推力）",
+      "keywords": [
+        "restrained joint length",
+        "thrust restraint",
+        "tied joints",
+        "AWWA M11 restrained length",
+        "buried bend thrust friction",
+        "harnessed joints",
+        "约束接头长度",
+        "止推约束长度",
+        "埋地弯头推力",
+        "无止推墩"
+      ],
+      "group": "pipe-supports",
+      "slug": "p-712-restrained-joint-length",
+      "guidance": "Use this where a buried pressure pipe relies on welded or harnessed joints instead of a thrust block. It gives the length of restrained pipe on each side of a bend, or behind a dead end. Use the highest pressure, usually the field test, and a friction value suited to the coating.",
+      "updated": "2026-12-15T22:11:03+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 136,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/136"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-712-V1"
     },
     {
       "id": "mechanical/P-713",

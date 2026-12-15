@@ -3910,3 +3910,27 @@ def test_p416_needs_a_diameter_or_a_velocity_limit():
         {"condensate_flow": "1000 kg/h", "upstream_pressure": "1000 kPa", "line_pressure": "100 kPa"},
     )
     assert bad["status"] == "error" and bad["error"]["code"] == "missing_input"
+
+
+def test_p712_length_scales_with_pressure_and_inverse_friction():
+    base = {
+        "fitting": "bend",
+        "bend_angle": "45 deg",
+        "internal_pressure": "1000 kPa",
+        "outside_diameter": "609.6 mm",
+        "cover_depth": "1.5 m",
+        "soil_unit_weight": "18 kN/m**3",
+        "pipe_weight": "1.5 kN/m",
+        "contents_weight": "2.68 kN/m",
+        "friction_coefficient": "0.3",
+    }
+    one = _values(api.run_calculation("mechanical/P-712", base))
+    two = _values(
+        api.run_calculation(
+            "mechanical/P-712", {**base, "internal_pressure": "2000 kPa", "friction_coefficient": "0.6"}
+        )
+    )
+    small = _values(api.run_calculation("mechanical/P-712", {**base, "bend_angle": "11.25 deg"}))
+    assert two["restrained_length"] == pytest.approx(one["restrained_length"], rel=1e-12)
+    assert small["restrained_length"] < one["restrained_length"]
+    assert one["thrust_along_leg"] == pytest.approx(one["resultant_thrust"] * math.sin(math.radians(22.5)), rel=1e-12)

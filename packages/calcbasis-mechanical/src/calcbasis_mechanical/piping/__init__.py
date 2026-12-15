@@ -154,6 +154,7 @@ from . import (  # noqa: F401
     p708_expansion_joint_guide_spacing,
     p709_riser_support_load,
     p711_thrust_block,
+    p712_restrained_joint_length,
     p713_buried_pipe_soil_load,
     p714_buried_pipe_live_load,
     p715_flexible_pipe_deflection,
