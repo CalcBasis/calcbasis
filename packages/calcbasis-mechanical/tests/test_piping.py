@@ -3885,3 +3885,28 @@ def test_p811_heat_balance_closes_and_more_tracers_run_hotter():
 def test_p811_rejects_a_fractional_number_of_tracers():
     bad = api.run_calculation("mechanical/P-811", {**_p811_base(), "number_of_tracers": "1.5"})
     assert bad["status"] == "error" and bad["error"]["code"] == "invalid_value"
+
+
+def test_p416_agrees_with_p415_and_diameter_meets_the_limit():
+    base = {"condensate_flow": "1000 kg/h", "upstream_pressure": "1000 kPa", "line_pressure": "100 kPa"}
+    sized = _values(api.run_calculation("mechanical/P-416", {**base, "velocity_limit": "20 m/s"}))
+    flash = _values(
+        api.run_calculation(
+            "mechanical/P-415",
+            {"condensate_flow": "1000 kg/h", "upstream_pressure": "1000 kPa", "flash_pressure": "100 kPa"},
+        )
+    )
+    assert sized["flash_fraction"] == pytest.approx(flash["flash_fraction"], rel=1e-12)
+    assert sized["mixture_volume_flow"] > flash["flash_steam_volume_flow"]
+    check = _values(
+        api.run_calculation("mechanical/P-416", {**base, "inside_diameter": f"{sized['required_diameter']!r} mm"})
+    )
+    assert check["mixture_velocity"] == pytest.approx(20.0, rel=1e-10)
+
+
+def test_p416_needs_a_diameter_or_a_velocity_limit():
+    bad = api.run_calculation(
+        "mechanical/P-416",
+        {"condensate_flow": "1000 kg/h", "upstream_pressure": "1000 kPa", "line_pressure": "100 kPa"},
+    )
+    assert bad["status"] == "error" and bad["error"]["code"] == "missing_input"
