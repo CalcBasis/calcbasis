@@ -590,7 +590,7 @@ CALCULATIONS = {
             r"\alpha_v = 0.6 \ \text{(classes 4.6, 5.6, 8.8, and the shank)}, \quad "
             r"\alpha_v = 0.5 \ \text{(classes 4.8, 5.8, 6.8, 10.9 through the threads)}",
             r"F_{t,Rd} = \frac{k_2\, f_{ub}\, A_s}{\gamma_{M2}} \quad \text{(} k_2 = 0.9;\ 0.63 \text{ countersunk)}",
-            r"F_{p,C} = 0.7\, f_{ub}\, A_s, \quad F_{s,Rd} = \frac{k_s\, n_f\, \mu\, F_{p,C}}{\gamma_{M3}}",
+            r"F_{p,C} = 0.7\, f_{ub}\, A_s, \quad F_{s,Rd} = \frac{k_s\, n_f\, \mu\, (F_{p,C} - 0.8\, F_{t,Ed})}{\gamma_{M3}}",
         ],
     },
     "mechanical/B-20": {
@@ -935,10 +935,11 @@ CALCULATIONS = {
             "few micrometres; use the standard itself for gauges and drawings."
         ),
         "formulas_latex": [
-            r"T_{d2}(6) = 90\, P^{0.4}\, d_m^{0.1}\ \mu\text{m}, \quad T_{D2}(6) = 1.32\, T_{d2}(6)",
+            r"T_{d2}(6) = 90\, P^{0.4}\, d_m^{0.1}\ \mu\text{m}",
+            r"T_{D2} = 0.85,\ 1.06,\ 1.32,\ 1.7,\ 2.12 \times T_{d2}(6) \ \text{for grades 4 to 8}",
             r"T_d(6) = 180\, P^{2/3} - \frac{3.15}{\sqrt{P}}\ \mu\text{m}",
             r"T_{D1}(6) = 433 P - 190 P^{1.22}\ (P < 1), \quad 230\, P^{0.7}\ (P \ge 1)\ \mu\text{m}",
-            r"\text{grades 3 to 9: } \times\, 0.5,\ 0.63,\ 0.8,\ 1,\ 1.25,\ 1.6,\ 2",
+            r"T_{d2},\ T_d,\ T_{D1} \ \text{in grades 3 to 9: } \times\, 0.5,\ 0.63,\ 0.8,\ 1,\ 1.25,\ 1.6,\ 2",
             r"es = -(15 + 11P)\ (g),\ -(30 + 11P)\ (f),\ -(50 + 11P)\ (e),\ 0\ (h); \quad "
             r"EI = +(15 + 11P)\ (G),\ 0\ (H)\ \mu\text{m}",
         ],

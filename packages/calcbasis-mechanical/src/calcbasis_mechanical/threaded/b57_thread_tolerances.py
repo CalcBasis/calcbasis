@@ -18,6 +18,9 @@ ISO_965_1 = Source(
 
 # Ratio of a tolerance grade to grade 6.
 _GRADE = {"3": 0.5, "4": 0.63, "5": 0.8, "6": 1.0, "7": 1.25, "8": 1.6, "9": 2.0}
+# Pitch diameter tolerance of an internal thread as a multiple of T_d2(6). The standard gives these
+# multiples directly; they are not 1.32 times the ratios above.
+_INTERNAL_PITCH = {"4": 0.85, "5": 1.06, "6": 1.32, "7": 1.7, "8": 2.12}
 # Fundamental deviation in µm as (constant, factor on the pitch in mm); sign applied by the caller.
 _DEVIATION = {
     "h": (0.0, 0.0),
@@ -88,7 +91,7 @@ def _formula(v, ctx):
     else:
         d1 = d - 1.25 * math.sqrt(3.0) / 2.0 * pitch
         td1_6 = 433.0 * pitch - 190.0 * pitch**1.22 if pitch < 1.0 else 230.0 * pitch**0.7
-        t_pitch = k_pitch * 1.32 * td2_6 / 1000.0
+        t_pitch = _INTERNAL_PITCH[v["pitch_diameter_grade"]] * td2_6 / 1000.0
         t_crest = k_crest * td1_6 / 1000.0
         out.update(
             fundamental_deviation=deviation,
@@ -108,7 +111,7 @@ register(
     Calculation(
         id="mechanical/B-57",
         name="ISO metric thread tolerances and limits of size",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Tolerances and limits of size of an ISO metric thread for a tolerance class such as 6g (bolt) or "
             "6H (nut): the fundamental deviation, the tolerances on the pitch diameter and on the crest diameter "
@@ -192,10 +195,11 @@ register(
             Output("basic_pitch_diameter", "Basic pitch diameter d_2.", "mm", "d_2", intermediate=True),
         ),
         formulas=(
-            "T_d2(6) = 90 · P^0.4 · d_m^0.1 µm,   T_D2(6) = 1.32 · T_d2(6),   d_m = geometric mean of the diameter step",
+            "T_d2(6) = 90 · P^0.4 · d_m^0.1 µm,   d_m = geometric mean of the diameter step",
+            "T_D2 = 0.85, 1.06, 1.32, 1.7, 2.12 × T_d2(6) for grades 4 to 8",
             "T_d(6) = 180 · P^(2/3) − 3.15 / √P µm",
             "T_D1(6) = 433 · P − 190 · P^1.22 µm (P < 1 mm),   230 · P^0.7 µm (P ≥ 1 mm)",
-            "other grades: × 0.5, 0.63, 0.8, 1, 1.25, 1.6, 2 for grades 3 to 9",
+            "T_d2, T_d and T_D1 in other grades: × 0.5, 0.63, 0.8, 1, 1.25, 1.6, 2 of grade 6 for grades 3 to 9",
             "es = −(15 + 11 · P) µm for g, −(30 + 11 · P) for f, −(50 + 11 · P) for e, 0 for h;   EI = +(15 + 11 · P) for G, 0 for H",
         ),
         assumptions=("Normal length of thread engagement.",),

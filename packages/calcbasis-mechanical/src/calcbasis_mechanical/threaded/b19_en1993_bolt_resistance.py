@@ -43,8 +43,17 @@ def _formula(v, ctx):
     if v["slip_factor"] is not None:
         preload = 0.7 * f_ub * a_s
         out["preload_force"] = preload
+        # Applied tension unloads the friction surfaces: only F_p,C − 0.8 · F_t,Ed clamps them.
+        clamping = preload - 0.8 * (v["tension_force"] or 0.0)
+        if clamping <= 0.0:
+            clamping = 0.0
+            ctx.warn(
+                "no_slip_resistance",
+                "The tension given is at least F_p,C / 0.8, so no clamping force is left between the friction "
+                "surfaces and the slip resistance is zero.",
+            )
         out["slip_resistance"] = (
-            v["hole_factor"] * v["friction_surfaces"] * v["slip_factor"] * preload / v["slip_partial_factor"]
+            v["hole_factor"] * v["friction_surfaces"] * v["slip_factor"] * clamping / v["slip_partial_factor"]
         )
         if grade not in _PRELOADABLE:
             ctx.warn(
@@ -74,7 +83,7 @@ register(
     Calculation(
         id="mechanical/B-19",
         name="Bolt design resistances in shear and tension (EN 1993-1-8)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Design resistances of one bolt to Eurocode 3: shear resistance per bolt (threads or shank in the "
             "shear plane, one or more shear planes), tension resistance, and, when a slip factor is given, the "
@@ -228,7 +237,7 @@ register(
             "F_v,Rd = n · α_v · f_ub · A / γ_M2   (A = A_s through the threads, π·d²/4 through the shank)",
             "α_v = 0.6 for classes 4.6, 5.6, 8.8 and for the shank; 0.5 for 4.8, 5.8, 6.8, 10.9 through the threads",
             "F_t,Rd = k_2 · f_ub · A_s / γ_M2   (k_2 = 0.9; 0.63 countersunk)",
-            "F_p,C = 0.7 · f_ub · A_s,   F_s,Rd = k_s · n_f · μ · F_p,C / γ_M3",
+            "F_p,C = 0.7 · f_ub · A_s,   F_s,Rd = k_s · n_f · μ · (F_p,C − 0.8 · F_t,Ed) / γ_M3",
         ),
         assumptions=(
             "f_ub is the nominal value of the property class, as EN 1993-1-8 uses it.",
@@ -238,7 +247,9 @@ register(
             "Bearing resistance, punching shear of the plate and block tearing are not included (bearing: "
             "mechanical/B-21).",
             "Long joints, packing plates and injection bolts are not covered.",
-            "Slip resistance under combined tension and shear is not covered.",
+            "The slip resistance is reduced for tension_force when it is given; that force is taken as the design "
+            "tension at the limit state being checked (ultimate for category C, serviceability for category B "
+            "with its own partial factor).",
             "Prying forces must already be in tension_force.",
         ),
         sources=(EN_1993_1_8,),

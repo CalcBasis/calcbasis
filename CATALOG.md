@@ -35,7 +35,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/B-16`](#mechanicalb-16) | Bolt stress during tightening and permissible assembly preload | `open` | available | 1.0.0 | 8 |
 | [`mechanical/B-17`](#mechanicalb-17) | Surface pressure under the bolt head or nut | `open` | available | 1.0.0 | 6 |
 | [`mechanical/B-18`](#mechanicalb-18) | Bolt under combined tension and shear | `open` | available | 1.0.0 | 6 |
-| [`mechanical/B-19`](#mechanicalb-19) | Bolt design resistances in shear and tension (EN 1993-1-8) | `open` | available | 1.0.0 | 7 |
+| [`mechanical/B-19`](#mechanicalb-19) | Bolt design resistances in shear and tension (EN 1993-1-8) | `open` | available | 1.1.0 | 9 |
 | [`mechanical/B-20`](#mechanicalb-20) | Preload from the turn angle of the nut (elastic) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/B-21`](#mechanicalb-21) | Hole spacing, edge distances and bearing resistance (EN 1993-1-8) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/B-22`](#mechanicalb-22) | Bolt tensile and shear strength (AISC 360) | `open` | available | 1.0.0 | 8 |
@@ -59,7 +59,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/B-54`](#mechanicalb-54) | Power screw: torque, efficiency and self-locking | `open` | available | 1.0.0 | 5 |
 | [`mechanical/B-55`](#mechanicalb-55) | Design strengths, bolt pretension and slip coefficients (GB 50017 data) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/B-56`](#mechanicalb-56) | Minimum strength and proof stress by property class (ISO 898-1 data) | `open` | available | 1.0.0 | 7 |
-| [`mechanical/B-57`](#mechanicalb-57) | ISO metric thread tolerances and limits of size | `open` | available | 1.0.0 | 8 |
+| [`mechanical/B-57`](#mechanicalb-57) | ISO metric thread tolerances and limits of size | `open` | available | 1.0.1 | 10 |
 | [`mechanical/B-58`](#mechanicalb-58) | Embedding guide values of a bolted joint (VDI 2230 data) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/B-59`](#mechanicalb-59) | Load introduction factor n of a bolted joint (VDI 2230 data) | `open` | available | 1.0.1 | 8 |
 | [`mechanical/P-101`](#mechanicalp-101) | Steel pipe dimensions by NPS and schedule (ASME B36.10M data) | `open` | available | 1.0.0 | 5 |
@@ -623,6 +623,7 @@ When to use: Use this after the preload is known, to check the bolt under an ext
 - Not a fatigue check and not a thread-stripping check.
 - Does not calculate Φ; it must come from a joint stiffness calculation or a conservative assumption.
 - Temperature effects, embedding loss and relaxation must already be included in the preload.
+- The torsional stress uses the elastic section modulus π·ds³/16, which is the cautious choice. mechanical/B-16 follows the systematic bolted-joint method and uses the fully plastic modulus π·ds³/12, so for the same bolt it reports a lower equivalent stress during tightening.
 
 **Applicability checks**
 
@@ -1105,6 +1106,7 @@ When to use: Use this to find how highly a bolt is stressed while it is being ti
 
 - ISO metric 60° threads with a full shank or a shank at least as large as the stress diameter; reduced-shank (waisted) bolts need the shank section instead.
 - After tightening, part of the torsion relaxes; this is the state during tightening only.
+- The torsional stress uses the fully plastic section modulus π·ds³/12 of the systematic bolted-joint method. mechanical/B-05 uses the elastic modulus π·ds³/16 and reports a higher equivalent stress for the same bolt.
 
 **Applicability checks**
 
@@ -1244,7 +1246,7 @@ Related: `mechanical/B-05`, `mechanical/B-12`
 
 **Bolt design resistances in shear and tension (EN 1993-1-8)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Design resistances of one bolt to Eurocode 3: shear resistance per bolt (threads or shank in the shear plane, one or more shear planes), tension resistance, and, when a slip factor is given, the preloading force and the slip resistance of a preloaded joint. With the design forces it also returns the utilizations and the combined shear-and-tension check. The bolt strength comes from the property class. Bearing on the plate and the hole spacing rules are in mechanical/B-21.
 
@@ -1288,7 +1290,7 @@ When to use: Use this for a bolt in a steel structure designed to Eurocode 3: de
 - `F_v,Rd = n · α_v · f_ub · A / γ_M2   (A = A_s through the threads, π·d²/4 through the shank)`
 - `α_v = 0.6 for classes 4.6, 5.6, 8.8 and for the shank; 0.5 for 4.8, 5.8, 6.8, 10.9 through the threads`
 - `F_t,Rd = k_2 · f_ub · A_s / γ_M2   (k_2 = 0.9; 0.63 countersunk)`
-- `F_p,C = 0.7 · f_ub · A_s,   F_s,Rd = k_s · n_f · μ · F_p,C / γ_M3`
+- `F_p,C = 0.7 · f_ub · A_s,   F_s,Rd = k_s · n_f · μ · (F_p,C − 0.8 · F_t,Ed) / γ_M3`
 
 **Assumptions**
 
@@ -1299,19 +1301,20 @@ When to use: Use this for a bolt in a steel structure designed to Eurocode 3: de
 
 - Bearing resistance, punching shear of the plate and block tearing are not included (bearing: mechanical/B-21).
 - Long joints, packing plates and injection bolts are not covered.
-- Slip resistance under combined tension and shear is not covered.
+- The slip resistance is reduced for tension_force when it is given; that force is taken as the design tension at the limit state being checked (ultimate for category C, serviceability for category B with its own partial factor).
 - Prying forces must already be in tension_force.
 
 **Methods and sources**
 
 - EN 1993-1-8, Eurocode 3: Design of steel structures — Part 1-8: Design of joints (CEN). Status: method_cited. Interaction criterion for combined shear and tension. Method cited; standard text not reproduced.
 
-**Verification**: 7 cases (2 boundary, 2 hand_calculation, 1 published, 2 reject), in [`validation/mechanical/B-19.yaml`](validation/mechanical/B-19.yaml).
+**Verification**: 9 cases (3 boundary, 3 hand_calculation, 1 published, 2 reject), in [`validation/mechanical/B-19.yaml`](validation/mechanical/B-19.yaml).
 
 Related: `mechanical/B-01`, `mechanical/B-12`, `mechanical/B-18`, `mechanical/B-21`
 
 **History**
 
+- 2026-12-15 · 1.1.0 · change · The slip resistance is now reduced for the tension in the bolt: F_s,Rd = k_s · n_f · μ · (F_p,C − 0.8 · F_t,Ed) / γ_M3.
 - 2026-12-14 · 1.0.0 · added · First release. ([#22](https://github.com/CalcBasis/calcbasis/pull/22))
 
 ## mechanical/B-20
@@ -2563,7 +2566,7 @@ Related: `mechanical/B-01`, `mechanical/B-10`, `mechanical/B-05`, `mechanical/B-
 
 **ISO metric thread tolerances and limits of size**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Tolerances and limits of size of an ISO metric thread for a tolerance class such as 6g (bolt) or 6H (nut): the fundamental deviation, the tolerances on the pitch diameter and on the crest diameter (major diameter of a bolt, minor diameter of a nut), and the largest and smallest sizes. Values come from the formulas behind ISO 965-1; the standard's tables round them, so they can differ from the tabulated values by a few micrometres.
 
@@ -2596,10 +2599,11 @@ When to use: Use this to turn a thread tolerance class such as 6g or 6H into num
 
 **Formulas**
 
-- `T_d2(6) = 90 · P^0.4 · d_m^0.1 µm,   T_D2(6) = 1.32 · T_d2(6),   d_m = geometric mean of the diameter step`
+- `T_d2(6) = 90 · P^0.4 · d_m^0.1 µm,   d_m = geometric mean of the diameter step`
+- `T_D2 = 0.85, 1.06, 1.32, 1.7, 2.12 × T_d2(6) for grades 4 to 8`
 - `T_d(6) = 180 · P^(2/3) − 3.15 / √P µm`
 - `T_D1(6) = 433 · P − 190 · P^1.22 µm (P < 1 mm),   230 · P^0.7 µm (P ≥ 1 mm)`
-- `other grades: × 0.5, 0.63, 0.8, 1, 1.25, 1.6, 2 for grades 3 to 9`
+- `T_d2, T_d and T_D1 in other grades: × 0.5, 0.63, 0.8, 1, 1.25, 1.6, 2 of grade 6 for grades 3 to 9`
 - `es = −(15 + 11 · P) µm for g, −(30 + 11 · P) for f, −(50 + 11 · P) for e, 0 for h;   EI = +(15 + 11 · P) for G, 0 for H`
 
 **Assumptions**
@@ -2620,12 +2624,13 @@ When to use: Use this to turn a thread tolerance class such as 6g or 6H into num
 
 - ISO 965-1, ISO general purpose metric screw threads — Tolerances — Part 1: Principles and basic data (ISO). Status: method_cited. Tolerances and fundamental deviations are calculated from the formulas on which the standard's tables are based. The tables themselves, which hold rounded values, are not reproduced.
 
-**Verification**: 8 cases (1 boundary, 3 hand_calculation, 2 published, 2 reject), in [`validation/mechanical/B-57.yaml`](validation/mechanical/B-57.yaml).
+**Verification**: 10 cases (1 boundary, 5 hand_calculation, 2 published, 2 reject), in [`validation/mechanical/B-57.yaml`](validation/mechanical/B-57.yaml).
 
 Related: `mechanical/B-01`, `mechanical/B-07`, `mechanical/B-27`
 
 **History**
 
+- 2026-12-15 · 1.0.1 · correction · Pitch diameter tolerance of internal threads in grades 4, 5, 7 and 8 now uses the multiples the standard gives: 0.85, 1.06, 1.7 and 2.12 times T_d2(6).
 - 2026-12-15 · 1.0.0 · added · First release. ([#35](https://github.com/CalcBasis/calcbasis/pull/35))
 
 ## mechanical/B-58

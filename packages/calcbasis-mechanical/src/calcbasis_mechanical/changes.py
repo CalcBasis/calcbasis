@@ -60,6 +60,19 @@ CATALOG_CHANGES = {
     ],
     "mechanical/B-19": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 22},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-15",
+            "kind": "change",
+            "summary": "The slip resistance is now reduced for the tension in the bolt: "
+            "F_s,Rd = k_s · n_f · μ · (F_p,C − 0.8 · F_t,Ed) / γ_M3.",
+            "reason": "With slip_factor and tension_force both given, the slip resistance was returned for a bolt "
+            "without tension, which is too high. The limitation said so, but the number could be read as valid "
+            "for the forces given.",
+            "effect_on_results": "slip_resistance is lower when tension_force is given, by the share "
+            "0.8 · F_t,Ed / F_p,C; it is zero, with a warning, when the tension reaches F_p,C / 0.8. Unchanged "
+            "without tension_force. Shear and tension resistances are unchanged.",
+        },
     ],
     "mechanical/B-20": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 20},
@@ -130,6 +143,21 @@ CATALOG_CHANGES = {
     ],
     "mechanical/B-57": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 35},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-15",
+            "kind": "correction",
+            "summary": "Pitch diameter tolerance of internal threads in grades 4, 5, 7 and 8 now uses the "
+            "multiples the standard gives: 0.85, 1.06, 1.7 and 2.12 times T_d2(6).",
+            "reason": "The grade ratios of the external thread (0.63, 0.8, 1.25, 1.6) had been applied to the "
+            "grade 6 value 1.32 · T_d2(6). The standard states the internal multiples directly, and they are "
+            "slightly larger.",
+            "effect_on_results": "T_D2 and the upper pitch diameter limit of internal threads grow by about 2 % "
+            "in grades 4 and 5, 3 % in grade 7 and 0.4 % in grade 8 (a few micrometres). Grade 6 and all external "
+            "threads are unchanged.",
+            "erratum": "E-0005",
+            "reported_by": "Found in our own review against published ISO 965-1 table values",
+        },
     ],
     "mechanical/B-58": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 41},
