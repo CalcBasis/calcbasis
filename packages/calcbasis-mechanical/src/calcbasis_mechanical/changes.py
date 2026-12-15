@@ -287,6 +287,9 @@ CATALOG_CHANGES = {
     "mechanical/W-26": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 35},
     ],
+    "mechanical/W-27": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 48},
+    ],
     # Closed-source calculations on the hosted service: history as published by the closed pack.
     "mechanical/B-04": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release."},

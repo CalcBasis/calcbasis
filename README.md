@@ -90,6 +90,7 @@ done in the open: if a result looks wrong, report it with the `report_issue` too
 | `mechanical/W-24` | Butt weld check (GB 50017) |
 | `mechanical/W-25` | Flare groove weld: effective throat and strength (AISC 360) |
 | `mechanical/W-26` | Circular-arc weld line: length, centroid, section properties |
+| `mechanical/W-27` | Fillet weld resistance to EN 1993-1-8:2024, with the filler metal alternative for S460 and above |
 
 Inputs, outputs, limits, sources and verification cases of every calculation are in the
 [capability catalog](CATALOG.md) ([`catalog.json`](catalog.json) for programs). The catalog also lists the

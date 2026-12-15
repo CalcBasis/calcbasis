@@ -63,6 +63,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/W-24` 1.0.0 · added · First release. ([#35](https://github.com/CalcBasis/calcbasis/pull/35))
 - `mechanical/W-25` 1.0.0 · added · First release. ([#35](https://github.com/CalcBasis/calcbasis/pull/35))
 - `mechanical/W-26` 1.0.0 · added · First release. ([#35](https://github.com/CalcBasis/calcbasis/pull/35))
+- `mechanical/W-27` 1.0.0 · added · First release. ([#48](https://github.com/CalcBasis/calcbasis/pull/48))
 - `mechanical/W-30` 1.0.0 · added · First release.
 - `mechanical/W-31` 1.0.0 · added · First release.
 - `mechanical/W-32` 1.0.0 · added · First release.

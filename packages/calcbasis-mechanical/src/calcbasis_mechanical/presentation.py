@@ -1106,6 +1106,24 @@ CALCULATIONS = {
             r"I_{u,x} = I_x - L \bar{y}^2, \quad I_{u,y} = I_y - L \bar{x}^2, \quad J_u = I_{u,x} + I_{u,y}",
         ],
     },
+    "mechanical/W-27": {
+        "group": "welds",
+        "slug": "w-27-ec3-2024-fillet-weld",
+        "guidance": (
+            "Use this for a fillet weld designed to the 2024 edition of EN 1993-1-8, above all in high-strength "
+            "steel: it picks the correlation factor of that edition and, for S460 and above, can count the "
+            "strength of the filler metal, which matters when the filler is weaker than the steel. For the 2005 "
+            "edition use mechanical/W-04 or W-10. The values were not compared with the standard itself."
+        ),
+        "formulas_latex": [
+            r"\sigma_{w,Rd} = \frac{f_u}{\beta_w\, \gamma_{M2}}",
+            r"\sigma_{w,Rd} = \frac{0.25\, f_u + 0.75\, f_{u,FM}}{\beta_{w,mod}\, \gamma_{M2}} "
+            r"\quad \text{(S460 and above)}",
+            r"\sqrt{\sigma_{\perp}^2 + 3 \left( \tau_{\perp}^2 + \tau_{\parallel}^2 \right)} \le \sigma_{w,Rd}, "
+            r"\quad \sigma_{\perp} \le \frac{0.9\, f_u}{\gamma_{M2}}",
+            r"f_{vw,d} = \frac{\sigma_{w,Rd}}{\sqrt{3}}",
+        ],
+    },
     "mechanical/W-30": {
         "group": "welds",
         "slug": "w-30-weld-group-instantaneous-centre",
