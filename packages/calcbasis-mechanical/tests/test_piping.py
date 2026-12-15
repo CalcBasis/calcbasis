@@ -3334,3 +3334,20 @@ def test_p425_friedel_multiplier_tends_to_one_at_low_quality():
         )
     )
     assert r["multiplier"] == pytest.approx(1.0, abs=1e-4)
+
+
+def test_p332_gentle_curvature_tends_to_straight_pipe():
+    base = {
+        "inside_diameter": "25 mm",
+        "length": "20 m",
+        "volumetric_flow": "3 m**3/h",
+        "density": "1000 kg/m**3",
+        "dynamic_viscosity": "1 mPa*s",
+        "roughness": "0.0015 mm",
+    }
+    coil = _values(api.run_calculation("mechanical/P-332", {**base, "coil_diameter": "1e7 mm"}))
+    straight = _values(api.run_calculation("mechanical/P-304", base))
+    assert coil["pressure_drop"] == pytest.approx(straight["pressure_drop"], rel=2e-3)
+    tight = _values(api.run_calculation("mechanical/P-332", {**base, "coil_diameter": "300 mm"}))
+    assert tight["pressure_drop"] > coil["pressure_drop"]
+    assert tight["dean_number"] == pytest.approx(tight["reynolds_number"] * math.sqrt(25.0 / 300.0))

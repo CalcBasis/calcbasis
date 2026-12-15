@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 224,
+    "available": 225,
     "hosted": 24,
     "planned": 0
   },
@@ -24696,6 +24696,298 @@
       "featured_case": "P-331-V1"
     },
     {
+      "id": "mechanical/P-332",
+      "name": "Coil and curved pipe pressure drop",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Friction pressure drop of single-phase flow in a helical coil or long curved pipe by Schmidt's formulas: the secondary flow raises the friction factor above the straight-pipe value and delays the transition to turbulence to Re_c = 2300·(1 + 8.6·(d/D_c)^0.45). Gives the pressure drop, the coil friction factor, its ratio to the straight-pipe value and the Dean number.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "coil_diameter",
+          "description": "Mean diameter of the helix, measured between tube centrelines.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{c}"
+        },
+        {
+          "name": "length",
+          "description": "Developed length of the coiled tube (per turn: √((π·D_c)² + pitch²)).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "volumetric_flow",
+          "description": "Volumetric flow rate at flowing conditions (mechanical/P-302 converts from mass flow or velocity).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "density",
+          "description": "Fluid density at flowing conditions. No default: it must match the fluid and temperature (mechanical/P-122 for water).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 400.0,
+            "soft_max": 2000.0,
+            "unit": "kg/m**3",
+            "reason": "common liquids lie between about 400 and 2000 kg/m³; for a gas this incompressible calculation holds only while the pressure drop is a small fraction of the absolute pressure."
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "dynamic_viscosity",
+          "description": "Dynamic viscosity at flowing conditions. No default (mechanical/P-122 for water).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "roughness",
+          "description": "Absolute roughness of the pipe wall. No default: it depends on material and condition (mechanical/P-106; new commercial steel is 0.046 mm). Use 0 for a smooth pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "ε"
+        },
+        {
+          "name": "method",
+          "description": "Friction factor formula for turbulent flow: colebrook (implicit, solved by iteration), churchill (all regimes in one formula), swamee_jain, haaland or serghides (explicit approximations).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "colebrook",
+            "churchill",
+            "swamee_jain",
+            "haaland",
+            "serghides"
+          ],
+          "default": {
+            "value": "colebrook",
+            "reason": "the Colebrook equation is the one the Moody chart plots and the reference the explicit formulas approximate"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure_drop",
+          "description": "Friction pressure drop over the coiled length.",
+          "unit": "kPa",
+          "symbol": "Δp_f",
+          "symbol_latex": "\\Delta p_f"
+        },
+        {
+          "name": "head_loss",
+          "description": "Pressure drop as head of the flowing fluid.",
+          "unit": "m",
+          "symbol": "h_f",
+          "symbol_latex": "h_{f}"
+        },
+        {
+          "name": "friction_factor",
+          "description": "Darcy friction factor of the coil.",
+          "unit": "1",
+          "symbol": "f_c",
+          "symbol_latex": "f_{c}"
+        },
+        {
+          "name": "curvature_factor",
+          "description": "Coil friction factor over the straight-pipe value.",
+          "unit": "1",
+          "symbol": "f_c/f_s",
+          "symbol_latex": "f_c/f_s"
+        },
+        {
+          "name": "straight_friction_factor",
+          "description": "Friction factor of a straight pipe at the same Re.",
+          "unit": "1",
+          "symbol": "f_s",
+          "symbol_latex": "f_{s}"
+        },
+        {
+          "name": "critical_reynolds_number",
+          "description": "Reynolds number of transition in the coil.",
+          "unit": "1",
+          "symbol": "Re_c",
+          "symbol_latex": "\\mathrm{Re}_{c}"
+        },
+        {
+          "name": "reynolds_number",
+          "description": "Reynolds number on the tube bore.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "\\mathrm{Re}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "dean_number",
+          "description": "De = Re·√(d/D_c).",
+          "unit": "1",
+          "symbol": "De",
+          "symbol_latex": "\\mathrm{De}"
+        },
+        {
+          "name": "velocity",
+          "description": "Mean velocity.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "turbulent",
+          "description": "1 if the turbulent formula was used, 0 for laminar.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Re_c = 2300·(1 + 8.6·(d/D_c)^0.45)",
+          "latex": "Re_c = 2300\\left(1 + 8.6\\left(\\frac{d}{D_c}\\right)^{0.45}\\right)"
+        },
+        {
+          "text": "f_c = (64/Re)·(1 + 0.14·(d/D_c)^0.97·Re^(1 − 0.644·(d/D_c)^0.312)) for Re < Re_c",
+          "latex": "f_c = \\frac{64}{Re}\\left(1 + 0.14\\left(\\frac{d}{D_c}\\right)^{0.97} Re^{\\,1 - 0.644\\,(d/D_c)^{0.312}}\\right),\\quad Re < Re_c"
+        },
+        {
+          "text": "f_c = f_s·(1 + (28800/Re)·(d/D_c)^0.62) for Re_c ≤ Re < 22000",
+          "latex": "f_c = f_s\\left(1 + \\frac{28800}{Re}\\left(\\frac{d}{D_c}\\right)^{0.62}\\right),\\quad Re_c \\le Re < 22000"
+        },
+        {
+          "text": "f_c = f_s·(1 + 0.0823·(1 + d/D_c)·(d/D_c)^0.53·Re^0.25) for Re ≥ 22000",
+          "latex": "f_c = f_s\\left(1 + 0.0823\\left(1 + \\frac{d}{D_c}\\right)\\left(\\frac{d}{D_c}\\right)^{0.53} Re^{0.25}\\right),\\quad Re \\ge 22000"
+        },
+        {
+          "text": "Δp_f = f_c·(L/d)·ρ·v²/2, De = Re·√(d/D_c)",
+          "latex": "\\Delta p_f = f_c\\,\\frac{L}{d}\\,\\frac{\\rho\\,v^2}{2},\\quad De = Re\\,\\sqrt{\\frac{d}{D_c}}"
+        }
+      ],
+      "assumptions": [
+        "Fully developed single-phase incompressible flow; constant properties.",
+        "The pitch is small against the coil diameter, so the curvature is that of a circle of diameter D_c.",
+        "In turbulent flow the straight-pipe friction factor carries the wall roughness; Schmidt's factor multiplies it."
+      ],
+      "limitations": [
+        "The friction factor jumps at Re_c between the laminar and turbulent formulas; near the transition the result is uncertain.",
+        "Quoted range 100 < Re < 150000; the transition formula is recommended for d/D_c below 0.14.",
+        "Entrance and exit losses, elevation and the straight leads to the coil are not included.",
+        "A single bend or elbow is a fitting, not a coil: use mechanical/P-309 or P-312."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Schmidt (1967) friction factor and transition Reynolds number for helical coils",
+          "license_status": "method_cited",
+          "url": "https://fluids.readthedocs.io/fluids.friction.html",
+          "note": "Transition Re_c = 2300·(1 + 8.6·(d/D_c)^0.45). Laminar: f = (64/Re)·(1 + 0.14·(d/D_c)^0.97·Re^m) with m = 1 − 0.644·(d/D_c)^0.312. Turbulent: f = f_s·(1 + (28800/Re)·(d/D_c)^0.62) below Re = 22000 and f = f_s·(1 + 0.0823·(1 + d/D_c)·(d/D_c)^0.53·Re^0.25) above, where f_s is the straight-pipe friction factor. Schmidt, Chemie Ingenieur Technik 39 (1967). The paper was not read; the expressions are those of the open-source fluids library (MIT licence), functions helical_transition_Re_Schmidt, helical_laminar_fd_Schmidt and helical_turbulent_fd_Schmidt, and results were compared with it. The validity range quoted there is 100 < Re < 150000."
+        },
+        {
+          "title": "Dean number",
+          "license_status": "public_domain",
+          "note": "De = Re·√(d/D_c), the similarity parameter of laminar flow in curved pipes (Dean, 1927). Reported for reference; the Schmidt formulas use Re and d/D_c separately."
+        },
+        {
+          "title": "Colebrook, C. F., Turbulent flow in pipes, with particular reference to the transition region between the smooth and rough pipe laws, J. Inst. Civil Engineers 11 (1939) 133–156",
+          "license_status": "method_cited",
+          "note": "The implicit equation 1/√f = −2·log10(ε/(3.7·d) + 2.51/(Re·√f))."
+        }
+      ],
+      "related": [
+        "mechanical/P-304",
+        "mechanical/P-303",
+        "mechanical/P-312"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-332.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-332-coil-pressure-drop",
+      "guidance": "Use this for the pressure drop through a helical coil: heating and cooling coils, coiled heat-exchanger tubes, sample coolers and coiled instrument tubing. Give the tube bore, the mean coil diameter and the developed tube length. The coil can lose several times the pressure of a straight tube of the same length.",
+      "updated": "2026-12-15T14:32:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 105,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/105"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-332-V1"
+    },
+    {
       "id": "mechanical/P-335",
       "name": "Liquid leak rate through a hole or orifice",
       "version": "1.0.0",
@@ -31827,7 +32119,7 @@
       "group": "gas-steam-flow",
       "slug": "p-425-friedel-msh-drop",
       "guidance": "Use this as a second opinion on the two-phase friction pressure drop beside Lockhart-Martinelli (mechanical/P-424). friedel is widely recommended for liquids of low viscosity, such as water-steam and refrigerants; muller_steinhagen_heck is a simple, robust interpolation that needs no surface tension. Run more than one method and keep a margin of 30 % or more.",
-      "updated": "2026-12-15T14:24:31+00:00",
+      "updated": "2026-12-15T14:28:25+00:00",
       "changes": [
         {
           "version": "1.0.0",

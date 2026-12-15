@@ -107,6 +107,7 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "f_c/f_s": r"f_c/f_s",
     "Δ_a": r"\Delta_a",
     "Δ_l": r"\Delta_l",
     "ṁ_1": r"\dot{m}_1",
@@ -2590,6 +2591,23 @@ PIPING = {
             r"v = \sqrt{\frac{2\,g\,H}{1 + K}}",
             r"t = \frac{2\,A_t}{a}\sqrt{\frac{1 + K}{2\,g}}\left(\sqrt{H_1} - \sqrt{H_2}\right)",
             r"A_t = \frac{\pi\,D_t^2}{4},\quad a = \frac{\pi\,d^2}{4}",
+        ],
+    },
+    "mechanical/P-332": {
+        "group": "liquid-flow",
+        "slug": "p-332-coil-pressure-drop",
+        "guidance": (
+            "Use this for the pressure drop through a helical coil: heating and cooling coils, coiled "
+            "heat-exchanger tubes, sample coolers and coiled instrument tubing. Give the tube bore, the mean "
+            "coil diameter and the developed tube length. The coil can lose several times the pressure of a "
+            "straight tube of the same length."
+        ),
+        "formulas_latex": [
+            r"Re_c = 2300\left(1 + 8.6\left(\frac{d}{D_c}\right)^{0.45}\right)",
+            r"f_c = \frac{64}{Re}\left(1 + 0.14\left(\frac{d}{D_c}\right)^{0.97} Re^{\,1 - 0.644\,(d/D_c)^{0.312}}\right),\quad Re < Re_c",
+            r"f_c = f_s\left(1 + \frac{28800}{Re}\left(\frac{d}{D_c}\right)^{0.62}\right),\quad Re_c \le Re < 22000",
+            r"f_c = f_s\left(1 + 0.0823\left(1 + \frac{d}{D_c}\right)\left(\frac{d}{D_c}\right)^{0.53} Re^{0.25}\right),\quad Re \ge 22000",
+            r"\Delta p_f = f_c\,\frac{L}{d}\,\frac{\rho\,v^2}{2},\quad De = Re\,\sqrt{\frac{d}{D_c}}",
         ],
     },
     "mechanical/P-335": {
