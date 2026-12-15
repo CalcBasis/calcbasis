@@ -1240,13 +1240,17 @@
         "Pressure-cone (frustum) model of the clamped parts, standard machine-design theory."
       ],
       "related": [
-        "mechanical/B-05"
+        "mechanical/B-01",
+        "mechanical/B-05",
+        "mechanical/B-06",
+        "mechanical/B-08",
+        "mechanical/B-59"
       ],
       "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
       "group": "bolted-joints",
       "slug": "b-04-joint-stiffness-load-factor",
       "guidance": "Use this to find how an external axial load is shared between the bolt and the clamped parts: it returns the bolt stiffness, the stiffness of the clamped parts and the load factor. That load factor is an input of mechanical/B-05. It is part of the hosted service.",
-      "updated": "2026-12-15T06:56:49+00:00",
+      "updated": "2026-12-15T07:05:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1540,13 +1544,15 @@
       ],
       "related": [
         "mechanical/B-03",
-        "mechanical/B-05"
+        "mechanical/B-04",
+        "mechanical/B-05",
+        "mechanical/B-09"
       ],
       "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
       "group": "bolted-joints",
       "slug": "b-06-separation-and-slip",
       "guidance": "Use this to check that a preloaded joint stays closed under the axial load and does not slip under the transverse load, using the lowest preload that can occur. It is part of the hosted service. For the lowest preload itself see mechanical/B-03.",
-      "updated": "2026-12-15T06:56:49+00:00",
+      "updated": "2026-12-15T07:05:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1930,13 +1936,15 @@
         "Stress-amplitude method for preloaded bolts."
       ],
       "related": [
-        "mechanical/B-05"
+        "mechanical/B-04",
+        "mechanical/B-05",
+        "mechanical/B-06"
       ],
       "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
       "group": "bolted-joints",
       "slug": "b-08-bolt-fatigue",
       "guidance": "Use this when the external load on a preloaded bolt varies in service: it compares the stress amplitude in the bolt with what the thread can endure. It is part of the hosted service. It needs the load factor from mechanical/B-04.",
-      "updated": "2026-12-15T06:56:49+00:00",
+      "updated": "2026-12-15T07:05:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1957,13 +1965,16 @@
         "Elastic bolt-group analysis, standard machine-design theory."
       ],
       "related": [
+        "mechanical/B-05",
+        "mechanical/B-06",
+        "mechanical/B-08",
         "mechanical/W-03"
       ],
       "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
       "group": "bolted-joints",
       "slug": "b-09-bolt-group-loads",
       "guidance": "Use this to find the force on each bolt of a pattern under a load that does not pass through its centre, by the elastic method. Then check the most loaded bolt with mechanical/B-12, B-18 or B-19. It is part of the hosted service.",
-      "updated": "2026-12-15T06:56:49+00:00",
+      "updated": "2026-12-15T07:05:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -2575,13 +2586,15 @@
       ],
       "related": [
         "mechanical/B-04",
-        "mechanical/B-03"
+        "mechanical/B-06",
+        "mechanical/B-14",
+        "mechanical/B-58"
       ],
       "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
       "group": "bolted-joints",
       "slug": "b-13-preload-loss-in-service",
       "guidance": "Use this to estimate how much preload a joint loses after tightening through embedding of the surfaces, and how it changes when bolt and parts warm up differently. It is part of the hosted service. Subtract the loss before checking clamping and slip.",
-      "updated": "2026-12-15T06:56:49+00:00",
+      "updated": "2026-12-15T07:05:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -2602,17 +2615,23 @@
         "Chains mechanical/B-01, B-02-long, B-04, B-05, B-06, B-08 and B-13."
       ],
       "related": [
+        "mechanical/B-01",
+        "mechanical/B-02-long",
+        "mechanical/B-03",
         "mechanical/B-04",
         "mechanical/B-05",
         "mechanical/B-06",
         "mechanical/B-08",
-        "mechanical/B-13"
+        "mechanical/B-09",
+        "mechanical/B-13",
+        "mechanical/B-58",
+        "mechanical/B-59"
       ],
       "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
       "group": "bolted-joints",
       "slug": "b-14-bolted-joint-check",
       "guidance": "Use this for a complete check of one concentrically loaded preloaded bolt in a single call: tightening, stiffness, working stress, clamping, fatigue and preload loss together. It is part of the hosted service. Use the single calculations when only one of these questions is open.",
-      "updated": "2026-12-15T06:56:49+00:00",
+      "updated": "2026-12-15T07:05:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -6352,14 +6371,16 @@
         "Prying action procedure of the AISC Steel Construction Manual."
       ],
       "related": [
-        "mechanical/B-22",
-        "mechanical/B-19"
+        "mechanical/B-09",
+        "mechanical/B-18",
+        "mechanical/B-19",
+        "mechanical/B-14"
       ],
       "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
       "group": "bolted-joints",
       "slug": "b-30-prying-action",
       "guidance": "Use this when bolts are loaded in tension through a flange that can bend, such as a T-stub hanger or an angle: it gives the extra bolt force from prying and the flange thickness needed. It is part of the hosted service. For the tension strength of the bolt itself use mechanical/B-19 or B-05.",
-      "updated": "2026-12-15T06:56:49+00:00",
+      "updated": "2026-12-15T07:05:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -6381,13 +6402,15 @@
       ],
       "related": [
         "mechanical/B-09",
-        "mechanical/B-22"
+        "mechanical/B-12",
+        "mechanical/B-19",
+        "mechanical/W-30"
       ],
       "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
       "group": "bolted-joints",
       "slug": "b-31-bolt-group-instantaneous-centre",
       "guidance": "Use this for the ultimate strength of a bolt group loaded in its plane by an eccentric force, as in structural steel design: it returns the coefficient C of the instantaneous-centre method. It is part of the hosted service. For the elastic bolt forces, slip-critical joints, fatigue or out-of-plane moments use mechanical/B-09.",
-      "updated": "2026-12-15T06:56:49+00:00",
+      "updated": "2026-12-15T07:05:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -6411,13 +6434,14 @@
         "mechanical/B-04",
         "mechanical/B-14",
         "mechanical/B-08",
-        "mechanical/B-30"
+        "mechanical/B-30",
+        "mechanical/B-59"
       ],
       "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
       "group": "bolted-joints",
       "slug": "b-32-eccentric-bolted-joint",
       "guidance": "Use this when the bolt or the working load is offset from the centre of the clamped parts, as in flanged covers, bearing caps and brackets: it gives the higher load factor, the preload needed to keep the interface from opening on one side and the bolt stress with bending. It is part of the hosted service. For a concentric joint use mechanical/B-14; for thin flexible flanges B-30.",
-      "updated": "2026-12-15T06:56:49+00:00",
+      "updated": "2026-12-15T07:05:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -6446,7 +6470,7 @@
       "group": "bolted-joints",
       "slug": "b-33-gasketed-flange-bolt-load",
       "guidance": "Use this for the bolt load and bolt area of a pressure flange with a ring gasket, by the ASME Appendix 2 rules with gasket factors m and y. It is part of the hosted service. It does not check the flange itself; for the tightening torque of the resulting bolt load use mechanical/B-02-long.",
-      "updated": "2026-12-15T06:56:49+00:00",
+      "updated": "2026-12-15T07:05:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -6476,7 +6500,7 @@
       "group": "bolted-joints",
       "slug": "b-34-bolt-group-compression-zone",
       "guidance": "Use this for a bracket, end plate or base plate with snug-tight bolts that is bent so that one edge bears on the support: it finds the neutral axis and the tension in the top bolts. It is part of the hosted service. For forces and moments in all directions without bearing use mechanical/B-09; for a round flange use mechanical/B-35.",
-      "updated": "2026-12-15T06:56:49+00:00",
+      "updated": "2026-12-15T07:05:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -6506,7 +6530,7 @@
       "group": "bolted-joints",
       "slug": "b-35-bolt-circle-external-loads",
       "guidance": "Use this for a round flange with equally spaced bolts under a bending moment, axial force, torque or shear: it gives the most loaded bolt and, for pressure flanges, the equivalent pressure of the external loads. It is part of the hosted service. For other bolt patterns use mechanical/B-09.",
-      "updated": "2026-12-15T06:56:49+00:00",
+      "updated": "2026-12-15T07:05:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -14023,8 +14047,15 @@
       "group": "welds",
       "slug": "w-08-weld-fatigue-fat-class",
       "guidance": "Use this for a welded detail under a repeated load of constant range: it compares the stress range with the S-N curve of the detail's FAT class. It is part of the hosted service. For a load spectrum with several stress ranges use mechanical/W-09.",
-      "updated": "2026-12-15T06:56:49+00:00",
+      "updated": "2026-12-15T07:05:56+00:00",
       "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "verification",
+          "summary": "Constants review: slopes 3 and 5, knee points at 10⁷ and 10⁸ cycles, slope 22 beyond the knee, the 25 mm reference thickness and the limit of 1.5·f_y on the nominal stress range compared with the public text of the IIW recommendations (IIW-1823-07). No value changed.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-14",
@@ -14045,13 +14076,15 @@
       ],
       "related": [
         "mechanical/W-08",
-        "mechanical/W-23"
+        "mechanical/W-23",
+        "mechanical/W-03",
+        "mechanical/W-05"
       ],
       "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
       "group": "welds",
       "slug": "w-09-weld-fatigue-spectrum",
       "guidance": "Use this when the stress range in a welded detail varies: it adds up the fatigue damage of a load spectrum by the Miner rule. It is part of the hosted service. For a single constant stress range mechanical/W-08 is enough.",
-      "updated": "2026-12-15T06:56:49+00:00",
+      "updated": "2026-12-15T07:05:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -18090,13 +18123,14 @@
       ],
       "related": [
         "mechanical/W-03",
-        "mechanical/W-11"
+        "mechanical/W-11",
+        "mechanical/B-31"
       ],
       "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
       "group": "welds",
       "slug": "w-30-weld-group-instantaneous-centre",
       "guidance": "Use this for the strength of a fillet weld group loaded in its plane by an eccentric force by the instantaneous-centre method of AISC 360, which gives more strength than the elastic method. It is part of the hosted service. For the elastic stress, out-of-plane bending or other design codes use mechanical/W-03.",
-      "updated": "2026-12-15T06:56:49+00:00",
+      "updated": "2026-12-15T07:05:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -18118,14 +18152,33 @@
       ],
       "related": [
         "mechanical/W-08",
-        "mechanical/W-09"
+        "mechanical/W-09",
+        "mechanical/W-23"
       ],
       "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
       "group": "welds",
       "slug": "w-31-hot-spot-fatigue",
       "guidance": "Use this to check a weld toe for fatigue from finite element or strain gauge results when the detail has no clear nominal stress or no matching FAT class. It is part of the hosted service. When a nominal stress and a FAT class exist, mechanical/W-08 is simpler; for weld root failure use W-08 too.",
-      "updated": "2026-12-15T06:56:49+00:00",
+      "updated": "2026-12-15T07:05:56+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-15",
+          "kind": "verification",
+          "summary": "Constants review: the five extrapolation schemes and the hot-spot classes FAT 100 and FAT 90 re-derived and checked. Two cases added for the yield strength limit.",
+          "references": []
+        },
+        {
+          "version": "1.0.1",
+          "date": "2026-12-15",
+          "kind": "correction",
+          "summary": "The optional validity check against the yield strength now uses the limit for hot-spot stress, 2·f_y, and says so.",
+          "reason": "The check was taken over from the nominal stress method and warned above 1.5·f_y, the limit for nominal stress, with a message that spoke of nominal stress.",
+          "effect_on_results": "No numerical result changes. With yield_strength given, hot-spot stress ranges between 1.5·f_y and 2·f_y no longer raise the warning stress_range_exceeds_elastic_limit.",
+          "erratum": "E-0004",
+          "reported_by": "Found in our own review",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -18153,7 +18206,7 @@
       "group": "welds",
       "slug": "w-32-eurocode-fatigue-check",
       "guidance": "Use this for a fatigue check to Eurocode 3 Part 1-9 when you know the detail category: it handles constant amplitude and load spectra with the partial factors of the code. It is part of the hosted service. For the IIW FAT class method use mechanical/W-08 or W-09.",
-      "updated": "2026-12-15T06:56:49+00:00",
+      "updated": "2026-12-15T07:05:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -18176,14 +18229,22 @@
       "related": [
         "mechanical/W-08",
         "mechanical/W-09",
-        "mechanical/W-31"
+        "mechanical/W-31",
+        "mechanical/W-23"
       ],
       "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
       "group": "welds",
       "slug": "w-33-fatigue-ratio-misalignment",
       "guidance": "Use this in place of mechanical/W-08 when the weld is stress relieved and the load cycle is partly compressive, or when the plates are offset: it applies the IIW stress ratio enhancement and the misalignment magnification before the fatigue check. It is part of the hosted service.",
-      "updated": "2026-12-15T06:56:49+00:00",
+      "updated": "2026-12-15T07:05:56+00:00",
       "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "verification",
+          "summary": "Constants review: the enhancement factor f(R) for stress-relieved and for thin simple components compared with the public text of the IIW recommendations (IIW-1823-07). No value changed.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -18211,8 +18272,15 @@
       "group": "welds",
       "slug": "w-34-effective-notch-stress-fatigue",
       "guidance": "Use this when you have a finite element model with the weld toe or root rounded to a 1 mm radius and want the fatigue life from the peak stress there; it also covers weld root failure. It is part of the hosted service. With nominal stress use mechanical/W-08; with hot-spot stress W-31.",
-      "updated": "2026-12-15T06:56:49+00:00",
+      "updated": "2026-12-15T07:05:56+00:00",
       "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "verification",
+          "summary": "Constants review: FAT 225 (steel) and FAT 71 (aluminium) for a 1 mm reference radius and the minimum of 1.6 times the hot-spot stress compared with the public text of the IIW recommendations (IIW-1823-07). No value changed.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -18234,13 +18302,14 @@
       "related": [
         "mechanical/W-08",
         "mechanical/W-33",
-        "mechanical/W-31"
+        "mechanical/W-31",
+        "mechanical/W-23"
       ],
       "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
       "group": "welds",
       "slug": "w-35-post-weld-improvement-fatigue",
       "guidance": "Use this to see how much fatigue life grinding, TIG dressing or peening of the weld toe adds to a steel detail under the IIW rules. It is part of the hosted service. The weld root is not improved by these treatments: check it with mechanical/W-08.",
-      "updated": "2026-12-15T06:56:49+00:00",
+      "updated": "2026-12-15T07:05:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -18269,8 +18338,15 @@
       "group": "welds",
       "slug": "w-36-aisc-fatigue-stress-range",
       "guidance": "Use this for fatigue design to the AISC specification when you know the stress category of the detail: it returns the allowable stress range for the number of cycles and the threshold. It is part of the hosted service. For the IIW or Eurocode methods use mechanical/W-08 or W-32.",
-      "updated": "2026-12-15T06:56:49+00:00",
+      "updated": "2026-12-15T07:05:56+00:00",
       "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "verification",
+          "summary": "Constants review: the constants C_f and thresholds F_TH of categories A to E′ compared with a published AISC fatigue primer. No value changed. Category F was not found in a public source.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -18292,14 +18368,22 @@
       "related": [
         "mechanical/W-08",
         "mechanical/W-32",
-        "mechanical/W-09"
+        "mechanical/W-09",
+        "mechanical/W-23"
       ],
       "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
       "group": "welds",
       "slug": "w-37-combined-normal-shear-fatigue",
       "guidance": "Use this when a weld sees a normal and a shear stress range in the same cycles, for example a shaft-to-flange weld in bending and torsion: it applies the IIW or the Eurocode interaction rule. It is part of the hosted service. With one stress component only use mechanical/W-08 or W-32.",
-      "updated": "2026-12-15T06:56:49+00:00",
+      "updated": "2026-12-15T07:05:56+00:00",
       "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "verification",
+          "summary": "Constants review: the comparison values CV of the IIW interaction formula (1.0 proportional, 0.5 non-proportional for steel, 1.0 for aluminium) and the Eurocode exponents 3 and 5 compared with a published review paper. No value changed.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -18327,7 +18411,7 @@
       "group": "welds",
       "slug": "w-38-fatigue-crack-growth-life",
       "guidance": "Use this to estimate how many load cycles a known or assumed crack needs to grow to a critical size, for setting inspection intervals or judging a found flaw. It is part of the hosted service. It uses a constant geometry factor; for design of uncracked welds use mechanical/W-08.",
-      "updated": "2026-12-15T06:56:49+00:00",
+      "updated": "2026-12-15T07:05:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -18356,7 +18440,7 @@
       "group": "welds",
       "slug": "w-39-weld-toe-crack-growth",
       "guidance": "Use this to estimate the life of a crack growing from the toe of a transverse weld, where the weld shape raises the crack driving force of shallow cracks: for fitness-for-service of a found toe crack or inspection intervals. It is part of the hosted service. For a crack away from a weld use mechanical/W-38; for design of uncracked welds mechanical/W-08.",
-      "updated": "2026-12-15T06:56:49+00:00",
+      "updated": "2026-12-15T07:05:56+00:00",
       "changes": [
         {
           "version": "1.0.0",

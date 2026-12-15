@@ -422,7 +422,7 @@ Methods: Pressure-cone (frustum) model of the clamped parts, standard machine-de
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
-Related: `mechanical/B-05`
+Related: `mechanical/B-01`, `mechanical/B-05`, `mechanical/B-06`, `mechanical/B-08`, `mechanical/B-59`
 
 ## mechanical/B-05
 
@@ -513,7 +513,7 @@ Methods: Standard machine-design theory of preloaded joints.
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
-Related: `mechanical/B-03`, `mechanical/B-05`
+Related: `mechanical/B-03`, `mechanical/B-04`, `mechanical/B-05`, `mechanical/B-09`
 
 ## mechanical/B-07
 
@@ -613,7 +613,7 @@ Methods: Stress-amplitude method for preloaded bolts.
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
-Related: `mechanical/B-05`
+Related: `mechanical/B-04`, `mechanical/B-05`, `mechanical/B-06`
 
 ## mechanical/B-09
 
@@ -629,7 +629,7 @@ Methods: Elastic bolt-group analysis, standard machine-design theory.
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
-Related: `mechanical/W-03`
+Related: `mechanical/B-05`, `mechanical/B-06`, `mechanical/B-08`, `mechanical/W-03`
 
 ## mechanical/B-10
 
@@ -831,7 +831,7 @@ Methods: Resilience model of the preloaded joint, standard machine-design theory
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
-Related: `mechanical/B-04`, `mechanical/B-03`
+Related: `mechanical/B-04`, `mechanical/B-06`, `mechanical/B-14`, `mechanical/B-58`
 
 ## mechanical/B-14
 
@@ -847,7 +847,7 @@ Methods: Chains mechanical/B-01, B-02-long, B-04, B-05, B-06, B-08 and B-13.
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
-Related: `mechanical/B-04`, `mechanical/B-05`, `mechanical/B-06`, `mechanical/B-08`, `mechanical/B-13`
+Related: `mechanical/B-01`, `mechanical/B-02-long`, `mechanical/B-03`, `mechanical/B-04`, `mechanical/B-05`, `mechanical/B-06`, `mechanical/B-08`, `mechanical/B-09`, `mechanical/B-13`, `mechanical/B-58`, `mechanical/B-59`
 
 ## mechanical/B-15
 
@@ -1835,7 +1835,7 @@ Methods: Prying action procedure of the AISC Steel Construction Manual.
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
-Related: `mechanical/B-22`, `mechanical/B-19`
+Related: `mechanical/B-09`, `mechanical/B-18`, `mechanical/B-19`, `mechanical/B-14`
 
 ## mechanical/B-31
 
@@ -1851,7 +1851,7 @@ Methods: Instantaneous centre of rotation method of the AISC Steel Construction 
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
-Related: `mechanical/B-09`, `mechanical/B-22`
+Related: `mechanical/B-09`, `mechanical/B-12`, `mechanical/B-19`, `mechanical/W-30`
 
 ## mechanical/B-32
 
@@ -1867,7 +1867,7 @@ Methods: Eccentric clamping and loading model of VDI 2230 Part 1.
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
-Related: `mechanical/B-04`, `mechanical/B-14`, `mechanical/B-08`, `mechanical/B-30`
+Related: `mechanical/B-04`, `mechanical/B-14`, `mechanical/B-08`, `mechanical/B-30`, `mechanical/B-59`
 
 ## mechanical/B-33
 
@@ -3937,7 +3937,7 @@ Methods: Linear damage accumulation (Palmgren-Miner) with the S-N curves of the 
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
-Related: `mechanical/W-08`, `mechanical/W-23`
+Related: `mechanical/W-08`, `mechanical/W-23`, `mechanical/W-03`, `mechanical/W-05`
 
 ## mechanical/W-10
 
@@ -5100,7 +5100,7 @@ Methods: Instantaneous centre of rotation method of AISC 360 for fillet weld gro
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
-Related: `mechanical/W-03`, `mechanical/W-11`
+Related: `mechanical/W-03`, `mechanical/W-11`, `mechanical/B-31`
 
 ## mechanical/W-31
 
@@ -5116,7 +5116,7 @@ Methods: Structural hot-spot stress method of the IIW fatigue recommendations.
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
-Related: `mechanical/W-08`, `mechanical/W-09`
+Related: `mechanical/W-08`, `mechanical/W-09`, `mechanical/W-23`
 
 ## mechanical/W-32
 
@@ -5148,7 +5148,7 @@ Methods: Stress ratio enhancement and misalignment magnification of the IIW fati
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
-Related: `mechanical/W-08`, `mechanical/W-09`, `mechanical/W-31`
+Related: `mechanical/W-08`, `mechanical/W-09`, `mechanical/W-31`, `mechanical/W-23`
 
 ## mechanical/W-34
 
@@ -5180,7 +5180,7 @@ Methods: Post-weld improvement rules of the IIW recommendations (grinding, TIG d
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
-Related: `mechanical/W-08`, `mechanical/W-33`, `mechanical/W-31`
+Related: `mechanical/W-08`, `mechanical/W-33`, `mechanical/W-31`, `mechanical/W-23`
 
 ## mechanical/W-36
 
@@ -5212,7 +5212,7 @@ Methods: Interaction of normal and shear stress ranges in fatigue by the IIW rec
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
-Related: `mechanical/W-08`, `mechanical/W-32`, `mechanical/W-09`
+Related: `mechanical/W-08`, `mechanical/W-32`, `mechanical/W-09`, `mechanical/W-23`
 
 ## mechanical/W-38
 

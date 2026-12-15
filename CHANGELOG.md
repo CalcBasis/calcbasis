@@ -61,6 +61,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/P-306` 1.0.0 · added · First release. ([#50](https://github.com/CalcBasis/calcbasis/pull/50))
 - `mechanical/P-307` 1.0.0 · added · First release. ([#50](https://github.com/CalcBasis/calcbasis/pull/50))
 - `mechanical/P-320` 1.0.0 · added · First release. ([#50](https://github.com/CalcBasis/calcbasis/pull/50))
+- `mechanical/W-08` 1.0.0 · verification · Constants review: slopes 3 and 5, knee points at 10⁷ and 10⁸ cycles, slope 22 beyond the knee, the 25 mm reference thickness and the limit of 1.5·f_y on the nominal stress range compared with the public text of the IIW recommendations (IIW-1823-07). No value changed.
 - `mechanical/W-13` 1.0.0 · added · First release. ([#29](https://github.com/CalcBasis/calcbasis/pull/29))
 - `mechanical/W-16` 1.0.0 · added · First release. ([#28](https://github.com/CalcBasis/calcbasis/pull/28))
 - `mechanical/W-16` 1.0.1 · change · New warning long_weld when the effective length is more than 60 leg sizes. Reason: GB 50017 reduces the strength of long side fillet welds in lap joints. The calculation does not apply that reduction and did not say so in the result. Effect on results: Numbers unchanged. Results for welds longer than 60 leg sizes now carry a warning. ([#48](https://github.com/CalcBasis/calcbasis/pull/48))
@@ -79,12 +80,18 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/W-27` 1.0.0 · added · First release. ([#48](https://github.com/CalcBasis/calcbasis/pull/48))
 - `mechanical/W-30` 1.0.0 · added · First release.
 - `mechanical/W-31` 1.0.0 · added · First release.
+- `mechanical/W-31` 1.0.1 · correction · The optional validity check against the yield strength now uses the limit for hot-spot stress, 2·f_y, and says so. Reason: The check was taken over from the nominal stress method and warned above 1.5·f_y, the limit for nominal stress, with a message that spoke of nominal stress. Effect on results: No numerical result changes. With yield_strength given, hot-spot stress ranges between 1.5·f_y and 2·f_y no longer raise the warning stress_range_exceeds_elastic_limit. Erratum E-0004. Reported by Found in our own review.
+- `mechanical/W-31` 1.0.1 · verification · Constants review: the five extrapolation schemes and the hot-spot classes FAT 100 and FAT 90 re-derived and checked. Two cases added for the yield strength limit.
 - `mechanical/W-32` 1.0.0 · added · First release.
 - `mechanical/W-33` 1.0.0 · added · First release.
+- `mechanical/W-33` 1.0.0 · verification · Constants review: the enhancement factor f(R) for stress-relieved and for thin simple components compared with the public text of the IIW recommendations (IIW-1823-07). No value changed.
 - `mechanical/W-34` 1.0.0 · added · First release.
+- `mechanical/W-34` 1.0.0 · verification · Constants review: FAT 225 (steel) and FAT 71 (aluminium) for a 1 mm reference radius and the minimum of 1.6 times the hot-spot stress compared with the public text of the IIW recommendations (IIW-1823-07). No value changed.
 - `mechanical/W-35` 1.0.0 · added · First release.
 - `mechanical/W-36` 1.0.0 · added · First release.
+- `mechanical/W-36` 1.0.0 · verification · Constants review: the constants C_f and thresholds F_TH of categories A to E′ compared with a published AISC fatigue primer. No value changed. Category F was not found in a public source.
 - `mechanical/W-37` 1.0.0 · added · First release.
+- `mechanical/W-37` 1.0.0 · verification · Constants review: the comparison values CV of the IIW interaction formula (1.0 proportional, 0.5 non-proportional for steel, 1.0 for aluminium) and the Eurocode exponents 3 and 5 compared with a published review paper. No value changed.
 - `mechanical/W-38` 1.0.0 · added · First release.
 - `mechanical/W-39` 1.0.0 · added · First release.
 
