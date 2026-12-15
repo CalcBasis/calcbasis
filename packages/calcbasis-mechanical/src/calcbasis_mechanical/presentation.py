@@ -71,6 +71,7 @@ SYMBOLS = {
     "σ_e": r"\sigma_e",
     "P_Tp": r"P_{T,p}",
     "T_min": r"T_{\min}",
+    "SE": r"SE",
     "x̄": r"\bar{x}",
     "ȳ": r"\bar{y}",
     "σ⊥": r"\sigma_{\perp}",
@@ -1642,6 +1643,53 @@ PIPING = {
             r"P_T = 1.5\,P\,R_r",
             r"P_T\,\frac{D}{2\,t} > S_y \ \Rightarrow\ P_T = \frac{2\,S_y\,t}{D}",
             r"P_{T,p} = 1.1\,P",
+        ],
+    },
+    "mechanical/P-203": {
+        "group": "pressure-design",
+        "slug": "p-203-b311-wall-thickness",
+        "guidance": (
+            "Use this to size the wall of straight power piping (steam, feedwater, boiler external piping) for "
+            "internal pressure to ASME B31.1. Give the outside diameter for pipe bought to nominal size, or the "
+            "inside diameter for pipe bought to a minimum bore. The stress to enter is the tabulated S·E value "
+            "at design temperature. For process piping use P-201."
+        ),
+        "formulas_latex": [
+            r"t_m = \frac{P\,D_o}{2\,(SE\,W + P\,y)} + A",
+            r"t_m = \frac{P\,d + 2\,SE\,W\,A + 2\,y\,P\,A}{2\,(SE\,W + P\,y - P)}",
+            r"T_{\min} = \frac{t_m}{1 - u}",
+        ],
+    },
+    "mechanical/P-204": {
+        "group": "pressure-design",
+        "slug": "p-204-b314-pipeline-wall-thickness",
+        "guidance": (
+            "Use this for the wall thickness or the internal design pressure of a liquid pipeline (crude oil, "
+            "products, water, slurry) to ASME B31.4. Give the specified minimum yield strength of the line "
+            "pipe grade and either the design pressure or the nominal wall. For gas pipelines use P-205; for "
+            "plant piping use P-201."
+        ),
+        "formulas_latex": [
+            r"S = F\,E\,S_y",
+            r"t = \frac{P\,D}{2\,S}",
+            r"t_n = t + A",
+            r"P = \frac{2\,S\,(t_n - A)}{D}",
+        ],
+    },
+    "mechanical/P-205": {
+        "group": "pressure-design",
+        "slug": "p-205-b318-gas-pipeline-pressure",
+        "guidance": (
+            "Use this for the design pressure or the wall thickness of a steel gas transmission or distribution "
+            "line to ASME B31.8. Choose the location class of the section; the design factor follows from it. "
+            "For crossings, stations and fabricated assemblies give the lower design factor the code sets for "
+            "them. For liquid pipelines use P-204."
+        ),
+        "formulas_latex": [
+            r"P = \frac{2\,S\,t}{D}\,F\,E\,T",
+            r"t = \frac{P\,D}{2\,S\,F\,E\,T}",
+            r"F = F(\text{location class})",
+            r"T = T(\text{design temperature})",
         ],
     },
 }
