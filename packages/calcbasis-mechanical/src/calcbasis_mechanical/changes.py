@@ -107,6 +107,12 @@ CATALOG_CHANGES = {
     "mechanical/B-57": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 35},
     ],
+    "mechanical/B-58": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/B-59": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/W-01": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 6},
         {"version": "1.0.0", "date": "2026-12-14", "kind": "verification", "summary": "Added a verification case from a published source.", "pr": 19},

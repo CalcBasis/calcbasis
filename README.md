@@ -64,6 +64,8 @@ done in the open: if a result looks wrong, report it with the `report_issue` too
 | `mechanical/B-55` | GB 50017 design strengths of steel, welds and bolts, bolt pretension, slip coefficients (data) |
 | `mechanical/B-56` | Minimum strength, proof stress and proof load by property class (ISO 898-1 data) |
 | `mechanical/B-57` | ISO metric thread tolerances and limits of size (ISO 965-1 formulas) |
+| `mechanical/B-58` | Embedding guide values of a bolted joint (VDI 2230 data) |
+| `mechanical/B-59` | Load introduction factor n by joint type SV 1 to SV 6 (VDI 2230 data) |
 | `mechanical/W-01` | Fillet weld throat thickness and effective area |
 | `mechanical/W-02` | Weld group properties (welds treated as lines) |
 | `mechanical/W-03` | Combined stress in a fillet weld group |
