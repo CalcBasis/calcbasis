@@ -1,7 +1,10 @@
 ---
 import { t, GITHUB_REPO, type Locale } from '../i18n';
 import ScopeIcon from './ScopeIcon.astro';
-import { calculations, groups, inGroup, groupUrl } from '../lib/catalog';
+import { calculations, groups, inGroup, groupUrl, groupsOf } from '../lib/catalog';
+/** A card names one group, or an id prefix: then it lists every group in the catalog whose calculations carry that prefix, so new groups appear without editing the text. */
+const cardGroups = (item: { group?: string; idPrefix?: string }): string[] =>
+  item.idPrefix ? groupsOf('mechanical').filter((g) => inGroup('mechanical', g).every((c) => c.id.startsWith(`mechanical/${item.idPrefix}`))) : item.group ? [item.group] : [];
 
 interface Props { locale: Locale }
 const s = t(Astro.props.locale);
@@ -57,7 +60,7 @@ const letters = ['A', 'B', 'C', 'D', 'E'];
     {s.scope.items.map((item) => (
       <li>
         <ScopeIcon name={item.icon} /><h3>{item.title}</h3><p>{item.text}</p>
-        {('groups' in item ? item.groups : 'group' in item ? [item.group] : []).map((g) => <p class="card-link"><a href={groupUrl('mechanical', g)}>{s.scope.link(inGroup('mechanical', g).length, groups[g].name)}</a></p>)}
+        {cardGroups(item).map((g) => <p class="card-link"><a href={groupUrl('mechanical', g)}>{s.scope.link(inGroup('mechanical', g).length, groups[g].name)}</a></p>)}
       </li>
     ))}
   </ul>

@@ -434,7 +434,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/P-320': {
     figure: 'pipe-run', title: 'Line with fittings and a change in elevation',
-    labels: { d: 'd', L: 'L', Q: 'Q', dp: 'Δ p', dz: 'Δ z', K: 'ΣK' },
+    labels: { d: 'd', L: 'L', Q: 'Q', dp: 'Δ p', dz: 'Δ z', K: 'Σ K' },
     caption: 'The total pressure drop is the sum of friction along the pipe length, losses in fittings and valves, and the change in elevation between the ends.',
   },
   'mechanical/P-311': {
