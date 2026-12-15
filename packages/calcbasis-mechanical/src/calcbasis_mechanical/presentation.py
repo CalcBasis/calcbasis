@@ -107,6 +107,7 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "v/V_L": r"v/V_L",
     "f_c/f_s": r"f_c/f_s",
     "Δ_a": r"\Delta_a",
     "Δ_l": r"\Delta_l",
@@ -2595,6 +2596,20 @@ PIPING = {
             r"Q_{max} = Fr_{max}\,\sqrt{g\,d}\;\frac{\pi}{4}\,d^2",
         ],
     },
+    "mechanical/P-327": {
+        "group": "liquid-flow",
+        "slug": "p-327-slurry-deposition-velocity",
+        "guidance": (
+            "Use this to set the minimum velocity of a settling slurry line (sand, tailings, dredged "
+            "material) so that solids do not settle into a bed. Read the Durand coefficient for the "
+            "particle size and concentration, and design some margin above the result."
+        ),
+        "formulas_latex": [
+            r"V_L = F_L\,\sqrt{2\,g\,D\,(s - 1)},\quad s = \frac{\rho_s}{\rho_l}",
+            r"\rho_m = C_v\,\rho_s + (1 - C_v)\,\rho_l,\quad C_w = \frac{C_v\,\rho_s}{\rho_m}",
+            r"Q_L = V_L\,\frac{\pi\,D^2}{4}",
+        ],
+    },
     "mechanical/P-331": {
         "group": "liquid-flow",
         "slug": "p-331-tank-drain-time",
@@ -2916,6 +2931,19 @@ PIPING = {
             r"p_{avg} = \frac{2}{3}\left(p_1 + p_2 - \frac{p_1\,p_2}{p_1 + p_2}\right)",
             r"V_n = V\,\frac{p_{avg}}{p_n}\,\frac{T_n}{T}\,\frac{1}{Z}",
             r"m = \frac{p_{avg}\,V\,M}{Z\,R\,T}",
+        ],
+    },
+    "mechanical/P-421": {
+        "group": "gas-steam-flow",
+        "slug": "p-421-joule-thomson-cooling",
+        "guidance": (
+            "Use this to estimate how cold a gas gets after a pressure-reducing valve, choke or leak: for "
+            "hydrate and icing checks at gas regulating stations and for the minimum design temperature "
+            "downstream. Give a Joule-Thomson coefficient for the gas from property data."
+        ),
+        "formulas_latex": [
+            r"\Delta T = -\mu_{JT}\,(p_1 - p_2)",
+            r"T_2 = T_1 + \Delta T",
         ],
     },
     "mechanical/P-423": {
