@@ -1803,3 +1803,130 @@ def test_p717_doubling_friction_halves_length_and_movement():
     two = _values(api.run_calculation("mechanical/P-717", {**_BURIED_LINE, "friction_coefficient": "0.8"}))
     assert two["virtual_anchor_length"] == pytest.approx(one["virtual_anchor_length"] / 2.0, rel=1e-12)
     assert two["end_movement"] == pytest.approx(one["end_movement"] / 2.0, rel=1e-12)
+
+
+_HOT_LINE = {
+    "outside_diameter": "114.3 mm",
+    "pipe_temperature": "150 degC",
+    "insulation_conductivity": "0.045 W/(m*K)",
+    "ambient_temperature": "10 degC",
+    "emissivity": "0.2",
+}
+
+
+@pytest.mark.parametrize("limit", ["allowable_loss_per_length", "allowable_surface_flux"])
+def test_p805_thickness_reproduces_the_limit_in_p802(limit):
+    unit = "W/m" if limit.endswith("length") else "W/m**2"
+    out = _values(api.run_calculation("mechanical/P-805", {**_HOT_LINE, limit: f"80 {unit}"}))
+    check = _values(
+        api.run_calculation(
+            "mechanical/P-802", {**_HOT_LINE, "insulation_thickness": f"{out['required_thickness']} mm"}
+        )
+    )
+    key = "heat_loss_per_length" if limit.endswith("length") else "heat_flux"
+    assert check[key] == pytest.approx(80.0, rel=1e-9)
+    assert check["surface_temperature"] == pytest.approx(out["surface_temperature"], abs=1e-9)
+
+
+def test_p805_cold_line_uses_the_magnitude_of_the_gain():
+    cold = {**_HOT_LINE, "pipe_temperature": "-40 degC", "ambient_temperature": "30 degC", "emissivity": "0.9"}
+    out = _values(api.run_calculation("mechanical/P-805", {**cold, "allowable_loss_per_length": "15 W/m"}))
+    assert out["heat_loss_per_length"] == pytest.approx(-15.0, rel=1e-9)
+    assert out["required_thickness"] > 0.0
+
+
+_SHUT_IN = {
+    "outside_diameter": "60.3 mm",
+    "wall_thickness": "3.91 mm",
+    "insulation_thickness": "25 mm",
+    "insulation_conductivity": "0.04 W/(m*K)",
+    "initial_temperature": "10 degC",
+    "final_temperature": "0 degC",
+    "ambient_temperature": "-20 degC",
+    "emissivity": "0.9",
+    "liquid_density": "1000 kg/m**3",
+    "specific_heat": "4200 J/(kg*K)",
+    "wind_speed": "5 m/s",
+}
+
+
+def test_p809_freezing_time_is_proportional_to_the_fraction():
+    quarter = _values(
+        api.run_calculation(
+            "mechanical/P-809", {**_SHUT_IN, "latent_heat": "334 kJ/kg", "frozen_fraction": "25 percent"}
+        )
+    )
+    full = _values(
+        api.run_calculation(
+            "mechanical/P-809", {**_SHUT_IN, "latent_heat": "334 kJ/kg", "frozen_fraction": "100 percent"}
+        )
+    )
+    assert full["freezing_time"] == pytest.approx(4.0 * quarter["freezing_time"], rel=1e-12)
+    assert quarter["total_time"] == pytest.approx(quarter["cooling_time"] + quarter["freezing_time"], rel=1e-12)
+    assert 1.0 < quarter["freezing_time"] < 24.0
+
+
+def test_p809_more_insulation_and_a_bigger_pipe_last_longer():
+    base = _values(api.run_calculation("mechanical/P-809", _SHUT_IN))["cooling_time"]
+    thick = _values(api.run_calculation("mechanical/P-809", {**_SHUT_IN, "insulation_thickness": "50 mm"}))
+    big = _values(
+        api.run_calculation(
+            "mechanical/P-809", {**_SHUT_IN, "outside_diameter": "168.3 mm", "wall_thickness": "7.11 mm"}
+        )
+    )
+    bare = _values(api.run_calculation("mechanical/P-809", {**_SHUT_IN, "insulation_thickness": "0 mm"}))
+    assert thick["cooling_time"] > base and big["cooling_time"] > base
+    assert bare["cooling_time"] < base
+
+
+def test_p809_warming_line_works_but_cannot_freeze():
+    warm = {
+        **_SHUT_IN,
+        "initial_temperature": "5 degC",
+        "final_temperature": "15 degC",
+        "ambient_temperature": "30 degC",
+    }
+    assert _values(api.run_calculation("mechanical/P-809", warm))["cooling_time"] > 0.0
+    result = api.run_calculation(
+        "mechanical/P-809", {**warm, "latent_heat": "334 kJ/kg", "frozen_fraction": "25 percent"}
+    )
+    assert result["status"] == "error" and result["error"]["code"] == "invalid_value"
+
+
+_TRACED = {
+    "outside_diameter": "60.3 mm",
+    "maintain_temperature": "5 degC",
+    "insulation_thickness": "25 mm",
+    "insulation_conductivity": "0.04 W/(m*K)",
+    "ambient_temperature": "-20 degC",
+    "emissivity": "0.9",
+    "wind_speed": "5 m/s",
+    "safety_factor": "1.2",
+}
+
+
+def test_p810_loss_equals_p802_and_passes_cover_the_design_power():
+    out = _values(api.run_calculation("mechanical/P-810", {**_TRACED, "heater_output": "5 W/m"}))
+    p802 = _values(
+        api.run_calculation(
+            "mechanical/P-802",
+            {
+                **{k: v for k, v in _TRACED.items() if k not in ("maintain_temperature", "safety_factor")},
+                "pipe_temperature": "5 degC",
+            },
+        )
+    )
+    assert out["heat_loss_per_length"] == pytest.approx(p802["heat_loss_per_length"], rel=1e-12)
+    assert out["tracer_passes"] == 3.0
+    assert out["installed_power_per_length"] >= out["design_power_per_length"]
+
+
+def test_p810_exact_multiple_does_not_add_a_pass():
+    loss = _values(api.run_calculation("mechanical/P-810", _TRACED))["design_power_per_length"]
+    out = _values(api.run_calculation("mechanical/P-810", {**_TRACED, "heater_output": f"{loss / 2} W/m"}))
+    assert out["tracer_passes"] == 2.0
+
+
+def test_p810_still_air_is_flagged():
+    result = api.run_calculation("mechanical/P-810", {**_TRACED, "wind_speed": "0 m/s"})
+    assert "still_air_assumed" in {w["code"] for w in result["warnings"]}
