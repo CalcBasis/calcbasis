@@ -107,6 +107,13 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "P/P_m": r"P/P_m",
+    "R_1min": r"R_{1,\min}",
+    "P_4a": r"P_{4a}",
+    "P_4b": r"P_{4b}",
+    "P_4c": r"P_{4c}",
+    "V_allow": r"V_{\mathrm{allow}}",
+    "k_max": r"k_{\max}",
     "F_pt": r"F_{pt}",
     "ΣN_i": r"\Sigma N_i",
     "f_raw": r"f_{\mathrm{raw}}",
@@ -2609,6 +2616,52 @@ PIPING = {
             r"F_p = p\,A_e",
             r"F_s = k\,x",
             r"F = F_p + F_s",
+        ],
+    },
+    "mechanical/P-213": {
+        "group": "pressure-design",
+        "slug": "p-213-miter-bend-pressure",
+        "guidance": (
+            "Use this to rate a fabricated miter (segmented) bend for internal pressure under B31.3. Give the "
+            "cut angle, which is half the direction change at each joint, and for a multi-cut bend the "
+            "centreline radius. Miters are usually rated well below the straight pipe."
+        ),
+        "formulas_latex": [
+            r"r_2 = \frac{D - T}{2}",
+            r"P_{4a} = \frac{S E W (T-c)}{r_2}\cdot\frac{T-c}{(T-c) + 0.643\tan\theta\sqrt{r_2 (T-c)}}",
+            r"P_{4b} = \frac{S E W (T-c)}{r_2}\cdot\frac{R_1 - r_2}{R_1 - 0.5\,r_2}",
+            r"P_{4c} = \frac{S E W (T-c)}{r_2}\cdot\frac{T-c}{(T-c) + 1.25\tan\theta\sqrt{r_2 (T-c)}}",
+            r"R_{1,\min} = \frac{A}{\tan\theta} + \frac{D}{2}",
+        ],
+    },
+    "mechanical/P-705": {
+        "group": "pipe-supports",
+        "slug": "p-705-spring-hanger-variability",
+        "guidance": (
+            "Use this when a support point moves vertically with temperature and a rigid support would lift "
+            "off or overload. It tells you whether a variable spring is acceptable or a constant support is "
+            "needed, and gives the cold load to set the spring to."
+        ),
+        "formulas_latex": [
+            r"\Delta F = k\,\Delta",
+            r"V = \frac{\Delta F}{W_h}",
+            r"W_c = W_h \pm \Delta F",
+            r"k_{\max} = \frac{V_{\mathrm{allow}}\,W_h}{\Delta}",
+        ],
+    },
+    "mechanical/P-708": {
+        "group": "pipe-supports",
+        "slug": "p-708-expansion-joint-guides",
+        "guidance": (
+            "Use this to space the alignment guides on a line with an untied axial bellows, so the pipe does "
+            "not buckle under the pressure thrust. Check it at the test pressure, and also keep within the "
+            "ordinary weight span."
+        ),
+        "formulas_latex": [
+            r"I = \frac{\pi\left(D^4 - (D - 2t)^4\right)}{64}",
+            r"F = p\,A_e \pm k\,x",
+            r"L_{\max} = \pi\sqrt{\frac{E I}{n F}}",
+            r"L_1 = 4D,\quad L_2 = 14D",
         ],
     },
     "mechanical/P-619": {

@@ -1,0 +1,60 @@
+calculation: mechanical/P-705
+cases:
+  - id: P-705-V1
+    title: 12 kN hot load, pipe rises 20 mm, 100 N/mm spring
+    kind: hand_calculation
+    source: >-
+      Load change 100 x 20 = 2000 N. Variability 2000/12000 = 16.667 %. The pipe moves up, so the cold load
+      is 12000 + 2000 = 14000 N. Stiffest acceptable spring 0.25 x 12000/20 = 150 N/mm.
+    inputs:
+      hot_load: {value: 12000, unit: N}
+      vertical_movement: {value: 20, unit: mm}
+      movement_direction: up
+      spring_rate: {value: 100, unit: N/mm}
+    expect:
+      no_warnings: true
+      results:
+        load_variation: {value: 2000, unit: N, rel_tol: 1.0e-12}
+        variability: {value: 16.666667, unit: percent, rel_tol: 1.0e-7}
+        cold_load: {value: 14000, unit: N, rel_tol: 1.0e-12}
+        maximum_spring_rate: {value: 150, unit: N/mm, rel_tol: 1.0e-12}
+  - id: P-705-V2
+    title: Stiffer spring, pipe moves down, constant support needed
+    kind: hand_calculation
+    source: >-
+      Load change 200 x 20 = 4000 N, variability 33.333 %, above 25 %. Moving down, the cold load is
+      12000 - 4000 = 8000 N.
+    inputs:
+      hot_load: {value: 12000, unit: N}
+      vertical_movement: {value: 20, unit: mm}
+      movement_direction: down
+      spring_rate: {value: 200, unit: N/mm}
+    expect:
+      warnings: [constant_support_needed]
+      results:
+        variability: {value: 33.333333, unit: percent, rel_tol: 1.0e-7}
+        cold_load: {value: 8000, unit: N, rel_tol: 1.0e-12}
+  - id: P-705-B1
+    title: Spring exactly at the 25 % limit
+    kind: boundary
+    source: 150 N/mm x 20 mm = 3000 N = 25 % of 12000 N, which is at the limit and not above it.
+    inputs:
+      hot_load: {value: 12000, unit: N}
+      vertical_movement: {value: 20, unit: mm}
+      movement_direction: up
+      spring_rate: {value: 150, unit: N/mm}
+    expect:
+      no_warnings: true
+      results:
+        variability: {value: 25, unit: percent, rel_tol: 1.0e-12}
+        cold_load: {value: 15000, unit: N, rel_tol: 1.0e-12}
+  - id: P-705-R1
+    title: Spring unloads completely in the cold position
+    kind: reject
+    source: 700 N/mm x 20 mm = 14000 N is more than the 12000 N hot load, so moving down leaves no cold load.
+    inputs:
+      hot_load: {value: 12000, unit: N}
+      vertical_movement: {value: 20, unit: mm}
+      movement_direction: down
+      spring_rate: {value: 700, unit: N/mm}
+    expect_error: out_of_scope

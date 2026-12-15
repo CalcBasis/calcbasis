@@ -2084,3 +2084,56 @@ def test_p626_load_scales_with_speed_squared_and_diameter():
     wide = _values(api.run_calculation("mechanical/P-626", {**base, "outside_diameter": "600 mm"}))
     assert fast["wind_load_per_length"] == pytest.approx(4.0 * one, rel=1e-12)
     assert wide["wind_load_per_length"] == pytest.approx(2.0 * one, rel=1e-12)
+
+
+def test_p213_small_angle_approaches_straight_pipe_and_radius_warns():
+    common = {
+        "outside_diameter": "610 mm",
+        "wall_thickness": "9.53 mm",
+        "allowances": "1.5 mm",
+        "allowable_stress": "138 MPa",
+        "quality_factor": "1.0",
+    }
+    shallow = api.run_calculation("mechanical/P-213", {**common, "miter_type": "single", "miter_angle": "0.001 deg"})
+    straight = 138.0 * 8.03 / 300.235
+    assert _values(shallow)["maximum_allowable_pressure"] == pytest.approx(straight, rel=1e-3)
+    tight = api.run_calculation(
+        "mechanical/P-213",
+        {**common, "miter_type": "multiple", "miter_angle": "22.5 deg", "effective_radius": "320 mm"},
+    )
+    assert "effective_radius_below_minimum" in {w["code"] for w in tight["warnings"]}
+    assert _values(tight)["maximum_allowable_pressure"] == pytest.approx(_values(tight)["pressure_torus"])
+    missing = api.run_calculation("mechanical/P-213", {**common, "miter_type": "multiple", "miter_angle": "15 deg"})
+    assert missing["status"] == "error" and missing["error"]["code"] == "missing_input"
+
+
+def test_p705_maximum_rate_gives_the_allowed_variability():
+    base = {"hot_load": "9000 N", "vertical_movement": "32 mm", "movement_direction": "down"}
+    k_max = _values(api.run_calculation("mechanical/P-705", {**base, "allowable_variability": "10 percent"}))[
+        "maximum_spring_rate"
+    ]
+    out = _values(
+        api.run_calculation(
+            "mechanical/P-705", {**base, "allowable_variability": "10 percent", "spring_rate": f"{k_max} N/mm"}
+        )
+    )
+    assert out["variability"] == pytest.approx(10.0, rel=1e-12)
+    assert out["cold_load"] == pytest.approx(8100.0, rel=1e-12)
+
+
+def test_p708_spacing_scales_with_force_and_safety_factor():
+    base = {
+        "pressure": "1000 kPa",
+        "effective_area": "855 cm**2",
+        "outside_diameter": "323.9 mm",
+        "wall_thickness": "9.53 mm",
+        "elastic_modulus": "200 GPa",
+        "movement": "compression",
+    }
+    a = _values(api.run_calculation("mechanical/P-708", base))["maximum_guide_spacing"]
+    b = _values(api.run_calculation("mechanical/P-708", {**base, "pressure": "4000 kPa"}))["maximum_guide_spacing"]
+    c = _values(api.run_calculation("mechanical/P-708", {**base, "safety_factor": "1"}))["maximum_guide_spacing"]
+    assert a / b == pytest.approx(2.0, rel=1e-12)
+    assert c / a == pytest.approx(2.0, rel=1e-12)
+    ext = {**base, "movement": "extension", "axial_spring_rate": "250 N/mm", "axial_movement": "40 mm"}
+    assert _values(api.run_calculation("mechanical/P-708", ext))["axial_force"] == pytest.approx(75.5, rel=1e-12)

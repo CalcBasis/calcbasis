@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 169,
+    "available": 172,
     "hosted": 24,
     "planned": 0
   },
@@ -12994,6 +12994,287 @@
         }
       ],
       "featured_case": "P-211-V1"
+    },
+    {
+      "id": "mechanical/P-213",
+      "name": "ASME B31.3 allowable pressure of miter bends",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Maximum allowable internal pressure of a single or multiple (closely spaced) miter bend by ASME B31.3 para. 304.2.3, equations (4a), (4b) and (4c), from the pipe size, corroded wall, cut angle θ and effective bend radius R_1, with the minimum R_1 the code asks for.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness T of the miter pipe: the measured thickness, or the minimum the purchase specification allows (nominal less mill tolerance).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "allowances",
+          "description": "Sum of mechanical allowances c: corrosion, erosion, and thread or groove depth. Give 0 if there are none; there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress S of the material at the design temperature, from the code's stress table. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "quality_factor",
+          "description": "Longitudinal weld joint quality factor E (1.0 seamless, 0.85 ERW; mechanical/P-126). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "weld_strength_reduction",
+          "description": "Weld joint strength reduction factor W.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "W is 1.0 at design temperatures up to 510 °C (950 °F); above that take it from mechanical/P-126",
+            "unit": "1"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "miter_type",
+          "description": "single: one cut, or cuts spaced so far apart that they act alone. multiple: closely spaced cuts forming a bend. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "single",
+            "multiple"
+          ]
+        },
+        {
+          "name": "miter_angle",
+          "description": "Angle of the miter cut θ, which is half the change of direction at one joint.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 45.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "effective_radius",
+          "description": "Effective radius R_1 of the miter bend, to the pipe centreline. Needed for a multiple miter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "R_{1}"
+        },
+        {
+          "name": "design_pressure",
+          "description": "Internal design gauge pressure. Optional: when given, the ratio to the allowable is returned.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "maximum_allowable_pressure",
+          "description": "Maximum allowable internal pressure of the bend.",
+          "unit": "MPa",
+          "symbol": "P_m",
+          "symbol_latex": "P_{m}"
+        },
+        {
+          "name": "utilization",
+          "description": "Design pressure divided by the allowable pressure.",
+          "unit": "",
+          "symbol": "P/P_m",
+          "symbol_latex": "P/P_m"
+        },
+        {
+          "name": "minimum_effective_radius",
+          "description": "Smallest effective radius the code accepts.",
+          "unit": "mm",
+          "symbol": "R_1min",
+          "symbol_latex": "R_{1,\\min}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "pressure_junction",
+          "description": "Equation (4a), θ up to 22.5°.",
+          "unit": "MPa",
+          "symbol": "P_4a",
+          "symbol_latex": "P_{4a}"
+        },
+        {
+          "name": "pressure_torus",
+          "description": "Equation (4b), multiple miters.",
+          "unit": "MPa",
+          "symbol": "P_4b",
+          "symbol_latex": "P_{4b}"
+        },
+        {
+          "name": "pressure_wide_angle",
+          "description": "Equation (4c), single miter above 22.5°.",
+          "unit": "MPa",
+          "symbol": "P_4c",
+          "symbol_latex": "P_{4c}"
+        },
+        {
+          "name": "mean_radius",
+          "description": "Mean radius of the pipe.",
+          "unit": "mm",
+          "symbol": "r_2",
+          "symbol_latex": "r_{2}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "r_2 = (D − T)/2",
+          "latex": "r_2 = \\frac{D - T}{2}"
+        },
+        {
+          "text": "P_4a = S·E·W·(T − c)/r_2 · (T − c)/((T − c) + 0.643·tan θ·√(r_2·(T − c)))",
+          "latex": "P_{4a} = \\frac{S E W (T-c)}{r_2}\\cdot\\frac{T-c}{(T-c) + 0.643\\tan\\theta\\sqrt{r_2 (T-c)}}"
+        },
+        {
+          "text": "P_4b = S·E·W·(T − c)/r_2 · (R_1 − r_2)/(R_1 − 0.5·r_2)",
+          "latex": "P_{4b} = \\frac{S E W (T-c)}{r_2}\\cdot\\frac{R_1 - r_2}{R_1 - 0.5\\,r_2}"
+        },
+        {
+          "text": "P_4c = S·E·W·(T − c)/r_2 · (T − c)/((T − c) + 1.25·tan θ·√(r_2·(T − c)))",
+          "latex": "P_{4c} = \\frac{S E W (T-c)}{r_2}\\cdot\\frac{T-c}{(T-c) + 1.25\\tan\\theta\\sqrt{r_2 (T-c)}}"
+        },
+        {
+          "text": "R_1min = A/tan θ + D/2",
+          "latex": "R_{1,\\min} = \\frac{A}{\\tan\\theta} + \\frac{D}{2}"
+        }
+      ],
+      "assumptions": [
+        "Multiple miter with θ up to 22.5°: the lesser of (4a) and (4b). Single miter with θ up to 22.5°: (4a). Single miter with θ above 22.5°: (4c).",
+        "r_2 is taken on the wall thickness given, without deducting the allowances.",
+        "The miter pipe is straight, round pipe welded with full penetration at each cut."
+      ],
+      "limitations": [
+        "Internal pressure only. Bending and thermal loads on a miter need the flexibility and stress intensification factors of mechanical/P-607.",
+        "The code also asks for the full wall T to extend a distance M from the inside crotch of the end miters; that length is not checked here.",
+        "Severe cyclic service, Category M and high pressure piping put extra limits on miters that are not covered.",
+        "External pressure is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME B31.3, Process Piping, para. 304.2.3, miter bends",
+          "license_status": "method_cited",
+          "note": "Equations (4a), (4b) and (4c) for the maximum allowable internal pressure, and the minimum effective radius R_1 = A/tan θ + D/2 with A = 25 mm for (T − c) up to 13 mm, 2·(T − c) between 13 mm and 22 mm, and 2·(T − c)/3 + 30 mm above 22 mm. Restated from general knowledge of the code, not read against the current edition; check the equations and the A values against your edition before relying on the result."
+        }
+      ],
+      "related": [
+        "mechanical/P-201",
+        "mechanical/P-211",
+        "mechanical/P-607",
+        "mechanical/P-126"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-213.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-213-miter-bend-pressure",
+      "guidance": "Use this to rate a fabricated miter (segmented) bend for internal pressure under B31.3. Give the cut angle, which is half the direction change at each joint, and for a multi-cut bend the centreline radius. Miters are usually rated well below the straight pipe.",
+      "updated": "2026-12-15T11:06:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-213-V1"
     },
     {
       "id": "mechanical/P-217",
@@ -27420,7 +27701,7 @@
       "group": "pipe-stress",
       "slug": "p-617-expansion-joint-forces",
       "guidance": "Use this for the load an untied bellows expansion joint puts on the main anchors. Take the effective area and spring rate from the bellows data sheet, and give the test pressure, which usually governs. Tied, hinged and gimbal joints do not load the anchors this way.",
-      "updated": "2026-12-15T10:58:27+00:00",
+      "updated": "2026-12-15T11:02:47+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -27591,7 +27872,7 @@
       "group": "pipe-stress",
       "slug": "p-619-equivalent-cycles-factor",
       "guidance": "Use this when a line sees several kinds of thermal cycle, such as daily swings plus occasional start-ups, to combine them into the equivalent cycle count and the factor f that B31.3 uses. Feed f or N into P-604.",
-      "updated": "2026-12-15T10:58:27+00:00",
+      "updated": "2026-12-15T11:02:47+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -27825,7 +28106,7 @@
       "group": "pipe-stress",
       "slug": "p-626-pipe-wind-load",
       "guidance": "Use this for the sideways wind force on an exposed pipe, per metre and per span, for guide and support loads and the occasional-load stress check. Take the design wind speed, the code factors and the force coefficient from the wind code for the site.",
-      "updated": "2026-12-15T10:58:27+00:00",
+      "updated": "2026-12-15T11:02:47+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -28953,6 +29234,443 @@
         }
       ],
       "featured_case": "P-704-V1"
+    },
+    {
+      "id": "mechanical/P-705",
+      "name": "Variable spring hanger load variation",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Load change k·Δ of a variable spring hanger as the pipe moves from cold to hot, the variability as a percentage of the operating load, the cold (installed) load, and the stiffest spring that stays within the allowed variability; flags when a constant support is needed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "hot_load",
+          "description": "Load the support carries in the operating (hot) position, from the weight balance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_h",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "W_{h}"
+        },
+        {
+          "name": "vertical_movement",
+          "description": "Vertical travel of the pipe at the support between cold and hot, as a positive length.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δ",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\Delta"
+        },
+        {
+          "name": "movement_direction",
+          "description": "Which way the pipe moves at the support going from cold to hot. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "up",
+            "down"
+          ]
+        },
+        {
+          "name": "spring_rate",
+          "description": "Spring rate of the candidate hanger from the maker's table. Optional: without it only the maximum spring rate is returned.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/mm"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "allowable_variability",
+          "description": "Largest load variation allowed, as a percentage of the hot load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_allow",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "percent"
+          },
+          "default": {
+            "value": 25.0,
+            "reason": "25 % is the customary limit for variable springs in MSS SP-58; projects often ask for less near rotating equipment",
+            "unit": "percent"
+          },
+          "symbol_latex": "V_{\\mathrm{allow}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "variability",
+          "description": "Load variation as a percentage of the hot load.",
+          "unit": "percent",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "cold_load",
+          "description": "Installed load in the cold position.",
+          "unit": "N",
+          "symbol": "W_c",
+          "symbol_latex": "W_{c}"
+        },
+        {
+          "name": "load_variation",
+          "description": "Change of spring load over the travel.",
+          "unit": "N",
+          "symbol": "ΔF",
+          "symbol_latex": "\\Delta F"
+        },
+        {
+          "name": "maximum_spring_rate",
+          "description": "Stiffest spring within the allowed variability.",
+          "unit": "N/mm",
+          "symbol": "k_max",
+          "symbol_latex": "k_{\\max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ΔF = k·Δ",
+          "latex": "\\Delta F = k\\,\\Delta"
+        },
+        {
+          "text": "V = ΔF/W_h",
+          "latex": "V = \\frac{\\Delta F}{W_h}"
+        },
+        {
+          "text": "W_c = W_h ± ΔF",
+          "latex": "W_c = W_h \\pm \\Delta F"
+        },
+        {
+          "text": "k_max = V_allow·W_h/Δ",
+          "latex": "k_{\\max} = \\frac{V_{\\mathrm{allow}}\\,W_h}{\\Delta}"
+        }
+      ],
+      "assumptions": [
+        "The spring is set to carry the operating load in the hot position (hot balanced).",
+        "The spring rate is constant over the travel and the travel stays inside the working range.",
+        "Plus applies when the pipe moves up from cold to hot, minus when it moves down."
+      ],
+      "limitations": [
+        "The working travel range and the load range of the hanger size must be checked in the maker's table; they are not checked here.",
+        "The cold load differs from the hot load, so the weight is redistributed to neighbouring supports and nozzles in the cold position; that needs a pipe stress analysis.",
+        "Constant supports, sway braces and snubbers are not sized."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Load variation of a variable spring support between the cold and hot positions",
+          "license_status": "own_derivation",
+          "note": "A spring of rate k that travels Δ changes its load by k·Δ. With the spring set to carry the operating load, the installed (cold) load is the hot load plus k·Δ when the pipe moves up and minus k·Δ when it moves down. Variability is k·Δ divided by the hot load."
+        },
+        {
+          "title": "MSS SP-58, Pipe Hangers and Supports: Materials, Design, Manufacture, Selection, Application and Installation",
+          "license_status": "method_cited",
+          "note": "Source of the customary 25 % limit on load variation of variable spring hangers, above which a constant support is used. Quoted from general knowledge of the standard, not read. Lines to sensitive equipment are often held to a tighter figure set by the project."
+        }
+      ],
+      "related": [
+        "mechanical/P-704",
+        "mechanical/P-601",
+        "mechanical/P-701"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-705.yaml"
+      },
+      "group": "pipe-supports",
+      "slug": "p-705-spring-hanger-variability",
+      "guidance": "Use this when a support point moves vertically with temperature and a rigid support would lift off or overload. It tells you whether a variable spring is acceptable or a constant support is needed, and gives the cold load to set the spring to.",
+      "updated": "2026-12-15T11:06:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-705-V1"
+    },
+    {
+      "id": "mechanical/P-708",
+      "name": "Guide spacing for a line with an expansion joint",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Longest spacing of intermediate guides on a pipe loaded in compression by an untied axial expansion joint, from Euler column buckling with a factor of safety (4 reproduces the EJMA formula), plus the customary 4 D and 14 D positions of the first two guides.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pressure",
+          "description": "Gauge pressure for the thrust: use the test pressure if the joint is tested in the line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "effective_area",
+          "description": "Effective (thrust) area of the bellows from the data sheet (mechanical/P-617).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_e",
+          "unit": "cm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**2"
+          },
+          "symbol_latex": "A_{e}"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness of the pipe, less corrosion allowance if the line will corrode.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of the pipe at the operating temperature (mechanical/P-110). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "movement",
+          "description": "Whether the bellows is compressed or extended in the condition checked. Compression adds the spring force to the thrust; extension subtracts it. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "compression",
+            "extension"
+          ]
+        },
+        {
+          "name": "axial_spring_rate",
+          "description": "Axial spring rate of the whole bellows. Optional, with axial_movement.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N/mm"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "axial_movement",
+          "description": "Axial movement the bellows takes up, as a positive length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "safety_factor",
+          "description": "Factor of safety on the Euler buckling load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 4.0,
+            "reason": "4 reproduces the constant 0.131 in the EJMA guide spacing formula",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "maximum_guide_spacing",
+          "description": "Longest spacing between intermediate guides.",
+          "unit": "m",
+          "symbol": "L_max",
+          "symbol_latex": "L_{\\max}"
+        },
+        {
+          "name": "axial_force",
+          "description": "Compressive end load on the pipe.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "first_guide_distance",
+          "description": "Largest distance from the joint to the first guide, 4 D.",
+          "unit": "mm",
+          "symbol": "L_1",
+          "symbol_latex": "L_{1}"
+        },
+        {
+          "name": "second_guide_distance",
+          "description": "Largest distance from the first to the second guide, 14 D.",
+          "unit": "mm",
+          "symbol": "L_2",
+          "symbol_latex": "L_{2}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "moment_of_inertia",
+          "description": "Second moment of area of the pipe wall.",
+          "unit": "cm**4",
+          "symbol": "I",
+          "symbol_latex": "I"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "I = π·(D⁴ − (D − 2·t)⁴)/64",
+          "latex": "I = \\frac{\\pi\\left(D^4 - (D - 2t)^4\\right)}{64}"
+        },
+        {
+          "text": "F = p·A_e ± k·x",
+          "latex": "F = p\\,A_e \\pm k\\,x"
+        },
+        {
+          "text": "L_max = π·√(E·I/(n·F))",
+          "latex": "L_{\\max} = \\pi\\sqrt{\\frac{E I}{n F}}"
+        },
+        {
+          "text": "L_1 = 4·D,  L_2 = 14·D",
+          "latex": "L_1 = 4D,\\quad L_2 = 14D"
+        }
+      ],
+      "assumptions": [
+        "The pipe between two guides acts as a pin-ended column; the guides stop lateral movement but not rotation.",
+        "The joint is untied, so the full pressure thrust acts on the pipe as compression.",
+        "The pipe is straight and the load is axial."
+      ],
+      "limitations": [
+        "The spacing must also satisfy the ordinary weight span of mechanical/P-701; use the shorter.",
+        "Guide clearance, initial bow and lateral loads reduce the buckling load; the factor of safety is meant to cover ordinary amounts only.",
+        "Tied, hinged and gimbal joints put no pressure thrust on the pipe and are not governed by this check.",
+        "The strength of the guides and anchors is not checked (mechanical/P-617 gives the anchor load)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Euler buckling of the pipe between guides under the expansion joint end load",
+          "license_status": "own_derivation",
+          "note": "A pin-ended column buckles at F_cr = π²·E·I/L². With a factor of safety n on the load, the longest spacing is L = π·√(E·I/(n·F)). The end load is the pressure thrust p·A_e plus the bellows spring force when the joint is compressed, minus it when extended."
+        },
+        {
+          "title": "Standards of the Expansion Joint Manufacturers Association (EJMA), pipe guide spacing",
+          "license_status": "method_cited",
+          "note": "EJMA gives L_max = 0.131·√(E·I/(p·A_e ± f·e_x)) in feet with inch and pound units, which is the Euler formula above with n = 4, and asks for the first guide within 4 pipe diameters of the joint and the second within 14 diameters of the first. Quoted from general knowledge of the standard, not read."
+        }
+      ],
+      "related": [
+        "mechanical/P-617",
+        "mechanical/P-701",
+        "mechanical/P-110"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-708.yaml"
+      },
+      "group": "pipe-supports",
+      "slug": "p-708-expansion-joint-guides",
+      "guidance": "Use this to space the alignment guides on a line with an untied axial bellows, so the pipe does not buckle under the pressure thrust. Check it at the test pressure, and also keep within the ordinary weight span.",
+      "updated": "2026-12-15T11:06:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-708-V1"
     },
     {
       "id": "mechanical/P-711",
