@@ -1,0 +1,83 @@
+calculation: mechanical/P-233
+cases:
+  - id: P-233-P1
+    title: PE100 SDR 11 pipe is PN 16
+    kind: published
+    source: >-
+      PE100+ Association technical guidance: MOP (bar) = 20 x MRS/(C x (SDR - 1)) with MRS = 10 MPa for PE100
+      and C = 1.25 for water. For SDR 11 this is 20 x 10/(1.25 x 10) = 16 bar, the standard PN 16 rating of
+      PE100 SDR 11 pipe.
+    inputs:
+      strength_basis: mrs
+      sdr: 11
+      minimum_required_strength: {value: 10, unit: MPa}
+      design_coefficient: 1.25
+      outside_diameter: {value: 110, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        pressure_rating: {value: 16, unit: bar, rel_tol: 1.0e-9}
+        design_stress: {value: 8, unit: MPa, rel_tol: 1.0e-9}
+        minimum_wall_thickness: {value: 10, unit: mm, rel_tol: 1.0e-9}
+  - id: P-233-V1
+    title: PE4710 DR 11 pipe on the HDB basis
+    kind: hand_calculation
+    source: >-
+      HDB 1600 psi with the 0.63 design factor PPI TR-9 lists for PE4710 in water service: HDS = 1008 psi.
+      PR = 2 x 1008/(11 - 1) = 201.6 psi (the usual catalogue rating is 200 psi, from HDS rounded to 1000 psi).
+    inputs:
+      strength_basis: hdb
+      sdr: 11
+      hydrostatic_design_basis: {value: 1600, unit: psi}
+      design_factor: 0.63
+    expect:
+      results:
+        pressure_rating: {value: 201.6, unit: psi, rel_tol: 1.0e-6}
+        design_stress: {value: 1008, unit: psi, rel_tol: 1.0e-6}
+  - id: P-233-V2
+    title: PE100 SDR 17 with a temperature factor
+    kind: hand_calculation
+    source: >-
+      p = 2 x (10/1.25) x 0.74/(17 - 1) = 11.84/16 = 0.74 MPa. The factor 0.74 is an input chosen for the
+      example, not a value held by the calculation.
+    inputs:
+      strength_basis: mrs
+      sdr: 17
+      minimum_required_strength: {value: 10, unit: MPa}
+      design_coefficient: 1.25
+      temperature_factor: 0.74
+    expect:
+      results:
+        pressure_rating: {value: 0.74, unit: MPa, rel_tol: 1.0e-9}
+  - id: P-233-B1
+    title: Thinnest common series, SDR 41 PVC
+    kind: boundary
+    source: "MRS 25 MPa, C = 2.0: design stress 12.5 MPa, p = 2 x 12.5/40 = 0.625 MPa."
+    inputs:
+      strength_basis: mrs
+      sdr: 41
+      minimum_required_strength: {value: 25, unit: MPa}
+      design_coefficient: 2.0
+    expect:
+      no_warnings: true
+      results:
+        pressure_rating: {value: 0.625, unit: MPa, rel_tol: 1.0e-9}
+  - id: P-233-R1
+    title: MRS basis without a design coefficient
+    kind: reject
+    source: "The design coefficient has no default; it depends on the material and the service."
+    inputs:
+      strength_basis: mrs
+      sdr: 11
+      minimum_required_strength: {value: 10, unit: MPa}
+    expect_error: missing_input
+  - id: P-233-R2
+    title: SDR of 1
+    kind: reject
+    source: "SDR must be greater than 1; at 1 the wall equals the diameter."
+    inputs:
+      strength_basis: mrs
+      sdr: 1
+      minimum_required_strength: {value: 10, unit: MPa}
+      design_coefficient: 1.25
+    expect_error: out_of_scope

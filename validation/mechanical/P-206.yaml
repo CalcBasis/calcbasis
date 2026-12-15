@@ -1,0 +1,86 @@
+calculation: mechanical/P-206
+cases:
+  - id: P-206-V1
+    title: DN150 seamless pipe at 40 bar
+    kind: hand_calculation
+    source: >-
+      e = 4 x 168.3/(2 x 140 x 1 + 4) = 673.2/284 = 2.3704 mm. D_o/D_i = 168.3/163.56 = 1.029, so the thin-wall
+      equation applies. e_min = 2.3704 + 1.0 = 3.3704 mm. With a -12.5 % tolerance e_ord = 3.3704/0.875 =
+      3.8519 mm.
+    inputs:
+      calculation_pressure: {value: 4, unit: MPa}
+      outside_diameter: {value: 168.3, unit: mm}
+      design_stress: {value: 140, unit: MPa}
+      joint_coefficient: 1
+      corrosion_allowance: {value: 1, unit: mm}
+      negative_tolerance: 0.125
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 2.3704, unit: mm, rel_tol: 1.0e-4}
+        minimum_thickness: {value: 3.3704, unit: mm, rel_tol: 1.0e-4}
+        ordered_thickness: {value: 3.8519, unit: mm, rel_tol: 1.0e-4}
+        diameter_ratio: {value: 1.02898, unit: "1", rel_tol: 1.0e-4}
+  - id: P-206-V2
+    title: Welded pipe with z = 0.85
+    kind: hand_calculation
+    source: >-
+      e = 1.6 x 508/(2 x 120 x 0.85 + 1.6) = 812.8/205.6 = 3.9533 mm; with 1 mm corrosion and 0.5 mm thinning
+      allowance e_min = 5.4533 mm; ordered thickness as a guaranteed minimum (tolerance 0) is the same.
+    inputs:
+      calculation_pressure: {value: 1.6, unit: MPa}
+      outside_diameter: {value: 508, unit: mm}
+      design_stress: {value: 120, unit: MPa}
+      joint_coefficient: 0.85
+      corrosion_allowance: {value: 1, unit: mm}
+      negative_tolerance: 0
+      thinning_allowance: {value: 0.5, unit: mm}
+    expect:
+      results:
+        required_thickness: {value: 3.9533, unit: mm, rel_tol: 1.0e-4}
+        ordered_thickness: {value: 5.4533, unit: mm, rel_tol: 1.0e-4}
+  - id: P-206-B1
+    title: Thick wall, D_o/D_i above 1.7
+    kind: boundary
+    source: >-
+      p_c = 85 MPa, f·z = 150 MPa, D_o = 60.3 mm. The thin-wall equation gives 85 x 60.3/385 = 13.313 mm and
+      D_o/D_i = 60.3/33.674 = 1.791 > 1.7, so e = 30.15 x (1 - sqrt(65/235)) = 30.15 x 0.474076 = 14.2934 mm.
+    inputs:
+      calculation_pressure: {value: 85, unit: MPa}
+      outside_diameter: {value: 60.3, unit: mm}
+      design_stress: {value: 150, unit: MPa}
+      joint_coefficient: 1
+      corrosion_allowance: {value: 0, unit: mm}
+      negative_tolerance: 0
+    expect:
+      warnings: [thick_wall_equation]
+      results:
+        required_thickness: {value: 14.2934, unit: mm, rel_tol: 1.0e-5}
+  - id: P-206-B2
+    title: Just inside the thin-wall range
+    kind: boundary
+    source: "p_c = 60 MPa: e = 60 x 60.3/(300 + 60) = 10.05 mm, D_o/D_i = 60.3/40.2 = 1.5, thin-wall equation."
+    inputs:
+      calculation_pressure: {value: 60, unit: MPa}
+      outside_diameter: {value: 60.3, unit: mm}
+      design_stress: {value: 150, unit: MPa}
+      joint_coefficient: 1
+      corrosion_allowance: {value: 0, unit: mm}
+      negative_tolerance: 0
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 10.05, unit: mm, rel_tol: 1.0e-9}
+        diameter_ratio: {value: 1.5, unit: "1", rel_tol: 1.0e-9}
+  - id: P-206-R1
+    title: Pressure not below f·z
+    kind: reject
+    source: "The thick-wall equation has no solution when p_c reaches f·z."
+    inputs:
+      calculation_pressure: {value: 150, unit: MPa}
+      outside_diameter: {value: 60.3, unit: mm}
+      design_stress: {value: 150, unit: MPa}
+      joint_coefficient: 1
+      corrosion_allowance: {value: 0, unit: mm}
+      negative_tolerance: 0
+    expect_error: out_of_scope

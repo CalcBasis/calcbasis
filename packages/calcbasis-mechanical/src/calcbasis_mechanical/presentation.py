@@ -107,6 +107,14 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "c_1/e_ord": r"c_1/e_{ord}",
+    "D_o/D_i": r"D_o/D_i",
+    "e_ord": r"e_{ord}",
+    "e_min": r"e_{min}",
+    "SDR": r"SDR",
+    "MRS": r"MRS",
+    "HDB": r"HDB",
+    "DF": r"DF",
     "r/d": r"r/d",
     "L_e/d": r"L_e/d",
     "d_run": r"d_{run}",
@@ -1875,6 +1883,50 @@ PIPING = {
         "formulas_latex": [
             r"t = T\,(1 - u) - c",
             r"P = \frac{2\,S\,E\,W\,t}{D - 2\,t\,Y}",
+        ],
+    },
+    "mechanical/P-206": {
+        "group": "pressure-design",
+        "slug": "p-206-en13480-wall-thickness",
+        "guidance": (
+            "Use this for the wall thickness of straight pipe designed to EN 13480-3 (European industrial "
+            "piping, PED). You need the design stress f and the joint coefficient z. For ASME B31.3 use P-201, "
+            "for the Chinese codes P-207."
+        ),
+        "formulas_latex": [
+            r"e = \frac{p_c\,D_o}{2\,f\,z + p_c} \quad (D_o/D_i \le 1.7)",
+            r"e = \frac{D_o}{2}\left(1 - \sqrt{\frac{f\,z - p_c}{f\,z + p_c}}\right) \quad (D_o/D_i > 1.7)",
+            r"e_{min} = e + c_0 + c_2",
+            r"e_{ord} = \frac{e_{min}}{1 - c_1/e_{ord}}",
+        ],
+    },
+    "mechanical/P-207": {
+        "group": "pressure-design",
+        "slug": "p-207-gb-wall-thickness",
+        "guidance": (
+            "Use this for the wall thickness of straight pipe designed to GB/T 20801.3 or GB 50316 (Chinese "
+            "industrial piping). The equation has the same form as ASME B31.3 (P-201); the inputs and the "
+            "calculated, design and nominal thickness follow the Chinese terms."
+        ),
+        "formulas_latex": [
+            r"t = \frac{P\,D}{2\,(S\,\Phi\,W + P\,Y)}",
+            r"t_d = t + C",
+            r"t_n \ge \frac{t_d}{1 - u}",
+        ],
+    },
+    "mechanical/P-233": {
+        "group": "pressure-design",
+        "slug": "p-233-plastic-pipe-rating",
+        "guidance": (
+            "Use this to rate PE, PVC, PP or other thermoplastic pipe from its SDR, or to see which SDR a "
+            "pressure needs. Choose mrs for ISO and EN pipe (PE100, PE80, PN ratings) and hdb for pipe to "
+            "ASTM and AWWA standards. Take the temperature factor from the pipe standard for service above "
+            "20 °C."
+        ),
+        "formulas_latex": [
+            r"\sigma_s = \frac{MRS}{C} \quad \text{or} \quad \sigma_s = HDB \cdot DF",
+            r"p = \frac{2\,\sigma_s\,f_T}{SDR - 1}",
+            r"e_{min} = \frac{D}{SDR}",
         ],
     },
     "mechanical/P-208": {
