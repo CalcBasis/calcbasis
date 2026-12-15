@@ -1,0 +1,27 @@
+---
+/** A 90 degree pipe bend, side view. Slots: R (bend radius to the centreline), D (outside diameter), Mi, Mo, Mt (in-plane, out-of-plane and torsional moment). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="Side view of a 90 degree pipe bend. The inside of the bend, the intrados, needs a thicker wall than straight pipe; the outside, the extrados, a thinner one.">
+  <Defs />
+  <path d="M225 240 A105 105 0 0 0 120 135 L120 85 A155 155 0 0 1 275 240 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M250 252 L250 240 A130 130 0 0 0 120 110 L108 110" fill="none" stroke="#56666e" stroke-width="1" stroke-dasharray="14 4 2 4" />
+  <g stroke="#14232b" stroke-width="1.5"><line x1="112" y1="240" x2="128" y2="240" /><line x1="120" y1="232" x2="120" y2="248" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.R && <line x1="120" y1="240" x2="211" y2="149" marker-end="url(#ah)" />}
+    {l.D && <><line x1="225" y1="244" x2="225" y2="270" /><line x1="275" y1="244" x2="275" y2="270" /><line x1="225" y1="264" x2="275" y2="264" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    <line x1="112" y1="166" x2="154" y2="142" /><line x1="300" y1="112" x2="232" y2="128" />
+  </g>
+  <g stroke="#b93a0a" stroke-width="2.5" fill="none">
+    {l.Mi && <path d="M300 200 A46 46 0 0 0 262 150" marker-end="url(#af)" />}
+    {l.Mt && <path d="M92 96 A14 34 0 1 0 92 124" marker-end="url(#af)" />}
+    {l.Mo && <><line x1="304" y1="62" x2="340" y2="62" marker-end="url(#af)" /><line x1="304" y1="62" x2="332" y2="62" marker-end="url(#af)" /></>}
+  </g>
+  <g class="sym load"><Sym s={l.Mi} x={306} y={176} /><Sym s={l.Mt} x={58} y={84} anchor="end" /><Sym s={l.Mo} x={348} y={66} /></g>
+  {l.Mo && <g class="note"><text x="304" y="30">moment vector,</text><text x="304" y="44">out of plane</text></g>}
+  <g class="sym"><Sym s={l.R} x={178} y={206} /><Sym s={l.D} x={284} y={270} /></g>
+  <g class="note"><text x="108" y="164" text-anchor="end">intrados</text><text x="108" y="178" text-anchor="end">(inside)</text><text x="304" y="108">extrados</text><text x="304" y="122">(outside)</text><text x="50" y="262">centre of the bend</text></g>
+</svg>

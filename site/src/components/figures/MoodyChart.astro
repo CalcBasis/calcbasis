@@ -1,0 +1,32 @@
+---
+/** Moody chart: Darcy friction factor against Reynolds number for several relative roughnesses, drawn from the Colebrook equation. Slots: Re, f, rr (relative roughness). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const X = (re: number) => 70 + ((Math.log10(re) - 3) / 5) * 310;
+const Y = (f: number) => 232 - ((Math.log10(f) - Math.log10(0.005)) / (Math.log10(0.1) - Math.log10(0.005))) * 204;
+const colebrook = (re: number, rr: number) => { let f = 0.02; for (let i = 0; i < 60; i++) f = 1 / (-2 * Math.log10(rr / 3.7 + 2.51 / (re * Math.sqrt(f)))) ** 2; return f; };
+const curve = (rr: number) => Array.from({ length: 45 }, (_, i) => 10 ** (3.6 + (i * 4.4) / 44)).map((re, i) => `${i ? 'L' : 'M'}${X(re).toFixed(1)} ${Y(colebrook(re, rr)).toFixed(1)}`).join(' ');
+const rough = [[0.05, '0.05'], [0.01, '0.01'], [0.001, '0.001'], [0.0001, '0.0001'], [0, 'smooth']] as const;
+const point = { re: 1e5, f: colebrook(1e5, 0.001) };
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="Moody chart on logarithmic axes: the friction factor falls along a straight line in laminar flow, and in turbulent flow follows one curve for each relative roughness, levelling off at high Reynolds number.">
+  <Defs />
+  <g stroke="#dce3e1" stroke-width="1">{[1e4, 1e5, 1e6, 1e7].map((re) => <line x1={X(re)} y1="28" x2={X(re)} y2="232" />)}{[0.01, 0.02, 0.05].map((f) => <line x1="70" y1={Y(f)} x2="380" y2={Y(f)} />)}</g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="70" y1="232" x2="394" y2="232" marker-end="url(#ah)" /><line x1="70" y1="232" x2="70" y2="16" marker-end="url(#ah)" /></g>
+  <g fill="none" stroke="#14232b" stroke-width="1.5">
+    <line x1={X(1000)} y1={Y(0.064)} x2={X(2300)} y2={Y(64 / 2300)} />
+    {rough.map(([rr]) => <path d={curve(rr)} />)}
+  </g>
+  <g stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="6 4" fill="none"><line x1={X(point.re)} y1={Y(point.f)} x2={X(point.re)} y2="232" /><line x1="70" y1={Y(point.f)} x2={X(point.re)} y2={Y(point.f)} /></g>
+  <circle cx={X(point.re)} cy={Y(point.f)} r="4.5" fill="#b93a0a" />
+  <g class="sym load"><Sym s={l.Re} x={X(point.re)} y={266} anchor="middle" /><Sym s={l.f} x={112} y={Y(point.f) - 6} /></g>
+  <g class="sym"><Sym s={l.rr} x={388} y={22} /></g>
+  <g class="note">
+    {[3, 4, 5, 6, 7, 8].map((e) => <text x={X(10 ** e)} y="248" text-anchor="middle">10<tspan dy="-5" font-size="8">{e}</tspan></text>)}
+    {[0.01, 0.02, 0.05, 0.1].map((f) => <text x="64" y={Y(f) + 4} text-anchor="end">{f}</text>)}
+    {rough.map(([rr, name]) => <text x="386" y={Y(colebrook(1e8, rr)) + 4}>{name}</text>)}
+    <text x="76" y={Y(0.014)}>laminar</text><text x="76" y={Y(0.014) + 13}>64 / Re</text>
+  </g>
+</svg>

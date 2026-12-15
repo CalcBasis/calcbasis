@@ -193,7 +193,7 @@ export function firstSentence(s: string) {
   return m ? m[0] : s;
 }
 
-const GREEK: Record<string, string> = { mu: 'μ', theta: 'θ', Delta: 'Δ', alpha: 'α', beta: 'β', gamma: 'γ', sigma: 'σ', tau: 'τ', rho: 'ρ', nu: 'ν', Phi: 'Φ', Sigma: 'Σ', perp: '⊥', parallel: '∥' };
+const GREEK: Record<string, string> = { mu: 'μ', theta: 'θ', Delta: 'Δ', delta: 'δ', alpha: 'α', beta: 'β', gamma: 'γ', sigma: 'σ', tau: 'τ', rho: 'ρ', nu: 'ν', Phi: 'Φ', Sigma: 'Σ', perp: '⊥', parallel: '∥' };
 /** A catalog symbol in LaTeX as plain text, e.g. "\\mu_{\\mathrm{th}}" becomes "μ_th". Used to match figure labels. */
 export function plainSymbol(latex?: string): string {
   if (!latex) return '';

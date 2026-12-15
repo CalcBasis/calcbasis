@@ -1,0 +1,27 @@
+---
+/** A blank clamped between two pipe flanges, section along the pipe. Slots: d_g (gasket diameter), t (blank thickness), P (pressure). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 264" role="img" aria-label="Section along a pipe with a flat blank plate clamped between two flanges. The pressure on one side loads the plate over the circle inside the gasket.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">
+    <path d="M50 100 L180 100 L180 52 L206 52 L206 110 L50 110 Z" fill="url(#hatch)" /><path d="M50 170 L180 170 L180 218 L206 218 L206 160 L50 160 Z" fill="url(#hatch)" />
+    <path d="M390 100 L260 100 L260 52 L234 52 L234 110 L390 110 Z" fill="url(#hatch)" /><path d="M390 170 L260 170 L260 218 L234 218 L234 160 L390 160 Z" fill="url(#hatch)" />
+    <rect x="210" y="40" width="20" height="190" fill="#e9eeed" />
+    <rect x="206" y="92" width="4" height="18" fill="#f6dfd5" stroke="#b93a0a" /><rect x="206" y="160" width="4" height="18" fill="#f6dfd5" stroke="#b93a0a" />
+    <rect x="230" y="92" width="4" height="18" fill="#f6dfd5" stroke="#b93a0a" /><rect x="230" y="160" width="4" height="18" fill="#f6dfd5" stroke="#b93a0a" />
+    <rect x="170" y="66" width="100" height="6" fill="#ffffff" /><rect x="170" y="198" width="100" height="6" fill="#ffffff" />
+  </g>
+  <line x1="64" y1="135" x2="400" y2="135" stroke="#56666e" stroke-width="1" stroke-dasharray="14 4 2 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.d_g && <line x1="150" y1="112" x2="150" y2="158" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.t && <><line x1="210" y1="36" x2="210" y2="16" /><line x1="230" y1="36" x2="230" y2="16" /><line x1="186" y1="24" x2="209" y2="24" marker-end="url(#ah)" /><line x1="254" y1="24" x2="231" y2="24" marker-end="url(#ah)" /></>}
+  </g>
+  {l.P && <g stroke="#b93a0a" stroke-width="2.5" fill="none"><line x1="74" y1="124" x2="114" y2="124" marker-end="url(#af)" /><line x1="74" y1="146" x2="114" y2="146" marker-end="url(#af)" /></g>}
+  <g class="sym"><Sym s={l.d_g} x={158} y={130} /><Sym s={l.t} x={260} y={28} /></g>
+  <g class="sym load"><Sym s={l.P} x={44} y={140} /></g>
+  <g class="note"><text x="220" y="250" text-anchor="middle">blank</text><text x="300" y="152">no pressure</text><text x="120" y="88" text-anchor="end">flange</text></g>
+</svg>

@@ -1,0 +1,25 @@
+---
+/** A pipe leg whose end is moved sideways while both ends stay parallel. Slots: L, delta, F, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="A vertical pipe leg fixed at the bottom. The top is pushed sideways by the expansion of the connected run but cannot rotate, so the leg bends into an S shape.">
+  <Defs />
+  <rect x="150" y="226" width="120" height="20" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <rect x="200" y="46" width="20" height="180" fill="#ffffff" stroke="#9aa7ac" stroke-width="1.5" stroke-dasharray="5 4" />
+  <path d="M200 226 C200 136 250 136 250 46 L270 46 C270 136 220 136 220 226 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <rect x="250" y="26" width="150" height="20" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.L && <><line x1="196" y1="46" x2="110" y2="46" /><line x1="146" y1="226" x2="110" y2="226" /><line x1="118" y1="46" x2="118" y2="226" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.delta && <><line x1="210" y1="42" x2="210" y2="6" /><line x1="260" y1="22" x2="260" y2="6" /><line x1="210" y1="12" x2="260" y2="12" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  </g>
+  <g stroke="#b93a0a" stroke-width="2.5" fill="none">
+    {l.F && <line x1="150" y1="70" x2="194" y2="70" marker-end="url(#af)" />}
+    {l.M && <path d="M300 250 A30 30 0 0 0 300 204" marker-end="url(#af)" />}
+  </g>
+  <g class="sym"><Sym s={l.L} x={110} y={140} anchor="end" /><Sym s={l.delta} x={268} y={16} /></g>
+  <g class="sym load"><Sym s={l.F} x={146} y={64} anchor="end" /><Sym s={l.M} x={322} y={232} /></g>
+  <g class="note"><text x="292" y="64">connected run,</text><text x="292" y="78">expanding</text><text x="210" y="262" text-anchor="middle">fixed end</text></g>
+</svg>

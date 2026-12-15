@@ -1,0 +1,22 @@
+---
+/** A U-shaped expansion loop in a straight run between two anchors. Slots: H (leg length), W (loop width), delta (expansion taken up). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A straight pipe run between two anchors with a U-shaped loop in the middle. When the run heats up, its two halves grow towards the loop and the loop legs bend to take up the movement.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">
+    <rect x="20" y="150" width="16" height="70" fill="url(#hatch)" /><rect x="404" y="150" width="16" height="70" fill="url(#hatch)" />
+    <path d="M36 178 L176 178 L176 58 L264 58 L264 178 L404 178 L404 192 L250 192 L250 72 L190 72 L190 192 L36 192 Z" fill="#ffffff" />
+  </g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.H && <><line x1="268" y1="65" x2="320" y2="65" /><line x1="312" y1="67" x2="312" y2="183" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.W && <><line x1="183" y1="54" x2="183" y2="24" /><line x1="257" y1="54" x2="257" y2="24" /><line x1="183" y1="32" x2="257" y2="32" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  </g>
+  {l.delta && <g stroke="#b93a0a" stroke-width="2.5" fill="none"><line x1="80" y1="210" x2="150" y2="210" marker-end="url(#af)" /><line x1="360" y1="210" x2="290" y2="210" marker-end="url(#af)" /></g>}
+  <g class="sym"><Sym s={l.H} x={320} y={130} /><Sym s={l.W} x={220} y={24} anchor="middle" /></g>
+  <g class="sym load"><Sym s={l.delta} x={220} y={216} anchor="middle" /></g>
+  <g class="note"><text x="28" y="140" text-anchor="middle">anchor</text><text x="412" y="140" text-anchor="middle">anchor</text><text x="220" y="240" text-anchor="middle">growth of the run, taken up by the loop</text></g>
+</svg>

@@ -1,0 +1,25 @@
+---
+/** A straight pipe run that heats up. With dL the right end is free and grows; with F both ends are anchored and the pipe pushes on the anchors. Slots: L, dL, F. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const free = Boolean(l.dL);
+---
+<svg class="fig" viewBox="0 0 440 200" role="img" aria-label={free ? 'A straight pipe fixed at the left end. When it heats up, the free right end moves outwards by the expansion.' : 'A straight pipe held between two anchors. It cannot grow when it heats up, so it is compressed and pushes on both anchors.'}>
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">
+    <rect x="40" y="50" width="20" height="90" fill="url(#hatch)" />
+    {!free && <rect x="360" y="50" width="20" height="90" fill="url(#hatch)" />}
+    <rect x="60" y="82" width={free ? 270 : 300} height="26" fill="#ffffff" />
+    {free && <rect x="330" y="82" width="30" height="26" fill="#f6dfd5" stroke="#b93a0a" stroke-dasharray="5 4" />}
+  </g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.L && <><line x1="60" y1="112" x2="60" y2="170" /><line x1={free ? 330 : 360} y1="112" x2={free ? 330 : 360} y2="170" /><line x1="60" y1="162" x2={free ? 330 : 360} y2="162" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {free && <><line x1="360" y1="112" x2="360" y2="170" /><line x1="330" y1="162" x2="360" y2="162" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  </g>
+  {l.F && <g stroke="#b93a0a" stroke-width="2.5" fill="none"><line x1="110" y1="95" x2="66" y2="95" marker-end="url(#af)" /><line x1="310" y1="95" x2="354" y2="95" marker-end="url(#af)" /></g>}
+  <g class="sym"><Sym s={l.L} x={free ? 195 : 210} y={184} anchor="middle" /><Sym s={l.dL} x={368} y={168} /></g>
+  <g class="sym load"><Sym s={l.F} x={118} y={76} /><Sym s={l.F} x={302} y={76} anchor="end" /></g>
+  <g class="note"><text x="50" y="40" text-anchor="middle">anchor</text>{!free && <text x="370" y="40" text-anchor="middle">anchor</text>}{free && <text x="345" y="72" text-anchor="middle">growth when hot</text>}</g>
+</svg>
