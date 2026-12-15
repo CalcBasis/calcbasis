@@ -1,0 +1,57 @@
+calculation: mechanical/P-915
+cases:
+  - id: P-915-V1
+    title: 20 t/h of air at 200 °C through a 4 inch tailpipe, sonic exit
+    kind: hand_calculation
+    source: >-
+      W = 5.55556 kg/s, T_0 = 473.15 K. v_e = √(2 x 1.4 x 8.31446 x 473.15/(2.4 x 0.02896)) = 398.099 m/s,
+      momentum 5.55556 x 398.099 = 2211.66 N. A = π/4 x 0.1023² = 0.00821943 m², W/A = 675.905 kg/(m²·s),
+      T_e = 394.292 K, p_e = 675.905 x √(287.102 x 394.292/1.4) = 192198 Pa abs = 90.873 kPa gauge, pressure
+      force 90873 x 0.00821943 = 746.92 N. F = 2958.58 N; with DLF 2, 5917.16 N. The API 520 Part II form
+      129·W·√(k·T/((k + 1)·M)) + 0.1·A·P gives the same 2.96 kN.
+    inputs:
+      mass_flow: {value: 20000, unit: kg/h}
+      relieving_temperature: {value: 200, unit: degC}
+      molar_mass: {value: 28.96, unit: g/mol}
+      heat_capacity_ratio: {value: 1.4, unit: "1"}
+      exit_diameter: {value: 102.3, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        reaction_force: {value: 2.95858, unit: kN, rel_tol: 1.0e-5}
+        design_force: {value: 5.91716, unit: kN, rel_tol: 1.0e-5}
+        exit_velocity: {value: 398.099, unit: m/s, rel_tol: 1.0e-5}
+        exit_pressure: {value: 90.8730, unit: kPa, rel_tol: 1.0e-5}
+        exit_mach_number: {value: 1, unit: "1", abs_tol: 1.0e-12}
+  - id: P-915-B1
+    title: Same flow through an 8 inch tailpipe, subsonic exit
+    kind: boundary
+    source: >-
+      W/A = 172.158 kg/(m²·s); a sonic exit would need only 48.95 kPa abs, so the exit is subsonic at
+      101.325 kPa. Continuity with the energy equation gives v_e = 219.149 m/s (T_e = 449.25 K, Mach 0.5157).
+      F = 5.55556 x 219.149 = 1217.50 N with no pressure term.
+    inputs:
+      mass_flow: {value: 20000, unit: kg/h}
+      relieving_temperature: {value: 200, unit: degC}
+      molar_mass: {value: 28.96, unit: g/mol}
+      heat_capacity_ratio: {value: 1.4, unit: "1"}
+      exit_diameter: {value: 202.7, unit: mm}
+    expect:
+      warnings: [subsonic_exit]
+      results:
+        reaction_force: {value: 1.21750, unit: kN, rel_tol: 1.0e-5}
+        exit_velocity: {value: 219.149, unit: m/s, rel_tol: 1.0e-5}
+        exit_pressure: {value: 0, unit: kPa, abs_tol: 1.0e-9}
+        exit_mach_number: {value: 0.515719, unit: "1", rel_tol: 1.0e-5}
+  - id: P-915-R1
+    title: Dynamic load factor above 2
+    kind: reject
+    source: A suddenly applied load cannot more than double the static response; the factor is limited to 1 to 2.
+    inputs:
+      mass_flow: {value: 20000, unit: kg/h}
+      relieving_temperature: {value: 200, unit: degC}
+      molar_mass: {value: 28.96, unit: g/mol}
+      heat_capacity_ratio: {value: 1.4, unit: "1"}
+      exit_diameter: {value: 102.3, unit: mm}
+      dynamic_load_factor: {value: 3, unit: "1"}
+    expect_error: out_of_scope

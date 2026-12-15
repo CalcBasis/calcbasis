@@ -107,6 +107,25 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "P_set": r"P_{\mathrm{set}}",
+    "x_allow": r"x_{\mathrm{allow}}",
+    "Δp_in": r"\Delta p_{\mathrm{in}}",
+    "K_max": r"K_{\max}",
+    "Ma_e": r"\mathrm{Ma}_e",
+    "p_atm": r"p_{\mathrm{atm}}",
+    "t_act": r"t_{\mathrm{act}}",
+    "t_req": r"t_{\mathrm{req}}",
+    "t_init": r"t_{\mathrm{init}}",
+    "t_prev": r"t_{\mathrm{prev}}",
+    "Δt_LT": r"\Delta t_{LT}",
+    "Δt_ST": r"\Delta t_{ST}",
+    "CR": r"CR",
+    "RL": r"RL",
+    "RL/2": r"RL/2",
+    "CR_gov": r"CR_{\mathrm{gov}}",
+    "CR_LT": r"CR_{LT}",
+    "CR_ST": r"CR_{ST}",
+    "t_act − t_req": r"t_{\mathrm{act}} - t_{\mathrm{req}}",
     "q_l,allow": r"q_{l,\mathrm{allow}}",
     "q_allow": r"q_{\mathrm{allow}}",
     "c_pipe": r"c_{\mathrm{pipe}}",
@@ -1862,6 +1881,21 @@ PIPING = {
             r"\frac{\Delta V}{V} = (\beta - k_\alpha\,\alpha)\,\Delta T",
         ],
     },
+    "mechanical/P-239": {
+        "group": "pressure-design",
+        "slug": "p-239-corrosion-remaining-life",
+        "guidance": (
+            "Use this after a thickness survey to turn readings into a corrosion rate and the years left "
+            "before the pipe reaches its minimum required thickness. Give the required thickness from P-201 "
+            "or the owner's structural minimum. Half the remaining life is the usual basis for the next "
+            "inspection date."
+        ),
+        "formulas_latex": [
+            r"CR_{LT} = \frac{t_{\mathrm{init}} - t_{\mathrm{act}}}{\Delta t_{LT}}",
+            r"CR_{ST} = \frac{t_{\mathrm{prev}} - t_{\mathrm{act}}}{\Delta t_{ST}}",
+            r"RL = \frac{t_{\mathrm{act}} - t_{\mathrm{req}}}{CR_{\mathrm{gov}}}, \quad CR_{\mathrm{gov}} = \max(CR_{LT}, CR_{ST}, CR)",
+        ],
+    },
     "mechanical/P-227": {
         "group": "pressure-design",
         "slug": "p-227-b313-hydrotest-pressure",
@@ -2948,6 +2982,36 @@ PIPING = {
         "formulas_latex": [
             r"q = \frac{\alpha_v\,\Phi}{\rho\,c_p}",
             r"\frac{dT}{dt} = \frac{\Phi}{\rho\,c_p\,V}",
+        ],
+    },
+    "mechanical/P-913": {
+        "group": "pressure-relief",
+        "slug": "p-913-relief-inlet-loss",
+        "guidance": (
+            "Use this to check the line between a vessel and its relief valve against the 3 % inlet loss rule. "
+            "Use the valve's rated capacity, not the required rate, and add up the entrance, pipe friction and "
+            "fittings into one resistance coefficient."
+        ),
+        "formulas_latex": [
+            r"v = \frac{W}{\rho\,\pi d^2/4}",
+            r"\Delta p_{\mathrm{in}} = K\,\frac{\rho\,v^2}{2}",
+            r"x = 100\,\frac{\Delta p_{\mathrm{in}}}{P_{\mathrm{set}}}",
+            r"K_{\max} = K\,\frac{\Delta p_{\mathrm{allow}}}{\Delta p_{\mathrm{in}}}",
+        ],
+    },
+    "mechanical/P-915": {
+        "group": "pressure-relief",
+        "slug": "p-915-relief-reaction-force",
+        "guidance": (
+            "Use this for the thrust on a relief valve and its supports when it discharges gas or vapour "
+            "straight to atmosphere. Give the diameter at the point of discharge and the valve's rated "
+            "capacity. The design force includes a dynamic load factor for the sudden opening."
+        ),
+        "formulas_latex": [
+            r"F = W\,v_e + (p_e - p_{\mathrm{atm}})\,A",
+            r"v_e = \sqrt{\frac{2\,k\,R\,T_0}{(k + 1)\,M}}, \quad p_e = \frac{W}{A}\sqrt{\frac{2\,R\,T_0}{k\,(k + 1)\,M}} \quad \text{(sonic exit)}",
+            r"\frac{W}{A} = \frac{p_{\mathrm{atm}}\,M\,v_e}{R\,T_e}, \quad T_e = T_0 - \frac{v_e^2\,(k - 1)\,M}{2\,k\,R} \quad \text{(subsonic exit)}",
+            r"F_d = DLF\cdot F",
         ],
     },
 }

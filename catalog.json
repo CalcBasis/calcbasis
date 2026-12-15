@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 163,
+    "available": 166,
     "hosted": 24,
     "planned": 0
   },
@@ -14388,6 +14388,229 @@
         }
       ],
       "featured_case": "P-232-V1"
+    },
+    {
+      "id": "mechanical/P-239",
+      "name": "Corrosion rate and remaining life of piping",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Long-term and short-term corrosion rates from thickness measurements, and the remaining life (t_actual − t_required)/rate of a pipe with the governing (higher) rate, with half the remaining life as the basis for the next inspection date.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "actual_thickness",
+          "description": "Thickness measured at the most recent inspection.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_act",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{\\mathrm{act}}"
+        },
+        {
+          "name": "required_thickness",
+          "description": "Minimum required thickness at that location: the larger of the pressure design thickness (mechanical/P-201, without corrosion allowance) and the structural minimum of the owner.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_req",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{\\mathrm{req}}"
+        },
+        {
+          "name": "initial_thickness",
+          "description": "Thickness at installation, or at the start of the present corrosion environment. Optional, with years_since_initial, for the long-term rate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_init",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{\\mathrm{init}}"
+        },
+        {
+          "name": "years_since_initial",
+          "description": "Time between the initial and the most recent measurement.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt_LT",
+          "unit": "year",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "year"
+          },
+          "symbol_latex": "\\Delta t_{LT}"
+        },
+        {
+          "name": "previous_thickness",
+          "description": "Thickness at the previous inspection. Optional, with years_since_previous, for the short-term rate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_prev",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{\\mathrm{prev}}"
+        },
+        {
+          "name": "years_since_previous",
+          "description": "Time between the previous and the most recent measurement.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt_ST",
+          "unit": "year",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "year"
+          },
+          "symbol_latex": "\\Delta t_{ST}"
+        },
+        {
+          "name": "corrosion_rate",
+          "description": "A corrosion rate set in another way (similar service, published data, probes). Optional; if given with measurements, the highest rate governs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "CR",
+          "unit": "mm/year",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm/year"
+          },
+          "symbol_latex": "CR"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "remaining_life",
+          "description": "Time until the required thickness is reached.",
+          "unit": "year",
+          "symbol": "RL",
+          "symbol_latex": "RL"
+        },
+        {
+          "name": "half_remaining_life",
+          "description": "Half the remaining life.",
+          "unit": "year",
+          "symbol": "RL/2",
+          "symbol_latex": "RL/2"
+        },
+        {
+          "name": "governing_rate",
+          "description": "Corrosion rate used.",
+          "unit": "mm/year",
+          "symbol": "CR_gov",
+          "symbol_latex": "CR_{\\mathrm{gov}}"
+        },
+        {
+          "name": "long_term_rate",
+          "description": "Rate since the initial measurement.",
+          "unit": "mm/year",
+          "symbol": "CR_LT",
+          "symbol_latex": "CR_{LT}"
+        },
+        {
+          "name": "short_term_rate",
+          "description": "Rate since the previous measurement.",
+          "unit": "mm/year",
+          "symbol": "CR_ST",
+          "symbol_latex": "CR_{ST}"
+        },
+        {
+          "name": "corrosion_allowance_remaining",
+          "description": "Actual minus required thickness.",
+          "unit": "mm",
+          "symbol": "t_act − t_req",
+          "symbol_latex": "t_{\\mathrm{act}} - t_{\\mathrm{req}}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "CR_LT = (t_init − t_act)/Δt_LT",
+          "latex": "CR_{LT} = \\frac{t_{\\mathrm{init}} - t_{\\mathrm{act}}}{\\Delta t_{LT}}"
+        },
+        {
+          "text": "CR_ST = (t_prev − t_act)/Δt_ST",
+          "latex": "CR_{ST} = \\frac{t_{\\mathrm{prev}} - t_{\\mathrm{act}}}{\\Delta t_{ST}}"
+        },
+        {
+          "text": "RL = (t_act − t_req)/CR_gov,   CR_gov = max(CR_LT, CR_ST, CR)",
+          "latex": "RL = \\frac{t_{\\mathrm{act}} - t_{\\mathrm{req}}}{CR_{\\mathrm{gov}}}, \\quad CR_{\\mathrm{gov}} = \\max(CR_{LT}, CR_{ST}, CR)"
+        }
+      ],
+      "assumptions": [
+        "Metal loss is general and continues at a constant rate.",
+        "All measurements are at the same location and are corrected for temperature and coatings.",
+        "The higher of the available rates is used, which is the cautious choice; the inspector may select the rate that best reflects current conditions."
+      ],
+      "limitations": [
+        "Not for pitting, cracking, erosion at one spot or corrosion under insulation, where one reading does not represent the component.",
+        "The next inspection is due at the lesser of half the remaining life and the maximum interval the inspection code gives for the piping class; that maximum is not included here.",
+        "Measurement error matters when the loss between readings is small: a 0.1 mm error over one year is a 0.1 mm/year error in the rate."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API 570, 'Piping Inspection Code: In-service Inspection, Rating, Repair, and Alteration of Piping Systems' — corrosion rate and remaining life",
+          "license_status": "method_cited",
+          "note": "Remaining life = (t_actual − t_required)/corrosion rate, with a long-term rate from the initial thickness and a short-term rate from the previous measurement. Written from memory of the code's definitions; the code was not read. Its inspection-interval limits by piping class are not reproduced: half the remaining life is returned, and the code's maximum interval must be applied by the user."
+        }
+      ],
+      "related": [
+        "mechanical/P-201",
+        "mechanical/P-202",
+        "mechanical/P-208"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-239.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-239-corrosion-remaining-life",
+      "guidance": "Use this after a thickness survey to turn readings into a corrosion rate and the years left before the pipe reaches its minimum required thickness. Give the required thickness from P-201 or the owner's structural minimum. Half the remaining life is the usual basis for the next inspection date.",
+      "updated": "2026-12-15T10:52:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 77,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/77"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-239-V1"
     },
     {
       "id": "mechanical/P-301",
@@ -31117,7 +31340,7 @@
       "group": "insulation",
       "slug": "p-805-thickness-for-heat-loss",
       "guidance": "Use this to size insulation from a heat loss limit, given per metre of pipe or per square metre of surface as insulation standards do. Use the design wind speed. Compare with the burn-protection (P-803) and condensation (P-804) thicknesses and use the largest.",
-      "updated": "2026-12-15T10:43:28+00:00",
+      "updated": "2026-12-15T10:47:34+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -31875,7 +32098,7 @@
       "group": "insulation",
       "slug": "p-809-cooling-freezing-time",
       "guidance": "Use this to find how long a shut-in line can stand before the liquid reaches a critical temperature or starts to freeze solid, for frost protection and for deciding whether tracing is needed. Use the lowest ambient temperature and the design wind. Small lines are the critical ones.",
-      "updated": "2026-12-15T10:43:28+00:00",
+      "updated": "2026-12-15T10:47:34+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -32204,7 +32427,7 @@
       "group": "insulation",
       "slug": "p-810-heat-tracing-power",
       "guidance": "Use this for the watts per metre an electric heating cable must deliver to hold a line at temperature in the coldest design weather. Give the design wind speed and a safety factor, and the cable output at the maintain temperature to get the number of passes.",
-      "updated": "2026-12-15T10:43:28+00:00",
+      "updated": "2026-12-15T10:47:34+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -33718,6 +33941,475 @@
         }
       ],
       "featured_case": "P-911-V1"
+    },
+    {
+      "id": "mechanical/P-913",
+      "name": "Relief valve inlet line pressure loss (3 % rule)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Non-recoverable pressure loss in the line between the protected equipment and a pressure relief valve at the valve's rated capacity, Δp = K·ρ·v²/2, as a percentage of the set pressure, compared with the 3 % limit used to avoid valve chatter.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "set_pressure",
+          "description": "Set pressure of the valve, gauge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_set",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{\\mathrm{set}}"
+        },
+        {
+          "name": "rated_mass_flow",
+          "description": "Rated (stamped) capacity of the valve at its actual orifice area, not the required relieving rate. For a modulating pilot valve the required rate may be used.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "density",
+          "description": "Density of the fluid in the inlet line at relieving conditions (mechanical/P-401 for a gas). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the inlet line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "resistance_coefficient",
+          "description": "Total resistance coefficient of the inlet line referred to its inside diameter: entrance (0.5 for a sharp-edged nozzle) plus f·L/D plus fittings and any block valve or rupture disc.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "allowable_loss",
+          "description": "Allowable inlet loss as a percentage of the set pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_allow",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10.0,
+            "unit": "percent"
+          },
+          "default": {
+            "value": 3.0,
+            "reason": "the 3 % limit of common practice (API 520 Part II)",
+            "unit": "percent"
+          },
+          "symbol_latex": "x_{\\mathrm{allow}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "inlet_pressure_loss",
+          "description": "Non-recoverable loss in the inlet line.",
+          "unit": "kPa",
+          "symbol": "Δp_in",
+          "symbol_latex": "\\Delta p_{\\mathrm{in}}"
+        },
+        {
+          "name": "loss_percent",
+          "description": "Loss as a percentage of the set pressure.",
+          "unit": "percent",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "allowable_pressure_loss",
+          "description": "Allowable loss.",
+          "unit": "kPa",
+          "symbol": "Δp_allow",
+          "symbol_latex": "\\Delta p_{\\mathrm{allow}}"
+        },
+        {
+          "name": "velocity",
+          "description": "Velocity in the inlet line.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "maximum_resistance_coefficient",
+          "description": "Largest total K that meets the limit at this flow and diameter.",
+          "unit": "1",
+          "symbol": "K_max",
+          "symbol_latex": "K_{\\max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "v = W/(ρ·π·d²/4)",
+          "latex": "v = \\frac{W}{\\rho\\,\\pi d^2/4}"
+        },
+        {
+          "text": "Δp_in = K·ρ·v²/2",
+          "latex": "\\Delta p_{\\mathrm{in}} = K\\,\\frac{\\rho\\,v^2}{2}"
+        },
+        {
+          "text": "x = 100·Δp_in/P_set",
+          "latex": "x = 100\\,\\frac{\\Delta p_{\\mathrm{in}}}{P_{\\mathrm{set}}}"
+        },
+        {
+          "text": "K_max = K·Δp_allow/Δp_in",
+          "latex": "K_{\\max} = K\\,\\frac{\\Delta p_{\\mathrm{allow}}}{\\Delta p_{\\mathrm{in}}}"
+        }
+      ],
+      "assumptions": [
+        "Constant density along the inlet line.",
+        "The flow is the rated capacity of the valve, which is larger than the required relieving rate.",
+        "Only the non-recoverable loss counts; the static-to-velocity conversion is recovered at the valve."
+      ],
+      "limitations": [
+        "Meeting the 3 % rule does not by itself guarantee stable operation; acoustic effects in long inlet lines are not covered.",
+        "Where several valves share an inlet line, use the sum of their rated capacities in the common part.",
+        "Not for two-phase or flashing flow in the inlet line."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 520 Part II, 'Sizing, Selection, and Installation of Pressure-relieving Devices: Installation' — inlet piping pressure loss",
+          "license_status": "method_cited",
+          "note": "The widely used rule limits the non-recoverable pressure loss between the protected equipment and the valve inlet, at the rated capacity of the valve, to 3 % of the set pressure, to avoid chatter. Quoted from memory of common practice; the standard was not read, and recent editions allow an engineering analysis as an alternative. The limit is an input with 3 % as its default."
+        },
+        {
+          "title": "Darcy-Weisbach loss with a total resistance coefficient, Δp = K·ρ·v²/2",
+          "license_status": "public_domain",
+          "note": "K is the sum of the entrance loss, f·L/D of the inlet pipe and the fittings (mechanical/P-304, P-309, P-311). Density is taken as constant along the inlet line, which is accurate while the loss is a few percent of the absolute pressure."
+        }
+      ],
+      "related": [
+        "mechanical/P-901",
+        "mechanical/P-309",
+        "mechanical/P-401",
+        "mechanical/P-915"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-913.yaml"
+      },
+      "group": "pressure-relief",
+      "slug": "p-913-relief-inlet-loss",
+      "guidance": "Use this to check the line between a vessel and its relief valve against the 3 % inlet loss rule. Use the valve's rated capacity, not the required rate, and add up the entrance, pipe friction and fittings into one resistance coefficient.",
+      "updated": "2026-12-15T10:52:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 77,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/77"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-913-V1"
+    },
+    {
+      "id": "mechanical/P-915",
+      "name": "Relief valve reaction force (gas, open discharge)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Reaction force on a relief valve or its tailpipe discharging gas or vapour to atmosphere: momentum W·v_e plus the pressure term (p_e − p_atm)·A at the exit, with sonic or subsonic exit conditions worked out from the flow, and a design force with a dynamic load factor.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass_flow",
+          "description": "Required relieving rate, from the governing relief scenario.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "relieving_temperature",
+          "description": "Stagnation temperature of the gas at the valve inlet while relieving.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{0}"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas (air 28.96, nitrogen 28.01, methane 16.04, steam 18.02, hydrogen 2.016, carbon dioxide 44.01 g/mol). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "Ratio of specific heats k = cp/cv (isentropic exponent) at flowing conditions: about 1.40 for air, nitrogen and hydrogen, 1.31 for methane, 1.30 for steam and carbon dioxide. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.67,
+            "unit": "1",
+            "reason": "1.67 is the value of a monatomic ideal gas, the highest that occurs."
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "exit_diameter",
+          "description": "Inside diameter at the point of discharge to atmosphere: the tailpipe end, or the valve outlet if there is no tailpipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{e}"
+        },
+        {
+          "name": "dynamic_load_factor",
+          "description": "Factor on the steady force for the sudden opening of the valve.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "DLF",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "the upper bound for a suddenly applied load on an elastic system; a lower value needs the opening time and the natural period of the installation",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{DLF}"
+        },
+        {
+          "name": "atmospheric_pressure",
+          "description": "Absolute pressure of the surroundings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_atm",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 110.0,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "standard atmosphere at sea level",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{\\mathrm{atm}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reaction_force",
+          "description": "Steady reaction force, opposite to the discharge direction.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "design_force",
+          "description": "Reaction force times the dynamic load factor.",
+          "unit": "kN",
+          "symbol": "F_d",
+          "symbol_latex": "F_d"
+        },
+        {
+          "name": "exit_velocity",
+          "description": "Gas velocity at the exit.",
+          "unit": "m/s",
+          "symbol": "v_e",
+          "symbol_latex": "v_{e}"
+        },
+        {
+          "name": "exit_pressure",
+          "description": "Static gauge pressure at the exit plane.",
+          "unit": "kPa",
+          "symbol": "p_e",
+          "symbol_latex": "p_{e}"
+        },
+        {
+          "name": "exit_mach_number",
+          "description": "Mach number at the exit.",
+          "unit": "1",
+          "symbol": "Ma_e",
+          "symbol_latex": "\\mathrm{Ma}_e"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "momentum_force",
+          "description": "Momentum part W·v_e.",
+          "unit": "kN",
+          "symbol": "F_m",
+          "symbol_latex": "F_{m}"
+        },
+        {
+          "name": "pressure_force",
+          "description": "Pressure part (p_e − p_atm)·A.",
+          "unit": "kN",
+          "symbol": "F_p",
+          "symbol_latex": "F_{p}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F = W·v_e + (p_e − p_atm)·A",
+          "latex": "F = W\\,v_e + (p_e - p_{\\mathrm{atm}})\\,A"
+        },
+        {
+          "text": "Sonic exit: v_e = √(2·k·R·T_0/((k + 1)·M)),   p_e = (W/A)·√(2·R·T_0/(k·(k + 1)·M))",
+          "latex": "v_e = \\sqrt{\\frac{2\\,k\\,R\\,T_0}{(k + 1)\\,M}}, \\quad p_e = \\frac{W}{A}\\sqrt{\\frac{2\\,R\\,T_0}{k\\,(k + 1)\\,M}} \\quad \\text{(sonic exit)}"
+        },
+        {
+          "text": "Subsonic exit (p_e = p_atm): v_e from W/A = p_atm·M·v_e/(R·T_e), T_e = T_0 − v_e²·(k − 1)·M/(2·k·R)",
+          "latex": "\\frac{W}{A} = \\frac{p_{\\mathrm{atm}}\\,M\\,v_e}{R\\,T_e}, \\quad T_e = T_0 - \\frac{v_e^2\\,(k - 1)\\,M}{2\\,k\\,R} \\quad \\text{(subsonic exit)}"
+        },
+        {
+          "text": "F_d = DLF·F",
+          "latex": "F_d = DLF\\cdot F"
+        }
+      ],
+      "assumptions": [
+        "Ideal gas, adiabatic flow with no heat loss between the valve inlet and the exit.",
+        "The discharge is a single jet to atmosphere, steady at the given flow.",
+        "The force acts along the axis of the exit, opposite to the flow."
+      ],
+      "limitations": [
+        "Gas and vapour only. Liquid and two-phase discharges need their own momentum calculation.",
+        "For a closed discharge system (flare header) there is no steady unbalanced force of this kind; transient forces during opening need a dynamic analysis.",
+        "Use the rated capacity of the valve rather than the required rate for the mechanical design.",
+        "Does not check the bending stress in the inlet nozzle or the support design."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Momentum balance on the discharge: F = W·v_e + (p_e − p_atm)·A, with the exit state from adiabatic ideal-gas flow",
+          "license_status": "own_derivation",
+          "note": "If the exit is sonic, T_e = 2·T_0/(k + 1), v_e = √(2·k·R·T_0/((k + 1)·M)) and p_e = (W/A)·√(R·T_e/(k·M)). If that pressure is below atmospheric the exit is subsonic at atmospheric pressure and the velocity follows from continuity and the energy equation. In the sonic case this is the open-discharge formula of API 520 Part II, F = 129·W·√(k·T/((k + 1)·M)) + 0.1·A·P in SI units (129 = √(2R)), which was quoted from memory and not read. ASME B31.1 Nonmandatory Appendix II, which applies a dynamic load factor, was not read either."
+        }
+      ],
+      "related": [
+        "mechanical/P-901",
+        "mechanical/P-913",
+        "mechanical/P-404",
+        "mechanical/P-505"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 3,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-915.yaml"
+      },
+      "group": "pressure-relief",
+      "slug": "p-915-relief-reaction-force",
+      "guidance": "Use this for the thrust on a relief valve and its supports when it discharges gas or vapour straight to atmosphere. Give the diameter at the point of discharge and the valve's rated capacity. The design force includes a dynamic load factor for the sudden opening.",
+      "updated": "2026-12-15T10:52:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 77,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/77"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-915-V1"
     },
     {
       "id": "mechanical/W-01",

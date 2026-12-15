@@ -1930,3 +1930,94 @@ def test_p810_exact_multiple_does_not_add_a_pass():
 def test_p810_still_air_is_flagged():
     result = api.run_calculation("mechanical/P-810", {**_TRACED, "wind_speed": "0 m/s"})
     assert "still_air_assumed" in {w["code"] for w in result["warnings"]}
+
+
+_INLET = {
+    "set_pressure": "1000 kPa",
+    "rated_mass_flow": "20000 kg/h",
+    "density": "12 kg/m**3",
+    "inside_diameter": "77.9 mm",
+    "resistance_coefficient": "0.5",
+}
+
+
+def test_p913_maximum_k_sits_exactly_on_the_limit():
+    out = _values(api.run_calculation("mechanical/P-913", _INLET))
+    at = api.run_calculation(
+        "mechanical/P-913", {**_INLET, "resistance_coefficient": str(out["maximum_resistance_coefficient"])}
+    )
+    assert _values(at)["loss_percent"] == pytest.approx(3.0, rel=1e-12)
+
+
+def test_p913_loss_scales_with_the_fourth_power_of_diameter():
+    base = _values(api.run_calculation("mechanical/P-913", _INLET))["inlet_pressure_loss"]
+    double = _values(api.run_calculation("mechanical/P-913", {**_INLET, "inside_diameter": "155.8 mm"}))
+    assert double["inlet_pressure_loss"] == pytest.approx(base / 16.0, rel=1e-12)
+
+
+_DISCHARGE = {
+    "mass_flow": "20000 kg/h",
+    "relieving_temperature": "200 degC",
+    "molar_mass": "28.96 g/mol",
+    "heat_capacity_ratio": "1.4",
+    "exit_diameter": "102.3 mm",
+}
+
+
+def test_p915_sonic_case_matches_the_api_520_si_formula():
+    out = _values(api.run_calculation("mechanical/P-915", _DISCHARGE))
+    w, t, k, m = 20000 / 3600, 473.15, 1.4, 28.96
+    area_mm2 = math.pi / 4 * 102.3**2
+    api_force = 129 * w * math.sqrt(k * t / ((k + 1) * m)) + 0.1 * area_mm2 * out["exit_pressure"] / 100.0
+    assert out["reaction_force"] * 1e3 == pytest.approx(api_force, rel=5e-4)
+
+
+def test_p915_force_is_continuous_where_the_exit_turns_subsonic():
+    # find the diameter at which the sonic exit pressure equals atmospheric
+    w, t0, k, rs = 20000 / 3600, 473.15, 1.4, 8.314462618 / 0.02896
+    area = w * math.sqrt(rs * 2 * t0 / (k + 1) / k) / 101325.0
+    d = math.sqrt(4 * area / math.pi) * 1e3
+    below = _values(api.run_calculation("mechanical/P-915", {**_DISCHARGE, "exit_diameter": f"{d * 0.9999} mm"}))
+    above = _values(api.run_calculation("mechanical/P-915", {**_DISCHARGE, "exit_diameter": f"{d * 1.0001} mm"}))
+    assert below["exit_mach_number"] == 1.0 and above["exit_mach_number"] < 1.0
+    assert above["reaction_force"] == pytest.approx(below["reaction_force"], rel=1e-3)
+    assert above["exit_mach_number"] == pytest.approx(1.0, abs=1e-3)
+
+
+def test_p239_given_rate_governs_when_highest():
+    out = _values(
+        api.run_calculation(
+            "mechanical/P-239",
+            {
+                "actual_thickness": "6.8 mm",
+                "required_thickness": "4.5 mm",
+                "initial_thickness": "8.2 mm",
+                "years_since_initial": "14 year",
+                "corrosion_rate": "0.23 mm/year",
+            },
+        )
+    )
+    assert out["governing_rate"] == pytest.approx(0.23)
+    assert out["remaining_life"] == pytest.approx(10.0, rel=1e-12)
+
+
+def test_p239_no_metal_loss_returns_no_life():
+    result = api.run_calculation(
+        "mechanical/P-239",
+        {
+            "actual_thickness": "6.8 mm",
+            "required_thickness": "4.5 mm",
+            "previous_thickness": "6.7 mm",
+            "years_since_previous": "4 year",
+        },
+    )
+    codes = {w["code"] for w in result["warnings"]}
+    assert {"thickness_increased", "no_measurable_corrosion"} <= codes
+    assert "remaining_life" not in _values(result)
+
+
+def test_p239_half_given_pair_is_rejected():
+    result = api.run_calculation(
+        "mechanical/P-239", {"actual_thickness": "6.8 mm", "required_thickness": "4.5 mm", "previous_thickness": "7 mm"}
+    )
+    assert result["status"] == "error" and result["error"]["code"] == "missing_input"
