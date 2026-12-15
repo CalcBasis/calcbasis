@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 272,
+    "available": 273,
     "hosted": 35,
     "planned": 0
   },
@@ -31095,7 +31095,7 @@
       "group": "liquid-flow",
       "slug": "p-329-economic-pipe-diameter",
       "guidance": "Use this at the start of line sizing for a pumped line that runs many hours a year, to see where pumping energy and pipe cost balance. Get the cost exponent from two quotations for neighbouring sizes. Round to a standard size and then check velocity, NPSH and surge.",
-      "updated": "2026-12-15T20:35:34+00:00",
+      "updated": "2026-12-15T20:41:30+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -47755,7 +47755,7 @@
       "group": "pipe-supports",
       "slug": "p-706-hanger-rod-capacity",
       "guidance": "Use this to pick or check the threaded rod of a pipe hanger from the hanger load. Give the allowable stress of the governing code or hanger standard for the rod material and temperature. The clamp, the beam attachment and the structure have their own ratings.",
-      "updated": "2026-12-15T20:35:34+00:00",
+      "updated": "2026-12-15T20:41:30+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -56673,7 +56673,7 @@
       "assumptions": [
         "Single-phase gas or vapour at constant temperature along the pipe, with constant Z.",
         "The temperature given is that in the discharge pipe, downstream of the valve.",
-        "One pipe size from the valve outlet to the exit. For a pipe with size changes, run each section from the exit backwards, using the upstream pressure of one as the outlet pressure of the next."
+        "One pipe size from the valve outlet to the exit. For a pipe with size changes or a header that collects several flows, use mechanical/P-918."
       ],
       "limitations": [
         "Isothermal flow is the usual conservative simplification; an adiabatic (Fanno) calculation, mechanical/P-406, gives slightly lower back pressure.",
@@ -56698,7 +56698,8 @@
         "mechanical/P-405",
         "mechanical/P-901",
         "mechanical/P-913",
-        "mechanical/P-915"
+        "mechanical/P-915",
+        "mechanical/P-918"
       ],
       "available_versions": [
         "1.0.0"
@@ -56715,8 +56716,21 @@
       "group": "pressure-relief",
       "slug": "p-914-relief-outlet-back-pressure",
       "guidance": "Use this to check a relief valve tail pipe: it gives the back pressure the flow builds up at the valve outlet. Enter the valve's rated capacity, not the required load. Above 10 % of set pressure a conventional valve can chatter or lose capacity.",
-      "updated": "2026-12-15T11:19:26+00:00",
+      "updated": "2026-12-15T20:48:02+00:00",
       "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "maintenance",
+          "summary": "Points to mechanical/P-918 for pipes with size changes and for headers; results unchanged.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 130,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/130"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -57363,6 +57377,310 @@
         }
       ],
       "featured_case": "P-916-V1"
+    },
+    {
+      "id": "mechanical/P-918",
+      "name": "Flare header back pressure and Mach number",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure profile of a flare or vent header made of several sections with different diameters and flows, by isothermal compressible flow worked back from the flare end: back pressure at the far end, pressure and Mach number at both ends of every section, and choking at size changes.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "sections",
+          "description": "Header sections along one path, listed from the flare or vent end upstream to the relief device of interest. Start a new section at every change of diameter and every branch connection.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "inside_diameter",
+              "description": "Inside diameter.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              }
+            },
+            {
+              "name": "length",
+              "description": "Length.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m"
+              }
+            },
+            {
+              "name": "mass_flow",
+              "description": "Flow in this section for the relief scenario considered: the sum of the loads of all devices discharging through it.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "kg/h",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kg/h"
+              }
+            },
+            {
+              "name": "friction_factor",
+              "description": "Darcy friction factor (mechanical/P-303); flare headers run fully turbulent.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "soft_min": 0.008,
+                "soft_max": 0.06,
+                "unit": "1",
+                "reason": "Darcy friction factors of commercial pipe in turbulent flow lie in this range; a value four times smaller suggests a Fanning factor was given."
+              }
+            },
+            {
+              "name": "fittings_k",
+              "description": "Sum of resistance coefficients of bends, tees and size changes in this section, referred to its own diameter; 0 if none.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 30
+        },
+        {
+          "name": "outlet_pressure",
+          "description": "Absolute pressure at the downstream end of the first section: atmospheric pressure for an open vent, or the pressure at the flare stack base or knock-out drum including the tip and seal losses given by the flare maker. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_0",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{0}"
+        },
+        {
+          "name": "temperature",
+          "description": "Gas temperature at flowing conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas (air 28.96, nitrogen 28.01, methane 16.04, steam 18.02, hydrogen 2.016, carbon dioxide 44.01 g/mol). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "compressibility_factor",
+          "description": "Compressibility factor Z at flowing conditions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.2,
+            "soft_max": 1.5,
+            "unit": "1",
+            "reason": "Z of common gases lies between about 0.2 and 1.5; check the value."
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal gas; within about 2 % for air and nitrogen up to 2 MPa at ambient temperature, but natural gas, carbon dioxide and steam near saturation need a real Z",
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "Ratio of specific heats k = cp/cv (isentropic exponent) at flowing conditions: about 1.40 for air, nitrogen and hydrogen, 1.31 for methane, 1.30 for steam and carbon dioxide. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.67,
+            "unit": "1",
+            "reason": "1.67 is the value of a monatomic ideal gas, the highest that occurs."
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "mach_limit",
+          "description": "Highest Mach number accepted by the project. Optional: when given, sections above it are named in a warning. The standard sets no single figure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Ma_lim",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.0,
+            "unit": "1",
+            "reason": "Subsonic limits are meant; 0.5 for headers and 0.7 for tail pipes are common."
+          },
+          "symbol_latex": "\\mathrm{Ma}_{\\mathrm{lim}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "upstream_pressure",
+          "description": "Absolute pressure at the upstream end of the last section.",
+          "unit": "kPa",
+          "symbol": "p_N",
+          "symbol_latex": "p_{N}"
+        },
+        {
+          "name": "pressure_rise",
+          "description": "Pressure at the far end above the outlet pressure.",
+          "unit": "kPa",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "max_mach_number",
+          "description": "Highest Mach number, found at the downstream end of a section.",
+          "unit": "",
+          "symbol": "Ma_max",
+          "symbol_latex": "\\mathrm{Ma}_{\\max}"
+        },
+        {
+          "name": "max_mach_section",
+          "description": "Number of the section where the Mach number is highest.",
+          "unit": "",
+          "symbol": "n_Ma",
+          "symbol_latex": "n_{\\mathrm{Ma}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "first_section_inlet_pressure",
+          "description": "Absolute pressure at the upstream end of the first section.",
+          "unit": "kPa",
+          "symbol": "p_1",
+          "symbol_latex": "p_{1}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "G_i = 4·W_i/(π·D_i²)",
+          "latex": "G_i = \\frac{4 W_i}{\\pi D_i^2}"
+        },
+        {
+          "text": "p_out,i = max(p_in,i−1, G_i·√(Z·R·T/M)), p_in,0 = p_0",
+          "latex": "p_{\\mathrm{out},i} = \\max\\left(p_{\\mathrm{in},i-1},\\; G_i\\sqrt{\\frac{Z R T}{M}}\\right),\\quad p_{\\mathrm{in},0} = p_0"
+        },
+        {
+          "text": "p_in,i² − p_out,i² = G_i²·(Z·R·T/M)·(f_i·L_i/D_i + ΣK_i + 2·ln(p_in,i/p_out,i))",
+          "latex": "p_{\\mathrm{in},i}^2 - p_{\\mathrm{out},i}^2 = G_i^2\\,\\frac{Z R T}{M}\\left(\\frac{f_i L_i}{D_i} + \\Sigma K_i + 2\\ln\\frac{p_{\\mathrm{in},i}}{p_{\\mathrm{out},i}}\\right)"
+        },
+        {
+          "text": "Ma = (G_i/p)·√(Z·R·T/(k·M))",
+          "latex": "\\mathrm{Ma} = \\frac{G_i}{p}\\sqrt{\\frac{Z R T}{k M}}"
+        },
+        {
+          "text": "Δp = p_in,N − p_0",
+          "latex": "\\Delta p = p_{\\mathrm{in},N} - p_0"
+        }
+      ],
+      "assumptions": [
+        "Single-phase gas or vapour at one temperature, molar mass and Z for the whole header: use the mixed values of the combined stream for the scenario.",
+        "The sections form one path from the outlet to one device; side branches enter only through the flow carried by each section.",
+        "Static pressure is continuous at a size change or branch unless a resistance coefficient is given for it or the upstream section chokes."
+      ],
+      "limitations": [
+        "Isothermal flow is the customary simplification and slightly overstates the pressure compared with adiabatic flow (mechanical/P-406).",
+        "Streams of different temperature or composition joining along the header change T and M from section to section; that is not modelled here.",
+        "Two-phase flow, liquid hold-up and the flare tip, seal and stack pressure drop are not covered.",
+        "The back pressure of a particular relief valve also includes its own tail pipe (mechanical/P-914), run with this result as its outlet pressure."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Isothermal compressible flow applied section by section from the header outlet upstream",
+          "license_status": "own_derivation",
+          "note": "Each section obeys p_in² − p_out² = G²·(Z·R·T/M)·(f·L/D + ΣK + 2·ln(p_in/p_out)), the relation of mechanical/P-405 and P-914. The inlet pressure of one section is the pressure the next section upstream discharges into. Where the flux of a section exceeds what that pressure can pass, its exit stays at the isothermal choking pressure G·√(Z·R·T/M). The Mach number (G/p)·√(Z·R·T/(k·M)) with W in kg/h, p in kPa, d in m and M in kg/kmol reduces to 3.225e-5·(W/(p·d²))·√(Z·T/(k·M))."
+        },
+        {
+          "title": "API Standard 521: sizing of flare headers and disposal system piping",
+          "license_status": "method_cited",
+          "note": "Source of the practice of sizing flare headers by isothermal flow, starting from the known pressure at the flare tip or stack base and working back to each relief device, and of checking the Mach number at the end of each section; the standard prints the Mach number expression with the coefficient 3.23e-5. Quoted from general knowledge of the standard, not read. The standard gives no single Mach limit; values of about 0.5 for headers and 0.7 for tail pipes are common company practice, which is why the limit here is an input."
+        }
+      ],
+      "related": [
+        "mechanical/P-405",
+        "mechanical/P-406",
+        "mechanical/P-914",
+        "mechanical/P-901"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-918.yaml"
+      },
+      "group": "pressure-relief",
+      "slug": "p-918-flare-header-back-pressure",
+      "guidance": "Use this to size a flare or vent header for one relief scenario: list the sections from the flare end back to the device, each with the flow it carries. The result is the pressure the device's tail pipe discharges into, and where the Mach number is highest.",
+      "updated": "2026-12-15T20:48:02+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 130,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/130"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-918-V1"
     },
     {
       "id": "mechanical/W-01",
