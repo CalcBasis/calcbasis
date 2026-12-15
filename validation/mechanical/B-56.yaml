@@ -1,0 +1,88 @@
+calculation: mechanical/B-56
+cases:
+  - id: B-56-P1
+    title: Class 10.9, M12
+    kind: published
+    source: >-
+      TR Fastenings knowledge base, "Mechanical properties, steel screws and bolts, ISO 898-1": class 10.9
+      has minimum tensile strength 1040 MPa, minimum 0.2 % proof strength 940 MPa and stress under proof
+      load 830 MPa. Loads by hand for A_s = 84.3 mm²: 1040 x 84.3 = 87,672 N and 830 x 84.3 = 69,969 N.
+    inputs:
+      property_class: "10.9"
+      nominal_diameter: {value: 12, unit: mm}
+      stress_area: {value: 84.3, unit: mm**2}
+    expect:
+      warnings: [yield_definition]
+      results:
+        min_tensile_strength: {value: 1040, unit: MPa, rel_tol: 1.0e-12}
+        min_yield_strength: {value: 940, unit: MPa, rel_tol: 1.0e-12}
+        proof_stress: {value: 830, unit: MPa, rel_tol: 1.0e-12}
+        min_tensile_load: {value: 87.672, unit: kN, rel_tol: 1.0e-9}
+        proof_load: {value: 69.969, unit: kN, rel_tol: 1.0e-9}
+  - id: B-56-P2
+    title: Class 8.8 above 16 mm (M20)
+    kind: published
+    source: >-
+      Same summary: class 8.8 above 16 mm has minimum tensile strength 830 MPa, minimum 0.2 % proof strength
+      660 MPa and stress under proof load 600 MPa. Proof load by hand for A_s = 245 mm²: 600 x 245 = 147,000 N.
+    inputs:
+      property_class: "8.8"
+      nominal_diameter: {value: 20, unit: mm}
+      stress_area: {value: 245, unit: mm**2}
+    expect:
+      results:
+        min_tensile_strength: {value: 830, unit: MPa, rel_tol: 1.0e-12}
+        min_yield_strength: {value: 660, unit: MPa, rel_tol: 1.0e-12}
+        proof_stress: {value: 600, unit: MPa, rel_tol: 1.0e-12}
+        proof_load: {value: 147, unit: kN, rel_tol: 1.0e-9}
+  - id: B-56-P3
+    title: Class 4.8, no stress area
+    kind: published
+    source: >-
+      Same summary: class 4.8 has minimum tensile strength 420 MPa, minimum yield value 340 MPa and stress
+      under proof load 310 MPa.
+    inputs:
+      property_class: "4.8"
+    expect:
+      results:
+        min_tensile_strength: {value: 420, unit: MPa, rel_tol: 1.0e-12}
+        min_yield_strength: {value: 340, unit: MPa, rel_tol: 1.0e-12}
+        proof_stress: {value: 310, unit: MPa, rel_tol: 1.0e-12}
+  - id: B-56-V1
+    title: Class 8.8 at exactly 16 mm uses the lower row
+    kind: boundary
+    source: "The change of row is above 16 mm, so M16 keeps 800 / 640 / 580 MPa."
+    inputs:
+      property_class: "8.8"
+      nominal_diameter: {value: 16, unit: mm}
+    expect:
+      results:
+        min_tensile_strength: {value: 800, unit: MPa, rel_tol: 1.0e-12}
+        min_yield_strength: {value: 640, unit: MPa, rel_tol: 1.0e-12}
+        proof_stress: {value: 580, unit: MPa, rel_tol: 1.0e-12}
+  - id: B-56-V2
+    title: Class 12.9 carries the caution warning
+    kind: hand_calculation
+    source: "1220 / 1100 / 970 MPa; ratio 970 / 1100 = 0.881818."
+    inputs:
+      property_class: "12.9"
+    expect:
+      warnings: [yield_definition, class_12_9_caution]
+      results:
+        min_tensile_strength: {value: 1220, unit: MPa, rel_tol: 1.0e-12}
+        min_yield_strength: {value: 1100, unit: MPa, rel_tol: 1.0e-12}
+        proof_stress: {value: 970, unit: MPa, rel_tol: 1.0e-12}
+        proof_to_yield_ratio: {value: 0.881818, unit: "1", rel_tol: 1.0e-5}
+  - id: B-56-V3
+    title: Class 8.8 without a diameter is refused
+    kind: reject
+    inputs:
+      property_class: "8.8"
+    expect_error: missing_input
+  - id: B-56-V4
+    title: Class 9.8 above 16 mm is refused
+    kind: reject
+    inputs:
+      property_class: "9.8"
+      nominal_diameter: {value: 20, unit: mm}
+    expect_error: out_of_scope
