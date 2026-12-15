@@ -1,0 +1,79 @@
+calculation: mechanical/P-420
+cases:
+  - id: P-420-V1
+    title: 50 km of 700 mm line flowing between 7000 and 5000 kPa
+    kind: hand_calculation
+    source: >-
+      V = π/4 x 0.7² x 50 000 = 19 242.26 m³. p_avg = (2/3)(7000 + 5000 − 7000 x 5000/12 000) = 6055.556 kPa; a
+      numerical average of p(x) = √(p₁² − (p₁² − p₂²)·x/L) over 100 000 slices gives 6055.556 kPa. At 15 °C and
+      Z = 0.88, referred to 15 °C and 101.325 kPa: V_n = 19 242.26 x (6055.556/101.325)/0.88 = 1 306 805 m³.
+      With M = 18 g/mol: m = 6 055 556 x 19 242.26 x 0.018/(0.88 x 8.314463 x 288.15) = 994 826 kg.
+    inputs:
+      inside_diameter: {value: 700, unit: mm}
+      length: {value: 50, unit: km}
+      inlet_pressure: {value: 7000, unit: kPa}
+      outlet_pressure: {value: 5000, unit: kPa}
+      temperature: {value: 15, unit: degC}
+      compressibility_factor: {value: 0.88, unit: "1"}
+      reference_conditions: standard_15C_101.325kPa
+      molar_mass: {value: 18, unit: g/mol}
+    expect:
+      no_warnings: true
+      results:
+        geometric_volume: {value: 19242.26, unit: m**3, rel_tol: 1.0e-6}
+        average_pressure: {value: 6055.556, unit: kPa, rel_tol: 1.0e-6}
+        standard_volume: {value: 1306805, unit: m**3, rel_tol: 1.0e-6}
+        gas_mass: {value: 994826, unit: kg, rel_tol: 1.0e-6}
+  - id: P-420-V2
+    title: Shut-in 2 km section of 12 inch line at 4000 kPa
+    kind: hand_calculation
+    source: >-
+      V = π/4 x 0.3048² x 2000 = 145.9318 m³. Uniform pressure 4000 kPa, 10 °C, Z = 0.92, referred to 0 °C and
+      101.325 kPa: V_n = 145.9318 x (4000/101.325) x (273.15/283.15)/0.92 = 6040.74 m³. Methane, 16.04 g/mol:
+      m = 4 000 000 x 145.9318 x 0.01604/(0.92 x 8.314463 x 283.15) = 4322.90 kg.
+    inputs:
+      inside_diameter: {value: 304.8, unit: mm}
+      length: {value: 2, unit: km}
+      inlet_pressure: {value: 4000, unit: kPa}
+      temperature: {value: 10, unit: degC}
+      compressibility_factor: {value: 0.92, unit: "1"}
+      reference_conditions: normal_0C_101.325kPa
+      molar_mass: {value: 16.04, unit: g/mol}
+    expect:
+      no_warnings: true
+      results:
+        average_pressure: {value: 4000, unit: kPa, rel_tol: 1.0e-12}
+        standard_volume: {value: 6040.74, unit: m**3, rel_tol: 1.0e-6}
+        gas_mass: {value: 4322.90, unit: kg, rel_tol: 1.0e-6}
+  - id: P-420-B1
+    title: Equal end pressures give the same result as a shut-in section
+    kind: boundary
+    source: >-
+      With p₂ = p₁ = 7000 kPa the average is (2/3)(14 000 − 3500) = 7000 kPa. 19 242.26 m³ at 15 °C, Z = 0.86,
+      referred to 20 °C and 101.325 kPa: V_n = 19 242.26 x (7000/101.325) x (293.15/288.15)/0.86 = 1 572 571 m³.
+    inputs:
+      inside_diameter: {value: 700, unit: mm}
+      length: {value: 50, unit: km}
+      inlet_pressure: {value: 7000, unit: kPa}
+      outlet_pressure: {value: 7000, unit: kPa}
+      temperature: {value: 15, unit: degC}
+      compressibility_factor: {value: 0.86, unit: "1"}
+      reference_conditions: standard_20C_101.325kPa
+    expect:
+      no_warnings: true
+      results:
+        average_pressure: {value: 7000, unit: kPa, rel_tol: 1.0e-12}
+        standard_volume: {value: 1572571, unit: m**3, rel_tol: 1.0e-6}
+  - id: P-420-R1
+    title: Outlet pressure above inlet pressure
+    kind: reject
+    source: The higher pressure must be given as the inlet pressure.
+    inputs:
+      inside_diameter: {value: 700, unit: mm}
+      length: {value: 50, unit: km}
+      inlet_pressure: {value: 5000, unit: kPa}
+      outlet_pressure: {value: 7000, unit: kPa}
+      temperature: {value: 15, unit: degC}
+      compressibility_factor: {value: 0.88, unit: "1"}
+      reference_conditions: standard_15C_101.325kPa
+    expect_error: invalid_value
