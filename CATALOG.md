@@ -2330,7 +2330,7 @@ Related: `mechanical/B-28`, `mechanical/B-29`, `mechanical/W-16`, `mechanical/W-
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#40](https://github.com/CalcBasis/calcbasis/pull/40))
 
 ## mechanical/B-56
 
