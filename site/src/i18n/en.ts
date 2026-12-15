@@ -5,7 +5,7 @@ export default {
     description:
       'CalcBasis is an open-source engineering calculation engine with an MCP server. Results carry units, validity checks and cited sources. Early development.',
   },
-  nav: { checks: 'Checks', scope: 'Scope', open: 'Open core', github: 'GitHub' },
+  nav: { calculations: 'Calculations', checks: 'Checks', errata: 'Errata', github: 'GitHub' },
   hero: {
     status: 'Status: early development · no release yet',
     title: 'Engineering calculations an AI agent can show its work for.',
@@ -48,7 +48,7 @@ export default {
     title: 'Starting with mechanical engineering and manufacturing',
     items: [
       { icon: 'bolt', title: 'Threaded fasteners', text: 'Thread geometry, torque–preload and bolt stress are implemented and run against verification cases. Not released yet.' },
-      { icon: 'weld', title: 'Welds', text: 'Fillet and butt weld strength checks. Next in line.' },
+      { icon: 'weld', title: 'Welds', text: 'Fillet and butt weld strength, weld groups and preheat are implemented and run against verification cases. Not released yet.' },
       { icon: 'pipe', title: 'Piping', text: 'Planned after fasteners and welds.' },
     ],
   },

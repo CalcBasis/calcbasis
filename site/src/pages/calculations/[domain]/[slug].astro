@@ -1,0 +1,49 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Crumbs from '../../../components/calc/Crumbs.astro';
+import CalcTable from '../../../components/calc/CalcTable.astro';
+import CalcPage from '../../../components/calc/CalcPage.astro';
+import { calculations, groups, DOMAINS, domainOf, isOpen, domains, groupsOf, inGroup, groupUrl, linkIds, type Calculation } from '../../../lib/catalog';
+
+export function getStaticPaths() {
+  const groupPages = domains().flatMap((domain) =>
+    groupsOf(domain).map((group) => ({ params: { domain, slug: group }, props: { group } })),
+  );
+  const calcPages = calculations.filter(isOpen).map((calc) => ({ params: { domain: domainOf(calc), slug: calc.slug }, props: { calc } }));
+  return [...groupPages, ...calcPages];
+}
+interface Props { group?: string; calc?: Calculation }
+const { group, calc } = Astro.props;
+const domain = Astro.params.domain!;
+const g = group ? groups[group] : undefined;
+const items = group ? inGroup(domain, group) : [];
+const site = Astro.site!;
+const path = group ? groupUrl(domain, group) : '';
+const graph = group ? [{
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { name: 'Calculations', item: new URL('/calculations/', site).href },
+    { name: DOMAINS[domain].name, item: new URL(`/calculations/${domain}/`, site).href },
+    { name: g!.name, item: new URL(path, site).href },
+  ].map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })),
+}] : [];
+---
+{calc ? <CalcPage calc={calc} /> : (
+  <Base title={`${g!.name}: calculations | CalcBasis`} description={g!.description} path={path} graph={graph}>
+    <Crumbs items={[{ name: 'Calculations', href: '/calculations/' }, { name: DOMAINS[domain].name, href: `/calculations/${domain}/` }, { name: g!.name }]} />
+    <h1 class="calc-title">{g!.name}</h1>
+    <p class="calc-lead">{g!.description}</p>
+    <p class="review after">{items.filter(isOpen).length} open-source and {items.filter((c) => !isOpen(c)).length} cloud-only calculations. All are pending independent engineering review.</p>
+    <section class="list-section">
+      <CalcTable items={items} />
+    </section>
+    <section class="list-section">
+      <h2 class="h-small">What each one is for</h2>
+      <dl class="guide">
+        {items.map((c) => (
+          <div><dt>{c.id.split('/')[1]} · {c.name}</dt><dd set:html={linkIds(c.guidance, domain)} /></div>
+        ))}
+      </dl>
+    </section>
+  </Base>
+)}

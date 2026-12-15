@@ -1,0 +1,32 @@
+---
+/** Plan view of the end of a bolted plate. Slots: e1, e2, p1, p2, d0, F. */
+import Defs from './Defs.astro';
+import Sym from './Sym.astro';
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const holes = [[230, 100], [330, 100], [230, 200], [330, 200]];
+---
+<svg class="fig" viewBox="0 0 470 320" role="img" aria-label="Plan view of the end of a plate with four bolt holes, showing the end distance, edge distance and hole spacings along and across the direction of the load.">
+  <Defs />
+  <path d="M70 40 L410 40 L410 260 L70 260" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M70 40 L62 95 L78 150 L62 205 L70 260" fill="none" stroke="#14232b" stroke-width="1" />
+  {holes.map(([x, y]) => <><circle cx={x} cy={y} r="14" fill="#f3f5f4" stroke="#14232b" stroke-width="1.5" /><line x1={x - 20} y1={y} x2={x + 20} y2={y} stroke="#56666e" stroke-width="1" /><line x1={x} y1={y - 20} x2={x} y2={y + 20} stroke="#56666e" stroke-width="1" /></>)}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {(l.p1 || l.e1) && <><line x1="330" y1="224" x2="330" y2="296" /></>}
+    {l.p1 && <><line x1="230" y1="224" x2="230" y2="296" /><line x1="230" y1="288" x2="330" y2="288" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.e1 && <><line x1="410" y1="264" x2="410" y2="296" /><line x1="330" y1="288" x2="410" y2="288" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {(l.p2 || l.e2) && <line x1="206" y1="200" x2="132" y2="200" />}
+    {l.p2 && <><line x1="206" y1="100" x2="132" y2="100" /><line x1="140" y1="100" x2="140" y2="200" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.e2 && <line x1="140" y1="200" x2="140" y2="260" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.d0 && <line x1="272" y1="64" x2="241" y2="90" marker-end="url(#ah)" />}
+  </g>
+  <g class="sym">
+    <Sym s={l.p1} x={280} y={310} anchor="middle" />
+    <Sym s={l.e1} x={370} y={310} anchor="middle" />
+    <Sym s={l.p2} x={132} y={156} anchor="end" />
+    <Sym s={l.e2} x={132} y={236} anchor="end" />
+    <Sym s={l.d0} x={276} y={64} />
+  </g>
+  {l.F && <line x1="412" y1="150" x2="458" y2="150" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g class="sym load"><Sym s={l.F} x={416} y={136} /></g>
+</svg>

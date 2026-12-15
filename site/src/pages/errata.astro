@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/calc/Crumbs.astro';
+import { errata, byId, calcUrl } from '../lib/catalog';
+import { GITHUB_REPO } from '../i18n';
+const description = 'Confirmed errors in released CalcBasis calculations, with the affected versions, the fix and the effect on results. Entries are permanent.';
+---
+<Base title="Errata: confirmed errors and fixes | CalcBasis" description={description} path="/errata/" graph={[]}>
+  <Crumbs items={[{ name: 'Errata' }]} />
+  <h1 class="calc-title">Errata</h1>
+  <p class="calc-lead">Confirmed errors in released CalcBasis calculations, newest first. Every entry is permanent. A result computed with an affected version can be identified by the calculation version and result hash it carries.</p>
+  <section class="list-section">
+    {errata.length === 0 ? (
+      <p class="empty">No errata have been recorded yet. Nothing has been released yet either, so this log starts with the first release.</p>
+    ) : (
+      <div class="scroll">
+        <table class="t">
+          <thead><tr><th scope="col">Erratum</th><th scope="col">Date</th><th scope="col">Calculation</th><th scope="col">Affected</th><th scope="col">Fixed in</th><th scope="col">Description</th><th scope="col">Effect on results</th></tr></thead>
+          <tbody>
+            {errata.map((e) => {
+              const c = byId(e.calculation);
+              const u = c && calcUrl(c);
+              return <tr><td class="mono small">{e.id}</td><td>{e.date}</td><td>{u ? <a href={u}>{e.calculation}</a> : e.calculation}</td><td>{e.affected}</td><td>{e.fixed_in}</td><td>{e.description}</td><td>{e.effect}</td></tr>;
+            })}
+          </tbody>
+        </table>
+      </div>
+    )}
+  </section>
+  <section class="list-section">
+    <h2 class="h-small">Report a problem</h2>
+    <p class="measure">If a result, a formula, a limit or a source looks wrong, <a href={`${GITHUB_REPO}/issues/new/choose`}>open an issue on GitHub</a>. Reports are checked against the verification cases, and a confirmed error is fixed and listed here.</p>
+  </section>
+</Base>

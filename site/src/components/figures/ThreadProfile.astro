@@ -1,0 +1,35 @@
+---
+/** Half section of an external thread, basic profile. Slots: major, pitch_dia, minor, P. */
+import Defs from './Defs.astro';
+import Sym from './Sym.astro';
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const pts: string[] = ['60,120'];
+for (let i = 0; i < 5; i++) {
+  const x = 60 + i * 48;
+  pts.push(`${x + 6},120`, `${x + 21},72`, `${x + 27},72`, `${x + 42},120`, `${x + 48},120`);
+}
+const body = `M${pts.join(' L')} L300,226 L60,226 Z`;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Half section of an external thread with the basic profile, showing the pitch and the major, pitch and minor diameters measured across the thread axis.">
+  <Defs />
+  <path d={body} fill="url(#hatch)" stroke="none" />
+  <path d={`M${pts.join(' L')}`} fill="none" stroke="#14232b" stroke-width="1.5" />
+  <line x1="60" y1="120" x2="60" y2="226" stroke="#14232b" stroke-width="1.5" />
+  <line x1="300" y1="120" x2="300" y2="226" stroke="#14232b" stroke-width="1" stroke-dasharray="4 4" />
+  <line x1="36" y1="226" x2="424" y2="226" stroke="#56666e" stroke-width="1" stroke-dasharray="14 4 2 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.pitch_dia && <line x1="48" y1="96" x2="352" y2="96" stroke-dasharray="6 4" />}
+    {l.major && <><line x1="276" y1="72" x2="400" y2="72" /><line x1="392" y1="226" x2="392" y2="72" marker-end="url(#ah)" /></>}
+    {l.pitch_dia && <line x1="344" y1="226" x2="344" y2="96" marker-end="url(#ah)" />}
+    {l.minor && <><line x1="300" y1="120" x2="316" y2="120" /><line x1="308" y1="226" x2="308" y2="120" marker-end="url(#ah)" /></>}
+    {l.P && <><line x1="132" y1="66" x2="132" y2="40" /><line x1="180" y1="66" x2="180" y2="40" /><line x1="132" y1="46" x2="180" y2="46" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  </g>
+  <g class="sym">
+    <Sym s={l.major} x={398} y={160} />
+    <Sym s={l.pitch_dia} x={350} y={170} />
+    <Sym s={l.minor} x={314} y={182} />
+    <Sym s={l.P} x={156} y={34} anchor="middle" />
+  </g>
+  <g class="note"><text x="40" y="246">thread axis</text></g>
+</svg>

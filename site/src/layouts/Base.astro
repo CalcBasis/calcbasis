@@ -19,6 +19,9 @@ interface Props {
   /** Path of this page without the locale prefix, e.g. "/". */
   path?: string;
   noindex?: boolean;
+  /** schema.org nodes for this page. Replaces the home page's SoftwareSourceCode node. */
+  graph?: Record<string, unknown>[];
+  ogType?: 'website' | 'article';
 }
 
 const { locale = defaultLocale, path = '/' } = Astro.props;
@@ -49,20 +52,22 @@ const jsonLd = {
       name: 'CalcBasis',
       alternateName: 'calcbasis.com',
       url: site.href,
-      description,
+      description: s.meta.description,
       inLanguage: s.lang,
       publisher: { '@id': `${site.href}#org` },
     },
-    {
-      '@type': 'SoftwareSourceCode',
-      name: 'CalcBasis',
-      description,
-      codeRepository: GITHUB_REPO,
-      programmingLanguage: 'Python',
-      url: site.href,
-      license: 'https://www.gnu.org/licenses/agpl-3.0.html',
-      author: { '@id': `${site.href}#org` },
-    },
+    ...(Astro.props.graph ?? [
+      {
+        '@type': 'SoftwareSourceCode',
+        name: 'CalcBasis',
+        description,
+        codeRepository: GITHUB_REPO,
+        programmingLanguage: 'Python',
+        url: site.href,
+        license: 'https://www.gnu.org/licenses/agpl-3.0.html',
+        author: { '@id': `${site.href}#org` },
+      },
+    ]),
   ],
 };
 ---
@@ -86,7 +91,7 @@ const jsonLd = {
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#f3f5f4" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={Astro.props.ogType ?? 'website'} />
     <meta property="og:site_name" content="CalcBasis" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -109,9 +114,9 @@ const jsonLd = {
       <header class="site-header">
         <a class="wordmark" href={localePath(locale)} aria-label="CalcBasis home"><span>Calc</span><b>Basis</b></a>
         <nav class="site-nav" aria-label="Main">
+          <a href={localePath(locale, '/calculations/')} aria-current={path.startsWith('/calculations/') ? 'page' : undefined}>{s.nav.calculations}</a>
           <a href={localePath(locale) + '#checks'}>{s.nav.checks}</a>
-          <a href={localePath(locale) + '#scope'}>{s.nav.scope}</a>
-          <a href={localePath(locale) + '#open'}>{s.nav.open}</a>
+          <a href={localePath(locale, '/errata/')} aria-current={path === '/errata/' ? 'page' : undefined}>{s.nav.errata}</a>
           <a class="btn" href={GITHUB_REPO}>{s.nav.github}</a>
         </nav>
       </header>
@@ -121,6 +126,8 @@ const jsonLd = {
       <footer class="site-footer">
         <span>{s.footer.line}</span>
         <nav aria-label="Footer">
+          <a href={localePath(locale, '/calculations/')}>{s.nav.calculations}</a>
+          <a href={localePath(locale, '/errata/')}>{s.nav.errata}</a>
           <a href={GITHUB_ORG}>{s.footer.github}</a>
           <a href={`mailto:${CONTACT_EMAIL}`}>{s.footer.contact}</a>
           <a href="/llms.txt">llms.txt</a>

@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/calc/Crumbs.astro';
+import CalcTable from '../../components/calc/CalcTable.astro';
+import { calculations, groups, DOMAINS, domains, groupsOf, inGroup, groupUrl, isOpen } from '../../lib/catalog';
+
+const open = calculations.filter(isOpen);
+const cases = open.reduce((a, c) => a + (c.verification?.cases ?? 0), 0);
+const description = 'Every calculation CalcBasis offers, with its formulas, limits, sources and verification cases. Open-source and cloud-only calculations are both listed.';
+---
+<Base title="Engineering calculations: formulas, limits and sources | CalcBasis" description={description} path="/calculations/" graph={[]}>
+  <Crumbs items={[{ name: 'Calculations' }]} />
+  <h1 class="calc-title">Calculations</h1>
+  <p class="calc-lead">Every calculation CalcBasis offers, with its formulas, limits, sources and verification cases. Closed-source calculations are listed too: what they do and what they are based on is public even where the code is not.</p>
+  <ul class="stats">
+    <li><b>{calculations.length}</b><span>calculations</span></li>
+    <li><b>{open.length}</b><span>open source</span></li>
+    <li><b>{calculations.length - open.length}</b><span>cloud only</span></li>
+    <li><b>{cases}</b><span>verification cases</span></li>
+  </ul>
+  <p class="review after">All calculations are pending independent engineering review.</p>
+  {domains().map((domain) => groupsOf(domain).map((g) => (
+    <section class="list-section">
+      <h2 class="h-small"><a href={`/calculations/${domain}/`}>{DOMAINS[domain].name}</a> · <a href={groupUrl(domain, g)}>{groups[g].name}</a></h2>
+      <p class="measure soft">{groups[g].description}</p>
+      <CalcTable items={inGroup(domain, g)} />
+    </section>
+  )))}
+</Base>
