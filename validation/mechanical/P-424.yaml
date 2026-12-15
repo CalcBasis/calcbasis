@@ -1,0 +1,137 @@
+calculation: mechanical/P-424
+cases:
+  - id: P-424-P1
+    title: Chisholm example of the fluids library documentation
+    kind: published
+    source: >-
+      fluids library documentation (MIT licence), fluids.two_phase.Chisholm example:
+      Chisholm(m=0.6, x=0.1, rhol=915., rhog=2.67, mul=180E-6, mug=14E-6, D=0.05, roughness=0.0, L=1)
+      returns 1084.1489922923736 Pa.
+    inputs:
+      correlation: chisholm_b
+      inside_diameter: {value: 50, unit: mm}
+      length: {value: 1, unit: m}
+      roughness: {value: 0, unit: mm}
+      mass_flow: {value: 0.6, unit: kg/s}
+      quality: {value: 0.1, unit: "1"}
+      liquid_density: {value: 915, unit: kg/m**3}
+      gas_density: {value: 2.67, unit: kg/m**3}
+      liquid_viscosity: {value: 0.18, unit: mPa*s}
+      gas_viscosity: {value: 0.014, unit: mPa*s}
+    expect:
+      results:
+        pressure_drop: {value: 1.0841490, unit: kPa, rel_tol: 1.0e-6}
+        pressure_gradient: {value: 1084.149, unit: Pa/m, rel_tol: 1.0e-6}
+  - id: P-424-V1
+    title: Lockhart-Martinelli, both phases turbulent
+    kind: hand_calculation
+    source: >-
+      G = 0.6/1.96350e-3 = 305.58 kg/(m²·s). Liquid alone: G_l = 275.02, Re = 275.02 x 0.05/1.8e-4 = 76,394,
+      f = 0.022542 (Colebrook, ε/d = 0.00092), Δp_l = 0.022542 x 200 x 275.02²/(2 x 915) = 186.34 Pa.
+      Gas alone: G_g = 30.558, Re = 111,525, f = 0.021674, Δp_g = 0.021674 x 200 x 30.558²/(2 x 2.67) = 757.99 Pa.
+      X = √(186.34/757.99) = 0.49581; both turbulent, C = 20:
+      φ_l² = 1 + 20/0.49581 + 1/0.49581² = 45.406; Δp = 45.406 x 186.34 = 8461 Pa.
+    inputs:
+      inside_diameter: {value: 50, unit: mm}
+      length: {value: 10, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      mass_flow: {value: 0.6, unit: kg/s}
+      quality: {value: 0.1, unit: "1"}
+      liquid_density: {value: 915, unit: kg/m**3}
+      gas_density: {value: 2.67, unit: kg/m**3}
+      liquid_viscosity: {value: 0.18, unit: mPa*s}
+      gas_viscosity: {value: 0.0137, unit: mPa*s}
+    expect:
+      warnings: []
+      results:
+        pressure_drop: {value: 8.461, unit: kPa, rel_tol: 5.0e-4}
+        multiplier: {value: 45.406, unit: "1", rel_tol: 2.0e-4}
+        martinelli_parameter: {value: 0.49581, unit: "1", rel_tol: 2.0e-4}
+        chisholm_c: {value: 20, unit: "1", rel_tol: 1.0e-12}
+        liquid_pressure_drop: {value: 0.18634, unit: kPa, rel_tol: 5.0e-4}
+        gas_pressure_drop: {value: 0.75799, unit: kPa, rel_tol: 5.0e-4}
+  - id: P-424-V2
+    title: Lockhart-Martinelli with a laminar viscous liquid and turbulent gas
+    kind: hand_calculation
+    source: >-
+      G = 0.05/1.96350e-3 = 25.465 kg/(m²·s); each phase 12.732. Liquid: Re = 12.732 x 0.05/0.005 = 127.3
+      (laminar), f = 64/127.3 = 0.50265, Δp_l = 0.50265 x 200 x 12.732²/(2 x 870) = 9.366 Pa.
+      Gas: Re = 46,469, f = 0.024051, Δp_g = 0.024051 x 200 x 12.732²/(2 x 2.67) = 146.03 Pa.
+      X = √(9.366/146.03) = 0.25326; liquid laminar, gas turbulent, C = 12:
+      φ_l² = 1 + 12/0.25326 + 1/0.25326² = 63.973; Δp = 63.973 x 9.366 = 599.2 Pa.
+    inputs:
+      inside_diameter: {value: 50, unit: mm}
+      length: {value: 10, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      mass_flow: {value: 0.05, unit: kg/s}
+      quality: {value: 0.5, unit: "1"}
+      liquid_density: {value: 870, unit: kg/m**3}
+      gas_density: {value: 2.67, unit: kg/m**3}
+      liquid_viscosity: {value: 5, unit: mPa*s}
+      gas_viscosity: {value: 0.0137, unit: mPa*s}
+    expect:
+      results:
+        pressure_drop: {value: 0.5992, unit: kPa, rel_tol: 5.0e-4}
+        chisholm_c: {value: 12, unit: "1", rel_tol: 1.0e-12}
+        martinelli_parameter: {value: 0.25326, unit: "1", rel_tol: 2.0e-4}
+        liquid_reynolds_number: {value: 127.32, unit: "1", rel_tol: 1.0e-4}
+  - id: P-424-V3
+    title: Chisholm B in a rough pipe against the fluids library
+    kind: cross_check
+    source: >-
+      fluids.two_phase.Chisholm(m=0.6, x=0.1, rhol=915., rhog=2.67, mul=180E-6, mug=13.7E-6, D=0.05,
+      roughness=0.046e-3, L=10) = 15,648.567 Pa (fluids 1.x, MIT licence). All-liquid drop 227.35 Pa,
+      all-gas drop 68,327 Pa, Γ = 17.336, B = 520/(17.336 x √305.58) = 1.7159.
+    inputs:
+      correlation: chisholm_b
+      inside_diameter: {value: 50, unit: mm}
+      length: {value: 10, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      mass_flow: {value: 0.6, unit: kg/s}
+      quality: {value: 0.1, unit: "1"}
+      liquid_density: {value: 915, unit: kg/m**3}
+      gas_density: {value: 2.67, unit: kg/m**3}
+      liquid_viscosity: {value: 0.18, unit: mPa*s}
+      gas_viscosity: {value: 0.0137, unit: mPa*s}
+    expect:
+      results:
+        pressure_drop: {value: 15.648567, unit: kPa, rel_tol: 1.0e-6}
+        property_ratio: {value: 17.336, unit: "1", rel_tol: 1.0e-4}
+        b_coefficient: {value: 1.7159, unit: "1", rel_tol: 2.0e-4}
+  - id: P-424-R1
+    title: Single-phase flow is refused
+    kind: reject
+    source: "With quality 0 there is no gas phase and X is undefined."
+    inputs:
+      inside_diameter: {value: 50, unit: mm}
+      length: {value: 10, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      mass_flow: {value: 0.6, unit: kg/s}
+      quality: {value: 0, unit: "1"}
+      liquid_density: {value: 915, unit: kg/m**3}
+      gas_density: {value: 2.67, unit: kg/m**3}
+      liquid_viscosity: {value: 0.18, unit: mPa*s}
+      gas_viscosity: {value: 0.0137, unit: mPa*s}
+    expect_error: out_of_scope
+  - id: P-424-B1
+    title: Lockhart-Martinelli above 2000 kg/(m²·s) draws the high mass flux warning
+    kind: boundary
+    source: >-
+      G = 1.5/4.90874e-4 = 3055.8 kg/(m²·s). Liquid alone: Re = 499,110, f = 0.023301, Δp_l = 23,559 Pa;
+      gas alone: Re = 101,859, f = 0.024656, Δp_g = 1788.2 Pa. X = 3.6297, C = 20,
+      φ_l² = 1 + 20/3.6297 + 1/3.6297² = 6.5861; Δp = 6.5861 x 23,559 = 155.16 kPa.
+    inputs:
+      inside_diameter: {value: 25, unit: mm}
+      length: {value: 5, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      mass_flow: {value: 1.5, unit: kg/s}
+      quality: {value: 0.02, unit: "1"}
+      liquid_density: {value: 887, unit: kg/m**3}
+      gas_density: {value: 5.15, unit: kg/m**3}
+      liquid_viscosity: {value: 0.15, unit: mPa*s}
+      gas_viscosity: {value: 0.015, unit: mPa*s}
+    expect:
+      warnings: [high_mass_flux]
+      results:
+        pressure_drop: {value: 155.16, unit: kPa, rel_tol: 5.0e-4}
+        multiplier: {value: 6.5861, unit: "1", rel_tol: 2.0e-4}

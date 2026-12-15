@@ -1,0 +1,156 @@
+calculation: mechanical/P-409
+cases:
+  - id: P-409-P1
+    title: Weymouth example of the fluids library documentation
+    kind: published
+    source: >-
+      fluids library documentation (MIT licence), fluids.compressible.Weymouth example:
+      Weymouth(D=0.340, P1=90E5, P2=20E5, L=160E3, SG=0.693, Tavg=277.15) with its defaults Ts = 288.7 K,
+      Ps = 101325 Pa, E = 0.92 returns 32.0773 m³/s = 115,478 m³/h. The base temperature here is 60 °F =
+      288.706 K, which changes the flow by 0.002 %.
+    inputs:
+      equation: weymouth
+      inside_diameter: {value: 340, unit: mm}
+      length: {value: 160, unit: km}
+      inlet_pressure: {value: 9000, unit: kPa}
+      outlet_pressure: {value: 2000, unit: kPa}
+      reference_conditions: standard_60F_14.696psia
+      specific_gravity: {value: 0.693, unit: "1"}
+      temperature: {value: 4, unit: degC}
+      efficiency: {value: 0.92, unit: "1"}
+    expect:
+      results:
+        standard_flow: {value: 115478, unit: m**3/h, rel_tol: 1.0e-4}
+        friction_factor: {value: 0.015905, unit: "1", rel_tol: 5.0e-4}
+  - id: P-409-P2
+    title: Panhandle A example of the fluids library documentation
+    kind: published
+    source: >-
+      fluids library documentation (MIT licence), fluids.compressible.Panhandle_A with the same pipeline as
+      P-409-P1 returns 42.5608 m³/s = 153,219 m³/h (E = 0.92, Ts = 288.7 K).
+    inputs:
+      equation: panhandle_a
+      inside_diameter: {value: 340, unit: mm}
+      length: {value: 160, unit: km}
+      inlet_pressure: {value: 9000, unit: kPa}
+      outlet_pressure: {value: 2000, unit: kPa}
+      reference_conditions: standard_60F_14.696psia
+      specific_gravity: {value: 0.693, unit: "1"}
+      temperature: {value: 4, unit: degC}
+      efficiency: {value: 0.92, unit: "1"}
+    expect:
+      results:
+        standard_flow: {value: 153219, unit: m**3/h, rel_tol: 1.0e-4}
+  - id: P-409-P3
+    title: Panhandle B example of the fluids library documentation
+    kind: published
+    source: >-
+      fluids library documentation (MIT licence), fluids.compressible.Panhandle_B with the same pipeline as
+      P-409-P1 returns 42.3537 m³/s = 152,473 m³/h (E = 0.92, Ts = 288.7 K).
+    inputs:
+      equation: panhandle_b
+      inside_diameter: {value: 340, unit: mm}
+      length: {value: 160, unit: km}
+      inlet_pressure: {value: 9000, unit: kPa}
+      outlet_pressure: {value: 2000, unit: kPa}
+      reference_conditions: standard_60F_14.696psia
+      specific_gravity: {value: 0.693, unit: "1"}
+      temperature: {value: 4, unit: degC}
+      efficiency: {value: 0.92, unit: "1"}
+    expect:
+      results:
+        standard_flow: {value: 152473, unit: m**3/h, rel_tol: 1.0e-4}
+  - id: P-409-V1
+    title: General flow equation for the same pipeline
+    kind: hand_calculation
+    source: >-
+      (π/4)·√(R/M_air) = 0.785398 x √(8.314463/0.0289647) = 13.3068. T_b = 288.706 K, p_b = 101,325 Pa;
+      base density = 101,325 x 0.693 x 0.0289647/(8.314463 x 288.706) = 0.84729 kg/m³.
+      With f = 0.0111105 (Colebrook at Re = 1.107e7, ε/d = 0.02/340):
+      Q = 13.3068 x (288.706/101,325) x √(7.7e13 x 0.34⁵/(0.0111105 x 160,000 x 0.693 x 277.15))
+      = 38.380 m³/s = 138,167 m³/h. Mass flow = 38.380 x 0.84729 = 32.519 kg/s; F = 2/√f = 18.974.
+      Outlet velocity = 32.519 x 8.314463 x 277.15/(0.693 x 0.0289647 x 2e6 x 0.090792) = 20.56 m/s.
+    inputs:
+      equation: general
+      inside_diameter: {value: 340, unit: mm}
+      length: {value: 160, unit: km}
+      inlet_pressure: {value: 9000, unit: kPa}
+      outlet_pressure: {value: 2000, unit: kPa}
+      reference_conditions: standard_60F_14.696psia
+      specific_gravity: {value: 0.693, unit: "1"}
+      temperature: {value: 4, unit: degC}
+      roughness: {value: 0.02, unit: mm}
+      dynamic_viscosity: {value: 0.011, unit: mPa*s}
+    expect:
+      results:
+        standard_flow: {value: 138167, unit: m**3/h, rel_tol: 2.0e-4}
+        mass_flow: {value: 32.519, unit: kg/s, rel_tol: 2.0e-4}
+        friction_factor: {value: 0.0111105, unit: "1", rel_tol: 2.0e-4}
+        transmission_factor: {value: 18.974, unit: "1", rel_tol: 2.0e-4}
+        outlet_velocity: {value: 20.56, unit: m/s, rel_tol: 5.0e-4}
+        average_pressure: {value: 6242.42, unit: kPa, rel_tol: 1.0e-5}
+  - id: P-409-V2
+    title: Panhandle B solved for the outlet pressure
+    kind: cross_check
+    source: "Giving the Panhandle B flow for 9000 to 2000 kPa, 152,476.175 m³/h, must return 2000 kPa."
+    inputs:
+      equation: panhandle_b
+      inside_diameter: {value: 340, unit: mm}
+      length: {value: 160, unit: km}
+      inlet_pressure: {value: 9000, unit: kPa}
+      standard_flow: {value: 152476.17518565815, unit: m**3/h}
+      reference_conditions: standard_60F_14.696psia
+      specific_gravity: {value: 0.693, unit: "1"}
+      temperature: {value: 4, unit: degC}
+      efficiency: {value: 0.92, unit: "1"}
+    expect:
+      results:
+        outlet_pressure: {value: 2000, unit: kPa, rel_tol: 1.0e-9}
+  - id: P-409-B1
+    title: A line of 294 diameters draws the short-line warning
+    kind: boundary
+    source: >-
+      Weymouth with E = 1 over 100 m: Q = 137.3296 x (288.706/101,325) x
+      √((9e6² − 8.9e6²)/(100 x 0.693 x 277.15)) x 0.34^2.667 x 3600 = 765,529 m³/h; L/d = 294 is below 1000.
+    inputs:
+      equation: weymouth
+      inside_diameter: {value: 340, unit: mm}
+      length: {value: 100, unit: m}
+      inlet_pressure: {value: 9000, unit: kPa}
+      outlet_pressure: {value: 8900, unit: kPa}
+      reference_conditions: standard_60F_14.696psia
+      specific_gravity: {value: 0.693, unit: "1"}
+      temperature: {value: 4, unit: degC}
+    expect:
+      warnings: [short_line]
+      results:
+        standard_flow: {value: 765529, unit: m**3/h, rel_tol: 1.0e-5}
+  - id: P-409-R1
+    title: A flow the line cannot carry is refused
+    kind: reject
+    source: "At 200,000 m³/h the Weymouth formula needs p_1² − p_2² above p_1²."
+    inputs:
+      equation: weymouth
+      inside_diameter: {value: 340, unit: mm}
+      length: {value: 160, unit: km}
+      inlet_pressure: {value: 9000, unit: kPa}
+      standard_flow: {value: 200000, unit: m**3/h}
+      reference_conditions: standard_60F_14.696psia
+      specific_gravity: {value: 0.693, unit: "1"}
+      temperature: {value: 4, unit: degC}
+      efficiency: {value: 0.92, unit: "1"}
+    expect_error: out_of_scope
+  - id: P-409-R2
+    title: The general equation without roughness and viscosity is refused
+    kind: reject
+    source: "The friction factor cannot be calculated without them."
+    inputs:
+      equation: general
+      inside_diameter: {value: 340, unit: mm}
+      length: {value: 160, unit: km}
+      inlet_pressure: {value: 9000, unit: kPa}
+      outlet_pressure: {value: 2000, unit: kPa}
+      reference_conditions: standard_60F_14.696psia
+      specific_gravity: {value: 0.693, unit: "1"}
+      temperature: {value: 4, unit: degC}
+    expect_error: missing_input

@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 132,
+    "available": 135,
     "hosted": 24,
     "planned": 0
   },
@@ -18962,7 +18962,7 @@
       "group": "gas-steam-flow",
       "slug": "p-406-adiabatic-gas-flow",
       "guidance": "Use this for gas lines that are short or insulated, such as vent, blowdown and relief discharge lines, where the gas speeds up and cools along the pipe. Give the mass flow to get the outlet pressure, or the outlet pressure to get the flow. When the result shows choked flow, the pressure at the pipe end is above the back pressure and the flow shown is the maximum.",
-      "updated": "2026-12-15T08:59:27+00:00",
+      "updated": "2026-12-15T09:01:08+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -19232,6 +19232,1074 @@
         }
       ],
       "featured_case": "P-408-V1"
+    },
+    {
+      "id": "mechanical/P-409",
+      "name": "Gas transmission line flow: general equation, Weymouth and Panhandle",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Flow at base conditions or outlet pressure of a long gas pipeline from Q_n = C·E·(T_b/p_b)^a·[(p_1² − p_2²)/(L·S^b·T·Z)]^c·d^e, with the constants of the Weymouth, Panhandle A or Panhandle B formula, or from the general flow equation with a calculated Darcy friction factor. Give the flow to get the outlet pressure, or the outlet pressure to get the flow. The equation and the base conditions must be chosen; there are no defaults for them.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "equation",
+          "description": "Flow equation: general (friction factor calculated from Reynolds number and roughness), weymouth, panhandle_a or panhandle_b (each with its own built-in friction law). No default: the formulas differ by 10 % and more.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "general",
+            "weymouth",
+            "panhandle_a",
+            "panhandle_b"
+          ]
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "length",
+          "description": "Length of straight pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "inlet_pressure",
+          "description": "Absolute pressure at the line inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "outlet_pressure",
+          "description": "Absolute pressure at the line outlet. Give this to get the flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{2}"
+        },
+        {
+          "name": "standard_flow",
+          "description": "Volume flow at the base (reference) conditions. Give this to get the outlet pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_n",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{n}"
+        },
+        {
+          "name": "reference_conditions",
+          "description": "Base temperature and absolute pressure the flow is stated at. No default: 0 °C, 15 °C, 20 °C and 60 °F are all in use.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "normal_0C_101.325kPa",
+            "standard_15C_101.325kPa",
+            "standard_20C_101.325kPa",
+            "standard_60F_14.696psia",
+            "standard_60F_14.73psia"
+          ]
+        },
+        {
+          "name": "specific_gravity",
+          "description": "Gas specific gravity relative to air (molar mass over 28.9647 g/mol); about 0.55 to 0.70 for pipeline natural gas. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.5,
+            "soft_max": 1.0,
+            "unit": "1",
+            "reason": "the Weymouth and Panhandle formulas were fitted to natural gas, with a specific gravity of roughly 0.55 to 0.75."
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "temperature",
+          "description": "Gas temperature at flowing conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "compressibility_factor",
+          "description": "Compressibility factor Z at flowing conditions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.2,
+            "soft_max": 1.5,
+            "unit": "1",
+            "reason": "Z of common gases lies between about 0.2 and 1.5; check the value."
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal gas; within about 2 % for air and nitrogen up to 2 MPa at ambient temperature, but natural gas, carbon dioxide and steam near saturation need a real Z",
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "efficiency",
+          "description": "Pipeline efficiency factor E multiplying the flow; 1 for the equation as published, about 0.90 to 0.95 for operating lines.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.2,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the equation as published, without derating; operating lines are commonly taken at 0.90 to 0.95, and the Panhandle formulas are normally used with E below 1",
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "roughness",
+          "description": "Absolute roughness of the pipe wall; only for the general equation. No default (mechanical/P-106).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "ε"
+        },
+        {
+          "name": "dynamic_viscosity",
+          "description": "Gas viscosity; only for the general equation (natural gas is about 0.011 mPa·s). No default.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "method",
+          "description": "Friction factor formula for turbulent flow: colebrook (implicit, solved by iteration), churchill (all regimes in one formula), swamee_jain, haaland or serghides (explicit approximations).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "colebrook",
+            "churchill",
+            "swamee_jain",
+            "haaland",
+            "serghides"
+          ],
+          "default": {
+            "value": "colebrook",
+            "reason": "the Colebrook equation is the one the Moody chart plots and the reference the explicit formulas approximate"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "standard_flow",
+          "description": "Volume flow at the base conditions, calculated or as given.",
+          "unit": "m**3/h",
+          "symbol": "Q_n",
+          "symbol_latex": "Q_{n}"
+        },
+        {
+          "name": "outlet_pressure",
+          "description": "Absolute outlet pressure, calculated or as given.",
+          "unit": "kPa",
+          "symbol": "p_2",
+          "symbol_latex": "p_{2}"
+        },
+        {
+          "name": "pressure_drop",
+          "description": "p_1 − p_2.",
+          "unit": "kPa",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Mass flow.",
+          "unit": "kg/s",
+          "symbol": "ṁ",
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "average_pressure",
+          "description": "Average pressure along the line, 2/3·(p_1 + p_2 − p_1·p_2/(p_1 + p_2)), the pressure at which the average Z should be taken.",
+          "unit": "kPa"
+        },
+        {
+          "name": "outlet_velocity",
+          "description": "Gas velocity at the outlet, the highest in the line.",
+          "unit": "m/s",
+          "symbol": "v_2",
+          "symbol_latex": "v_{2}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "friction_factor",
+          "description": "Darcy friction factor: calculated for the general equation; for the other formulas the value the general equation would need to give the same flow (it includes the effect of E).",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "transmission_factor",
+          "description": "Transmission factor 2/√f.",
+          "unit": "1",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "reynolds_number",
+          "description": "Reynolds number (general equation only).",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "\\mathrm{Re}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Q_n = C·E·(T_b/p_b)^a·((p_1² − p_2²)/(L·S^b·T·Z))^c·d^e",
+          "latex": "Q_n = C\\,E\\left(\\frac{T_b}{p_b}\\right)^{a}\\left(\\frac{p_1^2 - p_2^2}{L\\,S^{b}\\,T\\,Z}\\right)^{c} d^{\\,e}"
+        },
+        {
+          "text": "general: Q_n = (π/4)·√(R/M_air)·E·(T_b/p_b)·((p_1² − p_2²)·d⁵/(f·L·S·T·Z))^0.5",
+          "latex": "\\text{general: } Q_n = \\frac{\\pi}{4}\\sqrt{\\frac{R}{M_{air}}}\\;E\\,\\frac{T_b}{p_b}\\left(\\frac{(p_1^2 - p_2^2)\\,d^5}{f\\,L\\,S\\,T\\,Z}\\right)^{0.5}"
+        },
+        {
+          "text": "Weymouth: C = 137.33, a = 1, b = 1, c = 0.5, e = 2.667",
+          "latex": "\\text{Weymouth: } C = 137.33,\\ a = 1,\\ b = 1,\\ c = 0.5,\\ e = 2.667"
+        },
+        {
+          "text": "Panhandle A: C = 158.02, a = 1.0788, b = 0.8539, c = 0.5394, e = 2.6182",
+          "latex": "\\text{Panhandle A: } C = 158.02,\\ a = 1.0788,\\ b = 0.8539,\\ c = 0.5394,\\ e = 2.6182"
+        },
+        {
+          "text": "Panhandle B: C = 152.88, a = 1.02, b = 0.961, c = 0.51, e = 2.53",
+          "latex": "\\text{Panhandle B: } C = 152.88,\\ a = 1.02,\\ b = 0.961,\\ c = 0.51,\\ e = 2.53"
+        },
+        {
+          "text": "F = 2/√f",
+          "latex": "F = \\frac{2}{\\sqrt{f}}"
+        }
+      ],
+      "assumptions": [
+        "Steady isothermal flow in a horizontal line of constant bore; T and Z are averages along the line.",
+        "Base-SI form: Q_n in m³/s, pressures in Pa, temperatures in K, L and d in m. Z at base conditions is 1.",
+        "The kinetic-energy term is neglected, which is appropriate for lines thousands of diameters long."
+      ],
+      "limitations": [
+        "No elevation term; lines with large altitude changes need the elevation correction.",
+        "Weymouth suits fully rough flow in smaller, shorter lines and is conservative for large ones; Panhandle A suits partially turbulent flow and Panhandle B fully turbulent flow in large, long lines. Outside natural gas at pipeline conditions they are extrapolations; use the general equation.",
+        "The average Z depends on the average pressure, which depends on the result; iterate by hand if Z is far from 1."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "General (fundamental) flow equation for steady isothermal gas flow in a pipeline",
+          "license_status": "own_derivation",
+          "note": "The isothermal momentum equation integrated along a horizontal line with the kinetic-energy term left out: Q_n = (π/4)·√(R/M_air)·E·(T_b/p_b)·[(p_1² − p_2²)·d⁵/(f·L·S·T·Z)]^0.5, with the gas molar mass taken as S x 28.9647 g/mol and the Darcy friction factor from mechanical/P-303."
+        },
+        {
+          "title": "Weymouth, Panhandle A and Panhandle B pipeline flow formulas",
+          "license_status": "method_cited",
+          "url": "https://fluids.readthedocs.io/fluids.compressible.html",
+          "note": "Exponents as given in the gas pipeline literature (GPSA Engineering Data Book; Menon, Gas Pipeline Hydraulics; Coelho and Pinho, 2007). The leading constants are those of the base-SI forms worked out in the open-source fluids library (MIT licence) from Coelho and Pinho's metric constants; results were compared with that library. The original publications were not consulted."
+        },
+        {
+          "title": "Colebrook, C. F., Turbulent flow in pipes, with particular reference to the transition region between the smooth and rough pipe laws, J. Inst. Civil Engineers 11 (1939) 133–156",
+          "license_status": "method_cited",
+          "note": "The implicit equation 1/√f = −2·log10(ε/(3.7·d) + 2.51/(Re·√f))."
+        }
+      ],
+      "related": [
+        "mechanical/P-405",
+        "mechanical/P-401",
+        "mechanical/P-303",
+        "mechanical/P-430"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "published": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-409.yaml"
+      },
+      "group": "gas-steam-flow",
+      "slug": "p-409-gas-transmission-flow",
+      "guidance": "Use this for long gas pipelines, kilometres rather than metres: capacity between two pressures, or the delivery pressure at a given flow. Choose the equation your company or code uses; the general equation with a calculated friction factor is the neutral choice. For plant piping and short lines use P-405 instead. Pressures are absolute and the flow is at the base conditions you choose.",
+      "updated": "2026-12-15T09:09:40+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 66,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/66"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-409-V1"
+    },
+    {
+      "id": "mechanical/P-423",
+      "name": "Two-phase pressure drop: homogeneous model",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure drop of a gas-liquid mixture in a pipe, treating it as one fluid with the no-slip density 1/ρ_h = x/ρ_g + (1 − x)/ρ_l and a mixture viscosity (McAdams, Cicchitti or Dukler): friction by Darcy-Weisbach, Δp_f = f·(L/d)·G²/(2·ρ_h), plus the static head ρ_h·g·Δz. Suited to well-mixed flow at high mass flux or high pressure; a warning is given when slip between the phases is likely.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "length",
+          "description": "Length of straight pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "roughness",
+          "description": "Absolute roughness of the pipe wall. No default: it depends on material and condition (mechanical/P-106; new commercial steel is 0.046 mm). Use 0 for a smooth pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "ε"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Total mass flow of gas plus liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ṁ",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "quality",
+          "description": "Mass fraction of gas or vapour in the total flow (0 = all liquid, 1 = all gas).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid phase at line conditions. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{l}"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the gas or vapour phase at line pressure and temperature (mechanical/P-401). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_g",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{g}"
+        },
+        {
+          "name": "liquid_viscosity",
+          "description": "Dynamic viscosity of the liquid phase. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_l",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{l}"
+        },
+        {
+          "name": "gas_viscosity",
+          "description": "Dynamic viscosity of the gas or vapour phase. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_g",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{g}"
+        },
+        {
+          "name": "elevation_change",
+          "description": "Rise of the outlet above the inlet (negative for downward flow).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δz",
+          "unit": "m",
+          "default": {
+            "value": 0.0,
+            "reason": "horizontal line",
+            "unit": "m"
+          },
+          "symbol_latex": "\\Delta z"
+        },
+        {
+          "name": "viscosity_model",
+          "description": "Mixture viscosity rule: mcadams, cicchitti or dukler.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "mcadams",
+            "cicchitti",
+            "dukler"
+          ],
+          "default": {
+            "value": "mcadams",
+            "reason": "the McAdams rule is the most common choice with the homogeneous model; the three rules change the friction factor by only a few percent in turbulent flow"
+          }
+        },
+        {
+          "name": "method",
+          "description": "Friction factor formula for turbulent flow: colebrook (implicit, solved by iteration), churchill (all regimes in one formula), swamee_jain, haaland or serghides (explicit approximations).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "colebrook",
+            "churchill",
+            "swamee_jain",
+            "haaland",
+            "serghides"
+          ],
+          "default": {
+            "value": "colebrook",
+            "reason": "the Colebrook equation is the one the Moody chart plots and the reference the explicit formulas approximate"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure_drop",
+          "description": "Total pressure drop, friction plus static head.",
+          "unit": "kPa",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "friction_pressure_drop",
+          "description": "Friction pressure drop.",
+          "unit": "kPa",
+          "symbol": "Δp_f",
+          "symbol_latex": "\\Delta p_f"
+        },
+        {
+          "name": "static_pressure_change",
+          "description": "Static head of the mixture, ρ_h·g·Δz.",
+          "unit": "kPa",
+          "symbol": "Δp_z",
+          "symbol_latex": "\\Delta p_z"
+        },
+        {
+          "name": "mixture_density",
+          "description": "Homogeneous (no-slip) density.",
+          "unit": "kg/m**3",
+          "symbol": "ρ_h",
+          "symbol_latex": "\\rho_{h}"
+        },
+        {
+          "name": "mixture_velocity",
+          "description": "Velocity of the mixture, G/ρ_h.",
+          "unit": "m/s",
+          "symbol": "v_h",
+          "symbol_latex": "v_{h}"
+        },
+        {
+          "name": "void_fraction",
+          "description": "Volume fraction of gas without slip.",
+          "unit": "1",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "mixture_viscosity",
+          "description": "Mixture viscosity.",
+          "unit": "mPa*s",
+          "symbol": "μ_h",
+          "symbol_latex": "\\mu_{h}"
+        },
+        {
+          "name": "mass_flux",
+          "description": "Mass flux ṁ/A.",
+          "unit": "kg/(m**2*s)",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "reynolds_number",
+          "description": "Reynolds number G·d/μ_h.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "\\mathrm{Re}"
+        },
+        {
+          "name": "friction_factor",
+          "description": "Darcy friction factor.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "1/ρ_h = x/ρ_g + (1 − x)/ρ_l",
+          "latex": "\\frac{1}{\\rho_h} = \\frac{x}{\\rho_g} + \\frac{1 - x}{\\rho_l}"
+        },
+        {
+          "text": "McAdams: 1/μ_h = x/μ_g + (1 − x)/μ_l",
+          "latex": "\\text{McAdams: } \\frac{1}{\\mu_h} = \\frac{x}{\\mu_g} + \\frac{1 - x}{\\mu_l}"
+        },
+        {
+          "text": "Re = G·d/μ_h",
+          "latex": "Re = \\frac{G\\,d}{\\mu_h}"
+        },
+        {
+          "text": "Δp_f = f·(L/d)·G²/(2·ρ_h)",
+          "latex": "\\Delta p_f = f\\,\\frac{L}{d}\\,\\frac{G^2}{2\\,\\rho_h}"
+        },
+        {
+          "text": "Δp_z = ρ_h·g·Δz",
+          "latex": "\\Delta p_z = \\rho_h\\,g\\,\\Delta z"
+        },
+        {
+          "text": "α = x·ρ_h/ρ_g",
+          "latex": "\\alpha = \\frac{x\\,\\rho_h}{\\rho_g}"
+        }
+      ],
+      "assumptions": [
+        "Gas and liquid travel at the same velocity and are well mixed (bubbly, mist or dispersed flow).",
+        "Quality and phase properties are constant along the length; no flashing or condensation."
+      ],
+      "limitations": [
+        "No acceleration term: where the quality or pressure changes much along the line, divide it into segments and add the momentum change G²·Δ(1/ρ_h) by hand.",
+        "With slip (stratified, slug, annular flow) the true liquid holdup is higher: friction is usually underestimated and the static head in risers is underestimated.",
+        "No flow-pattern prediction and no check for choking of the two-phase mixture."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Homogeneous (no-slip) model of two-phase flow",
+          "license_status": "method_cited",
+          "note": "Both phases move at one velocity and are treated as a single fluid of density 1/ρ_h = x/ρ_g + (1 − x)/ρ_l. Mixture viscosity rules: McAdams et al. (1942), 1/μ_h = x/μ_g + (1 − x)/μ_l; Cicchitti et al. (1960), μ_h = x·μ_g + (1 − x)·μ_l; Dukler et al. (1964), μ_h = ρ_h·(x·μ_g/ρ_g + (1 − x)·μ_l/ρ_l). Given in two-phase flow texts (Collier and Thome; Whalley). The original papers were not consulted."
+        },
+        {
+          "title": "Colebrook, C. F., Turbulent flow in pipes, with particular reference to the transition region between the smooth and rough pipe laws, J. Inst. Civil Engineers 11 (1939) 133–156",
+          "license_status": "method_cited",
+          "note": "The implicit equation 1/√f = −2·log10(ε/(3.7·d) + 2.51/(Re·√f))."
+        }
+      ],
+      "related": [
+        "mechanical/P-424",
+        "mechanical/P-304",
+        "mechanical/P-401",
+        "mechanical/P-430"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-423.yaml"
+      },
+      "group": "gas-steam-flow",
+      "slug": "p-423-homogeneous-two-phase",
+      "guidance": "Use this for a first estimate of two-phase pressure drop when gas and liquid are well mixed: high velocity, high pressure, flashing condensate or mist flow. It treats the mixture as one fluid. When the warning about slip appears, compare with P-424. For long lines where the quality changes, run it in segments.",
+      "updated": "2026-12-15T09:09:40+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 66,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/66"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-423-V1"
+    },
+    {
+      "id": "mechanical/P-424",
+      "name": "Two-phase friction pressure drop: Lockhart-Martinelli and Chisholm",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Friction pressure drop of gas-liquid flow in a pipe by a separated-flow two-phase multiplier. lockhart_martinelli: Δp = φ_l²·Δp_l with φ_l² = 1 + C/X + 1/X² and X² = Δp_l/Δp_g for each phase flowing alone (C = 5 to 20 by flow regime of the phases). chisholm_b: Δp = φ_lo²·Δp_lo with φ_lo² = 1 + (Γ² − 1)·(B·x^0.875·(1 − x)^0.875 + x^1.75) and Γ² = Δp_go/Δp_lo for the whole flow as liquid or as gas. Single-phase drops use the Darcy friction factor of mechanical/P-303.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "length",
+          "description": "Length of straight pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "roughness",
+          "description": "Absolute roughness of the pipe wall. No default: it depends on material and condition (mechanical/P-106; new commercial steel is 0.046 mm). Use 0 for a smooth pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "ε"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Total mass flow of gas plus liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ṁ",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "quality",
+          "description": "Mass fraction of gas or vapour in the total flow; strictly between 0 and 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid phase at line conditions. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{l}"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the gas or vapour phase at line pressure and temperature (mechanical/P-401). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_g",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{g}"
+        },
+        {
+          "name": "liquid_viscosity",
+          "description": "Dynamic viscosity of the liquid phase. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_l",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{l}"
+        },
+        {
+          "name": "gas_viscosity",
+          "description": "Dynamic viscosity of the gas or vapour phase. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_g",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{g}"
+        },
+        {
+          "name": "correlation",
+          "description": "lockhart_martinelli (each phase alone, constant C) or chisholm_b (whole flow as liquid and as gas, coefficient B from the mass flux).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "lockhart_martinelli",
+            "chisholm_b"
+          ],
+          "default": {
+            "value": "lockhart_martinelli",
+            "reason": "the classical method and the usual first estimate at low pressure and moderate mass flux; chisholm_b is generally preferred above about 2000 kg/(m²·s)"
+          }
+        },
+        {
+          "name": "method",
+          "description": "Friction factor formula for turbulent flow: colebrook (implicit, solved by iteration), churchill (all regimes in one formula), swamee_jain, haaland or serghides (explicit approximations).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "colebrook",
+            "churchill",
+            "swamee_jain",
+            "haaland",
+            "serghides"
+          ],
+          "default": {
+            "value": "colebrook",
+            "reason": "the Colebrook equation is the one the Moody chart plots and the reference the explicit formulas approximate"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure_drop",
+          "description": "Two-phase friction pressure drop.",
+          "unit": "kPa",
+          "symbol": "Δp_f",
+          "symbol_latex": "\\Delta p_f"
+        },
+        {
+          "name": "pressure_gradient",
+          "description": "Friction pressure drop per metre.",
+          "unit": "Pa/m"
+        },
+        {
+          "name": "multiplier",
+          "description": "Two-phase multiplier: φ_l² on the liquid-alone drop (lockhart_martinelli) or φ_lo² on the all-liquid drop (chisholm_b).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "liquid_pressure_drop",
+          "description": "Drop of the liquid flowing alone (lockhart_martinelli) or of the whole flow as liquid (chisholm_b).",
+          "unit": "kPa"
+        },
+        {
+          "name": "gas_pressure_drop",
+          "description": "Drop of the gas flowing alone (lockhart_martinelli) or of the whole flow as gas (chisholm_b).",
+          "unit": "kPa"
+        },
+        {
+          "name": "martinelli_parameter",
+          "description": "X = √(Δp_l/Δp_g); lockhart_martinelli only.",
+          "unit": "1",
+          "symbol": "X",
+          "symbol_latex": "X"
+        },
+        {
+          "name": "chisholm_c",
+          "description": "Constant C; lockhart_martinelli only.",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "property_ratio",
+          "description": "Γ = √(Δp_go/Δp_lo); chisholm_b only.",
+          "unit": "1",
+          "symbol": "Γ",
+          "symbol_latex": "Γ"
+        },
+        {
+          "name": "b_coefficient",
+          "description": "Coefficient B; chisholm_b only.",
+          "unit": "1",
+          "symbol": "B",
+          "symbol_latex": "B"
+        },
+        {
+          "name": "mass_flux",
+          "description": "Total mass flux ṁ/A.",
+          "unit": "kg/(m**2*s)",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "liquid_reynolds_number",
+          "description": "Reynolds number used for the liquid drop.",
+          "unit": "1"
+        },
+        {
+          "name": "gas_reynolds_number",
+          "description": "Reynolds number used for the gas drop.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "X² = Δp_l/Δp_g",
+          "latex": "X^2 = \\frac{\\Delta p_l}{\\Delta p_g}"
+        },
+        {
+          "text": "φ_l² = 1 + C/X + 1/X²",
+          "latex": "\\phi_l^2 = 1 + \\frac{C}{X} + \\frac{1}{X^2}"
+        },
+        {
+          "text": "Δp_f = φ_l²·Δp_l",
+          "latex": "\\Delta p_f = \\phi_l^2\\,\\Delta p_l"
+        },
+        {
+          "text": "Γ² = Δp_go/Δp_lo",
+          "latex": "\\Gamma^2 = \\frac{\\Delta p_{go}}{\\Delta p_{lo}}"
+        },
+        {
+          "text": "φ_lo² = 1 + (Γ² − 1)·(B·x^0.875·(1 − x)^0.875 + x^1.75)",
+          "latex": "\\phi_{lo}^2 = 1 + (\\Gamma^2 - 1)\\left(B\\,x^{0.875}(1 - x)^{0.875} + x^{1.75}\\right)"
+        },
+        {
+          "text": "Δp_f = φ_lo²·Δp_lo",
+          "latex": "\\Delta p_f = \\phi_{lo}^2\\,\\Delta p_{lo}"
+        }
+      ],
+      "assumptions": [
+        "Steady flow with constant quality and properties along the length; friction only.",
+        "A phase is taken as turbulent at a Reynolds number of 2000 or more; C = 20 (both turbulent), 12 (liquid laminar, gas turbulent), 10 (liquid turbulent, gas laminar), 5 (both laminar).",
+        "chisholm_b uses the smooth-pipe exponent n = 0.25 in the multiplier; B = 4.8, 2400/G or 55/√G for Γ ≤ 9.5 (G ≤ 500, < 1900, above); 520/(Γ·√G) or 21/Γ for Γ ≤ 28 (G ≤ 600, above); 15000/(Γ²·√G) beyond."
+      ],
+      "limitations": [
+        "Friction only: add the static head in inclined lines (it needs a void-fraction correlation) and the acceleration term where the quality changes.",
+        "Empirical correlations with a scatter of ±30 % and more against data; they were developed for horizontal flow and take no account of the flow pattern.",
+        "The original Lockhart-Martinelli work used its own smooth-pipe friction laws; here the single-phase drops follow the chosen friction factor formula and the pipe roughness."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Lockhart and Martinelli (1949) two-phase multiplier in Chisholm's (1967) algebraic form",
+          "license_status": "method_cited",
+          "note": "φ_l² = 1 + C/X + 1/X², X² = Δp_l/Δp_g, where Δp_l and Δp_g are the drops of each phase flowing alone in the pipe; C = 20, 12, 10 or 5 for turbulent-turbulent, laminar-turbulent, turbulent-laminar and laminar-laminar liquid-gas flow. Lockhart and Martinelli, Chem. Eng. Prog. 45 (1949); Chisholm, Int. J. Heat Mass Transfer 10 (1967). The papers were not consulted; the form is the one in two-phase flow texts and in the open-source fluids library (MIT licence)."
+        },
+        {
+          "title": "Chisholm (1973) B-coefficient correlation",
+          "license_status": "method_cited",
+          "url": "https://fluids.readthedocs.io/fluids.two_phase.html",
+          "note": "φ_lo² = 1 + (Γ² − 1)·(B·x^0.875·(1 − x)^0.875 + x^1.75), Γ² = Δp_go/Δp_lo, with B from Γ and the mass flux. Chisholm, Int. J. Heat Mass Transfer 16 (1973). The paper was not consulted; the B table is the one in the open-source fluids library (MIT licence), and results were compared with that library."
+        },
+        {
+          "title": "Colebrook, C. F., Turbulent flow in pipes, with particular reference to the transition region between the smooth and rough pipe laws, J. Inst. Civil Engineers 11 (1939) 133–156",
+          "license_status": "method_cited",
+          "note": "The implicit equation 1/√f = −2·log10(ε/(3.7·d) + 2.51/(Re·√f))."
+        }
+      ],
+      "related": [
+        "mechanical/P-423",
+        "mechanical/P-304",
+        "mechanical/P-303"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-424.yaml"
+      },
+      "group": "gas-steam-flow",
+      "slug": "p-424-lockhart-martinelli-drop",
+      "guidance": "Use this for the friction pressure drop of gas-liquid flow in horizontal pipes when the phases do not move as one mixture: stratified, slug or annular flow at low to moderate pressure. lockhart_martinelli is the classical estimate; chisholm_b suits higher mass flux. Expect an uncertainty of 30 % or more and keep a margin.",
+      "updated": "2026-12-15T09:09:40+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 66,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/66"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-424-V1"
     },
     {
       "id": "mechanical/P-430",

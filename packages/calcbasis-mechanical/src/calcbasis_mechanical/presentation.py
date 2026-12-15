@@ -2000,6 +2000,60 @@ PIPING = {
             r"\frac{p_2}{p_1} = \frac{\mathrm{Ma}_1}{\mathrm{Ma}_2}\sqrt{\frac{T_2}{T_1}}",
         ],
     },
+    "mechanical/P-409": {
+        "group": "gas-steam-flow",
+        "slug": "p-409-gas-transmission-flow",
+        "guidance": (
+            "Use this for long gas pipelines, kilometres rather than metres: capacity between two pressures, or "
+            "the delivery pressure at a given flow. Choose the equation your company or code uses; the general "
+            "equation with a calculated friction factor is the neutral choice. For plant piping and short "
+            "lines use P-405 instead. Pressures are absolute and the flow is at the base conditions you choose."
+        ),
+        "formulas_latex": [
+            r"Q_n = C\,E\left(\frac{T_b}{p_b}\right)^{a}\left(\frac{p_1^2 - p_2^2}{L\,S^{b}\,T\,Z}\right)^{c} d^{\,e}",
+            r"\text{general: } Q_n = \frac{\pi}{4}\sqrt{\frac{R}{M_{air}}}\;E\,\frac{T_b}{p_b}\left(\frac{(p_1^2 - p_2^2)\,d^5}{f\,L\,S\,T\,Z}\right)^{0.5}",
+            r"\text{Weymouth: } C = 137.33,\ a = 1,\ b = 1,\ c = 0.5,\ e = 2.667",
+            r"\text{Panhandle A: } C = 158.02,\ a = 1.0788,\ b = 0.8539,\ c = 0.5394,\ e = 2.6182",
+            r"\text{Panhandle B: } C = 152.88,\ a = 1.02,\ b = 0.961,\ c = 0.51,\ e = 2.53",
+            r"F = \frac{2}{\sqrt{f}}",
+        ],
+    },
+    "mechanical/P-423": {
+        "group": "gas-steam-flow",
+        "slug": "p-423-homogeneous-two-phase",
+        "guidance": (
+            "Use this for a first estimate of two-phase pressure drop when gas and liquid are well mixed: high "
+            "velocity, high pressure, flashing condensate or mist flow. It treats the mixture as one fluid. "
+            "When the warning about slip appears, compare with P-424. For long lines where the quality "
+            "changes, run it in segments."
+        ),
+        "formulas_latex": [
+            r"\frac{1}{\rho_h} = \frac{x}{\rho_g} + \frac{1 - x}{\rho_l}",
+            r"\text{McAdams: } \frac{1}{\mu_h} = \frac{x}{\mu_g} + \frac{1 - x}{\mu_l}",
+            r"Re = \frac{G\,d}{\mu_h}",
+            r"\Delta p_f = f\,\frac{L}{d}\,\frac{G^2}{2\,\rho_h}",
+            r"\Delta p_z = \rho_h\,g\,\Delta z",
+            r"\alpha = \frac{x\,\rho_h}{\rho_g}",
+        ],
+    },
+    "mechanical/P-424": {
+        "group": "gas-steam-flow",
+        "slug": "p-424-lockhart-martinelli-drop",
+        "guidance": (
+            "Use this for the friction pressure drop of gas-liquid flow in horizontal pipes when the phases do "
+            "not move as one mixture: stratified, slug or annular flow at low to moderate pressure. "
+            "lockhart_martinelli is the classical estimate; chisholm_b suits higher mass flux. Expect an "
+            "uncertainty of 30 % or more and keep a margin."
+        ),
+        "formulas_latex": [
+            r"X^2 = \frac{\Delta p_l}{\Delta p_g}",
+            r"\phi_l^2 = 1 + \frac{C}{X} + \frac{1}{X^2}",
+            r"\Delta p_f = \phi_l^2\,\Delta p_l",
+            r"\Gamma^2 = \frac{\Delta p_{go}}{\Delta p_{lo}}",
+            r"\phi_{lo}^2 = 1 + (\Gamma^2 - 1)\left(B\,x^{0.875}(1 - x)^{0.875} + x^{1.75}\right)",
+            r"\Delta p_f = \phi_{lo}^2\,\Delta p_{lo}",
+        ],
+    },
     "mechanical/P-408": {
         "group": "gas-steam-flow",
         "slug": "p-408-gas-nozzle-orifice-flow",
