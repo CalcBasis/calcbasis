@@ -116,13 +116,13 @@ The second-generation Eurocode, EN 1993-1-8:2024, replaces the 2005 edition as c
 | Steel grades covered | Up to S460 | Up to S700 |
 | Filler metal strength | Not in the equations; the filler must be at least as strong as the base metal | An alternative check for S460 and above uses it explicitly |
 
-The alternative check replaces the base metal strength in the resistance with a weighted mix of base metal and filler metal strength:
+As published summaries of the new edition describe it (we have not yet checked this formula against the standard's own text), the alternative check replaces the base metal strength in the resistance with a weighted mix of base metal and filler metal strength:
 
 <Tex block f="\sigma_{w,Rd} = \frac{0.25\,f_u + 0.75\,f_{u,FM}}{\beta_{w,mod}\,\gamma_{M2}}" />
 
 where <Tex f="f_{u,FM}" /> is the ultimate strength of the filler metal and <Tex f="\beta_{w,mod}" /> a correlation factor that depends on the filler grade. Three quarters of the weight is on the filler metal. For high-strength steel this brings the Eurocode closer to the AISC view that the weld metal, not the plate, decides the strength of a fillet weld, and it lets a designer use a filler that is weaker than the plate and account for it.
 
-None of this changes the example above: for S235 the basic check and the inputs used here are the same in both editions, so the EN figures stand. The CalcBasis calculations W-04 and W-10 implement the basic check; they do not yet include the alternative check for S460 and above.
+None of this should change the example above: the equations of the basic check are the same in both editions, and the reported revisions to the correlation factor concern S420 and S460, not S235. Check the value for your grade in Table 6.1 of the edition you design to. The CalcBasis calculations W-04 and W-10 implement the basic check; they do not yet include the alternative check for S460 and above.
 
 ## Limits of this comparison
 
