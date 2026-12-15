@@ -45,6 +45,15 @@ NASA_RP_1228 = Source(
     license_status="public_domain",
     url="https://ntrs.nasa.gov/citations/19900009424",
 )
+NASA_STD_5020 = Source(
+    title="NASA-STD-5020B, Requirements for Threaded Fastening Systems in Spaceflight Hardware",
+    publisher="NASA",
+    year=2021,
+    license_status="public_domain",
+    url="https://standards.nasa.gov/standard/NASA/NASA-STD-5020",
+    note="Equations restated in our own words; the tables of preload variation and factors of safety are not "
+    "reproduced.",
+)
 MACHINE_DESIGN_TEXTS = Source(
     title="Standard machine-design theory of preloaded bolted joints "
     "(for example Shigley's Mechanical Engineering Design, chapter on screws and fasteners)",

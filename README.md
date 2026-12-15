@@ -53,6 +53,13 @@ cases, but have not yet been reviewed by an independent engineer.
 | `mechanical/B-25` | Net section and block tearing at bolt holes (EN 1993) |
 | `mechanical/B-26` | Tensile yielding, rupture and block shear (AISC 360) |
 | `mechanical/B-27` | Thread stripping with nut dilation and thread bending (Alexander model) |
+| `mechanical/B-28` | Ordinary and bearing-type high-strength bolts (GB 50017) |
+| `mechanical/B-29` | Friction-type high-strength bolts (GB 50017) |
+| `mechanical/B-50` | Preload from bolt elongation |
+| `mechanical/B-51` | Friction coefficients and nut factor from a torque/clamp-force test |
+| `mechanical/B-52` | Maximum and minimum preload from a torque specification (NASA-STD-5020) |
+| `mechanical/B-53` | Bolt margins of safety: tension, yield, separation, shear, interaction (NASA-STD-5020) |
+| `mechanical/B-54` | Power screw: torque to raise and lower, efficiency, self-locking |
 | `mechanical/W-01` | Fillet weld throat thickness and effective area |
 | `mechanical/W-02` | Weld group properties (welds treated as lines) |
 | `mechanical/W-03` | Combined stress in a fillet weld group |
@@ -63,8 +70,16 @@ cases, but have not yet been reviewed by an independent engineer.
 | `mechanical/W-10` | Fillet weld resistance, simplified method (EN 1993-1-8) |
 | `mechanical/W-11` | Fillet weld strength per unit length (AISC 360 / AWS D1.1) |
 | `mechanical/W-12` | Fillet weld size and length rules (EN 1993-1-8) |
+| `mechanical/W-13` | Partial-penetration groove weld: effective throat and strength (AISC 360) |
 | `mechanical/W-14` | Heat input and cooling time t8/5 |
 | `mechanical/W-15` | Weld metal cross-section, volume and mass |
+| `mechanical/W-16` | Fillet weld check (GB 50017) |
+| `mechanical/W-17` | Circular fillet weld on a round bar or tube |
+| `mechanical/W-18` | Shear flow in a built-up beam and load on its welds |
+| `mechanical/W-19` | Fillet weld in a skewed T-joint: throat from leg and dihedral angle |
+| `mechanical/W-20` | Plug and slot welds: shear strength (AISC 360) |
+| `mechanical/W-21` | Intermittent fillet weld: segment pitch |
+| `mechanical/W-22` | Welding time and cost from weld metal mass |
 
 Inputs, outputs, limits, sources and verification cases of every calculation are in the
 [capability catalog](CATALOG.md) ([`catalog.json`](catalog.json) for programs). The catalog also lists the

@@ -464,6 +464,42 @@ CALCULATIONS = {
             r"C_3 = 0.897 \ \text{for } R_s \ge 1",
         ],
     },
+    "mechanical/B-28": {
+        "group": "bolted-joints",
+        "slug": "b-28-gb50017-bolt-capacity",
+        "guidance": (
+            "Use this for one ordinary bolt, or one high-strength bolt in a bearing-type connection, to the Chinese "
+            "steel design standard GB 50017: shear, bearing on the plates, tension and the combined check. Take "
+            "the design strengths from the tables of the standard and enter them. For friction-type high-strength "
+            "bolts use mechanical/B-29."
+        ),
+        "formulas_latex": [
+            r"N_v^b = n_v\, \frac{\pi d^2}{4}\, f_v^b \quad \text{(} A_e \text{ in place of } \pi d^2/4 "
+            r"\text{ when the threads are in the shear plane)}",
+            r"N_c^b = d\, \textstyle\sum t\; f_c^b",
+            r"N_t^b = A_e\, f_t^b",
+            r"\sqrt{\left(\frac{N_v}{N_v^b}\right)^2 + \left(\frac{N_t}{N_t^b}\right)^2} \le 1, \quad "
+            r"N_v \le N_c^b \ \text{(ordinary bolt)}, \quad N_v \le \frac{N_c^b}{1.2} \ "
+            r"\text{(bearing-type high-strength bolt)}",
+        ],
+    },
+    "mechanical/B-29": {
+        "group": "bolted-joints",
+        "slug": "b-29-gb50017-friction-bolts",
+        "guidance": (
+            "Use this for high-strength bolts in a friction-type connection to the Chinese steel design standard "
+            "GB 50017: shear carried by friction, tension and the combined check, per bolt and for the group. Take "
+            "the bolt pretension and the slip coefficient from the tables of the standard and enter them. For "
+            "ordinary and bearing-type bolts use mechanical/B-28."
+        ),
+        "formulas_latex": [
+            r"N_v^b = 0.9\, k\, n_f\, \mu\, P",
+            r"k = 1.0 \ \text{(standard holes)}, \quad 0.85 \ \text{(oversized)}, \quad 0.7 \ "
+            r"\text{(slot across the force)}, \quad 0.6 \ \text{(slot along the force)}",
+            r"N_t^b = 0.8\, P",
+            r"\frac{N_v}{N_v^b} + \frac{N_t}{N_t^b} \le 1",
+        ],
+    },
     "mechanical/B-30": {
         "group": "bolted-joints",
         "slug": "b-30-prying-action",
@@ -477,6 +513,93 @@ CALCULATIONS = {
         "guidance": (
             "Use this for the ultimate strength of a bolt group loaded in its plane by an eccentric force, as in structural steel design: it returns the coefficient C of the instantaneous-centre method. It is part of the hosted service. For the elastic bolt forces, slip-critical joints, fatigue or out-of-plane moments use mechanical/B-09."
         ),
+    },
+    "mechanical/B-50": {
+        "group": "bolted-joints",
+        "slug": "b-50-preload-from-elongation",
+        "guidance": (
+            "Use this when preload is controlled or checked by measuring how much the bolt stretches: it turns a "
+            "measured elongation into preload, or a target preload into the elongation to tighten to. Friction "
+            "does not enter, so it is far more accurate than torque. It needs the shank and thread lengths inside "
+            "the grip and holds only while the bolt is elastic."
+        ),
+        "formulas_latex": [
+            r"\delta = \frac{F}{E} \left( \frac{l_s}{A} + \frac{l_t}{A_s} + \frac{l_e}{A} \right), \quad "
+            r"A = \frac{\pi d^2}{4}",
+            r"k_b = \frac{F}{\delta}",
+            r"\sigma = \frac{F}{A_s}",
+        ],
+    },
+    "mechanical/B-51": {
+        "group": "bolted-joints",
+        "slug": "b-51-friction-from-test",
+        "guidance": (
+            "Use this to evaluate a tightening test where torque and clamp force were measured together: it "
+            "returns the nut factor and the friction coefficients, which you can then put into "
+            "mechanical/B-02-short or B-02-long instead of assumed values. With the thread torque it separates "
+            "thread friction from friction under the head. Evaluate several specimens, because friction scatters."
+        ),
+        "formulas_latex": [
+            r"K = \frac{T}{F\, d}",
+            r"\mu_{tot} = \frac{T/F - P/(2\pi)}{\dfrac{d_2}{2 \cos 30^\circ} + \dfrac{D_b}{2}}",
+            r"\mu_{th} = \frac{T_{th}/F - P/(2\pi)}{d_2 / (2 \cos 30^\circ)}",
+            r"\mu_b = \frac{T - T_{th}}{F\, D_b / 2}, \quad D_b = \frac{D_o + d_h}{2}",
+        ],
+    },
+    "mechanical/B-52": {
+        "group": "bolted-joints",
+        "slug": "b-52-nasa-preload-range",
+        "guidance": (
+            "Use this to get the highest and lowest preload a torque specification can leave in the joint, the "
+            "NASA-STD-5020 way: torque tolerance, running torque of a locking feature, preload scatter of the "
+            "method, relaxation, creep and temperature. Use the maximum for strength and the minimum for "
+            "separation and slip, for example in mechanical/B-53."
+        ),
+        "formulas_latex": [
+            r"T_{max} = T + T_{tol} - T_{r,min}, \quad T_{min} = T - T_{tol} - T_{r,max}",
+            r"P_{pi,max} = \frac{(1 + \Gamma)\, T_{max}}{K D}",
+            r"P_{pi,min} = \frac{(1 - \Gamma / \sqrt{n_f})\, T_{min}}{K D}",
+            r"P_{p,max} = P_{pi,max} + P_{th,max}",
+            r"P_{p,min} = P_{pi,min} (1 - r) - P_{pc} - P_{th,min}",
+        ],
+    },
+    "mechanical/B-53": {
+        "group": "bolted-joints",
+        "slug": "b-53-nasa-bolt-margins",
+        "guidance": (
+            "Use this for the strength and separation margins of a preloaded bolt under NASA-STD-5020: it applies "
+            "the fitting factor and factors of safety to the limit loads, decides whether preload adds to the "
+            "bolt load at ultimate, and checks separation with the minimum preload, shear, and combined tension "
+            "and shear. Get the preloads from mechanical/B-52 first."
+        ),
+        "formulas_latex": [
+            r"P'_{sep} = \frac{P_{p,max}}{1 - n \phi}, \quad P'_{tu} = \frac{P_{tu,allow} - P_{p,max}}{n \phi}",
+            r"MS_u = \frac{\min(P_{tu,allow},\, P'_{tu})}{FF \cdot FS_u \cdot P_{tL}} - 1 "
+            r"\quad (P_{tu,allow} \text{ if } P'_{sep} < P'_{tu})",
+            r"MS_y: \text{ the same with } P_{ty,allow} \text{ and } FS_y",
+            r"MS_{sep} = \frac{P_{p,min}}{FF \cdot FS_{sep} \cdot P_{tL}} - 1",
+            r"MS_{su} = \frac{P_{su,allow}}{FF \cdot FS_u \cdot P_{sL}} - 1",
+            r"\left( \frac{P_{su}}{P_{su,allow}} \right)^{a} + \left( \frac{P_{tu}}{P_{tu,allow}} \right)^{b} \le 1, "
+            r"\quad \text{body: } a = 2.5,\ b = 1.5; \quad \text{threads: } a = 1.2,\ b = 2",
+            r"P_{tb} = P_{p,max} + n \phi P_{tL}",
+        ],
+    },
+    "mechanical/B-54": {
+        "group": "bolted-joints",
+        "slug": "b-54-power-screw-torque",
+        "guidance": (
+            "Use this for a screw that moves a load rather than clamps a joint: a lead screw, screw jack, press or "
+            "clamp spindle with square, Acme or trapezoidal thread. It gives the torque to raise and to lower "
+            "the load, the efficiency, and whether the screw holds the load by itself. For tightening a "
+            "fastener to a preload use mechanical/B-02-long."
+        ),
+        "formulas_latex": [
+            r"T_R = \frac{F d_m}{2} \cdot \frac{l + \pi \mu d_m \sec\alpha}{\pi d_m - \mu l \sec\alpha} + T_c",
+            r"T_L = \frac{F d_m}{2} \cdot \frac{\pi \mu d_m \sec\alpha - l}{\pi d_m + \mu l \sec\alpha} + T_c",
+            r"T_c = \frac{F \mu_c d_c}{2}",
+            r"e = \frac{F\, l}{2 \pi T_R}",
+            r"\text{self-locking: } \pi \mu d_m \sec\alpha > l",
+        ],
     },
     "mechanical/W-01": {
         "group": "welds",
@@ -652,6 +775,22 @@ CALCULATIONS = {
             r"\beta_{Lw,1} = 1.2 - \frac{0.2\, L_j}{150\, a} \le 1",
         ],
     },
+    "mechanical/W-13": {
+        "group": "welds",
+        "slug": "w-13-partial-penetration-groove",
+        "guidance": (
+            "Use this for a groove weld that does not go through the full thickness, to AISC 360: it gives the "
+            "effective throat from the groove depth and the weld metal strength per unit length in shear or in "
+            "tension across the weld, in LRFD or ASD. Check the base metal next to the weld separately. For a "
+            "full-penetration butt weld use mechanical/W-05."
+        ),
+        "formulas_latex": [
+            r"E = S - \text{deduction}",
+            r"R_n = 0.60\, F_{EXX}\, E",
+            r"\phi = 0.75,\ \Omega = 2.00 \ \text{(shear)}; \quad \phi = 0.80,\ \Omega = 1.88 \ "
+            r"\text{(tension across the weld axis)}",
+        ],
+    },
     "mechanical/W-14": {
         "group": "welds",
         "slug": "w-14-heat-input-cooling-time",
@@ -684,6 +823,114 @@ CALCULATIONS = {
             r"\text{single V: } A = g\, t + (t - c)^2 \tan\frac{\alpha}{2}",
             r"\text{double V: } A = g\, t + \frac{(t - c)^2}{2} \tan\frac{\alpha}{2}",
             r"V = A\, L\, k_{excess}, \quad m = \rho\, V",
+        ],
+    },
+    "mechanical/W-16": {
+        "group": "welds",
+        "slug": "w-16-gb50017-fillet-weld",
+        "guidance": (
+            "Use this to check a right-angle fillet weld to the Chinese steel design standard GB 50017 when the "
+            "force acts through the centroid of the welds: it combines the stress across and along the weld and "
+            "compares it with the design strength of the fillet weld, which you take from the standard. For an "
+            "eccentric load on a weld group, get the forces from mechanical/W-03 first."
+        ),
+        "formulas_latex": [
+            r"h_e = 0.7\, h_f",
+            r"\sigma_f = \frac{N}{h_e \sum l_w} \le \beta_f\, f_f^w, \quad \tau_f = \frac{V}{h_e \sum l_w} \le f_f^w",
+            r"\sqrt{\left(\frac{\sigma_f}{\beta_f}\right)^2 + \tau_f^2} \le f_f^w",
+            r"\beta_f = 1.22 \ \text{(static or indirect dynamic load)}, \quad \beta_f = 1.0 \ "
+            r"\text{(direct dynamic load)}",
+        ],
+    },
+    "mechanical/W-17": {
+        "group": "welds",
+        "slug": "w-17-circular-fillet-weld",
+        "guidance": (
+            "Use this for a fillet weld that runs all round a shaft, pin, tube or boss: it gives the largest "
+            "force per unit length under axial force, shear, bending and torsion, the throat stress, and the "
+            "weld size needed for an allowable stress that you choose. It is an elastic machine-design method. "
+            "For welds made of straight runs use mechanical/W-03."
+        ),
+        "formulas_latex": [
+            r"f_F = \frac{F}{\pi d}, \quad f_V = \frac{V}{\pi d}",
+            r"f_M = \frac{M}{Z_w} = \frac{4 M}{\pi d^2}, \quad f_T = \frac{T\, d/2}{J_w} = \frac{2 T}{\pi d^2}",
+            r"f = \sqrt{(f_F + f_M)^2 + f_V^2 + f_T^2}",
+            r"\tau = \frac{f}{a}, \quad a_{required} = \frac{f}{\tau_{allowable}}",
+        ],
+    },
+    "mechanical/W-18": {
+        "group": "welds",
+        "slug": "w-18-beam-shear-flow",
+        "guidance": (
+            "Use this for the welds that hold a built-up beam together, such as flange to web in a plate girder or "
+            "a cover plate: it turns the beam shear force into the force per unit length on each weld, for "
+            "continuous or intermittent welds, and sizes the weld for an allowable stress. You supply Q and I of "
+            "the section. The force per segment also applies to bolts at that spacing."
+        ),
+        "formulas_latex": [
+            r"q = \frac{V\, Q}{I}",
+            r"f = \frac{q}{n} \ \text{(continuous welds)}, \quad f = \frac{q\, p}{n\, l} \ \text{(intermittent welds)}",
+            r"\tau = \frac{f}{a}, \quad a_{required} = \frac{f}{\tau_{allowable}}",
+        ],
+    },
+    "mechanical/W-19": {
+        "group": "welds",
+        "slug": "w-19-skewed-fillet-throat",
+        "guidance": (
+            "Use this when the two plates of a T-joint do not meet at 90°: it gives the effective throat of the "
+            "fillet weld on the obtuse or the acute side from its leg size, or the leg needed for a required "
+            "throat. Put the throat into a strength check such as mechanical/W-04 or W-11. For a square joint "
+            "use mechanical/W-01."
+        ),
+        "formulas_latex": [
+            r"a = w \cos\frac{\Psi}{2} - Z",
+            r"w = \frac{a_{required} + Z}{\cos(\Psi / 2)}",
+            r"\text{face width} = 2 w \sin\frac{\Psi}{2}, \quad A = \frac{w^2 \sin\Psi}{2}",
+        ],
+    },
+    "mechanical/W-20": {
+        "group": "welds",
+        "slug": "w-20-plug-slot-weld",
+        "guidance": (
+            "Use this for the shear strength of plug welds or slot welds in a lap joint under AISC 360, in LRFD or "
+            "ASD. It takes the hole diameter or the slot size and the filler metal strength. These welds carry "
+            "shear only, and the size and spacing rules of the specification still have to be checked by hand."
+        ),
+        "formulas_latex": [
+            r"\text{plug: } A = \frac{\pi d^2}{4}; \quad \text{slot: } A = b (L - b) + \frac{\pi b^2}{4}",
+            r"R_n = 0.60\, F_{EXX}\, A\, n",
+            r"\phi = 0.75 \ \text{(LRFD)}, \quad \Omega = 2.00 \ \text{(ASD)}",
+        ],
+    },
+    "mechanical/W-21": {
+        "group": "welds",
+        "slug": "w-21-intermittent-fillet-pitch",
+        "guidance": (
+            "Use this to lay out intermittent (stitch) fillet welds: it gives the largest spacing of the segments "
+            "that still carries the force per unit length, or the utilization of a spacing you chose. Take the "
+            "force from mechanical/W-18 or the joint loads and the strength per unit length from W-10, W-11 or "
+            "W-16. Avoid intermittent welds under fatigue loading."
+        ),
+        "formulas_latex": [
+            r"\text{required fraction} = \frac{q}{n\, r}",
+            r"p_{max} = \frac{l\, n\, r}{q}",
+            r"\text{utilization} = \frac{q\, p}{n\, r\, l}",
+        ],
+    },
+    "mechanical/W-22": {
+        "group": "welds",
+        "slug": "w-22-welding-time-cost",
+        "guidance": (
+            "Use this to estimate how long a weld takes and what it costs: give the weld metal mass from "
+            "mechanical/W-15, the deposition rate and operating factor of the process, and the prices of labour, "
+            "filler and gas. Use it to compare weld sizes, joint preparations or processes. The rates are yours "
+            "to supply; typical values vary widely between shops."
+        ),
+        "formulas_latex": [
+            r"t_{arc} = \frac{m}{D}, \quad t_{total} = \frac{t_{arc}}{OF}",
+            r"m_{filler} = \frac{m}{\eta}",
+            r"\text{cost} = t_{total} \cdot \text{labour rate} + m_{filler} \cdot \text{filler price} + "
+            r"\text{gas flow} \cdot t_{arc} \cdot \text{gas price}",
         ],
     },
     "mechanical/W-30": {

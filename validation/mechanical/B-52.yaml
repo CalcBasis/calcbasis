@@ -1,0 +1,111 @@
+calculation: mechanical/B-52
+cases:
+  - id: B-52-V1
+    title: 40 ± 2 N·m on an M10, lubricated, single fastener
+    kind: hand_calculation
+    source: >-
+      Hand calculation with the relations of NASA-STD-5020B (section 4.3.1 and appendix A.2). K·D = 0.2 × 10 =
+      2 mm. T_max = 42, T_min = 38 N·m. P_pi,max = 1.25 × 42 000/2 = 26 250 N; P_pi,min = 0.75 × 38 000/2 =
+      14 250 N. Relaxation 5 %: P_p,min = 13 537.5 N. Ratio 1.93906.
+    inputs:
+      torque: {value: 40, unit: N*m}
+      torque_tolerance: {value: 2, unit: N*m}
+      nut_factor: 0.2
+      nominal_diameter: {value: 10, unit: mm}
+      preload_variation: 0.25
+    expect:
+      no_warnings: true
+      results:
+        max_effective_torque: {value: 42, unit: N*m, rel_tol: 1.0e-9}
+        min_effective_torque: {value: 38, unit: N*m, rel_tol: 1.0e-9}
+        max_initial_preload: {value: 26250, unit: N, rel_tol: 1.0e-9}
+        min_initial_preload: {value: 14250, unit: N, rel_tol: 1.0e-9}
+        max_preload: {value: 26250, unit: N, rel_tol: 1.0e-9}
+        min_preload: {value: 13537.5, unit: N, rel_tol: 1.0e-9}
+        preload_ratio: {value: 1.93906, rel_tol: 1.0e-5}
+  - id: B-52-V2
+    title: Locking feature, four fasteners, thermal change and creep
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Running torque 1 to 3 N·m inside the specified 40 ± 2 N·m: T_max = 42 − 1 = 41,
+      T_min = 38 − 3 = 35 N·m. P_pi,max = 1.25 × 41 000/2 = 25 625 N. Four fasteners: 1 − 0.25/√4 = 0.875,
+      P_pi,min = 0.875 × 35 000/2 = 15 312.5 N. P_p,max = 25 625 + 1 000 = 26 625 N.
+      P_p,min = 15 312.5 × 0.95 − 200 − 800 = 13 546.875 N.
+    inputs:
+      torque: {value: 40, unit: N*m}
+      torque_tolerance: {value: 2, unit: N*m}
+      nut_factor: 0.2
+      nominal_diameter: {value: 10, unit: mm}
+      preload_variation: 0.25
+      fastener_count: 4
+      running_torque_min: {value: 1, unit: N*m}
+      running_torque_max: {value: 3, unit: N*m}
+      creep_loss: {value: 200, unit: N}
+      thermal_increase: {value: 1, unit: kN}
+      thermal_decrease: {value: 800, unit: N}
+    expect:
+      no_warnings: true
+      results:
+        max_initial_preload: {value: 25625, unit: N, rel_tol: 1.0e-9}
+        min_initial_preload: {value: 15312.5, unit: N, rel_tol: 1.0e-9}
+        max_preload: {value: 26625, unit: N, rel_tol: 1.0e-9}
+        min_preload: {value: 13546.875, unit: N, rel_tol: 1.0e-9}
+  - id: B-52-V3
+    title: No scatter and no losses reduces to T = K · F · d
+    kind: cross_check
+    source: >-
+      With no tolerance, no variation and no relaxation both preloads equal the short-form value of
+      mechanical/B-02-short: F = 40 000/(0.2 × 10) = 20 000 N.
+    inputs:
+      torque: {value: 40, unit: N*m}
+      torque_tolerance: {value: 0, unit: N*m}
+      nut_factor: 0.2
+      nominal_diameter: {value: 10, unit: mm}
+      preload_variation: 0
+      relaxation_fraction: 0
+    expect:
+      no_warnings: true
+      results:
+        max_preload: {value: 20000, unit: N, rel_tol: 1.0e-12}
+        min_preload: {value: 20000, unit: N, rel_tol: 1.0e-12}
+        preload_ratio: {value: 1.0, rel_tol: 1.0e-12}
+  - id: B-52-V4
+    title: Losses larger than the minimum initial preload
+    kind: boundary
+    source: >-
+      As V1 with a creep loss of 15 kN: P_p,min = 13 537.5 − 15 000 = −1 462.5 N. The value is returned with a
+      warning and no preload ratio.
+    inputs:
+      torque: {value: 40, unit: N*m}
+      torque_tolerance: {value: 2, unit: N*m}
+      nut_factor: 0.2
+      nominal_diameter: {value: 10, unit: mm}
+      preload_variation: 0.25
+      creep_loss: {value: 15, unit: kN}
+    expect:
+      warnings: [no_minimum_preload]
+      results:
+        min_preload: {value: -1462.5, unit: N, rel_tol: 1.0e-9}
+        max_preload: {value: 26250, unit: N, rel_tol: 1.0e-9}
+  - id: B-52-V5
+    title: Running torque uses up the whole torque
+    kind: reject
+    source: T_min = 40 − 2 − 38 = 0 N·m, so nothing is left to produce preload.
+    inputs:
+      torque: {value: 40, unit: N*m}
+      torque_tolerance: {value: 2, unit: N*m}
+      nut_factor: 0.2
+      nominal_diameter: {value: 10, unit: mm}
+      preload_variation: 0.25
+      running_torque_max: {value: 38, unit: N*m}
+    expect_error: out_of_scope
+  - id: B-52-V6
+    title: Preload variation of 100 %
+    kind: reject
+    inputs:
+      torque: {value: 40, unit: N*m}
+      torque_tolerance: {value: 2, unit: N*m}
+      nut_factor: 0.2
+      nominal_diameter: {value: 10, unit: mm}
+      preload_variation: 1.0
+    expect_error: out_of_scope

@@ -1,0 +1,74 @@
+calculation: mechanical/B-29
+cases:
+  - id: B-29-V1
+    title: Four M20 grade 10.9 bolts, two friction planes, shear and tension
+    kind: hand_calculation
+    source: >-
+      Hand calculation with the GB 50017 formulas. P = 155 kN, μ = 0.45, n_f = 2, standard holes (k = 1.0).
+      N_v^b = 0.9 × 1.0 × 2 × 0.45 × 155 000 = 125 550 N; N_t^b = 0.8 × 155 000 = 124 000 N. Four bolts:
+      502 200 N in shear. N_v = 400 kN: 0.796495; N_t = 100 kN: 100 000/496 000 = 0.201613; sum 0.998108.
+    inputs:
+      bolt_pretension: {value: 155, unit: kN}
+      slip_coefficient: 0.45
+      hole_type: standard
+      friction_planes: 2
+      bolts: 4
+      shear_force: {value: 400, unit: kN}
+      tension_force: {value: 100, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        shear_capacity_per_bolt: {value: 125550, unit: N, rel_tol: 1.0e-9}
+        tension_capacity_per_bolt: {value: 124000, unit: N, rel_tol: 1.0e-9}
+        shear_capacity: {value: 502200, unit: N, rel_tol: 1.0e-9}
+        hole_factor: {value: 1.0, rel_tol: 1.0e-12}
+        shear_utilization: {value: 0.796495, rel_tol: 1.0e-5}
+        tension_utilization: {value: 0.201613, rel_tol: 1.0e-5}
+        combined_utilization: {value: 0.998108, rel_tol: 1.0e-5}
+  - id: B-29-V2
+    title: Oversized holes, one friction plane
+    kind: hand_calculation
+    source: >-
+      Hand calculation. P = 125 kN, μ = 0.35, oversized holes (k = 0.85), n_f = 1:
+      N_v^b = 0.9 × 0.85 × 1 × 0.35 × 125 000 = 33 468.75 N; N_t^b = 100 000 N.
+    inputs:
+      bolt_pretension: {value: 125, unit: kN}
+      slip_coefficient: 0.35
+      hole_type: oversized
+    expect:
+      no_warnings: true
+      results:
+        shear_capacity_per_bolt: {value: 33468.75, unit: N, rel_tol: 1.0e-9}
+        tension_capacity_per_bolt: {value: 100000, unit: N, rel_tol: 1.0e-9}
+        hole_factor: {value: 0.85, rel_tol: 1.0e-12}
+  - id: B-29-V3
+    title: Slot along the force, shear above the capacity
+    kind: boundary
+    source: >-
+      P = 155 kN, μ = 0.30, slot along the force (k = 0.6, the lowest): N_v^b = 0.9 × 0.6 × 0.30 × 155 000 =
+      25 110 N. N_v = 30 kN: 1.19474, capacity_exceeded warning.
+    inputs:
+      bolt_pretension: {value: 155, unit: kN}
+      slip_coefficient: 0.30
+      hole_type: slot_along
+      shear_force: {value: 30, unit: kN}
+    expect:
+      warnings: [capacity_exceeded]
+      results:
+        shear_capacity_per_bolt: {value: 25110, unit: N, rel_tol: 1.0e-9}
+        shear_utilization: {value: 1.19474, rel_tol: 1.0e-5}
+  - id: B-29-V4
+    title: Slip coefficient must be given
+    kind: reject
+    inputs:
+      bolt_pretension: {value: 155, unit: kN}
+      hole_type: standard
+    expect_error: missing_input
+  - id: B-29-V5
+    title: Unknown hole type
+    kind: reject
+    inputs:
+      bolt_pretension: {value: 155, unit: kN}
+      slip_coefficient: 0.45
+      hole_type: slotted
+    expect_error: invalid_value

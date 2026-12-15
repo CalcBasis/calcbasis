@@ -1,0 +1,94 @@
+calculation: mechanical/W-19
+cases:
+  - id: W-19-V1
+    title: Square T-joint reduces to the ordinary fillet
+    kind: cross_check
+    source: >-
+      At 90° the result must equal mechanical/W-01: 6 mm leg, throat 6 × cos 45° = 4.24264 mm, face width
+      8.48528 mm, area 6²/2 = 18 mm², equivalent leg 6 mm.
+    inputs:
+      dihedral_angle: {value: 90, unit: deg}
+      leg: {value: 6, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        effective_throat: {value: 4.24264, unit: mm, rel_tol: 1.0e-5}
+        face_width: {value: 8.48528, unit: mm, rel_tol: 1.0e-5}
+        cross_section_area: {value: 18, unit: mm**2, rel_tol: 1.0e-9}
+        equivalent_right_angle_leg: {value: 6, unit: mm, rel_tol: 1.0e-9}
+  - id: W-19-V2
+    title: Obtuse side, 120°, 8 mm leg
+    kind: hand_calculation
+    source: >-
+      Hand calculation. The weld triangle is isosceles with apex angle 120° and sides 8 mm: throat 8 × cos 60° =
+      4 mm, face width 2 × 8 × sin 60° = 13.8564 mm, area 8² × sin 120°/2 = 27.7128 mm². The same throat needs
+      only a 4 × √2 = 5.65685 mm leg at 90°.
+    inputs:
+      dihedral_angle: {value: 120, unit: deg}
+      leg: {value: 8, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        effective_throat: {value: 4, unit: mm, rel_tol: 1.0e-9}
+        face_width: {value: 13.8564, unit: mm, rel_tol: 1.0e-5}
+        cross_section_area: {value: 27.7128, unit: mm**2, rel_tol: 1.0e-5}
+        equivalent_right_angle_leg: {value: 5.65685, unit: mm, rel_tol: 1.0e-5}
+  - id: W-19-V3
+    title: Acute side, 60°, 8 mm leg
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Apex angle 60°: an equilateral triangle of side 8 mm. Throat 8 × cos 30° = 6.92820 mm,
+      face width 8 mm, area 27.7128 mm².
+    inputs:
+      dihedral_angle: {value: 60, unit: deg}
+      leg: {value: 8, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        effective_throat: {value: 6.92820, unit: mm, rel_tol: 1.0e-5}
+        face_width: {value: 8, unit: mm, rel_tol: 1.0e-9}
+        cross_section_area: {value: 27.7128, unit: mm**2, rel_tol: 1.0e-5}
+  - id: W-19-V4
+    title: Leg for a 5 mm throat on the obtuse side
+    kind: hand_calculation
+    source: Hand calculation. w = 5/cos 60° = 10 mm.
+    inputs:
+      dihedral_angle: {value: 120, unit: deg}
+      required_throat: {value: 5, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        leg: {value: 10, unit: mm, rel_tol: 1.0e-9}
+        effective_throat: {value: 5, unit: mm, rel_tol: 1.0e-9}
+  - id: W-19-V5
+    title: Sharpest angle allowed, with a Z loss
+    kind: boundary
+    source: >-
+      Hand calculation at the 30° limit. 12 mm leg, Z = 5 mm: throat 12 × cos 15° − 5 = 11.5911 − 5 =
+      6.59111 mm; face width 2 × 12 × sin 15° = 6.21166 mm; area 144 × sin 30°/2 = 36 mm². The angle is below
+      the 60° of an ordinary fillet weld, so a warning is given.
+    inputs:
+      dihedral_angle: {value: 30, unit: deg}
+      leg: {value: 12, unit: mm}
+      z_loss: {value: 5, unit: mm}
+    expect:
+      warnings: [outside_recommended_range]
+      results:
+        effective_throat: {value: 6.59111, unit: mm, rel_tol: 1.0e-5}
+        face_width: {value: 6.21166, unit: mm, rel_tol: 1.0e-5}
+        cross_section_area: {value: 36, unit: mm**2, rel_tol: 1.0e-9}
+  - id: W-19-V6
+    title: Angle too sharp for a load-carrying weld
+    kind: reject
+    inputs:
+      dihedral_angle: {value: 20, unit: deg}
+      leg: {value: 8, unit: mm}
+    expect_error: out_of_scope
+  - id: W-19-V7
+    title: Both leg and required throat given
+    kind: reject
+    inputs:
+      dihedral_angle: {value: 90, unit: deg}
+      leg: {value: 8, unit: mm}
+      required_throat: {value: 5, unit: mm}
+    expect_error: out_of_scope
