@@ -1,0 +1,69 @@
+calculation: mechanical/P-416
+cases:
+  - id: P-416-V1
+    title: 1000 kg/h of condensate from 10 bar to a 1 bar line, 2 inch pipe, 20 m/s limit
+    kind: hand_calculation
+    source: >-
+      Steam table values: h_f = 762.6 kJ/kg at 10 bar, h_f = 417.4 and h_fg = 2257.5 kJ/kg at 1 bar, where
+      v_g = 1.694 and v_f = 0.001043 m³/kg. x = (762.6 - 417.4)/2257.5 = 0.1529. v = 0.1529 x 1.694 +
+      0.8471 x 0.001043 = 0.2599 m³/kg, density 3.847 kg/m³. Q = 1000 x 0.2599 = 259.9 m³/h = 0.07221 m³/s.
+      In a 52.5 mm bore (area 0.0021648 m²) the velocity is 33.4 m/s; for 20 m/s the bore must be
+      √(4 x 0.07221/(π x 20)) = 67.8 mm.
+    inputs:
+      condensate_flow: {value: 1000, unit: kg/h}
+      upstream_pressure: {value: 1000, unit: kPa}
+      line_pressure: {value: 100, unit: kPa}
+      inside_diameter: {value: 52.5, unit: mm}
+      velocity_limit: {value: 20, unit: m/s}
+    expect:
+      warnings: [velocity_above_limit]
+      results:
+        flash_fraction: {value: 15.29, unit: percent, rel_tol: 2.0e-3}
+        mixture_density: {value: 3.847, unit: kg/m**3, rel_tol: 2.0e-3}
+        mixture_volume_flow: {value: 259.9, unit: m**3/h, rel_tol: 2.0e-3}
+        mixture_velocity: {value: 33.4, unit: m/s, rel_tol: 3.0e-3}
+        required_diameter: {value: 67.8, unit: mm, rel_tol: 2.0e-3}
+  - id: P-416-V2
+    title: Flash fraction and steam flow agree with mechanical/P-415
+    kind: cross_check
+    source: >-
+      mechanical/P-415 with the same pressures gives a flash fraction of 15.2932 % and 152.932 kg/h of flash
+      steam occupying 259.071 m³/h; adding the 847.07 kg/h of water at 0.0010431 m³/kg gives 259.954 m³/h.
+    inputs:
+      condensate_flow: {value: 1000, unit: kg/h}
+      upstream_pressure: {value: 1000, unit: kPa}
+      line_pressure: {value: 100, unit: kPa}
+      inside_diameter: {value: 77.9, unit: mm}
+      velocity_limit: {value: 20, unit: m/s}
+    expect:
+      no_warnings: true
+      results:
+        flash_fraction: {value: 15.293216, unit: percent, rel_tol: 1.0e-6}
+        flash_steam_flow: {value: 152.93216, unit: kg/h, rel_tol: 1.0e-6}
+        mixture_volume_flow: {value: 259.95414, unit: m**3/h, rel_tol: 1.0e-6}
+  - id: P-416-B1
+    title: No pressure drop, so no flashing
+    kind: boundary
+    source: >-
+      With the line at the upstream pressure nothing flashes and the mixture is saturated water at 1 bar,
+      958.6 kg/m³ (steam tables).
+    inputs:
+      condensate_flow: {value: 1000, unit: kg/h}
+      upstream_pressure: {value: 100, unit: kPa}
+      line_pressure: {value: 100, unit: kPa}
+      velocity_limit: {value: 20, unit: m/s}
+    expect:
+      no_warnings: true
+      results:
+        flash_fraction: {value: 0, unit: percent, abs_tol: 1.0e-9}
+        mixture_density: {value: 958.6, unit: kg/m**3, rel_tol: 1.0e-3}
+  - id: P-416-R1
+    title: Line pressure above the upstream pressure
+    kind: reject
+    source: Condensate cannot flow from the lower to the higher pressure.
+    inputs:
+      condensate_flow: {value: 1000, unit: kg/h}
+      upstream_pressure: {value: 100, unit: kPa}
+      line_pressure: {value: 1000, unit: kPa}
+      velocity_limit: {value: 20, unit: m/s}
+    expect_error: invalid_value

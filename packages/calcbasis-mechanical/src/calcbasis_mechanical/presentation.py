@@ -3610,6 +3610,22 @@ PIPING = {
             r"Q_s = \dot{m}_s\,v_{g2}",
         ],
     },
+    "mechanical/P-416": {
+        "group": "gas-steam-flow",
+        "slug": "p-416-condensate-line-sizing",
+        "guidance": (
+            "Use this for the line between steam traps and the condensate receiver or flash vessel. The "
+            "flash steam, not the water, fills the pipe, so the line is much larger than a liquid line for "
+            "the same flow. Pumped condensate lines are sized as liquid lines instead."
+        ),
+        "formulas_latex": [
+            r"x = \frac{h_{f1} - h_{f2}}{h_{fg2}}",
+            r"\frac{1}{\rho_m} = x\,v_{g2} + (1 - x)\,v_{f2}",
+            r"Q_m = \frac{\dot m}{\rho_m}",
+            r"v = \frac{4\,Q_m}{\pi d^2}",
+            r"d_{\mathrm{req}} = \sqrt{\frac{4\,Q_m}{\pi\,v_{\mathrm{lim}}}}",
+        ],
+    },
     "mechanical/P-417": {
         "group": "gas-steam-flow",
         "slug": "p-417-steam-condensate-load",

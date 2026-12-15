@@ -64,7 +64,7 @@
     }
   },
   "counts": {
-    "available": 279,
+    "available": 280,
     "hosted": 35,
     "planned": 0
   },
@@ -40536,6 +40536,227 @@
       "featured_case": "P-415-V1"
     },
     {
+      "id": "mechanical/P-416",
+      "name": "Condensate return line sizing",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Size of a condensate line downstream of steam traps, where part of the condensate flashes: flash fraction, two-phase mixture density and volume flow, and either the velocity in a given pipe or the diameter for a velocity limit.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "condensate_flow",
+          "description": "Mass flow of condensate entering the line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ṁ",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "upstream_pressure",
+          "description": "Absolute steam pressure upstream of the traps.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "line_pressure",
+          "description": "Absolute pressure in the condensate line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{2}"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the condensate line. Give this to get the velocity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "velocity_limit",
+          "description": "Highest mixture velocity accepted. Give this to get the diameter. A project choice: limits of roughly 15 to 30 m/s are common for flash steam lines. No default.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_lim",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 5.0,
+            "soft_max": 40.0,
+            "unit": "m/s",
+            "reason": "Lower limits oversize the line; higher ones bring erosion, noise and water hammer in wet steam."
+          },
+          "symbol_latex": "v_{\\mathrm{lim}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_diameter",
+          "description": "Inside diameter that just meets the velocity limit.",
+          "unit": "mm",
+          "symbol": "d_req",
+          "symbol_latex": "d_{\\mathrm{req}}"
+        },
+        {
+          "name": "mixture_velocity",
+          "description": "Velocity of the steam and condensate mixture.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "flash_fraction",
+          "description": "Mass fraction of the condensate that flashes.",
+          "unit": "percent",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "flash_steam_flow",
+          "description": "Mass flow of flash steam.",
+          "unit": "kg/h",
+          "symbol": "ṁ_s",
+          "symbol_latex": "\\dot{m}_s"
+        },
+        {
+          "name": "mixture_density",
+          "description": "Homogeneous density of the two-phase mixture.",
+          "unit": "kg/m**3",
+          "symbol": "ρ_m",
+          "symbol_latex": "\\rho_m"
+        },
+        {
+          "name": "mixture_volume_flow",
+          "description": "Volume flow of the mixture at line pressure.",
+          "unit": "m**3/h",
+          "symbol": "Q_m",
+          "symbol_latex": "Q_{m}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "x = (h_f1 − h_f2)/h_fg2",
+          "latex": "x = \\frac{h_{f1} - h_{f2}}{h_{fg2}}"
+        },
+        {
+          "text": "1/ρ_m = x·v_g2 + (1 − x)·v_f2",
+          "latex": "\\frac{1}{\\rho_m} = x\\,v_{g2} + (1 - x)\\,v_{f2}"
+        },
+        {
+          "text": "Q_m = ṁ/ρ_m",
+          "latex": "Q_m = \\frac{\\dot m}{\\rho_m}"
+        },
+        {
+          "text": "v = 4·Q_m/(π·d²)",
+          "latex": "v = \\frac{4\\,Q_m}{\\pi d^2}"
+        },
+        {
+          "text": "d_req = √(4·Q_m/(π·v_lim))",
+          "latex": "d_{\\mathrm{req}} = \\sqrt{\\frac{4\\,Q_m}{\\pi\\,v_{\\mathrm{lim}}}}"
+        }
+      ],
+      "assumptions": [
+        "The condensate reaches the traps as saturated liquid at the upstream pressure.",
+        "Steam and condensate move at the same velocity (homogeneous flow) at the line pressure.",
+        "No live steam passes the traps and no heat is lost from the line."
+      ],
+      "limitations": [
+        "Subcooled condensate flashes less (mechanical/P-415 takes a condensate temperature); pumped condensate lines carry liquid only and are sized as liquid lines.",
+        "The pressure drop, which sets the back pressure on the traps, is a separate calculation (mechanical/P-423 with the density and flow given here).",
+        "Lines taking discharge from traps at several pressures need the flash steam of each summed."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Flash steam and homogeneous two-phase volume flow in a condensate line",
+          "license_status": "own_derivation",
+          "note": "Saturated condensate let down from p_1 to the line pressure p_2 flashes the fraction x = (h_f1 − h_f2)/h_fg2 (mechanical/P-415). The mixture then occupies v = x·v_g2 + (1 − x)·v_f2 per kilogram, nearly all of it steam, and the line is sized so that the velocity of this mixture stays below a chosen limit. Properties are from IAPWS-IF97 (mechanical/P-123). Sizing condensate lines on the flash steam velocity is general steam-system practice; the velocity limit is a project choice and an input here."
+        }
+      ],
+      "related": [
+        "mechanical/P-415",
+        "mechanical/P-123",
+        "mechanical/P-423",
+        "mechanical/P-414",
+        "mechanical/P-417"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-416.yaml"
+      },
+      "name_zh": "凝结水回收管选径（含闪蒸汽）",
+      "keywords": [
+        "condensate return line sizing",
+        "steam trap discharge line",
+        "flash steam velocity",
+        "two-phase condensate line",
+        "condensate header",
+        "凝结水管选径",
+        "凝结水回收管",
+        "疏水阀后管道",
+        "闪蒸汽流速"
+      ],
+      "group": "gas-steam-flow",
+      "slug": "p-416-condensate-line-sizing",
+      "guidance": "Use this for the line between steam traps and the condensate receiver or flash vessel. The flash steam, not the water, fills the pipe, so the line is much larger than a liquid line for the same flow. Pumped condensate lines are sized as liquid lines instead.",
+      "updated": "2026-12-15T22:00:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 135,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/135"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-416-V1"
+    },
+    {
       "id": "mechanical/P-417",
       "name": "Steam main warm-up and running condensate load",
       "version": "1.0.0",
@@ -56742,7 +56963,7 @@
       "group": "insulation",
       "slug": "p-811-steam-tracing",
       "guidance": "Use this to decide how many steam tracers a line needs and how much steam they use. First get the heat loss at the maintain temperature from the insulated pipe calculation. The tracer conductance is the uncertain number; take it from your tracing standard or supplier.",
-      "updated": "2026-12-15T21:49:27+00:00",
+      "updated": "2026-12-15T21:58:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
