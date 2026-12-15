@@ -1,0 +1,138 @@
+calculation: mechanical/P-419
+cases:
+  - id: P-419-V1
+    title: Isothermal blowdown of 10 m³ of methane from 5000 to 700 kPa through a 25 mm orifice
+    kind: hand_calculation
+    source: >-
+      c₁ = √(R·T/M) = √(8.314463 x 293.15/0.01604) = 389.816 m/s; ψ(1.31) = √1.31 x (2/2.31)^(2.31/0.62) = 0.669063;
+      A = π/4 x 0.025² = 4.90874e-4 m². τ = V/(C_d·A·ψ·c₁) = 10/(0.85 x 4.90874e-4 x 0.669063 x 389.816) = 91.8933 s.
+      The flow stays choked down to 186.284 kPa, so t = τ·ln(5000/700) = 91.8933 x 1.966113 = 180.673 s.
+      Initial mass flow C_d·A·p₁·ψ/c₁ = 3.58069 kg/s; mass released (p₁ − p₂)·V/c₁² = 282.975 kg.
+      An independent numerical solution of the mass balance gives 180.673 s.
+    inputs:
+      vessel_volume: {value: 10, unit: m**3}
+      orifice_diameter: {value: 25, unit: mm}
+      discharge_coefficient: {value: 0.85, unit: "1"}
+      initial_pressure: {value: 5000, unit: kPa}
+      final_pressure: {value: 700, unit: kPa}
+      temperature: {value: 20, unit: degC}
+      molar_mass: {value: 16.04, unit: g/mol}
+      heat_capacity_ratio: {value: 1.31, unit: "1"}
+      process: isothermal
+    expect:
+      no_warnings: true
+      results:
+        blowdown_time: {value: 180.673, unit: s, rel_tol: 1.0e-5}
+        time_constant: {value: 91.8933, unit: s, rel_tol: 1.0e-5}
+        initial_mass_flow: {value: 3.58069, unit: kg/s, rel_tol: 1.0e-5}
+        mass_released: {value: 282.975, unit: kg, rel_tol: 1.0e-5}
+        critical_pressure: {value: 186.284, unit: kPa, rel_tol: 1.0e-5}
+  - id: P-419-V2
+    title: Same blowdown in the adiabatic limit
+    kind: hand_calculation
+    source: >-
+      t = τ·(2/(k−1))·[(p₁/p₂)^((k−1)/(2k)) − 1] = 91.8933 x 6.45161 x [7.142857^0.118321 − 1] = 155.280 s.
+      Final gas temperature 293.15 x (700/5000)^(0.31/1.31) = 184.089 K = −89.061 °C. Mass released
+      m₁·[1 − (p₂/p₁)^(1/k)] = 255.685 kg. An independent numerical solution gives 155.280 s.
+    inputs:
+      vessel_volume: {value: 10, unit: m**3}
+      orifice_diameter: {value: 25, unit: mm}
+      discharge_coefficient: {value: 0.85, unit: "1"}
+      initial_pressure: {value: 5000, unit: kPa}
+      final_pressure: {value: 700, unit: kPa}
+      temperature: {value: 20, unit: degC}
+      molar_mass: {value: 16.04, unit: g/mol}
+      heat_capacity_ratio: {value: 1.31, unit: "1"}
+      process: adiabatic
+    expect:
+      warnings: [low_gas_temperature]
+      results:
+        blowdown_time: {value: 155.280, unit: s, rel_tol: 1.0e-5}
+        final_temperature: {value: -89.0607, unit: degC, abs_tol: 1.0e-3}
+        mass_released: {value: 255.685, unit: kg, rel_tol: 1.0e-5}
+  - id: P-419-V3
+    title: Real-gas case with Z = 0.9, adiabatic, 7000 to 3500 kPa
+    kind: hand_calculation
+    source: >-
+      50 m³, 50 mm orifice, C_d = 0.8, M = 18 g/mol, k = 1.3, Z = 0.9, 15 °C. c₁ = √(0.9 x 8.314463 x 288.15/0.018)
+      = 346.108 m/s, τ = 137.829 s, t = 137.829 x (2/0.3) x [2^(0.3/2.6) − 1] = 76.5080 s. Final temperature
+      288.15 x 0.5^(0.3/1.3) = 245.556 K = −27.594 °C, just above the −29 °C at which the warning is given.
+      Initial mass flow 21.1984 kg/s.
+    inputs:
+      vessel_volume: {value: 50, unit: m**3}
+      orifice_diameter: {value: 50, unit: mm}
+      discharge_coefficient: {value: 0.8, unit: "1"}
+      initial_pressure: {value: 7000, unit: kPa}
+      final_pressure: {value: 3500, unit: kPa}
+      temperature: {value: 15, unit: degC}
+      molar_mass: {value: 18, unit: g/mol}
+      heat_capacity_ratio: {value: 1.3, unit: "1"}
+      compressibility_factor: {value: 0.9, unit: "1"}
+      process: adiabatic
+    expect:
+      no_warnings: true
+      results:
+        blowdown_time: {value: 76.5080, unit: s, rel_tol: 1.0e-5}
+        final_temperature: {value: -27.5942, unit: degC, abs_tol: 1.0e-3}
+        initial_mass_flow: {value: 21.1984, unit: kg/s, rel_tol: 1.0e-5}
+  - id: P-419-C1
+    title: Air receiver vented to 120 kPa, including the subcritical tail, against a numerical solution
+    kind: cross_check
+    source: >-
+      2 m³ of air at 800 kPa and 25 °C through a 10 mm orifice, C_d = 0.62, adiabatic, down to 120 kPa absolute
+      against 101.325 kPa. The flow leaves choking at 191.801 kPa. Solving the mass balance with an adaptive
+      ODE integrator (SciPy solve_ivp, relative tolerance 1e-10) gives 326.509 s; the choked closed form alone
+      down to 120 kPa would give 319.109 s.
+    inputs:
+      vessel_volume: {value: 2, unit: m**3}
+      orifice_diameter: {value: 10, unit: mm}
+      discharge_coefficient: {value: 0.62, unit: "1"}
+      initial_pressure: {value: 800, unit: kPa}
+      final_pressure: {value: 120, unit: kPa}
+      temperature: {value: 25, unit: degC}
+      molar_mass: {value: 28.96, unit: g/mol}
+      heat_capacity_ratio: {value: 1.4, unit: "1"}
+      process: adiabatic
+    expect:
+      warnings: [subcritical_tail, low_gas_temperature]
+      results:
+        blowdown_time: {value: 326.509, unit: s, rel_tol: 1.0e-5}
+        critical_pressure: {value: 191.801, unit: kPa, rel_tol: 1.0e-5}
+  - id: P-419-B1
+    title: Venting all the way down to the back pressure
+    kind: boundary
+    source: >-
+      Same receiver, isothermal, down to exactly the back pressure of 101.325 kPa, where the flow falls to
+      zero. The time is still finite: the ODE integrator gives 482.37 s (its stopping point is ill-conditioned
+      at zero flow, hence the looser tolerance). The choked part alone, to 191.801 kPa, is
+      205.018 x ln(800/191.801) = 292.80 s.
+    inputs:
+      vessel_volume: {value: 2, unit: m**3}
+      orifice_diameter: {value: 10, unit: mm}
+      discharge_coefficient: {value: 0.62, unit: "1"}
+      initial_pressure: {value: 800, unit: kPa}
+      final_pressure: {value: 101.325, unit: kPa}
+      temperature: {value: 25, unit: degC}
+      molar_mass: {value: 28.96, unit: g/mol}
+      heat_capacity_ratio: {value: 1.4, unit: "1"}
+      process: isothermal
+    expect:
+      warnings: [subcritical_tail]
+      results:
+        blowdown_time: {value: 482.37, unit: s, rel_tol: 1.0e-4}
+        time_constant: {value: 205.018, unit: s, rel_tol: 1.0e-5}
+  - id: P-419-R1
+    title: Final pressure below the back pressure
+    kind: reject
+    source: The vessel cannot vent below the pressure it discharges to.
+    inputs:
+      vessel_volume: {value: 2, unit: m**3}
+      orifice_diameter: {value: 10, unit: mm}
+      discharge_coefficient: {value: 0.62, unit: "1"}
+      initial_pressure: {value: 800, unit: kPa}
+      final_pressure: {value: 90, unit: kPa}
+      temperature: {value: 25, unit: degC}
+      molar_mass: {value: 28.96, unit: g/mol}
+      heat_capacity_ratio: {value: 1.4, unit: "1"}
+      process: isothermal
+    expect_error: invalid_value

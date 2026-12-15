@@ -107,6 +107,8 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "ṁ_1": r"\dot{m}_1",
+    "Δm": r"\Delta m",
     "Δp_0": r"\Delta p_0",
     "Δp_obs": r"\Delta p_{obs}",
     "Δp_T": r"\Delta p_T",
@@ -2845,6 +2847,24 @@ PIPING = {
             r"Q_s = \dot{m}_s\,v_{g2}",
         ],
     },
+    "mechanical/P-419": {
+        "group": "gas-steam-flow",
+        "slug": "p-419-vessel-blowdown-time",
+        "guidance": (
+            "Use this to estimate how long a gas-filled vessel or isolated pipe section takes to vent down "
+            "through an orifice or blowdown valve, or to size the orifice for a target time. Run both the "
+            "isothermal and the adiabatic case: the real time lies between them, and the adiabatic case "
+            "shows how cold the gas can get."
+        ),
+        "formulas_latex": [
+            r"\tau = \frac{V}{C_d\,A\,\psi\,c_1},\quad c_1 = \sqrt{\frac{Z\,R\,T_1}{M}},\quad \psi = \sqrt{k}\left(\frac{2}{k+1}\right)^{\frac{k+1}{2(k-1)}}",
+            r"t = \tau\,\ln\frac{p_1}{p_2}\quad\text{(isothermal, choked)}",
+            r"t = \tau\,\frac{2}{k-1}\left[\left(\frac{p_1}{p_2}\right)^{\frac{k-1}{2k}} - 1\right]\quad\text{(adiabatic, choked)}",
+            r"T_2 = T_1\left(\frac{p_2}{p_1}\right)^{\frac{k-1}{k}}\quad\text{(adiabatic)}",
+            r"p_c = p_b\left(\frac{k+1}{2}\right)^{\frac{k}{k-1}}",
+            r"\dot{m}_1 = \frac{C_d\,A\,p_1\,\psi}{c_1}",
+        ],
+    },
     "mechanical/P-420": {
         "group": "gas-steam-flow",
         "slug": "p-420-pipeline-line-pack",
@@ -3691,6 +3711,22 @@ PIPING = {
             r"f = \left(0.790\,\ln Re - 1.64\right)^{-2}",
             r"Nu = 3.66\quad (Re < 2300)",
             r"h_i = \frac{Nu\,k}{d}",
+        ],
+    },
+    "mechanical/P-815": {
+        "group": "insulation",
+        "slug": "p-815-solar-pipe-heating",
+        "guidance": (
+            "Use this to estimate how hot a bare pipe gets when it stands in the sun with no flow, for the "
+            "design temperature of sun-exposed lines and for deciding whether a blocked-in liquid line needs "
+            "thermal relief. Give the site irradiance, the solar absorptivity and emissivity of the surface, "
+            "the air temperature and the wind."
+        ),
+        "formulas_latex": [
+            r"\alpha_s\,G\,D = h\,\pi\,D\,(T_s - T_a)",
+            r"T_s - T_a = \frac{\alpha_s\,G}{\pi\,h}",
+            r"q_s = \alpha_s\,G\,D",
+            r"h = h_c + h_r \text{ at } T_s",
         ],
     },
     "mechanical/P-901": {

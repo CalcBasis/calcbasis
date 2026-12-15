@@ -302,6 +302,8 @@ def test_published_slugs_never_change():
         "mechanical/P-913": "p-913-relief-inlet-loss",
         "mechanical/P-915": "p-915-relief-reaction-force",
         "mechanical/P-617": "p-617-expansion-joint-forces",
+        "mechanical/P-419": "p-419-vessel-blowdown-time",
+        "mechanical/P-815": "p-815-solar-pipe-heating",
         "mechanical/P-230": "p-230-test-pressure-temperature",
         "mechanical/P-326": "p-326-bingham-plastic-drop",
         "mechanical/P-420": "p-420-pipeline-line-pack",
