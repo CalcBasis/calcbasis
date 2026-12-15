@@ -107,6 +107,9 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "v_low": r"v_{\mathrm{low}}",
+    "v_high": r"v_{\mathrm{high}}",
+    "d_max": r"d_{\max}",
     "SMTS": r"\mathrm{SMTS}",
     "R_t,max": r"R_{t,\max}",
     "R_m,max": r"R_{m,\max}",
@@ -1760,6 +1763,20 @@ PIPING = {
             r"\mathrm{SUS}_t = \left(1 + 0.000061\,(t - 100)\right)\mathrm{SUS}_{100}",
         ],
     },
+    "mechanical/P-127": {
+        "group": "pipe-data",
+        "slug": "p-127-insulation-thermal-conductivity",
+        "guidance": (
+            "Use this to get the thermal conductivity of an insulation material at its mean temperature "
+            "before a heat loss or thickness calculation (P-802 to P-805). Give the mean temperature, or the "
+            "two surface temperatures. The values are specification-level; use the maker's curve for a final "
+            "design."
+        ),
+        "formulas_latex": [
+            r"T_m = \frac{T_1 + T_2}{2}",
+            r"\lambda = \lambda_i + (\lambda_{i+1} - \lambda_i)\,\frac{T_m - T_i}{T_{i+1} - T_i}",
+        ],
+    },
     "mechanical/P-128": {
         "group": "pipe-data",
         "slug": "p-128-fitting-resistance-data",
@@ -2393,6 +2410,20 @@ PIPING = {
             r"\text{rectangle: } A = a\,b,\quad P = 2\,(a + b)",
             r"\text{annulus: } A = \frac{\pi}{4}\left(D_o^2 - D_i^2\right),\quad P = \pi\,(D_o + D_i),\quad D_h = D_o - D_i",
             r"v = \frac{Q}{A}",
+        ],
+    },
+    "mechanical/P-328": {
+        "group": "liquid-flow",
+        "slug": "p-328-recommended-pipe-velocity",
+        "guidance": (
+            "Use this at the start of line sizing: pick the service to get the usual velocity range, add the "
+            "flow at flowing conditions to get the range of inside diameters, then pick a standard pipe "
+            "(P-101) and check the pressure drop (P-320). Rules of thumb only; project standards come first."
+        ),
+        "formulas_latex": [
+            r"d_{\min} = \sqrt{\frac{4\,Q}{\pi\,v_{\mathrm{high}}}}",
+            r"d_{\max} = \sqrt{\frac{4\,Q}{\pi\,v_{\mathrm{low}}}}",
+            r"v = \frac{4\,Q}{\pi\,d^2}",
         ],
     },
     "mechanical/P-330": {
@@ -3543,6 +3574,25 @@ PIPING = {
             r"r_c = \left(\frac{2}{k+1}\right)^{\frac{k}{k-1}}",
             r"A = \frac{Q_m}{K_{dr}\,K_v\,\sqrt{2\,\rho\,(p_0 - p_b)}}",
             r"Re = \frac{4\,Q_m}{\pi\,\mu\,\sqrt{4A'/\pi}}",
+        ],
+    },
+    "mechanical/P-907": {
+        "group": "pressure-relief",
+        "slug": "p-907-gb-safety-valve",
+        "guidance": (
+            "Use this to size a safety valve or bursting disc on a pressure vessel designed to Chinese "
+            "standards, with the equations and constants of GB/T 150.1 Annex B. Pressures are absolute. For "
+            "ISO 4126 use P-906, for API 520 use P-901 to P-905."
+        ),
+        "formulas_latex": [
+            r"A = \frac{13.16\,W}{C\,K\,p_f}\sqrt{\frac{Z\,T_f}{M}}",
+            r"C = 520\sqrt{k\left(\frac{2}{k+1}\right)^{\frac{k+1}{k-1}}}",
+            r"A = \frac{1.79\times10^{-2}\,W}{K\,p_f\sqrt{\frac{k}{k-1}\left[\left(\frac{p_o}{p_f}\right)^{2/k} - \left(\frac{p_o}{p_f}\right)^{(k+1)/k}\right]}}\sqrt{\frac{Z\,T_f}{M}}",
+            r"r_c = \left(\frac{2}{k+1}\right)^{\frac{k}{k-1}}",
+            r"A = \frac{W}{5.25\,K\,p_f\,K_p}",
+            r"K_p = \frac{27.6\,p_f - 1000}{33.2\,p_f - 1061}",
+            r"A = \frac{0.196\,W}{\zeta\,K\sqrt{\rho\,(p_f - p_o)}}",
+            r"Re = \frac{0.3134\,W}{\mu\sqrt{A}}",
         ],
     },
     "mechanical/P-908": {

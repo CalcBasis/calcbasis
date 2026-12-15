@@ -1,0 +1,130 @@
+calculation: mechanical/P-907
+cases:
+  - id: P-907-P1
+    title: Gas characteristic coefficient at k = 1.40
+    kind: published
+    source: >-
+      GB/T 150.1-2011 Annex B, table B.4 as read from the Public.Resource.Org copy - C = 356 at k = 1.40.
+      Area by the critical flow equation B.5 for 18 000 kg/h of nitrogen at 6.15 MPa, 293 K, Z = 0.975,
+      K = 0.87 - A = 13.16 x 18 000 x √(0.975 x 293/28.02)/(356.06 x 0.87 x 6.15) = 397.0 mm².
+    inputs:
+      medium: gas
+      mass_flow: {value: 18000, unit: kg/h}
+      relieving_pressure: {value: 6.15, unit: MPa}
+      discharge_coefficient: 0.87
+      heat_capacity_ratio: 1.4
+      molar_mass: {value: 28.02, unit: g/mol}
+      temperature: {value: 293, unit: K}
+      compressibility_factor: 0.975
+    expect:
+      no_warnings: true
+      results:
+        gas_characteristic: {value: 356, unit: "1", rel_tol: 5.0e-4}
+        required_area: {value: 397.0, unit: "mm**2", rel_tol: 5.0e-4}
+  - id: P-907-V1
+    title: Subcritical gas flow
+    kind: hand_calculation
+    source: >-
+      Same gas with K = 0.80 and 3.7 MPa back pressure, ratio 0.6016 above the critical 0.528.
+      k/(k-1)·(r^(2/k) - r^((k+1)/k)) = 3.5 x (0.48389 - 0.41850) = 0.22887; A = 1.79e-2 x 18 000 x 3.1930/
+      (0.80 x 6.15 x √0.22887) = 437.1 mm². ISO 4126-1 Annex A.2 prints about 437 mm² for the same case.
+    inputs:
+      medium: gas
+      mass_flow: {value: 18000, unit: kg/h}
+      relieving_pressure: {value: 6.15, unit: MPa}
+      back_pressure: {value: 3.7, unit: MPa}
+      discharge_coefficient: 0.80
+      heat_capacity_ratio: 1.4
+      molar_mass: {value: 28.02, unit: g/mol}
+      temperature: {value: 293, unit: K}
+      compressibility_factor: 0.975
+    expect:
+      warnings: [subcritical_flow]
+      results:
+        required_area: {value: 437.1, unit: "mm**2", rel_tol: 5.0e-4}
+  - id: P-907-V2
+    title: Saturated steam below 10 MPa
+    kind: hand_calculation
+    source: "A = 5000/(5.25 x 0.7 x 1.2013) = 1132.6 mm²."
+    inputs:
+      medium: saturated_steam
+      mass_flow: {value: 5000, unit: kg/h}
+      relieving_pressure: {value: 1.2013, unit: MPa}
+      discharge_coefficient: 0.7
+    expect:
+      no_warnings: true
+      results:
+        required_area: {value: 1132.6, unit: "mm**2", rel_tol: 1.0e-4}
+        steam_pressure_factor: {value: 1.0, unit: "1", rel_tol: 1.0e-12}
+  - id: P-907-V3
+    title: Saturated steam at 15 MPa
+    kind: hand_calculation
+    source: >-
+      Factor (27.6 x 15 - 1000)/(33.2 x 15 - 1061) = (-586)/(-563) = 1.04085. A = 50 000/(5.25 x 0.7 x 15 x
+      1.04085) = 871.4 mm².
+    inputs:
+      medium: saturated_steam
+      mass_flow: {value: 50000, unit: kg/h}
+      relieving_pressure: {value: 15, unit: MPa}
+      discharge_coefficient: 0.7
+    expect:
+      no_warnings: true
+      results:
+        steam_pressure_factor: {value: 1.04085, unit: "1", rel_tol: 1.0e-5}
+        required_area: {value: 871.4, unit: "mm**2", rel_tol: 1.0e-4}
+  - id: P-907-V4
+    title: Water through a bursting disc at K = 0.62
+    kind: hand_calculation
+    source: "A = 0.196 x 20 000/(1.0 x 0.62 x √(998 x 1.0)) = 200.14 mm²."
+    inputs:
+      medium: liquid
+      mass_flow: {value: 20000, unit: kg/h}
+      relieving_pressure: {value: 1101.325, unit: kPa}
+      discharge_coefficient: 0.62
+      density: {value: 998, unit: "kg/m**3"}
+    expect:
+      no_warnings: true
+      results:
+        required_area: {value: 200.14, unit: "mm**2", rel_tol: 1.0e-4}
+  - id: P-907-B1
+    title: Viscous oil, correction still to be read from the figure
+    kind: boundary
+    source: >-
+      45 000 kg/h of oil at 930 kg/m³ and 0.5 Pa·s across 3.0 MPa with K = 0.65 - A = 0.196 x 45 000/(0.65 x
+      √(930 x 3)) = 256.9 mm² with ζ = 1; Re = 0.3134 x 45 000/(0.5 x √256.9) = 1760, so a warning says ζ
+      must be read from the figure.
+    inputs:
+      medium: liquid
+      mass_flow: {value: 45000, unit: kg/h}
+      relieving_pressure: {value: 3.4, unit: MPa}
+      back_pressure: {value: 0.4, unit: MPa}
+      discharge_coefficient: 0.65
+      density: {value: 930.0008, unit: "kg/m**3"}
+      viscosity: {value: 500, unit: "mPa*s"}
+    expect:
+      warnings: [viscosity_correction_needed]
+      results:
+        required_area: {value: 256.9, unit: "mm**2", rel_tol: 1.0e-4}
+        reynolds_number: {value: 1760, unit: "1", rel_tol: 1.0e-3}
+  - id: P-907-R1
+    title: Steam above 22 MPa
+    kind: reject
+    source: "The saturated steam equation ends at 22 MPa."
+    inputs:
+      medium: saturated_steam
+      mass_flow: {value: 50000, unit: kg/h}
+      relieving_pressure: {value: 23, unit: MPa}
+      discharge_coefficient: 0.7
+    expect_error: out_of_scope
+  - id: P-907-R2
+    title: Gas without molar mass
+    kind: reject
+    source: "The gas equation needs the molar mass."
+    inputs:
+      medium: gas
+      mass_flow: {value: 18000, unit: kg/h}
+      relieving_pressure: {value: 6.15, unit: MPa}
+      discharge_coefficient: 0.87
+      heat_capacity_ratio: 1.4
+      temperature: {value: 293, unit: K}
+    expect_error: missing_input

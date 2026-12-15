@@ -1,0 +1,83 @@
+calculation: mechanical/P-127
+cases:
+  - id: P-127-P1
+    title: Calcium silicate at 400 °F mean temperature
+    kind: published
+    source: >-
+      NIA Insulation Materials Specification Chart (NIA TIC 101, September 2025), calcium silicate C533
+      Type I - 0.55 Btu·in/(h·ft²·°F) at 400 °F mean temperature.
+    inputs:
+      material: calcium_silicate
+      mean_temperature: {value: 400, unit: degF}
+    expect:
+      warnings: [material_specification]
+      results:
+        thermal_conductivity: {value: 0.55, unit: "Btu*in/(h*ft**2*delta_degF)", rel_tol: 1.0e-6}
+  - id: P-127-P2
+    title: Cellular glass pipe insulation at -100 °F
+    kind: published
+    source: "Same chart, cellular glass C552 Type II pipe - 0.23 Btu·in/(h·ft²·°F) at -100 °F; 0.23 x 0.144228 = 0.03317 W/(m·K)."
+    inputs:
+      material: cellular_glass_pipe
+      mean_temperature: {value: -100, unit: degF}
+    expect:
+      warnings: [material_specification]
+      results:
+        thermal_conductivity: {value: 0.03317, unit: "W/(m*K)", rel_tol: 1.0e-3}
+  - id: P-127-V1
+    title: Mineral fibre between 250 °C and 40 °C
+    kind: hand_calculation
+    source: >-
+      Mean temperature (250 + 40)/2 = 145 °C. Listed points 93.33 °C (200 °F) 0.31 and 204.44 °C (400 °F) 0.45
+      Btu·in/(h·ft²·°F), which are 0.04471 and 0.06490 W/(m·K). Interpolated 0.04471 + (0.06490 - 0.04471) x
+      (145 - 93.33)/111.11 = 0.05410 W/(m·K).
+    inputs:
+      material: mineral_fiber_pipe
+      hot_temperature: {value: 250, unit: degC}
+      cold_temperature: {value: 40, unit: degC}
+    expect:
+      warnings: [material_specification]
+      results:
+        thermal_conductivity: {value: 0.05410, unit: "W/(m*K)", rel_tol: 1.0e-4}
+        mean_temperature_used: {value: 145, unit: degC, abs_tol: 1.0e-9}
+  - id: P-127-B1
+    title: Hottest listed point of aerogel
+    kind: boundary
+    source: "Aerogel C1728 Type III Grade 2 at 600 °F, the last listed point - 0.33 x 0.144228 = 0.04760 W/(m·K)."
+    inputs:
+      material: aerogel_pipe
+      mean_temperature: {value: 600, unit: degF}
+    expect:
+      warnings: [material_specification]
+      results:
+        thermal_conductivity: {value: 0.04760, unit: "W/(m*K)", rel_tol: 1.0e-3}
+  - id: P-127-B2
+    title: Surface hotter than the use limit of elastomeric foam
+    kind: boundary
+    source: >-
+      Surfaces at 130 °C and -100 °C give a mean of 15 °C, inside the list, but 130 °C is above the 104 °C use
+      limit, so a warning is raised. Between -17.78 °C (0.26) and 23.89 °C (0.28) the value at 15 °C is
+      0.27573 Btu·in/(h·ft²·°F) = 0.03977 W/(m·K).
+    inputs:
+      material: elastomeric_foam
+      hot_temperature: {value: 130, unit: degC}
+      cold_temperature: {value: -100, unit: degC}
+    expect:
+      warnings: [outside_use_temperature, material_specification]
+      results:
+        thermal_conductivity: {value: 0.03977, unit: "W/(m*K)", rel_tol: 1.0e-3}
+  - id: P-127-R1
+    title: Mean temperature below the first listed point
+    kind: reject
+    source: "Calcium silicate is listed from 200 °F (93.3 °C) mean temperature; 50 °C is not extrapolated."
+    inputs:
+      material: calcium_silicate
+      mean_temperature: {value: 50, unit: degC}
+    expect_error: out_of_scope
+  - id: P-127-R2
+    title: No temperature given
+    kind: reject
+    source: "A mean temperature or both surface temperatures are needed."
+    inputs:
+      material: aerogel_pipe
+    expect_error: missing_input

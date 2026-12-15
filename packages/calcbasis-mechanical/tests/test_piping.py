@@ -2764,3 +2764,95 @@ def test_p906_matches_api_form_and_is_continuous():
     assert near["subcritical_factor"] == pytest.approx(1.0, abs=1e-6)
     extra = api.run_calculation("mechanical/P-906", {**gas, "density": "900 kg/m**3"})
     assert extra["error"]["code"] == "invalid_value"
+
+
+def test_p127_tables_and_interpolation():
+    from calcbasis_mechanical.piping import p127_insulation_conductivity as m
+
+    for name, (_, use, points) in m.MATERIALS.items():
+        temps = [t for t, _ in points]
+        values = [k for _, k in points]
+        assert temps == sorted(temps) and len(set(temps)) == len(temps), name
+        assert values == sorted(values), name  # conductivity rises with temperature
+        assert all(0.01 < k < 0.12 for k in values), name
+        assert use[0] <= temps[0] + 1e-9 or name in ("calcium_silicate", "expanded_perlite")
+        assert temps[-1] <= use[1] + 1e-9
+        for t, k in points:
+            assert m.conductivity(name, t) == pytest.approx(k, rel=1e-12)
+        mid = 0.5 * (temps[0] + temps[1])
+        assert m.conductivity(name, mid) == pytest.approx(0.5 * (values[0] + values[1]), rel=1e-12)
+    both = api.run_calculation(
+        "mechanical/P-127", {"material": "aerogel_pipe", "mean_temperature": "100 degC", "hot_temperature": "150 degC"}
+    )
+    assert both["error"]["code"] == "invalid_value"
+
+
+def test_p328_ranges_and_diameters():
+    from calcbasis_mechanical.piping import p328_recommended_velocity as m
+
+    for name, (low, high) in m.SERVICES.items():
+        assert high > 0 and (low is None or 0 < low < high), name
+    out = _values(
+        api.run_calculation(
+            "mechanical/P-328", {"service": "cooling_water", "volume_flow": "250 m**3/h", "inside_diameter": "200 mm"}
+        )
+    )
+    q = 250.0 / 3600.0
+    assert out["diameter_min"] == pytest.approx(math.sqrt(4 * q / (math.pi * 2.5)) * 1e3, rel=1e-12)
+    assert out["diameter_max"] == pytest.approx(math.sqrt(4 * q / (math.pi * 1.5)) * 1e3, rel=1e-12)
+    assert out["velocity"] == pytest.approx(q / (math.pi / 4 * 0.2**2), rel=1e-12)
+    assert out["diameter_min"] < 200.0 < out["diameter_max"]
+    alone = api.run_calculation("mechanical/P-328", {"service": "cooling_water", "inside_diameter": "200 mm"})
+    assert "velocity" not in _values(alone)
+
+
+def test_p907_agrees_with_iso_and_api_forms():
+    gas = {
+        "mass_flow": "10000 kg/h",
+        "relieving_pressure": "1201.3 kPa",
+        "heat_capacity_ratio": "1.3",
+        "molar_mass": "44.01 g/mol",
+        "temperature": "80 degC",
+        "compressibility_factor": "0.95",
+    }
+    for back in ("101.325 kPa", "900 kPa", "1150 kPa"):
+        gb = _values(
+            api.run_calculation(
+                "mechanical/P-907", {**gas, "medium": "gas", "discharge_coefficient": "0.8", "back_pressure": back}
+            )
+        )
+        iso = _values(
+            api.run_calculation(
+                "mechanical/P-906",
+                {**gas, "medium": "gas", "derated_discharge_coefficient": "0.8", "back_pressure": back},
+            )
+        )
+        assert gb["required_area"] == pytest.approx(iso["required_area"], rel=3e-3)
+    liquid = {"mass_flow": "30000 kg/h", "relieving_pressure": "2000 kPa", "density": "850 kg/m**3"}
+    gb = _values(
+        api.run_calculation("mechanical/P-907", {**liquid, "medium": "liquid", "discharge_coefficient": "0.6"})
+    )
+    iso = _values(
+        api.run_calculation("mechanical/P-906", {**liquid, "medium": "liquid", "derated_discharge_coefficient": "0.6"})
+    )
+    assert gb["required_area"] == pytest.approx(iso["required_area"], rel=3e-3)
+    for pressure in ("1.2013 MPa", "15 MPa"):
+        steam = {"mass_flow": "50000 kg/h", "relieving_pressure": pressure, "discharge_coefficient": "0.7"}
+        gb = _values(api.run_calculation("mechanical/P-907", {**steam, "medium": "saturated_steam"}))
+        api520 = _values(api.run_calculation("mechanical/P-902", steam))
+        assert gb["required_area"] == pytest.approx(api520["required_area"], rel=1e-3)
+    # the steam factor is continuous at 10 MPa to within the rounding of the printed constants
+    from calcbasis_mechanical.piping.p907_gb_safety_valve import steam_pressure_factor
+
+    assert steam_pressure_factor(10.0) == pytest.approx(1.0, abs=7e-3)
+    extra = api.run_calculation(
+        "mechanical/P-907",
+        {
+            "medium": "saturated_steam",
+            "mass_flow": "1 kg/h",
+            "relieving_pressure": "1 MPa",
+            "discharge_coefficient": "0.7",
+            "density": "900 kg/m**3",
+        },
+    )
+    assert extra["error"]["code"] == "invalid_value"
