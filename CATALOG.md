@@ -8956,7 +8956,7 @@ Related: `mechanical/P-424`, `mechanical/P-423`, `mechanical/P-429`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#104](https://github.com/CalcBasis/calcbasis/pull/104))
 
 ## mechanical/P-429
 
