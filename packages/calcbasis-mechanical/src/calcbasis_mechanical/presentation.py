@@ -211,8 +211,13 @@ CALCULATIONS = {
         "group": "bolted-joints",
         "slug": "b-11-hex-fastener-dimensions",
         "guidance": (
-            "Use this to look up the dimensions of a standard metric hexagon bolt, nut, washer and clearance hole for M3 to M36. The bearing diameter and hole diameter it returns are inputs of mechanical/B-04, B-14 and B-17. It is part of the hosted service. For thread geometry and stress area use mechanical/B-01."
+            "Use this to look up the dimensions of a standard metric hexagon bolt, nut, washer and clearance hole for M3 to M36. The bearing diameter and hole diameter it returns are inputs of mechanical/B-04, B-14 and B-17. For thread geometry and stress area use mechanical/B-01."
         ),
+        "formulas_latex": [
+            r"\text{look-up by nominal diameter } d",
+            r"e = \frac{s}{\cos 30^\circ}",
+            r"A_p = \frac{\pi}{4} \left( d_w^2 - d_h^2 \right)",
+        ],
     },
     "mechanical/B-12": {
         "group": "bolted-joints",
@@ -512,6 +517,20 @@ CALCULATIONS = {
         "slug": "b-31-bolt-group-instantaneous-centre",
         "guidance": (
             "Use this for the ultimate strength of a bolt group loaded in its plane by an eccentric force, as in structural steel design: it returns the coefficient C of the instantaneous-centre method. It is part of the hosted service. For the elastic bolt forces, slip-critical joints, fatigue or out-of-plane moments use mechanical/B-09."
+        ),
+    },
+    "mechanical/B-32": {
+        "group": "bolted-joints",
+        "slug": "b-32-eccentric-bolted-joint",
+        "guidance": (
+            "Use this when the bolt or the working load is offset from the centre of the clamped parts, as in flanged covers, bearing caps and brackets: it gives the higher load factor, the preload needed to keep the interface from opening on one side and the bolt stress with bending. It is part of the hosted service. For a concentric joint use mechanical/B-14; for thin flexible flanges B-30."
+        ),
+    },
+    "mechanical/B-33": {
+        "group": "bolted-joints",
+        "slug": "b-33-gasketed-flange-bolt-load",
+        "guidance": (
+            "Use this for the bolt load and bolt area of a pressure flange with a ring gasket, by the ASME Appendix 2 rules with gasket factors m and y. It is part of the hosted service. It does not check the flange itself; for the tightening torque of the resulting bolt load use mechanical/B-02-long."
         ),
     },
     "mechanical/B-50": {
@@ -1015,6 +1034,20 @@ CALCULATIONS = {
         "slug": "w-31-hot-spot-fatigue",
         "guidance": (
             "Use this to check a weld toe for fatigue from finite element or strain gauge results when the detail has no clear nominal stress or no matching FAT class. It is part of the hosted service. When a nominal stress and a FAT class exist, mechanical/W-08 is simpler; for weld root failure use W-08 too."
+        ),
+    },
+    "mechanical/W-32": {
+        "group": "welds",
+        "slug": "w-32-eurocode-fatigue-check",
+        "guidance": (
+            "Use this for a fatigue check to Eurocode 3 Part 1-9 when you know the detail category: it handles constant amplitude and load spectra with the partial factors of the code. It is part of the hosted service. For the IIW FAT class method use mechanical/W-08 or W-09."
+        ),
+    },
+    "mechanical/W-33": {
+        "group": "welds",
+        "slug": "w-33-fatigue-ratio-misalignment",
+        "guidance": (
+            "Use this in place of mechanical/W-08 when the weld is stress relieved and the load cycle is partly compressive, or when the plates are offset: it applies the IIW stress ratio enhancement and the misalignment magnification before the fatigue check. It is part of the hosted service."
         ),
     },
 }

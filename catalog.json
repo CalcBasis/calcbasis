@@ -17,8 +17,8 @@
     }
   },
   "counts": {
-    "available": 52,
-    "hosted": 13,
+    "available": 53,
+    "hosted": 16,
     "planned": 0
   },
   "calculations": [
@@ -1048,7 +1048,7 @@
       "group": "bolted-joints",
       "slug": "b-04-joint-stiffness-load-factor",
       "guidance": "Use this to find how an external axial load is shared between the bolt and the clamped parts: it returns the bolt stiffness, the stiffness of the clamped parts and the load factor. That load factor is an input of mechanical/B-05. It is part of the hosted service.",
-      "updated": "2026-12-15T04:44:30+00:00"
+      "updated": "2026-12-15T05:52:10+00:00"
     },
     {
       "id": "mechanical/B-05",
@@ -1311,7 +1311,7 @@
       "group": "bolted-joints",
       "slug": "b-06-separation-and-slip",
       "guidance": "Use this to check that a preloaded joint stays closed under the axial load and does not slip under the transverse load, using the lowest preload that can occur. It is part of the hosted service. For the lowest preload itself see mechanical/B-03.",
-      "updated": "2026-12-15T04:44:30+00:00"
+      "updated": "2026-12-15T05:52:10+00:00"
     },
     {
       "id": "mechanical/B-07",
@@ -1664,7 +1664,7 @@
       "group": "bolted-joints",
       "slug": "b-08-bolt-fatigue",
       "guidance": "Use this when the external load on a preloaded bolt varies in service: it compares the stress amplitude in the bolt with what the thread can endure. It is part of the hosted service. It needs the load factor from mechanical/B-04.",
-      "updated": "2026-12-15T04:44:30+00:00"
+      "updated": "2026-12-15T05:52:10+00:00"
     },
     {
       "id": "mechanical/B-09",
@@ -1682,7 +1682,7 @@
       "group": "bolted-joints",
       "slug": "b-09-bolt-group-loads",
       "guidance": "Use this to find the force on each bolt of a pattern under a load that does not pass through its centre, by the elastic method. Then check the most loaded bolt with mechanical/B-12, B-18 or B-19. It is part of the hosted service.",
-      "updated": "2026-12-15T04:44:30+00:00"
+      "updated": "2026-12-15T05:52:10+00:00"
     },
     {
       "id": "mechanical/B-10",
@@ -1815,21 +1815,199 @@
     {
       "id": "mechanical/B-11",
       "name": "Standard metric hexagon fastener dimensions",
-      "tier": "cloud",
-      "availability": "hosted",
-      "summary": "Dimensions of standard metric hexagon head bolts, regular nuts, plain washers and clearance holes for the first-choice sizes M3 to M36: pitch, width across flats, head and nut height, bearing diameter under the head, clearance hole and washer dimensions. These are the geometric inputs of the joint calculations.",
-      "methods": [
-        "Nominal dimensions of the ISO product standards for hexagon fasteners, entered as data."
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Dimensions of standard metric hexagon head bolts and screws, regular nuts, plain washers and clearance holes for the first-choice sizes M3 to M36: coarse pitch, width across flats, head height, washer-face (bearing) diameter under the head, nut height, clearance hole diameter in the fine, medium or coarse series, and washer dimensions. These are the geometric inputs that the joint calculations need (bearing diameter and hole diameter for mechanical/B-04, B-14 and B-17, pitch for B-01 and B-02).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "nominal_diameter",
+          "description": "Nominal thread diameter: 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 30 or 36 mm (M3 to M36).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "hole_series",
+          "description": "Clearance hole series: fine, medium or coarse.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "fine",
+            "medium",
+            "coarse"
+          ],
+          "default": {
+            "value": "medium",
+            "reason": "the medium series is the usual choice for general mechanical engineering; say fine for precise location or coarse for large positional tolerances."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pitch",
+          "description": "Coarse thread pitch.",
+          "unit": "mm",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "width_across_flats",
+          "description": "Width across flats of bolt head and nut (wrench size).",
+          "unit": "mm",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "head_height",
+          "description": "Nominal height of the hexagon head.",
+          "unit": "mm",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "bearing_diameter",
+          "description": "Minimum diameter of the washer face under the head: the outside diameter of the bearing surface.",
+          "unit": "mm",
+          "symbol": "d_w",
+          "symbol_latex": "d_{w}"
+        },
+        {
+          "name": "nut_height",
+          "description": "Maximum height of the regular hexagon nut (style 1).",
+          "unit": "mm",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "clearance_hole",
+          "description": "Clearance hole diameter in the chosen series.",
+          "unit": "mm",
+          "symbol": "d_h",
+          "symbol_latex": "d_{h}"
+        },
+        {
+          "name": "washer_inner_diameter",
+          "description": "Nominal inside diameter of the plain washer.",
+          "unit": "mm",
+          "symbol": "d_1",
+          "symbol_latex": "d_{1}"
+        },
+        {
+          "name": "washer_outer_diameter",
+          "description": "Nominal outside diameter of the plain washer.",
+          "unit": "mm",
+          "symbol": "d_2",
+          "symbol_latex": "d_{2}"
+        },
+        {
+          "name": "washer_thickness",
+          "description": "Nominal thickness of the plain washer.",
+          "unit": "mm",
+          "symbol": "h",
+          "symbol_latex": "h"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "clearance_hole_fine",
+          "description": "Clearance hole, fine series.",
+          "unit": "mm"
+        },
+        {
+          "name": "clearance_hole_medium",
+          "description": "Clearance hole, medium series.",
+          "unit": "mm"
+        },
+        {
+          "name": "clearance_hole_coarse",
+          "description": "Clearance hole, coarse series.",
+          "unit": "mm"
+        },
+        {
+          "name": "width_across_corners",
+          "description": "Width across corners of a sharp hexagon, s / cos 30°. The standards give a slightly smaller minimum for real heads.",
+          "unit": "mm",
+          "symbol": "e",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "diametral_clearance",
+          "description": "d_h − d.",
+          "unit": "mm"
+        },
+        {
+          "name": "bearing_area",
+          "description": "Annular bearing area under the head for the chosen hole, π/4 · (d_w² − d_h²), without chamfers.",
+          "unit": "mm**2",
+          "symbol": "A_p",
+          "symbol_latex": "A_{p}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "table look-up by nominal diameter (values are nominal dimensions of the product standards)",
+          "latex": "\\text{look-up by nominal diameter } d"
+        },
+        {
+          "text": "e = s / cos 30°",
+          "latex": "e = \\frac{s}{\\cos 30^\\circ}"
+        },
+        {
+          "text": "A_p = π/4 · (d_w² − d_h²)",
+          "latex": "A_p = \\frac{\\pi}{4} \\left( d_w^2 - d_h^2 \\right)"
+        }
+      ],
+      "assumptions": [
+        "Hexagon head bolts and screws of product grade A (to M24) or B (M30, M36), regular nuts style 1, plain washers of the normal series, coarse thread.",
+        "Nominal dimensions are returned, except the bearing diameter (minimum) and the nut height (maximum)."
+      ],
+      "limitations": [
+        "First-choice sizes M3 to M36 only. No second-choice sizes, fine pitch threads, inch fasteners, socket head screws, flange bolts or structural (large hexagon) bolts.",
+        "No tolerances. For manufacturing or inspection use the product standards themselves.",
+        "The table has not yet been checked line by line against the current editions of the standards."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ISO 4014 / ISO 4017 (hexagon head bolts and screws, product grades A and B), ISO 4032 (hexagon regular nuts, style 1), ISO 7089 (plain washers, normal series, product grade A), ISO 273 (clearance holes for bolts and screws), ISO 261 / ISO 262 (general purpose metric threads, coarse pitch series)",
+          "license_status": "method_cited",
+          "publisher": "ISO",
+          "note": "Individual nominal dimensions of the first-choice sizes M3 to M36, entered as data. No text, drawings or complete tables are reproduced. Entered from memory; not yet checked line by line against the current editions."
+        }
       ],
       "related": [
         "mechanical/B-01",
+        "mechanical/B-04",
+        "mechanical/B-14",
         "mechanical/B-17"
       ],
-      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/B-11.yaml"
+      },
       "group": "bolted-joints",
       "slug": "b-11-hex-fastener-dimensions",
-      "guidance": "Use this to look up the dimensions of a standard metric hexagon bolt, nut, washer and clearance hole for M3 to M36. The bearing diameter and hole diameter it returns are inputs of mechanical/B-04, B-14 and B-17. It is part of the hosted service. For thread geometry and stress area use mechanical/B-01.",
-      "updated": "2026-12-15T04:44:30+00:00"
+      "guidance": "Use this to look up the dimensions of a standard metric hexagon bolt, nut, washer and clearance hole for M3 to M36. The bearing diameter and hole diameter it returns are inputs of mechanical/B-04, B-14 and B-17. For thread geometry and stress area use mechanical/B-01.",
+      "updated": "2026-12-15T05:52:10+00:00",
+      "featured_case": "B-11-V1"
     },
     {
       "id": "mechanical/B-12",
@@ -2055,7 +2233,7 @@
       "group": "bolted-joints",
       "slug": "b-13-preload-loss-in-service",
       "guidance": "Use this to estimate how much preload a joint loses after tightening through embedding of the surfaces, and how it changes when bolt and parts warm up differently. It is part of the hosted service. Subtract the loss before checking clamping and slip.",
-      "updated": "2026-12-15T04:44:30+00:00"
+      "updated": "2026-12-15T05:52:10+00:00"
     },
     {
       "id": "mechanical/B-14",
@@ -2077,7 +2255,7 @@
       "group": "bolted-joints",
       "slug": "b-14-bolted-joint-check",
       "guidance": "Use this for a complete check of one concentrically loaded preloaded bolt in a single call: tightening, stiffness, working stress, clamping, fatigue and preload loss together. It is part of the hosted service. Use the single calculations when only one of these questions is open.",
-      "updated": "2026-12-15T04:44:30+00:00"
+      "updated": "2026-12-15T05:52:10+00:00"
     },
     {
       "id": "mechanical/B-15",
@@ -5590,7 +5768,7 @@
       "group": "bolted-joints",
       "slug": "b-30-prying-action",
       "guidance": "Use this when bolts are loaded in tension through a flange that can bend, such as a T-stub hanger or an angle: it gives the extra bolt force from prying and the flange thickness needed. It is part of the hosted service. For the tension strength of the bolt itself use mechanical/B-19 or B-05.",
-      "updated": "2026-12-15T04:44:30+00:00"
+      "updated": "2026-12-15T05:52:10+00:00"
     },
     {
       "id": "mechanical/B-31",
@@ -5609,7 +5787,48 @@
       "group": "bolted-joints",
       "slug": "b-31-bolt-group-instantaneous-centre",
       "guidance": "Use this for the ultimate strength of a bolt group loaded in its plane by an eccentric force, as in structural steel design: it returns the coefficient C of the instantaneous-centre method. It is part of the hosted service. For the elastic bolt forces, slip-critical joints, fatigue or out-of-plane moments use mechanical/B-09.",
-      "updated": "2026-12-15T04:44:30+00:00"
+      "updated": "2026-12-15T05:52:10+00:00"
+    },
+    {
+      "id": "mechanical/B-32",
+      "name": "Eccentrically clamped and loaded bolted joint",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Single-bolt joint in which the bolt axis and the line of action of the working load are offset from the axis of symmetry of the clamped parts, by the method of VDI 2230: the load factor with the bending resilience of the clamped body, the clamp load needed to prevent one-sided opening of the interface, the minimum preload that follows, and the tensile stress in the bolt including the additional bending stress, with its amplitude for the fatigue check. Complements mechanical/B-14, which covers the concentric joint.",
+      "methods": [
+        "Eccentric clamping and loading model of VDI 2230 Part 1."
+      ],
+      "related": [
+        "mechanical/B-04",
+        "mechanical/B-14",
+        "mechanical/B-08",
+        "mechanical/B-30"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "bolted-joints",
+      "slug": "b-32-eccentric-bolted-joint",
+      "guidance": "Use this when the bolt or the working load is offset from the centre of the clamped parts, as in flanged covers, bearing caps and brackets: it gives the higher load factor, the preload needed to keep the interface from opening on one side and the bolt stress with bending. It is part of the hosted service. For a concentric joint use mechanical/B-14; for thin flexible flanges B-30.",
+      "updated": "2026-12-15T05:52:10+00:00"
+    },
+    {
+      "id": "mechanical/B-33",
+      "name": "Bolt loads of a gasketed flange joint (ASME Appendix 2 method)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Required bolt load and bolt area of a flange joint with a ring gasket inside the bolt circle, by the method of ASME Section VIII Division 1 Appendix 2: effective gasket width and gasket reaction diameter, bolt load for operating conditions (pressure end force plus the load that keeps the gasket tight, from the gasket factor m) and for gasket seating (from the seating stress y), required bolt area, and, with the actual bolting, the flange design bolt load and a gasket crushing check. The gasket factors m and y are inputs.",
+      "methods": [
+        "Bolt load rules for flanges with ring type gaskets of ASME Section VIII Division 1, Appendix 2."
+      ],
+      "related": [
+        "mechanical/B-02-long",
+        "mechanical/B-05",
+        "mechanical/B-13"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "bolted-joints",
+      "slug": "b-33-gasketed-flange-bolt-load",
+      "guidance": "Use this for the bolt load and bolt area of a pressure flange with a ring gasket, by the ASME Appendix 2 rules with gasket factors m and y. It is part of the hosted service. It does not check the flange itself; for the tightening torque of the resulting bolt load use mechanical/B-02-long.",
+      "updated": "2026-12-15T05:52:10+00:00"
     },
     {
       "id": "mechanical/B-50",
@@ -7278,7 +7497,7 @@
       "group": "bolted-joints",
       "slug": "b-57-thread-tolerances",
       "guidance": "Use this to turn a thread tolerance class such as 6g or 6H into numbers: the allowance, the tolerances and the largest and smallest pitch and crest diameters of an ISO metric thread. It calculates from the formulas behind ISO 965-1, so values can differ from the rounded tables by a few micrometres; use the standard itself for gauges and drawings.",
-      "updated": "2026-12-15T05:48:46+00:00",
+      "updated": "2026-12-15T05:50:57+00:00",
       "featured_case": "B-57-V1"
     },
     {
@@ -9214,7 +9433,7 @@
       "group": "welds",
       "slug": "w-08-weld-fatigue-fat-class",
       "guidance": "Use this for a welded detail under a repeated load of constant range: it compares the stress range with the S-N curve of the detail's FAT class. It is part of the hosted service. For a load spectrum with several stress ranges use mechanical/W-09.",
-      "updated": "2026-12-15T04:44:30+00:00"
+      "updated": "2026-12-15T05:52:10+00:00"
     },
     {
       "id": "mechanical/W-09",
@@ -9232,7 +9451,7 @@
       "group": "welds",
       "slug": "w-09-weld-fatigue-spectrum",
       "guidance": "Use this when the stress range in a welded detail varies: it adds up the fatigue damage of a load spectrum by the Miner rule. It is part of the hosted service. For a single constant stress range mechanical/W-08 is enough.",
-      "updated": "2026-12-15T04:44:30+00:00"
+      "updated": "2026-12-15T05:52:10+00:00"
     },
     {
       "id": "mechanical/W-10",
@@ -12123,7 +12342,7 @@
       "group": "welds",
       "slug": "w-24-gb50017-butt-weld",
       "guidance": "Use this to check a full-penetration butt weld between plates under GB 50017: tension or compression, in-plane bending and shear, and their combination. It matters mainly for grade 3 welds and for welds made without run-off tabs, where the ends do not count. You supply the design strengths of the weld.",
-      "updated": "2026-12-15T05:48:46+00:00",
+      "updated": "2026-12-15T05:50:57+00:00",
       "featured_case": "W-24-V1"
     },
     {
@@ -12320,7 +12539,7 @@
       "group": "welds",
       "slug": "w-25-flare-groove-weld",
       "guidance": "Use this for the weld in the curved gap beside a round bar or the corner of a rectangular hollow section (flare bevel or flare V groove) under AISC 360: it gives the effective throat for the welding process and the shear strength per unit length. The wall of the hollow section often governs and must be checked separately.",
-      "updated": "2026-12-15T05:48:46+00:00",
+      "updated": "2026-12-15T05:50:57+00:00",
       "featured_case": "W-25-V1"
     },
     {
@@ -12525,7 +12744,7 @@
       "group": "welds",
       "slug": "w-26-arc-weld-properties",
       "guidance": "Use this when part of a weld follows a circular arc, for example a weld part-way round a tube or the rounded corners of a weld around a hollow section. It gives the length, centroid and unit-throat second moments of the arc, which you combine with straight segments by the parallel-axis rule. For a complete circle use mechanical/W-17.",
-      "updated": "2026-12-15T05:48:46+00:00",
+      "updated": "2026-12-15T05:50:57+00:00",
       "featured_case": "W-26-V2"
     },
     {
@@ -12545,7 +12764,7 @@
       "group": "welds",
       "slug": "w-30-weld-group-instantaneous-centre",
       "guidance": "Use this for the strength of a fillet weld group loaded in its plane by an eccentric force by the instantaneous-centre method of AISC 360, which gives more strength than the elastic method. It is part of the hosted service. For the elastic stress, out-of-plane bending or other design codes use mechanical/W-03.",
-      "updated": "2026-12-15T04:44:30+00:00"
+      "updated": "2026-12-15T05:52:10+00:00"
     },
     {
       "id": "mechanical/W-31",
@@ -12564,7 +12783,47 @@
       "group": "welds",
       "slug": "w-31-hot-spot-fatigue",
       "guidance": "Use this to check a weld toe for fatigue from finite element or strain gauge results when the detail has no clear nominal stress or no matching FAT class. It is part of the hosted service. When a nominal stress and a FAT class exist, mechanical/W-08 is simpler; for weld root failure use W-08 too.",
-      "updated": "2026-12-15T04:44:30+00:00"
+      "updated": "2026-12-15T05:52:10+00:00"
+    },
+    {
+      "id": "mechanical/W-32",
+      "name": "Fatigue check by detail category (EN 1993-1-9)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Fatigue assessment of a steel detail by Eurocode 3 Part 1-9: from the detail category and a stress-range spectrum (one block for constant amplitude) it gives the design fatigue strength, the constant amplitude fatigue limit and cut-off limit, the Palmgren-Miner damage sum on the curve with slopes 3 and 5, and the equivalent stress range at two million cycles. Partial factors for load and resistance and the size factor are applied. The detail category is an input, taken from the tables of the standard.",
+      "methods": [
+        "Fatigue strength curves and damage summation of EN 1993-1-9."
+      ],
+      "related": [
+        "mechanical/W-08",
+        "mechanical/W-09",
+        "mechanical/W-31"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "welds",
+      "slug": "w-32-eurocode-fatigue-check",
+      "guidance": "Use this for a fatigue check to Eurocode 3 Part 1-9 when you know the detail category: it handles constant amplitude and load spectra with the partial factors of the code. It is part of the hosted service. For the IIW FAT class method use mechanical/W-08 or W-09.",
+      "updated": "2026-12-15T05:52:10+00:00"
+    },
+    {
+      "id": "mechanical/W-33",
+      "name": "Weld fatigue check with stress ratio and misalignment corrections",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Constant-amplitude weld fatigue check by the IIW FAT class method with the two corrections that mechanical/W-08 leaves out: the enhancement of the fatigue class for a low or negative stress ratio R when residual stresses are low, and the stress magnification k_m from axial misalignment (offset of the plates) beyond what the fatigue class of the joint type already covers. Returns the corrected stress range and fatigue class and the allowable cycles, utilisation and damage.",
+      "methods": [
+        "Stress ratio enhancement and misalignment magnification of the IIW fatigue recommendations."
+      ],
+      "related": [
+        "mechanical/W-08",
+        "mechanical/W-09",
+        "mechanical/W-31"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "welds",
+      "slug": "w-33-fatigue-ratio-misalignment",
+      "guidance": "Use this in place of mechanical/W-08 when the weld is stress relieved and the load cycle is partly compressive, or when the plates are offset: it applies the IIW stress ratio enhancement and the misalignment magnification before the fatigue check. It is part of the hosted service.",
+      "updated": "2026-12-15T05:52:10+00:00"
     }
   ]
 }

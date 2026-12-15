@@ -89,21 +89,6 @@ _PLANNED = (
         related=("mechanical/B-04", "mechanical/B-05", "mechanical/B-06", "mechanical/B-08", "mechanical/B-13"),
     ),
     PlannedCalculation(
-        id="mechanical/B-11",
-        name="Standard metric hexagon fastener dimensions",
-        tier="cloud",
-        availability="hosted",
-        summary=(
-            "Dimensions of standard metric hexagon head bolts, regular nuts, plain washers and clearance holes "
-            "for the first-choice sizes M3 to M36: pitch, width across flats, head and nut height, bearing "
-            "diameter under the head, clearance hole and washer dimensions. These are the geometric inputs of "
-            "the joint calculations."
-        ),
-        methods=("Nominal dimensions of the ISO product standards for hexagon fasteners, entered as data.",),
-        keywords=("hex bolt dimensions", "width across flats", "clearance hole", "washer", "六角螺栓尺寸", "通孔"),
-        related=("mechanical/B-01", "mechanical/B-17"),
-    ),
-    PlannedCalculation(
         id="mechanical/B-30",
         name="Prying action in a bolted T-stub or angle flange",
         tier="cloud",
@@ -130,6 +115,30 @@ _PLANNED = (
         methods=("Instantaneous centre of rotation method of the AISC Steel Construction Manual.",),
         keywords=("instantaneous center of rotation", "eccentric shear", "bolt group coefficient C", "瞬时转动中心", "螺栓群"),
         related=("mechanical/B-09", "mechanical/B-22"),
+    ),
+    PlannedCalculation(
+        id="mechanical/B-32",
+        name="Eccentrically clamped and loaded bolted joint",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Single-bolt joint in which the bolt axis and the line of action of the working load are offset from the axis of symmetry of the clamped parts, by the method of VDI 2230: the load factor with the bending resilience of the clamped body, the clamp load needed to prevent one-sided opening of the interface, the minimum preload that follows, and the tensile stress in the bolt including the additional bending stress, with its amplitude for the fatigue check. Complements mechanical/B-14, which covers the concentric joint."
+        ),
+        methods=("Eccentric clamping and loading model of VDI 2230 Part 1.",),
+        keywords=("eccentric bolted joint", "VDI 2230", "one-sided opening", "bending stress", "偏心螺栓连接", "偏心夹紧"),
+        related=("mechanical/B-04", "mechanical/B-14", "mechanical/B-08", "mechanical/B-30"),
+    ),
+    PlannedCalculation(
+        id="mechanical/B-33",
+        name="Bolt loads of a gasketed flange joint (ASME Appendix 2 method)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Required bolt load and bolt area of a flange joint with a ring gasket inside the bolt circle, by the method of ASME Section VIII Division 1 Appendix 2: effective gasket width and gasket reaction diameter, bolt load for operating conditions (pressure end force plus the load that keeps the gasket tight, from the gasket factor m) and for gasket seating (from the seating stress y), required bolt area, and, with the actual bolting, the flange design bolt load and a gasket crushing check. The gasket factors m and y are inputs."
+        ),
+        methods=("Bolt load rules for flanges with ring type gaskets of ASME Section VIII Division 1, Appendix 2.",),
+        keywords=("gasketed flange", "gasket factor m", "seating stress y", "bolt load", "法兰垫片", "螺栓载荷"),
+        related=("mechanical/B-02-long", "mechanical/B-05", "mechanical/B-13"),
     ),
     PlannedCalculation(
         id="mechanical/W-08",
@@ -185,6 +194,30 @@ _PLANNED = (
         methods=("Structural hot-spot stress method of the IIW fatigue recommendations.",),
         keywords=("hot spot stress", "weld toe fatigue", "finite element", "热点应力", "焊趾疲劳"),
         related=("mechanical/W-08", "mechanical/W-09"),
+    ),
+    PlannedCalculation(
+        id="mechanical/W-32",
+        name="Fatigue check by detail category (EN 1993-1-9)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Fatigue assessment of a steel detail by Eurocode 3 Part 1-9: from the detail category and a stress-range spectrum (one block for constant amplitude) it gives the design fatigue strength, the constant amplitude fatigue limit and cut-off limit, the Palmgren-Miner damage sum on the curve with slopes 3 and 5, and the equivalent stress range at two million cycles. Partial factors for load and resistance and the size factor are applied. The detail category is an input, taken from the tables of the standard."
+        ),
+        methods=("Fatigue strength curves and damage summation of EN 1993-1-9.",),
+        keywords=("EN 1993-1-9", "detail category", "fatigue", "Palmgren-Miner", "细节类别", "疲劳验算"),
+        related=("mechanical/W-08", "mechanical/W-09", "mechanical/W-31"),
+    ),
+    PlannedCalculation(
+        id="mechanical/W-33",
+        name="Weld fatigue check with stress ratio and misalignment corrections",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Constant-amplitude weld fatigue check by the IIW FAT class method with the two corrections that mechanical/W-08 leaves out: the enhancement of the fatigue class for a low or negative stress ratio R when residual stresses are low, and the stress magnification k_m from axial misalignment (offset of the plates) beyond what the fatigue class of the joint type already covers. Returns the corrected stress range and fatigue class and the allowable cycles, utilisation and damage."
+        ),
+        methods=("Stress ratio enhancement and misalignment magnification of the IIW fatigue recommendations.",),
+        keywords=("stress ratio", "misalignment", "FAT class", "stress magnification", "应力比", "错边"),
+        related=("mechanical/W-08", "mechanical/W-09", "mechanical/W-31"),
     ),
 )  # fmt: skip
 

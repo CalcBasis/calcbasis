@@ -96,6 +96,8 @@ def test_published_slugs_never_change():
         "mechanical/B-29": "b-29-gb50017-friction-bolts",
         "mechanical/B-30": "b-30-prying-action",
         "mechanical/B-31": "b-31-bolt-group-instantaneous-centre",
+        "mechanical/B-32": "b-32-eccentric-bolted-joint",
+        "mechanical/B-33": "b-33-gasketed-flange-bolt-load",
         "mechanical/B-50": "b-50-preload-from-elongation",
         "mechanical/B-51": "b-51-friction-from-test",
         "mechanical/B-52": "b-52-nasa-preload-range",
@@ -129,6 +131,8 @@ def test_published_slugs_never_change():
         "mechanical/W-26": "w-26-arc-weld-properties",
         "mechanical/W-30": "w-30-weld-group-instantaneous-centre",
         "mechanical/W-31": "w-31-hot-spot-fatigue",
+        "mechanical/W-32": "w-32-eurocode-fatigue-check",
+        "mechanical/W-33": "w-33-fatigue-ratio-misalignment",
     }
     slugs = {e["id"]: e["slug"] for e in _catalog()["calculations"]}
     for calc_id, slug in frozen.items():
