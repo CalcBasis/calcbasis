@@ -3455,3 +3455,44 @@ def test_p411_sizing_inverts_the_pressure_drop():
     d = _values(api.run_calculation("mechanical/P-411", {**base, "allowable_pressure_drop": "0.08 bar"}))
     dp = _values(api.run_calculation("mechanical/P-411", {**base, "inside_diameter": f"{d['minimum_diameter']} mm"}))
     assert dp["pressure_drop"] == pytest.approx(0.08)
+
+
+def test_p427_reference_fluids_sit_at_the_map_origin_and_boundaries_scale():
+    from calcbasis_mechanical.piping.p427_horizontal_flow_regime import regime
+
+    # Air-water reference properties give X = Y = 1 to within the constants' rounding.
+    _, x1, y1 = regime(0.1, 1.0, 999.552, 1.294292, 1e-3, 1.8e-5, 0.0724)
+    assert x1 == pytest.approx(1.0)
+    assert y1 == pytest.approx(1.0)
+    ft = 0.3048
+    air_water = (999.552, 1.294292, 1e-3, 1.8e-5, 0.0724)
+    # At 1 ft/s liquid the slug band runs from 10.5·5^-0.816 = 2.82 ft/s to 50 ft/s of gas.
+    assert regime(1.0 * ft, 2.7 * ft, *air_water)[0] == "elongated bubble"
+    assert regime(1.0 * ft, 2.9 * ft, *air_water)[0] == "slug"
+    assert regime(1.0 * ft, 49.0 * ft, *air_water)[0] == "slug"
+    assert regime(1.0 * ft, 51.0 * ft, *air_water)[0] == "annular mist"
+    # Below 0.3 ft/s liquid the middle band is wave, not slug; below 0.5 ft/s the low-gas regime is stratified.
+    assert regime(0.29 * ft, 30.0 * ft, *air_water)[0] == "wave"
+    assert regime(0.31 * ft, 30.0 * ft, *air_water)[0] == "slug"
+    assert regime(0.49 * ft, 1.0 * ft, *air_water)[0] == "stratified"
+    assert regime(0.51 * ft, 1.0 * ft, *air_water)[0] == "elongated bubble"
+    # Above 14 ft/s liquid: dispersed bubble up to 230 ft/s of gas.
+    assert regime(14.5 * ft, 200.0 * ft, *air_water)[0] == "dispersed bubble"
+    assert regime(14.5 * ft, 240.0 * ft, *air_water)[0] == "annular mist"
+
+
+def test_p427_every_regime_has_a_code_and_a_note():
+    base = {
+        "inside_diameter": "50 mm",
+        "liquid_density": "998.2 kg/m**3",
+        "gas_density": "1.204 kg/m**3",
+        "liquid_viscosity": "1.002 mPa*s",
+        "gas_viscosity": "0.0182 mPa*s",
+        "surface_tension": "72.8 mN/m",
+    }
+    seen = set()
+    for m, x in ((0.06, 0.06), (0.08, 0.27), (0.6, 0.006), (0.8, 0.27), (12, 0.0003)):
+        result = api.run_calculation("mechanical/P-427", {**base, "mass_flow": f"{m} kg/s", "quality": x})
+        assert any(w["code"] == "flow_regime" for w in result["warnings"])
+        seen.add(_values(result)["regime_code"])
+    assert seen == {1.0, 2.0, 4.0, 5.0, 6.0}
