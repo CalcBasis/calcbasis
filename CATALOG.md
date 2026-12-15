@@ -6388,7 +6388,7 @@ Related: `mechanical/P-315`, `mechanical/P-401`, `mechanical/P-404`, `mechanical
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#71](https://github.com/CalcBasis/calcbasis/pull/71))
 
 ## mechanical/P-413
 
