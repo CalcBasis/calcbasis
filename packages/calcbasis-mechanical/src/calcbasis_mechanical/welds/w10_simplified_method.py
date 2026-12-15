@@ -139,10 +139,14 @@ register(
         ),
         limitations=(
             "Static resistance only: no fatigue, and no check of the parent metal.",
+            "Edition: the conditions and the range of correlation factors are those of EN 1993-1-8:2005 (clause "
+            "4.5.3). EN 1993-1-8:2024 (clause 6.5.3) keeps the same conditions but changes the correlation factor "
+            "of S420 and S460, covers steels up to S700 and adds an alternative resistance for S460 and above "
+            "that counts the strength of the filler metal. For the 2024 edition use mechanical/W-27.",
             "The minimum length and size rules and the reduction for long joints are in mechanical/W-12.",
         ),
         sources=(EN_1993_1_8_DIRECTIONAL,),
-        related=("mechanical/W-03", "mechanical/W-04", "mechanical/W-06", "mechanical/W-12"),
+        related=("mechanical/W-03", "mechanical/W-04", "mechanical/W-06", "mechanical/W-12", "mechanical/W-27"),
         formula=_formula,
     )
 )

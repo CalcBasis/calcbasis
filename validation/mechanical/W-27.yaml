@@ -1,0 +1,98 @@
+calculation: mechanical/W-27
+cases:
+  - id: W-27-V1
+    title: S355, symmetric fillet loaded transversely, standard resistance
+    kind: hand_calculation
+    source: >-
+      Hand calculation. S355: β_w = 0.90. f_u = 490 MPa: 490/(0.90 × 1.25) = 435.556 MPa. A transverse throat
+      stress of 120 MPa on a 45° throat gives σ⊥ = τ⊥ = 84.8528 MPa, σ_eq = 2 × 84.8528 = 169.706 MPa:
+      0.389631. Normal limit 0.9 × 490/1.25 = 352.8 MPa: 84.8528/352.8 = 0.240512.
+    inputs:
+      steel_grade: S355
+      ultimate_strength: {value: 490, unit: MPa}
+      normal_stress_perpendicular: {value: 84.8528, unit: MPa}
+      shear_stress_perpendicular: {value: 84.8528, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        correlation_factor: {value: 0.90, rel_tol: 1.0e-12}
+        design_strength: {value: 435.556, unit: MPa, rel_tol: 1.0e-5}
+        equivalent_stress: {value: 169.706, unit: MPa, rel_tol: 1.0e-5}
+        utilization: {value: 0.389631, rel_tol: 1.0e-5}
+        normal_stress_limit: {value: 352.8, unit: MPa, rel_tol: 1.0e-9}
+        utilization_normal: {value: 0.240512, rel_tol: 1.0e-5}
+  - id: W-27-V2
+    title: S690 with matching filler metal class 69, alternative resistance
+    kind: hand_calculation
+    source: >-
+      Hand calculation. S690: β_w = 1.10, f_u = 770 MPa: standard 770/(1.10 × 1.25) = 560 MPa. Filler class 69:
+      f_u,FM = 770 MPa, β_w,mod = 1.09: (0.25 × 770 + 0.75 × 770)/(1.09 × 1.25) = 770/1.3625 = 565.138 MPa.
+      Simplified shear strength 565.138/√3 = 326.282 MPa.
+    inputs:
+      steel_grade: S690
+      ultimate_strength: {value: 770, unit: MPa}
+      filler_class: "69"
+    expect:
+      no_warnings: true
+      results:
+        design_strength_standard: {value: 560, unit: MPa, rel_tol: 1.0e-9}
+        design_strength_alternative: {value: 565.138, unit: MPa, rel_tol: 1.0e-5}
+        design_strength: {value: 565.138, unit: MPa, rel_tol: 1.0e-5}
+        simplified_shear_strength: {value: 326.282, unit: MPa, rel_tol: 1.0e-5}
+  - id: W-27-V3
+    title: S690 with undermatched filler metal class 46
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Filler class 46: f_u,FM = 530 MPa, β_w,mod = 0.85: (0.25 × 770 + 0.75 × 530)/(0.85 ×
+      1.25) = 590/1.0625 = 555.294 MPa, below the standard 560 MPa, so the lower value is used with a warning.
+    inputs:
+      steel_grade: S690
+      ultimate_strength: {value: 770, unit: MPa}
+      filler_class: "46"
+    expect:
+      warnings: [alternative_is_lower]
+      results:
+        design_strength: {value: 555.294, unit: MPa, rel_tol: 1.0e-5}
+  - id: W-27-V4
+    title: S460 is the first grade with the alternative; without a filler class a note is given
+    kind: boundary
+    source: >-
+      Hand calculation. S460: β_w = 0.85, f_u = 540 MPa: 540/(0.85 × 1.25) = 508.235 MPa. No filler class, so
+      the standard resistance is used and the filler_not_considered warning points to the alternative.
+    inputs:
+      steel_grade: S460
+      ultimate_strength: {value: 540, unit: MPa}
+    expect:
+      warnings: [filler_not_considered]
+      results:
+        design_strength: {value: 508.235, unit: MPa, rel_tol: 1.0e-5}
+  - id: W-27-V5
+    title: Normal stress condition governs and is exceeded
+    kind: hand_calculation
+    source: >-
+      Hand calculation. S235: β_w = 0.80, f_u = 360 MPa: 360 MPa. σ⊥ = 300 MPa alone: σ_eq = 300, 0.833333.
+      Normal limit 0.9 × 360/1.25 = 259.2 MPa: 300/259.2 = 1.15741, which governs.
+    inputs:
+      steel_grade: S235
+      ultimate_strength: {value: 360, unit: MPa}
+      normal_stress_perpendicular: {value: 300, unit: MPa}
+    expect:
+      warnings: [resistance_exceeded]
+      results:
+        utilization_equivalent: {value: 0.833333, rel_tol: 1.0e-5}
+        utilization: {value: 1.15741, rel_tol: 1.0e-5}
+  - id: W-27-V6
+    title: A filler class with a grade below S460 is refused
+    kind: reject
+    inputs:
+      steel_grade: S355
+      ultimate_strength: {value: 490, unit: MPa}
+      filler_class: "42"
+    expect_error: out_of_scope
+  - id: W-27-V7
+    title: A grade that is not listed is refused
+    kind: reject
+    inputs:
+      steel_grade: S500
+      ultimate_strength: {value: 550, unit: MPa}
+    expect_error: invalid_value

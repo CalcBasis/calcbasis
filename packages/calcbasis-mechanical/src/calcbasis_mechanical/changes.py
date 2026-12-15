@@ -208,9 +208,36 @@ CATALOG_CHANGES = {
     ],
     "mechanical/W-16": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 28},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-15",
+            "kind": "change",
+            "summary": "New warning long_weld when the effective length is more than 60 leg sizes.",
+            "reason": "GB 50017 reduces the strength of long side fillet welds in lap joints. The calculation "
+            "does not apply that reduction and did not say so in the result.",
+            "effect_on_results": "Numbers unchanged. Results for welds longer than 60 leg sizes now carry a "
+            "warning.",
+            "pr": 48,
+        },
     ],
     "mechanical/W-17": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 29},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-15",
+            "kind": "correction",
+            "summary": "Shear and torsion are now added before they are combined with the normal component: "
+            "f = √((f_F + f_M)² + (f_V + f_T)²).",
+            "reason": "The first release combined shear and torsion as if they were always at right angles. "
+            "That holds only at the point of largest bending. A quarter turn away the shear force is parallel "
+            "to the torsional force, so with shear and torsion together the old result was too low.",
+            "effect_on_results": "Unchanged when shear or torsion is zero. With both, the force per unit length "
+            "rises: by up to 41 % for shear with torsion alone (equal parts), by about 5 % in the published "
+            "example with all four loads (309.6 to 324.9 N/mm). Throat stress, utilization and required size "
+            "scale the same way.",
+            "erratum": "E-0003",
+            "pr": 48,
+        },
     ],
     "mechanical/W-18": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 29},
@@ -259,6 +286,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/W-26": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 35},
+    ],
+    "mechanical/W-27": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 48},
     ],
     # Closed-source calculations on the hosted service: history as published by the closed pack.
     "mechanical/B-04": [

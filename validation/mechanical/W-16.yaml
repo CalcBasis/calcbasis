@@ -89,3 +89,21 @@ cases:
       weld_strength: {value: 160, unit: MPa}
       loading: static
     expect_error: missing_input
+  - id: W-16-V6
+    title: A weld longer than 60 leg sizes carries a warning
+    kind: boundary
+    source: >-
+      Hand calculation. h_f = 6 mm, Σl_w = 400 mm, which is more than 60 × 6 = 360 mm. Area 0.7 × 6 × 400 =
+      1 680 mm². V = 200 kN: τ_f = 119.048 MPa; f_f^w = 200 MPa: 0.595238. The long-weld reduction of the
+      standard is not applied, so the long_weld warning is raised.
+    inputs:
+      leg_size: {value: 6, unit: mm}
+      effective_length: {value: 400, unit: mm}
+      weld_strength: {value: 200, unit: MPa}
+      loading: static
+      longitudinal_force: {value: 200, unit: kN}
+    expect:
+      warnings: [long_weld]
+      results:
+        shear_stress: {value: 119.048, unit: MPa, rel_tol: 1.0e-5}
+        utilization: {value: 0.595238, rel_tol: 1.0e-5}

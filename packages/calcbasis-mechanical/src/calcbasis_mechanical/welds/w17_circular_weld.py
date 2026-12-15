@@ -32,7 +32,10 @@ def _formula(v, ctx):
     f_shear = shear / length
     f_bending = bending / (math.pi * d * d / 4.0)
     f_torsion = torsion / (math.pi * d * d / 2.0)
-    resultant = math.sqrt((f_axial + f_bending) ** 2 + f_shear**2 + f_torsion**2)
+    # Normal to the joint: axial and bending add at the point of largest bending. In the joint plane the
+    # shear acts in one direction and the torsion along the tangent, and somewhere on the circle the two are
+    # parallel. Their directions relative to the bending are not known here, so both sums are taken together.
+    resultant = math.hypot(f_axial + f_bending, f_shear + f_torsion)
     out = {
         "force_per_length": resultant,
         "axial_force_per_length": f_axial,
@@ -62,7 +65,7 @@ register(
     Calculation(
         id="mechanical/W-17",
         name="Circular fillet weld on a round bar or tube",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Largest force per unit length in a fillet weld that runs all round a shaft, pin, tube or boss, under "
             "any mix of axial force, transverse shear, bending and torsion, by the weld-as-line method with the "
@@ -130,13 +133,18 @@ register(
         formulas=(
             "f_F = F / (π · d);   f_V = V / (π · d)",
             "f_M = M / Z_w = 4 · M / (π · d²);   f_T = T · (d / 2) / J_w = 2 · T / (π · d²)",
-            "f = √((f_F + f_M)² + f_V² + f_T²)",
+            "f = √((f_F + f_M)² + (f_V + f_T)²)",
             "τ = f / a;   a_required = f / τ_allowable",
         ),
         assumptions=(
-            "The weld is a thin line on a circle of diameter d; the three components act at right angles at the "
-            "point of largest bending, and the transverse shear is spread evenly over the weld length.",
+            "The weld is a thin line on a circle of diameter d, and the transverse shear is spread evenly over "
+            "the weld length.",
             "Axial force and bending add at the most loaded point, whatever the sign of the axial force.",
+            "Shear and torsion both act in the joint plane and are parallel at one point of the circle, so they "
+            "are added. The directions of the shear force and of the bending are not inputs, so the largest "
+            "normal and the largest in-plane component are combined as if they met at one point. This is exact "
+            "for shear with torsion alone and for bending with axial force alone, and on the safe side (by a "
+            "few percent in typical shaft loadings) when all four act.",
         ),
         limitations=(
             "Elastic weld-as-line method; not a code check. For Eurocode 3 or AISC use the force per unit length "

@@ -111,7 +111,7 @@ register(
             "A group on one straight line cannot take bending about that line; such requests are refused.",
         ),
         sources=(WELD_AS_LINE, OWN_GEOMETRY),
-        related=("mechanical/W-01", "mechanical/W-03", "mechanical/W-04"),
+        related=("mechanical/W-01", "mechanical/W-03", "mechanical/W-04", "mechanical/W-10"),
         formula=_formula,
     )
 )
