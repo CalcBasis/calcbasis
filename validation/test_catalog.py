@@ -253,6 +253,7 @@ def test_published_slugs_never_change():
         "mechanical/P-905": "p-905-relief-orifice-selection",
         "mechanical/P-909": "p-909-fire-relief-load",
         "mechanical/P-911": "p-911-thermal-relief-rate",
+        "mechanical/P-107": "p-107-allowable-stress-basis",
         "mechanical/P-110": "p-110-elastic-modulus-temperature",
         "mechanical/P-111": "p-111-thermal-expansion-data",
         "mechanical/P-113": "p-113-flange-pressure-rating",

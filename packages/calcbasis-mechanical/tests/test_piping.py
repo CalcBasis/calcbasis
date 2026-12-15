@@ -879,3 +879,26 @@ def test_support_spacing_grows_with_size_and_gas_lines_span_further_than_water_l
     )
     assert exact["number_of_spans"] == 3.0
     assert exact["actual_span"] == pytest.approx(10 * 0.3048)
+
+
+def test_allowable_stress_basis_matches_known_room_temperature_values_and_steps_down():
+    from calcbasis_mechanical.piping.p107_allowable_stress import GRADE_B_STRESS_KSI, KSI_TO_MPA, MATERIALS
+
+    # Room-temperature allowable stresses in ksi that the one-third / two-thirds basis must reproduce.
+    expected = {"a106_grade_a": 16.0, "a106_grade_b": 20.0, "api_5l_x52": 22.0, "a312_tp304": 20.0, "a335_p91": 85 / 3}
+    for material, ksi in expected.items():
+        got = _values(api.run_calculation("mechanical/P-107", {"material": material}))
+        assert got["allowable_stress"] == pytest.approx(ksi * KSI_TO_MPA), material
+    for tensile, yield_, _ in MATERIALS.values():
+        assert yield_ < tensile
+    stresses = [s for _, s in GRADE_B_STRESS_KSI]
+    assert stresses == sorted(stresses, reverse=True)
+    previous = None
+    for celsius in (20, 204, 205, 300, 350, 380, 420, 450):
+        got = _values(
+            api.run_calculation("mechanical/P-107", {"material": "api_5l_grade_b", "temperature": f"{celsius} degC"})
+        )
+        assert previous is None or got["allowable_stress"] <= previous
+        previous = got["allowable_stress"]
+    result = api.run_calculation("mechanical/P-107", {"material": "a106_grade_b", "yield_strength": "300 MPa"})
+    assert result["status"] == "error" and result["error"]["code"] == "invalid_value"

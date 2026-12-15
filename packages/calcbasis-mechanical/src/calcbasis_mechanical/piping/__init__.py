@@ -5,6 +5,7 @@ from . import (  # noqa: F401
     p102_stainless_pipe_dimensions,
     p105_pipe_section_properties,
     p106_pipe_roughness,
+    p107_allowable_stress,
     p110_elastic_modulus_temperature,
     p111_thermal_expansion_data,
     p113_flange_ratings,
