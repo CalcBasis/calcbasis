@@ -1,0 +1,67 @@
+calculation: mechanical/B-58
+cases:
+  - id: B-58-V1
+    title: Rz 16 µm, axial load, through bolt, one interface
+    kind: hand_calculation
+    source: "Guide values for 10 to below 40 µm, axial: thread 3, bearing face 3, interface 2 µm. 3 + 2 x 3 + 1 x 2 = 11 µm."
+    inputs:
+      roughness: {value: 16, unit: um}
+      load_kind: axial
+      inner_interfaces: 1
+    expect:
+      defaults_used: [joint_kind]
+      warnings: [steel_on_steel_guide_values]
+      results:
+        embedding: {value: 11, unit: um, rel_tol: 1.0e-9}
+        embedding_per_bearing_face: {value: 3, unit: um, rel_tol: 1.0e-9}
+  - id: B-58-V2
+    title: Rz 6.3 µm, shear load, through bolt, two interfaces
+    kind: hand_calculation
+    source: "Guide values below 10 µm, shear: thread 3, bearing face 3, interface 2 µm. 3 + 2 x 3 + 2 x 2 = 13 µm."
+    inputs:
+      roughness: {value: 6.3, unit: um}
+      load_kind: shear
+      inner_interfaces: 2
+      joint_kind: through_bolt
+    expect:
+      results:
+        embedding: {value: 13, unit: um, rel_tol: 1.0e-9}
+  - id: B-58-V3
+    title: Tapped hole joint, rough surfaces, shear
+    kind: hand_calculation
+    source: "Guide values for 40 to below 160 µm, shear: thread 3, bearing face 6.5, interface 3.5 µm. One bearing face: 3 + 6.5 + 3.5 = 13 µm."
+    inputs:
+      roughness: {value: 63, unit: um}
+      load_kind: shear
+      inner_interfaces: 1
+      joint_kind: tapped_hole
+    expect:
+      results:
+        embedding: {value: 13, unit: um, rel_tol: 1.0e-9}
+  - id: B-58-V4
+    title: Roughness exactly 10 µm falls in the second range
+    kind: boundary
+    source: "The first range is below 10 µm, so 10 µm uses 3 / 3 / 2 µm (axial): 3 + 2 x 3 + 2 = 11 µm, not 3 + 5 + 1.5 = 9.5 µm."
+    inputs:
+      roughness: {value: 0.010, unit: mm}
+      load_kind: axial
+      inner_interfaces: 1
+    expect:
+      results:
+        embedding: {value: 0.011, unit: mm, rel_tol: 1.0e-9}
+  - id: B-58-V5
+    title: Roughness of 160 µm is refused
+    kind: reject
+    inputs:
+      roughness: {value: 160, unit: um}
+      load_kind: axial
+      inner_interfaces: 1
+    expect_error: out_of_scope
+  - id: B-58-V6
+    title: A fractional number of interfaces is refused
+    kind: reject
+    inputs:
+      roughness: {value: 16, unit: um}
+      load_kind: axial
+      inner_interfaces: 1.5
+    expect_error: out_of_scope

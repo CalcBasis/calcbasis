@@ -151,6 +151,8 @@ def test_published_slugs_never_change():
         "mechanical/B-55": "b-55-gb50017-design-values",
         "mechanical/B-56": "b-56-iso898-property-data",
         "mechanical/B-57": "b-57-thread-tolerances",
+        "mechanical/B-58": "b-58-embedding-guide-values",
+        "mechanical/B-59": "b-59-load-introduction-factor",
         "mechanical/W-01": "w-01-fillet-weld-throat",
         "mechanical/W-02": "w-02-weld-group-properties",
         "mechanical/W-03": "w-03-weld-group-stress",

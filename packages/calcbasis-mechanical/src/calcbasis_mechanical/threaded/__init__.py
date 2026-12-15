@@ -32,4 +32,6 @@ from . import (  # noqa: F401
     b55_gb50017_design_values,
     b56_iso898_properties,
     b57_thread_tolerances,
+    b58_embedding_guide_values,
+    b59_load_introduction_factor,
 )

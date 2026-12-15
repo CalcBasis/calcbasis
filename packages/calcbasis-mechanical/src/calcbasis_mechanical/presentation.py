@@ -681,6 +681,33 @@ CALCULATIONS = {
             r"EI = +(15 + 11P)\ (G),\ 0\ (H)\ \mu\text{m}",
         ],
     },
+    "mechanical/B-58": {
+        "group": "bolted-joints",
+        "slug": "b-58-embedding-guide-values",
+        "guidance": (
+            "Use this to estimate the amount of embedding of a steel bolted joint from the surface roughness, "
+            "the kind of load and the number of contact faces. Pass the result to mechanical/B-13 or B-14 for "
+            "the preload loss. The guide values were entered from memory, so confirm them against VDI 2230 "
+            "before relying on them."
+        ),
+        "formulas_latex": [
+            r"f_Z = f_{thread} + n_{faces}\, f_{face} + n_{interfaces}\, f_{interface}",
+            r"\text{guide values by } R_z \text{ range and load kind}",
+        ],
+    },
+    "mechanical/B-59": {
+        "group": "bolted-joints",
+        "slug": "b-59-load-introduction-factor",
+        "guidance": (
+            "Use this to pick the load introduction factor n for a single-bolt joint from its joint type "
+            "(SV 1 to SV 6) and two geometry ratios. n is an input of mechanical/B-04, B-14 and B-32, where it "
+            "scales the share of the working load carried by the bolt. The table was entered from memory, so "
+            "confirm it against VDI 2230 before relying on it."
+        ),
+        "formulas_latex": [
+            r"n = n\!\left(\text{SV},\ l_A/h,\ a_k/h\right) \ \text{by linear interpolation}",
+        ],
+    },
     "mechanical/W-01": {
         "group": "welds",
         "slug": "w-01-fillet-weld-throat",

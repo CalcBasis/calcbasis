@@ -51,6 +51,8 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/B-55",
         "mechanical/B-56",
         "mechanical/B-57",
+        "mechanical/B-58",
+        "mechanical/B-59",
         "mechanical/W-01",
         "mechanical/W-02",
         "mechanical/W-03",
@@ -218,3 +220,15 @@ def test_thread_stripping_scales_linearly_with_engagement_and_inch_input_works()
 def test_thread_stripping_rejects_implausible_limit_diameters():
     result = api.run_calculation("mechanical/B-07", {**STRIP, "external_major_diameter_min": "10.5 mm"})
     assert result["status"] == "error" and result["error"]["code"] == "out_of_scope" and result["error"]["hint"]
+
+
+def test_load_introduction_factor_table_is_monotonic():
+    from calcbasis_mechanical.threaded.b59_load_introduction_factor import TABLE
+
+    for rows in TABLE.values():
+        for row in rows:
+            assert list(row) == sorted(row, reverse=True)  # n does not rise with a_k/h
+        for column in zip(*rows, strict=True):
+            assert list(column) == sorted(column, reverse=True)  # nor with l_A/h
+    corner = [rows[0][0] for rows in TABLE.values()]
+    assert corner == sorted(corner, reverse=True)  # and falls from SV1 to SV6

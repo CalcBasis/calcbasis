@@ -1,0 +1,78 @@
+calculation: mechanical/B-59
+cases:
+  - id: B-59-V1
+    title: SV1, between the first two rows
+    kind: hand_calculation
+    source: "SV1 at a_k/h = 0: n = 0.70 for l_A/h = 0 and 0.52 for 0.1. Halfway: (0.70 + 0.52) / 2 = 0.61."
+    inputs:
+      joint_type: SV1
+      load_point_ratio: 0.05
+      edge_distance_ratio: 0
+    expect:
+      no_warnings: true
+      results:
+        load_introduction_factor: {value: 0.61, unit: "1", rel_tol: 1.0e-9}
+  - id: B-59-V2
+    title: SV3, between two columns
+    kind: hand_calculation
+    source: "SV3 at l_A/h = 0.1: n = 0.30 for a_k/h = 0.1 and 0.20 for 0.3. Halfway (0.2): 0.25."
+    inputs:
+      joint_type: SV3
+      load_point_ratio: 0.1
+      edge_distance_ratio: 0.2
+    expect:
+      results:
+        load_introduction_factor: {value: 0.25, unit: "1", rel_tol: 1.0e-9}
+  - id: B-59-V3
+    title: SV2, interpolation in both directions
+    kind: hand_calculation
+    source: >-
+      SV2 corner values: (0, 0) 0.57, (0, 0.1) 0.46, (0.1, 0) 0.44, (0.1, 0.1) 0.36. At l_A/h = 0.05 and
+      a_k/h = 0.05 the bilinear value is the mean of the four: (0.57 + 0.46 + 0.44 + 0.36) / 4 = 0.4575.
+    inputs:
+      joint_type: SV2
+      load_point_ratio: 0.05
+      edge_distance_ratio: 0.05
+    expect:
+      results:
+        load_introduction_factor: {value: 0.4575, unit: "1", rel_tol: 1.0e-9}
+  - id: B-59-V4
+    title: SV6 at the corner of the table
+    kind: boundary
+    source: "SV6 at l_A/h = 0.3 and a_k/h = 0.5: n = 0.03, the smallest value of the table."
+    inputs:
+      joint_type: SV6
+      load_point_ratio: 0.3
+      edge_distance_ratio: 0.5
+    expect:
+      no_warnings: true
+      results:
+        load_introduction_factor: {value: 0.03, unit: "1", rel_tol: 1.0e-9}
+  - id: B-59-V5
+    title: Beyond the table the last value is kept, with a warning
+    kind: boundary
+    source: "SV1 beyond l_A/h = 0.3 and a_k/h = 0.5 keeps the corner value 0.04."
+    inputs:
+      joint_type: SV1
+      load_point_ratio: 0.6
+      edge_distance_ratio: 0.8
+    expect:
+      warnings: [beyond_table]
+      results:
+        load_introduction_factor: {value: 0.04, unit: "1", rel_tol: 1.0e-9}
+  - id: B-59-V6
+    title: A negative ratio is refused
+    kind: reject
+    inputs:
+      joint_type: SV1
+      load_point_ratio: -0.1
+      edge_distance_ratio: 0
+    expect_error: out_of_scope
+  - id: B-59-V7
+    title: An unknown joint type is refused
+    kind: reject
+    inputs:
+      joint_type: SV7
+      load_point_ratio: 0
+      edge_distance_ratio: 0
+    expect_error: invalid_value
