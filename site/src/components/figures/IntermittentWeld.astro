@@ -1,0 +1,23 @@
+---
+/** Side view of an intermittent fillet weld. Slots: l (segment length), p (pitch), q (force per length along the joint). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="Side view of an upright plate on a base plate, joined by separate weld segments of equal length at a regular pitch, with a shear force per unit length acting along the joint.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">
+    <rect x="30" y="40" width="380" height="120" fill="#ffffff" />
+    <rect x="30" y="160" width="380" height="30" fill="url(#hatch)" />
+    <rect x="50" y="148" width="80" height="12" fill="#f6dfd5" /><rect x="180" y="148" width="80" height="12" fill="#f6dfd5" /><rect x="310" y="148" width="80" height="12" fill="#f6dfd5" />
+  </g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.l && <><line x1="50" y1="144" x2="50" y2="118" /><line x1="130" y1="144" x2="130" y2="118" /><line x1="50" y1="126" x2="130" y2="126" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.p && <><line x1="50" y1="194" x2="50" y2="226" /><line x1="180" y1="194" x2="180" y2="226" /><line x1="50" y1="218" x2="180" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  </g>
+  {l.q && <g stroke="#b93a0a" stroke-width="2.5" fill="none"><line x1="200" y1="86" x2="300" y2="86" marker-end="url(#af)" /></g>}
+  <g class="sym"><Sym s={l.l} x={90} y={116} anchor="middle" /><Sym s={l.p} x={115} y={240} anchor="middle" /></g>
+  <g class="sym load"><Sym s={l.q} x={250} y={76} anchor="middle" /></g>
+  <g class="note"><text x="296" y="140">weld segment</text><text x="36" y="56">upright plate, side view</text></g>
+</svg>

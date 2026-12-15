@@ -5,6 +5,7 @@ import Crumbs from '../../components/calc/Crumbs.astro';
 import { notes, noteUrl, longDate, iso, AUTHOR, type Note } from '../../lib/notes';
 import { byId, calcUrl, shortId, firstSentence } from '../../lib/catalog';
 import { GITHUB_REPO } from '../../i18n';
+import { ogFor } from '../../lib/og-cards';
 
 export async function getStaticPaths() {
   const all = await notes();
@@ -19,6 +20,7 @@ const url = new URL(noteUrl(note), site).href;
 const published = iso(d.pubDate);
 const modified = iso(d.updatedDate ?? d.pubDate);
 const calcs = d.calcs.map((id) => byId(id)!);
+const image = new URL((await ogFor(noteUrl(note)))!.url, site).href;
 const graph = [
   {
     '@type': 'BlogPosting',
@@ -29,6 +31,7 @@ const graph = [
     mainEntityOfPage: url,
     datePublished: published,
     dateModified: modified,
+    image: [image],
     author: { '@type': 'Person', name: d.author, url: new URL(AUTHOR.path, site).href },
     publisher: { '@id': `${site.href}#org` },
   },

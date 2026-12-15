@@ -1,0 +1,20 @@
+---
+/** Interaction diagram for a bolt under tension and shear. Slots: x (shear), y (tension). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Interaction diagram: shear as a fraction of the shear capacity on the horizontal axis, tension as a fraction of the tension capacity on the vertical axis. Combinations inside the curve pass; the working point lies inside it.">
+  <Defs />
+  <path d="M80 220 L80 60 A160 160 0 0 1 240 220 Z" fill="#e9eeed" stroke="none" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <line x1="80" y1="220" x2="300" y2="220" marker-end="url(#ah)" /><line x1="80" y1="220" x2="80" y2="24" marker-end="url(#ah)" />
+    <line x1="240" y1="216" x2="240" y2="226" /><line x1="76" y1="60" x2="86" y2="60" />
+  </g>
+  <path d="M80 60 A160 160 0 0 1 240 220" fill="none" stroke="#14232b" stroke-width="2.5" />
+  <g stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="6 4" fill="none"><line x1="80" y1="140" x2="170" y2="140" /><line x1="170" y1="140" x2="170" y2="220" /></g>
+  <circle cx="170" cy="140" r="4.5" fill="#b93a0a" />
+  <g class="sym load"><Sym s={l.y} x={72} y={146} anchor="end" /><Sym s={l.x} x={170} y={244} anchor="middle" /></g>
+  <g class="note"><text x="236" y="242">1</text><text x="62" y="64">1</text><text x="250" y="110">limit</text><text x="110" y="196">passes</text><text x="250" y="262">shear / capacity</text><text x="92" y="24">tension / capacity</text></g>
+</svg>

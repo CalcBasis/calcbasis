@@ -1,0 +1,25 @@
+---
+/** Partial-penetration groove weld in a butt joint. Slots: S (groove depth), E (effective throat), t (plate thickness). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Cross-section of two plates joined edge to edge by a groove weld that reaches only part of the way through the thickness, leaving an unwelded root below it.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">
+    <path d="M40 80 L184 80 L220 132 L220 170 L40 170 Z" fill="url(#hatch)" />
+    <path d="M400 80 L256 80 L220 132 L220 170 L400 170 Z" fill="url(#hatch)" />
+    <path d="M184 80 L256 80 L220 132 Z" fill="#f6dfd5" />
+  </g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.S && <><line x1="36" y1="80" x2="12" y2="80" /><line x1="216" y1="132" x2="12" y2="132" stroke-dasharray="3 3" /><line x1="20" y1="82" x2="20" y2="130" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.t && <><line x1="404" y1="80" x2="430" y2="80" /><line x1="404" y1="170" x2="430" y2="170" /><line x1="422" y1="82" x2="422" y2="168" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.E && <line x1="224" y1="104" x2="268" y2="52" />}
+  </g>
+  {l.E && <line x1="220" y1="82" x2="220" y2="130" stroke="#b93a0a" stroke-width="2" marker-start="url(#af)" marker-end="url(#af)" />}
+  <g class="sym"><Sym s={l.S} x={26} y={70} /><Sym s={l.t} x={404} y={70} /></g>
+  <g class="sym load"><Sym s={l.E} x={272} y={50} /></g>
+  <g class="note"><text x="120" y="196">unwelded root</text></g>
+  <line x1="196" y1="190" x2="218" y2="158" stroke="#56666e" stroke-width="1" />
+</svg>

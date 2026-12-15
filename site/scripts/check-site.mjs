@@ -91,6 +91,45 @@ for (const f of readdirSync(notesDir).filter((n) => n.endsWith('.mdx'))) {
   }
 }
 
+// Share images: every page names its own 1200 x 630 PNG of at most 300 KB, with its own text alternative.
+// The 404 page has no card of its own and shows the home page's. A note's BlogPosting data names the same image as its og:image.
+{
+  const pages = [];
+  (function walk(dir) {
+    for (const e of readdirSync(new URL(dir, root), { withFileTypes: true })) {
+      if (e.isDirectory()) walk(`${dir}${e.name}/`);
+      else if (e.name.endsWith('.html')) pages.push(`${dir}${e.name}`);
+    }
+  })('dist/');
+  const meta = (html, prop) => new RegExp(`<meta (?:property|name)="${prop}" content="([^"]*)"`).exec(html)?.[1];
+  const seen = new Map();
+  let images = 0;
+  for (const page of pages) {
+    const html = read(page);
+    const image = meta(html, 'og:image');
+    if (!image) { problems.push(`${page}: no og:image`); continue; }
+    if (meta(html, 'twitter:image') !== image) problems.push(`${page}: twitter:image differs from og:image`);
+    const alt = meta(html, 'og:image:alt');
+    if (!alt) problems.push(`${page}: no og:image:alt`);
+    const path = new URL(image.replace(/&amp;/g, '&')).pathname;
+    if (path === '/og.png') { problems.push(`${page}: uses the general share image`); continue; }
+    if (page === 'dist/404.html') continue;
+    if (!/[?&]v=[0-9a-f]{10}/.test(image)) problems.push(`${page}: share image address has no content fingerprint`);
+    if (seen.has(path)) problems.push(`${page}: shares its image with ${seen.get(path)}`);
+    seen.set(path, page);
+    if (!existsSync(new URL(`dist${path}`, root))) { problems.push(`${page}: share image ${path} was not built`); continue; }
+    const png = readFileSync(new URL(`dist${path}`, root));
+    const isPng = png.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+    if (!isPng || png.readUInt32BE(16) !== 1200 || png.readUInt32BE(20) !== 630) problems.push(`${path}: not a 1200 x 630 PNG`);
+    if (png.length > 300 * 1024) problems.push(`${path}: ${Math.round(png.length / 1024)} KB, over the 300 KB limit`);
+    if (html.includes('"BlogPosting"') && !html.includes(JSON.stringify(image.replace(/&amp;/g, '&')))) problems.push(`${page}: BlogPosting image differs from og:image`);
+    images += 1;
+  }
+  const alts = pages.map((p) => meta(read(p), 'og:image:alt')).filter(Boolean);
+  if (new Set(alts).size < alts.length - 1) problems.push('share images: two pages have the same text alternative');
+  if (!images) problems.push('share images: none were built');
+}
+
 // Every hosted calculation in the catalog should have its public description; say so when one is missing.
 for (const c of catalog.calculations) if (c.availability !== 'available' && !closed.some((x) => x.id === c.id)) console.warn(`check-site: note: ${c.id} is hosted but has no entry in closed-catalog.json; it is listed without a page`);
 

@@ -1,0 +1,27 @@
+---
+/** Plate in tension with a crack growing through the thickness; with slot L an attachment is welded on and the crack starts at its weld toe. Slots: a_i, a_f, B (thickness), L (toe-to-toe length), stress. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Cross-section of a plate under a varying tensile stress. A crack starts at the surface and grows down through the thickness from its initial depth to its final depth.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">
+    <rect x="50" y="110" width="340" height="76" fill="url(#hatch)" />
+    {l.L && <><rect x="190" y="44" width="80" height="66" fill="url(#hatch)" /><path d="M190 110 L190 86 L166 110 Z M270 110 L270 86 L294 110 Z" fill="#f6dfd5" /></>}
+  </g>
+  <line x1="166" y1="110" x2="166" y2="134" stroke="#b93a0a" stroke-width="3.5" />
+  <line x1="166" y1="134" x2="166" y2="166" stroke="#b93a0a" stroke-width="2" stroke-dasharray="4 3" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.a_i && <><line x1="162" y1="134" x2="126" y2="134" /><line x1="134" y1="112" x2="134" y2="132" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.a_f && <><line x1="162" y1="166" x2="94" y2="166" /><line x1="102" y1="112" x2="102" y2="164" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.B && <><line x1="394" y1="110" x2="420" y2="110" /><line x1="394" y1="186" x2="420" y2="186" /><line x1="412" y1="112" x2="412" y2="184" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.L && <><line x1="166" y1="106" x2="166" y2="20" /><line x1="294" y1="106" x2="294" y2="20" /><line x1="166" y1="28" x2="294" y2="28" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  </g>
+  {l.stress && <g stroke="#b93a0a" stroke-width="2.5" fill="none"><line x1="48" y1="148" x2="8" y2="148" marker-end="url(#af)" /><line x1="392" y1="148" x2="432" y2="148" marker-end="url(#af)" /></g>}
+  <g class="sym"><Sym s={l.a_i} x={138} y={104} /><Sym s={l.a_f} x={98} y={104} anchor="end" /><Sym s={l.B} x={396} y={102} /><Sym s={l.L} x={230} y={22} anchor="middle" /></g>
+  <g class="sym load"><Sym s={l.stress} x={10} y={212} /></g>
+  <g class="note"><text x="176" y="206">crack</text>{l.L && <text x="300" y="80">attachment</text>}</g>
+  <line x1="172" y1="196" x2="168" y2="150" stroke="#56666e" stroke-width="1" />
+</svg>

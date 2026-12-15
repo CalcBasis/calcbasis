@@ -1,0 +1,24 @@
+---
+/** Fillet weld on the obtuse side of a skewed T-joint. Slots: Psi (dihedral angle), w (leg), a (throat). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="Cross-section of a T-joint in which the upright plate leans away from the weld, so that the fillet weld sits in an angle wider than a right angle. The dihedral angle, the leg size and the throat thickness are marked.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">
+    <rect x="40" y="200" width="360" height="40" fill="url(#hatch)" />
+    <path d="M170 200 L216 200 L296 62 L250 62 Z" fill="url(#hatch)" />
+    <path d="M170 200 L110 200 L200 148 Z" fill="#f6dfd5" />
+  </g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.Psi && <path d="M84 200 A86 86 0 0 1 213 125.5" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.w && <><line x1="110" y1="244" x2="110" y2="270" /><line x1="170" y1="244" x2="170" y2="270" /><line x1="110" y1="262" x2="170" y2="262" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.a && <line x1="158" y1="180" x2="120" y2="150" />}
+  </g>
+  {l.a && <line x1="170" y1="200" x2="155" y2="174" stroke="#b93a0a" stroke-width="2" marker-start="url(#af)" marker-end="url(#af)" />}
+  <g class="sym"><Sym s={l.Psi} x={104} y={118} /><Sym s={l.w} x={140} y={284} anchor="middle" /></g>
+  <g class="sym load"><Sym s={l.a} x={114} y={148} anchor="end" /></g>
+  <g class="note"><text x="290" y="262">base plate</text><text x="304" y="76">inclined plate</text></g>
+</svg>

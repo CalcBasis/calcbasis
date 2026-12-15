@@ -1,0 +1,24 @@
+---
+/** Fatigue resistance (S-N) curve on logarithmic axes. Slots: stress (applied stress range), n (cycles allowed at it), fat (class: resistance at two million cycles), m (slope), threshold (level below which the curve flattens). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="Fatigue resistance curve on logarithmic axes: stress range on the vertical axis against number of cycles on the horizontal axis. The curve falls as a straight line and then flattens. The class of the detail is the stress range the curve gives at two million cycles.">
+  <Defs />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <line x1="70" y1="216" x2="414" y2="216" marker-end="url(#ah)" /><line x1="70" y1="216" x2="70" y2="24" marker-end="url(#ah)" />
+    {l.fat && <><line x1="70" y1="145" x2="260" y2="145" stroke-dasharray="3 3" /><line x1="260" y1="145" x2="260" y2="216" stroke-dasharray="3 3" /></>}
+    {l.m && <path d="M124 72 L124 97 L174 97" />}
+    {l.threshold && <line x1="70" y1="190" x2="350" y2="190" stroke-dasharray="3 3" />}
+  </g>
+  <path d="M90 60 L350 190 L410 190" fill="none" stroke="#14232b" stroke-width="2.5" />
+  {l.stress && <g stroke="#b93a0a" stroke-width="1.5" fill="none" stroke-dasharray="6 4"><line x1="70" y1="110" x2="190" y2="110" /><line x1="190" y1="110" x2="190" y2="216" /></g>}
+  {l.stress && <circle cx="190" cy="110" r="4" fill="#b93a0a" />}
+  {l.fat && <circle cx="260" cy="145" r="3.5" fill="#14232b" />}
+  <g class="sym"><Sym s={l.fat} x={76} y={139} /><Sym s={l.m} x={132} y={90} /><Sym s={l.threshold} x={76} y={184} /></g>
+  <g class="sym load"><Sym s={l.stress} x={76} y={100} />{l.stress && <Sym s={l.n} x={196} y={208} />}</g>
+  {!l.stress && <g class="sym"><Sym s={l.n} x={300} y={150} /></g>}
+  <g class="note"><text x="76" y="22">stress range (log)</text><text x="322" y="236">cycles (log)</text>{l.fat && <text x="232" y="236">2 × 10⁶</text>}</g>
+</svg>

@@ -51,7 +51,7 @@ export default {
     items: [
       { icon: 'bolt', title: 'Threaded fasteners', text: 'Thread geometry, torque–preload and bolt stress are implemented and run against verification cases. Not released yet.', group: 'bolted-joints' },
       { icon: 'weld', title: 'Welds', text: 'Fillet and butt weld strength, weld groups and preheat are implemented and run against verification cases. Not released yet.', group: 'welds' },
-      { icon: 'pipe', title: 'Piping', text: 'Planned after fasteners and welds.' },
+      { icon: 'pipe', title: 'Piping', text: 'Pipe data, flow and pressure drop, and pressure design, added one group at a time and run against verification cases. Not released yet.', idPrefix: 'P-' },
     ],
   },
   use: {

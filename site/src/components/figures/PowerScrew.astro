@@ -1,0 +1,30 @@
+---
+/** Power screw with a nut carrying an axial load. Slots: dm (mean thread diameter), l (lead), F (load), T (torque), dc (mean collar diameter). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="Side view of a power screw: a threaded spindle turned by a torque, with a nut that carries an axial load, and a thrust collar under the spindle.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">
+    <rect x="186" y="30" width="68" height="200" fill="#ffffff" />
+    {Array.from({ length: 9 }, (_, i) => <line x1="186" y1={56 + i * 20} x2="254" y2={40 + i * 20} stroke-width="1" />)}
+    <rect x="130" y="96" width="56" height="70" fill="url(#hatch)" /><rect x="254" y="96" width="56" height="70" fill="url(#hatch)" />
+    <rect x="160" y="230" width="120" height="18" fill="#f3f5f4" />
+    <rect x="110" y="248" width="220" height="20" fill="url(#hatch)" />
+  </g>
+  <line x1="220" y1="8" x2="220" y2="280" stroke="#56666e" stroke-width="1" stroke-dasharray="14 4 2 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.dm && <><line x1="203" y1="26" x2="203" y2="6" /><line x1="237" y1="26" x2="237" y2="6" /><line x1="170" y1="14" x2="202" y2="14" marker-end="url(#ah)" /><line x1="270" y1="14" x2="238" y2="14" marker-end="url(#ah)" /></>}
+    {l.l && <><line x1="258" y1="180" x2="290" y2="180" /><line x1="258" y1="200" x2="290" y2="200" /><line x1="282" y1="162" x2="282" y2="179" marker-end="url(#ah)" /><line x1="282" y1="218" x2="282" y2="201" marker-end="url(#ah)" /></>}
+    {l.dc && <><line x1="160" y1="252" x2="160" y2="286" /><line x1="280" y1="252" x2="280" y2="286" /><line x1="160" y1="278" x2="280" y2="278" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  </g>
+  <g stroke="#b93a0a" stroke-width="2.5" fill="none">
+    {l.F && <><line x1="150" y1="52" x2="150" y2="92" marker-end="url(#af)" /><line x1="290" y1="52" x2="290" y2="92" marker-end="url(#af)" /></>}
+    {l.T && <path d="M196 216 A 30 9 0 1 0 244 216" marker-end="url(#af)" />}
+  </g>
+  <g class="sym"><Sym s={l.dm} x={276} y={20} /><Sym s={l.l} x={292} y={196} /><Sym s={l.dc} x={290} y={284} /></g>
+  <g class="sym load"><Sym s={l.F} x={122} y={70} /><Sym s={l.F} x={300} y={70} /><Sym s={l.T} x={150} y={222} /></g>
+  <g class="note"><text x="318" y="134">nut</text><text x="336" y="262">collar</text></g>
+</svg>
