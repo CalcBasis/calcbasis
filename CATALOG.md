@@ -7651,7 +7651,7 @@ Related: `mechanical/P-701`, `mechanical/P-703`, `mechanical/P-105`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#72](https://github.com/CalcBasis/calcbasis/pull/72))
 
 ## mechanical/P-701
 
@@ -7843,7 +7843,7 @@ Related: `mechanical/P-701`, `mechanical/P-702`, `mechanical/P-105`, `mechanical
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#72](https://github.com/CalcBasis/calcbasis/pull/72))
 
 ## mechanical/P-719
 
@@ -7908,7 +7908,7 @@ Related: `mechanical/P-105`, `mechanical/P-702`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#72](https://github.com/CalcBasis/calcbasis/pull/72))
 
 ## mechanical/P-801
 
