@@ -1,0 +1,96 @@
+calculation: mechanical/P-229
+cases:
+  - id: P-229-V1
+    title: EN 13480-5, temperature ratio governs
+    kind: hand_calculation
+    source: >-
+      PS = 4 MPa, f_test/f = 150/100 = 1.5. 1.25 x 4 x 1.5 = 7.5 MPa; 1.43 x 4 = 5.72 MPa; the test pressure is
+      7.5 MPa. The max(1.25·PS·f_test/f; 1.43·PS) rule is confirmed by the DOE comparison report in the source
+      list.
+    inputs:
+      code: en_13480_5
+      design_pressure: {value: 4, unit: MPa}
+      allowable_stress_test: {value: 150, unit: MPa}
+      allowable_stress_design: {value: 100, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        test_pressure: {value: 7.5, unit: MPa, rel_tol: 1.0e-9}
+        test_to_design_ratio: {value: 1.875, unit: "1", rel_tol: 1.0e-9}
+  - id: P-229-V2
+    title: EN 13480-5 at ambient design temperature, 1.43 governs, with stress check
+    kind: hand_calculation
+    source: >-
+      Ratio 1: 1.25 x 4 = 5.0 MPa; 1.43 x 4 = 5.72 MPa governs. Hoop stress = 5.72 x 168.3/(2 x 4) =
+      120.33 MPa, 51.2 % of the 235 MPa yield strength.
+    inputs:
+      code: en_13480_5
+      design_pressure: {value: 4, unit: MPa}
+      allowable_stress_test: {value: 150, unit: MPa}
+      allowable_stress_design: {value: 150, unit: MPa}
+      outside_diameter: {value: 168.3, unit: mm}
+      wall_thickness: {value: 4, unit: mm}
+      yield_strength_test: {value: 235, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        test_pressure: {value: 5.72, unit: MPa, rel_tol: 1.0e-9}
+        hoop_stress_at_test: {value: 120.33, unit: MPa, rel_tol: 1.0e-4}
+        yield_utilisation: {value: 0.51206, unit: "1", rel_tol: 1.0e-4}
+  - id: P-229-V3
+    title: Liquid pipeline at 1.25 times design pressure
+    kind: hand_calculation
+    source: >-
+      1.25 x 10 = 12.5 MPa. Hoop stress = 12.5 x 508/(2 x 9.5) = 334.21 MPa, 93.1 % of the 359 MPa yield
+      strength of grade X52, so the 90 % warning is raised.
+    inputs:
+      code: asme_b31_4
+      design_pressure: {value: 10, unit: MPa}
+      outside_diameter: {value: 508, unit: mm}
+      wall_thickness: {value: 9.5, unit: mm}
+      yield_strength_test: {value: 359, unit: MPa}
+    expect:
+      warnings: [above_90_percent_yield]
+      results:
+        test_pressure: {value: 12.5, unit: MPa, rel_tol: 1.0e-9}
+        hoop_stress_at_test: {value: 334.21, unit: MPa, rel_tol: 1.0e-4}
+  - id: P-229-V4
+    title: Own factor of 1.4 with a stress ratio
+    kind: hand_calculation
+    source: "1.4 x 6 x 138/120 = 9.66 MPa."
+    inputs:
+      code: own_factor
+      design_pressure: {value: 6, unit: MPa}
+      test_factor: 1.4
+      allowable_stress_test: {value: 138, unit: MPa}
+      allowable_stress_design: {value: 120, unit: MPa}
+    expect:
+      results:
+        test_pressure: {value: 9.66, unit: MPa, rel_tol: 1.0e-9}
+  - id: P-229-B1
+    title: Test above yield
+    kind: boundary
+    source: >-
+      GB/T 20801.5 form: 1.5 x 10 x 1 = 15 MPa. Hoop stress = 15 x 219/(2 x 6) = 273.75 MPa against a yield
+      strength of 245 MPa: above yield, warning raised, the pressure itself is not reduced.
+    inputs:
+      code: gb_t_20801_5
+      design_pressure: {value: 10, unit: MPa}
+      allowable_stress_test: {value: 137, unit: MPa}
+      allowable_stress_design: {value: 137, unit: MPa}
+      outside_diameter: {value: 219, unit: mm}
+      wall_thickness: {value: 6, unit: mm}
+      yield_strength_test: {value: 245, unit: MPa}
+    expect:
+      warnings: [above_yield]
+      results:
+        test_pressure: {value: 15, unit: MPa, rel_tol: 1.0e-9}
+        hoop_stress_at_test: {value: 273.75, unit: MPa, rel_tol: 1.0e-9}
+  - id: P-229-R1
+    title: EN rule without the design stresses
+    kind: reject
+    source: "The temperature ratio is part of the EN 13480-5 rule."
+    inputs:
+      code: en_13480_5
+      design_pressure: {value: 4, unit: MPa}
+    expect_error: missing_input
