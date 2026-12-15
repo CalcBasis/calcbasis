@@ -1,0 +1,77 @@
+calculation: mechanical/P-903
+cases:
+  - id: P-903-P1
+    title: API 520 Part I example 5, crude oil, before the viscosity correction
+    kind: published
+    source: >-
+      API Standard 520 Part I, example 5 of the 10th edition, as reproduced in the documentation of the
+      MIT-licensed 'fluids' library (fluids.safety_valve.API520_A_l), which states that its first-step result
+      matches the 3066 mm² of the standard: 6814 L/min (408.84 m³/h), relative density 0.9 (899.1 kg/m³),
+      relieving pressure 1.1 x 1724 = 1896.4 kPa gauge, back pressure 0.2 x 1724 = 344.8 kPa gauge, K_d = 0.65,
+      K_w = 0.97, K_c = 1, K_v = 1. The standard itself was not read.
+    inputs:
+      volume_flow: {value: 408.84, unit: m**3/h}
+      density: {value: 899.1, unit: kg/m**3}
+      relieving_pressure: {value: 1896.4, unit: kPa}
+      back_pressure: {value: 344.8, unit: kPa}
+      back_pressure_factor: {value: 0.97, unit: "1"}
+    expect:
+      results:
+        required_area: {value: 3066, unit: mm**2, rel_tol: 5.0e-4}
+        viscosity_correction: {value: 1, unit: "1", abs_tol: 1.0e-12}
+  - id: P-903-V1
+    title: Water, 20 m³/h at 1100 kPa gauge to atmosphere
+    kind: hand_calculation
+    source: "A = (20/3600)/0.65 x √(1000/(2 x 1,100,000)) = 8.5470e-3 x 0.021320 = 1.8222e-4 m² = 182.22 mm²."
+    inputs:
+      volume_flow: {value: 20, unit: m**3/h}
+      density: {value: 1000, unit: kg/m**3}
+      relieving_pressure: {value: 1100, unit: kPa}
+    expect:
+      results:
+        required_area: {value: 182.22, unit: mm**2, rel_tol: 1.0e-4}
+  - id: P-903-V2
+    title: Viscous oil, area and viscosity correction solved together
+    kind: cross_check
+    source: >-
+      408.8 m³/h, 900 kg/m³, 1896 to 345 kPa, K_w = 0.97, 440 mPa·s. Iterated outside the engine: A = 3122.9
+      mm², Re = 2 x 900 x 0.11356/(0.44 x √(π x 3.1229e-3)) = 4690, K_v = (1 + 170/4690)^-0.5 = 0.98235; the
+      K_v value agrees with fluids.safety_valve.API520_Kv at that Reynolds number.
+    inputs:
+      volume_flow: {value: 408.8, unit: m**3/h}
+      density: {value: 900, unit: kg/m**3}
+      relieving_pressure: {value: 1896, unit: kPa}
+      back_pressure: {value: 345, unit: kPa}
+      back_pressure_factor: {value: 0.97, unit: "1"}
+      viscosity: {value: 440, unit: mPa*s}
+    expect:
+      results:
+        required_area: {value: 3122.88, unit: mm**2, rel_tol: 1.0e-5}
+        viscosity_correction: {value: 0.982355, unit: "1", rel_tol: 1.0e-5}
+        reynolds_number: {value: 4690.03, unit: "1", rel_tol: 1.0e-5}
+  - id: P-903-B1
+    title: Very viscous liquid, Reynolds number below 80
+    kind: boundary
+    source: "As V2 with 20,000 mPa·s: the iteration gives A = 5471.3 mm², Re = 77.95, K_v = 0.5607, with a warning."
+    inputs:
+      volume_flow: {value: 408.8, unit: m**3/h}
+      density: {value: 900, unit: kg/m**3}
+      relieving_pressure: {value: 1896, unit: kPa}
+      back_pressure: {value: 345, unit: kPa}
+      back_pressure_factor: {value: 0.97, unit: "1"}
+      viscosity: {value: 20000, unit: mPa*s}
+    expect:
+      warnings: [low_reynolds_number]
+      results:
+        required_area: {value: 5471.3, unit: mm**2, rel_tol: 1.0e-4}
+        viscosity_correction: {value: 0.56070, unit: "1", rel_tol: 1.0e-4}
+  - id: P-903-R1
+    title: Back pressure above the relieving pressure
+    kind: reject
+    source: "No flow when the back pressure exceeds the inlet pressure."
+    inputs:
+      volume_flow: {value: 20, unit: m**3/h}
+      density: {value: 1000, unit: kg/m**3}
+      relieving_pressure: {value: 300, unit: kPa}
+      back_pressure: {value: 400, unit: kPa}
+    expect_error: out_of_scope

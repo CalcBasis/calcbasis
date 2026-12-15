@@ -101,6 +101,7 @@ def test_schema_2_fields_for_the_website():
         "pipe-stress",
         "pipe-supports",
         "insulation",
+        "pressure-relief",
     }
     entries = {e["id"]: e for e in built["calculations"]}
     slugs = [e["slug"] for e in entries.values()]
@@ -246,6 +247,12 @@ def test_published_slugs_never_change():
         "mechanical/P-801": "p-801-bare-pipe-heat-loss",
         "mechanical/P-802": "p-802-insulated-pipe-heat-loss",
         "mechanical/P-803": "p-803-personnel-protection-insulation",
+        "mechanical/P-901": "p-901-relief-valve-gas",
+        "mechanical/P-902": "p-902-relief-valve-steam",
+        "mechanical/P-903": "p-903-relief-valve-liquid",
+        "mechanical/P-905": "p-905-relief-orifice-selection",
+        "mechanical/P-909": "p-909-fire-relief-load",
+        "mechanical/P-911": "p-911-thermal-relief-rate",
         "mechanical/P-301": "p-301-reynolds-number",
         "mechanical/P-302": "p-302-flow-velocity-diameter",
         "mechanical/P-303": "p-303-friction-factor",

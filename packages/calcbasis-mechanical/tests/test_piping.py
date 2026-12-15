@@ -677,3 +677,96 @@ def test_personnel_protection_thickness_reproduces_the_limit_in_the_heat_loss_ca
     assert checked["heat_loss_per_length"] == pytest.approx(sized["heat_loss_per_length"], rel=1e-6)
     windy = _values(api.run_calculation("mechanical/P-803", {**base, "wind_speed": "5 m/s"}))
     assert windy["required_thickness"] < sized["required_thickness"]
+
+
+def test_gas_relief_area_is_continuous_across_the_critical_pressure_ratio():
+    base = {
+        "mass_flow": "5000 kg/h",
+        "relieving_pressure": "1201.3 kPa",
+        "temperature": "50 degC",
+        "molar_mass": "28.96 g/mol",
+        "heat_capacity_ratio": 1.4,
+    }
+    choked = _values(api.run_calculation("mechanical/P-901", base))
+    limit = choked["critical_flow_pressure"]
+    below = _values(api.run_calculation("mechanical/P-901", {**base, "back_pressure": f"{limit * 0.999} kPa"}))
+    above = _values(api.run_calculation("mechanical/P-901", {**base, "back_pressure": f"{limit * 1.001} kPa"}))
+    assert below["flow_is_critical"] == 1.0 and above["flow_is_critical"] == 0.0
+    assert below["required_area"] == pytest.approx(choked["required_area"])
+    assert above["required_area"] == pytest.approx(choked["required_area"], rel=1e-4)
+    high = _values(api.run_calculation("mechanical/P-901", {**base, "back_pressure": "1100 kPa"}))
+    assert high["required_area"] > above["required_area"]
+
+
+def test_gas_relief_agrees_with_the_nozzle_flow_calculation():
+    sized = _values(
+        api.run_calculation(
+            "mechanical/P-901",
+            {
+                "mass_flow": "5000 kg/h",
+                "relieving_pressure": "1201.3 kPa",
+                "temperature": "50 degC",
+                "molar_mass": "28.96 g/mol",
+                "heat_capacity_ratio": 1.4,
+                "discharge_coefficient": 1.0,
+            },
+        )
+    )
+    assert sized["mass_flux"] * sized["required_area"] * 1e-6 * 3600 == pytest.approx(5000.0)
+
+
+def test_steam_relief_area_scales_with_flow_and_napier_correction_starts_near_one():
+    low = _values(
+        api.run_calculation("mechanical/P-902", {"mass_flow": "10000 kg/h", "relieving_pressure": "10339 kPa"})
+    )
+    just_above = _values(
+        api.run_calculation("mechanical/P-902", {"mass_flow": "10000 kg/h", "relieving_pressure": "10340 kPa"})
+    )
+    assert low["napier_correction"] == 1.0
+    assert just_above["napier_correction"] == pytest.approx(0.9957, abs=1e-4)  # the published form steps here
+    double = _values(
+        api.run_calculation("mechanical/P-902", {"mass_flow": "20000 kg/h", "relieving_pressure": "10339 kPa"})
+    )
+    assert double["required_area"] == pytest.approx(2 * low["required_area"])
+
+
+def test_liquid_relief_viscosity_correction_tends_to_one_for_thin_liquids():
+    base = {"volume_flow": "50 m**3/h", "density": "850 kg/m**3", "relieving_pressure": "1500 kPa"}
+    plain = _values(api.run_calculation("mechanical/P-903", base))
+    thin = _values(api.run_calculation("mechanical/P-903", {**base, "viscosity": "0.5 mPa*s"}))
+    thick = _values(api.run_calculation("mechanical/P-903", {**base, "viscosity": "2000 mPa*s"}))
+    assert thin["viscosity_correction"] == pytest.approx(1.0, abs=1e-3)
+    assert thin["required_area"] == pytest.approx(plain["required_area"], rel=1e-3)
+    assert thick["viscosity_correction"] < thin["viscosity_correction"]
+    assert thick["required_area"] == pytest.approx(plain["required_area"] / thick["viscosity_correction"], rel=1e-9)
+
+
+def test_every_orifice_letter_is_selected_for_its_own_area_and_the_next_for_slightly_more():
+    from calcbasis_mechanical.piping.p905_relief_orifice_selection import INCH2_MM2, ORIFICES
+
+    areas = [inch2 * INCH2_MM2 for _, inch2 in ORIFICES]
+    assert areas == sorted(areas) and len(areas) == 14
+    for index, area in enumerate(areas):
+        exact = _values(api.run_calculation("mechanical/P-905", {"required_area": f"{area} mm**2"}))
+        assert exact["orifice_area"] == pytest.approx(area)
+        if index + 1 < len(areas):
+            more = _values(api.run_calculation("mechanical/P-905", {"required_area": f"{area * 1.0001} mm**2"}))
+            assert more["orifice_area"] == pytest.approx(areas[index + 1])
+
+
+def test_fire_heat_input_follows_the_area_exponent_and_thermal_relief_is_linear_in_heat():
+    small = _values(
+        api.run_calculation("mechanical/P-909", {"wetted_area": "10 m**2", "drainage_and_firefighting": "adequate"})
+    )
+    large = _values(
+        api.run_calculation("mechanical/P-909", {"wetted_area": "100 m**2", "drainage_and_firefighting": "adequate"})
+    )
+    poor = _values(
+        api.run_calculation("mechanical/P-909", {"wetted_area": "100 m**2", "drainage_and_firefighting": "inadequate"})
+    )
+    assert large["heat_input"] == pytest.approx(small["heat_input"] * 10**0.82)
+    assert poor["heat_input"] == pytest.approx(large["heat_input"] * 70900 / 43200)
+    base = {"cubic_expansion_coefficient": "0.001 1/K", "density": "800 kg/m**3", "specific_heat": "2.1 kJ/(kg*K)"}
+    one = _values(api.run_calculation("mechanical/P-911", {**base, "heat_input": "10 kW"}))
+    ten = _values(api.run_calculation("mechanical/P-911", {**base, "heat_input": "100 kW"}))
+    assert ten["relief_rate"] == pytest.approx(10 * one["relief_rate"])

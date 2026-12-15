@@ -62,6 +62,11 @@ GROUPS = {
         "description": "Heat loss from bare and insulated pipes, surface temperatures, and insulation thickness "
         "for personnel protection.",
     },
+    "pressure-relief": {
+        "name": "Pressure relief",
+        "description": "Relief valve sizing for gas, steam and liquid in the form of API 520, standard orifice "
+        "selection, and relief loads for the fire case and thermal expansion.",
+    },
 }
 
 # Symbols whose plain-text form does not follow the base_subscript pattern.
@@ -97,6 +102,9 @@ SYMBOLS = {
     "P_Tp": r"P_{T,p}",
     "T_min": r"T_{\min}",
     "SE": r"SE",
+    "ΔP": r"\Delta P",
+    "K_SH": r"K_{SH}",
+    "P_cf": r"P_{cf}",
     "δ_allow": r"\delta_{\mathrm{allow}}",
     "L_δ": r"L_{\delta}",
     "T_lim": r"T_{\mathrm{lim}}",
@@ -2108,6 +2116,91 @@ PIPING = {
             r"T_s(s) = T_{\mathrm{lim}},\quad D_o = D + 2s",
             r"\frac{2\pi k\,(T_p - T_s)}{\ln(D_o/D)} = \pi\,D_o\,h\,(T_s - T_a)",
             r"h = h_c + h_r \quad (\text{surface model of P-801 at } T_s)",
+        ],
+    },
+    "mechanical/P-901": {
+        "group": "pressure-relief",
+        "slug": "p-901-relief-valve-gas",
+        "guidance": (
+            "Use this for the orifice area a relief valve needs to pass a known gas or vapour relieving rate. "
+            "Give the absolute relieving pressure (set pressure plus overpressure plus atmospheric) and the gas "
+            "properties at the inlet. It decides between critical and subcritical flow from the back pressure. "
+            "Take the result to P-905 for the standard orifice. Use P-902 for steam."
+        ),
+        "formulas_latex": [
+            r"P_{cf} = P_1\left(\frac{2}{k+1}\right)^{k/(k-1)}",
+            r"A = \frac{W}{K_d\,K_b\,K_c\,P_1}\sqrt{\frac{Z\,R\,T}{k\,M}}\left(\frac{k+1}{2}\right)^{\frac{k+1}{2(k-1)}}"
+            r"\quad (P_2 \le P_{cf})",
+            r"A = \frac{W}{F_2\,K_d\,K_c}\sqrt{\frac{Z\,R\,T}{2\,M\,P_1\,(P_1 - P_2)}}\quad (P_2 > P_{cf})",
+            r"F_2 = \sqrt{\frac{k}{k-1}\,r^{2/k}\,\frac{1 - r^{(k-1)/k}}{1 - r}};\quad r = \frac{P_2}{P_1}",
+        ],
+    },
+    "mechanical/P-902": {
+        "group": "pressure-relief",
+        "slug": "p-902-relief-valve-steam",
+        "guidance": (
+            "Use this for the orifice area of a relief valve on steam. Give the absolute relieving pressure. "
+            "For superheated steam look up the superheat correction and enter it, otherwise the valve comes out "
+            "too small. Take the result to P-905 for the standard orifice."
+        ),
+        "formulas_latex": [
+            r"A = \frac{190.5\,W}{P_1\,K_d\,K_b\,K_c\,K_N\,K_{SH}}",
+            r"K_N = 1\ (P_1 \le 10339\ \mathrm{kPa});\quad K_N = \frac{0.02764\,P_1 - 1000}{0.03324\,P_1 - 1061}"
+            r"\ (P_1 \le 22057\ \mathrm{kPa})",
+        ],
+    },
+    "mechanical/P-903": {
+        "group": "pressure-relief",
+        "slug": "p-903-relief-valve-liquid",
+        "guidance": (
+            "Use this for the orifice area of a relief valve on a liquid that does not flash. Give the "
+            "relieving pressure and back pressure on the same basis. Add the viscosity for thick liquids to get "
+            "the viscosity correction. Take the result to P-905 for the standard orifice. For blocked-in "
+            "liquid heated from outside, get the rate from P-911 first."
+        ),
+        "formulas_latex": [
+            r"A = \frac{Q}{K_d\,K_w\,K_c\,K_v}\sqrt{\frac{\rho}{2\,(P_1 - P_2)}}",
+            r"Re = \frac{2\,\rho\,Q}{\mu\,\sqrt{\pi A}}",
+            r"K_v = \left(1 + \frac{170}{Re}\right)^{-1/2}",
+        ],
+    },
+    "mechanical/P-905": {
+        "group": "pressure-relief",
+        "slug": "p-905-relief-orifice-selection",
+        "guidance": (
+            "Use this after P-901, P-902 or P-903 to turn a required area into a standard relief valve orifice "
+            "letter (D to T). The letter is given in the note. If one valve is not enough, raise the number of "
+            "valves. The purchased valve must still be checked against the maker's certified capacity."
+        ),
+        "formulas_latex": [
+            r"A_o = \min\{A_{\mathrm{std}} : A_{\mathrm{std}} \ge A/n\}",
+        ],
+    },
+    "mechanical/P-909": {
+        "group": "pressure-relief",
+        "slug": "p-909-fire-relief-load",
+        "guidance": (
+            "Use this for the fire case of a vessel that holds liquid: the heat a pool fire puts into the "
+            "wetted surface and the vapour rate the relief valve must pass. Give the wetted area up to 7.6 m "
+            "above grade and say whether drainage and firefighting are adequate. Size the valve with P-901 "
+            "using the relief rate."
+        ),
+        "formulas_latex": [
+            r"Q = C\,F\,A_w^{0.82};\quad C = 43200\ \text{or}\ 70900\ \mathrm{W/m^{1.64}}",
+            r"W = \frac{Q}{\lambda}",
+        ],
+    },
+    "mechanical/P-911": {
+        "group": "pressure-relief",
+        "slug": "p-911-thermal-relief-rate",
+        "guidance": (
+            "Use this for a pipe or vessel that can be blocked in full of liquid and then warmed by the sun, "
+            "heat tracing or a hot stream. It gives the small volume rate that must be relieved to stop the "
+            "pressure rising. Size the valve with P-903."
+        ),
+        "formulas_latex": [
+            r"q = \frac{\alpha_v\,\Phi}{\rho\,c_p}",
+            r"\frac{dT}{dt} = \frac{\Phi}{\rho\,c_p\,V}",
         ],
     },
 }
