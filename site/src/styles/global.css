@@ -398,3 +398,53 @@ pre.code { margin: 16px 0 0; padding: 20px 24px; background: var(--ink); color: 
 .area-links .mono { margin-right: 4px; }
 .areas .card-link { margin: auto 22px 0; padding: 12px 0 20px; border-top: 1px solid var(--ink); font-weight: 600; }
 .areas .card-link a { color: var(--ink); }
+
+/* Motion. Only opacity, transform and SVG strokes move, so nothing shifts the layout.
+   Everything here is off for people who ask their system for reduced motion. */
+@keyframes cb-draw { from { stroke-dasharray: 1400; stroke-dashoffset: 1400; } to { stroke-dasharray: 1400; stroke-dashoffset: 0; } }
+@keyframes cb-fill { from { fill-opacity: 0; } }
+@keyframes cb-fade { from { opacity: 0; } }
+@keyframes cb-rise { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: no-preference) {
+  /* Page to page: the new page fades in, the header stays put. */
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
+
+  /* Home: the chosen example is drawn like a sketch, then the labels and the result appear. */
+  .hs-tabs > input:nth-of-type(1):checked ~ .hs-panel:nth-of-type(1),
+  .hs-tabs > input:nth-of-type(2):checked ~ .hs-panel:nth-of-type(2),
+  .hs-tabs > input:nth-of-type(3):checked ~ .hs-panel:nth-of-type(3) {
+    animation: cb-fade 200ms ease-out;
+    & .fig :is(path, line, rect, circle, ellipse, polyline, polygon):not([stroke-dasharray]) { animation: cb-draw 900ms ease-out both, cb-fill 400ms 600ms ease-out both; }
+    & .fig :is(.sym, .note) { animation: cb-fade 300ms 800ms ease-out both; }
+    & .sheet-row { animation: cb-rise 300ms ease-out both; }
+    & .sheet-row:nth-child(2) { animation-delay: 60ms; }
+    & .sheet-row:nth-child(3) { animation-delay: 120ms; }
+    & .sheet-row:nth-child(4) { animation-delay: 180ms; }
+    & .sheet-result > span:last-child { animation: cb-rise 350ms 950ms ease-out both; }
+    & .sheet-note .ok { animation: cb-fade 300ms 1150ms ease-out both; }
+  }
+
+  /* Calculation pages: a figure draws itself as it scrolls into view, then stays. */
+  @supports (animation-timeline: view()) {
+    .figcard-svg .fig :is(path, line, rect, circle, ellipse, polyline, polygon):not([stroke-dasharray]) {
+      animation: cb-draw linear both, cb-fill linear both;
+      animation-timeline: view(), view();
+      animation-range: entry 0% cover 35%, entry 60% cover 40%;
+    }
+    .figcard-svg .fig :is(.sym, .note) { animation: cb-fade linear both; animation-timeline: view(); animation-range: entry 80% cover 40%; }
+  }
+
+  /* Hover: an accent baseline under cards, links underline from the left, buttons press. */
+  .areas > li, .checks li, .note-list li { position: relative; }
+  .areas > li::after { content: ''; position: absolute; left: -1.5px; right: -1.5px; bottom: -1.5px; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 220ms ease-out; }
+  .areas > li:hover::after, .areas > li:focus-within::after { transform: scaleX(1); }
+  .area-links a, .added-calcs a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 200ms ease-out; }
+  .area-links a:hover, .added-calcs a:hover, .area-links a:focus-visible { background-size: 100% 1px; }
+  .btn { transition: transform 80ms ease-out, background-color 150ms ease-out; }
+  .btn:active { transform: translateY(1px); }
+  .hs-tabs > label { transition: background-color 150ms ease-out, color 150ms ease-out; }
+  .hs-tabs > label:hover { color: var(--ink); }
+  .hs-tabs > input:checked + label:hover { color: #fff; }
+}
