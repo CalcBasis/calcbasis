@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 254,
+    "available": 256,
     "hosted": 35,
     "planned": 0
   },
@@ -7412,7 +7412,7 @@
       "group": "bolted-joints",
       "slug": "b-401-ec3-punching-shear",
       "guidance": "Use this for a bolt in tension through a thin plate: the head or nut can punch through before the bolt breaks. Check the head side and the nut side with the plate under each.",
-      "updated": "2026-12-15T15:46:15+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -7551,7 +7551,7 @@
       "group": "bolted-joints",
       "slug": "b-402-ec3-long-joint",
       "guidance": "Use this when a lap or splice joint has many bolts in a line: the end bolts carry more than the middle ones, so EN 1993-1-8 reduces the shear resistance of every bolt beyond 15 d.",
-      "updated": "2026-12-15T15:46:15+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -7629,14 +7629,14 @@
           "description": "Minimum end distance e1.",
           "unit": "mm",
           "symbol": "e_{1,min}",
-          "symbol_latex": "e_{\\mathrm{{1},\\mathrm{min}}}"
+          "symbol_latex": "e_{1,min}"
         },
         {
           "name": "min_edge_distance",
           "description": "Minimum edge distance e2.",
           "unit": "mm",
           "symbol": "e_{2,min}",
-          "symbol_latex": "e_{\\mathrm{{2},\\mathrm{min}}}"
+          "symbol_latex": "e_{2,min}"
         },
         {
           "name": "min_pitch",
@@ -7657,7 +7657,7 @@
           "description": "Maximum end or edge distance.",
           "unit": "mm",
           "symbol": "e_{max}",
-          "symbol_latex": "e_{\\mathrm{{max}}}"
+          "symbol_latex": "e_{max}"
         },
         {
           "name": "max_pitch_compression",
@@ -7740,7 +7740,7 @@
       "group": "bolted-joints",
       "slug": "b-403-ec3-spacing-limits",
       "guidance": "Use this to lay out bolt holes: the least distances for which the bearing formulas apply and the largest ones that keep water out and the plate from buckling between bolts.",
-      "updated": "2026-12-15T15:46:15+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -8002,7 +8002,7 @@
       "group": "bolted-joints",
       "slug": "b-404-staggered-net-section",
       "guidance": "Use this for a tension member with staggered holes: a zig-zag failure path can take less area than a straight one. Check each plausible path.",
-      "updated": "2026-12-15T15:46:15+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -10592,6 +10592,412 @@
         }
       ],
       "featured_case": "B-59-V1"
+    },
+    {
+      "id": "mechanical/B-600",
+      "name": "Long joint reduction and bolt number increase (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Works out the GB 50017-2017 11.4.5 reduction factor 1.1 - l1/(150 d0) on the design resistance of every bolt of a joint longer than 15 d0 in the force direction (0.7 beyond 60 d0), and the increase of the number of bolts of 11.4.4: 10 % through a filler plate, 10 % for a single lap or splice plate joint with eccentric bending, 50 % on one leg of a short lug angle.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "joint_length",
+          "description": "Connection length l1 along the force, between the end bolts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{1}"
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Hole diameter d0.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 110.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{0}"
+        },
+        {
+          "name": "case",
+          "description": "Case of 11.4.4 that needs more bolts: none; filler_plate (connection through a filler or intermediate plate); single_lap_eccentric (single lap or single splice plate with eccentric bending); lug_angle_outstand (bolts on one leg of a short lug angle that shortens the connection).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "filler_plate",
+            "single_lap_eccentric",
+            "lug_angle_outstand"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "Most joints need no increase."
+          }
+        },
+        {
+          "name": "required_bolts",
+          "description": "Number of bolts required by calculation. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "bolt_resistance",
+          "description": "Design resistance of one bolt, to be reduced. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N^b",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N^b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reduction_factor",
+          "description": "Reduction factor on the bolt resistance.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "η"
+        },
+        {
+          "name": "count_increase",
+          "description": "Fraction by which the number of bolts is increased.",
+          "unit": "1",
+          "symbol": "Δn/n",
+          "symbol_latex": "\\Delta n/n"
+        },
+        {
+          "name": "bolts_after_increase",
+          "description": "Number of bolts after the increase (round up).",
+          "unit": "1",
+          "symbol": "n'",
+          "symbol_latex": "n'"
+        },
+        {
+          "name": "reduced_resistance",
+          "description": "Reduced design resistance of one bolt.",
+          "unit": "kN",
+          "symbol": "η N^b",
+          "symbol_latex": "\\eta N^b"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "length_ratio",
+          "description": "l1 / d0.",
+          "unit": "1",
+          "symbol": "l_1/d_0",
+          "symbol_latex": "l_1/d_0"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "l1 ≤ 15 d0: η = 1; 15 d0 < l1 ≤ 60 d0: η = 1.1 - l1/(150 d0); l1 > 60 d0: η = 0.7",
+          "latex": "\\eta = 1.1 - \\frac{l_1}{150 d_0}, \\quad 15 d_0 < l_1 \\le 60 d_0; \\quad \\eta = 0.7, \\; l_1 > 60 d_0"
+        },
+        {
+          "text": "n' = n (1 + Δn/n), Δn/n = 0.10, 0.10 or 0.50 by case",
+          "latex": "n' = n \\left(1 + \\frac{\\Delta n}{n}\\right)"
+        }
+      ],
+      "assumptions": [
+        "Bolts in a line along the force at one end of a member connection."
+      ],
+      "limitations": [
+        "The rivet grip rule of 11.4.4 item 4 is not included.",
+        "Note the factor is 1.1 - l1/(150 d0) with the hole diameter, unlike EN 1993-1-8 (mechanical/B-402)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017 Standard for design of steel structures, 11.4.4, 11.4.5 (increase of the number of bolts, long joint reduction), 11.5.1 and 11.5.2 (hole sizes, spacing, edge and end distances)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of China",
+          "year": 2017,
+          "note": "Rules and limits restated in our own words and layout. Every value was compared with a public scan of the standard published by a municipal government site (printed pages 120 to 123)."
+        }
+      ],
+      "related": [
+        "mechanical/B-28",
+        "mechanical/B-29",
+        "mechanical/B-601",
+        "mechanical/B-402"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/B-600.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-600-gb50017-long-joint",
+      "guidance": "Use this for a GB 50017 bolted joint with many bolts in a line, or one made through a filler plate, a single lap or a lug angle: it gives the reduction on each bolt and how many more bolts to add.",
+      "updated": "2026-12-15T15:53:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "B-600-V1"
+    },
+    {
+      "id": "mechanical/B-601",
+      "name": "Bolt spacing, edge distance limits and hole sizes (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Gives the GB 50017-2017 table 11.5.2 limits for bolt and rivet layouts: minimum spacing 3 d0; maximum spacing 8 d0 or 12 t in outer rows and 16 d0 or 24 t, 12 d0 or 18 t in inner rows; minimum end distance 2 d0; minimum edge distance 1.5 d0 or 1.2 d0 by edge type and bolt; maximum edge distance 4 d0 or 8 t. With a bolt diameter it adds the table 11.5.1 standard, oversize and slotted hole sizes for slip-critical high-strength bolts.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "hole_diameter",
+          "description": "Hole diameter d0 (short dimension for a slot).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 110.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{0}"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness t of the thinner outer plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "edge_type",
+          "description": "Edge perpendicular to the force: sheared (sheared or hand flame cut) or rolled (rolled, machine flame cut or sawn).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "sheared",
+            "rolled"
+          ],
+          "default": {
+            "value": "sheared",
+            "reason": "The sheared edge gives the larger minimum, so it is safe when the edge type is unknown."
+          }
+        },
+        {
+          "name": "bolt_type",
+          "description": "high_strength: high-strength bolts; other: ordinary bolts or rivets.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "high_strength",
+            "other"
+          ]
+        },
+        {
+          "name": "bolt_diameter",
+          "description": "Nominal bolt diameter, for the hole sizes of table 11.5.1. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "min_spacing",
+          "description": "Minimum centre spacing in any direction.",
+          "unit": "mm",
+          "symbol": "s_{min}",
+          "symbol_latex": "s_{min}"
+        },
+        {
+          "name": "max_spacing_outer",
+          "description": "Maximum spacing in the outer row.",
+          "unit": "mm",
+          "symbol": "s_{max,o}",
+          "symbol_latex": "s_{max,o}"
+        },
+        {
+          "name": "max_spacing_inner_across",
+          "description": "Maximum spacing of inner rows across the force.",
+          "unit": "mm",
+          "symbol": "s_{max,⊥}",
+          "symbol_latex": "s_{max,\\perp}"
+        },
+        {
+          "name": "max_spacing_inner_compression",
+          "description": "Maximum spacing of inner rows along the force, member in compression.",
+          "unit": "mm",
+          "symbol": "s_{max,c}",
+          "symbol_latex": "s_{max,c}"
+        },
+        {
+          "name": "max_spacing_inner_tension",
+          "description": "Maximum spacing of inner rows along the force, member in tension.",
+          "unit": "mm",
+          "symbol": "s_{max,t}",
+          "symbol_latex": "s_{max,t}"
+        },
+        {
+          "name": "min_end_distance",
+          "description": "Minimum distance from the centre to the end along the force.",
+          "unit": "mm",
+          "symbol": "e_{1,min}",
+          "symbol_latex": "e_{1,min}"
+        },
+        {
+          "name": "min_edge_distance",
+          "description": "Minimum distance from the centre to the edge across the force.",
+          "unit": "mm",
+          "symbol": "e_{2,min}",
+          "symbol_latex": "e_{2,min}"
+        },
+        {
+          "name": "max_edge_distance",
+          "description": "Maximum distance from the centre to any edge.",
+          "unit": "mm",
+          "symbol": "e_{max}",
+          "symbol_latex": "e_{max}"
+        },
+        {
+          "name": "standard_hole",
+          "description": "Standard hole diameter (table 11.5.1).",
+          "unit": "mm",
+          "symbol": "d_{0,std}",
+          "symbol_latex": "d_{0,std}"
+        },
+        {
+          "name": "oversize_hole",
+          "description": "Oversize hole diameter.",
+          "unit": "mm",
+          "symbol": "d_{0,os}",
+          "symbol_latex": "d_{0,os}"
+        },
+        {
+          "name": "slot_short",
+          "description": "Slot width.",
+          "unit": "mm",
+          "symbol": "d_{0,s}",
+          "symbol_latex": "d_{0,s}"
+        },
+        {
+          "name": "slot_long",
+          "description": "Slot length.",
+          "unit": "mm",
+          "symbol": "l_{slot}",
+          "symbol_latex": "l_{slot}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "s ≥ 3 d0; outer row s ≤ min(8 d0, 12 t); inner rows ≤ min(16 d0, 24 t), compression ≤ min(12 d0, 18 t)",
+          "latex": "s \\ge 3 d_0, \\quad s_{max,o} = \\min(8 d_0, 12 t), \\quad s_{max,c} = \\min(12 d_0, 18 t)"
+        },
+        {
+          "text": "end ≥ 2 d0; edge ≥ 1.5 d0 (sheared edge or high-strength bolt) or 1.2 d0; edge ≤ min(4 d0, 8 t)",
+          "latex": "e_1 \\ge 2 d_0, \\quad e_2 \\ge 1.5 d_0 \\text{ or } 1.2 d_0, \\quad e_{max} = \\min(4 d_0, 8 t)"
+        }
+      ],
+      "assumptions": [
+        "t is the thinner outer plate; d0 is the short dimension for a slotted hole."
+      ],
+      "limitations": [
+        "For high-strength bolts on edges of stiff members such as angles and channels, the maximum spacing may follow the inner row values (note 2 of the table).",
+        "Hole sizes are for slip-critical high-strength bolts only; ordinary bolts have d0 = d + 0.2 to 0.5 mm (grade B) or d + 1.0 to 1.5 mm (grade C)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017 Standard for design of steel structures, 11.4.4, 11.4.5 (increase of the number of bolts, long joint reduction), 11.5.1 and 11.5.2 (hole sizes, spacing, edge and end distances)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of China",
+          "year": 2017,
+          "note": "Rules and limits restated in our own words and layout. Every value was compared with a public scan of the standard published by a municipal government site (printed pages 120 to 123)."
+        }
+      ],
+      "related": [
+        "mechanical/B-28",
+        "mechanical/B-29",
+        "mechanical/B-600",
+        "mechanical/B-403"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/B-601.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-601-gb50017-spacing-limits",
+      "guidance": "Use this to lay out bolt holes to GB 50017: least and largest spacing, end and edge distances, and the standard, oversize and slotted hole sizes for slip-critical high-strength bolts.",
+      "updated": "2026-12-15T15:53:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "B-601-V1"
     },
     {
       "id": "mechanical/B-700",

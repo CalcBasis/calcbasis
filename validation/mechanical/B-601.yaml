@@ -1,0 +1,64 @@
+calculation: mechanical/B-601
+cases:
+  - id: B-601-V1
+    title: M20 high-strength bolts in 22 mm holes, 10 mm plate
+    kind: hand_calculation
+    source: "GB 50017-2017 table 11.5.2: 3·22 = 66; min(8·22, 12·10) = 120; 2·22 = 44; 1.5·22 = 33; min(4·22, 8·10) = 80. Table 11.5.1 M20: 22/24/22/37."
+    inputs:
+      hole_diameter: {value: 22, unit: mm}
+      plate_thickness: {value: 10, unit: mm}
+      bolt_type: high_strength
+      bolt_diameter: {value: 20, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        min_spacing: {value: 66, unit: mm, rel_tol: 1.0e-12}
+        max_spacing_outer: {value: 120, unit: mm, rel_tol: 1.0e-12}
+        max_spacing_inner_across: {value: 240, unit: mm, rel_tol: 1.0e-12}
+        max_spacing_inner_compression: {value: 180, unit: mm, rel_tol: 1.0e-12}
+        max_spacing_inner_tension: {value: 240, unit: mm, rel_tol: 1.0e-12}
+        min_end_distance: {value: 44, unit: mm, rel_tol: 1.0e-12}
+        min_edge_distance: {value: 33, unit: mm, rel_tol: 1.0e-12}
+        max_edge_distance: {value: 80, unit: mm, rel_tol: 1.0e-12}
+        standard_hole: {value: 22, unit: mm, rel_tol: 1.0e-12}
+        oversize_hole: {value: 24, unit: mm, rel_tol: 1.0e-12}
+        slot_short: {value: 22, unit: mm, rel_tol: 1.0e-12}
+        slot_long: {value: 37, unit: mm, rel_tol: 1.0e-12}
+  - id: B-601-V2
+    title: Ordinary bolts, rolled edge
+    kind: hand_calculation
+    source: "Rolled edge with an ordinary bolt: minimum edge 1.2 d0 = 26.4 mm."
+    inputs:
+      hole_diameter: {value: 22, unit: mm}
+      plate_thickness: {value: 20, unit: mm}
+      edge_type: rolled
+      bolt_type: other
+    expect:
+      no_warnings: true
+      results:
+        min_edge_distance: {value: 26.4, unit: mm, rel_tol: 1.0e-12}
+        max_spacing_outer: {value: 176, unit: mm, rel_tol: 1.0e-12}
+        max_edge_distance: {value: 88, unit: mm, rel_tol: 1.0e-12}
+  - id: B-601-V4
+    title: Thin plate governs the outer row and edge maxima
+    kind: boundary
+    source: "t = 8 mm with d0 = 22 mm: 12 t = 96 < 8 d0 = 176; 8 t = 64 < 4 d0 = 88."
+    inputs:
+      hole_diameter: {value: 22, unit: mm}
+      plate_thickness: {value: 8, unit: mm}
+      bolt_type: high_strength
+    expect:
+      no_warnings: true
+      results:
+        max_spacing_outer: {value: 96, unit: mm, rel_tol: 1.0e-12}
+        max_edge_distance: {value: 64, unit: mm, rel_tol: 1.0e-12}
+        max_spacing_inner_compression: {value: 144, unit: mm, rel_tol: 1.0e-12}
+  - id: B-601-V3
+    title: M18 is not in table 11.5.1
+    kind: reject
+    inputs:
+      hole_diameter: {value: 20, unit: mm}
+      plate_thickness: {value: 10, unit: mm}
+      bolt_type: high_strength
+      bolt_diameter: {value: 18, unit: mm}
+    expect_error: out_of_scope

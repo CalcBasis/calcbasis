@@ -42,6 +42,8 @@ from . import (  # noqa: F401
     b402_en1993_long_joint,
     b403_en1993_spacing_limits,
     b404_staggered_net_section,
+    b600_gb50017_long_joint,
+    b601_gb50017_spacing_limits,
     b700_bolt_group_properties,
     b701_bolt_group_eccentric_shear,
     b702_bolt_group_tension_bending,

@@ -175,6 +175,8 @@ def test_published_slugs_never_change():
         "mechanical/B-402": "b-402-ec3-long-joint",
         "mechanical/B-403": "b-403-ec3-spacing-limits",
         "mechanical/B-404": "b-404-staggered-net-section",
+        "mechanical/B-600": "b-600-gb50017-long-joint",
+        "mechanical/B-601": "b-601-gb50017-spacing-limits",
         "mechanical/B-700": "b-700-bolt-group-properties",
         "mechanical/B-701": "b-701-bolt-group-eccentric-shear",
         "mechanical/B-702": "b-702-bolt-group-tension-bending",

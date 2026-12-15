@@ -74,6 +74,8 @@ done in the open: if a result looks wrong, report it with the `report_issue` too
 | `mechanical/B-402` | Long joint reduction factor β_Lf (EN 1993-1-8) |
 | `mechanical/B-403` | Bolt spacing and edge distance limits (EN 1993-1-8 table 3.3) |
 | `mechanical/B-404` | Net area with staggered holes, s²/4p rule (EN 1993-1-1) |
+| `mechanical/B-600` | Long joint reduction and bolt number increase (GB 50017 11.4.4, 11.4.5) |
+| `mechanical/B-601` | Bolt spacing, edge distances and hole sizes (GB 50017 tables 11.5.1, 11.5.2) |
 | `mechanical/B-700` | Bolt group properties: centroid, Σx², Σy², Σxy, Σr² and moduli |
 | `mechanical/B-701` | Bolt group in eccentric shear, elastic vector method |
 | `mechanical/B-702` | Bolt group in tension and bending (rigid plate, no compression zone) |
