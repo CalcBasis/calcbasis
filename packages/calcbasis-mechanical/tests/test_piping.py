@@ -1440,3 +1440,43 @@ def test_p315_fittings_solution_satisfies_the_implicit_equation():
     plain = _values(api.run_calculation("mechanical/P-315", {**_VALVE, "outlet_pressure": "220 kPa"}))
     sized = _values(api.run_calculation("mechanical/P-315", {**_VALVE, **sizes, "outlet_pressure": "220 kPa"}))
     assert sized["kv"] * sized["piping_geometry_factor"] == pytest.approx(plain["kv"], rel=1e-12)
+
+
+_GAS_VALVE = {
+    "mass_flow": "2.0725923 kg/s",
+    "inlet_pressure": "680 kPa",
+    "temperature": "159.85 degC",
+    "molar_mass": "44.01 g/mol",
+    "compressibility_factor": "0.988",
+    "heat_capacity_ratio": "1.3",
+    "pressure_differential_ratio_factor": "0.6",
+}
+
+
+def test_p412_kv_stops_changing_once_choked():
+    first = _values(api.run_calculation("mechanical/P-412", {**_GAS_VALVE, "outlet_pressure": "250 kPa"}))
+    second = _values(api.run_calculation("mechanical/P-412", {**_GAS_VALVE, "outlet_pressure": "50 kPa"}))
+    assert first["kv"] == pytest.approx(second["kv"], rel=1e-12)
+    assert first["expansion_factor"] == pytest.approx(2 / 3, rel=1e-12)
+
+
+def test_p412_kv_is_continuous_across_the_choking_point():
+    limit = 680 * (1 - 0.6 * 1.3 / 1.4)
+    below = _values(api.run_calculation("mechanical/P-412", {**_GAS_VALVE, "outlet_pressure": f"{limit + 0.01} kPa"}))
+    above = _values(api.run_calculation("mechanical/P-412", {**_GAS_VALVE, "outlet_pressure": f"{limit - 0.01} kPa"}))
+    assert below["kv"] == pytest.approx(above["kv"], rel=1e-6)
+
+
+def test_p412_line_size_valve_has_no_piping_correction():
+    sizes = {"valve_size": "80 mm", "inlet_pipe_diameter": "80 mm", "outlet_pipe_diameter": "80 mm"}
+    plain = _values(api.run_calculation("mechanical/P-412", {**_GAS_VALVE, "outlet_pressure": "310 kPa"}))
+    sized = _values(api.run_calculation("mechanical/P-412", {**_GAS_VALVE, **sizes, "outlet_pressure": "310 kPa"}))
+    assert sized["kv"] == pytest.approx(plain["kv"], rel=1e-10)
+
+
+def test_p412_reducers_always_raise_the_required_kv():
+    sizes = {"valve_size": "65 mm", "inlet_pipe_diameter": "100 mm", "outlet_pipe_diameter": "100 mm"}
+    for outlet in ("500 kPa", "310 kPa", "100 kPa"):
+        plain = _values(api.run_calculation("mechanical/P-412", {**_GAS_VALVE, "outlet_pressure": outlet}))
+        sized = _values(api.run_calculation("mechanical/P-412", {**_GAS_VALVE, **sizes, "outlet_pressure": outlet}))
+        assert sized["kv"] > plain["kv"]
