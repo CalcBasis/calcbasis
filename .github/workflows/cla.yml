@@ -1,15 +1,17 @@
 name: CLA
 
-# Records Contributor License Agreement signatures (CLA.md). Signatures are stored in the
-# `cla-signatures` branch of this repository.
+# Asks outside contributors to sign CLA.md and records the signatures in the `cla-signatures`
+# branch of this repository.
 #
-# This runs on pull request comments only. GitHub blocks `pull_request_target` on public
-# repositories by default (enforced since December 2026), so a workflow with that trigger fails at
-# startup on every pull request event. A contributor signs by posting the sentence below on their
-# pull request; a maintainer can post `recheck` to make the bot check a pull request and ask.
+# `pull_request_target` is needed so the bot can comment on pull requests from forks. GitHub blocks
+# that event on public repositories by default, so this repository has an Actions policy
+# (Settings > Actions > Policies) that allows it for this workflow. Without that policy every run
+# fails at startup. This workflow must never check out or run code from the pull request.
 on:
   issue_comment:
     types: [created]
+  pull_request_target:
+    types: [opened, synchronize]
 
 permissions:
   actions: write
@@ -21,9 +23,10 @@ jobs:
   cla:
     name: CLA Assistant
     if: >-
-      github.event.issue.pull_request &&
+      github.event_name == 'pull_request_target' ||
+      (github.event.issue.pull_request &&
       (github.event.comment.body == 'recheck' ||
-      github.event.comment.body == 'I have read the CLA Document and I hereby sign the CLA')
+      github.event.comment.body == 'I have read the CLA Document and I hereby sign the CLA'))
     runs-on: ubuntu-latest
     steps:
       - name: CLA Assistant

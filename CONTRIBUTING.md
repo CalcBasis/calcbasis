@@ -62,7 +62,8 @@ exactly this sentence:
 
 > I have read the CLA Document and I hereby sign the CLA
 
-A bot records the signature. Pull requests from contributors who have not signed are not merged.
+A bot asks for this on your first pull request and records the signature. Pull requests from
+contributors who have not signed are not merged.
 
 ## Scope
 
