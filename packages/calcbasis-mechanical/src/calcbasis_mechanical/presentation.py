@@ -58,6 +58,7 @@ SYMBOLS = {
     "Δp_allow": r"\Delta p_{\mathrm{allow}}",
     "Δz": r"\Delta z",
     "ṁ": r"\dot{m}",
+    "K_∞": r"K_{\infty}",
     "x̄": r"\bar{x}",
     "ȳ": r"\bar{y}",
     "σ⊥": r"\sigma_{\perp}",
@@ -1424,6 +1425,87 @@ PIPING = {
             r"\Delta p_z = \rho\,g\,\Delta z",
             r"\Delta p = \Delta p_f + \Delta p_K + \Delta p_z",
             r"H = \frac{\Delta p}{\rho g}",
+        ],
+    },
+    "mechanical/P-128": {
+        "group": "pipe-data",
+        "slug": "p-128-fitting-resistance-data",
+        "guidance": (
+            "Use this to look up the published resistance data of an elbow, tee or valve: the Crane equivalent "
+            "length in diameters and the 2-K and 3-K coefficients. To get a resistance coefficient K for a "
+            "given size and Reynolds number go straight to mechanical/P-309 (Crane) or P-310 (2-K, 3-K), which "
+            "read this table themselves."
+        ),
+        "formulas_latex": [
+            r"\text{look-up of } n,\ (K_1, K_\infty) \text{ and } (K_1, K_i, K_d) \text{ by fitting}",
+            r"K = n\,f_T",
+            r"K = \frac{K_1}{Re} + K_\infty\left(1 + \frac{1}{d_{in}}\right)",
+            r"K = \frac{K_1}{Re} + K_i\left(1 + \frac{K_d}{D_n^{0.3}}\right)",
+        ],
+    },
+    "mechanical/P-309": {
+        "group": "liquid-flow",
+        "slug": "p-309-fitting-k-crane",
+        "guidance": (
+            "Use this for the K of fittings and open valves in ordinary turbulent flow, the Crane way. Name the "
+            "fitting or give its L/D, with the pipe bore and the number of fittings. Add the K values of all "
+            "fittings in a line and pass the sum to mechanical/P-320. For viscous or laminar flow use "
+            "mechanical/P-310 instead."
+        ),
+        "formulas_latex": [
+            r"f_T = \frac{0.25}{\left[\log_{10}\!\left(\frac{\varepsilon}{3.7\,d}\right)\right]^2},\quad "
+            r"\varepsilon = 0.046\ \text{mm}",
+            r"K = N\,n\,f_T",
+            r"L_e = N\,n\,d",
+        ],
+    },
+    "mechanical/P-310": {
+        "group": "liquid-flow",
+        "slug": "p-310-fitting-2k-3k",
+        "guidance": (
+            "Use this for the K of fittings and open valves when the Reynolds number is low (viscous liquids, "
+            "laminar flow) or the pipe is large, where a constant K is wrong. Choose the method explicitly: "
+            "hooper_2k needs the inside diameter, darby_3k the nominal size in inches. Pass the result to "
+            "mechanical/P-320."
+        ),
+        "formulas_latex": [
+            r"K = N\left[\frac{K_1}{Re} + K_i\left(1 + \frac{1}{d_{in}}\right)\right]",
+            r"K = N\left[\frac{K_1}{Re} + K_i\left(1 + \frac{K_d}{D_n^{0.3}}\right)\right]",
+        ],
+    },
+    "mechanical/P-311": {
+        "group": "liquid-flow",
+        "slug": "p-311-enlargement-contraction-losses",
+        "guidance": (
+            "Use this for the loss at a reducer, a sudden change of bore, a pipe entrance from a tank or an "
+            "exit into one. For size changes give the smaller and larger bore; the direction of flow is set by "
+            "the kind. Use k_small with the velocity in the smaller pipe and k_large with the velocity in the "
+            "larger pipe, never both."
+        ),
+        "formulas_latex": [
+            r"\beta = \frac{d_1}{d_2}",
+            r"K_1 = (1 - \beta^2)^2",
+            r"K_1 = 2.6\,\sin\frac{\theta}{2}\,(1 - \beta^2)^2 \quad (\theta \le 45^\circ)",
+            r"K_1 = 0.5\,(1 - \beta^2)",
+            r"K_1 = 0.8\,\sin\frac{\theta}{2}\,(1 - \beta^2) \quad (\theta \le 45^\circ)",
+            r"K_1 = 0.5\sqrt{\sin\frac{\theta}{2}}\,(1 - \beta^2) \quad (\theta > 45^\circ)",
+            r"K_2 = \frac{K_1}{\beta^4}",
+            r"K = 0.5,\ 0.78,\ 0.04 \ (\text{entrances});\quad K = 1 \ (\text{exit})",
+        ],
+    },
+    "mechanical/P-314": {
+        "group": "liquid-flow",
+        "slug": "p-314-valve-cv-kv",
+        "guidance": (
+            "Use this when a valve maker gives Cv or Kv and you need the other, the equivalent K for a "
+            "pressure-drop calculation, or the liquid flow for a pressure drop (or the reverse). Give exactly "
+            "one coefficient. It does not size control valves: there is no choked-flow or cavitation check."
+        ),
+        "formulas_latex": [
+            r"C_v = 1.156\,K_v",
+            r"K = \frac{2\times10^{5}\,(3600\,\pi/4)^2\,d^4}{1000\,K_v^2} \approx 1.599\times10^{9}\,\frac{d^4}{K_v^2}",
+            r"Q = K_v\sqrt{\frac{\Delta p / 1\,\text{bar}}{\rho / 1000\,\text{kg/m}^3}}",
+            r"\Delta p = \left(\frac{Q}{K_v}\right)^2 \frac{\rho}{1000\,\text{kg/m}^3}\cdot 1\,\text{bar}",
         ],
     },
 }

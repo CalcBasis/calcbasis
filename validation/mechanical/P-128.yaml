@@ -1,0 +1,51 @@
+calculation: mechanical/P-128
+cases:
+  - id: P-128-P1
+    title: Welded 90° elbow, r/d = 1, in all three forms
+    kind: published
+    source: >-
+      Hooper 1981 gives K1 = 800 and K-infinity = 0.25 for a flanged or welded standard 90° elbow; Darby 2001
+      gives K1 = 800, Ki = 0.091, Kd = 4.0. Both read on 2026-12-15 from the Neutrium articles on the 2-K and
+      3-K methods, which tabulate those sources. Crane TP-410 gives 20 pipe diameters for a 90° bend of
+      r/d = 1 (from memory).
+    inputs:
+      fitting: elbow_90_welded_r1d
+    expect:
+      results:
+        crane_l_over_d: {value: 20, unit: "1", rel_tol: 1.0e-12}
+        hooper_k1: {value: 800, unit: "1", rel_tol: 1.0e-12}
+        hooper_k_inf: {value: 0.25, unit: "1", rel_tol: 1.0e-12}
+        darby_k1: {value: 800, unit: "1", rel_tol: 1.0e-12}
+        darby_ki: {value: 0.091, unit: "1", rel_tol: 1.0e-12}
+        darby_kd: {value: 4.0, unit: "1", rel_tol: 1.0e-12}
+  - id: P-128-P2
+    title: Globe valve
+    kind: published
+    source: >-
+      Hooper: standard globe valve K1 = 1500, K-infinity = 4. Darby: K1 = 1500, Ki = 1.7, Kd = 3.6. Read from
+      the same two Neutrium tables. Crane: 340 pipe diameters, as also used in the fluids library.
+    inputs:
+      fitting: globe_valve
+    expect:
+      results:
+        crane_l_over_d: {value: 340, unit: "1", rel_tol: 1.0e-12}
+        hooper_k_inf: {value: 4, unit: "1", rel_tol: 1.0e-12}
+        darby_ki: {value: 1.7, unit: "1", rel_tol: 1.0e-12}
+        darby_kd: {value: 3.6, unit: "1", rel_tol: 1.0e-12}
+  - id: P-128-V1
+    title: Butterfly valve has no 3-K entry
+    kind: boundary
+    source: "Darby's table has no butterfly valve; the 3-K outputs are left out and a warning is given. Hooper: 800 and 0.25."
+    inputs:
+      fitting: butterfly_valve
+    expect:
+      warnings: [no_entry]
+      results:
+        crane_l_over_d: {value: 45, unit: "1", rel_tol: 1.0e-12}
+        hooper_k1: {value: 800, unit: "1", rel_tol: 1.0e-12}
+  - id: P-128-V2
+    title: Unknown fitting name
+    kind: reject
+    inputs:
+      fitting: elbow_91
+    expect_error: invalid_value

@@ -1,0 +1,82 @@
+calculation: mechanical/P-314
+cases:
+  - id: P-314-P1
+    title: Cv of 100 in a 4 inch schedule 40 line as a resistance coefficient
+    kind: published
+    source: >-
+      Crane TP-410 relation K = 891 d⁴/Cv² with d in inches: 891 x 4.026⁴/100² = 891 x 262.72/10,000 = 23.41.
+      The SI form derived from the Kv definition with Cv = 1.156 Kv gives 23.36, 0.2 % lower because of the
+      rounded conversion factors. The Crane constant is quoted from memory.
+    inputs:
+      cv: 100
+      inside_diameter: {value: 4.026, unit: inch}
+    expect:
+      results:
+        k: {value: 23.41, unit: "1", rel_tol: 5.0e-3}
+        kv: {value: 86.5, unit: "1", rel_tol: 1.0e-3}
+  - id: P-314-V1
+    title: Definition of Kv
+    kind: hand_calculation
+    source: "Water of 1000 kg/m³ through Kv = 100 at 50 m³/h: dp = (50/100)² x 1 bar = 0.25 bar = 25 kPa. Cv = 115.6."
+    inputs:
+      kv: 100
+      volumetric_flow: {value: 50, unit: m**3/h}
+      density: {value: 1000, unit: kg/m**3}
+    expect:
+      warnings: [no_choked_flow_check]
+      results:
+        pressure_drop: {value: 25, unit: kPa, rel_tol: 1.0e-12}
+        cv: {value: 115.6, unit: "1", rel_tol: 1.0e-12}
+  - id: P-314-V2
+    title: Definition of Cv
+    kind: cross_check
+    source: >-
+      By definition Cv = 1 passes 1 US gpm of water at 60 °F (999.0 kg/m³) at 1 psi. Through Kv = 1/1.156:
+      Q = 0.86505 x sqrt(0.0689476/0.9990) = 0.22726 m³/h = 1.0006 gpm.
+    inputs:
+      cv: 1
+      pressure_drop: {value: 1, unit: psi}
+      density: {value: 999.0, unit: kg/m**3}
+    expect:
+      warnings: [no_choked_flow_check]
+      results:
+        volumetric_flow: {value: 1.0, unit: gallon/minute, rel_tol: 1.0e-3}
+  - id: P-314-V3
+    title: From K to Kv and the flow of a light oil
+    kind: hand_calculation
+    source: >-
+      K = 5 on a 100 mm bore. Kv = d² sqrt(1.5989e9/K) = 0.01 x sqrt(3.1978e8) = 178.82. At 100 kPa with
+      800 kg/m³: Q = 178.82 x sqrt(1/0.8) = 199.93 m³/h. Check: v = 199.93/3600/(pi/4 x 0.01) = 7.0711 m/s;
+      5 x 800 x 7.0711²/2 = 100,000 Pa.
+    inputs:
+      k: 5
+      inside_diameter: {value: 100, unit: mm}
+      pressure_drop: {value: 100, unit: kPa}
+      density: {value: 800, unit: kg/m**3}
+    expect:
+      warnings: [no_choked_flow_check]
+      results:
+        kv: {value: 178.82, unit: "1", rel_tol: 1.0e-4}
+        volumetric_flow: {value: 199.93, unit: m**3/h, rel_tol: 1.0e-4}
+  - id: P-314-V4
+    title: Conversion only, no bore, so no K
+    kind: boundary
+    source: "Kv = 0.865 Cv: Cv = 50 gives Kv = 50/1.156 = 43.253. Without inside_diameter no K is returned."
+    inputs:
+      cv: 50
+    expect:
+      results:
+        kv: {value: 43.253, unit: "1", rel_tol: 1.0e-4}
+  - id: P-314-V5
+    title: Two coefficients given
+    kind: reject
+    inputs:
+      cv: 100
+      kv: 86.5
+    expect_error: invalid_value
+  - id: P-314-V6
+    title: K without a bore
+    kind: reject
+    inputs:
+      k: 5
+    expect_error: missing_input

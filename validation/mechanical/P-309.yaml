@@ -1,0 +1,61 @@
+calculation: mechanical/P-309
+cases:
+  - id: P-309-V1
+    title: Threaded 90° elbow in NPS 4 schedule 40
+    kind: hand_calculation
+    source: >-
+      f_T = 0.25/(log10(0.046/(3.7 x 102.26)))² = 0.25/(-3.91509)² = 0.016310. K = 30 x 0.016310 = 0.48929.
+      Equivalent length 30 x 0.10226 = 3.0678 m. Crane's rounded table value of f_T for this size is 0.017
+      (older editions) or 0.016 (2009 edition), giving K = 0.51 or 0.48.
+    inputs:
+      inside_diameter: {value: 102.26, unit: mm}
+      fitting: elbow_90_threaded
+    expect:
+      results:
+        k: {value: 0.48929, unit: "1", rel_tol: 1.0e-4}
+        equivalent_length: {value: 3.0678, unit: m, rel_tol: 1.0e-9}
+        turbulent_friction_factor: {value: 0.016310, unit: "1", rel_tol: 1.0e-4}
+  - id: P-309-V2
+    title: Two globe valves from an L/D of 340
+    kind: hand_calculation
+    source: "K = 2 x 340 x 0.016310 = 11.091. Equivalent length 2 x 340 x 0.10226 = 69.537 m."
+    inputs:
+      inside_diameter: {value: 102.26, unit: mm}
+      l_over_d: 340
+      quantity: 2
+    expect:
+      results:
+        k: {value: 11.091, unit: "1", rel_tol: 1.0e-4}
+        k_each: {value: 5.5453, unit: "1", rel_tol: 1.0e-4}
+        equivalent_length: {value: 69.537, unit: m, rel_tol: 1.0e-5}
+  - id: P-309-V3
+    title: Computed f_T against the Crane table at the ends of the size range
+    kind: cross_check
+    source: >-
+      Crane tabulates f_T = 0.027 (older editions) or 0.026 (2009) for NPS 1/2 and 0.012 or 0.011 for NPS 24.
+      The rough-pipe law with 0.046 mm gives 0.02595 for a 15.8 mm bore; a gate valve (8 diameters) there has
+      K = 0.2076.
+    inputs:
+      inside_diameter: {value: 15.8, unit: mm}
+      fitting: gate_valve
+    expect:
+      results:
+        turbulent_friction_factor: {value: 0.026, unit: "1", rel_tol: 4.0e-2}
+        k: {value: 0.2076, unit: "1", rel_tol: 1.0e-3}
+  - id: P-309-V4
+    title: Bore outside the range of the Crane data
+    kind: boundary
+    source: "A 900 mm bore is beyond DN 600. f_T = 0.25/(log10(0.046/3330))² = 0.010587; K = 8 x 0.010587 = 0.08469. A warning is given."
+    inputs:
+      inside_diameter: {value: 900, unit: mm}
+      fitting: gate_valve
+    expect:
+      warnings: [outside_size_range]
+      results:
+        k: {value: 0.08469, unit: "1", rel_tol: 1.0e-3}
+  - id: P-309-V5
+    title: Neither a fitting nor an L/D
+    kind: reject
+    inputs:
+      inside_diameter: {value: 102.26, unit: mm}
+    expect_error: missing_input
