@@ -1,0 +1,45 @@
+calculation: mechanical/B-200
+cases:
+  - id: B-200-P1
+    title: Torque wrench with the torque found by tests
+    kind: published
+    source: "Bossard F.051 (VDI 2230:2015) and Würth DINO chapter 6 table 2: αA 1.4 to 1.6, scatter ±17 % to ±23 %."
+    inputs:
+      method: torque_wrench_measured
+      min_preload: {value: 20, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        tightening_factor_low: {value: 1.4, unit: "1", rel_tol: 1.0e-12}
+        tightening_factor_high: {value: 1.6, unit: "1", rel_tol: 1.0e-12}
+        scatter_low: {value: 0.16666666666666666, unit: "1", rel_tol: 1.0e-12}
+        scatter_high: {value: 0.23076923076923078, unit: "1", rel_tol: 1.0e-12}
+        max_preload: {value: 32, unit: kN, rel_tol: 1.0e-12}
+  - id: B-200-P2
+    title: Impact wrench
+    kind: published
+    source: "Both summaries: αA 2.5 to 4, scatter ±43 % to ±60 %."
+    inputs:
+      method: impact_or_hand
+    expect:
+      no_warnings: true
+      results:
+        tightening_factor_low: {value: 2.5, unit: "1", rel_tol: 1.0e-12}
+        tightening_factor_high: {value: 4.0, unit: "1", rel_tol: 1.0e-12}
+        scatter_high: {value: 0.6, unit: "1", rel_tol: 1.0e-12}
+  - id: B-200-V1
+    title: Hydraulic tensioning, editions differ
+    kind: boundary
+    source: "2015 summary 1.1 to 1.4; an earlier-edition summary gives 1.2 to 1.6."
+    inputs:
+      method: hydraulic_tensioning
+    expect:
+      warnings: [editions_differ]
+      results:
+        tightening_factor_high: {value: 1.4, unit: "1", rel_tol: 1.0e-12}
+  - id: B-200-V2
+    title: Unknown method is refused
+    kind: reject
+    inputs:
+      method: hammer
+    expect_error: invalid_value

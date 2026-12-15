@@ -1,0 +1,75 @@
+calculation: mechanical/B-202
+cases:
+  - id: B-202-P1
+    title: M10 class 8.8, μ = 0.12
+    kind: published
+    source: "Bossard technical information, preload and tightening torques for metric coarse threads after VDI 2230:2015 (90 % yield, ISO 273 medium holes): F_M = 29.6 kN, M_A = 48 N·m."
+    inputs:
+      nominal_diameter: {value: 10, unit: mm}
+      property_class: "8.8"
+      friction: 0.12
+    expect:
+      no_warnings: true
+      results:
+        permissible_preload: {value: 29.6, unit: kN, rel_tol: 5.0e-3}
+        tightening_torque: {value: 48, unit: N*m, rel_tol: 1.5e-2}
+  - id: B-202-P2
+    title: M16 class 10.9, μ = 0.10
+    kind: published
+    source: "Same Bossard table: F_M = 121.7 kN, M_A = 264 N·m."
+    inputs:
+      nominal_diameter: {value: 16, unit: mm}
+      property_class: "10.9"
+      friction: 0.10
+    expect:
+      no_warnings: true
+      results:
+        permissible_preload: {value: 121.7, unit: kN, rel_tol: 5.0e-3}
+        tightening_torque: {value: 264, unit: N*m, rel_tol: 1.0e-2}
+  - id: B-202-P3
+    title: M24 class 10.9, μ = 0.14
+    kind: published
+    source: "Same Bossard table: F_M = 260 kN, M_A = 1136 N·m."
+    inputs:
+      nominal_diameter: {value: 24, unit: mm}
+      property_class: "10.9"
+      friction: 0.14
+    expect:
+      no_warnings: true
+      results:
+        permissible_preload: {value: 260, unit: kN, rel_tol: 5.0e-3}
+        tightening_torque: {value: 1136, unit: N*m, rel_tol: 1.0e-2}
+  - id: B-202-P4
+    title: M6 class 8.8, μ = 0.12
+    kind: published
+    source: "Same Bossard table: F_M = 10.2 kN, M_A = 10.1 N·m."
+    inputs:
+      nominal_diameter: {value: 6, unit: mm}
+      property_class: "8.8"
+      friction: 0.12
+    expect:
+      no_warnings: true
+      results:
+        permissible_preload: {value: 10.2, unit: kN, rel_tol: 5.0e-3}
+        tightening_torque: {value: 10.1, unit: N*m, rel_tol: 1.0e-2}
+  - id: B-202-V1
+    title: M36 warns about the clearance hole
+    kind: boundary
+    source: "Largest tabulated size; the medium hole of 39 mm is not confirmed from a public source."
+    inputs:
+      nominal_diameter: {value: 36, unit: mm}
+      property_class: "8.8"
+      friction: 0.12
+    expect:
+      warnings: [hole_not_confirmed]
+      results:
+        yield_strength: {value: 660, unit: MPa, rel_tol: 1.0e-12}
+        bearing_mean_diameter: {value: 45.055, unit: mm, rel_tol: 1.0e-12}
+  - id: B-202-V2
+    title: M14 is not tabulated
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 14, unit: mm}
+      property_class: "8.8"
+      friction: 0.12
+    expect_error: out_of_scope

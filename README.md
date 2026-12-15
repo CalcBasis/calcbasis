@@ -70,6 +70,9 @@ done in the open: if a result looks wrong, report it with the `report_issue` too
 | `mechanical/B-101` | ISO 4762 socket head cap screw dimensions |
 | `mechanical/B-103` | ISO 3506-1 stainless steel bolt property classes |
 | `mechanical/B-104` | Inch bolt grades (SAE J429, A307, F3125, A193 B7): proof, yield, tensile |
+| `mechanical/B-200` | Tightening factor αA by tightening method (VDI 2230 data) |
+| `mechanical/B-201` | Friction coefficient classes A to E (VDI 2230 data) |
+| `mechanical/B-202` | Assembly preload and tightening torque of standard hexagon bolts (VDI 2230 table values) |
 | `mechanical/B-401` | Punching shear resistance under a bolt head or nut (EN 1993-1-8) |
 | `mechanical/B-402` | Long joint reduction factor β_Lf (EN 1993-1-8) |
 | `mechanical/B-403` | Bolt spacing and edge distance limits (EN 1993-1-8 table 3.3) |
