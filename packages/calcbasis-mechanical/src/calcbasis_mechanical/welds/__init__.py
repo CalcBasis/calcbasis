@@ -17,4 +17,7 @@ from . import (  # noqa: F401
     w16_gb50017_fillet,
     w17_circular_weld,
     w18_shear_flow,
+    w19_skewed_fillet,
+    w20_plug_slot,
+    w21_intermittent_fillet,
 )

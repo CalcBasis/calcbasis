@@ -1,0 +1,87 @@
+calculation: mechanical/W-20
+cases:
+  - id: W-20-V1
+    title: One 20 mm plug weld, E70 filler, LRFD
+    kind: hand_calculation
+    source: >-
+      Hand calculation. A = π × 20²/4 = 314.159 mm². R_n = 0.60 × 490 × 314.159 = 92 362.8 N.
+      φ·R_n = 0.75 × 92 362.8 = 69 272.1 N.
+    inputs:
+      shape: plug
+      diameter: {value: 20, unit: mm}
+      electrode_strength: {value: 490, unit: MPa}
+      design_basis: LRFD
+    expect:
+      no_warnings: true
+      results:
+        area_per_weld: {value: 314.159, unit: mm**2, rel_tol: 1.0e-5}
+        nominal_strength: {value: 92362.8, unit: N, rel_tol: 1.0e-5}
+        available_strength: {value: 69272.1, unit: N, rel_tol: 1.0e-5}
+  - id: W-20-V2
+    title: Four plug welds, ASD, with a shear force
+    kind: hand_calculation
+    source: >-
+      Hand calculation. R_n = 4 × 92 362.8 = 369 451 N; R_n/Ω = 184 726 N. V = 120 kN: utilization 0.649612.
+    inputs:
+      shape: plug
+      diameter: {value: 20, unit: mm}
+      count: 4
+      electrode_strength: {value: 490, unit: MPa}
+      design_basis: ASD
+      shear_force: {value: 120, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        available_strength: {value: 184726, unit: N, rel_tol: 1.0e-5}
+        utilization: {value: 0.649612, rel_tol: 1.0e-5}
+  - id: W-20-V3
+    title: 20 × 60 mm slot weld, LRFD
+    kind: hand_calculation
+    source: >-
+      Hand calculation. A = 20 × (60 − 20) + π × 20²/4 = 800 + 314.159 = 1 114.16 mm².
+      φ·R_n = 0.75 × 0.60 × 490 × 1 114.16 = 245 672 N.
+    inputs:
+      shape: slot
+      slot_width: {value: 20, unit: mm}
+      slot_length: {value: 60, unit: mm}
+      electrode_strength: {value: 490, unit: MPa}
+      design_basis: LRFD
+    expect:
+      no_warnings: true
+      results:
+        area_per_weld: {value: 1114.16, unit: mm**2, rel_tol: 1.0e-5}
+        available_strength: {value: 245672, unit: N, rel_tol: 1.0e-5}
+  - id: W-20-V4
+    title: Slot as long as it is wide is a plug
+    kind: boundary
+    source: With L = b the slot is a circle, so the result must equal V1.
+    inputs:
+      shape: slot
+      slot_width: {value: 20, unit: mm}
+      slot_length: {value: 20, unit: mm}
+      electrode_strength: {value: 490, unit: MPa}
+      design_basis: LRFD
+    expect:
+      no_warnings: true
+      results:
+        area_per_weld: {value: 314.159, unit: mm**2, rel_tol: 1.0e-5}
+        available_strength: {value: 69272.1, unit: N, rel_tol: 1.0e-5}
+  - id: W-20-V5
+    title: Slot shorter than its width
+    kind: reject
+    inputs:
+      shape: slot
+      slot_width: {value: 20, unit: mm}
+      slot_length: {value: 15, unit: mm}
+      electrode_strength: {value: 490, unit: MPa}
+      design_basis: LRFD
+    expect_error: out_of_scope
+  - id: W-20-V6
+    title: Plug weld without a diameter
+    kind: reject
+    inputs:
+      shape: plug
+      slot_width: {value: 20, unit: mm}
+      electrode_strength: {value: 490, unit: MPa}
+      design_basis: LRFD
+    expect_error: missing_input
