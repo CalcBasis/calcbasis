@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/calc/Crumbs.astro';
+import { GITHUB_REPO } from '../i18n';
+import { CONTACT_EMAIL } from '../site.config';
+import { calculations } from '../lib/catalog';
+const description = 'What CalcBasis is, who builds it, how calculations are checked, and how to report a problem or get in touch.';
+---
+<Base title="About CalcBasis" description={description} path="/about/" graph={[]}>
+  <Crumbs items={[{ name: 'About' }]} />
+  <h1 class="calc-title">About CalcBasis</h1>
+  <p class="calc-lead">CalcBasis is an open-source engineering calculation engine with an MCP server. An AI agent calls a checked method instead of guessing a formula, and gets back units, a cited source and a validity check.</p>
+  <section class="list-section">
+    <h2 class="h-small">Who is behind it</h2>
+    <p class="measure">CalcBasis is built by Richard, who also writes the <a href="/notes/">engineering notes</a> on this site. The project is developed in the open on <a href={GITHUB_REPO}>GitHub</a>.</p>
+  </section>
+  <section class="list-section">
+    <h2 class="h-small">How calculations are checked</h2>
+    <p class="measure">Each of the {calculations.length} <a href="/calculations/">calculations</a> publishes its formulas, limits and sources, and ships with verification cases that run on every change to the code. There is no separate sign-off by a named engineer: the formulas, sources and cases are public so that anyone can check them, every change is recorded in the <a href="/changelog/">changelog</a>, and confirmed errors are listed in the <a href="/errata/">errata log</a>.</p>
+    <p class="measure">Results are for reference only and must be reviewed by a qualified engineer.</p>
+  </section>
+  <section class="list-section">
+    <h2 class="h-small">Contact</h2>
+    <p class="measure">To report a wrong result, formula or source, <a href={`${GITHUB_REPO}/issues/new/choose`}>open an issue on GitHub</a>. For anything else, write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  </section>
+</Base>

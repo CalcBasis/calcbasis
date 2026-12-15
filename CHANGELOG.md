@@ -48,6 +48,11 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/B-58` 1.0.0 · verification · Data review: all 18 guide values compared with the public eAssistant handbook. No value changed. ([#46](https://github.com/CalcBasis/calcbasis/pull/46))
 - `mechanical/B-59` 1.0.0 · added · First release. ([#41](https://github.com/CalcBasis/calcbasis/pull/41))
 - `mechanical/B-59` 1.0.1 · correction · Nine values of the joint types SV 4, SV 5 and SV 6 corrected after the whole table was compared with the one published in the FVA-Workbench help. Reason: The first release was entered from memory. For l_A/h of 0.2 and above, some values of SV 4 to SV 6 differed from the published table by up to 0.04. Effect on results: SV 1 to SV 3 unchanged. SV 4 to SV 6 change only for l_A/h above 0.1: n moves by at most 0.04 (for example SV 6 at l_A/h 0.2, a_k/h 0.3: 0.11 instead of 0.07; SV 4 at l_A/h 0.2, a_k/h 0: 0.23 instead of 0.25). Erratum E-0002. ([#46](https://github.com/CalcBasis/calcbasis/pull/46))
+- `mechanical/P-101` 1.0.0 · added · First release. ([#47](https://github.com/CalcBasis/calcbasis/pull/47))
+- `mechanical/P-102` 1.0.0 · added · First release. ([#47](https://github.com/CalcBasis/calcbasis/pull/47))
+- `mechanical/P-105` 1.0.0 · added · First release. ([#47](https://github.com/CalcBasis/calcbasis/pull/47))
+- `mechanical/P-106` 1.0.0 · added · First release. ([#47](https://github.com/CalcBasis/calcbasis/pull/47))
+- `mechanical/P-122` 1.0.0 · added · First release. ([#47](https://github.com/CalcBasis/calcbasis/pull/47))
 - `mechanical/W-08` 1.0.0 · verification · Constants review: slopes 3 and 5, knee points at 10⁷ and 10⁸ cycles, slope 22 beyond the knee, the 25 mm reference thickness and the limit of 1.5·f_y on the nominal stress range compared with the public text of the IIW recommendations (IIW-1823-07). No value changed.
 - `mechanical/W-13` 1.0.0 · added · First release. ([#29](https://github.com/CalcBasis/calcbasis/pull/29))
 - `mechanical/W-16` 1.0.0 · added · First release. ([#28](https://github.com/CalcBasis/calcbasis/pull/28))

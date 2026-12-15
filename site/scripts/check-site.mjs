@@ -1,7 +1,7 @@
 // Checks the built site against the catalog. Run after `astro build`; a failure fails the build.
 // Content rules for a calculation page (a page must be worth reading on its own):
 // summary, guidance, at least one formula, one source, assumptions, limits and a worked example.
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -59,6 +59,37 @@ for (const e of generated.errata) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date)) problems.push(`errata: ${e.id} has no valid date`);
 }
 if (/YYYY-MM-DD|B-00/.test(read('dist/errata/index.html'))) problems.push('errata: the page shows the template row of ERRATA.md');
+
+// Notes: each note has a page with one h1, no broken numbers, a byline, and links to the calculations it names;
+// each of those calculation pages links back; the feed lists the note.
+const notesDir = new URL('src/content/notes/', root);
+const feed = existsSync(new URL('dist/notes/rss.xml', root)) ? read('dist/notes/rss.xml') : '';
+if (!feed) problems.push('notes: no feed at dist/notes/rss.xml');
+for (const f of readdirSync(notesDir).filter((n) => n.endsWith('.mdx'))) {
+  const slug = f.replace(/\.mdx$/, '');
+  const fm = read(`src/content/notes/${f}`).split('---')[1] ?? '';
+  if (/^draft:\s*true/m.test(fm)) continue;
+  const file = `dist/notes/${slug}/index.html`;
+  if (!existsSync(new URL(file, root))) { problems.push(`note ${slug}: no page at ${file}`); continue; }
+  const html = read(file);
+  const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<annotation[\s\S]*?<\/annotation>/g, '').replace(/<[^>]+>/g, ' ');
+  for (const bad of ['undefined', 'NaN', '[object Object]', 'Infinity']) if (text.includes(bad)) problems.push(`note ${slug}: page contains "${bad}"`);
+  if (html.includes('katex-error')) problems.push(`note ${slug}: formula error`);
+  if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) problems.push(`note ${slug}: page must have exactly one h1`);
+  if (!html.includes('rel="author"')) problems.push(`note ${slug}: no byline`);
+  if (!html.includes('"BlogPosting"')) problems.push(`note ${slug}: no BlogPosting data`);
+  if (!feed.includes(`/notes/${slug}/`)) problems.push(`note ${slug}: not in the feed`);
+  if (!sitemap.includes(`/notes/${slug}/</loc><lastmod>`)) problems.push(`note ${slug}: not in the sitemap with a lastmod`);
+  const ids = (/^calcs:\s*\[(.*)\]/m.exec(fm)?.[1] ?? '').split(',').map((x) => x.trim()).filter(Boolean);
+  for (const id of ids) {
+    const c = catalog.calculations.find((x) => x.id === id);
+    if (!c) { problems.push(`note ${slug}: unknown calculation ${id}`); continue; }
+    const page = `/calculations/${id.split('/')[0]}/${c.slug}/`;
+    if (!html.includes(`href="${page}"`)) problems.push(`note ${slug}: does not link ${page}`);
+    const back = `dist${page}index.html`;
+    if (existsSync(new URL(back, root)) && !read(back).includes(`href="/notes/${slug}/"`)) problems.push(`${id}: page does not link back to note ${slug}`);
+  }
+}
 
 // Every hosted calculation in the catalog should have its public description; say so when one is missing.
 for (const c of catalog.calculations) if (c.availability !== 'available' && !closed.some((x) => x.id === c.id)) console.warn(`check-site: note: ${c.id} is hosted but has no entry in closed-catalog.json; it is listed without a page`);
