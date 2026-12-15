@@ -33,4 +33,9 @@ from . import (  # noqa: F401
     p337_npsh_available,
     p338_pump_power,
     p339_pump_affinity_laws,
+    p401_gas_density_flow,
+    p404_speed_of_sound,
+    p405_isothermal_gas_flow,
+    p408_gas_nozzle_flow,
+    p430_erosional_velocity,
 )

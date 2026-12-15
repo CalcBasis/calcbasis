@@ -80,6 +80,11 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/P-337` 1.0.0 · added · First release. ([#55](https://github.com/CalcBasis/calcbasis/pull/55))
 - `mechanical/P-338` 1.0.0 · added · First release. ([#55](https://github.com/CalcBasis/calcbasis/pull/55))
 - `mechanical/P-339` 1.0.0 · added · First release. ([#55](https://github.com/CalcBasis/calcbasis/pull/55))
+- `mechanical/P-401` 1.0.0 · added · First release.
+- `mechanical/P-404` 1.0.0 · added · First release.
+- `mechanical/P-405` 1.0.0 · added · First release.
+- `mechanical/P-408` 1.0.0 · added · First release.
+- `mechanical/P-430` 1.0.0 · added · First release.
 - `mechanical/W-08` 1.0.0 · verification · Constants review: slopes 3 and 5, knee points at 10⁷ and 10⁸ cycles, slope 22 beyond the knee, the 25 mm reference thickness and the limit of 1.5·f_y on the nominal stress range compared with the public text of the IIW recommendations (IIW-1823-07). No value changed.
 - `mechanical/W-13` 1.0.0 · added · First release. ([#29](https://github.com/CalcBasis/calcbasis/pull/29))
 - `mechanical/W-16` 1.0.0 · added · First release. ([#28](https://github.com/CalcBasis/calcbasis/pull/28))

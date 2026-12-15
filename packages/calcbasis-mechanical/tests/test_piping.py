@@ -387,3 +387,76 @@ def test_pump_power_is_the_same_from_head_or_pressure_and_follows_the_affinity_c
         )
     )
     assert at_new_speed["shaft_power"] == pytest.approx(scaled["power_2"])
+
+
+_AIR = {"temperature": "20 degC", "molar_mass": "28.9647 g/mol"}
+
+
+def test_gas_flow_conversions_conserve_mass_whatever_flow_is_given():
+    line = {**_AIR, "pressure": "900 kPa", "reference_conditions": "standard_20C_101.325kPa"}
+    first = _values(api.run_calculation("mechanical/P-401", {**line, "standard_flow": "2500 m**3/h"}))
+    by_mass = _values(api.run_calculation("mechanical/P-401", {**line, "mass_flow": f"{first['mass_flow']} kg/s"}))
+    by_actual = _values(
+        api.run_calculation("mechanical/P-401", {**line, "actual_flow": f"{first['actual_flow']} m**3/h"})
+    )
+    assert by_mass["standard_flow"] == pytest.approx(2500.0)
+    assert by_actual["standard_flow"] == pytest.approx(2500.0)
+    # same temperature at line and reference: pure pressure ratio
+    assert first["actual_flow"] == pytest.approx(2500.0 * 101.325 / 900.0)
+
+
+def test_isothermal_flow_round_trips_and_exceeds_incompressible_drop():
+    pipe = {
+        **_AIR,
+        "inside_diameter": "77.9 mm",
+        "length": "250 m",
+        "roughness": "0.046 mm",
+        "inlet_pressure": "600 kPa",
+        "dynamic_viscosity": "0.0182 mPa*s",
+        "fittings_k": 6.0,
+    }
+    previous = 0.0
+    for outlet in (550.0, 400.0, 200.0):
+        flow = _values(api.run_calculation("mechanical/P-405", {**pipe, "outlet_pressure": f"{outlet} kPa"}))
+        back = _values(api.run_calculation("mechanical/P-405", {**pipe, "mass_flow": f"{flow['mass_flow']} kg/s"}))
+        assert back["outlet_pressure"] == pytest.approx(outlet, rel=1e-7)
+        assert flow["pressure_drop"] > flow["incompressible_pressure_drop"]
+        assert flow["limiting_velocity_ratio"] < 1.0
+        assert flow["mass_flow"] > previous
+        previous = flow["mass_flow"]
+
+
+def test_nozzle_flow_is_continuous_at_choking_and_constant_below_it():
+    nozzle = {
+        **_AIR,
+        "throat_diameter": "8 mm",
+        "discharge_coefficient": 0.97,
+        "upstream_pressure": "1000 kPa",
+        "heat_capacity_ratio": 1.4,
+    }
+    critical = _values(api.run_calculation("mechanical/P-404", {**_AIR, "heat_capacity_ratio": 1.4}))
+    ratio = critical["critical_pressure_ratio"]
+    flows = [
+        _values(api.run_calculation("mechanical/P-408", {**nozzle, "downstream_pressure": f"{1000 * r} kPa"}))[
+            "mass_flow"
+        ]
+        for r in (0.95, 0.8, ratio * 1.0001, ratio * 0.9999, 0.3, 0.1)
+    ]
+    assert flows[0] < flows[1] < flows[2]
+    assert flows[2] == pytest.approx(flows[3], rel=1e-6)
+    assert flows[3] == pytest.approx(flows[4]) == pytest.approx(flows[5])
+    sonic = _values(api.run_calculation("mechanical/P-408", {**nozzle, "downstream_pressure": "100 kPa"}))
+    throat_temp = 293.15 * critical["critical_temperature_ratio"] - 273.15
+    at_throat = _values(
+        api.run_calculation(
+            "mechanical/P-404",
+            {"temperature": f"{throat_temp} degC", "molar_mass": "28.9647 g/mol", "heat_capacity_ratio": 1.4},
+        )
+    )
+    assert sonic["throat_velocity"] == pytest.approx(at_throat["speed_of_sound"])
+
+
+def test_erosional_velocity_si_constant_matches_the_customary_formula():
+    for density in (5.0, 80.0, 800.0):
+        out = _values(api.run_calculation("mechanical/P-430", {"density": f"{density} kg/m**3", "c_factor": 100}))
+        assert out["erosional_velocity"] == pytest.approx(122.0 / math.sqrt(density), rel=2e-3)

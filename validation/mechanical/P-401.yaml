@@ -1,0 +1,91 @@
+calculation: mechanical/P-401
+cases:
+  - id: P-401-P1
+    title: Density of dry air at 0 °C and 101.325 kPa
+    kind: published
+    source: >-
+      The density of dry air at 0 °C and 101.325 kPa is 1.2929 kg/m³ (standard reference value, for example the
+      CRC Handbook; the real value includes Z = 0.9994). The ideal gas law with M = 28.9647 g/mol gives
+      101,325 x 0.0289647/(8.314463 x 273.15) = 1.2923 kg/m³, 0.05 % lower.
+    inputs:
+      pressure: {value: 101.325, unit: kPa}
+      temperature: {value: 0, unit: degC}
+      molar_mass: {value: 28.9647, unit: g/mol}
+    expect:
+      results:
+        density: {value: 1.2929, unit: kg/m**3, rel_tol: 1.0e-3}
+        specific_gravity: {value: 1.0, unit: "1", rel_tol: 1.0e-12}
+  - id: P-401-V1
+    title: 1000 Nm³/h of air at 6 bar gauge and 40 °C
+    kind: hand_calculation
+    source: >-
+      Q = 1000 x (101.325/701.325) x (313.15/273.15) = 1000 x 0.144477 x 1.146440 = 165.63 m³/h.
+      Mass flow = 1.29226 x 1000/3600 = 0.35896 kg/s. Line density = 0.35896 x 3600/165.63 = 7.802 kg/m³.
+    inputs:
+      pressure: {value: 701.325, unit: kPa}
+      temperature: {value: 40, unit: degC}
+      molar_mass: {value: 28.9647, unit: g/mol}
+      standard_flow: {value: 1000, unit: m**3/h}
+      reference_conditions: normal_0C_101.325kPa
+    expect:
+      results:
+        actual_flow: {value: 165.63, unit: m**3/h, rel_tol: 1.0e-4}
+        mass_flow: {value: 0.35896, unit: kg/s, rel_tol: 1.0e-4}
+        density: {value: 7.802, unit: kg/m**3, rel_tol: 1.0e-4}
+  - id: P-401-V2
+    title: Methane at 5 MPa with Z = 0.9, from mass flow
+    kind: hand_calculation
+    source: >-
+      ρ = 5,000,000 x 0.016043/(0.9 x 8.314463 x 293.15) = 80,215/2193.64 = 36.567 kg/m³.
+      Actual flow = 2 x 3600/36.567 = 196.90 m³/h. Density at 15 °C and 101.325 kPa =
+      101,325 x 0.016043/(8.314463 x 288.15) = 0.67850 kg/m³; standard flow = 7200/0.67850 = 10,612 m³/h.
+    inputs:
+      pressure: {value: 5000, unit: kPa}
+      temperature: {value: 20, unit: degC}
+      molar_mass: {value: 16.043, unit: g/mol}
+      compressibility_factor: 0.9
+      mass_flow: {value: 2, unit: kg/s}
+      reference_conditions: standard_15C_101.325kPa
+    expect:
+      results:
+        density: {value: 36.567, unit: kg/m**3, rel_tol: 1.0e-4}
+        actual_flow: {value: 196.90, unit: m**3/h, rel_tol: 1.0e-4}
+        reference_density: {value: 0.67850, unit: kg/m**3, rel_tol: 1.0e-4}
+        standard_flow: {value: 10612, unit: m**3/h, rel_tol: 1.0e-4}
+  - id: P-401-V3
+    title: scfm to acfm, US customary units
+    kind: hand_calculation
+    source: >-
+      1000 scfm (60 °F, 14.696 psia) of air at 114.696 psia and 100 °F:
+      1000 x (14.696/114.696) x (559.67/519.67) = 1000 x 0.128130 x 1.076972 = 137.99 acfm.
+    inputs:
+      pressure: {value: 114.696, unit: psi}
+      temperature: {value: 100, unit: degF}
+      molar_mass: {value: 28.9647, unit: g/mol}
+      standard_flow: {value: 1000, unit: ft**3/min}
+      reference_conditions: standard_60F_14.696psia
+    expect:
+      results:
+        actual_flow: {value: 137.99, unit: ft**3/min, rel_tol: 1.0e-4}
+  - id: P-401-B1
+    title: Density only, no flow and no reference
+    kind: boundary
+    source: "Hydrogen at 20 MPa and 15 °C with Z = 1.13: 20e6 x 0.002016/(1.13 x 8.314463 x 288.15) = 14.893 kg/m³."
+    inputs:
+      pressure: {value: 20, unit: MPa}
+      temperature: {value: 15, unit: degC}
+      molar_mass: {value: 2.016, unit: g/mol}
+      compressibility_factor: 1.13
+    expect:
+      results:
+        density: {value: 14.893, unit: kg/m**3, rel_tol: 1.0e-4}
+  - id: P-401-R1
+    title: Standard flow without reference conditions
+    kind: reject
+    source: "A standard volume means nothing without its reference temperature and pressure."
+    inputs:
+      pressure: {value: 500, unit: kPa}
+      temperature: {value: 20, unit: degC}
+      molar_mass: {value: 28, unit: g/mol}
+      standard_flow: {value: 100, unit: m**3/h}
+    expect_error: missing_input
