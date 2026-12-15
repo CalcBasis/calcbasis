@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 261,
+    "available": 263,
     "hosted": 35,
     "planned": 0
   },
@@ -14636,7 +14636,7 @@
       "group": "pipe-data",
       "slug": "p-104-gb-pipe-dimensions",
       "guidance": "Use this for Chinese steel pipe written as outside diameter times wall, such as 219 x 6. It gives the bore, the theoretical mass and the usual DN. The wall is not checked against the standard. For older series such as 57, 108 or 159 mm use P-105.",
-      "updated": "2026-12-15T18:13:50+00:00",
+      "updated": "2026-12-15T18:20:17+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -16085,7 +16085,7 @@
       "group": "pipe-data",
       "slug": "p-113-flange-pressure-rating",
       "guidance": "Use this to check a carbon steel flange class against design pressure and temperature, or to find the lowest class that is adequate. Give the temperature and either the class, the design pressure or both. Only ASME B16.5 material group 1.1 (A105, WCB, LF2) is covered so far; stainless steel flanges have lower ratings.",
-      "updated": "2026-12-15T18:13:50+00:00",
+      "updated": "2026-12-15T18:20:17+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -17099,7 +17099,7 @@
       "group": "pressure-design",
       "slug": "p-126-b313-design-factors",
       "guidance": "Use this to get the three factors that the ASME B31.3 wall thickness equations need: the quality factor E from how the pipe was made, the weld joint strength reduction factor W and the coefficient Y from the design temperature and the weld material group. Feed the results into P-201, P-202, P-211 and P-217. The allowable stress S itself is not included; take it from the code's stress tables.",
-      "updated": "2026-12-15T18:13:50+00:00",
+      "updated": "2026-12-15T18:20:17+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -17718,7 +17718,7 @@
       "group": "pressure-design",
       "slug": "p-201-b313-wall-thickness",
       "guidance": "Use this to size the wall of straight process pipe for internal pressure to ASME B31.3. Give the design pressure, outside diameter, allowable stress at design temperature, quality factor and the sum of corrosion, erosion and thread or groove allowances. Give nominal_size as well to have the lightest schedule that is thick enough picked from the pipe table. It does not cover external pressure, and it refuses walls of D/6 or more.",
-      "updated": "2026-12-15T18:13:50+00:00",
+      "updated": "2026-12-15T18:20:17+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -21925,7 +21925,7 @@
       "group": "pressure-design",
       "slug": "p-228-pneumatic-test-energy",
       "guidance": "Use this when a line or vessel is to be tested with air or nitrogen instead of water: it gives the energy stored in the gas, its TNT equivalent and the distances to keep people back. Split the system into smaller test sections if the energy is high. The site procedure and the governing code decide the actual exclusion zone.",
-      "updated": "2026-12-15T18:13:50+00:00",
+      "updated": "2026-12-15T18:20:17+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -34974,6 +34974,477 @@
       "featured_case": "P-409-V1"
     },
     {
+      "id": "mechanical/P-410",
+      "name": "Low-pressure gas distribution flow: Spitzglass and IGT",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Flow at base conditions or outlet pressure of gas in distribution and building piping by the low-pressure Spitzglass formula or the IGT distribution equation. Give the flow to get the outlet pressure, or the outlet pressure to get the flow. The equation and base conditions must be chosen.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "equation",
+          "description": "spitzglass_low (low pressure, pressure drop small against the absolute pressure) or igt (distribution mains, uses p_1² − p_2² and the viscosity). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "spitzglass_low",
+            "igt"
+          ]
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "length",
+          "description": "Length of straight pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "inlet_pressure",
+          "description": "Absolute pressure at the inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "outlet_pressure",
+          "description": "Absolute pressure at the outlet. Give this to get the flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{2}"
+        },
+        {
+          "name": "standard_flow",
+          "description": "Volume flow at the base conditions. Give this to get the outlet pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_n",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{n}"
+        },
+        {
+          "name": "reference_conditions",
+          "description": "Base temperature and absolute pressure the flow is stated at. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "normal_0C_101.325kPa",
+            "standard_15C_101.325kPa",
+            "standard_20C_101.325kPa",
+            "standard_60F_14.696psia",
+            "standard_60F_14.73psia"
+          ]
+        },
+        {
+          "name": "specific_gravity",
+          "description": "Gas specific gravity relative to air; about 0.6 for natural gas, 1.5 to 2 for LPG. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "temperature",
+          "description": "Gas temperature at flowing conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "compressibility_factor",
+          "description": "Compressibility factor Z at flowing conditions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.2,
+            "soft_max": 1.5,
+            "unit": "1",
+            "reason": "Z of common gases lies between about 0.2 and 1.5; check the value."
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal gas; within about 2 % for air and nitrogen up to 2 MPa at ambient temperature, but natural gas, carbon dioxide and steam near saturation need a real Z",
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "efficiency",
+          "description": "Efficiency factor E multiplying the flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.2,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the equation as published, without derating",
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "dynamic_viscosity",
+          "description": "Gas viscosity; only for IGT (natural gas is about 0.011 mPa·s). No default.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "standard_flow",
+          "description": "Volume flow at the base conditions, calculated or as given.",
+          "unit": "m**3/h",
+          "symbol": "Q_n",
+          "symbol_latex": "Q_{n}"
+        },
+        {
+          "name": "outlet_pressure",
+          "description": "Absolute outlet pressure, calculated or as given.",
+          "unit": "kPa",
+          "symbol": "p_2",
+          "symbol_latex": "p_{2}"
+        },
+        {
+          "name": "pressure_drop",
+          "description": "p_1 − p_2.",
+          "unit": "kPa",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "mass_flow",
+          "description": "Mass flow.",
+          "unit": "kg/s",
+          "symbol": "ṁ",
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "outlet_velocity",
+          "description": "Gas velocity at the outlet.",
+          "unit": "m/s",
+          "symbol": "v_2",
+          "symbol_latex": "v_{2}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Spitzglass: Q_n = 125.106·(T_b/p_b)·E·d^2.5·√(2·(p_1 − p_2)·(p_b + 1210)/(L·S·T·Z·(1 + 0.09144/d + 1.1811·d)))",
+          "latex": "Q_n = 125.106\\,\\frac{T_b}{p_b}\\,E\\,d^{2.5}\\sqrt{\\frac{2\\,(p_1 - p_2)\\,(p_b + 1210)}{L\\,S\\,T\\,Z\\,(1 + 0.09144/d + 1.1811\\,d)}}"
+        },
+        {
+          "text": "IGT: Q_n = 24.6241·(T_b/p_b)·E·((p_1² − p_2²)/(T·L·Z))^(5/9)·d^(8/3)/(S^(4/9)·μ^(1/9))",
+          "latex": "Q_n = 24.6241\\,\\frac{T_b}{p_b}\\,E\\left(\\frac{p_1^2 - p_2^2}{T\\,L\\,Z}\\right)^{5/9}\\frac{d^{8/3}}{S^{4/9}\\,\\mu^{1/9}}"
+        }
+      ],
+      "assumptions": [
+        "Base-SI form: Q_n in m³/s, pressures in Pa, T in K, L and d in m, μ in Pa·s.",
+        "Steady isothermal flow in a horizontal line of constant bore; T and Z are averages along the line."
+      ],
+      "limitations": [
+        "The low-pressure Spitzglass form is for drops that are small against the absolute pressure (a warning above 10 %).",
+        "No elevation term; in tall buildings the buoyancy of natural gas changes the pressure with height.",
+        "Not the sizing tables or equations of NFPA 54 / IFGC, which set allowed drops and diversity."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Spitzglass (low pressure) and IGT distribution equations for gas piping",
+          "license_status": "method_cited",
+          "url": "https://fluids.readthedocs.io/fluids.compressible.html",
+          "note": "Both formulas as given in the gas pipeline literature (Menon, Gas Pipeline Hydraulics; Mohitpour et al., Pipeline Design and Construction; Coelho and Pinho, J. Braz. Soc. Mech. Sci. Eng. 29 (2007) 262-273). The base-SI forms and constants (Spitzglass 125.1060 with the diameter term 1 + 0.09144/d + 1.1811·d and the reference-pressure term p_b + 1210 Pa; IGT 24.6241 with powers 5/9, 8/3, 4/9 and 1/9) are those worked out in the open-source fluids library (MIT licence, C. Bell), and results were compared with it. The original publications were not read. The Pole formula and the NFPA 54 sizing equations are not included."
+        }
+      ],
+      "related": [
+        "mechanical/P-409",
+        "mechanical/P-405",
+        "mechanical/P-401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-410.yaml"
+      },
+      "group": "gas-steam-flow",
+      "slug": "p-410-low-pressure-gas-flow",
+      "guidance": "Use this for gas distribution mains and building gas piping at low pressure: Spitzglass when the drop is a few percent of the absolute pressure, IGT for distribution mains with larger drops. For long transmission lines use P-409.",
+      "updated": "2026-12-15T19:47:37+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 122,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/122"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-410-V1"
+    },
+    {
+      "id": "mechanical/P-411",
+      "name": "Compressed air pipe pressure drop and sizing",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure drop of a compressed air line from the free air delivery, length, bore and absolute pressure by the empirical formula Δp = 450·q_c^1.85·l/(d⁵·p), or the smallest bore for an allowable drop, with the velocity at line pressure.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "free_air_delivery",
+          "description": "Air flow as free air delivery (volume at inlet conditions of the compressor, about 1 bar(a)).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_c",
+          "unit": "L/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/s"
+          },
+          "symbol_latex": "q_{c}"
+        },
+        {
+          "name": "length",
+          "description": "Pipe length including the equivalent length of fittings and valves.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "inlet_pressure",
+          "description": "Absolute pressure at the pipe inlet (gauge pressure plus about 1 bar).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 3.0,
+            "soft_max": 16.0,
+            "unit": "bar",
+            "reason": "the formula is meant for industrial compressed air networks, roughly 3 to 16 bar(a)."
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe. Give this to get the pressure drop.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "allowable_pressure_drop",
+          "description": "Allowable pressure drop over the length. Give this to get the smallest bore.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp_allow",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "\\Delta p_{\\mathrm{allow}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure_drop",
+          "description": "Pressure drop over the length.",
+          "unit": "bar",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "minimum_diameter",
+          "description": "Smallest bore for the allowable drop.",
+          "unit": "mm",
+          "symbol": "d_min",
+          "symbol_latex": "d_{\\min}"
+        },
+        {
+          "name": "velocity",
+          "description": "Air velocity at the inlet pressure.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Δp = 450·q_c^1.85·l/(d⁵·p)   (bar, L/s, m, mm, bar(a))",
+          "latex": "\\Delta p = \\frac{450\\,q_c^{1.85}\\,l}{d^5\\,p}"
+        },
+        {
+          "text": "d_min = (450·q_c^1.85·l/(Δp_allow·p))^(1/5)",
+          "latex": "d_{\\min} = \\left(\\frac{450\\,q_c^{1.85}\\,l}{\\Delta p_{\\mathrm{allow}}\\,p}\\right)^{1/5}"
+        },
+        {
+          "text": "v = q_c·(1.01325/p)/(π·d²/4)",
+          "latex": "v = \\frac{q_c\\,(1.01325/p)}{\\pi d^2/4}"
+        }
+      ],
+      "assumptions": [
+        "Air near ambient temperature in commercial steel or similar pipe; the formula has no roughness or temperature term.",
+        "The pressure drop is small against the absolute pressure, so the density is that at the inlet."
+      ],
+      "limitations": [
+        "An empirical formula with fixed units; for other gases, temperatures or large drops use mechanical/P-405.",
+        "Fittings enter only through the equivalent length added by the user.",
+        "Choose the next standard bore above d_min and check the result with it."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Empirical pressure drop formula for compressed air pipes (Atlas Copco Compressed Air Manual, air distribution section)",
+          "license_status": "method_cited",
+          "url": "https://www.atlascopco.com/en-ie/compressors/air-compressor-blog/sizing-compressed-air-pipe",
+          "note": "Δp = 450·q_c^1.85·l/(d⁵·p) with Δp in bar, the free air delivery q_c in L/s, the length l in m, the bore d in mm and the absolute inlet pressure p in bar. The manual itself was not read; on 2026-12-15 the formula, its units and a worked example (20 L/s, 32 mm, 100 m, 8 bar(a): 0.04278 bar) were checked against a published calculator page that cites the manual (Firgelli Automations), and the variable definitions against Atlas Copco's own article 'Sizing compressed air pipe'. That article also gives the guidance used for the warnings: not more than 0.1 bar between the compressor and the most remote point of use, and 6 m/s or less in headers (British Compressed Air Society)."
+        }
+      ],
+      "related": [
+        "mechanical/P-405",
+        "mechanical/P-401",
+        "mechanical/P-309"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-411.yaml"
+      },
+      "group": "gas-steam-flow",
+      "slug": "p-411-compressed-air-pipe",
+      "guidance": "Use this to size a compressed air main or branch, or to check the drop of an existing one, from the compressor's free air delivery. Add the equivalent length of fittings to the pipe length, and keep the whole fixed network within about 0.1 bar.",
+      "updated": "2026-12-15T19:47:37+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 122,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/122"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-411-V1"
+    },
+    {
       "id": "mechanical/P-412",
       "name": "Control valve sizing for gases",
       "version": "1.0.0",
@@ -38434,7 +38905,7 @@
       "group": "gas-steam-flow",
       "slug": "p-430-erosional-velocity",
       "guidance": "Use this as a screening limit on velocity in gas, liquid and two-phase production lines by the API RP 14E formula. Give the density of the stream at flowing conditions; for two-phase flow use the mixture density. It does not cover sand erosion, and for clean single-phase service noise and pressure drop usually govern before erosion does.",
-      "updated": "2026-12-15T18:13:50+00:00",
+      "updated": "2026-12-15T18:20:17+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -44735,7 +45206,7 @@
       "group": "pipe-supports",
       "slug": "p-702-support-spacing-table",
       "guidance": "Use this for a quick support spacing of ordinary steel pipe or copper tube from the usual table, by nominal size and service. With a run length it also gives the number of equal spans. For thin-wall, heavy, hot or draining lines, or where valves sit in the span, calculate with P-701.",
-      "updated": "2026-12-15T18:13:50+00:00",
+      "updated": "2026-12-15T18:20:17+00:00",
       "changes": [
         {
           "version": "1.0.0",
