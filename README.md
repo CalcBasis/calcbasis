@@ -179,8 +179,12 @@ The packages are not on PyPI in a usable version yet. Once they are, the checkou
 ## Contributing
 
 Corrections are very welcome, especially reports of calculation errors. Every change to a
-calculation must come with verification cases. See [CONTRIBUTING.md](CONTRIBUTING.md). Confirmed
-errors are recorded in [ERRATA.md](ERRATA.md).
+calculation must come with verification cases. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Every change to a calculation is public: [CHANGELOG.md](CHANGELOG.md) records the version, the date, what
+changed, why, and the issue or pull request behind it, and each calculation carries the same history in
+the catalog. A calculation cannot change without a new version; CI enforces it. Confirmed errors are also
+listed in [ERRATA.md](ERRATA.md).
 
 ## License
 

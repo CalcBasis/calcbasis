@@ -1,0 +1,181 @@
+"""Change history of the calculations in this pack (read by calcbasis.catalog as CATALOG_CHANGES).
+
+One list per calculation, oldest entry first. Every change to a formula, a default, a limit or a result
+needs an entry here and a new version of the calculation; see calcbasis.changelog for the fields and the
+kinds. The history is published in catalog.json and CHANGELOG.md.
+"""
+
+CATALOG_CHANGES = {
+    "mechanical/B-01": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 3},
+    ],
+    "mechanical/B-02-long": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 3},
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "maintenance", "summary": "The torque lever arms moved into a shared helper so that other calculations can reuse them.", "pr": 6},
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "verification", "summary": "Added a verification case from a published source.", "pr": 11},
+    ],
+    "mechanical/B-02-short": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 3},
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "verification", "summary": "Added a verification case from a published source.", "pr": 11},
+    ],
+    "mechanical/B-03": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 6},
+    ],
+    "mechanical/B-05": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 3},
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "verification", "summary": "Added a verification case from a published source.", "pr": 11},
+    ],
+    "mechanical/B-07": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 6},
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "verification", "summary": "Added a verification case from a published source.", "pr": 11},
+    ],
+    "mechanical/B-10": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 14},
+    ],
+    "mechanical/B-11": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release in the open-source engine. The calculation was on the hosted service as a closed-source one since 2026-12-14; the dimension table is data and is now public.", "pr": 36},
+    ],
+    "mechanical/B-12": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 14},
+    ],
+    "mechanical/B-15": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 20},
+    ],
+    "mechanical/B-16": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 20},
+    ],
+    "mechanical/B-17": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 20},
+    ],
+    "mechanical/B-18": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 20},
+    ],
+    "mechanical/B-19": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 22},
+    ],
+    "mechanical/B-20": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 20},
+    ],
+    "mechanical/B-21": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 22},
+    ],
+    "mechanical/B-22": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 25},
+    ],
+    "mechanical/B-23": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 25},
+    ],
+    "mechanical/B-24": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 25},
+    ],
+    "mechanical/B-25": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 26},
+    ],
+    "mechanical/B-26": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 26},
+    ],
+    "mechanical/B-27": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 26},
+    ],
+    "mechanical/B-28": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 28},
+    ],
+    "mechanical/B-29": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 28},
+    ],
+    "mechanical/B-50": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 30},
+    ],
+    "mechanical/B-51": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 30},
+    ],
+    "mechanical/B-52": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 31},
+    ],
+    "mechanical/B-53": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 31},
+    ],
+    "mechanical/B-54": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 33},
+    ],
+    "mechanical/B-57": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 35},
+    ],
+    "mechanical/W-01": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 6},
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "verification", "summary": "Added a verification case from a published source.", "pr": 19},
+    ],
+    "mechanical/W-02": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 6},
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "verification", "summary": "Added a verification case from a published source.", "pr": 11},
+    ],
+    "mechanical/W-03": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 6},
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "maintenance", "summary": "The stress evaluation became a reusable function, used by mechanical/W-06 to size the weld.", "pr": 7},
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "verification", "summary": "Added a verification case from a published source.", "pr": 11},
+    ],
+    "mechanical/W-04": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 7},
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "verification", "summary": "Added a verification case from a published source.", "pr": 11},
+    ],
+    "mechanical/W-05": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 7},
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "verification", "summary": "Added a verification case from a published source.", "pr": 11},
+    ],
+    "mechanical/W-06": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 7},
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "verification", "summary": "Added a verification case from a published source.", "pr": 19},
+    ],
+    "mechanical/W-07": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 7},
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "verification", "summary": "Added a verification case from a published source.", "pr": 11},
+    ],
+    "mechanical/W-10": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 21},
+    ],
+    "mechanical/W-11": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 21},
+    ],
+    "mechanical/W-12": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 21},
+    ],
+    "mechanical/W-13": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 29},
+    ],
+    "mechanical/W-14": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 21},
+    ],
+    "mechanical/W-15": [
+        {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 21},
+    ],
+    "mechanical/W-16": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 28},
+    ],
+    "mechanical/W-17": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 29},
+    ],
+    "mechanical/W-18": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 29},
+    ],
+    "mechanical/W-19": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 32},
+    ],
+    "mechanical/W-20": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 32},
+    ],
+    "mechanical/W-21": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 32},
+    ],
+    "mechanical/W-22": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 33},
+    ],
+    "mechanical/W-24": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 35},
+    ],
+    "mechanical/W-25": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 35},
+    ],
+    "mechanical/W-26": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 35},
+    ],
+}  # fmt: skip

@@ -21,6 +21,91 @@
     "hosted": 16,
     "planned": 0
   },
+  "engine_changes": [
+    {
+      "date": "2026-12-15",
+      "summary": "Public change history: every calculation lists its changes in catalog.json, CHANGELOG.md is generated from them, and CI refuses a calculation whose definition changed without a new version.",
+      "references": []
+    },
+    {
+      "date": "2026-12-15",
+      "summary": "review_status of calculations without a named reviewer is now community_verification (was pending_engineering_review). Results are unchanged.",
+      "reason": "Calculations are verified by public test cases and by reports from users; no separate engineering review step is planned.",
+      "references": [
+        {
+          "type": "pull_request",
+          "number": 34,
+          "url": "https://github.com/CalcBasis/calcbasis/pull/34"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "summary": "catalog.json schema 2: groups, permanent URL slugs, guidance, LaTeX formulas, featured cases.",
+      "references": [
+        {
+          "type": "pull_request",
+          "number": 24,
+          "url": "https://github.com/CalcBasis/calcbasis/pull/24"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "summary": "report_issue: an agent can report a suspected error as a public issue. A contact, if given, is stored privately and never published.",
+      "references": [
+        {
+          "type": "pull_request",
+          "number": 17,
+          "url": "https://github.com/CalcBasis/calcbasis/pull/17"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "summary": "Calculations that are not released yet are no longer returned by search, describe or run.",
+      "references": [
+        {
+          "type": "pull_request",
+          "number": 12,
+          "url": "https://github.com/CalcBasis/calcbasis/pull/12"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "summary": "Public capability catalog (CATALOG.md and catalog.json), generated from the code and checked in CI. Closed-source calculations are listed with what they do and their methods.",
+      "references": [
+        {
+          "type": "pull_request",
+          "number": 9,
+          "url": "https://github.com/CalcBasis/calcbasis/pull/9"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "summary": "Table-type inputs (lists of rows, for example weld segments).",
+      "references": [
+        {
+          "type": "pull_request",
+          "number": 6,
+          "url": "https://github.com/CalcBasis/calcbasis/pull/6"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "summary": "First release of the engine: unit checking at the boundary, hard and soft applicability limits, documented defaults, result_hash, and verification cases run in CI.",
+      "references": [
+        {
+          "type": "pull_request",
+          "number": 3,
+          "url": "https://github.com/CalcBasis/calcbasis/pull/3"
+        }
+      ]
+    }
+  ],
   "calculations": [
     {
       "id": "mechanical/B-01",
@@ -210,6 +295,21 @@
       "slug": "b-01-metric-thread-geometry",
       "guidance": "Start here for any ISO metric thread: it gives the pitch, pitch and root diameters and the tensile stress area that the other bolt calculations ask for. Give the pitch for a fine thread; without it the coarse pitch is used. For inch threads (UNC, UNF) use mechanical/B-15 instead.",
       "updated": "2026-12-14T17:29:30+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 3,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/3"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-01-V7"
     },
     {
@@ -526,6 +626,47 @@
       "slug": "b-02-long-torque-preload",
       "guidance": "Use this when you know, or can estimate, the friction in the thread and under the head separately. It works in both directions: torque from preload or preload from torque, and it also returns the thread torque that the stress checks need. If all you have is a nut factor K, use mechanical/B-02-short. For the spread of preload that a torque wrench gives, go on to mechanical/B-03.",
       "updated": "2026-12-14T19:11:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "verification",
+          "summary": "Added a verification case from a published source.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 11,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/11"
+            }
+          ]
+        },
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "maintenance",
+          "summary": "The torque lever arms moved into a shared helper so that other calculations can reuse them.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 6,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/6"
+            }
+          ]
+        },
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 3,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/3"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-02L-V1"
     },
     {
@@ -672,6 +813,34 @@
       "slug": "b-02-short-nut-factor-torque",
       "guidance": "The quick estimate T = K·F·d, for when a nut factor is known from tests or from experience with the same fasteners and lubrication. It hides the friction in one number, so the result is only as good as K. Use mechanical/B-02-long when the friction coefficients are known or when the thread torque is needed.",
       "updated": "2026-12-14T19:11:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "verification",
+          "summary": "Added a verification case from a published source.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 11,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/11"
+            }
+          ]
+        },
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 3,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/3"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-02S-V1"
     },
     {
@@ -1030,6 +1199,21 @@
       "slug": "b-03-preload-scatter",
       "guidance": "Use this to see how much the preload can vary when a joint is tightened by torque: it combines the friction range and the wrench tolerance into a lowest and a highest preload. Check clamping and slip with the lowest value and bolt stress with the highest. For a single nominal value mechanical/B-02-long is enough.",
       "updated": "2026-12-14T18:24:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 6,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/6"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-03-V1"
     },
     {
@@ -1048,7 +1232,8 @@
       "group": "bolted-joints",
       "slug": "b-04-joint-stiffness-load-factor",
       "guidance": "Use this to find how an external axial load is shared between the bolt and the clamped parts: it returns the bolt stiffness, the stiffness of the clamped parts and the load factor. That load factor is an input of mechanical/B-05. It is part of the hosted service.",
-      "updated": "2026-12-15T05:52:10+00:00"
+      "updated": "2026-12-15T05:57:30+00:00",
+      "changes": []
     },
     {
       "id": "mechanical/B-05",
@@ -1292,6 +1477,34 @@
       "slug": "b-05-bolt-working-stress",
       "guidance": "Use this after the preload is known, to check the bolt under an external axial load: bolt force, tensile stress, safety against yield, and the stress during tightening when the thread torque is given. The share of the load taken by the bolt is an input; mechanical/B-04 calculates it. For shear loads use mechanical/B-12, and for tension with shear mechanical/B-18.",
       "updated": "2026-12-14T19:11:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "verification",
+          "summary": "Added a verification case from a published source.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 11,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/11"
+            }
+          ]
+        },
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 3,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/3"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-05-V1"
     },
     {
@@ -1311,7 +1524,8 @@
       "group": "bolted-joints",
       "slug": "b-06-separation-and-slip",
       "guidance": "Use this to check that a preloaded joint stays closed under the axial load and does not slip under the transverse load, using the lowest preload that can occur. It is part of the hosted service. For the lowest preload itself see mechanical/B-03.",
-      "updated": "2026-12-15T05:52:10+00:00"
+      "updated": "2026-12-15T05:57:30+00:00",
+      "changes": []
     },
     {
       "id": "mechanical/B-07",
@@ -1646,6 +1860,34 @@
       "slug": "b-07-thread-stripping",
       "guidance": "Use this to check that the threads do not strip before the bolt breaks, and to find the engagement length needed, above all for screws in tapped holes in a weaker material such as aluminium or cast iron. It uses the thread shear areas; it does not include nut dilation or thread bending, so keep a margin on short engagements.",
       "updated": "2026-12-14T19:11:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "verification",
+          "summary": "Added a verification case from a published source.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 11,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/11"
+            }
+          ]
+        },
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 6,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/6"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-07-V1"
     },
     {
@@ -1664,7 +1906,8 @@
       "group": "bolted-joints",
       "slug": "b-08-bolt-fatigue",
       "guidance": "Use this when the external load on a preloaded bolt varies in service: it compares the stress amplitude in the bolt with what the thread can endure. It is part of the hosted service. It needs the load factor from mechanical/B-04.",
-      "updated": "2026-12-15T05:52:10+00:00"
+      "updated": "2026-12-15T05:57:30+00:00",
+      "changes": []
     },
     {
       "id": "mechanical/B-09",
@@ -1682,7 +1925,8 @@
       "group": "bolted-joints",
       "slug": "b-09-bolt-group-loads",
       "guidance": "Use this to find the force on each bolt of a pattern under a load that does not pass through its centre, by the elastic method. Then check the most loaded bolt with mechanical/B-12, B-18 or B-19. It is part of the hosted service.",
-      "updated": "2026-12-15T05:52:10+00:00"
+      "updated": "2026-12-15T05:57:30+00:00",
+      "changes": []
     },
     {
       "id": "mechanical/B-10",
@@ -1810,6 +2054,21 @@
       "slug": "b-10-property-class-strength",
       "guidance": "Use this to turn a property class such as 8.8 or 10.9 into the nominal tensile and yield strength that the stress checks need. The values are the nominal ones encoded in the designation; where the exact minimum of ISO 898-1 or a proof load matters, take it from the standard or the supplier.",
       "updated": "2026-12-14T20:53:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 14,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/14"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-10-V2"
     },
     {
@@ -2006,7 +2265,22 @@
       "group": "bolted-joints",
       "slug": "b-11-hex-fastener-dimensions",
       "guidance": "Use this to look up the dimensions of a standard metric hexagon bolt, nut, washer and clearance hole for M3 to M36. The bearing diameter and hole diameter it returns are inputs of mechanical/B-04, B-14 and B-17. For thread geometry and stress area use mechanical/B-01.",
-      "updated": "2026-12-15T05:52:10+00:00",
+      "updated": "2026-12-15T05:57:30+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release in the open-source engine. The calculation was on the hosted service as a closed-source one since 2026-12-14; the dimension table is data and is now public.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 36,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/36"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-11-V1"
     },
     {
@@ -2214,6 +2488,21 @@
       "slug": "b-12-bolt-shear-bearing",
       "guidance": "Use this for a bolt or pin loaded across its axis: shear stress in the bolt and bearing stress on the hole wall, compared with allowable stresses you provide. It is the plain machine-design check. For design resistances to Eurocode 3 use mechanical/B-19 and B-21.",
       "updated": "2026-12-14T20:53:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 14,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/14"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-12-V1"
     },
     {
@@ -2233,7 +2522,8 @@
       "group": "bolted-joints",
       "slug": "b-13-preload-loss-in-service",
       "guidance": "Use this to estimate how much preload a joint loses after tightening through embedding of the surfaces, and how it changes when bolt and parts warm up differently. It is part of the hosted service. Subtract the loss before checking clamping and slip.",
-      "updated": "2026-12-15T05:52:10+00:00"
+      "updated": "2026-12-15T05:57:30+00:00",
+      "changes": []
     },
     {
       "id": "mechanical/B-14",
@@ -2255,7 +2545,8 @@
       "group": "bolted-joints",
       "slug": "b-14-bolted-joint-check",
       "guidance": "Use this for a complete check of one concentrically loaded preloaded bolt in a single call: tightening, stiffness, working stress, clamping, fatigue and preload loss together. It is part of the hosted service. Use the single calculations when only one of these questions is open.",
-      "updated": "2026-12-15T05:52:10+00:00"
+      "updated": "2026-12-15T05:57:30+00:00",
+      "changes": []
     },
     {
       "id": "mechanical/B-15",
@@ -2419,6 +2710,21 @@
       "slug": "b-15-unified-inch-thread",
       "guidance": "Use this for Unified inch threads (UNC, UNF, UNEF and constant-pitch series): pitch, pitch and minor diameters and the tensile stress area from the size and the threads per inch. For ISO metric threads use mechanical/B-01.",
       "updated": "2026-12-14T22:25:19+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 20,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/20"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-15-V1"
     },
     {
@@ -2659,6 +2965,21 @@
       "slug": "b-16-tightening-stress",
       "guidance": "Use this to find how highly a bolt is stressed while it is being tightened, when tension and thread torsion act together, and the largest preload that keeps it below a chosen share of the yield strength. Use it to set a target preload. For the bolt under the working load afterwards use mechanical/B-05.",
       "updated": "2026-12-14T22:25:19+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 20,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/20"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-16-V1"
     },
     {
@@ -2809,6 +3130,21 @@
       "slug": "b-17-head-bearing-pressure",
       "guidance": "Use this to check the pressure under the bolt head, nut or washer against what the clamped material can take, which matters for soft materials such as aluminium, and for high-strength bolts on mild steel. Too high a pressure makes the surface creep and the joint lose preload. It is not the bearing check of the hole wall; that is in mechanical/B-12.",
       "updated": "2026-12-14T22:25:19+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 20,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/20"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-17-V1"
     },
     {
@@ -2962,6 +3298,21 @@
       "slug": "b-18-tension-shear-interaction",
       "guidance": "Use this when one bolt carries tension and shear at the same time and you already have its two capacities. Choose the elliptical criterion for machine design or the linear one of EN 1993-1-8. For Eurocode work mechanical/B-19 calculates the resistances and the combined check in one step.",
       "updated": "2026-12-14T22:25:19+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 20,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/20"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-18-V1"
     },
     {
@@ -3317,6 +3668,21 @@
       "slug": "b-19-eurocode-bolt-resistance",
       "guidance": "Use this for a bolt in a steel structure designed to Eurocode 3: design resistance in shear and in tension, slip resistance of a preloaded joint, and the combined check. It does not check the plate; bearing and hole spacing are in mechanical/B-21. For machine design with allowable stresses use mechanical/B-12 and B-18.",
       "updated": "2026-12-14T22:36:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 22,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/22"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-19-V1"
     },
     {
@@ -3528,6 +3894,21 @@
       "slug": "b-20-turn-angle-preload",
       "guidance": "Use this to estimate the preload gained by turning the nut through a given angle after the joint is snug, or the angle needed for a preload, while everything stays elastic. It needs the stiffness of the bolt and of the clamped parts. It does not cover tightening into the plastic range.",
       "updated": "2026-12-14T22:25:19+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 20,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/20"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-20-V1"
     },
     {
@@ -3828,6 +4209,21 @@
       "slug": "b-21-hole-spacing-bearing",
       "guidance": "Use this for the plate side of a bolted joint to Eurocode 3: it checks end distance, edge distance, pitch and gauge against the minimum values and returns the bearing resistance, which depends on those distances. Use it together with mechanical/B-19 for the bolt itself. Block tearing and the net section are not included.",
       "updated": "2026-12-14T22:36:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 22,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/22"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-21-V1"
     },
     {
@@ -4053,6 +4449,21 @@
       "slug": "b-22-aisc-bolt-strength",
       "guidance": "Use this for the strength of one structural bolt to the US steel specification AISC 360, in LRFD or ASD: tension, shear and the two together in a bearing-type connection. Give the bolt's tensile strength (120 ksi for A325, 150 ksi for A490) and say whether the threads are in the shear plane. Check the plate at the holes with mechanical/B-23, and use mechanical/B-24 when the joint must not slip.",
       "updated": "2026-12-15T05:48:42+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 25,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/25"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-22-V1"
     },
     {
@@ -4238,6 +4649,21 @@
       "slug": "b-23-aisc-bearing-tearout",
       "guidance": "Use this for the plate at one bolt hole to AISC 360, in LRFD or ASD: it returns the lower of bearing on the hole wall and tearout of the material towards the next hole or the edge. Enter the clear distance in the direction of the force. Run it for each bolt and add the results; the bolt itself is in mechanical/B-22. Block shear and the net section are not included.",
       "updated": "2026-12-15T05:48:42+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 25,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/25"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-23-V1"
     },
     {
@@ -4477,6 +4903,21 @@
       "slug": "b-24-aisc-slip-critical",
       "guidance": "Use this when a bolted connection to AISC 360 must not slip: it returns the slip resistance of pretensioned bolts, per bolt and for the group, in LRFD or ASD, with the factors for hole type, fillers and applied tension. Give the minimum bolt pretension and the slip coefficient of the surfaces. The same connection still needs the bearing checks in mechanical/B-22 and B-23.",
       "updated": "2026-12-15T05:48:42+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 25,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/25"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-24-V1"
     },
     {
@@ -4740,6 +5181,21 @@
       "slug": "b-25-eurocode-net-section",
       "guidance": "Use this for a plate or member in tension that is weakened by bolt holes, to Eurocode 3: it compares yielding of the gross section, fracture of the net section and block tearing of the bolt group, and returns the governing resistance. You supply the areas. Use it with mechanical/B-19 and B-21, which cover the bolt and the bearing at the holes.",
       "updated": "2026-12-15T04:44:30+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 26,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/26"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-25-V1"
     },
     {
@@ -5006,6 +5462,21 @@
       "slug": "b-26-aisc-tension-block-shear",
       "guidance": "Use this for a tension member or connecting plate at bolt holes to AISC 360, in LRFD or ASD: it compares tensile yielding, tensile rupture of the effective net section and block shear, and returns the governing strength. You supply the areas and the shear lag factor. Use it with mechanical/B-22 and B-23 for the bolts and the holes.",
       "updated": "2026-12-15T04:44:30+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 26,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/26"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-26-V1"
     },
     {
@@ -5243,6 +5714,21 @@
       "slug": "b-27-thread-stripping-nut-dilation",
       "guidance": "Use this after mechanical/B-07 when a nut or tapped hole must not strip and a realistic strength is needed: it applies the corrections for the nut widening under load and for thread bending, which usually lower the strip force. Give the two shear areas from B-07, the tensile strengths and the nut's width across flats. It was calibrated on steel bolts and nuts.",
       "updated": "2026-12-15T04:44:30+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 26,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/26"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-27-V1"
     },
     {
@@ -5523,6 +6009,21 @@
       "slug": "b-28-gb50017-bolt-capacity",
       "guidance": "Use this for one ordinary bolt, or one high-strength bolt in a bearing-type connection, to the Chinese steel design standard GB 50017: shear, bearing on the plates, tension and the combined check. Take the design strengths from the tables of the standard and enter them. For friction-type high-strength bolts use mechanical/B-29.",
       "updated": "2026-12-15T04:56:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 28,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/28"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-28-V1"
     },
     {
@@ -5749,6 +6250,21 @@
       "slug": "b-29-gb50017-friction-bolts",
       "guidance": "Use this for high-strength bolts in a friction-type connection to the Chinese steel design standard GB 50017: shear carried by friction, tension and the combined check, per bolt and for the group. Take the bolt pretension and the slip coefficient from the tables of the standard and enter them. For ordinary and bearing-type bolts use mechanical/B-28.",
       "updated": "2026-12-15T04:56:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 28,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/28"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-29-V1"
     },
     {
@@ -5768,7 +6284,8 @@
       "group": "bolted-joints",
       "slug": "b-30-prying-action",
       "guidance": "Use this when bolts are loaded in tension through a flange that can bend, such as a T-stub hanger or an angle: it gives the extra bolt force from prying and the flange thickness needed. It is part of the hosted service. For the tension strength of the bolt itself use mechanical/B-19 or B-05.",
-      "updated": "2026-12-15T05:52:10+00:00"
+      "updated": "2026-12-15T05:57:30+00:00",
+      "changes": []
     },
     {
       "id": "mechanical/B-31",
@@ -5787,7 +6304,8 @@
       "group": "bolted-joints",
       "slug": "b-31-bolt-group-instantaneous-centre",
       "guidance": "Use this for the ultimate strength of a bolt group loaded in its plane by an eccentric force, as in structural steel design: it returns the coefficient C of the instantaneous-centre method. It is part of the hosted service. For the elastic bolt forces, slip-critical joints, fatigue or out-of-plane moments use mechanical/B-09.",
-      "updated": "2026-12-15T05:52:10+00:00"
+      "updated": "2026-12-15T05:57:30+00:00",
+      "changes": []
     },
     {
       "id": "mechanical/B-32",
@@ -5808,7 +6326,8 @@
       "group": "bolted-joints",
       "slug": "b-32-eccentric-bolted-joint",
       "guidance": "Use this when the bolt or the working load is offset from the centre of the clamped parts, as in flanged covers, bearing caps and brackets: it gives the higher load factor, the preload needed to keep the interface from opening on one side and the bolt stress with bending. It is part of the hosted service. For a concentric joint use mechanical/B-14; for thin flexible flanges B-30.",
-      "updated": "2026-12-15T05:52:10+00:00"
+      "updated": "2026-12-15T05:57:30+00:00",
+      "changes": []
     },
     {
       "id": "mechanical/B-33",
@@ -5828,7 +6347,8 @@
       "group": "bolted-joints",
       "slug": "b-33-gasketed-flange-bolt-load",
       "guidance": "Use this for the bolt load and bolt area of a pressure flange with a ring gasket, by the ASME Appendix 2 rules with gasket factors m and y. It is part of the hosted service. It does not check the flange itself; for the tightening torque of the resulting bolt load use mechanical/B-02-long.",
-      "updated": "2026-12-15T05:52:10+00:00"
+      "updated": "2026-12-15T05:57:30+00:00",
+      "changes": []
     },
     {
       "id": "mechanical/B-50",
@@ -6080,6 +6600,21 @@
       "slug": "b-50-preload-from-elongation",
       "guidance": "Use this when preload is controlled or checked by measuring how much the bolt stretches: it turns a measured elongation into preload, or a target preload into the elongation to tighten to. Friction does not enter, so it is far more accurate than torque. It needs the shank and thread lengths inside the grip and holds only while the bolt is elastic.",
       "updated": "2026-12-15T05:07:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 30,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/30"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-50-V1"
     },
     {
@@ -6320,6 +6855,21 @@
       "slug": "b-51-friction-from-test",
       "guidance": "Use this to evaluate a tightening test where torque and clamp force were measured together: it returns the nut factor and the friction coefficients, which you can then put into mechanical/B-02-short or B-02-long instead of assumed values. With the thread torque it separates thread friction from friction under the head. Evaluate several specimens, because friction scatters.",
       "updated": "2026-12-15T05:07:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 30,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/30"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-51-V1"
     },
     {
@@ -6673,6 +7223,21 @@
       "slug": "b-52-nasa-preload-range",
       "guidance": "Use this to get the highest and lowest preload a torque specification can leave in the joint, the NASA-STD-5020 way: torque tolerance, running torque of a locking feature, preload scatter of the method, relaxation, creep and temperature. Use the maximum for strength and the minimum for separation and slip, for example in mechanical/B-53.",
       "updated": "2026-12-15T05:14:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 31,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/31"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-52-V1"
     },
     {
@@ -7039,6 +7604,21 @@
       "slug": "b-53-nasa-bolt-margins",
       "guidance": "Use this for the strength and separation margins of a preloaded bolt under NASA-STD-5020: it applies the fitting factor and factors of safety to the limit loads, decides whether preload adds to the bolt load at ultimate, and checks separation with the minimum preload, shear, and combined tension and shear. Get the preloads from mechanical/B-52 first.",
       "updated": "2026-12-15T05:14:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 31,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/31"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-53-V1"
     },
     {
@@ -7273,6 +7853,21 @@
       "slug": "b-54-power-screw-torque",
       "guidance": "Use this for a screw that moves a load rather than clamps a joint: a lead screw, screw jack, press or clamp spindle with square, Acme or trapezoidal thread. It gives the torque to raise and to lower the load, the efficiency, and whether the screw holds the load by itself. For tightening a fastener to a preload use mechanical/B-02-long.",
       "updated": "2026-12-15T05:23:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 33,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/33"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-54-V1"
     },
     {
@@ -7498,6 +8093,21 @@
       "slug": "b-57-thread-tolerances",
       "guidance": "Use this to turn a thread tolerance class such as 6g or 6H into numbers: the allowance, the tolerances and the largest and smallest pitch and crest diameters of an ISO metric thread. It calculates from the formulas behind ISO 965-1, so values can differ from the rounded tables by a few micrometres; use the standard itself for gauges and drawings.",
       "updated": "2026-12-15T05:50:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 35,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/35"
+            }
+          ]
+        }
+      ],
       "featured_case": "B-57-V1"
     },
     {
@@ -7657,6 +8267,34 @@
       "slug": "w-01-fillet-weld-throat",
       "guidance": "Start here for a fillet weld: it turns the leg size on the drawing into the throat thickness and the effective area that every strength check uses. Use it for equal and unequal legs. For several welds that act together use mechanical/W-02 and W-03.",
       "updated": "2026-12-14T22:18:30+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "verification",
+          "summary": "Added a verification case from a published source.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 19,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/19"
+            }
+          ]
+        },
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 6,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/6"
+            }
+          ]
+        }
+      ],
       "featured_case": "W-01-V1"
     },
     {
@@ -7875,6 +8513,34 @@
       "slug": "w-02-weld-group-properties",
       "guidance": "Use this to get the centroid and the unit section properties of a weld pattern made of straight runs. It is the geometry step before a stress calculation and is useful when comparing layouts. mechanical/W-03 does the same step internally and goes on to the stress.",
       "updated": "2026-12-14T19:11:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "verification",
+          "summary": "Added a verification case from a published source.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 11,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/11"
+            }
+          ]
+        },
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 6,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/6"
+            }
+          ]
+        }
+      ],
       "featured_case": "W-02-V4"
     },
     {
@@ -8300,6 +8966,47 @@
       "slug": "w-03-weld-group-stress",
       "guidance": "Use this for a bracket or plate held by several fillet welds under a load that does not pass through their centroid: it finds the highest resultant stress in the group by the elastic method. To find the weld size for a given allowable stress use mechanical/W-06. It is a stress calculation, not a code check; for Eurocode use mechanical/W-04 or W-10.",
       "updated": "2026-12-14T19:11:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "verification",
+          "summary": "Added a verification case from a published source.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 11,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/11"
+            }
+          ]
+        },
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "maintenance",
+          "summary": "The stress evaluation became a reusable function, used by mechanical/W-06 to size the weld.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 7,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/7"
+            }
+          ]
+        },
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 6,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/6"
+            }
+          ]
+        }
+      ],
       "featured_case": "W-03-V1"
     },
     {
@@ -8512,6 +9219,34 @@
       "slug": "w-04-directional-method",
       "guidance": "Use this for a fillet weld check to Eurocode 3 when you have the stress components on the throat plane. It gives the most resistance the code allows because it takes the direction of the load into account. If you only have a force per unit length, mechanical/W-10 is simpler and a little more conservative.",
       "updated": "2026-12-14T19:11:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "verification",
+          "summary": "Added a verification case from a published source.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 11,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/11"
+            }
+          ]
+        },
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 7,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/7"
+            }
+          ]
+        }
+      ],
       "featured_case": "W-04-V1"
     },
     {
@@ -8747,6 +9482,34 @@
       "slug": "w-05-butt-weld-stress",
       "guidance": "Use this for a butt weld under axial force, shear and in-plane bending: it returns the normal, shear and equivalent stress on the weld section. For a full-penetration weld the section is the plate section; for partial penetration give the actual throat. Fillet welds are in mechanical/W-01 to W-04.",
       "updated": "2026-12-14T19:11:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "verification",
+          "summary": "Added a verification case from a published source.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 11,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/11"
+            }
+          ]
+        },
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 7,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/7"
+            }
+          ]
+        }
+      ],
       "featured_case": "W-05-V1"
     },
     {
@@ -9096,6 +9859,34 @@
       "slug": "w-06-fillet-weld-sizing",
       "guidance": "Use this at the design stage, when the weld layout and the loads are known and the weld size is not: it returns the throat and leg size needed for an allowable stress. Check the chosen size afterwards with mechanical/W-03.",
       "updated": "2026-12-14T22:18:30+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "verification",
+          "summary": "Added a verification case from a published source.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 19,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/19"
+            }
+          ]
+        },
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 7,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/7"
+            }
+          ]
+        }
+      ],
       "featured_case": "W-06-V1"
     },
     {
@@ -9414,6 +10205,34 @@
       "slug": "w-07-carbon-equivalent-preheat",
       "guidance": "Use this to judge how sensitive a steel is to hydrogen cracking and whether it needs preheating: it returns the common carbon equivalents from the chemical analysis and a preheat temperature by the CET method of EN 1011-2. The heat input it asks for comes from mechanical/W-14. It is for unalloyed and low-alloy steels only.",
       "updated": "2026-12-14T19:11:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "verification",
+          "summary": "Added a verification case from a published source.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 11,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/11"
+            }
+          ]
+        },
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 7,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/7"
+            }
+          ]
+        }
+      ],
       "featured_case": "W-07-V1"
     },
     {
@@ -9433,7 +10252,8 @@
       "group": "welds",
       "slug": "w-08-weld-fatigue-fat-class",
       "guidance": "Use this for a welded detail under a repeated load of constant range: it compares the stress range with the S-N curve of the detail's FAT class. It is part of the hosted service. For a load spectrum with several stress ranges use mechanical/W-09.",
-      "updated": "2026-12-15T05:52:10+00:00"
+      "updated": "2026-12-15T05:57:30+00:00",
+      "changes": []
     },
     {
       "id": "mechanical/W-09",
@@ -9451,7 +10271,8 @@
       "group": "welds",
       "slug": "w-09-weld-fatigue-spectrum",
       "guidance": "Use this when the stress range in a welded detail varies: it adds up the fatigue damage of a load spectrum by the Miner rule. It is part of the hosted service. For a single constant stress range mechanical/W-08 is enough.",
-      "updated": "2026-12-15T05:52:10+00:00"
+      "updated": "2026-12-15T05:57:30+00:00",
+      "changes": []
     },
     {
       "id": "mechanical/W-10",
@@ -9633,6 +10454,21 @@
       "slug": "w-10-simplified-method",
       "guidance": "Use this for a quick fillet weld check or sizing to Eurocode 3 from the force per unit length, whatever its direction. It is the easiest of the two Eurocode methods and slightly conservative for welds loaded across their axis. When you have the stress components, mechanical/W-04 gives more resistance. For AISC use mechanical/W-11.",
       "updated": "2026-12-14T22:33:56+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 21,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/21"
+            }
+          ]
+        }
+      ],
       "featured_case": "W-10-V1"
     },
     {
@@ -9799,6 +10635,21 @@
       "slug": "w-11-aisc-fillet-strength",
       "guidance": "Use this for a fillet weld designed to AISC 360 or AWS D1.1: available strength per unit length from the leg size and the electrode strength, in LRFD or ASD, with the increase for load across the weld axis. It does not check the base metal or the weld size limits. For Eurocode use mechanical/W-10 or W-04.",
       "updated": "2026-12-14T22:33:56+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 21,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/21"
+            }
+          ]
+        }
+      ],
       "featured_case": "W-11-V1"
     },
     {
@@ -9927,6 +10778,21 @@
       "slug": "w-12-fillet-weld-rules",
       "guidance": "Use this next to a Eurocode strength check: it tells whether a fillet weld is large and long enough to count as load-carrying, and how much the resistance of a long lap joint has to be reduced. It checks detailing rules only; the strength itself is in mechanical/W-04 or W-10.",
       "updated": "2026-12-14T22:33:56+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 21,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/21"
+            }
+          ]
+        }
+      ],
       "featured_case": "W-12-V1"
     },
     {
@@ -10116,6 +10982,21 @@
       "slug": "w-13-partial-penetration-groove",
       "guidance": "Use this for a groove weld that does not go through the full thickness, to AISC 360: it gives the effective throat from the groove depth and the weld metal strength per unit length in shear or in tension across the weld, in LRFD or ASD. Check the base metal next to the weld separately. For a full-penetration butt weld use mechanical/W-05.",
       "updated": "2026-12-15T05:01:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 29,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/29"
+            }
+          ]
+        }
+      ],
       "featured_case": "W-13-V1"
     },
     {
@@ -10372,6 +11253,21 @@
       "slug": "w-14-heat-input-cooling-time",
       "guidance": "Use this when writing or checking a welding procedure: heat input from voltage, current and travel speed, and the cooling time from 800 to 500 °C, which governs the hardness and toughness of the heat-affected zone. The heat input is also an input of the preheat calculation, mechanical/W-07. It is for unalloyed and low-alloy steels.",
       "updated": "2026-12-14T22:33:56+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 21,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/21"
+            }
+          ]
+        }
+      ],
       "featured_case": "W-14-V1"
     },
     {
@@ -10630,6 +11526,21 @@
       "slug": "w-15-weld-metal-quantity",
       "guidance": "Use this for estimating: the cross-section, volume and mass of weld metal in a fillet or butt joint, and the filler to buy when the deposition efficiency is given. It is a geometric estimate for cost and planning, not a strength calculation.",
       "updated": "2026-12-14T22:33:56+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 21,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/21"
+            }
+          ]
+        }
+      ],
       "featured_case": "W-15-V1"
     },
     {
@@ -10836,6 +11747,21 @@
       "slug": "w-16-gb50017-fillet-weld",
       "guidance": "Use this to check a right-angle fillet weld to the Chinese steel design standard GB 50017 when the force acts through the centroid of the welds: it combines the stress across and along the weld and compares it with the design strength of the fillet weld, which you take from the standard. For an eccentric load on a weld group, get the forces from mechanical/W-03 first.",
       "updated": "2026-12-15T04:56:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 28,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/28"
+            }
+          ]
+        }
+      ],
       "featured_case": "W-16-V1"
     },
     {
@@ -11077,6 +12003,21 @@
       "slug": "w-17-circular-fillet-weld",
       "guidance": "Use this for a fillet weld that runs all round a shaft, pin, tube or boss: it gives the largest force per unit length under axial force, shear, bending and torsion, the throat stress, and the weld size needed for an allowable stress that you choose. It is an elastic machine-design method. For welds made of straight runs use mechanical/W-03.",
       "updated": "2026-12-15T05:01:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 29,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/29"
+            }
+          ]
+        }
+      ],
       "featured_case": "W-17-V1"
     },
     {
@@ -11294,6 +12235,21 @@
       "slug": "w-18-beam-shear-flow",
       "guidance": "Use this for the welds that hold a built-up beam together, such as flange to web in a plate girder or a cover plate: it turns the beam shear force into the force per unit length on each weld, for continuous or intermittent welds, and sizes the weld for an allowable stress. You supply Q and I of the section. The force per segment also applies to bolts at that spacing.",
       "updated": "2026-12-15T05:01:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 29,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/29"
+            }
+          ]
+        }
+      ],
       "featured_case": "W-18-V1"
     },
     {
@@ -11471,6 +12427,21 @@
       "slug": "w-19-skewed-fillet-throat",
       "guidance": "Use this when the two plates of a T-joint do not meet at 90°: it gives the effective throat of the fillet weld on the obtuse or the acute side from its leg size, or the leg needed for a required throat. Put the throat into a strength check such as mechanical/W-04 or W-11. For a square joint use mechanical/W-01.",
       "updated": "2026-12-15T05:19:15+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 32,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/32"
+            }
+          ]
+        }
+      ],
       "featured_case": "W-19-V2"
     },
     {
@@ -11674,6 +12645,21 @@
       "slug": "w-20-plug-slot-weld",
       "guidance": "Use this for the shear strength of plug welds or slot welds in a lap joint under AISC 360, in LRFD or ASD. It takes the hole diameter or the slot size and the filler metal strength. These welds carry shear only, and the size and spacing rules of the specification still have to be checked by hand.",
       "updated": "2026-12-15T05:19:15+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 32,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/32"
+            }
+          ]
+        }
+      ],
       "featured_case": "W-20-V1"
     },
     {
@@ -11871,6 +12857,21 @@
       "slug": "w-21-intermittent-fillet-pitch",
       "guidance": "Use this to lay out intermittent (stitch) fillet welds: it gives the largest spacing of the segments that still carries the force per unit length, or the utilization of a spacing you chose. Take the force from mechanical/W-18 or the joint loads and the strength per unit length from W-10, W-11 or W-16. Avoid intermittent welds under fatigue loading.",
       "updated": "2026-12-15T05:19:15+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 32,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/32"
+            }
+          ]
+        }
+      ],
       "featured_case": "W-21-V1"
     },
     {
@@ -12094,6 +13095,21 @@
       "slug": "w-22-welding-time-cost",
       "guidance": "Use this to estimate how long a weld takes and what it costs: give the weld metal mass from mechanical/W-15, the deposition rate and operating factor of the process, and the prices of labour, filler and gas. Use it to compare weld sizes, joint preparations or processes. The rates are yours to supply; typical values vary widely between shops.",
       "updated": "2026-12-15T05:23:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 33,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/33"
+            }
+          ]
+        }
+      ],
       "featured_case": "W-22-V1"
     },
     {
@@ -12343,6 +13359,21 @@
       "slug": "w-24-gb50017-butt-weld",
       "guidance": "Use this to check a full-penetration butt weld between plates under GB 50017: tension or compression, in-plane bending and shear, and their combination. It matters mainly for grade 3 welds and for welds made without run-off tabs, where the ends do not count. You supply the design strengths of the weld.",
       "updated": "2026-12-15T05:50:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 35,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/35"
+            }
+          ]
+        }
+      ],
       "featured_case": "W-24-V1"
     },
     {
@@ -12540,6 +13571,21 @@
       "slug": "w-25-flare-groove-weld",
       "guidance": "Use this for the weld in the curved gap beside a round bar or the corner of a rectangular hollow section (flare bevel or flare V groove) under AISC 360: it gives the effective throat for the welding process and the shear strength per unit length. The wall of the hollow section often governs and must be checked separately.",
       "updated": "2026-12-15T05:50:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 35,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/35"
+            }
+          ]
+        }
+      ],
       "featured_case": "W-25-V1"
     },
     {
@@ -12745,6 +13791,21 @@
       "slug": "w-26-arc-weld-properties",
       "guidance": "Use this when part of a weld follows a circular arc, for example a weld part-way round a tube or the rounded corners of a weld around a hollow section. It gives the length, centroid and unit-throat second moments of the arc, which you combine with straight segments by the parallel-axis rule. For a complete circle use mechanical/W-17.",
       "updated": "2026-12-15T05:50:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 35,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/35"
+            }
+          ]
+        }
+      ],
       "featured_case": "W-26-V2"
     },
     {
@@ -12764,7 +13825,8 @@
       "group": "welds",
       "slug": "w-30-weld-group-instantaneous-centre",
       "guidance": "Use this for the strength of a fillet weld group loaded in its plane by an eccentric force by the instantaneous-centre method of AISC 360, which gives more strength than the elastic method. It is part of the hosted service. For the elastic stress, out-of-plane bending or other design codes use mechanical/W-03.",
-      "updated": "2026-12-15T05:52:10+00:00"
+      "updated": "2026-12-15T05:57:30+00:00",
+      "changes": []
     },
     {
       "id": "mechanical/W-31",
@@ -12783,7 +13845,8 @@
       "group": "welds",
       "slug": "w-31-hot-spot-fatigue",
       "guidance": "Use this to check a weld toe for fatigue from finite element or strain gauge results when the detail has no clear nominal stress or no matching FAT class. It is part of the hosted service. When a nominal stress and a FAT class exist, mechanical/W-08 is simpler; for weld root failure use W-08 too.",
-      "updated": "2026-12-15T05:52:10+00:00"
+      "updated": "2026-12-15T05:57:30+00:00",
+      "changes": []
     },
     {
       "id": "mechanical/W-32",
@@ -12803,7 +13866,8 @@
       "group": "welds",
       "slug": "w-32-eurocode-fatigue-check",
       "guidance": "Use this for a fatigue check to Eurocode 3 Part 1-9 when you know the detail category: it handles constant amplitude and load spectra with the partial factors of the code. It is part of the hosted service. For the IIW FAT class method use mechanical/W-08 or W-09.",
-      "updated": "2026-12-15T05:52:10+00:00"
+      "updated": "2026-12-15T05:57:30+00:00",
+      "changes": []
     },
     {
       "id": "mechanical/W-33",
@@ -12823,7 +13887,8 @@
       "group": "welds",
       "slug": "w-33-fatigue-ratio-misalignment",
       "guidance": "Use this in place of mechanical/W-08 when the weld is stress relieved and the load cycle is partly compressive, or when the plates are offset: it applies the IIW stress ratio enhancement and the misalignment magnification before the fatigue check. It is part of the hosted service.",
-      "updated": "2026-12-15T05:52:10+00:00"
+      "updated": "2026-12-15T05:57:30+00:00",
+      "changes": []
     }
   ]
 }

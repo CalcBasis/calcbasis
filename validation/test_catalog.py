@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 import calcbasis_mechanical
-from calcbasis import catalog, validation
+from calcbasis import catalog, changelog, validation
 
 ROOT = Path(__file__).parent.parent
 REGENERATE = "uv run python -m calcbasis.catalog --pack calcbasis_mechanical --cases validation"
@@ -16,6 +16,7 @@ def _catalog():
         cases_root=ROOT,
         presentation=calcbasis_mechanical.CATALOG_PRESENTATION,
         planned_source=Path(calcbasis_mechanical.planned.__file__),
+        changes=calcbasis_mechanical.CATALOG_CHANGES,
     )
 
 
@@ -25,12 +26,54 @@ def test_catalog_entries_are_complete():
 
 def test_committed_catalog_is_up_to_date():
     built = _catalog()
-    for entry in built["calculations"]:
-        entry.pop("formulas_latex_count", None)
+    lock = catalog.finish(built)
     on_disk = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
     # "updated" comes from git history, not from the code, so it is not compared.
     assert catalog.without_dates(on_disk) == catalog.without_dates(built), f"Run: {REGENERATE}"
     assert (ROOT / "CATALOG.md").read_text(encoding="utf-8") == catalog.render_markdown(built), f"Run: {REGENERATE}"
+    assert json.loads((ROOT / "catalog.lock.json").read_text(encoding="utf-8")) == lock, (
+        f"A calculation's definition changed. Bump its version and add a CATALOG_CHANGES entry, then run: {REGENERATE}"
+    )
+    assert (ROOT / "CHANGELOG.md").read_text(encoding="utf-8") == changelog.render_markdown(
+        calcbasis_mechanical.CATALOG_CHANGES
+    ), f"Run: {REGENERATE}"
+
+
+def test_every_calculation_has_a_change_history():
+    built = _catalog()
+    for entry in built["calculations"]:
+        if entry["availability"] == "available":
+            assert entry["changes"][-1]["kind"] == "added", entry["id"]
+            assert entry["changes"][0]["version"] == entry["version"], entry["id"]
+
+
+def test_change_history_rules():
+    first = {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release."}
+    assert changelog.problems("x/A", [first], "1.0.0") == []
+    assert changelog.problems("x/A", [], "1.0.0")
+    # the code moved to 1.0.1 without an entry
+    assert changelog.problems("x/A", [first], "1.0.1")
+    fix = {
+        "version": "1.0.0", "date": "2026-12-20", "kind": "correction", "summary": "Sign of the friction term.",
+        "reason": "Reported error.", "effect_on_results": "Torque up to 3 % higher.", "erratum": "E-0001", "issue": 7,
+    }  # fmt: skip
+    # a correction needs a new version
+    assert changelog.problems("x/A", [first, fix], "1.0.0")
+    assert changelog.problems("x/A", [first, {**fix, "version": "1.0.1"}], "1.0.1") == []
+    # and a reason, the effect on results and an erratum
+    assert changelog.problems(
+        "x/A", [first, {"version": "1.0.1", **{k: fix[k] for k in ("date", "kind", "summary")}}], "1.0.1"
+    )
+    shown = changelog.history([first, {**fix, "version": "1.0.1"}])
+    assert shown[0]["version"] == "1.0.1" and shown[0]["references"][0]["url"].endswith("/issues/7")
+
+
+def test_definition_change_needs_a_new_version():
+    old = {"x/A": {"version": "1.0.0", "fingerprint": "aaaa"}}
+    assert changelog.lock_problems(old, {"x/A": {"version": "1.0.0", "fingerprint": "bbbb"}}, set())
+    assert changelog.lock_problems(old, {"x/A": {"version": "1.0.1", "fingerprint": "bbbb"}}, set()) == []
+    assert changelog.lock_problems(old, {"x/A": {"version": "1.0.0", "fingerprint": "bbbb"}}, {"x/A"}) == []
+    assert changelog.lock_problems(old, {"x/B": {"version": "1.0.0", "fingerprint": "cccc"}}, set()) == []
 
 
 def test_catalog_lists_closed_tier_calculations_without_details():

@@ -2,6 +2,9 @@
 
 Confirmed errors in released CalcBasis calculations, newest first. Every entry is permanent.
 
+Each erratum also appears as a `correction` entry in the calculation's change history
+([CHANGELOG.md](CHANGELOG.md)), under the same id.
+
 A result computed with an affected version can be identified by the calculation version and
 `result_hash` it carries.
 
