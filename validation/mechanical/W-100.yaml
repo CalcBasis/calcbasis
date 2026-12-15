@@ -1,0 +1,109 @@
+calculation: mechanical/W-100
+cases:
+  - id: W-100-V1
+    title: Box 100 mm wide, 200 mm deep
+    kind: cross_check
+    source: >-
+      Closed-form line-weld formulas for a rectangle as tabulated in standard welding design texts:
+      I_x,u = d²(3b + d)/6 = 3 333 333 mm³; S_x = bd + d²/3 = 33 333.3 mm²; J_u = (b + d)³/6 = 4 500 000 mm³;
+      L = 600 mm. Same values as mechanical/W-02 case W-02-V1 with the segments listed.
+    inputs:
+      shape: box
+      width: {value: 100, unit: mm}
+      depth: {value: 200, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        total_length: {value: 600, unit: mm, rel_tol: 1.0e-12}
+        unit_inertia_x: {value: 3333333.3, unit: mm**3, rel_tol: 1.0e-7}
+        unit_polar_inertia: {value: 4500000, unit: mm**3, rel_tol: 1.0e-9}
+        unit_modulus_x_top: {value: 33333.33, unit: mm**2, rel_tol: 1.0e-6}
+        unit_modulus_x_bottom: {value: 33333.33, unit: mm**2, rel_tol: 1.0e-6}
+  - id: W-100-V2
+    title: C shape, flanges 60 mm, web 120 mm
+    kind: cross_check
+    source: >-
+      Closed-form formulas for a channel-shaped weld group: x̄ = b²/(2b + d) = 15 mm; I_x,u = d²(6b + d)/12 =
+      576 000 mm³; J_u = (2b + d)³/12 − b²(b + d)²/(2b + d) = 1 152 000 − 486 000 = 666 000 mm³ (agrees with W-02-V2).
+      S_x = 576 000 / 60 = 9 600 mm².
+    inputs:
+      shape: c_shape
+      width: {value: 60, unit: mm}
+      depth: {value: 120, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        centroid_x: {value: 15, unit: mm, rel_tol: 1.0e-9}
+        unit_inertia_x: {value: 576000, unit: mm**3, rel_tol: 1.0e-9}
+        unit_polar_inertia: {value: 666000, unit: mm**3, rel_tol: 1.0e-9}
+        unit_modulus_x_top: {value: 9600, unit: mm**2, rel_tol: 1.0e-9}
+  - id: W-100-V3
+    title: Two vertical lines 200 mm long, 100 mm apart
+    kind: cross_check
+    source: "I_x,u = d³/6 = 1 333 333 mm³; S_x = d²/3 = 13 333.3 mm²; J_u = d(3b² + d²)/6 = 2 333 333 mm³."
+    inputs:
+      shape: two_vertical
+      width: {value: 100, unit: mm}
+      depth: {value: 200, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        total_length: {value: 400, unit: mm, rel_tol: 1.0e-12}
+        unit_inertia_x: {value: 1333333.3, unit: mm**3, rel_tol: 1.0e-7}
+        unit_modulus_x_top: {value: 13333.33, unit: mm**2, rel_tol: 1.0e-6}
+        unit_polar_inertia: {value: 2333333.3, unit: mm**3, rel_tol: 1.0e-7}
+  - id: W-100-V4
+    title: H shape 100 mm × 200 mm
+    kind: hand_calculation
+    source: "Two flanges b = 100 at ±100 and a web of 200: I_x,u = 2 × 100 × 100² + 200³/12 = 2 666 667 mm³; I_y,u = 2 × 100³/12 = 166 667 mm³."
+    inputs:
+      shape: h_shape
+      width: {value: 100, unit: mm}
+      depth: {value: 200, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        total_length: {value: 400, unit: mm, rel_tol: 1.0e-12}
+        unit_inertia_x: {value: 2666666.7, unit: mm**3, rel_tol: 1.0e-7}
+        unit_inertia_y: {value: 166666.7, unit: mm**3, rel_tol: 1.0e-6}
+  - id: W-100-V5
+    title: Circle of 100 mm diameter
+    kind: cross_check
+    source: "Ring of radius r = 50: I_u = π r³ = 392 699 mm³, S = π r² = 7 854.0 mm², J_u = 2π r³ = 785 398 mm³, L = π d = 314.159 mm."
+    inputs:
+      shape: circle
+      depth: {value: 100, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        total_length: {value: 314.1593, unit: mm, rel_tol: 1.0e-6}
+        unit_inertia_x: {value: 392699.08, unit: mm**3, rel_tol: 1.0e-7}
+        unit_modulus_x_top: {value: 7853.982, unit: mm**2, rel_tol: 1.0e-6}
+        unit_polar_inertia: {value: 785398.16, unit: mm**3, rel_tol: 1.0e-7}
+  - id: W-100-V6
+    title: L shape (unsymmetric group warning)
+    kind: boundary
+    source: "Legs b = 80, d = 150 mm: J_u = [(b + d)⁴ − 6b²d²] / [12(b + d)] = 700 873.2 mm³ (as W-02-V3)."
+    inputs:
+      shape: l_shape
+      width: {value: 80, unit: mm}
+      depth: {value: 150, unit: mm}
+    expect:
+      warnings: [unsymmetric_group]
+      results:
+        unit_polar_inertia: {value: 700873.2, unit: mm**3, rel_tol: 1.0e-6}
+  - id: W-100-V7
+    title: Box without a width is refused
+    kind: reject
+    inputs:
+      shape: box
+      depth: {value: 200, unit: mm}
+    expect_error: missing_input
+  - id: W-100-V8
+    title: An unknown shape is refused
+    kind: reject
+    inputs:
+      shape: triangle
+      width: {value: 100, unit: mm}
+      depth: {value: 200, unit: mm}
+    expect_error: invalid_value

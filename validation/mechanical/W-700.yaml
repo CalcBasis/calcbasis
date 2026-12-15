@@ -1,0 +1,67 @@
+calculation: mechanical/W-700
+cases:
+  - id: W-700-V1
+    title: 1.2 mm steel wire at 10 m/min, 95 % efficiency, 5 mm/s
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Wire area π × 1.2²/4 = 1.13097 mm². Volume rate 1.13097 × 166.667 mm/s = 188.496 mm³/s.
+      Melting rate 188.496e-9 × 7 850 × 3 600 = 5.32688 kg/h; deposition 0.95 × = 5.06054 kg/h.
+      Bead area 0.95 × 188.496 / 5 = 35.814 mm²; 0.28114 kg/m. For a 30 mm² target: 5.9690 mm/s.
+    inputs:
+      wire_diameter: {value: 1.2, unit: mm}
+      wire_feed_speed: {value: 10, unit: m/min}
+      deposition_efficiency: 0.95
+      travel_speed: {value: 5, unit: mm/s}
+      target_area: {value: 30, unit: mm**2}
+    expect:
+      no_warnings: true
+      results:
+        melting_rate: {value: 5.326885, unit: kg/h, rel_tol: 1.0e-6}
+        deposition_rate: {value: 5.060540, unit: kg/h, rel_tol: 1.0e-6}
+        bead_area: {value: 35.81416, unit: mm**2, rel_tol: 1.0e-6}
+        deposit_per_metre: {value: 0.2811411, unit: kg/m, rel_tol: 1.0e-6}
+        travel_speed_for_target: {value: 5.969026, unit: mm/s, rel_tol: 1.0e-6}
+  - id: W-700-V2
+    title: Travel speed given in cm/min, aluminium wire
+    kind: hand_calculation
+    source: >-
+      1.0 mm wire at 12 m/min, η = 0.9, ρ = 2 700 kg/m³, 30 cm/min = 5 mm/s. Area 0.785398 mm², volume rate
+      157.080 mm³/s; deposition 0.9 × 157.080e-9 × 2 700 × 3 600 = 1.37413 kg/h; bead 0.9 × 157.080 / 5 = 28.274 mm².
+    inputs:
+      wire_diameter: {value: 1.0, unit: mm}
+      wire_feed_speed: {value: 12, unit: m/min}
+      deposition_efficiency: 0.9
+      travel_speed: {value: 30, unit: cm/min}
+      density: {value: 2700, unit: kg/m**3}
+    expect:
+      no_warnings: true
+      results:
+        deposition_rate: {value: 1.374133, unit: kg/h, rel_tol: 1.0e-6}
+        bead_area: {value: 28.27433, unit: mm**2, rel_tol: 1.0e-6}
+  - id: W-700-V3
+    title: Rates only, no travel speed
+    kind: boundary
+    source: "Same wire as V1: only the melting and deposition rates, with the rate_only warning."
+    inputs:
+      wire_diameter: {value: 1.2, unit: mm}
+      wire_feed_speed: {value: 10, unit: m/min}
+      deposition_efficiency: 1.0
+    expect:
+      warnings: [rate_only]
+      results:
+        deposition_rate: {value: 5.326885, unit: kg/h, rel_tol: 1.0e-6}
+  - id: W-700-V4
+    title: Deposition efficiency above 1 is refused
+    kind: reject
+    inputs:
+      wire_diameter: {value: 1.2, unit: mm}
+      wire_feed_speed: {value: 10, unit: m/min}
+      deposition_efficiency: 1.1
+    expect_error: out_of_scope
+  - id: W-700-V5
+    title: Missing deposition efficiency is refused
+    kind: reject
+    inputs:
+      wire_diameter: {value: 1.2, unit: mm}
+      wire_feed_speed: {value: 10, unit: m/min}
+    expect_error: missing_input

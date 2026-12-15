@@ -239,6 +239,8 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/W-06",
         "mechanical/W-07",
         "mechanical/W-10",
+        "mechanical/W-100",
+        "mechanical/W-101",
         "mechanical/W-11",
         "mechanical/W-12",
         "mechanical/W-13",
@@ -249,6 +251,7 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/W-18",
         "mechanical/W-19",
         "mechanical/W-20",
+        "mechanical/W-200",
         "mechanical/W-21",
         "mechanical/W-22",
         "mechanical/W-23",
@@ -256,6 +259,9 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/W-25",
         "mechanical/W-26",
         "mechanical/W-27",
+        "mechanical/W-400",
+        "mechanical/W-700",
+        "mechanical/W-800",
     ]
     for calc_id in ids:
         info = api.describe_calculation(calc_id)

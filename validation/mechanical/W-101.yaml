@@ -1,0 +1,121 @@
+calculation: mechanical/W-101
+cases:
+  - id: W-101-V1
+    title: Single-V 60°, 20 mm plate, 2 mm gap and root face, 2 mm cap
+    kind: hand_calculation
+    source: >-
+      Hand calculation. h = 20 − 2 = 18 mm. Groove = 2 × 20 + 18² × tan 30° = 40 + 187.061 = 227.061 mm².
+      Top width = 2 + 2 × 18 × tan 30° = 22.785 mm. Cap = 2/3 × 22.785 × 2 = 30.379 mm². Total 257.441 mm²,
+      i.e. 257.441 cm³/m and 2.0209 kg/m at 7 850 kg/m³.
+    inputs:
+      preparation: single_v
+      thickness: {value: 20, unit: mm}
+      root_gap: {value: 2, unit: mm}
+      root_face: {value: 2, unit: mm}
+      groove_angle: {value: 60, unit: deg}
+      reinforcement_height: {value: 2, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        groove_area: {value: 227.0615, unit: mm**2, rel_tol: 1.0e-6}
+        top_width: {value: 22.78461, unit: mm, rel_tol: 1.0e-6}
+        total_area: {value: 257.4410, unit: mm**2, rel_tol: 1.0e-6}
+        volume_per_metre: {value: 257.4410, unit: cm**3/m, rel_tol: 1.0e-6}
+        mass_per_metre: {value: 2.020912, unit: kg/m, rel_tol: 1.0e-6}
+  - id: W-101-V2
+    title: Double-V 60° on 20 mm
+    kind: hand_calculation
+    source: "h = 18, each side 9 mm deep: 2 × 20 + 2 × 9² × tan 30° = 133.531 mm²; width each face 2 + 18 tan 30° = 12.392 mm."
+    inputs:
+      preparation: double_v
+      thickness: {value: 20, unit: mm}
+      root_gap: {value: 2, unit: mm}
+      root_face: {value: 2, unit: mm}
+      groove_angle: {value: 60, unit: deg}
+    expect:
+      no_warnings: true
+      results:
+        groove_area: {value: 133.5307, unit: mm**2, rel_tol: 1.0e-6}
+        top_width: {value: 12.39230, unit: mm, rel_tol: 1.0e-6}
+        bottom_width: {value: 12.39230, unit: mm, rel_tol: 1.0e-6}
+  - id: W-101-V3
+    title: Single-bevel 45° and K 45°
+    kind: hand_calculation
+    source: "Single bevel, t = 12, f = 1.5, g = 3: 3 × 12 + 10.5² × tan 45° / 2 = 91.125 mm², top width 13.5 mm."
+    inputs:
+      preparation: single_bevel
+      thickness: {value: 12, unit: mm}
+      root_gap: {value: 3, unit: mm}
+      root_face: {value: 1.5, unit: mm}
+      groove_angle: {value: 45, unit: deg}
+    expect:
+      no_warnings: true
+      results:
+        groove_area: {value: 91.125, unit: mm**2, rel_tol: 1.0e-9}
+        top_width: {value: 13.5, unit: mm, rel_tol: 1.0e-9}
+  - id: W-101-V4
+    title: Single-U and single-J, 30 mm plate, R = 6 mm, 10° walls
+    kind: hand_calculation
+    source: >-
+      U: h = 27, π × 6²/2 + 2 × 6 × 21 + 21² × tan 10° = 56.549 + 252 + 77.760 = 386.309 mm²;
+      top width 12 + 42 tan 10° = 19.406 mm.
+    inputs:
+      preparation: single_u
+      thickness: {value: 30, unit: mm}
+      root_gap: {value: 0, unit: mm}
+      root_face: {value: 3, unit: mm}
+      groove_angle: {value: 10, unit: deg}
+      root_radius: {value: 6, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        groove_area: {value: 386.3089, unit: mm**2, rel_tol: 1.0e-6}
+        top_width: {value: 19.40573, unit: mm, rel_tol: 1.0e-6}
+  - id: W-101-V5
+    title: Single-J, same dimensions (half of the U)
+    kind: hand_calculation
+    source: "π × 36/4 + 6 × 21 + 441 × tan 10° / 2 = 193.154 mm²; top width 6 + 21 tan 10° = 9.7029 mm."
+    inputs:
+      preparation: single_j
+      thickness: {value: 30, unit: mm}
+      root_gap: {value: 0, unit: mm}
+      root_face: {value: 3, unit: mm}
+      groove_angle: {value: 10, unit: deg}
+      root_radius: {value: 6, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        groove_area: {value: 193.1544, unit: mm**2, rel_tol: 1.0e-6}
+        top_width: {value: 9.702867, unit: mm, rel_tol: 1.0e-6}
+  - id: W-101-V6
+    title: Thin square butt, no gap (zero area)
+    kind: boundary
+    source: "Square butt with no gap and no cap: no weld metal is needed to fill the joint, area 0."
+    inputs:
+      preparation: square
+      thickness: {value: 3, unit: mm}
+      root_gap: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        groove_area: {value: 0, unit: mm**2, abs_tol: 1.0e-12}
+        total_area: {value: 0, unit: mm**2, abs_tol: 1.0e-12}
+  - id: W-101-V7
+    title: Root face as thick as the plate is refused
+    kind: reject
+    inputs:
+      preparation: single_v
+      thickness: {value: 10, unit: mm}
+      root_gap: {value: 2, unit: mm}
+      root_face: {value: 10, unit: mm}
+      groove_angle: {value: 60, unit: deg}
+    expect_error: out_of_scope
+  - id: W-101-V8
+    title: U groove without a root radius is refused
+    kind: reject
+    inputs:
+      preparation: single_u
+      thickness: {value: 30, unit: mm}
+      root_gap: {value: 0, unit: mm}
+      groove_angle: {value: 10, unit: deg}
+    expect_error: missing_input

@@ -1,0 +1,83 @@
+calculation: mechanical/W-400
+cases:
+  - id: W-400-V1
+    title: E70 8 mm fillets, 200 mm longitudinal and 100 mm transverse, LRFD
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Throat 0.70711 × 8 = 5.6569 mm. R_nwl = 0.6 × 483 × 5.6569 × 200 = 327 871 N;
+      R_nwt = 163 936 N. Sum rule 491 807 N; 0.85 × 327 871 + 1.5 × 163 936 = 524 594 N governs.
+      φR_n = 0.75 × 524 594 = 393 446 N. Required 300 kN gives 0.76249.
+    inputs:
+      electrode_strength: {value: 483, unit: MPa}
+      longitudinal_throat: {value: 5.656854, unit: mm}
+      longitudinal_length: {value: 200, unit: mm}
+      transverse_throat: {value: 5.656854, unit: mm}
+      transverse_length: {value: 100, unit: mm}
+      design_basis: LRFD
+      required_strength: {value: 300, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        nominal_longitudinal: {value: 327871.3, unit: N, rel_tol: 1.0e-6}
+        nominal_transverse: {value: 163935.6, unit: N, rel_tol: 1.0e-6}
+        nominal_strength: {value: 524594.0, unit: N, rel_tol: 1.0e-6}
+        available_strength: {value: 393445.5, unit: N, rel_tol: 1.0e-6}
+        governing_rule: {value: 2, unit: "1", rel_tol: 1.0e-12}
+        utilization: {value: 0.762493, unit: "1", rel_tol: 1.0e-5}
+  - id: W-400-V2
+    title: Long longitudinal welds, short transverse weld, ASD (plain sum governs)
+    kind: hand_calculation
+    source: >-
+      Throat 5 mm, longitudinal 1 000 mm, transverse 50 mm, F_EXX 483 MPa: R_nwl = 1 449 000 N,
+      R_nwt = 72 450 N. Sum 1 521 450 N; 0.85 × 1 449 000 + 1.5 × 72 450 = 1 340 325 N. Sum governs;
+      R_n / Ω = 760 725 N.
+    inputs:
+      electrode_strength: {value: 483, unit: MPa}
+      longitudinal_throat: {value: 5, unit: mm}
+      longitudinal_length: {value: 1000, unit: mm}
+      transverse_throat: {value: 5, unit: mm}
+      transverse_length: {value: 50, unit: mm}
+      design_basis: ASD
+    expect:
+      no_warnings: true
+      results:
+        nominal_strength: {value: 1521450, unit: N, rel_tol: 1.0e-9}
+        available_strength: {value: 760725, unit: N, rel_tol: 1.0e-9}
+        governing_rule: {value: 1, unit: "1", rel_tol: 1.0e-12}
+  - id: W-400-V3
+    title: Rules equal when R_nwt / R_nwl = 0.3
+    kind: boundary
+    source: "R_nwl + 0.3 R_nwl = 1.3 R_nwl and 0.85 R_nwl + 0.45 R_nwl = 1.3 R_nwl: both rules give the same value; the plain sum is reported as governing."
+    inputs:
+      electrode_strength: {value: 500, unit: MPa}
+      longitudinal_throat: {value: 10, unit: mm}
+      longitudinal_length: {value: 100, unit: mm}
+      transverse_throat: {value: 3, unit: mm}
+      transverse_length: {value: 100, unit: mm}
+      design_basis: LRFD
+    expect:
+      no_warnings: true
+      results:
+        nominal_strength: {value: 390000, unit: N, rel_tol: 1.0e-9}
+        governing_rule: {value: 1, unit: "1", rel_tol: 1.0e-12}
+  - id: W-400-V4
+    title: Missing design basis is refused
+    kind: reject
+    inputs:
+      electrode_strength: {value: 483, unit: MPa}
+      longitudinal_throat: {value: 5, unit: mm}
+      longitudinal_length: {value: 100, unit: mm}
+      transverse_throat: {value: 5, unit: mm}
+      transverse_length: {value: 100, unit: mm}
+    expect_error: missing_input
+  - id: W-400-V5
+    title: Electrode strength below 200 MPa is refused
+    kind: reject
+    inputs:
+      electrode_strength: {value: 100, unit: MPa}
+      longitudinal_throat: {value: 5, unit: mm}
+      longitudinal_length: {value: 100, unit: mm}
+      transverse_throat: {value: 5, unit: mm}
+      transverse_length: {value: 100, unit: mm}
+      design_basis: LRFD
+    expect_error: out_of_scope

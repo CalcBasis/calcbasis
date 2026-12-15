@@ -179,6 +179,8 @@ SYMBOLS = {
     "T_pc": r"T_{pc}",
     "ΔT_sh": r"\Delta T_{sh}",
     "ṁ_s": r"\dot{m}_s",
+    "ṁ_m": r"\dot{m}_m",
+    "ṁ_d": r"\dot{m}_d",
     "ṁ_c": r"\dot{m}_c",
     "ṁ_w": r"\dot{m}_w",
     "ṁ_r": r"\dot{m}_r",
@@ -1087,6 +1089,41 @@ CALCULATIONS = {
             r"\tau = \frac{F_t}{\pi d^2 / 4}, \quad \sigma_{br} = \frac{F_t}{d\, t}",
         ],
     },
+    "mechanical/B-300": {
+        "group": "bolted-joints",
+        "slug": "b-300-vdi-variable-cone-resiliences",
+        "guidance": (
+            "Use this for the bolt and clamped-part stiffness of a single bolted joint by VDI 2230, with the cone angle that depends on grip and part width and the flexibility of head, nut and engaged thread. It is part of the hosted service. For several clamped materials use mechanical/B-04."
+        ),
+    },
+    "mechanical/B-400": {
+        "group": "bolted-joints",
+        "slug": "b-400-ec3-t-stub-tension",
+        "guidance": (
+            "Use this for the tension resistance of an end plate, column flange or base plate bolt row by the Eurocode T-stub: it compares flange yielding, bolt failure with prying and bolt failure. It is part of the hosted service. The effective lengths come from EN 1993-1-8 tables 6.4 to 6.6."
+        ),
+    },
+    "mechanical/B-800": {
+        "group": "bolted-joints",
+        "slug": "b-800-asme-flange-stresses",
+        "guidance": (
+            "Use this to check a pressure flange by ASME VIII-1 Appendix 2: hub, radial and tangential stress for operating and seating, the five stress limits and the rigidity index. It is part of the hosted service. Get the bolt loads and G from mechanical/B-33 first."
+        ),
+    },
+    "mechanical/B-801": {
+        "group": "bolted-joints",
+        "slug": "b-801-pcc1-assembly-bolt-stress",
+        "guidance": (
+            "Use this to choose the assembly bolt stress and torque of a gasketed flange so that the gasket is seated, not crushed and still tight in operation, in the way of ASME PCC-1 Appendix O. It is part of the hosted service. The gasket data come from the gasket maker."
+        ),
+    },
+    "mechanical/B-950": {
+        "group": "bolted-joints",
+        "slug": "b-950-base-plate-anchor-tension",
+        "guidance": (
+            "Use this for a moment-resisting column base: it finds whether the anchor rods are in tension, how much, and the concrete bearing length, by AISC Design Guide 1. It is part of the hosted service. Check the plate thickness and the anchors' own strength separately."
+        ),
+    },
     "mechanical/W-01": {
         "group": "welds",
         "slug": "w-01-fillet-weld-throat",
@@ -1576,6 +1613,138 @@ CALCULATIONS = {
 }
 
 PIPING = {
+    "mechanical/W-100": {
+        "group": "welds",
+        "slug": "w-100-weld-group-shapes",
+        "guidance": (
+            "Use this for the unit properties of a common weld group (box, C, L, H, two lines, circle) from its "
+            "width and depth, without listing segments. Divide a moment by the unit modulus to get the force per "
+            "unit length of weld. For other layouts use mechanical/W-02, for stresses W-03."
+        ),
+        "formulas_latex": [
+            r"\text{box: } I_{x,u} = \frac{d^2 (3b + d)}{6}, \quad J_u = \frac{(b + d)^3}{6}",
+            r"\text{two vertical: } I_{x,u} = \frac{d^3}{6}, \ J_u = \frac{d (3b^2 + d^2)}{6}; \quad "
+            r"\text{two horizontal: } I_{x,u} = \frac{b d^2}{2}, \ J_u = \frac{b (3d^2 + b^2)}{6}",
+            r"\text{C: } \bar{x} = \frac{b^2}{2b + d}, \ I_{x,u} = \frac{d^2 (6b + d)}{12}, \ "
+            r"J_u = \frac{(2b + d)^3}{12} - \frac{b^2 (b + d)^2}{2b + d}",
+            r"\text{circle: } I_{x,u} = \pi r^3, \quad J_u = 2 \pi r^3, \quad S = \pi r^2",
+            r"S_{x,top} = \frac{I_{x,u}}{y_{top} - \bar{y}}, \quad S_{x,bot} = \frac{I_{x,u}}{\bar{y} - y_{bot}}, "
+            r"\quad S_p = \frac{J_u}{r_{\max}}",
+        ],
+    },
+    "mechanical/W-101": {
+        "group": "welds",
+        "slug": "w-101-groove-weld-geometry",
+        "guidance": (
+            "Use this for the weld metal area of a butt weld from its joint preparation (V, X, bevel, K, U, J), "
+            "with root gap, root face and cap. The area feeds the filler and cost estimate (mechanical/W-22), "
+            "the travel speed (W-700) and the shrinkage estimate (W-800)."
+        ),
+        "formulas_latex": [
+            r"A_g = g\, t + A_{groove}, \quad h = t - f",
+            r"\text{V: } h^2 \tan\frac{\alpha}{2}; \quad \text{X: } 2 \left(\frac{h}{2}\right)^2 \tan\frac{\alpha}{2}; "
+            r"\quad \text{bevel: } \frac{h^2 \tan\beta}{2}; \quad \text{K: } \left(\frac{h}{2}\right)^2 \tan\beta",
+            r"\text{U: } \frac{\pi R^2}{2} + 2R (h - R) + (h - R)^2 \tan\beta; \quad "
+            r"\text{J: } \frac{\pi R^2}{4} + R (h - R) + \frac{(h - R)^2 \tan\beta}{2}",
+            r"A_c = \tfrac{2}{3}\, w\, h_c \ \text{per cap}, \quad A_w = A_g + A_c, \quad m/L = \rho\, A_w",
+        ],
+    },
+    "mechanical/W-200": {
+        "group": "welds",
+        "slug": "w-200-full-strength-fillet",
+        "guidance": (
+            "Use this to size the two fillet welds of a T-joint so that they are as strong as the plate they "
+            "hold, or to see what fraction of the plate strength a chosen leg size develops. Allowable stresses "
+            "are yours; for code checks with the transverse strength bonus use mechanical/W-04, W-10 or W-11."
+        ),
+        "formulas_latex": [
+            r"a_{req} = \frac{\sigma_p\, t}{2\, \tau_w}",
+            r"z_{req} = \sqrt{2}\, a_{req}",
+            r"q_w = 2 \frac{z}{\sqrt{2}} \tau_w, \quad \text{ratio} = \frac{q_w}{\sigma_p\, t}",
+        ],
+    },
+    "mechanical/W-400": {
+        "group": "welds",
+        "slug": "w-400-aisc-weld-group-combination",
+        "guidance": (
+            "Use this for an AISC 360 check of a concentrically loaded lap or end connection with fillet welds "
+            "both along and across the load: it takes the larger of the plain sum and the 0.85 / 1.5 rule. For a "
+            "single weld line use mechanical/W-11."
+        ),
+        "formulas_latex": [
+            r"R_{nwl} = 0.60\, F_{EXX}\, A_{wel}, \quad R_{nwt} = 0.60\, F_{EXX}\, A_{wet}",
+            r"R_n = \max\left(R_{nwl} + R_{nwt},\ 0.85\, R_{nwl} + 1.5\, R_{nwt}\right)",
+            r"\text{LRFD: } \phi R_n,\ \phi = 0.75; \quad \text{ASD: } R_n / \Omega,\ \Omega = 2.00",
+        ],
+    },
+    "mechanical/W-700": {
+        "group": "welds",
+        "slug": "w-700-deposition-rate",
+        "guidance": (
+            "Use this for a wire process (MIG/MAG, flux-cored, submerged arc): how many kilograms per hour the "
+            "wire feed deposits, how big a bead it lays at a travel speed, or how fast to travel for a target "
+            "area. The deposition efficiency is yours to give."
+        ),
+        "formulas_latex": [
+            r"\dot{m}_m = \rho\, \frac{\pi d_w^2}{4}\, v_f, \quad \dot{m}_d = \eta_d\, \dot{m}_m",
+            r"A_b = \frac{\eta_d\, \pi d_w^2 v_f}{4\, v_s}",
+            r"v_{s,req} = \frac{\eta_d\, \pi d_w^2 v_f}{4\, A_{target}}",
+        ],
+    },
+    "mechanical/W-800": {
+        "group": "welds",
+        "slug": "w-800-transverse-shrinkage",
+        "guidance": (
+            "Use this for a shrinkage allowance across a steel butt weld from its weld area, plate thickness and "
+            "root opening. It is an empirical estimate with wide scatter; restraint reduces the shrinkage."
+        ),
+        "formulas_latex": [
+            r"S_t = 0.2\, \frac{A_w}{t} + 0.05\, d",
+            r"S_{total} = n\, S_t",
+        ],
+    },
+    "mechanical/W-600": {
+        "group": "welds",
+        "slug": "w-600-bs7608-fatigue-check",
+        "guidance": (
+            "Use this for the fatigue life of a welded steel joint designed to BS 7608, with the joint class constants and a stress spectrum. It is part of the hosted service. The class constants are given with the class, not looked up."
+        ),
+    },
+    "mechanical/W-601": {
+        "group": "welds",
+        "slug": "w-601-dnv-fatigue-check",
+        "guidance": (
+            "Use this for offshore and marine steel details checked to DNV-RP-C203: in air, in seawater with cathodic protection or in free corrosion, with the design fatigue factor. It is part of the hosted service. The curve constants are inputs."
+        ),
+    },
+    "mechanical/W-602": {
+        "group": "welds",
+        "slug": "w-602-gb50017-fatigue-check",
+        "guidance": (
+            "Use this for the fatigue check of steel members and connections to GB 50017-2017 chapter 16, for constant or variable amplitude. It is part of the hosted service. The category constants C and β are inputs."
+        ),
+    },
+    "mechanical/W-603": {
+        "group": "welds",
+        "slug": "w-603-fillet-weld-root-fatigue",
+        "guidance": (
+            "Use this when the load of a cruciform or T joint passes through fillet welds, to see whether the weld root or the toe fails first in fatigue and how large the throat must be. It is part of the hosted service."
+        ),
+    },
+    "mechanical/W-660": {
+        "group": "welds",
+        "slug": "w-660-failure-assessment-diagram",
+        "guidance": (
+            "Use this to decide whether a crack found in a weld or a component is acceptable, by the failure assessment diagram of BS 7910 Option 1 or API 579-1 Level 2, once the stress intensity factors and reference stress of the flaw are known. It is part of the hosted service."
+        ),
+    },
+    "mechanical/W-900": {
+        "group": "welds",
+        "slug": "w-900-nozzle-weld-strength-paths",
+        "guidance": (
+            "Use this after the reinforcement areas of a pressure vessel nozzle are known, to check that the attachment welds and nozzle wall can carry the reinforcement load along every failure path of ASME VIII-1 UG-41. It is part of the hosted service."
+        ),
+    },
     "mechanical/P-101": {
         "group": "pipe-data",
         "slug": "p-101-steel-pipe-dimensions",

@@ -1,0 +1,63 @@
+calculation: mechanical/W-800
+cases:
+  - id: W-800-V1
+    title: Single-V 60° butt weld in 20 mm plate (area from W-101-V1)
+    kind: hand_calculation
+    source: >-
+      A_w = 257.441 mm² (W-101-V1), t = 20, d = 2 mm: 0.2 × 257.441 / 20 + 0.05 × 2 = 2.5744 + 0.1 = 2.6744 mm.
+      This lies within the 1.5 to 3 mm per 60° V butt weld that TWI gives as a general allowance
+      (TWI FAQ "How much shall I allow for weld shrinkage?").
+    inputs:
+      weld_area: {value: 257.441, unit: mm**2}
+      plate_thickness: {value: 20, unit: mm}
+      root_opening: {value: 2, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        transverse_shrinkage: {value: 2.67441, unit: mm, rel_tol: 1.0e-6}
+        total_shrinkage: {value: 2.67441, unit: mm, rel_tol: 1.0e-6}
+  - id: W-800-V2
+    title: Same weld in inch units, three welds
+    kind: hand_calculation
+    source: >-
+      The relation is dimensionally consistent: A_w = 0.399 in², t = 0.7874 in, d = 0.0787 in gives
+      0.2 × 0.399 / 0.7874 + 0.05 × 0.0787 = 0.10529 in = 2.6744 mm per weld; three welds 8.0232 mm.
+    inputs:
+      weld_area: {value: 0.399029, unit: inch**2}
+      plate_thickness: {value: 0.787402, unit: inch}
+      root_opening: {value: 0.0787402, unit: inch}
+      weld_count: 3
+    expect:
+      no_warnings: true
+      results:
+        transverse_shrinkage: {value: 2.67441, unit: mm, rel_tol: 1.0e-4}
+        total_shrinkage: {value: 8.02323, unit: mm, rel_tol: 1.0e-4}
+  - id: W-800-V3
+    title: Thin plate, no gap, large weld (warning)
+    kind: boundary
+    source: "A_w = 40 mm², t = 3 mm: 0.2 × 40 / 3 = 2.6667 mm. A_w / t = 13.3 > 3t = 9, so the large-weld warning is given."
+    inputs:
+      weld_area: {value: 40, unit: mm**2}
+      plate_thickness: {value: 3, unit: mm}
+      root_opening: {value: 0, unit: mm}
+    expect:
+      warnings: [unusually_large_weld]
+      results:
+        transverse_shrinkage: {value: 2.666667, unit: mm, rel_tol: 1.0e-6}
+  - id: W-800-V4
+    title: Fractional number of welds is refused
+    kind: reject
+    inputs:
+      weld_area: {value: 100, unit: mm**2}
+      plate_thickness: {value: 10, unit: mm}
+      root_opening: {value: 2, unit: mm}
+      weld_count: 2.5
+    expect_error: out_of_scope
+  - id: W-800-V5
+    title: Plate thinner than 1 mm is refused
+    kind: reject
+    inputs:
+      weld_area: {value: 10, unit: mm**2}
+      plate_thickness: {value: 0.5, unit: mm}
+      root_opening: {value: 0, unit: mm}
+    expect_error: out_of_scope

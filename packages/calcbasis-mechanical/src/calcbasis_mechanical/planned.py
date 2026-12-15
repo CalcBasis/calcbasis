@@ -165,6 +165,66 @@ _PLANNED = (
         related=("mechanical/B-09", "mechanical/B-33", "mechanical/B-34", "mechanical/B-05"),
     ),
     PlannedCalculation(
+        id='mechanical/B-300',
+        name='Bolt and clamped-part resiliences, variable cone angle (VDI 2230)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Elastic resiliences of a bolt and of the parts it clamps by the method of VDI 2230 Part 1: the bolt as a chain of head, plain shank sections, free thread, engaged thread and nut; the clamped parts as a pressure cone whose angle depends on the grip and on the width of the parts, turning into a sleeve where the parts are narrower than the cone. Returns both stiffnesses and the load factor. For a quick estimate with a fixed 30° cone and several materials use mechanical/B-04.'
+        ),
+        methods=('VDI 2230 Part 1, Systematic calculation of highly stressed bolted joints',),
+        keywords=('VDI 2230 resilience', 'variable cone angle', 'bolt stiffness', 'clamped part stiffness', '螺栓柔度', '被连接件刚度', '变锥角'),
+        related=('mechanical/B-04', 'mechanical/B-32', 'mechanical/B-14', 'mechanical/B-59', 'mechanical/B-13'),
+    ),
+    PlannedCalculation(
+        id='mechanical/B-400',
+        name='T-stub flange in tension, three failure modes (EN 1993-1-8)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Design tension resistance of an equivalent T-stub flange by EN 1993-1-8 section 6.2.4, the basic component of end-plate and column-flange connections and of base plates in tension: mode 1 complete flange yielding (method 1 or 2), mode 2 bolt failure with flange yielding and prying, mode 3 bolt failure. It finds the governing mode, the prying force in mode 2, and whether prying can develop with long bolts. The effective lengths of the yield lines are inputs. For the AISC approach use mechanical/B-30.'
+        ),
+        methods=('EN 1993-1-8, Eurocode 3: Design of steel structures — Part 1-8: Design of joints, section 6.2.4 (equivalent T-stub in tension)',),
+        keywords=('T-stub', 'EN 1993-1-8 6.2.4', 'end plate', 'prying', 'failure modes', 'T 形件', '撬力', '端板'),
+        related=('mechanical/B-30', 'mechanical/B-19', 'mechanical/B-34', 'mechanical/B-950'),
+    ),
+    PlannedCalculation(
+        id='mechanical/B-800',
+        name='Flange stresses and rigidity (ASME VIII-1 Appendix 2)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Longitudinal hub stress, radial and tangential flange stress of a bolted flange with a ring gasket, for the operating and the gasket seating condition, by ASME VIII-1 Mandatory Appendix 2: integral flanges (weld neck, slip-on welded as integral), loose flanges with a hub and loose ring flanges. Checks the five stress limits and the rigidity index. Takes the bolt loads W_m1 and W and the gasket reaction diameter G from mechanical/B-33; the hub factors F, V, f are inputs for tapered hubs and built in for a hub of uniform thickness.'
+        ),
+        methods=('ASME Boiler and Pressure Vessel Code, Section VIII Division 1, Mandatory Appendix 2: rules for bolted flange connections with ring type gaskets (bolt loads and gasket seating)',),
+        keywords=('ASME Appendix 2', 'flange stress', 'hub stress', 'rigidity index', '法兰应力', 'ASME 附录 2'),
+        related=('mechanical/B-33', 'mechanical/B-35', 'mechanical/B-801'),
+    ),
+    PlannedCalculation(
+        id='mechanical/B-801',
+        name='Assembly bolt stress for a gasketed flange joint (after ASME PCC-1 Appendix O)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Chooses the assembly (target) bolt stress of a gasketed flange joint between the limits set by the bolts, the flanges and the gasket, in the way of ASME PCC-1 Appendix O: at least the bolt minimum, enough to seat the gasket, and enough that the gasket keeps its minimum operating stress after relaxation and pressure unloading; at most the bolt maximum, the flange limit and the gasket crushing stress. Gives the bolt force and, with a nut factor, the tightening torque (T = K·F·d).'
+        ),
+        methods=('ASME PCC-1, Guidelines for Pressure Boundary Bolted Flange Joint Assembly, Appendix O (assembly bolt stress determination) and Appendix K (nut factor torque calculation)',),
+        keywords=('PCC-1', 'assembly bolt stress', 'target bolt stress', 'flange torque', '法兰装配', '目标螺栓应力'),
+        related=('mechanical/B-33', 'mechanical/B-800', 'mechanical/B-02-long', 'mechanical/B-51'),
+    ),
+    PlannedCalculation(
+        id='mechanical/B-950',
+        name='Column base plate under axial load and moment: anchor tension and bearing (AISC Design Guide 1)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Anchor rod tension and concrete bearing of a column base plate under an axial compression and a bending moment, by the uniform bearing stress method of AISC Design Guide 1. For a small moment the bearing block lies within the plate and the anchors carry no tension; for a large moment the bearing stress reaches its limit and the anchors on the tension side carry the rest. The concrete bearing limit follows AISC 360 J8 (LRFD or ASD). Also works for a pure moment.'
+        ),
+        methods=('AISC Design Guide 1, Base Connection Design for Steel Structures (2nd/3rd edition), design of base plates for axial load and moment with a uniform bearing stress distribution; concrete bearing strength from ANSI/AISC 360 section J8',),
+        keywords=('base plate', 'anchor rod tension', 'column base moment', 'Design Guide 1', '柱脚', '锚栓拉力', '底板'),
+        related=('mechanical/B-34', 'mechanical/B-400', 'mechanical/B-22'),
+    ),
+    PlannedCalculation(
         id="mechanical/W-08",
         name="Weld fatigue check (FAT class method)",
         tier="cloud",
@@ -314,6 +374,78 @@ _PLANNED = (
         methods=("Fatigue crack growth from a weld toe by the Paris law with the weld toe magnification M_k.",),
         keywords=("weld toe crack", "crack growth", "M_k factor", "Paris law", "焊趾裂纹", "裂纹扩展"),
         related=("mechanical/W-38", "mechanical/W-08", "mechanical/W-31"),
+    ),
+    PlannedCalculation(
+        id='mechanical/W-600',
+        name='Fatigue check of a welded joint (BS 7608)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Fatigue assessment of a welded steel joint by the S-N curves of BS 7608: the design curve is the mean curve of the joint class shifted down by d standard deviations of log N (d = 2 is the usual design curve). Constant amplitude ranges below S0, the stress at 10⁷ cycles, do no damage; for variable amplitude the curve continues below S0 with slope m + 2. Gives the Miner damage sum, the life, the knee stress and the strength at 2·10⁶ cycles, with the thickness correction for thick joints. The class constants (m, log C0, standard deviation) are inputs.'
+        ),
+        methods=('BS 7608:2014+A1:2015, Guide to fatigue design and assessment of steel products',),
+        keywords=('BS 7608', 'fatigue of welded steel', 'weld class', 'S-N curve', '焊缝疲劳', 'BS 7608'),
+        related=('mechanical/W-08', 'mechanical/W-09', 'mechanical/W-32', 'mechanical/W-601'),
+    ),
+    PlannedCalculation(
+        id='mechanical/W-601',
+        name='Fatigue check of a welded detail (DNV-RP-C203)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Fatigue damage of a welded or plain steel detail by the S-N curves of DNV-RP-C203, for offshore and other structures: a two-slope curve (in air or in seawater with cathodic protection) or the single-slope curve for free corrosion, with the thickness effect (t/t_ref)^k, a stress concentration factor and the design fatigue factor DFF. Gives the Miner damage sum, D·DFF, the knee of the curve and the strength at 10⁷ cycles. The curve constants of the detail class (B1 to W3, T) are inputs.'
+        ),
+        methods=('DNV-RP-C203, Fatigue design of offshore steel structures',),
+        keywords=('DNV-RP-C203', 'offshore fatigue', 'S-N curve', 'thickness effect', 'seawater cathodic protection', '海工疲劳', 'DNV'),
+        related=('mechanical/W-08', 'mechanical/W-31', 'mechanical/W-32', 'mechanical/W-600'),
+    ),
+    PlannedCalculation(
+        id='mechanical/W-602',
+        name='Fatigue check of steel members and connections (GB 50017-2017)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Fatigue check by chapter 16 of the Chinese steel design standard GB 50017-2017: first the quick check against the stress range at 10⁸ cycles, then the allowable stress range [Δσ] for the number of cycles (slope β up to 5·10⁶ cycles, β + 2 up to 10⁸, cut-off beyond) for constant amplitude, or the equivalent stress range at 2·10⁶ cycles for variable amplitude. Normal stress (categories Z1 to Z14) and shear (J1 to J3). The category constants C and β and the thickness factor γ_t are inputs.'
+        ),
+        methods=('GB 50017-2017 钢结构设计标准 (Standard for design of steel structures), chapter 16 fatigue',),
+        keywords=('GB 50017 fatigue', 'steel structure fatigue', 'stress range', '钢结构疲劳', 'GB 50017 第 16 章', '容许应力幅'),
+        related=('mechanical/W-16', 'mechanical/W-24', 'mechanical/W-32', 'mechanical/W-600'),
+    ),
+    PlannedCalculation(
+        id='mechanical/W-603',
+        name='Root fatigue of load-carrying fillet welds (cruciform and T joints)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Fatigue of a cruciform or T joint where the load passes through two fillet welds (one on each side of the loaded plate): the stress range on the weld throat, Δσ_w = Δσ·t/(2a), is checked against the root detail category (36 in EN 1993-1-9 and IIW) on the EN 1993-1-9 curve, and, when a toe category is given, the toe is checked with the plate stress so that the governing failure mode is found. Also gives the throat needed for toe failure to govern. Partial penetration adds to the throat.'
+        ),
+        methods=('EN 1993-1-9, Eurocode 3: Design of steel structures — Part 1-9: Fatigue',),
+        keywords=('weld root fatigue', 'load-carrying fillet weld', 'root cracking', '焊根疲劳', '承载角焊缝'),
+        related=('mechanical/W-08', 'mechanical/W-32', 'mechanical/W-33', 'mechanical/W-37'),
+    ),
+    PlannedCalculation(
+        id='mechanical/W-660',
+        name='Failure assessment diagram for a crack-like flaw (BS 7910 Option 1 / API 579 Level 2)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Places a crack-like flaw on the failure assessment diagram: K_r from the primary and secondary stress intensity factors over the fracture toughness, with the plasticity interaction factor ρ, and L_r from the reference stress over the yield strength. Uses the Option 1 curve of BS 7910 (the Level 2 curve of API 579-1) with the cut-off L_r,max, says whether the flaw is acceptable, and gives the factor on the primary loads that brings the point onto the curve. Stress intensity factors and the reference stress are inputs from the flaw and geometry solutions.'
+        ),
+        methods=('BS 7910:2019, Guide to methods for assessing the acceptability of flaws in metallic structures',),
+        keywords=('failure assessment diagram', 'FAD', 'BS 7910', 'API 579', 'fitness for service', '失效评定图', '合于使用'),
+        related=('mechanical/W-38', 'mechanical/W-39'),
+    ),
+    PlannedCalculation(
+        id='mechanical/W-900',
+        name='Nozzle attachment weld strength paths (ASME VIII-1 UG-41)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Checks the welds that attach a set-in nozzle (with or without a reinforcing pad) to a pressure vessel shell along the failure paths of ASME VIII-1 UG-41: the total load W the reinforcement must carry, the load along each path, and the strength of each path from fillet welds in shear (0.49 S), groove welds in tension (0.74 S) and the nozzle wall in shear (0.70 S_n), each over half the circumference. The reinforcement areas of UG-37 are inputs.'
+        ),
+        methods=('ASME Boiler and Pressure Vessel Code, Section VIII Division 1, UG-41 (strength of reinforcement), UW-15 and Nonmandatory Appendix L (examples)',),
+        keywords=('nozzle reinforcement weld', 'UG-41', 'weld strength paths', 'ASME VIII-1 nozzle', '接管补强', '焊缝强度路径'),
+        related=('mechanical/B-800', 'mechanical/W-01'),
     ),
 )  # fmt: skip
 
