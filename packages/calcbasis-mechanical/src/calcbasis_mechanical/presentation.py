@@ -107,6 +107,8 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "Δ_a": r"\Delta_a",
+    "Δ_l": r"\Delta_l",
     "ṁ_1": r"\dot{m}_1",
     "Δm": r"\Delta m",
     "Δp_0": r"\Delta p_0",
@@ -2952,6 +2954,22 @@ PIPING = {
             r"\dot{m} = C_d\,A\,p_1\sqrt{\frac{k\,M}{Z\,R\,T_1}}\left(\frac{2}{k + 1}\right)^{\frac{k + 1}{2\,(k - 1)}} \quad (r \le r_c)",
         ],
     },
+    "mechanical/P-429": {
+        "group": "gas-steam-flow",
+        "slug": "p-429-void-fraction-slip",
+        "guidance": (
+            "Use this to turn a quality (gas mass fraction) into the share of the pipe actually filled with "
+            "gas, the liquid holdup and the in-situ density for static head or liquid inventory. Pick the slip "
+            "model deliberately and compare with the homogeneous value that is always reported."
+        ),
+        "formulas_latex": [
+            r"\alpha = \frac{1}{1 + \frac{1 - x}{x}\,\frac{\rho_g}{\rho_l}\,S}",
+            r"S = 1 \text{ (homogeneous)},\quad S = \left(\frac{\rho_l}{\rho_g}\right)^{1/3} \text{ (Zivi)}",
+            r"S = \sqrt{1 - x\left(1 - \frac{\rho_l}{\rho_g}\right)} \text{ (Chisholm)}",
+            r"S = K + (1 - K)\sqrt{\frac{\rho_l/\rho_g + K\,X}{1 + K\,X}},\quad X = \frac{1 - x}{x},\quad K = 0.4 \text{ (Smith)}",
+            r"\rho_m = \alpha\,\rho_g + (1 - \alpha)\,\rho_l,\quad H_l = 1 - \alpha",
+        ],
+    },
     "mechanical/P-430": {
         "group": "gas-steam-flow",
         "slug": "p-430-erosional-velocity",
@@ -3279,6 +3297,20 @@ PIPING = {
             r"V = \frac{\Delta F}{W_h}",
             r"W_c = W_h \pm \Delta F",
             r"k_{\max} = \frac{V_{\mathrm{allow}}\,W_h}{\Delta}",
+        ],
+    },
+    "mechanical/P-707": {
+        "group": "pipe-supports",
+        "slug": "p-707-support-friction-force",
+        "guidance": (
+            "Use this for the horizontal load a thermally moving pipe puts on a sliding support, shoe or pipe "
+            "rack beam. Give the operating load on the support and the friction coefficient of the sliding "
+            "pair; add the axial and lateral movements to split the force, and the shoe height for the moment."
+        ),
+        "formulas_latex": [
+            r"F_f = \mu\,N",
+            r"F_a = F_f\,\frac{|\Delta_a|}{\sqrt{\Delta_a^2 + \Delta_l^2}},\quad F_l = F_f\,\frac{|\Delta_l|}{\sqrt{\Delta_a^2 + \Delta_l^2}}",
+            r"M_f = F_f\,h",
         ],
     },
     "mechanical/P-708": {

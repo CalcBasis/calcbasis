@@ -302,6 +302,8 @@ def test_published_slugs_never_change():
         "mechanical/P-913": "p-913-relief-inlet-loss",
         "mechanical/P-915": "p-915-relief-reaction-force",
         "mechanical/P-617": "p-617-expansion-joint-forces",
+        "mechanical/P-429": "p-429-void-fraction-slip",
+        "mechanical/P-707": "p-707-support-friction-force",
         "mechanical/P-431": "p-431-slug-flow-force",
         "mechanical/P-709": "p-709-riser-support-load",
         "mechanical/P-812": "p-812-buried-pipe-heat-loss",

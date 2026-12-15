@@ -1,0 +1,67 @@
+calculation: mechanical/P-707
+cases:
+  - id: P-707-V1
+    title: Steel shoe on a steel beam
+    kind: hand_calculation
+    source: F_f = μ·N = 0.3 x 25 = 7.5 kN.
+    inputs:
+      normal_load: {value: 25, unit: kN}
+      friction_coefficient: {value: 0.3, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        friction_force: {value: 7.5, unit: kN, rel_tol: 1.0e-12}
+  - id: P-707-V2
+    title: PTFE slide plate with axial and lateral movement
+    kind: hand_calculation
+    source: >-
+      F_f = 0.1 x 40 = 4 kN. Movements 60 mm axial and 25 mm lateral give a resultant of 65 mm (5-12-13
+      triangle), so F_a = 4 x 60/65 = 3.69231 kN and F_l = 4 x 25/65 = 1.53846 kN. Moment on a 150 mm shoe
+      4 x 0.15 = 0.6 kN·m. The sign of the movement does not matter.
+    inputs:
+      normal_load: {value: 40, unit: kN}
+      friction_coefficient: {value: 0.1, unit: "1"}
+      axial_movement: {value: -60, unit: mm}
+      lateral_movement: {value: 25, unit: mm}
+      shoe_height: {value: 150, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        friction_force: {value: 4.0, unit: kN, rel_tol: 1.0e-12}
+        axial_friction_force: {value: 3.69231, unit: kN, rel_tol: 1.0e-5}
+        lateral_friction_force: {value: 1.53846, unit: kN, rel_tol: 1.0e-5}
+        support_moment: {value: 0.6, unit: kN*m, rel_tol: 1.0e-9}
+  - id: P-707-B1
+    title: Friction coefficient at its upper limit, axial movement only
+    kind: boundary
+    source: μ = 1 is the largest value accepted; F_f = 10 kN, all of it axial. Above 0.6 a warning is given.
+    inputs:
+      normal_load: {value: 10, unit: kN}
+      friction_coefficient: {value: 1.0, unit: "1"}
+      axial_movement: {value: 30, unit: mm}
+      lateral_movement: {value: 0, unit: mm}
+    expect:
+      warnings: [high_friction_coefficient]
+      results:
+        friction_force: {value: 10.0, unit: kN, rel_tol: 1.0e-12}
+        axial_friction_force: {value: 10.0, unit: kN, rel_tol: 1.0e-12}
+        lateral_friction_force: {value: 0.0, unit: kN, abs_tol: 1.0e-12}
+  - id: P-707-R1
+    title: One movement without the other is refused
+    kind: reject
+    source: The split needs both movements.
+    inputs:
+      normal_load: {value: 10, unit: kN}
+      friction_coefficient: {value: 0.3, unit: "1"}
+      axial_movement: {value: 30, unit: mm}
+    expect_error: missing_input
+  - id: P-707-R2
+    title: Zero movement in both directions is refused
+    kind: reject
+    source: With no movement the direction of friction is undefined.
+    inputs:
+      normal_load: {value: 10, unit: kN}
+      friction_coefficient: {value: 0.3, unit: "1"}
+      axial_movement: {value: 0, unit: mm}
+      lateral_movement: {value: 0, unit: mm}
+    expect_error: invalid_value
