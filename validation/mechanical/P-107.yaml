@@ -1,0 +1,102 @@
+calculation: mechanical/P-107
+cases:
+  - id: P-107-P1
+    title: A106 Grade B at 260 °C, tabulated value
+    kind: published
+    source: >-
+      The Engineering ToolBox, Carbon Steel Pipes - Pressure and Temperature Ratings (Metric Units), row
+      "Maximum Allowable Stress" for Grade B per ASME B31.3: 130.2 MPa at 260 °C (18.9 ksi at 500 °F), and
+      137.8 MPa up to 205 °C. 18.9 x 6.894757 = 130.31 MPa; the page rounds from 18.88.
+    inputs:
+      material: a106_grade_b
+      temperature: {value: 260, unit: degC}
+    expect:
+      results:
+        allowable_stress: {value: 130.2, unit: MPa, rel_tol: 2.0e-3}
+        tabulated_stress: {value: 18.9, unit: ksi, rel_tol: 1.0e-9}
+        tensile_limit: {value: 20.0, unit: ksi, rel_tol: 1.0e-9}
+      warnings: [governing_limit]
+  - id: P-107-V1
+    title: A312 TP304L at room temperature, yield governs
+    kind: hand_calculation
+    source: >-
+      Specified minimums 70 ksi tensile and 25 ksi yield. Tensile limit 70/3 = 23.33 ksi; yield limit
+      2/3 x 25 = 16.67 ksi, which governs. 16.667 x 6.894757 = 114.91 MPa.
+    inputs:
+      material: a312_tp304l
+    expect:
+      results:
+        allowable_stress: {value: 114.913, unit: MPa, rel_tol: 1.0e-5}
+        tensile_limit: {value: 160.878, unit: MPa, rel_tol: 1.0e-5}
+        yield_limit: {value: 114.913, unit: MPa, rel_tol: 1.0e-5}
+      warnings: [governing_limit]
+  - id: P-107-V2
+    title: Custom austenitic material with yield strength at temperature
+    kind: hand_calculation
+    source: >-
+      Tensile 515 MPa, yield 205 MPa, yield at temperature 130 MPa. Limits: 515/3 = 171.67; 2/3 x 205 =
+      136.67; 0.9 x 130 = 117.0 MPa, which governs.
+    inputs:
+      material: custom_austenitic
+      tensile_strength: 515 MPa
+      yield_strength: 205 MPa
+      yield_at_temperature: 130 MPa
+    expect:
+      results:
+        allowable_stress: {value: 117.0, unit: MPa, rel_tol: 1.0e-9}
+        yield_limit: {value: 136.6667, unit: MPa, rel_tol: 1.0e-6}
+        hot_yield_limit: {value: 117.0, unit: MPa, rel_tol: 1.0e-9}
+      warnings: [ninety_percent_yield, governing_limit]
+  - id: P-107-V3
+    title: Custom ferritic material uses two thirds of yield at temperature
+    kind: hand_calculation
+    source: >-
+      Tensile 415 MPa, yield 240 MPa, yield at temperature 180 MPa, tensile at temperature 400 MPa. Limits:
+      138.33; 160.0; 133.33; 2/3 x 180 = 120.0 MPa, which governs.
+    inputs:
+      material: custom_ferritic
+      tensile_strength: 415 MPa
+      yield_strength: 240 MPa
+      tensile_at_temperature: 400 MPa
+      yield_at_temperature: 180 MPa
+    expect:
+      results:
+        allowable_stress: {value: 120.0, unit: MPa, rel_tol: 1.0e-9}
+        hot_tensile_limit: {value: 133.3333, unit: MPa, rel_tol: 1.0e-6}
+      warnings: [governing_limit]
+  - id: P-107-B1
+    title: Grade B at the top of the tabulated range, with the graphitization note
+    kind: boundary
+    source: >-
+      450 °C = 842 °F, in the last tabulated step (up to 850 °F): 8.7 ksi = 59.98 MPa. The source page gives
+      59.9 MPa at 450 °C.
+    inputs:
+      material: a53_grade_b
+      temperature: {value: 450, unit: degC}
+    expect:
+      results:
+        allowable_stress: {value: 59.9844, unit: MPa, rel_tol: 1.0e-5}
+      warnings: [governing_limit, graphitization]
+  - id: P-107-R1
+    title: Temperature given for a material without a tabulated curve
+    kind: reject
+    source: "Stress against temperature is stored only for Grade B carbon steel; TP316 at 400 °C is refused."
+    inputs:
+      material: a312_tp316
+      temperature: {value: 400, unit: degC}
+    expect_error: out_of_scope
+  - id: P-107-R2
+    title: Grade B above the tabulated range
+    kind: reject
+    source: "The Grade B values end at 850 °F (454 °C); 500 °C is refused."
+    inputs:
+      material: a106_grade_b
+      temperature: {value: 500, unit: degC}
+    expect_error: out_of_scope
+  - id: P-107-R3
+    title: Custom material without strengths
+    kind: reject
+    source: "A custom material needs both room-temperature strengths."
+    inputs:
+      material: custom_ferritic
+    expect_error: missing_input

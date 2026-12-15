@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 122,
+    "available": 123,
     "hosted": 24,
     "planned": 0
   },
@@ -9962,6 +9962,248 @@
       "featured_case": "P-106-V1"
     },
     {
+      "id": "mechanical/P-107",
+      "name": "Allowable stress of pipe materials (ASME B31.3 basis)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Basic allowable stress S for metallic pipe on the time-independent ASME B31.3 basis: the lowest of one third of tensile strength and two thirds of yield strength, at room temperature and at temperature. Specified minimum strengths are stored for common A106, A53, API 5L, A333, A335 and A312 grades, and a tabulated stress against temperature for Grade B carbon steel.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "material",
+          "description": "Pipe material: ASTM A106 Grade A, B or C; A53 Grade B; API 5L Grade B, X42, X52, X60 or X65; A333 Grade 6; A335 P11, P22 or P91; A312 TP304, TP304L, TP316, TP316L or TP321; or a custom ferritic or austenitic material with strengths given.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "a106_grade_a",
+            "a106_grade_b",
+            "a106_grade_c",
+            "a53_grade_b",
+            "api_5l_grade_b",
+            "api_5l_x42",
+            "api_5l_x52",
+            "api_5l_x60",
+            "api_5l_x65",
+            "a333_grade_6",
+            "a335_p11",
+            "a335_p22",
+            "a335_p91",
+            "a312_tp304",
+            "a312_tp304l",
+            "a312_tp316",
+            "a312_tp316l",
+            "a312_tp321",
+            "custom_ferritic",
+            "custom_austenitic"
+          ]
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Specified minimum tensile strength at room temperature. Custom materials only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_T",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{T}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield strength at room temperature. Custom materials only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{y}"
+        },
+        {
+          "name": "tensile_at_temperature",
+          "description": "Tensile strength at the design temperature. Optional; adds the limit of one third of it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_Th",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{\\mathrm{Th}}"
+        },
+        {
+          "name": "yield_at_temperature",
+          "description": "Yield strength at the design temperature. Optional; adds the limit of two thirds of it, or 90 % for austenitic stainless steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_yh",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{\\mathrm{yh}}"
+        },
+        {
+          "name": "temperature",
+          "description": "Design temperature. Optional and only for Grade B carbon steel (A106, A53, API 5L): returns the tabulated stress at that temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowable_stress",
+          "description": "Basic allowable stress: the lowest limit that applies.",
+          "unit": "MPa",
+          "symbol": "S",
+          "symbol_latex": "S"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "tensile_limit",
+          "description": "One third of the room-temperature tensile strength.",
+          "unit": "MPa"
+        },
+        {
+          "name": "yield_limit",
+          "description": "Two thirds of the room-temperature yield strength.",
+          "unit": "MPa"
+        },
+        {
+          "name": "hot_tensile_limit",
+          "description": "One third of the tensile strength at temperature, when it is given.",
+          "unit": "MPa"
+        },
+        {
+          "name": "hot_yield_limit",
+          "description": "Two thirds (90 % for austenitic steel) of the yield strength at temperature, when it is given.",
+          "unit": "MPa"
+        },
+        {
+          "name": "tabulated_stress",
+          "description": "Tabulated allowable stress of Grade B carbon steel at the given temperature.",
+          "unit": "MPa"
+        },
+        {
+          "name": "tensile_strength_used",
+          "description": "Room-temperature tensile strength used.",
+          "unit": "MPa",
+          "symbol": "S_T",
+          "symbol_latex": "S_{T}"
+        },
+        {
+          "name": "yield_strength_used",
+          "description": "Room-temperature yield strength used.",
+          "unit": "MPa",
+          "symbol": "S_y",
+          "symbol_latex": "S_{y}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "S = min(S_T/3, S_Th/3, 2/3*S_y, f*S_yh)",
+          "latex": "S = \\min\\!\\left(\\frac{S_T}{3},\\ \\frac{S_{Th}}{3},\\ \\frac{2}{3}S_y,\\ f\\,S_{yh}\\right)"
+        },
+        {
+          "text": "f = 2/3; 0.9 for austenitic stainless steel",
+          "latex": "f = \\tfrac{2}{3};\\quad f = 0.9 \\text{ for austenitic stainless steel}"
+        },
+        {
+          "text": "Grade B carbon steel with T given: S = min(S, tabulated value at the next higher listed temperature)",
+          "latex": "\\text{Grade B carbon steel: } S = \\min\\!\\left(S,\\ S_{\\mathrm{tab}}(T)\\right)"
+        }
+      ],
+      "assumptions": [
+        "Time-independent basis only: the material is below its creep range.",
+        "Stored strengths are the specified minimums of the pipe specification at room temperature.",
+        "Without strengths at temperature the result is the room-temperature value, which the code table also gives up to roughly 200 °C for carbon steel and less for stainless steel."
+      ],
+      "limitations": [
+        "Creep-rate and stress-rupture criteria are not implemented, so at high temperature the result is above the code table value. Use the code table there.",
+        "Stress against temperature is tabulated only for Grade B carbon steel, from a public web page that does not name the code edition; no interpolation, the next higher listed temperature is used.",
+        "Strength minimums and the basis were not checked against the specifications or the current code.",
+        "Weld joint quality factor E and weld strength reduction factor W are applied elsewhere (mechanical/P-126); structural-grade, cast and bolting materials have other bases."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME B31.3 Process Piping, para. 302.3.2 (bases for design stresses) and Table A-1",
+          "license_status": "method_cited",
+          "note": "The time-independent basis (one third of tensile strength, two thirds of yield strength, at room temperature and at temperature, with 90 % of yield at temperature allowed for austenitic stainless steel) is written here from general knowledge of the code. The current edition was not read; paragraph numbers and any change to the factors should be checked against the edition that governs the job. The creep and rupture criteria of the same paragraph are not implemented."
+        },
+        {
+          "title": "Specified minimum tensile and yield strengths of ASTM A53, A106, A333, A312, A335 and API 5L pipe",
+          "license_status": "method_cited",
+          "note": "The strength minimums stored here are quoted from general knowledge of the specifications, in ksi as listed in ASME B31.3 Table A-1. The specifications themselves were not read. Check the certificate or the current specification before relying on a value."
+        },
+        {
+          "title": "Allowable stress of Grade B carbon steel pipe against temperature per ASME B31.3, as given by The Engineering ToolBox, 'Carbon Steel Pipes - Pressure and Temperature Ratings, Metric Units'",
+          "license_status": "method_cited",
+          "url": "https://www.engineeringtoolbox.com/astm-steel-pipes-pressure-temperature-d_742.html",
+          "note": "The page gives 137.8, 137.8, 130.2, 117.1, 115.7, 89.6, 74.4 and 59.9 MPa at -29 to 38, 205, 260, 350, 370, 400, 430 and 450 °C. These are 20.0, 20.0, 18.9, 17.0, 16.8, 13.0, 10.8 and 8.7 ksi, which this project takes to be the code's values at 100, 400, 500, 650, 700, 750, 800 and 850 °F (an inference from the rounding; the page does not say so). The page does not name the code edition, and newer editions may differ slightly. Table A-1 itself was not read. Because the page skips some of the code's temperature columns, no interpolation is done: the value at the next higher listed temperature is returned."
+        }
+      ],
+      "related": [
+        "mechanical/P-126",
+        "mechanical/P-201",
+        "mechanical/P-202",
+        "mechanical/P-604"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 3
+        },
+        "file": "validation/mechanical/P-107.yaml"
+      },
+      "group": "pipe-data",
+      "slug": "p-107-allowable-stress-basis",
+      "guidance": "Use this to get the basic allowable stress S for a wall thickness or stress check when the code table is not at hand. Pick the pipe grade, or give the strengths of a custom material. Add the yield and tensile strength at temperature when you have them. Above the creep range, and for final design, read Table A-1 of the governing code edition.",
+      "updated": "2026-12-15T08:32:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 62,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/62"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-107-V1"
+    },
+    {
       "id": "mechanical/P-110",
       "name": "Modulus of elasticity of piping materials by temperature",
       "version": "1.0.0",
@@ -10079,7 +10321,7 @@
       "group": "pipe-data",
       "slug": "p-110-elastic-modulus-temperature",
       "guidance": "Use this to get Young's modulus of a piping material at operating temperature, for thermal stress, flexibility and span calculations. Pick the material group and give the temperature. Temperatures outside the tabulated range of a material are refused, not extrapolated.",
-      "updated": "2026-12-15T08:25:07+00:00",
+      "updated": "2026-12-15T08:26:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -10258,7 +10500,7 @@
       "group": "pipe-data",
       "slug": "p-111-thermal-expansion-data",
       "guidance": "Use this to get the thermal expansion of carbon steel, stainless steel, copper or aluminium pipe between installation and operating temperature without looking up a coefficient. It returns the expansion per metre, the mean coefficient for P-601 and P-602, and the growth of a given run.",
-      "updated": "2026-12-15T08:25:07+00:00",
+      "updated": "2026-12-15T08:26:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -10407,7 +10649,7 @@
       "group": "pipe-data",
       "slug": "p-113-flange-pressure-rating",
       "guidance": "Use this to check a carbon steel flange class against design pressure and temperature, or to find the lowest class that is adequate. Give the temperature and either the class, the design pressure or both. Only ASME B16.5 material group 1.1 (A105, WCB, LF2) is covered so far; stainless steel flanges have lower ratings.",
-      "updated": "2026-12-15T08:25:07+00:00",
+      "updated": "2026-12-15T08:26:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -20704,7 +20946,7 @@
       "group": "pipe-supports",
       "slug": "p-702-support-spacing-table",
       "guidance": "Use this for a quick support spacing of ordinary steel pipe or copper tube from the usual table, by nominal size and service. With a run length it also gives the number of equal spans. For thin-wall, heavy, hot or draining lines, or where valves sit in the span, calculate with P-701.",
-      "updated": "2026-12-15T08:25:07+00:00",
+      "updated": "2026-12-15T08:26:55+00:00",
       "changes": [
         {
           "version": "1.0.0",

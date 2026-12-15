@@ -1347,6 +1347,21 @@ PIPING = {
             r"\varepsilon/d = \frac{\varepsilon}{d}",
         ],
     },
+    "mechanical/P-107": {
+        "group": "pipe-data",
+        "slug": "p-107-allowable-stress-basis",
+        "guidance": (
+            "Use this to get the basic allowable stress S for a wall thickness or stress check when the code "
+            "table is not at hand. Pick the pipe grade, or give the strengths of a custom material. Add the yield "
+            "and tensile strength at temperature when you have them. Above the creep range, and for final "
+            "design, read Table A-1 of the governing code edition."
+        ),
+        "formulas_latex": [
+            r"S = \min\!\left(\frac{S_T}{3},\ \frac{S_{Th}}{3},\ \frac{2}{3}S_y,\ f\,S_{yh}\right)",
+            r"f = \tfrac{2}{3};\quad f = 0.9 \text{ for austenitic stainless steel}",
+            r"\text{Grade B carbon steel: } S = \min\!\left(S,\ S_{\mathrm{tab}}(T)\right)",
+        ],
+    },
     "mechanical/P-110": {
         "group": "pipe-data",
         "slug": "p-110-elastic-modulus-temperature",
