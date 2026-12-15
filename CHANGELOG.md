@@ -42,10 +42,10 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/B-34` 1.0.0 · added · First release.
 - `mechanical/B-35` 1.0.0 · added · First release.
 - `mechanical/B-400` 1.0.0 · added · First release.
-- `mechanical/B-401` 1.0.0 · added · First release.
-- `mechanical/B-402` 1.0.0 · added · First release.
-- `mechanical/B-403` 1.0.0 · added · First release.
-- `mechanical/B-404` 1.0.0 · added · First release.
+- `mechanical/B-401` 1.0.0 · added · First release. ([#114](https://github.com/CalcBasis/calcbasis/pull/114))
+- `mechanical/B-402` 1.0.0 · added · First release. ([#114](https://github.com/CalcBasis/calcbasis/pull/114))
+- `mechanical/B-403` 1.0.0 · added · First release. ([#114](https://github.com/CalcBasis/calcbasis/pull/114))
+- `mechanical/B-404` 1.0.0 · added · First release. ([#114](https://github.com/CalcBasis/calcbasis/pull/114))
 - `mechanical/B-50` 1.0.0 · added · First release. ([#30](https://github.com/CalcBasis/calcbasis/pull/30))
 - `mechanical/B-51` 1.0.0 · added · First release. ([#30](https://github.com/CalcBasis/calcbasis/pull/30))
 - `mechanical/B-52` 1.0.0 · added · First release. ([#31](https://github.com/CalcBasis/calcbasis/pull/31))
