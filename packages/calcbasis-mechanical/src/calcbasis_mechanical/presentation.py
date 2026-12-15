@@ -52,6 +52,16 @@ GROUPS = {
         "description": "Thermal growth, restrained thermal loads, pressure stresses, the ASME B31.3 sustained and "
         "displacement stress checks with their factors, and hand methods for expansion legs and loops.",
     },
+    "pipe-supports": {
+        "name": "Pipe supports and spans",
+        "description": "Spans between pipe supports by bending stress and deflection, and the loads the "
+        "supports carry.",
+    },
+    "insulation": {
+        "name": "Pipe insulation and heat loss",
+        "description": "Heat loss from bare and insulated pipes, surface temperatures, and insulation thickness "
+        "for personnel protection.",
+    },
 }
 
 # Symbols whose plain-text form does not follow the base_subscript pattern.
@@ -87,6 +97,9 @@ SYMBOLS = {
     "P_Tp": r"P_{T,p}",
     "T_min": r"T_{\min}",
     "SE": r"SE",
+    "δ_allow": r"\delta_{\mathrm{allow}}",
+    "L_δ": r"L_{\delta}",
+    "T_lim": r"T_{\mathrm{lim}}",
     "ΔL": r"\Delta L",
     "ΔT": r"\Delta T",
     "Δ": r"\Delta",
@@ -2027,6 +2040,74 @@ PIPING = {
         "formulas_latex": [
             r"H = \sqrt{\frac{3\,E\,D\,\Delta}{S_A}} \quad (\text{L-bend, Z-bend})",
             r"H = \sqrt{\frac{1.5\,E\,D\,\Delta}{S_A}};\quad W = (W/H)\,H \quad (\text{U-loop})",
+        ],
+    },
+    "mechanical/P-701": {
+        "group": "pipe-supports",
+        "slug": "p-701-allowable-pipe-span",
+        "guidance": (
+            "Use this to space the supports of a straight horizontal pipe run. Give the total weight per metre "
+            "(pipe, contents and insulation), the bending stress you allow for weight and the sag you accept. "
+            "It returns the span by each limit and the smaller one. Put extra supports next to valves and "
+            "other heavy items, which this does not include."
+        ),
+        "formulas_latex": [
+            r"M = c_M\,w\,L^2;\quad \delta = \frac{c_\delta\,w\,L^4}{E\,I}",
+            r"L_S = \sqrt{\frac{S_b\,Z}{c_M\,w}}",
+            r"L_\delta = \left(\frac{\delta_{\mathrm{allow}}\,E\,I}{c_\delta\,w}\right)^{1/4}",
+            r"L = \min(L_S,\,L_\delta)",
+            r"(c_M,\,c_\delta) = \left(\tfrac{1}{8},\tfrac{5}{384}\right),\ \left(\tfrac{1}{10},\tfrac{3}{384}\right),\ "
+            r"\left(\tfrac{1}{12},\tfrac{1}{384}\right)",
+        ],
+    },
+    "mechanical/P-801": {
+        "group": "insulation",
+        "slug": "p-801-bare-pipe-heat-loss",
+        "guidance": (
+            "Use this for the heat lost by an uninsulated horizontal pipe whose surface temperature you know, "
+            "indoors or in wind. The emissivity of the surface must be given because radiation is often half "
+            "the loss. For an insulated pipe use P-802."
+        ),
+        "formulas_latex": [
+            r"T_f = \frac{T_s + T_a}{2};\quad Ra = \frac{g\,|T_s - T_a|\,D^3\,Pr}{T_f\,\nu^2};\quad Re = \frac{v\,D}{\nu}",
+            r"Nu_n = \left\{0.60 + \frac{0.387\,Ra^{1/6}}{\left[1 + (0.559/Pr)^{9/16}\right]^{8/27}}\right\}^2",
+            r"Nu_f = 0.3 + \frac{0.62\,Re^{1/2}\,Pr^{1/3}}{\left[1 + (0.4/Pr)^{2/3}\right]^{1/4}}"
+            r"\left[1 + \left(\frac{Re}{282000}\right)^{5/8}\right]^{4/5}",
+            r"h_c = \left(Nu_n^4 + Nu_f^4\right)^{1/4}\,\frac{k}{D}",
+            r"h_r = \varepsilon\,\sigma\,(T_s^2 + T_a^2)(T_s + T_a)",
+            r"q_l = \pi\,D\,(h_c + h_r)\,(T_s - T_a)",
+        ],
+    },
+    "mechanical/P-802": {
+        "group": "insulation",
+        "slug": "p-802-insulated-pipe-heat-loss",
+        "guidance": (
+            "Use this for the heat loss per metre and the outer surface temperature of an insulated pipe, hot "
+            "or cold, with one or two insulation layers. Give the conductivity at the mean insulation "
+            "temperature and the emissivity of the outer finish. Fittings, supports and wet insulation lose "
+            "extra heat that is not included."
+        ),
+        "formulas_latex": [
+            r"D_o = D + 2\,(s + s_2)",
+            r"R = \frac{\ln\!\left(\frac{D + 2s}{D}\right)}{2\pi k} + \frac{\ln\!\left(\frac{D_o}{D + 2s}\right)}{2\pi k_2}",
+            r"q_l = \frac{T_p - T_s}{R} = \pi\,D_o\,h\,(T_s - T_a)",
+            r"h = h_c + h_r \quad (\text{surface model of P-801 at } T_s)",
+            r"T_i = T_p - q_l\,\frac{\ln\!\left(\frac{D + 2s}{D}\right)}{2\pi k}",
+        ],
+    },
+    "mechanical/P-803": {
+        "group": "insulation",
+        "slug": "p-803-personnel-protection-insulation",
+        "guidance": (
+            "Use this for the insulation thickness that keeps the outside of a hot pipe cool enough to touch, "
+            "60 °C unless you give another limit. Use the highest air temperature and still air. Bright metal "
+            "cladding needs noticeably more thickness than a painted finish. Round the result up to a "
+            "commercial thickness."
+        ),
+        "formulas_latex": [
+            r"T_s(s) = T_{\mathrm{lim}},\quad D_o = D + 2s",
+            r"\frac{2\pi k\,(T_p - T_s)}{\ln(D_o/D)} = \pi\,D_o\,h\,(T_s - T_a)",
+            r"h = h_c + h_r \quad (\text{surface model of P-801 at } T_s)",
         ],
     },
 }

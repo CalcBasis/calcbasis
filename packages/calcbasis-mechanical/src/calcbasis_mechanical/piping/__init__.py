@@ -50,4 +50,8 @@ from . import (  # noqa: F401
     p612_simplified_flexibility_check,
     p613_guided_cantilever,
     p614_expansion_loop_sizing,
+    p701_allowable_span,
+    p801_bare_pipe_heat_loss,
+    p802_insulated_pipe_heat_loss,
+    p803_personnel_protection_thickness,
 )
