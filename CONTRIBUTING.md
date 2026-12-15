@@ -40,6 +40,11 @@ changing a calculation, regenerate them and commit the result (CI fails if they 
 uv run python -m calcbasis.catalog --pack calcbasis_mechanical --cases validation
 ```
 
+A new calculation also needs an entry in `packages/calcbasis-mechanical/src/calcbasis_mechanical/presentation.py`:
+its group, a URL slug (the lowercase id plus two to four words; a slug is permanent once merged), a few
+sentences of guidance on when to use it, and LaTeX for each formula. CI checks that the LaTeX renders in
+KaTeX. The fields of `catalog.json` are described in [docs/catalog-schema.md](docs/catalog-schema.md).
+
 ## Contributor License Agreement
 
 CalcBasis is open core and dual licensed, which requires that the project holds the rights to

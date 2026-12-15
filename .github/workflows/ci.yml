@@ -72,6 +72,8 @@ jobs:
       - run: npm ci
       - run: npx wrangler types
       - run: npm run typecheck
+      - name: LaTeX in catalog.json renders in KaTeX
+        run: node ../../scripts/check_katex.mjs
       - name: MCP smoke test against a mock engine
         run: |
           npx wrangler dev -c wrangler.jsonc -c test/mock-engine/wrangler.jsonc --port 8787 > /tmp/gateway.log 2>&1 &

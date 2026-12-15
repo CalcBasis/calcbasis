@@ -5,13 +5,28 @@ they cannot drift from the code (PRD section 11.5). CI runs this module with ``-
 
     python -m calcbasis.catalog --pack calcbasis_mechanical --cases validation \\
         --json catalog.json --markdown CATALOG.md [--check]
+
+Schema version 2 adds what a website needs to give every calculation its own page: a ``group``, a
+stable ``slug``, an ``updated`` date, LaTeX for formulas and symbols, hand-written ``guidance`` and a
+``featured_case``. A domain pack supplies these in a module attribute ``CATALOG_PRESENTATION``::
+
+    {"groups": {key: {"name": ..., "description": ...}},
+     "calculations": {id: {"group": key, "slug": ..., "guidance": ..., "formulas_latex": [...],
+                           "featured_case": optional case id, "symbols_latex": optional {symbol: latex}}}}
+
+``updated`` comes from git (the last commit that touched the source file or the case file; the time of
+generation for files with uncommitted changes), so ``--check`` does not compare it.
 """
 
 from __future__ import annotations
 
 import argparse
+import datetime
 import importlib
+import inspect
 import json
+import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -19,21 +34,133 @@ from typing import Any
 from ._version import ENGINE_VERSION
 from .registry import Registry, default_registry
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 TIERS = {
     "open": "Open source (AGPL-3.0). Runs in the self-hosted engine and in the cloud service.",
     "cloud": "Closed source. Offered through the CalcBasis cloud service.",
     "enterprise": "Closed source. Offered in the enterprise edition or private deployment package.",
 }
 _REQUIRED_AVAILABLE = ("summary", "inputs", "outputs", "formulas", "assumptions", "limitations", "sources")
+_SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+_FEATURED_KINDS = ("hand_calculation", "published")
+
+_GREEK = {
+    "α": r"\alpha", "β": r"\beta", "γ": r"\gamma", "δ": r"\delta", "θ": r"\theta", "μ": r"\mu", "ν": r"\nu",
+    "ρ": r"\rho", "σ": r"\sigma", "τ": r"\tau", "φ": r"\varphi", "Φ": r"\Phi", "Δ": r"\Delta", "Ω": r"\Omega",
+    "π": r"\pi", "⊥": r"\perp", "∥": r"\parallel",
+}  # fmt: skip
 
 
-def build(registry: Registry | None = None, cases: list[Any] | None = None, cases_root: Path | None = None) -> dict:
-    """Assemble the catalog. ``cases`` are verification cases from :mod:`calcbasis.validation`."""
+def _latex_token(token: str) -> str:
+    """One part of a symbol: a single letter stays italic, a word becomes upright."""
+    if token in ("max", "min"):
+        return "\\" + token
+    if len(token) == 1:
+        return _GREEK.get(token, token)
+    if all(ch in _GREEK for ch in token):
+        return " ".join(_GREEK[ch] for ch in token)
+    return r"\mathrm{" + "".join(_GREEK.get(ch, ch) for ch in token) + "}"
+
+
+def symbol_to_latex(symbol: str) -> str:
+    """LaTeX for a plain-text symbol such as ``F_v,Rd``, ``γ_M2`` or ``d2``.
+
+    Symbols that do not follow the ``base_subscript`` pattern get an explicit entry in the pack's
+    ``symbols_latex`` table instead.
+    """
+    if "_" in symbol:
+        base, sub = symbol.split("_", 1)
+        return _latex_token(base) + "_{" + ",".join(_latex_token(part) for part in sub.split(",")) + "}"
+    trailing = re.fullmatch(r"(\D)(\d+)", symbol)
+    if trailing:
+        return f"{_latex_token(trailing.group(1))}_{{{trailing.group(2)}}}"
+    return _latex_token(symbol)
+
+
+def _add_symbol_latex(items: list[dict[str, Any]], table: dict[str, str]) -> None:
+    for item in items:
+        if "symbol" in item:
+            item["symbol_latex"] = table.get(item["symbol"]) or symbol_to_latex(item["symbol"])
+        _add_symbol_latex(item.get("row_fields", []), table)
+
+
+class _GitDates:
+    """Last-modified time of files, from git. Returns None outside a git checkout."""
+
+    def __init__(self, root: Path | None) -> None:
+        self.root = root
+        self.now = datetime.datetime.now(datetime.UTC).replace(microsecond=0).isoformat()
+        self.cache: dict[Path, str | None] = {}
+
+    def _git(self, *args: str) -> str | None:
+        try:
+            done = subprocess.run(
+                ["git", *args], cwd=self.root, capture_output=True, text=True, timeout=20, check=False
+            )
+        except (OSError, subprocess.SubprocessError):
+            return None
+        return done.stdout.strip() if done.returncode == 0 else None
+
+    def of(self, path: Path) -> str | None:
+        if self.root is None or not path.is_file():
+            return None
+        if path not in self.cache:
+            dirty = self._git("status", "--porcelain", "--", str(path))
+            if dirty is None:
+                self.cache[path] = None
+            elif dirty:
+                self.cache[path] = self.now
+            else:
+                stamp = self._git("log", "-1", "--format=%cI", "--", str(path))
+                self.cache[path] = (
+                    datetime.datetime.fromisoformat(stamp).astimezone(datetime.UTC).isoformat() if stamp else None
+                )
+        return self.cache[path]
+
+    def latest(self, paths: list[Path]) -> str | None:
+        stamps = [stamp for stamp in (self.of(path) for path in paths) if stamp]
+        if not stamps:
+            return None
+        return max(stamps, key=datetime.datetime.fromisoformat)
+
+
+def _source_file(obj: Any) -> Path | None:
+    try:
+        found = inspect.getsourcefile(obj)
+    except TypeError:
+        return None
+    return Path(found) if found else None
+
+
+def build(
+    registry: Registry | None = None,
+    cases: list[Any] | None = None,
+    cases_root: Path | None = None,
+    presentation: dict[str, Any] | None = None,
+    planned_source: Path | None = None,
+) -> dict:
+    """Assemble the catalog. ``cases`` are verification cases from :mod:`calcbasis.validation`.
+
+    ``presentation`` is the merged ``CATALOG_PRESENTATION`` of the packs; ``planned_source`` is the file
+    that registers the catalog-only entries (used for their ``updated`` date).
+    """
     reg = registry or default_registry
+    shown = presentation or {}
+    per_calc: dict[str, dict[str, Any]] = shown.get("calculations", {})
+    dates = _GitDates(cases_root)
     by_calc: dict[str, list[Any]] = {}
     for case in cases or []:
         by_calc.setdefault(case.calculation, []).append(case)
+
+    def present(entry: dict[str, Any], files: list[Path]) -> dict[str, Any]:
+        extra = per_calc.get(entry["id"], {})
+        for key in ("group", "slug", "guidance"):
+            if extra.get(key):
+                entry[key] = extra[key]
+        updated = dates.latest(files)
+        if updated:
+            entry["updated"] = updated
+        return extra
 
     entries: list[dict[str, Any]] = []
     for calc in reg.latest():
@@ -48,13 +175,35 @@ def build(registry: Registry | None = None, cases: list[Any] | None = None, case
         if have and cases_root is not None:
             verification["file"] = have[0].path.resolve().relative_to(cases_root.resolve()).as_posix()
         entry["verification"] = verification
+        files = [path for path in (_source_file(calc.formula), have[0].path if have else None) if path]
+        extra = present(entry, files)
+        latex = list(extra.get("formulas_latex", []))
+        entry["formulas"] = [
+            {"text": text, "latex": latex[i] if i < len(latex) else ""} for i, text in enumerate(entry["formulas"])
+        ]
+        entry["formulas_latex_count"] = len(latex)
+        table = extra.get("symbols_latex", {})
+        for key in ("inputs", "outputs", "intermediates"):
+            _add_symbol_latex(entry[key], table)
+        featured = extra.get("featured_case")
+        if not featured:
+            for kind in _FEATURED_KINDS:
+                featured = next((case.id for case in have if case.kind == kind), None)
+                if featured:
+                    break
+        if featured:
+            entry["featured_case"] = featured
         entries.append(entry)
-    entries.extend(planned.describe() for planned in reg.planned())
+    for planned in reg.planned():
+        entry = planned.describe()
+        present(entry, [planned_source] if planned_source else [])
+        entries.append(entry)
     entries.sort(key=lambda e: e["id"])
     return {
         "schema_version": SCHEMA_VERSION,
         "engine_version": ENGINE_VERSION,
         "tiers": TIERS,
+        "groups": shown.get("groups", {}),
         "counts": {
             "available": sum(e["availability"] == "available" for e in entries),
             "hosted": sum(e["availability"] == "hosted" for e in entries),
@@ -64,12 +213,39 @@ def build(registry: Registry | None = None, cases: list[Any] | None = None, case
     }
 
 
+def without_dates(catalog: dict) -> dict:
+    """The catalog without the ``updated`` dates, which depend on git history and not on the code."""
+    return {
+        **catalog,
+        "calculations": [{k: v for k, v in entry.items() if k != "updated"} for entry in catalog["calculations"]],
+    }
+
+
 def problems(catalog: dict) -> list[str]:
     """Catalog entries with missing fields. An incomplete entry must not be published."""
     found: list[str] = []
+    groups = catalog.get("groups", {})
+    for key, group in groups.items():
+        if not group.get("name") or not group.get("description"):
+            found.append(f"group {key!r} needs a name and a description")
+    slugs: dict[str, str] = {}
     for entry in catalog["calculations"]:
         if entry["tier"] not in TIERS:
             found.append(f"{entry['id']}: unknown tier {entry['tier']!r}")
+        if groups:
+            if entry.get("group") not in groups:
+                found.append(f"{entry['id']}: group {entry.get('group')!r} is not in the groups table")
+            slug = entry.get("slug", "")
+            words = slug.split("-")
+            prefix = entry["id"].split("/", 1)[-1].lower()
+            extra_words = len(words) - len(prefix.split("-"))
+            if not _SLUG.match(slug) or not slug.startswith(prefix + "-") or not 2 <= extra_words <= 4:
+                found.append(f"{entry['id']}: slug {slug!r} must be {prefix!r} plus 2 to 4 lowercase words")
+            elif slug in slugs:
+                found.append(f"{entry['id']}: slug {slug!r} is already used by {slugs[slug]}")
+            slugs[slug] = entry["id"]
+            if len(entry.get("guidance", "")) < 60:
+                found.append(f"{entry['id']}: guidance is missing")
         if entry["availability"] != "available":
             if not entry.get("summary") or not entry.get("methods"):
                 found.append(f"{entry['id']}: a catalog-only entry needs a summary and its methods")
@@ -82,6 +258,14 @@ def problems(catalog: dict) -> list[str]:
                 found.append(f"{entry['id']}: input {param['name']!r} has no description")
         if not entry["verification"]["cases"]:
             found.append(f"{entry['id']}: no verification cases")
+        if groups:
+            if entry.get("formulas_latex_count") != len(entry["formulas"]):
+                found.append(
+                    f"{entry['id']}: {len(entry['formulas'])} formulas but "
+                    f"{entry.get('formulas_latex_count')} LaTeX entries"
+                )
+            if not entry.get("featured_case"):
+                found.append(f"{entry['id']}: no hand_calculation or published case to feature")
     return found
 
 
@@ -157,6 +341,7 @@ def render_markdown(catalog: dict) -> str:
                 f"Tier `{entry['tier']}` · {status}",
                 "",
                 entry["summary"],
+                *(["", "When to use: " + entry["guidance"]] if entry.get("guidance") else []),
                 "",
                 "Methods: " + " ".join(entry["methods"]),
             ]
@@ -170,6 +355,7 @@ def render_markdown(catalog: dict) -> str:
             f"Tier `{entry['tier']}` · version {entry['version']} · {review}",
             "",
             entry["summary"],
+            *(["", "When to use: " + entry["guidance"]] if entry.get("guidance") else []),
             "",
             "**Inputs**",
             "",
@@ -187,7 +373,7 @@ def render_markdown(catalog: dict) -> str:
             lines.append(
                 f"| `{out['name']}` | {'—' if out['unit'] == '1' else _cell(out['unit'])} | {_cell(out['description'])} |"
             )
-        lines += ["", "**Formulas**", "", *(f"- `{formula}`" for formula in entry["formulas"])]
+        lines += ["", "**Formulas**", "", *(f"- `{formula['text']}`" for formula in entry["formulas"])]
         lines += ["", "**Assumptions**", "", *(f"- {text}" for text in entry["assumptions"])]
         lines += ["", "**Limitations**", "", *(f"- {text}" for text in entry["limitations"])]
         if entry["applicability_checks"]:
@@ -226,29 +412,44 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--check", action="store_true", help="fail if the files on disk are out of date")
     args = parser.parse_args(argv)
 
-    for module in args.pack:
-        importlib.import_module(module)
+    presentation: dict[str, Any] = {"groups": {}, "calculations": {}}
+    planned_source = None
+    for name in args.pack:
+        module = importlib.import_module(name)
+        extra = getattr(module, "CATALOG_PRESENTATION", None)
+        if extra:
+            presentation["groups"].update(extra.get("groups", {}))
+            presentation["calculations"].update(extra.get("calculations", {}))
+        planned_module = getattr(module, "planned", None)
+        if planned_module is not None and planned_source is None:
+            planned_source = _source_file(planned_module)
     cases = None
     if args.cases:
         from . import validation
 
         cases = validation.load_cases(args.cases)
-    catalog = build(cases=cases, cases_root=Path.cwd())
+    catalog = build(cases=cases, cases_root=Path.cwd(), presentation=presentation, planned_source=planned_source)
     found = problems(catalog)
+    for entry in catalog["calculations"]:
+        entry.pop("formulas_latex_count", None)
     for problem in found:
         print(f"CATALOG  {problem}")
-    outputs = {
-        Path(args.json_path): json.dumps(catalog, indent=2, ensure_ascii=False) + "\n",
-        Path(args.markdown_path): render_markdown(catalog),
-    }
+    json_path, markdown_path = Path(args.json_path), Path(args.markdown_path)
     stale = []
-    for path, text in outputs.items():
-        if args.check:
-            if not path.exists() or path.read_text(encoding="utf-8") != text:
-                stale.append(str(path))
-        else:
-            path.write_text(text, encoding="utf-8")
-            print(f"wrote {path}")
+    if args.check:
+        try:
+            on_disk = json.loads(json_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            on_disk = None
+        if on_disk is None or without_dates(on_disk) != without_dates(catalog):
+            stale.append(str(json_path))
+        if not markdown_path.exists() or markdown_path.read_text(encoding="utf-8") != render_markdown(catalog):
+            stale.append(str(markdown_path))
+    else:
+        json_path.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        markdown_path.write_text(render_markdown(catalog), encoding="utf-8")
+        print(f"wrote {json_path}")
+        print(f"wrote {markdown_path}")
     for path in stale:
         print(f"CATALOG  {path} is out of date. Regenerate it with: python -m calcbasis.catalog "
               + " ".join(f"--pack {m}" for m in args.pack) + (f" --cases {args.cases}" if args.cases else ""))  # fmt: skip

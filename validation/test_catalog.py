@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-import calcbasis_mechanical  # noqa: F401  (registers the pack)
+import calcbasis_mechanical
 from calcbasis import catalog, validation
 
 ROOT = Path(__file__).parent.parent
@@ -11,7 +11,12 @@ REGENERATE = "uv run python -m calcbasis.catalog --pack calcbasis_mechanical --c
 
 
 def _catalog():
-    return catalog.build(cases=validation.load_cases(ROOT / "validation"), cases_root=ROOT)
+    return catalog.build(
+        cases=validation.load_cases(ROOT / "validation"),
+        cases_root=ROOT,
+        presentation=calcbasis_mechanical.CATALOG_PRESENTATION,
+        planned_source=Path(calcbasis_mechanical.planned.__file__),
+    )
 
 
 def test_catalog_entries_are_complete():
@@ -20,7 +25,11 @@ def test_catalog_entries_are_complete():
 
 def test_committed_catalog_is_up_to_date():
     built = _catalog()
-    assert json.loads((ROOT / "catalog.json").read_text(encoding="utf-8")) == built, f"Run: {REGENERATE}"
+    for entry in built["calculations"]:
+        entry.pop("formulas_latex_count", None)
+    on_disk = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+    # "updated" comes from git history, not from the code, so it is not compared.
+    assert catalog.without_dates(on_disk) == catalog.without_dates(built), f"Run: {REGENERATE}"
     assert (ROOT / "CATALOG.md").read_text(encoding="utf-8") == catalog.render_markdown(built), f"Run: {REGENERATE}"
 
 
@@ -33,3 +42,64 @@ def test_catalog_lists_closed_tier_calculations_without_details():
     available = entries["mechanical/W-03"]
     assert available["availability"] == "available" and available["verification"]["cases"] >= 3
     assert available["verification"]["file"] == "validation/mechanical/W-03.yaml"
+
+
+def test_schema_2_fields_for_the_website():
+    built = _catalog()
+    assert built["schema_version"] == 2
+    assert set(built["groups"]) == {"bolted-joints", "welds"}
+    entries = {e["id"]: e for e in built["calculations"]}
+    slugs = [e["slug"] for e in entries.values()]
+    assert len(set(slugs)) == len(slugs)
+    long_form = entries["mechanical/B-02-long"]
+    assert long_form["slug"] == "b-02-long-torque-preload" and long_form["group"] == "bolted-joints"
+    assert long_form["formulas"][0]["text"].startswith("T = F") and "\\frac" in long_form["formulas"][0]["latex"]
+    assert long_form["featured_case"] == "B-02L-V1"
+    symbols = {p["symbol"]: p["symbol_latex"] for p in long_form["inputs"] if "symbol" in p}
+    assert symbols["μ_th"] == "\\mu_{\\mathrm{th}}"
+    hosted = entries["mechanical/B-14"]
+    assert hosted["group"] == "bolted-joints" and hosted["guidance"] and "formulas" not in hosted
+
+
+def test_published_slugs_never_change():
+    """A slug is a public URL. Add new ones here; never edit or remove a line."""
+    frozen = {
+        "mechanical/B-01": "b-01-metric-thread-geometry",
+        "mechanical/B-02-long": "b-02-long-torque-preload",
+        "mechanical/B-02-short": "b-02-short-nut-factor-torque",
+        "mechanical/B-03": "b-03-preload-scatter",
+        "mechanical/B-04": "b-04-joint-stiffness-load-factor",
+        "mechanical/B-05": "b-05-bolt-working-stress",
+        "mechanical/B-06": "b-06-separation-and-slip",
+        "mechanical/B-07": "b-07-thread-stripping",
+        "mechanical/B-08": "b-08-bolt-fatigue",
+        "mechanical/B-09": "b-09-bolt-group-loads",
+        "mechanical/B-10": "b-10-property-class-strength",
+        "mechanical/B-12": "b-12-bolt-shear-bearing",
+        "mechanical/B-13": "b-13-preload-loss-in-service",
+        "mechanical/B-14": "b-14-bolted-joint-check",
+        "mechanical/B-15": "b-15-unified-inch-thread",
+        "mechanical/B-16": "b-16-tightening-stress",
+        "mechanical/B-17": "b-17-head-bearing-pressure",
+        "mechanical/B-18": "b-18-tension-shear-interaction",
+        "mechanical/B-19": "b-19-eurocode-bolt-resistance",
+        "mechanical/B-20": "b-20-turn-angle-preload",
+        "mechanical/B-21": "b-21-hole-spacing-bearing",
+        "mechanical/W-01": "w-01-fillet-weld-throat",
+        "mechanical/W-02": "w-02-weld-group-properties",
+        "mechanical/W-03": "w-03-weld-group-stress",
+        "mechanical/W-04": "w-04-directional-method",
+        "mechanical/W-05": "w-05-butt-weld-stress",
+        "mechanical/W-06": "w-06-fillet-weld-sizing",
+        "mechanical/W-07": "w-07-carbon-equivalent-preheat",
+        "mechanical/W-08": "w-08-weld-fatigue-fat-class",
+        "mechanical/W-09": "w-09-weld-fatigue-spectrum",
+        "mechanical/W-10": "w-10-simplified-method",
+        "mechanical/W-11": "w-11-aisc-fillet-strength",
+        "mechanical/W-12": "w-12-fillet-weld-rules",
+        "mechanical/W-14": "w-14-heat-input-cooling-time",
+        "mechanical/W-15": "w-15-weld-metal-quantity",
+    }
+    slugs = {e["id"]: e["slug"] for e in _catalog()["calculations"]}
+    for calc_id, slug in frozen.items():
+        assert slugs[calc_id] == slug, f"{calc_id}: the slug is a public URL and must stay {slug!r}"
