@@ -5101,7 +5101,7 @@ Related: `mechanical/P-602`, `mechanical/P-613`, `mechanical/P-614`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#58](https://github.com/CalcBasis/calcbasis/pull/58))
 
 ## mechanical/P-602
 
@@ -5159,7 +5159,7 @@ Related: `mechanical/P-601`, `mechanical/P-603`, `mechanical/P-613`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#58](https://github.com/CalcBasis/calcbasis/pull/58))
 
 ## mechanical/P-603
 
@@ -5213,7 +5213,7 @@ Related: `mechanical/P-208`, `mechanical/P-606`, `mechanical/P-602`, `mechanical
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#58](https://github.com/CalcBasis/calcbasis/pull/58))
 
 ## mechanical/P-604
 
@@ -5269,7 +5269,7 @@ Related: `mechanical/P-605`, `mechanical/P-606`, `mechanical/P-612`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#58](https://github.com/CalcBasis/calcbasis/pull/58))
 
 ## mechanical/P-605
 
@@ -5336,7 +5336,7 @@ Related: `mechanical/P-604`, `mechanical/P-607`, `mechanical/P-606`, `mechanical
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#58](https://github.com/CalcBasis/calcbasis/pull/58))
 
 ## mechanical/P-606
 
@@ -5406,7 +5406,7 @@ Related: `mechanical/P-604`, `mechanical/P-605`, `mechanical/P-603`, `mechanical
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#58](https://github.com/CalcBasis/calcbasis/pull/58))
 
 ## mechanical/P-607
 
@@ -5473,7 +5473,7 @@ Related: `mechanical/P-605`, `mechanical/P-606`, `mechanical/P-211`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#58](https://github.com/CalcBasis/calcbasis/pull/58))
 
 ## mechanical/P-612
 
@@ -5531,7 +5531,7 @@ Related: `mechanical/P-604`, `mechanical/P-601`, `mechanical/P-613`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#58](https://github.com/CalcBasis/calcbasis/pull/58))
 
 ## mechanical/P-613
 
@@ -5591,7 +5591,7 @@ Related: `mechanical/P-601`, `mechanical/P-604`, `mechanical/P-614`, `mechanical
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#58](https://github.com/CalcBasis/calcbasis/pull/58))
 
 ## mechanical/P-614
 
@@ -5649,7 +5649,7 @@ Related: `mechanical/P-613`, `mechanical/P-601`, `mechanical/P-604`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#58](https://github.com/CalcBasis/calcbasis/pull/58))
 
 ## mechanical/W-01
 
