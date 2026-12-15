@@ -57,7 +57,7 @@ const letters = ['A', 'B', 'C', 'D', 'E'];
     {s.scope.items.map((item) => (
       <li>
         <ScopeIcon name={item.icon} /><h3>{item.title}</h3><p>{item.text}</p>
-        {'group' in item && <p class="card-link"><a href={groupUrl('mechanical', item.group)}>{s.scope.link(inGroup('mechanical', item.group).length, groups[item.group].name)}</a></p>}
+        {('groups' in item ? item.groups : 'group' in item ? [item.group] : []).map((g) => <p class="card-link"><a href={groupUrl('mechanical', g)}>{s.scope.link(inGroup('mechanical', g).length, groups[g].name)}</a></p>)}
       </li>
     ))}
   </ul>

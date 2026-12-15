@@ -462,4 +462,29 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { d: 'd', Q: 'Q', K: 'K', dp: 'Δ p' },
     caption: 'The pressure drop is the loss the valve causes. The flow coefficients and the resistance coefficient describe the same loss in different units.',
   },
+  'mechanical/P-201': {
+    figure: 'pipe-section', title: 'Pipe cross section',
+    labels: { D: 'D', t: 't' },
+    caption: 'The pressure design thickness is found from the outside diameter; allowances and the mill tolerance are then added to reach the thickness to order.',
+  },
+  'mechanical/P-202': {
+    figure: 'pipe-section', title: 'Pipe cross section',
+    labels: { D: 'D', t: 't' },
+    caption: 'The allowable pressure is found from the outside diameter and the wall that remains after allowances and mill tolerance are taken off.',
+  },
+  'mechanical/P-208': {
+    figure: 'pipe-section', title: 'Pipe cross section',
+    labels: { D: 'D', t: 't' },
+    caption: 'Internal pressure stretches the wall around the circumference. The Barlow formula takes that hoop stress as uniform through the wall and uses the outside diameter.',
+  },
+  'mechanical/P-209': {
+    figure: 'pipe-section', title: 'Pipe cross section',
+    labels: { D: 'D', t: 't' },
+    caption: 'In a thick wall the hoop stress is not uniform: it is highest at the bore and falls towards the outside surface.',
+  },
+  'mechanical/P-227': {
+    figure: 'pipe-section', title: 'Pipe cross section',
+    labels: { D: 'D', t: 't' },
+    caption: 'The test pressure is checked against yield using the outside diameter and the wall thickness.',
+  },
 };
