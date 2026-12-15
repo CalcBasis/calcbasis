@@ -1,0 +1,67 @@
+calculation: mechanical/P-207
+cases:
+  - id: P-207-V1
+    title: DN200 seamless pipe (219 mm) at 4 MPa
+    kind: hand_calculation
+    source: >-
+      t = 4 x 219/(2 x (130 x 1 x 1 + 4 x 0.4)) = 876/263.2 = 3.3283 mm. t_d = 3.3283 + 1.5 = 4.8283 mm.
+      t_n ≥ 4.8283/0.875 = 5.5180 mm, so a 6 mm wall is the next standard size.
+    inputs:
+      design_pressure: {value: 4, unit: MPa}
+      outside_diameter: {value: 219, unit: mm}
+      allowable_stress: {value: 130, unit: MPa}
+      weld_joint_factor: 1
+      allowances: {value: 1.5, unit: mm}
+      negative_tolerance: 0.125
+    expect:
+      no_warnings: true
+      results:
+        calculated_thickness: {value: 3.3283, unit: mm, rel_tol: 1.0e-4}
+        design_thickness: {value: 4.8283, unit: mm, rel_tol: 1.0e-4}
+        minimum_nominal_thickness: {value: 5.5180, unit: mm, rel_tol: 1.0e-4}
+  - id: P-207-V2
+    title: Welded pipe with joint factor 0.8
+    kind: hand_calculation
+    source: >-
+      t = 1.6 x 426/(2 x (113 x 0.8 + 1.6 x 0.4)) = 681.6/182.08 = 3.7434 mm; t_d = 3.7434 + 1 = 4.7434 mm;
+      with no negative tolerance t_n = 4.7434 mm.
+    inputs:
+      design_pressure: {value: 1.6, unit: MPa}
+      outside_diameter: {value: 426, unit: mm}
+      allowable_stress: {value: 113, unit: MPa}
+      weld_joint_factor: 0.8
+      allowances: {value: 1, unit: mm}
+      negative_tolerance: 0
+    expect:
+      results:
+        calculated_thickness: {value: 3.7434, unit: mm, rel_tol: 1.0e-4}
+        minimum_nominal_thickness: {value: 4.7434, unit: mm, rel_tol: 1.0e-4}
+  - id: P-207-B1
+    title: Just below the D/6 and 0.385 limits
+    kind: boundary
+    source: >-
+      P = 45 MPa, D = 60 mm, S = 117.5 MPa: t = 45 x 60/(2 x (117.5 + 45 x 0.4)) = 2700/271 = 9.9631 mm, just
+      below D/6 = 10 mm, and P/(S·Φ) = 0.383, just below 0.385, so the result is given without a warning.
+    inputs:
+      design_pressure: {value: 45, unit: MPa}
+      outside_diameter: {value: 60, unit: mm}
+      allowable_stress: {value: 117.5, unit: MPa}
+      weld_joint_factor: 1
+      allowances: {value: 0, unit: mm}
+      negative_tolerance: 0
+    expect:
+      no_warnings: true
+      results:
+        calculated_thickness: {value: 9.9631, unit: mm, rel_tol: 1.0e-4}
+  - id: P-207-R1
+    title: Calculated thickness at D/6 or more
+    kind: reject
+    source: "P = 55 MPa, D = 60 mm, S = 130 MPa: t = 10.855 mm ≥ D/6 = 10 mm."
+    inputs:
+      design_pressure: {value: 55, unit: MPa}
+      outside_diameter: {value: 60, unit: mm}
+      allowable_stress: {value: 130, unit: MPa}
+      weld_joint_factor: 1
+      allowances: {value: 0, unit: mm}
+      negative_tolerance: 0
+    expect_error: out_of_scope

@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 189,
+    "available": 192,
     "hosted": 24,
     "planned": 0
   },
@@ -12822,6 +12822,445 @@
       "featured_case": "P-205-V1"
     },
     {
+      "id": "mechanical/P-206",
+      "name": "EN 13480-3 straight pipe wall thickness for internal pressure",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Wall thickness of straight pipe under internal pressure by EN 13480-3 clause 6.1: the required thickness e from the calculation pressure, design stress and joint coefficient, then the minimum ordered thickness once corrosion, thinning and the negative thickness tolerance are added.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "calculation_pressure",
+          "description": "Calculation pressure p_c (internal, gauge).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{c}"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "design_stress",
+          "description": "Design stress f of the material at the calculation temperature (EN 13480-3 clause 5). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "joint_coefficient",
+          "description": "Joint coefficient z of the longitudinal or spiral weld: 1 for seamless pipe and for welds fully tested, 0.85 with random testing, 0.7 with visual inspection only. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "corrosion_allowance",
+          "description": "Corrosion or erosion allowance c_0. Give 0 if there is none; there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c_{0}"
+        },
+        {
+          "name": "negative_tolerance",
+          "description": "Negative tolerance on wall thickness from the pipe standard, as a fraction of the ordered thickness (for example 0.125 for −12.5 %). Give 0 if the ordered thickness is a guaranteed minimum; there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_1/e_ord",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "symbol_latex": "c_1/e_{ord}"
+        },
+        {
+          "name": "thinning_allowance",
+          "description": "Allowance c_2 for thinning during manufacture, such as bending or threading.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "straight pipe is not thinned by forming; give the value for bent or threaded pipe",
+            "unit": "mm"
+          },
+          "symbol_latex": "c_{2}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_thickness",
+          "description": "Thickness required for pressure, without allowances.",
+          "unit": "mm",
+          "symbol": "e",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "minimum_thickness",
+          "description": "Required thickness plus corrosion and thinning allowances; the wall must not be thinner.",
+          "unit": "mm",
+          "symbol": "e_min",
+          "symbol_latex": "e_{min}"
+        },
+        {
+          "name": "ordered_thickness",
+          "description": "Smallest ordered (nominal) thickness that still meets the minimum at the negative tolerance.",
+          "unit": "mm",
+          "symbol": "e_ord",
+          "symbol_latex": "e_{ord}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "diameter_ratio",
+          "description": "D_o/D_i at the required thickness.",
+          "unit": "1",
+          "symbol": "D_o/D_i",
+          "symbol_latex": "D_o/D_i"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "e = p_c·D_o/(2·f·z + p_c)   (D_o/D_i ≤ 1.7)",
+          "latex": "e = \\frac{p_c\\,D_o}{2\\,f\\,z + p_c} \\quad (D_o/D_i \\le 1.7)"
+        },
+        {
+          "text": "e = (D_o/2)·(1 − √((f·z − p_c)/(f·z + p_c)))   (D_o/D_i > 1.7)",
+          "latex": "e = \\frac{D_o}{2}\\left(1 - \\sqrt{\\frac{f\\,z - p_c}{f\\,z + p_c}}\\right) \\quad (D_o/D_i > 1.7)"
+        },
+        {
+          "text": "e_min = e + c_0 + c_2",
+          "latex": "e_{min} = e + c_0 + c_2"
+        },
+        {
+          "text": "e_ord = e_min/(1 − c_1/e_ord)",
+          "latex": "e_{ord} = \\frac{e_{min}}{1 - c_1/e_{ord}}"
+        }
+      ],
+      "assumptions": [
+        "Internal pressure only; other loads are checked separately (flexibility, sustained loads).",
+        "The design stress already reflects the calculation temperature and, where relevant, creep."
+      ],
+      "limitations": [
+        "Does not derive the design stress f; clause 5 of the standard gives it from the material properties.",
+        "Bends, branches and other components have their own rules.",
+        "An absolute tolerance in millimetres can be entered by converting it to a fraction of the expected ordered thickness and checking the result."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 13480-3, Metallic industrial piping, Part 3: Design and calculation, clause 6.1 (straight pipes) and clause 4.3 (thicknesses and allowances)",
+          "license_status": "method_cited",
+          "url": "https://eng-tips.com/threads/pipe-minimum-wall-thickness-calculation-using-en-13480-part-3.527481",
+          "note": "e = p_c·D_o/(2·f·z + p_c) for D_o/D_i ≤ 1.7; e = (D_o/2)·(1 − √((f·z − p_c)/(f·z + p_c))) for D_o/D_i > 1.7; ordered thickness covers e plus corrosion allowance c_0, the negative thickness tolerance c_1 and the thinning allowance c_2. The standard was not read: the equations are restated from general knowledge of it. The thin-wall equation matches the form quoted in a public engineering forum thread on this clause; the thick-wall equation and the 1.7 limit were not checked against any source."
+        }
+      ],
+      "related": [
+        "mechanical/P-201",
+        "mechanical/P-207",
+        "mechanical/P-209",
+        "mechanical/P-101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-206.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-206-en13480-wall-thickness",
+      "guidance": "Use this for the wall thickness of straight pipe designed to EN 13480-3 (European industrial piping, PED). You need the design stress f and the joint coefficient z. For ASME B31.3 use P-201, for the Chinese codes P-207.",
+      "updated": "2026-12-15T12:15:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-206-V1"
+    },
+    {
+      "id": "mechanical/P-207",
+      "name": "GB/T 20801.3 and GB 50316 straight pipe wall thickness for internal pressure",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Wall thickness of straight pipe under internal pressure in the form used by the Chinese industrial piping codes GB/T 20801.3 and GB 50316: calculated thickness t = P·D/(2·(S·Φ·W + P·Y)), design thickness with allowances, and the nominal thickness once the negative tolerance is allowed for.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Internal design gauge pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress S (GB 50316: [σ]^t) of the material at the design temperature, from the code's table. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "weld_joint_factor",
+          "description": "Weld joint factor Φ (GB 50316: E_j): 1.0 for seamless pipe, lower for welded pipe according to the weld type and extent of examination, from the code's table. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\Phi"
+        },
+        {
+          "name": "weld_strength_reduction",
+          "description": "Weld strength reduction factor W for high-temperature service.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "W is 1.0 below the creep range; take it from the code for hotter service",
+            "unit": "1"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "coefficient_y",
+          "description": "Coefficient Y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.4,
+            "reason": "0.4 holds for ferritic steels up to 482 °C, austenitic steels up to 566 °C and other ductile metals; for hotter service take it from mechanical/P-126",
+            "unit": "1"
+          },
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "allowances",
+          "description": "Sum of mechanical allowances c: corrosion, erosion, and thread or groove depth. Give 0 if there are none; there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "negative_tolerance",
+          "description": "Negative tolerance on wall thickness from the pipe product standard, as a fraction of the nominal thickness (for example 0.125 for −12.5 %). Give 0 if none applies; there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "u",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "symbol_latex": "u"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "calculated_thickness",
+          "description": "Thickness required for pressure (计算厚度).",
+          "unit": "mm",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "design_thickness",
+          "description": "Calculated thickness plus allowances (设计厚度).",
+          "unit": "mm",
+          "symbol": "t_d",
+          "symbol_latex": "t_{d}"
+        },
+        {
+          "name": "minimum_nominal_thickness",
+          "description": "Smallest nominal thickness (名义厚度) that keeps the design thickness at the negative tolerance.",
+          "unit": "mm",
+          "symbol": "t_n",
+          "symbol_latex": "t_{n}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t = P·D/(2·(S·Φ·W + P·Y))",
+          "latex": "t = \\frac{P\\,D}{2\\,(S\\,\\Phi\\,W + P\\,Y)}"
+        },
+        {
+          "text": "t_d = t + C",
+          "latex": "t_d = t + C"
+        },
+        {
+          "text": "t_n ≥ t_d/(1 − u)",
+          "latex": "t_n \\ge \\frac{t_d}{1 - u}"
+        }
+      ],
+      "assumptions": [
+        "Internal pressure only, t < D/6.",
+        "Y = 0.4 unless a temperature-dependent value from the code is given."
+      ],
+      "limitations": [
+        "For t ≥ D/6 no result is returned; the codes treat thick-walled pipe separately.",
+        "Does not look up the allowable stress or the weld joint factor.",
+        "Has the same mathematical form as mechanical/P-201 (ASME B31.3); the inputs and terms follow the Chinese codes."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 20801.3, Pressure piping code — Industrial piping — Part 3: Design and calculation, clause 6 (straight pipe under internal pressure); GB 50316, Design code for industrial metallic piping, clause 6.2",
+          "license_status": "method_cited",
+          "note": "t = P·D/(2·(S·Φ·W + P·Y)) for t < D/6 (GB 50316 writes it as t_s = P·D_o/(2·([σ]^t·E_j + P·Y))), with the design thickness t_d = t + C. Neither standard was read: the equation is restated from general knowledge and has the same form as ASME B31.3 para. 304.1.2, on which these clauses are modelled. Symbols, the D/6 limit and the default Y = 0.4 should be confirmed against the edition in force."
+        }
+      ],
+      "related": [
+        "mechanical/P-201",
+        "mechanical/P-206",
+        "mechanical/P-227"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-207.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-207-gb-wall-thickness",
+      "guidance": "Use this for the wall thickness of straight pipe designed to GB/T 20801.3 or GB 50316 (Chinese industrial piping). The equation has the same form as ASME B31.3 (P-201); the inputs and the calculated, design and nominal thickness follow the Chinese terms.",
+      "updated": "2026-12-15T12:15:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-207-V1"
+    },
+    {
       "id": "mechanical/P-208",
       "name": "Barlow's formula: hoop stress, pressure and burst estimate",
       "version": "1.0.0",
@@ -15831,6 +16270,229 @@
         }
       ],
       "featured_case": "P-232-V1"
+    },
+    {
+      "id": "mechanical/P-233",
+      "name": "Plastic pipe pressure rating from SDR and MRS or HDB",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure rating of thermoplastic pipe (PE, PVC, PP and similar) from its standard dimension ratio: design stress from MRS and the design coefficient C (ISO) or from HDB and the design factor (North American practice), then p = 2·σ/(SDR − 1), with a temperature reduction factor.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "strength_basis",
+          "description": "mrs: ISO practice, design stress = MRS/C. hdb: North American practice, design stress = HDB × design factor. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "mrs",
+            "hdb"
+          ]
+        },
+        {
+          "name": "sdr",
+          "description": "Standard dimension ratio: outside diameter over minimum wall thickness (DR for hdb).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "SDR",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "soft_min": 5.0,
+            "soft_max": 51.0,
+            "unit": "1",
+            "reason": "standard pipe series run from about SDR 6 to SDR 41."
+          },
+          "symbol_latex": "SDR"
+        },
+        {
+          "name": "minimum_required_strength",
+          "description": "mrs basis: minimum required strength of the material at 20 °C for 50 years (PE100: 10 MPa, PE80: 8 MPa).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "MRS",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "MRS"
+        },
+        {
+          "name": "design_coefficient",
+          "description": "mrs basis: overall service (design) coefficient C, at least the minimum the material standard allows (1.25 for PE in water service; higher for gas and for other materials). No default.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "hydrostatic_design_basis",
+          "description": "hdb basis: hydrostatic design basis of the material at 23 °C (73 °F), from its listing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "HDB",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "HDB"
+        },
+        {
+          "name": "design_factor",
+          "description": "hdb basis: design factor for the service (water at 23 °C: 0.50 for most materials, 0.63 for PE4710 and similar; lower values are set by codes for gas). No default.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "DF",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "DF"
+        },
+        {
+          "name": "temperature_factor",
+          "description": "Reduction factor for operating temperatures above the reference temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_T",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the rating refers to 20 °C (MRS) or 23 °C (HDB); for warmer service take the reduction factor from the pipe standard or the manufacturer",
+            "unit": "1"
+          },
+          "symbol_latex": "f_{T}"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter, to get the minimum wall thickness. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure_rating",
+          "description": "Maximum continuous operating pressure at the stated conditions.",
+          "unit": "MPa",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "design_stress",
+          "description": "Hydrostatic design stress at the reference temperature.",
+          "unit": "MPa",
+          "symbol": "σ_s",
+          "symbol_latex": "\\sigma_{s}"
+        },
+        {
+          "name": "minimum_wall_thickness",
+          "description": "Outside diameter over SDR, when a diameter is given.",
+          "unit": "mm",
+          "symbol": "e_min",
+          "symbol_latex": "e_{min}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "σ_s = MRS/C   or   σ_s = HDB·DF",
+          "latex": "\\sigma_s = \\frac{MRS}{C} \\quad \\text{or} \\quad \\sigma_s = HDB \\cdot DF"
+        },
+        {
+          "text": "p = 2·σ_s·f_T/(SDR − 1)",
+          "latex": "p = \\frac{2\\,\\sigma_s\\,f_T}{SDR - 1}"
+        },
+        {
+          "text": "e_min = D/SDR",
+          "latex": "e_{min} = \\frac{D}{SDR}"
+        }
+      ],
+      "assumptions": [
+        "Pipe with a controlled outside diameter; hoop stress at the mean diameter.",
+        "Continuous internal pressure with water or a fluid that does not attack the material, for the design life behind the MRS or HDB (50 years for MRS)."
+      ],
+      "limitations": [
+        "Does not hold the MRS, HDB or temperature factors of specific materials; take them from the material listing and the pipe standard.",
+        "Surge, cyclic fatigue, external load, chemical resistance and the rating of fittings are not covered.",
+        "Inside-diameter-controlled pipe uses SIDR + 1 in place of SDR − 1."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ISO 12162, Thermoplastics materials for pipes and fittings for pressure applications — Classification, designation and design coefficient; ISO 161-1 (pipe series)",
+          "license_status": "method_cited",
+          "url": "https://www.pe100plus.com/PE-Pipes/Technical-guidance/model/Design/SDR/pressure-rating-i1047.html",
+          "note": "Design stress σ_s = MRS/C and maximum operating pressure p = 2·σ_s/(SDR − 1), that is PN (bar) = 20·MRS/(C·(SDR − 1)). The standards were not read; the relations were checked against the PE100+ Association's technical guidance, which also gives MRS = 10 MPa for PE100 and a minimum C of 1.25 for water."
+        },
+        {
+          "title": "Plastics Pipe Institute, TR-9: Recommended Design Factors and Design Coefficients for Thermoplastic Pressure Pipe",
+          "license_status": "method_cited",
+          "url": "https://www.plasticpipe.org/TR-9",
+          "note": "HDS = HDB × DF and PR = 2·HDS/(DR − 1) for pipe with a controlled outside diameter. TR-9 lists a design factor of 0.50 for water at 73 °F for most materials and 0.63 for PE2708, PE3710 and PE4710. Read from the PPI web page of TR-9."
+        }
+      ],
+      "related": [
+        "mechanical/P-208",
+        "mechanical/P-715",
+        "mechanical/P-502"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-233.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-233-plastic-pipe-rating",
+      "guidance": "Use this to rate PE, PVC, PP or other thermoplastic pipe from its SDR, or to see which SDR a pressure needs. Choose mrs for ISO and EN pipe (PE100, PE80, PN ratings) and hdb for pipe to ASTM and AWWA standards. Take the temperature factor from the pipe standard for service above 20 °C.",
+      "updated": "2026-12-15T12:15:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-233-V1"
     },
     {
       "id": "mechanical/P-236",
@@ -18853,7 +19515,7 @@
       "group": "liquid-flow",
       "slug": "p-312-pipe-bend-resistance",
       "guidance": "Use this for the loss in a pipe bend whose radius or angle is not one of the standard fittings: 3D or 5D bends, 30° or 60° bends, return bends, coils, or a single mitre cut. For standard elbows P-309 is quicker; for laminar flow use P-310.",
-      "updated": "2026-12-15T12:05:14+00:00",
+      "updated": "2026-12-15T12:09:23+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -19103,7 +19765,7 @@
       "group": "liquid-flow",
       "slug": "p-313-tee-flow-split",
       "guidance": "Use this when flow divides or combines in a tee or lateral and the split matters: headers, manifolds, bypasses, mixing junctions. It gives separate coefficients for the branch path and the run path, both on the velocity of the combined flow. When all the flow turns into the branch or passes straight through, the fixed tee values in P-309 are enough.",
-      "updated": "2026-12-15T12:05:14+00:00",
+      "updated": "2026-12-15T12:09:23+00:00",
       "changes": [
         {
           "version": "1.0.0",

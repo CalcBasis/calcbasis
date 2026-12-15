@@ -2535,3 +2535,72 @@ def test_p313_limits_and_scaling():
     # beta² = 0.64 ≤ 2/3 at 90°: G = 1, H = 1
     q = 30.0 / 80.0
     assert one["branch_loss_coefficient"] == pytest.approx(1.0 + (q / 0.64) ** 2, rel=1e-12)
+
+
+def test_p206_thick_wall_branch_is_continuous_enough_and_never_thinner():
+    from calcbasis_mechanical.piping.p206_en13480_wall_thickness import required_thickness
+
+    for p in (1.0, 20.0, 60.0, 75.0, 85.0, 120.0):
+        e, ratio, thick = required_thickness(p, 60.3, 150.0)
+        thin = p * 60.3 / (300.0 + p)
+        assert e >= thin - 1e-12
+        assert thick == (60.3 / (60.3 - 2.0 * thin) > 1.7)
+        assert ratio == pytest.approx(60.3 / (60.3 - 2.0 * e), rel=1e-12)
+
+
+def test_p207_matches_p201():
+    gb = _values(
+        api.run_calculation(
+            "mechanical/P-207",
+            {
+                "design_pressure": "6.3 MPa",
+                "outside_diameter": "273 mm",
+                "allowable_stress": "125 MPa",
+                "weld_joint_factor": "0.85",
+                "allowances": "2 mm",
+                "negative_tolerance": "0.125",
+            },
+        )
+    )
+    asme = _values(
+        api.run_calculation(
+            "mechanical/P-201",
+            {
+                "design_pressure": "6.3 MPa",
+                "outside_diameter": "273 mm",
+                "allowable_stress": "125 MPa",
+                "quality_factor": "0.85",
+                "allowances": "2 mm",
+            },
+        )
+    )
+    assert gb["calculated_thickness"] == pytest.approx(asme["pressure_design_thickness"], rel=1e-12)
+    assert gb["minimum_nominal_thickness"] == pytest.approx(asme["minimum_nominal_thickness"], rel=1e-12)
+
+
+def test_p233_bases_and_mixed_inputs():
+    mixed = api.run_calculation(
+        "mechanical/P-233",
+        {
+            "strength_basis": "mrs",
+            "sdr": "11",
+            "minimum_required_strength": "10 MPa",
+            "design_coefficient": "1.25",
+            "design_factor": "0.5",
+        },
+    )
+    assert mixed["error"]["code"] == "invalid_value"
+    a = _values(
+        api.run_calculation(
+            "mechanical/P-233",
+            {"strength_basis": "mrs", "sdr": "21", "minimum_required_strength": "8 MPa", "design_coefficient": "1.6"},
+        )
+    )
+    b = _values(
+        api.run_calculation(
+            "mechanical/P-233",
+            {"strength_basis": "hdb", "sdr": "21", "hydrostatic_design_basis": "10 MPa", "design_factor": "0.5"},
+        )
+    )
+    assert a["pressure_rating"] == pytest.approx(b["pressure_rating"], rel=1e-12)
+    assert a["pressure_rating"] == pytest.approx(0.5, rel=1e-12)
