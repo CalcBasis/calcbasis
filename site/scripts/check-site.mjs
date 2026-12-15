@@ -22,7 +22,9 @@ for (const c of open) {
   if (!html.includes('/issues/new/choose')) problems.push(`${c.id}: no link to report a problem`);
 }
 // Closed-source calculations: a read-only page built from the exported public description.
-const closed = JSON.parse(read('src/data/closed-catalog.json')).calculations.filter((c) => catalog.calculations.some((x) => x.id === c.id));
+// Only entries the public catalog lists as hosted count: a calculation that has since become open source
+// is built from the public catalog, whatever an older copy of the export says.
+const closed = JSON.parse(read('src/data/closed-catalog.json')).calculations.filter((c) => catalog.calculations.some((x) => x.id === c.id && x.availability !== 'available'));
 for (const c of closed) {
   for (const k of ['summary', 'guidance']) if (!c[k]) problems.push(`${c.id}: missing ${k}`);
   for (const k of ['formulas', 'sources', 'assumptions', 'limitations', 'featured_cases']) if (!c[k]?.length) problems.push(`${c.id}: missing ${k}`);
@@ -36,6 +38,9 @@ for (const c of closed) {
 }
 const sitemap = read('dist/sitemap-0.xml');
 for (const c of open) if (!sitemap.includes(`/${c.slug}/</loc><lastmod>`)) problems.push(`${c.id}: not in the sitemap with a lastmod`);
+
+// Every hosted calculation in the catalog should have its public description; say so when one is missing.
+for (const c of catalog.calculations) if (c.availability !== 'available' && !closed.some((x) => x.id === c.id)) console.warn(`check-site: note: ${c.id} is hosted but has no entry in closed-catalog.json; it is listed without a page`);
 
 if (problems.length) { console.error(`check-site: ${problems.length} problem(s)\n` + problems.join('\n')); process.exit(1); }
 console.log(`check-site: ${open.length} open and ${closed.length} closed calculation pages pass`);
