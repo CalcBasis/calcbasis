@@ -1,0 +1,86 @@
+calculation: mechanical/P-218
+cases:
+  - id: P-218-V1
+    title: Welded flat end plate, C = 0.33
+    kind: hand_calculation
+    source: >-
+      C·P/(S·E) = 0.33 x 2/138 = 0.00478261; √ = 0.0691564; t = 500 x 0.0691564 = 34.5782 mm. With 1.5 mm
+      allowance t_m = 36.0782 mm.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      cover_diameter: {value: 500, unit: mm}
+      attachment_factor: {value: 0.33, unit: "1"}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: {value: 1, unit: "1"}
+      allowances: {value: 1.5, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        pressure_design_thickness: {value: 34.5782, unit: mm, rel_tol: 1.0e-5}
+        minimum_required_thickness: {value: 36.0782, unit: mm, rel_tol: 1.0e-5}
+  - id: P-218-V2
+    title: Bolted cover with the bolt load moment
+    kind: hand_calculation
+    source: >-
+      C·P/(S·E) = 0.3 x 2/138 = 0.00434783. Bolting term 1.9 x 400000 x 30/(138 x 500³) = 2.28e7/1.725e10 =
+      0.00132174. Sum 0.00566957, √ = 0.0752965, t = 37.6483 mm; with 3 mm allowance 40.6483 mm. The bolting
+      term is 0.00132174/0.00566957 = 23.313 % of the sum.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      cover_diameter: {value: 500, unit: mm}
+      attachment_factor: {value: 0.3, unit: "1"}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: {value: 1, unit: "1"}
+      allowances: {value: 3, unit: mm}
+      bolt_load: {value: 400000, unit: N}
+      gasket_moment_arm: {value: 30, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        pressure_design_thickness: {value: 37.6483, unit: mm, rel_tol: 1.0e-5}
+        minimum_required_thickness: {value: 40.6483, unit: mm, rel_tol: 1.0e-5}
+        bolting_share: {value: 23.313, unit: percent, rel_tol: 1.0e-4}
+  - id: P-218-V3
+    title: Same plate in inch-pound units
+    kind: hand_calculation
+    source: >-
+      d = 20 in, P = 300 psi, S = 20000 psi, C = 0.2. t = 20 x √(0.2 x 300/20000) = 20 x √0.003 = 1.09545 in =
+      27.8244 mm.
+    inputs:
+      design_pressure: {value: 300, unit: psi}
+      cover_diameter: {value: 20, unit: inch}
+      attachment_factor: {value: 0.2, unit: "1"}
+      allowable_stress: {value: 20000, unit: psi}
+      quality_factor: {value: 1, unit: "1"}
+      allowances: {value: 0, unit: mm}
+    expect:
+      results:
+        pressure_design_thickness: {value: 27.8244, unit: mm, rel_tol: 1.0e-5}
+  - id: P-218-B1
+    title: Small high-pressure cover thicker than a quarter of its diameter
+    kind: boundary
+    source: t = 100 x √(0.33 x 40/138) = 100 x 0.309277 = 30.9277 mm, above d/4 = 25 mm, so the result carries a note.
+    inputs:
+      design_pressure: {value: 40, unit: MPa}
+      cover_diameter: {value: 100, unit: mm}
+      attachment_factor: {value: 0.33, unit: "1"}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: {value: 1, unit: "1"}
+      allowances: {value: 0, unit: mm}
+    expect:
+      warnings: [thick_plate]
+      results:
+        pressure_design_thickness: {value: 30.9277, unit: mm, rel_tol: 1.0e-5}
+  - id: P-218-R1
+    title: Bolt load without its moment arm
+    kind: reject
+    source: The two bolted-cover inputs go together.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      cover_diameter: {value: 500, unit: mm}
+      attachment_factor: {value: 0.3, unit: "1"}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: {value: 1, unit: "1"}
+      allowances: {value: 0, unit: mm}
+      bolt_load: {value: 400000, unit: N}
+    expect_error: missing_input

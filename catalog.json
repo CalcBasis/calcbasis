@@ -64,7 +64,7 @@
     }
   },
   "counts": {
-    "available": 261,
+    "available": 276,
     "hosted": 35,
     "planned": 0
   },
@@ -17235,6 +17235,208 @@
       "featured_case": "P-113-V1"
     },
     {
+      "id": "mechanical/P-121",
+      "name": "Plastic pipe SDR, pipe series and pressure rating",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Minimum wall thickness, bore and pipe series S of a thermoplastic pipe from its outside diameter and standard dimension ratio, and the nominal pressure PN = 20·MRS/(C·(SDR − 1)) from the material's minimum required strength and the design coefficient.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "sdr",
+          "description": "Standard dimension ratio, outside diameter over minimum wall thickness (common values 7.4, 9, 11, 13.6, 17, 21, 26, 33, 41).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "SDR",
+          "unit": "1",
+          "range": {
+            "hard_min": 2.0,
+            "hard_min_exclusive": true,
+            "soft_min": 6.0,
+            "soft_max": 51.0,
+            "unit": "1",
+            "reason": "standard series run from about SDR 6 to SDR 51."
+          },
+          "symbol_latex": "SDR"
+        },
+        {
+          "name": "minimum_required_strength",
+          "description": "Minimum required strength of the material at 20 °C and 50 years: 10 MPa for PE100, 8 MPa for PE80, 25 MPa for PVC-U 250. Give it with design_coefficient to get a pressure rating.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "MRS",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "MRS"
+        },
+        {
+          "name": "design_coefficient",
+          "description": "Overall service design coefficient C from the product standard (at least 1.25 for PE water pipe, 2.0 for PE gas pipe). No default.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wall_thickness",
+          "description": "Minimum wall thickness d_n/SDR.",
+          "unit": "mm",
+          "symbol": "e_n",
+          "symbol_latex": "e_{n}"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Bore with the minimum wall thickness.",
+          "unit": "mm",
+          "symbol": "d_i",
+          "symbol_latex": "d_{i}"
+        },
+        {
+          "name": "pipe_series",
+          "description": "Pipe series number S = (SDR − 1)/2.",
+          "unit": "1",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "pressure_rating",
+          "description": "Nominal pressure at 20 °C.",
+          "unit": "bar",
+          "symbol": "PN",
+          "symbol_latex": "\\mathrm{PN}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "design_stress",
+          "description": "Design stress MRS/C.",
+          "unit": "MPa",
+          "symbol": "σ_s",
+          "symbol_latex": "\\sigma_{s}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "e_n = d_n/SDR, d_i = d_n − 2·e_n",
+          "latex": "e_n = \\frac{d_n}{SDR},\\quad d_i = d_n - 2\\,e_n"
+        },
+        {
+          "text": "S = (SDR − 1)/2",
+          "latex": "S = \\frac{SDR - 1}{2}"
+        },
+        {
+          "text": "σ_s = MRS/C",
+          "latex": "\\sigma_s = \\frac{MRS}{C}"
+        },
+        {
+          "text": "PN = 10·σ_s/S = 20·MRS/(C·(SDR − 1))   (bar, MPa)",
+          "latex": "PN = \\frac{10\\,\\sigma_s}{S} = \\frac{20\\,MRS}{C\\,(SDR - 1)}"
+        }
+      ],
+      "assumptions": [
+        "Thin-wall hoop stress at the mean diameter, as in the plastics pipe standards.",
+        "Water at 20 °C and a 50-year design life, the basis of MRS."
+      ],
+      "limitations": [
+        "No temperature derating, no surge or fatigue allowance and no chemical resistance factor; mechanical/P-233 rates the pipe with a temperature factor and by the North American HDB method.",
+        "The wall thickness is d_n/SDR without the rounding and tolerances of the product standard's table; the real bore is smaller by the wall tolerance.",
+        "Not for fittings, and not for glass-reinforced or multilayer pipe."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "PE100+ Association, technical guidance: SDR and pressure rating of polyethylene pipe",
+          "license_status": "method_cited",
+          "url": "https://www.pe100plus.com/PE-Pipes/Technical-guidance/model/Design/SDR/pressure-rating-i1047.html",
+          "note": "SDR = d_n/e_n; the hoop stress in the wall is p·(SDR − 1)/2, so with the design stress MRS/C the maximum operating pressure is MOP = 20·MRS/(C·(SDR − 1)) in bar with MRS in MPa. The page gives C = 1.25 as the minimum for water and the example PE100 (MRS 10 MPa), SDR 11: 16 bar. Read on 2026-12-15; the formulas and the example agree with this calculation."
+        },
+        {
+          "title": "ISO 4065, Thermoplastics pipes: universal wall thickness table; ISO 12162, classification and design coefficient; ASTM D3035 and D2837 (dimension ratio and hydrostatic design stress)",
+          "license_status": "method_cited",
+          "note": "Pipe series S = (SDR − 1)/2 and PN = 10·σ_s/S with σ_s = MRS/C. The ASTM form is the same equation, PR = 2·HDS/(DR − 1), with the hydrostatic design stress HDS in place of MRS/C. The standards themselves were not read; their published wall thickness tables use preferred-number series values and rounding, so a table thickness can differ from d_n/SDR by one or two tenths of a millimetre."
+        }
+      ],
+      "related": [
+        "mechanical/P-233",
+        "mechanical/P-101",
+        "mechanical/P-103",
+        "mechanical/P-304"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-121.yaml"
+      },
+      "group": "pipe-data",
+      "slug": "p-121-plastic-pipe-sdr",
+      "guidance": "Use this for polyethylene, PVC and other thermoplastic pressure pipe sold by outside diameter and SDR: it gives the wall, the bore for hydraulic calculations and the pressure class at 20 °C. Take MRS from the material designation and the design coefficient from the product standard for the fluid; derate for temperature separately.",
+      "updated": "2026-12-15T20:22:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "maintenance",
+          "summary": "Points to mechanical/P-233 for temperature derating and the HDB method; results unchanged.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 127,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/127"
+            }
+          ]
+        },
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 126,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/126"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-121-V1"
+    },
+    {
       "id": "mechanical/P-122",
       "name": "Water properties: density, viscosity and vapour pressure (0 to 150 °C)",
       "version": "1.0.0",
@@ -21152,6 +21354,263 @@
       "featured_case": "P-211-V1"
     },
     {
+      "id": "mechanical/P-212",
+      "name": "Pipe bend thinning and flattening check",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Estimated wall thickness at the extrados and intrados of a bend formed from straight pipe, the thickness to start from so that a required thickness remains (constant-volume estimate and the ASME B31.1 allowance table), and the flattening of a measured cross-section against the ASME B31.3 limits of 8 % and 3 %.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness of the straight pipe before bending (use the minimum, nominal less mill tolerance, for a check against a required thickness).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "bend_radius",
+          "description": "Bend radius to the pipe centreline.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "required_thickness",
+          "description": "Thickness that must remain after bending, including allowances (for example the extrados thickness from mechanical/P-211). Give it to get the thickness to start from.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "maximum_diameter",
+          "description": "Largest outside diameter measured on a cross-section of the finished bend.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_max",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{\\max}"
+        },
+        {
+          "name": "minimum_diameter",
+          "description": "Smallest outside diameter measured on the same cross-section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_min",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{\\min}"
+        },
+        {
+          "name": "pressure_loading",
+          "description": "Whether the bend is designed for internal or external pressure; sets the flattening limit. No default.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "internal",
+            "external"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "extrados_thickness",
+          "description": "Estimated thickness at the outside of the bend.",
+          "unit": "mm",
+          "symbol": "t_ext",
+          "symbol_latex": "t_{\\mathrm{ext}}"
+        },
+        {
+          "name": "thinning",
+          "description": "Estimated thinning at the extrados as a share of the starting wall.",
+          "unit": "percent"
+        },
+        {
+          "name": "intrados_thickness",
+          "description": "Estimated thickness at the inside of the bend.",
+          "unit": "mm",
+          "symbol": "t_int",
+          "symbol_latex": "t_{\\mathrm{int}}"
+        },
+        {
+          "name": "starting_thickness_geometric",
+          "description": "Thickness before bending that leaves the required thickness by the constant-volume estimate.",
+          "unit": "mm",
+          "symbol": "T_geo",
+          "symbol_latex": "T_{\\mathrm{geo}}"
+        },
+        {
+          "name": "starting_thickness_recommended",
+          "description": "Thickness before bending recommended by the ASME B31.1 table (bend radius of 3 diameters or more).",
+          "unit": "mm",
+          "symbol": "T_rec",
+          "symbol_latex": "T_{\\mathrm{rec}}"
+        },
+        {
+          "name": "flattening",
+          "description": "Difference of the measured diameters over the outside diameter.",
+          "unit": "percent"
+        },
+        {
+          "name": "out_of_roundness",
+          "description": "Out-of-roundness u as EN 13480-4 defines it.",
+          "unit": "percent",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "flattening_limit",
+          "description": "ASME B31.3 flattening limit for the pressure loading.",
+          "unit": "percent"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "radius_ratio",
+          "description": "Bend radius over outside diameter.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "t_ext = T·R/(R + D/2), thinning = 100·(1 − t_ext/T)",
+          "latex": "t_{ext} = \\frac{T\\,R}{R + D/2},\\quad \\text{thinning} = 100\\left(1 - \\frac{t_{ext}}{T}\\right)"
+        },
+        {
+          "text": "t_int = T·R/(R − D/2)",
+          "latex": "t_{int} = \\frac{T\\,R}{R - D/2}"
+        },
+        {
+          "text": "T_geo = t_m·(R + D/2)/R",
+          "latex": "T_{geo} = t_m\\,\\frac{R + D/2}{R}"
+        },
+        {
+          "text": "T_rec = k·t_m, k = 1.25, 1.14, 1.08, 1.06 at R/D = 3, 4, 5, 6 or more (interpolated)",
+          "latex": "T_{rec} = k\\,t_m,\\quad k = 1.25,\\ 1.14,\\ 1.08,\\ 1.06 \\text{ at } R/D = 3,\\ 4,\\ 5,\\ \\ge 6"
+        },
+        {
+          "text": "flattening = 100·(D_max − D_min)/D ≤ 8 % (internal pressure), 3 % (external pressure)",
+          "latex": "\\text{flattening} = 100\\,\\frac{D_{\\max} - D_{\\min}}{D} \\le 8\\,\\% \\text{ (internal)},\\ 3\\,\\% \\text{ (external)}"
+        },
+        {
+          "text": "u = 200·(D_max − D_min)/(D_max + D_min)",
+          "latex": "u = 200\\,\\frac{D_{\\max} - D_{\\min}}{D_{\\max} + D_{\\min}}"
+        }
+      ],
+      "assumptions": [
+        "Constant wall volume with the neutral surface on the pipe centreline; no axial boost and no mandrel effects.",
+        "The flattening is measured on the worst cross-section of the finished bend."
+      ],
+      "limitations": [
+        "The thinning is an estimate for ordering pipe. Real thinning depends on the machine, the material and hot or cold bending and is usually higher; the finished bend is accepted on measured thickness.",
+        "Does not give the thickness the bend needs for pressure (mechanical/P-211) or the forming strain and heat treatment rules of the codes.",
+        "Not for forged or pressed elbows, mitre bends or wrinkle bends."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Constant-volume estimate of bend thinning (general forming practice)",
+          "license_status": "method_cited",
+          "note": "With the neutral surface on the pipe centreline a fibre at the extrados is stretched by (R + D/2)/R and one at the intrados shortened by (R − D/2)/R, and the wall changes in inverse proportion. In a real bend the neutral surface moves toward the intrados, so the extrados thins more than this; bending shops quote about 18 % at 3D against the 14 % of the formula."
+        },
+        {
+          "title": "ASME B31.1, Power Piping, Table 102.4.5 (thickness recommended before bending)",
+          "license_status": "method_cited",
+          "url": "https://ufgscriteria.tpub.com/4_159_01/4_159_010224.htm",
+          "note": "Minimum thickness before bending 1.06·t_m for a bend radius of 6 pipe diameters or more, 1.08·t_m for 5, 1.14·t_m for 4 and 1.25·t_m for 3, interpolated between. The code was not read; on 2026-12-15 the four values and the interpolation rule were checked against the reproduction of the table in the US military piping design manual (Table 5-4, 'Wall thickness for bending'). The table counts the radius in nominal pipe diameters; this calculation divides by the outside diameter, which is slightly conservative."
+        },
+        {
+          "title": "ASME B31.3, Process Piping, para. 332.2.1 (bend flattening); EN 13480-4 (out-of-roundness of bends)",
+          "license_status": "method_cited",
+          "note": "B31.3: the difference between the largest and smallest diameter at any cross-section of a bend is limited to 8 % of the nominal outside diameter for internal pressure and 3 % for external pressure. EN 13480-4 defines out-of-roundness as u = 2·(D_max − D_min)/(D_max + D_min)·100 and limits it by a figure that depends on the bend radius, which is not reproduced. Both restated from general knowledge of the codes, not read against the current editions."
+        }
+      ],
+      "related": [
+        "mechanical/P-211",
+        "mechanical/P-201",
+        "mechanical/P-213",
+        "mechanical/P-101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-212.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-212-bend-thinning-flattening",
+      "guidance": "Use this when ordering pipe that will be bent, to choose a wall that still meets the required thickness at the outside of the bend, and to check a finished bend's measured flattening. The thinning is an estimate; accept the bend on measured thickness.",
+      "updated": "2026-12-15T20:12:42+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 126,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/126"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-212-V1"
+    },
+    {
       "id": "mechanical/P-213",
       "name": "ASME B31.3 allowable pressure of miter bends",
       "version": "1.0.0",
@@ -22163,6 +22622,484 @@
         }
       ],
       "featured_case": "P-217-V1"
+    },
+    {
+      "id": "mechanical/P-218",
+      "name": "Flat closure and bolted flat cover thickness",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Minimum thickness of a circular flat end closure by the ASME VIII-1 UG-34 formula t = d·√(C·P/(S·E)), and of a bolted flat cover or non-standard blind flange with the edge moment of the bolt load added, t = d·√(C·P/(S·E) + 1.9·W·h_G/(S·E·d³)).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Internal design gauge pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "cover_diameter",
+          "description": "d: inside diameter of the shell for a welded or integral flat head; diameter of the gasket load reaction for a bolted cover.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "attachment_factor",
+          "description": "Factor C for the way the head is attached, from the code figure for the actual detail (0.17 integral forged with corner radius, 0.20 to 0.33 welded details, 0.3 bolted cover). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.1,
+            "soft_max": 0.75,
+            "unit": "1",
+            "reason": "the code figure gives values between 0.10 and 0.75."
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress S of the material at the design temperature, from the code's stress table. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "quality_factor",
+          "description": "Longitudinal weld joint quality factor E (1.0 seamless, 0.85 ERW; mechanical/P-126). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "allowances",
+          "description": "Sum of mechanical allowances c: corrosion, erosion, and thread or groove depth. Give 0 if there are none; there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "bolt_load",
+          "description": "Total bolt load W for a bolted cover (the larger of the operating and gasket seating loads, each with its own allowable stress in a full check).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "gasket_moment_arm",
+          "description": "h_G: radial distance from the bolt circle to the gasket load reaction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_G",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{G}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_required_thickness",
+          "description": "Minimum required thickness including allowances.",
+          "unit": "mm",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "pressure_design_thickness",
+          "description": "Thickness before allowances.",
+          "unit": "mm",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "bolting_share",
+          "description": "Share of the term under the root that comes from the bolt load moment.",
+          "unit": "percent"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "t = d·√(C·P/(S·E))   (welded or integral flat head)",
+          "latex": "t = d\\,\\sqrt{\\frac{C\\,P}{S\\,E}}"
+        },
+        {
+          "text": "t = d·√(C·P/(S·E) + 1.9·W·h_G/(S·E·d³))   (bolted cover)",
+          "latex": "t = d\\,\\sqrt{\\frac{C\\,P}{S\\,E} + \\frac{1.9\\,W\\,h_G}{S\\,E\\,d^3}}"
+        },
+        {
+          "text": "t_m = t + c",
+          "latex": "t_m = t + c"
+        }
+      ],
+      "assumptions": [
+        "Circular, unstayed flat plate of uniform thickness under uniform pressure.",
+        "E is the joint efficiency of a weld within the plate itself; 1.0 for a cover cut from one plate."
+      ],
+      "limitations": [
+        "C must come from the code figure for the actual attachment; the weld sizes and corner radii that figure requires are not checked.",
+        "One bolt load only: the code checks operating and gasket seating conditions separately, each with its own allowable stress. Run it for both and take the thicker.",
+        "Not for noncircular covers, covers with openings, or standard blind flanges, which are used at their pressure-temperature rating (mechanical/P-113). Blanks between flanges are in mechanical/P-217."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII Division 1, UG-34, unstayed flat heads and covers",
+          "license_status": "method_cited",
+          "url": "https://faculty.washington.edu/vkumar/me356/pv_rules.pdf",
+          "note": "t = d·√(C·P/(S·E)) for welded and integral circular flat heads, and t = d·√(C·P/(S·E) + 1.9·W·h_G/(S·E·d³)) for a circular cover bolted on with a gasket inside the bolt circle, where W is the total bolt load and h_G the radial distance from the bolt circle to the gasket reaction. The factor C depends on the attachment detail (about 0.17 for an integral forged head with a generous corner radius, 0.33·m but not less than 0.20 for the common welded details, 0.3 for a bolted cover); it is a required input here because it must be read from the code figure for the actual detail. The first formula was checked on 2026-12-15 against a university summary of the code rules (University of Washington ME 356, Table 9.3); the bolted form and the C values are restated from general knowledge of the code and were not read against the current edition."
+        },
+        {
+          "title": "ASME B31.3, Process Piping, para. 304.4 (closures) and 304.5.2 (blind flanges)",
+          "license_status": "method_cited",
+          "note": "The piping code sends closures that are not listed components to the pressure vessel code rules for flat heads, with the piping allowable stress and the allowances added. Restated from general knowledge of the code, not read against the current edition."
+        }
+      ],
+      "related": [
+        "mechanical/P-217",
+        "mechanical/P-219",
+        "mechanical/P-113",
+        "mechanical/P-201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-218.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-218-flat-cover-thickness",
+      "guidance": "Use this for a flat welded end plate on a pipe or header, or for a bolted flat cover that is not a standard blind flange. Read the factor C from the code figure for the actual attachment detail. For a bolted cover run it with the operating bolt load and again with the gasket seating load.",
+      "updated": "2026-12-15T20:22:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 127,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/127"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-218-V1"
+    },
+    {
+      "id": "mechanical/P-219",
+      "name": "Formed head and conical reducer thickness",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Minimum thickness under internal pressure of a 2:1 ellipsoidal, torispherical or hemispherical end cap and of a cone or concentric conical reducer by the ASME VIII-1 UG-32 formulas, which the piping codes use for closures and reducers that are not listed components.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Internal design gauge pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "shape",
+          "description": "Shape of the head or reducer.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "ellipsoidal_2to1",
+            "torispherical",
+            "hemispherical",
+            "conical"
+          ]
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the head skirt; for a cone or reducer, the inside diameter at the large end (or at the section being checked).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress S of the material at the design temperature, from the code's stress table. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "quality_factor",
+          "description": "Longitudinal weld joint quality factor E (1.0 seamless, 0.85 ERW; mechanical/P-126). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "allowances",
+          "description": "Sum of mechanical allowances c: corrosion, erosion, and thread or groove depth. Give 0 if there are none; there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "crown_radius",
+          "description": "Inside crown (dish) radius of a torispherical head.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "knuckle_radius",
+          "description": "Inside knuckle radius of a torispherical head.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "half_apex_angle",
+          "description": "Half of the included angle of the cone, measured from the axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_required_thickness",
+          "description": "Minimum required thickness including allowances.",
+          "unit": "mm",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "pressure_design_thickness",
+          "description": "Thickness before allowances.",
+          "unit": "mm",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "stress_factor",
+          "description": "Factor M of the torispherical head.",
+          "unit": "1",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "cylinder_thickness",
+          "description": "Thickness of a cylinder of the same inside diameter, for comparison.",
+          "unit": "mm",
+          "symbol": "t_c",
+          "symbol_latex": "t_{c}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "t = P·D/(2·S·E − 0.2·P)   (2:1 ellipsoidal)",
+          "latex": "t = \\frac{P\\,D}{2\\,S\\,E - 0.2\\,P}"
+        },
+        {
+          "text": "t = P·L·M/(2·S·E − 0.2·P), M = (3 + √(L/r))/4   (torispherical)",
+          "latex": "t = \\frac{P\\,L\\,M}{2\\,S\\,E - 0.2\\,P},\\quad M = \\frac{3 + \\sqrt{L/r}}{4}"
+        },
+        {
+          "text": "t = P·(D/2)/(2·S·E − 0.2·P)   (hemispherical)",
+          "latex": "t = \\frac{P\\,D/2}{2\\,S\\,E - 0.2\\,P}"
+        },
+        {
+          "text": "t = P·D/(2·cos α·(S·E − 0.6·P))   (cone, α ≤ 30°)",
+          "latex": "t = \\frac{P\\,D}{2\\cos\\alpha\\,(S\\,E - 0.6\\,P)}"
+        },
+        {
+          "text": "t_m = t + c",
+          "latex": "t_m = t + c"
+        }
+      ],
+      "assumptions": [
+        "Internal pressure only; seamless or fully welded head of uniform thickness after forming.",
+        "D, L and r are inside dimensions in the corroded condition."
+      ],
+      "limitations": [
+        "No external pressure, no thinning allowance for forming, and no check of the cone-to-cylinder junctions or of a toriconical knuckle.",
+        "Standard butt-welding caps and reducers (ASME B16.9) are rated with the matching pipe and do not need this calculation.",
+        "Formulas of the pressure vessel code used with the piping allowable stress; EN 13480-3 and GB/T 20801 give their own formulas."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII Division 1, UG-32 and Appendix 1-4, formed heads and conical sections under internal pressure",
+          "license_status": "method_cited",
+          "url": "https://faculty.washington.edu/vkumar/me356/pv_rules.pdf",
+          "note": "2:1 ellipsoidal t = P·D/(2·S·E − 0.2·P); hemispherical t = P·L/(2·S·E − 0.2·P) with L = D/2; torispherical t = P·L·M/(2·S·E − 0.2·P) with M = (3 + √(L/r))/4, which for the standard knuckle r = 0.06·L is 1.77 (t = 0.885·P·L/(S·E − 0.1·P)); cone or conical reducer t = P·D/(2·cos α·(S·E − 0.6·P)) for a half apex angle up to 30°. D and L are inside dimensions. On 2026-12-15 the ellipsoidal, hemispherical, flanged-and-dished (1.77) and cylinder formulas were checked against a university summary of the code rules (University of Washington ME 356, Table 9.3); the M factor, the conical formula and the limits are restated from general knowledge of the code and were not read against the current edition."
+        },
+        {
+          "title": "ASME B31.3, Process Piping, para. 304.4 (closures) and 304.6 (reducers)",
+          "license_status": "method_cited",
+          "note": "The piping code allows closures and concentric reducers that are not listed components to be designed by the pressure vessel code rules for heads and conical sections. Restated from general knowledge of the code, not read against the current edition. EN 13480-3 has its own formulas, not implemented here."
+        }
+      ],
+      "related": [
+        "mechanical/P-201",
+        "mechanical/P-218",
+        "mechanical/P-217",
+        "mechanical/P-211"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-219.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-219-head-reducer-thickness",
+      "guidance": "Use this for a fabricated end cap or a rolled conical reducer that is not a standard butt-welding fitting. Choose the shape, give inside dimensions and the piping allowable stress. For a reducer the junctions with the pipe at both ends still need their own check.",
+      "updated": "2026-12-15T20:22:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 127,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/127"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-219-V1"
     },
     {
       "id": "mechanical/P-220",
@@ -24688,6 +25625,7 @@
         }
       ],
       "related": [
+        "mechanical/P-121",
         "mechanical/P-208",
         "mechanical/P-715",
         "mechanical/P-502"
@@ -24719,8 +25657,21 @@
       "group": "pressure-design",
       "slug": "p-233-plastic-pipe-rating",
       "guidance": "Use this to rate PE, PVC, PP or other thermoplastic pipe from its SDR, or to see which SDR a pressure needs. Choose mrs for ISO and EN pipe (PE100, PE80, PN ratings) and hdb for pipe to ASTM and AWWA standards. Take the temperature factor from the pipe standard for service above 20 °C.",
-      "updated": "2026-12-15T12:17:56+00:00",
+      "updated": "2026-12-15T20:22:00+00:00",
       "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "maintenance",
+          "summary": "Related calculations now include mechanical/P-121 (dimensions from SDR); results unchanged.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 127,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/127"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -25252,6 +26203,202 @@
         }
       ],
       "featured_case": "P-239-V1"
+    },
+    {
+      "id": "mechanical/P-241",
+      "name": "ASME B31.3 allowance for occasional pressure variations",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks a short-time pressure excursion above the allowable pressure against ASME B31.3 para. 302.2.4: up to 33 % for at most 10 h at a time and 100 h per year or 20 % for at most 50 h at a time and 500 h per year with the owner's approval, and 20 % for self-limiting events.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "variation_pressure",
+          "description": "Gauge pressure during the variation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_v",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P_{v}"
+        },
+        {
+          "name": "allowable_pressure",
+          "description": "Pressure rating of the weakest component, or the pressure that gives the allowable stress, at the temperature during the variation (mechanical/P-202, P-113).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_a",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P_{a}"
+        },
+        {
+          "name": "event_duration",
+          "description": "Longest single variation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_e",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "h"
+          },
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "annual_duration",
+          "description": "Total time above the allowable pressure in a year.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_y",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 8784.0,
+            "unit": "h"
+          },
+          "symbol_latex": "t_{y}"
+        },
+        {
+          "name": "basis",
+          "description": "owner_approved: the variation is accepted by the owner and shown safe over the service life. self_limiting: the variation limits itself, as accumulation during a relieving event does. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "owner_approved",
+            "self_limiting"
+          ]
+        },
+        {
+          "name": "test_pressure",
+          "description": "Pressure of the leak test the system passed. Give it to check that the variation stays below it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_T",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P_{T}"
+        },
+        {
+          "name": "lifetime_variations",
+          "description": "Number of variations expected over the life of the system.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "N"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "overpressure",
+          "description": "Pressure above the allowable pressure.",
+          "unit": "percent"
+        },
+        {
+          "name": "permitted_overpressure",
+          "description": "Allowance for these durations and this basis.",
+          "unit": "percent"
+        },
+        {
+          "name": "permitted_pressure",
+          "description": "Highest pressure permitted during the variation.",
+          "unit": "MPa",
+          "symbol": "P_max",
+          "symbol_latex": "P_{\\max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "overpressure = 100·(P_v/P_a − 1)",
+          "latex": "\\text{overpressure} = 100\\left(\\frac{P_v}{P_a} - 1\\right)"
+        },
+        {
+          "text": "permitted = 33 % (owner approved, t_e ≤ 10 h, t_y ≤ 100 h); 20 % (t_e ≤ 50 h, t_y ≤ 500 h); otherwise 0",
+          "latex": "\\text{permitted} = 33\\,\\% \\ (t_e \\le 10\\ \\mathrm{h},\\ t_y \\le 100\\ \\mathrm{h}),\\quad 20\\,\\% \\ (t_e \\le 50\\ \\mathrm{h},\\ t_y \\le 500\\ \\mathrm{h})"
+        },
+        {
+          "text": "P_max = P_a·(1 + permitted/100)",
+          "latex": "P_{\\max} = P_a\\left(1 + \\frac{\\text{permitted}}{100}\\right)"
+        }
+      ],
+      "assumptions": [
+        "The allowable pressure is taken at the metal temperature during the variation, so a temperature excursion enters through a lower allowable pressure.",
+        "Metallic piping in the normal fluid service category, below the creep range."
+      ],
+      "limitations": [
+        "Only the percentage and duration limits are checked; the other conditions of the paragraph are listed in a note and remain with the designer.",
+        "Not for Category M, high pressure (Chapter IX) or elevated temperature fluid service, which have their own rules, and not for other codes: ASME B31.1 has different limits.",
+        "Does not replace the relief system design; accumulation limits of the protected equipment may be tighter."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME B31.3, Process Piping, para. 302.2.4, allowances for pressure and temperature variations",
+          "license_status": "method_cited",
+          "url": "https://www.littlepeng.com/single-post/2017/08/02/asme-b313-allowances-for-pressure-and-temperature-variations",
+          "note": "With the owner's approval the pressure rating or the allowable stress at the temperature of the variation may be exceeded by not more than 33 % for no more than 10 h at any one time and 100 h per year, or by not more than 20 % for no more than 50 h at any one time and 500 h per year. A self-limiting variation such as a relieving event may exceed it by 20 % within the 50 h and 500 h limits without that approval. Further conditions: no cast iron or other non-ductile pressure parts, nominal pressure stress below yield at temperature, longitudinal stresses within their limits, fewer than 1000 variations over the life of the system, and the pressure never above the test pressure. The code was not read; on 2026-12-15 the percentages, durations and conditions were checked against a published summary of the paragraph (Little P.Eng. Engineering)."
+        }
+      ],
+      "related": [
+        "mechanical/P-202",
+        "mechanical/P-201",
+        "mechanical/P-113",
+        "mechanical/P-227"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-241.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-241-pressure-variation-allowance",
+      "guidance": "Use this when an upset, a relieving event or a start-up takes a process line above its allowable pressure for a short time, to see whether ASME B31.3 accepts it without raising the design pressure. Take the allowable pressure at the temperature of the upset, and confirm the other conditions listed in the note.",
+      "updated": "2026-12-15T20:32:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 128,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/128"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-241-V1"
     },
     {
       "id": "mechanical/P-301",
@@ -31480,6 +32627,315 @@
       "featured_case": "P-328-V1"
     },
     {
+      "id": "mechanical/P-329",
+      "name": "Economic pipe diameter",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Inside diameter of a pumped line with the lowest total yearly cost per metre: the energy to overcome friction (Darcy-Weisbach with the Colebrook friction factor, operating hours, energy price and pump efficiency) plus the yearly charge on the installed pipe, whose cost follows a power law of the diameter given by the user.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "volumetric_flow",
+          "description": "Volumetric flow rate at flowing conditions (mechanical/P-302 converts from mass flow or velocity).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "density",
+          "description": "Fluid density at flowing conditions. No default: it must match the fluid and temperature (mechanical/P-122 for water).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 400.0,
+            "soft_max": 2000.0,
+            "unit": "kg/m**3",
+            "reason": "common liquids lie between about 400 and 2000 kg/m³; for a gas this incompressible calculation holds only while the pressure drop is a small fraction of the absolute pressure."
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "dynamic_viscosity",
+          "description": "Dynamic viscosity at flowing conditions. No default (mechanical/P-122 for water).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "roughness",
+          "description": "Absolute roughness of the pipe wall. No default: it depends on material and condition (mechanical/P-106; new commercial steel is 0.046 mm). Use 0 for a smooth pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "ε"
+        },
+        {
+          "name": "operating_hours",
+          "description": "Hours per year the line runs at this flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 8784.0,
+            "unit": "h"
+          },
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "energy_price",
+          "description": "Price of the energy that drives the pump or compressor, per kilowatt-hour, in any currency; all prices must use the same one. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_E",
+          "unit": "1/(kW*h)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/(kW*h)"
+          },
+          "symbol_latex": "c_{E}"
+        },
+        {
+          "name": "pump_efficiency",
+          "description": "Overall efficiency of pump and driver, from energy bought to hydraulic power. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "η"
+        },
+        {
+          "name": "reference_diameter",
+          "description": "Inside diameter for which the pipe cost is known.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_ref",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{\\mathrm{ref}}"
+        },
+        {
+          "name": "reference_pipe_cost",
+          "description": "Installed cost per metre of the line at the reference diameter, with fittings, supports and insulation as far as they scale with the size.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_ref",
+          "unit": "1/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/m"
+          },
+          "symbol_latex": "C_{\\mathrm{ref}}"
+        },
+        {
+          "name": "cost_exponent",
+          "description": "Exponent n of the cost law C = C_ref·(d/d_ref)^n, from two quotations: n = ln(C_2/C_1)/ln(d_2/d_1). Usually between 1 and 1.5. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.5,
+            "soft_max": 2.5,
+            "unit": "1",
+            "reason": "installed pipe cost rarely rises slower than d^0.5 or faster than d^2.5."
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "annual_charge_rate",
+          "description": "Share of the pipe investment charged to each year: capital recovery plus maintenance. 0.15 means 15 % per year. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.0,
+            "unit": "1",
+            "reason": "a charge above 100 % per year writes the pipe off in under a year."
+          },
+          "symbol_latex": "b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "economic_diameter",
+          "description": "Inside diameter with the lowest total yearly cost, before rounding.",
+          "unit": "mm",
+          "symbol": "d_ec",
+          "symbol_latex": "d_{\\mathrm{ec}}"
+        },
+        {
+          "name": "velocity",
+          "description": "Velocity at the economic diameter.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "pressure_gradient",
+          "description": "Friction pressure drop per metre at the economic diameter.",
+          "unit": "Pa/m"
+        },
+        {
+          "name": "total_annual_cost",
+          "description": "Pumping plus pipe charge per metre and year.",
+          "unit": "1/m",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "annual_pumping_cost",
+          "description": "Cost of the friction energy per metre and year.",
+          "unit": "1/m",
+          "symbol": "K_E",
+          "symbol_latex": "K_{E}"
+        },
+        {
+          "name": "annual_pipe_cost",
+          "description": "Yearly charge on the pipe per metre.",
+          "unit": "1/m",
+          "symbol": "K_P",
+          "symbol_latex": "K_{P}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "friction_factor",
+          "description": "Darcy friction factor at the economic diameter.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Δp/L = f·ρ·v²/(2·d), v = 4·Q/(π·d²)",
+          "latex": "\\frac{\\Delta p}{L} = \\frac{f\\,\\rho\\,v^2}{2\\,d},\\quad v = \\frac{4\\,Q}{\\pi d^2}"
+        },
+        {
+          "text": "K_E = (Δp/L)·Q·τ·c_E/(1000·η)",
+          "latex": "K_E = \\frac{\\Delta p}{L}\\,\\frac{Q\\,\\tau\\,c_E}{1000\\,\\eta}"
+        },
+        {
+          "text": "K_P = b·C_ref·(d/d_ref)^n",
+          "latex": "K_P = b\\,C_{ref}\\left(\\frac{d}{d_{ref}}\\right)^{n}"
+        },
+        {
+          "text": "K(d) = K_E + K_P → minimum at d = d_ec",
+          "latex": "K(d) = K_E + K_P \\rightarrow \\min \\ \\text{at } d = d_{ec}"
+        }
+      ],
+      "assumptions": [
+        "Incompressible flow at constant rate for all operating hours; friction in straight pipe only.",
+        "Installed cost follows one power law of the diameter over the range of interest; constant prices."
+      ],
+      "limitations": [
+        "The minimum is flat: the next standard size either side costs almost the same, so velocity limits, NPSH, surge and available pressure often decide (mechanical/P-328).",
+        "No cost of the pump itself, no static head (it does not depend on the diameter) and no fittings unless included in the cost law and an equivalent length.",
+        "For gases with a large pressure drop the density changes along the line and the result is only a first estimate."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Economic pipe diameter: least sum of the yearly pumping energy cost and the yearly charge on the installed pipe",
+          "license_status": "own_derivation",
+          "note": "The principle behind the Genereaux equation and the economic diameter charts of the handbooks and of AWWA M11. Those give closed forms with built-in cost data of their time and were not read; here the pipe cost is the user's own power law C = C_ref·(d/d_ref)^n, the friction loss is Darcy-Weisbach with the Colebrook friction factor, and the total is minimised numerically. For a constant friction factor the minimum has the closed form d = (5·A/(n·B))^(1/(5+n)) with pumping cost A·d⁻⁵ and pipe cost B·dⁿ, which the unit tests use as a check."
+        },
+        {
+          "title": "Darcy-Weisbach equation for friction loss in pipe flow, h_f = f·(L/d)·v²/(2g)",
+          "license_status": "public_domain",
+          "note": "Nineteenth-century result (Weisbach 1845, Darcy 1857) given in every fluid mechanics text."
+        },
+        {
+          "title": "Colebrook, C. F., Turbulent flow in pipes, with particular reference to the transition region between the smooth and rough pipe laws, J. Inst. Civil Engineers 11 (1939) 133–156",
+          "license_status": "method_cited",
+          "note": "The implicit equation 1/√f = −2·log10(ε/(3.7·d) + 2.51/(Re·√f))."
+        }
+      ],
+      "related": [
+        "mechanical/P-304",
+        "mechanical/P-328",
+        "mechanical/P-338",
+        "mechanical/P-303"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-329.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-329-economic-pipe-diameter",
+      "guidance": "Use this at the start of line sizing for a pumped line that runs many hours a year, to see where pumping energy and pipe cost balance. Get the cost exponent from two quotations for neighbouring sizes. Round to a standard size and then check velocity, NPSH and surge.",
+      "updated": "2026-12-15T20:41:30+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 129,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/129"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-329-V1"
+    },
+    {
       "id": "mechanical/P-330",
       "name": "Self-venting gravity flow line",
       "version": "1.0.0",
@@ -34413,6 +35869,158 @@
       "featured_case": "P-345-V1"
     },
     {
+      "id": "mechanical/P-346",
+      "name": "Pump intake minimum submergence",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Minimum liquid depth above a pump suction bell or pipe inlet that keeps strong air-drawing surface vortices away, from the inlet Froude number by the ANSI/HI 9.8 relation, with a check of the available submergence.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "volumetric_flow",
+          "description": "Highest flow through this inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "inlet_diameter",
+          "description": "Outside diameter of the suction bell, or inside diameter of a plain pipe inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "available_submergence",
+          "description": "Depth of the lowest operating liquid level above the inlet. Optional: when given it is compared with the minimum.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "S_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_submergence",
+          "description": "Minimum depth of liquid above the inlet.",
+          "unit": "m",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "submergence_ratio",
+          "description": "Available submergence divided by the minimum.",
+          "unit": "",
+          "symbol": "S_a/S",
+          "symbol_latex": "S_{\\mathrm{a/S}}"
+        },
+        {
+          "name": "inlet_velocity",
+          "description": "Velocity through the area of the inlet diameter.",
+          "unit": "m/s",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "froude_number",
+          "description": "Froude number of the inlet.",
+          "unit": "",
+          "symbol": "F_D",
+          "symbol_latex": "F_{D}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V = 4·Q/(π·D²)",
+          "latex": "V = \\frac{4 Q}{\\pi D^2}"
+        },
+        {
+          "text": "F_D = V/√(g·D)",
+          "latex": "F_D = \\frac{V}{\\sqrt{g D}}"
+        },
+        {
+          "text": "S = D·(1 + 2.3·F_D)",
+          "latex": "S = D\\,(1 + 2.3\\,F_D)"
+        }
+      ],
+      "assumptions": [
+        "Clear liquid with a free surface and an approach flow that is reasonably uniform, as the standard's intake geometries provide.",
+        "The submergence is measured to the inlet plane of a bell facing down, or to the centre of a side or upward-facing inlet."
+      ],
+      "limitations": [
+        "This guards against surface vortices only. The level must also satisfy the pump's NPSH required (mechanical/P-337); the higher of the two governs.",
+        "Poor approach flow, swirl or nearby walls can cause vortices at greater depth; the standard's sump dimensions or a model test deal with those.",
+        "Vortex suppressors and other devices that allow less submergence are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/HI 9.8, Rotodynamic pumps for pump intake design: minimum submergence (after Hecker, 1987)",
+          "license_status": "method_cited",
+          "note": "S = D·(1 + 2.3·F_D) with F_D = V/√(g·D), V being the flow divided by the area of the diameter D, and S measured from the free surface to the plane of the inlet (to the centre of entry for a side inlet). The standard was not read; the two equations and the definitions of D, V and S were checked against the Hydraulic Institute's own online summary (datatool.pumps.org, pump fundamentals, submergence). The inlet velocity ranges the standard recommends are not reproduced here."
+        }
+      ],
+      "related": [
+        "mechanical/P-337",
+        "mechanical/P-344",
+        "mechanical/P-330"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-346.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-346-pump-intake-submergence",
+      "guidance": "Use this to set the lowest operating level of a sump, tank or basin a pump draws from, so that it does not pull air through surface vortices. Enter the largest flow. Check NPSH separately; the higher level of the two governs.",
+      "updated": "2026-12-15T21:15:30+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 132,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/132"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-346-V1"
+    },
+    {
       "id": "mechanical/P-401",
       "name": "Gas density and flow at actual, standard and normal conditions",
       "version": "1.0.0",
@@ -37041,6 +38649,477 @@
         }
       ],
       "featured_case": "P-409-V1"
+    },
+    {
+      "id": "mechanical/P-410",
+      "name": "Low-pressure gas distribution flow: Spitzglass and IGT",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Flow at base conditions or outlet pressure of gas in distribution and building piping by the low-pressure Spitzglass formula or the IGT distribution equation. Give the flow to get the outlet pressure, or the outlet pressure to get the flow. The equation and base conditions must be chosen.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "equation",
+          "description": "spitzglass_low (low pressure, pressure drop small against the absolute pressure) or igt (distribution mains, uses p_1² − p_2² and the viscosity). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "spitzglass_low",
+            "igt"
+          ]
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "length",
+          "description": "Length of straight pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "inlet_pressure",
+          "description": "Absolute pressure at the inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "outlet_pressure",
+          "description": "Absolute pressure at the outlet. Give this to get the flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{2}"
+        },
+        {
+          "name": "standard_flow",
+          "description": "Volume flow at the base conditions. Give this to get the outlet pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_n",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{n}"
+        },
+        {
+          "name": "reference_conditions",
+          "description": "Base temperature and absolute pressure the flow is stated at. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "normal_0C_101.325kPa",
+            "standard_15C_101.325kPa",
+            "standard_20C_101.325kPa",
+            "standard_60F_14.696psia",
+            "standard_60F_14.73psia"
+          ]
+        },
+        {
+          "name": "specific_gravity",
+          "description": "Gas specific gravity relative to air; about 0.6 for natural gas, 1.5 to 2 for LPG. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "temperature",
+          "description": "Gas temperature at flowing conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "compressibility_factor",
+          "description": "Compressibility factor Z at flowing conditions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.2,
+            "soft_max": 1.5,
+            "unit": "1",
+            "reason": "Z of common gases lies between about 0.2 and 1.5; check the value."
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal gas; within about 2 % for air and nitrogen up to 2 MPa at ambient temperature, but natural gas, carbon dioxide and steam near saturation need a real Z",
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "efficiency",
+          "description": "Efficiency factor E multiplying the flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.2,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the equation as published, without derating",
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "dynamic_viscosity",
+          "description": "Gas viscosity; only for IGT (natural gas is about 0.011 mPa·s). No default.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "standard_flow",
+          "description": "Volume flow at the base conditions, calculated or as given.",
+          "unit": "m**3/h",
+          "symbol": "Q_n",
+          "symbol_latex": "Q_{n}"
+        },
+        {
+          "name": "outlet_pressure",
+          "description": "Absolute outlet pressure, calculated or as given.",
+          "unit": "kPa",
+          "symbol": "p_2",
+          "symbol_latex": "p_{2}"
+        },
+        {
+          "name": "pressure_drop",
+          "description": "p_1 − p_2.",
+          "unit": "kPa",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "mass_flow",
+          "description": "Mass flow.",
+          "unit": "kg/s",
+          "symbol": "ṁ",
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "outlet_velocity",
+          "description": "Gas velocity at the outlet.",
+          "unit": "m/s",
+          "symbol": "v_2",
+          "symbol_latex": "v_{2}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Spitzglass: Q_n = 125.106·(T_b/p_b)·E·d^2.5·√(2·(p_1 − p_2)·(p_b + 1210)/(L·S·T·Z·(1 + 0.09144/d + 1.1811·d)))",
+          "latex": "Q_n = 125.106\\,\\frac{T_b}{p_b}\\,E\\,d^{2.5}\\sqrt{\\frac{2\\,(p_1 - p_2)\\,(p_b + 1210)}{L\\,S\\,T\\,Z\\,(1 + 0.09144/d + 1.1811\\,d)}}"
+        },
+        {
+          "text": "IGT: Q_n = 24.6241·(T_b/p_b)·E·((p_1² − p_2²)/(T·L·Z))^(5/9)·d^(8/3)/(S^(4/9)·μ^(1/9))",
+          "latex": "Q_n = 24.6241\\,\\frac{T_b}{p_b}\\,E\\left(\\frac{p_1^2 - p_2^2}{T\\,L\\,Z}\\right)^{5/9}\\frac{d^{8/3}}{S^{4/9}\\,\\mu^{1/9}}"
+        }
+      ],
+      "assumptions": [
+        "Base-SI form: Q_n in m³/s, pressures in Pa, T in K, L and d in m, μ in Pa·s.",
+        "Steady isothermal flow in a horizontal line of constant bore; T and Z are averages along the line."
+      ],
+      "limitations": [
+        "The low-pressure Spitzglass form is for drops that are small against the absolute pressure (a warning above 10 %).",
+        "No elevation term; in tall buildings the buoyancy of natural gas changes the pressure with height.",
+        "Not the sizing tables or equations of NFPA 54 / IFGC, which set allowed drops and diversity."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Spitzglass (low pressure) and IGT distribution equations for gas piping",
+          "license_status": "method_cited",
+          "url": "https://fluids.readthedocs.io/fluids.compressible.html",
+          "note": "Both formulas as given in the gas pipeline literature (Menon, Gas Pipeline Hydraulics; Mohitpour et al., Pipeline Design and Construction; Coelho and Pinho, J. Braz. Soc. Mech. Sci. Eng. 29 (2007) 262-273). The base-SI forms and constants (Spitzglass 125.1060 with the diameter term 1 + 0.09144/d + 1.1811·d and the reference-pressure term p_b + 1210 Pa; IGT 24.6241 with powers 5/9, 8/3, 4/9 and 1/9) are those worked out in the open-source fluids library (MIT licence, C. Bell), and results were compared with it. The original publications were not read. The Pole formula and the NFPA 54 sizing equations are not included."
+        }
+      ],
+      "related": [
+        "mechanical/P-409",
+        "mechanical/P-405",
+        "mechanical/P-401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-410.yaml"
+      },
+      "group": "gas-steam-flow",
+      "slug": "p-410-low-pressure-gas-flow",
+      "guidance": "Use this for gas distribution mains and building gas piping at low pressure: Spitzglass when the drop is a few percent of the absolute pressure, IGT for distribution mains with larger drops. For long transmission lines use P-409.",
+      "updated": "2026-12-15T19:52:43+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 122,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/122"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-410-V1"
+    },
+    {
+      "id": "mechanical/P-411",
+      "name": "Compressed air pipe pressure drop and sizing",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure drop of a compressed air line from the free air delivery, length, bore and absolute pressure by the empirical formula Δp = 450·q_c^1.85·l/(d⁵·p), or the smallest bore for an allowable drop, with the velocity at line pressure.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "free_air_delivery",
+          "description": "Air flow as free air delivery (volume at inlet conditions of the compressor, about 1 bar(a)).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_c",
+          "unit": "L/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/s"
+          },
+          "symbol_latex": "q_{c}"
+        },
+        {
+          "name": "length",
+          "description": "Pipe length including the equivalent length of fittings and valves.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "inlet_pressure",
+          "description": "Absolute pressure at the pipe inlet (gauge pressure plus about 1 bar).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 3.0,
+            "soft_max": 16.0,
+            "unit": "bar",
+            "reason": "the formula is meant for industrial compressed air networks, roughly 3 to 16 bar(a)."
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe. Give this to get the pressure drop.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "allowable_pressure_drop",
+          "description": "Allowable pressure drop over the length. Give this to get the smallest bore.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp_allow",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "\\Delta p_{\\mathrm{allow}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure_drop",
+          "description": "Pressure drop over the length.",
+          "unit": "bar",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "minimum_diameter",
+          "description": "Smallest bore for the allowable drop.",
+          "unit": "mm",
+          "symbol": "d_min",
+          "symbol_latex": "d_{\\min}"
+        },
+        {
+          "name": "velocity",
+          "description": "Air velocity at the inlet pressure.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Δp = 450·q_c^1.85·l/(d⁵·p)   (bar, L/s, m, mm, bar(a))",
+          "latex": "\\Delta p = \\frac{450\\,q_c^{1.85}\\,l}{d^5\\,p}"
+        },
+        {
+          "text": "d_min = (450·q_c^1.85·l/(Δp_allow·p))^(1/5)",
+          "latex": "d_{\\min} = \\left(\\frac{450\\,q_c^{1.85}\\,l}{\\Delta p_{\\mathrm{allow}}\\,p}\\right)^{1/5}"
+        },
+        {
+          "text": "v = q_c·(1.01325/p)/(π·d²/4)",
+          "latex": "v = \\frac{q_c\\,(1.01325/p)}{\\pi d^2/4}"
+        }
+      ],
+      "assumptions": [
+        "Air near ambient temperature in commercial steel or similar pipe; the formula has no roughness or temperature term.",
+        "The pressure drop is small against the absolute pressure, so the density is that at the inlet."
+      ],
+      "limitations": [
+        "An empirical formula with fixed units; for other gases, temperatures or large drops use mechanical/P-405.",
+        "Fittings enter only through the equivalent length added by the user.",
+        "Choose the next standard bore above d_min and check the result with it."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Empirical pressure drop formula for compressed air pipes (Atlas Copco Compressed Air Manual, air distribution section)",
+          "license_status": "method_cited",
+          "url": "https://www.atlascopco.com/en-ie/compressors/air-compressor-blog/sizing-compressed-air-pipe",
+          "note": "Δp = 450·q_c^1.85·l/(d⁵·p) with Δp in bar, the free air delivery q_c in L/s, the length l in m, the bore d in mm and the absolute inlet pressure p in bar. The manual itself was not read; on 2026-12-15 the formula, its units and a worked example (20 L/s, 32 mm, 100 m, 8 bar(a): 0.04278 bar) were checked against a published calculator page that cites the manual (Firgelli Automations), and the variable definitions against Atlas Copco's own article 'Sizing compressed air pipe'. That article also gives the guidance used for the warnings: not more than 0.1 bar between the compressor and the most remote point of use, and 6 m/s or less in headers (British Compressed Air Society)."
+        }
+      ],
+      "related": [
+        "mechanical/P-405",
+        "mechanical/P-401",
+        "mechanical/P-309"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-411.yaml"
+      },
+      "group": "gas-steam-flow",
+      "slug": "p-411-compressed-air-pipe",
+      "guidance": "Use this to size a compressed air main or branch, or to check the drop of an existing one, from the compressor's free air delivery. Add the equivalent length of fittings to the pipe length, and keep the whole fixed network within about 0.1 bar.",
+      "updated": "2026-12-15T19:52:43+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 122,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/122"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-411-V1"
     },
     {
       "id": "mechanical/P-412",
@@ -40264,6 +42343,244 @@
         }
       ],
       "featured_case": "P-425-P1"
+    },
+    {
+      "id": "mechanical/P-427",
+      "name": "Horizontal two-phase flow regime (Mandhane map)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Flow regime of gas and liquid flowing together in a horizontal pipe from the superficial velocities on the Mandhane, Gregory and Aziz map with its physical property corrections: stratified, wave, elongated bubble, slug, annular mist or dispersed bubble.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass_flow",
+          "description": "Total mass flow of gas plus liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ṁ",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "quality",
+          "description": "Mass fraction of gas or vapour in the total flow; strictly between 0 and 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid phase at line conditions. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{l}"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the gas or vapour phase at line pressure and temperature (mechanical/P-401). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_g",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{g}"
+        },
+        {
+          "name": "liquid_viscosity",
+          "description": "Dynamic viscosity of the liquid phase. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_l",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{l}"
+        },
+        {
+          "name": "gas_viscosity",
+          "description": "Dynamic viscosity of the gas or vapour phase. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_g",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{g}"
+        },
+        {
+          "name": "surface_tension",
+          "description": "Gas-liquid surface tension (water-air at 20 °C is about 72.8 mN/m). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ",
+          "unit": "mN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mN/m"
+          },
+          "symbol_latex": "\\sigma"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "regime_code",
+          "description": "Flow regime as a number: 1 stratified, 2 wave, 3 elongated bubble, 4 slug, 5 annular mist, 6 dispersed bubble. The name is also given in the flow_regime note.",
+          "unit": "1"
+        },
+        {
+          "name": "superficial_liquid_velocity",
+          "description": "Liquid flow over the whole pipe area.",
+          "unit": "m/s",
+          "symbol": "v_sl",
+          "symbol_latex": "v_{\\mathrm{sl}}"
+        },
+        {
+          "name": "superficial_gas_velocity",
+          "description": "Gas flow over the whole pipe area.",
+          "unit": "m/s",
+          "symbol": "v_sg",
+          "symbol_latex": "v_{\\mathrm{sg}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "gas_property_factor",
+          "description": "Property factor X applied to the gas-velocity boundaries.",
+          "unit": "1",
+          "symbol": "X",
+          "symbol_latex": "X"
+        },
+        {
+          "name": "liquid_property_factor",
+          "description": "Property factor Y applied to the liquid-velocity boundaries.",
+          "unit": "1",
+          "symbol": "Y",
+          "symbol_latex": "Y"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "v_sl = ṁ·(1 − x)/(ρ_l·A), v_sg = ṁ·x/(ρ_g·A), A = π·d²/4",
+          "latex": "v_{sl} = \\frac{\\dot{m}\\,(1 - x)}{\\rho_l\\,A},\\quad v_{sg} = \\frac{\\dot{m}\\,x}{\\rho_g\\,A},\\quad A = \\frac{\\pi d^2}{4}"
+        },
+        {
+          "text": "X = (ρ_g/1.294)^0.333·(ρ_l·0.0724/(999.55·σ))^0.25·(μ_g/1.8e-5)^0.2",
+          "latex": "X = \\left(\\frac{\\rho_g}{1.294}\\right)^{0.333}\\left(\\frac{0.0724\\,\\rho_l}{999.55\\,\\sigma}\\right)^{0.25}\\left(\\frac{\\mu_g}{1.8\\times10^{-5}}\\right)^{0.2}"
+        },
+        {
+          "text": "Y = (ρ_l·0.0724/(999.55·σ))^0.25·(μ_l/1e-3)^0.2",
+          "latex": "Y = \\left(\\frac{0.0724\\,\\rho_l}{999.55\\,\\sigma}\\right)^{0.25}\\left(\\frac{\\mu_l}{10^{-3}}\\right)^{0.2}"
+        },
+        {
+          "text": "regime: position of (v_sg, v_sl) against the map's boundary segments scaled by X and Y",
+          "latex": "\\text{regime} = f\\left(v_{sg},\\, v_{sl};\\ \\text{map boundaries scaled by } X \\text{ and } Y\\right)"
+        }
+      ],
+      "assumptions": [
+        "Horizontal pipe, steady fully developed gas-liquid flow.",
+        "Boundaries are drawn as lines, but the change of regime is gradual; near a boundary either regime may occur."
+      ],
+      "limitations": [
+        "Horizontal only: a few degrees of slope move the stratified boundaries strongly. Vertical flow needs a different map.",
+        "An empirical map from mostly air-water data in small pipes; for large pipelines and high pressure a mechanistic model (Taitel and Dukler) is preferred.",
+        "Gives the regime only; pressure drop is in mechanical/P-424 and P-425."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Mandhane, Gregory and Aziz, A flow pattern map for gas-liquid flow in horizontal pipes, Int. J. Multiphase Flow 1 (1974) 537-553",
+          "license_status": "method_cited",
+          "url": "https://fluids.readthedocs.io/fluids.two_phase.html",
+          "note": "The map plots superficial liquid velocity against superficial gas velocity (ft/s) with the transition lines given as power-law segments, shifted by the physical property factors X = (ρ_g/1.294)^0.333·(ρ_l·0.0724/(999.55·σ))^0.25·(μ_g/1.8e-5)^0.2 and Y = (ρ_l·0.0724/(999.55·σ))^0.25·(μ_l/1e-3)^0.2 relative to air and water (0.0808 lb/ft³, 62.4 lb/ft³, 72.4 dyn/cm, 0.018 cP and 1 cP). The segment coefficients and the factors are those coded in the open-source fluids library (MIT licence, C. Bell), which states that it was validated against the Fortran listing in the paper. One deliberate difference: the SI line of that library multiplies the gas viscosity by 1.8e5 where its own imperial form divides by 0.018 cP, which makes X 1.265 times larger; here the gas viscosity is divided by 1.8e-5 Pa·s so that X = 1 for air and water. Regimes were compared with the library at points away from the boundaries. The paper itself was not read, so the exponents are not checked against the original."
+        }
+      ],
+      "related": [
+        "mechanical/P-423",
+        "mechanical/P-424",
+        "mechanical/P-425",
+        "mechanical/P-429",
+        "mechanical/P-431"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-427.yaml"
+      },
+      "group": "gas-steam-flow",
+      "slug": "p-427-horizontal-flow-regime",
+      "guidance": "Use this to see which flow pattern a horizontal gas-liquid line will run in, mainly to find out whether it will slug. Give the properties of both phases at flowing conditions. Treat a point close to a boundary as either regime, and do not use the map for inclined or vertical lines.",
+      "updated": "2026-12-15T20:03:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 125,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/125"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-427-V1"
     },
     {
       "id": "mechanical/P-429",
@@ -47990,6 +50307,177 @@
       "featured_case": "P-705-V1"
     },
     {
+      "id": "mechanical/P-706",
+      "name": "Hanger rod load capacity",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Allowable tensile load of a threaded hanger rod as an allowable stress times the root area of its coarse thread, for unified sizes 3/8 to 2 1/2 in and metric M10 to M48, the basis of the load tables in pipe hanger catalogues; with the utilisation for a given hanger load.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "rod_size",
+          "description": "Nominal rod size: unified coarse thread in inches or ISO metric coarse thread.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "3/8",
+            "1/2",
+            "5/8",
+            "3/4",
+            "7/8",
+            "1",
+            "1 1/8",
+            "1 1/4",
+            "1 1/2",
+            "1 3/4",
+            "2",
+            "2 1/4",
+            "2 1/2",
+            "M10",
+            "M12",
+            "M16",
+            "M20",
+            "M24",
+            "M30",
+            "M36",
+            "M42",
+            "M48"
+          ]
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable tensile stress on the root area. Hanger catalogues for carbon steel rod up to 650 °F (343 °C) correspond to about 73.8 MPa (10.7 ksi), and to 78 % of that at 750 °F (399 °C); older tables use 62 MPa (9 ksi). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 250.0,
+            "unit": "MPa",
+            "reason": "well above the allowable stress used for hanger rod; check the unit."
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "applied_load",
+          "description": "Load on the rod, including pipe, contents, insulation and, where it governs, hydrotest water.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "F"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowable_load",
+          "description": "Allowable tensile load of the rod.",
+          "unit": "N",
+          "symbol": "F_allow",
+          "symbol_latex": "F_{\\mathrm{allow}}"
+        },
+        {
+          "name": "root_area",
+          "description": "Root area of the thread.",
+          "unit": "mm**2",
+          "symbol": "A_r",
+          "symbol_latex": "A_{r}"
+        },
+        {
+          "name": "utilisation",
+          "description": "Applied load over allowable load.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A_r = π/4·(D − 1.3/n)²   (unified, n threads per inch)",
+          "latex": "A_r = \\frac{\\pi}{4}\\left(D - \\frac{1.3}{n}\\right)^2"
+        },
+        {
+          "text": "A_r = π/4·(d − 1.22687·P)²   (ISO metric, pitch P)",
+          "latex": "A_r = \\frac{\\pi}{4}\\left(d - 1.22687\\,P\\right)^2"
+        },
+        {
+          "text": "F_allow = S·A_r, U = F/F_allow",
+          "latex": "F_{\\mathrm{allow}} = S\\,A_r,\\quad U = \\frac{F}{F_{\\mathrm{allow}}}"
+        }
+      ],
+      "assumptions": [
+        "Straight rod in pure tension; the hanger is free to swing, so the rod carries no bending.",
+        "Coarse thread series, cut or rolled, with the full root area effective."
+      ],
+      "limitations": [
+        "Only the rod: clamps, clevises, eye nuts, beam attachments, welds and the structure each have their own rating and often govern.",
+        "No bending from horizontal pipe movement; keep the rod swing within about 4° or use a longer rod or a roller.",
+        "The allowable stress is an input; take it from the governing code or the hanger standard for the rod material and temperature."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Published hanger rod load tables: Piping Technology & Products, Fig. 128/129 hanger rod (maximum recommended load at 650 °F and 750 °F); Engineering ToolBox, threaded rods, loads",
+          "license_status": "method_cited",
+          "url": "https://pipingtech.com/?p=22262",
+          "note": "Both tables are an allowable tensile stress times the root area of the coarse thread. Read on 2026-12-15: the manufacturer's 650 °F loads (730 lb for 3/8 in, 1350 lb for 1/2 in, 5900 lb for 1 in, 9500 lb for 1 1/4 in, 24 600 lb for 2 in, 39 800 lb for 2 1/2 in) equal 10.7 ksi (73.8 MPa) times the root area computed here to within rounding, and its 750 °F loads are 78 % of those; the Engineering ToolBox table uses 9 ksi (12 ksi reduced by 25 %) and lists root areas that agree with the ones computed here. The 10.7 ksi figure is inferred from the table, not quoted from a standard. MSS SP-58, which hanger catalogues cite for these loads, was not read."
+        },
+        {
+          "title": "Thread root (minor diameter) area of unified and ISO metric threads",
+          "license_status": "public_domain",
+          "note": "Unified: A_r = π/4·(D − 1.3/n)² with n threads per inch. ISO metric: A_r = π/4·(d − 1.22687·P)². Basic profile geometry (ASME B1.1, ISO 68-1 and ISO 724); the root area is smaller than the tensile stress area used for bolts, which is the convention of hanger rod tables."
+        }
+      ],
+      "related": [
+        "mechanical/P-704",
+        "mechanical/P-705",
+        "mechanical/P-709",
+        "mechanical/P-701"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-706.yaml"
+      },
+      "group": "pipe-supports",
+      "slug": "p-706-hanger-rod-capacity",
+      "guidance": "Use this to pick or check the threaded rod of a pipe hanger from the hanger load. Give the allowable stress of the governing code or hanger standard for the rod material and temperature. The clamp, the beam attachment and the structure have their own ratings.",
+      "updated": "2026-12-15T20:41:30+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 129,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/129"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-706-V1"
+    },
+    {
       "id": "mechanical/P-707",
       "name": "Support friction force",
       "version": "1.0.0",
@@ -51792,6 +54280,370 @@
         }
       ],
       "featured_case": "P-805-V1"
+    },
+    {
+      "id": "mechanical/P-806",
+      "name": "Economic insulation thickness of a pipe",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Insulation thickness on a horizontal pipe that gives the lowest total yearly cost per metre: the cost of the heat lost (from the heat balance of P-802, the operating hours and the energy price) plus the yearly charge on the installed insulation and cladding. Works for hot and cold lines.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe, which is the inside diameter of the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 5000.0,
+            "unit": "mm",
+            "reason": "the cylinder correlations are for pipe-sized cylinders; check the unit."
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "pipe_temperature",
+          "description": "Temperature of the pipe outer surface under the insulation. The pipe wall and the fluid film are taken to have no resistance, so this is the fluid temperature for liquids and condensing steam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_p",
+          "unit": "degC",
+          "range": {
+            "hard_min": -200.0,
+            "hard_min_exclusive": false,
+            "hard_max": 700.0,
+            "unit": "degC",
+            "reason": "outside the range intended for the surface model."
+          },
+          "symbol_latex": "T_{p}"
+        },
+        {
+          "name": "insulation_conductivity",
+          "description": "Thermal conductivity of the insulation at its mean temperature (the average of pipe and surface temperature). It rises with temperature: mineral wool is about 0.04 W/(m·K) near ambient and about 0.07 at a mean of 200 °C. Use the maker's curve. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.0,
+            "unit": "W/(m*K)",
+            "reason": "insulation materials lie below about 0.2 W/(m·K); check the unit."
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the surrounding air; the surroundings seen by radiation are taken at the same temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC",
+            "reason": "the air property fits are intended for ordinary ambient air."
+          },
+          "symbol_latex": "T_{a}"
+        },
+        {
+          "name": "emissivity",
+          "description": "Emissivity of the outer surface. Roughly 0.8 to 0.95 for oxidised or painted steel and most non-metallic coverings, 0.3 to 0.5 for weathered galvanised or stainless cladding, about 0.05 to 0.15 for bright aluminium cladding. It matters a great deal, so there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "ε"
+        },
+        {
+          "name": "operating_hours",
+          "description": "Hours per year the line is at temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 8784.0,
+            "unit": "h"
+          },
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "energy_price",
+          "description": "Cost of the heat lost (or, for a cold line, of the cooling) per kilowatt-hour delivered to the fluid, in any currency; all prices must use the same one. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_E",
+          "unit": "1/(kW*h)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/(kW*h)"
+          },
+          "symbol_latex": "c_{E}"
+        },
+        {
+          "name": "insulation_price",
+          "description": "Installed cost of the insulation per cubic metre of insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_V",
+          "unit": "1/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/m**3"
+          },
+          "symbol_latex": "c_{V}"
+        },
+        {
+          "name": "cladding_price",
+          "description": "Installed cost of cladding or jacketing per square metre of outer surface. Give 0 if there is none.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_A",
+          "unit": "1/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/m**2"
+          },
+          "symbol_latex": "c_{A}"
+        },
+        {
+          "name": "annual_charge_rate",
+          "description": "Share of the insulation investment charged to each year: capital recovery (interest and depreciation) plus maintenance. 0.15 means 15 % per year. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.0,
+            "unit": "1",
+            "reason": "a charge above 100 % per year writes the insulation off in under a year."
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "wind_speed",
+          "description": "Air speed across the pipe. Zero means still air (indoors).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 40.0,
+            "unit": "m/s",
+            "reason": "above storm wind speeds; check the unit."
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "still air, the indoor case; outdoors give the design wind speed",
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "air_pressure",
+          "description": "Absolute pressure of the surrounding air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_a",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 30.0,
+            "hard_min_exclusive": false,
+            "hard_max": 120.0,
+            "unit": "kPa",
+            "reason": "atmospheric air only."
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "standard atmosphere at sea level; lower it for sites at altitude",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "economic_thickness",
+          "description": "Thickness with the lowest total yearly cost, before rounding.",
+          "unit": "mm",
+          "symbol": "s_ec",
+          "symbol_latex": "s_{\\mathrm{ec}}"
+        },
+        {
+          "name": "total_annual_cost",
+          "description": "Energy plus insulation charge per metre and year.",
+          "unit": "1/m",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "annual_energy_cost",
+          "description": "Cost of the heat lost per metre and year.",
+          "unit": "1/m",
+          "symbol": "K_E",
+          "symbol_latex": "K_{E}"
+        },
+        {
+          "name": "annual_insulation_cost",
+          "description": "Yearly charge on the insulation per metre.",
+          "unit": "1/m",
+          "symbol": "K_I",
+          "symbol_latex": "K_{I}"
+        },
+        {
+          "name": "bare_annual_energy_cost",
+          "description": "Cost of the heat lost by the bare pipe per metre and year.",
+          "unit": "1/m",
+          "symbol": "K_0",
+          "symbol_latex": "K_{0}"
+        },
+        {
+          "name": "heat_loss_per_length",
+          "description": "Heat flow per metre at the economic thickness.",
+          "unit": "W/m",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "surface_temperature",
+          "description": "Outer surface temperature at the economic thickness.",
+          "unit": "degC",
+          "symbol": "T_s",
+          "symbol_latex": "T_{s}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "outer_diameter",
+          "description": "Diameter over the insulation.",
+          "unit": "mm",
+          "symbol": "D_o",
+          "symbol_latex": "D_{o}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "K_E = |q(s)|·τ·c_E/1000",
+          "latex": "K_E = \\frac{|q(s)|\\,\\tau\\,c_E}{1000}"
+        },
+        {
+          "text": "K_I = b·(c_V·π·(D_o² − D²)/4 + c_A·π·D_o), D_o = D + 2·s",
+          "latex": "K_I = b\\left(c_V\\,\\frac{\\pi\\,(D_o^2 - D^2)}{4} + c_A\\,\\pi\\,D_o\\right),\\quad D_o = D + 2s"
+        },
+        {
+          "text": "K(s) = K_E + K_I → minimum at s = s_ec",
+          "latex": "K(s) = K_E + K_I \\rightarrow \\min \\ \\text{at } s = s_{ec}"
+        }
+      ],
+      "assumptions": [
+        "Steady heat loss at the given temperatures for all operating hours; one layer of insulation of constant conductivity.",
+        "Insulation cost proportional to its volume and cladding cost to the outer surface; constant prices."
+      ],
+      "limitations": [
+        "The minimum is flat: thicknesses 20 % either side cost almost the same, so round to a commercial thickness and let other requirements (surface temperature, condensation, space) decide.",
+        "No fixed installation cost per metre, no discounting of rising energy prices and no carbon price unless they are put into the inputs.",
+        "The conductivity is not adjusted as the mean temperature changes with thickness."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Economic thickness of insulation: least sum of the yearly cost of the heat lost and the yearly charge on the installed insulation",
+          "license_status": "own_derivation",
+          "note": "The principle of the economic thickness methods in GB/T 8175, VDI 2055 and the insulation handbooks. Those documents give closed-form or tabulated solutions with their own cost terms and were not read; here the total cost is evaluated with the heat balance of mechanical/P-802 and minimised numerically, with all prices and the yearly charge rate as inputs."
+        },
+        {
+          "title": "Steady radial conduction through cylindrical layers, R = ln(D_o/D_i)/(2·π·k) per unit length",
+          "license_status": "public_domain",
+          "note": "Fourier's law for a hollow cylinder. This is the same thermal model as in ISO 12241 and ASTM C680 for pipe insulation; those standards were not read and their surface coefficient equations are not the ones used here."
+        },
+        {
+          "title": "Churchill, S.W. and Chu, H.H.S., Correlating equations for laminar and turbulent free convection from a horizontal cylinder, Int. J. Heat Mass Transfer 18 (1975)",
+          "license_status": "method_cited",
+          "note": "Nu = {0.60 + 0.387·Ra^(1/6)/[1 + (0.559/Pr)^(9/16)]^(8/27)}², for Ra up to about 1e12. The equation was checked against the implementation in the MIT-licensed 'ht' library; the paper itself was not read."
+        },
+        {
+          "title": "Churchill, S.W. and Bernstein, M., A correlating equation for forced convection from gases and liquids to a circular cylinder in crossflow, J. Heat Transfer 99 (1977)",
+          "license_status": "method_cited",
+          "note": "Nu = 0.3 + 0.62·Re^(1/2)·Pr^(1/3)/[1 + (0.4/Pr)^(2/3)]^(1/4)·[1 + (Re/282000)^(5/8)]^(4/5), for Re·Pr above 0.2. Checked against the 'ht' library; the paper itself was not read."
+        },
+        {
+          "title": "Combined natural and forced convection, Nu⁴ = Nu_forced⁴ + Nu_natural⁴ for a cylinder in transverse flow",
+          "license_status": "method_cited",
+          "note": "The blending form with exponent 4 for cylinders is the one given in heat transfer textbooks (for example Incropera and DeWitt, mixed convection). Written from memory; the exponent was not compared with the book."
+        },
+        {
+          "title": "Grey surface radiating to large surroundings, q = ε·σ·(T_s⁴ − T_a⁴)",
+          "license_status": "public_domain",
+          "note": "Stefan-Boltzmann law with the surroundings taken at the air temperature."
+        },
+        {
+          "title": "Dry air properties: ideal gas density, Sutherland viscosity and conductivity, quadratic heat capacity",
+          "license_status": "own_derivation",
+          "note": "μ = 1.716e-5·(T/273.15)^1.5·383.55/(T + 110.4) Pa·s; k = 0.0241·(T/273.15)^1.5·467.15/(T + 194) W/(m·K); c_p = 1002.5 + 275e-6·(T − 200)² J/(kg·K), T in kelvin. Within about 1 % of tabulated dry air values from 250 to 600 K, which is far inside the scatter of the convection correlations."
+        }
+      ],
+      "related": [
+        "mechanical/P-802",
+        "mechanical/P-805",
+        "mechanical/P-803",
+        "mechanical/P-127"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-806.yaml"
+      },
+      "group": "insulation",
+      "slug": "p-806-economic-insulation-thickness",
+      "guidance": "Use this to choose an insulation thickness on cost: it balances the yearly cost of the heat lost against the yearly charge on the installed insulation. Put all prices in one currency. The minimum is flat, so round to a commercial thickness and check surface temperature separately.",
+      "updated": "2026-12-15T20:32:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 128,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/128"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-806-V1"
     },
     {
       "id": "mechanical/P-807",
@@ -56875,7 +59727,7 @@
       "assumptions": [
         "Single-phase gas or vapour at constant temperature along the pipe, with constant Z.",
         "The temperature given is that in the discharge pipe, downstream of the valve.",
-        "One pipe size from the valve outlet to the exit. For a pipe with size changes, run each section from the exit backwards, using the upstream pressure of one as the outlet pressure of the next."
+        "One pipe size from the valve outlet to the exit. For a pipe with size changes or a header that collects several flows, use mechanical/P-918."
       ],
       "limitations": [
         "Isothermal flow is the usual conservative simplification; an adiabatic (Fanno) calculation, mechanical/P-406, gives slightly lower back pressure.",
@@ -56900,7 +59752,8 @@
         "mechanical/P-405",
         "mechanical/P-901",
         "mechanical/P-913",
-        "mechanical/P-915"
+        "mechanical/P-915",
+        "mechanical/P-918"
       ],
       "available_versions": [
         "1.0.0"
@@ -56928,8 +59781,21 @@
       "group": "pressure-relief",
       "slug": "p-914-relief-outlet-back-pressure",
       "guidance": "Use this to check a relief valve tail pipe: it gives the back pressure the flow builds up at the valve outlet. Enter the valve's rated capacity, not the required load. Above 10 % of set pressure a conventional valve can chatter or lose capacity.",
-      "updated": "2026-12-15T11:19:26+00:00",
+      "updated": "2026-12-15T21:01:19+00:00",
       "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "maintenance",
+          "summary": "Points to mechanical/P-918 for pipes with size changes and for headers; results unchanged.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 130,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/130"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -57600,6 +60466,884 @@
         }
       ],
       "featured_case": "P-916-V1"
+    },
+    {
+      "id": "mechanical/P-917",
+      "name": "Emergency depressuring orifice",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Restriction orifice area that lets a gas-filled section fall from its initial pressure to a target pressure in a given time, by choked flow at constant temperature, with the peak flow to the flare at the start of depressuring.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "volume",
+          "description": "Gas volume of the isolated section: vessels and piping between the shutdown valves, less any liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "initial_pressure",
+          "description": "Absolute pressure when depressuring starts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_0",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{0}"
+        },
+        {
+          "name": "final_pressure",
+          "description": "Absolute pressure to be reached. No default: the target comes from the project's depressuring basis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "depressuring_time",
+          "description": "Time allowed to reach the final pressure. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "temperature",
+          "description": "Gas temperature at flowing conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas (air 28.96, nitrogen 28.01, methane 16.04, steam 18.02, hydrogen 2.016, carbon dioxide 44.01 g/mol). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "compressibility_factor",
+          "description": "Compressibility factor Z at flowing conditions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.2,
+            "soft_max": 1.5,
+            "unit": "1",
+            "reason": "Z of common gases lies between about 0.2 and 1.5; check the value."
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal gas; within about 2 % for air and nitrogen up to 2 MPa at ambient temperature, but natural gas, carbon dioxide and steam near saturation need a real Z",
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "Ratio of specific heats k = cp/cv (isentropic exponent) at flowing conditions: about 1.40 for air, nitrogen and hydrogen, 1.31 for methane, 1.30 for steam and carbon dioxide. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.67,
+            "unit": "1",
+            "reason": "1.67 is the value of a monatomic ideal gas, the highest that occurs."
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "discharge_coefficient",
+          "description": "Discharge coefficient of the orifice in choked gas flow, from the maker or the project standard. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "soft_min": 0.6,
+            "soft_max": 0.9,
+            "unit": "1",
+            "reason": "Thick and thin restriction plates in choked gas service lie in this range."
+          },
+          "symbol_latex": "C_{d}"
+        },
+        {
+          "name": "back_pressure",
+          "description": "Absolute pressure downstream of the orifice during blowdown, used to check that the flow stays choked. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_b",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{b}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "orifice_area",
+          "description": "Flow area of the restriction orifice.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "orifice_diameter",
+          "description": "Diameter of a single round orifice of that area.",
+          "unit": "mm",
+          "symbol": "d_o",
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "peak_mass_flow",
+          "description": "Flow at the start of depressuring, the load on the flare.",
+          "unit": "kg/h",
+          "symbol": "W_0",
+          "symbol_latex": "W_{0}"
+        },
+        {
+          "name": "initial_inventory",
+          "description": "Mass of gas in the section at the start.",
+          "unit": "kg",
+          "symbol": "m_0",
+          "symbol_latex": "m_{0}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "time_constant",
+          "description": "Time for the pressure to fall by a factor e.",
+          "unit": "s",
+          "symbol": "t_c",
+          "symbol_latex": "t_{c}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Γ = (2/(k + 1))^((k + 1)/(2·(k − 1)))",
+          "latex": "\\Gamma = \\left(\\frac{2}{k + 1}\\right)^{\\frac{k + 1}{2 (k - 1)}}"
+        },
+        {
+          "text": "A = V·ln(p_0/p_1)/(C_d·Γ·√(k·Z·R·T/M)·t)",
+          "latex": "A = \\frac{V \\ln(p_0/p_1)}{C_d\\,\\Gamma\\,\\sqrt{k Z R T / M}\\;t}"
+        },
+        {
+          "text": "W_0 = C_d·A·p_0·Γ·√(k·M/(Z·R·T))",
+          "latex": "W_0 = C_d\\,A\\,p_0\\,\\Gamma\\,\\sqrt{\\frac{k M}{Z R T}}"
+        },
+        {
+          "text": "m_0 = p_0·V·M/(Z·R·T)",
+          "latex": "m_0 = \\frac{p_0 V M}{Z R T}"
+        },
+        {
+          "text": "p(t) = p_0·exp(−t/t_c), t_c = t/ln(p_0/p_1)",
+          "latex": "p(t) = p_0\\,e^{-t/t_c},\\quad t_c = \\frac{t}{\\ln(p_0/p_1)}"
+        }
+      ],
+      "assumptions": [
+        "Gas only, at constant temperature and constant Z, k and molar mass during the blowdown.",
+        "The orifice is the only restriction and stays choked; the blowdown valve and piping are much larger.",
+        "No gas enters the section during depressuring."
+      ],
+      "limitations": [
+        "Vapour generated by fire heat input and by liquid flashing as the pressure falls is not added; sections holding liquid need a dynamic simulation.",
+        "The low metal temperatures reached during blowdown, which often govern material selection, are not calculated.",
+        "Z and k change markedly over a large pressure range for hydrocarbon gas; check with values at both ends."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Blowdown of a gas volume through a choked orifice at constant temperature",
+          "license_status": "own_derivation",
+          "note": "Inventory m = p·V·M/(Z·R·T); choked flow W = C_d·A·p·Γ·√(k·M/(Z·R·T)) with Γ = (2/(k+1))^((k+1)/(2(k−1))). With T and Z constant, dp/p = −dt/t_c with t_c = V/(C_d·A·Γ·√(k·Z·R·T/M)), so p falls exponentially and A = V·ln(p_0/p_1)/(C_d·Γ·√(k·Z·R·T/M)·t). A real section cools as it expands, which makes the pressure fall faster for the same orifice, so the constant-temperature area is on the large side; the peak flow at the start does not depend on this."
+        },
+        {
+          "title": "API Standard 521: vapour depressuring systems",
+          "license_status": "method_cited",
+          "note": "Source of the practice of reducing the pressure of equipment exposed to fire to a fraction of its design pressure within a set time, commonly quoted as 50 % of design pressure or 690 kPa gauge within 15 minutes for thicker-walled vessels. Quoted from general knowledge of the standard, not read; the pressures and the time are therefore inputs without defaults. The standard also asks for vapour generated by fire and by flashing liquid to be added, which this calculation does not do."
+        }
+      ],
+      "related": [
+        "mechanical/P-408",
+        "mechanical/P-909",
+        "mechanical/P-910",
+        "mechanical/P-918",
+        "mechanical/P-316"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-917.yaml"
+      },
+      "group": "pressure-relief",
+      "slug": "p-917-depressuring-orifice",
+      "guidance": "Use this for a first size of the restriction orifice downstream of a blowdown valve and for the peak flow it sends to the flare. It treats a gas-only section at constant temperature. Sections with liquid, and the low temperatures of blowdown, need a dynamic simulation.",
+      "updated": "2026-12-15T21:15:30+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 132,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/132"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-917-V1"
+    },
+    {
+      "id": "mechanical/P-918",
+      "name": "Flare header back pressure and Mach number",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure profile of a flare or vent header made of several sections with different diameters and flows, by isothermal compressible flow worked back from the flare end: back pressure at the far end, pressure and Mach number at both ends of every section, and choking at size changes.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "sections",
+          "description": "Header sections along one path, listed from the flare or vent end upstream to the relief device of interest. Start a new section at every change of diameter and every branch connection.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "inside_diameter",
+              "description": "Inside diameter.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              }
+            },
+            {
+              "name": "length",
+              "description": "Length.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m"
+              }
+            },
+            {
+              "name": "mass_flow",
+              "description": "Flow in this section for the relief scenario considered: the sum of the loads of all devices discharging through it.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "kg/h",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kg/h"
+              }
+            },
+            {
+              "name": "friction_factor",
+              "description": "Darcy friction factor (mechanical/P-303); flare headers run fully turbulent.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "soft_min": 0.008,
+                "soft_max": 0.06,
+                "unit": "1",
+                "reason": "Darcy friction factors of commercial pipe in turbulent flow lie in this range; a value four times smaller suggests a Fanning factor was given."
+              }
+            },
+            {
+              "name": "fittings_k",
+              "description": "Sum of resistance coefficients of bends, tees and size changes in this section, referred to its own diameter; 0 if none.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 30
+        },
+        {
+          "name": "outlet_pressure",
+          "description": "Absolute pressure at the downstream end of the first section: atmospheric pressure for an open vent, or the pressure at the flare stack base or knock-out drum including the tip and seal losses given by the flare maker. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_0",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{0}"
+        },
+        {
+          "name": "temperature",
+          "description": "Gas temperature at flowing conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas (air 28.96, nitrogen 28.01, methane 16.04, steam 18.02, hydrogen 2.016, carbon dioxide 44.01 g/mol). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "compressibility_factor",
+          "description": "Compressibility factor Z at flowing conditions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.2,
+            "soft_max": 1.5,
+            "unit": "1",
+            "reason": "Z of common gases lies between about 0.2 and 1.5; check the value."
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal gas; within about 2 % for air and nitrogen up to 2 MPa at ambient temperature, but natural gas, carbon dioxide and steam near saturation need a real Z",
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "Ratio of specific heats k = cp/cv (isentropic exponent) at flowing conditions: about 1.40 for air, nitrogen and hydrogen, 1.31 for methane, 1.30 for steam and carbon dioxide. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.67,
+            "unit": "1",
+            "reason": "1.67 is the value of a monatomic ideal gas, the highest that occurs."
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "mach_limit",
+          "description": "Highest Mach number accepted by the project. Optional: when given, sections above it are named in a warning. The standard sets no single figure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Ma_lim",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.0,
+            "unit": "1",
+            "reason": "Subsonic limits are meant; 0.5 for headers and 0.7 for tail pipes are common."
+          },
+          "symbol_latex": "\\mathrm{Ma}_{\\mathrm{lim}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "upstream_pressure",
+          "description": "Absolute pressure at the upstream end of the last section.",
+          "unit": "kPa",
+          "symbol": "p_N",
+          "symbol_latex": "p_{N}"
+        },
+        {
+          "name": "pressure_rise",
+          "description": "Pressure at the far end above the outlet pressure.",
+          "unit": "kPa",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "max_mach_number",
+          "description": "Highest Mach number, found at the downstream end of a section.",
+          "unit": "",
+          "symbol": "Ma_max",
+          "symbol_latex": "\\mathrm{Ma}_{\\max}"
+        },
+        {
+          "name": "max_mach_section",
+          "description": "Number of the section where the Mach number is highest.",
+          "unit": "",
+          "symbol": "n_Ma",
+          "symbol_latex": "n_{\\mathrm{Ma}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "first_section_inlet_pressure",
+          "description": "Absolute pressure at the upstream end of the first section.",
+          "unit": "kPa",
+          "symbol": "p_1",
+          "symbol_latex": "p_{1}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "G_i = 4·W_i/(π·D_i²)",
+          "latex": "G_i = \\frac{4 W_i}{\\pi D_i^2}"
+        },
+        {
+          "text": "p_out,i = max(p_in,i−1, G_i·√(Z·R·T/M)), p_in,0 = p_0",
+          "latex": "p_{\\mathrm{out},i} = \\max\\left(p_{\\mathrm{in},i-1},\\; G_i\\sqrt{\\frac{Z R T}{M}}\\right),\\quad p_{\\mathrm{in},0} = p_0"
+        },
+        {
+          "text": "p_in,i² − p_out,i² = G_i²·(Z·R·T/M)·(f_i·L_i/D_i + ΣK_i + 2·ln(p_in,i/p_out,i))",
+          "latex": "p_{\\mathrm{in},i}^2 - p_{\\mathrm{out},i}^2 = G_i^2\\,\\frac{Z R T}{M}\\left(\\frac{f_i L_i}{D_i} + \\Sigma K_i + 2\\ln\\frac{p_{\\mathrm{in},i}}{p_{\\mathrm{out},i}}\\right)"
+        },
+        {
+          "text": "Ma = (G_i/p)·√(Z·R·T/(k·M))",
+          "latex": "\\mathrm{Ma} = \\frac{G_i}{p}\\sqrt{\\frac{Z R T}{k M}}"
+        },
+        {
+          "text": "Δp = p_in,N − p_0",
+          "latex": "\\Delta p = p_{\\mathrm{in},N} - p_0"
+        }
+      ],
+      "assumptions": [
+        "Single-phase gas or vapour at one temperature, molar mass and Z for the whole header: use the mixed values of the combined stream for the scenario.",
+        "The sections form one path from the outlet to one device; side branches enter only through the flow carried by each section.",
+        "Static pressure is continuous at a size change or branch unless a resistance coefficient is given for it or the upstream section chokes."
+      ],
+      "limitations": [
+        "Isothermal flow is the customary simplification and slightly overstates the pressure compared with adiabatic flow (mechanical/P-406).",
+        "Streams of different temperature or composition joining along the header change T and M from section to section; that is not modelled here.",
+        "Two-phase flow, liquid hold-up and the flare tip, seal and stack pressure drop are not covered.",
+        "The back pressure of a particular relief valve also includes its own tail pipe (mechanical/P-914), run with this result as its outlet pressure."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Isothermal compressible flow applied section by section from the header outlet upstream",
+          "license_status": "own_derivation",
+          "note": "Each section obeys p_in² − p_out² = G²·(Z·R·T/M)·(f·L/D + ΣK + 2·ln(p_in/p_out)), the relation of mechanical/P-405 and P-914. The inlet pressure of one section is the pressure the next section upstream discharges into. Where the flux of a section exceeds what that pressure can pass, its exit stays at the isothermal choking pressure G·√(Z·R·T/M). The Mach number (G/p)·√(Z·R·T/(k·M)) with W in kg/h, p in kPa, d in m and M in kg/kmol reduces to 3.225e-5·(W/(p·d²))·√(Z·T/(k·M))."
+        },
+        {
+          "title": "API Standard 521: sizing of flare headers and disposal system piping",
+          "license_status": "method_cited",
+          "note": "Source of the practice of sizing flare headers by isothermal flow, starting from the known pressure at the flare tip or stack base and working back to each relief device, and of checking the Mach number at the end of each section; the standard prints the Mach number expression with the coefficient 3.23e-5. Quoted from general knowledge of the standard, not read. The standard gives no single Mach limit; values of about 0.5 for headers and 0.7 for tail pipes are common company practice, which is why the limit here is an input."
+        }
+      ],
+      "related": [
+        "mechanical/P-405",
+        "mechanical/P-406",
+        "mechanical/P-914",
+        "mechanical/P-901"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-918.yaml"
+      },
+      "group": "pressure-relief",
+      "slug": "p-918-flare-header-back-pressure",
+      "guidance": "Use this to size a flare or vent header for one relief scenario: list the sections from the flare end back to the device, each with the flow it carries. The result is the pressure the device's tail pipe discharges into, and where the Mach number is highest.",
+      "updated": "2026-12-15T21:01:19+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 130,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/130"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-918-V1"
+    },
+    {
+      "id": "mechanical/P-919",
+      "name": "Flare radiation and stack height (point source)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Thermal radiation from an elevated flare at a point on the ground or on a platform by the simple point-source method of API 521, or the stack height needed to keep it at an allowable level, with the flame centre displaced from the tip by the flame length and the wind.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass_flow",
+          "description": "Flow of gas burned in the governing relief scenario.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "lower_heating_value",
+          "description": "Lower (net) heating value of the gas, per unit mass.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "LHV",
+          "unit": "MJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 5.0,
+            "soft_max": 125.0,
+            "unit": "MJ/kg",
+            "reason": "Hydrocarbons lie near 45 to 50 MJ/kg, hydrogen at 120 MJ/kg; much lower values mean a stream diluted with inerts, which may not sustain a flame."
+          },
+          "symbol_latex": "\\mathrm{LHV}"
+        },
+        {
+          "name": "radiant_fraction",
+          "description": "Fraction of the heat release that leaves the flame as radiation. Depends on the gas, the tip and the exit velocity; take it from the flare maker or the project basis. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "soft_min": 0.1,
+            "soft_max": 0.4,
+            "unit": "1",
+            "reason": "Published values run from about 0.15 for hydrogen and methane to 0.3 or more for heavier hydrocarbons."
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "transmissivity",
+          "description": "Fraction of the radiation that passes through the atmosphere to the receiver. 1 neglects absorption and is conservative; lower values come from the humidity relation of the standard. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "soft_min": 0.6,
+            "unit": "1",
+            "reason": "Absorption by humid air over flare distances rarely removes more than a third."
+          },
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "flame_centre_horizontal_offset",
+          "description": "Horizontal distance from the flare tip to the flame centre, towards the receiver (downwind). Half the horizontal wind deflection of the flame; 0 in still air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_c",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "x_{c}"
+        },
+        {
+          "name": "flame_centre_vertical_offset",
+          "description": "Height of the flame centre above the flare tip. Half the vertical extent of the flame: half the flame length in still air, less in wind.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_c",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "y_{c}"
+        },
+        {
+          "name": "distance",
+          "description": "Horizontal distance from the stack axis to the receiver.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "receiver_elevation",
+          "description": "Height of the receiver above the stack base.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_r",
+          "unit": "m",
+          "default": {
+            "value": 0.0,
+            "reason": "a person or equipment at grade, level with the stack base; give the height for a platform or a neighbouring structure",
+            "unit": "m"
+          },
+          "symbol_latex": "h_{r}"
+        },
+        {
+          "name": "allowable_radiation",
+          "description": "Radiation level permitted at the receiver, from the flare alone unless solar radiation has been deducted. Give this to get the stack height.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "kW/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 1.0,
+            "soft_max": 16.0,
+            "unit": "kW/m**2",
+            "reason": "Design levels for personnel and equipment exposure lie within this range."
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "stack_height",
+          "description": "Height of the flare tip above the stack base. Give this to get the radiation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stack_height",
+          "description": "Smallest tip height that keeps the receiver at the allowable level.",
+          "unit": "m",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "radiation",
+          "description": "Radiation at the receiver.",
+          "unit": "kW/m**2",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "radiation_below_flame",
+          "description": "Radiation at receiver elevation directly below the flame centre, the highest at that level.",
+          "unit": "kW/m**2",
+          "symbol": "K_max",
+          "symbol_latex": "K_{\\max}"
+        },
+        {
+          "name": "flame_centre_distance",
+          "description": "Distance from the flame centre to the receiver.",
+          "unit": "m",
+          "symbol": "D",
+          "symbol_latex": "D"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "heat_release",
+          "description": "Heat released by the flame.",
+          "unit": "MW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Q = W·LHV",
+          "latex": "Q = W\\cdot LHV"
+        },
+        {
+          "text": "D = √(τ·F·Q/(4·π·K))",
+          "latex": "D = \\sqrt{\\frac{\\tau F Q}{4\\pi K}}"
+        },
+        {
+          "text": "D² = (R − x_c)² + (H + y_c − h_r)²",
+          "latex": "D^2 = (R - x_c)^2 + (H + y_c - h_r)^2"
+        },
+        {
+          "text": "K = τ·F·Q/(4·π·D²)",
+          "latex": "K = \\frac{\\tau F Q}{4\\pi D^2}"
+        },
+        {
+          "text": "K_max = τ·F·Q/(4·π·(H + y_c − h_r)²)",
+          "latex": "K_{\\max} = \\frac{\\tau F Q}{4\\pi\\,(H + y_c - h_r)^2}"
+        }
+      ],
+      "assumptions": [
+        "All radiation leaves one point at the flame centre and spreads equally in all directions.",
+        "The receiver faces the flame squarely, and lies in the vertical plane through the stack and the wind direction, on the downwind side.",
+        "The flame length and its deflection by the wind have been found beforehand."
+      ],
+      "limitations": [
+        "A point source overstates radiation close to the flame, within about one flame length; flare makers use multi-point or proprietary models there.",
+        "Solar radiation is not added; whether the allowable level includes it is a project decision.",
+        "Stack height is often governed by dispersion of unburned gas or by flame-out, not by radiation.",
+        "Ground flares, enclosed flares and multi-tip staged flares are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 521 (and API RP 521 since 1969): flare radiation by the simple point-source method",
+          "license_status": "method_cited",
+          "note": "D = √(τ·F·Q/(4·π·K)), with all radiation taken to leave one point at the flame centre. The standard itself was not read. The equation and the 1969 radiant fractions (0.16 to 0.20 for methane, 0.30 for heavier gases) were checked against the review 'Heat Radiation from Flares' published by Alberta Environment (open.alberta.ca), which reproduces them. The flame length and the wind deflection come from figures of the standard and are inputs here, as are the radiant fraction and the transmissivity."
+        },
+        {
+          "title": "Geometry of the flame centre, the stack and a receiver on the downwind side",
+          "license_status": "own_derivation",
+          "note": "D² = (R − x_c)² + (H + y_c − h_r)², with x_c and y_c the horizontal and vertical offsets of the flame centre from the flare tip. The standard places the centre at half the wind deflections of the flame, x_c = ½·ΣΔx and y_c = ½·ΣΔy; in still air x_c = 0 and y_c is half the flame length."
+        }
+      ],
+      "related": [
+        "mechanical/P-918",
+        "mechanical/P-909",
+        "mechanical/P-901"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-919.yaml"
+      },
+      "group": "pressure-relief",
+      "slug": "p-919-flare-radiation-stack-height",
+      "guidance": "Use this for a first estimate of flare stack height or of the radiation at a given spot. Take the flame length and wind deflection from the standard's figures or the flare maker first. Near the flame the point-source method is too severe; ask the maker for a detailed model.",
+      "updated": "2026-12-15T21:12:40+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 131,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/131"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-919-V1"
     },
     {
       "id": "mechanical/W-01",

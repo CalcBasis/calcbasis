@@ -1,0 +1,92 @@
+calculation: mechanical/P-410
+cases:
+  - id: P-410-V1
+    title: Natural gas in 30 m of 2 in pipe with a 125 Pa drop (Spitzglass)
+    kind: hand_calculation
+    source: >-
+      d = 0.0525 m, so 1 + 0.09144/d + 1.1811 d = 2.80372. Under the root 2 x 125 x (101325 + 1210)/(30 x 0.6 x
+      288.15 x 2.80372) = 1762.73, root 41.9849. d^2.5 = 6.31536e-4. Q = 125.106 x (288.15/101325) x 6.31536e-4
+      x 41.9849 = 9.43347e-3 m³/s = 33.9605 m³/h.
+    inputs:
+      equation: spitzglass_low
+      inside_diameter: {value: 52.5, unit: mm}
+      length: {value: 30, unit: m}
+      inlet_pressure: {value: 103.325, unit: kPa}
+      outlet_pressure: {value: 103.2, unit: kPa}
+      reference_conditions: standard_15C_101.325kPa
+      specific_gravity: 0.6
+      temperature: {value: 15, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        standard_flow: {value: 33.9605, unit: m**3/h, rel_tol: 1.0e-5}
+  - id: P-410-C1
+    title: Same line, flow given, against the fluids library (Spitzglass)
+    kind: cross_check
+    source: >-
+      fluids.Spitzglass_low(D=0.0525, P1=103325, Q=13.2/3600, L=30, SG=0.6, Tavg=288.15, Ts=288.15, Ps=101325)
+      returns P2 = 103306.115 Pa.
+    inputs:
+      equation: spitzglass_low
+      inside_diameter: {value: 52.5, unit: mm}
+      length: {value: 30, unit: m}
+      inlet_pressure: {value: 103.325, unit: kPa}
+      standard_flow: {value: 13.2, unit: m**3/h}
+      reference_conditions: standard_15C_101.325kPa
+      specific_gravity: 0.6
+      temperature: {value: 15, unit: degC}
+    expect:
+      results:
+        outlet_pressure: {value: 103.306115, unit: kPa, rel_tol: 1.0e-8}
+  - id: P-410-C2
+    title: IGT equation against the fluids library documentation example
+    kind: cross_check
+    source: >-
+      fluids.IGT(D=0.340, P1=90E5, P2=20E5, L=160E3, SG=0.693, mu=1E-5, Tavg=277.15) with Ts=288.15 K and
+      Ps=101325 Pa returns 48.8309 m³/s = 175789.13 m³/h (the documented 48.9235 uses Ts = 288.7 K).
+    inputs:
+      equation: igt
+      inside_diameter: {value: 340, unit: mm}
+      length: {value: 160000, unit: m}
+      inlet_pressure: {value: 9000, unit: kPa}
+      outlet_pressure: {value: 2000, unit: kPa}
+      reference_conditions: standard_15C_101.325kPa
+      specific_gravity: 0.693
+      temperature: {value: 4, unit: degC}
+      dynamic_viscosity: {value: 0.01, unit: mPa*s}
+    expect:
+      results:
+        standard_flow: {value: 175789.13, unit: m**3/h, rel_tol: 1.0e-7}
+  - id: P-410-B1
+    title: Spitzglass with a drop above 10 % of the inlet pressure
+    kind: boundary
+    source: >-
+      A 30 kPa drop from 150 kPa is 20 %, above the 10 % at which the low-pressure form is flagged. The formula
+      still returns 526.114 m³/h (same as fluids).
+    inputs:
+      equation: spitzglass_low
+      inside_diameter: {value: 52.5, unit: mm}
+      length: {value: 30, unit: m}
+      inlet_pressure: {value: 150, unit: kPa}
+      outlet_pressure: {value: 120, unit: kPa}
+      reference_conditions: standard_15C_101.325kPa
+      specific_gravity: 0.6
+      temperature: {value: 15, unit: degC}
+    expect:
+      warnings: [drop_too_large_for_low_pressure]
+      results:
+        standard_flow: {value: 526.114, unit: m**3/h, rel_tol: 1.0e-5}
+  - id: P-410-R1
+    title: IGT without the viscosity is refused
+    kind: reject
+    source: The IGT equation contains the gas viscosity.
+    inputs:
+      equation: igt
+      inside_diameter: {value: 52.5, unit: mm}
+      length: {value: 30, unit: m}
+      inlet_pressure: {value: 103.325, unit: kPa}
+      outlet_pressure: {value: 103.2, unit: kPa}
+      reference_conditions: standard_15C_101.325kPa
+      specific_gravity: 0.6
+      temperature: {value: 15, unit: degC}
+    expect_error: missing_input

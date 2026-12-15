@@ -27,22 +27,17 @@ API_521_OUTLET = Source(
 )
 
 
-def _formula(v, ctx):
-    d = v["inside_diameter"] * 1e-3
-    flux = v["mass_flow"] / 3600.0 / (math.pi / 4.0 * d**2)
-    a = gas_constant_term(v["compressibility_factor"], v["temperature"], v["molar_mass"])
-    k = v["heat_capacity_ratio"]
-    p_out = v["outlet_pressure"] * 1e3
-    p_choke = flux * math.sqrt(a)
-    p2 = max(p_out, p_choke)
-    resistance = v["friction_factor"] * v["length"] / d + v["fittings_k"]
+def upstream_pressure(flux: float, a: float, resistance: float, p2: float) -> float:
+    """Inlet pressure of an isothermal pipe section with exit pressure p2 (Pa), flux G and a = Z·R·T/M."""
+    if resistance <= 0.0:
+        return p2
 
     def residual(p: float) -> float:
         return p**2 - p2**2 - flux**2 * a * (resistance + 2.0 * math.log(p / p2))
 
     low = high = p2
-    step = max(p2, p_choke)
-    while residual(high) < 0.0 or high == p2:
+    step = p2
+    while True:
         high += step
         step *= 2.0
         if residual(high) >= 0.0:
@@ -55,7 +50,19 @@ def _formula(v, ctx):
             high = mid
         if high - low <= 1e-13 * high:
             break
-    p1 = 0.5 * (low + high) if resistance > 0.0 else p2
+    return 0.5 * (low + high)
+
+
+def _formula(v, ctx):
+    d = v["inside_diameter"] * 1e-3
+    flux = v["mass_flow"] / 3600.0 / (math.pi / 4.0 * d**2)
+    a = gas_constant_term(v["compressibility_factor"], v["temperature"], v["molar_mass"])
+    k = v["heat_capacity_ratio"]
+    p_out = v["outlet_pressure"] * 1e3
+    p_choke = flux * math.sqrt(a)
+    p2 = max(p_out, p_choke)
+    resistance = v["friction_factor"] * v["length"] / d + v["fittings_k"]
+    p1 = upstream_pressure(flux, a, resistance, p2)
     out = {
         "valve_outlet_pressure": p1 / 1e3,
         "built_up_back_pressure": (p1 - p_out) / 1e3,
@@ -187,8 +194,8 @@ register(
         assumptions=(
             "Single-phase gas or vapour at constant temperature along the pipe, with constant Z.",
             "The temperature given is that in the discharge pipe, downstream of the valve.",
-            "One pipe size from the valve outlet to the exit. For a pipe with size changes, run each section "
-            "from the exit backwards, using the upstream pressure of one as the outlet pressure of the next.",
+            "One pipe size from the valve outlet to the exit. For a pipe with size changes or a header that "
+            "collects several flows, use mechanical/P-918.",
         ),
         limitations=(
             "Isothermal flow is the usual conservative simplification; an adiabatic (Fanno) calculation, "
@@ -200,7 +207,7 @@ register(
             "correction K_b comes from the valve maker.",
         ),
         sources=(ISOTHERMAL, API_521_OUTLET),
-        related=("mechanical/P-405", "mechanical/P-901", "mechanical/P-913", "mechanical/P-915"),
+        related=("mechanical/P-405", "mechanical/P-901", "mechanical/P-913", "mechanical/P-915", "mechanical/P-918"),
         formula=_formula,
     )
 )

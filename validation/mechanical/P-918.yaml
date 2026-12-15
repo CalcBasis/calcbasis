@@ -1,0 +1,103 @@
+calculation: mechanical/P-918
+cases:
+  - id: P-918-V1
+    title: Three-section header, 150 t/h at the stack falling to 40 t/h at the far end
+    kind: hand_calculation
+    source: >-
+      ZRT/M = 8.314463 x 393.15/0.044 = 74,291.6 J/kg. Section 1 (590.6 mm, 150,000 kg/h) has
+      G = 152.094 kg/(m² s) and resistance 0.012 x 200/0.5906 + 1.5 = 5.5637; solving
+      p_in² - p_out² = G² x 74,291.6 x (5.5637 + 2 ln(p_in/p_out)) from 130 kPa with an independent root finder
+      (scipy brentq) gives 165.181 kPa. Section 2 (387.4 mm, 90,000 kg/h) has G = 212.095, resistance 5.0269,
+      inlet 214.048 kPa. Section 3 (254.5 mm, 40,000 kg/h) has G = 218.420, resistance 5.3006, inlet
+      256.692 kPa. Mach numbers at the section exits are (G/p) x √(74,291.6/1.2) = 0.2911, 0.3195 and 0.2539,
+      so section 2 governs. None of the sections chokes (choking pressures 41.5, 57.8 and 59.5 kPa).
+    inputs:
+      sections:
+        - {inside_diameter: "590.6 mm", length: "200 m", mass_flow: "150000 kg/h", friction_factor: "0.012", fittings_k: "1.5"}
+        - {inside_diameter: "387.4 mm", length: "120 m", mass_flow: "90000 kg/h", friction_factor: "0.013", fittings_k: "1.0"}
+        - {inside_diameter: "254.5 mm", length: "60 m", mass_flow: "40000 kg/h", friction_factor: "0.014", fittings_k: "2.0"}
+      outlet_pressure: {value: 130, unit: kPa}
+      temperature: {value: 120, unit: degC}
+      molar_mass: {value: 44, unit: g/mol}
+      heat_capacity_ratio: {value: 1.2}
+      mach_limit: {value: 0.5}
+    expect:
+      warnings: [section_results]
+      results:
+        upstream_pressure: {value: 256.69208, unit: kPa, rel_tol: 1.0e-6}
+        pressure_rise: {value: 126.69208, unit: kPa, rel_tol: 1.0e-6}
+        first_section_inlet_pressure: {value: 165.18075, unit: kPa, rel_tol: 1.0e-6}
+        max_mach_number: {value: 0.319485, rel_tol: 1.0e-5}
+        max_mach_section: {value: 2, abs_tol: 1.0e-9}
+  - id: P-918-V2
+    title: Undersized branch section that chokes where it enters the main header
+    kind: hand_calculation
+    source: >-
+      Section 1 as in the first case: inlet 165.181 kPa. Section 2 (154.1 mm, 90,000 kg/h) has
+      G = 1340.432 kg/(m² s), so its isothermal choking pressure is 1340.432 x √74,291.6 = 365.355 kPa, above
+      the 165.181 kPa it discharges into: its exit stays at 365.355 kPa and the Mach number there is
+      1/√1.2 = 0.91287. With resistance 0.015 x 40/0.1541 + 1 = 4.8936 the same independent root finder gives
+      an inlet pressure of 1031.385 kPa.
+    inputs:
+      sections:
+        - {inside_diameter: "590.6 mm", length: "200 m", mass_flow: "150000 kg/h", friction_factor: "0.012", fittings_k: "1.5"}
+        - {inside_diameter: "154.1 mm", length: "40 m", mass_flow: "90000 kg/h", friction_factor: "0.015", fittings_k: "1.0"}
+      outlet_pressure: {value: 130, unit: kPa}
+      temperature: {value: 120, unit: degC}
+      molar_mass: {value: 44, unit: g/mol}
+      heat_capacity_ratio: {value: 1.2}
+      mach_limit: {value: 0.5}
+    expect:
+      warnings: [section_results, section_exit_choked, mach_above_limit]
+      results:
+        upstream_pressure: {value: 1031.3851, unit: kPa, rel_tol: 1.0e-6}
+        max_mach_number: {value: 0.9128709, rel_tol: 1.0e-6}
+        max_mach_section: {value: 2, abs_tol: 1.0e-9}
+  - id: P-918-V3
+    title: A single section reproduces the tail pipe case of mechanical/P-914
+    kind: cross_check
+    source: >-
+      Case P-914-V1: 20,000 kg/h of air at 80 °C through 30 m of 154.1 mm pipe (f = 0.015, ΣK = 1.5) to
+      atmosphere gives 258.635 kPa abs upstream and an exit Mach number of 0.79113.
+    inputs:
+      sections:
+        - {inside_diameter: "154.1 mm", length: "30 m", mass_flow: "20000 kg/h", friction_factor: "0.015", fittings_k: "1.5"}
+      outlet_pressure: {value: 101.325, unit: kPa}
+      temperature: {value: 80, unit: degC}
+      molar_mass: {value: 28.96, unit: g/mol}
+      heat_capacity_ratio: {value: 1.4}
+    expect:
+      warnings: [section_results]
+      results:
+        upstream_pressure: {value: 258.6350, unit: kPa, rel_tol: 1.0e-6}
+        max_mach_number: {value: 0.7911323, rel_tol: 1.0e-6}
+  - id: P-918-B1
+    title: Sections of zero length and no fittings
+    kind: boundary
+    source: With no resistance anywhere the pressure at the far end equals the outlet pressure.
+    inputs:
+      sections:
+        - {inside_diameter: "590.6 mm", length: "0 m", mass_flow: "150000 kg/h", friction_factor: "0.012", fittings_k: "0"}
+        - {inside_diameter: "387.4 mm", length: "0 m", mass_flow: "90000 kg/h", friction_factor: "0.013", fittings_k: "0"}
+      outlet_pressure: {value: 130, unit: kPa}
+      temperature: {value: 120, unit: degC}
+      molar_mass: {value: 44, unit: g/mol}
+      heat_capacity_ratio: {value: 1.2}
+    expect:
+      warnings: [section_results]
+      results:
+        upstream_pressure: {value: 130, unit: kPa, rel_tol: 1.0e-12}
+        pressure_rise: {value: 0, unit: kPa, abs_tol: 1.0e-9}
+  - id: P-918-R1
+    title: Flow that increases going upstream
+    kind: reject
+    source: A section further from the flare cannot carry more than the one it discharges into.
+    inputs:
+      sections:
+        - {inside_diameter: "590.6 mm", length: "200 m", mass_flow: "90000 kg/h", friction_factor: "0.012", fittings_k: "1.5"}
+        - {inside_diameter: "387.4 mm", length: "120 m", mass_flow: "150000 kg/h", friction_factor: "0.013", fittings_k: "1.0"}
+      outlet_pressure: {value: 130, unit: kPa}
+      temperature: {value: 120, unit: degC}
+      molar_mass: {value: 44, unit: g/mol}
+      heat_capacity_ratio: {value: 1.2}
+    expect_error: invalid_value

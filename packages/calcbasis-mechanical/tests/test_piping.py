@@ -3431,3 +3431,390 @@ def test_p126_weld_reduction_groups():
     for t in (538, 593, 649, 704, 760, 816):
         line = 1 - 0.5 * (t - 510) / (815 - 510)
         assert w("austenitic_stainless_or_nickel", f"{t} degC") == pytest.approx(line, abs=0.006)
+
+
+@pytest.mark.parametrize("equation", ["spitzglass_low", "igt"])
+def test_p410_flow_and_outlet_pressure_modes_are_inverse(equation):
+    base = {
+        "equation": equation,
+        "inside_diameter": "80 mm",
+        "length": "120 m",
+        "inlet_pressure": "104 kPa",
+        "reference_conditions": "normal_0C_101.325kPa",
+        "specific_gravity": 0.62,
+        "temperature": "10 degC",
+        "dynamic_viscosity": "0.011 mPa*s",
+    }
+    q = _values(api.run_calculation("mechanical/P-410", {**base, "outlet_pressure": "103.6 kPa"}))["standard_flow"]
+    back = _values(api.run_calculation("mechanical/P-410", {**base, "standard_flow": f"{q} m**3/h"}))
+    assert back["outlet_pressure"] == pytest.approx(103.6, rel=1e-9)
+
+
+def test_p411_sizing_inverts_the_pressure_drop():
+    base = {"free_air_delivery": "55 L/s", "length": "150 m", "inlet_pressure": "7.5 bar"}
+    d = _values(api.run_calculation("mechanical/P-411", {**base, "allowable_pressure_drop": "0.08 bar"}))
+    dp = _values(api.run_calculation("mechanical/P-411", {**base, "inside_diameter": f"{d['minimum_diameter']} mm"}))
+    assert dp["pressure_drop"] == pytest.approx(0.08)
+
+
+def test_p427_reference_fluids_sit_at_the_map_origin_and_boundaries_scale():
+    from calcbasis_mechanical.piping.p427_horizontal_flow_regime import regime
+
+    # Air-water reference properties give X = Y = 1 to within the constants' rounding.
+    _, x1, y1 = regime(0.1, 1.0, 999.552, 1.294292, 1e-3, 1.8e-5, 0.0724)
+    assert x1 == pytest.approx(1.0)
+    assert y1 == pytest.approx(1.0)
+    ft = 0.3048
+    air_water = (999.552, 1.294292, 1e-3, 1.8e-5, 0.0724)
+    # At 1 ft/s liquid the slug band runs from 10.5·5^-0.816 = 2.82 ft/s to 50 ft/s of gas.
+    assert regime(1.0 * ft, 2.7 * ft, *air_water)[0] == "elongated bubble"
+    assert regime(1.0 * ft, 2.9 * ft, *air_water)[0] == "slug"
+    assert regime(1.0 * ft, 49.0 * ft, *air_water)[0] == "slug"
+    assert regime(1.0 * ft, 51.0 * ft, *air_water)[0] == "annular mist"
+    # Below 0.3 ft/s liquid the middle band is wave, not slug; below 0.5 ft/s the low-gas regime is stratified.
+    assert regime(0.29 * ft, 30.0 * ft, *air_water)[0] == "wave"
+    assert regime(0.31 * ft, 30.0 * ft, *air_water)[0] == "slug"
+    assert regime(0.49 * ft, 1.0 * ft, *air_water)[0] == "stratified"
+    assert regime(0.51 * ft, 1.0 * ft, *air_water)[0] == "elongated bubble"
+    # Above 14 ft/s liquid: dispersed bubble up to 230 ft/s of gas.
+    assert regime(14.5 * ft, 200.0 * ft, *air_water)[0] == "dispersed bubble"
+    assert regime(14.5 * ft, 240.0 * ft, *air_water)[0] == "annular mist"
+
+
+def test_p427_every_regime_has_a_code_and_a_note():
+    base = {
+        "inside_diameter": "50 mm",
+        "liquid_density": "998.2 kg/m**3",
+        "gas_density": "1.204 kg/m**3",
+        "liquid_viscosity": "1.002 mPa*s",
+        "gas_viscosity": "0.0182 mPa*s",
+        "surface_tension": "72.8 mN/m",
+    }
+    seen = set()
+    for m, x in ((0.06, 0.06), (0.08, 0.27), (0.6, 0.006), (0.8, 0.27), (12, 0.0003)):
+        result = api.run_calculation("mechanical/P-427", {**base, "mass_flow": f"{m} kg/s", "quality": x})
+        assert any(w["code"] == "flow_regime" for w in result["warnings"])
+        seen.add(_values(result)["regime_code"])
+    assert seen == {1.0, 2.0, 4.0, 5.0, 6.0}
+
+
+@pytest.mark.parametrize(("sdr", "pn"), [(7.4, 25.0), (11, 16.0), (17, 10.0), (26, 6.4), (41, 4.0)])
+def test_p121_pe100_water_classes(sdr, pn):
+    result = api.run_calculation(
+        "mechanical/P-121",
+        {"outside_diameter": "110 mm", "sdr": sdr, "minimum_required_strength": "10 MPa", "design_coefficient": 1.25},
+    )
+    values = _values(result)
+    assert values["pressure_rating"] == pytest.approx(pn, rel=1e-9)
+    # Hoop stress at the mean diameter under PN equals the design stress.
+    wall = values["wall_thickness"]
+    assert values["pressure_rating"] / 10 * (110 - wall) / (2 * wall) == pytest.approx(8.0)
+
+
+def test_p212_allowance_table_and_geometry():
+    from calcbasis_mechanical.piping.p212_bend_thinning_ovality import allowance_factor
+
+    assert allowance_factor(2.99) is None
+    assert [allowance_factor(r) for r in (3, 4, 5, 6, 10)] == pytest.approx([1.25, 1.14, 1.08, 1.06, 1.06])
+    assert allowance_factor(3.5) == pytest.approx(1.195)
+    assert allowance_factor(5.5) == pytest.approx(1.07)
+    base = {"outside_diameter": "168.3 mm", "wall_thickness": "7.11 mm", "bend_radius": "841.5 mm"}
+    values = _values(api.run_calculation("mechanical/P-212", base))
+    # Extrados and intrados change in inverse proportion to their arc lengths.
+    assert values["extrados_thickness"] * (841.5 + 84.15) == pytest.approx(7.11 * 841.5)
+    assert values["intrados_thickness"] * (841.5 - 84.15) == pytest.approx(7.11 * 841.5)
+    # Starting from T_geo leaves exactly the required thickness.
+    required = 5.0
+    geo = _values(api.run_calculation("mechanical/P-212", {**base, "required_thickness": f"{required} mm"}))
+    again = _values(
+        api.run_calculation("mechanical/P-212", {**base, "wall_thickness": f"{geo['starting_thickness_geometric']} mm"})
+    )
+    assert again["extrados_thickness"] == pytest.approx(required)
+
+
+def test_p218_blank_formula_is_the_c_3_over_16_case():
+    common = {"design_pressure": "1.6 MPa", "allowable_stress": "120 MPa", "quality_factor": 1, "allowances": "0 mm"}
+    cover = _values(
+        api.run_calculation("mechanical/P-218", {**common, "cover_diameter": "300 mm", "attachment_factor": 3 / 16})
+    )
+    blank = _values(api.run_calculation("mechanical/P-217", {**common, "gasket_diameter": "300 mm"}))
+    assert cover["pressure_design_thickness"] == pytest.approx(blank["pressure_design_thickness"])
+    # A bolt load with no moment arm changes nothing.
+    bolted = _values(
+        api.run_calculation(
+            "mechanical/P-218",
+            {
+                **common,
+                "cover_diameter": "300 mm",
+                "attachment_factor": 3 / 16,
+                "bolt_load": "1e5 N",
+                "gasket_moment_arm": "0 mm",
+            },
+        )
+    )
+    assert bolted["pressure_design_thickness"] == pytest.approx(cover["pressure_design_thickness"])
+
+
+def test_p219_shapes_order_and_limits():
+    common = {
+        "design_pressure": "1 MPa",
+        "inside_diameter": "600 mm",
+        "allowable_stress": "130 MPa",
+        "quality_factor": 1,
+        "allowances": "0 mm",
+    }
+
+    def t(shape, **extra):
+        return _values(api.run_calculation("mechanical/P-219", {**common, "shape": shape, **extra}))
+
+    hemi, ell = t("hemispherical"), t("ellipsoidal_2to1")
+    assert ell["pressure_design_thickness"] == pytest.approx(2 * hemi["pressure_design_thickness"])
+    # A torispherical head whose knuckle equals its crown is a sphere of that radius: M = 1.
+    sphere = t("torispherical", crown_radius="300 mm", knuckle_radius="300 mm")
+    assert sphere["stress_factor"] == pytest.approx(1.0)
+    assert sphere["pressure_design_thickness"] == pytest.approx(hemi["pressure_design_thickness"])
+    # A cone of zero angle is the cylinder.
+    cone = t("conical", half_apex_angle="0 deg")
+    assert cone["pressure_design_thickness"] == pytest.approx(cone["cylinder_thickness"])
+
+
+def test_p241_tiers():
+    from calcbasis_mechanical.piping.p241_pressure_variation_allowance import permitted_percent
+
+    assert permitted_percent("owner_approved", 10, 100) == 33.0
+    assert permitted_percent("owner_approved", 10.5, 100) == 20.0
+    assert permitted_percent("owner_approved", 10, 101) == 20.0
+    assert permitted_percent("self_limiting", 1, 1) == 20.0
+    assert permitted_percent("self_limiting", 50, 500) == 20.0
+    assert permitted_percent("self_limiting", 51, 500) == 0.0
+    assert permitted_percent("owner_approved", 50, 501) == 0.0
+
+
+def test_p806_minimum_and_price_trends():
+    base = {
+        "outside_diameter": "168.3 mm",
+        "pipe_temperature": "200 degC",
+        "insulation_conductivity": "0.05 W/(m*K)",
+        "ambient_temperature": "15 degC",
+        "emissivity": 0.3,
+        "operating_hours": "6000 h",
+        "energy_price": "0.05 1/(kW*h)",
+        "insulation_price": "350 1/m**3",
+        "cladding_price": "30 1/m**2",
+        "annual_charge_rate": 0.12,
+    }
+    best = _values(api.run_calculation("mechanical/P-806", base))
+    assert best["total_annual_cost"] == pytest.approx(best["annual_energy_cost"] + best["annual_insulation_cost"])
+
+    def total_at(thickness_mm: float) -> float:
+        loss = _values(
+            api.run_calculation(
+                "mechanical/P-802",
+                {
+                    "outside_diameter": "168.3 mm",
+                    "pipe_temperature": "200 degC",
+                    "insulation_thickness": f"{thickness_mm} mm",
+                    "insulation_conductivity": "0.05 W/(m*K)",
+                    "ambient_temperature": "15 degC",
+                    "emissivity": 0.3,
+                },
+            )
+        )["heat_loss_per_length"]
+        outer = 0.1683 + 2 * thickness_mm / 1e3
+        invest = 350 * math.pi / 4 * (outer**2 - 0.1683**2) + 30 * math.pi * outer
+        return loss * 6000 * 0.05 / 1000 + 0.12 * invest
+
+    s = best["economic_thickness"]
+    assert total_at(s) == pytest.approx(best["total_annual_cost"], rel=1e-6)
+    assert total_at(0.9 * s) > best["total_annual_cost"]
+    assert total_at(1.1 * s) > best["total_annual_cost"]
+    # Dearer energy thickens the insulation; dearer insulation thins it.
+    dear_energy = _values(api.run_calculation("mechanical/P-806", {**base, "energy_price": "0.10 1/(kW*h)"}))
+    dear_insulation = _values(api.run_calculation("mechanical/P-806", {**base, "insulation_price": "700 1/m**3"}))
+    assert dear_energy["economic_thickness"] > s > dear_insulation["economic_thickness"]
+
+
+def test_p329_matches_closed_form_for_smooth_blasius_like_case():
+    # With a fixed friction factor f the optimum is d = (5·A/(n·B))^(1/(5+n)); check with the returned f.
+    inputs = {
+        "volumetric_flow": "250 m**3/h",
+        "density": "850 kg/m**3",
+        "dynamic_viscosity": "3 mPa*s",
+        "roughness": "0.05 mm",
+        "operating_hours": "7000 h",
+        "energy_price": "0.08 1/(kW*h)",
+        "pump_efficiency": 0.65,
+        "reference_diameter": "150 mm",
+        "reference_pipe_cost": "220 1/m",
+        "cost_exponent": 1.2,
+        "annual_charge_rate": 0.14,
+    }
+    out = _values(api.run_calculation("mechanical/P-329", inputs))
+    q = 250 / 3600
+    a = out["friction_factor"] * 8 * 850 * q**3 / math.pi**2 * 7000 * 0.08 / 1000 / 0.65
+    b = 0.14 * 220 / 0.15**1.2
+    closed = (5 * a / (1.2 * b)) ** (1 / 6.2)
+    # f still falls slightly with d, so the true optimum sits a little above the constant-f one.
+    assert out["economic_diameter"] / 1e3 == pytest.approx(closed, rel=0.02)
+    assert out["annual_pumping_cost"] == pytest.approx(a * (out["economic_diameter"] / 1e3) ** -5, rel=1e-9)
+    assert out["annual_pipe_cost"] == pytest.approx(b * (out["economic_diameter"] / 1e3) ** 1.2, rel=1e-9)
+    # At the optimum the two cost slopes balance: 5·K_E ≈ n·K_P.
+    assert 5 * out["annual_pumping_cost"] == pytest.approx(1.2 * out["annual_pipe_cost"], rel=0.05)
+
+
+def test_p706_root_areas_match_published_tables():
+    from calcbasis_mechanical.piping.p706_hanger_rod_capacity import root_area
+
+    # Engineering ToolBox root areas (in²), two significant figures.
+    listed = {"3/8": 0.07, "1/2": 0.13, "5/8": 0.20, "3/4": 0.30, "7/8": 0.42, "1": 0.55, "1 1/8": 0.69}
+    listed |= {"1 1/4": 0.89, "1 1/2": 1.29, "1 3/4": 1.74, "2": 2.30, "2 1/4": 3.02, "2 1/2": 3.72}
+    for size, area in listed.items():
+        assert root_area(size) / 25.4**2 == pytest.approx(area, abs=0.006), size
+    # Manufacturer's 650 °F loads (lb) are 10.7 ksi on the root area; 1 1/8 in is left out because the
+    # listed 6230 lb does not follow the pattern of the other sizes.
+    loads = {"3/8": 730, "1/2": 1350, "5/8": 2160, "3/4": 3230, "7/8": 4480, "1": 5900, "1 1/4": 9500}
+    loads |= {"1 1/2": 13800, "1 3/4": 18600, "2": 24600, "2 1/4": 32300, "2 1/2": 39800}
+    for size, load in loads.items():
+        assert root_area(size) / 25.4**2 * 10700 == pytest.approx(load, rel=0.01), size
+
+
+def _p918_sections():
+    return [
+        {
+            "inside_diameter": "590.6 mm",
+            "length": "200 m",
+            "mass_flow": "150000 kg/h",
+            "friction_factor": "0.012",
+            "fittings_k": "1.5",
+        },
+        {
+            "inside_diameter": "387.4 mm",
+            "length": "120 m",
+            "mass_flow": "90000 kg/h",
+            "friction_factor": "0.013",
+            "fittings_k": "1.0",
+        },
+    ]
+
+
+def test_p918_chains_p914_section_by_section():
+    gas = {"temperature": "120 degC", "molar_mass": "44 g/mol", "heat_capacity_ratio": "1.2"}
+    header = _values(
+        api.run_calculation("mechanical/P-918", {**gas, "outlet_pressure": "130 kPa", "sections": _p918_sections()})
+    )
+    pressure = 130.0
+    for row in _p918_sections():
+        pressure = _values(
+            api.run_calculation("mechanical/P-914", {**gas, **row, "outlet_pressure": f"{pressure!r} kPa"})
+        )["valve_outlet_pressure"]
+    assert header["upstream_pressure"] == pytest.approx(pressure, rel=1e-10)
+
+
+def test_p918_mach_number_matches_the_api_521_form():
+    gas = {"temperature": "120 degC", "molar_mass": "44 g/mol", "heat_capacity_ratio": "1.2"}
+    header = _values(
+        api.run_calculation("mechanical/P-918", {**gas, "outlet_pressure": "130 kPa", "sections": _p918_sections()[:1]})
+    )
+    api_form = 3.23e-5 * 150000.0 / (130.0 * 0.5906**2) * math.sqrt(393.15 / (1.2 * 44.0))
+    assert header["max_mach_number"] == pytest.approx(api_form, rel=2e-3)
+
+
+def test_p918_larger_header_lowers_the_back_pressure():
+    gas = {"temperature": "120 degC", "molar_mass": "44 g/mol", "heat_capacity_ratio": "1.2"}
+    small = _p918_sections()
+    large = [{**row, "inside_diameter": "700 mm"} for row in small]
+    p_small = _values(
+        api.run_calculation("mechanical/P-918", {**gas, "outlet_pressure": "130 kPa", "sections": small})
+    )["upstream_pressure"]
+    p_large = _values(
+        api.run_calculation("mechanical/P-918", {**gas, "outlet_pressure": "130 kPa", "sections": large})
+    )["upstream_pressure"]
+    assert p_large < p_small
+
+
+def _p919_base():
+    return {
+        "mass_flow": "45360 kg/h",
+        "lower_heating_value": "50 MJ/kg",
+        "radiant_fraction": "0.3",
+        "transmissivity": "0.85",
+        "flame_centre_horizontal_offset": "10 m",
+        "flame_centre_vertical_offset": "20 m",
+        "distance": "40 m",
+        "receiver_elevation": "2 m",
+    }
+
+
+def test_p919_stack_height_and_radiation_are_inverse():
+    height = _values(api.run_calculation("mechanical/P-919", {**_p919_base(), "allowable_radiation": "4.73 kW/m**2"}))[
+        "stack_height"
+    ]
+    back = _values(api.run_calculation("mechanical/P-919", {**_p919_base(), "stack_height": f"{height!r} m"}))
+    assert back["radiation"] == pytest.approx(4.73, rel=1e-10)
+    assert back["radiation_below_flame"] > back["radiation"]
+
+
+def test_p919_needs_exactly_one_of_radiation_and_height():
+    neither = api.run_calculation("mechanical/P-919", _p919_base())
+    assert neither["status"] == "error" and neither["error"]["code"] == "missing_input"
+
+
+def test_p919_radiation_scales_with_flow_and_inverse_square():
+    near = _values(
+        api.run_calculation("mechanical/P-919", {**_p919_base(), "distance": "10 m", "stack_height": "38 m"})
+    )
+    far = _values(
+        api.run_calculation(
+            "mechanical/P-919", {**_p919_base(), "distance": "10 m", "stack_height": "94 m", "mass_flow": "90720 kg/h"}
+        )
+    )
+    assert near["flame_centre_distance"] == pytest.approx(56.0, rel=1e-12)
+    assert far["radiation"] == pytest.approx(near["radiation"] * 2.0 / 4.0, rel=1e-12)
+
+
+def test_p346_submergence_tends_to_one_diameter_and_grows_with_flow():
+    low = _values(
+        api.run_calculation("mechanical/P-346", {"volumetric_flow": "100 m**3/h", "inlet_diameter": "600 mm"})
+    )
+    high = _values(
+        api.run_calculation("mechanical/P-346", {"volumetric_flow": "2000 m**3/h", "inlet_diameter": "600 mm"})
+    )
+    assert 0.6 < low["minimum_submergence"] < high["minimum_submergence"]
+    assert high["froude_number"] == pytest.approx(20.0 * low["froude_number"], rel=1e-12)
+    assert high["minimum_submergence"] == pytest.approx(0.6 * (1.0 + 2.3 * high["froude_number"]), rel=1e-12)
+
+
+def _p917_base():
+    return {
+        "volume": "50 m**3",
+        "initial_pressure": "10000 kPa",
+        "final_pressure": "5000 kPa",
+        "depressuring_time": "15 min",
+        "temperature": "40 degC",
+        "molar_mass": "20 g/mol",
+        "compressibility_factor": "0.85",
+        "heat_capacity_ratio": "1.3",
+        "discharge_coefficient": "0.85",
+        "back_pressure": "300 kPa",
+    }
+
+
+def test_p917_area_reproduces_the_pressure_decay_step_by_step():
+    out = _values(api.run_calculation("mechanical/P-917", _p917_base()))
+    a = 0.85 * 8.314462618 * 313.15 / 0.020
+    gamma = (2.0 / 2.3) ** (2.3 / 0.6)
+    area = out["orifice_area"] * 1e-6
+    mass, steps = 1.0e7 * 50.0 / a, 200000
+    dt = 900.0 / steps
+    for _ in range(steps):
+        mass -= 0.85 * area * (mass * a / 50.0) * gamma * math.sqrt(1.3 / a) * dt
+    assert mass * a / 50.0 == pytest.approx(5.0e6, rel=1e-4)
+    assert out["initial_inventory"] / (out["peak_mass_flow"] / 3600.0) == pytest.approx(out["time_constant"], rel=1e-10)
+
+
+def test_p917_area_scales_with_volume_and_inverse_time():
+    one = _values(api.run_calculation("mechanical/P-917", _p917_base()))["orifice_area"]
+    two = _values(
+        api.run_calculation("mechanical/P-917", {**_p917_base(), "volume": "100 m**3", "depressuring_time": "30 min"})
+    )["orifice_area"]
+    assert two == pytest.approx(one, rel=1e-12)

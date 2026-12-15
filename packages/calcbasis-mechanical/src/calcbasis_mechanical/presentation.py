@@ -2220,6 +2220,22 @@ PIPING = {
             r"P_r(T) = P_i + (P_{i+1} - P_i)\,\frac{T - T_i}{T_{i+1} - T_i}",
         ],
     },
+    "mechanical/P-121": {
+        "group": "pipe-data",
+        "slug": "p-121-plastic-pipe-sdr",
+        "guidance": (
+            "Use this for polyethylene, PVC and other thermoplastic pressure pipe sold by outside diameter and "
+            "SDR: it gives the wall, the bore for hydraulic calculations and the pressure class at 20 °C. "
+            "Take MRS from the material designation and the design coefficient from the product standard for "
+            "the fluid; derate for temperature separately."
+        ),
+        "formulas_latex": [
+            r"e_n = \frac{d_n}{SDR},\quad d_i = d_n - 2\,e_n",
+            r"S = \frac{SDR - 1}{2}",
+            r"\sigma_s = \frac{MRS}{C}",
+            r"PN = \frac{10\,\sigma_s}{S} = \frac{20\,MRS}{C\,(SDR - 1)}",
+        ],
+    },
     "mechanical/P-122": {
         "group": "pipe-data",
         "slug": "p-122-water-properties",
@@ -2707,6 +2723,36 @@ PIPING = {
             r"t_m = t + c",
         ],
     },
+    "mechanical/P-218": {
+        "group": "pressure-design",
+        "slug": "p-218-flat-cover-thickness",
+        "guidance": (
+            "Use this for a flat welded end plate on a pipe or header, or for a bolted flat cover that is not a "
+            "standard blind flange. Read the factor C from the code figure for the actual attachment detail. "
+            "For a bolted cover run it with the operating bolt load and again with the gasket seating load."
+        ),
+        "formulas_latex": [
+            r"t = d\,\sqrt{\frac{C\,P}{S\,E}}",
+            r"t = d\,\sqrt{\frac{C\,P}{S\,E} + \frac{1.9\,W\,h_G}{S\,E\,d^3}}",
+            r"t_m = t + c",
+        ],
+    },
+    "mechanical/P-219": {
+        "group": "pressure-design",
+        "slug": "p-219-head-reducer-thickness",
+        "guidance": (
+            "Use this for a fabricated end cap or a rolled conical reducer that is not a standard butt-welding "
+            "fitting. Choose the shape, give inside dimensions and the piping allowable stress. For a reducer "
+            "the junctions with the pipe at both ends still need their own check."
+        ),
+        "formulas_latex": [
+            r"t = \frac{P\,D}{2\,S\,E - 0.2\,P}",
+            r"t = \frac{P\,L\,M}{2\,S\,E - 0.2\,P},\quad M = \frac{3 + \sqrt{L/r}}{4}",
+            r"t = \frac{P\,D/2}{2\,S\,E - 0.2\,P}",
+            r"t = \frac{P\,D}{2\cos\alpha\,(S\,E - 0.6\,P)}",
+            r"t_m = t + c",
+        ],
+    },
     "mechanical/P-220": {
         "group": "pressure-design",
         "slug": "p-220-external-pressure-buckling",
@@ -2817,6 +2863,21 @@ PIPING = {
             r"S_F = (\mathrm{SMYS} + 69\ \mathrm{MPa})\;\frac{1 - 0.85\,\tfrac{d}{t}}{1 - 0.85\,\tfrac{d}{t}\,\tfrac{1}{M}}",
             r"P_F = \frac{2\,S_F\,t}{D}",
             r"P_S = \frac{P_F}{SF}",
+        ],
+    },
+    "mechanical/P-241": {
+        "group": "pressure-design",
+        "slug": "p-241-pressure-variation-allowance",
+        "guidance": (
+            "Use this when an upset, a relieving event or a start-up takes a process line above its allowable "
+            "pressure for a short time, to see whether ASME B31.3 accepts it without raising the design "
+            "pressure. Take the allowable pressure at the temperature of the upset, and confirm the other "
+            "conditions listed in the note."
+        ),
+        "formulas_latex": [
+            r"\text{overpressure} = 100\left(\frac{P_v}{P_a} - 1\right)",
+            r"\text{permitted} = 33\,\% \ (t_e \le 10\ \mathrm{h},\ t_y \le 100\ \mathrm{h}),\quad 20\,\% \ (t_e \le 50\ \mathrm{h},\ t_y \le 500\ \mathrm{h})",
+            r"P_{\max} = P_a\left(1 + \frac{\text{permitted}}{100}\right)",
         ],
     },
     "mechanical/P-239": {
@@ -3024,6 +3085,20 @@ PIPING = {
             r"Q_{min} = \frac{P}{\rho\,c_p\,\Delta T_{allow}}",
         ],
     },
+    "mechanical/P-346": {
+        "group": "liquid-flow",
+        "slug": "p-346-pump-intake-submergence",
+        "guidance": (
+            "Use this to set the lowest operating level of a sump, tank or basin a pump draws from, so that "
+            "it does not pull air through surface vortices. Enter the largest flow. Check NPSH separately; "
+            "the higher level of the two governs."
+        ),
+        "formulas_latex": [
+            r"V = \frac{4 Q}{\pi D^2}",
+            r"F_D = \frac{V}{\sqrt{g D}}",
+            r"S = D\,(1 + 2.3\,F_D)",
+        ],
+    },
     "mechanical/P-345": {
         "group": "liquid-flow",
         "slug": "p-345-pump-acceleration-head",
@@ -3144,6 +3219,21 @@ PIPING = {
             r"d_{\min} = \sqrt{\frac{4\,Q}{\pi\,v_{\mathrm{high}}}}",
             r"d_{\max} = \sqrt{\frac{4\,Q}{\pi\,v_{\mathrm{low}}}}",
             r"v = \frac{4\,Q}{\pi\,d^2}",
+        ],
+    },
+    "mechanical/P-329": {
+        "group": "liquid-flow",
+        "slug": "p-329-economic-pipe-diameter",
+        "guidance": (
+            "Use this at the start of line sizing for a pumped line that runs many hours a year, to see where "
+            "pumping energy and pipe cost balance. Get the cost exponent from two quotations for neighbouring "
+            "sizes. Round to a standard size and then check velocity, NPSH and surge."
+        ),
+        "formulas_latex": [
+            r"\frac{\Delta p}{L} = \frac{f\,\rho\,v^2}{2\,d},\quad v = \frac{4\,Q}{\pi d^2}",
+            r"K_E = \frac{\Delta p}{L}\,\frac{Q\,\tau\,c_E}{1000\,\eta}",
+            r"K_P = b\,C_{ref}\left(\frac{d}{d_{ref}}\right)^{n}",
+            r"K(d) = K_E + K_P \rightarrow \min \ \text{at } d = d_{ec}",
         ],
     },
     "mechanical/P-330": {
@@ -3418,6 +3508,33 @@ PIPING = {
             r"F = \frac{2}{\sqrt{f}}",
         ],
     },
+    "mechanical/P-410": {
+        "group": "gas-steam-flow",
+        "slug": "p-410-low-pressure-gas-flow",
+        "guidance": (
+            "Use this for gas distribution mains and building gas piping at low pressure: Spitzglass when the "
+            "drop is a few percent of the absolute pressure, IGT for distribution mains with larger drops. For "
+            "long transmission lines use P-409."
+        ),
+        "formulas_latex": [
+            r"Q_n = 125.106\,\frac{T_b}{p_b}\,E\,d^{2.5}\sqrt{\frac{2\,(p_1 - p_2)\,(p_b + 1210)}{L\,S\,T\,Z\,(1 + 0.09144/d + 1.1811\,d)}}",
+            r"Q_n = 24.6241\,\frac{T_b}{p_b}\,E\left(\frac{p_1^2 - p_2^2}{T\,L\,Z}\right)^{5/9}\frac{d^{8/3}}{S^{4/9}\,\mu^{1/9}}",
+        ],
+    },
+    "mechanical/P-411": {
+        "group": "gas-steam-flow",
+        "slug": "p-411-compressed-air-pipe",
+        "guidance": (
+            "Use this to size a compressed air main or branch, or to check the drop of an existing one, from "
+            "the compressor's free air delivery. Add the equivalent length of fittings to the pipe length, and "
+            "keep the whole fixed network within about 0.1 bar."
+        ),
+        "formulas_latex": [
+            r"\Delta p = \frac{450\,q_c^{1.85}\,l}{d^5\,p}",
+            r"d_{\min} = \left(\frac{450\,q_c^{1.85}\,l}{\Delta p_{\mathrm{allow}}\,p}\right)^{1/5}",
+            r"v = \frac{q_c\,(1.01325/p)}{\pi d^2/4}",
+        ],
+    },
     "mechanical/P-412": {
         "group": "gas-steam-flow",
         "slug": "p-412-control-valve-gas",
@@ -3628,6 +3745,21 @@ PIPING = {
             r"H = \left(\frac{\rho_l}{\rho_g}\right)^{0.91}\left(\frac{\mu_g}{\mu_l}\right)^{0.19}\left(1 - \frac{\mu_g}{\mu_l}\right)^{0.7}",
             r"Fr = \frac{G^2}{g\,d\,\rho_h^2},\quad We = \frac{G^2\,d}{\sigma\,\rho_h},\quad \frac{1}{\rho_h} = \frac{x}{\rho_g} + \frac{1 - x}{\rho_l}",
             r"\Delta p_f = \left[\Delta p_{lo} + 2\,(\Delta p_{go} - \Delta p_{lo})\,x\right](1 - x)^{1/3} + \Delta p_{go}\,x^3",
+        ],
+    },
+    "mechanical/P-427": {
+        "group": "gas-steam-flow",
+        "slug": "p-427-horizontal-flow-regime",
+        "guidance": (
+            "Use this to see which flow pattern a horizontal gas-liquid line will run in, mainly to find out "
+            "whether it will slug. Give the properties of both phases at flowing conditions. Treat a point "
+            "close to a boundary as either regime, and do not use the map for inclined or vertical lines."
+        ),
+        "formulas_latex": [
+            r"v_{sl} = \frac{\dot{m}\,(1 - x)}{\rho_l\,A},\quad v_{sg} = \frac{\dot{m}\,x}{\rho_g\,A},\quad A = \frac{\pi d^2}{4}",
+            r"X = \left(\frac{\rho_g}{1.294}\right)^{0.333}\left(\frac{0.0724\,\rho_l}{999.55\,\sigma}\right)^{0.25}\left(\frac{\mu_g}{1.8\times10^{-5}}\right)^{0.2}",
+            r"Y = \left(\frac{0.0724\,\rho_l}{999.55\,\sigma}\right)^{0.25}\left(\frac{\mu_l}{10^{-3}}\right)^{0.2}",
+            r"\text{regime} = f\left(v_{sg},\, v_{sl};\ \text{map boundaries scaled by } X \text{ and } Y\right)",
         ],
     },
     "mechanical/P-429": {
@@ -3944,6 +4076,23 @@ PIPING = {
             r"F = F_p + F_s",
         ],
     },
+    "mechanical/P-212": {
+        "group": "pressure-design",
+        "slug": "p-212-bend-thinning-flattening",
+        "guidance": (
+            "Use this when ordering pipe that will be bent, to choose a wall that still meets the required "
+            "thickness at the outside of the bend, and to check a finished bend's measured flattening. The "
+            "thinning is an estimate; accept the bend on measured thickness."
+        ),
+        "formulas_latex": [
+            r"t_{ext} = \frac{T\,R}{R + D/2},\quad \text{thinning} = 100\left(1 - \frac{t_{ext}}{T}\right)",
+            r"t_{int} = \frac{T\,R}{R - D/2}",
+            r"T_{geo} = t_m\,\frac{R + D/2}{R}",
+            r"T_{rec} = k\,t_m,\quad k = 1.25,\ 1.14,\ 1.08,\ 1.06 \text{ at } R/D = 3,\ 4,\ 5,\ \ge 6",
+            r"\text{flattening} = 100\,\frac{D_{\max} - D_{\min}}{D} \le 8\,\% \text{ (internal)},\ 3\,\% \text{ (external)}",
+            r"u = 200\,\frac{D_{\max} - D_{\min}}{D_{\max} + D_{\min}}",
+        ],
+    },
     "mechanical/P-213": {
         "group": "pressure-design",
         "slug": "p-213-miter-bend-pressure",
@@ -3973,6 +4122,20 @@ PIPING = {
             r"V = \frac{\Delta F}{W_h}",
             r"W_c = W_h \pm \Delta F",
             r"k_{\max} = \frac{V_{\mathrm{allow}}\,W_h}{\Delta}",
+        ],
+    },
+    "mechanical/P-706": {
+        "group": "pipe-supports",
+        "slug": "p-706-hanger-rod-capacity",
+        "guidance": (
+            "Use this to pick or check the threaded rod of a pipe hanger from the hanger load. Give the "
+            "allowable stress of the governing code or hanger standard for the rod material and temperature. "
+            "The clamp, the beam attachment and the structure have their own ratings."
+        ),
+        "formulas_latex": [
+            r"A_r = \frac{\pi}{4}\left(D - \frac{1.3}{n}\right)^2",
+            r"A_r = \frac{\pi}{4}\left(d - 1.22687\,P\right)^2",
+            r"F_{\mathrm{allow}} = S\,A_r,\quad U = \frac{F}{F_{\mathrm{allow}}}",
         ],
     },
     "mechanical/P-707": {
@@ -4374,6 +4537,20 @@ PIPING = {
             r"h = h_c + h_r",
         ],
     },
+    "mechanical/P-806": {
+        "group": "insulation",
+        "slug": "p-806-economic-insulation-thickness",
+        "guidance": (
+            "Use this to choose an insulation thickness on cost: it balances the yearly cost of the heat lost "
+            "against the yearly charge on the installed insulation. Put all prices in one currency. The "
+            "minimum is flat, so round to a commercial thickness and check surface temperature separately."
+        ),
+        "formulas_latex": [
+            r"K_E = \frac{|q(s)|\,\tau\,c_E}{1000}",
+            r"K_I = b\left(c_V\,\frac{\pi\,(D_o^2 - D^2)}{4} + c_A\,\pi\,D_o\right),\quad D_o = D + 2s",
+            r"K(s) = K_E + K_I \rightarrow \min \ \text{at } s = s_{ec}",
+        ],
+    },
     "mechanical/P-807": {
         "group": "insulation",
         "slug": "p-807-critical-insulation-radius",
@@ -4698,6 +4875,54 @@ PIPING = {
             r"v_e = \sqrt{\frac{2\,k\,R\,T_0}{(k + 1)\,M}}, \quad p_e = \frac{W}{A}\sqrt{\frac{2\,R\,T_0}{k\,(k + 1)\,M}} \quad \text{(sonic exit)}",
             r"\frac{W}{A} = \frac{p_{\mathrm{atm}}\,M\,v_e}{R\,T_e}, \quad T_e = T_0 - \frac{v_e^2\,(k - 1)\,M}{2\,k\,R} \quad \text{(subsonic exit)}",
             r"F_d = DLF\cdot F",
+        ],
+    },
+    "mechanical/P-917": {
+        "group": "pressure-relief",
+        "slug": "p-917-depressuring-orifice",
+        "guidance": (
+            "Use this for a first size of the restriction orifice downstream of a blowdown valve and for the "
+            "peak flow it sends to the flare. It treats a gas-only section at constant temperature. Sections "
+            "with liquid, and the low temperatures of blowdown, need a dynamic simulation."
+        ),
+        "formulas_latex": [
+            r"\Gamma = \left(\frac{2}{k + 1}\right)^{\frac{k + 1}{2 (k - 1)}}",
+            r"A = \frac{V \ln(p_0/p_1)}{C_d\,\Gamma\,\sqrt{k Z R T / M}\;t}",
+            r"W_0 = C_d\,A\,p_0\,\Gamma\,\sqrt{\frac{k M}{Z R T}}",
+            r"m_0 = \frac{p_0 V M}{Z R T}",
+            r"p(t) = p_0\,e^{-t/t_c},\quad t_c = \frac{t}{\ln(p_0/p_1)}",
+        ],
+    },
+    "mechanical/P-919": {
+        "group": "pressure-relief",
+        "slug": "p-919-flare-radiation-stack-height",
+        "guidance": (
+            "Use this for a first estimate of flare stack height or of the radiation at a given spot. Take "
+            "the flame length and wind deflection from the standard's figures or the flare maker first. Near "
+            "the flame the point-source method is too severe; ask the maker for a detailed model."
+        ),
+        "formulas_latex": [
+            r"Q = W\cdot LHV",
+            r"D = \sqrt{\frac{\tau F Q}{4\pi K}}",
+            r"D^2 = (R - x_c)^2 + (H + y_c - h_r)^2",
+            r"K = \frac{\tau F Q}{4\pi D^2}",
+            r"K_{\max} = \frac{\tau F Q}{4\pi\,(H + y_c - h_r)^2}",
+        ],
+    },
+    "mechanical/P-918": {
+        "group": "pressure-relief",
+        "slug": "p-918-flare-header-back-pressure",
+        "guidance": (
+            "Use this to size a flare or vent header for one relief scenario: list the sections from the "
+            "flare end back to the device, each with the flow it carries. The result is the pressure the "
+            "device's tail pipe discharges into, and where the Mach number is highest."
+        ),
+        "formulas_latex": [
+            r"G_i = \frac{4 W_i}{\pi D_i^2}",
+            r"p_{\mathrm{out},i} = \max\left(p_{\mathrm{in},i-1},\; G_i\sqrt{\frac{Z R T}{M}}\right),\quad p_{\mathrm{in},0} = p_0",
+            r"p_{\mathrm{in},i}^2 - p_{\mathrm{out},i}^2 = G_i^2\,\frac{Z R T}{M}\left(\frac{f_i L_i}{D_i} + \Sigma K_i + 2\ln\frac{p_{\mathrm{in},i}}{p_{\mathrm{out},i}}\right)",
+            r"\mathrm{Ma} = \frac{G_i}{p}\sqrt{\frac{Z R T}{k M}}",
+            r"\Delta p = p_{\mathrm{in},N} - p_0",
         ],
     },
 }

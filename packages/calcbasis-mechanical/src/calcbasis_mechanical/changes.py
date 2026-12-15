@@ -1031,6 +1031,13 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-914": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 80},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "maintenance",
+            "summary": "Points to mechanical/P-918 for pipes with size changes and for headers; results unchanged.",
+            "pr": 130,
+        },
     ],
     "mechanical/P-214": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 81},
@@ -1090,6 +1097,13 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-233": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 87},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "maintenance",
+            "summary": "Related calculations now include mechanical/P-121 (dimensions from SDR); results unchanged.",
+            "pr": 127,
+        },
     ],
     "mechanical/P-108": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 89},
@@ -1211,5 +1225,57 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-417": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 110},
+    ],
+    "mechanical/P-410": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 122},
+    ],
+    "mechanical/P-411": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 122},
+    ],
+    "mechanical/P-427": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 125},
+    ],
+    "mechanical/P-121": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 126},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "maintenance",
+            "summary": "Points to mechanical/P-233 for temperature derating and the HDB method; results unchanged.",
+            "pr": 127,
+        },
+    ],
+    "mechanical/P-212": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 126},
+    ],
+    "mechanical/P-218": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 127},
+    ],
+    "mechanical/P-219": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 127},
+    ],
+    "mechanical/P-241": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 128},
+    ],
+    "mechanical/P-806": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 128},
+    ],
+    "mechanical/P-329": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 129},
+    ],
+    "mechanical/P-706": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 129},
+    ],
+    "mechanical/P-918": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 130},
+    ],
+    "mechanical/P-919": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 131},
+    ],
+    "mechanical/P-346": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 132},
+    ],
+    "mechanical/P-917": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 132},
     ],
 }  # fmt: skip

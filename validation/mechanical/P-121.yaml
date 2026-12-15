@@ -1,0 +1,87 @@
+calculation: mechanical/P-121
+cases:
+  - id: P-121-P1
+    title: PE100 SDR 11 water pipe, the PE100+ Association example
+    kind: published
+    source: >-
+      PE100+ Association technical guidance, pressure rating page, read 2026-12-15. For PE100 (MRS 10 MPa),
+      C = 1.25 and SDR 11 it gives MOP = 20 x 10/(1.25 x (11 − 1)) = 16 bar. The 110 mm diameter is added here
+      for the dimensions, 110/11 = 10.0 mm wall and 90.0 mm bore.
+    inputs:
+      outside_diameter: {value: 110, unit: mm}
+      sdr: {value: 11, unit: "1"}
+      minimum_required_strength: {value: 10, unit: MPa}
+      design_coefficient: {value: 1.25, unit: "1"}
+    expect:
+      warnings: [rating_at_20C_water]
+      results:
+        pressure_rating: {value: 16, unit: bar, rel_tol: 1.0e-9}
+        wall_thickness: {value: 10, unit: mm, rel_tol: 1.0e-9}
+        inside_diameter: {value: 90, unit: mm, rel_tol: 1.0e-9}
+        pipe_series: {value: 5, unit: "1", rel_tol: 1.0e-9}
+        design_stress: {value: 8, unit: MPa, rel_tol: 1.0e-9}
+  - id: P-121-V1
+    title: PE100 SDR 17 and gas design coefficient
+    kind: hand_calculation
+    source: >-
+      S = (17 − 1)/2 = 8. σ_s = 10/2.0 = 5 MPa. PN = 10 x 5/8 = 6.25 bar. Wall 315/17 = 18.5294 mm, bore
+      315 − 37.0588 = 277.941 mm.
+    inputs:
+      outside_diameter: {value: 315, unit: mm}
+      sdr: {value: 17, unit: "1"}
+      minimum_required_strength: {value: 10, unit: MPa}
+      design_coefficient: {value: 2.0, unit: "1"}
+    expect:
+      results:
+        pressure_rating: {value: 6.25, unit: bar, rel_tol: 1.0e-9}
+        wall_thickness: {value: 18.5294, unit: mm, rel_tol: 1.0e-5}
+        inside_diameter: {value: 277.941, unit: mm, rel_tol: 1.0e-5}
+        pipe_series: {value: 8, unit: "1", rel_tol: 1.0e-9}
+  - id: P-121-V2
+    title: PE80 SDR 11 water pipe, nominal class PN 12.5
+    kind: hand_calculation
+    source: PN = 20 x 8/(1.25 x 10) = 12.8 bar, sold as PN 12.5.
+    inputs:
+      outside_diameter: {value: 63, unit: mm}
+      sdr: {value: 11, unit: "1"}
+      minimum_required_strength: {value: 8, unit: MPa}
+      design_coefficient: {value: 1.25, unit: "1"}
+    expect:
+      results:
+        pressure_rating: {value: 12.8, unit: bar, rel_tol: 1.0e-9}
+        wall_thickness: {value: 5.72727, unit: mm, rel_tol: 1.0e-5}
+  - id: P-121-B1
+    title: Dimensions only, no material given
+    kind: boundary
+    source: 160/26 = 6.15385 mm, bore 147.692 mm, S = 12.5. No rating and no note without a material.
+    inputs:
+      outside_diameter: {value: 160, unit: mm}
+      sdr: {value: 26, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        wall_thickness: {value: 6.15385, unit: mm, rel_tol: 1.0e-5}
+        inside_diameter: {value: 147.692, unit: mm, rel_tol: 1.0e-5}
+        pipe_series: {value: 12.5, unit: "1", rel_tol: 1.0e-9}
+  - id: P-121-B2
+    title: Design coefficient below 1.25 is flagged
+    kind: boundary
+    source: PN = 20 x 10/(1.1 x 10) = 18.1818 bar, with a note that no product standard goes below 1.25.
+    inputs:
+      outside_diameter: {value: 110, unit: mm}
+      sdr: {value: 11, unit: "1"}
+      minimum_required_strength: {value: 10, unit: MPa}
+      design_coefficient: {value: 1.1, unit: "1"}
+    expect:
+      warnings: [design_coefficient_low, rating_at_20C_water]
+      results:
+        pressure_rating: {value: 18.1818, unit: bar, rel_tol: 1.0e-5}
+  - id: P-121-R1
+    title: Strength without a design coefficient
+    kind: reject
+    source: The two inputs go together.
+    inputs:
+      outside_diameter: {value: 110, unit: mm}
+      sdr: {value: 11, unit: "1"}
+      minimum_required_strength: {value: 10, unit: MPa}
+    expect_error: missing_input

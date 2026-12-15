@@ -1,0 +1,132 @@
+calculation: mechanical/P-219
+cases:
+  - id: P-219-V1
+    title: 2:1 ellipsoidal head, 1000 mm, 2 MPa
+    kind: hand_calculation
+    source: >-
+      t = 2 x 1000/(2 x 138 − 0.2 x 2) = 2000/275.6 = 7.25689 mm; with 3 mm allowance 10.2569 mm. Cylinder of
+      the same bore 2 x 500/(138 − 1.2) = 7.30994 mm.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      shape: ellipsoidal_2to1
+      inside_diameter: {value: 1000, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: {value: 1, unit: "1"}
+      allowances: {value: 3, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        pressure_design_thickness: {value: 7.25689, unit: mm, rel_tol: 1.0e-5}
+        minimum_required_thickness: {value: 10.2569, unit: mm, rel_tol: 1.0e-5}
+        cylinder_thickness: {value: 7.30994, unit: mm, rel_tol: 1.0e-5}
+  - id: P-219-V2
+    title: Hemispherical head, half the ellipsoidal thickness
+    kind: hand_calculation
+    source: t = 2 x 500/275.6 = 3.62845 mm.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      shape: hemispherical
+      inside_diameter: {value: 1000, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: {value: 1, unit: "1"}
+      allowances: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        pressure_design_thickness: {value: 3.62845, unit: mm, rel_tol: 1.0e-5}
+  - id: P-219-P1
+    title: Standard flanged and dished head, the published factor 1.77
+    kind: published
+    source: >-
+      University of Washington ME 356 summary of the ASME VIII-1 rules, Table 9.3, read 2026-12-15, gives the
+      flanged and dished head as t = 1.77·P·L/(2·S·E − 0.2·P). With L = 1000 mm and r = 60 mm (6 %),
+      M = (3 + √(1000/60))/4 = (3 + 4.08248)/4 = 1.77062 and t = 2 x 1000 x 1.77062/275.6 = 12.8492 mm; the
+      rounded factor 1.77 gives 12.845 mm.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      shape: torispherical
+      inside_diameter: {value: 1000, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: {value: 1, unit: "1"}
+      allowances: {value: 0, unit: mm}
+      crown_radius: {value: 1000, unit: mm}
+      knuckle_radius: {value: 60, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        pressure_design_thickness: {value: 12.845, unit: mm, rel_tol: 5.0e-4}
+        stress_factor: {value: 1.77062, unit: "1", rel_tol: 1.0e-5}
+  - id: P-219-V3
+    title: Torispherical head with a 10 % knuckle
+    kind: hand_calculation
+    source: M = (3 + √10)/4 = 1.540569; t = 2 x 1000 x 1.540569/275.6 = 11.1798 mm.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      shape: torispherical
+      inside_diameter: {value: 1000, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: {value: 1, unit: "1"}
+      allowances: {value: 0, unit: mm}
+      crown_radius: {value: 1000, unit: mm}
+      knuckle_radius: {value: 100, unit: mm}
+    expect:
+      results:
+        pressure_design_thickness: {value: 11.1798, unit: mm, rel_tol: 1.0e-5}
+        stress_factor: {value: 1.540569, unit: "1", rel_tol: 1.0e-6}
+  - id: P-219-V4
+    title: Conical reducer, 30° half angle, welded with E = 0.85
+    kind: hand_calculation
+    source: >-
+      S·E = 117.3 MPa. t = 2 x 1000/(2 x cos 30° x (117.3 − 1.2)) = 2000/(1.7320508 x 116.1) = 9.94574 mm.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      shape: conical
+      inside_diameter: {value: 1000, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: {value: 0.85, unit: "1"}
+      allowances: {value: 0, unit: mm}
+      half_apex_angle: {value: 30, unit: deg}
+    expect:
+      warnings: [junction_not_checked]
+      results:
+        pressure_design_thickness: {value: 9.94574, unit: mm, rel_tol: 1.0e-5}
+  - id: P-219-B1
+    title: Cone steeper than 30° is flagged
+    kind: boundary
+    source: t = 2000/(2 x cos 45° x 136.8) = 10.3378 mm, with a note that the formula alone is not accepted above 30°.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      shape: conical
+      inside_diameter: {value: 1000, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: {value: 1, unit: "1"}
+      allowances: {value: 0, unit: mm}
+      half_apex_angle: {value: 45, unit: deg}
+    expect:
+      warnings: [steep_cone, junction_not_checked]
+      results:
+        pressure_design_thickness: {value: 10.3378, unit: mm, rel_tol: 1.0e-5}
+  - id: P-219-R1
+    title: Torispherical head without its radii
+    kind: reject
+    source: The crown and knuckle radii define the head.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      shape: torispherical
+      inside_diameter: {value: 1000, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: {value: 1, unit: "1"}
+      allowances: {value: 0, unit: mm}
+    expect_error: missing_input
+  - id: P-219-R2
+    title: Pressure above the range of the thin-shell formulas
+    kind: reject
+    source: P = 250 MPa is not below S·E/0.6 = 230 MPa.
+    inputs:
+      design_pressure: {value: 250, unit: MPa}
+      shape: hemispherical
+      inside_diameter: {value: 1000, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: {value: 1, unit: "1"}
+      allowances: {value: 0, unit: mm}
+    expect_error: out_of_scope

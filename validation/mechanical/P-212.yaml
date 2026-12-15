@@ -1,0 +1,128 @@
+calculation: mechanical/P-212
+cases:
+  - id: P-212-V1
+    title: NPS 4 schedule 40 bent to 3D, thinning and starting thickness
+    kind: hand_calculation
+    source: >-
+      R/D = 342.9/114.3 = 3. Stretch at the extrados (342.9 + 57.15)/342.9 = 1.166667. t_ext = 6.02/1.166667 =
+      5.16 mm, thinning 100 x (1 − 1/1.166667) = 14.2857 %. t_int = 6.02 x 342.9/(342.9 − 57.15) = 6.02 x 1.2 =
+      7.224 mm. For 4.5 mm required after bending, T_geo = 4.5 x 1.166667 = 5.25 mm and the table gives
+      1.25 x 4.5 = 5.625 mm; 6.02 mm is above both.
+    inputs:
+      outside_diameter: {value: 114.3, unit: mm}
+      wall_thickness: {value: 6.02, unit: mm}
+      bend_radius: {value: 342.9, unit: mm}
+      required_thickness: {value: 4.5, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        extrados_thickness: {value: 5.16, unit: mm, rel_tol: 1.0e-6}
+        thinning: {value: 14.2857, unit: percent, rel_tol: 1.0e-5}
+        intrados_thickness: {value: 7.224, unit: mm, rel_tol: 1.0e-6}
+        starting_thickness_geometric: {value: 5.25, unit: mm, rel_tol: 1.0e-6}
+        starting_thickness_recommended: {value: 5.625, unit: mm, rel_tol: 1.0e-6}
+  - id: P-212-P1
+    title: Thickness before bending from the published table, 5 diameters
+    kind: published
+    source: >-
+      The table 'Wall thickness for bending' as reproduced in the US military piping design manual (Table 5-4,
+      the values of ASME B31.1 Table 102.4.5), read 2026-12-15, gives 1.08 t_m for a bend radius of 5 pipe
+      diameters. With t_m = 10 mm the pipe to order has at least 10.8 mm. The geometric estimate for the same
+      bend is 10 x (5 + 0.5)/5 = 11 mm, and 12 mm pipe thins to 12 x 5/5.5 = 10.9091 mm.
+    inputs:
+      outside_diameter: {value: 200, unit: mm}
+      wall_thickness: {value: 12, unit: mm}
+      bend_radius: {value: 1000, unit: mm}
+      required_thickness: {value: 10, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        starting_thickness_recommended: {value: 10.8, unit: mm, rel_tol: 1.0e-9}
+        starting_thickness_geometric: {value: 11, unit: mm, rel_tol: 1.0e-9}
+        extrados_thickness: {value: 10.9091, unit: mm, rel_tol: 1.0e-5}
+  - id: P-212-V2
+    title: Interpolated allowance at 4.5 diameters
+    kind: hand_calculation
+    source: >-
+      R/D = 514.35/114.3 = 4.5. Table factor midway between 1.14 and 1.08 = 1.11, so T_rec = 1.11 x 4.5 =
+      4.995 mm. T_geo = 4.5 x (4.5 + 0.5)/4.5 = 5.0 mm. t_ext = 6.02 x 0.9 = 5.418 mm, thinning 10 %.
+    inputs:
+      outside_diameter: {value: 114.3, unit: mm}
+      wall_thickness: {value: 6.02, unit: mm}
+      bend_radius: {value: 514.35, unit: mm}
+      required_thickness: {value: 4.5, unit: mm}
+    expect:
+      results:
+        starting_thickness_recommended: {value: 4.995, unit: mm, rel_tol: 1.0e-6}
+        starting_thickness_geometric: {value: 5.0, unit: mm, rel_tol: 1.0e-6}
+        extrados_thickness: {value: 5.418, unit: mm, rel_tol: 1.0e-6}
+        thinning: {value: 10, unit: percent, rel_tol: 1.0e-6}
+  - id: P-212-V3
+    title: Measured flattening against the internal pressure limit
+    kind: hand_calculation
+    source: >-
+      Flattening 100 x (117 − 111)/114.3 = 5.24934 %, below 8 %. Out-of-roundness 200 x 6/228 = 5.26316 %.
+    inputs:
+      outside_diameter: {value: 114.3, unit: mm}
+      wall_thickness: {value: 6.02, unit: mm}
+      bend_radius: {value: 342.9, unit: mm}
+      maximum_diameter: {value: 117, unit: mm}
+      minimum_diameter: {value: 111, unit: mm}
+      pressure_loading: internal
+    expect:
+      no_warnings: true
+      results:
+        flattening: {value: 5.24934, unit: percent, rel_tol: 1.0e-5}
+        out_of_roundness: {value: 5.26316, unit: percent, rel_tol: 1.0e-5}
+        flattening_limit: {value: 8, unit: percent, rel_tol: 1.0e-9}
+  - id: P-212-B1
+    title: Same bend under external pressure exceeds the 3 % limit
+    kind: boundary
+    source: 5.25 % is above the 3 % allowed for external pressure, so the result carries a warning.
+    inputs:
+      outside_diameter: {value: 114.3, unit: mm}
+      wall_thickness: {value: 6.02, unit: mm}
+      bend_radius: {value: 342.9, unit: mm}
+      maximum_diameter: {value: 117, unit: mm}
+      minimum_diameter: {value: 111, unit: mm}
+      pressure_loading: external
+    expect:
+      warnings: [flattening_exceeds_limit]
+      results:
+        flattening_limit: {value: 3, unit: percent, rel_tol: 1.0e-9}
+  - id: P-212-B2
+    title: Tight 1.5D bend, below the table and too thin at the extrados
+    kind: boundary
+    source: >-
+      R/D = 90.45/60.3 = 1.5. t_ext = 3.91 x 1.5/2.0 = 2.9325 mm (25 % thinning), below the 3 mm required;
+      T_geo = 3 x 2/1.5 = 4.0 mm. The allowance table starts at 3 diameters, so no recommended value.
+    inputs:
+      outside_diameter: {value: 60.3, unit: mm}
+      wall_thickness: {value: 3.91, unit: mm}
+      bend_radius: {value: 90.45, unit: mm}
+      required_thickness: {value: 3, unit: mm}
+    expect:
+      warnings: [tight_bend, extrados_below_required]
+      results:
+        extrados_thickness: {value: 2.9325, unit: mm, rel_tol: 1.0e-6}
+        thinning: {value: 25, unit: percent, rel_tol: 1.0e-6}
+        starting_thickness_geometric: {value: 4.0, unit: mm, rel_tol: 1.0e-6}
+  - id: P-212-R1
+    title: Bend radius not more than half the diameter
+    kind: reject
+    source: The intrados would fold; the estimate has no meaning.
+    inputs:
+      outside_diameter: {value: 60.3, unit: mm}
+      wall_thickness: {value: 3.91, unit: mm}
+      bend_radius: {value: 30, unit: mm}
+    expect_error: out_of_scope
+  - id: P-212-R2
+    title: Only one of the two measured diameters
+    kind: reject
+    source: Flattening needs both diameters of the same cross-section.
+    inputs:
+      outside_diameter: {value: 114.3, unit: mm}
+      wall_thickness: {value: 6.02, unit: mm}
+      bend_radius: {value: 342.9, unit: mm}
+      maximum_diameter: {value: 117, unit: mm}
+    expect_error: missing_input

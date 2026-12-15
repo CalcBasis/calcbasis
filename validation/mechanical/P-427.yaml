@@ -1,0 +1,165 @@
+calculation: mechanical/P-427
+cases:
+  - id: P-427-P1
+    title: Worked example of the fluids library documentation, slug flow
+    kind: published
+    source: >-
+      fluids library documentation (MIT licence), Mandhane_Gregory_Aziz_regime(m=0.6, x=0.112, rhol=915.12,
+      rhog=2.67, mul=180E-6, mug=14E-6, sigma=0.065, D=0.05) returns ('slug', 0.972839770, 42.05456634), the
+      superficial velocities being in ft/s, that is 0.296522 and 12.818232 m/s. The library's gas property
+      factor is 1.265 times the one used here (see the source note); the point is slug with either.
+    inputs:
+      mass_flow: {value: 0.6, unit: kg/s}
+      quality: {value: 0.112, unit: "1"}
+      inside_diameter: {value: 50, unit: mm}
+      liquid_density: {value: 915.12, unit: kg/m**3}
+      gas_density: {value: 2.67, unit: kg/m**3}
+      liquid_viscosity: {value: 0.18, unit: mPa*s}
+      gas_viscosity: {value: 0.014, unit: mPa*s}
+      surface_tension: {value: 65, unit: mN/m}
+    expect:
+      warnings: [flow_regime, slug_flow]
+      results:
+        regime_code: {value: 4, unit: "1", abs_tol: 1.0e-9}
+        superficial_liquid_velocity: {value: 0.296522, unit: m/s, rel_tol: 1.0e-5}
+        superficial_gas_velocity: {value: 12.818232, unit: m/s, rel_tol: 1.0e-6}
+  - id: P-427-V1
+    title: Same flow by hand, velocities, property factors and boundaries
+    kind: hand_calculation
+    source: >-
+      A = π x 0.05²/4 = 1.963495e-3 m². v_sl = 0.6 x 0.888/(915.12 x 1.963495e-3) = 0.29652 m/s = 0.97284 ft/s;
+      v_sg = 0.6 x 0.112/(2.67 x 1.963495e-3) = 12.8182 m/s = 42.0546 ft/s. Property term (915.12 x 0.0724/
+      (999.552 x 0.065))^0.25 = 1.00490. X = (2.67/1.294292)^0.333 x 1.00490 x (14e-6/1.8e-5)^0.2 = 1.27269 x
+      1.00490 x 0.95097 = 1.21622. Y = 1.00490 x 0.18^0.2 = 0.71314. Lower gas boundary at this liquid velocity
+      10.5 x (0.97284/0.2)^-0.816 x X = 2.888 x 1.21622 = 3.51 ft/s; upper 40 x (0.97284/0.56)^0.385 x X = 49.48 x
+      1.21622 = 60.2 ft/s. 42.05 ft/s lies between them and v_sl is above 0.3 x Y = 0.214 ft/s, so slug (4).
+    inputs:
+      mass_flow: {value: 0.6, unit: kg/s}
+      quality: {value: 0.112, unit: "1"}
+      inside_diameter: {value: 50, unit: mm}
+      liquid_density: {value: 915.12, unit: kg/m**3}
+      gas_density: {value: 2.67, unit: kg/m**3}
+      liquid_viscosity: {value: 0.18, unit: mPa*s}
+      gas_viscosity: {value: 0.014, unit: mPa*s}
+      surface_tension: {value: 65, unit: mN/m}
+    expect:
+      results:
+        regime_code: {value: 4, unit: "1", abs_tol: 1.0e-9}
+        superficial_liquid_velocity: {value: 0.29652, unit: m/s, rel_tol: 1.0e-4}
+        superficial_gas_velocity: {value: 12.8182, unit: m/s, rel_tol: 1.0e-5}
+        gas_property_factor: {value: 1.21622, unit: "1", rel_tol: 1.0e-4}
+        liquid_property_factor: {value: 0.71314, unit: "1", rel_tol: 1.0e-4}
+  - id: P-427-C1
+    title: Air and water, wave flow
+    kind: cross_check
+    source: >-
+      fluids Mandhane_Gregory_Aziz_regime(m=0.08, x=0.27, D=0.05, rhol=998.2, rhog=1.204, mul=1.002e-3,
+      mug=1.82e-5, sigma=0.0728) returns 'wave'.
+    inputs:
+      mass_flow: {value: 0.08, unit: kg/s}
+      quality: {value: 0.27, unit: "1"}
+      inside_diameter: {value: 50, unit: mm}
+      liquid_density: {value: 998.2, unit: kg/m**3}
+      gas_density: {value: 1.204, unit: kg/m**3}
+      liquid_viscosity: {value: 1.002, unit: mPa*s}
+      gas_viscosity: {value: 0.0182, unit: mPa*s}
+      surface_tension: {value: 72.8, unit: mN/m}
+    expect:
+      warnings: [flow_regime]
+      results:
+        regime_code: {value: 2, unit: "1", abs_tol: 1.0e-9}
+  - id: P-427-C2
+    title: Air and water, annular mist at ten times the flow
+    kind: cross_check
+    source: The same fluids call with m=0.8 returns 'annular mist'.
+    inputs:
+      mass_flow: {value: 0.8, unit: kg/s}
+      quality: {value: 0.27, unit: "1"}
+      inside_diameter: {value: 50, unit: mm}
+      liquid_density: {value: 998.2, unit: kg/m**3}
+      gas_density: {value: 1.204, unit: kg/m**3}
+      liquid_viscosity: {value: 1.002, unit: mPa*s}
+      gas_viscosity: {value: 0.0182, unit: mPa*s}
+      surface_tension: {value: 72.8, unit: mN/m}
+    expect:
+      results:
+        regime_code: {value: 5, unit: "1", abs_tol: 1.0e-9}
+  - id: P-427-C3
+    title: Air and water, dispersed bubble at high liquid velocity
+    kind: cross_check
+    source: The same fluids call with m=12, x=0.0003 returns 'dispersed bubble'.
+    inputs:
+      mass_flow: {value: 12, unit: kg/s}
+      quality: {value: 0.0003, unit: "1"}
+      inside_diameter: {value: 50, unit: mm}
+      liquid_density: {value: 998.2, unit: kg/m**3}
+      gas_density: {value: 1.204, unit: kg/m**3}
+      liquid_viscosity: {value: 1.002, unit: mPa*s}
+      gas_viscosity: {value: 0.0182, unit: mPa*s}
+      surface_tension: {value: 72.8, unit: mN/m}
+    expect:
+      results:
+        regime_code: {value: 6, unit: "1", abs_tol: 1.0e-9}
+  - id: P-427-C4
+    title: Air and water, stratified at low flow
+    kind: cross_check
+    source: The same fluids call with m=0.06, x=0.06 returns 'stratified'.
+    inputs:
+      mass_flow: {value: 0.06, unit: kg/s}
+      quality: {value: 0.06, unit: "1"}
+      inside_diameter: {value: 50, unit: mm}
+      liquid_density: {value: 998.2, unit: kg/m**3}
+      gas_density: {value: 1.204, unit: kg/m**3}
+      liquid_viscosity: {value: 1.002, unit: mPa*s}
+      gas_viscosity: {value: 0.0182, unit: mPa*s}
+      surface_tension: {value: 72.8, unit: mN/m}
+    expect:
+      results:
+        regime_code: {value: 1, unit: "1", abs_tol: 1.0e-9}
+  - id: P-427-B1
+    title: 200 mm pipe, elongated bubble, outside the bore range of the map data
+    kind: boundary
+    source: >-
+      The same fluids call with m=6, x=0.006, D=0.2 returns 'elongated bubble'; the bore is above the range
+      of the data behind the map, so the result carries a note.
+    inputs:
+      mass_flow: {value: 6, unit: kg/s}
+      quality: {value: 0.006, unit: "1"}
+      inside_diameter: {value: 200, unit: mm}
+      liquid_density: {value: 998.2, unit: kg/m**3}
+      gas_density: {value: 1.204, unit: kg/m**3}
+      liquid_viscosity: {value: 1.002, unit: mPa*s}
+      gas_viscosity: {value: 0.0182, unit: mPa*s}
+      surface_tension: {value: 72.8, unit: mN/m}
+    expect:
+      warnings: [flow_regime, outside_map_data]
+      results:
+        regime_code: {value: 3, unit: "1", abs_tol: 1.0e-9}
+  - id: P-427-R1
+    title: Quality zero is single-phase liquid
+    kind: reject
+    source: A flow regime map needs both phases.
+    inputs:
+      mass_flow: {value: 0.6, unit: kg/s}
+      quality: {value: 0, unit: "1"}
+      inside_diameter: {value: 50, unit: mm}
+      liquid_density: {value: 998.2, unit: kg/m**3}
+      gas_density: {value: 1.204, unit: kg/m**3}
+      liquid_viscosity: {value: 1.002, unit: mPa*s}
+      gas_viscosity: {value: 0.0182, unit: mPa*s}
+      surface_tension: {value: 72.8, unit: mN/m}
+    expect_error: out_of_scope
+  - id: P-427-R2
+    title: Phase densities swapped
+    kind: reject
+    source: The gas must be lighter than the liquid.
+    inputs:
+      mass_flow: {value: 0.6, unit: kg/s}
+      quality: {value: 0.5, unit: "1"}
+      inside_diameter: {value: 50, unit: mm}
+      liquid_density: {value: 1.2, unit: kg/m**3}
+      gas_density: {value: 998, unit: kg/m**3}
+      liquid_viscosity: {value: 1.002, unit: mPa*s}
+      gas_viscosity: {value: 0.0182, unit: mPa*s}
+      surface_tension: {value: 72.8, unit: mN/m}
+    expect_error: invalid_value

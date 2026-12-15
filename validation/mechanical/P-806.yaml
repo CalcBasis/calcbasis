@@ -1,0 +1,110 @@
+calculation: mechanical/P-806
+cases:
+  - id: P-806-V1
+    title: 4 inch line at 150 °C, 8000 h per year
+    kind: hand_calculation
+    source: >-
+      Returned thickness 90.56 mm, D_o = 295.42 mm. mechanical/P-802 gives 38.8375 W/m at that thickness, so
+      K_E = 38.8375 x 8000 x 0.04/1000 = 12.4280 per metre and year. Investment 400 x π/4 x (0.29542² −
+      0.1143²) + 25 x π x 0.29542 = 23.313 + 23.202 = 46.515 per metre; K_I = 0.15 x 46.515 = 6.9773. Total
+      19.4053. Checked as a minimum by repeating the sum with P-802 at 72.45 mm (14.1736 + 5.6038 = 19.7774)
+      and 108.67 mm (11.2065 + 8.4745 = 19.6809); 50 mm costs 21.8844. The bare pipe loses 470.98 W/m,
+      150.712 per metre and year.
+    inputs:
+      outside_diameter: {value: 114.3, unit: mm}
+      pipe_temperature: {value: 150, unit: degC}
+      insulation_conductivity: {value: 0.045, unit: W/(m*K)}
+      ambient_temperature: {value: 10, unit: degC}
+      emissivity: {value: 0.2, unit: "1"}
+      operating_hours: {value: 8000, unit: h}
+      energy_price: {value: 0.04, unit: 1/(kW*h)}
+      insulation_price: {value: 400, unit: 1/m**3}
+      cladding_price: {value: 25, unit: 1/m**2}
+      annual_charge_rate: {value: 0.15, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        economic_thickness: {value: 90.56, unit: mm, rel_tol: 1.0e-3}
+        total_annual_cost: {value: 19.4053, unit: 1/m, rel_tol: 1.0e-5}
+        annual_energy_cost: {value: 12.428, unit: 1/m, rel_tol: 1.0e-3}
+        annual_insulation_cost: {value: 6.9773, unit: 1/m, rel_tol: 1.0e-3}
+        bare_annual_energy_cost: {value: 150.712, unit: 1/m, rel_tol: 1.0e-5}
+        heat_loss_per_length: {value: 38.8375, unit: W/m, rel_tol: 1.0e-3}
+  - id: P-806-V2
+    title: Cold line at −20 °C in 25 °C air
+    kind: hand_calculation
+    source: >-
+      Returned thickness 87.34 mm, D_o = 288.99 mm, heat gain 12.5608 W/m (negative loss). K_E = 12.5608 x
+      8000 x 0.12/1000 = 12.0584; investment 400 x π/4 x (0.28899² − 0.1143²) + 25 x π x 0.28899 = 22.133 +
+      22.697 = 44.830, K_I = 6.7245; total 18.783.
+    inputs:
+      outside_diameter: {value: 114.3, unit: mm}
+      pipe_temperature: {value: -20, unit: degC}
+      insulation_conductivity: {value: 0.045, unit: W/(m*K)}
+      ambient_temperature: {value: 25, unit: degC}
+      emissivity: {value: 0.2, unit: "1"}
+      operating_hours: {value: 8000, unit: h}
+      energy_price: {value: 0.12, unit: 1/(kW*h)}
+      insulation_price: {value: 400, unit: 1/m**3}
+      cladding_price: {value: 25, unit: 1/m**2}
+      annual_charge_rate: {value: 0.15, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        economic_thickness: {value: 87.34, unit: mm, rel_tol: 1.0e-3}
+        total_annual_cost: {value: 18.7827, unit: 1/m, rel_tol: 1.0e-5}
+        heat_loss_per_length: {value: -12.5608, unit: W/m, rel_tol: 1.0e-3}
+  - id: P-806-B1
+    title: Energy so cheap that insulation does not pay
+    kind: boundary
+    source: >-
+      At 0.0002 per kWh the bare pipe costs 0.7536 per metre and year while the cheapest insulated case costs
+      1.9258, so the result carries a note that insulation is not justified on cost alone.
+    inputs:
+      outside_diameter: {value: 114.3, unit: mm}
+      pipe_temperature: {value: 150, unit: degC}
+      insulation_conductivity: {value: 0.045, unit: W/(m*K)}
+      ambient_temperature: {value: 10, unit: degC}
+      emissivity: {value: 0.2, unit: "1"}
+      operating_hours: {value: 8000, unit: h}
+      energy_price: {value: 0.0002, unit: 1/(kW*h)}
+      insulation_price: {value: 400, unit: 1/m**3}
+      cladding_price: {value: 25, unit: 1/m**2}
+      annual_charge_rate: {value: 0.15, unit: "1"}
+    expect:
+      warnings: [insulation_not_economic]
+      results:
+        total_annual_cost: {value: 1.92584, unit: 1/m, rel_tol: 1.0e-4}
+        bare_annual_energy_cost: {value: 0.753561, unit: 1/m, rel_tol: 1.0e-5}
+  - id: P-806-R1
+    title: Free insulation has no optimum
+    kind: reject
+    source: With no insulation cost the total keeps falling with thickness.
+    inputs:
+      outside_diameter: {value: 114.3, unit: mm}
+      pipe_temperature: {value: 150, unit: degC}
+      insulation_conductivity: {value: 0.045, unit: W/(m*K)}
+      ambient_temperature: {value: 10, unit: degC}
+      emissivity: {value: 0.2, unit: "1"}
+      operating_hours: {value: 8000, unit: h}
+      energy_price: {value: 0.04, unit: 1/(kW*h)}
+      insulation_price: {value: 0, unit: 1/m**3}
+      cladding_price: {value: 0, unit: 1/m**2}
+      annual_charge_rate: {value: 0.15, unit: "1"}
+    expect_error: out_of_scope
+  - id: P-806-R2
+    title: Pipe at air temperature
+    kind: reject
+    source: No heat flows, so there is nothing to optimise.
+    inputs:
+      outside_diameter: {value: 114.3, unit: mm}
+      pipe_temperature: {value: 10, unit: degC}
+      insulation_conductivity: {value: 0.045, unit: W/(m*K)}
+      ambient_temperature: {value: 10, unit: degC}
+      emissivity: {value: 0.2, unit: "1"}
+      operating_hours: {value: 8000, unit: h}
+      energy_price: {value: 0.04, unit: 1/(kW*h)}
+      insulation_price: {value: 400, unit: 1/m**3}
+      cladding_price: {value: 25, unit: 1/m**2}
+      annual_charge_rate: {value: 0.15, unit: "1"}
+    expect_error: out_of_scope
