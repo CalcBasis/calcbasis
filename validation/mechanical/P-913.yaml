@@ -1,0 +1,66 @@
+calculation: mechanical/P-913
+cases:
+  - id: P-913-V1
+    title: 3 inch inlet with a short nozzle, 20 t/h of gas at 12 kg/m³
+    kind: hand_calculation
+    source: >-
+      A = π/4 x 0.0779² = 0.00476612 m². v = (20000/3600)/(12 x 0.00476612) = 97.1363 m/s.
+      ρ·v²/2 = 56.6127 kPa; with K = 0.5 the loss is 28.3064 kPa, 2.83064 % of the 1000 kPa set pressure,
+      inside the 3 % (30 kPa) limit. K_max = 0.5 x 30/28.3064 = 0.529916.
+    inputs:
+      set_pressure: {value: 1000, unit: kPa}
+      rated_mass_flow: {value: 20000, unit: kg/h}
+      density: {value: 12, unit: kg/m**3}
+      inside_diameter: {value: 77.9, unit: mm}
+      resistance_coefficient: {value: 0.5, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        inlet_pressure_loss: {value: 28.3064, unit: kPa, rel_tol: 1.0e-5}
+        loss_percent: {value: 2.83064, unit: percent, rel_tol: 1.0e-5}
+        allowable_pressure_loss: {value: 30, unit: kPa, rel_tol: 1.0e-12}
+        velocity: {value: 97.1363, unit: m/s, rel_tol: 1.0e-5}
+        maximum_resistance_coefficient: {value: 0.529916, unit: "1", rel_tol: 1.0e-5}
+  - id: P-913-V2
+    title: Same line with an elbow and a block valve
+    kind: hand_calculation
+    source: With K = 1.2 the loss is 1.2 x 56.6127 = 67.9353 kPa, 6.79 % of set pressure, above the limit.
+    inputs:
+      set_pressure: {value: 1000, unit: kPa}
+      rated_mass_flow: {value: 20000, unit: kg/h}
+      density: {value: 12, unit: kg/m**3}
+      inside_diameter: {value: 77.9, unit: mm}
+      resistance_coefficient: {value: 1.2, unit: "1"}
+    expect:
+      warnings: [inlet_loss_above_limit]
+      results:
+        inlet_pressure_loss: {value: 67.9353, unit: kPa, rel_tol: 1.0e-5}
+        loss_percent: {value: 6.79353, unit: percent, rel_tol: 1.0e-5}
+  - id: P-913-B1
+    title: Loss large enough that constant density no longer holds
+    kind: boundary
+    source: >-
+      With K = 4 the loss is 226.451 kPa, more than 10 % of the absolute pressure of 1101.3 kPa, so both
+      warnings are expected.
+    inputs:
+      set_pressure: {value: 1000, unit: kPa}
+      rated_mass_flow: {value: 20000, unit: kg/h}
+      density: {value: 12, unit: kg/m**3}
+      inside_diameter: {value: 77.9, unit: mm}
+      resistance_coefficient: {value: 4, unit: "1"}
+    expect:
+      warnings: [inlet_loss_above_limit, density_change_not_negligible]
+      results:
+        inlet_pressure_loss: {value: 226.451, unit: kPa, rel_tol: 1.0e-5}
+  - id: P-913-R1
+    title: Allowable loss above 10 %
+    kind: reject
+    source: The limit input is restricted to 10 % of set pressure; 25 % is not an inlet-loss criterion.
+    inputs:
+      set_pressure: {value: 1000, unit: kPa}
+      rated_mass_flow: {value: 20000, unit: kg/h}
+      density: {value: 12, unit: kg/m**3}
+      inside_diameter: {value: 77.9, unit: mm}
+      resistance_coefficient: {value: 0.5, unit: "1"}
+      allowable_loss: {value: 25, unit: percent}
+    expect_error: out_of_scope

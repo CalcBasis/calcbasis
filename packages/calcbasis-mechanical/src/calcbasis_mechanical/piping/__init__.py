@@ -26,6 +26,7 @@ from . import (  # noqa: F401
     p228_pneumatic_test_energy,
     p231_fill_pressurizing_volume,
     p232_trapped_liquid_pressure_rise,
+    p239_remaining_life,
     p301_reynolds_number,
     p302_flow_velocity_diameter,
     p303_friction_factor,
@@ -105,4 +106,6 @@ from . import (  # noqa: F401
     p905_relief_orifice_selection,
     p909_fire_relief_load,
     p911_thermal_relief,
+    p913_relief_inlet_loss,
+    p915_relief_reaction_force,
 )
