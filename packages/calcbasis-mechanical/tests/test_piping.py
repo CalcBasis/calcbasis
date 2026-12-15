@@ -770,3 +770,112 @@ def test_fire_heat_input_follows_the_area_exponent_and_thermal_relief_is_linear_
     one = _values(api.run_calculation("mechanical/P-911", {**base, "heat_input": "10 kW"}))
     ten = _values(api.run_calculation("mechanical/P-911", {**base, "heat_input": "100 kW"}))
     assert ten["relief_rate"] == pytest.approx(10 * one["relief_rate"])
+
+
+def test_modulus_table_is_complete_and_falls_with_temperature():
+    from calcbasis_mechanical.piping.p110_elastic_modulus_temperature import MODULUS_MSI, TEMPERATURES_F, points_f
+
+    assert list(TEMPERATURES_F) == sorted(TEMPERATURES_F)
+    for material, row in MODULUS_MSI.items():
+        assert len(row) == len(TEMPERATURES_F), material
+        values = [e for _, e in points_f(material)]
+        assert len(values) >= 7, material
+        assert values == sorted(values, reverse=True), material
+    hot = _values(
+        api.run_calculation("mechanical/P-110", {"material": "cr_mo_steel_2_25_to_3_cr", "temperature": "550 degC"})
+    )
+    assert hot["elastic_modulus"] < hot["ambient_modulus"]
+    assert hot["modulus_ratio"] == pytest.approx(hot["elastic_modulus"] / hot["ambient_modulus"])
+
+
+def test_expansion_data_is_monotonic_additive_and_feeds_the_expansion_formula():
+    from calcbasis_mechanical.piping.p111_thermal_expansion_data import EXPANSION_IN_PER_100FT
+
+    for material, points in EXPANSION_IN_PER_100FT.items():
+        temps = [t for t, _ in points]
+        values = [e for _, e in points]
+        assert temps == sorted(temps) and values == sorted(values), material
+        assert (0, 0.0) in points, material
+    whole = _values(
+        api.run_calculation(
+            "mechanical/P-111",
+            {
+                "material": "austenitic_stainless_steel",
+                "installation_temperature": "-50 degC",
+                "operating_temperature": "400 degC",
+            },
+        )
+    )
+    first = _values(
+        api.run_calculation(
+            "mechanical/P-111",
+            {
+                "material": "austenitic_stainless_steel",
+                "installation_temperature": "-50 degC",
+                "operating_temperature": "150 degC",
+            },
+        )
+    )
+    second = _values(
+        api.run_calculation(
+            "mechanical/P-111",
+            {
+                "material": "austenitic_stainless_steel",
+                "installation_temperature": "150 degC",
+                "operating_temperature": "400 degC",
+            },
+        )
+    )
+    assert whole["unit_expansion"] == pytest.approx(first["unit_expansion"] + second["unit_expansion"])
+    run = _values(
+        api.run_calculation(
+            "mechanical/P-601",
+            {
+                "length": "40 m",
+                "mean_expansion_coefficient": f"{whole['mean_expansion_coefficient']} 1/K",
+                "installation_temperature": "-50 degC",
+                "operating_temperature": "400 degC",
+            },
+        )
+    )
+    assert run["expansion"] == pytest.approx(whole["unit_expansion"] * 40.0)
+
+
+def test_flange_ratings_fall_with_temperature_and_rise_with_class():
+    from calcbasis_mechanical.piping.p113_flange_ratings import CLASSES, RATINGS_BAR, TEMPERATURES_C
+
+    table = RATINGS_BAR["1.1"]
+    for name in CLASSES:
+        row = table[name]
+        assert len(row) == len(TEMPERATURES_C)
+        assert list(row) == sorted(row, reverse=True), name
+    for lower, higher in zip(CLASSES, CLASSES[1:], strict=False):
+        assert all(a < b for a, b in zip(table[lower], table[higher], strict=True))
+    # Above Class 150 the ratings scale with the class number within rounding.
+    for name in CLASSES[2:]:
+        for base, value in zip(table["300"], table[name], strict=True):
+            assert value == pytest.approx(base * int(name) / 300, abs=0.05 * int(name) / 300 + 0.051)
+    only_pressure = _values(
+        api.run_calculation("mechanical/P-113", {"temperature": "350 degC", "design_pressure": "100 bar"})
+    )
+    assert only_pressure["lowest_adequate_class"] == 900.0
+
+
+def test_support_spacing_grows_with_size_and_gas_lines_span_further_than_water_lines():
+    from calcbasis_mechanical.piping.p702_support_spacing_table import SPANS_FT
+
+    previous = None
+    for size, (liquid, vapour, copper) in SPANS_FT.items():
+        assert vapour > liquid, size
+        if copper is not None:
+            assert copper < liquid, size
+        if previous is not None:
+            assert liquid >= previous[0] and vapour >= previous[1], size
+        previous = (liquid, vapour)
+    exact = _values(
+        api.run_calculation(
+            "mechanical/P-702", {"nominal_size": "2", "service": "steel_pipe_water", "run_length": "30 ft"}
+        )
+    )
+    assert exact["number_of_spans"] == 3.0
+    assert exact["actual_span"] == pytest.approx(10 * 0.3048)

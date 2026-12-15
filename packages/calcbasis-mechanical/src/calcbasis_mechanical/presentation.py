@@ -102,6 +102,7 @@ SYMBOLS = {
     "P_Tp": r"P_{T,p}",
     "T_min": r"T_{\min}",
     "SE": r"SE",
+    "L_max": r"L_{\max}",
     "ΔP": r"\Delta P",
     "K_SH": r"K_{SH}",
     "P_cf": r"P_{cf}",
@@ -1346,6 +1347,46 @@ PIPING = {
             r"\varepsilon/d = \frac{\varepsilon}{d}",
         ],
     },
+    "mechanical/P-110": {
+        "group": "pipe-data",
+        "slug": "p-110-elastic-modulus-temperature",
+        "guidance": (
+            "Use this to get Young's modulus of a piping material at operating temperature, for thermal stress, "
+            "flexibility and span calculations. Pick the material group and give the temperature. Temperatures "
+            "outside the tabulated range of a material are refused, not extrapolated."
+        ),
+        "formulas_latex": [
+            r"E(T) = E_i + (E_{i+1} - E_i)\,\frac{T - T_i}{T_{i+1} - T_i}",
+            r"\text{ratio} = \frac{E(T)}{E(21\,^{\circ}\mathrm{C})}",
+        ],
+    },
+    "mechanical/P-111": {
+        "group": "pipe-data",
+        "slug": "p-111-thermal-expansion-data",
+        "guidance": (
+            "Use this to get the thermal expansion of carbon steel, stainless steel, copper or aluminium pipe "
+            "between installation and operating temperature without looking up a coefficient. It returns the "
+            "expansion per metre, the mean coefficient for P-601 and P-602, and the growth of a given run."
+        ),
+        "formulas_latex": [
+            r"e = e_0(T_{\mathrm{op}}) - e_0(T_{\mathrm{inst}})",
+            r"\alpha = \frac{e}{T_{\mathrm{op}} - T_{\mathrm{inst}}}",
+            r"\Delta L = e\,L",
+        ],
+    },
+    "mechanical/P-113": {
+        "group": "pipe-data",
+        "slug": "p-113-flange-pressure-rating",
+        "guidance": (
+            "Use this to check a carbon steel flange class against design pressure and temperature, or to find "
+            "the lowest class that is adequate. Give the temperature and either the class, the design pressure "
+            "or both. Only ASME B16.5 material group 1.1 (A105, WCB, LF2) is covered so far; stainless steel "
+            "flanges have lower ratings."
+        ),
+        "formulas_latex": [
+            r"P_r(T) = P_i + (P_{i+1} - P_i)\,\frac{T - T_i}{T_{i+1} - T_i}",
+        ],
+    },
     "mechanical/P-122": {
         "group": "pipe-data",
         "slug": "p-122-water-properties",
@@ -2066,6 +2107,19 @@ PIPING = {
             r"L = \min(L_S,\,L_\delta)",
             r"(c_M,\,c_\delta) = \left(\tfrac{1}{8},\tfrac{5}{384}\right),\ \left(\tfrac{1}{10},\tfrac{3}{384}\right),\ "
             r"\left(\tfrac{1}{12},\tfrac{1}{384}\right)",
+        ],
+    },
+    "mechanical/P-702": {
+        "group": "pipe-supports",
+        "slug": "p-702-support-spacing-table",
+        "guidance": (
+            "Use this for a quick support spacing of ordinary steel pipe or copper tube from the usual table, "
+            "by nominal size and service. With a run length it also gives the number of equal spans. For "
+            "thin-wall, heavy, hot or draining lines, or where valves sit in the span, calculate with P-701."
+        ),
+        "formulas_latex": [
+            r"L_{\max} = \text{table value for the size and service}",
+            r"n = \left\lceil \frac{L}{L_{\max}} \right\rceil;\quad \text{span} = \frac{L}{n}",
         ],
     },
     "mechanical/P-801": {

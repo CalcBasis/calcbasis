@@ -1,0 +1,62 @@
+calculation: mechanical/P-113
+cases:
+  - id: P-113-P1
+    title: Class 300 at 250 °C, a tabulated point
+    kind: published
+    source: >-
+      ASME B16.5 group 1.1 ratings as reproduced by The Engineering ToolBox: Class 300 at 250 °C is 41.9 bar.
+    inputs:
+      temperature: {value: 250, unit: degC}
+      pressure_class: "300"
+    expect:
+      results:
+        rated_pressure: {value: 41.9, unit: bar, rel_tol: 1.0e-9}
+  - id: P-113-P2
+    title: Class 150 at ambient temperature
+    kind: published
+    source: "Same table: Class 150 from -29 to 38 °C is 19.6 bar; a 16 bar design pressure is within it."
+    inputs:
+      temperature: {value: 20, unit: degC}
+      pressure_class: "150"
+      design_pressure: {value: 16, unit: bar}
+    expect:
+      results:
+        rated_pressure: {value: 19.6, unit: bar, rel_tol: 1.0e-9}
+        pressure_ratio: {value: 0.816327, unit: "1", rel_tol: 1.0e-5}
+        lowest_adequate_class: {value: 150, unit: "1", abs_tol: 1.0e-9}
+  - id: P-113-V1
+    title: Class 300 at 260 °C by interpolation, with a 40 bar design pressure
+    kind: hand_calculation
+    source: >-
+      Between 250 °C (41.9) and 300 °C (39.8): 41.9 - 2.1 x 10/50 = 41.48 bar. 40/41.48 = 0.9643. Class 150 at
+      260 °C is 11.72 bar, so Class 300 is the lowest adequate class.
+    inputs:
+      temperature: {value: 260, unit: degC}
+      pressure_class: "300"
+      design_pressure: {value: 40, unit: bar}
+    expect:
+      results:
+        rated_pressure: {value: 41.48, unit: bar, rel_tol: 1.0e-9}
+        pressure_ratio: {value: 0.96432, unit: "1", rel_tol: 1.0e-5}
+        lowest_adequate_class: {value: 300, unit: "1", abs_tol: 1.0e-9}
+  - id: P-113-B1
+    title: Class 150 at 450 °C with a pressure above the rating
+    kind: boundary
+    source: "Class 150 at 450 °C is 4.6 bar; 5 bar exceeds it, and Class 300 (23.0 bar) is the lowest adequate class."
+    inputs:
+      temperature: {value: 450, unit: degC}
+      pressure_class: "150"
+      design_pressure: {value: 5, unit: bar}
+    expect:
+      warnings: [pressure_exceeds_rating, graphitization_range]
+      results:
+        rated_pressure: {value: 4.6, unit: bar, rel_tol: 1.0e-9}
+        lowest_adequate_class: {value: 300, unit: "1", abs_tol: 1.0e-9}
+  - id: P-113-R1
+    title: Below the minimum temperature of the group
+    kind: reject
+    source: "Group 1.1 ratings start at -29 °C; -40 °C is refused."
+    inputs:
+      temperature: {value: -40, unit: degC}
+      pressure_class: "150"
+    expect_error: out_of_scope

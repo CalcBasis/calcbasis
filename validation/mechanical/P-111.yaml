@@ -1,0 +1,66 @@
+calculation: mechanical/P-111
+cases:
+  - id: P-111-P1
+    title: Carbon steel from 70 to 400 °F, 100 ft
+    kind: published
+    source: >-
+      ASHRAE Handbook table as reproduced by Engineers Edge: carbon steel 3.23 in/100 ft at 400 °F and 0.53 at
+      70 °F from 0 °F, a difference of 2.70 in per 100 ft, the figure also quoted from the ASME B31 expansion
+      tables for carbon steel at 400 °F.
+    inputs:
+      material: carbon_steel
+      operating_temperature: {value: 400, unit: degF}
+      installation_temperature: {value: 70, unit: degF}
+      length: {value: 100, unit: ft}
+    expect:
+      results:
+        expansion: {value: 2.70, unit: inch, rel_tol: 1.0e-9}
+        unit_expansion: {value: 2.25, unit: mm/m, rel_tol: 1.0e-9}
+  - id: P-111-V1
+    title: Carbon steel from 20 to 200 °C, 50 m
+    kind: hand_calculation
+    source: >-
+      20 °C = 68 °F: 0.53 x 68/70 = 0.5149 in/100 ft. 200 °C = 392 °F: 2.35 + 0.88 x 0.92 = 3.1596. Difference
+      2.6447 in/100 ft = 2.2040 mm/m; over 50 m, 110.20 mm. Mean coefficient 2.2040e-3/180 = 1.2244e-5 1/K.
+    inputs:
+      material: carbon_steel
+      operating_temperature: {value: 200, unit: degC}
+      length: {value: 50, unit: m}
+    expect:
+      results:
+        unit_expansion: {value: 2.20395, unit: mm/m, rel_tol: 1.0e-5}
+        expansion: {value: 110.198, unit: mm, rel_tol: 1.0e-5}
+        mean_expansion_coefficient: {value: 1.22442e-5, unit: 1/K, rel_tol: 1.0e-5}
+  - id: P-111-B1
+    title: Stainless steel cooled from 20 to -100 °C
+    kind: boundary
+    source: >-
+      -100 °C = -148 °F: -1.100 - 0.93 x 0.48 = -1.5464 in/100 ft. 68 °F: 0.78 x 68/70 = 0.7577. Difference
+      -2.3041 in/100 ft = -1.9201 mm/m; mean coefficient 1.6001e-5 1/K.
+    inputs:
+      material: austenitic_stainless_steel
+      operating_temperature: {value: -100, unit: degC}
+    expect:
+      results:
+        unit_expansion: {value: -1.92010, unit: mm/m, rel_tol: 1.0e-5}
+        mean_expansion_coefficient: {value: 1.60008e-5, unit: 1/K, rel_tol: 1.0e-5}
+  - id: P-111-B2
+    title: Copper at 400 °F uses the corrected table point
+    kind: boundary
+    source: "Copper from 0 to 400 °F: 4.67 in/100 ft (the source page prints 4.87, which does not fit 4.42 at 380 °F and 5.91 at 500 °F)."
+    inputs:
+      material: copper
+      operating_temperature: {value: 400, unit: degF}
+      installation_temperature: {value: 0, unit: degF}
+      length: {value: 100, unit: ft}
+    expect:
+      results:
+        expansion: {value: 4.67, unit: inch, rel_tol: 1.0e-9}
+  - id: P-111-R1
+    title: Aluminium above its tabulated range
+    kind: reject
+    source: "The aluminium data end at 500 °F (260 °C); 300 °C is refused."
+    inputs:
+      material: aluminium
+      operating_temperature: {value: 300, unit: degC}
+    expect_error: out_of_scope
