@@ -1,0 +1,144 @@
+calculation: mechanical/B-57
+cases:
+  - id: B-57-P1
+    title: M6 × 1 bolt thread, class 6g, against tabulated ISO 965 values
+    kind: published
+    source: >-
+      Tabulated ISO 965 values as listed in the Accu "ISO metric thread tolerances" reference tables
+      (https://accu-components.com/p/134-iso-metric-thread-tolerances ): pitch 1 mm in the 5.6 to 11.2 mm
+      diameter step, es = −0.026 mm, T_d = 0.180 mm, T_d2 = 0.112 mm. Limits follow by subtraction from the basic
+      sizes 6.000 and 5.350 mm: major 5.974 to 5.794 mm, pitch diameter 5.324 to 5.212 mm. The formulas give
+      0.1769 and 0.1107 mm for the two tolerances, so the comparison allows 5 µm.
+    inputs:
+      nominal_diameter: {value: 6, unit: mm}
+      pitch: {value: 1, unit: mm}
+      thread: external
+      position: g
+    expect:
+      no_warnings: true
+      results:
+        fundamental_deviation: {value: -0.026, unit: mm, abs_tol: 0.0005}
+        crest_diameter_tolerance: {value: 0.180, unit: mm, abs_tol: 0.005}
+        pitch_diameter_tolerance: {value: 0.112, unit: mm, abs_tol: 0.005}
+        crest_diameter_max: {value: 5.974, unit: mm, abs_tol: 0.0005}
+        crest_diameter_min: {value: 5.794, unit: mm, abs_tol: 0.005}
+        pitch_diameter_max: {value: 5.324, unit: mm, abs_tol: 0.001}
+        pitch_diameter_min: {value: 5.212, unit: mm, abs_tol: 0.005}
+  - id: B-57-P2
+    title: M6 × 1 nut thread, class 6H, against tabulated ISO 965 values
+    kind: published
+    source: >-
+      Same reference tables: EI = 0, T_D1 = 0.236 mm, T_D2 = 0.150 mm. Limits from the basic sizes 4.917 and
+      5.350 mm: minor diameter 4.917 to 5.153 mm, pitch diameter 5.350 to 5.500 mm. The formulas give 0.230 and
+      0.1461 mm, so the comparison allows 8 µm.
+    inputs:
+      nominal_diameter: {value: 6, unit: mm}
+      pitch: {value: 1, unit: mm}
+      thread: internal
+      position: H
+    expect:
+      no_warnings: true
+      results:
+        fundamental_deviation: {value: 0.0, unit: mm, abs_tol: 1.0e-12}
+        crest_diameter_tolerance: {value: 0.236, unit: mm, abs_tol: 0.008}
+        pitch_diameter_tolerance: {value: 0.150, unit: mm, abs_tol: 0.005}
+        crest_diameter_min: {value: 4.917, unit: mm, abs_tol: 0.001}
+        crest_diameter_max: {value: 5.153, unit: mm, abs_tol: 0.008}
+        pitch_diameter_min: {value: 5.350, unit: mm, abs_tol: 0.001}
+        pitch_diameter_max: {value: 5.500, unit: mm, abs_tol: 0.005}
+  - id: B-57-V1
+    title: M10 coarse bolt thread, class 6g
+    kind: hand_calculation
+    source: >-
+      Hand calculation from the formulas. P = 1.5 mm, diameter step 5.6 to 11.2 mm: d_m = √(5.6 × 11.2) =
+      7.91960 mm. T_d2 = 90 × 1.5^0.4 × 7.9196^0.1 = 130.182 µm. T_d = 180 × 1.5^(2/3) − 3.15/√1.5 = 233.295 µm.
+      es = −(15 + 16.5) = −31.5 µm. d_2 = 10 − 0.649519 × 1.5 = 9.025721 mm. Pitch diameter 8.994221 to
+      8.864039 mm; major diameter 9.9685 to 9.735205 mm.
+    inputs:
+      nominal_diameter: {value: 10, unit: mm}
+      thread: external
+      position: g
+    expect:
+      no_warnings: true
+      results:
+        pitch: {value: 1.5, unit: mm, rel_tol: 1.0e-12}
+        fundamental_deviation: {value: -31.5, unit: um, rel_tol: 1.0e-9}
+        pitch_diameter_tolerance: {value: 130.182, unit: um, rel_tol: 1.0e-5}
+        crest_diameter_tolerance: {value: 233.295, unit: um, rel_tol: 1.0e-5}
+        pitch_diameter_max: {value: 8.994221, unit: mm, rel_tol: 1.0e-6}
+        pitch_diameter_min: {value: 8.864039, unit: mm, rel_tol: 1.0e-6}
+        crest_diameter_max: {value: 9.9685, unit: mm, rel_tol: 1.0e-9}
+        crest_diameter_min: {value: 9.735205, unit: mm, rel_tol: 1.0e-6}
+  - id: B-57-V2
+    title: M10 coarse nut thread, class 6H
+    kind: hand_calculation
+    source: >-
+      Hand calculation. T_D1 = 230 × 1.5^0.7 = 305.486 µm; T_D2 = 1.32 × 130.182 = 171.840 µm.
+      D_1 = 10 − 1.082532 × 1.5 = 8.376202 mm, up to 8.681688 mm. Pitch diameter 9.025721 to 9.197561 mm.
+    inputs:
+      nominal_diameter: {value: 10, unit: mm}
+      thread: internal
+      position: H
+    expect:
+      no_warnings: true
+      results:
+        crest_diameter_tolerance: {value: 305.486, unit: um, rel_tol: 1.0e-5}
+        pitch_diameter_tolerance: {value: 171.840, unit: um, rel_tol: 1.0e-5}
+        crest_diameter_min: {value: 8.376202, unit: mm, rel_tol: 1.0e-6}
+        crest_diameter_max: {value: 8.681688, unit: mm, rel_tol: 1.0e-6}
+        pitch_diameter_max: {value: 9.197561, unit: mm, rel_tol: 1.0e-6}
+  - id: B-57-V3
+    title: Close-fit bolt thread, class 4h
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Grade 4 is 0.63 of grade 6: T_d2 = 0.63 × 130.182 = 82.0144 µm, T_d = 0.63 × 233.295 =
+      146.976 µm. Position h has no deviation, so the largest sizes are the basic sizes.
+    inputs:
+      nominal_diameter: {value: 10, unit: mm}
+      pitch: {value: 1.5, unit: mm}
+      thread: external
+      position: h
+      pitch_diameter_grade: "4"
+      crest_diameter_grade: "4"
+    expect:
+      no_warnings: true
+      results:
+        pitch_diameter_tolerance: {value: 82.0144, unit: um, rel_tol: 1.0e-5}
+        crest_diameter_tolerance: {value: 146.976, unit: um, rel_tol: 1.0e-5}
+        crest_diameter_max: {value: 10, unit: mm, rel_tol: 1.0e-12}
+        pitch_diameter_max: {value: 9.025721, unit: mm, rel_tol: 1.0e-6}
+  - id: B-57-V4
+    title: Fine pitch below 1 mm uses the other minor diameter formula
+    kind: boundary
+    source: >-
+      Hand calculation for M3 × 0.5, class 6H, in the 2.8 to 5.6 mm step (d_m = 3.95980 mm).
+      T_D1 = 433 × 0.5 − 190 × 0.5^1.22 = 216.5 − 81.564 = 134.936 µm. T_d2(6) = 90 × 0.5^0.4 × 3.9598^0.1 = 78.2704 µm,
+      T_D2 = 103.317 µm. D_1 = 3 − 0.541266 = 2.458734 mm.
+    inputs:
+      nominal_diameter: {value: 3, unit: mm}
+      pitch: {value: 0.5, unit: mm}
+      thread: internal
+      position: H
+    expect:
+      no_warnings: true
+      results:
+        crest_diameter_tolerance: {value: 134.936, unit: um, rel_tol: 1.0e-5}
+        pitch_diameter_tolerance: {value: 103.317, unit: um, rel_tol: 1.0e-5}
+        crest_diameter_min: {value: 2.458734, unit: mm, rel_tol: 1.0e-6}
+  - id: B-57-V5
+    title: Nut position on a bolt thread
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 10, unit: mm}
+      thread: external
+      position: H
+    expect_error: out_of_scope
+  - id: B-57-V6
+    title: Grade 9 does not exist for nut threads
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 10, unit: mm}
+      thread: internal
+      position: H
+      pitch_diameter_grade: "9"
+    expect_error: out_of_scope

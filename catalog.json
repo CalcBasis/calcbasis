@@ -17,7 +17,7 @@
     }
   },
   "counts": {
-    "available": 48,
+    "available": 52,
     "hosted": 13,
     "planned": 0
   },
@@ -3874,7 +3874,7 @@
       "group": "bolted-joints",
       "slug": "b-22-aisc-bolt-strength",
       "guidance": "Use this for the strength of one structural bolt to the US steel specification AISC 360, in LRFD or ASD: tension, shear and the two together in a bearing-type connection. Give the bolt's tensile strength (120 ksi for A325, 150 ksi for A490) and say whether the threads are in the shear plane. Check the plate at the holes with mechanical/B-23, and use mechanical/B-24 when the joint must not slip.",
-      "updated": "2026-12-15T05:42:08+00:00",
+      "updated": "2026-12-15T05:48:42+00:00",
       "featured_case": "B-22-V1"
     },
     {
@@ -4059,7 +4059,7 @@
       "group": "bolted-joints",
       "slug": "b-23-aisc-bearing-tearout",
       "guidance": "Use this for the plate at one bolt hole to AISC 360, in LRFD or ASD: it returns the lower of bearing on the hole wall and tearout of the material towards the next hole or the edge. Enter the clear distance in the direction of the force. Run it for each bolt and add the results; the bolt itself is in mechanical/B-22. Block shear and the net section are not included.",
-      "updated": "2026-12-15T05:42:08+00:00",
+      "updated": "2026-12-15T05:48:42+00:00",
       "featured_case": "B-23-V1"
     },
     {
@@ -4298,7 +4298,7 @@
       "group": "bolted-joints",
       "slug": "b-24-aisc-slip-critical",
       "guidance": "Use this when a bolted connection to AISC 360 must not slip: it returns the slip resistance of pretensioned bolts, per bolt and for the group, in LRFD or ASD, with the factors for hole type, fillers and applied tension. Give the minimum bolt pretension and the slip coefficient of the surfaces. The same connection still needs the bearing checks in mechanical/B-22 and B-23.",
-      "updated": "2026-12-15T05:42:08+00:00",
+      "updated": "2026-12-15T05:48:42+00:00",
       "featured_case": "B-24-V1"
     },
     {
@@ -7055,6 +7055,231 @@
       "guidance": "Use this for a screw that moves a load rather than clamps a joint: a lead screw, screw jack, press or clamp spindle with square, Acme or trapezoidal thread. It gives the torque to raise and to lower the load, the efficiency, and whether the screw holds the load by itself. For tightening a fastener to a preload use mechanical/B-02-long.",
       "updated": "2026-12-15T05:23:13+00:00",
       "featured_case": "B-54-V1"
+    },
+    {
+      "id": "mechanical/B-57",
+      "name": "ISO metric thread tolerances and limits of size",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Tolerances and limits of size of an ISO metric thread for a tolerance class such as 6g (bolt) or 6H (nut): the fundamental deviation, the tolerances on the pitch diameter and on the crest diameter (major diameter of a bolt, minor diameter of a nut), and the largest and smallest sizes. Values come from the formulas behind ISO 965-1; the standard's tables round them, so they can differ from the tabulated values by a few micrometres.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "nominal_diameter",
+          "description": "Nominal thread diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.99,
+            "hard_min_exclusive": false,
+            "hard_max": 355.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "pitch",
+          "description": "Thread pitch. Optional for ISO coarse sizes: defaults to the ISO coarse pitch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.2,
+            "hard_min_exclusive": false,
+            "hard_max": 8.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "thread",
+          "description": "external: bolt or screw. internal: nut or tapped hole. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "external",
+            "internal"
+          ]
+        },
+        {
+          "name": "position",
+          "description": "Tolerance position (the letter of the class): e, f, g or h for external threads, G or H for internal ones. No default; the usual general-purpose classes are 6g and 6H.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "e",
+            "f",
+            "g",
+            "h",
+            "G",
+            "H"
+          ]
+        },
+        {
+          "name": "pitch_diameter_grade",
+          "description": "Tolerance grade of the pitch diameter (the number of the class).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "default": {
+            "value": "6",
+            "reason": "Grade 6 is the medium quality used for general-purpose fasteners."
+          }
+        },
+        {
+          "name": "crest_diameter_grade",
+          "description": "Tolerance grade of the crest diameter: major diameter of an external thread, minor diameter of an internal one. Equal to the pitch diameter grade unless the class names two, as in 4g6g.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "default": {
+            "value": "6",
+            "reason": "Grade 6 is the medium quality used for general-purpose fasteners."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pitch_diameter_max",
+          "description": "Largest pitch diameter.",
+          "unit": "mm"
+        },
+        {
+          "name": "pitch_diameter_min",
+          "description": "Smallest pitch diameter.",
+          "unit": "mm"
+        },
+        {
+          "name": "crest_diameter_max",
+          "description": "Largest major diameter (external) or minor diameter (internal).",
+          "unit": "mm"
+        },
+        {
+          "name": "crest_diameter_min",
+          "description": "Smallest major diameter (external) or minor diameter (internal).",
+          "unit": "mm"
+        },
+        {
+          "name": "fundamental_deviation",
+          "description": "es (external, zero or negative) or EI (internal).",
+          "unit": "mm"
+        },
+        {
+          "name": "pitch_diameter_tolerance",
+          "description": "T_d2 or T_D2.",
+          "unit": "mm"
+        },
+        {
+          "name": "crest_diameter_tolerance",
+          "description": "T_d or T_D1.",
+          "unit": "mm"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "pitch",
+          "description": "Pitch used.",
+          "unit": "mm",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "basic_pitch_diameter",
+          "description": "Basic pitch diameter d_2.",
+          "unit": "mm",
+          "symbol": "d_2",
+          "symbol_latex": "d_{2}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "T_d2(6) = 90 · P^0.4 · d_m^0.1 µm,   T_D2(6) = 1.32 · T_d2(6),   d_m = geometric mean of the diameter step",
+          "latex": "T_{d2}(6) = 90\\, P^{0.4}\\, d_m^{0.1}\\ \\mu\\text{m}, \\quad T_{D2}(6) = 1.32\\, T_{d2}(6)"
+        },
+        {
+          "text": "T_d(6) = 180 · P^(2/3) − 3.15 / √P µm",
+          "latex": "T_d(6) = 180\\, P^{2/3} - \\frac{3.15}{\\sqrt{P}}\\ \\mu\\text{m}"
+        },
+        {
+          "text": "T_D1(6) = 433 · P − 190 · P^1.22 µm (P < 1 mm),   230 · P^0.7 µm (P ≥ 1 mm)",
+          "latex": "T_{D1}(6) = 433 P - 190 P^{1.22}\\ (P < 1), \\quad 230\\, P^{0.7}\\ (P \\ge 1)\\ \\mu\\text{m}"
+        },
+        {
+          "text": "other grades: × 0.5, 0.63, 0.8, 1, 1.25, 1.6, 2 for grades 3 to 9",
+          "latex": "\\text{grades 3 to 9: } \\times\\, 0.5,\\ 0.63,\\ 0.8,\\ 1,\\ 1.25,\\ 1.6,\\ 2"
+        },
+        {
+          "text": "es = −(15 + 11 · P) µm for g, −(30 + 11 · P) for f, −(50 + 11 · P) for e, 0 for h;   EI = +(15 + 11 · P) for G, 0 for H",
+          "latex": "es = -(15 + 11P)\\ (g),\\ -(30 + 11P)\\ (f),\\ -(50 + 11P)\\ (e),\\ 0\\ (h); \\quad EI = +(15 + 11P)\\ (G),\\ 0\\ (H)\\ \\mu\\text{m}"
+        }
+      ],
+      "assumptions": [
+        "Normal length of thread engagement."
+      ],
+      "limitations": [
+        "Calculated from the formulas, not read from the tables: the standard rounds its values to preferred numbers, so tabulated tolerances can differ by up to about 5 % and deviations by a micrometre or two. For gauging and drawings use the standard.",
+        "The minor diameter of external threads, root radii, coated threads and the short and long engagement groups are not covered.",
+        "Not every combination of pitch and position exists in the standard (for example e and f are not given for the finest pitches)."
+      ],
+      "applicability_checks": [
+        {
+          "id": "pitch_too_large",
+          "severity": "hard",
+          "description": "pitch is larger than 0.3 of the nominal diameter, which is not a fastener thread",
+          "hint": "Check the pitch and its unit."
+        }
+      ],
+      "sources": [
+        {
+          "title": "ISO 965-1, ISO general purpose metric screw threads — Tolerances — Part 1: Principles and basic data",
+          "license_status": "method_cited",
+          "publisher": "ISO",
+          "note": "Tolerances and fundamental deviations are calculated from the formulas on which the standard's tables are based. The tables themselves, which hold rounded values, are not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/B-01",
+        "mechanical/B-07",
+        "mechanical/B-27"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/B-57.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-57-thread-tolerances",
+      "guidance": "Use this to turn a thread tolerance class such as 6g or 6H into numbers: the allowance, the tolerances and the largest and smallest pitch and crest diameters of an ISO metric thread. It calculates from the formulas behind ISO 965-1, so values can differ from the rounded tables by a few micrometres; use the standard itself for gauges and drawings.",
+      "updated": "2026-12-15T05:48:46+00:00",
+      "featured_case": "B-57-V1"
     },
     {
       "id": "mechanical/W-01",
@@ -11651,6 +11876,657 @@
       "guidance": "Use this to estimate how long a weld takes and what it costs: give the weld metal mass from mechanical/W-15, the deposition rate and operating factor of the process, and the prices of labour, filler and gas. Use it to compare weld sizes, joint preparations or processes. The rates are yours to supply; typical values vary widely between shops.",
       "updated": "2026-12-15T05:23:13+00:00",
       "featured_case": "W-22-V1"
+    },
+    {
+      "id": "mechanical/W-24",
+      "name": "Butt weld check (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Full-penetration butt weld between plates of equal thickness to GB 50017-2017: normal stress from axial force and in-plane bending, shear stress from shear force, and the reduced stress where normal and shear stress act together, each against the design strength of the weld. Without run-off tabs the effective length is the weld length less twice the thickness. Design strengths are inputs.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "thickness",
+          "description": "Thickness of the thinner plate joined (the throat of the weld).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "weld_length",
+          "description": "Actual length of the weld.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "run_off_tabs",
+          "description": "yes: welded with run-off tabs, so the whole length counts. no: the effective length is reduced by twice the thickness. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "name": "axial_force",
+          "description": "Design axial force across the weld; tension positive, compression negative.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "N",
+          "default": {
+            "value": 0.0,
+            "reason": "No axial force.",
+            "unit": "N"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "bending_moment",
+          "description": "Design bending moment in the plane of the plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "N*m",
+          "default": {
+            "value": 0.0,
+            "reason": "No bending moment.",
+            "unit": "N*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "shear_force",
+          "description": "Design shear force along the weld.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "N",
+          "default": {
+            "value": 0.0,
+            "reason": "No shear force.",
+            "unit": "N"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Design tensile strength of the butt weld f_t^w, from the standard for the steel, thickness and weld quality grade (grade 3 welds have a lower value than the base metal).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_t^w",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{t^w}}"
+        },
+        {
+          "name": "compressive_strength",
+          "description": "Design compressive strength of the butt weld f_c^w.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_c^w",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{c^w}}"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Design shear strength of the butt weld f_v^w.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_v^w",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{v^w}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tension_utilization",
+          "description": "Largest tensile stress / f_t^w.",
+          "unit": "1"
+        },
+        {
+          "name": "compression_utilization",
+          "description": "Largest compressive stress / f_c^w.",
+          "unit": "1"
+        },
+        {
+          "name": "shear_utilization",
+          "description": "Largest shear stress / f_v^w.",
+          "unit": "1"
+        },
+        {
+          "name": "reduced_stress_utilization",
+          "description": "Reduced stress / (1.1 · f_t^w).",
+          "unit": "1"
+        },
+        {
+          "name": "max_tensile_stress",
+          "description": "N / (l_w · t) + 6 · M / (t · l_w²), if tensile.",
+          "unit": "MPa",
+          "symbol": "σ_t",
+          "symbol_latex": "\\sigma_{t}"
+        },
+        {
+          "name": "max_compressive_stress",
+          "description": "6 · M / (t · l_w²) − N / (l_w · t), if compressive.",
+          "unit": "MPa",
+          "symbol": "σ_c",
+          "symbol_latex": "\\sigma_{c}"
+        },
+        {
+          "name": "max_shear_stress",
+          "description": "1.5 · V / (l_w · t).",
+          "unit": "MPa",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "reduced_stress",
+          "description": "√(σ² + 3 · τ²) at mid-length.",
+          "unit": "MPa"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "effective_length",
+          "description": "Effective length of the weld l_w.",
+          "unit": "mm",
+          "symbol": "l_w",
+          "symbol_latex": "l_{w}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "l_w = l (with run-off tabs),   l_w = l − 2 · t (without)",
+          "latex": "l_w = l \\ \\text{(with run-off tabs)}, \\quad l_w = l - 2t \\ \\text{(without)}"
+        },
+        {
+          "text": "σ = N / (l_w · t) ± 6 · M / (t · l_w²) ≤ f_t^w or f_c^w",
+          "latex": "\\sigma = \\frac{N}{l_w t} \\pm \\frac{6 M}{t\\, l_w^2} \\le f_t^w \\ \\text{or}\\ f_c^w"
+        },
+        {
+          "text": "τ = 1.5 · V / (l_w · t) ≤ f_v^w",
+          "latex": "\\tau = \\frac{1.5\\, V}{l_w t} \\le f_v^w"
+        },
+        {
+          "text": "√(σ_N² + 3 · τ²) ≤ 1.1 · f_t^w",
+          "latex": "\\sqrt{\\sigma_N^2 + 3 \\tau^2} \\le 1.1\\, f_t^w"
+        }
+      ],
+      "assumptions": [
+        "Full penetration, so the weld section is the rectangle l_w × t.",
+        "The reduced stress is checked at mid-length, where the shear stress is largest and the bending stress is zero."
+      ],
+      "limitations": [
+        "Design strengths are inputs; the standard's tables are not included here.",
+        "Welds of quality grade 1 or 2 in tension are as strong as the base metal and need no check; the check matters for grade 3 welds and for welds without run-off tabs.",
+        "I and T sections, where the reduced stress governs at the web-to-flange junction, need the stresses at that point by hand; inclined welds and partial penetration are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准), chapter 11: connections",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the People's Republic of China",
+          "year": 2017,
+          "note": "Design formulas for bolted and welded connections. Method cited; text and the tables of design strengths are not reproduced. Design strengths are inputs."
+        }
+      ],
+      "related": [
+        "mechanical/W-05",
+        "mechanical/W-16",
+        "mechanical/W-13"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/W-24.yaml"
+      },
+      "group": "welds",
+      "slug": "w-24-gb50017-butt-weld",
+      "guidance": "Use this to check a full-penetration butt weld between plates under GB 50017: tension or compression, in-plane bending and shear, and their combination. It matters mainly for grade 3 welds and for welds made without run-off tabs, where the ends do not count. You supply the design strengths of the weld.",
+      "updated": "2026-12-15T05:48:46+00:00",
+      "featured_case": "W-24-V1"
+    },
+    {
+      "id": "mechanical/W-25",
+      "name": "Flare groove weld: effective throat and strength (AISC 360)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective throat and shear strength per unit length of a flare bevel or flare V groove weld, the weld in the curved gap beside a round bar or the corner of a rectangular hollow section, to AISC 360. The throat of a weld filled flush is a fraction of the corner radius that depends on the welding process; for a hollow section the radius may be taken as twice the wall thickness.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "joint",
+          "description": "flare_bevel: one curved surface against a flat one. flare_v: two curved surfaces. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "flare_bevel",
+            "flare_v"
+          ]
+        },
+        {
+          "name": "process",
+          "description": "Welding process: gas metal arc or gas-shielded flux-cored; shielded metal arc (stick) or self-shielded flux-cored; submerged arc. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "GMAW_FCAW-G",
+            "SMAW_FCAW-S",
+            "SAW"
+          ]
+        },
+        {
+          "name": "radius",
+          "description": "Radius of the curved joint surface (bar radius or outside corner radius). Give this or wall_thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Design wall thickness of a hollow section; the radius is then taken as twice this. Give this or radius.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "electrode_strength",
+          "description": "Filler metal classification strength F_EXX (for example 490 MPa for E70).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_EXX",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{EXX}"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: available strength φ · R_n, to compare with factored loads. ASD: R_n / Ω, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "force_per_length",
+          "description": "Shear force per unit length of weld on the same basis as design_basis.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N/mm"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_throat",
+          "description": "Effective throat of the weld filled flush.",
+          "unit": "mm",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "available_strength_per_length",
+          "description": "φ · R_n or R_n / Ω of the weld metal in shear.",
+          "unit": "N/mm"
+        },
+        {
+          "name": "utilization",
+          "description": "force_per_length / available_strength_per_length.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "radius_used",
+          "description": "Radius used.",
+          "unit": "mm",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "nominal_strength_per_length",
+          "description": "R_n = 0.60 · F_EXX · E.",
+          "unit": "N/mm",
+          "symbol": "R_n",
+          "symbol_latex": "R_{n}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "flare bevel: E = 5/8 · R (GMAW, FCAW-G),   5/16 · R (SMAW, FCAW-S, SAW)",
+          "latex": "\\text{flare bevel: } E = \\tfrac{5}{8} R \\ \\text{(GMAW, FCAW-G)}, \\quad \\tfrac{5}{16} R \\ \\text{(SMAW, FCAW-S, SAW)}"
+        },
+        {
+          "text": "flare V: E = 3/4 · R (GMAW, FCAW-G),   5/8 · R (SMAW, FCAW-S),   1/2 · R (SAW)",
+          "latex": "\\text{flare V: } E = \\tfrac{3}{4} R \\ \\text{(GMAW, FCAW-G)}, \\quad \\tfrac{5}{8} R \\ \\text{(SMAW, FCAW-S)}, \\quad \\tfrac{1}{2} R \\ \\text{(SAW)}"
+        },
+        {
+          "text": "R = 2 · t for a hollow section",
+          "latex": "R = 2t \\ \\text{for a hollow section}"
+        },
+        {
+          "text": "R_n = 0.60 · F_EXX · E;   φ = 0.75, Ω = 2.00",
+          "latex": "R_n = 0.60\\, F_{EXX}\\, E; \\quad \\phi = 0.75,\\ \\Omega = 2.00"
+        }
+      ],
+      "assumptions": [
+        "The weld is filled flush with the surface of the bar or section.",
+        "The load is shear along or across the weld."
+      ],
+      "limitations": [
+        "Welds not filled flush have a smaller throat and are not covered; larger throats may be used only when qualified by test.",
+        "Weld metal only: the base metal (the wall of the hollow section) often governs and is not checked.",
+        "Not for fatigue."
+      ],
+      "applicability_checks": [
+        {
+          "id": "radius_xor_wall",
+          "severity": "hard",
+          "description": "give exactly one of \"radius\" or \"wall_thickness\"",
+          "hint": "For a round bar give radius. For a hollow section give wall_thickness (R = 2 · t)."
+        }
+      ],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J (welds), and AWS D1.1 Structural Welding Code — Steel",
+          "license_status": "method_cited",
+          "publisher": "AISC / AWS",
+          "note": "Nominal weld metal strength, directional strength increase and resistance and safety factors. Method cited; text and tables not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/W-13",
+        "mechanical/W-11",
+        "mechanical/W-01"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/W-25.yaml"
+      },
+      "group": "welds",
+      "slug": "w-25-flare-groove-weld",
+      "guidance": "Use this for the weld in the curved gap beside a round bar or the corner of a rectangular hollow section (flare bevel or flare V groove) under AISC 360: it gives the effective throat for the welding process and the shear strength per unit length. The wall of the hollow section often governs and must be checked separately.",
+      "updated": "2026-12-15T05:48:46+00:00",
+      "featured_case": "W-25-V1"
+    },
+    {
+      "id": "mechanical/W-26",
+      "name": "Circular-arc weld line: section properties",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Length, centroid and unit-throat second moments of a weld that follows a circular arc, such as a weld part-way round a tube or bar, or the rounded corner of a weld around a hollow section. Treats the weld as a line. Use the results to add arcs to a weld group by hand with the parallel-axis rule, since mechanical/W-02 and W-03 take straight segments only; a full circle is covered by mechanical/W-17.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "radius",
+          "description": "Radius of the arc (weld root line).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "start_angle",
+          "description": "Angle of the start of the arc, counter-clockwise from the x axis, seen from the centre.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ_1",
+          "unit": "deg",
+          "range": {
+            "hard_min": -360.0,
+            "hard_min_exclusive": false,
+            "hard_max": 720.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta_{1}"
+        },
+        {
+          "name": "end_angle",
+          "description": "Angle of the end of the arc; larger than start_angle by at most 360°.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ_2",
+          "unit": "deg",
+          "range": {
+            "hard_min": -360.0,
+            "hard_min_exclusive": false,
+            "hard_max": 720.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta_{2}"
+        },
+        {
+          "name": "centre_x",
+          "description": "x coordinate of the centre of the arc.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "default": {
+            "value": 0.0,
+            "reason": "Coordinates measured from the centre of the arc.",
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "centre_y",
+          "description": "y coordinate of the centre of the arc.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "default": {
+            "value": 0.0,
+            "reason": "Coordinates measured from the centre of the arc.",
+            "unit": "mm"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "length",
+          "description": "Length of the arc.",
+          "unit": "mm",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "centroid_x",
+          "description": "x coordinate of the centroid.",
+          "unit": "mm"
+        },
+        {
+          "name": "centroid_y",
+          "description": "y coordinate of the centroid.",
+          "unit": "mm"
+        },
+        {
+          "name": "unit_ix",
+          "description": "Second moment per unit throat about the centroidal axis parallel to x.",
+          "unit": "mm**3",
+          "symbol": "I_u,x",
+          "symbol_latex": "I_{u,x}"
+        },
+        {
+          "name": "unit_iy",
+          "description": "Second moment per unit throat about the centroidal axis parallel to y.",
+          "unit": "mm**3",
+          "symbol": "I_u,y",
+          "symbol_latex": "I_{u,y}"
+        },
+        {
+          "name": "unit_ixy",
+          "description": "Product moment per unit throat about the centroidal axes.",
+          "unit": "mm**3",
+          "symbol": "I_u,xy",
+          "symbol_latex": "I_{u,\\mathrm{xy}}"
+        },
+        {
+          "name": "unit_polar",
+          "description": "Polar moment per unit throat about the centroid.",
+          "unit": "mm**3",
+          "symbol": "J_u",
+          "symbol_latex": "J_{u}"
+        },
+        {
+          "name": "unit_polar_about_centre",
+          "description": "Polar moment per unit throat about the centre of the arc, r³ · θ.",
+          "unit": "mm**3"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "centroid_radius",
+          "description": "Distance of the centroid from the centre of the arc.",
+          "unit": "mm"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "L = r · θ,   θ = θ_2 − θ_1 in radians",
+          "latex": "L = r \\theta, \\quad \\theta = \\theta_2 - \\theta_1"
+        },
+        {
+          "text": "centroid from the centre: x = r · (sin θ_2 − sin θ_1) / θ,   y = r · (cos θ_1 − cos θ_2) / θ",
+          "latex": "\\bar{x} = \\frac{r (\\sin\\theta_2 - \\sin\\theta_1)}{\\theta}, \\quad \\bar{y} = \\frac{r (\\cos\\theta_1 - \\cos\\theta_2)}{\\theta}"
+        },
+        {
+          "text": "about the centre: I_x = r³ / 2 · (θ − (sin 2θ_2 − sin 2θ_1) / 2),   I_y = r³ / 2 · (θ + (sin 2θ_2 − sin 2θ_1) / 2)",
+          "latex": "I_x = \\frac{r^3}{2} \\left( \\theta - \\frac{\\sin 2\\theta_2 - \\sin 2\\theta_1}{2} \\right), \\quad I_y = \\frac{r^3}{2} \\left( \\theta + \\frac{\\sin 2\\theta_2 - \\sin 2\\theta_1}{2} \\right)"
+        },
+        {
+          "text": "about the centroid: I_u,x = I_x − L · y²,   I_u,y = I_y − L · x²,   J_u = I_u,x + I_u,y",
+          "latex": "I_{u,x} = I_x - L \\bar{y}^2, \\quad I_{u,y} = I_y - L \\bar{x}^2, \\quad J_u = I_{u,x} + I_{u,y}"
+        }
+      ],
+      "assumptions": [
+        "The weld is a line of unit throat along the arc; its own thickness is neglected."
+      ],
+      "limitations": [
+        "Properties of one arc only: combine it with other segments by hand with the parallel-axis rule.",
+        "Multiply by the throat thickness to get the properties of the weld section."
+      ],
+      "applicability_checks": [
+        {
+          "id": "sweep",
+          "severity": "hard",
+          "description": "end_angle must be larger than start_angle by more than 0° and at most 360°",
+          "hint": "Angles are counter-clockwise; a quarter circle in the first quadrant runs from 0° to 90°."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Plane geometry and statics (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Derived from first principles; see the formulas listed with the calculation."
+        },
+        {
+          "title": "Treating a weld group as a line (unit-throat section properties), as in O. W. Blodgett, Design of Welded Structures, and Shigley's Mechanical Engineering Design, chapter on welded joints",
+          "license_status": "method_cited",
+          "note": "Textbook method, restated in our own words. Section properties are computed here by direct integration over straight segments, not taken from tables."
+        }
+      ],
+      "related": [
+        "mechanical/W-02",
+        "mechanical/W-03",
+        "mechanical/W-17"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/W-26.yaml"
+      },
+      "group": "welds",
+      "slug": "w-26-arc-weld-properties",
+      "guidance": "Use this when part of a weld follows a circular arc, for example a weld part-way round a tube or the rounded corners of a weld around a hollow section. It gives the length, centroid and unit-throat second moments of the arc, which you combine with straight segments by the parallel-axis rule. For a complete circle use mechanical/W-17.",
+      "updated": "2026-12-15T05:48:46+00:00",
+      "featured_case": "W-26-V2"
     },
     {
       "id": "mechanical/W-30",

@@ -1,0 +1,101 @@
+calculation: mechanical/W-25
+cases:
+  - id: W-25-P1
+    title: Throat fractions of AISC 360 Table J2.2 for a flare V groove, gas-shielded process
+    kind: published
+    source: >-
+      AISC 360-16 Table J2.2 as reproduced in the Steel Tube Institute article "Welding HSS Corners" (2022,
+      https://steeltubeinstitute.org/wp-content/uploads/2022/06/HSS_Article_Welding-HSS-Corners-052322.pdf ):
+      flare V groove filled flush, GMAW or FCAW-G, effective throat 3/4 R, with R taken as 2t for HSS.
+      For t = 8 mm: R = 16 mm, E = 12 mm. Strength by our own arithmetic: 0.60 × 490 × 12 = 3 528 N/mm,
+      × 0.75 = 2 646 N/mm.
+    inputs:
+      joint: flare_v
+      process: GMAW_FCAW-G
+      wall_thickness: {value: 8, unit: mm}
+      electrode_strength: {value: 490, unit: MPa}
+      design_basis: LRFD
+    expect:
+      no_warnings: true
+      results:
+        radius_used: {value: 16, unit: mm, rel_tol: 1.0e-12}
+        effective_throat: {value: 12, unit: mm, rel_tol: 1.0e-12}
+        available_strength_per_length: {value: 2646, unit: N/mm, rel_tol: 1.0e-9}
+  - id: W-25-V1
+    title: Flare bevel on a 6 mm wall hollow section, gas-shielded process, LRFD
+    kind: hand_calculation
+    source: >-
+      Hand calculation. R = 2 × 6 = 12 mm; E = 5/8 × 12 = 7.5 mm. R_n = 0.60 × 490 × 7.5 = 2 205 N/mm;
+      φ·R_n = 1 653.75 N/mm. With 1 000 N/mm: utilization 0.604686.
+    inputs:
+      joint: flare_bevel
+      process: GMAW_FCAW-G
+      wall_thickness: {value: 6, unit: mm}
+      electrode_strength: {value: 490, unit: MPa}
+      design_basis: LRFD
+      force_per_length: {value: 1000, unit: N/mm}
+    expect:
+      no_warnings: true
+      results:
+        effective_throat: {value: 7.5, unit: mm, rel_tol: 1.0e-12}
+        available_strength_per_length: {value: 1653.75, unit: N/mm, rel_tol: 1.0e-9}
+        utilization: {value: 0.604686, rel_tol: 1.0e-5}
+  - id: W-25-V2
+    title: Flare V between two 32 mm bars, submerged arc, ASD
+    kind: hand_calculation
+    source: >-
+      Hand calculation. R = 16 mm; E = 16/2 = 8 mm. R_n = 0.60 × 490 × 8 = 2 352 N/mm; R_n/Ω = 1 176 N/mm.
+    inputs:
+      joint: flare_v
+      process: SAW
+      radius: {value: 16, unit: mm}
+      electrode_strength: {value: 490, unit: MPa}
+      design_basis: ASD
+    expect:
+      no_warnings: true
+      results:
+        effective_throat: {value: 8, unit: mm, rel_tol: 1.0e-12}
+        available_strength_per_length: {value: 1176, unit: N/mm, rel_tol: 1.0e-9}
+  - id: W-25-V3
+    title: Flare bevel at the 10 mm radius limit, stick welding
+    kind: boundary
+    source: >-
+      R = 10 mm is the smallest radius for which the groove weld counts. E = 5/16 × 10 = 3.125 mm;
+      φ·R_n = 0.75 × 0.60 × 490 × 3.125 = 689.0625 N/mm.
+    inputs:
+      joint: flare_bevel
+      process: SMAW_FCAW-S
+      radius: {value: 10, unit: mm}
+      electrode_strength: {value: 490, unit: MPa}
+      design_basis: LRFD
+    expect:
+      no_warnings: true
+      results:
+        effective_throat: {value: 3.125, unit: mm, rel_tol: 1.0e-12}
+        available_strength_per_length: {value: 689.0625, unit: N/mm, rel_tol: 1.0e-9}
+  - id: W-25-V4
+    title: Flare bevel with a radius below the limit
+    kind: hand_calculation
+    source: >-
+      R = 8 mm: E = 2.5 mm is returned with a warning that only a reinforcing fillet counts.
+    inputs:
+      joint: flare_bevel
+      process: SMAW_FCAW-S
+      radius: {value: 8, unit: mm}
+      electrode_strength: {value: 490, unit: MPa}
+      design_basis: LRFD
+    expect:
+      warnings: [radius_too_small]
+      results:
+        effective_throat: {value: 2.5, unit: mm, rel_tol: 1.0e-12}
+  - id: W-25-V5
+    title: Both radius and wall thickness given
+    kind: reject
+    inputs:
+      joint: flare_bevel
+      process: SAW
+      radius: {value: 12, unit: mm}
+      wall_thickness: {value: 6, unit: mm}
+      electrode_strength: {value: 490, unit: MPa}
+      design_basis: LRFD
+    expect_error: out_of_scope

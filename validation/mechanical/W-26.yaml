@@ -1,0 +1,86 @@
+calculation: mechanical/W-26
+cases:
+  - id: W-26-V1
+    title: Full circle agrees with the circular weld calculation
+    kind: boundary
+    source: >-
+      A sweep of exactly 360° is the largest allowed and must give the closed-circle values used in
+      mechanical/W-17 for r = 50 mm: L = 2π·r = 314.159 mm, centroid at the centre, I_u = π·r³ = 392 699 mm³
+      about any diameter, J_u = 2π·r³ = 785 398 mm³.
+    inputs:
+      radius: {value: 50, unit: mm}
+      start_angle: {value: 0, unit: deg}
+      end_angle: {value: 360, unit: deg}
+    expect:
+      no_warnings: true
+      results:
+        length: {value: 314.159, unit: mm, rel_tol: 1.0e-5}
+        centroid_x: {value: 0, unit: mm, abs_tol: 1.0e-9}
+        centroid_y: {value: 0, unit: mm, abs_tol: 1.0e-9}
+        unit_ix: {value: 392699, unit: mm**3, rel_tol: 1.0e-5}
+        unit_iy: {value: 392699, unit: mm**3, rel_tol: 1.0e-5}
+        unit_polar: {value: 785398, unit: mm**3, rel_tol: 1.0e-5}
+  - id: W-26-V2
+    title: Semicircle
+    kind: hand_calculation
+    source: >-
+      Standard results for a semicircular line of radius 50 mm above the x axis: L = π·r = 157.080 mm;
+      centroid 2r/π = 31.8310 mm above the centre; about the centroidal axis parallel to the diameter
+      r³·(π/2 − 4/π) = 37 194.6 mm³; about the axis of symmetry π·r³/2 = 196 350 mm³; J_u = 233 544 mm³.
+    inputs:
+      radius: {value: 50, unit: mm}
+      start_angle: {value: 0, unit: deg}
+      end_angle: {value: 180, unit: deg}
+    expect:
+      no_warnings: true
+      results:
+        length: {value: 157.080, unit: mm, rel_tol: 1.0e-5}
+        centroid_x: {value: 0, unit: mm, abs_tol: 1.0e-9}
+        centroid_y: {value: 31.8310, unit: mm, rel_tol: 1.0e-5}
+        unit_ix: {value: 37194.6, unit: mm**3, rel_tol: 1.0e-5}
+        unit_iy: {value: 196350, unit: mm**3, rel_tol: 1.0e-5}
+        unit_ixy: {value: 0, unit: mm**3, abs_tol: 1.0e-6}
+        unit_polar: {value: 233544, unit: mm**3, rel_tol: 1.0e-5}
+  - id: W-26-V3
+    title: Quarter circle with its centre away from the origin
+    kind: hand_calculation
+    source: >-
+      Hand calculation, r = 50 mm, 0° to 90°, centre at (100, 50). L = 78.5398 mm. Centroid 2r/π = 31.8310 mm
+      from the centre in x and in y, so (131.831, 81.831) and 45.0158 mm from the centre. About the centre
+      I_x = I_y = r³·π/4 = 98 174.8 mm³ and I_xy = r³/2 = 62 500 mm³; moved to the centroid:
+      98 174.8 − 78.5398 × 31.8310² = 18 597.3 mm³ and 62 500 − 79 577.5 = −17 077.5 mm³. J_u = 37 194.6 mm³;
+      about the centre r³·π/2 = 196 350 mm³.
+    inputs:
+      radius: {value: 50, unit: mm}
+      start_angle: {value: 0, unit: deg}
+      end_angle: {value: 90, unit: deg}
+      centre_x: {value: 100, unit: mm}
+      centre_y: {value: 50, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        length: {value: 78.5398, unit: mm, rel_tol: 1.0e-5}
+        centroid_x: {value: 131.831, unit: mm, rel_tol: 1.0e-5}
+        centroid_y: {value: 81.8310, unit: mm, rel_tol: 1.0e-5}
+        centroid_radius: {value: 45.0158, unit: mm, rel_tol: 1.0e-5}
+        unit_ix: {value: 18597.3, unit: mm**3, rel_tol: 1.0e-5}
+        unit_iy: {value: 18597.3, unit: mm**3, rel_tol: 1.0e-5}
+        unit_ixy: {value: -17077.5, unit: mm**3, rel_tol: 1.0e-5}
+        unit_polar: {value: 37194.6, unit: mm**3, rel_tol: 1.0e-5}
+        unit_polar_about_centre: {value: 196350, unit: mm**3, rel_tol: 1.0e-5}
+  - id: W-26-V4
+    title: End angle before the start angle
+    kind: reject
+    inputs:
+      radius: {value: 50, unit: mm}
+      start_angle: {value: 90, unit: deg}
+      end_angle: {value: 0, unit: deg}
+    expect_error: out_of_scope
+  - id: W-26-V5
+    title: More than a full turn
+    kind: reject
+    inputs:
+      radius: {value: 50, unit: mm}
+      start_angle: {value: 0, unit: deg}
+      end_angle: {value: 400, unit: deg}
+    expect_error: out_of_scope
