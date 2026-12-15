@@ -25,4 +25,5 @@ from . import (  # noqa: F401
     w24_gb50017_butt,
     w25_flare_groove,
     w26_arc_weld,
+    w27_ec3_2024_fillet,
 )

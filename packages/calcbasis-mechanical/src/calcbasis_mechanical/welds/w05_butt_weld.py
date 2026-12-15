@@ -171,7 +171,7 @@ register(
             "Not a code check; weld quality level, inspection class and joint efficiency factors are not applied.",
         ),
         sources=(MECHANICS_OF_MATERIALS, OWN_GEOMETRY, EN_1993_1_8),
-        related=("mechanical/W-01", "mechanical/W-03"),
+        related=("mechanical/W-01", "mechanical/W-03", "mechanical/W-13", "mechanical/W-24"),
         formula=_formula,
     )
 )

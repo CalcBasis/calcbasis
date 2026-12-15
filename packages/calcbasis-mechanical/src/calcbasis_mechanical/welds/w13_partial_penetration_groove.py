@@ -151,7 +151,7 @@ register(
             "Not for fatigue; a partial-penetration weld has a low fatigue class at the root.",
         ),
         sources=(AISC_360,),
-        related=("mechanical/W-05", "mechanical/W-11", "mechanical/W-01"),
+        related=("mechanical/W-05", "mechanical/W-11", "mechanical/W-01", "mechanical/W-25"),
         formula=_formula,
     )
 )

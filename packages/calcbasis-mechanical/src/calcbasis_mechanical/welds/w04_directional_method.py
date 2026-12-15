@@ -173,11 +173,22 @@ register(
             "Decomposing the load into σ⊥, τ⊥ and τ∥ is the user's task; this calculation only applies the "
             "resistance conditions.",
             "Static resistance only: no fatigue, and no check of the parent metal.",
+            "Edition: the conditions and the range of correlation factors are those of EN 1993-1-8:2005 (clause "
+            "4.5.3). EN 1993-1-8:2024 (clause 6.5.3) keeps the same conditions but changes the correlation factor "
+            "of S420 and S460, covers steels up to S700 and adds an alternative resistance for S460 and above "
+            "that counts the strength of the filler metal. For the 2024 edition use mechanical/W-27.",
             "The reduction for long welds and the rules for minimum weld size and length are not applied here.",
             "Only for steels and welds within the scope of EN 1993-1-8; not for aluminium or stainless steel.",
         ),
         sources=(EN_1993_1_8_DIRECTIONAL,),
-        related=("mechanical/W-01", "mechanical/W-03", "mechanical/W-06"),
+        related=(
+            "mechanical/W-01",
+            "mechanical/W-03",
+            "mechanical/W-06",
+            "mechanical/W-10",
+            "mechanical/W-12",
+            "mechanical/W-27",
+        ),
         formula=_formula,
     )
 )

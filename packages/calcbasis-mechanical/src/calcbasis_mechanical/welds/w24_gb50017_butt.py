@@ -170,7 +170,7 @@ register(
             "stresses at that point by hand; inclined welds and partial penetration are not covered.",
         ),
         sources=(GB_50017,),
-        related=("mechanical/W-05", "mechanical/W-16", "mechanical/W-13"),
+        related=("mechanical/W-05", "mechanical/W-16", "mechanical/B-55"),
         formula=_formula,
     )
 )

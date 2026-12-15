@@ -42,6 +42,14 @@ def _formula(v, ctx):
             f"The effective length of {length:g} mm is below the minimum for a load-carrying fillet weld "
             f"(8 leg sizes and 40 mm, here {max(8.0 * leg, 40.0):g} mm), if this is a single weld.",
         )
+    if length > 60.0 * leg:
+        ctx.warn(
+            "long_weld",
+            f"The effective length of {length:g} mm is more than 60 leg sizes ({60.0 * leg:g} mm). For a side "
+            "fillet weld of a lap joint the standard then reduces the strength by 1.5 − l_w / (120 · h_f), not "
+            "below 0.5. That reduction is not applied here; it does not apply where the force enters along the "
+            "whole length, as in a beam flange-to-web weld.",
+        )
     if out["utilization"] > 1.0:
         ctx.warn("strength_exceeded", f"The weld does not satisfy the check: utilization {out['utilization']:.2f}.")
     return out
@@ -51,7 +59,7 @@ register(
     Calculation(
         id="mechanical/W-16",
         name="Fillet weld check (GB 50017)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Checks a right-angle fillet weld to the Chinese steel design standard GB 50017: stress across the "
             "weld length (σ_f), stress along it (τ_f) and their combination, on the effective throat 0.7 · h_f, "
@@ -151,7 +159,7 @@ register(
             "For weld groups with eccentric load get the forces per unit length from mechanical/W-03 first.",
         ),
         sources=(GB_50017,),
-        related=("mechanical/W-01", "mechanical/W-03", "mechanical/W-04", "mechanical/W-11"),
+        related=("mechanical/W-01", "mechanical/W-03", "mechanical/W-24", "mechanical/B-55"),
         formula=_formula,
     )
 )

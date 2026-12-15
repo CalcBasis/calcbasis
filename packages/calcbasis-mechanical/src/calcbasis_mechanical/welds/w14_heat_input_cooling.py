@@ -158,7 +158,7 @@ register(
             ),
         ),
         sources=(EN_1011,),
-        related=("mechanical/W-07",),
+        related=("mechanical/W-07", "mechanical/W-22"),
         formula=_formula,
     )
 )

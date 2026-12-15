@@ -141,7 +141,14 @@ register(
             "Not for fatigue.",
         ),
         sources=(AISC_360,),
-        related=("mechanical/W-01", "mechanical/W-03", "mechanical/W-06"),
+        related=(
+            "mechanical/W-01",
+            "mechanical/W-03",
+            "mechanical/W-06",
+            "mechanical/W-13",
+            "mechanical/W-20",
+            "mechanical/W-21",
+        ),
         formula=_formula,
     )
 )

@@ -112,7 +112,7 @@ register(
             "Rules of other codes (minimum size by plate thickness, maximum size at an edge) are not included.",
         ),
         sources=(EN_1993_1_8,),
-        related=("mechanical/W-01", "mechanical/W-04", "mechanical/W-10"),
+        related=("mechanical/W-01", "mechanical/W-04", "mechanical/W-10", "mechanical/W-21"),
         formula=_formula,
     )
 )

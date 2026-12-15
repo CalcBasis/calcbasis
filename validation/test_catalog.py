@@ -179,6 +179,7 @@ def test_published_slugs_never_change():
         "mechanical/W-24": "w-24-gb50017-butt-weld",
         "mechanical/W-25": "w-25-flare-groove-weld",
         "mechanical/W-26": "w-26-arc-weld-properties",
+        "mechanical/W-27": "w-27-ec3-2024-fillet-weld",
         "mechanical/W-30": "w-30-weld-group-instantaneous-centre",
         "mechanical/W-31": "w-31-hot-spot-fatigue",
         "mechanical/W-32": "w-32-eurocode-fatigue-check",

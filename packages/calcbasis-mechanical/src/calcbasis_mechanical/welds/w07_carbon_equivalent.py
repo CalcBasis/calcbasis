@@ -219,7 +219,7 @@ register(
             "Does not replace a qualified welding procedure specification or the steel maker's recommendations.",
         ),
         sources=(EN_1011_2_B, IIW_CE, ITO_BESSYO),
-        related=("mechanical/W-04", "mechanical/W-05"),
+        related=("mechanical/W-14",),
         formula=_formula,
     )
 )
