@@ -6131,14 +6131,14 @@
           "description": "Plus/minus tolerance on the specified torque.",
           "kind": "quantity",
           "required": true,
-          "symbol": "ΔT",
+          "symbol": "T_tol",
           "unit": "N*m",
           "range": {
             "hard_min": 0.0,
             "hard_min_exclusive": false,
             "unit": "N*m"
           },
-          "symbol_latex": "\\mathrm{\\DeltaT}"
+          "symbol_latex": "T_{\\mathrm{tol}}"
         },
         {
           "name": "nut_factor",
@@ -6285,7 +6285,7 @@
           "description": "Largest preload increase from temperature (see hosted mechanical/B-13).",
           "kind": "quantity",
           "required": false,
-          "symbol": "P_Δt,max",
+          "symbol": "P_th,max",
           "unit": "N",
           "range": {
             "hard_min": 0.0,
@@ -6297,14 +6297,14 @@
             "reason": "Bolt and clamped parts expand alike, or the temperature does not change.",
             "unit": "N"
           },
-          "symbol_latex": "P_{\\mathrm{\\Deltat},\\max}"
+          "symbol_latex": "P_{\\mathrm{th},\\max}"
         },
         {
           "name": "thermal_decrease",
           "description": "Largest preload decrease from temperature, as a positive number.",
           "kind": "quantity",
           "required": false,
-          "symbol": "P_Δt,min",
+          "symbol": "P_th,min",
           "unit": "N",
           "range": {
             "hard_min": 0.0,
@@ -6316,7 +6316,7 @@
             "reason": "Bolt and clamped parts expand alike, or the temperature does not change.",
             "unit": "N"
           },
-          "symbol_latex": "P_{\\mathrm{\\Deltat},\\min}"
+          "symbol_latex": "P_{\\mathrm{th},\\min}"
         }
       ],
       "outputs": [
@@ -6372,8 +6372,8 @@
       ],
       "formulas": [
         {
-          "text": "T_max = T + ΔT − T_r,min,   T_min = T − ΔT − T_r,max",
-          "latex": "T_{max} = T + \\Delta T - T_{r,min}, \\quad T_{min} = T - \\Delta T - T_{r,max}"
+          "text": "T_max = T + T_tol − T_r,min,   T_min = T − T_tol − T_r,max",
+          "latex": "T_{max} = T + T_{tol} - T_{r,min}, \\quad T_{min} = T - T_{tol} - T_{r,max}"
         },
         {
           "text": "P_pi,max = (1 + Γ) · T_max / (K · D)",
@@ -6384,12 +6384,12 @@
           "latex": "P_{pi,min} = \\frac{(1 - \\Gamma / \\sqrt{n_f})\\, T_{min}}{K D}"
         },
         {
-          "text": "P_p,max = P_pi,max + P_Δt,max",
-          "latex": "P_{p,max} = P_{pi,max} + P_{\\Delta t,max}"
+          "text": "P_p,max = P_pi,max + P_th,max",
+          "latex": "P_{p,max} = P_{pi,max} + P_{th,max}"
         },
         {
-          "text": "P_p,min = P_pi,min · (1 − r) − P_pc − P_Δt,min",
-          "latex": "P_{p,min} = P_{pi,min} (1 - r) - P_{pc} - P_{\\Delta t,min}"
+          "text": "P_p,min = P_pi,min · (1 − r) − P_pc − P_th,min",
+          "latex": "P_{p,min} = P_{pi,min} (1 - r) - P_{pc} - P_{th,min}"
         }
       ],
       "assumptions": [
@@ -6453,7 +6453,7 @@
       "group": "bolted-joints",
       "slug": "b-52-nasa-preload-range",
       "guidance": "Use this to get the highest and lowest preload a torque specification can leave in the joint, the NASA-STD-5020 way: torque tolerance, running torque of a locking feature, preload scatter of the method, relaxation, creep and temperature. Use the maximum for strength and the minimum for separation and slip, for example in mechanical/B-53.",
-      "updated": "2026-12-15T05:11:50+00:00",
+      "updated": "2026-12-15T05:12:32+00:00",
       "featured_case": "B-52-V1"
     },
     {
@@ -6819,7 +6819,7 @@
       "group": "bolted-joints",
       "slug": "b-53-nasa-bolt-margins",
       "guidance": "Use this for the strength and separation margins of a preloaded bolt under NASA-STD-5020: it applies the fitting factor and factors of safety to the limit loads, decides whether preload adds to the bolt load at ultimate, and checks separation with the minimum preload, shear, and combined tension and shear. Get the preloads from mechanical/B-52 first.",
-      "updated": "2026-12-15T05:11:50+00:00",
+      "updated": "2026-12-15T05:12:16+00:00",
       "featured_case": "B-53-V1"
     },
     {

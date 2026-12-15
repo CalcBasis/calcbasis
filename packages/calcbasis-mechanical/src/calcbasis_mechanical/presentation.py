@@ -556,11 +556,11 @@ CALCULATIONS = {
             "separation and slip, for example in mechanical/B-53."
         ),
         "formulas_latex": [
-            r"T_{max} = T + \Delta T - T_{r,min}, \quad T_{min} = T - \Delta T - T_{r,max}",
+            r"T_{max} = T + T_{tol} - T_{r,min}, \quad T_{min} = T - T_{tol} - T_{r,max}",
             r"P_{pi,max} = \frac{(1 + \Gamma)\, T_{max}}{K D}",
             r"P_{pi,min} = \frac{(1 - \Gamma / \sqrt{n_f})\, T_{min}}{K D}",
-            r"P_{p,max} = P_{pi,max} + P_{\Delta t,max}",
-            r"P_{p,min} = P_{pi,min} (1 - r) - P_{pc} - P_{\Delta t,min}",
+            r"P_{p,max} = P_{pi,max} + P_{th,max}",
+            r"P_{p,min} = P_{pi,min} (1 - r) - P_{pc} - P_{th,min}",
         ],
     },
     "mechanical/B-53": {

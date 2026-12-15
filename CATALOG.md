@@ -1836,11 +1836,11 @@ When to use: Use this to get the highest and lowest preload a torque specificati
 
 **Formulas**
 
-- `T_max = T + ΔT − T_r,min,   T_min = T − ΔT − T_r,max`
+- `T_max = T + T_tol − T_r,min,   T_min = T − T_tol − T_r,max`
 - `P_pi,max = (1 + Γ) · T_max / (K · D)`
 - `P_pi,min = (1 − Γ / √n_f) · T_min / (K · D)`
-- `P_p,max = P_pi,max + P_Δt,max`
-- `P_p,min = P_pi,min · (1 − r) − P_pc − P_Δt,min`
+- `P_p,max = P_pi,max + P_th,max`
+- `P_p,min = P_pi,min · (1 − r) − P_pc − P_th,min`
 
 **Assumptions**
 

@@ -85,7 +85,7 @@ register(
                 "torque_tolerance",
                 "Plus/minus tolerance on the specified torque.",
                 unit="N*m",
-                symbol="ΔT",
+                symbol="T_tol",
                 hard_min=0.0,
             ),
             Param(
@@ -170,7 +170,7 @@ register(
                 "thermal_increase",
                 "Largest preload increase from temperature (see hosted mechanical/B-13).",
                 unit="N",
-                symbol="P_Δt,max",
+                symbol="P_th,max",
                 default=0.0,
                 default_reason="Bolt and clamped parts expand alike, or the temperature does not change.",
                 hard_min=0.0,
@@ -179,7 +179,7 @@ register(
                 "thermal_decrease",
                 "Largest preload decrease from temperature, as a positive number.",
                 unit="N",
-                symbol="P_Δt,min",
+                symbol="P_th,min",
                 default=0.0,
                 default_reason="Bolt and clamped parts expand alike, or the temperature does not change.",
                 hard_min=0.0,
@@ -218,11 +218,11 @@ register(
             Output("min_effective_torque", "Lowest torque that produces preload.", "N*m", "T_min", intermediate=True),
         ),  # fmt: skip
         formulas=(
-            "T_max = T + ΔT − T_r,min,   T_min = T − ΔT − T_r,max",
+            "T_max = T + T_tol − T_r,min,   T_min = T − T_tol − T_r,max",
             "P_pi,max = (1 + Γ) · T_max / (K · D)",
             "P_pi,min = (1 − Γ / √n_f) · T_min / (K · D)",
-            "P_p,max = P_pi,max + P_Δt,max",
-            "P_p,min = P_pi,min · (1 − r) − P_pc − P_Δt,min",
+            "P_p,max = P_pi,max + P_th,max",
+            "P_p,min = P_pi,min · (1 − r) − P_pc − P_th,min",
         ),
         assumptions=(
             "Torque control with one nominal nut factor; the scatter of friction is carried by the preload "
