@@ -1,0 +1,97 @@
+calculation: mechanical/P-813
+cases:
+  - id: P-813-V1
+    title: Water at 20 °C, 10 m³/h in a 2 inch Schedule 40 pipe
+    kind: hand_calculation
+    source: >-
+      v = (10/3600)/(π/4 x 0.0525²) = 1.28318 m/s. Re = 998.2 x 1.28318 x 0.0525/0.001002 = 67 112.
+      Pr = 4182 x 0.001002/0.598 = 7.00730. f = (0.790 x ln 67112 − 1.64)⁻² = 0.0196149.
+      Nu = (f/8) x 66112 x 7.0073/(1 + 12.7 x √(f/8) x (7.0073^(2/3) − 1)) = 424.79.
+      h = 424.79 x 0.598/0.0525 = 4838.6 W/(m²·K). Dittus-Boelter, heating: 0.023 x 67112^0.8 x 7.0073^0.4
+      = 364.24.
+    inputs:
+      inside_diameter: {value: 52.5, unit: mm}
+      volumetric_flow: {value: 10, unit: m**3/h}
+      density: {value: 998.2, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.002, unit: mPa*s}
+      specific_heat: {value: 4182, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.598, unit: W/(m*K)}
+      fluid_is: heated
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 4838.58, unit: W/(m**2*K), rel_tol: 1.0e-5}
+        nusselt_number: {value: 424.791, unit: "1", rel_tol: 1.0e-5}
+        reynolds_number: {value: 67111.7, unit: "1", rel_tol: 1.0e-5}
+        prandtl_number: {value: 7.00730, unit: "1", rel_tol: 1.0e-5}
+        nusselt_dittus_boelter: {value: 364.239, unit: "1", rel_tol: 1.0e-5}
+  - id: P-813-C1
+    title: Rough pipe and cooling, against the ht library
+    kind: cross_check
+    source: >-
+      ht (MIT) turbulent_Gnielinski(Re=67111.687, Pr=7.0072977, fd=0.025) returns 500.97207, and
+      turbulent_Dittus_Boelter(Re, Pr, heating=False) returns 299.79993.
+    inputs:
+      inside_diameter: {value: 52.5, unit: mm}
+      volumetric_flow: {value: 10, unit: m**3/h}
+      density: {value: 998.2, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.002, unit: mPa*s}
+      specific_heat: {value: 4182, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.598, unit: W/(m*K)}
+      fluid_is: cooled
+      friction_factor: {value: 0.025, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        nusselt_number: {value: 500.97207, unit: "1", rel_tol: 1.0e-7}
+        nusselt_dittus_boelter: {value: 299.79993, unit: "1", rel_tol: 1.0e-7}
+  - id: P-813-B1
+    title: Transition range
+    kind: boundary
+    source: >-
+      0.4 m³/h gives Re = 2684, inside 2300 to 4000. Gnielinski with f = 0.0473158 gives Nu = 19.393,
+      h = 220.90 W/(m²·K); the warning is expected and no Dittus-Boelter value is returned.
+    inputs:
+      inside_diameter: {value: 52.5, unit: mm}
+      volumetric_flow: {value: 0.4, unit: m**3/h}
+      density: {value: 998.2, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.002, unit: mPa*s}
+      specific_heat: {value: 4182, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.598, unit: W/(m*K)}
+      fluid_is: heated
+    expect:
+      warnings: [transitional_flow]
+      results:
+        nusselt_number: {value: 19.3931, unit: "1", rel_tol: 1.0e-5}
+        heat_transfer_coefficient: {value: 220.897, unit: W/(m**2*K), rel_tol: 1.0e-5}
+  - id: P-813-B2
+    title: Laminar flow
+    kind: boundary
+    source: 0.2 m³/h gives Re = 1342, so Nu = 3.66 and h = 3.66 x 0.598/0.0525 = 41.689 W/(m²·K).
+    inputs:
+      inside_diameter: {value: 52.5, unit: mm}
+      volumetric_flow: {value: 0.2, unit: m**3/h}
+      density: {value: 998.2, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.002, unit: mPa*s}
+      specific_heat: {value: 4182, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.598, unit: W/(m*K)}
+      fluid_is: heated
+    expect:
+      warnings: [laminar_flow]
+      results:
+        nusselt_number: {value: 3.66, unit: "1", rel_tol: 1.0e-12}
+        heat_transfer_coefficient: {value: 41.6891, unit: W/(m**2*K), rel_tol: 1.0e-5}
+  - id: P-813-R1
+    title: Friction factor out of range
+    kind: reject
+    source: A Darcy friction factor of 0.5 is not a pipe-flow value; the input is limited to 0.2.
+    inputs:
+      inside_diameter: {value: 52.5, unit: mm}
+      volumetric_flow: {value: 10, unit: m**3/h}
+      density: {value: 998.2, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.002, unit: mPa*s}
+      specific_heat: {value: 4182, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.598, unit: W/(m*K)}
+      fluid_is: heated
+      friction_factor: {value: 0.5, unit: "1"}
+    expect_error: out_of_scope

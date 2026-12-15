@@ -1548,3 +1548,81 @@ def test_p719_heavy_pipe_needs_no_cover():
     out = _values(api.run_calculation("mechanical/P-719", heavy))
     assert out["minimum_cover"] == 0.0
     assert out["safety_factor"] > 1.2
+
+
+_COLD_LINE = {
+    "outside_diameter": "60.3 mm",
+    "pipe_temperature": "6 degC",
+    "insulation_conductivity": "0.036 W/(m*K)",
+    "ambient_temperature": "30 degC",
+    "emissivity": "0.9",
+}
+
+
+def test_p804_thickness_reproduces_the_target_in_p802():
+    out = _values(api.run_calculation("mechanical/P-804", {**_COLD_LINE, "relative_humidity": "80 percent"}))
+    check = _values(
+        api.run_calculation(
+            "mechanical/P-802", {**_COLD_LINE, "insulation_thickness": f"{out['required_thickness']} mm"}
+        )
+    )
+    assert check["surface_temperature"] == pytest.approx(out["dew_point"] + 1.0, abs=1e-6)
+    assert check["heat_loss_per_length"] == pytest.approx(-out["heat_gain_per_length"], rel=1e-9)
+
+
+def test_p804_more_humidity_needs_more_insulation():
+    thicknesses = [
+        _values(api.run_calculation("mechanical/P-804", {**_COLD_LINE, "relative_humidity": f"{rh} percent"}))[
+            "required_thickness"
+        ]
+        for rh in (50, 60, 70, 80, 90)
+    ]
+    assert thicknesses == sorted(thicknesses)
+    assert thicknesses[0] > 0.0
+
+
+_TRANSFER_LINE = {
+    "outside_diameter": "114.3 mm",
+    "insulation_thickness": "50 mm",
+    "insulation_conductivity": "0.045 W/(m*K)",
+    "inlet_temperature": "150 degC",
+    "ambient_temperature": "10 degC",
+    "mass_flow": "2 kg/s",
+    "specific_heat": "2200 J/(kg*K)",
+    "emissivity": "0.2",
+}
+
+
+def test_p808_two_half_lengths_equal_one_full_length_closely():
+    full = _values(api.run_calculation("mechanical/P-808", {**_TRANSFER_LINE, "length": "1000 m"}))
+    first = _values(api.run_calculation("mechanical/P-808", {**_TRANSFER_LINE, "length": "500 m"}))
+    second = _values(
+        api.run_calculation(
+            "mechanical/P-808",
+            {**_TRANSFER_LINE, "length": "500 m", "inlet_temperature": f"{first['outlet_temperature']} degC"},
+        )
+    )
+    assert second["outlet_temperature"] == pytest.approx(full["outlet_temperature"], abs=0.01)
+
+
+def test_p808_short_line_loss_matches_p802_inlet_loss():
+    out = _values(api.run_calculation("mechanical/P-808", {**_TRANSFER_LINE, "length": "1 m"}))
+    assert out["heat_loss"] * 1e3 == pytest.approx(out["inlet_heat_loss_per_length"], rel=1e-3)
+
+
+def test_p813_gnielinski_is_continuous_in_reynolds_above_transition():
+    base = {
+        "inside_diameter": "52.5 mm",
+        "density": "998.2 kg/m**3",
+        "dynamic_viscosity": "1.002 mPa*s",
+        "specific_heat": "4182 J/(kg*K)",
+        "thermal_conductivity": "0.598 W/(m*K)",
+        "fluid_is": "heated",
+    }
+    values = [
+        _values(api.run_calculation("mechanical/P-813", {**base, "volumetric_flow": f"{q} m**3/h"}))[
+            "heat_transfer_coefficient"
+        ]
+        for q in (0.5, 1, 2, 5, 10, 20)
+    ]
+    assert values == sorted(values)
