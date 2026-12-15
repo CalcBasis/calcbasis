@@ -75,6 +75,7 @@ def test_published_slugs_never_change():
         "mechanical/B-08": "b-08-bolt-fatigue",
         "mechanical/B-09": "b-09-bolt-group-loads",
         "mechanical/B-10": "b-10-property-class-strength",
+        "mechanical/B-11": "b-11-hex-fastener-dimensions",
         "mechanical/B-12": "b-12-bolt-shear-bearing",
         "mechanical/B-13": "b-13-preload-loss-in-service",
         "mechanical/B-14": "b-14-bolted-joint-check",
@@ -88,6 +89,11 @@ def test_published_slugs_never_change():
         "mechanical/B-22": "b-22-aisc-bolt-strength",
         "mechanical/B-23": "b-23-aisc-bearing-tearout",
         "mechanical/B-24": "b-24-aisc-slip-critical",
+        "mechanical/B-25": "b-25-eurocode-net-section",
+        "mechanical/B-26": "b-26-aisc-tension-block-shear",
+        "mechanical/B-27": "b-27-thread-stripping-nut-dilation",
+        "mechanical/B-30": "b-30-prying-action",
+        "mechanical/B-31": "b-31-bolt-group-instantaneous-centre",
         "mechanical/W-01": "w-01-fillet-weld-throat",
         "mechanical/W-02": "w-02-weld-group-properties",
         "mechanical/W-03": "w-03-weld-group-stress",
@@ -102,6 +108,8 @@ def test_published_slugs_never_change():
         "mechanical/W-12": "w-12-fillet-weld-rules",
         "mechanical/W-14": "w-14-heat-input-cooling-time",
         "mechanical/W-15": "w-15-weld-metal-quantity",
+        "mechanical/W-30": "w-30-weld-group-instantaneous-centre",
+        "mechanical/W-31": "w-31-hot-spot-fatigue",
     }
     slugs = {e["id"]: e["slug"] for e in _catalog()["calculations"]}
     for calc_id, slug in frozen.items():

@@ -1,0 +1,107 @@
+calculation: mechanical/B-27
+cases:
+  - id: B-27-V1
+    title: M12 class 8.8 bolt in a weaker nut, 18 mm across flats
+    kind: hand_calculation
+    source: >-
+      Hand calculation with the formulas of ISO/TR 16224 (Alexander). Shear areas from case B-07-V1: A_Sb =
+      189.762, A_Sn = 261.173 mm². R_m = 800, R_mn = 500 MPa. s/d = 18/12 = 1.5: C1 = −2.25 + 5.7 − 2.61 =
+      0.84. R_s = 500 × 261.173/(800 × 189.762) = 0.860199: C2 = 0.897; C3 = 0.728 + 1.769 × 0.860199 −
+      2.896 × 0.860199² + 1.296 × 0.860199³ = 0.931720. F_Sb = 0.6 × 800 × 189.762 × 0.84 × 0.897 =
+      68 631.3 N; F_Sn = 0.6 × 500 × 261.173 × 0.84 × 0.931720 = 61 321.7 N (governs). F = 40 kN: 1.53304.
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      shear_area_external: {value: 189.762, unit: mm**2}
+      shear_area_internal: {value: 261.173, unit: mm**2}
+      external_tensile_strength: {value: 800, unit: MPa}
+      internal_tensile_strength: {value: 500, unit: MPa}
+      width_across_flats: {value: 18, unit: mm}
+      axial_force: {value: 40, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        nut_dilation_factor: {value: 0.84, rel_tol: 1.0e-9}
+        strength_ratio: {value: 0.860199, rel_tol: 1.0e-5}
+        external_bending_factor: {value: 0.897, rel_tol: 1.0e-9}
+        internal_bending_factor: {value: 0.931720, rel_tol: 1.0e-5}
+        strip_force_external: {value: 68631.3, unit: N, rel_tol: 1.0e-5}
+        strip_force_internal: {value: 61321.7, unit: N, rel_tol: 1.0e-5}
+        strip_force: {value: 61321.7, unit: N, rel_tol: 1.0e-5}
+        safety_factor: {value: 1.53304, rel_tol: 1.0e-5}
+  - id: B-27-V2
+    title: Stronger nut material in a tapped block, bolt thread strips
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Same areas, R_m = 800, R_mn = 1 000 MPa, no width across flats: C1 = 1.
+      R_s = 1 000 × 261.173/(800 × 189.762) = 1.72040. C2 = 5.594 − 13.682 × 1.72040 + 14.107 × 1.72040² −
+      6.057 × 1.72040³ + 0.9353 × 1.72040⁴ = 1.16030; C3 = 0.897. F_Sb = 0.6 × 800 × 189.762 × 1.16030 =
+      105 687 N (governs); F_Sn = 0.6 × 1 000 × 261.173 × 0.897 = 140 563 N.
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      shear_area_external: {value: 189.762, unit: mm**2}
+      shear_area_internal: {value: 261.173, unit: mm**2}
+      external_tensile_strength: {value: 800, unit: MPa}
+      internal_tensile_strength: {value: 1000, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        nut_dilation_factor: {value: 1.0, rel_tol: 1.0e-12}
+        strength_ratio: {value: 1.72040, rel_tol: 1.0e-5}
+        external_bending_factor: {value: 1.16030, rel_tol: 1.0e-5}
+        internal_bending_factor: {value: 0.897, rel_tol: 1.0e-9}
+        strip_force_external: {value: 105687, unit: N, rel_tol: 1.0e-5}
+        strip_force_internal: {value: 140563, unit: N, rel_tol: 1.0e-5}
+        strip_force: {value: 105687, unit: N, rel_tol: 1.0e-5}
+  - id: B-27-V3
+    title: The two branches of C2 and C3 meet at a strength ratio of 1
+    kind: cross_check
+    source: >-
+      Property of the model: at R_s = 1 the polynomials give 5.594 − 13.682 + 14.107 − 6.057 + 0.9353 =
+      0.8973 and 0.728 + 1.769 − 2.896 + 1.296 = 0.897, the constant branches. Equal areas and strengths,
+      s/d = 1.9 so C1 = −3.61 + 7.22 − 2.61 = 1: both strip forces are 0.6 × 600 × 200 × 0.897 = 64 584 N.
+    inputs:
+      nominal_diameter: {value: 10, unit: mm}
+      shear_area_external: {value: 200, unit: mm**2}
+      shear_area_internal: {value: 200, unit: mm**2}
+      external_tensile_strength: {value: 600, unit: MPa}
+      internal_tensile_strength: {value: 600, unit: MPa}
+      width_across_flats: {value: 19, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        nut_dilation_factor: {value: 1.0, rel_tol: 1.0e-9}
+        strip_force_external: {value: 64584, unit: N, rel_tol: 1.0e-9}
+        strip_force_internal: {value: 64584, unit: N, rel_tol: 1.0e-9}
+  - id: B-27-V4
+    title: Very weak tapped material, strength ratio below the range
+    kind: boundary
+    source: >-
+      Equal areas of 100 mm², R_m = 1 000, R_mn = 300 MPa: R_s = 0.3, below 0.4. The factors are evaluated at
+      0.4: C3 = 0.728 + 0.7076 − 0.46336 + 0.082944 = 1.055184; C2 = 0.897. F_Sn = 0.6 × 300 × 100 ×
+      1.055184 = 18 993.3 N; F_Sb = 0.6 × 1 000 × 100 × 0.897 = 53 820 N. Warning
+      strength_ratio_outside_range.
+    inputs:
+      nominal_diameter: {value: 8, unit: mm}
+      shear_area_external: {value: 100, unit: mm**2}
+      shear_area_internal: {value: 100, unit: mm**2}
+      external_tensile_strength: {value: 1000, unit: MPa}
+      internal_tensile_strength: {value: 300, unit: MPa}
+    expect:
+      warnings: [strength_ratio_outside_range]
+      results:
+        strength_ratio: {value: 0.3, rel_tol: 1.0e-9}
+        internal_bending_factor: {value: 1.055184, rel_tol: 1.0e-6}
+        strip_force_internal: {value: 18993.3, unit: N, rel_tol: 1.0e-5}
+        strip_force_external: {value: 53820, unit: N, rel_tol: 1.0e-9}
+        strip_force: {value: 18993.3, unit: N, rel_tol: 1.0e-5}
+  - id: B-27-V5
+    title: Nut narrower than 1.4 diameters
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      shear_area_external: {value: 189.762, unit: mm**2}
+      shear_area_internal: {value: 261.173, unit: mm**2}
+      external_tensile_strength: {value: 800, unit: MPa}
+      internal_tensile_strength: {value: 500, unit: MPa}
+      width_across_flats: {value: 16, unit: mm}
+    expect_error: out_of_scope

@@ -17,8 +17,8 @@
     }
   },
   "counts": {
-    "available": 30,
-    "hosted": 8,
+    "available": 33,
+    "hosted": 13,
     "planned": 0
   },
   "calculations": [
@@ -1048,7 +1048,7 @@
       "group": "bolted-joints",
       "slug": "b-04-joint-stiffness-load-factor",
       "guidance": "Use this to find how an external axial load is shared between the bolt and the clamped parts: it returns the bolt stiffness, the stiffness of the clamped parts and the load factor. That load factor is an input of mechanical/B-05. It is part of the hosted service.",
-      "updated": "2026-12-14T22:33:56+00:00"
+      "updated": "2026-12-15T04:42:38+00:00"
     },
     {
       "id": "mechanical/B-05",
@@ -1311,7 +1311,7 @@
       "group": "bolted-joints",
       "slug": "b-06-separation-and-slip",
       "guidance": "Use this to check that a preloaded joint stays closed under the axial load and does not slip under the transverse load, using the lowest preload that can occur. It is part of the hosted service. For the lowest preload itself see mechanical/B-03.",
-      "updated": "2026-12-14T22:33:56+00:00"
+      "updated": "2026-12-15T04:42:38+00:00"
     },
     {
       "id": "mechanical/B-07",
@@ -1664,7 +1664,7 @@
       "group": "bolted-joints",
       "slug": "b-08-bolt-fatigue",
       "guidance": "Use this when the external load on a preloaded bolt varies in service: it compares the stress amplitude in the bolt with what the thread can endure. It is part of the hosted service. It needs the load factor from mechanical/B-04.",
-      "updated": "2026-12-14T22:33:56+00:00"
+      "updated": "2026-12-15T04:42:38+00:00"
     },
     {
       "id": "mechanical/B-09",
@@ -1682,7 +1682,7 @@
       "group": "bolted-joints",
       "slug": "b-09-bolt-group-loads",
       "guidance": "Use this to find the force on each bolt of a pattern under a load that does not pass through its centre, by the elastic method. Then check the most loaded bolt with mechanical/B-12, B-18 or B-19. It is part of the hosted service.",
-      "updated": "2026-12-14T22:33:56+00:00"
+      "updated": "2026-12-15T04:42:38+00:00"
     },
     {
       "id": "mechanical/B-10",
@@ -1811,6 +1811,25 @@
       "guidance": "Use this to turn a property class such as 8.8 or 10.9 into the nominal tensile and yield strength that the stress checks need. The values are the nominal ones encoded in the designation; where the exact minimum of ISO 898-1 or a proof load matters, take it from the standard or the supplier.",
       "updated": "2026-12-14T20:53:44+00:00",
       "featured_case": "B-10-V2"
+    },
+    {
+      "id": "mechanical/B-11",
+      "name": "Standard metric hexagon fastener dimensions",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Dimensions of standard metric hexagon head bolts, regular nuts, plain washers and clearance holes for the first-choice sizes M3 to M36: pitch, width across flats, head and nut height, bearing diameter under the head, clearance hole and washer dimensions. These are the geometric inputs of the joint calculations.",
+      "methods": [
+        "Nominal dimensions of the ISO product standards for hexagon fasteners, entered as data."
+      ],
+      "related": [
+        "mechanical/B-01",
+        "mechanical/B-17"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "bolted-joints",
+      "slug": "b-11-hex-fastener-dimensions",
+      "guidance": "Use this to look up the dimensions of a standard metric hexagon bolt, nut, washer and clearance hole for M3 to M36. The bearing diameter and hole diameter it returns are inputs of mechanical/B-04, B-14 and B-17. It is part of the hosted service. For thread geometry and stress area use mechanical/B-01.",
+      "updated": "2026-12-15T04:42:38+00:00"
     },
     {
       "id": "mechanical/B-12",
@@ -2036,7 +2055,7 @@
       "group": "bolted-joints",
       "slug": "b-13-preload-loss-in-service",
       "guidance": "Use this to estimate how much preload a joint loses after tightening through embedding of the surfaces, and how it changes when bolt and parts warm up differently. It is part of the hosted service. Subtract the loss before checking clamping and slip.",
-      "updated": "2026-12-14T22:33:56+00:00"
+      "updated": "2026-12-15T04:42:38+00:00"
     },
     {
       "id": "mechanical/B-14",
@@ -2058,7 +2077,7 @@
       "group": "bolted-joints",
       "slug": "b-14-bolted-joint-check",
       "guidance": "Use this for a complete check of one concentrically loaded preloaded bolt in a single call: tightening, stiffness, working stress, clamping, fatigue and preload loss together. It is part of the hosted service. Use the single calculations when only one of these questions is open.",
-      "updated": "2026-12-14T22:33:56+00:00"
+      "updated": "2026-12-15T04:42:38+00:00"
     },
     {
       "id": "mechanical/B-15",
@@ -3855,7 +3874,7 @@
       "group": "bolted-joints",
       "slug": "b-22-aisc-bolt-strength",
       "guidance": "Use this for the strength of one structural bolt to the US steel specification AISC 360, in LRFD or ASD: tension, shear and the two together in a bearing-type connection. Give the bolt's tensile strength (120 ksi for A325, 150 ksi for A490) and say whether the threads are in the shear plane. Check the plate at the holes with mechanical/B-23, and use mechanical/B-24 when the joint must not slip.",
-      "updated": "2026-12-15T04:36:28+00:00",
+      "updated": "2026-12-15T04:38:23+00:00",
       "featured_case": "B-22-V1"
     },
     {
@@ -4040,7 +4059,7 @@
       "group": "bolted-joints",
       "slug": "b-23-aisc-bearing-tearout",
       "guidance": "Use this for the plate at one bolt hole to AISC 360, in LRFD or ASD: it returns the lower of bearing on the hole wall and tearout of the material towards the next hole or the edge. Enter the clear distance in the direction of the force. Run it for each bolt and add the results; the bolt itself is in mechanical/B-22. Block shear and the net section are not included.",
-      "updated": "2026-12-15T04:36:28+00:00",
+      "updated": "2026-12-15T04:38:23+00:00",
       "featured_case": "B-23-V1"
     },
     {
@@ -4279,8 +4298,812 @@
       "group": "bolted-joints",
       "slug": "b-24-aisc-slip-critical",
       "guidance": "Use this when a bolted connection to AISC 360 must not slip: it returns the slip resistance of pretensioned bolts, per bolt and for the group, in LRFD or ASD, with the factors for hole type, fillers and applied tension. Give the minimum bolt pretension and the slip coefficient of the surfaces. The same connection still needs the bearing checks in mechanical/B-22 and B-23.",
-      "updated": "2026-12-15T04:36:28+00:00",
+      "updated": "2026-12-15T04:38:23+00:00",
       "featured_case": "B-24-V1"
+    },
+    {
+      "id": "mechanical/B-25",
+      "name": "Net section and block tearing at bolt holes (EN 1993)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design tension resistance of a plate or member weakened by bolt holes, to Eurocode 3: yielding of the gross section, fracture of the net section, and block tearing of a bolt group (the block of material bounded by a tension face and a shear face along the holes), for a concentric or an eccentric bolt group. The areas are inputs: net area = gross area minus the holes on the failure line. Returns each resistance, the governing one and the utilization.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "gross_area",
+          "description": "Gross cross-section area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "net_area",
+          "description": "Net cross-section area at the holes (gross area minus the holes on the critical line, with the stagger allowance where holes are staggered).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_net",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{net}}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 1000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{y}"
+        },
+        {
+          "name": "ultimate_strength",
+          "description": "Ultimate tensile strength of the member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 1000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{u}"
+        },
+        {
+          "name": "net_tension_area",
+          "description": "Block tearing: net area of the face in tension. Optional; give it together with net_shear_area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_nt",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{nt}}"
+        },
+        {
+          "name": "net_shear_area",
+          "description": "Block tearing: net area of the face or faces in shear.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_nv",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{nv}}"
+        },
+        {
+          "name": "block_loading",
+          "description": "concentric: symmetric bolt group loaded through its centre. eccentric: the load is eccentric to the bolt group, which halves the tension-face term.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "concentric",
+            "eccentric"
+          ],
+          "default": {
+            "value": "eccentric",
+            "reason": "The lower block tearing resistance; state concentric when the group is symmetric and loaded through its centre."
+          }
+        },
+        {
+          "name": "partial_factor_m0",
+          "description": "Partial factor γ_M0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M0",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Recommended value of EN 1993-1-1; the National Annex may set another.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{M0}}"
+        },
+        {
+          "name": "partial_factor_m2",
+          "description": "Partial factor γ_M2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M2",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "Recommended value of EN 1993-1-1; the National Annex may set another.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{M2}}"
+        },
+        {
+          "name": "tension_force",
+          "description": "Design tension force in the member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_Ed",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "N_{\\mathrm{Ed}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_resistance",
+          "description": "Lowest of the resistances calculated.",
+          "unit": "N"
+        },
+        {
+          "name": "utilization",
+          "description": "tension_force / design_resistance (when the force is given).",
+          "unit": "1"
+        },
+        {
+          "name": "tension_resistance",
+          "description": "N_t,Rd: lower of the plastic and the net section resistance.",
+          "unit": "N"
+        },
+        {
+          "name": "plastic_resistance",
+          "description": "N_pl,Rd of the gross section.",
+          "unit": "N"
+        },
+        {
+          "name": "net_section_resistance",
+          "description": "N_u,Rd of the net section.",
+          "unit": "N"
+        },
+        {
+          "name": "block_tearing_resistance",
+          "description": "V_eff,Rd of the block (when its areas are given).",
+          "unit": "N"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "N_pl,Rd = A · f_y / γ_M0",
+          "latex": "N_{pl,Rd} = \\frac{A\\, f_y}{\\gamma_{M0}}"
+        },
+        {
+          "text": "N_u,Rd = 0.9 · A_net · f_u / γ_M2",
+          "latex": "N_{u,Rd} = \\frac{0.9\\, A_{net}\\, f_u}{\\gamma_{M2}}"
+        },
+        {
+          "text": "V_eff,1,Rd = f_u · A_nt / γ_M2 + f_y · A_nv / (√3 · γ_M0)   (concentric bolt group)",
+          "latex": "V_{eff,1,Rd} = \\frac{f_u\\, A_{nt}}{\\gamma_{M2}} + \\frac{f_y\\, A_{nv}}{\\sqrt{3}\\, \\gamma_{M0}} \\quad \\text{(concentric bolt group)}"
+        },
+        {
+          "text": "V_eff,2,Rd = 0.5 · f_u · A_nt / γ_M2 + f_y · A_nv / (√3 · γ_M0)   (eccentric bolt group)",
+          "latex": "V_{eff,2,Rd} = \\frac{0.5\\, f_u\\, A_{nt}}{\\gamma_{M2}} + \\frac{f_y\\, A_{nv}}{\\sqrt{3}\\, \\gamma_{M0}} \\quad \\text{(eccentric bolt group)}"
+        }
+      ],
+      "assumptions": [
+        "Category A to C connection in an ordinary member; the areas given describe the critical failure line."
+      ],
+      "limitations": [
+        "The areas are not derived from the hole pattern; staggered holes need the stagger rule applied by the user.",
+        "Angles connected by one leg have their own reduced net section rule, which is not applied.",
+        "Slip-resistant connections at ultimate (category C) limit the net section to yield; not applied."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-1, Eurocode 3: Design of steel structures — Part 1-1: General rules and rules for buildings (tension resistance of cross-sections)",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "note": "Plastic resistance of the gross section and ultimate resistance of the net section. Method cited; standard text not reproduced."
+        },
+        {
+          "title": "EN 1993-1-8, Eurocode 3: Design of steel structures — Part 1-8: Design of joints",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "note": "Interaction criterion for combined shear and tension. Method cited; standard text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/B-19",
+        "mechanical/B-21",
+        "mechanical/B-26"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/B-25.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-25-eurocode-net-section",
+      "guidance": "Use this for a plate or member in tension that is weakened by bolt holes, to Eurocode 3: it compares yielding of the gross section, fracture of the net section and block tearing of the bolt group, and returns the governing resistance. You supply the areas. Use it with mechanical/B-19 and B-21, which cover the bolt and the bearing at the holes.",
+      "updated": "2026-12-15T04:42:38+00:00",
+      "featured_case": "B-25-V1"
+    },
+    {
+      "id": "mechanical/B-26",
+      "name": "Tensile yielding, rupture and block shear (AISC 360)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Available tensile strength of a member or connecting plate at bolt holes to AISC 360, in LRFD or ASD: yielding of the gross section, rupture of the effective net section (net area times the shear lag factor U), and block shear rupture of the bolt group. The areas are inputs. Returns each strength, the governing one and the utilization.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "gross_area",
+          "description": "Gross area of the member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_g",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{g}"
+        },
+        {
+          "name": "net_area",
+          "description": "Net area at the holes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_n",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{n}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 1000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Specified minimum tensile strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 1000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{u}"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD (available strength φ·R_n, compared with factored loads) or ASD (R_n / Ω, compared with service loads). No default: it must match the load combinations used.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "shear_lag_factor",
+          "description": "Shear lag factor U; below 1 when only part of the cross-section is connected.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "U",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Every element of the cross-section is connected, as in a flat plate.",
+            "unit": "1"
+          },
+          "symbol_latex": "U"
+        },
+        {
+          "name": "gross_shear_area",
+          "description": "Block shear: gross area of the shear face or faces. Optional; give all three block areas together.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_gv",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{gv}}"
+        },
+        {
+          "name": "net_shear_area",
+          "description": "Block shear: net area of the shear face or faces.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_nv",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{nv}}"
+        },
+        {
+          "name": "net_tension_area",
+          "description": "Block shear: net area of the tension face.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_nt",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{nt}}"
+        },
+        {
+          "name": "tension_stress_factor",
+          "description": "U_bs: 1.0 when the tension stress on the block is uniform, 0.5 when it is not (for example several rows of bolts at a coped beam end).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "U_bs",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "The lower strength; state 1.0 when the tension stress is uniform.",
+            "unit": "1"
+          },
+          "symbol_latex": "U_{\\mathrm{bs}}"
+        },
+        {
+          "name": "tension_force",
+          "description": "Required tensile strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "P"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "Lowest of the strengths calculated, φ·R_n or R_n/Ω.",
+          "unit": "N"
+        },
+        {
+          "name": "utilization",
+          "description": "tension_force / available_strength (when the force is given).",
+          "unit": "1"
+        },
+        {
+          "name": "yielding_strength",
+          "description": "Tensile yielding of the gross section.",
+          "unit": "N"
+        },
+        {
+          "name": "rupture_strength",
+          "description": "Tensile rupture of the effective net section.",
+          "unit": "N"
+        },
+        {
+          "name": "block_shear_strength",
+          "description": "Block shear rupture (when the block areas are given).",
+          "unit": "N"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "effective_net_area",
+          "description": "A_e = A_n · U.",
+          "unit": "mm**2",
+          "symbol": "A_e",
+          "symbol_latex": "A_{e}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "yielding: P_n = F_y · A_g,   φ = 0.90 (LRFD),   Ω = 1.67 (ASD)",
+          "latex": "P_n = F_y\\, A_g, \\quad \\phi = 0.90 \\ \\text{(LRFD)}, \\quad \\Omega = 1.67 \\ \\text{(ASD)}"
+        },
+        {
+          "text": "rupture: P_n = F_u · A_e,   A_e = A_n · U,   φ = 0.75,   Ω = 2.00",
+          "latex": "P_n = F_u\\, A_e, \\quad A_e = A_n\\, U, \\quad \\phi = 0.75, \\quad \\Omega = 2.00"
+        },
+        {
+          "text": "block shear: R_n = 0.60 · F_u · A_nv + U_bs · F_u · A_nt ≤ 0.60 · F_y · A_gv + U_bs · F_u · A_nt,   φ = 0.75,   Ω = 2.00",
+          "latex": "R_n = 0.60\\, F_u\\, A_{nv} + U_{bs}\\, F_u\\, A_{nt} \\le 0.60\\, F_y\\, A_{gv} + U_{bs}\\, F_u\\, A_{nt}, \\quad \\phi = 0.75, \\quad \\Omega = 2.00"
+        }
+      ],
+      "assumptions": [
+        "The areas given describe the critical failure line and block."
+      ],
+      "limitations": [
+        "The areas and U are not derived from the hole pattern or the section shape.",
+        "The cap on the net area of bolted splice plates (0.85 of the gross area) is not applied.",
+        "Slenderness of the tension member is not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter D (tension members) and section J4 (affected elements of members and connecting elements)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "note": "Tensile yielding, tensile rupture and block shear strength. Method cited; text and tables not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/B-22",
+        "mechanical/B-23",
+        "mechanical/B-25"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/B-26.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-26-aisc-tension-block-shear",
+      "guidance": "Use this for a tension member or connecting plate at bolt holes to AISC 360, in LRFD or ASD: it compares tensile yielding, tensile rupture of the effective net section and block shear, and returns the governing strength. You supply the areas and the shear lag factor. Use it with mechanical/B-22 and B-23 for the bolts and the holes.",
+      "updated": "2026-12-15T04:42:38+00:00",
+      "featured_case": "B-26-V1"
+    },
+    {
+      "id": "mechanical/B-27",
+      "name": "Thread stripping with nut dilation and thread bending (Alexander model)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Strip force of a bolt and nut (or tapped hole) with the corrections that the simple geometric method leaves out: widening of the nut under load (factor C1, from the width across flats) and bending of the threads (factors C2 and C3, from the ratio of nut to bolt thread strength). Shear strength is taken as 0.6 of the tensile strength. Take the two thread shear areas from mechanical/B-07. The result is usually lower than B-07 and closer to tests on steel nuts.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "nominal_diameter",
+          "description": "Nominal thread diameter d.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "shear_area_external",
+          "description": "Shear area of the external (bolt) thread over the engagement length, from mechanical/B-07.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_Sb",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{Sb}}"
+        },
+        {
+          "name": "shear_area_internal",
+          "description": "Shear area of the internal (nut) thread over the engagement length, from mechanical/B-07.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_Sn",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{Sn}}"
+        },
+        {
+          "name": "external_tensile_strength",
+          "description": "Tensile strength of the bolt material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1600.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{m}"
+        },
+        {
+          "name": "internal_tensile_strength",
+          "description": "Tensile strength of the nut or tapped material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_mn",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1600.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{\\mathrm{mn}}"
+        },
+        {
+          "name": "width_across_flats",
+          "description": "Width across flats s of the nut. Optional: omit it for a tapped hole in a body much wider than the thread, where there is no dilation (C1 = 1).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "axial_force",
+          "description": "Axial force the threads must carry.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "F"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "strip_force",
+          "description": "Lower of the two strip forces.",
+          "unit": "N"
+        },
+        {
+          "name": "safety_factor",
+          "description": "strip_force / axial_force (when the force is given).",
+          "unit": "1"
+        },
+        {
+          "name": "strip_force_external",
+          "description": "Force that strips the bolt thread.",
+          "unit": "N",
+          "symbol": "F_Sb",
+          "symbol_latex": "F_{\\mathrm{Sb}}"
+        },
+        {
+          "name": "strip_force_internal",
+          "description": "Force that strips the nut thread.",
+          "unit": "N",
+          "symbol": "F_Sn",
+          "symbol_latex": "F_{\\mathrm{Sn}}"
+        },
+        {
+          "name": "strength_ratio",
+          "description": "R_s: nut thread strength over bolt thread strength.",
+          "unit": "1",
+          "symbol": "R_s",
+          "symbol_latex": "R_{s}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "nut_dilation_factor",
+          "description": "C1.",
+          "unit": "1",
+          "symbol": "C_1",
+          "symbol_latex": "C_{1}"
+        },
+        {
+          "name": "external_bending_factor",
+          "description": "C2, applied to the bolt thread.",
+          "unit": "1",
+          "symbol": "C_2",
+          "symbol_latex": "C_{2}"
+        },
+        {
+          "name": "internal_bending_factor",
+          "description": "C3, applied to the nut thread.",
+          "unit": "1",
+          "symbol": "C_3",
+          "symbol_latex": "C_{3}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_Sb = 0.6 · R_m · A_Sb · C1 · C2;   F_Sn = 0.6 · R_mn · A_Sn · C1 · C3",
+          "latex": "F_{Sb} = 0.6\\, R_m\\, A_{Sb}\\, C_1\\, C_2, \\quad F_{Sn} = 0.6\\, R_{mn}\\, A_{Sn}\\, C_1\\, C_3"
+        },
+        {
+          "text": "C1 = −(s/d)² + 3.8 · (s/d) − 2.61   for 1.4 ≤ s/d < 1.9;   C1 = 1 for s/d ≥ 1.9",
+          "latex": "C_1 = -\\left(\\frac{s}{d}\\right)^2 + 3.8\\, \\frac{s}{d} - 2.61 \\quad \\text{for } 1.4 \\le \\frac{s}{d} < 1.9, \\quad C_1 = 1 \\ \\text{for } \\frac{s}{d} \\ge 1.9"
+        },
+        {
+          "text": "R_s = (R_mn · A_Sn) / (R_m · A_Sb)",
+          "latex": "R_s = \\frac{R_{mn}\\, A_{Sn}}{R_m\\, A_{Sb}}"
+        },
+        {
+          "text": "C2 = 0.897 for R_s ≤ 1;   C2 = 5.594 − 13.682·R_s + 14.107·R_s² − 6.057·R_s³ + 0.9353·R_s⁴ for 1 < R_s < 2.2",
+          "latex": "C_2 = 0.897 \\ \\text{for } R_s \\le 1, \\quad C_2 = 5.594 - 13.682\\, R_s + 14.107\\, R_s^2 - 6.057\\, R_s^3 + 0.9353\\, R_s^4 \\ \\text{for } 1 < R_s < 2.2"
+        },
+        {
+          "text": "C3 = 0.728 + 1.769·R_s − 2.896·R_s² + 1.296·R_s³ for 0.4 < R_s < 1;   C3 = 0.897 for R_s ≥ 1",
+          "latex": "C_3 = 0.728 + 1.769\\, R_s - 2.896\\, R_s^2 + 1.296\\, R_s^3 \\ \\text{for } 0.4 < R_s < 1, \\quad C_3 = 0.897 \\ \\text{for } R_s \\ge 1"
+        }
+      ],
+      "assumptions": [
+        "Shear strength of both materials is 0.6 of the tensile strength, as the model was calibrated for steel.",
+        "60° threads; the shear areas given are for the same engagement length."
+      ],
+      "limitations": [
+        "Calibrated on steel bolts and nuts; for aluminium, cast iron or plastics treat the result as an estimate.",
+        "Outside 0.4 ≤ R_s ≤ 2.2 the bending factors are held at the end of their range, with a warning.",
+        "Whether the bolt breaks before the threads strip is not checked; compare with the bolt's tensile strength (mechanical/B-05, B-10)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ISO/TR 16224, Technical aspects of nut design",
+          "license_status": "method_cited",
+          "publisher": "ISO",
+          "year": 2012,
+          "note": "Stripping loads of bolt and nut threads with the factors for nut dilation and thread bending. Method cited; text and tables not reproduced."
+        },
+        {
+          "title": "E. M. Alexander, Analysis and design of threaded assemblies, SAE Technical Paper 770420",
+          "license_status": "method_cited",
+          "publisher": "SAE",
+          "year": 1977,
+          "note": "Origin of the model and of the factors C1, C2 and C3."
+        }
+      ],
+      "related": [
+        "mechanical/B-07",
+        "mechanical/B-01"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/B-27.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-27-thread-stripping-nut-dilation",
+      "guidance": "Use this after mechanical/B-07 when a nut or tapped hole must not strip and a realistic strength is needed: it applies the corrections for the nut widening under load and for thread bending, which usually lower the strip force. Give the two shear areas from B-07, the tensile strengths and the nut's width across flats. It was calibrated on steel bolts and nuts.",
+      "updated": "2026-12-15T04:42:38+00:00",
+      "featured_case": "B-27-V1"
+    },
+    {
+      "id": "mechanical/B-30",
+      "name": "Prying action in a bolted T-stub or angle flange",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Prying force on bolts loaded in tension through a flexible flange (T-stub, hanger, angle): the tension available per bolt for the flange thickness, the prying force, and the flange thickness that works with prying or avoids it. LRFD or ASD.",
+      "methods": [
+        "Prying action procedure of the AISC Steel Construction Manual."
+      ],
+      "related": [
+        "mechanical/B-22",
+        "mechanical/B-19"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "bolted-joints",
+      "slug": "b-30-prying-action",
+      "guidance": "Use this when bolts are loaded in tension through a flange that can bend, such as a T-stub hanger or an angle: it gives the extra bolt force from prying and the flange thickness needed. It is part of the hosted service. For the tension strength of the bolt itself use mechanical/B-19 or B-05.",
+      "updated": "2026-12-15T04:42:38+00:00"
+    },
+    {
+      "id": "mechanical/B-31",
+      "name": "Bolt group in eccentric shear, instantaneous-centre method",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Ultimate strength of a bolt group loaded in its plane by an eccentric force: the coefficient C such that the group strength is C times the strength of one bolt, using the non-linear load-deformation behaviour of the bolts. Higher than the elastic method of mechanical/B-09.",
+      "methods": [
+        "Instantaneous centre of rotation method of the AISC Steel Construction Manual."
+      ],
+      "related": [
+        "mechanical/B-09",
+        "mechanical/B-22"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "bolted-joints",
+      "slug": "b-31-bolt-group-instantaneous-centre",
+      "guidance": "Use this for the ultimate strength of a bolt group loaded in its plane by an eccentric force, as in structural steel design: it returns the coefficient C of the instantaneous-centre method. It is part of the hosted service. For the elastic bolt forces, slip-critical joints, fatigue or out-of-plane moments use mechanical/B-09.",
+      "updated": "2026-12-15T04:42:38+00:00"
     },
     {
       "id": "mechanical/W-01",
@@ -6215,7 +7038,7 @@
       "group": "welds",
       "slug": "w-08-weld-fatigue-fat-class",
       "guidance": "Use this for a welded detail under a repeated load of constant range: it compares the stress range with the S-N curve of the detail's FAT class. It is part of the hosted service. For a load spectrum with several stress ranges use mechanical/W-09.",
-      "updated": "2026-12-14T22:33:56+00:00"
+      "updated": "2026-12-15T04:42:38+00:00"
     },
     {
       "id": "mechanical/W-09",
@@ -6233,7 +7056,7 @@
       "group": "welds",
       "slug": "w-09-weld-fatigue-spectrum",
       "guidance": "Use this when the stress range in a welded detail varies: it adds up the fatigue damage of a load spectrum by the Miner rule. It is part of the hosted service. For a single constant stress range mechanical/W-08 is enough.",
-      "updated": "2026-12-14T22:33:56+00:00"
+      "updated": "2026-12-15T04:42:38+00:00"
     },
     {
       "id": "mechanical/W-10",
@@ -7224,6 +8047,44 @@
       "guidance": "Use this for estimating: the cross-section, volume and mass of weld metal in a fillet or butt joint, and the filler to buy when the deposition efficiency is given. It is a geometric estimate for cost and planning, not a strength calculation.",
       "updated": "2026-12-14T22:33:56+00:00",
       "featured_case": "W-15-V1"
+    },
+    {
+      "id": "mechanical/W-30",
+      "name": "Fillet weld group in eccentric shear, instantaneous-centre method",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Strength of a fillet weld group loaded in its plane by an eccentric force by the instantaneous centre of rotation method: nominal and available strength (LRFD or ASD) for any layout of straight weld segments of one size, with the elastic result for comparison.",
+      "methods": [
+        "Instantaneous centre of rotation method of AISC 360 for fillet weld groups."
+      ],
+      "related": [
+        "mechanical/W-03",
+        "mechanical/W-11"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "welds",
+      "slug": "w-30-weld-group-instantaneous-centre",
+      "guidance": "Use this for the strength of a fillet weld group loaded in its plane by an eccentric force by the instantaneous-centre method of AISC 360, which gives more strength than the elastic method. It is part of the hosted service. For the elastic stress, out-of-plane bending or other design codes use mechanical/W-03.",
+      "updated": "2026-12-15T04:42:38+00:00"
+    },
+    {
+      "id": "mechanical/W-31",
+      "name": "Weld toe fatigue check (structural hot-spot stress method)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Fatigue assessment of a weld toe from finite element or strain gauge results: extrapolates the surface stress to the weld toe and checks it against the hot-spot S-N curve, giving allowable cycles, permissible stress range, utilization and damage.",
+      "methods": [
+        "Structural hot-spot stress method of the IIW fatigue recommendations."
+      ],
+      "related": [
+        "mechanical/W-08",
+        "mechanical/W-09"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "welds",
+      "slug": "w-31-hot-spot-fatigue",
+      "guidance": "Use this to check a weld toe for fatigue from finite element or strain gauge results when the detail has no clear nominal stress or no matching FAT class. It is part of the hosted service. When a nominal stress and a FAT class exist, mechanical/W-08 is simpler; for weld root failure use W-08 too.",
+      "updated": "2026-12-15T04:42:38+00:00"
     }
   ]
 }

@@ -1,0 +1,116 @@
+calculation: mechanical/B-26
+cases:
+  - id: B-26-V1
+    title: Member with shear lag and a block shear check, LRFD
+    kind: hand_calculation
+    source: >-
+      Hand calculation. A_g = 3 000, A_n = 2 400 mm², U = 0.85: A_e = 2 040 mm². F_y = 345, F_u = 450 MPa.
+      Yielding 0.90 × 345 × 3 000 = 931 500 N. Rupture 0.75 × 450 × 2 040 = 688 500 N. Block: A_gv = 2 400,
+      A_nv = 1 800, A_nt = 500 mm², U_bs = 1.0: 0.60 × 450 × 1 800 = 486 000 N is below 0.60 × 345 × 2 400 =
+      496 800 N; R_n = 486 000 + 450 × 500 = 711 000 N; φR_n = 533 250 N (governs). P = 400 kN: 0.750117.
+    inputs:
+      gross_area: {value: 3000, unit: mm**2}
+      net_area: {value: 2400, unit: mm**2}
+      yield_strength: {value: 345, unit: MPa}
+      tensile_strength: {value: 450, unit: MPa}
+      design_basis: LRFD
+      shear_lag_factor: 0.85
+      gross_shear_area: {value: 2400, unit: mm**2}
+      net_shear_area: {value: 1800, unit: mm**2}
+      net_tension_area: {value: 500, unit: mm**2}
+      tension_stress_factor: 1.0
+      tension_force: {value: 400, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        effective_net_area: {value: 2040, unit: mm**2, rel_tol: 1.0e-9}
+        yielding_strength: {value: 931500, unit: N, rel_tol: 1.0e-9}
+        rupture_strength: {value: 688500, unit: N, rel_tol: 1.0e-9}
+        block_shear_strength: {value: 533250, unit: N, rel_tol: 1.0e-9}
+        available_strength: {value: 533250, unit: N, rel_tol: 1.0e-9}
+        utilization: {value: 0.750117, rel_tol: 1.0e-5}
+  - id: B-26-V2
+    title: The same member in ASD with non-uniform tension on the block
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Yielding 345 × 3 000/1.67 = 619 760 N. Rupture 450 × 2 040/2.00 = 459 000 N. Block with
+      the default U_bs = 0.5: R_n = 486 000 + 0.5 × 450 × 500 = 598 500 N; R_n/Ω = 299 250 N (governs).
+    inputs:
+      gross_area: {value: 3000, unit: mm**2}
+      net_area: {value: 2400, unit: mm**2}
+      yield_strength: {value: 345, unit: MPa}
+      tensile_strength: {value: 450, unit: MPa}
+      design_basis: ASD
+      shear_lag_factor: 0.85
+      gross_shear_area: {value: 2400, unit: mm**2}
+      net_shear_area: {value: 1800, unit: mm**2}
+      net_tension_area: {value: 500, unit: mm**2}
+    expect:
+      no_warnings: true
+      results:
+        yielding_strength: {value: 619760, unit: N, rel_tol: 1.0e-5}
+        rupture_strength: {value: 459000, unit: N, rel_tol: 1.0e-9}
+        block_shear_strength: {value: 299250, unit: N, rel_tol: 1.0e-9}
+        available_strength: {value: 299250, unit: N, rel_tol: 1.0e-9}
+  - id: B-26-V3
+    title: 1/2 x 8 in A36 plate with two holes, inch units
+    kind: hand_calculation
+    source: >-
+      Hand calculation. A_g = 0.5 × 8 = 4.00 in²; two holes taken as 1 in wide: A_n = 4.00 − 2 × 1 × 0.5 =
+      3.00 in²; U = 1. F_y = 36, F_u = 58 ksi. LRFD: yielding 0.90 × 36 × 4.00 = 129.6 kips; rupture
+      0.75 × 58 × 3.00 = 130.5 kips. Yielding governs by a small margin.
+    inputs:
+      gross_area: {value: 4.0, unit: inch**2}
+      net_area: {value: 3.0, unit: inch**2}
+      yield_strength: {value: 36, unit: ksi}
+      tensile_strength: {value: 58, unit: ksi}
+      design_basis: LRFD
+    expect:
+      no_warnings: true
+      results:
+        yielding_strength: {value: 129.6, unit: kip, rel_tol: 1.0e-9}
+        rupture_strength: {value: 130.5, unit: kip, rel_tol: 1.0e-9}
+        available_strength: {value: 129.6, unit: kip, rel_tol: 1.0e-9}
+  - id: B-26-V4
+    title: Shear yielding caps the block shear strength
+    kind: boundary
+    source: >-
+      A_gv = 2 000, A_nv = 1 800 mm², F_y = 345, F_u = 450 MPa: 0.60 × 345 × 2 000 = 414 000 N is below
+      0.60 × 450 × 1 800 = 486 000 N, so the yield term is used. A_nt = 500 mm², U_bs = 1.0: R_n = 414 000 +
+      225 000 = 639 000 N; φR_n = 479 250 N. P = 500 kN: 1.04330, strength_exceeded warning.
+    inputs:
+      gross_area: {value: 3000, unit: mm**2}
+      net_area: {value: 2400, unit: mm**2}
+      yield_strength: {value: 345, unit: MPa}
+      tensile_strength: {value: 450, unit: MPa}
+      design_basis: LRFD
+      gross_shear_area: {value: 2000, unit: mm**2}
+      net_shear_area: {value: 1800, unit: mm**2}
+      net_tension_area: {value: 500, unit: mm**2}
+      tension_stress_factor: 1.0
+      tension_force: {value: 500, unit: kN}
+    expect:
+      warnings: [strength_exceeded]
+      results:
+        block_shear_strength: {value: 479250, unit: N, rel_tol: 1.0e-9}
+        utilization: {value: 1.04330, rel_tol: 1.0e-5}
+  - id: B-26-V5
+    title: Block areas must be given together
+    kind: reject
+    inputs:
+      gross_area: {value: 3000, unit: mm**2}
+      net_area: {value: 2400, unit: mm**2}
+      yield_strength: {value: 345, unit: MPa}
+      tensile_strength: {value: 450, unit: MPa}
+      design_basis: LRFD
+      net_tension_area: {value: 500, unit: mm**2}
+    expect_error: out_of_scope
+  - id: B-26-V6
+    title: Design basis must be stated
+    kind: reject
+    inputs:
+      gross_area: {value: 3000, unit: mm**2}
+      net_area: {value: 2400, unit: mm**2}
+      yield_strength: {value: 345, unit: MPa}
+      tensile_strength: {value: 450, unit: MPa}
+    expect_error: missing_input
