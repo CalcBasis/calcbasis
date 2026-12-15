@@ -12,9 +12,10 @@ GB_17395 = Source(
     title="GB/T 17395, Dimensions, shapes, masses and tolerances of seamless steel tubes (welded pipe: "
     "GB/T 21835; chemical industry pipe series: HG/T 20553)",
     license_status="method_cited",
-    note="None of these standards was read. The outside diameters are the series 1 values as commonly "
-    "quoted in Chinese practice, stated from memory and marked as such: they are the ISO 4200 diameters "
-    "rounded to whole millimetres up to 356 mm (21.3 becomes 21, 88.9 becomes 89, 323.9 becomes 325). The "
+    note="None of these standards was read. The outside diameters are the series 1 values; on 2026-12-15 the "
+    "list was checked against an excerpt of GB/T 17395-1998 table 1 (mechtool.cn), which agrees: they are the "
+    "ISO 4200 diameters rounded to whole millimetres up to 356 mm (21.3 becomes 21, 88.9 becomes 89, 323.9 "
+    "becomes 325). The "
     "DN assignment is the usual one. The mass formula W = 0.0246615·(D − S)·S with steel at 7.85 kg/dm³ is "
     "the standard one. Wall thickness is not checked against the standard's table.",
 )
@@ -106,8 +107,9 @@ register(
             "exact ISO diameters (88.9, 323.9) differs by up to 1.1 mm.",
         ),
         limitations=(
-            "The outside diameter list is from memory and the wall thickness is not checked against the "
-            "standard; confirm both against the pipe standard named in the project.",
+            "The outside diameter list was checked against a published excerpt of the 1998 edition only, and "
+            "the wall thickness is not checked against the standard; confirm both against the pipe standard "
+            "named in the project.",
             "Series 2 and 3 diameters (32, 38, 57, 108, 133, 159, 377, 426 mm), still common in older plants, "
             "are not in the list; use mechanical/P-105 for those.",
         ),

@@ -15,7 +15,11 @@ API_14E = Source(
     license_status="method_cited",
     note="V_e = C/√ρ_m with V_e in ft/s and ρ_m in lb/ft³. For solids-free fluids C = 100 for continuous and 125 "
     "for intermittent service; 150 to 200 (continuous) and up to 250 (intermittent) are mentioned where "
-    "corrosion is not expected or is controlled. Values quoted from memory, not read against the document.",
+    "corrosion is not expected or is controlled. The recommended practice itself was not read; on 2026-12-15 "
+    "these values and the units were checked against the review by Madani Sani et al. (Ohio University ICMT, "
+    "2019), which quotes them. The exact SI factor is 1.2199 (0.3048·√16.0185), rounded to 1.22 in the "
+    "formula text.",
+    url="https://www.icmt.ohio.edu/documents/Journals2019/Review%20of%20the%20APIRP14%20Eerosional%20velocity%20equation%20Origin,applications,misuses,%20limitations%20and%20alternatives.pdf",
 )
 
 
@@ -144,7 +148,7 @@ register(
             "An empirical screening rule, widely seen as conservative for clean service and unsafe when sand "
             "is present; sand erosion needs a particle-impact model.",
             "Says nothing about noise, vibration or pressure drop, which often limit velocity first.",
-            "C values quoted from memory of the recommended practice.",
+            "C values checked against a published review quoting the recommended practice, not the document itself.",
         ),
         sources=(API_14E,),
         related=("mechanical/P-302", "mechanical/P-401", "mechanical/P-405"),

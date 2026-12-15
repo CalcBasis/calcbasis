@@ -43,7 +43,8 @@ WELD_REDUCTION = Param(
     "Weld joint strength reduction factor W.",
     symbol="W",
     default=1.0,
-    default_reason="W is 1.0 at design temperatures up to 510 °C (950 °F); above that take it from mechanical/P-126",
+    default_reason="W is 1.0 below the creep range of the weld (up to 427 °C for Cr-Mo, 510 °C for "
+    "austenitic stainless steel, at all temperatures for carbon steel); above that take it from mechanical/P-126",
     hard_min=0.0,
     hard_min_exclusive=True,
     hard_max=1.0,

@@ -253,6 +253,7 @@ def test_b313_factors_feed_the_thickness_equation():
             {
                 "pipe_type": "electric_resistance_welded",
                 "material": "austenitic_steel",
+                "weld_material_group": "austenitic_stainless_or_nickel",
                 "design_temperature": "600 degC",
             },
         )
@@ -3405,3 +3406,28 @@ def test_p334_density_needs_area():
     out = api.run_calculation("mechanical/P-334", {"k_factor": "80 L/min/bar**0.5", "design_density": "5 mm/min"})
     assert out["status"] == "error"
     assert out["error"]["code"] == "missing_input"
+
+
+def test_p126_weld_reduction_groups():
+    def w(group, temp):
+        out = api.run_calculation(
+            "mechanical/P-126",
+            {
+                "pipe_type": "seamless",
+                "material": "ferritic_steel",
+                "weld_material_group": group,
+                "design_temperature": temp,
+            },
+        )
+        return _values(out)["weld_strength_reduction"]
+
+    assert w("carbon_steel", "500 degC") == 1.0
+    assert w("cr_mo", "427 degC") == 1.0
+    assert w("cr_mo", "538 degC") == pytest.approx(0.82)
+    assert w("csef_normalized_tempered", "510 degC") == 1.0
+    assert w("csef_subcritical_pwht", "538 degC") == pytest.approx(0.5)
+    assert w("autogenous_austenitic_or_nickel", "800 degC") == 1.0
+    # The austenitic row is the general straight line to within the table's rounding.
+    for t in (538, 593, 649, 704, 760, 816):
+        line = 1 - 0.5 * (t - 510) / (815 - 510)
+        assert w("austenitic_stainless_or_nickel", f"{t} degC") == pytest.approx(line, abs=0.006)

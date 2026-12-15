@@ -2550,12 +2550,13 @@ PIPING = {
         "guidance": (
             "Use this to get the three factors that the ASME B31.3 wall thickness equations need: the quality "
             "factor E from how the pipe was made, the weld joint strength reduction factor W and the coefficient "
-            "Y from the design temperature. Feed the results into P-201, P-202, P-211 and P-217. The allowable "
+            "Y from the design temperature and the weld material group. Feed the results into P-201, P-202, P-211 and P-217. The allowable "
             "stress S itself is not included; take it from the code's stress tables."
         ),
         "formulas_latex": [
             r"E = E(\text{pipe type})",
-            r"W = 1 \ (T \le 510\,^\circ\mathrm{C});\quad W = 1 - 0.5\,\frac{T - 510}{815 - 510} \ (510 < T \le 815\,^\circ\mathrm{C})",
+            r"W = W(\text{weld material group},\,T)",
+            r"W = 1 \ (T \le 510\,^\circ\mathrm{C});\quad W = 1 - 0.5\,\frac{T - 510}{815 - 510} \ (510 < T \le 815\,^\circ\mathrm{C},\ \text{other})",
             r"Y = Y(\text{material},\,T)",
         ],
     },
