@@ -20,7 +20,7 @@ _PLANNED = (
         ),
         methods=("Pressure-cone (frustum) model of the clamped parts, standard machine-design theory.",),
         keywords=("stiffness", "load factor", "joint stiffness", "pressure cone", "刚度", "载荷系数"),
-        related=("mechanical/B-05",),
+        related=("mechanical/B-01", "mechanical/B-05", "mechanical/B-06", "mechanical/B-08", "mechanical/B-59"),
     ),
     PlannedCalculation(
         id="mechanical/B-06",
@@ -33,7 +33,7 @@ _PLANNED = (
         ),
         methods=("Standard machine-design theory of preloaded joints.",),
         keywords=("joint separation", "slip", "clamp load", "分离", "滑移"),
-        related=("mechanical/B-03", "mechanical/B-05"),
+        related=("mechanical/B-03", "mechanical/B-04", "mechanical/B-05", "mechanical/B-09"),
     ),
     PlannedCalculation(
         id="mechanical/B-08",
@@ -46,7 +46,7 @@ _PLANNED = (
         ),
         methods=("Stress-amplitude method for preloaded bolts.",),
         keywords=("fatigue", "alternating stress", "stress amplitude", "疲劳", "应力幅"),
-        related=("mechanical/B-05",),
+        related=("mechanical/B-04", "mechanical/B-05", "mechanical/B-06"),
     ),
     PlannedCalculation(
         id="mechanical/B-09",
@@ -59,7 +59,7 @@ _PLANNED = (
         ),
         methods=("Elastic bolt-group analysis, standard machine-design theory.",),
         keywords=("bolt group", "bolt pattern", "eccentric load", "螺栓组", "偏心载荷"),
-        related=("mechanical/W-03",),
+        related=("mechanical/B-05", "mechanical/B-06", "mechanical/B-08", "mechanical/W-03"),
     ),
     PlannedCalculation(
         id="mechanical/B-13",
@@ -72,7 +72,7 @@ _PLANNED = (
         ),
         methods=("Resilience model of the preloaded joint, standard machine-design theory.",),
         keywords=("preload loss", "embedding", "relaxation", "thermal", "预紧力损失", "嵌入"),
-        related=("mechanical/B-04", "mechanical/B-03"),
+        related=("mechanical/B-04", "mechanical/B-06", "mechanical/B-14", "mechanical/B-58"),
     ),
     PlannedCalculation(
         id="mechanical/B-14",
@@ -86,7 +86,7 @@ _PLANNED = (
         ),
         methods=("Chains mechanical/B-01, B-02-long, B-04, B-05, B-06, B-08 and B-13.",),
         keywords=("bolted joint", "systematic calculation", "joint check", "螺栓连接校核"),
-        related=("mechanical/B-04", "mechanical/B-05", "mechanical/B-06", "mechanical/B-08", "mechanical/B-13"),
+        related=("mechanical/B-01", "mechanical/B-02-long", "mechanical/B-03", "mechanical/B-04", "mechanical/B-05", "mechanical/B-06", "mechanical/B-08", "mechanical/B-09", "mechanical/B-13", "mechanical/B-58", "mechanical/B-59"),
     ),
     PlannedCalculation(
         id="mechanical/B-30",
@@ -100,7 +100,7 @@ _PLANNED = (
         ),
         methods=("Prying action procedure of the AISC Steel Construction Manual.",),
         keywords=("prying action", "T-stub", "hanger", "flange thickness", "撬力", "T 形件"),
-        related=("mechanical/B-22", "mechanical/B-19"),
+        related=("mechanical/B-09", "mechanical/B-18", "mechanical/B-19", "mechanical/B-14"),
     ),
     PlannedCalculation(
         id="mechanical/B-31",
@@ -114,7 +114,7 @@ _PLANNED = (
         ),
         methods=("Instantaneous centre of rotation method of the AISC Steel Construction Manual.",),
         keywords=("instantaneous center of rotation", "eccentric shear", "bolt group coefficient C", "瞬时转动中心", "螺栓群"),
-        related=("mechanical/B-09", "mechanical/B-22"),
+        related=("mechanical/B-09", "mechanical/B-12", "mechanical/B-19", "mechanical/W-30"),
     ),
     PlannedCalculation(
         id="mechanical/B-32",
@@ -126,7 +126,7 @@ _PLANNED = (
         ),
         methods=("Eccentric clamping and loading model of VDI 2230 Part 1.",),
         keywords=("eccentric bolted joint", "VDI 2230", "one-sided opening", "bending stress", "偏心螺栓连接", "偏心夹紧"),
-        related=("mechanical/B-04", "mechanical/B-14", "mechanical/B-08", "mechanical/B-30"),
+        related=("mechanical/B-04", "mechanical/B-14", "mechanical/B-08", "mechanical/B-30", "mechanical/B-59"),
     ),
     PlannedCalculation(
         id="mechanical/B-33",
@@ -189,7 +189,7 @@ _PLANNED = (
         methods=("Linear damage accumulation (Palmgren-Miner) with the S-N curves of the IIW fatigue "
                  "recommendations.",),
         keywords=("weld fatigue", "load spectrum", "Miner", "cumulative damage", "累积损伤", "载荷谱"),
-        related=("mechanical/W-08", "mechanical/W-23"),
+        related=("mechanical/W-08", "mechanical/W-23", "mechanical/W-03", "mechanical/W-05"),
     ),
     PlannedCalculation(
         id="mechanical/W-30",
@@ -203,7 +203,7 @@ _PLANNED = (
         ),
         methods=("Instantaneous centre of rotation method of AISC 360 for fillet weld groups.",),
         keywords=("instantaneous center of rotation", "weld group", "eccentric shear", "瞬时转动中心", "焊缝群"),
-        related=("mechanical/W-03", "mechanical/W-11"),
+        related=("mechanical/W-03", "mechanical/W-11", "mechanical/B-31"),
     ),
     PlannedCalculation(
         id="mechanical/W-31",
@@ -217,7 +217,7 @@ _PLANNED = (
         ),
         methods=("Structural hot-spot stress method of the IIW fatigue recommendations.",),
         keywords=("hot spot stress", "weld toe fatigue", "finite element", "热点应力", "焊趾疲劳"),
-        related=("mechanical/W-08", "mechanical/W-09"),
+        related=("mechanical/W-08", "mechanical/W-09", "mechanical/W-23"),
     ),
     PlannedCalculation(
         id="mechanical/W-32",
@@ -241,7 +241,7 @@ _PLANNED = (
         ),
         methods=("Stress ratio enhancement and misalignment magnification of the IIW fatigue recommendations.",),
         keywords=("stress ratio", "misalignment", "FAT class", "stress magnification", "应力比", "错边"),
-        related=("mechanical/W-08", "mechanical/W-09", "mechanical/W-31"),
+        related=("mechanical/W-08", "mechanical/W-09", "mechanical/W-31", "mechanical/W-23"),
     ),
     PlannedCalculation(
         id="mechanical/W-34",
@@ -265,7 +265,7 @@ _PLANNED = (
         ),
         methods=("Post-weld improvement rules of the IIW recommendations (grinding, TIG dressing, hammer and needle peening, HFMI).",),
         keywords=("post-weld improvement", "HFMI", "burr grinding", "TIG dressing", "焊后处理", "高频冲击"),
-        related=("mechanical/W-08", "mechanical/W-33", "mechanical/W-31"),
+        related=("mechanical/W-08", "mechanical/W-33", "mechanical/W-31", "mechanical/W-23"),
     ),
     PlannedCalculation(
         id="mechanical/W-36",
@@ -289,7 +289,7 @@ _PLANNED = (
         ),
         methods=("Interaction of normal and shear stress ranges in fatigue by the IIW recommendations and EN 1993-1-9.",),
         keywords=("combined fatigue", "normal and shear stress", "interaction", "multiaxial", "正应力剪应力组合", "疲劳相互作用"),
-        related=("mechanical/W-08", "mechanical/W-32", "mechanical/W-09"),
+        related=("mechanical/W-08", "mechanical/W-32", "mechanical/W-09", "mechanical/W-23"),
     ),
     PlannedCalculation(
         id="mechanical/W-38",

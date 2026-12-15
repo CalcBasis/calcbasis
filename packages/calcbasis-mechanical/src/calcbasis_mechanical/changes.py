@@ -329,6 +329,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/W-08": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "verification", "summary": "Constants review: slopes 3 and 5, knee points at 10⁷ and 10⁸ cycles, slope 22 beyond the knee, the 25 mm reference thickness and the limit of 1.5·f_y on the nominal stress range compared with the public text of the IIW recommendations (IIW-1823-07). No value changed."},
     ],
     "mechanical/W-09": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release."},
@@ -338,24 +339,30 @@ CATALOG_CHANGES = {
     ],
     "mechanical/W-31": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+        {"version": "1.0.1", "date": "2026-12-15", "kind": "correction", "summary": "The optional validity check against the yield strength now uses the limit for hot-spot stress, 2·f_y, and says so.", "reason": "The check was taken over from the nominal stress method and warned above 1.5·f_y, the limit for nominal stress, with a message that spoke of nominal stress.", "effect_on_results": "No numerical result changes. With yield_strength given, hot-spot stress ranges between 1.5·f_y and 2·f_y no longer raise the warning stress_range_exceeds_elastic_limit.", "erratum": "E-0004", "reported_by": "Found in our own review"},
+        {"version": "1.0.1", "date": "2026-12-15", "kind": "verification", "summary": "Constants review: the five extrapolation schemes and the hot-spot classes FAT 100 and FAT 90 re-derived and checked. Two cases added for the yield strength limit."},
     ],
     "mechanical/W-32": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
     ],
     "mechanical/W-33": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "verification", "summary": "Constants review: the enhancement factor f(R) for stress-relieved and for thin simple components compared with the public text of the IIW recommendations (IIW-1823-07). No value changed."},
     ],
     "mechanical/W-34": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "verification", "summary": "Constants review: FAT 225 (steel) and FAT 71 (aluminium) for a 1 mm reference radius and the minimum of 1.6 times the hot-spot stress compared with the public text of the IIW recommendations (IIW-1823-07). No value changed."},
     ],
     "mechanical/W-35": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
     ],
     "mechanical/W-36": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "verification", "summary": "Constants review: the constants C_f and thresholds F_TH of categories A to E′ compared with a published AISC fatigue primer. No value changed. Category F was not found in a public source."},
     ],
     "mechanical/W-37": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "verification", "summary": "Constants review: the comparison values CV of the IIW interaction formula (1.0 proportional, 0.5 non-proportional for steel, 1.0 for aluminium) and the Eurocode exponents 3 and 5 compared with a published review paper. No value changed."},
     ],
     "mechanical/W-38": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
