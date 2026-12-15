@@ -57,6 +57,8 @@ cases, but have not yet been reviewed by an independent engineer.
 | `mechanical/B-29` | Friction-type high-strength bolts (GB 50017) |
 | `mechanical/B-50` | Preload from bolt elongation |
 | `mechanical/B-51` | Friction coefficients and nut factor from a torque/clamp-force test |
+| `mechanical/B-52` | Maximum and minimum preload from a torque specification (NASA-STD-5020) |
+| `mechanical/B-53` | Bolt margins of safety: tension, yield, separation, shear, interaction (NASA-STD-5020) |
 | `mechanical/W-01` | Fillet weld throat thickness and effective area |
 | `mechanical/W-02` | Weld group properties (welds treated as lines) |
 | `mechanical/W-03` | Combined stress in a fillet weld group |

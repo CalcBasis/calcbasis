@@ -25,4 +25,6 @@ from . import (  # noqa: F401
     b29_gb50017_friction_bolt,
     b50_elongation_preload,
     b51_friction_from_test,
+    b52_nasa_preload_range,
+    b53_nasa_margins,
 )

@@ -546,6 +546,44 @@ CALCULATIONS = {
             r"\mu_b = \frac{T - T_{th}}{F\, D_b / 2}, \quad D_b = \frac{D_o + d_h}{2}",
         ],
     },
+    "mechanical/B-52": {
+        "group": "bolted-joints",
+        "slug": "b-52-nasa-preload-range",
+        "guidance": (
+            "Use this to get the highest and lowest preload a torque specification can leave in the joint, the "
+            "NASA-STD-5020 way: torque tolerance, running torque of a locking feature, preload scatter of the "
+            "method, relaxation, creep and temperature. Use the maximum for strength and the minimum for "
+            "separation and slip, for example in mechanical/B-53."
+        ),
+        "formulas_latex": [
+            r"T_{max} = T + \Delta T - T_{r,min}, \quad T_{min} = T - \Delta T - T_{r,max}",
+            r"P_{pi,max} = \frac{(1 + \Gamma)\, T_{max}}{K D}",
+            r"P_{pi,min} = \frac{(1 - \Gamma / \sqrt{n_f})\, T_{min}}{K D}",
+            r"P_{p,max} = P_{pi,max} + P_{\Delta t,max}",
+            r"P_{p,min} = P_{pi,min} (1 - r) - P_{pc} - P_{\Delta t,min}",
+        ],
+    },
+    "mechanical/B-53": {
+        "group": "bolted-joints",
+        "slug": "b-53-nasa-bolt-margins",
+        "guidance": (
+            "Use this for the strength and separation margins of a preloaded bolt under NASA-STD-5020: it applies "
+            "the fitting factor and factors of safety to the limit loads, decides whether preload adds to the "
+            "bolt load at ultimate, and checks separation with the minimum preload, shear, and combined tension "
+            "and shear. Get the preloads from mechanical/B-52 first."
+        ),
+        "formulas_latex": [
+            r"P'_{sep} = \frac{P_{p,max}}{1 - n \phi}, \quad P'_{tu} = \frac{P_{tu,allow} - P_{p,max}}{n \phi}",
+            r"MS_u = \frac{\min(P_{tu,allow},\, P'_{tu})}{FF \cdot FS_u \cdot P_{tL}} - 1 "
+            r"\quad (P_{tu,allow} \text{ if } P'_{sep} < P'_{tu})",
+            r"MS_y: \text{ the same with } P_{ty,allow} \text{ and } FS_y",
+            r"MS_{sep} = \frac{P_{p,min}}{FF \cdot FS_{sep} \cdot P_{tL}} - 1",
+            r"MS_{su} = \frac{P_{su,allow}}{FF \cdot FS_u \cdot P_{sL}} - 1",
+            r"\left( \frac{P_{su}}{P_{su,allow}} \right)^{a} + \left( \frac{P_{tu}}{P_{tu,allow}} \right)^{b} \le 1, "
+            r"\quad \text{body: } a = 2.5,\ b = 1.5; \quad \text{threads: } a = 1.2,\ b = 2",
+            r"P_{tb} = P_{p,max} + n \phi P_{tL}",
+        ],
+    },
     "mechanical/W-01": {
         "group": "welds",
         "slug": "w-01-fillet-weld-throat",
