@@ -210,6 +210,9 @@ register(
             "Not a fatigue check and not a thread-stripping check.",
             "Does not calculate Φ; it must come from a joint stiffness calculation or a conservative assumption.",
             "Temperature effects, embedding loss and relaxation must already be included in the preload.",
+            "The torsional stress uses the elastic section modulus π·ds³/16, which is the cautious choice. "
+            "mechanical/B-16 follows the systematic bolted-joint method and uses the fully plastic modulus "
+            "π·ds³/12, so for the same bolt it reports a lower equivalent stress during tightening.",
         ),
         sources=(MACHINE_DESIGN_TEXTS, NASA_RP_1228, VDI_2230),
         related=("mechanical/B-01", "mechanical/B-02-long"),

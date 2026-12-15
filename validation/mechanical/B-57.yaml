@@ -142,3 +142,34 @@ cases:
       position: H
       pitch_diameter_grade: "9"
     expect_error: out_of_scope
+  - id: B-57-V7
+    title: Nut thread in grade 7 uses the multiple 1.7
+    kind: hand_calculation
+    source: >-
+      Hand calculation for M10 × 1.5, class 7H. T_d2(6) = 130.182 µm (see B-57-V3), T_D2 = 1.7 × 130.182 =
+      221.309 µm. ISO 965-1 tabulates 224 µm for this size, the next preferred number.
+    inputs:
+      nominal_diameter: {value: 10, unit: mm}
+      thread: internal
+      position: H
+      pitch_diameter_grade: "7"
+    expect:
+      no_warnings: true
+      results:
+        pitch_diameter_tolerance: {value: 221.309, unit: um, rel_tol: 1.0e-5}
+  - id: B-57-V8
+    title: Nut thread in grade 4 against the tabulated value
+    kind: hand_calculation
+    source: >-
+      M10 × 1.5, class 4H. T_D2 = 0.85 × 130.182 = 110.655 µm; ISO 965-1 tabulates 112 µm (value as listed in a
+      public table of ISO metric thread tolerances). The tolerance covers the rounding of the standard.
+    inputs:
+      nominal_diameter: {value: 10, unit: mm}
+      thread: internal
+      position: H
+      pitch_diameter_grade: "4"
+      crest_diameter_grade: "5"
+    expect:
+      no_warnings: true
+      results:
+        pitch_diameter_tolerance: {value: 0.112, unit: mm, abs_tol: 0.002}

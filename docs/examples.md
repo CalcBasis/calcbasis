@@ -331,7 +331,7 @@ Each of the four bolts takes 240 / 4 = 60 kN. The threads are assumed to lie in 
 
 ### Step 2: bolt shear resistance
 
-`run_calculation` with `mechanical/B-19` (version 1.0.0):
+`run_calculation` with `mechanical/B-19` (version 1.1.0):
 
 ```json
 {

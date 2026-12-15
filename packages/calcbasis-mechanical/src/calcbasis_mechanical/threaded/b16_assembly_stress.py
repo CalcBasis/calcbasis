@@ -167,6 +167,9 @@ register(
             "ISO metric 60° threads with a full shank or a shank at least as large as the stress diameter; "
             "reduced-shank (waisted) bolts need the shank section instead.",
             "After tightening, part of the torsion relaxes; this is the state during tightening only.",
+            "The torsional stress uses the fully plastic section modulus π·ds³/12 of the systematic bolted-joint "
+            "method. mechanical/B-05 uses the elastic modulus π·ds³/16 and reports a higher equivalent stress "
+            "for the same bolt.",
         ),
         checks=(
             Check(
