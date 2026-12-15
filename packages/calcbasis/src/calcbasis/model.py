@@ -15,7 +15,9 @@ from .units import DIMENSIONLESS
 
 Tier = Literal["open", "cloud", "enterprise"]
 LicenseStatus = Literal["public_domain", "method_cited", "own_derivation", "open_license"]
-ReviewStatus = Literal["pending_engineering_review", "reviewed"]
+# "community_verification": verified by the test cases in this repository and open to checking by anyone
+# (report_issue, GitHub issues). "reviewed": additionally checked by a named reviewer.
+ReviewStatus = Literal["community_verification", "reviewed"]
 
 
 @dataclass(frozen=True)
@@ -196,7 +198,7 @@ class Calculation:
     checks: tuple[Check, ...] = ()
     keywords: tuple[str, ...] = ()
     tier: Tier = "open"
-    review_status: ReviewStatus = "pending_engineering_review"
+    review_status: ReviewStatus = "community_verification"
     related: tuple[str, ...] = field(default_factory=tuple)
 
     def __post_init__(self) -> None:
