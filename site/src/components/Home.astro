@@ -2,7 +2,7 @@
 import { t, GITHUB_REPO, type Locale } from '../i18n';
 import ScopeIcon from './ScopeIcon.astro';
 import HeroSheet from './HeroSheet.astro';
-import { calculations, groups, inGroup, groupUrl, groupsOf } from '../lib/catalog';
+import { calculations, groups, inGroup, groupUrl, groupsOf, generatedFor } from '../lib/catalog';
 /** A card names one group, or an id prefix: then it lists every group in the catalog whose calculations carry that prefix, so new groups appear without editing the text. */
 const cardGroups = (item: { group?: string; idPrefix?: string }): string[] =>
   item.idPrefix ? groupsOf('mechanical').filter((g) => inGroup('mechanical', g).every((c) => c.id.startsWith(`mechanical/${item.idPrefix}`))) : item.group ? [item.group] : [];
@@ -10,6 +10,8 @@ const cardGroups = (item: { group?: string; idPrefix?: string }): string[] =>
 interface Props { locale: Locale }
 const s = t(Astro.props.locale);
 const letters = ['A', 'B', 'C', 'D', 'E'];
+const caseCount = calculations.reduce((n, c) => n + (generatedFor(c)?.cases?.length ?? 0), 0);
+const areaCount = s.scope.items.filter((item) => cardGroups(item).length > 0).length;
 ---
 <section class="hero">
   <div class="hero-copy">
@@ -19,6 +21,18 @@ const letters = ['A', 'B', 'C', 'D', 'E'];
     <div class="actions">
       <a class="btn btn-solid" href={GITHUB_REPO}>{s.hero.primary}</a>
       <a class="btn" href="#checks">{s.hero.secondary}</a>
+    </div>
+    <ul class="stats hero-stats">
+      <li><b>{calculations.length}</b><span>calculations</span></li>
+      <li><b>{caseCount.toLocaleString('en-US')}</b><span>verification cases in CI</span></li>
+      <li><b>{areaCount}</b><span>areas: bolts, welds, piping</span></li>
+    </ul>
+    <div class="hero-call">
+      <span class="label">What an agent sends over MCP</span>
+      <pre><code><span class="c">run_calculation</span>{`
+{ "calculation_id": "mechanical/B-02-short",
+  "inputs": { "nominal_diameter": "12 mm",
+              "preload": "40 kN", "nut_factor": 0.2 } }`}</code></pre>
     </div>
   </div>
 
