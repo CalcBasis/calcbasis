@@ -1,0 +1,93 @@
+calculation: mechanical/W-22
+cases:
+  - id: W-22-V1
+    title: 2 kg of weld metal with a gas-shielded wire process
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Arc time 2/2.5 = 0.8 h; total time 0.8/0.3 = 2.66667 h. Filler 2/0.9 = 2.22222 kg.
+      Labour 2.66667 × 60 = 160; filler 2.22222 × 3 = 6.66667; gas 15 l/min × 48 min = 720 l = 0.72 m³,
+      × 4 = 2.88. Total 169.547; per kilogram deposited 84.7733; labour share 160/169.547 = 0.943692.
+    inputs:
+      deposited_mass: {value: 2, unit: kg}
+      deposition_rate: {value: 2.5, unit: kg/h}
+      operating_factor: 0.3
+      deposition_efficiency: 0.9
+      labor_rate: {value: 60, unit: 1/h}
+      filler_price: {value: 3, unit: 1/kg}
+      gas_flow: {value: 15, unit: l/min}
+      gas_price: {value: 4, unit: 1/m**3}
+    expect:
+      no_warnings: true
+      results:
+        arc_time: {value: 0.8, unit: h, rel_tol: 1.0e-9}
+        total_time: {value: 2.66667, unit: h, rel_tol: 1.0e-5}
+        filler_mass: {value: 2.22222, unit: kg, rel_tol: 1.0e-5}
+        labor_cost: {value: 160, rel_tol: 1.0e-9}
+        filler_cost: {value: 6.66667, rel_tol: 1.0e-5}
+        gas_volume: {value: 0.72, unit: m**3, rel_tol: 1.0e-9}
+        gas_cost: {value: 2.88, rel_tol: 1.0e-9}
+        total_cost: {value: 169.547, rel_tol: 1.0e-5}
+        cost_per_deposited_mass: {value: 84.7733, unit: 1/kg, rel_tol: 1.0e-5}
+        labor_share: {value: 0.943692, rel_tol: 1.0e-5}
+  - id: W-22-V2
+    title: Stick welding, no gas, times in minutes
+    kind: hand_calculation
+    source: >-
+      Hand calculation. 0.5 kg at 1.25 kg/h: arc time 0.4 h = 24 min; operating factor 0.25: 1.6 h = 96 min.
+      Filler 0.5/0.6 = 0.833333 kg. Labour 1.6 × 50 = 80; filler 0.833333 × 4 = 3.33333; total 83.3333.
+    inputs:
+      deposited_mass: {value: 500, unit: g}
+      deposition_rate: {value: 1.25, unit: kg/h}
+      operating_factor: 0.25
+      deposition_efficiency: 0.6
+      labor_rate: {value: 50, unit: 1/h}
+      filler_price: {value: 4, unit: 1/kg}
+    expect:
+      no_warnings: true
+      results:
+        arc_time: {value: 24, unit: min, rel_tol: 1.0e-9}
+        total_time: {value: 96, unit: min, rel_tol: 1.0e-9}
+        filler_mass: {value: 0.833333, unit: kg, rel_tol: 1.0e-5}
+        total_cost: {value: 83.3333, rel_tol: 1.0e-5}
+  - id: W-22-V3
+    title: Arc burning all the time and no filler lost
+    kind: boundary
+    source: >-
+      With operating factor 1 and efficiency 1 the total time equals the arc time, 2/2.5 = 0.8 h, and the filler
+      equals the deposited mass. Cost 0.8 × 60 + 2 × 3 = 54.
+    inputs:
+      deposited_mass: {value: 2, unit: kg}
+      deposition_rate: {value: 2.5, unit: kg/h}
+      operating_factor: 1.0
+      deposition_efficiency: 1.0
+      labor_rate: {value: 60, unit: 1/h}
+      filler_price: {value: 3, unit: 1/kg}
+    expect:
+      no_warnings: true
+      results:
+        total_time: {value: 0.8, unit: h, rel_tol: 1.0e-9}
+        filler_mass: {value: 2, unit: kg, rel_tol: 1.0e-9}
+        total_cost: {value: 54, rel_tol: 1.0e-9}
+  - id: W-22-V4
+    title: Operating factor above 1
+    kind: reject
+    inputs:
+      deposited_mass: {value: 2, unit: kg}
+      deposition_rate: {value: 2.5, unit: kg/h}
+      operating_factor: 1.2
+      deposition_efficiency: 0.9
+      labor_rate: {value: 60, unit: 1/h}
+      filler_price: {value: 3, unit: 1/kg}
+    expect_error: out_of_scope
+  - id: W-22-V5
+    title: Gas flow without a gas price
+    kind: reject
+    inputs:
+      deposited_mass: {value: 2, unit: kg}
+      deposition_rate: {value: 2.5, unit: kg/h}
+      operating_factor: 0.3
+      deposition_efficiency: 0.9
+      labor_rate: {value: 60, unit: 1/h}
+      filler_price: {value: 3, unit: 1/kg}
+      gas_flow: {value: 15, unit: l/min}
+    expect_error: missing_input

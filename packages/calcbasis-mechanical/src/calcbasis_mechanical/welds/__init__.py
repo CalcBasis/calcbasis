@@ -20,4 +20,5 @@ from . import (  # noqa: F401
     w19_skewed_fillet,
     w20_plug_slot,
     w21_intermittent_fillet,
+    w22_welding_cost,
 )
