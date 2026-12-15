@@ -33,7 +33,12 @@ export function noteRuns(slug: string) {
     if (!v || typeof v.value !== 'number') throw new Error(`note ${slug}: no numeric value ${key}`);
     return v;
   };
-  const n = (key: string) => find(key).value as number;
+  /** The number. Give `unit` to state the unit the note assumes; the build stops if the engine returned another. */
+  const n = (key: string, expect?: string) => {
+    const v = find(key);
+    if (expect !== undefined && v.unit !== expect) throw new Error(`note ${slug}: ${key} is in ${v.unit}, the note assumes ${expect}`);
+    return v.value as number;
+  };
   /** Round to `digits` significant digits and print with a thin-space thousands separator. */
   const f = (x: number, digits = 3) => num(Number(x.toPrecision(digits)));
   const q = (key: string, digits = 3) => { const v = find(key); const u = unit(v.unit); return `${f(v.value as number, digits)}${u && u !== '–' ? ' ' + u : ''}`; };
