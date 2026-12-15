@@ -1,0 +1,48 @@
+calculation: mechanical/P-814
+cases:
+  - id: P-814-V1
+    title: 100 m line at 60 W/m with 4 valves, 10 flange pairs and a support factor of 0.15
+    kind: hand_calculation
+    source: >-
+      L_eq = 100 + 4 x 6 + 10 x 1.2 = 136 m. Q = 60 x 136 x 1.15 = 9384 W. The pipe alone loses 6000 W, so
+      the thermal bridges add 3384 W, 36.06 % of the total, and the effective loss is 93.84 W/m.
+    inputs:
+      heat_loss_per_length: {value: 60, unit: W/m}
+      length: {value: 100, unit: m}
+      valve_count: {value: 4}
+      valve_equivalent_length: {value: 6, unit: m}
+      flange_count: {value: 10}
+      flange_equivalent_length: {value: 1.2, unit: m}
+      support_factor: {value: 0.15}
+    expect:
+      no_warnings: true
+      results:
+        equivalent_length: {value: 136, unit: m, rel_tol: 1.0e-9}
+        total_heat_loss: {value: 9.384, unit: kW, rel_tol: 1.0e-9}
+        plain_pipe_heat_loss: {value: 6.0, unit: kW, rel_tol: 1.0e-9}
+        bridge_heat_loss: {value: 3.384, unit: kW, rel_tol: 1.0e-9}
+        bridge_share: {value: 0.36061381, rel_tol: 1.0e-6}
+        effective_heat_loss_per_length: {value: 93.84, unit: W/m, rel_tol: 1.0e-9}
+  - id: P-814-B1
+    title: No thermal bridges
+    kind: boundary
+    source: Without valves, flanges or a support factor the loss is that of the pipe, 60 x 100 = 6000 W.
+    inputs:
+      heat_loss_per_length: {value: 60, unit: W/m}
+      length: {value: 100, unit: m}
+      support_factor: {value: 0}
+    expect:
+      no_warnings: true
+      results:
+        total_heat_loss: {value: 6.0, unit: kW, rel_tol: 1.0e-9}
+        bridge_heat_loss: {value: 0, unit: kW, abs_tol: 1.0e-12}
+        bridge_share: {value: 0, abs_tol: 1.0e-12}
+  - id: P-814-R1
+    title: Negative support factor
+    kind: reject
+    source: Supports cannot lower the loss.
+    inputs:
+      heat_loss_per_length: {value: 60, unit: W/m}
+      length: {value: 100, unit: m}
+      support_factor: {value: -0.1}
+    expect_error: out_of_scope

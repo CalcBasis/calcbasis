@@ -64,7 +64,7 @@
     }
   },
   "counts": {
-    "available": 284,
+    "available": 286,
     "hosted": 35,
     "planned": 0
   },
@@ -31066,7 +31066,7 @@
       "group": "liquid-flow",
       "slug": "p-319-multistage-orifice-cavitation",
       "guidance": "Use this when a liquid has to lose a large pressure across restriction orifices and one plate would cavitate. It gives the cavitation index of a single stage, the fewest stages that meet the allowable index, and the drop of each stage. Size each plate for its drop with P-316.",
-      "updated": "2026-12-15T22:32:22+00:00",
+      "updated": "2026-12-15T22:41:12+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -34296,7 +34296,7 @@
       "group": "liquid-flow",
       "slug": "p-333-screen-perforated-plate",
       "guidance": "Use this for the pressure drop of a perforated plate, a wire screen or a strainer element from its free area ratio. Enter the velocity over the face of the element, and repeat the calculation with the blockage at which the strainer is cleaned.",
-      "updated": "2026-12-15T22:32:22+00:00",
+      "updated": "2026-12-15T22:41:12+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -34713,6 +34713,268 @@
         }
       ],
       "featured_case": "P-335-V1"
+    },
+    {
+      "id": "mechanical/P-336",
+      "name": "Air valve capacity for filling and draining",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Air flow through the orifice of an air/vacuum valve at a chosen differential pressure, expressed as the water filling or draining rate it can follow, and the orifice needed for a given rate.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "duty",
+          "description": "filling (air leaves the pipe as water enters) or draining (air enters as water leaves, for example after a pump trip, a drain or a break). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "filling",
+            "draining"
+          ]
+        },
+        {
+          "name": "orifice_diameter",
+          "description": "Diameter of the valve orifice, or of the smallest opening in the air path.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "discharge_coefficient",
+          "description": "Discharge coefficient of the valve as a whole, from the maker's tests. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "soft_min": 0.4,
+            "soft_max": 0.8,
+            "unit": "1",
+            "reason": "Tested air valves usually lie between about 0.4 and 0.8; a bare sharp-edged hole is near 0.6."
+          },
+          "symbol_latex": "C_{d}"
+        },
+        {
+          "name": "differential_pressure",
+          "description": "Pressure difference across the valve to design for: pipe above atmosphere while filling, pipe below atmosphere while draining. While draining it is limited by the vacuum the pipe wall can stand (mechanical/P-220). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 35.0,
+            "unit": "kPa",
+            "reason": "Air valves are usually sized for differentials of a few kPa up to about 35 kPa."
+          },
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "atmospheric_pressure",
+          "description": "Absolute atmospheric pressure at the site.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_atm",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "Standard atmosphere at sea level. Use the local value at altitude.",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{\\mathrm{atm}}"
+        },
+        {
+          "name": "air_temperature",
+          "description": "Air temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 15.0,
+            "reason": "Standard reference temperature; the result changes by about 0.2 % per kelvin.",
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "water_flow",
+          "description": "Filling or draining rate of the water that the valve has to follow. Give it to get the orifice needed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_w",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{w}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "water_flow_capacity",
+          "description": "Water filling or draining rate that the orifice can follow at the differential.",
+          "unit": "m**3/h",
+          "symbol": "Q_cap",
+          "symbol_latex": "Q_{\\mathrm{cap}}"
+        },
+        {
+          "name": "free_air_flow",
+          "description": "Air flow at 101.325 kPa and 15 °C.",
+          "unit": "m**3/h",
+          "symbol": "Q_a",
+          "symbol_latex": "Q_{a}"
+        },
+        {
+          "name": "required_orifice_diameter",
+          "description": "Orifice that just passes the given water rate.",
+          "unit": "mm",
+          "symbol": "d_req",
+          "symbol_latex": "d_{\\mathrm{req}}"
+        },
+        {
+          "name": "capacity_ratio",
+          "description": "Capacity divided by the given water rate.",
+          "unit": "1"
+        },
+        {
+          "name": "choked",
+          "description": "1 if the air flow is sonic, 0 otherwise.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "air_mass_flow",
+          "description": "Mass flow of air.",
+          "unit": "kg/s",
+          "symbol": "ṁ",
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "pipe_pressure",
+          "description": "Absolute pressure in the pipe at the valve.",
+          "unit": "kPa",
+          "symbol": "p_p",
+          "symbol_latex": "p_{p}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Filling: p_1 = p_atm + Δp, p_2 = p_atm; draining: p_1 = p_atm, p_2 = p_atm − Δp; r = p_2/p_1",
+          "latex": "\\text{filling: } p_1 = p_{atm} + \\Delta p,\\ p_2 = p_{atm};\\quad \\text{draining: } p_1 = p_{atm},\\ p_2 = p_{atm} - \\Delta p;\\quad r = \\frac{p_2}{p_1}"
+        },
+        {
+          "text": "ṁ = C_d·(π·d²/4)·p_1·√((2/(R_a·T))·(k/(k − 1))·(r^(2/k) − r^((k+1)/k))), with r not below (2/(k+1))^(k/(k−1))",
+          "latex": "\\dot{m} = C_d\\,\\frac{\\pi d^2}{4}\\,p_1 \\sqrt{\\frac{2}{R_a T}\\,\\frac{k}{k-1}\\left(r^{2/k} - r^{(k+1)/k}\\right)},\\quad r \\ge \\left(\\frac{2}{k+1}\\right)^{k/(k-1)}"
+        },
+        {
+          "text": "Q_cap = ṁ·R_a·T/p_p, with p_p the pipe pressure",
+          "latex": "Q_{cap} = \\frac{\\dot{m}\\,R_a T}{p_p}"
+        },
+        {
+          "text": "d_req = d·√(Q_w/Q_cap)",
+          "latex": "d_{req} = d\\,\\sqrt{\\frac{Q_w}{Q_{cap}}}"
+        }
+      ],
+      "assumptions": [
+        "Air behaves as a perfect gas with k = 1.4 and returns to the given temperature in the pipe.",
+        "The water rate equals the volume rate of air at the pipe pressure: the air pocket neither compresses nor expands during the event.",
+        "One orifice carries all the air. For several valves working together, divide the water rate."
+      ],
+      "limitations": [
+        "The water rate itself is an input: a filling rate set by the operating procedure, or a draining rate from the slope and the size of the drain or break.",
+        "The small orifice of an air-release valve that vents under pressure works at a much higher differential and is usually choked; this calculation warns about choked flow and still gives the mass flow.",
+        "Slam of the float at high exhaust velocity and surge on closure are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Isentropic flow of air through an orifice with a discharge coefficient, applied to a pipeline air valve",
+          "license_status": "own_derivation",
+          "note": "ṁ = C_d·A·p_1·√((2/(R_a·T))·(k/(k − 1))·(r^(2/k) − r^((k+1)/k))) with r = p_2/p_1, limited to the critical ratio when choked. While the pipe fills, air leaves from the pipe pressure p_atm + Δp to the atmosphere, and the water enters at the volume rate of that air at the pipe pressure. While the pipe drains, air enters from the atmosphere to p_atm − Δp and the water leaves at the volume rate of the air at the pipe pressure. Air is taken at k = 1.4, M = 28.964 kg/kmol and the given temperature on both sides."
+        },
+        {
+          "title": "AWWA Manual M51, Air Valves: Air-Release, Air/Vacuum and Combination",
+          "license_status": "method_cited",
+          "note": "The manual sizes air valves from the same compressible orifice flow and gives discharge coefficients and differential pressures to design for. It was not consulted: no readable public copy was found. The discharge coefficient and the differential pressure are therefore inputs without defaults; use the valve maker's tested capacity where it is available."
+        }
+      ],
+      "related": [
+        "mechanical/P-408",
+        "mechanical/P-220",
+        "mechanical/P-331",
+        "mechanical/P-501"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-336.yaml"
+      },
+      "name_zh": "进排气阀通气量（充水与放空）",
+      "keywords": [
+        "air valve sizing",
+        "air vacuum valve capacity",
+        "air release valve orifice",
+        "pipeline filling air exhaust",
+        "vacuum relief draining pipeline",
+        "进排气阀",
+        "空气阀通气量",
+        "排气阀口径",
+        "管道充水排气"
+      ],
+      "group": "liquid-flow",
+      "slug": "p-336-air-valve-capacity",
+      "guidance": "Use this to size or check an air/vacuum valve on a pipeline. It gives the air the orifice passes at the differential you allow, as the water filling or draining rate it can follow. For draining, keep the differential below the vacuum the pipe wall can stand.",
+      "updated": "2026-12-15T22:45:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 138,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/138"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-336-V1"
     },
     {
       "id": "mechanical/P-337",
@@ -49880,7 +50142,7 @@
       "group": "pipe-stress",
       "slug": "p-627-seismic-static-load",
       "guidance": "Use this for the static equivalent earthquake load on piping in or on a structure, in the form of ASCE 7-16. It gives the horizontal and vertical forces as fractions of weight, ready to enter as g loads in a pipe stress analysis or to apply to the weight on a support.",
-      "updated": "2026-12-15T22:32:22+00:00",
+      "updated": "2026-12-15T22:41:12+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58498,6 +58760,261 @@
         }
       ],
       "featured_case": "P-813-V1"
+    },
+    {
+      "id": "mechanical/P-814",
+      "name": "Thermal bridge losses at supports, valves and flanges",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat loss of an insulated line including valves and flanges as equivalent lengths of pipe and supports as a supplementary factor, with the share of the loss that the thermal bridges cause.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "heat_loss_per_length",
+          "description": "Heat loss per metre of the insulated pipe without thermal bridges (mechanical/P-802).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_l",
+          "unit": "W/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/m"
+          },
+          "symbol_latex": "q_{l}"
+        },
+        {
+          "name": "length",
+          "description": "Length of the line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "valve_count",
+          "description": "Number of valves.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No valves unless given.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{v}"
+        },
+        {
+          "name": "valve_equivalent_length",
+          "description": "Length of insulated pipe that loses as much heat as one valve, from the standard or the insulation supplier. It is several metres for an uninsulated valve and about one metre for an insulated one.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΔL_v",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Only used with a valve count; give the value for the valve size and insulation.",
+            "unit": "m"
+          },
+          "symbol_latex": "\\Delta L_v"
+        },
+        {
+          "name": "flange_count",
+          "description": "Number of flange pairs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No flanges unless given.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{f}"
+        },
+        {
+          "name": "flange_equivalent_length",
+          "description": "Length of insulated pipe that loses as much heat as one flange pair.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΔL_f",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Only used with a flange count; give the value for the flange size and insulation.",
+            "unit": "m"
+          },
+          "symbol_latex": "\\Delta L_f"
+        },
+        {
+          "name": "support_factor",
+          "description": "Supplementary factor for supports and hangers: the fraction by which they raise the loss of the line. Of the order of 0.15 indoors and 0.25 outdoors for ordinary supports (from memory of ISO 12241, not checked). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 0.5,
+            "unit": "1",
+            "reason": "Values above 0.5 mean the supports lose half as much as the pipe itself."
+          },
+          "symbol_latex": "z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "total_heat_loss",
+          "description": "Heat loss of the line with thermal bridges.",
+          "unit": "kW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "bridge_heat_loss",
+          "description": "Part of the loss caused by valves, flanges and supports.",
+          "unit": "kW",
+          "symbol": "ΔQ",
+          "symbol_latex": "\\Delta Q"
+        },
+        {
+          "name": "bridge_share",
+          "description": "Thermal bridge loss as a fraction of the total.",
+          "unit": "1"
+        },
+        {
+          "name": "effective_heat_loss_per_length",
+          "description": "Total loss divided by the length of the line.",
+          "unit": "W/m",
+          "symbol": "q_eff",
+          "symbol_latex": "q_{\\mathrm{eff}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "plain_pipe_heat_loss",
+          "description": "Loss of the pipe alone.",
+          "unit": "kW",
+          "symbol": "Q_0",
+          "symbol_latex": "Q_{0}"
+        },
+        {
+          "name": "equivalent_length",
+          "description": "Length including valves and flanges.",
+          "unit": "m",
+          "symbol": "L_eq",
+          "symbol_latex": "L_{\\mathrm{eq}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "L_eq = L + n_v·ΔL_v + n_f·ΔL_f",
+          "latex": "L_{eq} = L + n_v\\,\\Delta L_v + n_f\\,\\Delta L_f"
+        },
+        {
+          "text": "Q = q_l·L_eq·(1 + z)",
+          "latex": "Q = q_l\\,L_{eq}\\,(1 + z)"
+        },
+        {
+          "text": "ΔQ = Q − q_l·L, q_eff = Q/L",
+          "latex": "\\Delta Q = Q - q_l L,\\quad q_{eff} = \\frac{Q}{L}"
+        }
+      ],
+      "assumptions": [
+        "The equivalent lengths refer to the same insulated pipe as q_l.",
+        "The support factor applies to the whole equivalent length."
+      ],
+      "limitations": [
+        "The result is only as good as the equivalent lengths and the factor entered; the tables of the standard are not reproduced.",
+        "For cold lines the same form holds for heat gain, but condensation and icing at thermal bridges need separate attention (mechanical/P-804)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ISO 12241, Thermal insulation for building equipment and industrial installations, thermal bridges",
+          "license_status": "method_cited",
+          "note": "The standard allows for valves and flanges by adding an equivalent length of insulated pipe for each and for pipe supports and hangers by a supplementary factor on the loss. The equivalent lengths and the factor depend on size, temperature, insulation and location and are tabulated in the standard and in VDI 2055; the tables are not reproduced and both are inputs. Neither document was consulted. The factor of the order of 0.15 indoors and 0.25 outdoors mentioned with the input is quoted from memory."
+        }
+      ],
+      "related": [
+        "mechanical/P-802",
+        "mechanical/P-805",
+        "mechanical/P-808",
+        "mechanical/P-810"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 3,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-814.yaml"
+      },
+      "name_zh": "支架、阀门与法兰处的热桥附加损失",
+      "keywords": [
+        "thermal bridge heat loss",
+        "valve flange equivalent length insulation",
+        "pipe support heat loss",
+        "ISO 12241 thermal bridges",
+        "uninsulated valve heat loss",
+        "热桥附加损失",
+        "阀门法兰当量长度",
+        "支架散热",
+        "保温热桥"
+      ],
+      "group": "insulation",
+      "slug": "p-814-thermal-bridge-losses",
+      "guidance": "Use this after the heat loss per metre of the insulated pipe is known, to add what valves, flanges and supports lose. Enter the equivalent lengths and the support factor from the insulation standard or supplier. The result shows how much of the loss the thermal bridges cause.",
+      "updated": "2026-12-15T22:45:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 138,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/138"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-814-V1"
     },
     {
       "id": "mechanical/P-815",
