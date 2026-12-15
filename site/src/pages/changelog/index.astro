@@ -1,0 +1,50 @@
+---
+// The public changelog: the newest days with changes, then one archive page per month. Built from catalog.json.
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/calc/Crumbs.astro';
+import ChangeDays from '../../components/calc/ChangeDays.astro';
+import { allChanges, date } from '../../lib/catalog';
+import { changeDates, recentDays, months, monthUrl, monthName, monthCount, RECENT_DAYS } from '../../lib/changelog';
+import { GITHUB_REPO } from '../../i18n';
+const description = 'Every change to a CalcBasis calculation and to the engine: what changed, why, whether results changed, and the issue or pull request behind it.';
+const corrections = allChanges.filter((x) => x.change.kind === 'correction').length;
+const newest = changeDates[0];
+const days = recentDays();
+const older = changeDates.length > days.length;
+---
+<Base title="Changelog: every change to the calculations | CalcBasis" description={description} path="/changelog/" graph={[]} modified={newest}>
+  <Crumbs items={[{ name: 'Changelog' }]} />
+  <h1 class="calc-title">Changelog</h1>
+  <p class="calc-lead">Every change to a calculation is recorded with its version, what changed and why, and the issue or pull request behind it. Confirmed errors are also in the <a href="/errata/">errata log</a>.</p>
+  <ul class="stats">
+    <li><b>{allChanges.length}</b><span>entries</span></li>
+    <li><b>{new Set(allChanges.map((x) => x.calc.id)).size}</b><span>calculations</span></li>
+    <li><b>{corrections}</b><span>corrections</span></li>
+    <li><b>{newest ? date(newest) : '–'}</b><span>last change</span></li>
+  </ul>
+
+  <section class="list-section">
+    <h2 class="h-small">Latest changes</h2>
+    <p class="measure small">The {RECENT_DAYS} most recent days with a change. {older ? 'Earlier days are in the archive below.' : 'The archive below has every month.'}</p>
+    <ChangeDays days={days} />
+  </section>
+
+  <section class="list-section">
+    <h2 class="h-small">Archive</h2>
+    <ul class="list">
+      {months.map((m) => <li><a href={monthUrl(m)}>{monthName(m)}</a> <span class="small">{monthCount(m)} entries</span></li>)}
+    </ul>
+  </section>
+
+  <section class="list-section">
+    <h2 class="h-small">How to read an entry</h2>
+    <ul class="list">
+      <li><b>Added</b>: the first release of a calculation. New calculations of one day are listed together per group.</li>
+      <li><b>Correction</b>: a confirmed error was fixed. The entry says by how much results were wrong and for which inputs.</li>
+      <li><b>Change</b>: the method, a limit, a default or the outputs changed on purpose. The version number goes up and the entry says whether results differ.</li>
+      <li><b>Verification</b>: a verification case was added. Results are unchanged.</li>
+      <li><b>Maintenance</b>: the code was reorganised. Results are unchanged.</li>
+    </ul>
+    <p class="measure">A calculation whose definition changes without a new version and an entry here does not pass the automated checks. The full history is also in the repository as <a href={`${GITHUB_REPO}/blob/main/CHANGELOG.md`}>CHANGELOG.md</a> and <a href={`${GITHUB_REPO}/blob/main/catalog.json`}>catalog.json</a>. To report a problem, <a href={`${GITHUB_REPO}/issues/new/choose`}>open an issue on GitHub</a>.</p>
+  </section>
+</Base>

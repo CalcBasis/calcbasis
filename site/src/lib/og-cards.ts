@@ -5,6 +5,7 @@ import {
   calculations, groups, DOMAINS, domainOf, shortId, isOpen, hasPage, calcUrl, generatedFor, groupUrl, groupsOf, inGroup, domains,
   plainSymbol, quantity, num, unit, type Calculation, type Param, type Value,
 } from './catalog';
+import { months, monthUrl, monthName, monthCount } from './changelog';
 import { notes, noteUrl, noteRuns, longDate } from './notes';
 import { cardVersion, type Card, type CardRow } from './og';
 import { t, defaultLocale } from '../i18n';
@@ -147,6 +148,10 @@ async function build(): Promise<Map<string, Card>> {
   cards.set('/about/', { kicker: 'ABOUT', title: 'About CalcBasis', strap: 'Who builds it and how calculations are checked', alt: 'About CalcBasis.' });
   cards.set('/errata/', { kicker: 'ERRATA', title: 'Errata: confirmed errors and fixes', strap: 'Affected versions, the fix and the effect on results', alt: 'CalcBasis errata: confirmed errors and fixes.' });
   cards.set('/changelog/', { kicker: 'CHANGELOG', title: 'Changelog: every change to the calculations', strap: 'What changed, why, and whether results changed', alt: 'CalcBasis changelog: every change to the calculations.' });
+  for (const m of months) cards.set(monthUrl(m), {
+    kicker: 'CHANGELOG', title: `Changelog, ${monthName(m)}`, strap: 'What changed, why, and whether results changed',
+    footer: `${monthCount(m)} entries`, alt: `CalcBasis changelog for ${monthName(m)}.`,
+  });
   return cards;
 }
 export const ogCards = () => (cache ??= build());
