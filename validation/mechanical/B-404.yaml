@@ -1,0 +1,64 @@
+calculation: mechanical/B-404
+cases:
+  - id: B-404-V1
+    title: Zig-zag path governs
+    kind: hand_calculation
+    source: "b 200, t 10, d0 22: straight 2 holes 440 mm²; zig-zag 3 holes, s 50, p 60: 10 (66 - 2 × 2500/240) = 451.67 mm²; A_net = 2000 - 451.67 = 1548.33 mm²."
+    inputs:
+      plate_width: {value: 200, unit: mm}
+      plate_thickness: {value: 10, unit: mm}
+      hole_diameter: {value: 22, unit: mm}
+      holes_straight: 2
+      holes_zigzag: 3
+      stagger: {value: 50, unit: mm}
+      gauge: {value: 60, unit: mm}
+    expect:
+      warnings: [zigzag_governs]
+      results:
+        zigzag_deduction: {value: 451.6666667, unit: mm**2, rel_tol: 1.0e-8}
+        net_area: {value: 1548.333333, unit: mm**2, rel_tol: 1.0e-8}
+  - id: B-404-V2
+    title: Large stagger, straight section governs, with resistance
+    kind: hand_calculation
+    source: "s = 80: zig-zag 10 (66 - 2 × 6400/240) = 126.67 < 440; A_net = 1560 mm²; N_u,Rd = 0.9 × 1560 × 510 / 1.25 = 572.83 kN."
+    inputs:
+      plate_width: {value: 200, unit: mm}
+      plate_thickness: {value: 10, unit: mm}
+      hole_diameter: {value: 22, unit: mm}
+      holes_straight: 2
+      holes_zigzag: 3
+      stagger: {value: 80, unit: mm}
+      gauge: {value: 60, unit: mm}
+      ultimate_strength: {value: 510, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        net_area: {value: 1560, unit: mm**2, rel_tol: 1.0e-12}
+        net_section_resistance: {value: 572.832, unit: kN, rel_tol: 1.0e-9}
+  - id: B-404-V3
+    title: No stagger equals straight holes
+    kind: boundary
+    source: "s = 0: zig-zag of 2 holes deducts 2 d0 t like a straight section; 2000 - 440 = 1560."
+    inputs:
+      plate_width: {value: 200, unit: mm}
+      plate_thickness: {value: 10, unit: mm}
+      hole_diameter: {value: 22, unit: mm}
+      holes_straight: 2
+      holes_zigzag: 2
+      stagger: {value: 0, unit: mm}
+      gauge: {value: 60, unit: mm}
+    expect:
+      results:
+        net_area: {value: 1560, unit: mm**2, rel_tol: 1.0e-12}
+  - id: B-404-V4
+    title: Fractional number of holes is refused
+    kind: reject
+    inputs:
+      plate_width: {value: 200, unit: mm}
+      plate_thickness: {value: 10, unit: mm}
+      hole_diameter: {value: 22, unit: mm}
+      holes_straight: 2.5
+      holes_zigzag: 3
+      stagger: {value: 50, unit: mm}
+      gauge: {value: 60, unit: mm}
+    expect_error: out_of_scope

@@ -1,0 +1,47 @@
+calculation: mechanical/B-401
+cases:
+  - id: B-401-V1
+    title: M20 nut on a 10 mm S355 plate
+    kind: hand_calculation
+    source: "s = 30 mm: e = 34.641, d_m = 32.3205 mm; B_p,Rd = 0.6 π × 32.3205 × 10 × 360 / 1.25 = 175.457 kN (f_u = 360 MPa as an example value)."
+    inputs:
+      plate_thickness: {value: 10, unit: mm}
+      plate_ultimate_strength: {value: 360, unit: MPa}
+      width_across_flats: {value: 30, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        punching_resistance: {value: 175.4574406, unit: kN, rel_tol: 1.0e-8}
+  - id: B-401-V2
+    title: Given mean diameter and tension above the resistance
+    kind: hand_calculation
+    source: "B_p,Rd = 0.6 π × 32.32 × 12 × 490 / 1.25 = 286.576 kN; 300 kN gives η = 1.0468."
+    inputs:
+      plate_thickness: {value: 12, unit: mm}
+      plate_ultimate_strength: {value: 490, unit: MPa}
+      mean_head_diameter: {value: 32.32, unit: mm}
+      tension_force: {value: 300, unit: kN}
+    expect:
+      warnings: [punching_exceeded]
+      results:
+        punching_resistance: {value: 286.5759813, unit: kN, rel_tol: 1.0e-8}
+        utilization: {value: 1.046843, unit: "1", rel_tol: 1.0e-5}
+  - id: B-401-V3
+    title: Partial factor 1.0
+    kind: boundary
+    source: "With γM2 = 1.0 the resistance is 1.25 times the default: 219.322 kN."
+    inputs:
+      plate_thickness: {value: 10, unit: mm}
+      plate_ultimate_strength: {value: 360, unit: MPa}
+      width_across_flats: {value: 30, unit: mm}
+      partial_factor: 1.0
+    expect:
+      results:
+        punching_resistance: {value: 219.3218008, unit: kN, rel_tol: 1.0e-8}
+  - id: B-401-V4
+    title: Neither mean diameter nor width across flats
+    kind: reject
+    inputs:
+      plate_thickness: {value: 10, unit: mm}
+      plate_ultimate_strength: {value: 360, unit: MPa}
+    expect_error: missing_input
