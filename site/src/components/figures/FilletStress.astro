@@ -1,0 +1,30 @@
+---
+/** Fillet weld section with the throat plane drawn out and the three stress components on it. Slots: sigma_perp, tau_perp, tau_par. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Cross-section of a fillet weld with its throat plane, and the throat plane drawn separately with the normal stress across it, the shear stress across the weld axis and the shear stress along the weld axis.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">
+    <rect x="80" y="24" width="50" height="176" fill="url(#hatch)" />
+    <rect x="30" y="200" width="380" height="44" fill="url(#hatch)" />
+    <path d="M130 200 L130 90 L240 200 Z" fill="#f6dfd5" />
+  </g>
+  <line x1="130" y1="200" x2="185" y2="145" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" />
+  <line x1="170" y1="160" x2="286" y2="134" stroke="#56666e" stroke-width="1" stroke-dasharray="3 3" />
+  <path d="M341.3 80.5 L405.3 102.9 L348.7 159.5 L284.7 137.1 Z" fill="#f6dfd5" stroke="#b93a0a" stroke-width="1.5" />
+  <g stroke="#b93a0a" stroke-width="2.5" fill="none">
+    {l.tau_perp && <line x1="345" y1="120" x2="372" y2="93" marker-end="url(#af)" />}
+    {l.tau_par && <line x1="345" y1="120" x2="300" y2="104" marker-end="url(#af)" />}
+    {l.sigma_perp && <line x1="345" y1="120" x2="384" y2="159" marker-end="url(#af)" />}
+  </g>
+  <circle cx="345" cy="120" r="3" fill="#b93a0a" />
+  <g class="sym load">
+    <Sym s={l.tau_perp} x={378} y={90} />
+    <Sym s={l.tau_par} x={296} y={98} anchor="end" />
+    <Sym s={l.sigma_perp} x={390} y={174} />
+  </g>
+  <g class="note"><text x="300" y="60">throat plane</text><text x="36" y="262">base plate</text><text x="140" y="40">upright plate</text><text x="262" y="262">weld axis: into the page</text></g>
+</svg>

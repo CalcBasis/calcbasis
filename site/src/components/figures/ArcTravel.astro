@@ -1,0 +1,24 @@
+---
+/** Arc welding along a plate, side view. Slots: v (travel speed), d (plate thickness), Q (heat input per length). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Side view of an arc welding torch moving along a plate and leaving a weld bead behind it. The heat put into each unit length of weld depends on arc voltage, current and travel speed.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">
+    <rect x="40" y="150" width="360" height="50" fill="url(#hatch)" />
+    <path d="M60 150 Q70 138 82 150 Q92 138 104 150 Q114 138 126 150 Q136 138 148 150 Q158 138 170 150 Q180 138 192 150 Q202 138 214 150 Z" fill="#f6dfd5" />
+    <path d="M250 40 L282 40 L240 118 L226 110 Z" fill="#ffffff" />
+  </g>
+  <path d="M232 116 L222 134 L230 132 L222 148" fill="none" stroke="#b93a0a" stroke-width="2" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.d && <><line x1="404" y1="150" x2="430" y2="150" /><line x1="404" y1="200" x2="430" y2="200" /><line x1="422" y1="152" x2="422" y2="198" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.Q && <line x1="150" y1="140" x2="120" y2="96" />}
+  </g>
+  {l.v && <g stroke="#b93a0a" stroke-width="2.5" fill="none"><line x1="300" y1="70" x2="364" y2="70" marker-end="url(#af)" /></g>}
+  <g class="sym"><Sym s={l.d} x={404} y={140} /></g>
+  <g class="sym load"><Sym s={l.v} x={330} y={58} anchor="middle" /><Sym s={l.Q} x={116} y={90} anchor="end" /></g>
+  <g class="note"><text x="290" y="34">torch</text><text x="60" y="222">plate</text><text x="62" y="128">weld bead</text></g>
+</svg>

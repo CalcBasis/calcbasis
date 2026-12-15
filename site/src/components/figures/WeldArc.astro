@@ -1,0 +1,21 @@
+---
+/** A weld that follows a circular arc in the x-y plane. Slots: r, th1 (start angle), th2 (end angle), L (arc length). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="A weld line that follows part of a circle. The arc has a radius from its centre and runs from a start angle to an end angle, both measured from the x axis.">
+  <Defs />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <line x1="200" y1="190" x2="372" y2="190" marker-end="url(#ah)" /><line x1="200" y1="190" x2="200" y2="30" marker-end="url(#ah)" />
+    <line x1="200" y1="190" x2="303.4" y2="152.4" stroke-dasharray="5 4" /><line x1="200" y1="190" x2="129.3" y2="105.7" stroke-dasharray="5 4" />
+    {l.th1 && <path d="M290 190 A90 90 0 0 0 284.6 159.2" marker-end="url(#ah)" />}
+    {l.th2 && <path d="M250 190 A50 50 0 0 0 167.9 151.7" marker-end="url(#ah)" />}
+  </g>
+  <path d="M303.4 152.4 A110 110 0 0 0 129.3 105.7" fill="none" stroke="#b93a0a" stroke-width="5" />
+  <circle cx="200" cy="190" r="3" fill="#14232b" />
+  <g class="sym"><Sym s={l.r} x={150} y={162} /><Sym s={l.th1} x={296} y={180} /><Sym s={l.th2} x={226} y={136} /></g>
+  <g class="sym load"><Sym s={l.L} x={236} y={70} /></g>
+  <g class="note"><text x="378" y="194">x</text><text x="206" y="36">y</text><text x="176" y="208">centre</text></g>
+</svg>

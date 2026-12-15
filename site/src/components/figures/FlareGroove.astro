@@ -1,0 +1,24 @@
+---
+/** Flare-bevel groove weld between a flat plate and a rounded part. Slots: R (radius of the rounded part), E (effective throat). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="Cross-section of a rounded bar or tube corner lying against a flat plate. The weld fills the flared gap between the flat face and the curved surface; its effective throat is a fraction of the radius.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">
+    <rect x="60" y="24" width="50" height="212" fill="url(#hatch)" />
+    <circle cx="190" cy="135" r="80" fill="url(#hatch)" />
+    <path d="M110 76 L135.7 76 A80 80 0 0 0 110 135 Z" fill="#f6dfd5" />
+  </g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.R && <line x1="190" y1="135" x2="245" y2="191" marker-end="url(#ah)" />}
+    {l.E && <line x1="122" y1="96" x2="168" y2="40" />}
+  </g>
+  {l.E && <line x1="118" y1="78" x2="118" y2="112" stroke="#b93a0a" stroke-width="2" marker-start="url(#af)" marker-end="url(#af)" />}
+  <circle cx="190" cy="135" r="2.5" fill="#14232b" />
+  <g class="sym"><Sym s={l.R} x={222} y={152} /></g>
+  <g class="sym load"><Sym s={l.E} x={172} y={38} /></g>
+  <g class="note"><text x="290" y="130">round bar or</text><text x="290" y="146">tube corner</text><text x="56" y="252">flat plate</text></g>
+</svg>

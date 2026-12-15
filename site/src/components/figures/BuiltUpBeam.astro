@@ -1,0 +1,26 @@
+---
+/** Cross-section of a welded I-beam. Slots: V (shear force), Q (the part whose first moment is taken), a (weld throat), q (shear flow at the weld). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Cross-section of an I-beam built up from two flange plates welded to a web plate. A vertical shear force acts on the section; the welds between flange and web carry the shear flow.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">
+    <rect x="120" y="50" width="200" height="26" fill={l.Q ? '#e9eeed' : 'url(#hatch)'} />
+    <rect x="208" y="76" width="24" height="128" fill="url(#hatch)" />
+    <rect x="120" y="204" width="200" height="26" fill="url(#hatch)" />
+    <path d="M208 76 L196 76 L208 88 Z M232 76 L244 76 L232 88 Z M208 204 L196 204 L208 192 Z M232 204 L244 204 L232 192 Z" fill="#f6dfd5" />
+  </g>
+  <line x1="90" y1="140" x2="350" y2="140" stroke="#56666e" stroke-width="1" stroke-dasharray="14 4 2 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.a && <line x1="240" y1="198" x2="286" y2="176" />}
+    {l.Q && <line x1="300" y1="56" x2="346" y2="36" />}
+    {l.q && <line x1="198" y1="82" x2="150" y2="106" />}
+  </g>
+  {l.V && <g stroke="#b93a0a" stroke-width="2.5" fill="none"><line x1="220" y1="6" x2="220" y2="46" marker-end="url(#af)" /></g>}
+  <g class="sym"><Sym s={l.a} x={290} y={178} /><Sym s={l.Q} x={350} y={38} /></g>
+  <g class="sym load"><Sym s={l.V} x={230} y={24} /><Sym s={l.q} x={146} y={116} anchor="end" /></g>
+  <g class="note"><text x="354" y="144">neutral axis</text><text x="120" y="250">flange</text><text x="240" y="132">web</text></g>
+</svg>
