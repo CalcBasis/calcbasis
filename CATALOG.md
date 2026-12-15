@@ -3321,7 +3321,7 @@ Related: `mechanical/B-28`, `mechanical/B-29`, `mechanical/B-601`, `mechanical/B
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#115](https://github.com/CalcBasis/calcbasis/pull/115))
 
 ## mechanical/B-601
 
@@ -3384,7 +3384,7 @@ Related: `mechanical/B-28`, `mechanical/B-29`, `mechanical/B-600`, `mechanical/B
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#115](https://github.com/CalcBasis/calcbasis/pull/115))
 
 ## mechanical/B-700
 
