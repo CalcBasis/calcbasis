@@ -1,0 +1,9 @@
+---
+// Links to the issues and pull requests behind a change.
+import type { Change } from '../../lib/catalog';
+interface Props { refs?: Change['references'] }
+const { refs = [] } = Astro.props;
+---
+{refs.length === 0 ? '–' : refs.map((r, i) => (
+  <>{i > 0 && ', '}<a href={r.url} aria-label={`${r.type === 'issue' ? 'Issue' : 'Pull request'} ${r.number} on GitHub`}>{r.type === 'issue' ? 'Issue' : 'PR'}&nbsp;#{r.number}</a></>
+))}

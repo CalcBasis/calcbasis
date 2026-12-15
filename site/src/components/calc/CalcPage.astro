@@ -2,12 +2,13 @@
 import 'katex/dist/katex.min.css';
 import Base from '../../layouts/Base.astro';
 import Crumbs from './Crumbs.astro';
+import ChangeRefs from './ChangeRefs.astro';
 import Figure from '../figures/Figure.astro';
 import { FIGURES } from '../../lib/figures';
 import { GITHUB_REPO } from '../../i18n';
 import {
   type Calculation, type Param, DOMAINS, groups, domainOf, shortId, generatedFor, groupUrl, calcUrl, byId,
-  tex, unit, num, quantity, plainSymbol, isOpen, inGroup, hasPage, metaTitle, metaDescription, rangeText, KIND, LICENSE, date, linkIds, firstSentence,
+  tex, unit, num, quantity, plainSymbol, isOpen, inGroup, hasPage, metaTitle, metaDescription, rangeText, KIND, LICENSE, CHANGE_KIND, date, linkIds, firstSentence,
 } from '../../lib/catalog';
 
 interface Props { calc: Calculation }
@@ -28,6 +29,7 @@ const anyValue = (x: unknown): string[] => {
 const tolerance = (r: { rel_tol?: number; abs_tol?: number; unit?: string }) => (r.rel_tol !== undefined ? `within ${num(r.rel_tol * 100)} %` : r.abs_tol !== undefined ? `within ${num(r.abs_tol)}${r.unit ? ' ' + unit(r.unit) : ''}` : '');
 const outDesc = (k: string) => (calc.outputs ?? []).concat(calc.intermediates ?? []).find((p) => p.name === k)?.description ?? k;
 const fig = FIGURES[calc.id];
+const changes = calc.changes ?? [];
 if (fig) {
   // A figure may only carry symbols that this calculation defines.
   const known = new Set([...(calc.inputs ?? []), ...(calc.outputs ?? [])].map((p) => plainSymbol(p.symbol_latex)).filter(Boolean));
@@ -85,7 +87,7 @@ const sections = [
   ['formulas', 'Formulas'], ['inputs', 'Inputs'], ['outputs', 'Outputs'], ['scope', 'Scope and limits'],
   ['example', open ? 'Worked example' : published.length > 1 ? 'Published cases' : 'Published case'], ['verification', 'Verification'], ['sources', 'Sources'], ['call', 'Call it'],
   ...(related.length ? [['related', 'Related calculations']] : []),
-  ['versions', 'Versions and errata'],
+  ['versions', 'Change history'],
 ];
 const n = (key: string) => String(sections.findIndex((s) => s[0] === key) + 1).padStart(2, '0');
 
@@ -370,8 +372,32 @@ const graph = [
       )}
 
       <section id="versions">
-        <h2><span class="n">{n('versions')}</span>Versions and errata</h2>
-        <p class="measure">Available versions: {(calc.available_versions ?? []).join(', ')}. Confirmed errors in released calculations are listed in the <a href="/errata/">errata log</a>. Found a problem? <a href={`${GITHUB_REPO}/issues/new/choose`}>Report it on GitHub</a>.</p>
+        <h2><span class="n">{n('versions')}</span>Change history</h2>
+        <p class="measure">Every change to this calculation is recorded here: what changed, why, and whether results changed. Current version {calc.version}; available versions: {(calc.available_versions ?? []).join(', ')}. A result carries the version it was computed with.</p>
+        {changes.length > 0 && (
+          <div class="scroll">
+            <table class="t changes">
+              <thead><tr><th scope="col">Date</th><th scope="col">Version</th><th scope="col">Type</th><th scope="col">What changed</th><th scope="col">Reference</th></tr></thead>
+              <tbody>
+                {changes.map((ch) => (
+                  <tr>
+                    <td class="nowrap">{date(ch.date)}</td>
+                    <td class="mono">{ch.version ?? '–'}</td>
+                    <td><span class:list={['kind', ch.kind]}>{CHANGE_KIND[ch.kind ?? ''] ?? 'Change'}</span>{ch.erratum && <span class="small block mono">{ch.erratum}</span>}</td>
+                    <td>
+                      <span set:html={linkIds(ch.summary, domain)} />
+                      {ch.reason && <span class="small block">Why: <Fragment set:html={linkIds(ch.reason, domain)} /></span>}
+                      {ch.effect_on_results && <span class="small block">Effect on results: {ch.effect_on_results}</span>}
+                      {ch.reported_by && <span class="small block">Reported by {ch.reported_by}</span>}
+                    </td>
+                    <td class="nowrap"><ChangeRefs refs={ch.references} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <p class="measure after">Confirmed errors are also listed in the <a href="/errata/">errata log</a>, and changes to all calculations in the <a href="/changelog/">changelog</a>. Found a problem? <a href={`${GITHUB_REPO}/issues/new/choose`}>Report it on GitHub</a>.</p>
       </section>
 
       <nav class="pager" aria-label={`More in ${group.name}`}>

@@ -1,0 +1,91 @@
+---
+// The public changelog: every change of every calculation and of the engine, from catalog.json.
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/calc/Crumbs.astro';
+import ChangeRefs from '../components/calc/ChangeRefs.astro';
+import { allChanges, engineChanges, calcUrl, shortId, domainOf, date, linkIds, CHANGE_KIND } from '../lib/catalog';
+import { GITHUB_REPO } from '../i18n';
+const description = 'Every change to a CalcBasis calculation and to the engine: what changed, why, whether results changed, and the issue or pull request behind it.';
+const days = [...new Set(allChanges.map((x) => x.change.date))];
+const corrections = allChanges.filter((x) => x.change.kind === 'correction').length;
+const newest = [...days, ...engineChanges.map((c) => c.date)].sort().at(-1);
+---
+<Base title="Changelog: every change to the calculations | CalcBasis" description={description} path="/changelog/" graph={[]} modified={newest}>
+  <Crumbs items={[{ name: 'Changelog' }]} />
+  <h1 class="calc-title">Changelog</h1>
+  <p class="calc-lead">Every change to a calculation is recorded: the version, the date, what changed and why, and the issue or pull request behind it. A result carries the calculation version it was computed with, so it can always be matched to an entry here.</p>
+  <ul class="stats">
+    <li><b>{allChanges.length}</b><span>entries</span></li>
+    <li><b>{new Set(allChanges.map((x) => x.calc.id)).size}</b><span>calculations</span></li>
+    <li><b>{corrections}</b><span>corrections</span></li>
+    <li><b>{newest ? date(newest) : '–'}</b><span>last change</span></li>
+  </ul>
+
+  <section class="list-section">
+    <h2 class="h-small">How to read an entry</h2>
+    <ul class="list">
+      <li><b>Added</b>: the first release of a calculation.</li>
+      <li><b>Correction</b>: a confirmed error was fixed. Results of the affected versions were wrong; the entry says by how much and for which inputs, and it is also listed in the <a href="/errata/">errata log</a>.</li>
+      <li><b>Change</b>: the method, a limit, a default or the outputs changed on purpose. The version number goes up and the entry says whether results differ.</li>
+      <li><b>Verification</b>: a verification case was added. Results are unchanged.</li>
+      <li><b>Maintenance</b>: the code was reorganised. Results are unchanged.</li>
+    </ul>
+    <p class="measure">A calculation whose definition changes without a new version and an entry here does not pass the automated checks. The same history is kept in the repository as <a href={`${GITHUB_REPO}/blob/main/CHANGELOG.md`}>CHANGELOG.md</a> and in <a href={`${GITHUB_REPO}/blob/main/catalog.json`}>catalog.json</a>; this page is built from them.</p>
+  </section>
+
+  <section class="list-section">
+    <h2 class="h-small">Calculations</h2>
+    {days.map((day) => (
+      <>
+        <h3 class="day">{date(day)}</h3>
+        <div class="scroll">
+          <table class="t changes">
+            <thead><tr><th scope="col">Calculation</th><th scope="col">Version</th><th scope="col">Type</th><th scope="col">What changed</th><th scope="col">Reference</th></tr></thead>
+            <tbody>
+              {allChanges.filter((x) => x.change.date === day).map(({ calc, change: ch }) => (
+                <tr>
+                  <td><span class="mono small ink">{shortId(calc)}</span><span class="block">{calcUrl(calc) ? <a href={calcUrl(calc)}>{calc.name}</a> : calc.name}</span></td>
+                  <td class="mono">{ch.version ?? '–'}</td>
+                  <td><span class:list={['kind', ch.kind]}>{CHANGE_KIND[ch.kind ?? ''] ?? 'Change'}</span>{ch.erratum && <span class="small block mono">{ch.erratum}</span>}</td>
+                  <td>
+                    <span set:html={linkIds(ch.summary, domainOf(calc))} />
+                    {ch.reason && <span class="small block">Why: <Fragment set:html={linkIds(ch.reason, domainOf(calc))} /></span>}
+                    {ch.effect_on_results && <span class="small block">Effect on results: {ch.effect_on_results}</span>}
+                    {ch.reported_by && <span class="small block">Reported by {ch.reported_by}</span>}
+                  </td>
+                  <td class="nowrap"><ChangeRefs refs={ch.references} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    ))}
+  </section>
+
+  {engineChanges.length > 0 && (
+    <section class="list-section">
+      <h2 class="h-small">Engine and service</h2>
+      <p class="measure">Changes that are not tied to one calculation: the catalog, the tools an agent calls, and how results are reported.</p>
+      <div class="scroll">
+        <table class="t changes">
+          <thead><tr><th scope="col">Date</th><th scope="col">What changed</th><th scope="col">Reference</th></tr></thead>
+          <tbody>
+            {engineChanges.map((ch) => (
+              <tr>
+                <td class="nowrap">{date(ch.date)}</td>
+                <td>{ch.summary}{ch.reason && <span class="small block">Why: {ch.reason}</span>}</td>
+                <td class="nowrap"><ChangeRefs refs={ch.references} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  <section class="list-section">
+    <h2 class="h-small">Report a problem</h2>
+    <p class="measure">If a result, a formula, a limit or a source looks wrong, <a href={`${GITHUB_REPO}/issues/new/choose`}>open an issue on GitHub</a>. A confirmed error is fixed, and the fix is recorded here with a link to the report.</p>
+  </section>
+</Base>

@@ -22,7 +22,7 @@
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Axial stiffness of a bolt and of the parts it clamps, and the load factor Φ: the share of an external axial load that is added to the bolt force (the rest unloads the clamped parts). The clamped parts are modelled by two 30° pressure cones that meet at mid-grip, layer by layer, so parts of different materials and washers are handled. Covers through-bolted joints and screws in tapped holes. Φ is the input bolt_load_fraction of mechanical/B-05 and load_factor of mechanical/B-06 and B-08.",
-      "review_status": "pending_engineering_review",
+      "review_status": "community_verification",
       "inputs": [
         {
           "name": "nominal_diameter",
@@ -386,6 +386,16 @@
       "slug": "b-04-joint-stiffness-load-factor",
       "guidance": "Use this to find how an external axial load is shared between the bolt and the clamped parts: it returns the bolt stiffness, the stiffness of the clamped parts and the load factor. That load factor is an input of mechanical/B-05. It is part of the hosted service.",
       "updated": "2026-12-14T22:23:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "16576da93db61c4d",
       "featured_case": "B-04-P1",
       "featured_cases": [
         {
@@ -468,7 +478,7 @@
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Checks one preloaded bolt location of a friction-grip joint with the lowest preload expected in service: residual clamp force under the external axial load, safety against the joint faces opening, and safety against slipping under a transverse load carried by friction. Optionally returns the minimum preload needed for required safety factors. Loads are per bolt; get them from mechanical/B-09 for a bolt group.",
-      "review_status": "pending_engineering_review",
+      "review_status": "community_verification",
       "inputs": [
         {
           "name": "minimum_preload",
@@ -772,6 +782,16 @@
       "slug": "b-06-separation-and-slip",
       "guidance": "Use this to check that a preloaded joint stays closed under the axial load and does not slip under the transverse load, using the lowest preload that can occur. It is part of the hosted service. For the lowest preload itself see mechanical/B-03.",
       "updated": "2026-12-14T21:16:54+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "8289995a3f4beb2e",
       "featured_case": "B-06-P1",
       "featured_cases": [
         {
@@ -891,7 +911,7 @@
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Fatigue check of one preloaded bolt whose external axial load varies between a minimum and a maximum: alternating stress amplitude and mean stress on the thread stress area, compared with a permissible amplitude (supplied, or from the VDI 2230 guide formula for rolled threads, also for a finite number of cycles) and/or with the Goodman line for a constant preload using a supplied endurance strength. At least one of the two criteria must be requested.",
-      "review_status": "pending_engineering_review",
+      "review_status": "community_verification",
       "inputs": [
         {
           "name": "preload",
@@ -1267,6 +1287,16 @@
       "slug": "b-08-bolt-fatigue",
       "guidance": "Use this when the external load on a preloaded bolt varies in service: it compares the stress amplitude in the bolt with what the thread can endure. It is part of the hosted service. It needs the load factor from mechanical/B-04.",
       "updated": "2026-12-14T22:23:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "716b7813fc5ba14b",
       "featured_case": "B-08-P1",
       "featured_cases": [
         {
@@ -1399,7 +1429,7 @@
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Forces on the individual bolts of a pattern of identical bolts under a general eccentric load (three force components and three moments, acting at any point): shear from the in-plane forces and from the twisting moment about the centroid, and axial force from the load normal to the joint and from the tilting moments. Returns the most highly loaded bolt in shear and in tension. Elastic method with a rigid plate; the results are the per-bolt loads for mechanical/B-05, B-06 and B-08.",
-      "review_status": "pending_engineering_review",
+      "review_status": "community_verification",
       "inputs": [
         {
           "name": "bolts",
@@ -1771,6 +1801,16 @@
       "slug": "b-09-bolt-group-loads",
       "guidance": "Use this to find the force on each bolt of a pattern under a load that does not pass through its centre, by the elastic method. Then check the most loaded bolt with mechanical/B-12, B-18 or B-19. It is part of the hosted service.",
       "updated": "2026-12-14T21:16:54+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "8cc67e62899dd930",
       "featured_case": "B-09-P1",
       "featured_cases": [
         {
@@ -1991,7 +2031,7 @@
       "tier": "cloud",
       "availability": "hosted",
       "summary": "How much the preload of a bolted joint changes after tightening: the loss from embedding (plastic flattening of the contact surfaces by a given amount) and the gain or loss when bolt and clamped parts expand differently at service temperature. Both follow from the elastic resilience of the joint, so a stiff, short joint loses more. Needs bolt and member stiffness from mechanical/B-04. Give the embedding amount, the thermal data, or both.",
-      "review_status": "pending_engineering_review",
+      "review_status": "community_verification",
       "inputs": [
         {
           "name": "bolt_stiffness",
@@ -2291,6 +2331,16 @@
       "slug": "b-13-preload-loss-in-service",
       "guidance": "Use this to estimate how much preload a joint loses after tightening through embedding of the surfaces, and how it changes when bolt and parts warm up differently. It is part of the hosted service. Subtract the loss before checking clamping and slip.",
       "updated": "2026-12-14T22:23:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "827aba3588b31369",
       "featured_case": "B-13-V1",
       "featured_cases": [
         {
@@ -2355,7 +2405,7 @@
       "tier": "cloud",
       "availability": "hosted",
       "summary": "One-call verification of a single-bolt, concentrically loaded joint with an ISO metric bolt, in the step sequence of a systematic bolted-joint calculation: thread geometry, bolt and member stiffness and load factor, highest and lowest assembly preload from the tightening torque and tightening factor, preload change by embedding and temperature, as-tightened stress, working stress and yield safety, residual clamp force with safety against opening and slipping, fatigue of the thread, and surface pressure under the head. Each step equals the corresponding single calculation (B-01, B-02-long, B-04, B-05, B-06, B-08, B-13).",
-      "review_status": "pending_engineering_review",
+      "review_status": "community_verification",
       "inputs": [
         {
           "name": "nominal_diameter",
@@ -3268,6 +3318,16 @@
       "slug": "b-14-bolted-joint-check",
       "guidance": "Use this for a complete check of one concentrically loaded preloaded bolt in a single call: tightening, stiffness, working stress, clamping, fatigue and preload loss together. It is part of the hosted service. Use the single calculations when only one of these questions is open.",
       "updated": "2026-12-14T22:23:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "ec312300cd363a0b",
       "featured_case": "B-14-P1",
       "featured_cases": [
         {
@@ -3365,7 +3425,7 @@
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Prying force on the bolts of a tension connection made through a flexible flange (T-stub, hanger, end plate strip or angle): the flange bends, its tip bears on the support and levers extra tension into the bolts. Returns the tension available per bolt for the given flange thickness, the prying force and total bolt force at the applied load, the smallest flange thickness that works with prying, and the thickness at which prying disappears. Method of the AISC manual, for LRFD or ASD.",
-      "review_status": "pending_engineering_review",
+      "review_status": "community_verification",
       "inputs": [
         {
           "name": "bolt_tension",
@@ -3699,6 +3759,16 @@
       "slug": "b-30-prying-action",
       "guidance": "Use this when bolts are loaded in tension through a flange that can bend, such as a T-stub hanger or an angle: it gives the extra bolt force from prying and the flange thickness needed. It is part of the hosted service. For the tension strength of the bolt itself use mechanical/B-19 or B-05.",
       "updated": "2026-12-15T04:41:30+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "dc377c6a9531e68f",
       "featured_case": "B-30-P1",
       "featured_cases": [
         {
@@ -3876,7 +3946,7 @@
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Ultimate strength of a bolt group loaded in its own plane by an eccentric force, by the instantaneous centre of rotation method used in structural steel design: the coefficient C such that the strength of the group is C times the shear strength of one bolt. The non-linear load-deformation behaviour of the bolts is used, so the result is higher (less conservative) than the elastic method of mechanical/B-09. Works for any pattern of identical bolts and any load direction; also returns the elastic coefficient for comparison.",
-      "review_status": "pending_engineering_review",
+      "review_status": "community_verification",
       "inputs": [
         {
           "name": "bolts",
@@ -4173,6 +4243,16 @@
       "slug": "b-31-bolt-group-instantaneous-centre",
       "guidance": "Use this for the ultimate strength of a bolt group loaded in its plane by an eccentric force, as in structural steel design: it returns the coefficient C of the instantaneous-centre method. It is part of the hosted service. For the elastic bolt forces, slip-critical joints, fatigue or out-of-plane moments use mechanical/B-09.",
       "updated": "2026-12-15T04:41:30+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "f3fbb7d64bfdacdc",
       "featured_case": "B-31-P1",
       "featured_cases": [
         {
@@ -4319,7 +4399,7 @@
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Single-bolt joint in which the bolt axis and the line of action of the working load are offset from the axis of symmetry of the clamped parts, by the method of VDI 2230: the load factor with the bending resilience of the clamped body, the clamp load needed to prevent one-sided opening of the interface, the minimum preload that follows, and the tensile stress in the bolt including the additional bending stress, with its amplitude for the fatigue check. Complements mechanical/B-14, which covers the concentric joint.",
-      "review_status": "pending_engineering_review",
+      "review_status": "community_verification",
       "inputs": [
         {
           "name": "bolt_stiffness",
@@ -4803,7 +4883,17 @@
       "group": "bolted-joints",
       "slug": "b-32-eccentric-bolted-joint",
       "guidance": "Use this when the bolt or the working load is offset from the centre of the clamped parts, as in flanged covers, bearing caps and brackets: it gives the higher load factor, the preload needed to keep the interface from opening on one side and the bolt stress with bending. It is part of the hosted service. For a concentric joint use mechanical/B-14; for thin flexible flanges B-30.",
-      "updated": "2026-12-15T05:48:19+00:00",
+      "updated": "2026-12-15T05:50:20+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "e7cdfa2a68eb1f27",
       "featured_case": "B-32-V1",
       "featured_cases": [
         {
@@ -4924,7 +5014,7 @@
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Required bolt load and bolt area of a flange joint with a ring gasket inside the bolt circle, by the method of ASME Section VIII Division 1 Appendix 2: effective gasket width and gasket reaction diameter, bolt load for operating conditions (pressure end force plus the load that keeps the gasket tight, from the gasket factor m) and for gasket seating (from the seating stress y), required bolt area, and, with the actual bolting, the flange design bolt load and a gasket crushing check. The gasket factors m and y are inputs.",
-      "review_status": "pending_engineering_review",
+      "review_status": "community_verification",
       "inputs": [
         {
           "name": "gasket_outer_diameter",
@@ -5250,7 +5340,17 @@
       "group": "bolted-joints",
       "slug": "b-33-gasketed-flange-bolt-load",
       "guidance": "Use this for the bolt load and bolt area of a pressure flange with a ring gasket, by the ASME Appendix 2 rules with gasket factors m and y. It is part of the hosted service. It does not check the flange itself; for the tightening torque of the resulting bolt load use mechanical/B-02-long.",
-      "updated": "2026-12-15T05:48:19+00:00",
+      "updated": "2026-12-15T05:50:20+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "aaa1cbe05ca3aff3",
       "featured_case": "B-33-V1",
       "featured_cases": [
         {
@@ -5345,13 +5445,757 @@
       ]
     },
     {
+      "id": "mechanical/B-34",
+      "name": "Bolt group in bending with a compression zone",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Bolt tensions in a bracket, end plate or base plate that is bent about an axis parallel to its bolt rows, when the plate bears on the support on the compression side: finds the neutral axis from the balance of the bearing area and the bolts in tension, then the tension in the most loaded bolt, the edge bearing pressure and the total tension. Also returns the bolt tension of the simpler method with the neutral axis at the centroid of the bolts, for comparison.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "rows",
+          "description": "Bolt rows, one line per row: distance of the row from the compression edge of the plate (the edge the plate turns about), and the number of bolts in the row. Results refer to rows by line number, starting at 1.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "distance",
+              "description": "Distance of the row from the compression edge.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "hard_max": 100000.0,
+                "unit": "mm"
+              }
+            },
+            {
+              "name": "bolts",
+              "description": "Number of bolts in the row.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100.0,
+                "unit": "1"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 100
+        },
+        {
+          "name": "bolt_area",
+          "description": "Tensile stress area of one bolt (all bolts identical).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_s",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000.0,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{s}"
+        },
+        {
+          "name": "plate_width",
+          "description": "Width of the bearing area of the plate, measured parallel to the bolt rows.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "moment",
+          "description": "Bending moment on the connection about an axis parallel to the bolt rows.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000000.0,
+            "unit": "N*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "shear_force",
+          "description": "Optional. Shear force in the plane of the plate; shared equally by all bolts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "N",
+          "range": {
+            "hard_min": -1000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000.0,
+            "unit": "N"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "bearing_strength",
+          "description": "Optional. Permissible bearing pressure of the support; a warning is given when the edge pressure exceeds it.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "max_bolt_tension",
+          "description": "Tension in a bolt of the row farthest from the compression edge.",
+          "unit": "N",
+          "symbol": "F_t,max",
+          "symbol_latex": "F_{t,\\max}"
+        },
+        {
+          "name": "critical_row",
+          "description": "Line number of the row with the largest bolt tension.",
+          "unit": "1"
+        },
+        {
+          "name": "neutral_axis_depth",
+          "description": "Depth of the compression zone from the compression edge.",
+          "unit": "mm",
+          "symbol": "c",
+          "symbol_latex": "c"
+        },
+        {
+          "name": "max_bearing_pressure",
+          "description": "Bearing pressure at the compression edge.",
+          "unit": "MPa",
+          "symbol": "p_max",
+          "symbol_latex": "p_{\\max}"
+        },
+        {
+          "name": "total_tension",
+          "description": "Sum of all bolt tensions; equals the bearing resultant.",
+          "unit": "N",
+          "symbol": "ΣF_t",
+          "symbol_latex": "\\mathrm{ΣF}_{t}"
+        },
+        {
+          "name": "shear_per_bolt",
+          "description": "Shear force per bolt (when shear_force is given).",
+          "unit": "N",
+          "symbol": "F_v",
+          "symbol_latex": "F_{v}"
+        },
+        {
+          "name": "max_tension_centroid_method",
+          "description": "Largest bolt tension when all bolts act about the centroid of the bolt group, without bearing (two or more rows).",
+          "unit": "N",
+          "symbol": "F_t,cg",
+          "symbol_latex": "F_{t,\\mathrm{cg}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "second_moment",
+          "description": "Second moment of the cracked section about the neutral axis.",
+          "unit": "mm**4",
+          "symbol": "I",
+          "symbol_latex": "I"
+        },
+        {
+          "name": "bolts_in_tension",
+          "description": "Number of bolts above the neutral axis.",
+          "unit": "1",
+          "symbol": "n_t",
+          "symbol_latex": "n_{t}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "b·c²/2 = Σ n_i·A_s·(y_i − c)   over the rows with y_i > c   (position of the neutral axis)",
+          "latex": "\\frac{b\\, c^2}{2} = \\sum_{y_i > c} n_i\\, A_s\\, (y_i - c)"
+        },
+        {
+          "text": "I = b·c³/3 + Σ n_i·A_s·(y_i − c)²",
+          "latex": "I = \\frac{b\\, c^3}{3} + \\sum_{y_i > c} n_i\\, A_s\\, (y_i - c)^2"
+        },
+        {
+          "text": "F_t,i = M·(y_i − c)·A_s / I;   F_t,max at the row farthest from the compression edge",
+          "latex": "F_{t,i} = \\frac{M\\, (y_i - c)\\, A_s}{I}; \\quad F_{t,max} \\text{ at the row farthest from the compression edge}"
+        },
+        {
+          "text": "p_max = M·c / I;   ΣF_t = p_max·b·c/2",
+          "latex": "p_{max} = \\frac{M\\, c}{I}; \\quad \\sum F_t = \\frac{p_{max}\\, b\\, c}{2}"
+        },
+        {
+          "text": "F_v = V / n",
+          "latex": "F_v = \\frac{V}{n}"
+        },
+        {
+          "text": "F_t,cg = M·(y_max − y_cg) / Σ n_i·(y_i − y_cg)²   (all bolts about their centroid, for comparison)",
+          "latex": "F_{t,cg} = \\frac{M\\, (y_{max} - y_{cg})}{\\sum n_i\\, (y_i - y_{cg})^2} \\quad \\text{(all bolts about their centroid, for comparison)}"
+        }
+      ],
+      "assumptions": [
+        "The plate is rigid and stays plane; strains vary linearly over its depth (elastic distribution).",
+        "The bearing area is a rectangle of the given width from the compression edge to the neutral axis; bolts and bearing have the same modulus, so the bolt area is not transformed.",
+        "Bolts are not preloaded (snug-tight), or the preload has been overcome: bolts below the neutral axis carry no tension."
+      ],
+      "limitations": [
+        "Moment about one axis only, without axial force. For a general pattern with forces and moments in all directions and no bearing use mechanical/B-09.",
+        "Preloaded joints that stay closed behave differently: the moment changes the bolt force only by the load factor share; see mechanical/B-05 and mechanical/B-14.",
+        "Prying from a flexible plate is not included (mechanical/B-30). The bolt strength check itself is in mechanical/B-18, B-19 or B-22.",
+        "A T-shaped or otherwise non-rectangular bearing area is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Neutral axis method for bolted bracket and end-plate connections in bending (as taught in steel design textbooks, for example Salmon, Johnson and Malhas, Steel Structures: Design and Behavior, chapter on connections)",
+          "license_status": "method_cited",
+          "note": "Textbook method, restated in our own words. No text, figures or tables are reproduced."
+        },
+        {
+          "title": "Statics of a rigid body on elastic supports (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Derived from equilibrium and a linear force distribution; see the formulas listed with the calculation."
+        }
+      ],
+      "related": [
+        "mechanical/B-09",
+        "mechanical/B-18",
+        "mechanical/B-30",
+        "mechanical/B-35"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        }
+      },
+      "group": "bolted-joints",
+      "slug": "b-34-bolt-group-compression-zone",
+      "guidance": "Use this for a bracket, end plate or base plate with snug-tight bolts that is bent so that one edge bears on the support: it finds the neutral axis and the tension in the top bolts. It is part of the hosted service. For forces and moments in all directions without bearing use mechanical/B-09; for a round flange use mechanical/B-35.",
+      "updated": "2026-12-15T06:06:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "3678113e79462f35",
+      "featured_case": "B-34-V1",
+      "featured_cases": [
+        {
+          "id": "B-34-V1",
+          "title": "Bracket with four rows of two M20 bolts",
+          "kind": "hand_calculation",
+          "source": "Hand calculation. With all rows active c = (−245×8 + √((245×8)² + 2×200×245×1600))/200 = 53.57 mm, which is above the first row at 50 mm, so that row is dropped: c = (−245×6 + √((245×6)² + 2×200×245×1500))/200 = 53.716 mm. I = 200×53.716³/3 + 2×245×(96.284² + 196.284² + 296.284²) = 7.6768·10⁷ mm⁴. F_t,max = 60·10⁶ × 296.284 × 245/I = 56 734 N; p_max = 60·10⁶ × 53.716/I = 41.98 MPa. Centroid method: 60·10⁶ × 150/(2×(150² + 50² + 50² + 150²)) = 90 000 N.",
+          "inputs": {
+            "rows": [
+              {
+                "distance": {
+                  "value": 50,
+                  "unit": "mm"
+                },
+                "bolts": 2
+              },
+              {
+                "distance": {
+                  "value": 150,
+                  "unit": "mm"
+                },
+                "bolts": 2
+              },
+              {
+                "distance": {
+                  "value": 250,
+                  "unit": "mm"
+                },
+                "bolts": 2
+              },
+              {
+                "distance": {
+                  "value": 350,
+                  "unit": "mm"
+                },
+                "bolts": 2
+              }
+            ],
+            "bolt_area": {
+              "value": 245,
+              "unit": "mm**2"
+            },
+            "plate_width": {
+              "value": 200,
+              "unit": "mm"
+            },
+            "moment": {
+              "value": 60,
+              "unit": "kN*m"
+            },
+            "shear_force": {
+              "value": 80,
+              "unit": "kN"
+            }
+          },
+          "expect": {
+            "warnings": [
+              "rows_in_compression_zone"
+            ],
+            "results": {
+              "neutral_axis_depth": {
+                "value": 53.715723,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "max_bolt_tension": {
+                "value": 56734.205,
+                "unit": "N",
+                "rel_tol": 1e-07
+              },
+              "critical_row": {
+                "value": 4,
+                "rel_tol": 1e-12
+              },
+              "max_bearing_pressure": {
+                "value": 41.982829,
+                "unit": "MPa",
+                "rel_tol": 1e-07
+              },
+              "total_tension": {
+                "value": 225513.8,
+                "unit": "N",
+                "rel_tol": 1e-07
+              },
+              "shear_per_bolt": {
+                "value": 10000,
+                "unit": "N",
+                "rel_tol": 1e-12
+              },
+              "max_tension_centroid_method": {
+                "value": 90000,
+                "unit": "N",
+                "rel_tol": 1e-12
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/B-35",
+      "name": "Bolt circle under moment, axial force, torque and shear",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Forces on the bolts of a circular flange with equally spaced bolts from external loads: the largest and smallest axial bolt force from a bending moment and an axial force, and the largest bolt shear from a torque and a transverse force. With the gasket reaction diameter it also converts moment and axial force to the equivalent pressure used to check a pressure flange for external loads.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bolt_count",
+          "description": "Number of bolts, equally spaced on the bolt circle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "bolt_circle_diameter",
+          "description": "Diameter of the bolt circle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "bending_moment",
+          "description": "Optional. Bending moment on the joint (its sign is ignored).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "N*m",
+          "range": {
+            "hard_min": -10000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10000000000.0,
+            "unit": "N*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "axial_force",
+          "description": "Optional. Axial force on the joint; positive pulls the flanges apart.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "N",
+          "range": {
+            "hard_min": -10000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10000000000.0,
+            "unit": "N"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "torque",
+          "description": "Optional. Torque about the flange axis (its sign is ignored).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": -10000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10000000000.0,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "shear_force",
+          "description": "Optional. Transverse force (its sign is ignored).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "N",
+          "range": {
+            "hard_min": -10000000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10000000000.0,
+            "unit": "N"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "gasket_reaction_diameter",
+          "description": "Optional. Diameter at the gasket load reaction, G; when given, the equivalent pressure is returned.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "pressure",
+          "description": "Optional. Internal design pressure, added to the equivalent pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "max_bolt_tension",
+          "description": "Largest axial bolt force from the external loads.",
+          "unit": "N",
+          "symbol": "F_b,max",
+          "symbol_latex": "F_{b,\\max}"
+        },
+        {
+          "name": "min_bolt_force",
+          "description": "Smallest axial bolt force (negative on the compression side).",
+          "unit": "N",
+          "symbol": "F_b,min",
+          "symbol_latex": "F_{b,\\min}"
+        },
+        {
+          "name": "max_bolt_shear",
+          "description": "Largest bolt shear, with torque and force shear added.",
+          "unit": "N",
+          "symbol": "F_v,max",
+          "symbol_latex": "F_{v,\\max}"
+        },
+        {
+          "name": "equivalent_pressure",
+          "description": "Pressure equivalent to moment and axial tension.",
+          "unit": "MPa",
+          "symbol": "P_eq",
+          "symbol_latex": "P_{\\mathrm{eq}}"
+        },
+        {
+          "name": "total_pressure",
+          "description": "Design pressure plus equivalent pressure.",
+          "unit": "MPa",
+          "symbol": "P_tot",
+          "symbol_latex": "P_{\\mathrm{tot}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "tension_from_moment",
+          "description": "4·M/(n·D).",
+          "unit": "N",
+          "symbol": "F_M",
+          "symbol_latex": "F_{M}"
+        },
+        {
+          "name": "tension_from_axial",
+          "description": "F/n.",
+          "unit": "N",
+          "symbol": "F_F",
+          "symbol_latex": "F_{F}"
+        },
+        {
+          "name": "shear_from_torque",
+          "description": "2·T/(n·D).",
+          "unit": "N",
+          "symbol": "F_T",
+          "symbol_latex": "F_{T}"
+        },
+        {
+          "name": "shear_from_force",
+          "description": "V/n.",
+          "unit": "N",
+          "symbol": "F_V",
+          "symbol_latex": "F_{V}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_M = 4·M / (n·D)   (from Σ y² = n·D²/8 for n ≥ 3 equally spaced bolts, bolt at y = D/2)",
+          "latex": "F_M = \\frac{4 M}{n D} \\quad \\left(\\sum y^2 = \\frac{n D^2}{8} \\text{ for } n \\ge 3 \\text{ equally spaced bolts}\\right)"
+        },
+        {
+          "text": "F_b,max = F/n + F_M;   F_b,min = F/n − F_M",
+          "latex": "F_{b,max} = \\frac{F}{n} + F_M; \\quad F_{b,min} = \\frac{F}{n} - F_M"
+        },
+        {
+          "text": "F_T = 2·T / (n·D);   F_V = V / n;   F_v,max = F_T + F_V",
+          "latex": "F_T = \\frac{2 T}{n D}; \\quad F_V = \\frac{V}{n}; \\quad F_{v,max} = F_T + F_V"
+        },
+        {
+          "text": "P_eq = 16·M / (π·G³) + 4·F / (π·G²);   P_tot = P + P_eq",
+          "latex": "P_{eq} = \\frac{16 M}{\\pi G^3} + \\frac{4 F}{\\pi G^2}; \\quad P_{tot} = P + P_{eq}"
+        }
+      ],
+      "assumptions": [
+        "Rigid flanges; the bolt forces vary linearly with the distance from the bending axis through the centre of the bolt circle.",
+        "A bolt is taken to lie at the point farthest from the bending axis, and the torque shear and force shear are taken to act in the same direction on one bolt. Both are on the safe side.",
+        "These are the forces from the external loads. In a preloaded joint only the load factor share of them is added to the bolt preload (mechanical/B-05)."
+      ],
+      "limitations": [
+        "Joints without preload that bear on the compression side (base plates, snug-tight flanges): the neutral axis is not at the centre; for rectangular patterns use mechanical/B-34.",
+        "The equivalent pressure method is a convention for pressure flange checks; it is known to be conservative. It does not check the flange or the gasket: use mechanical/B-33 with P_tot.",
+        "Fewer than three bolts and unequal spacing are not covered (mechanical/B-09)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Statics of a rigid body on elastic supports (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Derived from equilibrium and a linear force distribution; see the formulas listed with the calculation."
+        },
+        {
+          "title": "Equivalent pressure method for external loads on flanged joints (M. W. Kellogg Company, Design of Piping Systems)",
+          "license_status": "method_cited",
+          "note": "Formula cited: the bending moment and axial force are converted to a pressure that gives the same gasket line load. Restated in our own words."
+        }
+      ],
+      "related": [
+        "mechanical/B-09",
+        "mechanical/B-33",
+        "mechanical/B-34",
+        "mechanical/B-05"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 2
+        }
+      },
+      "group": "bolted-joints",
+      "slug": "b-35-bolt-circle-external-loads",
+      "guidance": "Use this for a round flange with equally spaced bolts under a bending moment, axial force, torque or shear: it gives the most loaded bolt and, for pressure flanges, the equivalent pressure of the external loads. It is part of the hosted service. For other bolt patterns use mechanical/B-09.",
+      "updated": "2026-12-15T06:06:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "790a6a691d1a573f",
+      "featured_case": "B-35-P1",
+      "featured_cases": [
+        {
+          "id": "B-35-P1",
+          "title": "Equivalent pressure of a bending moment on a flange",
+          "kind": "published",
+          "source": "Equivalent pressure method (M. W. Kellogg Company, Design of Piping Systems): P_eq = 16·M/(π·G³) + 4·F/(π·G²). For M = 10 kN·m and G = 300 mm: 16 × 10⁷/(π × 300³) = 1.8863 MPa. Bolt force from the moment: 4 × 10⁷/(12 × 400) = 8333 N.",
+          "inputs": {
+            "bolt_count": 12,
+            "bolt_circle_diameter": {
+              "value": 400,
+              "unit": "mm"
+            },
+            "bending_moment": {
+              "value": 10,
+              "unit": "kN*m"
+            },
+            "gasket_reaction_diameter": {
+              "value": 300,
+              "unit": "mm"
+            }
+          },
+          "expect": {
+            "warnings": [
+              "bolts_on_compression_side"
+            ],
+            "results": {
+              "equivalent_pressure": {
+                "value": 1.8862808,
+                "unit": "MPa",
+                "rel_tol": 1e-07
+              },
+              "max_bolt_tension": {
+                "value": 8333.3333,
+                "unit": "N",
+                "rel_tol": 1e-08
+              }
+            }
+          }
+        },
+        {
+          "id": "B-35-V1",
+          "title": "Eight bolts under moment, tension, torque, shear and pressure",
+          "kind": "hand_calculation",
+          "source": "Hand calculation. F_M = 4 × 10⁷/(8 × 400) = 12 500 N; F/n = 20 000/8 = 2500 N; F_b,max = 15 000 N, F_b,min = −10 000 N. F_T = 2 × 4·10⁶/(8 × 400) = 2500 N; F_V = 8000/8 = 1000 N; F_v,max = 3500 N. P_eq = 16 × 10⁷/(π × 300³) + 4 × 20 000/(π × 300²) = 1.8863 + 0.2829 = 2.1692 MPa; P_tot = 3.1692 MPa.",
+          "inputs": {
+            "bolt_count": 8,
+            "bolt_circle_diameter": {
+              "value": 400,
+              "unit": "mm"
+            },
+            "bending_moment": {
+              "value": 10,
+              "unit": "kN*m"
+            },
+            "axial_force": {
+              "value": 20,
+              "unit": "kN"
+            },
+            "torque": {
+              "value": 4,
+              "unit": "kN*m"
+            },
+            "shear_force": {
+              "value": 8,
+              "unit": "kN"
+            },
+            "gasket_reaction_diameter": {
+              "value": 300,
+              "unit": "mm"
+            },
+            "pressure": {
+              "value": 1,
+              "unit": "MPa"
+            }
+          },
+          "expect": {
+            "warnings": [
+              "bolts_on_compression_side"
+            ],
+            "results": {
+              "max_bolt_tension": {
+                "value": 15000,
+                "unit": "N",
+                "rel_tol": 1e-12
+              },
+              "min_bolt_force": {
+                "value": -10000,
+                "unit": "N",
+                "rel_tol": 1e-12
+              },
+              "max_bolt_shear": {
+                "value": 3500,
+                "unit": "N",
+                "rel_tol": 1e-12
+              },
+              "equivalent_pressure": {
+                "value": 2.1692229,
+                "unit": "MPa",
+                "rel_tol": 1e-07
+              },
+              "total_pressure": {
+                "value": 3.1692229,
+                "unit": "MPa",
+                "rel_tol": 1e-07
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/W-08",
       "name": "Weld fatigue check (FAT class method)",
       "version": "1.0.0",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Fatigue assessment of a welded detail under constant-amplitude loading from its nominal stress range and its fatigue class (FAT), using the IIW fatigue resistance S-N curves: allowable number of cycles for the stress range and, when the required number of cycles is given, the permissible stress range, utilisation and damage. Includes the partial safety factor and the plate thickness correction. The FAT class of the detail is an input: take it from the IIW detail catalogue.",
-      "review_status": "pending_engineering_review",
+      "review_status": "community_verification",
       "inputs": [
         {
           "name": "stress_range",
@@ -5620,6 +6464,16 @@
       "slug": "w-08-weld-fatigue-fat-class",
       "guidance": "Use this for a welded detail under a repeated load of constant range: it compares the stress range with the S-N curve of the detail's FAT class. It is part of the hosted service. For a load spectrum with several stress ranges use mechanical/W-09.",
       "updated": "2026-12-14T22:23:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "431516c7d6e6c613",
       "featured_case": "W-08-P1",
       "featured_cases": [
         {
@@ -5719,7 +6573,7 @@
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Fatigue assessment of a welded detail under a stress-range spectrum (blocks of stress range and number of cycles, for example from rainflow counting) by linear cumulative damage (Palmgren–Miner) on the IIW fatigue resistance S-N curve of its FAT class. For variable amplitude the curve continues beyond the knee point with the slope 2m − 1, so small cycles still do damage. Returns the damage sum, its utilisation against the damage limit and how many times the spectrum can be repeated. For a single constant stress range use mechanical/W-08.",
-      "review_status": "pending_engineering_review",
+      "review_status": "community_verification",
       "inputs": [
         {
           "name": "spectrum",
@@ -6017,6 +6871,16 @@
       "slug": "w-09-weld-fatigue-spectrum",
       "guidance": "Use this when the stress range in a welded detail varies: it adds up the fatigue damage of a load spectrum by the Miner rule. It is part of the hosted service. For a single constant stress range mechanical/W-08 is enough.",
       "updated": "2026-12-14T22:23:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-14",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "8465d9153f902ab8",
       "featured_case": "W-09-P1",
       "featured_cases": [
         {
@@ -6134,7 +6998,7 @@
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Strength of a fillet weld group loaded in its own plane by an eccentric force, by the instantaneous centre of rotation method of AISC 360: the welds are divided into short elements, each with a strength and a deformation capacity that depend on the angle of its force to the weld axis, and the centre of rotation that gives equilibrium is found. Returns the nominal and the available strength (LRFD or ASD) of the group and, for comparison, the strength by the elastic weld-as-line method, which is lower. Any layout of straight weld segments of one size.",
-      "review_status": "pending_engineering_review",
+      "review_status": "community_verification",
       "inputs": [
         {
           "name": "segments",
@@ -6504,6 +7368,16 @@
       "slug": "w-30-weld-group-instantaneous-centre",
       "guidance": "Use this for the strength of a fillet weld group loaded in its plane by an eccentric force by the instantaneous-centre method of AISC 360, which gives more strength than the elastic method. It is part of the hosted service. For the elastic stress, out-of-plane bending or other design codes use mechanical/W-03.",
       "updated": "2026-12-15T04:41:30+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "4d94649821c781a6",
       "featured_case": "W-30-P1",
       "featured_cases": [
         {
@@ -6686,7 +7560,7 @@
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Fatigue assessment of a weld toe by the structural hot-spot stress method of the IIW recommendations, for details that have no nominal stress or no matching FAT class. Extrapolates the surface stress range from finite element (or strain gauge) read-out points to the weld toe with the standard schemes, or takes a hot-spot stress range directly, and checks it against the hot-spot S-N curve (FAT 100, or FAT 90 for load-carrying fillet welds): allowable cycles, permissible hot-spot stress range, utilisation and damage.",
-      "review_status": "pending_engineering_review",
+      "review_status": "community_verification",
       "inputs": [
         {
           "name": "extrapolation",
@@ -7015,6 +7889,16 @@
       "slug": "w-31-hot-spot-fatigue",
       "guidance": "Use this to check a weld toe for fatigue from finite element or strain gauge results when the detail has no clear nominal stress or no matching FAT class. It is part of the hosted service. When a nominal stress and a FAT class exist, mechanical/W-08 is simpler; for weld root failure use W-08 too.",
       "updated": "2026-12-15T04:41:30+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "b209cc025f0f958e",
       "featured_case": "W-31-P1",
       "featured_cases": [
         {
@@ -7110,7 +7994,7 @@
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Fatigue assessment of a steel detail by Eurocode 3 Part 1-9: from the detail category and a stress-range spectrum (one block for constant amplitude) it gives the design fatigue strength, the constant amplitude fatigue limit and cut-off limit, the Palmgren-Miner damage sum on the curve with slopes 3 and 5, and the equivalent stress range at two million cycles. Partial factors for load and resistance and the size factor are applied. The detail category is an input, taken from the tables of the standard.",
-      "review_status": "pending_engineering_review",
+      "review_status": "community_verification",
       "inputs": [
         {
           "name": "spectrum",
@@ -7392,7 +8276,17 @@
       "group": "welds",
       "slug": "w-32-eurocode-fatigue-check",
       "guidance": "Use this for a fatigue check to Eurocode 3 Part 1-9 when you know the detail category: it handles constant amplitude and load spectra with the partial factors of the code. It is part of the hosted service. For the IIW FAT class method use mechanical/W-08 or W-09.",
-      "updated": "2026-12-15T05:48:19+00:00",
+      "updated": "2026-12-15T05:50:20+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "df23ee2b2bcc7090",
       "featured_case": "W-32-P1",
       "featured_cases": [
         {
@@ -7516,7 +8410,7 @@
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Constant-amplitude weld fatigue check by the IIW FAT class method with the two corrections that mechanical/W-08 leaves out: the enhancement of the fatigue class for a low or negative stress ratio R when residual stresses are low, and the stress magnification k_m from axial misalignment (offset of the plates) beyond what the fatigue class of the joint type already covers. Returns the corrected stress range and fatigue class and the allowable cycles, utilisation and damage.",
-      "review_status": "pending_engineering_review",
+      "review_status": "community_verification",
       "inputs": [
         {
           "name": "stress_range",
@@ -7905,7 +8799,17 @@
       "group": "welds",
       "slug": "w-33-fatigue-ratio-misalignment",
       "guidance": "Use this in place of mechanical/W-08 when the weld is stress relieved and the load cycle is partly compressive, or when the plates are offset: it applies the IIW stress ratio enhancement and the misalignment magnification before the fatigue check. It is part of the hosted service.",
-      "updated": "2026-12-15T05:48:19+00:00",
+      "updated": "2026-12-15T05:50:20+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "50fa950b85ad520b",
       "featured_case": "W-33-P1",
       "featured_cases": [
         {
@@ -7993,6 +8897,2129 @@
               "allowable_cycles": {
                 "value": 727356.02,
                 "rel_tol": 1e-07
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/W-34",
+      "name": "Weld fatigue check (effective notch stress method)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Fatigue check of a weld toe or weld root from the effective notch stress range, the elastic peak stress computed in a finite element model in which the toe or root is rounded with a 1 mm reference radius. One S-N curve applies to all details: FAT 225 for steel and FAT 71 for aluminium. Returns the allowable cycles and, for a required life, the permissible stress range, utilisation and damage. Applies the rule that the notch stress is at least 1.6 times the structural stress.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "notch_stress_range",
+          "description": "Effective notch stress range at the weld toe or root: range of the maximum principal stress from a linear elastic model with the notch rounded to a 1 mm radius.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δσ_k",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 3000.0,
+            "unit": "MPa",
+            "reason": "Notch stress ranges above 3000 MPa are implausible; check the unit and the model."
+          },
+          "symbol_latex": "\\Delta \\sigma_{k}"
+        },
+        {
+          "name": "material",
+          "description": "steel (FAT 225) or aluminium (FAT 71).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "steel",
+            "aluminium"
+          ],
+          "default": {
+            "value": "steel",
+            "reason": "structural steel is the usual case; say aluminium for aluminium alloys."
+          }
+        },
+        {
+          "name": "structural_stress_range",
+          "description": "Optional. Structural (hot-spot) stress range at the same weld toe. When given, the notch stress used is at least 1.6 times this value.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δσ_hs",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\Delta \\sigma_{\\mathrm{hs}}"
+        },
+        {
+          "name": "cycles",
+          "description": "Required number of load cycles N. Optional; when given, the permissible stress range, utilisation and damage are returned.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 10000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000000.0,
+            "unit": "1",
+            "reason": "The S-N curves apply from 10⁴ cycles; fewer cycles are low-cycle fatigue, which needs a strain-based assessment."
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "safety_factor",
+          "description": "Partial safety factor on fatigue resistance γ_M; the FAT class is divided by it. Choose it from the consequence of failure and the inspection strategy.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the characteristic S-N curve (about 97.7 % survival probability) is used without additional margin; raise it (typically 1.1 to 1.4) for safe-life design or severe consequence of failure.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M}"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Optional. Plate thickness, used only to warn when it is below the 5 mm for which the 1 mm reference radius is meant.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowable_cycles",
+          "description": "Number of cycles the detail can sustain at the given stress range.",
+          "unit": "1",
+          "symbol": "N_allow",
+          "symbol_latex": "N_{\\mathrm{allow}}"
+        },
+        {
+          "name": "permissible_stress_range",
+          "description": "Stress range the detail can sustain for the required number of cycles (returned when cycles is given).",
+          "unit": "MPa",
+          "symbol": "Δσ_perm",
+          "symbol_latex": "\\Delta \\sigma_{\\mathrm{perm}}"
+        },
+        {
+          "name": "utilization",
+          "description": "Stress range divided by the permissible stress range.",
+          "unit": "1",
+          "symbol": "Δσ/Δσ_perm",
+          "symbol_latex": "\\mathrm{\\Delta\\sigma/\\Delta\\sigma}_{\\mathrm{perm}}"
+        },
+        {
+          "name": "damage",
+          "description": "Required cycles divided by allowable cycles (must not exceed 1).",
+          "unit": "1",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "assessed_stress_range",
+          "description": "Notch stress range used in the check.",
+          "unit": "MPa",
+          "symbol": "Δσ_k,a",
+          "symbol_latex": "\\Delta \\sigma_{k,a}"
+        },
+        {
+          "name": "notch_factor",
+          "description": "Notch stress divided by structural stress (when both are given).",
+          "unit": "1",
+          "symbol": "K_w",
+          "symbol_latex": "K_{w}"
+        },
+        {
+          "name": "design_fat_class",
+          "description": "Fatigue class after thickness correction and safety factor, FAT·f(t)/γ_M.",
+          "unit": "MPa",
+          "symbol": "FAT_d",
+          "symbol_latex": "\\mathrm{FAT}_{d}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "notch_fat_class",
+          "description": "Fatigue class of the notch stress curve for the material.",
+          "unit": "MPa",
+          "symbol": "FAT_k",
+          "symbol_latex": "\\mathrm{FAT}_{k}"
+        },
+        {
+          "name": "knee_stress_range",
+          "description": "Stress range at the knee point of the design S-N curve.",
+          "unit": "MPa",
+          "symbol": "Δσ_k",
+          "symbol_latex": "\\Delta \\sigma_{k}"
+        },
+        {
+          "name": "sn_constant",
+          "description": "Constant C of the design S-N curve above the knee, N·Δσ^m = C (stress in MPa).",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "FAT_k = 225 MPa (steel) or 71 MPa (aluminium), reference radius 1 mm",
+          "latex": "\\mathrm{FAT}_k = 225\\ \\text{MPa (steel)} \\text{ or } 71\\ \\text{MPa (aluminium)}, \\quad r_{ref} = 1\\ \\text{mm}"
+        },
+        {
+          "text": "Δσ_k,a = max(Δσ_k, 1.6·Δσ_hs)",
+          "latex": "\\Delta\\sigma_{k,a} = \\max\\left(\\Delta\\sigma_k,\\ 1.6\\, \\Delta\\sigma_{hs}\\right)"
+        },
+        {
+          "text": "FAT_d = FAT_k / γ_M;   N_allow = 2·10⁶·(FAT_d / Δσ_k,a)³ above the knee at 10⁷ cycles",
+          "latex": "\\mathrm{FAT}_d = \\frac{\\mathrm{FAT}_k}{\\gamma_M}; \\quad N_{allow} = 2\\cdot 10^6 \\left(\\frac{\\mathrm{FAT}_d}{\\Delta\\sigma_{k,a}}\\right)^3 \\text{ above the knee at } 10^7 \\text{ cycles}"
+        },
+        {
+          "text": "then as mechanical/W-08 (slope 22 beyond the knee, permissible range, utilisation, damage)",
+          "latex": "N_{allow} = 10^7 \\left(\\frac{\\Delta\\sigma_{knee}}{\\Delta\\sigma_{k,a}}\\right)^{22} \\text{ beyond the knee}; \\quad \\text{utilisation} = \\frac{\\Delta\\sigma_{k,a}}{\\Delta\\sigma_{perm}}, \\quad D = \\frac{N}{N_{allow}}"
+        }
+      ],
+      "assumptions": [
+        "The notch stress comes from a linear elastic model with the real weld contour replaced by an effective one: toe and root rounded with a 1 mm radius, flank angle and weld size as in the joint, mesh fine enough for the peak stress (about a quarter of the radius or finer).",
+        "The stress is the maximum principal stress range, normal to the notch. No thickness correction is applied: the model already contains the size effect.",
+        "As-welded joints; misalignment must be in the model or added to the stress."
+      ],
+      "limitations": [
+        "Plates thinner than 5 mm and shear-dominated loading are not covered.",
+        "Not for stresses parallel to the weld or to the root gap, and not for parent material away from the weld.",
+        "Constant amplitude only. For a spectrum use mechanical/W-09 with fat_class 225 (71 for aluminium) and the notch stress ranges."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Recommendations for Fatigue Design of Welded Joints and Components (A. F. Hobbacher, ed.), IIW document IIW-2259-15, 2nd edition",
+          "license_status": "method_cited",
+          "publisher": "International Institute of Welding / Springer",
+          "year": 2016,
+          "note": "Method cited: definition of FAT classes, slopes and knee points of the fatigue resistance S-N curves, thickness correction and partial safety factor. The catalogue of structural details that assigns a FAT class to a detail is not reproduced; the FAT class is an input."
+        }
+      ],
+      "related": [
+        "mechanical/W-08",
+        "mechanical/W-31",
+        "mechanical/W-09"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        }
+      },
+      "group": "welds",
+      "slug": "w-34-effective-notch-stress-fatigue",
+      "guidance": "Use this when you have a finite element model with the weld toe or root rounded to a 1 mm radius and want the fatigue life from the peak stress there; it also covers weld root failure. It is part of the hosted service. With nominal stress use mechanical/W-08; with hot-spot stress W-31.",
+      "updated": "2026-12-15T06:06:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "236463b99022559c",
+      "featured_case": "W-34-P1",
+      "featured_cases": [
+        {
+          "id": "W-34-P1",
+          "title": "Steel, notch stress range equal to FAT 225",
+          "kind": "published",
+          "source": "IIW Recommendations for Fatigue Design of Welded Joints and Components (IIW-2259-15), effective notch stress method: with a 1 mm reference radius the fatigue class for steel is FAT 225, that is a notch stress range of 225 MPa at 2·10⁶ cycles.",
+          "inputs": {
+            "notch_stress_range": {
+              "value": 225,
+              "unit": "MPa"
+            },
+            "cycles": 2000000.0
+          },
+          "expect": {
+            "defaults_used": [
+              "material",
+              "safety_factor"
+            ],
+            "results": {
+              "allowable_cycles": {
+                "value": 2000000,
+                "rel_tol": 1e-09
+              },
+              "utilization": {
+                "value": 1.0,
+                "rel_tol": 1e-09
+              },
+              "notch_fat_class": {
+                "value": 225,
+                "unit": "MPa",
+                "rel_tol": 1e-12
+              }
+            }
+          }
+        },
+        {
+          "id": "W-34-V1",
+          "title": "Aluminium with a safety factor",
+          "kind": "hand_calculation",
+          "source": "Hand calculation. FAT_d = 71/1.25 = 56.8 MPa. N = 2·10⁶ × (56.8/100)³ = 366 501 cycles. Permissible range for 5·10⁵ cycles: 56.8 × (2·10⁶/5·10⁵)^(1/3) = 90.164 MPa; utilisation 100/90.164 = 1.1091.",
+          "inputs": {
+            "notch_stress_range": {
+              "value": 100,
+              "unit": "MPa"
+            },
+            "material": "aluminium",
+            "cycles": 500000.0,
+            "safety_factor": 1.25
+          },
+          "expect": {
+            "warnings": [
+              "fatigue_resistance_exceeded"
+            ],
+            "results": {
+              "allowable_cycles": {
+                "value": 366500.864,
+                "rel_tol": 1e-09
+              },
+              "permissible_stress_range": {
+                "value": 90.16438,
+                "unit": "MPa",
+                "rel_tol": 1e-07
+              },
+              "utilization": {
+                "value": 1.1090854,
+                "rel_tol": 1e-07
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/W-35",
+      "name": "Weld fatigue check with post-weld improvement",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Fatigue check of a steel welded detail whose weld toe has been improved by burr grinding, TIG dressing, hammer peening or needle peening, by the IIW rules: the fatigue class is raised by a factor of 1.3 (1.5 for peened steel with yield strength of 355 MPa or more) up to a highest class, and for peening the stress range depends on the stress ratio. Returns the improved class, the allowable cycles and, for a required life, the utilisation and damage.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "stress_range",
+          "description": "Nominal stress range at the detail, Δσ (or Δτ for shear): maximum minus minimum stress in the cycle, from elastic analysis, including macro-geometric effects but not the local notch of the weld itself.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δσ",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1000.0,
+            "unit": "MPa",
+            "reason": "Nominal stress ranges above 1000 MPa are implausible for welded steel; check the unit."
+          },
+          "symbol_latex": "\\Delta \\sigma"
+        },
+        {
+          "name": "fat_class",
+          "description": "Fatigue class of the detail in the as-welded state, FAT, for failure from the weld toe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "FAT",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 36.0,
+            "soft_max": 90.0,
+            "unit": "MPa",
+            "reason": "The improvement rules are for details between FAT 36 and FAT 90."
+          },
+          "symbol_latex": "\\mathrm{FAT}"
+        },
+        {
+          "name": "method",
+          "description": "Improvement method applied to the weld toe.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "burr_grinding",
+            "tig_dressing",
+            "hammer_peening",
+            "needle_peening"
+          ]
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "soft_max": 900.0,
+            "unit": "MPa",
+            "reason": "The rules were established for steels up to about 900 MPa yield strength."
+          },
+          "symbol_latex": "f_{y}"
+        },
+        {
+          "name": "stress_ratio",
+          "description": "R = σ_min/σ_max of the cycle. Needed for peening; not used for grinding and TIG dressing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R",
+          "unit": "1",
+          "range": {
+            "hard_min": -1000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.999,
+            "unit": "1"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "cycles",
+          "description": "Required number of load cycles N. Optional; when given, the permissible stress range, utilisation and damage are returned.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 10000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000000.0,
+            "unit": "1",
+            "reason": "The S-N curves apply from 10⁴ cycles; fewer cycles are low-cycle fatigue, which needs a strain-based assessment."
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "safety_factor",
+          "description": "Partial safety factor on fatigue resistance γ_M; the FAT class is divided by it. Choose it from the consequence of failure and the inspection strategy.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the characteristic S-N curve (about 97.7 % survival probability) is used without additional margin; raise it (typically 1.1 to 1.4) for safe-life design or severe consequence of failure.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M}"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Optional. Effective plate thickness at the detail t. Above 25 mm the fatigue resistance is reduced by (25 mm / t)^n when thickness_exponent is given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "thickness_exponent",
+          "description": "Optional. Thickness correction exponent n for the detail (0.1 to 0.3 depending on the joint type and whether it is as-welded or toe-ground).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowable_cycles",
+          "description": "Number of cycles the detail can sustain at the given stress range.",
+          "unit": "1",
+          "symbol": "N_allow",
+          "symbol_latex": "N_{\\mathrm{allow}}"
+        },
+        {
+          "name": "permissible_stress_range",
+          "description": "Stress range the detail can sustain for the required number of cycles (returned when cycles is given).",
+          "unit": "MPa",
+          "symbol": "Δσ_perm",
+          "symbol_latex": "\\Delta \\sigma_{\\mathrm{perm}}"
+        },
+        {
+          "name": "utilization",
+          "description": "Stress range divided by the permissible stress range.",
+          "unit": "1",
+          "symbol": "Δσ/Δσ_perm",
+          "symbol_latex": "\\mathrm{\\Delta\\sigma/\\Delta\\sigma}_{\\mathrm{perm}}"
+        },
+        {
+          "name": "damage",
+          "description": "Required cycles divided by allowable cycles (must not exceed 1).",
+          "unit": "1",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "improved_fat_class",
+          "description": "Fatigue class after improvement.",
+          "unit": "MPa",
+          "symbol": "FAT_imp",
+          "symbol_latex": "\\mathrm{FAT}_{\\mathrm{imp}}"
+        },
+        {
+          "name": "improvement_factor",
+          "description": "Improved class divided by the as-welded class.",
+          "unit": "1",
+          "symbol": "k_imp",
+          "symbol_latex": "k_{\\mathrm{imp}}"
+        },
+        {
+          "name": "effective_stress_range",
+          "description": "Stress range used in the check.",
+          "unit": "MPa",
+          "symbol": "Δσ_eff",
+          "symbol_latex": "\\Delta \\sigma_{\\mathrm{eff}}"
+        },
+        {
+          "name": "design_fat_class",
+          "description": "Fatigue class after thickness correction and safety factor, FAT·f(t)/γ_M.",
+          "unit": "MPa",
+          "symbol": "FAT_d",
+          "symbol_latex": "\\mathrm{FAT}_{d}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "knee_stress_range",
+          "description": "Stress range at the knee point of the design S-N curve.",
+          "unit": "MPa",
+          "symbol": "Δσ_k",
+          "symbol_latex": "\\Delta \\sigma_{k}"
+        },
+        {
+          "name": "thickness_factor",
+          "description": "Thickness reduction factor f(t).",
+          "unit": "1",
+          "symbol": "f(t)",
+          "symbol_latex": "\\mathrm{f(t)}"
+        },
+        {
+          "name": "sn_constant",
+          "description": "Constant C of the design S-N curve above the knee, N·Δσ^m = C (stress in MPa).",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "burr grinding, TIG dressing:  FAT_imp = min(1.3·FAT, 112)",
+          "latex": "\\mathrm{FAT}_{imp} = \\min\\left(1.3\\, \\mathrm{FAT},\\ 112\\right) \\quad \\text{(burr grinding, TIG dressing)}"
+        },
+        {
+          "text": "hammer or needle peening, f_y < 355 MPa:  FAT_imp = min(1.3·FAT, 112)",
+          "latex": "\\mathrm{FAT}_{imp} = \\min\\left(1.3\\, \\mathrm{FAT},\\ 112\\right) \\quad \\text{(hammer or needle peening, } f_y < 355\\ \\text{MPa)}"
+        },
+        {
+          "text": "hammer or needle peening, f_y ≥ 355 MPa:  FAT_imp = min(1.5·FAT, 125)",
+          "latex": "\\mathrm{FAT}_{imp} = \\min\\left(1.5\\, \\mathrm{FAT},\\ 125\\right) \\quad \\text{(hammer or needle peening, } f_y \\ge 355\\ \\text{MPa)}"
+        },
+        {
+          "text": "peening:  Δσ_eff = σ_max = Δσ/(1 − R) for R < 0;   Δσ_eff = Δσ for 0 ≤ R ≤ 0.4;   no benefit for R > 0.4",
+          "latex": "\\Delta\\sigma_{eff} = \\sigma_{max} = \\frac{\\Delta\\sigma}{1 - R} \\ (R < 0); \\quad \\Delta\\sigma_{eff} = \\Delta\\sigma \\ (0 \\le R \\le 0.4); \\quad \\text{no benefit for } R > 0.4 \\quad \\text{(peening)}"
+        },
+        {
+          "text": "FAT_d = FAT_imp·f(t) / γ_M;   then as mechanical/W-08 with Δσ_eff",
+          "latex": "\\mathrm{FAT}_d = \\frac{\\mathrm{FAT}_{imp}\\, f(t)}{\\gamma_M}"
+        }
+      ],
+      "assumptions": [
+        "Structural steel, failure from the weld toe, normal stress transverse to the toe. The treatment is carried out and inspected to the IIW recommendations for the method.",
+        "The slope of the S-N curve stays 3; only the class changes."
+      ],
+      "limitations": [
+        "Failure from the weld root is not improved by toe treatment and must be checked separately with its own class (mechanical/W-08); after improvement the root often governs.",
+        "Aluminium, high-frequency mechanical impact (HFMI) treatment and shot peening are not covered.",
+        "Variable amplitude loading with overloads or large compressive cycles can relax the residual stress from peening; the benefit then needs testing.",
+        "Constant amplitude only."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Recommendations for Fatigue Design of Welded Joints and Components (A. F. Hobbacher, ed.), IIW document IIW-2259-15, 2nd edition",
+          "license_status": "method_cited",
+          "publisher": "International Institute of Welding / Springer",
+          "year": 2016,
+          "note": "Method cited: definition of FAT classes, slopes and knee points of the fatigue resistance S-N curves, thickness correction and partial safety factor. The catalogue of structural details that assigns a FAT class to a detail is not reproduced; the FAT class is an input."
+        }
+      ],
+      "related": [
+        "mechanical/W-08",
+        "mechanical/W-33",
+        "mechanical/W-31"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        }
+      },
+      "group": "welds",
+      "slug": "w-35-post-weld-improvement-fatigue",
+      "guidance": "Use this to see how much fatigue life grinding, TIG dressing or peening of the weld toe adds to a steel detail under the IIW rules. It is part of the hosted service. The weld root is not improved by these treatments: check it with mechanical/W-08.",
+      "updated": "2026-12-15T06:06:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "df08bcb2789d3b3e",
+      "featured_case": "W-35-P1",
+      "featured_cases": [
+        {
+          "id": "W-35-P1",
+          "title": "Burr grinding raises FAT 80 to FAT 104",
+          "kind": "published",
+          "source": "IIW Recommendations for Fatigue Design of Welded Joints and Components (IIW-2259-15), improvement techniques: burr grinding raises the fatigue class by a factor of 1.3, so FAT 80 becomes 104, and a stress range of 104 MPa is sustained for 2·10⁶ cycles.",
+          "inputs": {
+            "stress_range": {
+              "value": 104,
+              "unit": "MPa"
+            },
+            "fat_class": {
+              "value": 80,
+              "unit": "MPa"
+            },
+            "method": "burr_grinding",
+            "yield_strength": {
+              "value": 235,
+              "unit": "MPa"
+            },
+            "cycles": 2000000.0
+          },
+          "expect": {
+            "results": {
+              "improved_fat_class": {
+                "value": 104,
+                "unit": "MPa",
+                "rel_tol": 1e-12
+              },
+              "allowable_cycles": {
+                "value": 2000000,
+                "rel_tol": 1e-09
+              },
+              "utilization": {
+                "value": 1.0,
+                "rel_tol": 1e-09
+              }
+            }
+          }
+        },
+        {
+          "id": "W-35-V1",
+          "title": "Needle peening of S460, R = 0.1",
+          "kind": "hand_calculation",
+          "source": "Hand calculation. f_y ≥ 355 MPa: factor 1.5, FAT 71 → 106.5 (below the cap of 125). 0 ≤ R ≤ 0.4, so the full stress range is used: N = 2·10⁶ × (106.5/150)³ = 715 822 cycles. Permissible range for 5·10⁵ cycles: 106.5 × 4^(1/3) = 169.06 MPa.",
+          "inputs": {
+            "stress_range": {
+              "value": 150,
+              "unit": "MPa"
+            },
+            "fat_class": {
+              "value": 71,
+              "unit": "MPa"
+            },
+            "method": "needle_peening",
+            "yield_strength": {
+              "value": 460,
+              "unit": "MPa"
+            },
+            "stress_ratio": 0.1,
+            "cycles": 500000.0
+          },
+          "expect": {
+            "results": {
+              "improved_fat_class": {
+                "value": 106.5,
+                "unit": "MPa",
+                "rel_tol": 1e-12
+              },
+              "allowable_cycles": {
+                "value": 715822,
+                "rel_tol": 1e-09
+              },
+              "permissible_stress_range": {
+                "value": 169.05821,
+                "unit": "MPa",
+                "rel_tol": 1e-07
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/W-36",
+      "name": "Allowable fatigue stress range (AISC 360 Appendix 3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Allowable stress range of a steel detail for a number of load cycles by Appendix 3 of the AISC specification, from its stress category (A, B, B′, C, D, E, E′ or F): the value from the S-N curve of the category, not less than the threshold of the category. With the applied stress range it also returns the utilisation and the number of cycles the detail can sustain.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "stress_category",
+          "description": "Stress category of the detail from the fatigue design table of the specification: A, B, B_prime (B′), C, D, E, E_prime (E′), or F (shear on the throat of fillet welds and on plug and slot welds).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B",
+            "B_prime",
+            "C",
+            "D",
+            "E",
+            "E_prime",
+            "F"
+          ]
+        },
+        {
+          "name": "cycles",
+          "description": "Number of stress range fluctuations in the design life, n_SR.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_SR",
+          "unit": "1",
+          "range": {
+            "hard_min": 1000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000000.0,
+            "unit": "1",
+            "reason": "Below about 10³ cycles the S-N equation gives stress ranges far above yield."
+          },
+          "symbol_latex": "n_{\\mathrm{SR}}"
+        },
+        {
+          "name": "stress_range",
+          "description": "Optional. Applied stress range at service loads (live load stress range; for category F the shear stress range).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_SR",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1000.0,
+            "unit": "MPa",
+            "reason": "Stress ranges above 1000 MPa are implausible for structural steel; check the unit."
+          },
+          "symbol_latex": "f_{\\mathrm{SR}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowable_stress_range",
+          "description": "Allowable stress range for the given cycles.",
+          "unit": "MPa",
+          "symbol": "F_SR",
+          "symbol_latex": "F_{\\mathrm{SR}}"
+        },
+        {
+          "name": "threshold_stress_range",
+          "description": "Threshold of the category: allowable for unlimited life.",
+          "unit": "MPa",
+          "symbol": "F_TH",
+          "symbol_latex": "F_{\\mathrm{TH}}"
+        },
+        {
+          "name": "utilization",
+          "description": "Applied stress range divided by the allowable one.",
+          "unit": "1"
+        },
+        {
+          "name": "cycles_at_stress_range",
+          "description": "Cycles the detail sustains at the applied stress range.",
+          "unit": "1",
+          "symbol": "N",
+          "symbol_latex": "N"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "curve_stress_range",
+          "description": "Value from the S-N curve before the threshold is applied.",
+          "unit": "MPa",
+          "symbol": "F_curve",
+          "symbol_latex": "F_{\\mathrm{curve}}"
+        },
+        {
+          "name": "category_constant",
+          "description": "Constant C_f of the category, for stresses in ksi.",
+          "unit": "1",
+          "symbol": "C_f",
+          "symbol_latex": "C_{f}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_SR = (C_f / n_SR)^(1/3) ≥ F_TH   in ksi, categories A to E′",
+          "latex": "F_{SR} = \\left(\\frac{C_f}{n_{SR}}\\right)^{1/3} \\ge F_{TH} \\quad \\text{(ksi, categories A to E}'\\text{)}"
+        },
+        {
+          "text": "F_SR = (C_f / n_SR)^(1/6) ≥ F_TH   in ksi, category F",
+          "latex": "F_{SR} = \\left(\\frac{C_f}{n_{SR}}\\right)^{1/6} \\ge F_{TH} \\quad \\text{(ksi, category F)}"
+        },
+        {
+          "text": "C_f = 250, 120, 61, 44, 22, 11, 3.9 (×10⁸) for A, B, B′, C, D, E, E′;   150×10¹⁰ for F",
+          "latex": "C_f = 250,\\ 120,\\ 61,\\ 44,\\ 22,\\ 11,\\ 3.9\\ (\\times 10^8) \\text{ for A, B, B}', \\text{C, D, E, E}'; \\quad 150 \\times 10^{10} \\text{ for F}"
+        },
+        {
+          "text": "F_TH = 24, 16, 12, 10, 7, 4.5, 2.6 ksi for A, B, B′, C, D, E, E′;   8 ksi for F",
+          "latex": "F_{TH} = 24,\\ 16,\\ 12,\\ 10,\\ 7,\\ 4.5,\\ 2.6\\ \\text{ksi for A, B, B}', \\text{C, D, E, E}'; \\quad 8\\ \\text{ksi for F}"
+        },
+        {
+          "text": "N = C_f / f_SR³ (C_f / f_SR⁶ for F) for f_SR > F_TH;   1 ksi = 6.894757 MPa",
+          "latex": "N = \\frac{C_f}{f_{SR}^3} \\ \\left(\\frac{C_f}{f_{SR}^6} \\text{ for F}\\right) \\text{ for } f_{SR} > F_{TH}; \\quad 1\\ \\text{ksi} = 6.894757\\ \\text{MPa}"
+        }
+      ],
+      "assumptions": [
+        "Stress ranges are computed at service loads by elastic analysis and are nominal stresses, without the local stress concentration of the detail itself.",
+        "The exponents are taken as exactly 1/3 and 1/6; the specification prints them rounded to 0.333 and 0.167, which changes the result by less than 0.3 %.",
+        "Ordinary atmospheric conditions and temperatures up to 150 °C (300 °F), with corrosion protection."
+      ],
+      "limitations": [
+        "The category of the detail is an input. The special reduced stress ranges for transversely loaded partial-penetration and fillet welds that may crack from the root are not computed.",
+        "Constant amplitude: one stress range for all cycles. The specification has no damage sum; for spectra use mechanical/W-09 or mechanical/W-32.",
+        "Bolts and threaded parts in tension have their own rule and are not covered.",
+        "The maximum stress must also satisfy the static design, which is not checked here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, Appendix 3: Fatigue",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "note": "Allowable stress range equation, the constants and thresholds of the stress categories cited and restated in our own words. The table that assigns a stress category to a detail is not reproduced; the category is an input."
+        }
+      ],
+      "related": [
+        "mechanical/W-08",
+        "mechanical/W-32",
+        "mechanical/W-11"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        }
+      },
+      "group": "welds",
+      "slug": "w-36-aisc-fatigue-stress-range",
+      "guidance": "Use this for fatigue design to the AISC specification when you know the stress category of the detail: it returns the allowable stress range for the number of cycles and the threshold. It is part of the hosted service. For the IIW or Eurocode methods use mechanical/W-08 or W-32.",
+      "updated": "2026-12-15T06:06:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "2cc332770130a5b0",
+      "featured_case": "W-36-P1",
+      "featured_cases": [
+        {
+          "id": "W-36-P1",
+          "title": "Category C detail at 91.6 MPa",
+          "kind": "published",
+          "source": "CalcSteel, \"Fatigue detail categories: the same weld, two categories, and a different life\" (calcsteel.com/blog), worked example to AISC 360-16 Appendix 3: a stress range of 91.6 MPa gives 1 879 000 cycles in category C and 469 759 cycles in category E, and the allowable range at 2 million cycles is 89.7 MPa for category C. Our values differ by 0.14 % because we convert ksi to MPa exactly.",
+          "inputs": {
+            "stress_category": "C",
+            "cycles": 2000000.0,
+            "stress_range": {
+              "value": 91.6,
+              "unit": "MPa"
+            }
+          },
+          "expect": {
+            "warnings": [
+              "allowable_stress_range_exceeded"
+            ],
+            "results": {
+              "cycles_at_stress_range": {
+                "value": 1879000,
+                "rel_tol": 0.003
+              },
+              "allowable_stress_range": {
+                "value": 89.7,
+                "unit": "MPa",
+                "rel_tol": 0.001
+              },
+              "threshold_stress_range": {
+                "value": 69,
+                "unit": "MPa",
+                "rel_tol": 0.001
+              }
+            }
+          }
+        },
+        {
+          "id": "W-36-V1",
+          "title": "Category F (fillet weld throat shear), 500 000 cycles",
+          "kind": "hand_calculation",
+          "source": "Hand calculation. F_SR = (150·10¹⁰/5·10⁵)^(1/6) = (3·10⁶)^(1/6) = 12.009 ksi = 82.80 MPa, above the threshold of 8 ksi = 55.16 MPa. At 80 MPa = 11.603 ksi: N = 150·10¹⁰/11.603⁶ = 614 703 cycles.",
+          "inputs": {
+            "stress_category": "F",
+            "cycles": 500000.0,
+            "stress_range": {
+              "value": 80,
+              "unit": "MPa"
+            }
+          },
+          "expect": {
+            "results": {
+              "allowable_stress_range": {
+                "value": 82.801688,
+                "unit": "MPa",
+                "rel_tol": 1e-07
+              },
+              "threshold_stress_range": {
+                "value": 55.158058,
+                "unit": "MPa",
+                "rel_tol": 1e-07
+              },
+              "utilization": {
+                "value": 0.96616388,
+                "rel_tol": 1e-07
+              },
+              "cycles_at_stress_range": {
+                "value": 614702.86,
+                "rel_tol": 1e-07
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/W-37",
+      "name": "Weld fatigue under combined normal and shear stress",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Fatigue check of a welded detail that sees a normal stress range and a shear stress range in the same load cycles, by the IIW interaction formula (squared ratios against a comparison value that is lower for non-proportional loading of steel) or by the Eurocode 3 Part 1-9 rule (damage from normal stress plus damage from shear stress not above 1). Returns the two terms, their sum, the limit and the utilisation.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "normal_stress_range",
+          "description": "Nominal normal stress range at the detail.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δσ",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1000.0,
+            "unit": "MPa",
+            "reason": "Nominal stress ranges above 1000 MPa are implausible for welded joints; check the unit."
+          },
+          "symbol_latex": "\\Delta \\sigma"
+        },
+        {
+          "name": "shear_stress_range",
+          "description": "Nominal shear stress range at the detail.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δτ",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1000.0,
+            "unit": "MPa",
+            "reason": "Nominal stress ranges above 1000 MPa are implausible for welded joints; check the unit."
+          },
+          "symbol_latex": "\\Delta \\tau"
+        },
+        {
+          "name": "normal_fat_class",
+          "description": "Fatigue class (IIW FAT) or detail category (Eurocode) of the detail for normal stress: the stress range at 2 million cycles.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "FAT_σ",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 12.0,
+            "soft_max": 160.0,
+            "unit": "MPa",
+            "reason": "Fatigue classes for normal stress run from 12 to 160 MPa."
+          },
+          "symbol_latex": "\\mathrm{FAT}_{\\sigma}"
+        },
+        {
+          "name": "shear_fat_class",
+          "description": "Fatigue class or detail category of the detail for shear stress (for steel typically 80 for fillet and partial penetration welds, 100 for parent metal and full penetration butt welds).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "FAT_τ",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 12.0,
+            "soft_max": 100.0,
+            "unit": "MPa",
+            "reason": "Fatigue classes for shear stress do not exceed 100 MPa."
+          },
+          "symbol_latex": "\\mathrm{FAT}_{\\tau}"
+        },
+        {
+          "name": "cycles",
+          "description": "Number of load cycles N.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 10000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000000.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2000000.0,
+            "reason": "the fatigue classes are defined at 2 million cycles, so the stress ranges are compared with the classes directly.",
+            "unit": "1"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "criterion",
+          "description": "iiw: (Δσ/Δσ_R)² + (Δτ/Δτ_R)² ≤ CV with the IIW S-N curves. en1993: damage sum of the two stress components ≤ 1 with the Eurocode curves.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "iiw",
+            "en1993"
+          ],
+          "default": {
+            "value": "iiw",
+            "reason": "the IIW rule distinguishes proportional and non-proportional loading."
+          }
+        },
+        {
+          "name": "loading",
+          "description": "proportional: normal and shear stress rise and fall together (in phase, same frequency), so the principal directions stay fixed. non_proportional: out of phase or different frequencies.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "proportional",
+            "non_proportional"
+          ],
+          "default": {
+            "value": "non_proportional",
+            "reason": "the lower comparison value for steel is the safe assumption when the phase relation of the two stresses is not known."
+          }
+        },
+        {
+          "name": "material",
+          "description": "steel or aluminium (sets the IIW comparison value).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "steel",
+            "aluminium"
+          ],
+          "default": {
+            "value": "steel",
+            "reason": "structural steel is the usual case."
+          }
+        },
+        {
+          "name": "safety_factor",
+          "description": "Partial safety factor on fatigue resistance (γ_M, or γ_Mf in the Eurocode); both classes are divided by it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the characteristic S-N curves are used without additional margin; raise it for safe-life design or severe consequence of failure.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M}"
+        },
+        {
+          "name": "load_factor",
+          "description": "Partial factor on the stress ranges (γ_Ff in the Eurocode).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_Ff",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "fatigue loads are normally used with a factor of 1.0.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{Ff}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Interaction sum divided by its limit.",
+          "unit": "1"
+        },
+        {
+          "name": "interaction_sum",
+          "description": "Sum of the normal and the shear term.",
+          "unit": "1",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "comparison_value",
+          "description": "Limit of the interaction sum.",
+          "unit": "1",
+          "symbol": "CV",
+          "symbol_latex": "\\mathrm{CV}"
+        },
+        {
+          "name": "normal_term",
+          "description": "Term of the normal stress range.",
+          "unit": "1",
+          "symbol": "S_σ",
+          "symbol_latex": "S_{\\sigma}"
+        },
+        {
+          "name": "shear_term",
+          "description": "Term of the shear stress range.",
+          "unit": "1",
+          "symbol": "S_τ",
+          "symbol_latex": "S_{\\tau}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "normal_resistance",
+          "description": "Permissible normal stress range at N (criterion iiw).",
+          "unit": "MPa",
+          "symbol": "Δσ_R",
+          "symbol_latex": "\\Delta \\sigma_{R}"
+        },
+        {
+          "name": "shear_resistance",
+          "description": "Permissible shear stress range at N (criterion iiw).",
+          "unit": "MPa",
+          "symbol": "Δτ_R",
+          "symbol_latex": "\\Delta \\tau_{R}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "iiw:  (γ_Ff·Δσ / Δσ_R)² + (γ_Ff·Δτ / Δτ_R)² ≤ CV",
+          "latex": "\\left(\\frac{\\gamma_{Ff}\\, \\Delta\\sigma}{\\Delta\\sigma_R}\\right)^2 + \\left(\\frac{\\gamma_{Ff}\\, \\Delta\\tau}{\\Delta\\tau_R}\\right)^2 \\le CV \\quad \\text{(IIW)}"
+        },
+        {
+          "text": "Δσ_R, Δτ_R = permissible ranges at N on the IIW curves of FAT_σ/γ_M (m = 3) and FAT_τ/γ_M (m = 5)",
+          "latex": "\\Delta\\sigma_R = \\frac{\\mathrm{FAT}_\\sigma}{\\gamma_M} \\left(\\frac{2\\cdot 10^6}{N}\\right)^{1/3}, \\quad \\Delta\\tau_R = \\frac{\\mathrm{FAT}_\\tau}{\\gamma_M} \\left(\\frac{2\\cdot 10^6}{N}\\right)^{1/5} \\quad \\text{(up to the knee points)}"
+        },
+        {
+          "text": "CV = 1.0 for proportional loading;   0.5 for non-proportional loading of steel;   1.0 for aluminium",
+          "latex": "CV = 1.0 \\text{ (proportional)}; \\quad 0.5 \\text{ (non-proportional, steel)}; \\quad 1.0 \\text{ (aluminium)}"
+        },
+        {
+          "text": "en1993:  N/N_σ + N/N_τ ≤ 1   with N_σ, N_τ from the EN 1993-1-9 curves of the two detail categories",
+          "latex": "\\frac{N}{N_\\sigma} + \\frac{N}{N_\\tau} \\le 1 \\quad \\text{(EN 1993-1-9)}"
+        },
+        {
+          "text": "at N = 2·10⁶ above the fatigue limits this is (γ_Ff·Δσ / (Δσ_C/γ_Mf))³ + (γ_Ff·Δτ / (Δτ_C/γ_Mf))⁵ ≤ 1",
+          "latex": "\\left(\\frac{\\gamma_{Ff}\\, \\Delta\\sigma}{\\Delta\\sigma_C / \\gamma_{Mf}}\\right)^3 + \\left(\\frac{\\gamma_{Ff}\\, \\Delta\\tau}{\\Delta\\tau_C / \\gamma_{Mf}}\\right)^5 \\le 1 \\quad \\text{at } N = 2\\cdot 10^6 \\text{ above the fatigue limits}"
+        }
+      ],
+      "assumptions": [
+        "Constant amplitude: both stress ranges occur in each of the N cycles.",
+        "The normal stress range is the one the fatigue class refers to (normally transverse to the weld), and the shear stress acts in the same section.",
+        "Semi-ductile or ductile material; the stated comparison values are those of the IIW recommendations for constant amplitude loading."
+      ],
+      "limitations": [
+        "Variable amplitude loading needs equivalent stress ranges or damage sums per component with a reduced damage limit; not covered.",
+        "For proportional loading the IIW recommendations also allow a check with the maximum principal stress range when its direction is within 60° of the weld normal; that check is not made here.",
+        "Thickness correction and stress ratio corrections are not applied; include them in the classes."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Recommendations for Fatigue Design of Welded Joints and Components (A. F. Hobbacher, ed.), IIW document IIW-2259-15, 2nd edition",
+          "license_status": "method_cited",
+          "publisher": "International Institute of Welding / Springer",
+          "year": 2016,
+          "note": "Method cited: definition of FAT classes, slopes and knee points of the fatigue resistance S-N curves, thickness correction and partial safety factor. The catalogue of structural details that assigns a FAT class to a detail is not reproduced; the FAT class is an input."
+        },
+        {
+          "title": "EN 1993-1-9, Eurocode 3: Design of steel structures — Part 1-9: Fatigue",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "note": "Fatigue strength curves and the assessment procedure cited and restated in our own words. The tables of detail categories are not reproduced; the detail category is an input."
+        }
+      ],
+      "related": [
+        "mechanical/W-08",
+        "mechanical/W-32",
+        "mechanical/W-09"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 1
+        }
+      },
+      "group": "welds",
+      "slug": "w-37-combined-normal-shear-fatigue",
+      "guidance": "Use this when a weld sees a normal and a shear stress range in the same cycles, for example a shaft-to-flange weld in bending and torsion: it applies the IIW or the Eurocode interaction rule. It is part of the hosted service. With one stress component only use mechanical/W-08 or W-32.",
+      "updated": "2026-12-15T06:06:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "ab190c34517f96fd",
+      "featured_case": "W-37-P1",
+      "featured_cases": [
+        {
+          "id": "W-37-P1",
+          "title": "IIW interaction at the limit for proportional loading",
+          "kind": "published",
+          "source": "IIW Recommendations for Fatigue Design of Welded Joints and Components (IIW-2259-15), combined normal and shear stress: (Δσ/Δσ_R)² + (Δτ/Δτ_R)² ≤ CV with CV = 1.0 for proportional loading. Ratios of 0.6 and 0.8 give 0.36 + 0.64 = 1.0, exactly at the limit.",
+          "inputs": {
+            "normal_stress_range": {
+              "value": 48,
+              "unit": "MPa"
+            },
+            "shear_stress_range": {
+              "value": 64,
+              "unit": "MPa"
+            },
+            "normal_fat_class": {
+              "value": 80,
+              "unit": "MPa"
+            },
+            "shear_fat_class": {
+              "value": 80,
+              "unit": "MPa"
+            },
+            "loading": "proportional"
+          },
+          "expect": {
+            "results": {
+              "normal_term": {
+                "value": 0.36,
+                "rel_tol": 1e-09
+              },
+              "shear_term": {
+                "value": 0.64,
+                "rel_tol": 1e-09
+              },
+              "comparison_value": {
+                "value": 1.0,
+                "rel_tol": 1e-12
+              },
+              "utilization": {
+                "value": 1.0,
+                "rel_tol": 1e-09
+              }
+            }
+          }
+        },
+        {
+          "id": "W-37-V1",
+          "title": "One million cycles with a safety factor",
+          "kind": "hand_calculation",
+          "source": "Hand calculation. Δσ_R = (71/1.25) × 2^(1/3) = 71.564 MPa; Δτ_R = (80/1.25) × 2^(1/5) = 73.517 MPa. (60/71.564)² + (50/73.517)² = 0.70294 + 0.46256 = 1.16550.",
+          "inputs": {
+            "normal_stress_range": {
+              "value": 60,
+              "unit": "MPa"
+            },
+            "shear_stress_range": {
+              "value": 50,
+              "unit": "MPa"
+            },
+            "normal_fat_class": {
+              "value": 71,
+              "unit": "MPa"
+            },
+            "shear_fat_class": {
+              "value": 80,
+              "unit": "MPa"
+            },
+            "loading": "proportional",
+            "cycles": 1000000.0,
+            "safety_factor": 1.25
+          },
+          "expect": {
+            "warnings": [
+              "combined_fatigue_resistance_exceeded"
+            ],
+            "results": {
+              "normal_resistance": {
+                "value": 71.563516,
+                "unit": "MPa",
+                "rel_tol": 1e-07
+              },
+              "shear_resistance": {
+                "value": 73.516695,
+                "unit": "MPa",
+                "rel_tol": 1e-07
+              },
+              "interaction_sum": {
+                "value": 1.1655015,
+                "rel_tol": 1e-07
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/W-38",
+      "name": "Fatigue crack growth life (Paris law)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Number of constant-amplitude load cycles for a crack to grow from an initial to a final size by the Paris law da/dN = C·ΔK^m with ΔK = Y·Δσ·√(π·a) and a constant geometry factor Y, integrated in closed form. Uses the IIW characteristic constants for steel or aluminium or your own, and compares the initial stress intensity range with the threshold and, optionally, the final one with the fracture toughness.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "initial_crack_size",
+          "description": "Initial crack size a_i: depth of a surface or edge crack, or half the length of a through crack in the middle of a plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10000.0,
+            "soft_min": 0.05,
+            "unit": "mm",
+            "reason": "Below about 0.05 mm the crack is of the size of the microstructure and the Paris law with long-crack constants does not describe its growth."
+          },
+          "symbol_latex": "a_{i}"
+        },
+        {
+          "name": "final_crack_size",
+          "description": "Final crack size a_f, in the same sense as the initial size: for example the plate thickness (or a part of it), or the size at which fracture or leakage occurs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_{f}"
+        },
+        {
+          "name": "stress_range",
+          "description": "Stress range normal to the crack plane in the uncracked section, Δσ.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δσ",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1000.0,
+            "unit": "MPa",
+            "reason": "Stress ranges above 1000 MPa are implausible here; check the unit."
+          },
+          "symbol_latex": "\\Delta \\sigma"
+        },
+        {
+          "name": "geometry_factor",
+          "description": "Geometry factor Y in ΔK = Y·Δσ·√(π·a), taken as constant over the growth: 1.0 for a through crack in a wide plate (a = half length), about 1.12 for a shallow edge crack, about 0.7 for a semicircular surface crack. Include any stress magnification at a weld toe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "material",
+          "description": "steel or aluminium: IIW characteristic constants (C = 5.21·10⁻¹³ or 1.41·10⁻¹¹, m = 3, for mm and N). custom: give paris_coefficient and paris_exponent.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "steel",
+            "aluminium",
+            "custom"
+          ],
+          "default": {
+            "value": "steel",
+            "reason": "the constants for steel are an upper bound of growth rate for structural steels in air; say aluminium or custom otherwise."
+          }
+        },
+        {
+          "name": "paris_coefficient",
+          "description": "Only with material custom. C for da/dN in mm per cycle and ΔK in N·mm^-3/2 (= MPa·√mm). To convert from m per cycle and MPa·√m divide by 31.62^m and multiply by 1000.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "paris_exponent",
+          "description": "Only with material custom. Exponent m.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "stress_ratio",
+          "description": "Optional. R = σ_min/σ_max, used for the threshold and the fracture check. Leave it out for as-welded joints: the lowest threshold is then used, as for high tensile residual stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R",
+          "unit": "1",
+          "range": {
+            "hard_min": -1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.95,
+            "unit": "1"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "threshold",
+          "description": "Optional. Threshold stress intensity range ΔK_th; overrides the value for the material.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΔK_th",
+          "unit": "MPa*mm**0.5",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa*mm**0.5"
+          },
+          "symbol_latex": "\\Delta K_{\\mathrm{th}}"
+        },
+        {
+          "name": "fracture_toughness",
+          "description": "Optional. Fracture toughness K_c; with stress_ratio, a warning is given when the maximum stress intensity at the final crack size exceeds it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_c",
+          "unit": "MPa*mm**0.5",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa*mm**0.5"
+          },
+          "symbol_latex": "K_{c}"
+        },
+        {
+          "name": "cycles",
+          "description": "Optional. Required number of cycles (design life or inspection interval).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_req",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "N_{\\mathrm{req}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "growth_cycles",
+          "description": "Cycles to grow the crack from the initial to the final size.",
+          "unit": "1",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "life_ratio",
+          "description": "Growth cycles divided by the required cycles.",
+          "unit": "1"
+        },
+        {
+          "name": "initial_sif_range",
+          "description": "Stress intensity range at the initial crack size.",
+          "unit": "MPa*mm**0.5",
+          "symbol": "ΔK_i",
+          "symbol_latex": "\\Delta K_{i}"
+        },
+        {
+          "name": "final_sif_range",
+          "description": "Stress intensity range at the final crack size.",
+          "unit": "MPa*mm**0.5",
+          "symbol": "ΔK_f",
+          "symbol_latex": "\\Delta K_{f}"
+        },
+        {
+          "name": "threshold_ratio",
+          "description": "Initial stress intensity range divided by the threshold.",
+          "unit": "1"
+        },
+        {
+          "name": "final_max_sif",
+          "description": "Maximum stress intensity at the final crack size.",
+          "unit": "MPa*mm**0.5",
+          "symbol": "K_max,f",
+          "symbol_latex": "K_{\\max,f}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "threshold_used",
+          "description": "Threshold stress intensity range.",
+          "unit": "MPa*mm**0.5",
+          "symbol": "ΔK_th",
+          "symbol_latex": "\\Delta K_{\\mathrm{th}}"
+        },
+        {
+          "name": "paris_coefficient_used",
+          "description": "C, for mm per cycle and N·mm^-3/2.",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "paris_exponent_used",
+          "description": "Exponent m.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "da/dN = C·ΔK^m;   ΔK = Y·Δσ·√(π·a)",
+          "latex": "\\frac{da}{dN} = C\\, \\Delta K^m; \\quad \\Delta K = Y\\, \\Delta\\sigma \\sqrt{\\pi a}"
+        },
+        {
+          "text": "N = (a_f^(1 − m/2) − a_i^(1 − m/2)) / (C·(Y·Δσ·√π)^m·(1 − m/2))   for m ≠ 2",
+          "latex": "N = \\frac{a_f^{\\,1 - m/2} - a_i^{\\,1 - m/2}}{C \\left(Y\\, \\Delta\\sigma \\sqrt{\\pi}\\right)^m \\left(1 - m/2\\right)} \\quad (m \\ne 2)"
+        },
+        {
+          "text": "N = ln(a_f / a_i) / (C·Y²·Δσ²·π)   for m = 2",
+          "latex": "N = \\frac{\\ln\\left(a_f / a_i\\right)}{C\\, Y^2\\, \\Delta\\sigma^2\\, \\pi} \\quad (m = 2)"
+        },
+        {
+          "text": "steel: C = 5.21·10⁻¹³, m = 3, ΔK_th = 190 − 144·R ≥ 62;   aluminium: C = 1.41·10⁻¹¹, m = 3, ΔK_th = 63 − 48·R ≥ 21   (mm per cycle, N·mm^-3/2)",
+          "latex": "\\text{steel: } C = 5.21\\cdot 10^{-13},\\ m = 3,\\ \\Delta K_{th} = 190 - 144 R \\ge 62; \\quad \\text{aluminium: } C = 1.41\\cdot 10^{-11},\\ m = 3,\\ \\Delta K_{th} = 63 - 48 R \\ge 21 \\quad \\left(\\text{mm/cycle},\\ \\text{N}\\,\\text{mm}^{-3/2}\\right)"
+        },
+        {
+          "text": "K_max,f = ΔK_f / (1 − R)",
+          "latex": "K_{max,f} = \\frac{\\Delta K_f}{1 - R}"
+        }
+      ],
+      "assumptions": [
+        "Linear elastic fracture mechanics: the plastic zone is small against the crack and the remaining section. Constant amplitude loading; one crack; growth in one direction.",
+        "The geometry factor does not change with crack size. This holds for a crack that stays small against the section; otherwise use the value at the final size for a safe estimate, or split the growth into steps and add the cycles.",
+        "The constants for steel and aluminium are characteristic values (upper bound of growth rate) for air at room temperature; no growth below the threshold is not assumed in the returned life."
+      ],
+      "limitations": [
+        "The weld toe magnification M_k, which is large for small cracks and decays with depth, and the change of aspect ratio of a semi-elliptical crack are not modelled; a constant Y cannot follow them. Results for cracks starting at a weld toe are indicative only.",
+        "No load sequence effects, no corrosion or elevated temperature, no short-crack growth.",
+        "Most of the life is spent near the initial size, so the result depends strongly on initial_crack_size; use the size that inspection can reliably find."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Paris and Erdogan, A critical analysis of crack propagation laws, Journal of Basic Engineering 85 (1963); the law and its integration are standard fracture mechanics",
+          "license_status": "method_cited",
+          "note": "Power law da/dN = C·ΔK^m cited. The closed-form integration for a constant geometry factor is our own."
+        },
+        {
+          "title": "Recommendations for Fatigue Design of Welded Joints and Components (A. F. Hobbacher, ed.), IIW document IIW-2259-15, 2nd edition",
+          "license_status": "method_cited",
+          "publisher": "International Institute of Welding / Springer",
+          "year": 2016,
+          "note": "Method cited: definition of FAT classes, slopes and knee points of the fatigue resistance S-N curves, thickness correction and partial safety factor. The catalogue of structural details that assigns a FAT class to a detail is not reproduced; the FAT class is an input."
+        }
+      ],
+      "related": [
+        "mechanical/W-08",
+        "mechanical/W-34",
+        "mechanical/W-09"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 2
+        }
+      },
+      "group": "welds",
+      "slug": "w-38-fatigue-crack-growth-life",
+      "guidance": "Use this to estimate how many load cycles a known or assumed crack needs to grow to a critical size, for setting inspection intervals or judging a found flaw. It is part of the hosted service. It uses a constant geometry factor; for design of uncracked welds use mechanical/W-08.",
+      "updated": "2026-12-15T06:06:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "ead3a5d4cf66f0f1",
+      "featured_case": "W-38-V1",
+      "featured_cases": [
+        {
+          "id": "W-38-V1",
+          "title": "Edge crack in steel growing from 1 mm to 10 mm",
+          "kind": "hand_calculation",
+          "source": "Hand calculation. Y·Δσ·√π = 1.12 × 100 × 1.77245 = 198.515, so ΔK_i = 198.5 and ΔK_f = 198.515 × √10 = 627.8 N·mm^-3/2. C·(Y·Δσ·√π)³ = 5.21·10⁻¹³ × 7.8232·10⁶ = 4.0759·10⁻⁶. N = (10^-0.5 − 1)/(4.0759·10⁻⁶ × (−0.5)) = 335 525 cycles. ΔK_th = 190 at R = 0; ratio 1.045.",
+          "inputs": {
+            "initial_crack_size": {
+              "value": 1,
+              "unit": "mm"
+            },
+            "final_crack_size": {
+              "value": 10,
+              "unit": "mm"
+            },
+            "stress_range": {
+              "value": 100,
+              "unit": "MPa"
+            },
+            "geometry_factor": 1.12,
+            "stress_ratio": 0,
+            "cycles": 1000000.0
+          },
+          "expect": {
+            "warnings": [
+              "growth_life_below_required"
+            ],
+            "results": {
+              "growth_cycles": {
+                "value": 335524.98,
+                "rel_tol": 1e-07
+              },
+              "initial_sif_range": {
+                "value": 198.51483,
+                "unit": "MPa*mm**0.5",
+                "rel_tol": 1e-07
+              },
+              "final_sif_range": {
+                "value": 627.75902,
+                "unit": "MPa*mm**0.5",
+                "rel_tol": 1e-07
+              },
+              "threshold_ratio": {
+                "value": 1.0448149,
+                "rel_tol": 1e-07
+              },
+              "life_ratio": {
+                "value": 0.33552498,
+                "rel_tol": 1e-07
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/W-39",
+      "name": "Fatigue crack growth from a weld toe (with M_k)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Number of constant-amplitude cycles for a crack at the toe of a transverse weld (butt weld, attachment or cruciform joint) to grow through the plate, by the Paris law integrated numerically with the weld toe magnification M_k, which raises the stress intensity of shallow cracks and decays with depth. Handles membrane and bending stress ranges, uses the IIW constants for steel or aluminium, and returns the life without M_k for comparison.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "initial_crack_depth",
+          "description": "Initial depth of the crack at the weld toe, a_i (0.1 to 0.25 mm is commonly assumed for an as-welded toe; use the size inspection can reliably find for a found flaw).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10000.0,
+            "soft_min": 0.05,
+            "unit": "mm",
+            "reason": "Below about 0.05 mm long-crack growth laws do not apply."
+          },
+          "symbol_latex": "a_{i}"
+        },
+        {
+          "name": "final_crack_depth",
+          "description": "Final crack depth a_f, at most 0.6 of the plate thickness with the built-in geometry functions (little life remains beyond that).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_{f}"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the stressed plate, B.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "attachment_length",
+          "description": "Overall length of the attachment on the plate surface measured from weld toe to weld toe, L: the attachment thickness plus both weld legs; for a butt weld the width of the weld cap.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "membrane_stress_range",
+          "description": "Membrane (uniform through the thickness) stress range in the plate at the weld toe, normal to the weld.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δσ_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1000.0,
+            "unit": "MPa",
+            "reason": "Stress ranges above 1000 MPa are implausible here; check the unit."
+          },
+          "symbol_latex": "\\Delta \\sigma_{m}"
+        },
+        {
+          "name": "bending_stress_range",
+          "description": "Optional. Bending stress range at the surface with the weld toe (through-thickness bending, for example from misalignment).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δσ_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\Delta \\sigma_{b}"
+        },
+        {
+          "name": "material",
+          "description": "steel or aluminium: IIW characteristic Paris constants (C = 5.21·10⁻¹³ or 1.41·10⁻¹¹, m = 3).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "steel",
+            "aluminium"
+          ],
+          "default": {
+            "value": "steel",
+            "reason": "the constants for steel are an upper bound of growth rate for structural steels in air."
+          }
+        },
+        {
+          "name": "geometry_factor",
+          "description": "Optional. Your own constant geometry factor Y without the weld (for example about 0.7 for a semicircular surface crack). Left out, the functions of a straight-fronted edge crack are used, which suit a long shallow crack along the toe and are on the safe side otherwise.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "stress_ratio",
+          "description": "Optional. R = σ_min/σ_max, used for the threshold. Leave it out for as-welded joints: the lowest threshold is then used, as for high tensile residual stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R",
+          "unit": "1",
+          "range": {
+            "hard_min": -1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.95,
+            "unit": "1"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "cycles",
+          "description": "Optional. Required number of cycles (design life or inspection interval).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_req",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "N_{\\mathrm{req}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "growth_cycles",
+          "description": "Cycles to grow the crack from the initial to the final depth.",
+          "unit": "1",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "life_ratio",
+          "description": "Growth cycles divided by the required cycles.",
+          "unit": "1"
+        },
+        {
+          "name": "growth_cycles_without_mk",
+          "description": "The same without the weld toe magnification.",
+          "unit": "1",
+          "symbol": "N_0",
+          "symbol_latex": "N_{0}"
+        },
+        {
+          "name": "life_reduction_factor",
+          "description": "N / N_0: share of life left by the weld toe effect.",
+          "unit": "1"
+        },
+        {
+          "name": "initial_sif_range",
+          "description": "Stress intensity range at the initial depth.",
+          "unit": "MPa*mm**0.5",
+          "symbol": "ΔK_i",
+          "symbol_latex": "\\Delta K_{i}"
+        },
+        {
+          "name": "final_sif_range",
+          "description": "Stress intensity range at the final depth.",
+          "unit": "MPa*mm**0.5",
+          "symbol": "ΔK_f",
+          "symbol_latex": "\\Delta K_{f}"
+        },
+        {
+          "name": "threshold_ratio",
+          "description": "Initial stress intensity range divided by the threshold.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "initial_magnification",
+          "description": "M_k for membrane stress at the initial depth.",
+          "unit": "1",
+          "symbol": "M_k,i",
+          "symbol_latex": "M_{k,i}"
+        },
+        {
+          "name": "final_magnification",
+          "description": "M_k for membrane stress at the final depth.",
+          "unit": "1",
+          "symbol": "M_k,f",
+          "symbol_latex": "M_{k,f}"
+        },
+        {
+          "name": "threshold_used",
+          "description": "Threshold stress intensity range.",
+          "unit": "MPa*mm**0.5",
+          "symbol": "ΔK_th",
+          "symbol_latex": "\\Delta K_{\\mathrm{th}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ΔK = (Y_m·M_km·Δσ_m + Y_b·M_kb·Δσ_b)·√(π·a);   da/dN = C·ΔK^m;   N = ∫ da / (C·ΔK^m) from a_i to a_f",
+          "latex": "\\Delta K = \\left(Y_m M_{km}\\, \\Delta\\sigma_m + Y_b M_{kb}\\, \\Delta\\sigma_b\\right) \\sqrt{\\pi a}; \\quad \\frac{da}{dN} = C\\, \\Delta K^m; \\quad N = \\int_{a_i}^{a_f} \\frac{da}{C\\, \\Delta K^m}"
+        },
+        {
+          "text": "membrane, L/B ≤ 2:  M_k = 0.51·(L/B)^0.27·(a/B)^−0.31 for a/B ≤ 0.05·(L/B)^0.55;   0.83·(a/B)^(−0.15·(L/B)^0.46) above",
+          "latex": "M_k = 0.51 \\left(\\tfrac{L}{B}\\right)^{0.27} \\left(\\tfrac{a}{B}\\right)^{-0.31} \\text{ for } \\tfrac{a}{B} \\le 0.05 \\left(\\tfrac{L}{B}\\right)^{0.55}; \\quad 0.83 \\left(\\tfrac{a}{B}\\right)^{-0.15 (L/B)^{0.46}} \\text{ above} \\quad \\left(\\text{membrane},\\ \\tfrac{L}{B} \\le 2\\right)"
+        },
+        {
+          "text": "membrane, L/B > 2:  M_k = 0.615·(a/B)^−0.31 for a/B ≤ 0.073;   0.83·(a/B)^−0.2 above",
+          "latex": "M_k = 0.615 \\left(\\tfrac{a}{B}\\right)^{-0.31} \\text{ for } \\tfrac{a}{B} \\le 0.073; \\quad 0.83 \\left(\\tfrac{a}{B}\\right)^{-0.2} \\text{ above} \\quad \\left(\\text{membrane},\\ \\tfrac{L}{B} > 2\\right)"
+        },
+        {
+          "text": "bending, L/B ≤ 1:  M_k = 0.45·(L/B)^0.21·(a/B)^−0.31 for a/B ≤ 0.03·(L/B)^0.55;   0.68·(a/B)^(−0.19·(L/B)^0.21) above",
+          "latex": "M_k = 0.45 \\left(\\tfrac{L}{B}\\right)^{0.21} \\left(\\tfrac{a}{B}\\right)^{-0.31} \\text{ for } \\tfrac{a}{B} \\le 0.03 \\left(\\tfrac{L}{B}\\right)^{0.55}; \\quad 0.68 \\left(\\tfrac{a}{B}\\right)^{-0.19 (L/B)^{0.21}} \\text{ above} \\quad \\left(\\text{bending},\\ \\tfrac{L}{B} \\le 1\\right)"
+        },
+        {
+          "text": "bending, L/B > 1:  M_k = 0.45·(a/B)^−0.31 for a/B ≤ 0.03;   0.68·(a/B)^−0.19 above;   M_k ≥ 1 always",
+          "latex": "M_k = 0.45 \\left(\\tfrac{a}{B}\\right)^{-0.31} \\text{ for } \\tfrac{a}{B} \\le 0.03; \\quad 0.68 \\left(\\tfrac{a}{B}\\right)^{-0.19} \\text{ above} \\quad \\left(\\text{bending},\\ \\tfrac{L}{B} > 1\\right); \\quad M_k \\ge 1"
+        },
+        {
+          "text": "Y_m = 1.12 − 0.231·α + 10.55·α² − 21.72·α³ + 30.39·α⁴;   Y_b = 1.122 − 1.40·α + 7.33·α² − 13.08·α³ + 14.0·α⁴;   α = a/B ≤ 0.6",
+          "latex": "Y_m = 1.12 - 0.231\\alpha + 10.55\\alpha^2 - 21.72\\alpha^3 + 30.39\\alpha^4; \\quad Y_b = 1.122 - 1.40\\alpha + 7.33\\alpha^2 - 13.08\\alpha^3 + 14.0\\alpha^4; \\quad \\alpha = \\frac{a}{B} \\le 0.6"
+        }
+      ],
+      "assumptions": [
+        "Linear elastic fracture mechanics, constant amplitude, one crack growing in depth with a straight front (two-dimensional), in air at room temperature.",
+        "M_k from two-dimensional analysis of a transverse attachment with a 45° weld profile; it is applied to the membrane and the bending part separately.",
+        "The integral is evaluated by Simpson's rule on 4000 geometrically spaced crack depths; the numerical error is about 0.001 %, far below the uncertainty of the inputs."
+      ],
+      "limitations": [
+        "Semi-elliptical cracks whose aspect ratio changes during growth, and the three-dimensional M_k solutions for them, are not modelled; the straight-front result is a lower bound of life.",
+        "Longitudinal attachments, weld root cracks and load-carrying fillet welds failing through the throat are not covered.",
+        "Most of the life is spent near the initial depth, where M_k is largest, so the result is very sensitive to initial_crack_depth.",
+        "No fracture check at the final depth; compare final_sif_range/(1 − R) with the toughness."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "BS 7910, Guide to methods for assessing the acceptability of flaws in metallic structures (annex on stress intensity factor solutions: weld toe magnification M_k from two-dimensional finite element analysis)",
+          "license_status": "method_cited",
+          "publisher": "BSI",
+          "note": "Formulas for M_k cited and restated in our own notation; written from knowledge of the method and not compared line by line with the standard. The two branches of each formula agree within 3 % at their transition, which was checked."
+        },
+        {
+          "title": "Tada, Paris and Irwin, The Stress Analysis of Cracks Handbook: single edge crack in a strip under tension and under bending",
+          "license_status": "method_cited",
+          "note": "Polynomial geometry functions cited, valid up to a crack depth of 0.6 of the thickness."
+        },
+        {
+          "title": "Paris and Erdogan, A critical analysis of crack propagation laws, Journal of Basic Engineering 85 (1963); the law and its integration are standard fracture mechanics",
+          "license_status": "method_cited",
+          "note": "Power law da/dN = C·ΔK^m cited. The closed-form integration for a constant geometry factor is our own."
+        },
+        {
+          "title": "Recommendations for Fatigue Design of Welded Joints and Components (A. F. Hobbacher, ed.), IIW document IIW-2259-15, 2nd edition",
+          "license_status": "method_cited",
+          "publisher": "International Institute of Welding / Springer",
+          "year": 2016,
+          "note": "Method cited: definition of FAT classes, slopes and knee points of the fatigue resistance S-N curves, thickness correction and partial safety factor. The catalogue of structural details that assigns a FAT class to a detail is not reproduced; the FAT class is an input."
+        }
+      ],
+      "related": [
+        "mechanical/W-38",
+        "mechanical/W-08",
+        "mechanical/W-31"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        }
+      },
+      "group": "welds",
+      "slug": "w-39-weld-toe-crack-growth",
+      "guidance": "Use this to estimate the life of a crack growing from the toe of a transverse weld, where the weld shape raises the crack driving force of shallow cracks: for fitness-for-service of a found toe crack or inspection intervals. It is part of the hosted service. For a crack away from a weld use mechanical/W-38; for design of uncracked welds mechanical/W-08.",
+      "updated": "2026-12-15T06:12:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "606e155711737f18",
+      "featured_case": "W-39-V1",
+      "featured_cases": [
+        {
+          "id": "W-39-V1",
+          "title": "Transverse attachment on a 20 mm steel plate, membrane stress",
+          "kind": "hand_calculation",
+          "source": "Checked by an independent numerical integration (midpoint rule, 200 000 steps, tests/test_pack.py). L/B = 1.5; at a_i/B = 0.0075 the first branch gives M_k = 0.51 × 1.5^0.27 × 0.0075^-0.31 = 2.593. Y_m = 1.12 − 0.231 × 0.0075 + ... = 1.1189, so ΔK_i = 1.1189 × 2.593 × 100 × √(π × 0.15) = 199.2 N·mm^-3/2. The weld toe effect leaves 23 % of the life of the same crack without it.",
+          "inputs": {
+            "initial_crack_depth": {
+              "value": 0.15,
+              "unit": "mm"
+            },
+            "final_crack_depth": {
+              "value": 12,
+              "unit": "mm"
+            },
+            "plate_thickness": {
+              "value": 20,
+              "unit": "mm"
+            },
+            "attachment_length": {
+              "value": 30,
+              "unit": "mm"
+            },
+            "membrane_stress_range": {
+              "value": 100,
+              "unit": "MPa"
+            },
+            "cycles": 2000000.0
+          },
+          "expect": {
+            "warnings": [
+              "growth_life_below_required"
+            ],
+            "results": {
+              "initial_magnification": {
+                "value": 2.5932586,
+                "rel_tol": 1e-07
+              },
+              "initial_sif_range": {
+                "value": 199.17691,
+                "unit": "MPa*mm**0.5",
+                "rel_tol": 1e-07
+              },
+              "growth_cycles": {
+                "value": 228487.91,
+                "rel_tol": 1e-06
+              },
+              "growth_cycles_without_mk": {
+                "value": 1009280.5,
+                "rel_tol": 1e-06
+              },
+              "life_reduction_factor": {
+                "value": 0.22638692,
+                "rel_tol": 1e-06
               }
             }
           }

@@ -39,6 +39,27 @@ for (const c of closed) {
 const sitemap = read('dist/sitemap-0.xml');
 for (const c of open) if (!sitemap.includes(`/${c.slug}/</loc><lastmod>`)) problems.push(`${c.id}: not in the sitemap with a lastmod`);
 
+// Change history: every recorded change must be on the calculation's page and in the changelog, with its references.
+const changelog = existsSync(new URL('dist/changelog/index.html', root)) ? read('dist/changelog/index.html') : '';
+if (!changelog) problems.push('no page at dist/changelog/index.html');
+for (const c of catalog.calculations) {
+  const file = `dist/calculations/${c.id.split('/')[0]}/${c.slug}/index.html`;
+  const html = existsSync(new URL(file, root)) ? read(file) : '';
+  for (const ch of c.changes ?? []) for (const r of ch.references ?? []) {
+    if (html && !html.includes(`href="${r.url}"`)) problems.push(`${c.id}: change history does not link ${r.url}`);
+    if (!changelog.includes(`href="${r.url}"`)) problems.push(`${c.id}: changelog does not link ${r.url}`);
+  }
+  if (html && (c.changes ?? []).length && !html.includes('Change history')) problems.push(`${c.id}: page has no change history`);
+  for (const ch of c.changes ?? []) if (ch.kind === 'correction' && ch.erratum && !read('dist/errata/index.html').includes(ch.erratum)) problems.push(`${c.id}: ${ch.erratum} is not on the errata page`);
+}
+
+// Errata: only real entries. Each one names a calculation of the catalog and a real date.
+for (const e of generated.errata) {
+  if (!catalog.calculations.some((c) => c.id === e.calculation)) problems.push(`errata: ${e.id} names ${e.calculation}, which is not in the catalog`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date)) problems.push(`errata: ${e.id} has no valid date`);
+}
+if (/YYYY-MM-DD|B-00/.test(read('dist/errata/index.html'))) problems.push('errata: the page shows the template row of ERRATA.md');
+
 // Every hosted calculation in the catalog should have its public description; say so when one is missing.
 for (const c of catalog.calculations) if (c.availability !== 'available' && !closed.some((x) => x.id === c.id)) console.warn(`check-site: note: ${c.id} is hosted but has no entry in closed-catalog.json; it is listed without a page`);
 

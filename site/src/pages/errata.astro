@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Crumbs from '../components/calc/Crumbs.astro';
-import { errata, byId, calcUrl } from '../lib/catalog';
+import ChangeRefs from '../components/calc/ChangeRefs.astro';
+import { errata, byId, calcUrl, date } from '../lib/catalog';
 import { GITHUB_REPO } from '../i18n';
 const description = 'Confirmed errors in released CalcBasis calculations, with the affected versions, the fix and the effect on results. Entries are permanent.';
 ---
@@ -11,16 +12,16 @@ const description = 'Confirmed errors in released CalcBasis calculations, with t
   <p class="calc-lead">Confirmed errors in released CalcBasis calculations, newest first. Every entry is permanent. A result computed with an affected version can be identified by the calculation version and result hash it carries.</p>
   <section class="list-section">
     {errata.length === 0 ? (
-      <p class="empty">No errata have been recorded yet. Nothing has been released yet either, so this log starts with the first release.</p>
+      <p class="empty">No errata have been recorded yet: no error in a released calculation has been confirmed so far. Other changes, such as new calculations and added verification cases, are in the <a href="/changelog/">changelog</a>.</p>
     ) : (
       <div class="scroll">
         <table class="t">
-          <thead><tr><th scope="col">Erratum</th><th scope="col">Date</th><th scope="col">Calculation</th><th scope="col">Affected</th><th scope="col">Fixed in</th><th scope="col">Description</th><th scope="col">Effect on results</th></tr></thead>
+          <thead><tr><th scope="col">Erratum</th><th scope="col">Date</th><th scope="col">Calculation</th><th scope="col">Affected</th><th scope="col">Fixed in</th><th scope="col">Description</th><th scope="col">Effect on results</th><th scope="col">Report</th></tr></thead>
           <tbody>
             {errata.map((e) => {
               const c = byId(e.calculation);
               const u = c && calcUrl(c);
-              return <tr><td class="mono small">{e.id}</td><td>{e.date}</td><td>{u ? <a href={u}>{e.calculation}</a> : e.calculation}</td><td>{e.affected}</td><td>{e.fixed_in}</td><td>{e.description}</td><td>{e.effect}</td></tr>;
+              return <tr><td class="mono small">{e.id}</td><td class="nowrap">{date(e.date)}</td><td>{u ? <a href={u}>{e.calculation}</a> : e.calculation}</td><td>{e.affected}</td><td>{e.fixed_in}</td><td>{e.description}</td><td>{e.effect}{e.reported_by !== '–' && <span class="small block">Reported by {e.reported_by}</span>}</td><td class="nowrap"><ChangeRefs refs={e.references} /></td></tr>;
             })}
           </tbody>
         </table>
@@ -34,7 +35,8 @@ const description = 'Confirmed errors in released CalcBasis calculations, with t
       <li>Each entry names the calculation, the affected versions, the version that fixes it, what was wrong, and the size and direction of the effect on results.</li>
       <li>Every result carries the calculation version and a result hash, so a result computed with an affected version can be identified later.</li>
       <li>Entries are never removed or rewritten. A correction to an entry is added as a new entry.</li>
-      <li>The same log is kept in the repository as <a href={`${GITHUB_REPO}/blob/main/ERRATA.md`}>ERRATA.md</a>; this page is built from it.</li>
+      <li>Each entry links to the issue that reported the error and to the change that fixed it, and names the reporter where they agreed to be named.</li>
+      <li>This page is built from the corrections in each calculation's change history. The same log is kept in the repository as <a href={`${GITHUB_REPO}/blob/main/ERRATA.md`}>ERRATA.md</a>, and all changes, not only errors, are in the <a href="/changelog/">changelog</a>.</li>
     </ul>
   </section>
   <section class="list-section">
