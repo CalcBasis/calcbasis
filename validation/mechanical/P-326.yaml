@@ -1,0 +1,101 @@
+calculation: mechanical/P-326
+cases:
+  - id: P-326-V1
+    title: Laminar flow of a mud with a 10 Pa yield stress in a 4 inch line
+    kind: hand_calculation
+    source: >-
+      20 m³/h in a 102.3 mm bore: v = 0.675906 m/s. ρ = 1300 kg/m³, μ_p = 30 mPa·s, τ₀ = 10 Pa.
+      Re = 1300 x 0.675906 x 0.1023/0.030 = 2996.29, He = 1300 x 0.1023² x 10/0.030² = 151 165.
+      Solving 8v/d = (τ_w/μ_p)(1 − 4ξ/3 + ξ⁴/3) with an independent root finder gives f_L = 8τ_w/(ρv²) = 0.183078.
+      f_T = 4·10^a·Re^−0.193 = 0.0287343 is far smaller, so the combined f = 0.183078 and Δp = 53.1432 kPa
+      over 100 m. Start-up pressure 4 x 10 x 100/0.1023 = 39.1007 kPa.
+    inputs:
+      volumetric_flow: {value: 20, unit: m**3/h}
+      inside_diameter: {value: 102.3, unit: mm}
+      length: {value: 100, unit: m}
+      density: {value: 1300, unit: kg/m**3}
+      plastic_viscosity: {value: 30, unit: mPa*s}
+      yield_stress: {value: 10, unit: Pa}
+    expect:
+      no_warnings: true
+      results:
+        pressure_drop: {value: 53.1432, unit: kPa, rel_tol: 1.0e-5}
+        reynolds_number: {value: 2996.29, unit: "1", rel_tol: 1.0e-5}
+        hedstrom_number: {value: 151165.3, unit: "1", rel_tol: 1.0e-6}
+        friction_factor: {value: 0.183078, unit: "1", rel_tol: 1.0e-5}
+        turbulent_friction_factor: {value: 0.0287343, unit: "1", rel_tol: 1.0e-5}
+        start_up_pressure: {value: 39.1007, unit: kPa, rel_tol: 1.0e-5}
+  - id: P-326-V2
+    title: Turbulent flow of a slurry in a 6 inch line
+    kind: hand_calculation
+    source: >-
+      150 m³/h in a 154.1 mm bore: v = 2.23405 m/s. ρ = 1250 kg/m³, μ_p = 15 mPa·s, τ₀ = 5 Pa. Re = 28 689.0,
+      He = 659 634. The laminar factor is 0.0102577; solving the published implicit form
+      f_L = (64/Re)[1 + He/(6Re) − (64/3)He⁴/(f_L³Re⁷)] gives the same value. a = −1.47 (the exponential term
+      is negligible at this He), f_T = 4 x 10^−1.47 x 28 689^−0.193 = 0.0186948. m = 1.7 + 40 000/28 689 = 3.09427,
+      f = (f_L^m + f_T^m)^(1/m) = 0.0195921 and Δp = 198.296 kPa over 500 m.
+    inputs:
+      volumetric_flow: {value: 150, unit: m**3/h}
+      inside_diameter: {value: 154.1, unit: mm}
+      length: {value: 500, unit: m}
+      density: {value: 1250, unit: kg/m**3}
+      plastic_viscosity: {value: 15, unit: mPa*s}
+      yield_stress: {value: 5, unit: Pa}
+    expect:
+      warnings: [turbulent_correlation]
+      results:
+        pressure_drop: {value: 198.296, unit: kPa, rel_tol: 1.0e-5}
+        friction_factor: {value: 0.0195921, unit: "1", rel_tol: 1.0e-5}
+        laminar_friction_factor: {value: 0.0102577, unit: "1", rel_tol: 1.0e-5}
+        turbulent_friction_factor: {value: 0.0186948, unit: "1", rel_tol: 1.0e-5}
+  - id: P-326-C1
+    title: Zero yield stress in laminar flow compared with Hagen-Poiseuille
+    kind: cross_check
+    source: >-
+      With τ₀ = 0 the laminar factor is 64/Re. 20 m³/h of a 30 mPa·s liquid, ρ = 1000 kg/m³, in a 102.3 mm
+      bore: Re = 2304.84, 64/Re = 0.0277677. Hagen-Poiseuille gives Δp = 128·μ·L·Q/(π·d⁴) = 6.20021 kPa over
+      100 m; the combined equation adds 0.002 % from the turbulent term.
+    inputs:
+      volumetric_flow: {value: 20, unit: m**3/h}
+      inside_diameter: {value: 102.3, unit: mm}
+      length: {value: 100, unit: m}
+      density: {value: 1000, unit: kg/m**3}
+      plastic_viscosity: {value: 30, unit: mPa*s}
+      yield_stress: {value: 0, unit: Pa}
+    expect:
+      results:
+        pressure_drop: {value: 6.20021, unit: kPa, rel_tol: 1.0e-4}
+        laminar_friction_factor: {value: 0.0277677, unit: "1", rel_tol: 1.0e-5}
+        start_up_pressure: {value: 0, unit: kPa, abs_tol: 1.0e-12}
+  - id: P-326-B1
+    title: Slow flow of a paste, where the yield stress carries most of the pressure drop
+    kind: boundary
+    source: >-
+      2 m³/h in a 52.5 mm bore: v = 0.256637 m/s. ρ = 1400 kg/m³, μ_p = 50 mPa·s, τ₀ = 40 Pa. Re = 377.256,
+      He = 61 740. f_L = 4.09037 and Δp = 179.601 kPa over 50 m, of which the start-up pressure
+      4 x 40 x 50/0.0525 = 152.381 kPa is needed before anything moves.
+    inputs:
+      volumetric_flow: {value: 2, unit: m**3/h}
+      inside_diameter: {value: 52.5, unit: mm}
+      length: {value: 50, unit: m}
+      density: {value: 1400, unit: kg/m**3}
+      plastic_viscosity: {value: 50, unit: mPa*s}
+      yield_stress: {value: 40, unit: Pa}
+    expect:
+      no_warnings: true
+      results:
+        pressure_drop: {value: 179.601, unit: kPa, rel_tol: 1.0e-5}
+        friction_factor: {value: 4.09037, unit: "1", rel_tol: 1.0e-5}
+        start_up_pressure: {value: 152.381, unit: kPa, rel_tol: 1.0e-5}
+  - id: P-326-R1
+    title: Negative yield stress
+    kind: reject
+    source: A yield stress cannot be negative.
+    inputs:
+      volumetric_flow: {value: 20, unit: m**3/h}
+      inside_diameter: {value: 102.3, unit: mm}
+      length: {value: 100, unit: m}
+      density: {value: 1300, unit: kg/m**3}
+      plastic_viscosity: {value: 30, unit: mPa*s}
+      yield_stress: {value: -1, unit: Pa}
+    expect_error: out_of_scope

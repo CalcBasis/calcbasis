@@ -1,0 +1,110 @@
+calculation: mechanical/P-230
+cases:
+  - id: P-230-V1
+    title: Buried 12 inch water-filled section cooling by 1.5 K, observed fall within the uncertainty
+    kind: hand_calculation
+    source: >-
+      d = 303.2 mm, e = 10.3 mm, steel E = 200 GPa, ν = 0.3, axially restrained: c = 1 − ν² = 0.91, k_α = 2(1 + ν)
+      = 2.6. Compliance 1/K + c·d/(E·e) = 1/2.2e9 + 0.91 x 303.2/(200e9 x 10.3) = 4.54545e-10 + 1.33938e-10
+      = 5.88483e-10 1/Pa. Net coefficient 2.1e-4 − 2.6 x 1.2e-5 = 1.788e-4 1/K, so dp/dT = 303.832 kPa/K and
+      Δp_T = −455.748 kPa for −1.5 K. Observed −600 kPa leaves −144.252 kPa unexplained, inside the band
+      0.5 K x 303.832 = 151.916 kPa. For a 150 m³ section that is 150 x 144 252 x 5.88483e-10 = 0.0127335 m³
+      = 12.7335 L.
+    inputs:
+      inside_diameter: {value: 303.2, unit: mm}
+      wall_thickness: {value: 10.3, unit: mm}
+      temperature_change: {value: -1.5, unit: K}
+      liquid_expansion_coefficient: {value: 2.1e-4, unit: 1/K}
+      pipe_expansion_coefficient: {value: 1.2e-5, unit: 1/K}
+      bulk_modulus: {value: 2.2, unit: GPa}
+      elastic_modulus: {value: 200, unit: GPa}
+      restraint: axially_restrained
+      observed_pressure_change: {value: -600, unit: kPa}
+      section_volume: {value: 150, unit: m**3}
+    expect:
+      no_warnings: true
+      results:
+        expected_pressure_change: {value: -455.748, unit: kPa, rel_tol: 1.0e-5}
+        pressure_change_per_kelvin: {value: 303.832, unit: kPa/K, rel_tol: 1.0e-5}
+        unexplained_pressure_change: {value: -144.252, unit: kPa, rel_tol: 1.0e-5}
+        equivalent_volume_loss: {value: 12.7335, unit: L, rel_tol: 1.0e-5}
+        temperature_uncertainty_band: {value: 151.916, unit: kPa, rel_tol: 1.0e-5}
+  - id: P-230-V2
+    title: Expected change only
+    kind: hand_calculation
+    source: Same section as V1 without a measured pressure change; Δp_T = −455.748 kPa.
+    inputs:
+      inside_diameter: {value: 303.2, unit: mm}
+      wall_thickness: {value: 10.3, unit: mm}
+      temperature_change: {value: -1.5, unit: K}
+      liquid_expansion_coefficient: {value: 2.1e-4, unit: 1/K}
+      pipe_expansion_coefficient: {value: 1.2e-5, unit: 1/K}
+      bulk_modulus: {value: 2.2, unit: GPa}
+      elastic_modulus: {value: 200, unit: GPa}
+      restraint: axially_restrained
+    expect:
+      no_warnings: true
+      results:
+        expected_pressure_change: {value: -455.748, unit: kPa, rel_tol: 1.0e-5}
+  - id: P-230-V3
+    title: Above-ground 6 inch section warming by 2 K
+    kind: hand_calculation
+    source: >-
+      d = 154.1 mm, e = 7.1 mm, free with closed ends: c = 1.25 − 0.3 = 0.95, k_α = 3. Compliance
+      4.54545e-10 + 0.95 x 154.1/(200e9 x 7.1) = 5.57641e-10 1/Pa. Net coefficient 3.0e-4 − 3.6e-5 = 2.64e-4 1/K:
+      dp/dT = 473.423 kPa/K, Δp_T = 946.847 kPa for +2 K. Observed +900 kPa leaves −46.847 kPa, well inside
+      the band of 236.712 kPa.
+    inputs:
+      inside_diameter: {value: 154.1, unit: mm}
+      wall_thickness: {value: 7.1, unit: mm}
+      temperature_change: {value: 2.0, unit: K}
+      liquid_expansion_coefficient: {value: 3.0e-4, unit: 1/K}
+      pipe_expansion_coefficient: {value: 1.2e-5, unit: 1/K}
+      bulk_modulus: {value: 2.2, unit: GPa}
+      elastic_modulus: {value: 200, unit: GPa}
+      restraint: free_closed_ends
+      observed_pressure_change: {value: 900, unit: kPa}
+    expect:
+      no_warnings: true
+      results:
+        expected_pressure_change: {value: 946.847, unit: kPa, rel_tol: 1.0e-5}
+        pressure_change_per_kelvin: {value: 473.423, unit: kPa/K, rel_tol: 1.0e-5}
+        unexplained_pressure_change: {value: -46.847, unit: kPa, rel_tol: 1.0e-4}
+  - id: P-230-B1
+    title: Pressure fall larger than temperature can explain
+    kind: boundary
+    source: >-
+      Section of V1 with an observed fall of 800 kPa: unexplained −800 + 455.748 = −344.252 kPa, more than
+      twice the 151.916 kPa band, so the unexplained-loss warning is given. Equivalent volume
+      150 x 344 252 x 5.88483e-10 = 30.3879 L.
+    inputs:
+      inside_diameter: {value: 303.2, unit: mm}
+      wall_thickness: {value: 10.3, unit: mm}
+      temperature_change: {value: -1.5, unit: K}
+      liquid_expansion_coefficient: {value: 2.1e-4, unit: 1/K}
+      pipe_expansion_coefficient: {value: 1.2e-5, unit: 1/K}
+      bulk_modulus: {value: 2.2, unit: GPa}
+      elastic_modulus: {value: 200, unit: GPa}
+      restraint: axially_restrained
+      observed_pressure_change: {value: -800, unit: kPa}
+      section_volume: {value: 150, unit: m**3}
+    expect:
+      warnings: [unexplained_pressure_loss]
+      results:
+        unexplained_pressure_change: {value: -344.252, unit: kPa, rel_tol: 1.0e-5}
+        equivalent_volume_loss: {value: 30.3879, unit: L, rel_tol: 1.0e-5}
+  - id: P-230-R1
+    title: Section volume without an observed pressure change
+    kind: reject
+    source: The volume is only used to convert an unexplained pressure change; alone it is refused.
+    inputs:
+      inside_diameter: {value: 303.2, unit: mm}
+      wall_thickness: {value: 10.3, unit: mm}
+      temperature_change: {value: -1.5, unit: K}
+      liquid_expansion_coefficient: {value: 2.1e-4, unit: 1/K}
+      pipe_expansion_coefficient: {value: 1.2e-5, unit: 1/K}
+      bulk_modulus: {value: 2.2, unit: GPa}
+      elastic_modulus: {value: 200, unit: GPa}
+      restraint: axially_restrained
+      section_volume: {value: 150, unit: m**3}
+    expect_error: missing_input

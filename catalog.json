@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 214,
+    "available": 216,
     "hosted": 24,
     "planned": 0
   },
@@ -17259,6 +17259,304 @@
       "featured_case": "P-229-V1"
     },
     {
+      "id": "mechanical/P-230",
+      "name": "Test pressure change with temperature",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure change of a liquid-filled, closed test section when its temperature changes during the hold period, Δp_T = (β − k_α·α)·ΔT/(1/K + c·d/(E·e)). Compares it with the pressure change observed and expresses the part that temperature does not explain as an equivalent volume of liquid lost.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "temperature_change",
+          "description": "Change of the mean temperature of the liquid and pipe over the period, positive for warming.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ΔT",
+          "unit": "K",
+          "range": {
+            "hard_min": -50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "K"
+          },
+          "symbol_latex": "\\Delta T"
+        },
+        {
+          "name": "liquid_expansion_coefficient",
+          "description": "Volumetric thermal expansion coefficient of the test liquid at test temperature and pressure. For water it varies strongly: about 0.9e-4 1/K at 10 °C, 2.1e-4 at 20 °C, 3.0e-4 at 30 °C, and zero near 4 °C. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "β",
+          "unit": "1/K",
+          "range": {
+            "hard_min": -0.0001,
+            "hard_min_exclusive": false,
+            "hard_max": 0.003,
+            "unit": "1/K"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "pipe_expansion_coefficient",
+          "description": "Linear thermal expansion coefficient of the pipe material: about 1.2e-5 1/K for carbon steel, 1.7e-5 for austenitic stainless steel (mechanical/P-111). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "1/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/K"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "bulk_modulus",
+          "description": "Bulk modulus of the liquid at the test temperature: about 2.2 GPa for water at 20 °C, 1.0 to 1.7 GPa for oils. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Young's modulus of the pipe wall at temperature: about 200 GPa for steel, 195 for austenitic stainless steel, 170 for ductile iron (mechanical/P-110). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "restraint",
+          "description": "How the pipe can strain: free_closed_ends (free to lengthen, end caps carry the pressure thrust), axially_restrained (anchored or buried, no axial strain) or hoop_only (hoop strain alone, the usual simplified formula). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "free_closed_ends",
+            "axially_restrained",
+            "hoop_only"
+          ]
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio of the pipe wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "steel; plastics are 0.38 to 0.46",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "observed_pressure_change",
+          "description": "Pressure change measured over the period, negative for a fall. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp_obs",
+          "unit": "kPa",
+          "symbol_latex": "\\Delta p_{obs}"
+        },
+        {
+          "name": "section_volume",
+          "description": "Liquid volume of the test section (mechanical/P-231), to express the unexplained pressure change as a volume. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "temperature_uncertainty",
+          "description": "Uncertainty of the mean temperature change, used to judge whether the unexplained part is significant.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "u_T",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "K"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "a few surface or ground probes on a long section rarely fix the mean liquid temperature change more closely; use the real figure for the instruments and section",
+            "unit": "K"
+          },
+          "symbol_latex": "u_{T}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "expected_pressure_change",
+          "description": "Pressure change caused by the temperature change.",
+          "unit": "kPa",
+          "symbol": "Δp_T",
+          "symbol_latex": "\\Delta p_T"
+        },
+        {
+          "name": "pressure_change_per_kelvin",
+          "description": "Pressure change per kelvin.",
+          "unit": "kPa/K",
+          "symbol": "dp/dT",
+          "symbol_latex": "dp/dT"
+        },
+        {
+          "name": "unexplained_pressure_change",
+          "description": "Observed change minus the change caused by temperature.",
+          "unit": "kPa",
+          "symbol": "Δp_x",
+          "symbol_latex": "\\Delta p_x"
+        },
+        {
+          "name": "equivalent_volume_loss",
+          "description": "Liquid volume whose loss would give the unexplained change; negative for a gain.",
+          "unit": "L",
+          "symbol": "ΔV_x",
+          "symbol_latex": "\\Delta V_x"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "temperature_uncertainty_band",
+          "description": "Pressure change equal to the temperature uncertainty.",
+          "unit": "kPa",
+          "symbol": "u_p",
+          "symbol_latex": "u_{p}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Δp_T = (β − k_α·α)·ΔT/(1/K + c·d/(E·e))",
+          "latex": "\\Delta p_T = \\frac{(\\beta - k_\\alpha\\,\\alpha)\\,\\Delta T}{\\frac{1}{K} + \\frac{c\\,d}{E\\,e}}"
+        },
+        {
+          "text": "Δp_x = Δp_obs − Δp_T",
+          "latex": "\\Delta p_x = \\Delta p_{obs} - \\Delta p_T"
+        },
+        {
+          "text": "ΔV_x = −V·Δp_x·(1/K + c·d/(E·e))",
+          "latex": "\\Delta V_x = -V\\,\\Delta p_x\\left(\\frac{1}{K} + \\frac{c\\,d}{E\\,e}\\right)"
+        },
+        {
+          "text": "u_p = |dp/dT|·u_T",
+          "latex": "u_p = \\left|\\frac{dp}{dT}\\right| u_T"
+        }
+      ],
+      "assumptions": [
+        "The section is completely full of liquid, closed, and at one mean temperature.",
+        "Elastic thin-walled pipe; liquid properties constant over the small changes involved.",
+        "k_α = 3 for a pipe free to expand, 2·(1 + ν) for an axially restrained pipe; c as in mechanical/P-231."
+      ],
+      "limitations": [
+        "Trapped air makes the section far more compliant and invalidates the result; check the air content from the pressurizing volume (mechanical/P-231).",
+        "The expansion coefficient of water changes several-fold between 5 and 30 °C and also with pressure; a value for the wrong temperature is the commonest source of error.",
+        "Buried or submerged lines take many hours to days to reach the surrounding temperature; the mean liquid temperature is then hard to measure.",
+        "The acceptance criterion for a test comes from the governing code or specification, not from this calculation."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Temperature correction of a hydrostatic test: liquid expansion against liquid compressibility and pipe elasticity",
+          "license_status": "own_derivation",
+          "note": "The same volume balance as mechanical/P-232, applied with a signed temperature change: Δp_T = (β − k_α·α)·ΔT/(1/K + c·d/(E·e)). A measured pressure change that differs from Δp_T by Δp_x corresponds to a change of contained liquid volume of ΔV = −V·Δp_x·(1/K + c·d/(E·e)). Relations of this form are given in pipeline pressure test practice documents, which were not consulted."
+        }
+      ],
+      "related": [
+        "mechanical/P-232",
+        "mechanical/P-231",
+        "mechanical/P-227"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-230.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-230-test-pressure-temperature",
+      "guidance": "Use this during the hold period of a hydrostatic test, to tell a pressure change caused by temperature from one that points to a leak. Give the pipe size, the test liquid properties and the temperature change; add the pressure change you measured and the section volume to see what volume of liquid the unexplained part corresponds to.",
+      "updated": "2026-12-15T13:45:32+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 98,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/98"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-230-V1"
+    },
+    {
       "id": "mechanical/P-231",
       "name": "Line fill volume and pressurizing volume for a hydrostatic test",
       "version": "1.0.0",
@@ -23533,6 +23831,254 @@
         }
       ],
       "featured_case": "P-325-V1"
+    },
+    {
+      "id": "mechanical/P-326",
+      "name": "Bingham plastic pressure drop",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Friction pressure drop of a Bingham plastic, τ = τ₀ + μ_p·γ̇, in a straight round pipe: the exact Buckingham-Reiner solution in laminar flow, the Darby-Melson turbulent factor, and their combined equation for all regimes. Also gives the pressure needed to start flow against the yield stress, Δp₀ = 4·τ₀·L/d.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "volumetric_flow",
+          "description": "Volumetric flow rate at flowing conditions (mechanical/P-302 converts from mass flow or velocity).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "length",
+          "description": "Length of straight pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "density",
+          "description": "Fluid density at flowing conditions. No default: it must match the fluid and temperature (mechanical/P-122 for water).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 400.0,
+            "soft_max": 2000.0,
+            "unit": "kg/m**3",
+            "reason": "common liquids lie between about 400 and 2000 kg/m³; for a gas this incompressible calculation holds only while the pressure drop is a small fraction of the absolute pressure."
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "plastic_viscosity",
+          "description": "Plastic viscosity μ_p: slope of shear stress against shear rate above the yield stress, fitted over the shear rates in the pipe. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_p",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{p}"
+        },
+        {
+          "name": "yield_stress",
+          "description": "Yield stress τ₀ of the Bingham model; 0 gives a Newtonian liquid. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ_0",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "Pa"
+          },
+          "symbol_latex": "\\tau_{0}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure_drop",
+          "description": "Friction pressure drop over the length.",
+          "unit": "kPa",
+          "symbol": "Δp_f",
+          "symbol_latex": "\\Delta p_f"
+        },
+        {
+          "name": "reynolds_number",
+          "description": "Reynolds number on the plastic viscosity.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "\\mathrm{Re}"
+        },
+        {
+          "name": "hedstrom_number",
+          "description": "Hedstrom number.",
+          "unit": "1",
+          "symbol": "He",
+          "symbol_latex": "\\mathrm{He}"
+        },
+        {
+          "name": "friction_factor",
+          "description": "Darcy friction factor, combined equation.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "start_up_pressure",
+          "description": "Pressure difference needed to start flow over the length.",
+          "unit": "kPa",
+          "symbol": "Δp_0",
+          "symbol_latex": "\\Delta p_0"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "laminar_friction_factor",
+          "description": "Laminar Darcy factor.",
+          "unit": "1",
+          "symbol": "f_L",
+          "symbol_latex": "f_{L}"
+        },
+        {
+          "name": "turbulent_friction_factor",
+          "description": "Turbulent Darcy factor.",
+          "unit": "1",
+          "symbol": "f_T",
+          "symbol_latex": "f_{T}"
+        },
+        {
+          "name": "velocity",
+          "description": "Mean velocity.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Re = ρ·v·d/μ_p, He = ρ·d²·τ₀/μ_p²",
+          "latex": "Re = \\frac{\\rho\\,v\\,d}{\\mu_p},\\quad He = \\frac{\\rho\\,d^2\\,\\tau_0}{\\mu_p^2}"
+        },
+        {
+          "text": "8·v/d = (τ_w/μ_p)·(1 − 4ξ/3 + ξ⁴/3), ξ = τ₀/τ_w, f_L = 8·τ_w/(ρ·v²)",
+          "latex": "\\frac{8\\,v}{d} = \\frac{\\tau_w}{\\mu_p}\\left(1 - \\frac{4\\,\\xi}{3} + \\frac{\\xi^4}{3}\\right),\\quad \\xi = \\frac{\\tau_0}{\\tau_w},\\quad f_L = \\frac{8\\,\\tau_w}{\\rho\\,v^2}"
+        },
+        {
+          "text": "f_T = 4·10^a·Re^−0.193, a = −1.47·[1 + 0.146·exp(−2.9×10⁻⁵·He)]",
+          "latex": "f_T = 4\\cdot 10^{a}\\,Re^{-0.193},\\quad a = -1.47\\left[1 + 0.146\\,e^{-2.9\\times10^{-5}\\,He}\\right]"
+        },
+        {
+          "text": "f = (f_L^m + f_T^m)^(1/m), m = 1.7 + 40000/Re",
+          "latex": "f = \\left(f_L^{\\,m} + f_T^{\\,m}\\right)^{1/m},\\quad m = 1.7 + \\frac{40000}{Re}"
+        },
+        {
+          "text": "Δp_f = f·(L/d)·ρ·v²/2",
+          "latex": "\\Delta p_f = f\\,\\frac{L}{d}\\,\\frac{\\rho\\,v^2}{2}"
+        },
+        {
+          "text": "Δp_0 = 4·τ₀·L/d",
+          "latex": "\\Delta p_0 = \\frac{4\\,\\tau_0\\,L}{d}"
+        }
+      ],
+      "assumptions": [
+        "The liquid follows the Bingham model with constant τ₀ and μ_p; no time dependence.",
+        "Homogeneous, non-settling suspension.",
+        "Fully developed isothermal flow; wall roughness has no effect."
+      ],
+      "limitations": [
+        "Settling slurries need a deposition velocity check and a heterogeneous flow model.",
+        "With τ₀ = 0 the turbulent term is close to, but not the same as, the smooth-pipe Newtonian friction factor; use mechanical/P-304 for Newtonian liquids.",
+        "Thixotropic materials (gelled crude, some muds) need a higher start-up pressure than Δp₀ from the flowing yield stress.",
+        "Fittings are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Laminar pipe flow of a Bingham plastic (Buckingham, 1921; Reiner)",
+          "license_status": "public_domain",
+          "url": "https://en.wikipedia.org/wiki/Bingham_plastic",
+          "note": "Integrating τ = τ₀ + μ_p·γ̇ over the pipe section gives 8v/d = (τ_w/μ_p)·(1 − 4ξ/3 + ξ⁴/3) with ξ = τ₀/τ_w, which in friction factor form is f_L = (64/Re)·[1 + He/(6·Re) − (64/3)·He⁴/(f_L³·Re⁷)] (Darcy). E. Buckingham, ASTM Proceedings 21 (1921) 1154. The paper was not read; the dimensionless form was checked against the Wikipedia article 'Bingham plastic' on 2026-12-15, and the wall-stress form used in the code is equivalent to it."
+        },
+        {
+          "title": "Friction factor of Bingham plastics in all flow regimes (Darby and Melson, 1981; Darby et al., 1992)",
+          "license_status": "method_cited",
+          "url": "https://en.wikipedia.org/wiki/Bingham_plastic",
+          "note": "Turbulent Fanning factor f_T = 10^a·Re^−0.193 with a = −1.47·[1 + 0.146·exp(−2.9 x 10⁻⁵·He)], combined with the laminar factor as f = (f_L^m + f_T^m)^(1/m), m = 1.7 + 40 000/Re. R. Darby and J. Melson, Chemical Engineering 88 (28 Dec 1981) 59; constants as refined by Darby et al., Chemical Engineering, September 1992. Neither article was read; the equations and constants were checked against the Wikipedia article 'Bingham plastic' on 2026-12-15, which cites both."
+        }
+      ],
+      "related": [
+        "mechanical/P-325",
+        "mechanical/P-304",
+        "mechanical/P-301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-326.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-326-bingham-plastic-drop",
+      "guidance": "Use this for liquids and fine, non-settling slurries that do not flow until a yield stress is exceeded: drilling mud, mineral and sewage sludges, pastes. You need the yield stress and plastic viscosity from viscometer data. It also gives the pressure needed to restart a stopped line.",
+      "updated": "2026-12-15T13:45:32+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 98,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/98"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-326-V1"
     },
     {
       "id": "mechanical/P-328",
@@ -29902,7 +30448,7 @@
       "group": "gas-steam-flow",
       "slug": "p-420-pipeline-line-pack",
       "guidance": "Use this to find how much gas a pipeline section holds, for inventory, blowdown or purge planning. Give the bore, length, end pressures, gas temperature and Z, and say which reference conditions the volume should be stated at. Run it at two pressure profiles to get usable line pack.",
-      "updated": "2026-12-15T13:33:39+00:00",
+      "updated": "2026-12-15T13:35:59+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -35185,7 +35731,7 @@
       "group": "pipe-stress",
       "slug": "p-616-cold-spring-reactions",
       "guidance": "Use this to see how much cold spring reduces the load on anchors or equipment nozzles in a simple two-anchor system. You need the reaction range from a flexibility analysis without cold spring. Cold spring does not reduce the displacement stress range.",
-      "updated": "2026-12-15T13:33:39+00:00",
+      "updated": "2026-12-15T13:35:59+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -36436,7 +36982,7 @@
       "group": "pipe-stress",
       "slug": "p-629-vortex-shedding-check",
       "guidance": "Use this for exposed pipe spans, stacks and risers in wind or current, to see whether vortex shedding could match a natural frequency of the span. Get the natural frequency from P-628. It is a frequency screening only and gives no vibration amplitude.",
-      "updated": "2026-12-15T13:33:39+00:00",
+      "updated": "2026-12-15T13:35:59+00:00",
       "changes": [
         {
           "version": "1.0.0",
