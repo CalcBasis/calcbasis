@@ -17,7 +17,7 @@
     }
   },
   "counts": {
-    "available": 41,
+    "available": 43,
     "hosted": 13,
     "planned": 0
   },
@@ -5860,7 +5860,7 @@
       "group": "bolted-joints",
       "slug": "b-50-preload-from-elongation",
       "guidance": "Use this when preload is controlled or checked by measuring how much the bolt stretches: it turns a measured elongation into preload, or a target preload into the elongation to tighten to. Friction does not enter, so it is far more accurate than torque. It needs the shank and thread lengths inside the grip and holds only while the bolt is elastic.",
-      "updated": "2026-12-15T05:05:41+00:00",
+      "updated": "2026-12-15T05:07:16+00:00",
       "featured_case": "B-50-V1"
     },
     {
@@ -6100,8 +6100,727 @@
       "group": "bolted-joints",
       "slug": "b-51-friction-from-test",
       "guidance": "Use this to evaluate a tightening test where torque and clamp force were measured together: it returns the nut factor and the friction coefficients, which you can then put into mechanical/B-02-short or B-02-long instead of assumed values. With the thread torque it separates thread friction from friction under the head. Evaluate several specimens, because friction scatters.",
-      "updated": "2026-12-15T05:05:41+00:00",
+      "updated": "2026-12-15T05:07:16+00:00",
       "featured_case": "B-51-V1"
+    },
+    {
+      "id": "mechanical/B-52",
+      "name": "Preload range from a torque specification (NASA-STD-5020)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Maximum and minimum preload of a torque-tightened fastener the way NASA-STD-5020 builds them: the torque tolerance, the running (prevailing) torque of a locking feature, the preload variation of the tightening method, short-term relaxation, creep and thermal change. The maximum is for strength checks, the minimum for separation and slip (mechanical/B-53). The preload variation and the nut factor are inputs.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "torque",
+          "description": "Specified installation torque (middle of the tolerance band).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "torque_tolerance",
+          "description": "Plus/minus tolerance on the specified torque.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_tol",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T_{\\mathrm{tol}}"
+        },
+        {
+          "name": "nut_factor",
+          "description": "Nominal nut factor K of the fastener, lubricant and surfaces, from tests (mechanical/B-51) or mechanical/B-02-long. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.08,
+            "soft_max": 0.35,
+            "unit": "1",
+            "reason": "Nut factors of common fastener and lubricant combinations."
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "nominal_diameter",
+          "description": "Nominal thread diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "preload_variation",
+          "description": "Preload variation Γ of the tightening method, as a fraction (0.25 means ±25 %). No default: it depends on the method and on whether it was tested. NASA-STD-5020 allows 0.25 for torque control of lubricated fasteners and 0.35 for unlubricated or as-received ones in joints that are not separation-critical; separation-critical joints need tested values.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Γ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "Γ"
+        },
+        {
+          "name": "fastener_count",
+          "description": "Number of fasteners in the joint n_f that share the load. Above 1 the minimum uses Γ/√n_f, which the standard allows only for slip and for separation of joints that are not separation-critical.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "A single fastener: the full variation, as required for separation-critical joints.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{f}"
+        },
+        {
+          "name": "running_torque_min",
+          "description": "Lowest running (prevailing) torque of the locking feature that may be included in the specified torque.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_r,min",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "The torque is specified above running torque, or there is no locking feature.",
+            "unit": "N*m"
+          },
+          "symbol_latex": "T_{r,\\min}"
+        },
+        {
+          "name": "running_torque_max",
+          "description": "Highest running (prevailing) torque of the locking feature that may be included in the specified torque.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_r,max",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "The torque is specified above running torque, or there is no locking feature.",
+            "unit": "N*m"
+          },
+          "symbol_latex": "T_{r,\\max}"
+        },
+        {
+          "name": "relaxation_fraction",
+          "description": "Short-term relaxation (embedment) as a fraction of the minimum initial preload.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.05,
+            "reason": "NASA-STD-5020 value for joints in which all clamped parts are metallic.",
+            "unit": "1"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "creep_loss",
+          "description": "Preload lost to creep of the clamped parts over the service life.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_pc",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No creep: all-metallic joint at moderate temperature.",
+            "unit": "N"
+          },
+          "symbol_latex": "P_{\\mathrm{pc}}"
+        },
+        {
+          "name": "thermal_increase",
+          "description": "Largest preload increase from temperature (see hosted mechanical/B-13).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_th,max",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Bolt and clamped parts expand alike, or the temperature does not change.",
+            "unit": "N"
+          },
+          "symbol_latex": "P_{\\mathrm{th},\\max}"
+        },
+        {
+          "name": "thermal_decrease",
+          "description": "Largest preload decrease from temperature, as a positive number.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_th,min",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Bolt and clamped parts expand alike, or the temperature does not change.",
+            "unit": "N"
+          },
+          "symbol_latex": "P_{\\mathrm{th},\\min}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "max_preload",
+          "description": "Maximum preload, for strength checks.",
+          "unit": "N",
+          "symbol": "P_p,max",
+          "symbol_latex": "P_{p,\\max}"
+        },
+        {
+          "name": "min_preload",
+          "description": "Minimum preload, for separation and slip checks.",
+          "unit": "N",
+          "symbol": "P_p,min",
+          "symbol_latex": "P_{p,\\min}"
+        },
+        {
+          "name": "max_initial_preload",
+          "description": "Maximum preload right after tightening.",
+          "unit": "N",
+          "symbol": "P_pi,max",
+          "symbol_latex": "P_{\\mathrm{pi},\\max}"
+        },
+        {
+          "name": "min_initial_preload",
+          "description": "Minimum preload right after tightening.",
+          "unit": "N",
+          "symbol": "P_pi,min",
+          "symbol_latex": "P_{\\mathrm{pi},\\min}"
+        },
+        {
+          "name": "preload_ratio",
+          "description": "max_preload / min_preload.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "max_effective_torque",
+          "description": "Highest torque that produces preload.",
+          "unit": "N*m",
+          "symbol": "T_max",
+          "symbol_latex": "T_{\\max}"
+        },
+        {
+          "name": "min_effective_torque",
+          "description": "Lowest torque that produces preload.",
+          "unit": "N*m",
+          "symbol": "T_min",
+          "symbol_latex": "T_{\\min}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "T_max = T + T_tol − T_r,min,   T_min = T − T_tol − T_r,max",
+          "latex": "T_{max} = T + T_{tol} - T_{r,min}, \\quad T_{min} = T - T_{tol} - T_{r,max}"
+        },
+        {
+          "text": "P_pi,max = (1 + Γ) · T_max / (K · D)",
+          "latex": "P_{pi,max} = \\frac{(1 + \\Gamma)\\, T_{max}}{K D}"
+        },
+        {
+          "text": "P_pi,min = (1 − Γ / √n_f) · T_min / (K · D)",
+          "latex": "P_{pi,min} = \\frac{(1 - \\Gamma / \\sqrt{n_f})\\, T_{min}}{K D}"
+        },
+        {
+          "text": "P_p,max = P_pi,max + P_th,max",
+          "latex": "P_{p,max} = P_{pi,max} + P_{th,max}"
+        },
+        {
+          "text": "P_p,min = P_pi,min · (1 − r) − P_pc − P_th,min",
+          "latex": "P_{p,min} = P_{pi,min} (1 - r) - P_{pc} - P_{th,min}"
+        }
+      ],
+      "assumptions": [
+        "Torque control with one nominal nut factor; the scatter of friction is carried by the preload variation Γ.",
+        "Running torque produces no preload, so the worst cases pair the highest torque with the lowest running torque and the reverse."
+      ],
+      "limitations": [
+        "Γ and K are inputs: the standard's rules for deriving them from tests are not applied here.",
+        "Thermal and creep changes are inputs (hosted mechanical/B-13 calculates them).",
+        "Other tightening methods (stretch, turn angle) have their own Γ but no torque: use their nominal preload with mechanical/B-50 or B-20 instead."
+      ],
+      "applicability_checks": [
+        {
+          "id": "fraction_below_one",
+          "severity": "hard",
+          "description": "preload_variation and relaxation_fraction must be smaller than 1",
+          "hint": "Both are fractions: give 0.25 for 25 %, or pass a value with the unit percent."
+        },
+        {
+          "id": "running_torque_order",
+          "severity": "hard",
+          "description": "running_torque_min must not be larger than running_torque_max",
+          "hint": "Give the lowest and the highest running torque of the locking feature."
+        },
+        {
+          "id": "tolerance_below_torque",
+          "severity": "hard",
+          "description": "torque_tolerance must be smaller than torque",
+          "hint": "torque_tolerance is the plus/minus band around the specified torque, in the same unit."
+        }
+      ],
+      "sources": [
+        {
+          "title": "NASA-STD-5020B, Requirements for Threaded Fastening Systems in Spaceflight Hardware",
+          "license_status": "public_domain",
+          "publisher": "NASA",
+          "year": 2021,
+          "url": "https://standards.nasa.gov/standard/NASA/NASA-STD-5020",
+          "note": "Equations restated in our own words; the tables of preload variation and factors of safety are not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/B-53",
+        "mechanical/B-02-short",
+        "mechanical/B-51",
+        "mechanical/B-03"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/B-52.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-52-nasa-preload-range",
+      "guidance": "Use this to get the highest and lowest preload a torque specification can leave in the joint, the NASA-STD-5020 way: torque tolerance, running torque of a locking feature, preload scatter of the method, relaxation, creep and temperature. Use the maximum for strength and the minimum for separation and slip, for example in mechanical/B-53.",
+      "updated": "2026-12-15T05:12:32+00:00",
+      "featured_case": "B-52-V1"
+    },
+    {
+      "id": "mechanical/B-53",
+      "name": "Bolt margins of safety (NASA-STD-5020)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Margins of safety of a preloaded bolt by NASA-STD-5020: ultimate and yield tension (deciding whether the joint separates before the bolt reaches its allowable, and counting preload only when it does not), joint separation with the minimum preload, ultimate shear, and the tension–shear interaction. Loads are limit loads multiplied by the fitting factor and the factors of safety. Preloads come from mechanical/B-52.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "limit_tensile_load",
+          "description": "Limit (maximum expected) external tensile load on the bolt.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_tL",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "P_{\\mathrm{tL}}"
+        },
+        {
+          "name": "allowable_ultimate_tensile_load",
+          "description": "Allowable ultimate tensile load of the fastener (weakest of bolt, nut or insert).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_tu,allow",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "P_{\\mathrm{tu},\\mathrm{allow}}"
+        },
+        {
+          "name": "max_preload",
+          "description": "Maximum preload, from mechanical/B-52.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_p,max",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "P_{p,\\max}"
+        },
+        {
+          "name": "min_preload",
+          "description": "Minimum preload, from mechanical/B-52.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_p,min",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "P_{p,\\min}"
+        },
+        {
+          "name": "stiffness_factor",
+          "description": "Stiffness factor φ = k_b / (k_b + k_c): the share of an external load that the bolt takes (hosted mechanical/B-04, or measured).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "load_introduction_factor",
+          "description": "Load-introduction factor n: 1 when the load enters under the head and nut, smaller when it enters inside the clamped parts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Load introduced at the outer faces: the largest bolt load.",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "fitting_factor",
+          "description": "Fitting factor FF. No default: the standard requires at least 1.15 unless the joint analysis is verified by test or the load paths are redundant.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "FF",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{FF}"
+        },
+        {
+          "name": "ultimate_factor",
+          "description": "Ultimate factor of safety. No default: set by the programme.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "FS_u",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{FS}_{u}"
+        },
+        {
+          "name": "separation_factor",
+          "description": "Factor of safety for joint separation. No default: set by the programme and by whether the joint is separation-critical.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "FS_sep",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{FS}_{\\mathrm{sep}}"
+        },
+        {
+          "name": "yield_factor",
+          "description": "Yield factor of safety. Optional: needed with allowable_yield_tensile_load for the yield margin.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "FS_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{FS}_{y}"
+        },
+        {
+          "name": "allowable_yield_tensile_load",
+          "description": "Allowable yield tensile load. Optional. If not specified for the fastener, the standard takes the ultimate allowable times the ratio of yield to ultimate strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_ty,allow",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "P_{\\mathrm{ty},\\mathrm{allow}}"
+        },
+        {
+          "name": "limit_shear_load",
+          "description": "Limit external shear load on the bolt per shear plane. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_sL",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "P_{\\mathrm{sL}}"
+        },
+        {
+          "name": "allowable_ultimate_shear_load",
+          "description": "Allowable ultimate shear load per shear plane, for the section in the shear plane. Needed with limit_shear_load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_su,allow",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "P_{\\mathrm{su},\\mathrm{allow}}"
+        },
+        {
+          "name": "shear_plane",
+          "description": "body: the full-diameter shank lies in the shear plane. threads: the thread does. Needed with limit_shear_load; it sets the interaction exponents.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "body",
+            "threads"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ultimate_tension_margin",
+          "description": "Margin of safety on ultimate tension.",
+          "unit": "1",
+          "symbol": "MS_u",
+          "symbol_latex": "\\mathrm{MS}_{u}"
+        },
+        {
+          "name": "yield_tension_margin",
+          "description": "Margin of safety on yield in tension.",
+          "unit": "1",
+          "symbol": "MS_y",
+          "symbol_latex": "\\mathrm{MS}_{y}"
+        },
+        {
+          "name": "separation_margin",
+          "description": "Margin of safety on joint separation.",
+          "unit": "1",
+          "symbol": "MS_sep",
+          "symbol_latex": "\\mathrm{MS}_{\\mathrm{sep}}"
+        },
+        {
+          "name": "ultimate_shear_margin",
+          "description": "Margin of safety on ultimate shear.",
+          "unit": "1",
+          "symbol": "MS_su",
+          "symbol_latex": "\\mathrm{MS}_{\\mathrm{su}}"
+        },
+        {
+          "name": "interaction_sum",
+          "description": "Tension–shear interaction at ultimate; must not exceed 1.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "separation_load",
+          "description": "External load that separates the joint at maximum preload.",
+          "unit": "N",
+          "symbol": "P'_sep",
+          "symbol_latex": "\\mathrm{P'}_{\\mathrm{sep}}"
+        },
+        {
+          "name": "ultimate_tensile_capacity",
+          "description": "External load the bolt can carry at ultimate: the allowable itself if the joint separates first, otherwise reduced by the preload.",
+          "unit": "N"
+        },
+        {
+          "name": "design_ultimate_tensile_load",
+          "description": "FF · FS_u · limit tensile load.",
+          "unit": "N",
+          "symbol": "P_tu",
+          "symbol_latex": "P_{\\mathrm{tu}}"
+        },
+        {
+          "name": "design_ultimate_shear_load",
+          "description": "FF · FS_u · limit shear load.",
+          "unit": "N",
+          "symbol": "P_su",
+          "symbol_latex": "P_{\\mathrm{su}}"
+        },
+        {
+          "name": "bolt_load_at_limit",
+          "description": "Bolt tension at limit load with maximum preload (the external load itself once separated).",
+          "unit": "N",
+          "symbol": "P_tb",
+          "symbol_latex": "P_{\\mathrm{tb}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P'_sep = P_p,max / (1 − n · φ),   P'_tu = (P_tu,allow − P_p,max) / (n · φ)",
+          "latex": "P'_{sep} = \\frac{P_{p,max}}{1 - n \\phi}, \\quad P'_{tu} = \\frac{P_{tu,allow} - P_{p,max}}{n \\phi}"
+        },
+        {
+          "text": "MS_u = P_tu,allow / (FF · FS_u · P_tL) − 1 if P'_sep < P'_tu, else MS_u = P'_tu / (FF · FS_u · P_tL) − 1",
+          "latex": "MS_u = \\frac{\\min(P_{tu,allow},\\, P'_{tu})}{FF \\cdot FS_u \\cdot P_{tL}} - 1 \\quad (P_{tu,allow} \\text{ if } P'_{sep} < P'_{tu})"
+        },
+        {
+          "text": "MS_y: the same with P_ty,allow and FS_y",
+          "latex": "MS_y: \\text{ the same with } P_{ty,allow} \\text{ and } FS_y"
+        },
+        {
+          "text": "MS_sep = P_p,min / (FF · FS_sep · P_tL) − 1",
+          "latex": "MS_{sep} = \\frac{P_{p,min}}{FF \\cdot FS_{sep} \\cdot P_{tL}} - 1"
+        },
+        {
+          "text": "MS_su = P_su,allow / (FF · FS_u · P_sL) − 1",
+          "latex": "MS_{su} = \\frac{P_{su,allow}}{FF \\cdot FS_u \\cdot P_{sL}} - 1"
+        },
+        {
+          "text": "(P_su / P_su,allow)^a + (P_tu / P_tu,allow)^b ≤ 1;   body: a = 2.5, b = 1.5;   threads: a = 1.2, b = 2",
+          "latex": "\\left( \\frac{P_{su}}{P_{su,allow}} \\right)^{a} + \\left( \\frac{P_{tu}}{P_{tu,allow}} \\right)^{b} \\le 1, \\quad \\text{body: } a = 2.5,\\ b = 1.5; \\quad \\text{threads: } a = 1.2,\\ b = 2"
+        },
+        {
+          "text": "P_tb = P_p,max + n · φ · P_tL",
+          "latex": "P_{tb} = P_{p,max} + n \\phi P_{tL}"
+        }
+      ],
+      "assumptions": [
+        "Concentric joint with the external tension along the bolt axis; linear stiffness until separation.",
+        "Preload is left out of the interaction check at ultimate, as the standard allows.",
+        "No bending in the bolt."
+      ],
+      "limitations": [
+        "The factors of safety, the fitting factor and the allowable loads are inputs; the standard's tables and its rules for choosing them are not applied here.",
+        "No bending term in the interaction, no joint-slip check (hosted mechanical/B-06), no fatigue or fracture check, no thread shear-out (mechanical/B-07, B-27).",
+        "Pure shear joints with no external tension are outside this calculation."
+      ],
+      "applicability_checks": [
+        {
+          "id": "stiffness_product",
+          "severity": "hard",
+          "description": "load_introduction_factor × stiffness_factor must be smaller than 1",
+          "hint": "stiffness_factor is k_b / (k_b + k_c), always below 1."
+        },
+        {
+          "id": "preload_order",
+          "severity": "hard",
+          "description": "min_preload must not be larger than max_preload",
+          "hint": "Take both from mechanical/B-52."
+        }
+      ],
+      "sources": [
+        {
+          "title": "NASA-STD-5020B, Requirements for Threaded Fastening Systems in Spaceflight Hardware",
+          "license_status": "public_domain",
+          "publisher": "NASA",
+          "year": 2021,
+          "url": "https://standards.nasa.gov/standard/NASA/NASA-STD-5020",
+          "note": "Equations restated in our own words; the tables of preload variation and factors of safety are not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/B-52",
+        "mechanical/B-05",
+        "mechanical/B-18",
+        "mechanical/B-07"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/B-53.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-53-nasa-bolt-margins",
+      "guidance": "Use this for the strength and separation margins of a preloaded bolt under NASA-STD-5020: it applies the fitting factor and factors of safety to the limit loads, decides whether preload adds to the bolt load at ultimate, and checks separation with the minimum preload, shear, and combined tension and shear. Get the preloads from mechanical/B-52 first.",
+      "updated": "2026-12-15T05:12:16+00:00",
+      "featured_case": "B-53-V1"
     },
     {
       "id": "mechanical/W-01",
