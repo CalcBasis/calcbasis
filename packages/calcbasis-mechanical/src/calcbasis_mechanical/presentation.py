@@ -107,6 +107,15 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "ΔT_sh": r"\Delta T_{sh}",
+    "ṁ_s": r"\dot{m}_s",
+    "ṁ_c": r"\dot{m}_c",
+    "Δp_100": r"\Delta p_{100}",
+    "h_fg": r"h_{fg}",
+    "h_fg2": r"h_{fg2}",
+    "h_f2": r"h_{f2}",
+    "T_sat": r"T_{\mathrm{sat}}",
+    "p_sat": r"p_{\mathrm{sat}}",
     "d/t": r"d/t",
     "S_flow": r"S_{\mathrm{flow}}",
     "SUS": r"\mathrm{SUS}",
@@ -1751,6 +1760,23 @@ PIPING = {
             r"\Delta p = \left(\frac{Q}{K_v}\right)^2 \frac{\rho}{1000\,\text{kg/m}^3}\cdot 1\,\text{bar}",
         ],
     },
+    "mechanical/P-123": {
+        "group": "pipe-data",
+        "slug": "p-123-steam-properties-if97",
+        "guidance": (
+            "Use this as a steam table. Give pressure and temperature for water or superheated steam, or "
+            "just one of them for saturated steam and condensate, with a dryness fraction for wet steam. "
+            "Pressures are absolute."
+        ),
+        "formulas_latex": [
+            r"\frac{g}{R T} = \gamma(\pi, \tau)",
+            r"v = \frac{R T}{p}\,\pi\,\gamma_\pi",
+            r"h = R T\,\tau\,\gamma_\tau",
+            r"s = R\,(\tau\,\gamma_\tau - \gamma)",
+            r"c_p = -R\,\tau^2\,\gamma_{\tau\tau}",
+            r"h = h_f + x\,h_{fg}",
+        ],
+    },
     "mechanical/P-126": {
         "group": "pressure-design",
         "slug": "p-126-b313-design-factors",
@@ -2375,6 +2401,36 @@ PIPING = {
             r"\varepsilon = 1 - \left(0.351 + 0.256\,\beta^4 + 0.93\,\beta^8\right)\left[1 - \left(\frac{p_2}{p_1}\right)^{1/k}\right]",
             r"q_m = \frac{C}{\sqrt{1 - \beta^4}}\,\varepsilon\,\frac{\pi}{4}\,d_o^2\,\sqrt{2\,\Delta p\,\rho_1}",
             r"\Delta\varpi = \Delta p\,\frac{\sqrt{1 - \beta^4\,(1 - C^2)} - C\,\beta^2}{\sqrt{1 - \beta^4\,(1 - C^2)} + C\,\beta^2}",
+        ],
+    },
+    "mechanical/P-414": {
+        "group": "gas-steam-flow",
+        "slug": "p-414-steam-pipe-sizing",
+        "guidance": (
+            "Use this to check or pick the size of a steam main: it gives the velocity and the pressure "
+            "drop for saturated or superheated steam, and the bore that would give a velocity you choose. "
+            "Good while the drop is under about a tenth of the inlet pressure."
+        ),
+        "formulas_latex": [
+            r"v = \frac{4\,\dot{m}}{\pi D^2 \rho}",
+            r"f = \left(2\log_{10}\frac{3.7\,D}{\varepsilon}\right)^{-2}",
+            r"\Delta p = \left(\frac{f L}{D} + \Sigma K\right)\frac{\rho v^2}{2}",
+            r"D_t = \sqrt{\frac{4\,\dot{m}}{\pi \rho\,v_t}}",
+        ],
+    },
+    "mechanical/P-415": {
+        "group": "gas-steam-flow",
+        "slug": "p-415-flash-steam",
+        "guidance": (
+            "Use this to find how much flash steam comes off when hot condensate is discharged to a lower "
+            "pressure, for sizing a flash vessel, a vent or a condensate return line. Pressures are "
+            "absolute."
+        ),
+        "formulas_latex": [
+            r"x = \frac{h_1 - h_{f2}}{h_{fg2}}",
+            r"\dot{m}_s = x\,\dot{m}",
+            r"\dot{m}_c = (1 - x)\,\dot{m}",
+            r"Q_s = \dot{m}_s\,v_{g2}",
         ],
     },
     "mechanical/P-423": {
