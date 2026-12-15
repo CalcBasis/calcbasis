@@ -3967,7 +3967,7 @@ Related: `mechanical/W-08`, `mechanical/W-09`, `mechanical/W-32`, `mechanical/W-
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#43](https://github.com/CalcBasis/calcbasis/pull/43))
 
 ## mechanical/W-24
 
