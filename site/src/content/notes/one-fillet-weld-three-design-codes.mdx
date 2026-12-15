@@ -26,7 +26,7 @@ export const en610b = (0.85 * 1.35 + 1.5) / 2;
 
 An equal-leg fillet weld with a 6 mm leg, in ordinary mild structural steel, loaded statically. The question is the design resistance per millimetre of weld length, first for a force along the weld (longitudinal), then for a force across it (transverse).
 
-Each code is used with the steel grade and filler metal a designer in that system would normally pair. The editions are EN 1993-1-8:2005, AISC 360-22 and GB 50017-2017. EN 1993-1-8 was revised in 2024. The revision keeps the same basic fillet weld check (now clause 6.5.3 instead of 4.5.3), extends the scope to steel grades up to S700, changes the correlation factor for S420 and S460, and adds an alternative check for S460 and above that takes the filler metal strength into account. Those changes concern higher grades than the S235 used here.
+Each code is used with the steel grade and filler metal a designer in that system would normally pair. The editions are EN 1993-1-8:2005, AISC 360-22 and GB 50017-2017. EN 1993-1-8 was revised in 2024; for the S235 weld in this note the check is the same in both editions, and the differences are described [below](#what-the-2024-edition-of-en-1993-1-8-changes).
 
 | | EN 1993-1-8 | AISC 360 | GB 50017 |
 | --- | --- | --- | --- |
@@ -104,6 +104,25 @@ Three things move these figures, so read them as an illustration and not as a ra
 - Do not mix systems. A resistance from one code compared with loads factored by another gives a margin nobody intended.
 - The increase for a transverse force is where the codes disagree most. If a design relies on it, check that the code in force allows it for the weld group and the loading in question.
 - The steel grade matters in EN 1993-1-8 and not in the AISC weld check. Going from S235 to S355 raises the EN weld resistance by about 16 % (470 / 0.9 against 360 / 0.8 MPa; less than the 31 % rise in ultimate strength, because the correlation factor rises too); going from A36 to A572 Grade 50 with the same E70 electrode changes nothing in the AISC weld metal check.
+
+## What the 2024 edition of EN 1993-1-8 changes
+
+The second-generation Eurocode, EN 1993-1-8:2024, replaces the 2005 edition as countries adopt it. For fillet welds:
+
+| | 2005 edition | 2024 edition |
+| --- | --- | --- |
+| Basic check of a fillet weld | Clause 4.5.3 | Clause 6.5.3, same equations |
+| Correlation factor | Table 4.1 | Table 6.1; the values for S420 and S460 are revised |
+| Steel grades covered | Up to S460 | Up to S700 |
+| Filler metal strength | Not in the equations; the filler must be at least as strong as the base metal | An alternative check for S460 and above uses it explicitly |
+
+The alternative check replaces the base metal strength in the resistance with a weighted mix of base metal and filler metal strength:
+
+<Tex block f="\sigma_{w,Rd} = \frac{0.25\,f_u + 0.75\,f_{u,FM}}{\beta_{w,mod}\,\gamma_{M2}}" />
+
+where <Tex f="f_{u,FM}" /> is the ultimate strength of the filler metal and <Tex f="\beta_{w,mod}" /> a correlation factor that depends on the filler grade. Three quarters of the weight is on the filler metal. For high-strength steel this brings the Eurocode closer to the AISC view that the weld metal, not the plate, decides the strength of a fillet weld, and it lets a designer use a filler that is weaker than the plate and account for it.
+
+None of this changes the example above: for S235 the basic check and the inputs used here are the same in both editions, so the EN figures stand. The CalcBasis calculations W-04 and W-10 implement the basic check; they do not yet include the alternative check for S460 and above.
 
 ## Limits of this comparison
 
