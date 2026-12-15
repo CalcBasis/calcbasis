@@ -1,0 +1,93 @@
+calculation: mechanical/B-11
+cases:
+  - id: B-11-P1
+    title: M12, medium clearance hole
+    kind: published
+    source: >-
+      Nominal dimensions of the product standards for M12: coarse pitch 1.75 mm (ISO 261/262), width across
+      flats 18 mm and head height 7.5 mm (ISO 4014 / ISO 4017), nut height 10.8 mm maximum (ISO 4032),
+      clearance holes 13 / 13.5 / 14.5 mm (ISO 273, fine / medium / coarse), plain washer 13 × 24 × 2.5 mm
+      (ISO 7089). Values entered from memory of the standards; not yet checked against the current
+      editions.
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+    expect:
+      defaults_used: [hole_series]
+      results:
+        pitch: {value: 1.75, unit: mm, rel_tol: 1.0e-12}
+        width_across_flats: {value: 18, unit: mm, rel_tol: 1.0e-12}
+        head_height: {value: 7.5, unit: mm, rel_tol: 1.0e-12}
+        nut_height: {value: 10.8, unit: mm, rel_tol: 1.0e-12}
+        clearance_hole: {value: 13.5, unit: mm, rel_tol: 1.0e-12}
+        washer_inner_diameter: {value: 13, unit: mm, rel_tol: 1.0e-12}
+        washer_outer_diameter: {value: 24, unit: mm, rel_tol: 1.0e-12}
+        washer_thickness: {value: 2.5, unit: mm, rel_tol: 1.0e-12}
+  - id: B-11-P2
+    title: M20, coarse clearance hole
+    kind: published
+    source: >-
+      Nominal dimensions of the product standards for M20: pitch 2.5 mm, width across flats 30 mm, head
+      height 12.5 mm, coarse series clearance hole 24 mm (ISO 273), washer 21 × 37 × 3 mm (ISO 7089).
+      Values entered from memory of the standards; not yet checked against the current editions.
+    inputs:
+      nominal_diameter: {value: 20, unit: mm}
+      hole_series: coarse
+    expect:
+      results:
+        pitch: {value: 2.5, unit: mm, rel_tol: 1.0e-12}
+        width_across_flats: {value: 30, unit: mm, rel_tol: 1.0e-12}
+        head_height: {value: 12.5, unit: mm, rel_tol: 1.0e-12}
+        clearance_hole: {value: 24, unit: mm, rel_tol: 1.0e-12}
+        washer_outer_diameter: {value: 37, unit: mm, rel_tol: 1.0e-12}
+        diametral_clearance: {value: 4, unit: mm, rel_tol: 1.0e-12}
+  - id: B-11-V1
+    title: M16 with a fine hole, derived bearing area and width across corners
+    kind: hand_calculation
+    source: >-
+      Hand calculation from the table values d_w = 22.49 mm, d_h = 17 mm, s = 24 mm:
+      A_p = π/4 · (22.49² − 17²) = π/4 · 216.8001 = 170.274 mm²; e = 24 / cos 30° = 27.7128 mm.
+    inputs:
+      nominal_diameter: {value: 1.6, unit: cm}
+      hole_series: fine
+    expect:
+      results:
+        bearing_diameter: {value: 22.49, unit: mm, rel_tol: 1.0e-12}
+        clearance_hole: {value: 17, unit: mm, rel_tol: 1.0e-12}
+        bearing_area: {value: 170.2744, unit: mm**2, rel_tol: 1.0e-6}
+        width_across_corners: {value: 27.71281, unit: mm, rel_tol: 1.0e-6}
+  - id: B-11-B1
+    title: Smallest size in the table, M3
+    kind: boundary
+    source: First row of the table.
+    inputs:
+      nominal_diameter: {value: 3, unit: mm}
+      hole_series: medium
+    expect:
+      results:
+        pitch: {value: 0.5, unit: mm, rel_tol: 1.0e-12}
+        width_across_flats: {value: 5.5, unit: mm, rel_tol: 1.0e-12}
+        clearance_hole: {value: 3.4, unit: mm, rel_tol: 1.0e-12}
+  - id: B-11-B2
+    title: Largest size in the table, M36
+    kind: boundary
+    source: Last row of the table.
+    inputs:
+      nominal_diameter: {value: 36, unit: mm}
+      hole_series: medium
+    expect:
+      results:
+        pitch: {value: 4, unit: mm, rel_tol: 1.0e-12}
+        width_across_flats: {value: 55, unit: mm, rel_tol: 1.0e-12}
+        clearance_hole: {value: 39, unit: mm, rel_tol: 1.0e-12}
+  - id: B-11-R1
+    title: A second-choice size (M14) is not in the table
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 14, unit: mm}
+    expect_error: out_of_scope
+  - id: B-11-R2
+    title: Diameter without a unit is refused
+    kind: reject
+    inputs:
+      nominal_diameter: 12
+    expect_error: missing_unit

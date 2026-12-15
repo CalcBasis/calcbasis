@@ -26,6 +26,7 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/B-05",
         "mechanical/B-07",
         "mechanical/B-10",
+        "mechanical/B-11",
         "mechanical/B-12",
         "mechanical/B-15",
         "mechanical/B-16",

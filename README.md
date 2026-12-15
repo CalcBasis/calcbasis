@@ -39,6 +39,7 @@ done in the open: if a result looks wrong, report it with the `report_issue` too
 | `mechanical/B-05` | Bolt stress under working load and yield safety factor |
 | `mechanical/B-07` | Thread stripping strength and engagement length |
 | `mechanical/B-10` | Nominal bolt strength from the property class (8.8, 10.9, ...) |
+| `mechanical/B-11` | Standard metric hexagon bolt, nut, washer and clearance hole dimensions (M3 to M36) |
 | `mechanical/B-12` | Bolt in shear and bearing on the hole wall |
 | `mechanical/B-15` | Unified inch (UNC, UNF) thread geometry and tensile stress area |
 | `mechanical/B-16` | Bolt stress during tightening and permissible assembly preload |
@@ -89,8 +90,9 @@ Inputs, outputs, limits, sources and verification cases of every calculation are
 [capability catalog](CATALOG.md) ([`catalog.json`](catalog.json) for programs). The catalog also lists the
 closed-source calculations that the hosted service adds (joint stiffness and load factor, joint separation and
 slip, embedding and thermal preload change, the complete bolted joint check, bolt fatigue, bolt groups, weld
-fatigue including variable-amplitude load spectra and hot-spot stress, prying action, bolt and weld groups by the
-instantaneous-centre method, standard fastener dimensions) and any that are planned.
+fatigue including variable-amplitude load spectra, hot-spot stress and the Eurocode detail category method,
+prying action, bolt and weld groups by the instantaneous-centre method, eccentric bolted joints, gasketed
+flange bolt loads) and any that are planned.
 
 To try it from an AI assistant, see the [quick start](docs/quickstart.md). Two step-by-step sessions (a
 preloaded bolt in a tapped housing, a bracket welded on three sides) are in the
