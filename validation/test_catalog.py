@@ -234,6 +234,7 @@ def test_published_slugs_never_change():
         "mechanical/P-401": "p-401-gas-density-flow",
         "mechanical/P-404": "p-404-speed-of-sound",
         "mechanical/P-405": "p-405-isothermal-gas-flow",
+        "mechanical/P-406": "p-406-adiabatic-gas-flow",
         "mechanical/P-408": "p-408-gas-nozzle-orifice-flow",
         "mechanical/P-430": "p-430-erosional-velocity",
         "mechanical/P-501": "p-501-pressure-wave-speed",

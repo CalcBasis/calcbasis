@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 131,
+    "available": 132,
     "hosted": 24,
     "planned": 0
   },
@@ -18596,6 +18596,391 @@
       "featured_case": "P-405-V1"
     },
     {
+      "id": "mechanical/P-406",
+      "name": "Adiabatic compressible gas flow in a pipe (Fanno flow)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure drop or mass flow of a gas in an insulated or short pipe, where the gas cools as it accelerates: Fanno-line relations for a perfect gas with friction. Give the mass flow to get the outlet pressure, temperature and Mach number, or the outlet pressure to get the flow; choking at the pipe end is detected.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "length",
+          "description": "Length of straight pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "roughness",
+          "description": "Absolute roughness of the pipe wall. No default: it depends on material and condition (mechanical/P-106; new commercial steel is 0.046 mm). Use 0 for a smooth pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "ε"
+        },
+        {
+          "name": "inlet_pressure",
+          "description": "Absolute static pressure at the pipe inlet, inside the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "temperature",
+          "description": "Gas temperature at flowing conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas (air 28.96, nitrogen 28.01, methane 16.04, steam 18.02, hydrogen 2.016, carbon dioxide 44.01 g/mol). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "Ratio of specific heats k = cp/cv (isentropic exponent) at flowing conditions: about 1.40 for air, nitrogen and hydrogen, 1.31 for methane, 1.30 for steam and carbon dioxide. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.67,
+            "unit": "1",
+            "reason": "1.67 is the value of a monatomic ideal gas, the highest that occurs."
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "dynamic_viscosity",
+          "description": "Dynamic viscosity at flowing conditions. No default (mechanical/P-122 for water).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Mass flow of gas. Give this to get the outlet pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ṁ",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "outlet_pressure",
+          "description": "Absolute pressure at the pipe outlet (back pressure). Give this to get the flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{2}"
+        },
+        {
+          "name": "fittings_k",
+          "description": "Sum of the resistance coefficients K of fittings and valves, referred to this bore.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΣK",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "straight pipe without fittings",
+            "unit": "1"
+          },
+          "symbol_latex": "\\Sigma K"
+        },
+        {
+          "name": "compressibility_factor",
+          "description": "Compressibility factor Z at flowing conditions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.2,
+            "soft_max": 1.5,
+            "unit": "1",
+            "reason": "Z of common gases lies between about 0.2 and 1.5; check the value."
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal gas; within about 2 % for air and nitrogen up to 2 MPa at ambient temperature, but natural gas, carbon dioxide and steam near saturation need a real Z",
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "method",
+          "description": "Friction factor formula for turbulent flow: colebrook (implicit, solved by iteration), churchill (all regimes in one formula), swamee_jain, haaland or serghides (explicit approximations).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "colebrook",
+            "churchill",
+            "swamee_jain",
+            "haaland",
+            "serghides"
+          ],
+          "default": {
+            "value": "colebrook",
+            "reason": "the Colebrook equation is the one the Moody chart plots and the reference the explicit formulas approximate"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outlet_pressure",
+          "description": "Absolute static pressure at the pipe end.",
+          "unit": "kPa",
+          "symbol": "p_2",
+          "symbol_latex": "p_{2}"
+        },
+        {
+          "name": "pressure_drop",
+          "description": "p_1 − p_2.",
+          "unit": "kPa",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Mass flow, calculated or as given.",
+          "unit": "kg/s",
+          "symbol": "ṁ",
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "outlet_temperature",
+          "description": "Static temperature at the pipe end.",
+          "unit": "degC",
+          "symbol": "T_2",
+          "symbol_latex": "T_{2}"
+        },
+        {
+          "name": "outlet_mach",
+          "description": "Mach number at the pipe end; 1 means choked.",
+          "unit": "1",
+          "symbol": "Ma_2",
+          "symbol_latex": "\\mathrm{Ma}_2"
+        },
+        {
+          "name": "inlet_mach",
+          "description": "Mach number at the inlet.",
+          "unit": "1",
+          "symbol": "Ma_1",
+          "symbol_latex": "\\mathrm{Ma}_1"
+        },
+        {
+          "name": "choked",
+          "description": "1 if the flow is choked at the pipe end, 0 otherwise.",
+          "unit": "1"
+        },
+        {
+          "name": "outlet_velocity",
+          "description": "Velocity at the pipe end.",
+          "unit": "m/s",
+          "symbol": "v_2",
+          "symbol_latex": "v_{2}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "inlet_velocity",
+          "description": "Velocity at the inlet.",
+          "unit": "m/s",
+          "symbol": "v_1",
+          "symbol_latex": "v_{1}"
+        },
+        {
+          "name": "reynolds_number",
+          "description": "Reynolds number (constant along the line).",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "\\mathrm{Re}"
+        },
+        {
+          "name": "friction_factor",
+          "description": "Darcy friction factor.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "resistance",
+          "description": "f·L/d + ΣK of the line.",
+          "unit": "1"
+        },
+        {
+          "name": "choking_resistance",
+          "description": "Resistance f·L*/d that would bring the inlet flow to Mach 1.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Ma_1 = (m/A)*sqrt(Z*R*T_1/(k*M))/p_1",
+          "latex": "\\mathrm{Ma}_1 = \\frac{\\dot{m}}{A\\,p_1}\\sqrt{\\frac{Z\\,R\\,T_1}{k\\,M}}"
+        },
+        {
+          "text": "F(Ma) = (1 - Ma^2)/(k*Ma^2) + (k + 1)/(2*k)*ln((k + 1)*Ma^2/(2 + (k - 1)*Ma^2))",
+          "latex": "F(\\mathrm{Ma}) = \\frac{1 - \\mathrm{Ma}^2}{k\\,\\mathrm{Ma}^2} + \\frac{k + 1}{2k}\\,\\ln\\frac{(k + 1)\\,\\mathrm{Ma}^2}{2 + (k - 1)\\,\\mathrm{Ma}^2}"
+        },
+        {
+          "text": "f*L/d + SumK = F(Ma_1) - F(Ma_2)",
+          "latex": "\\frac{f\\,L}{d} + \\Sigma K = F(\\mathrm{Ma}_1) - F(\\mathrm{Ma}_2)"
+        },
+        {
+          "text": "T_2/T_1 = (2 + (k - 1)*Ma_1^2)/(2 + (k - 1)*Ma_2^2)",
+          "latex": "\\frac{T_2}{T_1} = \\frac{2 + (k - 1)\\,\\mathrm{Ma}_1^2}{2 + (k - 1)\\,\\mathrm{Ma}_2^2}"
+        },
+        {
+          "text": "p_2/p_1 = (Ma_1/Ma_2)*sqrt(T_2/T_1)",
+          "latex": "\\frac{p_2}{p_1} = \\frac{\\mathrm{Ma}_1}{\\mathrm{Ma}_2}\\sqrt{\\frac{T_2}{T_1}}"
+        }
+      ],
+      "assumptions": [
+        "Perfect gas with constant k and Z, no heat exchange with the surroundings, constant bore.",
+        "Subsonic flow; the friction factor is constant along the line because the Reynolds number is.",
+        "Inlet pressure and temperature are static values inside the pipe, after any entrance loss."
+      ],
+      "limitations": [
+        "Long uninsulated lines exchange heat and lie nearer the isothermal case (mechanical/P-405); the two differ by a few percent at most below Mach 0.3.",
+        "Fitting losses are added to f·L/d as if spread along the pipe.",
+        "Not for two-phase flow, condensing vapours, or gases far from ideal behaviour."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Adiabatic flow of a perfect gas with friction in a constant-area duct (Fanno flow)",
+          "license_status": "public_domain",
+          "note": "f·L*/d = (1 − Ma²)/(k·Ma²) + ((k + 1)/(2k))·ln((k + 1)·Ma²/(2 + (k − 1)·Ma²)), with the pressure and temperature ratios that follow from continuity and constant stagnation enthalpy. Standard result in compressible flow texts (Shapiro 1953 and later). The table values used in the validation cases are the usual k = 1.4 Fanno-line values, quoted from general knowledge and reproduced by the formula."
+        },
+        {
+          "title": "Colebrook, C. F., Turbulent flow in pipes, with particular reference to the transition region between the smooth and rough pipe laws, J. Inst. Civil Engineers 11 (1939) 133–156",
+          "license_status": "method_cited",
+          "note": "The implicit equation 1/√f = −2·log10(ε/(3.7·d) + 2.51/(Re·√f))."
+        }
+      ],
+      "related": [
+        "mechanical/P-405",
+        "mechanical/P-404",
+        "mechanical/P-408",
+        "mechanical/P-401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-406.yaml"
+      },
+      "group": "gas-steam-flow",
+      "slug": "p-406-adiabatic-gas-flow",
+      "guidance": "Use this for gas lines that are short or insulated, such as vent, blowdown and relief discharge lines, where the gas speeds up and cools along the pipe. Give the mass flow to get the outlet pressure, or the outlet pressure to get the flow. When the result shows choked flow, the pressure at the pipe end is above the back pressure and the flow shown is the maximum.",
+      "updated": "2026-12-15T08:59:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 65,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/65"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-406-V1"
+    },
+    {
       "id": "mechanical/P-408",
       "name": "Gas flow through a nozzle or orifice (subcritical and choked)",
       "version": "1.0.0",
@@ -19667,7 +20052,7 @@
       "group": "surge",
       "slug": "p-503-slow-closure-surge",
       "guidance": "Use this when a valve closes more slowly than the pipe period, where the Joukowsky pressure is too pessimistic. Give the effective closure time, not the stroke time. The Michaud value is the upper estimate; with the static head the Allievi value for uniform closure is also returned.",
-      "updated": "2026-12-15T08:50:21+00:00",
+      "updated": "2026-12-15T08:54:54+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -19875,7 +20260,7 @@
       "group": "surge",
       "slug": "p-504-closure-time-surge",
       "guidance": "Use this to find how slowly a valve must close to keep the surge within an allowable pressure rise. The answer is an effective closure time; the actuator stroke time has to be longer. If the allowable rise already covers the Joukowsky pressure, any closure time will do.",
-      "updated": "2026-12-15T08:50:21+00:00",
+      "updated": "2026-12-15T08:54:54+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -20085,7 +20470,7 @@
       "group": "surge",
       "slug": "p-505-surge-unbalanced-force",
       "guidance": "Use this to size restraints and check supports for water hammer. Give the surge pressure and the bore; add the leg length, wave speed and pressure rise time to allow for a wave front longer than the leg. Apply the design force along each straight leg in turn.",
-      "updated": "2026-12-15T08:50:21+00:00",
+      "updated": "2026-12-15T08:54:54+00:00",
       "changes": [
         {
           "version": "1.0.0",
