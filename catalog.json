@@ -17,7 +17,7 @@
     }
   },
   "counts": {
-    "available": 36,
+    "available": 39,
     "hosted": 13,
     "planned": 0
   },
@@ -5344,7 +5344,7 @@
       "group": "bolted-joints",
       "slug": "b-28-gb50017-bolt-capacity",
       "guidance": "Use this for one ordinary bolt, or one high-strength bolt in a bearing-type connection, to the Chinese steel design standard GB 50017: shear, bearing on the plates, tension and the combined check. Take the design strengths from the tables of the standard and enter them. For friction-type high-strength bolts use mechanical/B-29.",
-      "updated": "2026-12-15T04:54:51+00:00",
+      "updated": "2026-12-15T04:56:33+00:00",
       "featured_case": "B-28-V1"
     },
     {
@@ -5570,7 +5570,7 @@
       "group": "bolted-joints",
       "slug": "b-29-gb50017-friction-bolts",
       "guidance": "Use this for high-strength bolts in a friction-type connection to the Chinese steel design standard GB 50017: shear carried by friction, tension and the combined check, per bolt and for the group. Take the bolt pretension and the slip coefficient from the tables of the standard and enter them. For ordinary and bearing-type bolts use mechanical/B-28.",
-      "updated": "2026-12-15T04:54:51+00:00",
+      "updated": "2026-12-15T04:56:33+00:00",
       "featured_case": "B-29-V1"
     },
     {
@@ -8041,6 +8041,195 @@
       "featured_case": "W-12-V1"
     },
     {
+      "id": "mechanical/W-13",
+      "name": "Partial-penetration groove weld: effective throat and strength (AISC 360)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective throat and weld metal strength per unit length of a partial-joint-penetration groove weld to AISC 360, in LRFD or ASD, for shear or for tension across the weld axis. The effective throat is the groove depth, less a deduction of about 3 mm (1/8 in) for 45° bevel grooves welded with some processes and positions; the deduction is an input. The base metal next to the weld must be checked separately.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "groove_depth",
+          "description": "Depth of the groove preparation S, on the weld symbol.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 150.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "electrode_strength",
+          "description": "Filler metal classification strength F_EXX (for example 490 MPa for E70).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_EXX",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 400.0,
+            "soft_max": 830.0,
+            "unit": "MPa",
+            "reason": "Structural filler metals lie between E60 and E120."
+          },
+          "symbol_latex": "F_{EXX}"
+        },
+        {
+          "name": "load",
+          "description": "shear: force along the weld axis or shear on the throat. tension: tension across the weld axis. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "shear",
+            "tension"
+          ]
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: available strength φ · R_n, to compare with factored loads. ASD: R_n / Ω, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "throat_deduction",
+          "description": "Amount by which the effective throat is less than the groove depth: 0 for J and U grooves and 60° bevel or V grooves; 3 mm (1/8 in) for 45° bevel grooves with the processes and positions for which AISC 360 requires it. No default.",
+          "kind": "quantity",
+          "required": true,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 6.0,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the thinner part joined. Optional: used to report how much of the thickness is welded and to reject a full-penetration case.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "force_per_length",
+          "description": "Force per unit length of weld on the same basis as design_basis.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N/mm"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength_per_length",
+          "description": "φ · R_n or R_n / Ω of the weld metal.",
+          "unit": "N/mm"
+        },
+        {
+          "name": "utilization",
+          "description": "force_per_length / available_strength_per_length.",
+          "unit": "1"
+        },
+        {
+          "name": "effective_throat",
+          "description": "E = S − deduction.",
+          "unit": "mm",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "penetration_ratio",
+          "description": "effective_throat / plate_thickness.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "nominal_strength_per_length",
+          "description": "R_n = 0.60 · F_EXX · E.",
+          "unit": "N/mm",
+          "symbol": "R_n",
+          "symbol_latex": "R_{n}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "E = S − deduction",
+          "latex": "E = S - \\text{deduction}"
+        },
+        {
+          "text": "R_n = 0.60 · F_EXX · E",
+          "latex": "R_n = 0.60\\, F_{EXX}\\, E"
+        },
+        {
+          "text": "shear: φ = 0.75, Ω = 2.00;   tension across the weld axis: φ = 0.80, Ω = 1.88",
+          "latex": "\\phi = 0.75,\\ \\Omega = 2.00 \\ \\text{(shear)}; \\quad \\phi = 0.80,\\ \\Omega = 1.88 \\ \\text{(tension across the weld axis)}"
+        }
+      ],
+      "assumptions": [
+        "The weld is made to a qualified procedure, so the groove depth is fully fused."
+      ],
+      "limitations": [
+        "Weld metal only: the base metal at the weld (tensile rupture or shear) is not checked.",
+        "Compression, flare groove welds and the minimum throat by plate thickness are not covered.",
+        "Tension or compression parallel to the weld axis needs no weld check.",
+        "Not for fatigue; a partial-penetration weld has a low fatigue class at the root."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J (welds), and AWS D1.1 Structural Welding Code — Steel",
+          "license_status": "method_cited",
+          "publisher": "AISC / AWS",
+          "note": "Nominal weld metal strength, directional strength increase and resistance and safety factors. Method cited; text and tables not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/W-05",
+        "mechanical/W-11",
+        "mechanical/W-01"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/W-13.yaml"
+      },
+      "group": "welds",
+      "slug": "w-13-partial-penetration-groove",
+      "guidance": "Use this for a groove weld that does not go through the full thickness, to AISC 360: it gives the effective throat from the groove depth and the weld metal strength per unit length in shear or in tension across the weld, in LRFD or ASD. Check the base metal next to the weld separately. For a full-penetration butt weld use mechanical/W-05.",
+      "updated": "2026-12-15T04:59:34+00:00",
+      "featured_case": "W-13-V1"
+    },
+    {
       "id": "mechanical/W-14",
       "name": "Heat input and cooling time t8/5",
       "version": "1.0.0",
@@ -8757,8 +8946,466 @@
       "group": "welds",
       "slug": "w-16-gb50017-fillet-weld",
       "guidance": "Use this to check a right-angle fillet weld to the Chinese steel design standard GB 50017 when the force acts through the centroid of the welds: it combines the stress across and along the weld and compares it with the design strength of the fillet weld, which you take from the standard. For an eccentric load on a weld group, get the forces from mechanical/W-03 first.",
-      "updated": "2026-12-15T04:54:51+00:00",
+      "updated": "2026-12-15T04:56:33+00:00",
       "featured_case": "W-16-V1"
+    },
+    {
+      "id": "mechanical/W-17",
+      "name": "Circular fillet weld on a round bar or tube",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest force per unit length in a fillet weld that runs all round a shaft, pin, tube or boss, under any mix of axial force, transverse shear, bending and torsion, by the weld-as-line method with the closed-form properties of a circle. With a throat thickness it gives the throat stress; with an allowable stress it gives the throat and leg size needed. Elastic method for machine design; the allowable stress is the user's choice.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "weld_diameter",
+          "description": "Diameter of the weld line: the outside diameter of the bar or tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "axial_force",
+          "description": "Force along the axis of the bar.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No such load.",
+            "unit": "N"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "shear_force",
+          "description": "Force across the axis of the bar.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No such load.",
+            "unit": "N"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "bending_moment",
+          "description": "Bending moment at the weld.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "N*mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No such load.",
+            "unit": "N*mm"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "torsion",
+          "description": "Torque about the axis of the bar.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "N*mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No such load.",
+            "unit": "N*mm"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "throat_thickness",
+          "description": "Throat thickness of the weld. Optional: gives the throat stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress on the weld throat. Optional: gives the throat needed. No default: it depends on the filler metal, the code and the kind of loading.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "force_per_length",
+          "description": "Largest resultant force per unit length of weld.",
+          "unit": "N/mm",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "throat_stress",
+          "description": "force_per_length / throat_thickness.",
+          "unit": "MPa"
+        },
+        {
+          "name": "utilization",
+          "description": "throat_stress / allowable_stress.",
+          "unit": "1"
+        },
+        {
+          "name": "required_throat",
+          "description": "Throat thickness needed for the allowable stress.",
+          "unit": "mm"
+        },
+        {
+          "name": "required_leg_size",
+          "description": "Leg size of an equal-leg fillet with that throat, √2 · a.",
+          "unit": "mm"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "axial_force_per_length",
+          "description": "F / (π · d).",
+          "unit": "N/mm"
+        },
+        {
+          "name": "bending_force_per_length",
+          "description": "4 · M / (π · d²).",
+          "unit": "N/mm"
+        },
+        {
+          "name": "shear_force_per_length",
+          "description": "V / (π · d).",
+          "unit": "N/mm"
+        },
+        {
+          "name": "torsion_force_per_length",
+          "description": "2 · T / (π · d²).",
+          "unit": "N/mm"
+        },
+        {
+          "name": "weld_length",
+          "description": "π · d.",
+          "unit": "mm"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_F = F / (π · d);   f_V = V / (π · d)",
+          "latex": "f_F = \\frac{F}{\\pi d}, \\quad f_V = \\frac{V}{\\pi d}"
+        },
+        {
+          "text": "f_M = M / Z_w = 4 · M / (π · d²);   f_T = T · (d / 2) / J_w = 2 · T / (π · d²)",
+          "latex": "f_M = \\frac{M}{Z_w} = \\frac{4 M}{\\pi d^2}, \\quad f_T = \\frac{T\\, d/2}{J_w} = \\frac{2 T}{\\pi d^2}"
+        },
+        {
+          "text": "f = √((f_F + f_M)² + f_V² + f_T²)",
+          "latex": "f = \\sqrt{(f_F + f_M)^2 + f_V^2 + f_T^2}"
+        },
+        {
+          "text": "τ = f / a;   a_required = f / τ_allowable",
+          "latex": "\\tau = \\frac{f}{a}, \\quad a_{required} = \\frac{f}{\\tau_{allowable}}"
+        }
+      ],
+      "assumptions": [
+        "The weld is a thin line on a circle of diameter d; the three components act at right angles at the point of largest bending, and the transverse shear is spread evenly over the weld length.",
+        "Axial force and bending add at the most loaded point, whatever the sign of the axial force."
+      ],
+      "limitations": [
+        "Elastic weld-as-line method; not a code check. For Eurocode 3 or AISC use the force per unit length in mechanical/W-10 or W-11.",
+        "Not for fatigue (hosted mechanical/W-08, W-09, W-31).",
+        "Welds that do not run all round, and welds on both sides of a plate, are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Weld treated as a line: section properties of a circular weld (standard machine-design theory, for example Blodgett, Design of Welded Structures, section 7.4; Shigley's Mechanical Engineering Design, chapter on welding)",
+          "license_status": "method_cited",
+          "note": "Closed-form line properties of a circle and superposition of the force components. Restated in our own words."
+        }
+      ],
+      "related": [
+        "mechanical/W-03",
+        "mechanical/W-06",
+        "mechanical/W-01"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/W-17.yaml"
+      },
+      "group": "welds",
+      "slug": "w-17-circular-fillet-weld",
+      "guidance": "Use this for a fillet weld that runs all round a shaft, pin, tube or boss: it gives the largest force per unit length under axial force, shear, bending and torsion, the throat stress, and the weld size needed for an allowable stress that you choose. It is an elastic machine-design method. For welds made of straight runs use mechanical/W-03.",
+      "updated": "2026-12-15T04:59:34+00:00",
+      "featured_case": "W-17-V1"
+    },
+    {
+      "id": "mechanical/W-18",
+      "name": "Shear flow in a built-up beam and load on its welds",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Longitudinal shear between the parts of a built-up beam (flange to web of a welded girder, a cover plate on a section) from q = V · Q / I, and the force per unit length on each of the welds that join them, for continuous or intermittent welds. With a throat thickness it gives the throat stress; with an allowable stress, the throat and leg size needed. The same force per segment applies to bolts or rivets at that pitch.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "shear_force",
+          "description": "Shear force in the beam at the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "first_moment",
+          "description": "First moment of area Q of the part that is joined on (for example one flange) about the neutral axis of the whole section: its area times the distance of its centroid from the neutral axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "second_moment",
+          "description": "Second moment of area I of the whole section about its neutral axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "weld_lines",
+          "description": "Number of welds that share the shear flow at this joint (2 for a fillet on each side of the web). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 8.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "weld_length",
+          "description": "Intermittent welds: length of one weld segment. Give it together with pitch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "pitch",
+          "description": "Intermittent welds: centre-to-centre spacing of the segments.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "throat_thickness",
+          "description": "Throat thickness of each weld. Optional: gives the throat stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress on the weld throat. Optional: gives the throat needed. No default.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "force_per_length",
+          "description": "Force per unit length on each weld, over its welded length.",
+          "unit": "N/mm"
+        },
+        {
+          "name": "shear_flow",
+          "description": "q, the longitudinal shear per unit length of beam at the joint.",
+          "unit": "N/mm",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "force_per_segment",
+          "description": "Intermittent welds: force on one segment, q · p / n.",
+          "unit": "N"
+        },
+        {
+          "name": "throat_stress",
+          "description": "force_per_length / throat_thickness.",
+          "unit": "MPa"
+        },
+        {
+          "name": "utilization",
+          "description": "throat_stress / allowable_stress.",
+          "unit": "1"
+        },
+        {
+          "name": "required_throat",
+          "description": "Throat thickness needed for the allowable stress.",
+          "unit": "mm"
+        },
+        {
+          "name": "required_leg_size",
+          "description": "Leg size of an equal-leg fillet with that throat, √2 · a.",
+          "unit": "mm"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "q = V · Q / I",
+          "latex": "q = \\frac{V\\, Q}{I}"
+        },
+        {
+          "text": "continuous welds: f = q / n;   intermittent welds: f = q · p / (n · l)",
+          "latex": "f = \\frac{q}{n} \\ \\text{(continuous welds)}, \\quad f = \\frac{q\\, p}{n\\, l} \\ \\text{(intermittent welds)}"
+        },
+        {
+          "text": "τ = f / a;   a_required = f / τ_allowable",
+          "latex": "\\tau = \\frac{f}{a}, \\quad a_{required} = \\frac{f}{\\tau_{allowable}}"
+        }
+      ],
+      "assumptions": [
+        "Elastic beam theory; the welds at the joint share the shear flow equally.",
+        "For intermittent welds the shear flow is taken as constant over one pitch."
+      ],
+      "limitations": [
+        "Gives the longitudinal shear only; local loads applied through the flange add a transverse component that is not included.",
+        "Code rules for intermittent welds (minimum length, maximum spacing) are in mechanical/W-12.",
+        "Not for fatigue."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Shear flow in built-up beams, q = V · Q / I (standard mechanics of materials, for example Gere and Goodno, Mechanics of Materials, chapter on stresses in beams; Blodgett, Design of Welded Structures)",
+          "license_status": "method_cited",
+          "note": "Elementary beam theory. Restated in our own words."
+        }
+      ],
+      "related": [
+        "mechanical/W-12",
+        "mechanical/W-10",
+        "mechanical/W-11",
+        "mechanical/W-01"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/W-18.yaml"
+      },
+      "group": "welds",
+      "slug": "w-18-beam-shear-flow",
+      "guidance": "Use this for the welds that hold a built-up beam together, such as flange to web in a plate girder or a cover plate: it turns the beam shear force into the force per unit length on each weld, for continuous or intermittent welds, and sizes the weld for an allowable stress. You supply Q and I of the section. The force per segment also applies to bolts at that spacing.",
+      "updated": "2026-12-15T04:59:34+00:00",
+      "featured_case": "W-18-V1"
     },
     {
       "id": "mechanical/W-30",
