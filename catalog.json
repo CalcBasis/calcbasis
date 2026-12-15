@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 264,
+    "available": 266,
     "hosted": 35,
     "planned": 0
   },
@@ -16117,6 +16117,194 @@
       "featured_case": "P-113-V1"
     },
     {
+      "id": "mechanical/P-121",
+      "name": "Plastic pipe SDR, pipe series and pressure rating",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Minimum wall thickness, bore and pipe series S of a thermoplastic pipe from its outside diameter and standard dimension ratio, and the nominal pressure PN = 20·MRS/(C·(SDR − 1)) from the material's minimum required strength and the design coefficient.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "sdr",
+          "description": "Standard dimension ratio, outside diameter over minimum wall thickness (common values 7.4, 9, 11, 13.6, 17, 21, 26, 33, 41).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "SDR",
+          "unit": "1",
+          "range": {
+            "hard_min": 2.0,
+            "hard_min_exclusive": true,
+            "soft_min": 6.0,
+            "soft_max": 51.0,
+            "unit": "1",
+            "reason": "standard series run from about SDR 6 to SDR 51."
+          },
+          "symbol_latex": "SDR"
+        },
+        {
+          "name": "minimum_required_strength",
+          "description": "Minimum required strength of the material at 20 °C and 50 years: 10 MPa for PE100, 8 MPa for PE80, 25 MPa for PVC-U 250. Give it with design_coefficient to get a pressure rating.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "MRS",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "MRS"
+        },
+        {
+          "name": "design_coefficient",
+          "description": "Overall service design coefficient C from the product standard (at least 1.25 for PE water pipe, 2.0 for PE gas pipe). No default.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wall_thickness",
+          "description": "Minimum wall thickness d_n/SDR.",
+          "unit": "mm",
+          "symbol": "e_n",
+          "symbol_latex": "e_{n}"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Bore with the minimum wall thickness.",
+          "unit": "mm",
+          "symbol": "d_i",
+          "symbol_latex": "d_{i}"
+        },
+        {
+          "name": "pipe_series",
+          "description": "Pipe series number S = (SDR − 1)/2.",
+          "unit": "1",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "pressure_rating",
+          "description": "Nominal pressure at 20 °C.",
+          "unit": "bar",
+          "symbol": "PN",
+          "symbol_latex": "\\mathrm{PN}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "design_stress",
+          "description": "Design stress MRS/C.",
+          "unit": "MPa",
+          "symbol": "σ_s",
+          "symbol_latex": "\\sigma_{s}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "e_n = d_n/SDR, d_i = d_n − 2·e_n",
+          "latex": "e_n = \\frac{d_n}{SDR},\\quad d_i = d_n - 2\\,e_n"
+        },
+        {
+          "text": "S = (SDR − 1)/2",
+          "latex": "S = \\frac{SDR - 1}{2}"
+        },
+        {
+          "text": "σ_s = MRS/C",
+          "latex": "\\sigma_s = \\frac{MRS}{C}"
+        },
+        {
+          "text": "PN = 10·σ_s/S = 20·MRS/(C·(SDR − 1))   (bar, MPa)",
+          "latex": "PN = \\frac{10\\,\\sigma_s}{S} = \\frac{20\\,MRS}{C\\,(SDR - 1)}"
+        }
+      ],
+      "assumptions": [
+        "Thin-wall hoop stress at the mean diameter, as in the plastics pipe standards.",
+        "Water at 20 °C and a 50-year design life, the basis of MRS."
+      ],
+      "limitations": [
+        "No temperature derating, no surge or fatigue allowance and no chemical resistance factor.",
+        "The wall thickness is d_n/SDR without the rounding and tolerances of the product standard's table; the real bore is smaller by the wall tolerance.",
+        "Not for fittings, and not for glass-reinforced or multilayer pipe."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "PE100+ Association, technical guidance: SDR and pressure rating of polyethylene pipe",
+          "license_status": "method_cited",
+          "url": "https://www.pe100plus.com/PE-Pipes/Technical-guidance/model/Design/SDR/pressure-rating-i1047.html",
+          "note": "SDR = d_n/e_n; the hoop stress in the wall is p·(SDR − 1)/2, so with the design stress MRS/C the maximum operating pressure is MOP = 20·MRS/(C·(SDR − 1)) in bar with MRS in MPa. The page gives C = 1.25 as the minimum for water and the example PE100 (MRS 10 MPa), SDR 11: 16 bar. Read on 2026-12-15; the formulas and the example agree with this calculation."
+        },
+        {
+          "title": "ISO 4065, Thermoplastics pipes: universal wall thickness table; ISO 12162, classification and design coefficient; ASTM D3035 and D2837 (dimension ratio and hydrostatic design stress)",
+          "license_status": "method_cited",
+          "note": "Pipe series S = (SDR − 1)/2 and PN = 10·σ_s/S with σ_s = MRS/C. The ASTM form is the same equation, PR = 2·HDS/(DR − 1), with the hydrostatic design stress HDS in place of MRS/C. The standards themselves were not read; their published wall thickness tables use preferred-number series values and rounding, so a table thickness can differ from d_n/SDR by one or two tenths of a millimetre."
+        }
+      ],
+      "related": [
+        "mechanical/P-101",
+        "mechanical/P-103",
+        "mechanical/P-304"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-121.yaml"
+      },
+      "group": "pipe-data",
+      "slug": "p-121-plastic-pipe-sdr",
+      "guidance": "Use this for polyethylene, PVC and other thermoplastic pressure pipe sold by outside diameter and SDR: it gives the wall, the bore for hydraulic calculations and the pressure class at 20 °C. Take MRS from the material designation and the design coefficient from the product standard for the fluid; derate for temperature separately.",
+      "updated": "2026-12-15T20:08:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 126,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/126"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-121-V1"
+    },
+    {
       "id": "mechanical/P-122",
       "name": "Water properties: density, viscosity and vapour pressure (0 to 150 °C)",
       "version": "1.0.0",
@@ -19823,6 +20011,263 @@
         }
       ],
       "featured_case": "P-211-V1"
+    },
+    {
+      "id": "mechanical/P-212",
+      "name": "Pipe bend thinning and flattening check",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Estimated wall thickness at the extrados and intrados of a bend formed from straight pipe, the thickness to start from so that a required thickness remains (constant-volume estimate and the ASME B31.1 allowance table), and the flattening of a measured cross-section against the ASME B31.3 limits of 8 % and 3 %.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness of the straight pipe before bending (use the minimum, nominal less mill tolerance, for a check against a required thickness).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "bend_radius",
+          "description": "Bend radius to the pipe centreline.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "required_thickness",
+          "description": "Thickness that must remain after bending, including allowances (for example the extrados thickness from mechanical/P-211). Give it to get the thickness to start from.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "maximum_diameter",
+          "description": "Largest outside diameter measured on a cross-section of the finished bend.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_max",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{\\max}"
+        },
+        {
+          "name": "minimum_diameter",
+          "description": "Smallest outside diameter measured on the same cross-section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_min",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{\\min}"
+        },
+        {
+          "name": "pressure_loading",
+          "description": "Whether the bend is designed for internal or external pressure; sets the flattening limit. No default.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "internal",
+            "external"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "extrados_thickness",
+          "description": "Estimated thickness at the outside of the bend.",
+          "unit": "mm",
+          "symbol": "t_ext",
+          "symbol_latex": "t_{\\mathrm{ext}}"
+        },
+        {
+          "name": "thinning",
+          "description": "Estimated thinning at the extrados as a share of the starting wall.",
+          "unit": "percent"
+        },
+        {
+          "name": "intrados_thickness",
+          "description": "Estimated thickness at the inside of the bend.",
+          "unit": "mm",
+          "symbol": "t_int",
+          "symbol_latex": "t_{\\mathrm{int}}"
+        },
+        {
+          "name": "starting_thickness_geometric",
+          "description": "Thickness before bending that leaves the required thickness by the constant-volume estimate.",
+          "unit": "mm",
+          "symbol": "T_geo",
+          "symbol_latex": "T_{\\mathrm{geo}}"
+        },
+        {
+          "name": "starting_thickness_recommended",
+          "description": "Thickness before bending recommended by the ASME B31.1 table (bend radius of 3 diameters or more).",
+          "unit": "mm",
+          "symbol": "T_rec",
+          "symbol_latex": "T_{\\mathrm{rec}}"
+        },
+        {
+          "name": "flattening",
+          "description": "Difference of the measured diameters over the outside diameter.",
+          "unit": "percent"
+        },
+        {
+          "name": "out_of_roundness",
+          "description": "Out-of-roundness u as EN 13480-4 defines it.",
+          "unit": "percent",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "flattening_limit",
+          "description": "ASME B31.3 flattening limit for the pressure loading.",
+          "unit": "percent"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "radius_ratio",
+          "description": "Bend radius over outside diameter.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "t_ext = T·R/(R + D/2), thinning = 100·(1 − t_ext/T)",
+          "latex": "t_{ext} = \\frac{T\\,R}{R + D/2},\\quad \\text{thinning} = 100\\left(1 - \\frac{t_{ext}}{T}\\right)"
+        },
+        {
+          "text": "t_int = T·R/(R − D/2)",
+          "latex": "t_{int} = \\frac{T\\,R}{R - D/2}"
+        },
+        {
+          "text": "T_geo = t_m·(R + D/2)/R",
+          "latex": "T_{geo} = t_m\\,\\frac{R + D/2}{R}"
+        },
+        {
+          "text": "T_rec = k·t_m, k = 1.25, 1.14, 1.08, 1.06 at R/D = 3, 4, 5, 6 or more (interpolated)",
+          "latex": "T_{rec} = k\\,t_m,\\quad k = 1.25,\\ 1.14,\\ 1.08,\\ 1.06 \\text{ at } R/D = 3,\\ 4,\\ 5,\\ \\ge 6"
+        },
+        {
+          "text": "flattening = 100·(D_max − D_min)/D ≤ 8 % (internal pressure), 3 % (external pressure)",
+          "latex": "\\text{flattening} = 100\\,\\frac{D_{\\max} - D_{\\min}}{D} \\le 8\\,\\% \\text{ (internal)},\\ 3\\,\\% \\text{ (external)}"
+        },
+        {
+          "text": "u = 200·(D_max − D_min)/(D_max + D_min)",
+          "latex": "u = 200\\,\\frac{D_{\\max} - D_{\\min}}{D_{\\max} + D_{\\min}}"
+        }
+      ],
+      "assumptions": [
+        "Constant wall volume with the neutral surface on the pipe centreline; no axial boost and no mandrel effects.",
+        "The flattening is measured on the worst cross-section of the finished bend."
+      ],
+      "limitations": [
+        "The thinning is an estimate for ordering pipe. Real thinning depends on the machine, the material and hot or cold bending and is usually higher; the finished bend is accepted on measured thickness.",
+        "Does not give the thickness the bend needs for pressure (mechanical/P-211) or the forming strain and heat treatment rules of the codes.",
+        "Not for forged or pressed elbows, mitre bends or wrinkle bends."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Constant-volume estimate of bend thinning (general forming practice)",
+          "license_status": "method_cited",
+          "note": "With the neutral surface on the pipe centreline a fibre at the extrados is stretched by (R + D/2)/R and one at the intrados shortened by (R − D/2)/R, and the wall changes in inverse proportion. In a real bend the neutral surface moves toward the intrados, so the extrados thins more than this; bending shops quote about 18 % at 3D against the 14 % of the formula."
+        },
+        {
+          "title": "ASME B31.1, Power Piping, Table 102.4.5 (thickness recommended before bending)",
+          "license_status": "method_cited",
+          "url": "https://ufgscriteria.tpub.com/4_159_01/4_159_010224.htm",
+          "note": "Minimum thickness before bending 1.06·t_m for a bend radius of 6 pipe diameters or more, 1.08·t_m for 5, 1.14·t_m for 4 and 1.25·t_m for 3, interpolated between. The code was not read; on 2026-12-15 the four values and the interpolation rule were checked against the reproduction of the table in the US military piping design manual (Table 5-4, 'Wall thickness for bending'). The table counts the radius in nominal pipe diameters; this calculation divides by the outside diameter, which is slightly conservative."
+        },
+        {
+          "title": "ASME B31.3, Process Piping, para. 332.2.1 (bend flattening); EN 13480-4 (out-of-roundness of bends)",
+          "license_status": "method_cited",
+          "note": "B31.3: the difference between the largest and smallest diameter at any cross-section of a bend is limited to 8 % of the nominal outside diameter for internal pressure and 3 % for external pressure. EN 13480-4 defines out-of-roundness as u = 2·(D_max − D_min)/(D_max + D_min)·100 and limits it by a figure that depends on the bend radius, which is not reproduced. Both restated from general knowledge of the codes, not read against the current editions."
+        }
+      ],
+      "related": [
+        "mechanical/P-211",
+        "mechanical/P-201",
+        "mechanical/P-213",
+        "mechanical/P-101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-212.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-212-bend-thinning-flattening",
+      "guidance": "Use this when ordering pipe that will be bent, to choose a wall that still meets the required thickness at the outside of the bend, and to check a finished bend's measured flattening. The thinning is an estimate; accept the bend on measured thickness.",
+      "updated": "2026-12-15T20:08:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 126,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/126"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-212-V1"
     },
     {
       "id": "mechanical/P-213",
@@ -38766,7 +39211,7 @@
       "group": "gas-steam-flow",
       "slug": "p-427-horizontal-flow-regime",
       "guidance": "Use this to see which flow pattern a horizontal gas-liquid line will run in, mainly to find out whether it will slug. Give the properties of both phases at flowing conditions. Treat a point close to a boundary as either regime, and do not use the map for inclined or vertical lines.",
-      "updated": "2026-12-15T19:59:45+00:00",
+      "updated": "2026-12-15T20:03:36+00:00",
       "changes": [
         {
           "version": "1.0.0",
