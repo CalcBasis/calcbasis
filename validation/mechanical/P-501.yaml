@@ -1,0 +1,81 @@
+calculation: mechanical/P-501
+cases:
+  - id: P-501-V1
+    title: Water in a 500 mm steel pipe with a 10 mm wall, anchored upstream only
+    kind: hand_calculation
+    source: >-
+      a_0 = sqrt(2.19e9/998.2) = 1481.2 m/s. c_1 = 1 - 0.3/2 = 0.85.
+      (K/E)(D/e)c_1 = (2.19/207) x 50 x 0.85 = 0.44964. a = 1481.2/sqrt(1.44964) = 1481.2/1.20401 = 1230.2 m/s.
+    inputs:
+      bulk_modulus: {value: 2.19, unit: GPa}
+      density: {value: 998.2, unit: kg/m**3}
+      inside_diameter: {value: 500, unit: mm}
+      wall_thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 207, unit: GPa}
+      restraint: anchored_upstream_only
+    expect:
+      results:
+        rigid_pipe_wave_speed: {value: 1481.2, unit: m/s, rel_tol: 1.0e-4}
+        wave_speed: {value: 1230.2, unit: m/s, rel_tol: 1.0e-4}
+  - id: P-501-V2
+    title: The same pipe with expansion joints throughout
+    kind: hand_calculation
+    source: "c_1 = 1: (2.19/207) x 50 = 0.52899; a = 1481.2/sqrt(1.52899) = 1481.2/1.23652 = 1197.9 m/s."
+    inputs:
+      bulk_modulus: {value: 2.19, unit: GPa}
+      density: {value: 998.2, unit: kg/m**3}
+      inside_diameter: {value: 500, unit: mm}
+      wall_thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 207, unit: GPa}
+      restraint: expansion_joints_throughout
+    expect:
+      results:
+        wave_speed: {value: 1197.9, unit: m/s, rel_tol: 1.0e-4}
+  - id: P-501-V3
+    title: Anchored throughout, US customary units
+    kind: hand_calculation
+    source: >-
+      Water, K = 319,000 psi, ρ = 62.37 lb/ft³ (1.9385 slug/ft³), 24 in bore, 0.375 in wall, E = 30e6 psi.
+      a_0 = sqrt(319,000 x 144/1.9385) = 4868 ft/s. c_1 = 1 - 0.09 = 0.91.
+      (319,000/30e6) x 64 x 0.91 = 0.61929; a = 4868/sqrt(1.61929) = 3825 ft/s.
+    inputs:
+      bulk_modulus: {value: 319000, unit: psi}
+      density: {value: 62.37, unit: lb/ft**3}
+      inside_diameter: {value: 24, unit: inch}
+      wall_thickness: {value: 0.375, unit: inch}
+      elastic_modulus: {value: 30.0e+6, unit: psi}
+      restraint: anchored_throughout
+    expect:
+      results:
+        wave_speed: {value: 3825, unit: ft/s, rel_tol: 1.0e-3}
+  - id: P-501-B1
+    title: Polyethylene pipe, low modulus and thick wall
+    kind: boundary
+    source: >-
+      E = 0.9 GPa, D/e = 200/18 = 11.11, ν = 0.45, anchored throughout: c_1 = 1 - 0.2025 = 0.7975.
+      (2.19/0.9) x 11.111 x 0.7975 = 21.562; a = 1481.2/sqrt(22.562) = 311.8 m/s.
+    inputs:
+      bulk_modulus: {value: 2.19, unit: GPa}
+      density: {value: 998.2, unit: kg/m**3}
+      inside_diameter: {value: 200, unit: mm}
+      wall_thickness: {value: 18, unit: mm}
+      elastic_modulus: {value: 0.9, unit: GPa}
+      restraint: anchored_throughout
+      poisson_ratio: 0.45
+    expect:
+      warnings: [thick_wall]
+      results:
+        wave_speed: {value: 311.8, unit: m/s, rel_tol: 1.0e-3}
+  - id: P-501-R1
+    title: Poisson's ratio above 0.5
+    kind: reject
+    source: "No isotropic material has a Poisson's ratio above 0.5."
+    inputs:
+      bulk_modulus: {value: 2.19, unit: GPa}
+      density: {value: 998.2, unit: kg/m**3}
+      inside_diameter: {value: 500, unit: mm}
+      wall_thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 207, unit: GPa}
+      restraint: anchored_throughout
+      poisson_ratio: 0.6
+    expect_error: out_of_scope

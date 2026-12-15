@@ -97,6 +97,7 @@ def test_schema_2_fields_for_the_website():
         "liquid-flow",
         "pressure-design",
         "gas-steam-flow",
+        "surge",
     }
     entries = {e["id"]: e for e in built["calculations"]}
     slugs = [e["slug"] for e in entries.values()]
@@ -226,6 +227,8 @@ def test_published_slugs_never_change():
         "mechanical/P-405": "p-405-isothermal-gas-flow",
         "mechanical/P-408": "p-408-gas-nozzle-orifice-flow",
         "mechanical/P-430": "p-430-erosional-velocity",
+        "mechanical/P-501": "p-501-pressure-wave-speed",
+        "mechanical/P-502": "p-502-joukowsky-surge-pressure",
         "mechanical/P-301": "p-301-reynolds-number",
         "mechanical/P-302": "p-302-flow-velocity-diameter",
         "mechanical/P-303": "p-303-friction-factor",

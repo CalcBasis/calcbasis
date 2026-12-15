@@ -460,3 +460,41 @@ def test_erosional_velocity_si_constant_matches_the_customary_formula():
     for density in (5.0, 80.0, 800.0):
         out = _values(api.run_calculation("mechanical/P-430", {"density": f"{density} kg/m**3", "c_factor": 100}))
         assert out["erosional_velocity"] == pytest.approx(122.0 / math.sqrt(density), rel=2e-3)
+
+
+def test_wave_speed_orders_by_restraint_and_stays_below_the_liquid_sound_speed():
+    pipe = {
+        "bulk_modulus": "2.19 GPa",
+        "density": "998.2 kg/m**3",
+        "inside_diameter": "300 mm",
+        "wall_thickness": "8 mm",
+        "elastic_modulus": "200 GPa",
+    }
+    speeds = {
+        restraint: _values(api.run_calculation("mechanical/P-501", {**pipe, "restraint": restraint}))
+        for restraint in ("anchored_upstream_only", "anchored_throughout", "expansion_joints_throughout")
+    }
+    assert (
+        speeds["expansion_joints_throughout"]["wave_speed"]
+        < speeds["anchored_throughout"]["wave_speed"]
+        < speeds["anchored_upstream_only"]["wave_speed"]
+        < speeds["anchored_upstream_only"]["rigid_pipe_wave_speed"]
+    )
+    stiff = _values(
+        api.run_calculation(
+            "mechanical/P-501", {**pipe, "elastic_modulus": "1e9 GPa", "restraint": "anchored_throughout"}
+        )
+    )
+    assert stiff["wave_speed"] == pytest.approx(stiff["rigid_pipe_wave_speed"], rel=1e-6)
+
+
+def test_joukowsky_is_linear_and_slow_closure_estimate_is_continuous_at_the_pipe_period():
+    base = {"density": "850 kg/m**3", "wave_speed": "1050 m/s", "length": "2100 m"}
+    one = _values(api.run_calculation("mechanical/P-502", {**base, "velocity_change": "1 m/s"}))
+    three = _values(api.run_calculation("mechanical/P-502", {**base, "velocity_change": "3 m/s"}))
+    assert three["surge_pressure"] == pytest.approx(3 * one["surge_pressure"])
+    assert one["pipe_period"] == pytest.approx(4.0)
+    just_slow = _values(
+        api.run_calculation("mechanical/P-502", {**base, "velocity_change": "1 m/s", "closure_time": "4.0001 s"})
+    )
+    assert just_slow["slow_closure_surge_pressure"] == pytest.approx(one["surge_pressure"], rel=1e-4)

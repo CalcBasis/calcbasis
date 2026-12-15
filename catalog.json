@@ -30,10 +30,14 @@
     "gas-steam-flow": {
       "name": "Gas and steam flow",
       "description": "Gas density and flow conversion, speed of sound and choking, compressible pressure drop in pipes, flow through nozzles and orifices, and velocity limits."
+    },
+    "surge": {
+      "name": "Surge and water hammer",
+      "description": "Pressure wave speed in liquid-filled pipes and first estimates of the pressure rise from valve closure and pump trip."
     }
   },
   "counts": {
-    "available": 96,
+    "available": 98,
     "hosted": 24,
     "planned": 0
   },
@@ -16261,7 +16265,7 @@
       "group": "gas-steam-flow",
       "slug": "p-401-gas-density-flow",
       "guidance": "Use this for the density of a gas at line conditions and to convert a gas flow between actual m³/h, normal or standard m³/h and kg/s. Pressure is absolute. Choose the reference condition the standard flow was stated at; there is no default because 0 °C, 15 °C, 20 °C and 60 °F are all in use. Give a compressibility factor for natural gas, carbon dioxide or any gas at high pressure.",
-      "updated": "2026-12-15T07:40:06+00:00",
+      "updated": "2026-12-15T07:42:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -16451,7 +16455,7 @@
       "group": "gas-steam-flow",
       "slug": "p-404-speed-of-sound",
       "guidance": "Use this for the speed of sound in a gas, to see how close a line velocity is to sonic, and for the pressure ratio at which a valve, orifice or nozzle chokes. A Mach number above about 0.3 means an incompressible pressure-drop calculation is no longer good enough.",
-      "updated": "2026-12-15T07:40:06+00:00",
+      "updated": "2026-12-15T07:42:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -16795,7 +16799,7 @@
       "group": "gas-steam-flow",
       "slug": "p-405-isothermal-gas-flow",
       "guidance": "Use this for the pressure drop of a gas line when the drop is more than about 10 % of the inlet pressure, or to find the flow a gas line passes between two pressures: compressed air, nitrogen, fuel gas, vent lines. Pressures are absolute. For smaller drops P-304 or P-320 with the gas density is enough. Flows beyond the choking limit are refused.",
-      "updated": "2026-12-15T07:40:06+00:00",
+      "updated": "2026-12-15T07:42:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -17048,7 +17052,7 @@
       "group": "gas-steam-flow",
       "slug": "p-408-gas-nozzle-orifice-flow",
       "guidance": "Use this for the gas flow through a nozzle, a restriction orifice, a small hole or a leak between two pressures. It decides between subcritical and choked flow itself. Pressures are absolute and the discharge coefficient must be given: near 1 for a rounded nozzle, about 0.6 for a sharp edge. It is not a flow-meter or relief-valve sizing calculation.",
-      "updated": "2026-12-15T07:40:06+00:00",
+      "updated": "2026-12-15T07:42:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -17234,7 +17238,7 @@
       "group": "gas-steam-flow",
       "slug": "p-430-erosional-velocity",
       "guidance": "Use this as a screening limit on velocity in gas, liquid and two-phase production lines by the API RP 14E formula. Give the density of the stream at flowing conditions; for two-phase flow use the mixture density. It does not cover sand erosion, and for clean single-phase service noise and pressure drop usually govern before erosion does.",
-      "updated": "2026-12-15T07:40:06+00:00",
+      "updated": "2026-12-15T07:42:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -17251,6 +17255,415 @@
         }
       ],
       "featured_case": "P-430-V1"
+    },
+    {
+      "id": "mechanical/P-501",
+      "name": "Pressure wave speed in a liquid-filled pipe",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Speed of a pressure wave (water hammer wave) in a liquid-filled elastic pipe by Korteweg's formula, a = √(K/ρ)/√(1 + (K/E)·(D/e)·c_1), with the factor c_1 for how the pipe is restrained. The wave speed is the input to every surge estimate.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bulk_modulus",
+          "description": "Bulk modulus of the liquid at operating temperature: about 2.2 GPa for water at 20 °C, 1.0 to 1.7 GPa for oils. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "density",
+          "description": "Fluid density at flowing conditions. No default: it must match the fluid and temperature (mechanical/P-122 for water).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 400.0,
+            "soft_max": 2000.0,
+            "unit": "kg/m**3",
+            "reason": "common liquids lie between about 400 and 2000 kg/m³; for a gas this incompressible calculation holds only while the pressure drop is a small fraction of the absolute pressure."
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Young's modulus of the pipe wall: about 200 GPa for steel, 170 for ductile iron, 3 for PVC, 0.8 to 1.1 for polyethylene (short-term). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "restraint",
+          "description": "How the pipe is held against axial movement. No default; the three cases differ by up to about 10 % in the wall term.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "anchored_upstream_only",
+            "anchored_throughout",
+            "expansion_joints_throughout"
+          ]
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio of the pipe wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "steel; plastics are 0.38 to 0.46",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wave_speed",
+          "description": "Pressure wave speed in the pipe.",
+          "unit": "m/s",
+          "symbol": "a",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "rigid_pipe_wave_speed",
+          "description": "Speed of sound in the liquid, the limit for a rigid pipe.",
+          "unit": "m/s",
+          "symbol": "a_0",
+          "symbol_latex": "a_{0}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "restraint_factor",
+          "description": "Restraint factor.",
+          "unit": "1",
+          "symbol": "c_1",
+          "symbol_latex": "c_{1}"
+        },
+        {
+          "name": "diameter_to_thickness",
+          "description": "D/e.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "a_0 = √(K/ρ)",
+          "latex": "a_0 = \\sqrt{\\frac{K}{\\rho}}"
+        },
+        {
+          "text": "a = a_0/√(1 + (K/E)·(D/e)·c_1)",
+          "latex": "a = \\frac{a_0}{\\sqrt{1 + \\dfrac{K}{E}\\,\\dfrac{D}{e}\\,c_1}}"
+        },
+        {
+          "text": "c_1 = 1 − ν/2 (anchored upstream only); 1 − ν² (anchored throughout); 1 (expansion joints)",
+          "latex": "c_1 = 1 - \\frac{\\nu}{2} \\ (\\text{anchored upstream}),\\quad 1 - \\nu^2 \\ (\\text{anchored throughout}),\\quad 1 \\ (\\text{expansion joints})"
+        }
+      ],
+      "assumptions": [
+        "Thin-walled, linearly elastic pipe of circular section, full of liquid with no free gas.",
+        "The wall responds quasi-statically to the pressure wave."
+      ],
+      "limitations": [
+        "Even a small fraction of free or released gas lowers the wave speed drastically; this is not modelled.",
+        "Plastic pipe is viscoelastic: use the short-term (dynamic) modulus, and expect extra damping.",
+        "Thick-walled pipe, lined pipe, tunnels and reinforced concrete need other factors."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Korteweg's wave speed formula with pipe restraint factors (Wylie and Streeter, Fluid Transients)",
+          "license_status": "method_cited",
+          "note": "a = √(K/ρ)/√(1 + (K/E)·(D/e)·c_1). For thin-walled pipe c_1 = 1 − ν/2 when anchored at the upstream end only, 1 − ν² when anchored against axial movement throughout, and 1 with expansion joints throughout."
+        }
+      ],
+      "related": [
+        "mechanical/P-502",
+        "mechanical/P-122"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-501.yaml"
+      },
+      "group": "surge",
+      "slug": "p-501-pressure-wave-speed",
+      "guidance": "Use this to get the water hammer wave speed of a liquid line before estimating surge with P-502. Give the bulk modulus and density of the liquid, the pipe bore and wall, the modulus of the pipe material and how the pipe is restrained. Free gas in the liquid lowers the wave speed far below this result.",
+      "updated": "2026-12-15T07:43:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-501-V1"
+    },
+    {
+      "id": "mechanical/P-502",
+      "name": "Joukowsky surge pressure and pipe period",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure rise from a sudden change of liquid velocity (water hammer) by the Joukowsky equation, Δp = ρ·a·Δv, with the pipe period 2·L/a that separates rapid from slow valve closure and a rough reduced estimate for slow closure.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "density",
+          "description": "Fluid density at flowing conditions. No default: it must match the fluid and temperature (mechanical/P-122 for water).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 400.0,
+            "soft_max": 2000.0,
+            "unit": "kg/m**3",
+            "reason": "common liquids lie between about 400 and 2000 kg/m³; for a gas this incompressible calculation holds only while the pressure drop is a small fraction of the absolute pressure."
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "wave_speed",
+          "description": "Pressure wave speed in the pipe (mechanical/P-501). No default: about 1000 to 1300 m/s for water in steel pipe, 250 to 450 m/s in plastic pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1600.0,
+            "unit": "m/s",
+            "reason": "the wave speed cannot exceed the speed of sound in the liquid, about 1480 m/s for water."
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "velocity_change",
+          "description": "Change of velocity: the full line velocity for a complete closure or a pump trip.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δv",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "\\Delta v"
+        },
+        {
+          "name": "length",
+          "description": "Length of pipe from the valve to the nearest reservoir, tank or other point of constant pressure. Optional; gives the pipe period.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "closure_time",
+          "description": "Effective time over which the velocity changes. Optional; needs length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_c",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "s"
+          },
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "operating_pressure",
+          "description": "Gauge pressure at the valve before the event. Optional; gives the peak pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_0",
+          "unit": "kPa",
+          "symbol_latex": "p_{0}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "surge_pressure",
+          "description": "Joukowsky pressure change for a rapid velocity change.",
+          "unit": "kPa",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "surge_head",
+          "description": "The same as head of the liquid.",
+          "unit": "m",
+          "symbol": "ΔH",
+          "symbol_latex": "\\Delta H"
+        },
+        {
+          "name": "pipe_period",
+          "description": "Time for the wave to travel to the reflection point and back, 2·L/a.",
+          "unit": "s",
+          "symbol": "T_r",
+          "symbol_latex": "T_{r}"
+        },
+        {
+          "name": "slow_closure_surge_pressure",
+          "description": "Rough estimate of the pressure change when the closure time exceeds the pipe period.",
+          "unit": "kPa"
+        },
+        {
+          "name": "peak_pressure",
+          "description": "Operating pressure plus the surge that applies.",
+          "unit": "kPa",
+          "symbol": "p_max",
+          "symbol_latex": "p_{\\max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "closure_time_ratio",
+          "description": "Closure time over pipe period.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Δp = ρ·a·Δv",
+          "latex": "\\Delta p = \\rho\\,a\\,\\Delta v"
+        },
+        {
+          "text": "ΔH = a·Δv/g",
+          "latex": "\\Delta H = \\frac{a\\,\\Delta v}{g}"
+        },
+        {
+          "text": "T_r = 2·L/a",
+          "latex": "T_r = \\frac{2\\,L}{a}"
+        },
+        {
+          "text": "Δp_slow ≈ Δp·T_r/t_c (t_c > T_r)",
+          "latex": "\\Delta p_{\\text{slow}} \\approx \\Delta p\\,\\frac{T_r}{t_c} \\quad (t_c > T_r)"
+        }
+      ],
+      "assumptions": [
+        "A single pipe of uniform properties, full of liquid, frictionless for the first wave.",
+        "The velocity change is complete within the stated time."
+      ],
+      "limitations": [
+        "A first estimate, not a surge analysis: no friction, line packing, reflections at changes of section, pump inertia, air valves or surge vessels.",
+        "Column separation and cavity collapse can give pressures above the Joukowsky value.",
+        "The slow-closure estimate is non-conservative for valves with non-linear characteristics."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Joukowsky equation for the pressure change caused by an instantaneous change of velocity",
+          "license_status": "public_domain",
+          "note": "Δp = ρ·a·Δv (Joukowsky, 1898). It applies in full when the velocity changes within one pipe period 2·L/a. For slower changes the proportional estimate Δp·(2·L/a)/t_c is a rough textbook approximation."
+        }
+      ],
+      "related": [
+        "mechanical/P-501",
+        "mechanical/P-302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-502.yaml"
+      },
+      "group": "surge",
+      "slug": "p-502-joukowsky-surge-pressure",
+      "guidance": "Use this for a first estimate of the pressure rise when a valve closes quickly or a pump trips. Give the liquid density, the wave speed from P-501 and the change of velocity. With the pipe length it gives the pipe period: a closure faster than that produces the full Joukowsky pressure. It is a screening value; lines that fail it need a transient analysis.",
+      "updated": "2026-12-15T07:43:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-502-V1"
     },
     {
       "id": "mechanical/W-01",
