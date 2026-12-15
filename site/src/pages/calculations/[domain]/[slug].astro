@@ -3,13 +3,13 @@ import Base from '../../../layouts/Base.astro';
 import Crumbs from '../../../components/calc/Crumbs.astro';
 import CalcTable from '../../../components/calc/CalcTable.astro';
 import CalcPage from '../../../components/calc/CalcPage.astro';
-import { calculations, groups, DOMAINS, domainOf, isOpen, domains, groupsOf, inGroup, groupUrl, linkIds, type Calculation } from '../../../lib/catalog';
+import { calculations, groups, DOMAINS, domainOf, isOpen, domains, groupsOf, inGroup, groupUrl, linkIds, hasPage, type Calculation } from '../../../lib/catalog';
 
 export function getStaticPaths() {
   const groupPages = domains().flatMap((domain) =>
     groupsOf(domain).map((group) => ({ params: { domain, slug: group }, props: { group } })),
   );
-  const calcPages = calculations.filter(isOpen).map((calc) => ({ params: { domain: domainOf(calc), slug: calc.slug }, props: { calc } }));
+  const calcPages = calculations.filter(hasPage).map((calc) => ({ params: { domain: domainOf(calc), slug: calc.slug }, props: { calc } }));
   return [...groupPages, ...calcPages];
 }
 interface Props { group?: string; calc?: Calculation }

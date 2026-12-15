@@ -1,6 +1,9 @@
 import katex from 'katex';
 import catalogJson from '../../../catalog.json';
 import generatedJson from '../data/generated.json';
+// Public description of the closed-source calculations, exported by the private repository's own tooling.
+// The site never reads the private repository; it only reads this file.
+import closedJson from '../data/closed-catalog.json';
 
 export interface Range {
   hard_min?: number; hard_min_exclusive?: boolean; hard_max?: number; hard_max_exclusive?: boolean;
@@ -22,6 +25,12 @@ export interface Calculation {
   assumptions?: string[]; limitations?: string[]; applicability_checks?: Check[]; sources?: Source[];
   verification?: { cases: number; by_kind: Record<string, number>; file: string };
   featured_case?: string; methods?: string[]; note?: string;
+  featured_cases?: PublishedCase[];
+}
+/** A verification case of a closed-source calculation that is published in full. */
+export interface PublishedCase {
+  id: string; title: string; kind: string; source: string; inputs: Record<string, unknown>;
+  expect: { results?: Record<string, { value: number | string; unit?: string; rel_tol?: number; abs_tol?: number }>; warnings?: string[]; no_warnings?: boolean };
 }
 export interface Value { value: number | string | unknown[]; unit?: string; units?: Record<string, string>; description?: string; symbol?: string; default?: boolean }
 export interface Featured {
@@ -43,7 +52,9 @@ const catalog = catalogJson as unknown as {
 };
 const generated = generatedJson as unknown as { calculations: Record<string, Generated>; errata: Erratum[] };
 
-export const calculations = catalog.calculations;
+const closed = Object.fromEntries((closedJson as unknown as { calculations: Calculation[] }).calculations.map((c) => [c.id, c]));
+/** Catalog entries; a closed-source calculation is completed with its exported public description where there is one. */
+export const calculations: Calculation[] = catalog.calculations.map((c) => (c.availability !== 'available' && closed[c.id] ? { ...c, ...closed[c.id] } : c));
 export const groups = catalog.groups;
 export const errata = generated.errata;
 export const engineVersion = catalog.engine_version;
@@ -71,8 +82,9 @@ export const isOpen = (c: Calculation) => c.availability === 'available';
 export const byId = (id: string) => calculations.find((c) => c.id === id);
 export const generatedFor = (c: Calculation) => generated.calculations[c.id];
 export const groupUrl = (domain: string, group: string) => `/calculations/${domain}/${group}/`;
-/** Only open calculations have a page for now; closed ones get one when their public description is exported. */
-export const calcUrl = (c: Calculation) => (isOpen(c) ? `/calculations/${domainOf(c)}/${c.slug}/` : undefined);
+/** Open calculations have a page; closed ones have a read-only page once their public description is exported. */
+export const hasPage = (c: Calculation) => isOpen(c) || !!closed[c.id];
+export const calcUrl = (c: Calculation) => (hasPage(c) ? `/calculations/${domainOf(c)}/${c.slug}/` : undefined);
 export const inGroup = (domain: string, group: string) => calculations.filter((c) => domainOf(c) === domain && c.group === group);
 export const domains = () => [...new Set(calculations.map(domainOf))];
 export const groupsOf = (domain: string) => [...new Set(calculations.filter((c) => domainOf(c) === domain).map((c) => c.group))];

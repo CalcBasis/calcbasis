@@ -5,7 +5,7 @@
  * lookups, interaction checks and chemistry formulas do not get one for the sake of it.
  */
 export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 'weld-group' | 'lap-shear' | 'hole-pattern';
-export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string }
+export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
 
 const joint = 'Section through the joint. Symbols match the input and output tables.';
 export const FIGURES: Record<string, FigureSpec> = {
@@ -43,6 +43,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'bolted-joint', title: 'Bearing surface under the head',
     labels: { d_w: 'd_w', d_h: 'd_h', F: 'F' },
     caption: 'The bolt force is carried by the ring between the hole and the outside of the head or nut bearing face.',
+  },
+  'mechanical/B-04': {
+    figure: 'bolted-joint', title: 'Pressure cones in the clamped parts', cone: true,
+    labels: { d: 'd', d_w: 'd_w', d_h: 'd_h' },
+    caption: 'The clamped parts are compressed inside two cones that start at the bearing faces and meet at mid-grip (shaded). The bolt and these cones act as two springs side by side, which is what splits an external load between them.',
   },
   'mechanical/B-12': {
     figure: 'lap-shear', title: 'Bolt in a lap joint',

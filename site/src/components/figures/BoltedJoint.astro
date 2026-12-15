@@ -1,9 +1,9 @@
 ---
-/** Section through a bolted joint. Slots: d, P, d_w, d_h, mu_th, mu_b, T, F. */
+/** Section through a bolted joint. Slots: d, P, d_w, d_h, mu_th, mu_b, T, F. `cone` draws the pressure cones in the clamped parts. */
 import Defs from './Defs.astro';
 import Sym from './Sym.astro';
-interface Props { labels: Record<string, string> }
-const { labels: l } = Astro.props;
+interface Props { labels: Record<string, string>; cone?: boolean }
+const { labels: l, cone } = Astro.props;
 const threads = Array.from({ length: 11 }, (_, i) => 204 + i * 12);
 ---
 <svg class="fig" viewBox="0 0 440 384" role="img" aria-label="Section through a bolted joint: a bolt with head and nut clamping two plates, with the dimensions, friction surfaces and loads used in this calculation.">
@@ -11,6 +11,7 @@ const threads = Array.from({ length: 11 }, (_, i) => 204 + i * 12);
   <g stroke="#14232b" stroke-width="1.5">
     <rect x="60" y="100" width="320" height="80" fill="url(#hatch)" />
     <rect x="60" y="180" width="320" height="80" fill="url(#hatch)" />
+    {cone && <path d="M170 100 L124 180 L170 260 L270 260 L316 180 L270 100 z" fill="#b93a0a" fill-opacity="0.10" stroke="#b93a0a" stroke-dasharray="6 4" />}
     <rect x="190" y="100" width="60" height="160" fill="#f3f5f4" stroke-width="1" />
     <rect x="195" y="100" width="50" height="232" fill="#ffffff" />
     {threads.map((y) => <line x1="195" y1={y + 6} x2="245" y2={y} stroke-width="1" />)}

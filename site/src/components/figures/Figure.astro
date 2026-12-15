@@ -6,9 +6,9 @@ import WeldGroup from './WeldGroup.astro';
 import LapShear from './LapShear.astro';
 import HolePattern from './HolePattern.astro';
 import type { FigureName } from '../../lib/figures';
-interface Props { figure: FigureName; labels: Record<string, string> }
-const { figure, labels } = Astro.props;
+interface Props { figure: FigureName; labels: Record<string, string>; cone?: boolean }
+const { figure, labels, cone } = Astro.props;
 const all = { 'bolted-joint': BoltedJoint, 'thread-profile': ThreadProfile, 'fillet-section': FilletSection, 'weld-group': WeldGroup, 'lap-shear': LapShear, 'hole-pattern': HolePattern };
 const Drawing = all[figure];
 ---
-<Drawing labels={labels} />
+<Drawing labels={labels} cone={cone} />

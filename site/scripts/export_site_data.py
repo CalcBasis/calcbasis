@@ -67,15 +67,20 @@ def main() -> int:
     for case in cases:
         by_calc.setdefault(case.calculation, []).append(case)
 
+    # Closed calculations get a read-only page when their public description has been exported.
+    closed_file = SITE / "src" / "data" / "closed-catalog.json"
+    closed_pages = {c["id"] for c in json.loads(closed_file.read_text(encoding="utf-8"))["calculations"]}
+
     out: dict[str, dict] = {}
     redirects: list[str] = []
     for calc in catalog["calculations"]:
         domain, short = calc["id"].split("/")
         short_slug = short.lower()
-        if calc["availability"] != "available":
-            continue  # closed calculations have no page of their own yet
-        if calc["slug"] != short_slug:
+        has_page = calc["availability"] == "available" or calc["id"] in closed_pages
+        if has_page and calc["slug"] != short_slug:
             redirects.append(f"/calculations/{domain}/{short_slug}/ /calculations/{domain}/{calc['slug']}/ 301")
+        if calc["availability"] != "available":
+            continue
         mine = by_calc.get(calc["id"], [])
         featured = next((c for c in mine if c.id == calc.get("featured_case")), None)
         if featured is None:
