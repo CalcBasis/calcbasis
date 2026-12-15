@@ -1,6 +1,7 @@
 ---
 import { t, GITHUB_REPO, type Locale } from '../i18n';
 import ScopeIcon from './ScopeIcon.astro';
+import HeroSheet from './HeroSheet.astro';
 import { calculations, groups, inGroup, groupUrl, groupsOf } from '../lib/catalog';
 /** A card names one group, or an id prefix: then it lists every group in the catalog whose calculations carry that prefix, so new groups appear without editing the text. */
 const cardGroups = (item: { group?: string; idPrefix?: string }): string[] =>
@@ -21,28 +22,14 @@ const letters = ['A', 'B', 'C', 'D', 'E'];
     </div>
   </div>
 
-  <figure class="sheet">
-    <div class="sheet-head">
-      <div><span class="label">{s.sheet.methodLabel}</span><strong>{s.sheet.method}</strong></div>
-      <div><span class="label">{s.sheet.sheetLabel}</span><strong>{s.sheet.sheet}</strong></div>
-    </div>
-    <div class="sheet-body">
-      <div>
-        <span class="label">{s.sheet.inputsLabel}</span>
-        <dl>
-          {s.sheet.inputs.map(([k, v]) => <div class="sheet-row"><dt>{k}</dt><dd>{v}</dd></div>)}
-        </dl>
-      </div>
-      <div>
-        <span class="label">{s.sheet.equationLabel}</span>
-        {s.sheet.equation.map((line) => <div>{line}</div>)}
-      </div>
-      <div class="sheet-result"><strong>{s.sheet.resultLabel}</strong><span>{s.sheet.result}</span></div>
-      <div class="sheet-note"><strong class="ok">{s.sheet.checkTag}</strong><span>{s.sheet.check}</span></div>
-      <div class="sheet-note"><strong>{s.sheet.srcTag}</strong><span>{s.sheet.src}</span></div>
-    </div>
-    <figcaption>{s.sheet.caption}</figcaption>
-  </figure>
+  <HeroSheet panels={[
+    { id: 'mechanical/B-02-short', tab: 'Bolt', inputs: [['nominal_diameter', 'nominal diameter'], ['preload', 'preload'], ['nut_factor', 'nut factor']],
+      result: ['torque', 'tightening torque'], source: 'NASA Reference Publication 1228, Fastener Design Manual' },
+    { id: 'mechanical/W-10', tab: 'Weld', inputs: [['force_per_length', 'force per length'], ['throat_thickness', 'throat thickness'], ['ultimate_strength', 'ultimate strength'], ['correlation_factor', 'correlation factor']],
+      eq: '\\eta = \\frac{F_{w,Ed}}{F_{w,Rd}}, \\quad F_{w,Rd} = \\frac{f_u\\, a}{\\sqrt{3}\\, \\beta_w\\, \\gamma_{M2}}', result: ['utilization', 'utilization', 'η'], source: 'EN 1993-1-8, design resistance of fillet welds' },
+    { id: 'mechanical/P-303', tab: 'Pipe', inputs: [['reynolds_number', 'Reynolds number'], ['relative_roughness', 'relative roughness']],
+      eq: 1, result: ['darcy_friction_factor', 'Darcy friction factor'], source: 'Colebrook (1939), turbulent flow in pipes' },
+  ]} />
 </section>
 
 <section class="section" id="checks">

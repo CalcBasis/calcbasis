@@ -1,0 +1,62 @@
+---
+// The calculation sheet at the top of the home page: three real calculations (bolt, weld, pipe), each with its figure,
+// its featured verification case as computed by the engine at build time, the check and the source.
+// Tabs are radio buttons, so it works without JavaScript.
+import 'katex/dist/katex.min.css';
+import Figure from './figures/Figure.astro';
+import { byId, generatedFor, calcUrl, plainSymbol, quantity, tex, shortId, type Calculation, type Value } from '../lib/catalog';
+import { FIGURES } from '../lib/figures';
+
+interface Panel { id: string; tab: string; inputs: [string, string][]; eq?: number | string; result: [string, string, string?]; source: string }
+interface Props { panels: Panel[] }
+const panels = Astro.props.panels.map(({ id, tab, inputs, eq = 0, result, source }) => {
+  const calc = byId(id) as Calculation;
+  const f = calc && generatedFor(calc)?.featured;
+  if (!calc || !f) throw new Error(`HeroSheet: ${id} has no featured case`);
+  const symOf = (n: string) => plainSymbol([...(calc.inputs ?? []), ...(calc.outputs ?? [])].find((p) => p.name === n)?.symbol_latex);
+  const rows = inputs.map(([n, words]) => {
+    const v = f.inputs[n] as Value & { given?: Value };
+    if (!v) throw new Error(`HeroSheet: ${id} has no input ${n}`);
+    return { sym: symOf(n), words, value: quantity(v.given ?? v) };
+  });
+  const r = f.results[result[0]];
+  if (!r) throw new Error(`HeroSheet: ${id} has no result ${result[0]}`);
+  return {
+    calc, tab, f, rows, fig: FIGURES[id], source, url: calcUrl(calc),
+    result: { sym: result[2] ?? symOf(result[0]), words: result[1], value: quantity(r) },
+    eq: typeof eq === 'string' ? eq : calc.formulas?.[eq]?.latex,
+  };
+});
+/** "F_w,Ed" as F with a subscript. */
+const sub = (s: string) => { const i = s.indexOf('_'); return i < 0 ? s : `${s.slice(0, i)}<sub>${s.slice(i + 1)}</sub>`; };
+---
+<figure class="sheet hero-sheet">
+  <div class="hs-tabs" role="radiogroup" aria-label="Example calculation">
+    {panels.map((p, i) => (
+      <>
+        <input type="radio" name="hs" id={`hs-${i}`} checked={i === 0} />
+        <label for={`hs-${i}`}>{p.tab}</label>
+      </>
+    ))}
+    {panels.map((p) => (
+      <div class="hs-panel">
+        <div class="sheet-head">
+          <div><span class="label">Method</span><strong>{p.calc.name.replace(/ \(.*?\)/g, '')}</strong></div>
+          <div><span class="label">Calculation</span><strong>{shortId(p.calc)}</strong></div>
+        </div>
+        {p.fig && <div class="hs-fig"><Figure figure={p.fig.figure} labels={p.fig.labels} cone={p.fig.cone} /></div>}
+        <div class="sheet-body">
+          <div>
+            <span class="label">Inputs</span>
+            <dl>{p.rows.map((x) => <div class="sheet-row"><dt>{x.sym && <><span set:html={sub(x.sym)} /> · </>}{x.words}</dt><dd>{x.value}</dd></div>)}</dl>
+          </div>
+          {p.eq && <div><span class="label">Equation</span><div class="hs-eq" set:html={tex(p.eq)} /></div>}
+          <div class="sheet-result"><strong>{p.result.sym && <><span set:html={sub(p.result.sym)} /> · </>}{p.result.words}</strong><span>{p.result.value}</span></div>
+          <div class="sheet-note"><strong class="ok">CHECK</strong><span>{p.f.warnings.length === 0 ? 'All inputs inside their usual ranges. No warnings.' : p.f.warnings.map((w) => w.message).join(' ')}</span></div>
+          {p.source && <div class="sheet-note"><strong>SRC</strong><span>{p.source}</span></div>}
+        </div>
+        <figcaption>Verification case {p.f.id}, computed by the engine when this page was built. {p.url && <a href={p.url}>Open the calculation</a>}</figcaption>
+      </div>
+    ))}
+  </div>
+</figure>

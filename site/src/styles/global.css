@@ -80,7 +80,7 @@ a:hover { color: var(--accent); }
 .sheet-row { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px dotted var(--rule); padding: 4px 0; }
 .sheet dd { margin: 0; text-align: right; }
 .sheet-result { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-block: 2px solid var(--ink); padding: 10px 0; }
-.sheet-result span:last-child { font-size: 22px; font-weight: 600; white-space: nowrap; }
+.sheet-result > span:last-child { font-size: 22px; font-weight: 600; white-space: nowrap; }
 .sheet-note { display: flex; gap: 10px; }
 .sheet-note strong { flex: 0 0 auto; }
 .sheet-note .warn, .sheet-note .ok { color: var(--accent); }
@@ -349,3 +349,21 @@ pre.code { margin: 16px 0 0; padding: 20px 24px; background: var(--ink); color: 
 .note-calcs { margin-top: 56px; }
 .note-calcs h2 { font-size: 22px; font-weight: 600; padding-top: 16px; border-top: 1px solid var(--ink); margin-bottom: 8px; }
 .note .pager { margin-top: 40px; }
+
+/* Home: example sheet with tabs (radio buttons, no script) */
+.hs-tabs { display: grid; grid-template-columns: repeat(3, 1fr); }
+.hs-tabs > input { position: absolute; opacity: 0; pointer-events: none; }
+.hs-tabs > label { grid-row: 1; padding: 10px 14px; text-align: center; font: 500 13px/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); border-bottom: 2px solid var(--ink); cursor: pointer; background: var(--paper, transparent); }
+.hs-tabs > label + input + label, .hs-tabs > input + label ~ label { border-left: 1px solid var(--ink); }
+.hs-tabs > input:checked + label { color: #fff; background: var(--ink); }
+.hs-tabs > input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: -4px; }
+.hs-panel { grid-column: 1 / -1; grid-row: 2; visibility: hidden; display: flex; flex-direction: column; }
+.hs-panel > figcaption { margin-top: auto; }
+.hs-panel sub { font-size: 0.75em; }
+.hs-tabs > input:nth-of-type(1):checked ~ .hs-panel:nth-of-type(1),
+.hs-tabs > input:nth-of-type(2):checked ~ .hs-panel:nth-of-type(2),
+.hs-tabs > input:nth-of-type(3):checked ~ .hs-panel:nth-of-type(3) { visibility: visible; }
+.hs-fig { border-bottom: 1px solid var(--ink); padding: 10px 14px 4px; background: var(--paper, #f3f5f4); }
+.hs-fig svg { display: block; width: 100%; height: auto; max-height: 170px; }
+.hs-eq .katex { font-size: 1.15em; }
+.hero-sheet figcaption a { color: var(--accent); }
