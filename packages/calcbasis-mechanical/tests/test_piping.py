@@ -3372,3 +3372,36 @@ def test_p318_flow_scales_with_root_of_differential():
     # A nozzle loses more of its differential than it recovers; a venturi tube recovers most of it.
     assert 0.0 < nozzle["permanent_pressure_loss"] < 10.0
     assert "permanent_pressure_loss" not in one
+
+
+def test_p417_condensate_scales_with_temperature_rise_and_time():
+    base = {
+        "pipe_mass_per_length": "20 kg/m",
+        "length": "50 m",
+        "initial_temperature": "10 degC",
+        "steam_temperature": "160 degC",
+        "latent_heat": "2080 kJ/kg",
+        "warm_up_time": "30 min",
+        "heat_loss_per_length": "100 W/m",
+    }
+    a = _values(api.run_calculation("mechanical/P-417", base))
+    b = _values(api.run_calculation("mechanical/P-417", {**base, "warm_up_time": "60 min"}))
+    assert b["warm_up_condensate"] == pytest.approx(a["warm_up_condensate"])
+    assert b["warm_up_condensate_rate"] == pytest.approx(a["warm_up_condensate_rate"] / 2)
+    assert a["running_condensate_rate"] == pytest.approx(100 * 50 * 3.6 / 2080)
+    # Energy check: condensate x latent heat equals the heat stored in the metal.
+    assert a["warm_up_condensate"] * 2080 == pytest.approx(20 * 50 * 0.49 * 150)
+
+
+def test_p334_flow_and_pressure_modes_are_inverse():
+    k = "115 L/min/bar**0.5"
+    q = _values(api.run_calculation("mechanical/P-334", {"k_factor": k, "pressure": "2.3 bar"}))["flow"]
+    p = _values(api.run_calculation("mechanical/P-334", {"k_factor": k, "flow": f"{q} L/min"}))["pressure"]
+    assert q == pytest.approx(115 * math.sqrt(2.3))
+    assert p == pytest.approx(2.3)
+
+
+def test_p334_density_needs_area():
+    out = api.run_calculation("mechanical/P-334", {"k_factor": "80 L/min/bar**0.5", "design_density": "5 mm/min"})
+    assert out["status"] == "error"
+    assert out["error"]["code"] == "missing_input"

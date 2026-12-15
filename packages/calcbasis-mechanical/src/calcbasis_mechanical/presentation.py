@@ -180,6 +180,8 @@ SYMBOLS = {
     "ΔT_sh": r"\Delta T_{sh}",
     "ṁ_s": r"\dot{m}_s",
     "ṁ_c": r"\dot{m}_c",
+    "ṁ_w": r"\dot{m}_w",
+    "ṁ_r": r"\dot{m}_r",
     "Δp_100": r"\Delta p_{100}",
     "h_fg": r"h_{fg}",
     "h_fg2": r"h_{fg2}",
@@ -2750,6 +2752,20 @@ PIPING = {
             r"\Delta p_f = f_c\,\frac{L}{d}\,\frac{\rho\,v^2}{2},\quad De = Re\,\sqrt{\frac{d}{D_c}}",
         ],
     },
+    "mechanical/P-334": {
+        "group": "liquid-flow",
+        "slug": "p-334-sprinkler-k-factor",
+        "guidance": (
+            "Use this at the start of a fire sprinkler hydraulic calculation: the flow a sprinkler gives at "
+            "a pressure, or the pressure the most remote sprinkler needs to deliver the design density over "
+            "its coverage area. Take the K-factor from the sprinkler's listing."
+        ),
+        "formulas_latex": [
+            r"Q = K\,\sqrt{p}",
+            r"p = \left(\frac{Q}{K}\right)^2",
+            r"Q_d = d\,A_s",
+        ],
+    },
     "mechanical/P-335": {
         "group": "liquid-flow",
         "slug": "p-335-liquid-orifice-leak",
@@ -3006,6 +3022,21 @@ PIPING = {
             r"\dot{m}_s = x\,\dot{m}",
             r"\dot{m}_c = (1 - x)\,\dot{m}",
             r"Q_s = \dot{m}_s\,v_{g2}",
+        ],
+    },
+    "mechanical/P-417": {
+        "group": "gas-steam-flow",
+        "slug": "p-417-steam-condensate-load",
+        "guidance": (
+            "Use this to find the condensate a steam main produces while it warms up from cold and once it "
+            "is running, as the load for drain points and steam traps. Take the pipe mass from the pipe "
+            "tables and the running heat loss from the bare or insulated pipe heat loss calculations."
+        ),
+        "formulas_latex": [
+            r"M = m_p\,L + M_f",
+            r"m_w = \frac{M\,c\,(T_s - T_0)}{h_{fg}}",
+            r"\dot{m}_w = \frac{m_w}{t}",
+            r"\dot{m}_r = \frac{q\,L}{h_{fg}}",
         ],
     },
     "mechanical/P-419": {
