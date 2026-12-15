@@ -1040,6 +1040,20 @@ CALCULATIONS = {
             r"\text{gas flow} \cdot t_{arc} \cdot \text{gas price}",
         ],
     },
+    "mechanical/W-23": {
+        "group": "welds",
+        "slug": "w-23-fat-detail-classes",
+        "guidance": (
+            "Use this to find the fatigue class (FAT) of a common welded steel detail before a nominal stress "
+            "fatigue check, then pass the class to mechanical/W-08 or W-09. It covers a selection of details "
+            "only, and the classes were entered from memory, so confirm the class against the IIW document "
+            "before relying on it."
+        ),
+        "formulas_latex": [
+            r"\text{FAT} = \text{FAT}(\text{detail},\ l)",
+            r"m = 3 \ \text{(normal stress)}, \quad m = 5 \ \text{(shear stress)}",
+        ],
+    },
     "mechanical/W-24": {
         "group": "welds",
         "slug": "w-24-gb50017-butt-weld",

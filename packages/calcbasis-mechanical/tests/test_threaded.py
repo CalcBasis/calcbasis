@@ -73,6 +73,7 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/W-20",
         "mechanical/W-21",
         "mechanical/W-22",
+        "mechanical/W-23",
         "mechanical/W-24",
         "mechanical/W-25",
         "mechanical/W-26",
