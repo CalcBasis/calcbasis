@@ -1,0 +1,86 @@
+calculation: mechanical/P-812
+cases:
+  - id: P-812-V1
+    title: Bare NPS 8 pipe at 80 °C, axis 1.2 m deep
+    kind: hand_calculation
+    source: >-
+      2·H/D = 2.4/0.2191 = 10.9539; arccosh(10.9539) = 3.08475. R_s = 3.08475/(2π x 1.5) = 0.327302 m·K/W.
+      q = (80 − 10)/0.327302 = 213.869 W/m. The same figure follows from the conduction shape factor of the
+      ht library, S_isothermal_pipe_to_plane(0.2191, 1.2), times k·ΔT.
+    inputs:
+      outside_diameter: {value: 219.1, unit: mm}
+      pipe_temperature: {value: 80, unit: degC}
+      ground_surface_temperature: {value: 10, unit: degC}
+      burial_depth: {value: 1.2, unit: m}
+      soil_conductivity: {value: 1.5, unit: W/(m*K)}
+    expect:
+      no_warnings: true
+      results:
+        heat_loss_per_length: {value: 213.869, unit: W/m, rel_tol: 1.0e-5}
+        outer_surface_temperature: {value: 80.0, unit: degC, abs_tol: 1.0e-9}
+        soil_resistance: {value: 0.327302, unit: m*K/W, rel_tol: 1.0e-5}
+  - id: P-812-V2
+    title: The same pipe with 50 mm of insulation and a surface film
+    kind: hand_calculation
+    source: >-
+      D_o = 0.3191 m. H_e = 1.2 + 1.5/14.6 = 1.30274 m. R_s = arccosh(2 x 1.30274/0.3191)/(2π x 1.5) = 0.295948;
+      R_i = ln(0.3191/0.2191)/(2π x 0.03) = 1.99462 m·K/W. q = 70/2.29056 = 30.5602 W/m. Outside of insulation
+      80 − 30.5602 x 1.99462 = 19.0442 °C. Over 500 m, 15.2801 kW. The soil term was also evaluated with the
+      ht library shape factor.
+    inputs:
+      outside_diameter: {value: 219.1, unit: mm}
+      pipe_temperature: {value: 80, unit: degC}
+      ground_surface_temperature: {value: 10, unit: degC}
+      burial_depth: {value: 1.2, unit: m}
+      soil_conductivity: {value: 1.5, unit: W/(m*K)}
+      insulation_thickness: {value: 50, unit: mm}
+      insulation_conductivity: {value: 0.03, unit: W/(m*K)}
+      surface_coefficient: {value: 14.6, unit: W/(m**2*K)}
+      length: {value: 500, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        heat_loss_per_length: {value: 30.5602, unit: W/m, rel_tol: 1.0e-5}
+        outer_surface_temperature: {value: 19.0442, unit: degC, abs_tol: 1.0e-3}
+        total_heat_loss: {value: 15.2801, unit: kW, rel_tol: 1.0e-5}
+        soil_resistance: {value: 0.295948, unit: m*K/W, rel_tol: 1.0e-5}
+        insulation_resistance: {value: 1.99462, unit: m*K/W, rel_tol: 1.0e-5}
+  - id: P-812-B1
+    title: Shallow chilled-water line, heat gain
+    kind: boundary
+    source: >-
+      Cover 0.15 − 0.05715 = 0.093 m, less than one diameter, so the shallow-burial warning is given.
+      arccosh(0.3/0.1143) = 1.61966; R_s = 0.257777 m·K/W; q = (5 − 25)/0.257777 = −77.5864 W/m (a heat gain).
+    inputs:
+      outside_diameter: {value: 114.3, unit: mm}
+      pipe_temperature: {value: 5, unit: degC}
+      ground_surface_temperature: {value: 25, unit: degC}
+      burial_depth: {value: 0.15, unit: m}
+      soil_conductivity: {value: 1.0, unit: W/(m*K)}
+    expect:
+      warnings: [shallow_burial]
+      results:
+        heat_loss_per_length: {value: -77.5864, unit: W/m, rel_tol: 1.0e-5}
+  - id: P-812-R1
+    title: Pipe not fully buried is refused
+    kind: reject
+    source: With the axis 0.2 m deep a 500 mm pipe breaks the surface; the formula does not apply.
+    inputs:
+      outside_diameter: {value: 500, unit: mm}
+      pipe_temperature: {value: 60, unit: degC}
+      ground_surface_temperature: {value: 10, unit: degC}
+      burial_depth: {value: 0.2, unit: m}
+      soil_conductivity: {value: 1.0, unit: W/(m*K)}
+    expect_error: out_of_scope
+  - id: P-812-R2
+    title: Insulation thickness without conductivity is refused
+    kind: reject
+    source: The insulation resistance cannot be found without its conductivity.
+    inputs:
+      outside_diameter: {value: 100, unit: mm}
+      pipe_temperature: {value: 60, unit: degC}
+      ground_surface_temperature: {value: 10, unit: degC}
+      burial_depth: {value: 1, unit: m}
+      soil_conductivity: {value: 1.0, unit: W/(m*K)}
+      insulation_thickness: {value: 30, unit: mm}
+    expect_error: missing_input

@@ -2967,6 +2967,22 @@ PIPING = {
             r"d_{\min} = \sqrt{\frac{4\,Q}{\pi\,V_e}}",
         ],
     },
+    "mechanical/P-431": {
+        "group": "gas-steam-flow",
+        "slug": "p-431-slug-flow-force",
+        "guidance": (
+            "Use this to size supports and anchors on a two-phase line that can run in slug flow: it gives "
+            "the force of a liquid slug on a bend and along a straight leg. Give the liquid density, the bore "
+            "and the slug velocity (about the mixture velocity in steady slug flow). It does not tell you "
+            "whether slugs form."
+        ),
+        "formulas_latex": [
+            r"F_m = \rho_l\,A\,v^2,\quad A = \frac{\pi\,d^2}{4}",
+            r"F_r = F_m\,\sqrt{2\,(1 - \cos\theta)}",
+            r"F_d = DLF \cdot F_r,\quad F_{leg} = DLF \cdot F_m",
+            r"t_s = \frac{L_s}{v}",
+        ],
+    },
     "mechanical/P-501": {
         "group": "surge",
         "slug": "p-501-pressure-wave-speed",
@@ -3465,6 +3481,20 @@ PIPING = {
             r"R = R_w + R_P",
         ],
     },
+    "mechanical/P-709": {
+        "group": "pipe-supports",
+        "slug": "p-709-riser-support-load",
+        "guidance": (
+            "Use this to find the weight a riser clamp, base support or hanger on a vertical pipe run must "
+            "carry, and the axial stress that weight puts in the pipe wall. Give the weight per metre "
+            "(filled), the height and any valves or connected pipe hanging on the riser."
+        ),
+        "formulas_latex": [
+            r"W = w\,H + W_c",
+            r"F_s = \frac{W}{n}",
+            r"\sigma_a = \frac{W}{A_m},\quad A_m = \pi\,(D - t)\,t",
+        ],
+    },
     "mechanical/P-711": {
         "group": "pipe-supports",
         "slug": "p-711-thrust-block-sizing",
@@ -3694,6 +3724,22 @@ PIPING = {
             r"P_d = SF\cdot q_l",
             r"n = \left\lceil \frac{P_d}{P_h} \right\rceil, \quad P_{\mathrm{inst}} = n\,P_h",
             r"P_{\mathrm{tot}} = P_{\mathrm{inst}}\,L",
+        ],
+    },
+    "mechanical/P-812": {
+        "group": "insulation",
+        "slug": "p-812-buried-pipe-heat-loss",
+        "guidance": (
+            "Use this for the steady heat loss of a single buried line, bare or insulated: district heating "
+            "and chilled water mains, buried oil or process lines. Give the depth to the centreline, the soil "
+            "conductivity (it varies several-fold with moisture) and the ground surface temperature."
+        ),
+        "formulas_latex": [
+            r"R_s = \frac{\operatorname{arccosh}(2\,H_e/D_o)}{2\,\pi\,k_s},\quad D_o = D + 2\,s",
+            r"H_e = H + \frac{k_s}{h}",
+            r"R_i = \frac{\ln(D_o/D)}{2\,\pi\,k}",
+            r"q = \frac{T_p - T_g}{R_s + R_i}",
+            r"T_o = T_p - q\,R_i,\quad Q = q\,L",
         ],
     },
     "mechanical/P-813": {

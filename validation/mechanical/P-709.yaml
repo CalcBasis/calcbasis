@@ -1,0 +1,64 @@
+calculation: mechanical/P-709
+cases:
+  - id: P-709-V1
+    title: 30 m NPS 6 riser with a valve, one support
+    kind: hand_calculation
+    source: >-
+      W = 750 x 30 + 4000 = 26500 N = 26.5 kN on the single support. Metal area π x (168.3 − 7.11) x 7.11 =
+      3600.45 mm², axial stress 26500/3600.45 = 7.36018 MPa.
+    inputs:
+      weight_per_length: {value: 750, unit: N/m}
+      height: {value: 30, unit: m}
+      concentrated_weight: {value: 4, unit: kN}
+      outside_diameter: {value: 168.3, unit: mm}
+      wall_thickness: {value: 7.11, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        total_weight: {value: 26.5, unit: kN, rel_tol: 1.0e-9}
+        load_per_support: {value: 26.5, unit: kN, rel_tol: 1.0e-9}
+        axial_stress: {value: 7.36018, unit: MPa, rel_tol: 1.0e-5}
+  - id: P-709-V2
+    title: 40 m riser shared between three supports
+    kind: hand_calculation
+    source: W = 300 x 40 = 12000 N; shared equally between three supports, 4 kN each.
+    inputs:
+      weight_per_length: {value: 300, unit: N/m}
+      height: {value: 40, unit: m}
+      support_count: {value: 3, unit: "1"}
+    expect:
+      warnings: [load_sharing_assumed]
+      results:
+        total_weight: {value: 12.0, unit: kN, rel_tol: 1.0e-9}
+        load_per_support: {value: 4.0, unit: kN, rel_tol: 1.0e-9}
+  - id: P-709-B1
+    title: Largest allowed number of supports
+    kind: boundary
+    source: 100 supports is the upper limit of the input; 2000 x 100 = 200 kN, 2 kN each.
+    inputs:
+      weight_per_length: {value: 2000, unit: N/m}
+      height: {value: 100, unit: m}
+      support_count: {value: 100, unit: "1"}
+    expect:
+      warnings: [load_sharing_assumed]
+      results:
+        total_weight: {value: 200.0, unit: kN, rel_tol: 1.0e-9}
+        load_per_support: {value: 2.0, unit: kN, rel_tol: 1.0e-9}
+  - id: P-709-R1
+    title: A fractional number of supports is refused
+    kind: reject
+    source: The number of supports must be a whole number.
+    inputs:
+      weight_per_length: {value: 300, unit: N/m}
+      height: {value: 40, unit: m}
+      support_count: {value: 2.5, unit: "1"}
+    expect_error: invalid_value
+  - id: P-709-R2
+    title: Diameter without wall thickness is refused
+    kind: reject
+    source: The axial stress needs both dimensions.
+    inputs:
+      weight_per_length: {value: 300, unit: N/m}
+      height: {value: 40, unit: m}
+      outside_diameter: {value: 100, unit: mm}
+    expect_error: missing_input
