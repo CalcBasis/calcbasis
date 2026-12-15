@@ -3983,3 +3983,35 @@ def test_p627_force_is_linear_in_sds_and_weight():
     assert one["horizontal_coefficient"] == pytest.approx(0.4 * 2.5 * 0.8 * 2.0 / 4.0, rel=1e-12)
     assert two["horizontal_force"] == pytest.approx(4.0 * one["horizontal_force"], rel=1e-12)
     assert two["vertical_force"] == pytest.approx(0.2 * 1.6 * 20.0, rel=1e-12)
+
+
+def test_p336_capacity_scales_with_orifice_area_and_required_diameter_closes():
+    base = {
+        "duty": "draining",
+        "orifice_diameter": "100 mm",
+        "discharge_coefficient": "0.6",
+        "differential_pressure": "20 kPa",
+    }
+    one = _values(api.run_calculation("mechanical/P-336", base))
+    two = _values(api.run_calculation("mechanical/P-336", {**base, "orifice_diameter": "200 mm"}))
+    assert two["water_flow_capacity"] == pytest.approx(4.0 * one["water_flow_capacity"], rel=1e-12)
+    sized = _values(api.run_calculation("mechanical/P-336", {**base, "water_flow": "5000 m**3/h"}))
+    check = _values(
+        api.run_calculation(
+            "mechanical/P-336", {**base, "orifice_diameter": f"{sized['required_orifice_diameter']} mm"}
+        )
+    )
+    assert check["water_flow_capacity"] == pytest.approx(5000.0, rel=1e-9)
+    filling = _values(api.run_calculation("mechanical/P-336", {**base, "duty": "filling"}))
+    assert filling["water_flow_capacity"] < one["water_flow_capacity"]
+
+
+def test_p814_support_factor_and_fittings_multiply():
+    base = {"heat_loss_per_length": "50 W/m", "length": "200 m", "support_factor": "0.25"}
+    one = _values(api.run_calculation("mechanical/P-814", base))
+    assert one["total_heat_loss"] == pytest.approx(12.5, rel=1e-12)
+    two = _values(
+        api.run_calculation("mechanical/P-814", {**base, "valve_count": "10", "valve_equivalent_length": "5 m"})
+    )
+    assert two["total_heat_loss"] == pytest.approx(12.5 * 250.0 / 200.0, rel=1e-12)
+    assert two["bridge_share"] == pytest.approx(1.0 - 10.0 / two["total_heat_loss"], rel=1e-12)

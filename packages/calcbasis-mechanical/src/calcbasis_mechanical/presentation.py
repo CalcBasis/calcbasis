@@ -187,6 +187,9 @@ SYMBOLS = {
     "ṁ_1": r"\dot{m}_1",
     "Δm": r"\Delta m",
     "Δp_1": r"\Delta p_1",
+    "ΔL_v": r"\Delta L_v",
+    "ΔQ": r"\Delta Q",
+    "ΔL_f": r"\Delta L_f",
     "Δp_n": r"\Delta p_n",
     "Δp_0": r"\Delta p_0",
     "Δp_obs": r"\Delta p_{obs}",
@@ -3070,6 +3073,21 @@ PIPING = {
             r"\Delta p = \zeta\,\frac{\rho v^2}{2},\quad h = \frac{\Delta p}{\rho g}",
         ],
     },
+    "mechanical/P-336": {
+        "group": "liquid-flow",
+        "slug": "p-336-air-valve-capacity",
+        "guidance": (
+            "Use this to size or check an air/vacuum valve on a pipeline. It gives the air the orifice passes "
+            "at the differential you allow, as the water filling or draining rate it can follow. For "
+            "draining, keep the differential below the vacuum the pipe wall can stand."
+        ),
+        "formulas_latex": [
+            r"\text{filling: } p_1 = p_{atm} + \Delta p,\ p_2 = p_{atm};\quad \text{draining: } p_1 = p_{atm},\ p_2 = p_{atm} - \Delta p;\quad r = \frac{p_2}{p_1}",
+            r"\dot{m} = C_d\,\frac{\pi d^2}{4}\,p_1 \sqrt{\frac{2}{R_a T}\,\frac{k}{k-1}\left(r^{2/k} - r^{(k+1)/k}\right)},\quad r \ge \left(\frac{2}{k+1}\right)^{k/(k-1)}",
+            r"Q_{cap} = \frac{\dot{m}\,R_a T}{p_p}",
+            r"d_{req} = d\,\sqrt{\frac{Q_w}{Q_{cap}}}",
+        ],
+    },
     "mechanical/P-316": {
         "group": "liquid-flow",
         "slug": "p-316-restriction-orifice",
@@ -4766,6 +4784,20 @@ PIPING = {
             r"f = \left(0.790\,\ln Re - 1.64\right)^{-2}",
             r"Nu = 3.66\quad (Re < 2300)",
             r"h_i = \frac{Nu\,k}{d}",
+        ],
+    },
+    "mechanical/P-814": {
+        "group": "insulation",
+        "slug": "p-814-thermal-bridge-losses",
+        "guidance": (
+            "Use this after the heat loss per metre of the insulated pipe is known, to add what valves, "
+            "flanges and supports lose. Enter the equivalent lengths and the support factor from the "
+            "insulation standard or supplier. The result shows how much of the loss the thermal bridges cause."
+        ),
+        "formulas_latex": [
+            r"L_{eq} = L + n_v\,\Delta L_v + n_f\,\Delta L_f",
+            r"Q = q_l\,L_{eq}\,(1 + z)",
+            r"\Delta Q = Q - q_l L,\quad q_{eff} = \frac{Q}{L}",
         ],
     },
     "mechanical/P-815": {

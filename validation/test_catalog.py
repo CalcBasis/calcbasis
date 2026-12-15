@@ -344,6 +344,8 @@ def test_published_slugs_never_change():
         "mechanical/P-913": "p-913-relief-inlet-loss",
         "mechanical/P-915": "p-915-relief-reaction-force",
         "mechanical/P-617": "p-617-expansion-joint-forces",
+        "mechanical/P-336": "p-336-air-valve-capacity",
+        "mechanical/P-814": "p-814-thermal-bridge-losses",
         "mechanical/P-319": "p-319-multistage-orifice-cavitation",
         "mechanical/P-333": "p-333-screen-perforated-plate",
         "mechanical/P-627": "p-627-seismic-static-load",

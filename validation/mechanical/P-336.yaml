@@ -1,0 +1,72 @@
+calculation: mechanical/P-336
+cases:
+  - id: P-336-V1
+    title: 100 mm orifice exhausting air at 14 kPa while the pipe fills
+    kind: hand_calculation
+    source: >-
+      p_1 = 115.325 kPa, p_2 = 101.325 kPa, r = 0.878604. R_a·T = 8314.46/28.964 x 288.15 = 82717 J/kg.
+      r^(2/k) - r^((k+1)/k) = 0.831198 - 0.801015 = 0.030183 (k = 1.4). ṁ = 0.6 x 0.00785398 x 115325 x
+      √(2/82717 x 3.5 x 0.030183) = 0.86843 kg/s. Air density in the pipe 115325/82717 = 1.39421 kg/m³, so
+      the water may enter at 0.86843/1.39421 x 3600 = 2242.4 m³/h. Free air 0.86843/1.22496 x 3600 =
+      2552.2 m³/h. Recomputed independently with a short script.
+    inputs:
+      duty: filling
+      orifice_diameter: {value: 100, unit: mm}
+      discharge_coefficient: {value: 0.6}
+      differential_pressure: {value: 14, unit: kPa}
+    expect:
+      no_warnings: true
+      results:
+        air_mass_flow: {value: 0.86842991, unit: kg/s, rel_tol: 1.0e-6}
+        water_flow_capacity: {value: 2242.3742, unit: m**3/h, rel_tol: 1.0e-6}
+        free_air_flow: {value: 2552.2013, unit: m**3/h, rel_tol: 1.0e-6}
+        pipe_pressure: {value: 115.325, unit: kPa, rel_tol: 1.0e-9}
+        choked: {value: 0, abs_tol: 1.0e-12}
+  - id: P-336-V2
+    title: Same orifice admitting air at 35 kPa vacuum against a draining rate of 3000 m³/h
+    kind: hand_calculation
+    source: >-
+      p_1 = 101.325 kPa, p_2 = 66.325 kPa, r = 0.654577, above the critical ratio 0.528282. ṁ = 1.09590
+      kg/s. The air expands to 66.325 kPa in the pipe, density 0.80183 kg/m³, so the water may leave at
+      4920.3 m³/h. For 3000 m³/h the orifice needed is 100 x √(3000/4920.3) = 78.085 mm. Recomputed
+      independently with a short script.
+    inputs:
+      duty: draining
+      orifice_diameter: {value: 100, unit: mm}
+      discharge_coefficient: {value: 0.6}
+      differential_pressure: {value: 35, unit: kPa}
+      water_flow: {value: 3000, unit: m**3/h}
+    expect:
+      no_warnings: true
+      results:
+        air_mass_flow: {value: 1.0958953, unit: kg/s, rel_tol: 1.0e-6}
+        water_flow_capacity: {value: 4920.266, unit: m**3/h, rel_tol: 1.0e-6}
+        free_air_flow: {value: 3220.6923, unit: m**3/h, rel_tol: 1.0e-6}
+        required_orifice_diameter: {value: 78.08477, unit: mm, rel_tol: 1.0e-6}
+        capacity_ratio: {value: 1.6400887, rel_tol: 1.0e-6}
+  - id: P-336-B1
+    title: Choked exhaust at 100 kPa differential
+    kind: boundary
+    source: >-
+      r = 101.325/201.325 = 0.5033 is below the critical ratio 0.5283, so the flow is sonic: ṁ = 0.6 x
+      0.00785398 x 201325 x √(1.4/82717) x (2/2.4)³ = 2.2587 kg/s.
+    inputs:
+      duty: filling
+      orifice_diameter: {value: 100, unit: mm}
+      discharge_coefficient: {value: 0.6}
+      differential_pressure: {value: 100, unit: kPa}
+    expect:
+      warnings: [outside_recommended_range, choked_flow]
+      results:
+        air_mass_flow: {value: 2.2587179, unit: kg/s, rel_tol: 1.0e-6}
+        choked: {value: 1, rel_tol: 1.0e-12}
+  - id: P-336-R1
+    title: Vacuum larger than the atmospheric pressure
+    kind: reject
+    source: The pipe pressure cannot be below absolute zero.
+    inputs:
+      duty: draining
+      orifice_diameter: {value: 100, unit: mm}
+      discharge_coefficient: {value: 0.6}
+      differential_pressure: {value: 102, unit: kPa}
+    expect_error: invalid_value
