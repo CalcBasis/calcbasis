@@ -2021,3 +2021,66 @@ def test_p239_half_given_pair_is_rejected():
         "mechanical/P-239", {"actual_thickness": "6.8 mm", "required_thickness": "4.5 mm", "previous_thickness": "7 mm"}
     )
     assert result["status"] == "error" and result["error"]["code"] == "missing_input"
+
+
+def test_p617_area_and_diameter_routes_agree():
+    by_d = _values(api.run_calculation("mechanical/P-617", {"pressure": "1000 kPa", "mean_diameter": "330 mm"}))
+    area = math.pi / 4 * 33.0**2
+    by_a = _values(api.run_calculation("mechanical/P-617", {"pressure": "1000 kPa", "effective_area": f"{area} cm**2"}))
+    assert by_d["pressure_thrust"] == pytest.approx(by_a["pressure_thrust"], rel=1e-12)
+
+
+def test_p617_both_area_inputs_are_rejected():
+    result = api.run_calculation(
+        "mechanical/P-617", {"pressure": "1000 kPa", "mean_diameter": "330 mm", "effective_area": "855 cm**2"}
+    )
+    assert result["status"] == "error" and result["error"]["code"] == "invalid_value"
+
+
+def test_p619_row_order_does_not_matter_and_feeds_p604():
+    rows = [
+        {"stress_range": "70 MPa", "cycles": "200000"},
+        {"stress_range": "140 MPa", "cycles": "1000"},
+        {"stress_range": "105 MPa", "cycles": "20000"},
+    ]
+    a = _values(api.run_calculation("mechanical/P-619", {"stress_cycles": rows}))
+    b = _values(api.run_calculation("mechanical/P-619", {"stress_cycles": rows[::-1]}))
+    assert a["equivalent_cycles"] == pytest.approx(b["equivalent_cycles"], rel=1e-12)
+    p604 = _values(
+        api.run_calculation(
+            "mechanical/P-604",
+            {
+                "allowable_stress_cold": "138 MPa",
+                "allowable_stress_hot": "130 MPa",
+                "equivalent_cycles": str(a["equivalent_cycles"]),
+            },
+        )
+    )
+    assert p604["stress_range_factor"] == pytest.approx(a["stress_range_factor"], rel=1e-12)
+
+
+def test_p619_small_cycles_count_for_little():
+    one = _values(
+        api.run_calculation("mechanical/P-619", {"stress_cycles": [{"stress_range": "140 MPa", "cycles": "1000"}]})
+    )
+    more = _values(
+        api.run_calculation(
+            "mechanical/P-619",
+            {
+                "stress_cycles": [
+                    {"stress_range": "140 MPa", "cycles": "1000"},
+                    {"stress_range": "14 MPa", "cycles": "1000000"},
+                ]
+            },
+        )
+    )
+    assert more["equivalent_cycles"] == pytest.approx(one["equivalent_cycles"] + 10.0, rel=1e-9)
+
+
+def test_p626_load_scales_with_speed_squared_and_diameter():
+    base = {"design_wind_speed": "30 m/s", "outside_diameter": "300 mm", "force_coefficient": "0.7"}
+    one = _values(api.run_calculation("mechanical/P-626", base))["wind_load_per_length"]
+    fast = _values(api.run_calculation("mechanical/P-626", {**base, "design_wind_speed": "60 m/s"}))
+    wide = _values(api.run_calculation("mechanical/P-626", {**base, "outside_diameter": "600 mm"}))
+    assert fast["wind_load_per_length"] == pytest.approx(4.0 * one, rel=1e-12)
+    assert wide["wind_load_per_length"] == pytest.approx(2.0 * one, rel=1e-12)
