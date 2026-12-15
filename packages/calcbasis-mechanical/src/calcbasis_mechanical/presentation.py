@@ -107,6 +107,10 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "R_p,t": r"R_{p,t}",
+    "R_m,t": r"R_{m,t}",
+    "P_T/P": r"P_T/P",
+    "σ_h/S_y": r"\sigma_h/S_y",
     "c_1/e_ord": r"c_1/e_{ord}",
     "D_o/D_i": r"D_o/D_i",
     "e_ord": r"e_{ord}",
@@ -1496,6 +1500,39 @@ PIPING = {
             r"\text{Grade B carbon steel: } S = \min\!\left(S,\ S_{\mathrm{tab}}(T)\right)",
         ],
     },
+    "mechanical/P-108": {
+        "group": "pipe-data",
+        "slug": "p-108-en13480-design-stress",
+        "guidance": (
+            "Use this to get the EN 13480-3 design stress f of a material from the minimum proof and tensile "
+            "strengths in its material standard, for use in P-206. It covers temperatures below the creep "
+            "range; in the creep range the creep-rupture limit must be checked as well."
+        ),
+        "formulas_latex": [
+            r"f = \min\!\left(\frac{R_{p0.2,t}}{1.5};\ \frac{R_m}{2.4}\right) \quad \text{(non-austenitic)}",
+            r"f = \min\!\left(\frac{R_{p1.0,t}}{1.5};\ \frac{R_m}{2.4}\right) \quad "
+            r"\text{(austenitic, } 30\,\% \le A < 35\,\%)",
+            r"f = \max\!\left(\frac{R_{p1.0,t}}{1.5};\ \min\!\left(\frac{R_{p1.0,t}}{1.2};\ "
+            r"\frac{R_{m,t}}{3}\right)\right) \quad \text{(austenitic, } A \ge 35\,\%)",
+            r"f = \min\!\left(\frac{R_{p0.2,t}}{1.9};\ \frac{R_m}{3}\right) \quad \text{(cast steel)}",
+        ],
+    },
+    "mechanical/P-124": {
+        "group": "pipe-data",
+        "slug": "p-124-common-gas-properties",
+        "guidance": (
+            "Use this for quick properties of air, nitrogen, oxygen, argon, carbon dioxide, carbon monoxide or "
+            "hydrogen at low pressure, to feed Reynolds number, pressure drop and sonic velocity calculations. "
+            "Pressure is absolute. For natural gas use P-401 to P-403, for steam P-123."
+        ),
+        "formulas_latex": [
+            r"\rho = \frac{p\,M}{R\,T}",
+            r"\mu = \mu_0\left(\frac{T}{T_0}\right)^{1.5}\frac{T_0 + S}{T + S}",
+            r"\nu = \frac{\mu}{\rho}",
+            r"c_p = \frac{k\,R}{M\,(k - 1)}",
+            r"c = \sqrt{\frac{k\,R\,T}{M}}",
+        ],
+    },
     "mechanical/P-110": {
         "group": "pipe-data",
         "slug": "p-110-elastic-modulus-temperature",
@@ -2100,6 +2137,22 @@ PIPING = {
             r"CR_{LT} = \frac{t_{\mathrm{init}} - t_{\mathrm{act}}}{\Delta t_{LT}}",
             r"CR_{ST} = \frac{t_{\mathrm{prev}} - t_{\mathrm{act}}}{\Delta t_{ST}}",
             r"RL = \frac{t_{\mathrm{act}} - t_{\mathrm{req}}}{CR_{\mathrm{gov}}}, \quad CR_{\mathrm{gov}} = \max(CR_{LT}, CR_{ST}, CR)",
+        ],
+    },
+    "mechanical/P-229": {
+        "group": "pressure-design",
+        "slug": "p-229-code-test-pressure",
+        "guidance": (
+            "Use this for the hydrostatic test pressure of piping to EN 13480, ASME B31.1, ASME B31.4 or "
+            "GB/T 20801, or with a test factor from your own specification, and to check that the test does "
+            "not overstress the pipe wall. For ASME B31.3 use P-227."
+        ),
+        "formulas_latex": [
+            r"P_T = \max\!\left(1.25\,P\,\frac{S_T}{S};\ 1.43\,P\right) \quad \text{(EN 13480-5)}",
+            r"P_T = 1.5\,P \ \text{(ASME B31.1)}, \qquad P_T = 1.25\,P \ \text{(ASME B31.4)}",
+            r"P_T = 1.5\,P\,\frac{S_T}{S} \quad \text{(GB/T 20801.5)}",
+            r"P_T = F_t\,P\,\frac{S_T}{S} \quad \text{(own factor)}",
+            r"\sigma_h = \frac{P_T\,D}{2\,t}",
         ],
     },
     "mechanical/P-227": {

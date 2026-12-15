@@ -2604,3 +2604,75 @@ def test_p233_bases_and_mixed_inputs():
     )
     assert a["pressure_rating"] == pytest.approx(b["pressure_rating"], rel=1e-12)
     assert a["pressure_rating"] == pytest.approx(0.5, rel=1e-12)
+
+
+def test_p108_rules_and_swapped_inputs():
+    a30 = _values(
+        api.run_calculation(
+            "mechanical/P-108",
+            {"material_class": "austenitic_a30_to_35", "proof_strength": "200 MPa", "tensile_strength": "500 MPa"},
+        )
+    )
+    assert a30["design_stress"] == pytest.approx(200.0 / 1.5, rel=1e-12)
+    low = _values(
+        api.run_calculation(
+            "mechanical/P-108",
+            {
+                "material_class": "austenitic_a35_or_more",
+                "proof_strength": "200 MPa",
+                "tensile_strength_at_temperature": "390 MPa",
+            },
+        )
+    )
+    # min(200/1.2, 390/3) = 130 < 200/1.5: the alternative does not govern
+    assert low["design_stress"] == pytest.approx(200.0 / 1.5, rel=1e-12)
+    swapped = api.run_calculation(
+        "mechanical/P-108",
+        {"material_class": "non_austenitic", "proof_strength": "500 MPa", "tensile_strength": "300 MPa"},
+    )
+    assert swapped["error"]["code"] == "invalid_value"
+
+
+def test_p124_every_gas_and_consistency_with_p401_p404():
+    from calcbasis_mechanical.piping.p124_gas_properties import GASES
+
+    for gas, (molar, k, mu0, t0, _s) in GASES.items():
+        out = _values(
+            api.run_calculation(
+                "mechanical/P-124", {"gas": gas, "pressure": "250 kPa", "temperature": f"{t0 - 273.15} degC"}
+            )
+        )
+        assert out["dynamic_viscosity"] == pytest.approx(mu0 * 1e3, rel=1e-9)
+        rho = _values(
+            api.run_calculation(
+                "mechanical/P-401",
+                {"pressure": "250 kPa", "temperature": f"{t0 - 273.15} degC", "molar_mass": f"{molar} g/mol"},
+            )
+        )["density"]
+        assert out["density"] == pytest.approx(rho, rel=1e-12)
+        sound = _values(
+            api.run_calculation(
+                "mechanical/P-404",
+                {"temperature": f"{t0 - 273.15} degC", "molar_mass": f"{molar} g/mol", "heat_capacity_ratio": str(k)},
+            )
+        )["speed_of_sound"]
+        assert out["speed_of_sound"] == pytest.approx(sound, rel=1e-12)
+
+
+def test_p229_factor_rules():
+    b311 = _values(api.run_calculation("mechanical/P-229", {"code": "asme_b31_1", "design_pressure": "8 MPa"}))
+    assert b311["test_pressure"] == pytest.approx(12.0, rel=1e-12)
+    bad = api.run_calculation(
+        "mechanical/P-229", {"code": "asme_b31_1", "design_pressure": "8 MPa", "test_factor": "1.3"}
+    )
+    assert bad["error"]["code"] == "invalid_value"
+    own = _values(
+        api.run_calculation(
+            "mechanical/P-229", {"code": "own_factor", "design_pressure": "8 MPa", "test_factor": "1.1"}
+        )
+    )
+    assert own["test_pressure"] == pytest.approx(8.8, rel=1e-12)
+    half = api.run_calculation(
+        "mechanical/P-229", {"code": "asme_b31_4", "design_pressure": "8 MPa", "outside_diameter": "219 mm"}
+    )
+    assert half["error"]["code"] == "missing_input"

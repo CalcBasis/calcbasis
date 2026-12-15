@@ -1,0 +1,74 @@
+calculation: mechanical/P-108
+cases:
+  - id: P-108-V1
+    title: Carbon steel tube with R_p0.2,t = 185 MPa and R_m = 360 MPa
+    kind: hand_calculation
+    source: >-
+      Non-austenitic: R_p0.2,t/1.5 = 185/1.5 = 123.33 MPa; R_m/2.4 = 360/2.4 = 150 MPa; f = 123.33 MPa. The
+      divisors 1.5 and 2.4 are confirmed by the DOE comparison report cited in the source list.
+    inputs:
+      material_class: non_austenitic
+      proof_strength: {value: 185, unit: MPa}
+      tensile_strength: {value: 360, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        design_stress: {value: 123.333, unit: MPa, rel_tol: 1.0e-5}
+        stress_from_proof_strength: {value: 123.333, unit: MPa, rel_tol: 1.0e-5}
+        stress_from_tensile_strength: {value: 150, unit: MPa, rel_tol: 1.0e-9}
+  - id: P-108-V2
+    title: High-yield steel governed by tensile strength
+    kind: hand_calculation
+    source: "R_p0.2,t/1.5 = 460/1.5 = 306.67 MPa; R_m/2.4 = 550/2.4 = 229.17 MPa; f = 229.17 MPa."
+    inputs:
+      material_class: non_austenitic
+      proof_strength: {value: 460, unit: MPa}
+      tensile_strength: {value: 550, unit: MPa}
+    expect:
+      results:
+        design_stress: {value: 229.167, unit: MPa, rel_tol: 1.0e-5}
+  - id: P-108-V3
+    title: Austenitic steel with A ≥ 35 %, alternative rule
+    kind: hand_calculation
+    source: >-
+      R_p1.0,t/1.5 = 145/1.5 = 96.67 MPa. Alternative: min(145/1.2; 400/3) = min(120.83; 133.33) = 120.83 MPa,
+      which is higher and governs.
+    inputs:
+      material_class: austenitic_a35_or_more
+      proof_strength: {value: 145, unit: MPa}
+      tensile_strength_at_temperature: {value: 400, unit: MPa}
+    expect:
+      warnings: [alternative_rule_governs]
+      results:
+        design_stress: {value: 120.833, unit: MPa, rel_tol: 1.0e-5}
+        alternative_design_stress: {value: 120.833, unit: MPa, rel_tol: 1.0e-5}
+  - id: P-108-V4
+    title: Steel casting
+    kind: hand_calculation
+    source: "R_p0.2,t/1.9 = 230/1.9 = 121.05 MPa; R_m/3 = 450/3 = 150 MPa; f = 121.05 MPa."
+    inputs:
+      material_class: cast_steel
+      proof_strength: {value: 230, unit: MPa}
+      tensile_strength: {value: 450, unit: MPa}
+    expect:
+      results:
+        design_stress: {value: 121.053, unit: MPa, rel_tol: 1.0e-5}
+  - id: P-108-B1
+    title: Austenitic A ≥ 35 % without R_m,t
+    kind: boundary
+    source: "Only R_p1.0,t is known: f = 145/1.5 = 96.67 MPa; no tensile-strength rule applies."
+    inputs:
+      material_class: austenitic_a35_or_more
+      proof_strength: {value: 145, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        design_stress: {value: 96.6667, unit: MPa, rel_tol: 1.0e-5}
+  - id: P-108-R1
+    title: Non-austenitic steel without tensile strength
+    kind: reject
+    source: "R_m is needed for the R_m/2.4 limit."
+    inputs:
+      material_class: non_austenitic
+      proof_strength: {value: 185, unit: MPa}
+    expect_error: missing_input

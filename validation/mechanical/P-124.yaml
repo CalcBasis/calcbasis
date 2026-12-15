@@ -1,0 +1,79 @@
+calculation: mechanical/P-124
+cases:
+  - id: P-124-P1
+    title: Air at standard sea-level conditions
+    kind: published
+    source: >-
+      U.S. Standard Atmosphere 1976 at sea level (288.15 K, 101.325 kPa): density 1.2250 kg/m³, speed of sound
+      340.29 m/s, dynamic viscosity 1.7894e-5 Pa·s, kinematic viscosity 1.4607e-5 m²/s. The Sutherland row used
+      here (1.716e-5 Pa·s at 273 K, S = 111 K) gives 1.7902e-5 Pa·s, 0.04 % higher.
+    inputs:
+      gas: air
+      pressure: {value: 101.325, unit: kPa}
+      temperature: {value: 15, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        density: {value: 1.2250, unit: kg/m**3, rel_tol: 1.0e-4}
+        speed_of_sound: {value: 340.29, unit: m/s, rel_tol: 1.0e-4}
+        dynamic_viscosity: {value: 0.017894, unit: mPa*s, rel_tol: 1.0e-3}
+        kinematic_viscosity: {value: 14.607, unit: mm**2/s, rel_tol: 1.0e-3}
+  - id: P-124-V1
+    title: Carbon dioxide at 500 kPa and 50 °C
+    kind: hand_calculation
+    source: >-
+      R/M = 8.314463/0.0440095 = 188.924 J/(kg·K). rho = 500,000/(188.924 x 323.15) = 8.1899 kg/m³.
+      mu = 1.370e-5 x (323.15/273)^1.5 x (273 + 222)/(323.15 + 222) = 1.370e-5 x 1.28783 x 0.908007 =
+      1.60204e-5 Pa·s. c_p = 1.289 x 188.924/0.289 = 842.64 J/(kg·K). c = sqrt(1.289 x 188.924 x 323.15) =
+      280.53 m/s.
+    inputs:
+      gas: carbon_dioxide
+      pressure: {value: 500, unit: kPa}
+      temperature: {value: 50, unit: degC}
+    expect:
+      results:
+        density: {value: 8.1899, unit: kg/m**3, rel_tol: 1.0e-4}
+        dynamic_viscosity: {value: 0.0160204, unit: mPa*s, rel_tol: 1.0e-4}
+        specific_heat: {value: 0.84264, unit: kJ/(kg*K), rel_tol: 1.0e-4}
+        speed_of_sound: {value: 280.53, unit: m/s, rel_tol: 1.0e-4}
+  - id: P-124-V2
+    title: Hydrogen at 0 °C and atmospheric pressure
+    kind: hand_calculation
+    source: >-
+      rho = 101,325 x 0.00201588/(8.314463 x 273.15) = 0.089939 kg/m³. mu = 8.411e-6 x (273.15/273)^1.5 x
+      370/370.15 = 8.4145e-6 Pa·s. nu = 8.4145e-6/0.089939 = 9.3559e-5 m²/s. c = sqrt(1.405 x 4124.49 x 273.15)
+      = 1258.1 m/s.
+    inputs:
+      gas: hydrogen
+      pressure: {value: 101.325, unit: kPa}
+      temperature: {value: 0, unit: degC}
+    expect:
+      results:
+        density: {value: 0.089939, unit: kg/m**3, rel_tol: 1.0e-4}
+        dynamic_viscosity: {value: 0.0084145, unit: mPa*s, rel_tol: 1.0e-4}
+        kinematic_viscosity: {value: 93.559, unit: mm**2/s, rel_tol: 1.0e-4}
+        speed_of_sound: {value: 1258.1, unit: m/s, rel_tol: 1.0e-4}
+  - id: P-124-B1
+    title: Nitrogen at 10 MPa, beyond the ideal gas range
+    kind: boundary
+    source: >-
+      rho = 10,000,000 x 0.0280134/(8.314463 x 293.15) = 114.93 kg/m³ as an ideal gas; the warning
+      ideal_gas_at_pressure is raised because real nitrogen is about 1 % off at this pressure and other gases
+      much more.
+    inputs:
+      gas: nitrogen
+      pressure: {value: 10000, unit: kPa}
+      temperature: {value: 20, unit: degC}
+    expect:
+      warnings: [ideal_gas_at_pressure]
+      results:
+        density: {value: 114.93, unit: kg/m**3, rel_tol: 1.0e-4}
+  - id: P-124-R1
+    title: A gas that is not in the table
+    kind: reject
+    source: "Methane has no row; natural gas properties are in mechanical/P-401 to P-403."
+    inputs:
+      gas: methane
+      pressure: {value: 101.325, unit: kPa}
+      temperature: {value: 15, unit: degC}
+    expect_error: invalid_value
