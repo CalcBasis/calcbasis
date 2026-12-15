@@ -4078,3 +4078,26 @@ def test_p912_gas_flow_stops_rising_below_the_critical_ratio():
         },
     )
     assert liquid["status"] == "error" and liquid["error"]["code"] == "missing_input"
+
+
+def test_p630_doubling_flow_adds_six_decibels():
+    base = {
+        "upstream_pressure": "5000 kPa",
+        "downstream_pressure": "500 kPa",
+        "mass_flow": "10 kg/s",
+        "upstream_temperature": "40 degC",
+        "molar_mass": "20 g/mol",
+        "flow_regime": "subsonic",
+    }
+    one = _values(api.run_calculation("mechanical/P-630", base))
+    two = _values(api.run_calculation("mechanical/P-630", {**base, "mass_flow": "20 kg/s"}))
+    sonic = _values(api.run_calculation("mechanical/P-630", {**base, "flow_regime": "sonic"}))
+    assert two["source_power_level"] - one["source_power_level"] == pytest.approx(20.0 * math.log10(2.0), rel=1e-9)
+    assert sonic["source_power_level"] - one["source_power_level"] == pytest.approx(6.0, rel=1e-12)
+    far = _values(
+        api.run_calculation(
+            "mechanical/P-630",
+            {**base, "distance": "50 m", "pipe_inside_diameter": "200 mm", "decay_per_50_diameters": "3 dB"},
+        )
+    )
+    assert far["power_level_at_distance"] == pytest.approx(one["source_power_level"] - 15.0, rel=1e-12)

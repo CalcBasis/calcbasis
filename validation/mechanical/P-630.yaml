@@ -1,0 +1,78 @@
+calculation: mechanical/P-630
+cases:
+  - id: P-630-V1
+    title: 100 000 kg/h of gas (M = 22) from 87 to 7 bar gauge at 50 °C
+    kind: published
+    source: >-
+      Worked example published on the Chemical and Process Technology blog (2009), prediction of sound power
+      level, PWL = 10 log[((87 - 7)/(87 + 1.01325))^3.6 x (100 000/3600)² x ((50 + 273.15)/22)^1.2] + 126.1.
+      Evaluated: 0.908954^3.6 = 0.70914; 27.7778² = 771.60; 14.6886^1.2 = 25.139; product 13 755.5; 10 log =
+      41.385; PWL = 167.49 dB.
+    inputs:
+      upstream_pressure: {value: 8801.325, unit: kPa}
+      downstream_pressure: {value: 801.325, unit: kPa}
+      mass_flow: {value: 100000, unit: kg/h}
+      upstream_temperature: {value: 50, unit: degC}
+      molar_mass: {value: 22, unit: g/mol}
+      flow_regime: subsonic
+    expect:
+      no_warnings: true
+      results:
+        source_power_level: {value: 167.48524, unit: dB, rel_tol: 1.0e-6}
+        pressure_drop_ratio: {value: 0.90895405, rel_tol: 1.0e-6}
+  - id: P-630-V2
+    title: Same letdown with sonic flow, assessed 30 m downstream in 300 mm pipe against 155 dB
+    kind: hand_calculation
+    source: >-
+      Sonic flow adds 6 dB: 173.49 dB at the source. 30 m is 100 diameters, two lengths of 50 diameters at
+      3 dB each, so 167.49 dB remains. That is 12.49 dB above 155 dB.
+    inputs:
+      upstream_pressure: {value: 8801.325, unit: kPa}
+      downstream_pressure: {value: 801.325, unit: kPa}
+      mass_flow: {value: 100000, unit: kg/h}
+      upstream_temperature: {value: 50, unit: degC}
+      molar_mass: {value: 22, unit: g/mol}
+      flow_regime: sonic
+      distance: {value: 30, unit: m}
+      pipe_inside_diameter: {value: 300, unit: mm}
+      decay_per_50_diameters: {value: 3, unit: dB}
+      allowable_power_level: {value: 155, unit: dB}
+    expect:
+      warnings: [power_level_above_allowable]
+      results:
+        source_power_level: {value: 173.48524, unit: dB, rel_tol: 1.0e-6}
+        power_level_at_distance: {value: 167.48524, unit: dB, rel_tol: 1.0e-6}
+        margin: {value: -12.485237, unit: dB, rel_tol: 1.0e-5}
+        diameters_from_source: {value: 100, rel_tol: 1.0e-9}
+  - id: P-630-B1
+    title: Small flow well below the screening level
+    kind: boundary
+    source: >-
+      At 1 kg/s the flow term is 771.6 times smaller than in the first case, 28.87 dB less: 138.61 dB, which
+      leaves 16.39 dB to 155 dB.
+    inputs:
+      upstream_pressure: {value: 8801.325, unit: kPa}
+      downstream_pressure: {value: 801.325, unit: kPa}
+      mass_flow: {value: 1, unit: kg/s}
+      upstream_temperature: {value: 50, unit: degC}
+      molar_mass: {value: 22, unit: g/mol}
+      flow_regime: subsonic
+      allowable_power_level: {value: 155, unit: dB}
+    expect:
+      no_warnings: true
+      results:
+        source_power_level: {value: 138.61129, unit: dB, rel_tol: 1.0e-6}
+        margin: {value: 16.388713, unit: dB, rel_tol: 1.0e-5}
+  - id: P-630-R1
+    title: Distance without a pipe diameter
+    kind: reject
+    source: The decay is counted in pipe diameters.
+    inputs:
+      upstream_pressure: {value: 8801.325, unit: kPa}
+      downstream_pressure: {value: 801.325, unit: kPa}
+      mass_flow: {value: 100000, unit: kg/h}
+      upstream_temperature: {value: 50, unit: degC}
+      molar_mass: {value: 22, unit: g/mol}
+      flow_regime: sonic
+      distance: {value: 30, unit: m}
+    expect_error: missing_input

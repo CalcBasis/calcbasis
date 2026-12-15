@@ -150,6 +150,7 @@ from . import (  # noqa: F401
     p627_seismic_static_load,
     p628_span_natural_frequency,
     p629_vortex_shedding_check,
+    p630_acoustic_induced_vibration,
     p701_allowable_span,
     p702_support_spacing_table,
     p703_span_deflection_slope,
