@@ -2865,6 +2865,19 @@ PIPING = {
             r"P_S = \frac{P_F}{SF}",
         ],
     },
+    "mechanical/P-242": {
+        "group": "pressure-design",
+        "slug": "p-242-handling-minimum-thickness",
+        "guidance": (
+            "Use this after pressure design of large welded steel water pipe, to see whether the wall is "
+            "also thick enough to be shipped and laid without damage. It is an empirical rule; lined pipe "
+            "and current manual editions may ask for more."
+        ),
+        "formulas_latex": [
+            r"t_{\min} = \frac{D}{288} \quad (D \le 1372\ \mathrm{mm})",
+            r"t_{\min} = \frac{D + 508\ \mathrm{mm}}{400} \quad (D > 1372\ \mathrm{mm})",
+        ],
+    },
     "mechanical/P-241": {
         "group": "pressure-design",
         "slug": "p-241-pressure-variation-allowance",
@@ -4425,6 +4438,21 @@ PIPING = {
             r"W_s = p_s\,D, \quad W_L = p_L\,D",
             r"\Delta x = \frac{(D_l\,W_s + W_L)\,K\,r^3}{E\,I + 0.061\,E'\,r^3}",
             r"\frac{\Delta x}{D} \times 100\,\%",
+        ],
+    },
+    "mechanical/P-716": {
+        "group": "pipe-supports",
+        "slug": "p-716-buried-pipe-buckling",
+        "guidance": (
+            "Use this for thin-walled buried steel pipe below the water table or subject to vacuum, after "
+            "the deflection check. Get the soil load from the earth load calculation and E′ from the "
+            "embedment specification. Check vacuum and live load as separate cases."
+        ),
+        "formulas_latex": [
+            r"R_w = 1 - 0.33\,\frac{h_w}{H}",
+            r"B' = \frac{1}{1 + 4\,e^{-0.213 H}} \quad (H\ \text{in m})",
+            r"q_a = \frac{1}{FS}\sqrt{\frac{32\,R_w\,B'\,E'\,E I}{D^3}},\quad I = \frac{t^3}{12}",
+            r"q = \gamma_w h_w + R_w\,\frac{W_c}{D} + P_v",
         ],
     },
     "mechanical/P-717": {

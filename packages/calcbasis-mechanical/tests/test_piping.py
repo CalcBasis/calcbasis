@@ -3818,3 +3818,43 @@ def test_p917_area_scales_with_volume_and_inverse_time():
         api.run_calculation("mechanical/P-917", {**_p917_base(), "volume": "100 m**3", "depressuring_time": "30 min"})
     )["orifice_area"]
     assert two == pytest.approx(one, rel=1e-12)
+
+
+def test_p242_rules_nearly_meet_at_54_inches_and_grow_with_diameter():
+    below = _values(api.run_calculation("mechanical/P-242", {"inside_diameter": "1371.6 mm"}))["minimum_thickness"]
+    above = _values(api.run_calculation("mechanical/P-242", {"inside_diameter": "1371.7 mm"}))["minimum_thickness"]
+    large = _values(api.run_calculation("mechanical/P-242", {"inside_diameter": "3000 mm"}))["minimum_thickness"]
+    assert above == pytest.approx(below, rel=0.02)
+    assert large == pytest.approx((3000.0 + 508.0) / 400.0, rel=1e-12)
+
+
+def _p716_base():
+    return {
+        "outside_diameter": "1219.2 mm",
+        "wall_thickness": "6.35 mm",
+        "elastic_modulus": "207 GPa",
+        "soil_modulus": "6895 kPa",
+        "cover_depth": "1.8288 m",
+        "water_height": "0.9144 m",
+        "soil_load": "40 kN/m",
+        "internal_vacuum": "20 kPa",
+        "safety_factor": "3",
+    }
+
+
+def test_p716_matches_the_us_unit_form():
+    out = _values(api.run_calculation("mechanical/P-716", _p716_base()))
+    b_us = 1.0 / (1.0 + 4.0 * math.exp(-0.065 * 6.0))
+    qa_psi = math.sqrt(32.0 * 0.835 * b_us * 1000.0 * 30.0e6 * 0.25**3 / 12.0 / 48.0**3) / 3.0
+    assert out["allowable_buckling_pressure"] == pytest.approx(qa_psi * 6.894757, rel=2e-3)
+
+
+def test_p716_scaling_with_wall_soil_and_safety_factor():
+    base = _values(api.run_calculation("mechanical/P-716", _p716_base()))["allowable_buckling_pressure"]
+    thick = _values(api.run_calculation("mechanical/P-716", {**_p716_base(), "wall_thickness": "12.7 mm"}))
+    stiff = _values(api.run_calculation("mechanical/P-716", {**_p716_base(), "soil_modulus": "27580 kPa"}))
+    low = api.run_calculation("mechanical/P-716", {**_p716_base(), "safety_factor": "2.5"})
+    assert thick["allowable_buckling_pressure"] == pytest.approx(base * 8.0**0.5, rel=1e-12)
+    assert stiff["allowable_buckling_pressure"] == pytest.approx(base * 2.0, rel=1e-12)
+    assert _values(low)["allowable_buckling_pressure"] == pytest.approx(base * 3.0 / 2.5, rel=1e-12)
+    assert "shallow_cover_safety_factor" in {w["code"] for w in low["warnings"]}
