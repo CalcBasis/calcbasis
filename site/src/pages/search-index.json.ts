@@ -9,6 +9,10 @@ import { calculations, groups, shortId, calcUrl, isOpen, plainSymbol } from '../
  */
 const keywords = (generatedJson as unknown as { keywords?: Record<string, string[]> }).keywords ?? {};
 
+// Once the catalog carries keywords and a Chinese name per calculation, those are used;
+// until then the engine's keywords exported with the site data.
+type WithZh = { keywords?: string[]; name_zh?: string };
+
 export const GET: APIRoute = () => {
   const docs = calculations.map((c) => ({
     id: c.id,
@@ -16,7 +20,8 @@ export const GET: APIRoute = () => {
     n: c.name,
     s: c.summary,
     g: groups[c.group]?.name ?? c.group,
-    k: (keywords[c.id] ?? []).join(' · '),
+    k: ((c as WithZh).keywords ?? keywords[c.id] ?? []).join(' · '),
+    z: [(c as WithZh).name_zh, (groups[c.group] as WithZh | undefined)?.name_zh].filter(Boolean).join(' · '),
     // Outputs are what people look for ("preload", "friction factor"); symbols catch "Re", "σ", "K_A".
     o: [...new Set([...(c.outputs ?? []), ...(c.inputs ?? [])]
       .flatMap((p) => [p.name.replace(/_/g, ' '), plainSymbol(p.symbol_latex) || p.symbol || '']))]

@@ -5,7 +5,7 @@
  */
 import MiniSearch, { type SearchResult } from 'minisearch';
 
-interface Doc { id: string; c: string; n: string; s: string; g: string; k: string; o: string; r: string; u: string | null; t: 'open' | 'cloud'; rel: string[] }
+interface Doc { id: string; c: string; n: string; s: string; g: string; k: string; z: string; o: string; r: string; u: string | null; t: 'open' | 'cloud'; rel: string[] }
 
 const CJK = /[㐀-鿿豈-﫿]/;
 // A CJK run, or a word of letters and digits that may hold "." "-" "/" inside ("B31.3", "1993-1-8", "B-02").
@@ -30,7 +30,7 @@ export function tokenize(text: string): string[] {
 const processTerm = (t: string) => (STOP.has(t) ? null : t);
 const fuzzy = (t: string) => (CJK.test(t) || /\d/.test(t) ? false : t.length >= 8 ? 0.25 : t.length >= 4 ? 1 : false);
 const prefix = (t: string) => !CJK.test(t) && t.length >= 2;
-const boost = { c: 6, n: 3, k: 3, o: 1.2, r: 1.5, g: 1, s: 0.6 };
+const boost = { c: 6, n: 3, z: 3, k: 3, o: 1.2, r: 1.5, g: 1, s: 0.6 };
 
 const areaOf = (d: Doc) => d.c[0];
 
@@ -75,7 +75,7 @@ async function init(root: HTMLElement) {
   const docs: Doc[] = await fetch('/search-index.json').then((r) => r.json());
   const byId = new Map(docs.map((d) => [d.id, d]));
   const mini = new MiniSearch<Doc>({
-    fields: ['c', 'n', 'k', 'o', 'r', 'g', 's'],
+    fields: ['c', 'n', 'z', 'k', 'o', 'r', 'g', 's'],
     tokenize,
     processTerm,
     searchOptions: { boost, fuzzy, prefix },
@@ -149,7 +149,7 @@ async function init(root: HTMLElement) {
   render();
 }
 
-const FIELD: Record<string, string> = { c: 'ID', n: 'name', k: 'keywords', o: 'inputs and outputs', r: 'sources', g: 'group', s: 'summary' };
+const FIELD: Record<string, string> = { c: 'ID', n: 'name', z: 'Chinese name', k: 'keywords', o: 'inputs and outputs', r: 'sources', g: 'group', s: 'summary' };
 function matchedIn(r: SearchResult) {
   const fields = new Set(Object.values(r.match).flat());
   fields.delete('n');
