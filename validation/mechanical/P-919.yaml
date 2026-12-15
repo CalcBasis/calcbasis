@@ -1,0 +1,101 @@
+calculation: mechanical/P-919
+cases:
+  - id: P-919-V1
+    title: Stack height for 6.31 kW/m² at 40 m from the stack, 45,360 kg/h of hydrocarbon gas
+    kind: hand_calculation
+    source: >-
+      Q = 45,360/3600 x 50,000 = 630,000 kW. D = √(1 x 0.3 x 630,000/(4π x 6.31)) = √2383.54 = 48.822 m.
+      The flame centre is 10 m downwind and 20 m above the tip, so the horizontal run to the receiver is 30 m
+      and H = √(48.822² - 30²) - 20 = 38.517 - 20 = 18.517 m.
+    inputs:
+      mass_flow: {value: 45360, unit: kg/h}
+      lower_heating_value: {value: 50, unit: MJ/kg}
+      radiant_fraction: {value: 0.3}
+      transmissivity: {value: 1.0}
+      flame_centre_horizontal_offset: {value: 10, unit: m}
+      flame_centre_vertical_offset: {value: 20, unit: m}
+      distance: {value: 40, unit: m}
+      allowable_radiation: {value: 6.31, unit: kW/m**2}
+    expect:
+      no_warnings: true
+      results:
+        heat_release: {value: 630, unit: MW, rel_tol: 1.0e-9}
+        flame_centre_distance: {value: 48.82152, unit: m, rel_tol: 1.0e-6}
+        stack_height: {value: 18.51676, unit: m, rel_tol: 1.0e-6}
+  - id: P-919-V2
+    title: Radiation on a 2 m platform 80 m from a 60 m stack
+    kind: hand_calculation
+    source: >-
+      Horizontal run 80 - 10 = 70 m, vertical 60 + 20 - 2 = 78 m, D = √(4900 + 6084) = 104.805 m.
+      K = 0.9 x 0.3 x 630,000/(4π x 10,984) = 170,100/138,029 = 1.2323 kW/m². Directly below the flame centre
+      K = 170,100/(4π x 6084) = 2.2249 kW/m².
+    inputs:
+      mass_flow: {value: 45360, unit: kg/h}
+      lower_heating_value: {value: 50, unit: MJ/kg}
+      radiant_fraction: {value: 0.3}
+      transmissivity: {value: 0.9}
+      flame_centre_horizontal_offset: {value: 10, unit: m}
+      flame_centre_vertical_offset: {value: 20, unit: m}
+      distance: {value: 80, unit: m}
+      receiver_elevation: {value: 2, unit: m}
+      stack_height: {value: 60, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        flame_centre_distance: {value: 104.80458, unit: m, rel_tol: 1.0e-6}
+        radiation: {value: 1.2323496, unit: kW/m**2, rel_tol: 1.0e-6}
+        radiation_below_flame: {value: 2.2248731, unit: kW/m**2, rel_tol: 1.0e-6}
+  - id: P-919-V3
+    title: Stack height for 1.58 kW/m² at the same point
+    kind: hand_calculation
+    source: >-
+      D = √(0.3 x 630,000/(4π x 1.58)) = 97.566 m; H = √(97.566² - 30²) - 20 = 92.839 - 20 = 72.839 m. A
+      quarter of the radiation needs twice the distance from the flame centre.
+    inputs:
+      mass_flow: {value: 45360, unit: kg/h}
+      lower_heating_value: {value: 50, unit: MJ/kg}
+      radiant_fraction: {value: 0.3}
+      transmissivity: {value: 1.0}
+      flame_centre_horizontal_offset: {value: 10, unit: m}
+      flame_centre_vertical_offset: {value: 20, unit: m}
+      distance: {value: 40, unit: m}
+      allowable_radiation: {value: 1.58, unit: kW/m**2}
+    expect:
+      no_warnings: true
+      results:
+        flame_centre_distance: {value: 97.56576, unit: m, rel_tol: 1.0e-6}
+        stack_height: {value: 72.83899, unit: m, rel_tol: 1.0e-6}
+  - id: P-919-B1
+    title: Receiver beyond the required distance whatever the stack height
+    kind: boundary
+    source: >-
+      At 100 m from the stack the receiver is 90 m horizontally from the flame centre, more than the 48.82 m
+      needed for 6.31 kW/m², so no stack height is required by radiation.
+    inputs:
+      mass_flow: {value: 45360, unit: kg/h}
+      lower_heating_value: {value: 50, unit: MJ/kg}
+      radiant_fraction: {value: 0.3}
+      transmissivity: {value: 1.0}
+      flame_centre_horizontal_offset: {value: 10, unit: m}
+      flame_centre_vertical_offset: {value: 20, unit: m}
+      distance: {value: 100, unit: m}
+      allowable_radiation: {value: 6.31, unit: kW/m**2}
+    expect:
+      warnings: [distance_alone_is_enough]
+      results:
+        stack_height: {value: 0, unit: m, abs_tol: 1.0e-12}
+  - id: P-919-R1
+    title: Both the allowable radiation and the stack height given
+    kind: reject
+    source: Only one of the two can be an input; the other is the result.
+    inputs:
+      mass_flow: {value: 45360, unit: kg/h}
+      lower_heating_value: {value: 50, unit: MJ/kg}
+      radiant_fraction: {value: 0.3}
+      transmissivity: {value: 1.0}
+      flame_centre_horizontal_offset: {value: 10, unit: m}
+      flame_centre_vertical_offset: {value: 20, unit: m}
+      distance: {value: 40, unit: m}
+      allowable_radiation: {value: 6.31, unit: kW/m**2}
+      stack_height: {value: 60, unit: m}
+    expect_error: invalid_value
