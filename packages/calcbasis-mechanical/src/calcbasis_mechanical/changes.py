@@ -99,7 +99,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 33},
     ],
     "mechanical/B-56": [
-        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 38},
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 39},
     ],
     "mechanical/B-57": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 35},

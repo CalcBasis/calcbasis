@@ -17,7 +17,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 ## 2026-12-15
 
 - **Engine** · review_status of calculations without a named reviewer is now community_verification (was pending_engineering_review). Results are unchanged. Reason: Calculations are verified by public test cases and by reports from users; no separate engineering review step is planned. ([#34](https://github.com/CalcBasis/calcbasis/pull/34))
-- **Engine** · Public change history: every calculation lists its changes in catalog.json, CHANGELOG.md is generated from them, and CI refuses a calculation whose definition changed without a new version.
+- **Engine** · Public change history: every calculation lists its changes in catalog.json, CHANGELOG.md is generated from them, and CI refuses a calculation whose definition changed without a new version. ([#37](https://github.com/CalcBasis/calcbasis/pull/37))
 - `mechanical/B-11` 1.0.0 · added · First release in the open-source engine. The calculation was on the hosted service as a closed-source one since 2026-12-14; the dimension table is data and is now public. ([#36](https://github.com/CalcBasis/calcbasis/pull/36))
 - `mechanical/B-22` 1.0.0 · added · First release. ([#25](https://github.com/CalcBasis/calcbasis/pull/25))
 - `mechanical/B-23` 1.0.0 · added · First release. ([#25](https://github.com/CalcBasis/calcbasis/pull/25))
@@ -32,7 +32,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/B-52` 1.0.0 · added · First release. ([#31](https://github.com/CalcBasis/calcbasis/pull/31))
 - `mechanical/B-53` 1.0.0 · added · First release. ([#31](https://github.com/CalcBasis/calcbasis/pull/31))
 - `mechanical/B-54` 1.0.0 · added · First release. ([#33](https://github.com/CalcBasis/calcbasis/pull/33))
-- `mechanical/B-56` 1.0.0 · added · First release. ([#38](https://github.com/CalcBasis/calcbasis/pull/38))
+- `mechanical/B-56` 1.0.0 · added · First release. ([#39](https://github.com/CalcBasis/calcbasis/pull/39))
 - `mechanical/B-57` 1.0.0 · added · First release. ([#35](https://github.com/CalcBasis/calcbasis/pull/35))
 - `mechanical/W-13` 1.0.0 · added · First release. ([#29](https://github.com/CalcBasis/calcbasis/pull/29))
 - `mechanical/W-16` 1.0.0 · added · First release. ([#28](https://github.com/CalcBasis/calcbasis/pull/28))

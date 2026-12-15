@@ -92,6 +92,7 @@ ENGINE_CHANGES: list[dict[str, Any]] = [
         "date": "2026-12-15",
         "summary": "Public change history: every calculation lists its changes in catalog.json, CHANGELOG.md is "
         "generated from them, and CI refuses a calculation whose definition changed without a new version.",
+        "pr": 37,
     },
 ]
 

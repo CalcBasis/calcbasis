@@ -2282,7 +2282,7 @@ Related: `mechanical/B-01`, `mechanical/B-10`, `mechanical/B-05`, `mechanical/B-
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release. ([#38](https://github.com/CalcBasis/calcbasis/pull/38))
+- 2026-12-15 · 1.0.0 · added · First release. ([#39](https://github.com/CalcBasis/calcbasis/pull/39))
 
 ## mechanical/B-57
 
