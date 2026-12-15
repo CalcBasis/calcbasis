@@ -1,0 +1,78 @@
+calculation: mechanical/P-231
+cases:
+  - id: P-231-V1
+    title: Hydrotest of 1 km of NPS 8 schedule 40 line to 3 MPa
+    kind: hand_calculation
+    source: >-
+      V = π/4 x 0.2027² x 1000 = 32.270 m³. Liquid: 1/K = 1/2.2e9 = 4.5455e-10 1/Pa;
+      volume = 32.270 x 3e6 x 4.5455e-10 = 0.044004 m³ = 44.00 L.
+      Wall, free pipe with closed ends: c = 1.25 − 0.3 = 0.95; d/(E·e) = 0.2027/(200e9 x 0.00818) = 1.23900e-10 1/Pa;
+      volume = 32.270 x 3e6 x 0.95 x 1.23900e-10 = 11.395 L. Total 55.40 L, or 1.8466 L/bar.
+    inputs:
+      inside_diameter: {value: 202.7, unit: mm}
+      wall_thickness: {value: 8.18, unit: mm}
+      length: {value: 1000, unit: m}
+      pressure_rise: {value: 3000, unit: kPa}
+      bulk_modulus: {value: 2.2, unit: GPa}
+      elastic_modulus: {value: 200, unit: GPa}
+      restraint: free_closed_ends
+    expect:
+      warnings: []
+      results:
+        fill_volume: {value: 32.270, unit: m**3, rel_tol: 1.0e-4}
+        pressurizing_volume: {value: 55.40, unit: l, rel_tol: 2.0e-4}
+        liquid_compression_volume: {value: 44.00, unit: l, rel_tol: 2.0e-4}
+        pipe_expansion_volume: {value: 11.395, unit: l, rel_tol: 2.0e-4}
+        volume_per_pressure: {value: 1.8466, unit: l/bar, rel_tol: 2.0e-4}
+        volume_per_metre: {value: 32.270, unit: l/m, rel_tol: 1.0e-4}
+        wall_factor: {value: 0.95, unit: "1", rel_tol: 1.0e-12}
+  - id: P-231-V2
+    title: The same line held against axial movement
+    kind: hand_calculation
+    source: >-
+      c = 1 − 0.3² = 0.91: wall volume = 32.270 x 3e6 x 0.91 x 1.23900e-10 = 10.915 L; total 44.004 + 10.915 = 54.92 L.
+    inputs:
+      inside_diameter: {value: 202.7, unit: mm}
+      wall_thickness: {value: 8.18, unit: mm}
+      length: {value: 1000, unit: m}
+      pressure_rise: {value: 3000, unit: kPa}
+      bulk_modulus: {value: 2.2, unit: GPa}
+      elastic_modulus: {value: 200, unit: GPa}
+      restraint: axially_restrained
+    expect:
+      results:
+        pressurizing_volume: {value: 54.92, unit: l, rel_tol: 2.0e-4}
+        pipe_expansion_volume: {value: 10.915, unit: l, rel_tol: 2.0e-4}
+  - id: P-231-B1
+    title: Trapped air of 0.2 % more than doubles the pressurizing volume
+    kind: boundary
+    source: >-
+      Hoop strain only: 44.004 + 32.270 x 3e6 x 1.23900e-10 x 1000 = 44.004 + 11.995 = 55.999 L.
+      Air: 32,270 L x 0.002 x (1 − 101.325/3101.325) = 62.43 L. Total 118.43 L.
+    inputs:
+      inside_diameter: {value: 202.7, unit: mm}
+      wall_thickness: {value: 8.18, unit: mm}
+      length: {value: 1000, unit: m}
+      pressure_rise: {value: 3000, unit: kPa}
+      bulk_modulus: {value: 2.2, unit: GPa}
+      elastic_modulus: {value: 200, unit: GPa}
+      restraint: hoop_only
+      air_fraction: {value: 0.002, unit: "1"}
+    expect:
+      warnings: [trapped_air]
+      results:
+        pressurizing_volume: {value: 118.43, unit: l, rel_tol: 2.0e-4}
+        air_compression_volume: {value: 62.43, unit: l, rel_tol: 2.0e-4}
+  - id: P-231-R1
+    title: A negative pressure rise is refused
+    kind: reject
+    source: "The pressure rise cannot be negative."
+    inputs:
+      inside_diameter: {value: 202.7, unit: mm}
+      wall_thickness: {value: 8.18, unit: mm}
+      length: {value: 1000, unit: m}
+      pressure_rise: {value: -100, unit: kPa}
+      bulk_modulus: {value: 2.2, unit: GPa}
+      elastic_modulus: {value: 200, unit: GPa}
+      restraint: hoop_only
+    expect_error: out_of_scope

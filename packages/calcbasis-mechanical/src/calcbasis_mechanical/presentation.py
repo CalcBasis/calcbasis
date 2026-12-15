@@ -102,6 +102,7 @@ SYMBOLS = {
     "P_Tp": r"P_{T,p}",
     "T_min": r"T_{\min}",
     "SE": r"SE",
+    "ΔV": r"\Delta V",
     "Ma_1": r"\mathrm{Ma}_1",
     "Ma_2": r"\mathrm{Ma}_2",
     "v_0": r"v_0",
@@ -1751,6 +1752,54 @@ PIPING = {
         "formulas_latex": [
             r"t = d_g\,\sqrt{\frac{3\,P}{16\,S\,E\,W}}",
             r"t_m = t + c",
+        ],
+    },
+    "mechanical/P-220": {
+        "group": "pressure-design",
+        "slug": "p-220-external-pressure-buckling",
+        "guidance": (
+            "Use this to judge whether a thin-walled pipe or duct can stand vacuum or external pressure: large "
+            "low-pressure lines, jacketed pipe, lines that can be steamed out and then cool. It gives the "
+            "elastic collapse pressure, the effect of stiffener spacing and of ovality. For code design use "
+            "the external pressure rules of the governing code; this is the physics behind them."
+        ),
+        "formulas_latex": [
+            r"p_{cr} = \frac{E}{4\,(1 - \nu^2)}\left(\frac{t}{R}\right)^3",
+            r"p = \frac{E\,t/R}{n^2 - 1 + Z^2/2}\left(\frac{1}{(n^2/Z^2 + 1)^2} + \frac{t^2}{12\,R^2\,(1 - \nu^2)}\,(n^2 - 1 + Z^2)^2\right),\quad Z = \frac{\pi R}{L}",
+            r"p_y^2 - \left(\sigma_y\,\frac{t}{R} + \left(1 + 3\,\frac{R}{t}\,O\right)p_{cr}\right)p_y + \sigma_y\,\frac{t}{R}\,p_{cr} = 0",
+            r"p_{allow} = \frac{\min(p_{cr},\,p_y)}{SF}",
+        ],
+    },
+    "mechanical/P-231": {
+        "group": "pressure-design",
+        "slug": "p-231-fill-pressurizing-volume",
+        "guidance": (
+            "Use this when planning a hydrostatic test: how much water fills the line, and how much more the "
+            "test pump must add to reach test pressure. The litres per bar also show how a small leak or a "
+            "temperature change will move the gauge. If the measured volume is well above the calculated one, "
+            "air is trapped in the line."
+        ),
+        "formulas_latex": [
+            r"V = \frac{\pi}{4}\,d^2\,L",
+            r"\Delta V = V\,\Delta p\left(\frac{1}{K} + \frac{c\,d}{E\,e}\right)",
+            r"c = \tfrac{5}{4} - \nu \ \text{(free, closed ends)};\quad 1 - \nu^2 \ \text{(axially restrained)};\quad 1 \ \text{(hoop strain only)}",
+            r"\Delta V_{air} = V\,\varphi\left(1 - \frac{p_0}{p_0 + \Delta p}\right)",
+        ],
+    },
+    "mechanical/P-232": {
+        "group": "pressure-design",
+        "slug": "p-232-trapped-liquid-heating",
+        "guidance": (
+            "Use this for a liquid-full section that can be closed at both ends and then warm up: sun on a "
+            "blocked line, heat tracing, a hydrotest left overnight. It shows how fast the pressure climbs "
+            "per degree, which is usually several bar, and so whether thermal relief is needed. P-911 gives "
+            "the relief flow."
+        ),
+        "formulas_latex": [
+            r"\Delta p = \frac{(\beta - k_\alpha\,\alpha)\,\Delta T}{\dfrac{1}{K} + \dfrac{c\,d}{E\,e}}",
+            r"k_\alpha = 3 \ \text{(pipe free to grow)};\quad 2\,(1 + \nu) \ \text{(axially restrained)}",
+            r"c = \tfrac{5}{4} - \nu \ \text{(free, closed ends)};\quad 1 - \nu^2 \ \text{(axially restrained)};\quad 1 \ \text{(hoop strain only)}",
+            r"\frac{\Delta V}{V} = (\beta - k_\alpha\,\alpha)\,\Delta T",
         ],
     },
     "mechanical/P-227": {

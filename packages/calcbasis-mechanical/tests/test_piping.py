@@ -1147,3 +1147,81 @@ def test_p423_p424_two_phase():
     riser = _values(api.run_calculation("mechanical/P-423", {**mix, "elevation_change": "10 m"}))
     assert riser["static_pressure_change"] == pytest.approx(homogeneous["mixture_density"] * 9.80665 * 10 / 1e3)
     assert riser["friction_pressure_drop"] == pytest.approx(homogeneous["pressure_drop"])
+
+
+def test_p220_external_pressure_buckling():
+    from calcbasis_mechanical.piping.p220_external_pressure_buckling import long_tube, von_mises
+
+    e_mod, nu = 200e3, 0.3
+    # a very long cylinder buckles in two lobes at the long-tube pressure
+    p, lobes = von_mises(e_mod, nu, 10.0, 495.0, 1.0e6)
+    assert lobes == 2
+    assert p == pytest.approx(long_tube(e_mod, nu, 10.0, 495.0), rel=1e-3)
+    # Windenburg-Trilling approximation (U.S. Experimental Model Basin, 1934) for short cylinders
+    for d_out, t, length in (
+        (1000.0, 10.0, 2000.0),
+        (500.0, 5.0, 500.0),
+        (1000.0, 5.0, 5000.0),
+        (2000.0, 10.0, 1000.0),
+    ):
+        radius = (d_out - t) / 2
+        d_mean = 2 * radius
+        approx = (
+            2.42 * e_mod * (t / d_mean) ** 2.5 / ((1 - nu**2) ** 0.75 * (length / d_mean - 0.45 * (t / d_mean) ** 0.5))
+        )
+        assert von_mises(e_mod, nu, t, radius, length)[0] == pytest.approx(approx, rel=0.04)
+    pipe = {"outside_diameter": "1016 mm", "wall_thickness": "6.35 mm", "elastic_modulus": "200 GPa"}
+    plain = _values(api.run_calculation("mechanical/P-220", pipe))
+    assert plain["critical_pressure"] == pytest.approx(2 * 200e6 / 0.91 * (6.35 / (1016 - 6.35)) ** 3, rel=1e-12)
+    assert "yield_onset_pressure" not in plain and "allowable_external_pressure" not in plain
+    # a perfectly round tube first yields at the lower of the yield and buckling pressures
+    round_tube = _values(api.run_calculation("mechanical/P-220", {**pipe, "yield_strength": "240 MPa", "ovality": "0"}))
+    assert round_tube["yield_onset_pressure"] == pytest.approx(plain["critical_pressure"], rel=1e-9)
+    oval = _values(api.run_calculation("mechanical/P-220", {**pipe, "yield_strength": "240 MPa", "ovality": "0.02"}))
+    assert oval["yield_onset_pressure"] < round_tube["yield_onset_pressure"]
+    alone = api.run_calculation("mechanical/P-220", {**pipe, "ovality": "0.01"})
+    assert alone["status"] == "error" and alone["error"]["code"] == "missing_input"
+    solid = api.run_calculation("mechanical/P-220", {**pipe, "wall_thickness": "600 mm"})
+    assert solid["status"] == "error" and solid["error"]["code"] == "invalid_value"
+
+
+def test_p231_p232_liquid_filled_line():
+    line = {
+        "inside_diameter": "202.7 mm",
+        "wall_thickness": "8.18 mm",
+        "bulk_modulus": "2.2 GPa",
+        "elastic_modulus": "200 GPa",
+        "restraint": "hoop_only",
+    }
+    fill = _values(api.run_calculation("mechanical/P-231", {**line, "length": "1000 m", "pressure_rise": "3000 kPa"}))
+    assert fill["pressurizing_volume"] == pytest.approx(
+        fill["liquid_compression_volume"] + fill["pipe_expansion_volume"]
+    )
+    assert fill["volume_per_pressure"] * 30 == pytest.approx(fill["pressurizing_volume"])
+    # consistency with the wave speed of P-501: 1/(ρ·a²) is the same compliance 1/K + d/(E·e)
+    wave = _values(
+        api.run_calculation(
+            "mechanical/P-501",
+            {
+                "bulk_modulus": "2.2 GPa",
+                "density": "998.2 kg/m**3",
+                "inside_diameter": "202.7 mm",
+                "wall_thickness": "8.18 mm",
+                "elastic_modulus": "200 GPa",
+                "restraint": "expansion_joints_throughout",
+            },
+        )
+    )
+    compliance = 1 / (998.2 * wave["wave_speed"] ** 2)
+    assert fill["pressurizing_volume"] / 1e3 == pytest.approx(fill["fill_volume"] * 3e6 * compliance, rel=1e-9)
+    heat = {
+        "temperature_rise": "30 K",
+        "liquid_expansion_coefficient": "3.0e-4 1/K",
+        "pipe_expansion_coefficient": "1.2e-5 1/K",
+    }
+    warm = _values(api.run_calculation("mechanical/P-232", {**line, **heat}))
+    # relieving the excess volume through the P-231 compliance brings the pressure back
+    per_bar = fill["volume_per_pressure"] / (fill["fill_volume"] * 1e3)  # volume fraction per bar
+    assert warm["relief_volume_fraction"] / per_bar == pytest.approx(warm["pressure_rise"] * 10, rel=1e-9)
+    rigid = _values(api.run_calculation("mechanical/P-232", {**line, **heat, "elastic_modulus": "1e9 GPa"}))
+    assert rigid["pressure_rise"] == pytest.approx(2.64e-4 * 30 * 2.2e3, rel=1e-6)
