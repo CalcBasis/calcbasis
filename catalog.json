@@ -2278,7 +2278,7 @@
           "title": "ISO 4014 / ISO 4017 (hexagon head bolts and screws, product grades A and B), ISO 4032 (hexagon regular nuts, style 1), ISO 7089 (plain washers, normal series, product grade A), ISO 273 (clearance holes for bolts and screws), ISO 261 / ISO 262 (general purpose metric threads, coarse pitch series)",
           "license_status": "method_cited",
           "publisher": "ISO",
-          "note": "Individual nominal dimensions of the first-choice sizes M3 to M36, entered as data. No text, drawings or complete tables are reproduced. Entered from memory; not yet checked line by line against the current editions."
+          "note": "Individual nominal dimensions of the first-choice sizes M3 to M36, entered as data. No text, drawings or complete tables are reproduced. Pitch, width across flats, head height, bearing diameter, nut height, washer dimensions and the medium clearance holes up to M30 were compared with published dimension tables of fastener suppliers and engineering references. The fine and coarse clearance holes and the M36 medium hole were not confirmed from a public source."
         }
       ],
       "related": [
@@ -2303,8 +2303,21 @@
       "group": "bolted-joints",
       "slug": "b-11-hex-fastener-dimensions",
       "guidance": "Use this to look up the dimensions of a standard metric hexagon bolt, nut, washer and clearance hole for M3 to M36. The bearing diameter and hole diameter it returns are inputs of mechanical/B-04, B-14 and B-17. For thread geometry and stress area use mechanical/B-01.",
-      "updated": "2026-12-15T05:57:30+00:00",
+      "updated": "2026-12-15T06:44:52+00:00",
       "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "verification",
+          "summary": "Data review: pitch, head, nut, bearing diameter, washer and medium clearance hole dimensions compared with published supplier tables. No value changed.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 46,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/46"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -8223,7 +8236,7 @@
         "Grades Q235, Q355 (Q345), Q390, Q420 and Q460 up to 100 mm. No Q345GJ, cast steel, rivets, anchor bolts or bolts in space-grid joints.",
         "Fillet weld strengths are returned only for the electrode and steel combinations listed here; automatic and semi-automatic welding with matching wire and flux uses the same values.",
         "Slip coefficients for coated or otherwise treated surfaces must be determined by test.",
-        "The steel strengths, bearing strengths, slip coefficients and the strengths of bearing-type high-strength bolts were entered from memory and have not been checked against the standard. Confirm a value against the standard before relying on it."
+        "The values were compared with a published scan of the standard, read by machine. Two items could not be read from it and rest on memory: the fillet weld strength for electrode E60, and that no slip coefficient is tabulated for wire-brushed Q420 and Q460 surfaces."
       ],
       "applicability_checks": [],
       "sources": [
@@ -8232,7 +8245,7 @@
           "license_status": "method_cited",
           "publisher": "Ministry of Housing and Urban-Rural Development of the People's Republic of China",
           "year": 2017,
-          "note": "Individual design values entered as data; no text or complete table is reproduced. Bolt pretension, fillet weld strengths and the tension and shear strengths of ordinary bolts were compared with a software vendor's published description of the standard; the steel strengths, bearing strengths, slip coefficients and the strengths of bearing-type high-strength bolts were entered from memory. Not checked against the standard itself."
+          "note": "Individual design values entered as data; no text or complete table is reproduced. The steel strengths, end-bearing and tensile strengths, bolt strengths, bearing strengths and slip coefficients were compared with the text of the standard as published by a municipal construction authority (machine-read scan); bolt pretension and fillet weld strengths with a software vendor's description of the standard. Not confirmed from the scan: the fillet weld strength of electrode E60 and the absence of a slip coefficient for wire-brushed Q420 and Q460 surfaces."
         }
       ],
       "related": [
@@ -8256,9 +8269,22 @@
       },
       "group": "bolted-joints",
       "slug": "b-55-gb50017-design-values",
-      "guidance": "Use this to look up the design values a GB 50017 check needs: steel, weld and bolt design strengths by grade and thickness, the pretension of a high-strength bolt and the slip coefficient of the faying surface. Feed the results into mechanical/B-28, B-29, W-16 or W-24. Part of the data was entered from memory, so confirm a value against the standard before relying on it.",
-      "updated": "2026-12-15T06:21:21+00:00",
+      "guidance": "Use this to look up the design values a GB 50017 check needs: steel, weld and bolt design strengths by grade and thickness, the pretension of a high-strength bolt and the slip coefficient of the faying surface. Feed the results into mechanical/B-28, B-29, W-16 or W-24. The data were compared with a published copy of the standard.",
+      "updated": "2026-12-15T06:44:52+00:00",
       "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "verification",
+          "summary": "Data review: steel, bolt and bearing strengths and slip coefficients compared with a published scan of GB 50017-2017. No value changed.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 46,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/46"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -8415,7 +8441,7 @@
         "No reduction for elevated or low temperature.",
         "Not for stainless steel fasteners (ISO 3506), non-ferrous fasteners, nuts (ISO 898-2) or set screws.",
         "The loads use the stress area you give. The standard tabulates loads for standard threads with its own rounding, which can differ in the last digits.",
-        "Class 9.8 was entered from memory; the other classes were compared with a supplier's summary of the standard. None were checked against the current edition itself."
+        "All classes were compared with suppliers' published summaries of the standard, not with the current edition itself."
       ],
       "applicability_checks": [],
       "sources": [
@@ -8423,7 +8449,7 @@
           "title": "ISO 898-1, Mechanical properties of fasteners made of carbon steel and alloy steel — Part 1: Bolts, screws and studs with specified property classes — Coarse thread and fine pitch thread",
           "license_status": "method_cited",
           "publisher": "ISO",
-          "note": "Individual strength values per property class, entered as data. No text or complete table is reproduced. Classes 4.6 to 8.8, 10.9 and 12.9 were compared with a fastener supplier's published summary of the standard; class 9.8 was entered from memory. Not checked against the current edition itself."
+          "note": "Individual strength values per property class, entered as data. No text or complete table is reproduced. All classes, 9.8 included, were compared with two fastener suppliers' published summaries of the standard. Not checked against the current edition itself."
         }
       ],
       "related": [
@@ -8448,8 +8474,21 @@
       "group": "bolted-joints",
       "slug": "b-56-iso898-property-data",
       "guidance": "Use this when a check needs the minimum values a bolt of a property class must reach: minimum tensile strength, minimum yield or 0.2 % proof strength, proof stress and proof load. For class 8.8 give the diameter, because the values change above 16 mm. For the nominal values encoded in the designation alone, mechanical/B-10 is enough.",
-      "updated": "2026-12-15T06:18:04+00:00",
+      "updated": "2026-12-15T06:44:52+00:00",
       "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "verification",
+          "summary": "Data review: class 9.8 and all other classes compared with a second supplier summary of ISO 898-1. No value changed.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 46,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/46"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -8816,7 +8855,7 @@
       "limitations": [
         "Roughness below 160 µm. No coated, painted, soft or sealed surfaces.",
         "Guide values only: the scatter of real embedding is large, and thin or flexible joints lose more preload for the same embedding.",
-        "All values were entered from memory and have not been checked against the standard. Confirm them against the standard before relying on them."
+        "The values were compared with a software handbook that reproduces the guide values, not with the standard itself."
       ],
       "applicability_checks": [],
       "sources": [
@@ -8825,7 +8864,7 @@
           "license_status": "method_cited",
           "publisher": "VDI",
           "year": 2015,
-          "note": "Individual guide values entered as data; no text or complete table is reproduced. All values were entered from memory and have not been checked against the standard."
+          "note": "Individual guide values entered as data; no text or complete table is reproduced. All 18 values were compared with the table of guide values in the public eAssistant handbook (chapter on bolted joints according to VDI 2230). Not compared with the standard itself."
         }
       ],
       "related": [
@@ -8847,9 +8886,22 @@
       },
       "group": "bolted-joints",
       "slug": "b-58-embedding-guide-values",
-      "guidance": "Use this to estimate the amount of embedding of a steel bolted joint from the surface roughness, the kind of load and the number of contact faces. Pass the result to mechanical/B-13 or B-14 for the preload loss. The guide values were entered from memory, so confirm them against VDI 2230 before relying on them.",
-      "updated": "2026-12-15T06:26:00+00:00",
+      "guidance": "Use this to estimate the amount of embedding of a steel bolted joint from the surface roughness, the kind of load and the number of contact faces. Pass the result to mechanical/B-13 or B-14 for the preload loss. The guide values were compared with a published software handbook that reproduces them.",
+      "updated": "2026-12-15T06:44:52+00:00",
       "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "verification",
+          "summary": "Data review: all 18 guide values compared with the public eAssistant handbook. No value changed.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 46,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/46"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -8869,7 +8921,7 @@
     {
       "id": "mechanical/B-59",
       "name": "Load introduction factor n of a bolted joint (VDI 2230 data)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Looks up the load introduction factor n of a single-bolt joint by the joint types SV 1 to SV 6 of VDI 2230: the share of the clamped length that lies between the points where the working load enters the parts. n scales the load factor, so it decides how much of the working load the bolt carries. The result is the load_introduction_factor input of mechanical/B-04, B-14 and B-32.",
@@ -8941,7 +8993,7 @@
       "limitations": [
         "The joint type must be chosen by the user from the geometry. A wrong type errs in opposite directions for the bolt load and the clamp load: if in doubt, check the bolt with the larger n and the clamp load with the smaller n.",
         "Not for joints where the load enters outside the clamped parts through a lever; those need the eccentric model (mechanical/B-32) or a finite element analysis.",
-        "All values and the descriptions of the joint types were written from memory and have not been checked against the standard. Confirm them against the standard before relying on them."
+        "The values were compared with the table published in the FVA-Workbench help, not with the standard itself. In that table SV 6 at l_A/h = 0.2 and a_k/h = 0.3 (0.11) is slightly above the value one row earlier (0.10); it is kept as published."
       ],
       "applicability_checks": [],
       "sources": [
@@ -8950,7 +9002,7 @@
           "license_status": "method_cited",
           "publisher": "VDI",
           "year": 2015,
-          "note": "Individual values entered as data; no text, figure or complete table is reproduced. All values and the one-line descriptions of the joint types were written from memory and have not been checked against the standard."
+          "note": "Individual values entered as data; no text, figure or complete table is reproduced. All 96 values were compared with the table as published in the online help of the FVA-Workbench software (load introduction factor, VDI 2230 Part 1 table 2). Not compared with the standard itself. The one-line descriptions of the joint types are our own."
         }
       ],
       "related": [
@@ -8960,22 +9012,39 @@
         "mechanical/B-32"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 7,
+        "cases": 8,
         "by_kind": {
           "boundary": 2,
           "hand_calculation": 3,
+          "published": 1,
           "reject": 2
         },
         "file": "validation/mechanical/B-59.yaml"
       },
       "group": "bolted-joints",
       "slug": "b-59-load-introduction-factor",
-      "guidance": "Use this to pick the load introduction factor n for a single-bolt joint from its joint type (SV 1 to SV 6) and two geometry ratios. n is an input of mechanical/B-04, B-14 and B-32, where it scales the share of the working load carried by the bolt. The table was entered from memory, so confirm it against VDI 2230 before relying on it.",
-      "updated": "2026-12-15T06:26:00+00:00",
+      "guidance": "Use this to pick the load introduction factor n for a single-bolt joint from its joint type (SV 1 to SV 6) and two geometry ratios. n is an input of mechanical/B-04, B-14 and B-32, where it scales the share of the working load carried by the bolt. The table was compared with the one published in the FVA-Workbench help.",
+      "updated": "2026-12-15T06:44:52+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-15",
+          "kind": "correction",
+          "summary": "Nine values of the joint types SV 4, SV 5 and SV 6 corrected after the whole table was compared with the one published in the FVA-Workbench help.",
+          "reason": "The first release was entered from memory. For l_A/h of 0.2 and above, some values of SV 4 to SV 6 differed from the published table by up to 0.04.",
+          "effect_on_results": "SV 1 to SV 3 unchanged. SV 4 to SV 6 change only for l_A/h above 0.1: n moves by at most 0.04 (for example SV 6 at l_A/h 0.2, a_k/h 0.3: 0.11 instead of 0.07; SV 4 at l_A/h 0.2, a_k/h 0: 0.23 instead of 0.25).",
+          "erratum": "E-0002",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 46,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/46"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -14143,7 +14212,7 @@
       "group": "welds",
       "slug": "w-23-fat-detail-classes",
       "guidance": "Use this to find the fatigue class (FAT) of a common welded steel detail before a nominal stress fatigue check, then pass the class to mechanical/W-08 or W-09. It covers a selection of details only. The classes were compared with the 2008 IIW document; unwelded rolled material has an S-N slope of 5 instead of 3.",
-      "updated": "2026-12-15T06:36:48+00:00",
+      "updated": "2026-12-15T06:43:33+00:00",
       "changes": [
         {
           "version": "1.1.0",

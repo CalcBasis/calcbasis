@@ -12,8 +12,8 @@ ISO_898_1_DATA = Source(
     publisher="ISO",
     license_status="method_cited",
     note="Individual strength values per property class, entered as data. No text or complete table is "
-    "reproduced. Classes 4.6 to 8.8, 10.9 and 12.9 were compared with a fastener supplier's published summary "
-    "of the standard; class 9.8 was entered from memory. Not checked against the current edition itself.",
+    "reproduced. All classes, 9.8 included, were compared with two fastener suppliers' published summaries of "
+    "the standard. Not checked against the current edition itself.",
 )
 
 # class: (R_m nominal, R_m min, yield nominal, yield min, proof stress S_p, kind of yield value)   [MPa]
@@ -176,8 +176,8 @@ register(
             "Not for stainless steel fasteners (ISO 3506), non-ferrous fasteners, nuts (ISO 898-2) or set screws.",
             "The loads use the stress area you give. The standard tabulates loads for standard threads with "
             "its own rounding, which can differ in the last digits.",
-            "Class 9.8 was entered from memory; the other classes were compared with a supplier's summary of "
-            "the standard. None were checked against the current edition itself.",
+            "All classes were compared with suppliers' published summaries of the standard, not with the "
+            "current edition itself.",
         ),
         sources=(ISO_898_1_DATA,),
         related=("mechanical/B-01", "mechanical/B-10", "mechanical/B-05", "mechanical/B-16"),

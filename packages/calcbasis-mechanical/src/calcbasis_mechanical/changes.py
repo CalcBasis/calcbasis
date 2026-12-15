@@ -34,6 +34,14 @@ CATALOG_CHANGES = {
     ],
     "mechanical/B-11": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release in the open-source engine. The calculation was on the hosted service as a closed-source one since 2026-12-14; the dimension table is data and is now public.", "pr": 36},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "verification",
+            "summary": "Data review: pitch, head, nut, bearing diameter, washer and medium clearance hole "
+            "dimensions compared with published supplier tables. No value changed.",
+            "pr": 46,
+        },
     ],
     "mechanical/B-12": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 14},
@@ -100,18 +108,56 @@ CATALOG_CHANGES = {
     ],
     "mechanical/B-55": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 40},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "verification",
+            "summary": "Data review: steel, bolt and bearing strengths and slip coefficients compared with a "
+            "published scan of GB 50017-2017. No value changed.",
+            "pr": 46,
+        },
     ],
     "mechanical/B-56": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 39},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "verification",
+            "summary": "Data review: class 9.8 and all other classes compared with a second supplier summary "
+            "of ISO 898-1. No value changed.",
+            "pr": 46,
+        },
     ],
     "mechanical/B-57": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 35},
     ],
     "mechanical/B-58": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 41},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "verification",
+            "summary": "Data review: all 18 guide values compared with the public eAssistant handbook. No "
+            "value changed.",
+            "pr": 46,
+        },
     ],
     "mechanical/B-59": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 41},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-15",
+            "kind": "correction",
+            "summary": "Nine values of the joint types SV 4, SV 5 and SV 6 corrected after the whole table was "
+            "compared with the one published in the FVA-Workbench help.",
+            "reason": "The first release was entered from memory. For l_A/h of 0.2 and above, some values of "
+            "SV 4 to SV 6 differed from the published table by up to 0.04.",
+            "effect_on_results": "SV 1 to SV 3 unchanged. SV 4 to SV 6 change only for l_A/h above 0.1: n moves "
+            "by at most 0.04 (for example SV 6 at l_A/h 0.2, a_k/h 0.3: 0.11 instead of 0.07; SV 4 at l_A/h "
+            "0.2, a_k/h 0: 0.23 instead of 0.25).",
+            "erratum": "E-0002",
+            "pr": 46,
+        },
     ],
     "mechanical/W-01": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 6},
