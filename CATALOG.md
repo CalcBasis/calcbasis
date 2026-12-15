@@ -8208,7 +8208,7 @@ Related: `mechanical/P-802`, `mechanical/P-803`, `mechanical/P-801`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#73](https://github.com/CalcBasis/calcbasis/pull/73))
 
 ## mechanical/P-808
 
@@ -8282,7 +8282,7 @@ Related: `mechanical/P-802`, `mechanical/P-801`, `mechanical/P-813`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#73](https://github.com/CalcBasis/calcbasis/pull/73))
 
 ## mechanical/P-813
 
@@ -8351,7 +8351,7 @@ Related: `mechanical/P-301`, `mechanical/P-303`, `mechanical/P-808`, `mechanical
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#73](https://github.com/CalcBasis/calcbasis/pull/73))
 
 ## mechanical/P-901
 
