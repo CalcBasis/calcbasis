@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 205,
+    "available": 208,
     "hosted": 24,
     "planned": 0
   },
@@ -9703,7 +9703,7 @@
       "group": "pipe-data",
       "slug": "p-103-en-pipe-dimensions",
       "guidance": "Use this for European steel tube ordered by DN and wall thickness, such as DN 100 (114.3 mm) with a 3.6 mm wall. It gives the bore and mass and tells you when the wall is not in the standard series. For NPS and schedule use P-101; for any other diameter use P-105.",
-      "updated": "2026-12-15T13:06:20+00:00",
+      "updated": "2026-12-15T13:08:57+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -9873,7 +9873,7 @@
       "group": "pipe-data",
       "slug": "p-104-gb-pipe-dimensions",
       "guidance": "Use this for Chinese steel pipe written as outside diameter times wall, such as 219 x 6. It gives the bore, the theoretical mass and the usual DN. The wall is not checked against the standard. For older series such as 57, 108 or 159 mm use P-105.",
-      "updated": "2026-12-15T13:06:20+00:00",
+      "updated": "2026-12-15T13:08:57+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -23286,6 +23286,249 @@
       "featured_case": "P-324-V1"
     },
     {
+      "id": "mechanical/P-325",
+      "name": "Power-law liquid pressure drop",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Friction pressure drop of a power-law (shear-thinning or shear-thickening) liquid, τ = K·γ̇ⁿ, in a straight round pipe. Uses the Metzner-Reed generalized Reynolds number, f = 64/Re_MR in laminar flow, the Ryan-Johnson transition value and the Dodge-Metzner smooth-pipe equation in turbulent flow.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "volumetric_flow",
+          "description": "Volumetric flow rate at flowing conditions (mechanical/P-302 converts from mass flow or velocity).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "length",
+          "description": "Length of straight pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "density",
+          "description": "Fluid density at flowing conditions. No default: it must match the fluid and temperature (mechanical/P-122 for water).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 400.0,
+            "soft_max": 2000.0,
+            "unit": "kg/m**3",
+            "reason": "common liquids lie between about 400 and 2000 kg/m³; for a gas this incompressible calculation holds only while the pressure drop is a small fraction of the absolute pressure."
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "consistency_index",
+          "description": "Consistency index K of the power law τ = K·γ̇ⁿ, fitted to viscometer data over the shear rates in the pipe. Its true unit is Pa·sⁿ; enter that number with the unit Pa*s. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "Pa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Pa*s"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "flow_behaviour_index",
+          "description": "Flow behaviour index n of the power law: below 1 for shear-thinning liquids, 1 for Newtonian, above 1 for shear-thickening. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "soft_min": 0.36,
+            "soft_max": 1.0,
+            "unit": "1",
+            "reason": "the turbulent correlation rests on data for n from about 0.36 to 1.0."
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure_drop",
+          "description": "Friction pressure drop over the length.",
+          "unit": "kPa",
+          "symbol": "Δp_f",
+          "symbol_latex": "\\Delta p_f"
+        },
+        {
+          "name": "generalized_reynolds_number",
+          "description": "Metzner-Reed Reynolds number.",
+          "unit": "1",
+          "symbol": "Re_MR",
+          "symbol_latex": "\\mathrm{Re}_{\\mathrm{MR}}"
+        },
+        {
+          "name": "critical_reynolds_number",
+          "description": "Value of Re_MR at which laminar flow ends.",
+          "unit": "1",
+          "symbol": "Re_c",
+          "symbol_latex": "\\mathrm{Re}_{c}"
+        },
+        {
+          "name": "friction_factor",
+          "description": "Darcy friction factor.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "velocity",
+          "description": "Mean velocity.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "wall_shear_rate",
+          "description": "Shear rate at the wall in laminar flow.",
+          "unit": "1/s",
+          "symbol": "γ̇_w",
+          "symbol_latex": "\\dot{\\gamma}_w"
+        },
+        {
+          "name": "apparent_viscosity",
+          "description": "Apparent viscosity at the laminar wall shear rate.",
+          "unit": "mPa*s",
+          "symbol": "μ_a",
+          "symbol_latex": "\\mu_a"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Re_MR = ρ·v^(2−n)·d^n / (K·8^(n−1)·((3n+1)/(4n))^n)",
+          "latex": "Re_{MR} = \\frac{\\rho\\,v^{2-n}\\,d^{\\,n}}{K\\,8^{\\,n-1}\\left(\\frac{3n+1}{4n}\\right)^{n}}"
+        },
+        {
+          "text": "Re_c = 6464·n / ((1+3n)²·(1/(2+n))^((2+n)/(1+n)))",
+          "latex": "Re_c = \\frac{6464\\,n}{(1+3n)^2\\left(\\frac{1}{2+n}\\right)^{\\frac{2+n}{1+n}}}"
+        },
+        {
+          "text": "f = 64/Re_MR for Re_MR ≤ Re_c",
+          "latex": "f = \\frac{64}{Re_{MR}}\\quad (Re_{MR} \\le Re_c)"
+        },
+        {
+          "text": "1/√(f/4) = (4/n^0.75)·log10(Re_MR·(f/4)^(1−n/2)) − 0.4/n^1.2 for Re_MR > Re_c",
+          "latex": "\\frac{1}{\\sqrt{f/4}} = \\frac{4}{n^{0.75}}\\log_{10}\\!\\left(Re_{MR}\\,(f/4)^{1-n/2}\\right) - \\frac{0.4}{n^{1.2}}\\quad (Re_{MR} > Re_c)"
+        },
+        {
+          "text": "Δp_f = f·(L/d)·ρ·v²/2",
+          "latex": "\\Delta p_f = f\\,\\frac{L}{d}\\,\\frac{\\rho\\,v^2}{2}"
+        },
+        {
+          "text": "γ̇_w = (8·v/d)·(3n+1)/(4n), μ_a = K·γ̇_w^(n−1)",
+          "latex": "\\dot{\\gamma}_w = \\frac{8\\,v}{d}\\,\\frac{3n+1}{4n},\\quad \\mu_a = K\\,\\dot{\\gamma}_w^{\\,n-1}"
+        }
+      ],
+      "assumptions": [
+        "The liquid follows the power law with constant K and n over the shear rates in the pipe.",
+        "No yield stress, no time dependence and no elastic effects.",
+        "Fully developed isothermal flow in a smooth round pipe."
+      ],
+      "limitations": [
+        "K and n fitted at viscometer shear rates far from the wall shear rate reported here give a wrong pressure drop; refit over the right range.",
+        "Liquids with a yield stress (pastes, many slurries) need a Bingham or Herschel-Bulkley model.",
+        "Turbulent flow in rough pipe and drag-reducing polymer solutions are not covered.",
+        "Fittings are not included; their loss coefficients in laminar non-Newtonian flow are much larger than the turbulent Newtonian values."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Generalized Reynolds number for time-independent non-Newtonian liquids (Metzner and Reed, 1955)",
+          "license_status": "method_cited",
+          "note": "Re_MR = ρ·v^(2−n)·d^n / (K·8^(n−1)·((3n+1)/(4n))^n), defined so that laminar flow of a power-law liquid follows f = 64/Re_MR (Darcy) exactly; this is the Rabinowitsch-Mooney solution for τ = K·γ̇ⁿ. A. B. Metzner and J. C. Reed, AIChE Journal 1 (1955) 434. The paper was not read; the laminar result is re-derived in the hand calculations."
+        },
+        {
+          "title": "Turbulent friction factor of power-law liquids in smooth pipes (Dodge and Metzner, 1959)",
+          "license_status": "method_cited",
+          "url": "https://arxiv.org/abs/1009.0968",
+          "note": "1/√f_F = (4/n^0.75)·log10(Re_MR·f_F^(1−n/2)) − 0.4/n^1.2 with the Fanning factor f_F = f/4. For n = 1 it is the Nikuradse-von Kármán smooth pipe law. D. W. Dodge and A. B. Metzner, AIChE Journal 5 (1959) 189. The paper was not read; the equation was checked against the form quoted in K. T. Trinh, 'A general correlation for turbulent friction factors in non-Newtonian fluids' (arXiv 1009.0968, 2010). The data behind it cover n from about 0.36 to 1.0."
+        },
+        {
+          "title": "Laminar-turbulent transition of power-law liquids (Ryan and Johnson, 1959)",
+          "license_status": "method_cited",
+          "note": "Re_c = 6464·n / ((1+3n)²·(1/(2+n))^((2+n)/(1+n))), which gives 2100 for n = 1. N. W. Ryan and M. M. Johnson, AIChE Journal 5 (1959) 433. Written from memory of the formula as given in standard texts; neither the paper nor a text quoting the formula was consulted. It is consistent with their stability parameter Z_c = 808 (6464 = 8 x 808)."
+        }
+      ],
+      "related": [
+        "mechanical/P-304",
+        "mechanical/P-301",
+        "mechanical/P-303"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-325.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-325-power-law-drop",
+      "guidance": "Use this for liquids whose viscosity changes with shear rate and that have no yield stress: polymer solutions, many food products, fine suspensions. You need the power-law constants K and n from viscometer data. For ordinary liquids use P-304; for pastes with a yield stress this is not the right model.",
+      "updated": "2026-12-15T13:13:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-325-V1"
+    },
+    {
       "id": "mechanical/P-328",
       "name": "Recommended pipe velocity and first-pass diameter",
       "version": "1.0.0",
@@ -23636,6 +23879,214 @@
         }
       ],
       "featured_case": "P-330-V1"
+    },
+    {
+      "id": "mechanical/P-331",
+      "name": "Tank drain time through a pipe",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Time for a vertical tank of constant cross-section to drain by gravity from one level to another through an outlet pipe or nozzle with a given total resistance coefficient: t = (2·A_t/a)·√((1+K)/(2g))·(√H₁ − √H₂), with H measured from the liquid surface to the pipe outlet.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "tank_diameter",
+          "description": "Inside diameter of the vertical cylindrical tank. For another constant cross-section give the diameter of the circle with the same area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_t",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D_{t}"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "initial_level",
+          "description": "Liquid level above the tank outlet nozzle at the start.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h_{1}"
+        },
+        {
+          "name": "final_level",
+          "description": "Liquid level above the tank outlet nozzle at the end; 0 drains the tank to the nozzle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_2",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "h_{2}"
+        },
+        {
+          "name": "resistance_coefficient",
+          "description": "Sum of the loss coefficients of the drain line on its own bore: entrance, valves and fittings, and pipe friction f·L/d (mechanical/P-320 gives the total). Do not include the outlet velocity head; it is added here. Use 1/C_d² − 1 for a plain orifice or nozzle (1.69 for C_d = 0.61). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "outlet_drop",
+          "description": "Vertical distance from the tank outlet nozzle down to the open end of the drain pipe, or to the liquid surface it discharges under.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "a drain that discharges at the level of the tank nozzle",
+            "unit": "m"
+          },
+          "symbol_latex": "z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "drain_time",
+          "description": "Time to fall from the initial to the final level.",
+          "unit": "min",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "initial_flow",
+          "description": "Flow at the start.",
+          "unit": "m**3/h",
+          "symbol": "Q_1",
+          "symbol_latex": "Q_{1}"
+        },
+        {
+          "name": "final_flow",
+          "description": "Flow at the end.",
+          "unit": "m**3/h",
+          "symbol": "Q_2",
+          "symbol_latex": "Q_{2}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "initial_velocity",
+          "description": "Velocity in the outlet at the start.",
+          "unit": "m/s",
+          "symbol": "v_1",
+          "symbol_latex": "v_{1}"
+        },
+        {
+          "name": "drained_volume",
+          "description": "Volume drained.",
+          "unit": "m**3",
+          "symbol": "V",
+          "symbol_latex": "V"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "H = h + z",
+          "latex": "H = h + z"
+        },
+        {
+          "text": "v = √(2·g·H/(1 + K))",
+          "latex": "v = \\sqrt{\\frac{2\\,g\\,H}{1 + K}}"
+        },
+        {
+          "text": "t = (2·A_t/a)·√((1 + K)/(2·g))·(√H₁ − √H₂)",
+          "latex": "t = \\frac{2\\,A_t}{a}\\sqrt{\\frac{1 + K}{2\\,g}}\\left(\\sqrt{H_1} - \\sqrt{H_2}\\right)"
+        },
+        {
+          "text": "A_t = π·D_t²/4, a = π·d²/4",
+          "latex": "A_t = \\frac{\\pi\\,D_t^2}{4},\\quad a = \\frac{\\pi\\,d^2}{4}"
+        }
+      ],
+      "assumptions": [
+        "The tank has a constant horizontal cross-section and is much wider than the outlet.",
+        "The pressure above the liquid equals the pressure at the pipe outlet (vented tank, open discharge).",
+        "The resistance coefficient is constant: turbulent flow with a friction factor that does not change as the flow falls.",
+        "The drain line runs full throughout."
+      ],
+      "limitations": [
+        "Horizontal cylinders, spheres and cones have a changing cross-section and need their own integral.",
+        "With a long drop below the tank the line may not stay full (see mechanical/P-330); the head then available is less than assumed.",
+        "At low flow the friction factor rises and laminar flow may set in, so the end of the draining is slower than calculated.",
+        "A closed tank drawing a vacuum, or one under gas pressure, is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Quasi-steady gravity draining: energy equation integrated over the falling level",
+          "license_status": "own_derivation",
+          "note": "At each instant the head H above the outlet is used up by the outlet velocity head and the losses, H = (1 + K)·v²/(2g). With −A_t·dH/dt = a·v and constant K this integrates to t = (2·A_t/a)·√((1+K)/(2g))·(√H₁ − √H₂). With K = 0 it is Torricelli's result; a sharp-edged orifice with discharge coefficient C_d corresponds to K = 1/C_d² − 1."
+        }
+      ],
+      "related": [
+        "mechanical/P-335",
+        "mechanical/P-320",
+        "mechanical/P-330"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-331.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-331-tank-drain-time",
+      "guidance": "Use this to estimate how long a vented vertical tank takes to drain by gravity through its outlet line. Give the tank diameter, the outlet bore, the start and end levels above the nozzle and the total loss coefficient of the drain line. Add the outlet drop when the pipe ends below the tank.",
+      "updated": "2026-12-15T13:13:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-331-V1"
     },
     {
       "id": "mechanical/P-335",
@@ -39118,6 +39569,159 @@
         }
       ],
       "featured_case": "P-805-V1"
+    },
+    {
+      "id": "mechanical/P-807",
+      "name": "Critical radius of insulation",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Critical radius of insulation on a cylinder, r_c = k/h. On a pipe, tube or wire smaller than this, adding insulation first increases the heat flow, because the larger surface outweighs the added resistance. Gives the critical diameter, the largest increase in heat flow and the thickness at which the heat flow is back to the bare value.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "insulation_conductivity",
+          "description": "Thermal conductivity of the insulation or covering. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 5.0,
+            "unit": "W/(m*K)",
+            "reason": "insulation and plastic coverings lie well below 1 W/(m·K); check the unit."
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "surface_coefficient",
+          "description": "Combined convection and radiation coefficient at the outer surface (mechanical/P-801 and P-802 report it; still indoor air gives roughly 5 to 12 W/(m²·K)). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the bare pipe, tube or wire. Leave out to get only the critical diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "critical_diameter",
+          "description": "Outside diameter of insulation at which the heat flow peaks.",
+          "unit": "mm",
+          "symbol": "D_c",
+          "symbol_latex": "D_{c}"
+        },
+        {
+          "name": "critical_thickness",
+          "description": "Insulation thickness that gives the peak heat flow; 0 when the pipe is already larger than the critical diameter.",
+          "unit": "mm",
+          "symbol": "s_c",
+          "symbol_latex": "s_{c}"
+        },
+        {
+          "name": "maximum_heat_loss_ratio",
+          "description": "Peak heat flow divided by the heat flow of the bare pipe.",
+          "unit": "1",
+          "symbol": "q_max/q_0",
+          "symbol_latex": "q_{max}/q_0"
+        },
+        {
+          "name": "break_even_thickness",
+          "description": "Thickness at which the heat flow is back to the bare value; thicker insulation saves heat.",
+          "unit": "mm",
+          "symbol": "s_e",
+          "symbol_latex": "s_{e}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "r_c = k/h, D_c = 2·k/h",
+          "latex": "r_c = \\frac{k}{h},\\quad D_c = \\frac{2\\,k}{h}"
+        },
+        {
+          "text": "R(r) = ln(r/r₀)/(2·π·k) + 1/(2·π·r·h)",
+          "latex": "R(r) = \\frac{\\ln(r/r_0)}{2\\,\\pi\\,k} + \\frac{1}{2\\,\\pi\\,r\\,h}"
+        },
+        {
+          "text": "q_max/q_0 = R(r₀)/R(r_c)",
+          "latex": "\\frac{q_{max}}{q_0} = \\frac{R(r_0)}{R(r_c)}"
+        },
+        {
+          "text": "R(r₀ + s_e) = R(r₀), with r₀ + s_e > r_c",
+          "latex": "R(r_0 + s_e) = R(r_0),\\quad r_0 + s_e > r_c"
+        }
+      ],
+      "assumptions": [
+        "The surface coefficient is the same for the bare and the insulated cylinder.",
+        "The bare surface is at the fluid temperature; pipe wall and inside film have no resistance.",
+        "Steady state, constant conductivity."
+      ],
+      "limitations": [
+        "The surface coefficient really falls as the diameter grows and changes with surface temperature and emissivity, so this is a screening result; compare mechanical/P-801 with P-802 for a full calculation.",
+        "For a sphere the critical radius is 2·k/h, which this calculation does not give.",
+        "With common insulation in still air the critical diameter is about 10 mm or less, so the effect matters for instrument tubing, tracing tube and electric wire, not for process pipe."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Critical radius of insulation for a cylinder, r_c = k/h",
+          "license_status": "public_domain",
+          "note": "Per unit length the resistance of an insulated cylinder is ln(r/r₀)/(2πk) + 1/(2π·r·h). Its derivative with respect to r is zero at r = k/h, where the resistance is a minimum and the heat flow a maximum. A standard heat transfer textbook result, derived here from the two resistances; the surface coefficient is taken as constant."
+        }
+      ],
+      "related": [
+        "mechanical/P-802",
+        "mechanical/P-801",
+        "mechanical/P-804"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-807.yaml"
+      },
+      "group": "insulation",
+      "slug": "p-807-critical-insulation-radius",
+      "guidance": "Use this when insulating small tubing, tracing tube or wire, to see whether a thin layer would raise the heat loss instead of lowering it. Give the conductivity of the covering and the outside surface coefficient; add the tube diameter to get the thickness beyond which insulation starts to save heat.",
+      "updated": "2026-12-15T13:13:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-807-V1"
     },
     {
       "id": "mechanical/P-808",

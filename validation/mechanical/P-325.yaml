@@ -1,0 +1,98 @@
+calculation: mechanical/P-325
+cases:
+  - id: P-325-V1
+    title: Laminar flow of a shear-thinning liquid, checked against the direct laminar solution
+    kind: hand_calculation
+    source: >-
+      10 m³/h in a 52.5 mm bore, v = 1.283184 m/s; K = 2.0 Pa·sⁿ, n = 0.5, ρ = 1050 kg/m³.
+      Re_MR = 1050 x 1.283184^1.5 x 0.0525^0.5 / (2.0 x 8^-0.5 x 1.25^0.5) = 442.346, below Re_c = 2381.36,
+      so f = 64/442.346 = 0.144683 and Δp = f·(100/0.0525)·ρv²/2 = 238.229 kPa. Independent check from the
+      Rabinowitsch-Mooney wall shear rate: γ̇_w = (8v/d)·(3n+1)/(4n) = 244.416 1/s, τ_w = K·γ̇_wⁿ = 31.2676 Pa,
+      Δp = 4·L·τ_w/d = 238.229 kPa.
+    inputs:
+      volumetric_flow: {value: 10, unit: m**3/h}
+      inside_diameter: {value: 52.5, unit: mm}
+      length: {value: 100, unit: m}
+      density: {value: 1050, unit: kg/m**3}
+      consistency_index: {value: 2.0, unit: Pa*s}
+      flow_behaviour_index: {value: 0.5, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        pressure_drop: {value: 238.229, unit: kPa, rel_tol: 1.0e-5}
+        generalized_reynolds_number: {value: 442.346, unit: "1", rel_tol: 1.0e-5}
+        critical_reynolds_number: {value: 2381.36, unit: "1", rel_tol: 1.0e-5}
+        friction_factor: {value: 0.144683, unit: "1", rel_tol: 1.0e-5}
+        wall_shear_rate: {value: 244.416, unit: 1/s, rel_tol: 1.0e-5}
+        apparent_viscosity: {value: 127.928, unit: mPa*s, rel_tol: 1.0e-5}
+  - id: P-325-V2
+    title: Turbulent flow of a shear-thinning liquid
+    kind: hand_calculation
+    source: >-
+      60 m³/h in a 77.9 mm bore, v = 3.496906 m/s; K = 0.3 Pa·sⁿ, n = 0.6, ρ = 1050 kg/m³. Re_MR = 9145.68,
+      above Re_c = 2337.05. The Dodge-Metzner equation solved with an independent root finder gives
+      f_F = 0.00567207, Darcy f = 0.0226883, and Δp = 186.978 kPa over 100 m.
+    inputs:
+      volumetric_flow: {value: 60, unit: m**3/h}
+      inside_diameter: {value: 77.9, unit: mm}
+      length: {value: 100, unit: m}
+      density: {value: 1050, unit: kg/m**3}
+      consistency_index: {value: 0.3, unit: Pa*s}
+      flow_behaviour_index: {value: 0.6, unit: "1"}
+    expect:
+      warnings: [smooth_pipe_only]
+      results:
+        pressure_drop: {value: 186.978, unit: kPa, rel_tol: 1.0e-5}
+        generalized_reynolds_number: {value: 9145.68, unit: "1", rel_tol: 1.0e-5}
+        friction_factor: {value: 0.0226883, unit: "1", rel_tol: 1.0e-5}
+  - id: P-325-C1
+    title: Newtonian limit n = 1 compared with the smooth-pipe Colebrook value
+    kind: cross_check
+    source: >-
+      Water at 20 °C (K = 0.001002 Pa·s, n = 1, ρ = 998.2 kg/m³), 20 m³/h in a 52.5 mm bore: Re_MR reduces to
+      the ordinary Reynolds number 134 223. The Dodge-Metzner equation then is the Nikuradse smooth-pipe law
+      and gives f = 0.016943; the Colebrook equation with zero roughness (fluids library, friction_factor)
+      gives 0.016932, within 0.1 %.
+    inputs:
+      volumetric_flow: {value: 20, unit: m**3/h}
+      inside_diameter: {value: 52.5, unit: mm}
+      length: {value: 10, unit: m}
+      density: {value: 998.2, unit: kg/m**3}
+      consistency_index: {value: 0.001002, unit: Pa*s}
+      flow_behaviour_index: {value: 1.0, unit: "1"}
+    expect:
+      results:
+        generalized_reynolds_number: {value: 134223, unit: "1", rel_tol: 1.0e-5}
+        friction_factor: {value: 0.016932, unit: "1", rel_tol: 2.0e-3}
+        critical_reynolds_number: {value: 2099.25, unit: "1", rel_tol: 1.0e-5}
+  - id: P-325-B1
+    title: Laminar flow close below the transition value
+    kind: boundary
+    source: >-
+      4.2 m³/h in a 52.5 mm bore, v = 0.538937 m/s; K = 0.05 Pa·sⁿ, n = 0.7, ρ = 1000 kg/m³. Re_MR = 1977.54 is
+      below Re_c = 2280.25, so the laminar law applies: f = 64/1977.54 = 0.0323634, Δp = 8.95244 kPa over 100 m.
+    inputs:
+      volumetric_flow: {value: 4.2, unit: m**3/h}
+      inside_diameter: {value: 52.5, unit: mm}
+      length: {value: 100, unit: m}
+      density: {value: 1000, unit: kg/m**3}
+      consistency_index: {value: 0.05, unit: Pa*s}
+      flow_behaviour_index: {value: 0.7, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        pressure_drop: {value: 8.95244, unit: kPa, rel_tol: 1.0e-5}
+        friction_factor: {value: 0.0323634, unit: "1", rel_tol: 1.0e-5}
+        critical_reynolds_number: {value: 2280.25, unit: "1", rel_tol: 1.0e-5}
+  - id: P-325-R1
+    title: Flow behaviour index below the supported range
+    kind: reject
+    source: n = 0.05 is below the 0.1 this calculation accepts; such liquids usually have a yield stress.
+    inputs:
+      volumetric_flow: {value: 10, unit: m**3/h}
+      inside_diameter: {value: 52.5, unit: mm}
+      length: {value: 100, unit: m}
+      density: {value: 1050, unit: kg/m**3}
+      consistency_index: {value: 2.0, unit: Pa*s}
+      flow_behaviour_index: {value: 0.05, unit: "1"}
+    expect_error: out_of_scope

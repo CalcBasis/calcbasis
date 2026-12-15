@@ -1,0 +1,88 @@
+calculation: mechanical/P-331
+cases:
+  - id: P-331-V1
+    title: 3 m tank draining from 4 m to 0.5 m through a 2 inch line
+    kind: hand_calculation
+    source: >-
+      A_t = π·3²/4 = 7.06858 m², a = π·0.0525²/4 = 0.00216475 m², K = 3.5. √(2g/(1+K)) = √(19.6133/4.5) = 2.08770.
+      t = 2·A_t/(a·2.08770)·(√4 − √0.5) = 4044.34 s = 67.4056 min. Initial velocity 2.08770·√4 = 4.17541 m/s,
+      initial flow 32.5394 m³/h, final flow 11.5044 m³/h. A step-by-step numerical integration of the level
+      (0.05 s steps) gives 67.406 min.
+    inputs:
+      tank_diameter: {value: 3, unit: m}
+      inside_diameter: {value: 52.5, unit: mm}
+      initial_level: {value: 4, unit: m}
+      final_level: {value: 0.5, unit: m}
+      resistance_coefficient: {value: 3.5, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        drain_time: {value: 67.4056, unit: min, rel_tol: 1.0e-5}
+        initial_flow: {value: 32.5394, unit: m**3/h, rel_tol: 1.0e-5}
+        final_flow: {value: 11.5044, unit: m**3/h, rel_tol: 1.0e-5}
+        initial_velocity: {value: 4.17541, unit: m/s, rel_tol: 1.0e-5}
+        drained_volume: {value: 24.7400, unit: m**3, rel_tol: 1.0e-5}
+  - id: P-331-V2
+    title: Same tank with the drain pipe ending 2 m below the nozzle
+    kind: hand_calculation
+    source: >-
+      As V1 with z = 2 m: H₁ = 6 m, H₂ = 2.5 m. t = 2·A_t/(a·2.08770)·(√6 − √2.5) = 45.2719 min; initial flow
+      39.8525 m³/h, final flow 25.7247 m³/h.
+    inputs:
+      tank_diameter: {value: 3, unit: m}
+      inside_diameter: {value: 52.5, unit: mm}
+      initial_level: {value: 4, unit: m}
+      final_level: {value: 0.5, unit: m}
+      resistance_coefficient: {value: 3.5, unit: "1"}
+      outlet_drop: {value: 2, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        drain_time: {value: 45.2719, unit: min, rel_tol: 1.0e-5}
+        initial_flow: {value: 39.8525, unit: m**3/h, rel_tol: 1.0e-5}
+        final_flow: {value: 25.7247, unit: m**3/h, rel_tol: 1.0e-5}
+  - id: P-331-V3
+    title: Frictionless outlet reduces to Torricelli's efflux time
+    kind: hand_calculation
+    source: >-
+      K = 0: t = (A_t/a)·√(2/g)·(√H₁ − √H₂) = (7.06858/0.00216475)·0.451601·(2 − 0.707107) = 1906.52 s
+      = 31.7753 min.
+    inputs:
+      tank_diameter: {value: 3, unit: m}
+      inside_diameter: {value: 52.5, unit: mm}
+      initial_level: {value: 4, unit: m}
+      final_level: {value: 0.5, unit: m}
+      resistance_coefficient: {value: 0, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        drain_time: {value: 31.7753, unit: min, rel_tol: 1.0e-5}
+  - id: P-331-B1
+    title: Draining completely through a sharp-edged orifice
+    kind: boundary
+    source: >-
+      2 m tank, 50 mm orifice with C_d = 0.61, so K = 1/0.61² − 1 = 1.68745; from 3 m to empty.
+      t = 2·A_t·√H₁/(C_d·a·√(2g)) = 2 x 3.14159 x 1.73205/(0.61 x 0.00196350 x 4.42869) = 2051.66 s = 34.1943 min.
+      The final head is zero, so the low-head warning is given.
+    inputs:
+      tank_diameter: {value: 2, unit: m}
+      inside_diameter: {value: 50, unit: mm}
+      initial_level: {value: 3, unit: m}
+      final_level: {value: 0, unit: m}
+      resistance_coefficient: {value: 1.68745, unit: "1"}
+    expect:
+      warnings: [low_final_head]
+      results:
+        drain_time: {value: 34.1943, unit: min, rel_tol: 1.0e-5}
+        final_flow: {value: 0, unit: m**3/h, abs_tol: 1.0e-9}
+  - id: P-331-R1
+    title: Final level above the initial level
+    kind: reject
+    source: The level cannot rise while draining; the inputs are refused.
+    inputs:
+      tank_diameter: {value: 3, unit: m}
+      inside_diameter: {value: 52.5, unit: mm}
+      initial_level: {value: 1, unit: m}
+      final_level: {value: 2, unit: m}
+      resistance_coefficient: {value: 3.5, unit: "1"}
+    expect_error: invalid_value

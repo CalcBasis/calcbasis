@@ -1,0 +1,74 @@
+calculation: mechanical/P-807
+cases:
+  - id: P-807-V1
+    title: 6 mm instrument tube with a covering of k = 0.04 W/(m·K)
+    kind: hand_calculation
+    source: >-
+      r_c = k/h = 0.04/8 = 5 mm, D_c = 10 mm; the 6 mm tube (r₀ = 3 mm) is below it. Critical thickness
+      5 − 3 = 2 mm. R(r₀) = 1/(2π·0.003·8) = 6.63146 K·m/W; R(r_c) = ln(5/3)/(2π·0.04) + 1/(2π·0.005·8)
+      = 2.03252 + 3.97887 = 6.01139, ratio 1.10315. Solving R(r) = R(r₀) beyond r_c with an independent root
+      finder gives r = 9.2523 mm, a break-even thickness of 6.2523 mm.
+    inputs:
+      insulation_conductivity: {value: 0.04, unit: W/(m*K)}
+      surface_coefficient: {value: 8, unit: W/(m**2*K)}
+      outside_diameter: {value: 6, unit: mm}
+    expect:
+      warnings: [insulation_increases_heat_loss]
+      results:
+        critical_diameter: {value: 10.0, unit: mm, rel_tol: 1.0e-9}
+        critical_thickness: {value: 2.0, unit: mm, rel_tol: 1.0e-9}
+        maximum_heat_loss_ratio: {value: 1.10315, unit: "1", rel_tol: 1.0e-5}
+        break_even_thickness: {value: 6.25231, unit: mm, rel_tol: 1.0e-5}
+  - id: P-807-V2
+    title: Plastic jacket on quarter-inch tube
+    kind: hand_calculation
+    source: >-
+      k = 0.15 W/(m·K), h = 10 W/(m²·K): D_c = 2 x 0.15/10 = 30 mm. For a 6.35 mm tube the critical thickness is
+      15 − 3.175 = 11.825 mm and the peak heat flow is 1.85072 times the bare value; the heat flow does not
+      return to the bare value until the jacket is 339.200 mm thick.
+    inputs:
+      insulation_conductivity: {value: 0.15, unit: W/(m*K)}
+      surface_coefficient: {value: 10, unit: W/(m**2*K)}
+      outside_diameter: {value: 6.35, unit: mm}
+    expect:
+      warnings: [insulation_increases_heat_loss]
+      results:
+        critical_diameter: {value: 30.0, unit: mm, rel_tol: 1.0e-9}
+        critical_thickness: {value: 11.825, unit: mm, rel_tol: 1.0e-9}
+        maximum_heat_loss_ratio: {value: 1.85072, unit: "1", rel_tol: 1.0e-5}
+        break_even_thickness: {value: 339.200, unit: mm, rel_tol: 1.0e-5}
+  - id: P-807-V3
+    title: Critical diameter only
+    kind: hand_calculation
+    source: D_c = 2·k/h = 2 x 0.04/8 = 0.010 m.
+    inputs:
+      insulation_conductivity: {value: 0.04, unit: W/(m*K)}
+      surface_coefficient: {value: 8, unit: W/(m**2*K)}
+    expect:
+      no_warnings: true
+      results:
+        critical_diameter: {value: 10.0, unit: mm, rel_tol: 1.0e-9}
+  - id: P-807-B1
+    title: Process pipe larger than the critical diameter
+    kind: boundary
+    source: >-
+      A 60.3 mm pipe is far above D_c = 10 mm, so any insulation reduces the heat flow: critical and break-even
+      thickness are 0 and the ratio is 1.
+    inputs:
+      insulation_conductivity: {value: 0.04, unit: W/(m*K)}
+      surface_coefficient: {value: 8, unit: W/(m**2*K)}
+      outside_diameter: {value: 60.3, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        critical_thickness: {value: 0, unit: mm, abs_tol: 1.0e-12}
+        maximum_heat_loss_ratio: {value: 1.0, unit: "1", rel_tol: 1.0e-12}
+        break_even_thickness: {value: 0, unit: mm, abs_tol: 1.0e-12}
+  - id: P-807-R1
+    title: Zero surface coefficient
+    kind: reject
+    source: With h = 0 no heat leaves the surface and the critical radius is undefined.
+    inputs:
+      insulation_conductivity: {value: 0.04, unit: W/(m*K)}
+      surface_coefficient: {value: 0, unit: W/(m**2*K)}
+    expect_error: out_of_scope
