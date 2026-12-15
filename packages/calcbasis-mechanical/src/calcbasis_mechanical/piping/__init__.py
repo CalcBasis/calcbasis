@@ -90,6 +90,7 @@ from . import (  # noqa: F401
     p342_pumps_series_parallel,
     p344_pump_minimum_flow,
     p345_acceleration_head,
+    p346_pump_intake_submergence,
     p401_gas_density_flow,
     p402_gas_compressibility_factor,
     p403_gas_viscosity,
@@ -183,6 +184,7 @@ from . import (  # noqa: F401
     p914_relief_outlet_back_pressure,
     p915_relief_reaction_force,
     p916_tank_venting,
+    p917_depressuring_orifice,
     p918_flare_header_back_pressure,
     p919_flare_radiation_stack_height,
 )

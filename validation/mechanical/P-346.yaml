@@ -1,0 +1,52 @@
+calculation: mechanical/P-346
+cases:
+  - id: P-346-V1
+    title: 1000 m³/h into a 600 mm suction bell
+    kind: hand_calculation
+    source: >-
+      V = (1000/3600)/(π/4 x 0.6²) = 0.27778/0.28274 = 0.98244 m/s. F_D = 0.98244/√(9.80665 x 0.6) =
+      0.98244/2.42569 = 0.40501. S = 0.6 x (1 + 2.3 x 0.40501) = 0.6 x 1.93153 = 1.1589 m. With 1.0 m available
+      the ratio is 0.8629, below 1.
+    inputs:
+      volumetric_flow: {value: 1000, unit: m**3/h}
+      inlet_diameter: {value: 600, unit: mm}
+      available_submergence: {value: 1.0, unit: m}
+    expect:
+      warnings: [submergence_below_minimum]
+      results:
+        inlet_velocity: {value: 0.9824379, unit: m/s, rel_tol: 1.0e-6}
+        froude_number: {value: 0.4050132, rel_tol: 1.0e-6}
+        minimum_submergence: {value: 1.1589182, unit: m, rel_tol: 1.0e-6}
+        submergence_ratio: {value: 0.8628737, rel_tol: 1.0e-6}
+  - id: P-346-V2
+    title: Same bell with 1.5 m of liquid above it
+    kind: hand_calculation
+    source: The minimum stays 1.1589 m; 1.5/1.1589 = 1.2943, so the level is adequate.
+    inputs:
+      volumetric_flow: {value: 1000, unit: m**3/h}
+      inlet_diameter: {value: 600, unit: mm}
+      available_submergence: {value: 1.5, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        minimum_submergence: {value: 1.1589182, unit: m, rel_tol: 1.0e-6}
+        submergence_ratio: {value: 1.2943105, rel_tol: 1.0e-6}
+  - id: P-346-B1
+    title: Very small flow
+    kind: boundary
+    source: As the flow goes to zero the Froude number vanishes and the minimum submergence tends to one diameter.
+    inputs:
+      volumetric_flow: {value: 0.001, unit: m**3/h}
+      inlet_diameter: {value: 600, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        minimum_submergence: {value: 0.6, unit: m, rel_tol: 1.0e-5}
+  - id: P-346-R1
+    title: Zero inlet diameter
+    kind: reject
+    source: The inlet diameter must be positive.
+    inputs:
+      volumetric_flow: {value: 1000, unit: m**3/h}
+      inlet_diameter: {value: 0, unit: mm}
+    expect_error: out_of_scope

@@ -3074,6 +3074,20 @@ PIPING = {
             r"Q_{min} = \frac{P}{\rho\,c_p\,\Delta T_{allow}}",
         ],
     },
+    "mechanical/P-346": {
+        "group": "liquid-flow",
+        "slug": "p-346-pump-intake-submergence",
+        "guidance": (
+            "Use this to set the lowest operating level of a sump, tank or basin a pump draws from, so that "
+            "it does not pull air through surface vortices. Enter the largest flow. Check NPSH separately; "
+            "the higher level of the two governs."
+        ),
+        "formulas_latex": [
+            r"V = \frac{4 Q}{\pi D^2}",
+            r"F_D = \frac{V}{\sqrt{g D}}",
+            r"S = D\,(1 + 2.3\,F_D)",
+        ],
+    },
     "mechanical/P-345": {
         "group": "liquid-flow",
         "slug": "p-345-pump-acceleration-head",
@@ -4850,6 +4864,22 @@ PIPING = {
             r"v_e = \sqrt{\frac{2\,k\,R\,T_0}{(k + 1)\,M}}, \quad p_e = \frac{W}{A}\sqrt{\frac{2\,R\,T_0}{k\,(k + 1)\,M}} \quad \text{(sonic exit)}",
             r"\frac{W}{A} = \frac{p_{\mathrm{atm}}\,M\,v_e}{R\,T_e}, \quad T_e = T_0 - \frac{v_e^2\,(k - 1)\,M}{2\,k\,R} \quad \text{(subsonic exit)}",
             r"F_d = DLF\cdot F",
+        ],
+    },
+    "mechanical/P-917": {
+        "group": "pressure-relief",
+        "slug": "p-917-depressuring-orifice",
+        "guidance": (
+            "Use this for a first size of the restriction orifice downstream of a blowdown valve and for the "
+            "peak flow it sends to the flare. It treats a gas-only section at constant temperature. Sections "
+            "with liquid, and the low temperatures of blowdown, need a dynamic simulation."
+        ),
+        "formulas_latex": [
+            r"\Gamma = \left(\frac{2}{k + 1}\right)^{\frac{k + 1}{2 (k - 1)}}",
+            r"A = \frac{V \ln(p_0/p_1)}{C_d\,\Gamma\,\sqrt{k Z R T / M}\;t}",
+            r"W_0 = C_d\,A\,p_0\,\Gamma\,\sqrt{\frac{k M}{Z R T}}",
+            r"m_0 = \frac{p_0 V M}{Z R T}",
+            r"p(t) = p_0\,e^{-t/t_c},\quad t_c = \frac{t}{\ln(p_0/p_1)}",
         ],
     },
     "mechanical/P-919": {

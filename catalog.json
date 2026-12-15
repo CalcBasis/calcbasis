@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 274,
+    "available": 276,
     "hosted": 35,
     "planned": 0
   },
@@ -33903,6 +33903,158 @@
       "featured_case": "P-345-V1"
     },
     {
+      "id": "mechanical/P-346",
+      "name": "Pump intake minimum submergence",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Minimum liquid depth above a pump suction bell or pipe inlet that keeps strong air-drawing surface vortices away, from the inlet Froude number by the ANSI/HI 9.8 relation, with a check of the available submergence.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "volumetric_flow",
+          "description": "Highest flow through this inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "inlet_diameter",
+          "description": "Outside diameter of the suction bell, or inside diameter of a plain pipe inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "available_submergence",
+          "description": "Depth of the lowest operating liquid level above the inlet. Optional: when given it is compared with the minimum.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "S_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_submergence",
+          "description": "Minimum depth of liquid above the inlet.",
+          "unit": "m",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "submergence_ratio",
+          "description": "Available submergence divided by the minimum.",
+          "unit": "",
+          "symbol": "S_a/S",
+          "symbol_latex": "S_{\\mathrm{a/S}}"
+        },
+        {
+          "name": "inlet_velocity",
+          "description": "Velocity through the area of the inlet diameter.",
+          "unit": "m/s",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "froude_number",
+          "description": "Froude number of the inlet.",
+          "unit": "",
+          "symbol": "F_D",
+          "symbol_latex": "F_{D}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V = 4·Q/(π·D²)",
+          "latex": "V = \\frac{4 Q}{\\pi D^2}"
+        },
+        {
+          "text": "F_D = V/√(g·D)",
+          "latex": "F_D = \\frac{V}{\\sqrt{g D}}"
+        },
+        {
+          "text": "S = D·(1 + 2.3·F_D)",
+          "latex": "S = D\\,(1 + 2.3\\,F_D)"
+        }
+      ],
+      "assumptions": [
+        "Clear liquid with a free surface and an approach flow that is reasonably uniform, as the standard's intake geometries provide.",
+        "The submergence is measured to the inlet plane of a bell facing down, or to the centre of a side or upward-facing inlet."
+      ],
+      "limitations": [
+        "This guards against surface vortices only. The level must also satisfy the pump's NPSH required (mechanical/P-337); the higher of the two governs.",
+        "Poor approach flow, swirl or nearby walls can cause vortices at greater depth; the standard's sump dimensions or a model test deal with those.",
+        "Vortex suppressors and other devices that allow less submergence are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/HI 9.8, Rotodynamic pumps for pump intake design: minimum submergence (after Hecker, 1987)",
+          "license_status": "method_cited",
+          "note": "S = D·(1 + 2.3·F_D) with F_D = V/√(g·D), V being the flow divided by the area of the diameter D, and S measured from the free surface to the plane of the inlet (to the centre of entry for a side inlet). The standard was not read; the two equations and the definitions of D, V and S were checked against the Hydraulic Institute's own online summary (datatool.pumps.org, pump fundamentals, submergence). The inlet velocity ranges the standard recommends are not reproduced here."
+        }
+      ],
+      "related": [
+        "mechanical/P-337",
+        "mechanical/P-344",
+        "mechanical/P-330"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-346.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-346-pump-intake-submergence",
+      "guidance": "Use this to set the lowest operating level of a sump, tank or basin a pump draws from, so that it does not pull air through surface vortices. Enter the largest flow. Check NPSH separately; the higher level of the two governs.",
+      "updated": "2026-12-15T21:15:30+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 132,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/132"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-346-V1"
+    },
+    {
       "id": "mechanical/P-401",
       "name": "Gas density and flow at actual, standard and normal conditions",
       "version": "1.0.0",
@@ -57379,6 +57531,294 @@
       "featured_case": "P-916-V1"
     },
     {
+      "id": "mechanical/P-917",
+      "name": "Emergency depressuring orifice",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Restriction orifice area that lets a gas-filled section fall from its initial pressure to a target pressure in a given time, by choked flow at constant temperature, with the peak flow to the flare at the start of depressuring.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "volume",
+          "description": "Gas volume of the isolated section: vessels and piping between the shutdown valves, less any liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "initial_pressure",
+          "description": "Absolute pressure when depressuring starts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_0",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{0}"
+        },
+        {
+          "name": "final_pressure",
+          "description": "Absolute pressure to be reached. No default: the target comes from the project's depressuring basis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "depressuring_time",
+          "description": "Time allowed to reach the final pressure. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "temperature",
+          "description": "Gas temperature at flowing conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas (air 28.96, nitrogen 28.01, methane 16.04, steam 18.02, hydrogen 2.016, carbon dioxide 44.01 g/mol). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "compressibility_factor",
+          "description": "Compressibility factor Z at flowing conditions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.2,
+            "soft_max": 1.5,
+            "unit": "1",
+            "reason": "Z of common gases lies between about 0.2 and 1.5; check the value."
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal gas; within about 2 % for air and nitrogen up to 2 MPa at ambient temperature, but natural gas, carbon dioxide and steam near saturation need a real Z",
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "Ratio of specific heats k = cp/cv (isentropic exponent) at flowing conditions: about 1.40 for air, nitrogen and hydrogen, 1.31 for methane, 1.30 for steam and carbon dioxide. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.67,
+            "unit": "1",
+            "reason": "1.67 is the value of a monatomic ideal gas, the highest that occurs."
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "discharge_coefficient",
+          "description": "Discharge coefficient of the orifice in choked gas flow, from the maker or the project standard. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "soft_min": 0.6,
+            "soft_max": 0.9,
+            "unit": "1",
+            "reason": "Thick and thin restriction plates in choked gas service lie in this range."
+          },
+          "symbol_latex": "C_{d}"
+        },
+        {
+          "name": "back_pressure",
+          "description": "Absolute pressure downstream of the orifice during blowdown, used to check that the flow stays choked. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_b",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{b}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "orifice_area",
+          "description": "Flow area of the restriction orifice.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "orifice_diameter",
+          "description": "Diameter of a single round orifice of that area.",
+          "unit": "mm",
+          "symbol": "d_o",
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "peak_mass_flow",
+          "description": "Flow at the start of depressuring, the load on the flare.",
+          "unit": "kg/h",
+          "symbol": "W_0",
+          "symbol_latex": "W_{0}"
+        },
+        {
+          "name": "initial_inventory",
+          "description": "Mass of gas in the section at the start.",
+          "unit": "kg",
+          "symbol": "m_0",
+          "symbol_latex": "m_{0}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "time_constant",
+          "description": "Time for the pressure to fall by a factor e.",
+          "unit": "s",
+          "symbol": "t_c",
+          "symbol_latex": "t_{c}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Γ = (2/(k + 1))^((k + 1)/(2·(k − 1)))",
+          "latex": "\\Gamma = \\left(\\frac{2}{k + 1}\\right)^{\\frac{k + 1}{2 (k - 1)}}"
+        },
+        {
+          "text": "A = V·ln(p_0/p_1)/(C_d·Γ·√(k·Z·R·T/M)·t)",
+          "latex": "A = \\frac{V \\ln(p_0/p_1)}{C_d\\,\\Gamma\\,\\sqrt{k Z R T / M}\\;t}"
+        },
+        {
+          "text": "W_0 = C_d·A·p_0·Γ·√(k·M/(Z·R·T))",
+          "latex": "W_0 = C_d\\,A\\,p_0\\,\\Gamma\\,\\sqrt{\\frac{k M}{Z R T}}"
+        },
+        {
+          "text": "m_0 = p_0·V·M/(Z·R·T)",
+          "latex": "m_0 = \\frac{p_0 V M}{Z R T}"
+        },
+        {
+          "text": "p(t) = p_0·exp(−t/t_c), t_c = t/ln(p_0/p_1)",
+          "latex": "p(t) = p_0\\,e^{-t/t_c},\\quad t_c = \\frac{t}{\\ln(p_0/p_1)}"
+        }
+      ],
+      "assumptions": [
+        "Gas only, at constant temperature and constant Z, k and molar mass during the blowdown.",
+        "The orifice is the only restriction and stays choked; the blowdown valve and piping are much larger.",
+        "No gas enters the section during depressuring."
+      ],
+      "limitations": [
+        "Vapour generated by fire heat input and by liquid flashing as the pressure falls is not added; sections holding liquid need a dynamic simulation.",
+        "The low metal temperatures reached during blowdown, which often govern material selection, are not calculated.",
+        "Z and k change markedly over a large pressure range for hydrocarbon gas; check with values at both ends."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Blowdown of a gas volume through a choked orifice at constant temperature",
+          "license_status": "own_derivation",
+          "note": "Inventory m = p·V·M/(Z·R·T); choked flow W = C_d·A·p·Γ·√(k·M/(Z·R·T)) with Γ = (2/(k+1))^((k+1)/(2(k−1))). With T and Z constant, dp/p = −dt/t_c with t_c = V/(C_d·A·Γ·√(k·Z·R·T/M)), so p falls exponentially and A = V·ln(p_0/p_1)/(C_d·Γ·√(k·Z·R·T/M)·t). A real section cools as it expands, which makes the pressure fall faster for the same orifice, so the constant-temperature area is on the large side; the peak flow at the start does not depend on this."
+        },
+        {
+          "title": "API Standard 521: vapour depressuring systems",
+          "license_status": "method_cited",
+          "note": "Source of the practice of reducing the pressure of equipment exposed to fire to a fraction of its design pressure within a set time, commonly quoted as 50 % of design pressure or 690 kPa gauge within 15 minutes for thicker-walled vessels. Quoted from general knowledge of the standard, not read; the pressures and the time are therefore inputs without defaults. The standard also asks for vapour generated by fire and by flashing liquid to be added, which this calculation does not do."
+        }
+      ],
+      "related": [
+        "mechanical/P-408",
+        "mechanical/P-909",
+        "mechanical/P-910",
+        "mechanical/P-918",
+        "mechanical/P-316"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-917.yaml"
+      },
+      "group": "pressure-relief",
+      "slug": "p-917-depressuring-orifice",
+      "guidance": "Use this for a first size of the restriction orifice downstream of a blowdown valve and for the peak flow it sends to the flare. It treats a gas-only section at constant temperature. Sections with liquid, and the low temperatures of blowdown, need a dynamic simulation.",
+      "updated": "2026-12-15T21:15:30+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 132,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/132"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-917-V1"
+    },
+    {
       "id": "mechanical/P-918",
       "name": "Flare header back pressure and Mach number",
       "version": "1.0.0",
@@ -57950,7 +58390,7 @@
       "group": "pressure-relief",
       "slug": "p-919-flare-radiation-stack-height",
       "guidance": "Use this for a first estimate of flare stack height or of the radiation at a given spot. Take the flame length and wind deflection from the standard's figures or the flare maker first. Near the flame the point-source method is too severe; ask the maker for a detailed model.",
-      "updated": "2026-12-15T21:03:46+00:00",
+      "updated": "2026-12-15T21:12:40+00:00",
       "changes": [
         {
           "version": "1.0.0",
