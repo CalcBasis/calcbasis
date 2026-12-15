@@ -60,6 +60,8 @@ Tier `open` · version 1.0.0 · engineering review pending
 
 Basic dimensions of an ISO metric (M) 60° thread from nominal diameter and pitch: pitch diameter d2, minor diameter d1, root diameter d3 and the nominal tensile stress area As used for bolt stress calculations. Not for unified inch (UN), trapezoidal or pipe threads.
 
+When to use: Start here for any ISO metric thread: it gives the pitch, pitch and root diameters and the tensile stress area that the other bolt calculations ask for. Give the pitch for a fine thread; without it the coarse pitch is used. For inch threads (UNC, UNF) use mechanical/B-15 instead.
+
 **Inputs**
 
 | Name | Unit | Required | Limits | Description |
@@ -121,6 +123,8 @@ Related: `mechanical/B-02-long`, `mechanical/B-05`
 Tier `open` · version 1.0.0 · engineering review pending
 
 Relates tightening torque and bolt preload for ISO metric threads using separate friction coefficients in the thread and under the head or nut. Splits the torque into the part that stretches the bolt (pitch), thread friction and bearing friction, and returns the equivalent nut factor K. Works in both directions (torque → preload or preload → torque).
+
+When to use: Use this when you know, or can estimate, the friction in the thread and under the head separately. It works in both directions: torque from preload or preload from torque, and it also returns the thread torque that the stress checks need. If all you have is a nut factor K, use mechanical/B-02-short. For the spread of preload that a torque wrench gives, go on to mechanical/B-03.
 
 **Inputs**
 
@@ -199,6 +203,8 @@ Tier `open` · version 1.0.0 · engineering review pending
 
 Relates tightening torque and bolt preload with a single experimental nut factor K: T = K·F·d. Use when only an overall nut factor is known. Works in both directions (torque → preload or preload → torque). If thread and bearing friction coefficients are known separately, use mechanical/B-02-long instead.
 
+When to use: The quick estimate T = K·F·d, for when a nut factor is known from tests or from experience with the same fasteners and lubrication. It hides the friction in one number, so the result is only as good as K. Use mechanical/B-02-long when the friction coefficients are known or when the thread torque is needed.
+
 **Inputs**
 
 | Name | Unit | Required | Limits | Description |
@@ -249,6 +255,8 @@ Related: `mechanical/B-02-long`, `mechanical/B-05`
 Tier `open` · version 1.0.0 · engineering review pending
 
 Lowest and highest bolt preload that a given tightening torque can produce, from the expected range of thread and under-head friction and the accuracy of the tightening tool. Returns the preload range, the tightening factor αA = F_max / F_min and the ± scatter. Use the minimum for clamp-force and slip checks and the maximum for bolt-stress checks (mechanical/B-05). ISO metric threads.
+
+When to use: Use this to see how much the preload can vary when a joint is tightened by torque: it combines the friction range and the wrench tolerance into a lowest and a highest preload. Check clamping and slip with the lowest value and bolt stress with the highest. For a single nominal value mechanical/B-02-long is enough.
 
 **Inputs**
 
@@ -328,6 +336,8 @@ Tier `cloud` · available on the hosted service, closed-source
 
 Axial stiffness of the bolt and of the clamped parts, and the load factor Φ: the share of an external axial load that the bolt carries. Φ is the input bolt_load_fraction of mechanical/B-05.
 
+When to use: Use this to find how an external axial load is shared between the bolt and the clamped parts: it returns the bolt stiffness, the stiffness of the clamped parts and the load factor. That load factor is an input of mechanical/B-05. It is part of the hosted service.
+
 Methods: Pressure-cone (frustum) model of the clamped parts, standard machine-design theory.
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
@@ -341,6 +351,8 @@ Related: `mechanical/B-05`
 Tier `open` · version 1.0.0 · engineering review pending
 
 Static check of one preloaded bolt under an external tensile load along its axis: bolt force (preload plus the share of the external load taken by the bolt), tensile stress on the stress area and safety factor against yield. Optionally adds the as-tightened equivalent (von Mises) stress from thread torque. Not a fatigue, shear or bending check.
+
+When to use: Use this after the preload is known, to check the bolt under an external axial load: bolt force, tensile stress, safety against yield, and the stress during tightening when the thread torque is given. The share of the load taken by the bolt is an input; mechanical/B-04 calculates it. For shear loads use mechanical/B-12, and for tension with shear mechanical/B-18.
 
 **Inputs**
 
@@ -410,6 +422,8 @@ Tier `cloud` · available on the hosted service, closed-source
 
 Checks that a preloaded joint does not open under the external axial load and does not slip under the transverse load, using the minimum preload and the friction in the joint faces.
 
+When to use: Use this to check that a preloaded joint stays closed under the axial load and does not slip under the transverse load, using the lowest preload that can occur. It is part of the hosted service. For the lowest preload itself see mechanical/B-03.
+
 Methods: Standard machine-design theory of preloaded joints.
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
@@ -423,6 +437,8 @@ Related: `mechanical/B-03`, `mechanical/B-05`
 Tier `open` · version 1.0.0 · engineering review pending
 
 Force at which the engaged threads of a bolt and nut (or tapped hole) strip by shear, for 60° threads (ISO metric, unified). Computes the shear area of the external and of the internal thread over the engagement length, the strip force of each from its material shear strength, which one fails first, and for a given axial force the safety factor and the engagement length needed. Use it to check a tapped hole in a weaker material or a short engagement. Simple geometric method: no nut dilation or thread bending corrections.
+
+When to use: Use this to check that the threads do not strip before the bolt breaks, and to find the engagement length needed, above all for screws in tapped holes in a weaker material such as aluminium or cast iron. It uses the thread shear areas; it does not include nut dilation or thread bending, so keep a margin on short engagements.
 
 **Inputs**
 
@@ -501,6 +517,8 @@ Tier `cloud` · available on the hosted service, closed-source
 
 Alternating stress amplitude in the bolt thread under a varying external load, compared with a permissible amplitude.
 
+When to use: Use this when the external load on a preloaded bolt varies in service: it compares the stress amplitude in the bolt with what the thread can endure. It is part of the hosted service. It needs the load factor from mechanical/B-04.
+
 Methods: Stress-amplitude method for preloaded bolts.
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
@@ -515,6 +533,8 @@ Tier `cloud` · available on the hosted service, closed-source
 
 Forces on the individual bolts of a bolt pattern under an eccentric load: direct shear, shear from the in-plane moment, and tension from the out-of-plane moment.
 
+When to use: Use this to find the force on each bolt of a pattern under a load that does not pass through its centre, by the elastic method. Then check the most loaded bolt with mechanical/B-12, B-18 or B-19. It is part of the hosted service.
+
 Methods: Elastic bolt-group analysis, standard machine-design theory.
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
@@ -528,6 +548,8 @@ Related: `mechanical/W-03`
 Tier `open` · version 1.0.0 · engineering review pending
 
 Decodes the property class marked on a carbon or alloy steel bolt, screw or stud (for example 8.8, 10.9, 12.9): nominal tensile strength, nominal yield strength and their ratio, and with a stress area the corresponding nominal loads. Gives the designation values only, not the tabulated minimum or proof values of ISO 898-1, and does not apply to stainless steel grades (A2-70 and similar) or to nuts.
+
+When to use: Use this to turn a property class such as 8.8 or 10.9 into the nominal tensile and yield strength that the stress checks need. The values are the nominal ones encoded in the designation; where the exact minimum of ISO 898-1 or a proof load matters, take it from the standard or the supplier.
 
 **Inputs**
 
@@ -577,6 +599,8 @@ Related: `mechanical/B-01`, `mechanical/B-05`, `mechanical/B-12`
 Tier `open` · version 1.0.0 · engineering review pending
 
 Nominal stresses for one bolt loaded across its axis: average shear stress in the bolt (single or multiple shear, on the shank or on the threaded section) and average bearing stress between bolt and hole wall, with utilizations if allowable stresses are given. For a bolt group, first find the force on the most loaded bolt. Not a slip-resistance check, not a code check, and plate tear-out and net-section failure are not covered.
+
+When to use: Use this for a bolt or pin loaded across its axis: shear stress in the bolt and bearing stress on the hole wall, compared with allowable stresses you provide. It is the plain machine-design check. For design resistances to Eurocode 3 use mechanical/B-19 and B-21.
 
 **Inputs**
 
@@ -636,6 +660,8 @@ Tier `cloud` · available on the hosted service, closed-source
 
 Loss of preload from embedding of the contact surfaces and change of preload from a temperature difference between the bolt and the clamped parts, from the stiffness of both.
 
+When to use: Use this to estimate how much preload a joint loses after tightening through embedding of the surfaces, and how it changes when bolt and parts warm up differently. It is part of the hosted service. Subtract the loss before checking clamping and slip.
+
 Methods: Resilience model of the preloaded joint, standard machine-design theory.
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
@@ -650,6 +676,8 @@ Tier `cloud` · available on the hosted service, closed-source
 
 One call that runs the steps of a systematic bolted-joint calculation in sequence: thread geometry, tightening torque and preload scatter, stiffness and load factor, preload change in service, bolt stress, bearing pressure, joint separation, slip and fatigue.
 
+When to use: Use this for a complete check of one concentrically loaded preloaded bolt in a single call: tightening, stiffness, working stress, clamping, fatigue and preload loss together. It is part of the hosted service. Use the single calculations when only one of these questions is open.
+
 Methods: Chains mechanical/B-01, B-02-long, B-04, B-05, B-06, B-08 and B-13.
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
@@ -663,6 +691,8 @@ Related: `mechanical/B-04`, `mechanical/B-05`, `mechanical/B-06`, `mechanical/B-
 Tier `open` · version 1.0.0 · engineering review pending
 
 Basic dimensions of a unified inch (UN, UNC, UNF) 60° thread from the nominal diameter and the number of threads per inch: pitch, pitch diameter, basic minor diameter, tensile stress area and root area. The inch counterpart of mechanical/B-01. Not for metric, pipe, Acme or UNJ threads.
+
+When to use: Use this for Unified inch threads (UNC, UNF, UNEF and constant-pitch series): pitch, pitch and minor diameters and the tensile stress area from the size and the threads per inch. For ISO metric threads use mechanical/B-01.
 
 **Inputs**
 
@@ -717,6 +747,8 @@ Related: `mechanical/B-01`, `mechanical/B-02-short`
 Tier `open` · version 1.0.0 · engineering review pending
 
 While a bolt is tightened with a wrench it carries tension from the preload and torsion from the thread torque. This gives the combined (von Mises) stress for a given preload, and the largest preload that keeps it at a chosen share of the yield strength (commonly 90 %). ISO metric threads. Use the maximum preload of mechanical/B-03 as the preload. Not for tensioner or heating methods, which apply no torque.
+
+When to use: Use this to find how highly a bolt is stressed while it is being tightened, when tension and thread torsion act together, and the largest preload that keeps it below a chosen share of the yield strength. Use it to set a target preload. For the bolt under the working load afterwards use mechanical/B-05.
 
 **Inputs**
 
@@ -783,6 +815,8 @@ Tier `open` · version 1.0.0 · engineering review pending
 
 Average pressure between the bolt head (or nut, or washer) and the clamped part, from the bolt force and the ring-shaped bearing area, with a utilization if a permissible pressure is given. Important for soft clamped materials such as aluminium, where too much pressure makes the surface creep and the joint lose preload.
 
+When to use: Use this to check the pressure under the bolt head, nut or washer against what the clamped material can take, which matters for soft materials such as aluminium, and for high-strength bolts on mild steel. Too high a pressure makes the surface creep and the joint lose preload. It is not the bearing check of the hole wall; that is in mechanical/B-12.
+
 **Inputs**
 
 | Name | Unit | Required | Limits | Description |
@@ -836,6 +870,8 @@ Tier `open` · version 1.0.0 · engineering review pending
 
 Interaction check for one bolt that carries tension and shear together, from the two forces and the two capacities. Two criteria: the elliptical one of machine design and of several steel codes, (tension ratio)² + (shear ratio)² ≤ 1, and the linear one of EN 1993-1-8, shear ratio + tension ratio / 1.4 ≤ 1. Give both capacities on the same basis (both allowable, or both design resistances). Find the forces on the most loaded bolt first.
 
+When to use: Use this when one bolt carries tension and shear at the same time and you already have its two capacities. Choose the elliptical criterion for machine design or the linear one of EN 1993-1-8. For Eurocode work mechanical/B-19 calculates the resistances and the combined check in one step.
+
 **Inputs**
 
 | Name | Unit | Required | Limits | Description |
@@ -886,6 +922,8 @@ Related: `mechanical/B-05`, `mechanical/B-12`
 Tier `open` · version 1.0.0 · engineering review pending
 
 Design resistances of one bolt to Eurocode 3: shear resistance per bolt (threads or shank in the shear plane, one or more shear planes), tension resistance, and, when a slip factor is given, the preloading force and the slip resistance of a preloaded joint. With the design forces it also returns the utilizations and the combined shear-and-tension check. The bolt strength comes from the property class. Bearing on the plate and the hole spacing rules are in mechanical/B-21.
+
+When to use: Use this for a bolt in a steel structure designed to Eurocode 3: design resistance in shear and in tension, slip resistance of a preloaded joint, and the combined check. It does not check the plate; bearing and hole spacing are in mechanical/B-21. For machine design with allowable stresses use mechanical/B-12 and B-18.
 
 **Inputs**
 
@@ -955,6 +993,8 @@ Tier `open` · version 1.0.0 · engineering review pending
 
 Relates the angle through which a nut or screw is turned after the snug condition to the preload, in the elastic range: each turn advances the nut by one pitch, and that travel stretches the bolt and compresses the clamped parts. Give the angle to get the preload, or the target preload to get the angle. Needs the stiffness of bolt and clamped parts. Not for yield-controlled tightening.
 
+When to use: Use this to estimate the preload gained by turning the nut through a given angle after the joint is snug, or the angle needed for a preload, while everything stays elastic. It needs the stiffness of the bolt and of the clamped parts. It does not cover tightening into the plastic range.
+
 **Inputs**
 
 | Name | Unit | Required | Limits | Description |
@@ -1010,6 +1050,8 @@ Related: `mechanical/B-02-long`, `mechanical/B-03`
 Tier `open` · version 1.0.0 · engineering review pending
 
 Checks the layout of bolt holes in a plate against the minimum end distance, edge distance, pitch and gauge of Eurocode 3, and returns the design bearing resistance of the plate at an end bolt and at an inner bolt. The bearing resistance depends on the layout, so both are done together. Distances are measured from hole centres; end distance and pitch are in the direction of the force, edge distance and gauge across it.
+
+When to use: Use this for the plate side of a bolted joint to Eurocode 3: it checks end distance, edge distance, pitch and gauge against the minimum values and returns the bearing resistance, which depends on those distances. Use it together with mechanical/B-19 for the bolt itself. Block tearing and the net section are not included.
 
 **Inputs**
 
@@ -1077,6 +1119,8 @@ Tier `open` · version 1.0.0 · engineering review pending
 
 Effective throat thickness, effective length and effective (throat) area of a fillet weld between parts at 90°, from the leg size (or two unequal legs) and the weld length. The effective area is what weld stress is calculated on (mechanical/W-03). Not for butt welds, partial-penetration welds, deep-penetration fillets or fusion faces that are not at 90°.
 
+When to use: Start here for a fillet weld: it turns the leg size on the drawing into the throat thickness and the effective area that every strength check uses. Use it for equal and unequal legs. For several welds that act together use mechanical/W-02 and W-03.
+
 **Inputs**
 
 | Name | Unit | Required | Limits | Description |
@@ -1129,6 +1173,8 @@ Related: `mechanical/W-02`, `mechanical/W-03`
 Tier `open` · version 1.0.0 · engineering review pending
 
 Geometric properties of a group of straight welds treated as lines of unit throat: total length, centroid, second moments about the centroidal x and y axes, product of inertia and polar moment, plus the distances to the farthest weld point. Works for any layout given as segments (box, C, L, parallel lines, arbitrary). Multiply the unit properties by the throat thickness to get section properties in mm⁴, or use mechanical/W-03 to get stresses directly.
+
+When to use: Use this to get the centroid and the unit section properties of a weld pattern made of straight runs. It is the geometry step before a stress calculation and is useful when comparing layouts. mechanical/W-03 does the same step internally and goes on to the stress.
 
 **Inputs**
 
@@ -1187,6 +1233,8 @@ Related: `mechanical/W-01`, `mechanical/W-03`
 Tier `open` · version 1.0.0 · engineering review pending
 
 Largest stress on the throat of a fillet weld group under any combination of forces and moments: in-plane shear (F_x, F_y), force normal to the joint plane (F_z), torsion (M_z) and bending (M_x, M_y), including the moments from a load applied away from the centroid. Elastic weld-as-line method: direct stresses, torsion and bending are superposed and combined vectorially at each weld end point, and the largest resultant is returned with its location. The result is compared with an allowable weld stress chosen by the engineer; no code resistance check is made.
+
+When to use: Use this for a bracket or plate held by several fillet welds under a load that does not pass through their centroid: it finds the highest resultant stress in the group by the elastic method. To find the weld size for a given allowable stress use mechanical/W-06. It is a stress calculation, not a code check; for Eurocode use mechanical/W-04 or W-10.
 
 **Inputs**
 
@@ -1267,6 +1315,8 @@ Tier `open` · version 1.0.0 · engineering review pending
 
 Checks a fillet weld against the directional method of EN 1993-1-8 from the three design stress components on the throat section: normal stress perpendicular to the throat, shear perpendicular to the weld axis and shear parallel to the weld axis. Returns the equivalent stress, the design strength f_u / (β_w · γ_M2), both utilizations and, for comparison, the design shear strength of the simplified method. The steel's ultimate strength and correlation factor are inputs. For structural steels within the scope of EN 1993-1-8.
 
+When to use: Use this for a fillet weld check to Eurocode 3 when you have the stress components on the throat plane. It gives the most resistance the code allows because it takes the direction of the load into account. If you only have a force per unit length, mechanical/W-10 is simpler and a little more conservative.
+
 **Inputs**
 
 | Name | Unit | Required | Limits | Description |
@@ -1324,6 +1374,8 @@ Related: `mechanical/W-01`, `mechanical/W-03`, `mechanical/W-06`
 Tier `open` · version 1.0.0 · engineering review pending
 
 Nominal stresses in a butt (groove) weld between plates in one plane: normal stress from a force across the weld and from in-plane bending, shear stress from a force along the weld, and the von Mises equivalent stress, with the utilization against an allowable stress if one is given. For full-penetration welds the throat is the thickness of the thinner plate; for partial-penetration welds it is the penetration depth.
+
+When to use: Use this for a butt weld under axial force, shear and in-plane bending: it returns the normal, shear and equivalent stress on the weld section. For a full-penetration weld the section is the plate section; for partial penetration give the actual throat. Fillet welds are in mechanical/W-01 to W-04.
 
 **Inputs**
 
@@ -1388,6 +1440,8 @@ Related: `mechanical/W-01`, `mechanical/W-03`
 Tier `open` · version 1.0.0 · engineering review pending
 
 Smallest throat thickness, and the matching equal-leg size, for which the largest stress in a fillet weld group stays at the allowable stress, for any combination of forces and moments. Inverse of mechanical/W-03 (same elastic weld-as-line method): it finds the largest force per unit length in the group and divides by the allowable stress. The result is a calculated minimum; round up to a standard size and respect code minimum sizes.
+
+When to use: Use this at the design stage, when the weld layout and the loads are known and the weld size is not: it returns the throat and leg size needed for an allowable stress. Check the chosen size afterwards with mechanical/W-03.
 
 **Inputs**
 
@@ -1455,6 +1509,8 @@ Tier `open` · version 1.0.0 · engineering review pending
 
 Carbon equivalents of a steel from its chemical composition: CE (IIW), CET (EN 1011-2 method B) and Pcm (Ito-Bessyo). If plate thickness, weld-metal hydrogen content and heat input are also given, returns the preheat temperature from the EN 1011-2 method B formula to avoid hydrogen (cold) cracking. For unalloyed, fine-grain and low-alloy ferritic steels; not for stainless steels. A guide for welding-procedure planning, not a replacement for a qualified welding procedure.
 
+When to use: Use this to judge how sensitive a steel is to hydrogen cracking and whether it needs preheating: it returns the common carbon equivalents from the chemical analysis and a preheat temperature by the CET method of EN 1011-2. The heat input it asks for comes from mechanical/W-14. It is for unalloyed and low-alloy steels only.
+
 **Inputs**
 
 | Name | Unit | Required | Limits | Description |
@@ -1519,6 +1575,8 @@ Tier `cloud` · available on the hosted service, closed-source
 
 Fatigue assessment of a welded detail from its nominal stress range and its fatigue class, giving the permissible stress range or the number of cycles.
 
+When to use: Use this for a welded detail under a repeated load of constant range: it compares the stress range with the S-N curve of the detail's FAT class. It is part of the hosted service. For a load spectrum with several stress ranges use mechanical/W-09.
+
 Methods: Nominal-stress FAT class method of the IIW fatigue recommendations.
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
@@ -1533,6 +1591,8 @@ Tier `cloud` · available on the hosted service, closed-source
 
 Cumulative fatigue damage of a welded detail under a spectrum of stress ranges and cycle counts, with the equivalent constant-amplitude stress range.
 
+When to use: Use this when the stress range in a welded detail varies: it adds up the fatigue damage of a load spectrum by the Miner rule. It is part of the hosted service. For a single constant stress range mechanical/W-08 is enough.
+
 Methods: Linear damage accumulation (Palmgren-Miner) with the S-N curves of the IIW fatigue recommendations.
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
@@ -1546,6 +1606,8 @@ Related: `mechanical/W-08`
 Tier `open` · version 1.0.0 · engineering review pending
 
 Checks or sizes a fillet weld with the simplified method of EN 1993-1-8: the resultant design force per unit length of weld, whatever its direction, must not exceed the design shear strength f_u / (√3 · β_w · γ_M2) times the throat thickness. Takes the largest force per unit length of a weld group from mechanical/W-03 or W-06 directly. Always safe compared with the directional method (mechanical/W-04), which gives up to 22 % more resistance for transverse loading.
+
+When to use: Use this for a quick fillet weld check or sizing to Eurocode 3 from the force per unit length, whatever its direction. It is the easiest of the two Eurocode methods and slightly conservative for welds loaded across their axis. When you have the stress components, mechanical/W-04 gives more resistance. For AISC use mechanical/W-11.
 
 **Inputs**
 
@@ -1599,6 +1661,8 @@ Tier `open` · version 1.0.0 · engineering review pending
 
 Strength of an equal-leg fillet weld per unit length by AISC 360: nominal weld metal stress 0.60 · F_EXX on the effective throat 0.707 · w, with the optional increase for load direction, and the available strength for LRFD (φ = 0.75) or ASD (Ω = 2.00). For E70 electrodes this is the familiar 1.392 kip/in (LRFD) or 0.928 kip/in (ASD) per sixteenth of an inch of leg. Weld metal only; the base metal must be checked separately.
 
+When to use: Use this for a fillet weld designed to AISC 360 or AWS D1.1: available strength per unit length from the leg size and the electrode strength, in LRFD or ASD, with the increase for load across the weld axis. It does not check the base metal or the weld size limits. For Eurocode use mechanical/W-10 or W-04.
+
 **Inputs**
 
 | Name | Unit | Required | Limits | Description |
@@ -1651,6 +1715,8 @@ Tier `open` · version 1.0.0 · engineering review pending
 
 Detailing rules of EN 1993-1-8 for a fillet weld: minimum throat of 3 mm, minimum length to count as load-carrying (the larger of 30 mm and six times the throat), and the reduction factor for long lap joints, where the stress along the weld is uneven once the joint is longer than 150 times the throat. Use it next to a resistance check (mechanical/W-04 or W-10).
 
+When to use: Use this next to a Eurocode strength check: it tells whether a fillet weld is large and long enough to count as load-carrying, and how much the resistance of a long lap joint has to be reduced. It checks detailing rules only; the strength itself is in mechanical/W-04 or W-10.
+
 **Inputs**
 
 | Name | Unit | Required | Limits | Description |
@@ -1698,6 +1764,8 @@ Related: `mechanical/W-01`, `mechanical/W-04`, `mechanical/W-10`
 Tier `open` · version 1.0.0 · engineering review pending
 
 Arc energy and heat input of an arc weld from voltage, current, travel speed and the thermal efficiency of the process, and, when the plate thickness is given, the cooling time from 800 °C to 500 °C (t8/5) by the EN 1011-2 formulas for two- and three-dimensional heat flow, with the transition thickness that decides which applies. t8/5 governs the hardness and toughness of the heat-affected zone of unalloyed and low-alloy steels.
+
+When to use: Use this when writing or checking a welding procedure: heat input from voltage, current and travel speed, and the cooling time from 800 to 500 °C, which governs the hardness and toughness of the heat-affected zone. The heat input is also an input of the preheat calculation, mechanical/W-07. It is for unalloyed and low-alloy steels.
 
 **Inputs**
 
@@ -1761,6 +1829,8 @@ Related: `mechanical/W-07`
 Tier `open` · version 1.0.0 · engineering review pending
 
 Amount of weld metal in a joint, for estimating filler consumption and cost: cross-section of the weld from the joint preparation (fillet, square butt, single-V or double-V), volume and deposited mass over the weld length, and the filler mass to buy when a deposition efficiency is given.
+
+When to use: Use this for estimating: the cross-section, volume and mass of weld metal in a fillet or butt joint, and the filler to buy when the deposition efficiency is given. It is a geometric estimate for cost and planning, not a strength calculation.
 
 **Inputs**
 

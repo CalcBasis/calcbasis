@@ -1,10 +1,20 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "engine_version": "0.1.0.dev0",
   "tiers": {
     "open": "Open source (AGPL-3.0). Runs in the self-hosted engine and in the cloud service.",
     "cloud": "Closed source. Offered through the CalcBasis cloud service.",
     "enterprise": "Closed source. Offered in the enterprise edition or private deployment package."
+  },
+  "groups": {
+    "bolted-joints": {
+      "name": "Threads and bolted joints",
+      "description": "Thread geometry, tightening, preload, and strength checks of bolts and bolted joints."
+    },
+    "welds": {
+      "name": "Welded joints",
+      "description": "Weld geometry, static strength of fillet and butt welds, weld groups, fatigue, and welding procedure quantities."
+    }
   },
   "counts": {
     "available": 27,
@@ -35,7 +45,8 @@
             "soft_max": 64.0,
             "unit": "mm",
             "reason": "The built-in ISO coarse-pitch series covers M1 to M64."
-          }
+          },
+          "symbol_latex": "d"
         },
         {
           "name": "pitch",
@@ -48,7 +59,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "P"
         }
       ],
       "outputs": [
@@ -56,37 +68,43 @@
           "name": "stress_area",
           "description": "Nominal tensile stress area As.",
           "unit": "mm**2",
-          "symbol": "As"
+          "symbol": "As",
+          "symbol_latex": "A_s"
         },
         {
           "name": "pitch_diameter",
           "description": "Basic pitch diameter d2.",
           "unit": "mm",
-          "symbol": "d2"
+          "symbol": "d2",
+          "symbol_latex": "d_{2}"
         },
         {
           "name": "minor_diameter",
           "description": "Basic minor diameter d1 (D1 of the internal thread).",
           "unit": "mm",
-          "symbol": "d1"
+          "symbol": "d1",
+          "symbol_latex": "d_{1}"
         },
         {
           "name": "root_diameter",
           "description": "Minor (root) diameter of the external thread d3.",
           "unit": "mm",
-          "symbol": "d3"
+          "symbol": "d3",
+          "symbol_latex": "d_{3}"
         },
         {
           "name": "root_area",
           "description": "Cross-section area at the root diameter d3.",
           "unit": "mm**2",
-          "symbol": "A3"
+          "symbol": "A3",
+          "symbol_latex": "A_{3}"
         },
         {
           "name": "pitch",
           "description": "Pitch used (given, or the ISO coarse default).",
           "unit": "mm",
-          "symbol": "P"
+          "symbol": "P",
+          "symbol_latex": "P"
         }
       ],
       "intermediates": [
@@ -94,23 +112,46 @@
           "name": "fundamental_triangle_height",
           "description": "Height of the fundamental triangle H.",
           "unit": "mm",
-          "symbol": "H"
+          "symbol": "H",
+          "symbol_latex": "H"
         },
         {
           "name": "stress_diameter",
           "description": "Stress diameter ds = (d2 + d3)/2.",
           "unit": "mm",
-          "symbol": "ds"
+          "symbol": "ds",
+          "symbol_latex": "d_s"
         }
       ],
       "formulas": [
-        "H = (√3 / 2) · P",
-        "d2 = d − 0.75 · H = d − 0.649519 · P",
-        "d1 = d − 1.25 · H = d − 1.082532 · P",
-        "d3 = d1 − H / 6 = d − 1.226869 · P",
-        "ds = (d2 + d3) / 2",
-        "As = (π / 4) · ds²",
-        "A3 = (π / 4) · d3²"
+        {
+          "text": "H = (√3 / 2) · P",
+          "latex": "H = \\frac{\\sqrt{3}}{2}\\, P"
+        },
+        {
+          "text": "d2 = d − 0.75 · H = d − 0.649519 · P",
+          "latex": "d_2 = d - 0.75\\,H = d - 0.649519\\,P"
+        },
+        {
+          "text": "d1 = d − 1.25 · H = d − 1.082532 · P",
+          "latex": "d_1 = d - 1.25\\,H = d - 1.082532\\,P"
+        },
+        {
+          "text": "d3 = d1 − H / 6 = d − 1.226869 · P",
+          "latex": "d_3 = d_1 - \\frac{H}{6} = d - 1.226869\\,P"
+        },
+        {
+          "text": "ds = (d2 + d3) / 2",
+          "latex": "d_s = \\frac{d_2 + d_3}{2}"
+        },
+        {
+          "text": "As = (π / 4) · ds²",
+          "latex": "A_s = \\frac{\\pi}{4}\\, d_s^2"
+        },
+        {
+          "text": "A3 = (π / 4) · d3²",
+          "latex": "A_3 = \\frac{\\pi}{4}\\, d_3^2"
+        }
       ],
       "assumptions": [
         "ISO metric thread with the 60° basic profile (ISO 68-1).",
@@ -164,7 +205,12 @@
           "reject": 5
         },
         "file": "validation/mechanical/B-01.yaml"
-      }
+      },
+      "group": "bolted-joints",
+      "slug": "b-01-metric-thread-geometry",
+      "guidance": "Start here for any ISO metric thread: it gives the pitch, pitch and root diameters and the tensile stress area that the other bolt calculations ask for. Give the pitch for a fine thread; without it the coarse pitch is used. For inch threads (UNC, UNF) use mechanical/B-15 instead.",
+      "updated": "2026-12-14T17:29:30+00:00",
+      "featured_case": "B-01-V7"
     },
     {
       "id": "mechanical/B-02-long",
@@ -186,7 +232,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "d"
         },
         {
           "name": "pitch",
@@ -199,7 +246,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "P"
         },
         {
           "name": "thread_friction",
@@ -216,7 +264,8 @@
             "soft_max": 0.4,
             "unit": "1",
             "reason": "Friction coefficients of fastener surfaces usually lie between about 0.04 and 0.40."
-          }
+          },
+          "symbol_latex": "\\mu_{\\mathrm{th}}"
         },
         {
           "name": "bearing_friction",
@@ -233,7 +282,8 @@
             "soft_max": 0.4,
             "unit": "1",
             "reason": "Friction coefficients of fastener surfaces usually lie between about 0.04 and 0.40."
-          }
+          },
+          "symbol_latex": "\\mu_{b}"
         },
         {
           "name": "bearing_outer_diameter",
@@ -246,7 +296,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "d_{w}"
         },
         {
           "name": "hole_diameter",
@@ -259,7 +310,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "d_{h}"
         },
         {
           "name": "torque",
@@ -272,7 +324,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "N*m"
-          }
+          },
+          "symbol_latex": "T"
         },
         {
           "name": "preload",
@@ -285,7 +338,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "N"
-          }
+          },
+          "symbol_latex": "F"
         }
       ],
       "outputs": [
@@ -293,25 +347,29 @@
           "name": "torque",
           "description": "Tightening torque T.",
           "unit": "N*m",
-          "symbol": "T"
+          "symbol": "T",
+          "symbol_latex": "T"
         },
         {
           "name": "preload",
           "description": "Bolt preload F.",
           "unit": "N",
-          "symbol": "F"
+          "symbol": "F",
+          "symbol_latex": "F"
         },
         {
           "name": "equivalent_nut_factor",
           "description": "Equivalent nut factor K = T / (F·d).",
           "unit": "1",
-          "symbol": "K"
+          "symbol": "K",
+          "symbol_latex": "K"
         },
         {
           "name": "thread_torque",
           "description": "Torque carried by the thread (pitch + thread friction). This twists the bolt shank; pass it to mechanical/B-05 for the as-tightened equivalent stress.",
           "unit": "N*m",
-          "symbol": "M_th"
+          "symbol": "M_th",
+          "symbol_latex": "M_{\\mathrm{th}}"
         }
       ],
       "intermediates": [
@@ -334,27 +392,45 @@
           "name": "pitch",
           "description": "Pitch used (given, or the ISO coarse default).",
           "unit": "mm",
-          "symbol": "P"
+          "symbol": "P",
+          "symbol_latex": "P"
         },
         {
           "name": "pitch_diameter",
           "description": "Basic pitch diameter d2.",
           "unit": "mm",
-          "symbol": "d2"
+          "symbol": "d2",
+          "symbol_latex": "d_{2}"
         },
         {
           "name": "bearing_mean_diameter",
           "description": "Mean bearing diameter D_km = (d_w + d_h)/2.",
           "unit": "mm",
-          "symbol": "D_km"
+          "symbol": "D_km",
+          "symbol_latex": "D_{\\mathrm{km}}"
         }
       ],
       "formulas": [
-        "T = F · [ P / (2π) + μ_th · d2 / (2 · cos 30°) + μ_b · D_km / 2 ]",
-        "d2 = d − 0.649519 · P",
-        "D_km = (d_w + d_h) / 2",
-        "M_th = F · [ P / (2π) + μ_th · d2 / (2 · cos 30°) ]",
-        "K = T / (F · d)"
+        {
+          "text": "T = F · [ P / (2π) + μ_th · d2 / (2 · cos 30°) + μ_b · D_km / 2 ]",
+          "latex": "T = F \\left[ \\frac{P}{2\\pi} + \\frac{\\mu_{th}\\, d_2}{2\\cos 30^\\circ} + \\frac{\\mu_b\\, D_{km}}{2} \\right]"
+        },
+        {
+          "text": "d2 = d − 0.649519 · P",
+          "latex": "d_2 = d - 0.649519\\,P"
+        },
+        {
+          "text": "D_km = (d_w + d_h) / 2",
+          "latex": "D_{km} = \\frac{d_w + d_h}{2}"
+        },
+        {
+          "text": "M_th = F · [ P / (2π) + μ_th · d2 / (2 · cos 30°) ]",
+          "latex": "M_{th} = F \\left[ \\frac{P}{2\\pi} + \\frac{\\mu_{th}\\, d_2}{2\\cos 30^\\circ} \\right]"
+        },
+        {
+          "text": "K = T / (F · d)",
+          "latex": "K = \\frac{T}{F\\, d}"
+        }
       ],
       "assumptions": [
         "ISO metric thread, 60° flank angle (half angle 30°).",
@@ -445,7 +521,12 @@
           "reject": 5
         },
         "file": "validation/mechanical/B-02-long.yaml"
-      }
+      },
+      "group": "bolted-joints",
+      "slug": "b-02-long-torque-preload",
+      "guidance": "Use this when you know, or can estimate, the friction in the thread and under the head separately. It works in both directions: torque from preload or preload from torque, and it also returns the thread torque that the stress checks need. If all you have is a nut factor K, use mechanical/B-02-short. For the spread of preload that a torque wrench gives, go on to mechanical/B-03.",
+      "updated": "2026-12-14T19:11:11+00:00",
+      "featured_case": "B-02L-V1"
     },
     {
       "id": "mechanical/B-02-short",
@@ -467,7 +548,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "d"
         },
         {
           "name": "nut_factor",
@@ -484,7 +566,8 @@
             "soft_max": 0.35,
             "unit": "1",
             "reason": "Nut factors of real fasteners usually lie between about 0.08 (well lubricated) and 0.35 (dry or galled)."
-          }
+          },
+          "symbol_latex": "K"
         },
         {
           "name": "torque",
@@ -497,7 +580,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "N*m"
-          }
+          },
+          "symbol_latex": "T"
         },
         {
           "name": "preload",
@@ -510,7 +594,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "N"
-          }
+          },
+          "symbol_latex": "F"
         }
       ],
       "outputs": [
@@ -518,18 +603,23 @@
           "name": "torque",
           "description": "Tightening torque T.",
           "unit": "N*m",
-          "symbol": "T"
+          "symbol": "T",
+          "symbol_latex": "T"
         },
         {
           "name": "preload",
           "description": "Bolt preload F.",
           "unit": "N",
-          "symbol": "F"
+          "symbol": "F",
+          "symbol_latex": "F"
         }
       ],
       "intermediates": [],
       "formulas": [
-        "T = K · F · d"
+        {
+          "text": "T = K · F · d",
+          "latex": "T = K\\, F\\, d"
+        }
       ],
       "assumptions": [
         "K is constant and was determined for the same thread size, finish and lubrication.",
@@ -577,7 +667,12 @@
           "reject": 5
         },
         "file": "validation/mechanical/B-02-short.yaml"
-      }
+      },
+      "group": "bolted-joints",
+      "slug": "b-02-short-nut-factor-torque",
+      "guidance": "The quick estimate T = K·F·d, for when a nut factor is known from tests or from experience with the same fasteners and lubrication. It hides the friction in one number, so the result is only as good as K. Use mechanical/B-02-long when the friction coefficients are known or when the thread torque is needed.",
+      "updated": "2026-12-14T19:11:11+00:00",
+      "featured_case": "B-02S-V1"
     },
     {
       "id": "mechanical/B-03",
@@ -599,7 +694,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "d"
         },
         {
           "name": "pitch",
@@ -612,7 +708,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "P"
         },
         {
           "name": "thread_friction_min",
@@ -629,7 +726,8 @@
             "soft_max": 0.4,
             "unit": "1",
             "reason": "Friction coefficients of fastener surfaces usually lie between about 0.04 and 0.40."
-          }
+          },
+          "symbol_latex": "\\mu_{\\mathrm{th},\\min}"
         },
         {
           "name": "thread_friction_max",
@@ -646,7 +744,8 @@
             "soft_max": 0.4,
             "unit": "1",
             "reason": "Friction coefficients of fastener surfaces usually lie between about 0.04 and 0.40."
-          }
+          },
+          "symbol_latex": "\\mu_{\\mathrm{th},\\max}"
         },
         {
           "name": "bearing_friction_min",
@@ -663,7 +762,8 @@
             "soft_max": 0.4,
             "unit": "1",
             "reason": "Friction coefficients of fastener surfaces usually lie between about 0.04 and 0.40."
-          }
+          },
+          "symbol_latex": "\\mu_{b,\\min}"
         },
         {
           "name": "bearing_friction_max",
@@ -680,7 +780,8 @@
             "soft_max": 0.4,
             "unit": "1",
             "reason": "Friction coefficients of fastener surfaces usually lie between about 0.04 and 0.40."
-          }
+          },
+          "symbol_latex": "\\mu_{b,\\max}"
         },
         {
           "name": "bearing_outer_diameter",
@@ -693,7 +794,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "d_{w}"
         },
         {
           "name": "hole_diameter",
@@ -706,7 +808,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "d_{h}"
         },
         {
           "name": "torque",
@@ -719,7 +822,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "N*m"
-          }
+          },
+          "symbol_latex": "T"
         },
         {
           "name": "torque_tolerance",
@@ -735,7 +839,8 @@
             "soft_max": 0.3,
             "unit": "1",
             "reason": "Tightening tools are usually within about ±3 % to ±25 % of the set torque."
-          }
+          },
+          "symbol_latex": "\\Delta"
         }
       ],
       "outputs": [
@@ -743,25 +848,29 @@
           "name": "preload_min",
           "description": "Lowest preload: highest friction and lowest torque.",
           "unit": "N",
-          "symbol": "F_min"
+          "symbol": "F_min",
+          "symbol_latex": "F_{\\min}"
         },
         {
           "name": "preload_max",
           "description": "Highest preload: lowest friction and highest torque.",
           "unit": "N",
-          "symbol": "F_max"
+          "symbol": "F_max",
+          "symbol_latex": "F_{\\max}"
         },
         {
           "name": "preload_nominal",
           "description": "Preload at nominal torque and mean friction.",
           "unit": "N",
-          "symbol": "F_nom"
+          "symbol": "F_nom",
+          "symbol_latex": "F_{\\mathrm{nom}}"
         },
         {
           "name": "tightening_factor",
           "description": "Tightening factor αA = F_max / F_min.",
           "unit": "1",
-          "symbol": "αA"
+          "symbol": "αA",
+          "symbol_latex": "\\alpha_A"
         },
         {
           "name": "scatter",
@@ -774,40 +883,63 @@
           "name": "nut_factor_min",
           "description": "Equivalent nut factor K at lowest friction.",
           "unit": "1",
-          "symbol": "K_min"
+          "symbol": "K_min",
+          "symbol_latex": "K_{\\min}"
         },
         {
           "name": "nut_factor_max",
           "description": "Equivalent nut factor K at highest friction.",
           "unit": "1",
-          "symbol": "K_max"
+          "symbol": "K_max",
+          "symbol_latex": "K_{\\max}"
         },
         {
           "name": "pitch",
           "description": "Pitch used (given, or the ISO coarse default).",
           "unit": "mm",
-          "symbol": "P"
+          "symbol": "P",
+          "symbol_latex": "P"
         },
         {
           "name": "pitch_diameter",
           "description": "Basic pitch diameter d2.",
           "unit": "mm",
-          "symbol": "d2"
+          "symbol": "d2",
+          "symbol_latex": "d_{2}"
         },
         {
           "name": "bearing_mean_diameter",
           "description": "Mean bearing diameter D_km = (d_w + d_h)/2.",
           "unit": "mm",
-          "symbol": "D_km"
+          "symbol": "D_km",
+          "symbol_latex": "D_{\\mathrm{km}}"
         }
       ],
       "formulas": [
-        "arm(μ_th, μ_b) = P / (2π) + μ_th · d2 / (2 · cos 30°) + μ_b · D_km / 2",
-        "F_max = T · (1 + Δ) / arm(μ_th,min, μ_b,min)",
-        "F_min = T · (1 − Δ) / arm(μ_th,max, μ_b,max)",
-        "F_nom = T / arm(mean μ_th, mean μ_b)",
-        "αA = F_max / F_min",
-        "scatter = (F_max − F_min) / (F_max + F_min)"
+        {
+          "text": "arm(μ_th, μ_b) = P / (2π) + μ_th · d2 / (2 · cos 30°) + μ_b · D_km / 2",
+          "latex": "\\mathrm{arm}(\\mu_{th}, \\mu_b) = \\frac{P}{2\\pi} + \\frac{\\mu_{th}\\, d_2}{2\\cos 30^\\circ} + \\frac{\\mu_b\\, D_{km}}{2}"
+        },
+        {
+          "text": "F_max = T · (1 + Δ) / arm(μ_th,min, μ_b,min)",
+          "latex": "F_{\\max} = \\frac{T\\,(1 + \\Delta)}{\\mathrm{arm}(\\mu_{th,\\min},\\, \\mu_{b,\\min})}"
+        },
+        {
+          "text": "F_min = T · (1 − Δ) / arm(μ_th,max, μ_b,max)",
+          "latex": "F_{\\min} = \\frac{T\\,(1 - \\Delta)}{\\mathrm{arm}(\\mu_{th,\\max},\\, \\mu_{b,\\max})}"
+        },
+        {
+          "text": "F_nom = T / arm(mean μ_th, mean μ_b)",
+          "latex": "F_{nom} = \\frac{T}{\\mathrm{arm}(\\bar{\\mu}_{th},\\, \\bar{\\mu}_b)}"
+        },
+        {
+          "text": "αA = F_max / F_min",
+          "latex": "\\alpha_A = \\frac{F_{\\max}}{F_{\\min}}"
+        },
+        {
+          "text": "scatter = (F_max − F_min) / (F_max + F_min)",
+          "latex": "\\text{scatter} = \\frac{F_{\\max} - F_{\\min}}{F_{\\max} + F_{\\min}}"
+        }
       ],
       "assumptions": [
         "Worst-case combination: lowest thread friction, lowest bearing friction and highest torque occur together, and the reverse. This is an envelope, not a statistical tolerance.",
@@ -893,7 +1025,12 @@
           "reject": 3
         },
         "file": "validation/mechanical/B-03.yaml"
-      }
+      },
+      "group": "bolted-joints",
+      "slug": "b-03-preload-scatter",
+      "guidance": "Use this to see how much the preload can vary when a joint is tightened by torque: it combines the friction range and the wrench tolerance into a lowest and a highest preload. Check clamping and slip with the lowest value and bolt stress with the highest. For a single nominal value mechanical/B-02-long is enough.",
+      "updated": "2026-12-14T18:24:46+00:00",
+      "featured_case": "B-03-V1"
     },
     {
       "id": "mechanical/B-04",
@@ -907,7 +1044,11 @@
       "related": [
         "mechanical/B-05"
       ],
-      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source."
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "bolted-joints",
+      "slug": "b-04-joint-stiffness-load-factor",
+      "guidance": "Use this to find how an external axial load is shared between the bolt and the clamped parts: it returns the bolt stiffness, the stiffness of the clamped parts and the load factor. That load factor is an input of mechanical/B-05. It is part of the hosted service.",
+      "updated": "2026-12-14T22:33:56+00:00"
     },
     {
       "id": "mechanical/B-05",
@@ -929,7 +1070,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": false,
             "unit": "N"
-          }
+          },
+          "symbol_latex": "F_{i}"
         },
         {
           "name": "external_axial_load",
@@ -943,7 +1085,8 @@
             "hard_min_exclusive": false,
             "unit": "N",
             "reason": "Only tensile (joint-opening) loads are covered; compressive loads need a different check."
-          }
+          },
+          "symbol_latex": "F_{\\mathrm{ext}}"
         },
         {
           "name": "bolt_load_fraction",
@@ -957,7 +1100,8 @@
             "hard_min_exclusive": false,
             "hard_max": 1.0,
             "unit": "1"
-          }
+          },
+          "symbol_latex": "\\Phi"
         },
         {
           "name": "stress_area",
@@ -970,7 +1114,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm**2"
-          }
+          },
+          "symbol_latex": "A_s"
         },
         {
           "name": "yield_strength",
@@ -986,7 +1131,8 @@
             "soft_max": 2000.0,
             "unit": "MPa",
             "reason": "Bolt materials normally have a yield strength between 100 and 2000 MPa; check the unit."
-          }
+          },
+          "symbol_latex": "R_{p0.2}"
         },
         {
           "name": "thread_torque",
@@ -999,7 +1145,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": false,
             "unit": "N*m"
-          }
+          },
+          "symbol_latex": "M_{\\mathrm{th}}"
         }
       ],
       "outputs": [
@@ -1007,37 +1154,43 @@
           "name": "yield_safety_factor",
           "description": "Safety factor against yield under working load, Rp0.2 / σ.",
           "unit": "1",
-          "symbol": "S_F"
+          "symbol": "S_F",
+          "symbol_latex": "S_{F}"
         },
         {
           "name": "tensile_stress",
           "description": "Tensile stress on the stress area under working load.",
           "unit": "MPa",
-          "symbol": "σ"
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
         },
         {
           "name": "bolt_force",
           "description": "Total bolt force under working load.",
           "unit": "N",
-          "symbol": "F_b"
+          "symbol": "F_b",
+          "symbol_latex": "F_{b}"
         },
         {
           "name": "external_load_safety_factor",
           "description": "Factor by which the external load could grow before the bolt yields (preload unchanged). Only returned when the bolt takes part of an external load.",
           "unit": "1",
-          "symbol": "n_L"
+          "symbol": "n_L",
+          "symbol_latex": "n_{L}"
         },
         {
           "name": "assembly_equivalent_stress",
           "description": "As-tightened von Mises stress from preload and thread torque (returned when thread_torque is given).",
           "unit": "MPa",
-          "symbol": "σ_red,M"
+          "symbol": "σ_red,M",
+          "symbol_latex": "\\sigma_{\\mathrm{red},M}"
         },
         {
           "name": "assembly_utilization",
           "description": "As-tightened equivalent stress divided by the yield strength.",
           "unit": "1",
-          "symbol": "ν"
+          "symbol": "ν",
+          "symbol_latex": "\\nu"
         }
       ],
       "intermediates": [
@@ -1045,17 +1198,39 @@
           "name": "assembly_torsional_stress",
           "description": "Torsional shear stress in the thread cross-section during tightening.",
           "unit": "MPa",
-          "symbol": "τ"
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
         }
       ],
       "formulas": [
-        "F_b = F_i + Φ · F_ext        (joint closed: F_i − (1 − Φ) · F_ext > 0)",
-        "F_b = F_ext                  (joint separated)",
-        "σ = F_b / As",
-        "S_F = Rp0.2 / σ",
-        "n_L = (Rp0.2 · As − F_i) / (Φ · F_ext)",
-        "τ = M_th / W_p,  W_p = π · ds³ / 16,  ds = √(4 · As / π)",
-        "σ_red,M = √[ (F_i / As)² + 3 · τ² ]"
+        {
+          "text": "F_b = F_i + Φ · F_ext        (joint closed: F_i − (1 − Φ) · F_ext > 0)",
+          "latex": "F_b = F_i + \\Phi\\, F_{ext} \\quad \\text{(joint closed: } F_i - (1 - \\Phi)\\, F_{ext} > 0\\text{)}"
+        },
+        {
+          "text": "F_b = F_ext                  (joint separated)",
+          "latex": "F_b = F_{ext} \\quad \\text{(joint separated)}"
+        },
+        {
+          "text": "σ = F_b / As",
+          "latex": "\\sigma = \\frac{F_b}{A_s}"
+        },
+        {
+          "text": "S_F = Rp0.2 / σ",
+          "latex": "S_F = \\frac{R_{p0.2}}{\\sigma}"
+        },
+        {
+          "text": "n_L = (Rp0.2 · As − F_i) / (Φ · F_ext)",
+          "latex": "n_L = \\frac{R_{p0.2}\\, A_s - F_i}{\\Phi\\, F_{ext}}"
+        },
+        {
+          "text": "τ = M_th / W_p,  W_p = π · ds³ / 16,  ds = √(4 · As / π)",
+          "latex": "\\tau = \\frac{M_{th}}{W_p}, \\quad W_p = \\frac{\\pi\\, d_s^3}{16}, \\quad d_s = \\sqrt{\\frac{4 A_s}{\\pi}}"
+        },
+        {
+          "text": "σ_red,M = √[ (F_i / As)² + 3 · τ² ]",
+          "latex": "\\sigma_{red,M} = \\sqrt{\\left(\\frac{F_i}{A_s}\\right)^2 + 3\\,\\tau^2}"
+        }
       ],
       "assumptions": [
         "Static load, pure tension along the bolt axis; no bending, shear or prying.",
@@ -1112,7 +1287,12 @@
           "reject": 5
         },
         "file": "validation/mechanical/B-05.yaml"
-      }
+      },
+      "group": "bolted-joints",
+      "slug": "b-05-bolt-working-stress",
+      "guidance": "Use this after the preload is known, to check the bolt under an external axial load: bolt force, tensile stress, safety against yield, and the stress during tightening when the thread torque is given. The share of the load taken by the bolt is an input; mechanical/B-04 calculates it. For shear loads use mechanical/B-12, and for tension with shear mechanical/B-18.",
+      "updated": "2026-12-14T19:11:11+00:00",
+      "featured_case": "B-05-V1"
     },
     {
       "id": "mechanical/B-06",
@@ -1127,7 +1307,11 @@
         "mechanical/B-03",
         "mechanical/B-05"
       ],
-      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source."
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "bolted-joints",
+      "slug": "b-06-separation-and-slip",
+      "guidance": "Use this to check that a preloaded joint stays closed under the axial load and does not slip under the transverse load, using the lowest preload that can occur. It is part of the hosted service. For the lowest preload itself see mechanical/B-03.",
+      "updated": "2026-12-14T22:33:56+00:00"
     },
     {
       "id": "mechanical/B-07",
@@ -1149,7 +1333,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "d"
         },
         {
           "name": "pitch",
@@ -1162,7 +1347,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "P"
         },
         {
           "name": "engagement_length",
@@ -1175,7 +1361,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "L_e"
         },
         {
           "name": "external_shear_strength",
@@ -1189,7 +1376,8 @@
             "hard_min_exclusive": true,
             "soft_max": 1500.0,
             "unit": "MPa"
-          }
+          },
+          "symbol_latex": "\\tau_{s}"
         },
         {
           "name": "internal_shear_strength",
@@ -1203,7 +1391,8 @@
             "hard_min_exclusive": true,
             "soft_max": 1500.0,
             "unit": "MPa"
-          }
+          },
+          "symbol_latex": "\\tau_{n}"
         },
         {
           "name": "axial_force",
@@ -1216,7 +1405,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "N"
-          }
+          },
+          "symbol_latex": "F"
         },
         {
           "name": "internal_minor_diameter_max",
@@ -1229,7 +1419,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "K_{n,\\max}"
         },
         {
           "name": "external_pitch_diameter_min",
@@ -1242,7 +1433,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "E_{s,\\min}"
         },
         {
           "name": "external_major_diameter_min",
@@ -1255,7 +1447,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "D_{s,\\min}"
         },
         {
           "name": "internal_pitch_diameter_max",
@@ -1268,7 +1461,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "E_{n,\\max}"
         }
       ],
       "outputs": [
@@ -1276,19 +1470,22 @@
           "name": "strip_force",
           "description": "Governing strip force: the smaller of the two below.",
           "unit": "N",
-          "symbol": "F_strip"
+          "symbol": "F_strip",
+          "symbol_latex": "F_{\\mathrm{strip}}"
         },
         {
           "name": "strip_force_external",
           "description": "Force that strips the external (bolt) thread.",
           "unit": "N",
-          "symbol": "F_s"
+          "symbol": "F_s",
+          "symbol_latex": "F_{s}"
         },
         {
           "name": "strip_force_internal",
           "description": "Force that strips the internal (nut, tapped hole) thread.",
           "unit": "N",
-          "symbol": "F_n"
+          "symbol": "F_n",
+          "symbol_latex": "F_{n}"
         },
         {
           "name": "strength_ratio",
@@ -1299,25 +1496,29 @@
           "name": "safety_factor",
           "description": "strip_force / axial_force (only when axial_force is given).",
           "unit": "1",
-          "symbol": "S"
+          "symbol": "S",
+          "symbol_latex": "S"
         },
         {
           "name": "engagement_length_required",
           "description": "Engagement length at which strip_force equals axial_force, without any safety factor (only when axial_force is given). Multiply by the required safety factor.",
           "unit": "mm",
-          "symbol": "Le_req"
+          "symbol": "Le_req",
+          "symbol_latex": "L_{e,\\mathrm{req}}"
         },
         {
           "name": "shear_area_external",
           "description": "Shear area of the external thread AS_s.",
           "unit": "mm**2",
-          "symbol": "AS_s"
+          "symbol": "AS_s",
+          "symbol_latex": "AS_s"
         },
         {
           "name": "shear_area_internal",
           "description": "Shear area of the internal thread AS_n.",
           "unit": "mm**2",
-          "symbol": "AS_n"
+          "symbol": "AS_n",
+          "symbol_latex": "AS_n"
         }
       ],
       "intermediates": [
@@ -1325,39 +1526,59 @@
           "name": "pitch",
           "description": "Pitch used (given, or the ISO coarse default).",
           "unit": "mm",
-          "symbol": "P"
+          "symbol": "P",
+          "symbol_latex": "P"
         },
         {
           "name": "internal_minor_diameter_used",
           "description": "Kn_max used.",
           "unit": "mm",
-          "symbol": "Kn_max"
+          "symbol": "Kn_max",
+          "symbol_latex": "K_{n,\\max}"
         },
         {
           "name": "external_pitch_diameter_used",
           "description": "Es_min used.",
           "unit": "mm",
-          "symbol": "Es_min"
+          "symbol": "Es_min",
+          "symbol_latex": "E_{s,\\min}"
         },
         {
           "name": "external_major_diameter_used",
           "description": "Ds_min used.",
           "unit": "mm",
-          "symbol": "Ds_min"
+          "symbol": "Ds_min",
+          "symbol_latex": "D_{s,\\min}"
         },
         {
           "name": "internal_pitch_diameter_used",
           "description": "En_max used.",
           "unit": "mm",
-          "symbol": "En_max"
+          "symbol": "En_max",
+          "symbol_latex": "E_{n,\\max}"
         }
       ],
       "formulas": [
-        "AS_s = π · Le · Kn_max · [ 1/2 + tan 30° · (Es_min − Kn_max) / P ]",
-        "AS_n = π · Le · Ds_min · [ 1/2 + tan 30° · (Ds_min − En_max) / P ]",
-        "F_s = τ_s · AS_s ;  F_n = τ_n · AS_n ;  F_strip = min(F_s, F_n)",
-        "S = F_strip / F ;  Le_req = Le · F / F_strip",
-        "With basic dimensions: AS_s = 0.75 · π · Le · D1 and AS_n = 0.875 · π · Le · d, D1 = d − 1.082532 · P"
+        {
+          "text": "AS_s = π · Le · Kn_max · [ 1/2 + tan 30° · (Es_min − Kn_max) / P ]",
+          "latex": "AS_s = \\pi\\, L_e\\, K_{n,\\max} \\left[ \\frac{1}{2} + \\tan 30^\\circ\\, \\frac{E_{s,\\min} - K_{n,\\max}}{P} \\right]"
+        },
+        {
+          "text": "AS_n = π · Le · Ds_min · [ 1/2 + tan 30° · (Ds_min − En_max) / P ]",
+          "latex": "AS_n = \\pi\\, L_e\\, D_{s,\\min} \\left[ \\frac{1}{2} + \\tan 30^\\circ\\, \\frac{D_{s,\\min} - E_{n,\\max}}{P} \\right]"
+        },
+        {
+          "text": "F_s = τ_s · AS_s ;  F_n = τ_n · AS_n ;  F_strip = min(F_s, F_n)",
+          "latex": "F_s = \\tau_s\\, AS_s, \\quad F_n = \\tau_n\\, AS_n, \\quad F_{strip} = \\min(F_s, F_n)"
+        },
+        {
+          "text": "S = F_strip / F ;  Le_req = Le · F / F_strip",
+          "latex": "S = \\frac{F_{strip}}{F}, \\quad L_{e,req} = L_e\\, \\frac{F}{F_{strip}}"
+        },
+        {
+          "text": "With basic dimensions: AS_s = 0.75 · π · Le · D1 and AS_n = 0.875 · π · Le · d, D1 = d − 1.082532 · P",
+          "latex": "\\text{basic dimensions: } AS_s = 0.75\\,\\pi\\, L_e\\, D_1, \\quad AS_n = 0.875\\,\\pi\\, L_e\\, d, \\quad D_1 = d - 1.082532\\,P"
+        }
       ],
       "assumptions": [
         "60° symmetrical thread profile (ISO metric or unified).",
@@ -1420,7 +1641,12 @@
           "reject": 2
         },
         "file": "validation/mechanical/B-07.yaml"
-      }
+      },
+      "group": "bolted-joints",
+      "slug": "b-07-thread-stripping",
+      "guidance": "Use this to check that the threads do not strip before the bolt breaks, and to find the engagement length needed, above all for screws in tapped holes in a weaker material such as aluminium or cast iron. It uses the thread shear areas; it does not include nut dilation or thread bending, so keep a margin on short engagements.",
+      "updated": "2026-12-14T19:11:11+00:00",
+      "featured_case": "B-07-V1"
     },
     {
       "id": "mechanical/B-08",
@@ -1434,7 +1660,11 @@
       "related": [
         "mechanical/B-05"
       ],
-      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source."
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "bolted-joints",
+      "slug": "b-08-bolt-fatigue",
+      "guidance": "Use this when the external load on a preloaded bolt varies in service: it compares the stress amplitude in the bolt with what the thread can endure. It is part of the hosted service. It needs the load factor from mechanical/B-04.",
+      "updated": "2026-12-14T22:33:56+00:00"
     },
     {
       "id": "mechanical/B-09",
@@ -1448,7 +1678,11 @@
       "related": [
         "mechanical/W-03"
       ],
-      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source."
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "bolted-joints",
+      "slug": "b-09-bolt-group-loads",
+      "guidance": "Use this to find the force on each bolt of a pattern under a load that does not pass through its centre, by the elastic method. Then check the most loaded bolt with mechanical/B-12, B-18 or B-19. It is part of the hosted service.",
+      "updated": "2026-12-14T22:33:56+00:00"
     },
     {
       "id": "mechanical/B-10",
@@ -1487,7 +1721,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm**2"
-          }
+          },
+          "symbol_latex": "A_{s}"
         }
       ],
       "outputs": [
@@ -1495,13 +1730,15 @@
           "name": "nominal_tensile_strength",
           "description": "Nominal tensile strength.",
           "unit": "MPa",
-          "symbol": "R_m,nom"
+          "symbol": "R_m,nom",
+          "symbol_latex": "R_{m,\\mathrm{nom}}"
         },
         {
           "name": "nominal_yield_strength",
           "description": "Nominal yield strength (lower yield or 0.2 % proof).",
           "unit": "MPa",
-          "symbol": "R_e,nom"
+          "symbol": "R_e,nom",
+          "symbol_latex": "R_{e,\\mathrm{nom}}"
         },
         {
           "name": "yield_ratio",
@@ -1521,9 +1758,18 @@
       ],
       "intermediates": [],
       "formulas": [
-        "For property class X.Y: R_m,nom = 100 · X MPa",
-        "R_e,nom = (Y / 10) · R_m,nom",
-        "F = R · A_s"
+        {
+          "text": "For property class X.Y: R_m,nom = 100 · X MPa",
+          "latex": "\\text{class } X.Y: \\quad R_{m,nom} = 100\\, X \\ \\text{MPa}"
+        },
+        {
+          "text": "R_e,nom = (Y / 10) · R_m,nom",
+          "latex": "R_{e,nom} = \\frac{Y}{10}\\, R_{m,nom}"
+        },
+        {
+          "text": "F = R · A_s",
+          "latex": "F = R\\, A_s"
+        }
       ],
       "assumptions": [
         "The fastener is made and marked to ISO 898-1."
@@ -1559,7 +1805,12 @@
           "reject": 2
         },
         "file": "validation/mechanical/B-10.yaml"
-      }
+      },
+      "group": "bolted-joints",
+      "slug": "b-10-property-class-strength",
+      "guidance": "Use this to turn a property class such as 8.8 or 10.9 into the nominal tensile and yield strength that the stress checks need. The values are the nominal ones encoded in the designation; where the exact minimum of ISO 898-1 or a proof load matters, take it from the standard or the supplier.",
+      "updated": "2026-12-14T20:53:44+00:00",
+      "featured_case": "B-10-V2"
     },
     {
       "id": "mechanical/B-12",
@@ -1581,7 +1832,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "N"
-          }
+          },
+          "symbol_latex": "F"
         },
         {
           "name": "nominal_diameter",
@@ -1595,7 +1847,8 @@
             "hard_min_exclusive": false,
             "hard_max": 300.0,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "d"
         },
         {
           "name": "shear_planes",
@@ -1609,7 +1862,8 @@
             "hard_min_exclusive": false,
             "hard_max": 4.0,
             "unit": "1"
-          }
+          },
+          "symbol_latex": "n"
         },
         {
           "name": "threads_in_shear_plane",
@@ -1632,7 +1886,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm**2"
-          }
+          },
+          "symbol_latex": "A_{s}"
         },
         {
           "name": "bearing_thickness",
@@ -1645,7 +1900,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "t"
         },
         {
           "name": "allowable_shear_stress",
@@ -1677,13 +1933,15 @@
           "name": "shear_stress",
           "description": "Average shear stress in the bolt.",
           "unit": "MPa",
-          "symbol": "τ"
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
         },
         {
           "name": "bearing_stress",
           "description": "Average bearing stress on the projected area d · t.",
           "unit": "MPa",
-          "symbol": "σ_b"
+          "symbol": "σ_b",
+          "symbol_latex": "\\sigma_{b}"
         },
         {
           "name": "shear_utilization",
@@ -1708,9 +1966,18 @@
       ],
       "intermediates": [],
       "formulas": [
-        "A = π · d² / 4 (shank) or A = A_s (threads in the shear plane)",
-        "τ = F / (n · A)",
-        "σ_b = F / (d · t)"
+        {
+          "text": "A = π · d² / 4 (shank) or A = A_s (threads in the shear plane)",
+          "latex": "A = \\frac{\\pi d^2}{4} \\ \\text{(shank)} \\quad \\text{or} \\quad A = A_s \\ \\text{(threads in the shear plane)}"
+        },
+        {
+          "text": "τ = F / (n · A)",
+          "latex": "\\tau = \\frac{F}{n\\, A}"
+        },
+        {
+          "text": "σ_b = F / (d · t)",
+          "latex": "\\sigma_b = \\frac{F}{d\\, t}"
+        }
       ],
       "assumptions": [
         "The force is shared equally by the shear planes and the shear stress is uniform over the section.",
@@ -1745,7 +2012,12 @@
           "reject": 3
         },
         "file": "validation/mechanical/B-12.yaml"
-      }
+      },
+      "group": "bolted-joints",
+      "slug": "b-12-bolt-shear-bearing",
+      "guidance": "Use this for a bolt or pin loaded across its axis: shear stress in the bolt and bearing stress on the hole wall, compared with allowable stresses you provide. It is the plain machine-design check. For design resistances to Eurocode 3 use mechanical/B-19 and B-21.",
+      "updated": "2026-12-14T20:53:44+00:00",
+      "featured_case": "B-12-V1"
     },
     {
       "id": "mechanical/B-13",
@@ -1760,7 +2032,11 @@
         "mechanical/B-04",
         "mechanical/B-03"
       ],
-      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source."
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "bolted-joints",
+      "slug": "b-13-preload-loss-in-service",
+      "guidance": "Use this to estimate how much preload a joint loses after tightening through embedding of the surfaces, and how it changes when bolt and parts warm up differently. It is part of the hosted service. Subtract the loss before checking clamping and slip.",
+      "updated": "2026-12-14T22:33:56+00:00"
     },
     {
       "id": "mechanical/B-14",
@@ -1778,7 +2054,11 @@
         "mechanical/B-08",
         "mechanical/B-13"
       ],
-      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source."
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "bolted-joints",
+      "slug": "b-14-bolted-joint-check",
+      "guidance": "Use this for a complete check of one concentrically loaded preloaded bolt in a single call: tightening, stiffness, working stress, clamping, fatigue and preload loss together. It is part of the hosted service. Use the single calculations when only one of these questions is open.",
+      "updated": "2026-12-14T22:33:56+00:00"
     },
     {
       "id": "mechanical/B-15",
@@ -1802,7 +2082,8 @@
             "hard_max": 6.0,
             "unit": "in",
             "reason": "No. 0 (0.060 in) to 6 in."
-          }
+          },
+          "symbol_latex": "D"
         },
         {
           "name": "threads_per_inch",
@@ -1816,7 +2097,8 @@
             "hard_min_exclusive": false,
             "hard_max": 100.0,
             "unit": "1"
-          }
+          },
+          "symbol_latex": "n"
         },
         {
           "name": "series",
@@ -1834,46 +2116,67 @@
           "name": "threads_per_inch",
           "description": "Threads per inch used.",
           "unit": "1",
-          "symbol": "n"
+          "symbol": "n",
+          "symbol_latex": "n"
         },
         {
           "name": "pitch",
           "description": "Pitch P = 1 / n.",
           "unit": "in",
-          "symbol": "P"
+          "symbol": "P",
+          "symbol_latex": "P"
         },
         {
           "name": "pitch_diameter",
           "description": "Basic pitch diameter.",
           "unit": "in",
-          "symbol": "D2"
+          "symbol": "D2",
+          "symbol_latex": "D_{2}"
         },
         {
           "name": "minor_diameter",
           "description": "Basic minor diameter of the internal thread.",
           "unit": "in",
-          "symbol": "D1"
+          "symbol": "D1",
+          "symbol_latex": "D_{1}"
         },
         {
           "name": "stress_area",
           "description": "Tensile stress area of the external thread.",
           "unit": "in**2",
-          "symbol": "A_t"
+          "symbol": "A_t",
+          "symbol_latex": "A_{t}"
         },
         {
           "name": "root_area",
           "description": "Area at the root (minor diameter) of the external thread.",
           "unit": "in**2",
-          "symbol": "A_r"
+          "symbol": "A_r",
+          "symbol_latex": "A_{r}"
         }
       ],
       "intermediates": [],
       "formulas": [
-        "P = 1 / n,   H = (√3 / 2) · P",
-        "D2 = D − 0.75 · H = D − 0.649519 / n",
-        "D1 = D − 1.25 · H = D − 1.082532 / n",
-        "A_t = (π / 4) · (D − 0.9743 / n)²",
-        "A_r = (π / 4) · (D − 1.3 / n)²"
+        {
+          "text": "P = 1 / n,   H = (√3 / 2) · P",
+          "latex": "P = \\frac{1}{n}, \\quad H = \\frac{\\sqrt{3}}{2}\\, P"
+        },
+        {
+          "text": "D2 = D − 0.75 · H = D − 0.649519 / n",
+          "latex": "D_2 = D - 0.75\\,H = D - \\frac{0.649519}{n}"
+        },
+        {
+          "text": "D1 = D − 1.25 · H = D − 1.082532 / n",
+          "latex": "D_1 = D - 1.25\\,H = D - \\frac{1.082532}{n}"
+        },
+        {
+          "text": "A_t = (π / 4) · (D − 0.9743 / n)²",
+          "latex": "A_t = \\frac{\\pi}{4} \\left( D - \\frac{0.9743}{n} \\right)^2"
+        },
+        {
+          "text": "A_r = (π / 4) · (D − 1.3 / n)²",
+          "latex": "A_r = \\frac{\\pi}{4} \\left( D - \\frac{1.3}{n} \\right)^2"
+        }
       ],
       "assumptions": [
         "Basic (nominal) profile; tolerances and allowances of the thread class are not applied.",
@@ -1914,7 +2217,12 @@
           "reject": 4
         },
         "file": "validation/mechanical/B-15.yaml"
-      }
+      },
+      "group": "bolted-joints",
+      "slug": "b-15-unified-inch-thread",
+      "guidance": "Use this for Unified inch threads (UNC, UNF, UNEF and constant-pitch series): pitch, pitch and minor diameters and the tensile stress area from the size and the threads per inch. For ISO metric threads use mechanical/B-01.",
+      "updated": "2026-12-14T22:25:19+00:00",
+      "featured_case": "B-15-V1"
     },
     {
       "id": "mechanical/B-16",
@@ -1937,7 +2245,8 @@
             "hard_min_exclusive": false,
             "hard_max": 300.0,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "d"
         },
         {
           "name": "pitch",
@@ -1950,7 +2259,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "P"
         },
         {
           "name": "thread_friction",
@@ -1967,7 +2277,8 @@
             "soft_max": 0.35,
             "unit": "1",
             "reason": "Typical thread friction is 0.08 to 0.20."
-          }
+          },
+          "symbol_latex": "\\mu_{G}"
         },
         {
           "name": "yield_strength",
@@ -1981,7 +2292,8 @@
             "hard_min_exclusive": false,
             "hard_max": 2500.0,
             "unit": "MPa"
-          }
+          },
+          "symbol_latex": "R_{p0.2}"
         },
         {
           "name": "utilization",
@@ -2000,7 +2312,8 @@
             "value": 0.9,
             "reason": "90 % of yield is the usual limit for torque-controlled tightening in the systematic bolted-joint method.",
             "unit": "1"
-          }
+          },
+          "symbol_latex": "\\nu"
         },
         {
           "name": "preload",
@@ -2013,7 +2326,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "N"
-          }
+          },
+          "symbol_latex": "F_{M}"
         }
       ],
       "outputs": [
@@ -2021,7 +2335,8 @@
           "name": "permissible_preload",
           "description": "Largest assembly preload at the chosen utilization.",
           "unit": "N",
-          "symbol": "F_M,perm"
+          "symbol": "F_M,perm",
+          "symbol_latex": "F_{M,\\mathrm{perm}}"
         },
         {
           "name": "permissible_tensile_stress",
@@ -2037,19 +2352,22 @@
           "name": "stress_area",
           "description": "Tensile stress area used.",
           "unit": "mm**2",
-          "symbol": "A_s"
+          "symbol": "A_s",
+          "symbol_latex": "A_{s}"
         },
         {
           "name": "tensile_stress",
           "description": "Tensile stress at the given preload (only when preload is given).",
           "unit": "MPa",
-          "symbol": "σ"
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
         },
         {
           "name": "torsional_stress",
           "description": "Torsional stress at the given preload (only when preload is given).",
           "unit": "MPa",
-          "symbol": "τ"
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
         },
         {
           "name": "equivalent_stress",
@@ -2064,11 +2382,26 @@
       ],
       "intermediates": [],
       "formulas": [
-        "d_s = (d2 + d3) / 2,   A_s = π · d_s² / 4",
-        "M_G = F · (P / (2π) + μ_G · d2 / (2 · cos 30°))   (thread torque)",
-        "σ = F / A_s,   τ = M_G / (π · d_s³ / 12)",
-        "σ_red = √(σ² + 3 · τ²)",
-        "F_M,perm = ν · R_p0.2 · A_s / √(1 + 3 · (τ / σ)²)"
+        {
+          "text": "d_s = (d2 + d3) / 2,   A_s = π · d_s² / 4",
+          "latex": "d_s = \\frac{d_2 + d_3}{2}, \\quad A_s = \\frac{\\pi d_s^2}{4}"
+        },
+        {
+          "text": "M_G = F · (P / (2π) + μ_G · d2 / (2 · cos 30°))   (thread torque)",
+          "latex": "M_G = F \\left( \\frac{P}{2\\pi} + \\frac{\\mu_G\\, d_2}{2 \\cos 30^\\circ} \\right)"
+        },
+        {
+          "text": "σ = F / A_s,   τ = M_G / (π · d_s³ / 12)",
+          "latex": "\\sigma = \\frac{F}{A_s}, \\quad \\tau = \\frac{M_G}{\\pi d_s^3 / 12}"
+        },
+        {
+          "text": "σ_red = √(σ² + 3 · τ²)",
+          "latex": "\\sigma_{red} = \\sqrt{\\sigma^2 + 3\\,\\tau^2}"
+        },
+        {
+          "text": "F_M,perm = ν · R_p0.2 · A_s / √(1 + 3 · (τ / σ)²)",
+          "latex": "F_{M,perm} = \\frac{\\nu\\, R_{p0.2}\\, A_s}{\\sqrt{1 + 3\\,(\\tau / \\sigma)^2}}"
+        }
       ],
       "assumptions": [
         "The torsional stress is taken as uniform over the section (fully plastic torsion), which is the state at the onset of overall yielding.",
@@ -2124,7 +2457,12 @@
           "reject": 3
         },
         "file": "validation/mechanical/B-16.yaml"
-      }
+      },
+      "group": "bolted-joints",
+      "slug": "b-16-tightening-stress",
+      "guidance": "Use this to find how highly a bolt is stressed while it is being tightened, when tension and thread torsion act together, and the largest preload that keeps it below a chosen share of the yield strength. Use it to set a target preload. For the bolt under the working load afterwards use mechanical/B-05.",
+      "updated": "2026-12-14T22:25:19+00:00",
+      "featured_case": "B-16-V1"
     },
     {
       "id": "mechanical/B-17",
@@ -2146,7 +2484,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "N"
-          }
+          },
+          "symbol_latex": "F"
         },
         {
           "name": "bearing_outer_diameter",
@@ -2159,7 +2498,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "d_{w}"
         },
         {
           "name": "hole_diameter",
@@ -2172,7 +2512,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "d_{h}"
         },
         {
           "name": "permissible_pressure",
@@ -2185,7 +2526,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "MPa"
-          }
+          },
+          "symbol_latex": "p_{G}"
         }
       ],
       "outputs": [
@@ -2193,13 +2535,15 @@
           "name": "bearing_pressure",
           "description": "Average surface pressure.",
           "unit": "MPa",
-          "symbol": "p"
+          "symbol": "p",
+          "symbol_latex": "p"
         },
         {
           "name": "bearing_area",
           "description": "Ring-shaped bearing area.",
           "unit": "mm**2",
-          "symbol": "A_p"
+          "symbol": "A_p",
+          "symbol_latex": "A_{p}"
         },
         {
           "name": "utilization",
@@ -2209,8 +2553,14 @@
       ],
       "intermediates": [],
       "formulas": [
-        "A_p = (π / 4) · (d_w² − d_h²)",
-        "p = F / A_p"
+        {
+          "text": "A_p = (π / 4) · (d_w² − d_h²)",
+          "latex": "A_p = \\frac{\\pi}{4} \\left( d_w^2 - d_h^2 \\right)"
+        },
+        {
+          "text": "p = F / A_p",
+          "latex": "p = \\frac{F}{A_p}"
+        }
       ],
       "assumptions": [
         "The pressure is uniform over the bearing ring.",
@@ -2257,7 +2607,12 @@
           "reject": 2
         },
         "file": "validation/mechanical/B-17.yaml"
-      }
+      },
+      "group": "bolted-joints",
+      "slug": "b-17-head-bearing-pressure",
+      "guidance": "Use this to check the pressure under the bolt head, nut or washer against what the clamped material can take, which matters for soft materials such as aluminium, and for high-strength bolts on mild steel. Too high a pressure makes the surface creep and the joint lose preload. It is not the bearing check of the hole wall; that is in mechanical/B-12.",
+      "updated": "2026-12-14T22:25:19+00:00",
+      "featured_case": "B-17-V1"
     },
     {
       "id": "mechanical/B-18",
@@ -2279,7 +2634,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": false,
             "unit": "N"
-          }
+          },
+          "symbol_latex": "F_{t}"
         },
         {
           "name": "shear_force",
@@ -2292,7 +2648,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": false,
             "unit": "N"
-          }
+          },
+          "symbol_latex": "F_{v}"
         },
         {
           "name": "tension_capacity",
@@ -2305,7 +2662,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "N"
-          }
+          },
+          "symbol_latex": "F_{t,\\mathrm{cap}}"
         },
         {
           "name": "shear_capacity",
@@ -2318,7 +2676,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "N"
-          }
+          },
+          "symbol_latex": "F_{v,\\mathrm{cap}}"
         },
         {
           "name": "method",
@@ -2355,8 +2714,14 @@
       ],
       "intermediates": [],
       "formulas": [
-        "elliptical: I = (F_t / F_t,cap)² + (F_v / F_v,cap)²,   utilization = √I",
-        "en_1993_1_8: I = F_v / F_v,cap + F_t / (1.4 · F_t,cap),   utilization = max(I, F_t / F_t,cap)"
+        {
+          "text": "elliptical: I = (F_t / F_t,cap)² + (F_v / F_v,cap)²,   utilization = √I",
+          "latex": "\\text{elliptical: } I = \\left( \\frac{F_t}{F_{t,cap}} \\right)^2 + \\left( \\frac{F_v}{F_{v,cap}} \\right)^2, \\quad \\text{utilization} = \\sqrt{I}"
+        },
+        {
+          "text": "en_1993_1_8: I = F_v / F_v,cap + F_t / (1.4 · F_t,cap),   utilization = max(I, F_t / F_t,cap)",
+          "latex": "\\text{EN 1993-1-8: } I = \\frac{F_v}{F_{v,cap}} + \\frac{F_t}{1.4\\, F_{t,cap}}, \\quad \\text{utilization} = \\max\\!\\left( I, \\frac{F_t}{F_{t,cap}} \\right)"
+        }
       ],
       "assumptions": [
         "Both forces act on the same section of the bolt at the same time.",
@@ -2395,7 +2760,12 @@
           "reject": 2
         },
         "file": "validation/mechanical/B-18.yaml"
-      }
+      },
+      "group": "bolted-joints",
+      "slug": "b-18-tension-shear-interaction",
+      "guidance": "Use this when one bolt carries tension and shear at the same time and you already have its two capacities. Choose the elliptical criterion for machine design or the linear one of EN 1993-1-8. For Eurocode work mechanical/B-19 calculates the resistances and the combined check in one step.",
+      "updated": "2026-12-14T22:25:19+00:00",
+      "featured_case": "B-18-V1"
     },
     {
       "id": "mechanical/B-19",
@@ -2436,7 +2806,8 @@
             "soft_max": 36.0,
             "unit": "mm",
             "reason": "Structural bolting normally uses M12 to M36."
-          }
+          },
+          "symbol_latex": "d"
         },
         {
           "name": "stress_area",
@@ -2449,7 +2820,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm**2"
-          }
+          },
+          "symbol_latex": "A_{s}"
         },
         {
           "name": "shear_plane",
@@ -2478,7 +2850,8 @@
             "value": 1.0,
             "reason": "Single shear, the lower resistance.",
             "unit": "1"
-          }
+          },
+          "symbol_latex": "n"
         },
         {
           "name": "head_type",
@@ -2511,7 +2884,8 @@
             "value": 1.25,
             "reason": "Recommended value of EN 1993-1-8; the National Annex may set another.",
             "unit": "1"
-          }
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{M2}}"
         },
         {
           "name": "slip_factor",
@@ -2528,7 +2902,8 @@
             "soft_max": 0.5,
             "unit": "1",
             "reason": "Surface classes A to D give 0.5 to 0.2."
-          }
+          },
+          "symbol_latex": "\\mu"
         },
         {
           "name": "friction_surfaces",
@@ -2547,7 +2922,8 @@
             "value": 1.0,
             "reason": "One friction surface, the lower resistance.",
             "unit": "1"
-          }
+          },
+          "symbol_latex": "n_{f}"
         },
         {
           "name": "hole_factor",
@@ -2566,7 +2942,8 @@
             "value": 1.0,
             "reason": "Normal round holes.",
             "unit": "1"
-          }
+          },
+          "symbol_latex": "k_{s}"
         },
         {
           "name": "slip_partial_factor",
@@ -2585,7 +2962,8 @@
             "value": 1.25,
             "reason": "Recommended value of EN 1993-1-8 for the ultimate limit state.",
             "unit": "1"
-          }
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{M3}}"
         },
         {
           "name": "shear_force",
@@ -2598,7 +2976,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": false,
             "unit": "N"
-          }
+          },
+          "symbol_latex": "F_{v,\\mathrm{Ed}}"
         },
         {
           "name": "tension_force",
@@ -2611,7 +2990,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": false,
             "unit": "N"
-          }
+          },
+          "symbol_latex": "F_{t,\\mathrm{Ed}}"
         }
       ],
       "outputs": [
@@ -2619,25 +2999,29 @@
           "name": "shear_resistance",
           "description": "Design shear resistance of the bolt, all shear planes.",
           "unit": "N",
-          "symbol": "F_v,Rd"
+          "symbol": "F_v,Rd",
+          "symbol_latex": "F_{v,\\mathrm{Rd}}"
         },
         {
           "name": "tension_resistance",
           "description": "Design tension resistance.",
           "unit": "N",
-          "symbol": "F_t,Rd"
+          "symbol": "F_t,Rd",
+          "symbol_latex": "F_{t,\\mathrm{Rd}}"
         },
         {
           "name": "slip_resistance",
           "description": "Design slip resistance (when slip_factor is given).",
           "unit": "N",
-          "symbol": "F_s,Rd"
+          "symbol": "F_s,Rd",
+          "symbol_latex": "F_{s,\\mathrm{Rd}}"
         },
         {
           "name": "preload_force",
           "description": "Design preloading force 0.7 · f_ub · A_s (when slip_factor is given).",
           "unit": "N",
-          "symbol": "F_p,C"
+          "symbol": "F_p,C",
+          "symbol_latex": "F_{p,C}"
         },
         {
           "name": "shear_utilization",
@@ -2660,13 +3044,15 @@
           "name": "shear_factor",
           "description": "α_v used.",
           "unit": "1",
-          "symbol": "α_v"
+          "symbol": "α_v",
+          "symbol_latex": "\\alpha_{v}"
         },
         {
           "name": "ultimate_strength",
           "description": "Nominal f_ub of the property class.",
           "unit": "MPa",
-          "symbol": "f_ub"
+          "symbol": "f_ub",
+          "symbol_latex": "f_{\\mathrm{ub}}"
         },
         {
           "name": "shear_area",
@@ -2675,10 +3061,22 @@
         }
       ],
       "formulas": [
-        "F_v,Rd = n · α_v · f_ub · A / γ_M2   (A = A_s through the threads, π·d²/4 through the shank)",
-        "α_v = 0.6 for classes 4.6, 5.6, 8.8 and for the shank; 0.5 for 4.8, 5.8, 6.8, 10.9 through the threads",
-        "F_t,Rd = k_2 · f_ub · A_s / γ_M2   (k_2 = 0.9; 0.63 countersunk)",
-        "F_p,C = 0.7 · f_ub · A_s,   F_s,Rd = k_s · n_f · μ · F_p,C / γ_M3"
+        {
+          "text": "F_v,Rd = n · α_v · f_ub · A / γ_M2   (A = A_s through the threads, π·d²/4 through the shank)",
+          "latex": "F_{v,Rd} = \\frac{n\\, \\alpha_v\\, f_{ub}\\, A}{\\gamma_{M2}} \\quad \\text{(} A = A_s \\text{ through the threads, } \\pi d^2 / 4 \\text{ through the shank)}"
+        },
+        {
+          "text": "α_v = 0.6 for classes 4.6, 5.6, 8.8 and for the shank; 0.5 for 4.8, 5.8, 6.8, 10.9 through the threads",
+          "latex": "\\alpha_v = 0.6 \\ \\text{(classes 4.6, 5.6, 8.8, and the shank)}, \\quad \\alpha_v = 0.5 \\ \\text{(classes 4.8, 5.8, 6.8, 10.9 through the threads)}"
+        },
+        {
+          "text": "F_t,Rd = k_2 · f_ub · A_s / γ_M2   (k_2 = 0.9; 0.63 countersunk)",
+          "latex": "F_{t,Rd} = \\frac{k_2\\, f_{ub}\\, A_s}{\\gamma_{M2}} \\quad \\text{(} k_2 = 0.9;\\ 0.63 \\text{ countersunk)}"
+        },
+        {
+          "text": "F_p,C = 0.7 · f_ub · A_s,   F_s,Rd = k_s · n_f · μ · F_p,C / γ_M3",
+          "latex": "F_{p,C} = 0.7\\, f_{ub}\\, A_s, \\quad F_{s,Rd} = \\frac{k_s\\, n_f\\, \\mu\\, F_{p,C}}{\\gamma_{M3}}"
+        }
       ],
       "assumptions": [
         "f_ub is the nominal value of the property class, as EN 1993-1-8 uses it.",
@@ -2717,7 +3115,12 @@
           "reject": 2
         },
         "file": "validation/mechanical/B-19.yaml"
-      }
+      },
+      "group": "bolted-joints",
+      "slug": "b-19-eurocode-bolt-resistance",
+      "guidance": "Use this for a bolt in a steel structure designed to Eurocode 3: design resistance in shear and in tension, slip resistance of a preloaded joint, and the combined check. It does not check the plate; bearing and hole spacing are in mechanical/B-21. For machine design with allowable stresses use mechanical/B-12 and B-18.",
+      "updated": "2026-12-14T22:36:08+00:00",
+      "featured_case": "B-19-V1"
     },
     {
       "id": "mechanical/B-20",
@@ -2740,7 +3143,8 @@
             "hard_min_exclusive": true,
             "hard_max": 20.0,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "P"
         },
         {
           "name": "bolt_stiffness",
@@ -2753,7 +3157,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "N/mm"
-          }
+          },
+          "symbol_latex": "k_{b}"
         },
         {
           "name": "clamped_stiffness",
@@ -2766,7 +3171,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "N/mm"
-          }
+          },
+          "symbol_latex": "k_{c}"
         },
         {
           "name": "snug_preload",
@@ -2779,7 +3185,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": false,
             "unit": "N"
-          }
+          },
+          "symbol_latex": "F_{0}"
         },
         {
           "name": "angle",
@@ -2793,7 +3200,8 @@
             "hard_min_exclusive": false,
             "hard_max": 3600.0,
             "unit": "deg"
-          }
+          },
+          "symbol_latex": "\\theta"
         },
         {
           "name": "target_preload",
@@ -2806,7 +3214,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "N"
-          }
+          },
+          "symbol_latex": "F"
         },
         {
           "name": "stress_area",
@@ -2838,19 +3247,22 @@
           "name": "preload",
           "description": "Preload after turning through the angle.",
           "unit": "N",
-          "symbol": "F"
+          "symbol": "F",
+          "symbol_latex": "F"
         },
         {
           "name": "angle",
           "description": "Turn angle after snug.",
           "unit": "deg",
-          "symbol": "θ"
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
         },
         {
           "name": "preload_increase",
           "description": "Preload added by the turn.",
           "unit": "N",
-          "symbol": "ΔF"
+          "symbol": "ΔF",
+          "symbol_latex": "\\Delta F"
         },
         {
           "name": "preload_per_degree",
@@ -2870,9 +3282,18 @@
       ],
       "intermediates": [],
       "formulas": [
-        "(θ / 360°) · P = ΔF · (1 / k_b + 1 / k_c)",
-        "F = F_0 + ΔF",
-        "bolt elongation = ΔF / k_b,   compression of the parts = ΔF / k_c"
+        {
+          "text": "(θ / 360°) · P = ΔF · (1 / k_b + 1 / k_c)",
+          "latex": "\\frac{\\theta}{360^\\circ}\\, P = \\Delta F \\left( \\frac{1}{k_b} + \\frac{1}{k_c} \\right)"
+        },
+        {
+          "text": "F = F_0 + ΔF",
+          "latex": "F = F_0 + \\Delta F"
+        },
+        {
+          "text": "bolt elongation = ΔF / k_b,   compression of the parts = ΔF / k_c",
+          "latex": "\\delta_b = \\frac{\\Delta F}{k_b}, \\quad \\delta_c = \\frac{\\Delta F}{k_c}"
+        }
       ],
       "assumptions": [
         "Bolt and clamped parts stay elastic and their stiffness is constant.",
@@ -2905,7 +3326,12 @@
           "reject": 3
         },
         "file": "validation/mechanical/B-20.yaml"
-      }
+      },
+      "group": "bolted-joints",
+      "slug": "b-20-turn-angle-preload",
+      "guidance": "Use this to estimate the preload gained by turning the nut through a given angle after the joint is snug, or the angle needed for a preload, while everything stays elastic. It needs the stiffness of the bolt and of the clamped parts. It does not cover tightening into the plastic range.",
+      "updated": "2026-12-14T22:25:19+00:00",
+      "featured_case": "B-20-V1"
     },
     {
       "id": "mechanical/B-21",
@@ -2928,7 +3354,8 @@
             "hard_min_exclusive": false,
             "hard_max": 100.0,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "d"
         },
         {
           "name": "hole_diameter",
@@ -2942,7 +3369,8 @@
             "hard_min_exclusive": false,
             "hard_max": 110.0,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "d_{0}"
         },
         {
           "name": "plate_thickness",
@@ -2956,7 +3384,8 @@
             "hard_min_exclusive": true,
             "hard_max": 200.0,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "t"
         },
         {
           "name": "end_distance",
@@ -2969,7 +3398,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "e_{1}"
         },
         {
           "name": "edge_distance",
@@ -2982,7 +3412,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "e_{2}"
         },
         {
           "name": "pitch",
@@ -2995,7 +3426,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "p_{1}"
         },
         {
           "name": "gauge",
@@ -3008,7 +3440,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "p_{2}"
         },
         {
           "name": "plate_ultimate_strength",
@@ -3024,7 +3457,8 @@
             "soft_max": 750.0,
             "unit": "MPa",
             "reason": "Structural steels S235 to S460 lie in this range."
-          }
+          },
+          "symbol_latex": "f_{u}"
         },
         {
           "name": "bolt_ultimate_strength",
@@ -3040,7 +3474,8 @@
             "soft_max": 1000.0,
             "unit": "MPa",
             "reason": "Classes 4.6 to 10.9."
-          }
+          },
+          "symbol_latex": "f_{\\mathrm{ub}}"
         },
         {
           "name": "partial_factor",
@@ -3059,7 +3494,8 @@
             "value": 1.25,
             "reason": "Recommended value of EN 1993-1-8; the National Annex may set another.",
             "unit": "1"
-          }
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{M2}}"
         },
         {
           "name": "bearing_force",
@@ -3072,7 +3508,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": false,
             "unit": "N"
-          }
+          },
+          "symbol_latex": "F_{v,\\mathrm{Ed}}"
         }
       ],
       "outputs": [
@@ -3080,7 +3517,8 @@
           "name": "bearing_resistance",
           "description": "Governing design bearing resistance per bolt.",
           "unit": "N",
-          "symbol": "F_b,Rd"
+          "symbol": "F_b,Rd",
+          "symbol_latex": "F_{b,\\mathrm{Rd}}"
         },
         {
           "name": "utilization",
@@ -3123,7 +3561,8 @@
           "name": "k1",
           "description": "Factor k_1 for the distances across the force.",
           "unit": "1",
-          "symbol": "k_1"
+          "symbol": "k_1",
+          "symbol_latex": "k_{1}"
         },
         {
           "name": "alpha_b_end",
@@ -3137,10 +3576,22 @@
         }
       ],
       "formulas": [
-        "F_b,Rd = k_1 · α_b · f_u · d · t / γ_M2",
-        "α_b = min(α_d, f_ub / f_u, 1);   α_d = e_1 / (3·d_0) at an end bolt, p_1 / (3·d_0) − 1/4 at an inner bolt",
-        "k_1 = min(2.8 · e_2 / d_0 − 1.7, 1.4 · p_2 / d_0 − 1.7, 2.5)",
-        "minima: e_1, e_2 ≥ 1.2·d_0;   p_1 ≥ 2.2·d_0;   p_2 ≥ 2.4·d_0"
+        {
+          "text": "F_b,Rd = k_1 · α_b · f_u · d · t / γ_M2",
+          "latex": "F_{b,Rd} = \\frac{k_1\\, \\alpha_b\\, f_u\\, d\\, t}{\\gamma_{M2}}"
+        },
+        {
+          "text": "α_b = min(α_d, f_ub / f_u, 1);   α_d = e_1 / (3·d_0) at an end bolt, p_1 / (3·d_0) − 1/4 at an inner bolt",
+          "latex": "\\alpha_b = \\min\\!\\left( \\alpha_d, \\frac{f_{ub}}{f_u}, 1 \\right), \\quad \\alpha_d = \\frac{e_1}{3 d_0} \\ \\text{(end bolt)}, \\quad \\alpha_d = \\frac{p_1}{3 d_0} - \\frac{1}{4} \\ \\text{(inner bolt)}"
+        },
+        {
+          "text": "k_1 = min(2.8 · e_2 / d_0 − 1.7, 1.4 · p_2 / d_0 − 1.7, 2.5)",
+          "latex": "k_1 = \\min\\!\\left( 2.8\\, \\frac{e_2}{d_0} - 1.7,\\ 1.4\\, \\frac{p_2}{d_0} - 1.7,\\ 2.5 \\right)"
+        },
+        {
+          "text": "minima: e_1, e_2 ≥ 1.2·d_0;   p_1 ≥ 2.2·d_0;   p_2 ≥ 2.4·d_0",
+          "latex": "e_1, e_2 \\ge 1.2\\, d_0, \\quad p_1 \\ge 2.2\\, d_0, \\quad p_2 \\ge 2.4\\, d_0"
+        }
       ],
       "assumptions": [
         "Normal round holes; the plate is in bearing in the direction of end_distance and pitch.",
@@ -3175,7 +3626,12 @@
           "reject": 2
         },
         "file": "validation/mechanical/B-21.yaml"
-      }
+      },
+      "group": "bolted-joints",
+      "slug": "b-21-hole-spacing-bearing",
+      "guidance": "Use this for the plate side of a bolted joint to Eurocode 3: it checks end distance, edge distance, pitch and gauge against the minimum values and returns the bearing resistance, which depends on those distances. Use it together with mechanical/B-19 for the bolt itself. Block tearing and the net section are not included.",
+      "updated": "2026-12-14T22:36:08+00:00",
+      "featured_case": "B-21-V1"
     },
     {
       "id": "mechanical/W-01",
@@ -3199,7 +3655,8 @@
             "soft_max": 40.0,
             "unit": "mm",
             "reason": "Fillet legs above about 40 mm are unusual; check the unit."
-          }
+          },
+          "symbol_latex": "z"
         },
         {
           "name": "second_leg_size",
@@ -3214,7 +3671,8 @@
             "soft_max": 40.0,
             "unit": "mm",
             "reason": "Fillet legs above about 40 mm are unusual; check the unit."
-          }
+          },
+          "symbol_latex": "z_{2}"
         },
         {
           "name": "weld_length",
@@ -3227,7 +3685,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "L"
         },
         {
           "name": "end_condition",
@@ -3245,19 +3704,22 @@
           "name": "throat_thickness",
           "description": "Effective throat thickness a.",
           "unit": "mm",
-          "symbol": "a"
+          "symbol": "a",
+          "symbol_latex": "a"
         },
         {
           "name": "effective_length",
           "description": "Effective length of the weld.",
           "unit": "mm",
-          "symbol": "L_eff"
+          "symbol": "L_eff",
+          "symbol_latex": "L_{\\mathrm{eff}}"
         },
         {
           "name": "effective_area",
           "description": "Effective (throat) area a · L_eff.",
           "unit": "mm**2",
-          "symbol": "A_w"
+          "symbol": "A_w",
+          "symbol_latex": "A_{w}"
         }
       ],
       "intermediates": [
@@ -3265,13 +3727,23 @@
           "name": "second_leg_size",
           "description": "Second leg used.",
           "unit": "mm",
-          "symbol": "z2"
+          "symbol": "z2",
+          "symbol_latex": "z_{2}"
         }
       ],
       "formulas": [
-        "a = z1 · z2 / √(z1² + z2²)   (equal legs: a = z / √2 = 0.7071 · z)",
-        "L_eff = L   (full_size_ends)   or   L_eff = L − 2 · a   (deduct_end_craters)",
-        "A_w = a · L_eff"
+        {
+          "text": "a = z1 · z2 / √(z1² + z2²)   (equal legs: a = z / √2 = 0.7071 · z)",
+          "latex": "a = \\frac{z_1\\, z_2}{\\sqrt{z_1^2 + z_2^2}} \\quad \\text{(equal legs: } a = z / \\sqrt{2} = 0.7071\\, z \\text{)}"
+        },
+        {
+          "text": "L_eff = L   (full_size_ends)   or   L_eff = L − 2 · a   (deduct_end_craters)",
+          "latex": "L_{eff} = L \\ \\text{(full-size ends)} \\quad \\text{or} \\quad L_{eff} = L - 2a \\ \\text{(end craters deducted)}"
+        },
+        {
+          "text": "A_w = a · L_eff",
+          "latex": "A_w = a\\, L_{eff}"
+        }
       ],
       "assumptions": [
         "Fusion faces at 90°. The throat is the height of the inscribed right triangle, measured from the root perpendicular to its outer side.",
@@ -3313,7 +3785,12 @@
           "reject": 2
         },
         "file": "validation/mechanical/W-01.yaml"
-      }
+      },
+      "group": "welds",
+      "slug": "w-01-fillet-weld-throat",
+      "guidance": "Start here for a fillet weld: it turns the leg size on the drawing into the throat thickness and the effective area that every strength check uses. Use it for equal and unequal legs. For several welds that act together use mechanical/W-02 and W-03.",
+      "updated": "2026-12-14T22:18:30+00:00",
+      "featured_case": "W-01-V1"
     },
     {
       "id": "mechanical/W-02",
@@ -3396,70 +3873,95 @@
           "name": "total_length",
           "description": "Total weld length.",
           "unit": "mm",
-          "symbol": "L"
+          "symbol": "L",
+          "symbol_latex": "L"
         },
         {
           "name": "centroid_x",
           "description": "x of the centroid of the weld group.",
           "unit": "mm",
-          "symbol": "x̄"
+          "symbol": "x̄",
+          "symbol_latex": "\\bar{x}"
         },
         {
           "name": "centroid_y",
           "description": "y of the centroid of the weld group.",
           "unit": "mm",
-          "symbol": "ȳ"
+          "symbol": "ȳ",
+          "symbol_latex": "\\bar{y}"
         },
         {
           "name": "unit_inertia_x",
           "description": "Unit second moment about the centroidal x axis, ∫ y² dL. Resists bending about x.",
           "unit": "mm**3",
-          "symbol": "I_x,u"
+          "symbol": "I_x,u",
+          "symbol_latex": "I_{x,u}"
         },
         {
           "name": "unit_inertia_y",
           "description": "Unit second moment about the centroidal y axis, ∫ x² dL. Resists bending about y.",
           "unit": "mm**3",
-          "symbol": "I_y,u"
+          "symbol": "I_y,u",
+          "symbol_latex": "I_{y,u}"
         },
         {
           "name": "unit_product_of_inertia",
           "description": "Unit product of inertia ∫ x·y dL about the centroid. Zero for a group with an axis of symmetry parallel to x or y.",
           "unit": "mm**3",
-          "symbol": "I_xy,u"
+          "symbol": "I_xy,u",
+          "symbol_latex": "I_{\\mathrm{xy},u}"
         },
         {
           "name": "unit_polar_inertia",
           "description": "Unit polar moment J_u = I_x,u + I_y,u. Resists torsion.",
           "unit": "mm**3",
-          "symbol": "J_u"
+          "symbol": "J_u",
+          "symbol_latex": "J_{u}"
         },
         {
           "name": "extreme_distance_x",
           "description": "Largest |x − x̄| of any weld point.",
           "unit": "mm",
-          "symbol": "c_x"
+          "symbol": "c_x",
+          "symbol_latex": "c_{x}"
         },
         {
           "name": "extreme_distance_y",
           "description": "Largest |y − ȳ| of any weld point.",
           "unit": "mm",
-          "symbol": "c_y"
+          "symbol": "c_y",
+          "symbol_latex": "c_{y}"
         },
         {
           "name": "extreme_radius",
           "description": "Largest distance of any weld point from the centroid.",
           "unit": "mm",
-          "symbol": "r_max"
+          "symbol": "r_max",
+          "symbol_latex": "r_{\\max}"
         }
       ],
       "intermediates": [],
       "formulas": [
-        "L = Σ L_i ;  x̄ = Σ L_i · x_m,i / L ;  ȳ = Σ L_i · y_m,i / L   (x_m, y_m: segment midpoint)",
-        "I_x,u = Σ L_i · [ Δy_i² / 12 + (y_m,i − ȳ)² ]",
-        "I_y,u = Σ L_i · [ Δx_i² / 12 + (x_m,i − x̄)² ]",
-        "I_xy,u = Σ L_i · [ Δx_i · Δy_i / 12 + (x_m,i − x̄)(y_m,i − ȳ) ]",
-        "J_u = I_x,u + I_y,u"
+        {
+          "text": "L = Σ L_i ;  x̄ = Σ L_i · x_m,i / L ;  ȳ = Σ L_i · y_m,i / L   (x_m, y_m: segment midpoint)",
+          "latex": "L = \\sum L_i, \\quad \\bar{x} = \\frac{\\sum L_i\\, x_{m,i}}{L}, \\quad \\bar{y} = \\frac{\\sum L_i\\, y_{m,i}}{L}"
+        },
+        {
+          "text": "I_x,u = Σ L_i · [ Δy_i² / 12 + (y_m,i − ȳ)² ]",
+          "latex": "I_{x,u} = \\sum L_i \\left[ \\frac{\\Delta y_i^2}{12} + (y_{m,i} - \\bar{y})^2 \\right]"
+        },
+        {
+          "text": "I_y,u = Σ L_i · [ Δx_i² / 12 + (x_m,i − x̄)² ]",
+          "latex": "I_{y,u} = \\sum L_i \\left[ \\frac{\\Delta x_i^2}{12} + (x_{m,i} - \\bar{x})^2 \\right]"
+        },
+        {
+          "text": "I_xy,u = Σ L_i · [ Δx_i · Δy_i / 12 + (x_m,i − x̄)(y_m,i − ȳ) ]",
+          "latex": "I_{xy,u} = \\sum L_i \\left[ \\frac{\\Delta x_i\\, \\Delta y_i}{12} + (x_{m,i} - \\bar{x})(y_{m,i} - \\bar{y}) \\right]"
+        },
+        {
+          "text": "J_u = I_x,u + I_y,u",
+          "latex": "J_u = I_{x,u} + I_{y,u}"
+        }
       ],
       "assumptions": [
         "Each weld is a line with no width; the throat thickness is small compared with the size of the group.",
@@ -3501,7 +4003,12 @@
           "reject": 3
         },
         "file": "validation/mechanical/W-02.yaml"
-      }
+      },
+      "group": "welds",
+      "slug": "w-02-weld-group-properties",
+      "guidance": "Use this to get the centroid and the unit section properties of a weld pattern made of straight runs. It is the geometry step before a stress calculation and is useful when comparing layouts. mechanical/W-03 does the same step internally and goes on to the stress.",
+      "updated": "2026-12-14T19:11:11+00:00",
+      "featured_case": "W-02-V4"
     },
     {
       "id": "mechanical/W-03",
@@ -3592,7 +4099,8 @@
             "soft_max": 30.0,
             "unit": "mm",
             "reason": "Load-carrying fillet welds usually have throats between 3 mm and about 30 mm."
-          }
+          },
+          "symbol_latex": "a"
         },
         {
           "name": "force_x",
@@ -3606,7 +4114,8 @@
             "hard_min_exclusive": false,
             "hard_max": 1000000000.0,
             "unit": "N"
-          }
+          },
+          "symbol_latex": "F_{x}"
         },
         {
           "name": "force_y",
@@ -3620,7 +4129,8 @@
             "hard_min_exclusive": false,
             "hard_max": 1000000000.0,
             "unit": "N"
-          }
+          },
+          "symbol_latex": "F_{y}"
         },
         {
           "name": "force_z",
@@ -3634,7 +4144,8 @@
             "hard_min_exclusive": false,
             "hard_max": 1000000000.0,
             "unit": "N"
-          }
+          },
+          "symbol_latex": "F_{z}"
         },
         {
           "name": "moment_x",
@@ -3648,7 +4159,8 @@
             "hard_min_exclusive": false,
             "hard_max": 1000000000.0,
             "unit": "N*m"
-          }
+          },
+          "symbol_latex": "M_{x}"
         },
         {
           "name": "moment_y",
@@ -3662,7 +4174,8 @@
             "hard_min_exclusive": false,
             "hard_max": 1000000000.0,
             "unit": "N*m"
-          }
+          },
+          "symbol_latex": "M_{y}"
         },
         {
           "name": "moment_z",
@@ -3676,7 +4189,8 @@
             "hard_min_exclusive": false,
             "hard_max": 1000000000.0,
             "unit": "N*m"
-          }
+          },
+          "symbol_latex": "M_{z}"
         },
         {
           "name": "load_point_x",
@@ -3735,13 +4249,15 @@
           "name": "max_stress",
           "description": "Largest resultant stress on the throat.",
           "unit": "MPa",
-          "symbol": "f_max"
+          "symbol": "f_max",
+          "symbol_latex": "f_{\\max}"
         },
         {
           "name": "max_force_per_length",
           "description": "Largest force per unit weld length, f_max · a.",
           "unit": "N/mm",
-          "symbol": "q_max"
+          "symbol": "q_max",
+          "symbol_latex": "q_{\\max}"
         },
         {
           "name": "utilization",
@@ -3762,25 +4278,29 @@
           "name": "shear_stress_x",
           "description": "In-plane stress component in x at that point.",
           "unit": "MPa",
-          "symbol": "τ_x"
+          "symbol": "τ_x",
+          "symbol_latex": "\\tau_{x}"
         },
         {
           "name": "shear_stress_y",
           "description": "In-plane stress component in y at that point.",
           "unit": "MPa",
-          "symbol": "τ_y"
+          "symbol": "τ_y",
+          "symbol_latex": "\\tau_{y}"
         },
         {
           "name": "normal_stress_z",
           "description": "Component normal to the joint plane at that point (tension +).",
           "unit": "MPa",
-          "symbol": "σ_z"
+          "symbol": "σ_z",
+          "symbol_latex": "\\sigma_{z}"
         },
         {
           "name": "weld_area",
           "description": "Total throat area a · L.",
           "unit": "mm**2",
-          "symbol": "A"
+          "symbol": "A",
+          "symbol_latex": "A"
         }
       ],
       "intermediates": [
@@ -3788,13 +4308,15 @@
           "name": "centroid_x",
           "description": "x of the weld group centroid.",
           "unit": "mm",
-          "symbol": "x̄"
+          "symbol": "x̄",
+          "symbol_latex": "\\bar{x}"
         },
         {
           "name": "centroid_y",
           "description": "y of the weld group centroid.",
           "unit": "mm",
-          "symbol": "ȳ"
+          "symbol": "ȳ",
+          "symbol_latex": "\\bar{y}"
         },
         {
           "name": "moment_x_at_centroid",
@@ -3815,33 +4337,52 @@
           "name": "inertia_x",
           "description": "Second moment of the throat area about the centroidal x axis.",
           "unit": "mm**4",
-          "symbol": "I_x"
+          "symbol": "I_x",
+          "symbol_latex": "I_{x}"
         },
         {
           "name": "inertia_y",
           "description": "Second moment of the throat area about the centroidal y axis.",
           "unit": "mm**4",
-          "symbol": "I_y"
+          "symbol": "I_y",
+          "symbol_latex": "I_{y}"
         },
         {
           "name": "product_of_inertia",
           "description": "Product of inertia of the throat area.",
           "unit": "mm**4",
-          "symbol": "I_xy"
+          "symbol": "I_xy",
+          "symbol_latex": "I_{\\mathrm{xy}}"
         },
         {
           "name": "polar_inertia",
           "description": "Polar moment of the throat area, I_x + I_y.",
           "unit": "mm**4",
-          "symbol": "J"
+          "symbol": "J",
+          "symbol_latex": "J"
         }
       ],
       "formulas": [
-        "M_c = M + r × F,  r = load point − centroid   (all moments taken about the centroid of the group)",
-        "A = a · L ;  I_x = a · I_x,u ;  I_y = a · I_y,u ;  I_xy = a · I_xy,u ;  J = I_x + I_y",
-        "τ_x = F_x / A − M_z,c · y / J ;  τ_y = F_y / A + M_z,c · x / J",
-        "σ_z = F_z / A + [ (M_x,c · I_y + M_y,c · I_xy) · y − (M_y,c · I_x + M_x,c · I_xy) · x ] / (I_x · I_y − I_xy²)",
-        "f = √(τ_x² + τ_y² + σ_z²), evaluated at every segment end point (x, y measured from the centroid)"
+        {
+          "text": "M_c = M + r × F,  r = load point − centroid   (all moments taken about the centroid of the group)",
+          "latex": "\\mathbf{M}_c = \\mathbf{M} + \\mathbf{r} \\times \\mathbf{F}, \\quad \\mathbf{r} = \\text{load point} - \\text{centroid}"
+        },
+        {
+          "text": "A = a · L ;  I_x = a · I_x,u ;  I_y = a · I_y,u ;  I_xy = a · I_xy,u ;  J = I_x + I_y",
+          "latex": "A = a\\, L, \\quad I_x = a\\, I_{x,u}, \\quad I_y = a\\, I_{y,u}, \\quad I_{xy} = a\\, I_{xy,u}, \\quad J = I_x + I_y"
+        },
+        {
+          "text": "τ_x = F_x / A − M_z,c · y / J ;  τ_y = F_y / A + M_z,c · x / J",
+          "latex": "\\tau_x = \\frac{F_x}{A} - \\frac{M_{z,c}\\, y}{J}, \\quad \\tau_y = \\frac{F_y}{A} + \\frac{M_{z,c}\\, x}{J}"
+        },
+        {
+          "text": "σ_z = F_z / A + [ (M_x,c · I_y + M_y,c · I_xy) · y − (M_y,c · I_x + M_x,c · I_xy) · x ] / (I_x · I_y − I_xy²)",
+          "latex": "\\sigma_z = \\frac{F_z}{A} + \\frac{(M_{x,c}\\, I_y + M_{y,c}\\, I_{xy})\\, y - (M_{y,c}\\, I_x + M_{x,c}\\, I_{xy})\\, x}{I_x\\, I_y - I_{xy}^2}"
+        },
+        {
+          "text": "f = √(τ_x² + τ_y² + σ_z²), evaluated at every segment end point (x, y measured from the centroid)",
+          "latex": "f = \\sqrt{\\tau_x^2 + \\tau_y^2 + \\sigma_z^2}"
+        }
       ],
       "assumptions": [
         "The joined parts are rigid compared with the welds and stresses are elastic and linear over the group.",
@@ -3887,7 +4428,12 @@
           "reject": 3
         },
         "file": "validation/mechanical/W-03.yaml"
-      }
+      },
+      "group": "welds",
+      "slug": "w-03-weld-group-stress",
+      "guidance": "Use this for a bracket or plate held by several fillet welds under a load that does not pass through their centroid: it finds the highest resultant stress in the group by the elastic method. To find the weld size for a given allowable stress use mechanical/W-06. It is a stress calculation, not a code check; for Eurocode use mechanical/W-04 or W-10.",
+      "updated": "2026-12-14T19:11:11+00:00",
+      "featured_case": "W-03-V1"
     },
     {
       "id": "mechanical/W-04",
@@ -3910,7 +4456,8 @@
             "hard_min_exclusive": false,
             "hard_max": 10000.0,
             "unit": "MPa"
-          }
+          },
+          "symbol_latex": "\\sigma_{\\perp}"
         },
         {
           "name": "shear_stress_perpendicular",
@@ -3924,7 +4471,8 @@
             "hard_min_exclusive": false,
             "hard_max": 10000.0,
             "unit": "MPa"
-          }
+          },
+          "symbol_latex": "\\tau_{\\perp}"
         },
         {
           "name": "shear_stress_parallel",
@@ -3938,7 +4486,8 @@
             "hard_min_exclusive": false,
             "hard_max": 10000.0,
             "unit": "MPa"
-          }
+          },
+          "symbol_latex": "\\tau_{\\parallel}"
         },
         {
           "name": "ultimate_strength",
@@ -3954,7 +4503,8 @@
             "soft_max": 750.0,
             "unit": "MPa",
             "reason": "Structural steels covered by EN 1993-1-8 have f_u roughly between 300 and 750 MPa."
-          }
+          },
+          "symbol_latex": "f_{u}"
         },
         {
           "name": "correlation_factor",
@@ -3971,7 +4521,8 @@
             "soft_max": 1.0,
             "unit": "1",
             "reason": "EN 1993-1-8 gives correlation factors between 0.8 and 1.0."
-          }
+          },
+          "symbol_latex": "\\beta_{w}"
         },
         {
           "name": "partial_factor",
@@ -3990,7 +4541,8 @@
             "value": 1.25,
             "reason": "Value recommended in EN 1993-1-8; the National Annex of the country of use may set a different value.",
             "unit": "1"
-          }
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{M2}}"
         }
       ],
       "outputs": [
@@ -4003,7 +4555,8 @@
           "name": "equivalent_stress",
           "description": "√(σ⊥² + 3·(τ⊥² + τ∥²)).",
           "unit": "MPa",
-          "symbol": "σ_eq"
+          "symbol": "σ_eq",
+          "symbol_latex": "\\sigma_{\\mathrm{eq}}"
         },
         {
           "name": "design_strength",
@@ -4031,13 +4584,23 @@
           "name": "simplified_shear_strength",
           "description": "Design shear strength of the simplified method, f_vw,d = f_u / (√3 · β_w · γ_M2). The resultant throat stress from mechanical/W-03 may be compared with this value regardless of its direction.",
           "unit": "MPa",
-          "symbol": "f_vw,d"
+          "symbol": "f_vw,d",
+          "symbol_latex": "f_{\\mathrm{vw},d}"
         }
       ],
       "formulas": [
-        "√(σ⊥² + 3·(τ⊥² + τ∥²)) ≤ f_u / (β_w · γ_M2)",
-        "σ⊥ ≤ 0.9 · f_u / γ_M2",
-        "f_vw,d = f_u / (√3 · β_w · γ_M2)   (simplified method)"
+        {
+          "text": "√(σ⊥² + 3·(τ⊥² + τ∥²)) ≤ f_u / (β_w · γ_M2)",
+          "latex": "\\sqrt{\\sigma_{\\perp}^2 + 3 \\left( \\tau_{\\perp}^2 + \\tau_{\\parallel}^2 \\right)} \\le \\frac{f_u}{\\beta_w\\, \\gamma_{M2}}"
+        },
+        {
+          "text": "σ⊥ ≤ 0.9 · f_u / γ_M2",
+          "latex": "\\sigma_{\\perp} \\le \\frac{0.9\\, f_u}{\\gamma_{M2}}"
+        },
+        {
+          "text": "f_vw,d = f_u / (√3 · β_w · γ_M2)   (simplified method)",
+          "latex": "f_{vw,d} = \\frac{f_u}{\\sqrt{3}\\, \\beta_w\\, \\gamma_{M2}}"
+        }
       ],
       "assumptions": [
         "Stresses are design values (factored loads) acting on the throat section, uniformly over the throat.",
@@ -4077,7 +4640,12 @@
           "reject": 3
         },
         "file": "validation/mechanical/W-04.yaml"
-      }
+      },
+      "group": "welds",
+      "slug": "w-04-directional-method",
+      "guidance": "Use this for a fillet weld check to Eurocode 3 when you have the stress components on the throat plane. It gives the most resistance the code allows because it takes the direction of the load into account. If you only have a force per unit length, mechanical/W-10 is simpler and a little more conservative.",
+      "updated": "2026-12-14T19:11:11+00:00",
+      "featured_case": "W-04-V1"
     },
     {
       "id": "mechanical/W-05",
@@ -4101,7 +4669,8 @@
             "soft_max": 150.0,
             "unit": "mm",
             "reason": "Throats above about 150 mm are unusual; check the unit."
-          }
+          },
+          "symbol_latex": "t"
         },
         {
           "name": "weld_length",
@@ -4114,7 +4683,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "L"
         },
         {
           "name": "penetration",
@@ -4138,7 +4708,8 @@
             "hard_min_exclusive": false,
             "hard_max": 1000000000.0,
             "unit": "N"
-          }
+          },
+          "symbol_latex": "N"
         },
         {
           "name": "shear_force",
@@ -4152,7 +4723,8 @@
             "hard_min_exclusive": false,
             "hard_max": 1000000000.0,
             "unit": "N"
-          }
+          },
+          "symbol_latex": "V"
         },
         {
           "name": "bending_moment",
@@ -4166,7 +4738,8 @@
             "hard_min_exclusive": false,
             "hard_max": 1000000000.0,
             "unit": "N*m"
-          }
+          },
+          "symbol_latex": "M"
         },
         {
           "name": "allowable_stress",
@@ -4186,19 +4759,22 @@
           "name": "equivalent_stress",
           "description": "Von Mises equivalent stress at the most stressed end.",
           "unit": "MPa",
-          "symbol": "σ_eq"
+          "symbol": "σ_eq",
+          "symbol_latex": "\\sigma_{\\mathrm{eq}}"
         },
         {
           "name": "normal_stress",
           "description": "Normal stress of largest magnitude (tension +).",
           "unit": "MPa",
-          "symbol": "σ"
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
         },
         {
           "name": "shear_stress",
           "description": "Average shear stress along the weld.",
           "unit": "MPa",
-          "symbol": "τ"
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
         },
         {
           "name": "utilization",
@@ -4219,7 +4795,8 @@
           "name": "weld_area",
           "description": "Throat area t · L.",
           "unit": "mm**2",
-          "symbol": "A"
+          "symbol": "A",
+          "symbol_latex": "A"
         }
       ],
       "intermediates": [
@@ -4235,10 +4812,22 @@
         }
       ],
       "formulas": [
-        "A = t · L",
-        "σ = N / A ± 6 · |M| / (t · L²)",
-        "τ = |V| / A",
-        "σ_eq = √(σ² + 3 · τ²), with the σ of largest magnitude"
+        {
+          "text": "A = t · L",
+          "latex": "A = t\\, L"
+        },
+        {
+          "text": "σ = N / A ± 6 · |M| / (t · L²)",
+          "latex": "\\sigma = \\frac{N}{A} \\pm \\frac{6\\, \\lvert M \\rvert}{t\\, L^2}"
+        },
+        {
+          "text": "τ = |V| / A",
+          "latex": "\\tau = \\frac{\\lvert V \\rvert}{A}"
+        },
+        {
+          "text": "σ_eq = √(σ² + 3 · τ²), with the σ of largest magnitude",
+          "latex": "\\sigma_{eq} = \\sqrt{\\sigma^2 + 3\\,\\tau^2}"
+        }
       ],
       "assumptions": [
         "The plates lie in one plane and the weld is straight; stress is uniform through the throat.",
@@ -4286,7 +4875,12 @@
           "reject": 3
         },
         "file": "validation/mechanical/W-05.yaml"
-      }
+      },
+      "group": "welds",
+      "slug": "w-05-butt-weld-stress",
+      "guidance": "Use this for a butt weld under axial force, shear and in-plane bending: it returns the normal, shear and equivalent stress on the weld section. For a full-penetration weld the section is the plate section; for partial penetration give the actual throat. Fillet welds are in mechanical/W-01 to W-04.",
+      "updated": "2026-12-14T19:11:11+00:00",
+      "featured_case": "W-05-V1"
     },
     {
       "id": "mechanical/W-06",
@@ -4375,7 +4969,8 @@
             "hard_min_exclusive": false,
             "hard_max": 1000000000.0,
             "unit": "N"
-          }
+          },
+          "symbol_latex": "F_{x}"
         },
         {
           "name": "force_y",
@@ -4389,7 +4984,8 @@
             "hard_min_exclusive": false,
             "hard_max": 1000000000.0,
             "unit": "N"
-          }
+          },
+          "symbol_latex": "F_{y}"
         },
         {
           "name": "force_z",
@@ -4403,7 +4999,8 @@
             "hard_min_exclusive": false,
             "hard_max": 1000000000.0,
             "unit": "N"
-          }
+          },
+          "symbol_latex": "F_{z}"
         },
         {
           "name": "moment_x",
@@ -4417,7 +5014,8 @@
             "hard_min_exclusive": false,
             "hard_max": 1000000000.0,
             "unit": "N*m"
-          }
+          },
+          "symbol_latex": "M_{x}"
         },
         {
           "name": "moment_y",
@@ -4431,7 +5029,8 @@
             "hard_min_exclusive": false,
             "hard_max": 1000000000.0,
             "unit": "N*m"
-          }
+          },
+          "symbol_latex": "M_{y}"
         },
         {
           "name": "moment_z",
@@ -4445,7 +5044,8 @@
             "hard_min_exclusive": false,
             "hard_max": 1000000000.0,
             "unit": "N*m"
-          }
+          },
+          "symbol_latex": "M_{z}"
         },
         {
           "name": "load_point_x",
@@ -4504,19 +5104,22 @@
           "name": "required_throat",
           "description": "Required effective throat thickness.",
           "unit": "mm",
-          "symbol": "a_req"
+          "symbol": "a_req",
+          "symbol_latex": "a_{\\mathrm{req}}"
         },
         {
           "name": "required_leg_size",
           "description": "Leg size of an equal-leg fillet with that throat, √2 · a_req.",
           "unit": "mm",
-          "symbol": "z_req"
+          "symbol": "z_req",
+          "symbol_latex": "z_{\\mathrm{req}}"
         },
         {
           "name": "max_force_per_length",
           "description": "Largest force per unit weld length in the group.",
           "unit": "N/mm",
-          "symbol": "q_max"
+          "symbol": "q_max",
+          "symbol_latex": "q_{\\max}"
         },
         {
           "name": "location_x",
@@ -4532,7 +5135,8 @@
           "name": "total_length",
           "description": "Total weld length.",
           "unit": "mm",
-          "symbol": "L"
+          "symbol": "L",
+          "symbol_latex": "L"
         }
       ],
       "intermediates": [
@@ -4540,13 +5144,15 @@
           "name": "centroid_x",
           "description": "x of the weld group centroid.",
           "unit": "mm",
-          "symbol": "x̄"
+          "symbol": "x̄",
+          "symbol_latex": "\\bar{x}"
         },
         {
           "name": "centroid_y",
           "description": "y of the weld group centroid.",
           "unit": "mm",
-          "symbol": "ȳ"
+          "symbol": "ȳ",
+          "symbol_latex": "\\bar{y}"
         },
         {
           "name": "moment_x_at_centroid",
@@ -4565,9 +5171,18 @@
         }
       ],
       "formulas": [
-        "q_max = largest resultant force per unit length in the group (mechanical/W-03 with unit throat)",
-        "a_req = q_max / allowable stress",
-        "z_req = √2 · a_req   (equal-leg fillet, fusion faces at 90°)"
+        {
+          "text": "q_max = largest resultant force per unit length in the group (mechanical/W-03 with unit throat)",
+          "latex": "q_{\\max} = \\text{largest resultant force per unit length in the group}"
+        },
+        {
+          "text": "a_req = q_max / allowable stress",
+          "latex": "a_{req} = \\frac{q_{\\max}}{\\sigma_{allow}}"
+        },
+        {
+          "text": "z_req = √2 · a_req   (equal-leg fillet, fusion faces at 90°)",
+          "latex": "z_{req} = \\sqrt{2}\\, a_{req}"
+        }
       ],
       "assumptions": [
         "Same as mechanical/W-03: rigid parts, elastic linear stress distribution, welds as lines of uniform throat, resultant stress on the throat regardless of direction.",
@@ -4609,7 +5224,12 @@
           "reject": 3
         },
         "file": "validation/mechanical/W-06.yaml"
-      }
+      },
+      "group": "welds",
+      "slug": "w-06-fillet-weld-sizing",
+      "guidance": "Use this at the design stage, when the weld layout and the loads are known and the weld size is not: it returns the throat and leg size needed for an allowable stress. Check the chosen size afterwards with mechanical/W-03.",
+      "updated": "2026-12-14T22:18:30+00:00",
+      "featured_case": "W-06-V1"
     },
     {
       "id": "mechanical/W-07",
@@ -4635,7 +5255,8 @@
             "soft_max": 0.32,
             "unit": "percent",
             "reason": "The carbon-equivalent formulas are for unalloyed, fine-grain and low-alloy steels; EN 1011-2 states CET for 0.05 to 0.32 % C."
-          }
+          },
+          "symbol_latex": "C"
         },
         {
           "name": "manganese",
@@ -4652,7 +5273,8 @@
             "soft_max": 1.9,
             "unit": "percent",
             "reason": "The carbon-equivalent formulas are for unalloyed, fine-grain and low-alloy steels; EN 1011-2 states CET for 0.5 to 1.9 % Mn."
-          }
+          },
+          "symbol_latex": "\\mathrm{Mn}"
         },
         {
           "name": "silicon",
@@ -4668,7 +5290,8 @@
             "soft_max": 0.8,
             "unit": "percent",
             "reason": "The carbon-equivalent formulas are for unalloyed, fine-grain and low-alloy steels; EN 1011-2 states CET for up to 0.8 % Si."
-          }
+          },
+          "symbol_latex": "\\mathrm{Si}"
         },
         {
           "name": "chromium",
@@ -4684,7 +5307,8 @@
             "soft_max": 1.5,
             "unit": "percent",
             "reason": "The carbon-equivalent formulas are for unalloyed, fine-grain and low-alloy steels; EN 1011-2 states CET for up to 1.5 % Cr."
-          }
+          },
+          "symbol_latex": "\\mathrm{Cr}"
         },
         {
           "name": "molybdenum",
@@ -4700,7 +5324,8 @@
             "soft_max": 0.75,
             "unit": "percent",
             "reason": "The carbon-equivalent formulas are for unalloyed, fine-grain and low-alloy steels; EN 1011-2 states CET for up to 0.75 % Mo."
-          }
+          },
+          "symbol_latex": "\\mathrm{Mo}"
         },
         {
           "name": "vanadium",
@@ -4716,7 +5341,8 @@
             "soft_max": 0.18,
             "unit": "percent",
             "reason": "The carbon-equivalent formulas are for unalloyed, fine-grain and low-alloy steels; EN 1011-2 states CET for up to 0.18 % V."
-          }
+          },
+          "symbol_latex": "V"
         },
         {
           "name": "nickel",
@@ -4732,7 +5358,8 @@
             "soft_max": 2.5,
             "unit": "percent",
             "reason": "The carbon-equivalent formulas are for unalloyed, fine-grain and low-alloy steels; EN 1011-2 states CET for up to 2.5 % Ni."
-          }
+          },
+          "symbol_latex": "\\mathrm{Ni}"
         },
         {
           "name": "copper",
@@ -4748,7 +5375,8 @@
             "soft_max": 0.7,
             "unit": "percent",
             "reason": "The carbon-equivalent formulas are for unalloyed, fine-grain and low-alloy steels; EN 1011-2 states CET for up to 0.7 % Cu."
-          }
+          },
+          "symbol_latex": "\\mathrm{Cu}"
         },
         {
           "name": "boron",
@@ -4764,7 +5392,8 @@
             "soft_max": 0.005,
             "unit": "percent",
             "reason": "The carbon-equivalent formulas are for unalloyed, fine-grain and low-alloy steels; EN 1011-2 states CET for up to 0.005 % B."
-          }
+          },
+          "symbol_latex": "B"
         },
         {
           "name": "plate_thickness",
@@ -4779,7 +5408,8 @@
             "hard_max": 90.0,
             "unit": "mm",
             "reason": "The EN 1011-2 method B preheat formula is valid for 10 mm to 90 mm."
-          }
+          },
+          "symbol_latex": "d"
         },
         {
           "name": "hydrogen_content",
@@ -4794,7 +5424,8 @@
             "hard_max": 20.0,
             "unit": "ml/100g",
             "reason": "The EN 1011-2 method B preheat formula is valid for 1 to 20 ml/100 g."
-          }
+          },
+          "symbol_latex": "\\mathrm{HD}"
         },
         {
           "name": "heat_input",
@@ -4809,7 +5440,8 @@
             "hard_max": 4.0,
             "unit": "kJ/mm",
             "reason": "The EN 1011-2 method B preheat formula is valid for 0.5 to 4.0 kJ/mm."
-          }
+          },
+          "symbol_latex": "Q"
         }
       ],
       "outputs": [
@@ -4817,33 +5449,49 @@
           "name": "ce_iiw",
           "description": "Carbon equivalent CE (IIW), also written CEV.",
           "unit": "percent",
-          "symbol": "CE"
+          "symbol": "CE",
+          "symbol_latex": "\\mathrm{CE}"
         },
         {
           "name": "cet",
           "description": "Carbon equivalent CET (EN 1011-2 method B).",
           "unit": "percent",
-          "symbol": "CET"
+          "symbol": "CET",
+          "symbol_latex": "\\mathrm{CET}"
         },
         {
           "name": "pcm",
           "description": "Cracking parameter Pcm (Ito-Bessyo).",
           "unit": "percent",
-          "symbol": "Pcm"
+          "symbol": "Pcm",
+          "symbol_latex": "P_{cm}"
         },
         {
           "name": "preheat_temperature",
           "description": "Preheat temperature from the method B formula (only when thickness, hydrogen content and heat input are given). Values at or below room temperature mean no preheat is indicated.",
           "unit": "degC",
-          "symbol": "T_p"
+          "symbol": "T_p",
+          "symbol_latex": "T_{p}"
         }
       ],
       "intermediates": [],
       "formulas": [
-        "CE = C + Mn/6 + (Cr + Mo + V)/5 + (Ni + Cu)/15",
-        "CET = C + (Mn + Mo)/10 + (Cr + Cu)/20 + Ni/40",
-        "Pcm = C + Si/30 + (Mn + Cu + Cr)/20 + Ni/60 + Mo/15 + V/10 + 5·B",
-        "T_p = 697·CET + 160·tanh(d/35) + 62·HD^0.35 + (53·CET − 32)·Q − 328   (T_p in °C, CET in %, d in mm, HD in ml/100 g, Q in kJ/mm)"
+        {
+          "text": "CE = C + Mn/6 + (Cr + Mo + V)/5 + (Ni + Cu)/15",
+          "latex": "\\mathrm{CE} = \\mathrm{C} + \\frac{\\mathrm{Mn}}{6} + \\frac{\\mathrm{Cr} + \\mathrm{Mo} + \\mathrm{V}}{5} + \\frac{\\mathrm{Ni} + \\mathrm{Cu}}{15}"
+        },
+        {
+          "text": "CET = C + (Mn + Mo)/10 + (Cr + Cu)/20 + Ni/40",
+          "latex": "\\mathrm{CET} = \\mathrm{C} + \\frac{\\mathrm{Mn} + \\mathrm{Mo}}{10} + \\frac{\\mathrm{Cr} + \\mathrm{Cu}}{20} + \\frac{\\mathrm{Ni}}{40}"
+        },
+        {
+          "text": "Pcm = C + Si/30 + (Mn + Cu + Cr)/20 + Ni/60 + Mo/15 + V/10 + 5·B",
+          "latex": "P_{cm} = \\mathrm{C} + \\frac{\\mathrm{Si}}{30} + \\frac{\\mathrm{Mn} + \\mathrm{Cu} + \\mathrm{Cr}}{20} + \\frac{\\mathrm{Ni}}{60} + \\frac{\\mathrm{Mo}}{15} + \\frac{\\mathrm{V}}{10} + 5\\,\\mathrm{B}"
+        },
+        {
+          "text": "T_p = 697·CET + 160·tanh(d/35) + 62·HD^0.35 + (53·CET − 32)·Q − 328   (T_p in °C, CET in %, d in mm, HD in ml/100 g, Q in kJ/mm)",
+          "latex": "T_p = 697\\,\\mathrm{CET} + 160 \\tanh\\!\\left( \\frac{d}{35} \\right) + 62\\,\\mathrm{HD}^{0.35} + (53\\,\\mathrm{CET} - 32)\\, Q - 328"
+        }
       ],
       "assumptions": [
         "Composition in percent by mass; elements not given are counted as zero (with a warning).",
@@ -4894,7 +5542,12 @@
           "reject": 4
         },
         "file": "validation/mechanical/W-07.yaml"
-      }
+      },
+      "group": "welds",
+      "slug": "w-07-carbon-equivalent-preheat",
+      "guidance": "Use this to judge how sensitive a steel is to hydrogen cracking and whether it needs preheating: it returns the common carbon equivalents from the chemical analysis and a preheat temperature by the CET method of EN 1011-2. The heat input it asks for comes from mechanical/W-14. It is for unalloyed and low-alloy steels only.",
+      "updated": "2026-12-14T19:11:11+00:00",
+      "featured_case": "W-07-V1"
     },
     {
       "id": "mechanical/W-08",
@@ -4909,7 +5562,11 @@
         "mechanical/W-03",
         "mechanical/W-05"
       ],
-      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source."
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "welds",
+      "slug": "w-08-weld-fatigue-fat-class",
+      "guidance": "Use this for a welded detail under a repeated load of constant range: it compares the stress range with the S-N curve of the detail's FAT class. It is part of the hosted service. For a load spectrum with several stress ranges use mechanical/W-09.",
+      "updated": "2026-12-14T22:33:56+00:00"
     },
     {
       "id": "mechanical/W-09",
@@ -4923,7 +5580,11 @@
       "related": [
         "mechanical/W-08"
       ],
-      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source."
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "group": "welds",
+      "slug": "w-09-weld-fatigue-spectrum",
+      "guidance": "Use this when the stress range in a welded detail varies: it adds up the fatigue damage of a load spectrum by the Miner rule. It is part of the hosted service. For a single constant stress range mechanical/W-08 is enough.",
+      "updated": "2026-12-14T22:33:56+00:00"
     },
     {
       "id": "mechanical/W-10",
@@ -4945,7 +5606,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "N/mm"
-          }
+          },
+          "symbol_latex": "F_{w,\\mathrm{Ed}}"
         },
         {
           "name": "throat_thickness",
@@ -4960,7 +5622,8 @@
             "soft_min": 3.0,
             "unit": "mm",
             "reason": "EN 1993-1-8 asks for a throat of at least 3 mm."
-          }
+          },
+          "symbol_latex": "a"
         },
         {
           "name": "ultimate_strength",
@@ -4976,7 +5639,8 @@
             "soft_max": 750.0,
             "unit": "MPa",
             "reason": "Structural steels covered by EN 1993-1-8 have f_u roughly between 300 and 750 MPa."
-          }
+          },
+          "symbol_latex": "f_{u}"
         },
         {
           "name": "correlation_factor",
@@ -4993,7 +5657,8 @@
             "soft_max": 1.0,
             "unit": "1",
             "reason": "EN 1993-1-8 gives correlation factors between 0.8 and 1.0."
-          }
+          },
+          "symbol_latex": "\\beta_{w}"
         },
         {
           "name": "partial_factor",
@@ -5012,7 +5677,8 @@
             "value": 1.25,
             "reason": "Value recommended in EN 1993-1-8; the National Annex of the country of use may set a different value.",
             "unit": "1"
-          }
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{M2}}"
         }
       ],
       "outputs": [
@@ -5025,7 +5691,8 @@
           "name": "resistance_per_length",
           "description": "Design resistance per unit length, f_vw,d · a (when the throat is given).",
           "unit": "N/mm",
-          "symbol": "F_w,Rd"
+          "symbol": "F_w,Rd",
+          "symbol_latex": "F_{w,\\mathrm{Rd}}"
         },
         {
           "name": "required_throat",
@@ -5041,14 +5708,24 @@
           "name": "design_shear_strength",
           "description": "f_u / (√3 · β_w · γ_M2).",
           "unit": "MPa",
-          "symbol": "f_vw,d"
+          "symbol": "f_vw,d",
+          "symbol_latex": "f_{\\mathrm{vw},d}"
         }
       ],
       "intermediates": [],
       "formulas": [
-        "f_vw,d = f_u / (√3 · β_w · γ_M2)",
-        "F_w,Rd = f_vw,d · a",
-        "F_w,Ed ≤ F_w,Rd,   a_req = F_w,Ed / f_vw,d"
+        {
+          "text": "f_vw,d = f_u / (√3 · β_w · γ_M2)",
+          "latex": "f_{vw,d} = \\frac{f_u}{\\sqrt{3}\\, \\beta_w\\, \\gamma_{M2}}"
+        },
+        {
+          "text": "F_w,Rd = f_vw,d · a",
+          "latex": "F_{w,Rd} = f_{vw,d}\\, a"
+        },
+        {
+          "text": "F_w,Ed ≤ F_w,Rd,   a_req = F_w,Ed / f_vw,d",
+          "latex": "F_{w,Ed} \\le F_{w,Rd}, \\quad a_{req} = \\frac{F_{w,Ed}}{f_{vw,d}}"
+        }
       ],
       "assumptions": [
         "The force per unit length is a design value and is the resultant of all components at that point.",
@@ -5084,7 +5761,12 @@
           "reject": 2
         },
         "file": "validation/mechanical/W-10.yaml"
-      }
+      },
+      "group": "welds",
+      "slug": "w-10-simplified-method",
+      "guidance": "Use this for a quick fillet weld check or sizing to Eurocode 3 from the force per unit length, whatever its direction. It is the easiest of the two Eurocode methods and slightly conservative for welds loaded across their axis. When you have the stress components, mechanical/W-04 gives more resistance. For AISC use mechanical/W-11.",
+      "updated": "2026-12-14T22:33:56+00:00",
+      "featured_case": "W-10-V1"
     },
     {
       "id": "mechanical/W-11",
@@ -5107,7 +5789,8 @@
             "hard_min_exclusive": true,
             "hard_max": 100.0,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "w"
         },
         {
           "name": "electrode_strength",
@@ -5123,7 +5806,8 @@
             "soft_max": 850.0,
             "unit": "MPa",
             "reason": "Common filler metals are between 60 ksi and 120 ksi."
-          }
+          },
+          "symbol_latex": "F_{EXX}"
         },
         {
           "name": "load_angle",
@@ -5142,7 +5826,8 @@
             "value": 0.0,
             "reason": "No increase for load direction, which is the safe choice and the rule for groups whose welds are loaded at different angles.",
             "unit": "deg"
-          }
+          },
+          "symbol_latex": "\\theta"
         },
         {
           "name": "design_basis",
@@ -5177,7 +5862,8 @@
           "name": "nominal_strength_per_length",
           "description": "R_n per unit length.",
           "unit": "N/mm",
-          "symbol": "R_n"
+          "symbol": "R_n",
+          "symbol_latex": "R_{n}"
         },
         {
           "name": "throat_thickness",
@@ -5197,8 +5883,14 @@
       ],
       "intermediates": [],
       "formulas": [
-        "R_n = 0.60 · F_EXX · (1 + 0.50 · sin^1.5 θ) · (w / √2)   per unit length",
-        "LRFD: φ · R_n with φ = 0.75;   ASD: R_n / Ω with Ω = 2.00"
+        {
+          "text": "R_n = 0.60 · F_EXX · (1 + 0.50 · sin^1.5 θ) · (w / √2)   per unit length",
+          "latex": "R_n = 0.60\\, F_{EXX} \\left( 1 + 0.50 \\sin^{1.5}\\theta \\right) \\frac{w}{\\sqrt{2}}"
+        },
+        {
+          "text": "LRFD: φ · R_n with φ = 0.75;   ASD: R_n / Ω with Ω = 2.00",
+          "latex": "\\text{LRFD: } \\phi R_n,\\ \\phi = 0.75 \\qquad \\text{ASD: } \\frac{R_n}{\\Omega},\\ \\Omega = 2.00"
+        }
       ],
       "assumptions": [
         "Equal-leg fillet between faces at 90°, made by a process for which the throat is w / √2.",
@@ -5235,7 +5927,12 @@
           "reject": 2
         },
         "file": "validation/mechanical/W-11.yaml"
-      }
+      },
+      "group": "welds",
+      "slug": "w-11-aisc-fillet-strength",
+      "guidance": "Use this for a fillet weld designed to AISC 360 or AWS D1.1: available strength per unit length from the leg size and the electrode strength, in LRFD or ASD, with the increase for load across the weld axis. It does not check the base metal or the weld size limits. For Eurocode use mechanical/W-10 or W-04.",
+      "updated": "2026-12-14T22:33:56+00:00",
+      "featured_case": "W-11-V1"
     },
     {
       "id": "mechanical/W-12",
@@ -5258,7 +5955,8 @@
             "hard_min_exclusive": true,
             "hard_max": 100.0,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "a"
         },
         {
           "name": "weld_length",
@@ -5271,7 +5969,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "l_{\\mathrm{eff}}"
         },
         {
           "name": "joint_length",
@@ -5284,7 +5983,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "L_{j}"
         }
       ],
       "outputs": [
@@ -5307,13 +6007,20 @@
           "name": "long_joint_factor",
           "description": "Reduction factor β_Lw,1 for the weld resistance (when joint_length is given).",
           "unit": "1",
-          "symbol": "β_Lw,1"
+          "symbol": "β_Lw,1",
+          "symbol_latex": "\\beta_{\\mathrm{Lw},1}"
         }
       ],
       "intermediates": [],
       "formulas": [
-        "l_min = max(30 mm, 6 · a)",
-        "β_Lw,1 = 1.2 − 0.2 · L_j / (150 · a),   not more than 1"
+        {
+          "text": "l_min = max(30 mm, 6 · a)",
+          "latex": "l_{\\min} = \\max(30\\ \\text{mm},\\ 6a)"
+        },
+        {
+          "text": "β_Lw,1 = 1.2 − 0.2 · L_j / (150 · a),   not more than 1",
+          "latex": "\\beta_{Lw,1} = 1.2 - \\frac{0.2\\, L_j}{150\\, a} \\le 1"
+        }
       ],
       "assumptions": [
         "Lap joint with the force along the welds, for the long-joint factor."
@@ -5348,7 +6055,12 @@
           "reject": 1
         },
         "file": "validation/mechanical/W-12.yaml"
-      }
+      },
+      "group": "welds",
+      "slug": "w-12-fillet-weld-rules",
+      "guidance": "Use this next to a Eurocode strength check: it tells whether a fillet weld is large and long enough to count as load-carrying, and how much the resistance of a long lap joint has to be reduced. It checks detailing rules only; the strength itself is in mechanical/W-04 or W-10.",
+      "updated": "2026-12-14T22:33:56+00:00",
+      "featured_case": "W-12-V1"
     },
     {
       "id": "mechanical/W-14",
@@ -5371,7 +6083,8 @@
             "hard_min_exclusive": false,
             "hard_max": 100.0,
             "unit": "V"
-          }
+          },
+          "symbol_latex": "U"
         },
         {
           "name": "welding_current",
@@ -5385,7 +6098,8 @@
             "hard_min_exclusive": false,
             "hard_max": 3000.0,
             "unit": "A"
-          }
+          },
+          "symbol_latex": "I"
         },
         {
           "name": "travel_speed",
@@ -5399,7 +6113,8 @@
             "hard_min_exclusive": true,
             "hard_max": 200.0,
             "unit": "mm/s"
-          }
+          },
+          "symbol_latex": "v"
         },
         {
           "name": "thermal_efficiency",
@@ -5413,7 +6128,8 @@
             "hard_min_exclusive": false,
             "hard_max": 1.0,
             "unit": "1"
-          }
+          },
+          "symbol_latex": "k"
         },
         {
           "name": "plate_thickness",
@@ -5427,7 +6143,8 @@
             "hard_min_exclusive": true,
             "hard_max": 500.0,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "d"
         },
         {
           "name": "preheat_temperature",
@@ -5447,7 +6164,8 @@
             "value": 20.0,
             "reason": "Room temperature, that is, no preheat.",
             "unit": "degC"
-          }
+          },
+          "symbol_latex": "T_{0}"
         },
         {
           "name": "shape_factor_3d",
@@ -5466,7 +6184,8 @@
             "value": 1.0,
             "reason": "Run on plate. EN 1011-2 gives other values for fillet and butt joints.",
             "unit": "1"
-          }
+          },
+          "symbol_latex": "F_{3}"
         },
         {
           "name": "shape_factor_2d",
@@ -5485,7 +6204,8 @@
             "value": 1.0,
             "reason": "Run on plate. EN 1011-2 gives other values for fillet and butt joints.",
             "unit": "1"
-          }
+          },
+          "symbol_latex": "F_{2}"
         }
       ],
       "outputs": [
@@ -5493,25 +6213,29 @@
           "name": "heat_input",
           "description": "Heat input Q = k · U · I / v.",
           "unit": "kJ/mm",
-          "symbol": "Q"
+          "symbol": "Q",
+          "symbol_latex": "Q"
         },
         {
           "name": "arc_energy",
           "description": "Arc energy U · I / v, without the efficiency.",
           "unit": "kJ/mm",
-          "symbol": "E"
+          "symbol": "E",
+          "symbol_latex": "E"
         },
         {
           "name": "cooling_time",
           "description": "Cooling time t8/5 for the plate thickness given.",
           "unit": "s",
-          "symbol": "t8/5"
+          "symbol": "t8/5",
+          "symbol_latex": "t_{8/5}"
         },
         {
           "name": "transition_thickness",
           "description": "Thickness above which the heat flow is three-dimensional.",
           "unit": "mm",
-          "symbol": "d_t"
+          "symbol": "d_t",
+          "symbol_latex": "d_{t}"
         },
         {
           "name": "heat_flow_dimensions",
@@ -5532,10 +6256,22 @@
         }
       ],
       "formulas": [
-        "Q = k · U · I / v   (kJ/mm with v in mm/s and U · I in kW)",
-        "3D: t8/5 = (6700 − 5·T_0) · Q · (1/(500 − T_0) − 1/(800 − T_0)) · F_3",
-        "2D: t8/5 = (4300 − 4.3·T_0) · 10⁵ · Q² / d² · (1/(500 − T_0)² − 1/(800 − T_0)²) · F_2",
-        "d_t = √[ (4300 − 4.3·T_0) / (6700 − 5·T_0) · 10⁵ · Q · (1/(500 − T_0) + 1/(800 − T_0)) ]"
+        {
+          "text": "Q = k · U · I / v   (kJ/mm with v in mm/s and U · I in kW)",
+          "latex": "Q = \\frac{k\\, U\\, I}{v}"
+        },
+        {
+          "text": "3D: t8/5 = (6700 − 5·T_0) · Q · (1/(500 − T_0) − 1/(800 − T_0)) · F_3",
+          "latex": "\\text{3D: } t_{8/5} = (6700 - 5\\,T_0)\\, Q \\left( \\frac{1}{500 - T_0} - \\frac{1}{800 - T_0} \\right) F_3"
+        },
+        {
+          "text": "2D: t8/5 = (4300 − 4.3·T_0) · 10⁵ · Q² / d² · (1/(500 − T_0)² − 1/(800 − T_0)²) · F_2",
+          "latex": "\\text{2D: } t_{8/5} = (4300 - 4.3\\,T_0) \\cdot 10^5\\, \\frac{Q^2}{d^2} \\left( \\frac{1}{(500 - T_0)^2} - \\frac{1}{(800 - T_0)^2} \\right) F_2"
+        },
+        {
+          "text": "d_t = √[ (4300 − 4.3·T_0) / (6700 − 5·T_0) · 10⁵ · Q · (1/(500 − T_0) + 1/(800 − T_0)) ]",
+          "latex": "d_t = \\sqrt{ \\frac{4300 - 4.3\\,T_0}{6700 - 5\\,T_0} \\cdot 10^5\\, Q \\left( \\frac{1}{500 - T_0} + \\frac{1}{800 - T_0} \\right) }"
+        }
       ],
       "assumptions": [
         "Unalloyed or low-alloy steel; the constants in the formulas are for these steels.",
@@ -5575,7 +6311,12 @@
           "reject": 2
         },
         "file": "validation/mechanical/W-14.yaml"
-      }
+      },
+      "group": "welds",
+      "slug": "w-14-heat-input-cooling-time",
+      "guidance": "Use this when writing or checking a welding procedure: heat input from voltage, current and travel speed, and the cooling time from 800 to 500 °C, which governs the hardness and toughness of the heat-affected zone. The heat input is also an input of the preheat calculation, mechanical/W-07. It is for unalloyed and low-alloy steels.",
+      "updated": "2026-12-14T22:33:56+00:00",
+      "featured_case": "W-14-V1"
     },
     {
       "id": "mechanical/W-15",
@@ -5609,7 +6350,8 @@
             "hard_min": 0.0,
             "hard_min_exclusive": true,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "L"
         },
         {
           "name": "leg_size",
@@ -5623,7 +6365,8 @@
             "hard_min_exclusive": true,
             "hard_max": 100.0,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "z"
         },
         {
           "name": "plate_thickness",
@@ -5637,7 +6380,8 @@
             "hard_min_exclusive": true,
             "hard_max": 500.0,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "t"
         },
         {
           "name": "root_gap",
@@ -5651,7 +6395,8 @@
             "hard_min_exclusive": false,
             "hard_max": 50.0,
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "g"
         },
         {
           "name": "included_angle",
@@ -5665,7 +6410,8 @@
             "hard_min_exclusive": false,
             "hard_max": 120.0,
             "unit": "deg"
-          }
+          },
+          "symbol_latex": "\\alpha"
         },
         {
           "name": "root_face",
@@ -5684,7 +6430,8 @@
             "value": 0.0,
             "reason": "Sharp bevel edge, no root face.",
             "unit": "mm"
-          }
+          },
+          "symbol_latex": "c"
         },
         {
           "name": "excess_factor",
@@ -5721,7 +6468,8 @@
             "value": 7850.0,
             "reason": "Carbon and low-alloy steel. Use about 7900 to 8000 for austenitic stainless steel and 2700 for aluminium.",
             "unit": "kg/m**3"
-          }
+          },
+          "symbol_latex": "\\rho"
         },
         {
           "name": "deposition_efficiency",
@@ -5752,13 +6500,15 @@
           "name": "cross_section",
           "description": "Cross-section of the weld metal, including the excess factor.",
           "unit": "mm**2",
-          "symbol": "A"
+          "symbol": "A",
+          "symbol_latex": "A"
         },
         {
           "name": "volume",
           "description": "Volume of weld metal.",
           "unit": "mm**3",
-          "symbol": "V"
+          "symbol": "V",
+          "symbol_latex": "V"
         },
         {
           "name": "filler_mass",
@@ -5768,11 +6518,26 @@
       ],
       "intermediates": [],
       "formulas": [
-        "fillet: A = z² / 2",
-        "square butt: A = g · t",
-        "single V: A = g · t + (t − c)² · tan(α / 2)",
-        "double V (symmetric): A = g · t + (t − c)² · tan(α / 2) / 2",
-        "V = A · L · excess factor,   m = ρ · V"
+        {
+          "text": "fillet: A = z² / 2",
+          "latex": "\\text{fillet: } A = \\frac{z^2}{2}"
+        },
+        {
+          "text": "square butt: A = g · t",
+          "latex": "\\text{square butt: } A = g\\, t"
+        },
+        {
+          "text": "single V: A = g · t + (t − c)² · tan(α / 2)",
+          "latex": "\\text{single V: } A = g\\, t + (t - c)^2 \\tan\\frac{\\alpha}{2}"
+        },
+        {
+          "text": "double V (symmetric): A = g · t + (t − c)² · tan(α / 2) / 2",
+          "latex": "\\text{double V: } A = g\\, t + \\frac{(t - c)^2}{2} \\tan\\frac{\\alpha}{2}"
+        },
+        {
+          "text": "V = A · L · excess factor,   m = ρ · V",
+          "latex": "V = A\\, L\\, k_{excess}, \\quad m = \\rho\\, V"
+        }
       ],
       "assumptions": [
         "Flat-faced equal-leg fillet between faces at 90°.",
@@ -5804,7 +6569,12 @@
           "reject": 2
         },
         "file": "validation/mechanical/W-15.yaml"
-      }
+      },
+      "group": "welds",
+      "slug": "w-15-weld-metal-quantity",
+      "guidance": "Use this for estimating: the cross-section, volume and mass of weld metal in a fillet or butt joint, and the filler to buy when the deposition efficiency is given. It is a geometric estimate for cost and planning, not a strength calculation.",
+      "updated": "2026-12-14T22:33:56+00:00",
+      "featured_case": "W-15-V1"
     }
   ]
 }
