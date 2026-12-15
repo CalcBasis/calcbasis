@@ -1353,3 +1353,90 @@ def test_p228_approaches_isothermal_limit_from_below():
     out = _values(api.run_calculation("mechanical/P-228", inputs))
     isothermal = 1201.325e3 * 10 * math.log(1201.325 / 101.325) / 1e6
     assert out["stored_energy"] < isothermal
+
+
+_ORIFICE_WATER = {
+    "inside_diameter": "102.26 mm",
+    "orifice_diameter": "60 mm",
+    "density": "998.2 kg/m**3",
+    "dynamic_viscosity": "1.002 mPa*s",
+    "tappings": "flange",
+}
+
+
+def test_p317_flow_scales_close_to_root_of_differential():
+    one = _values(api.run_calculation("mechanical/P-317", {**_ORIFICE_WATER, "differential_pressure": "10 kPa"}))
+    four = _values(api.run_calculation("mechanical/P-317", {**_ORIFICE_WATER, "differential_pressure": "40 kPa"}))
+    assert four["mass_flow"] / one["mass_flow"] == pytest.approx(2.0, rel=5e-3)
+    assert four["discharge_coefficient"] < one["discharge_coefficient"]
+
+
+def test_p317_reynolds_is_consistent_with_flow():
+    out = _values(api.run_calculation("mechanical/P-317", {**_ORIFICE_WATER, "differential_pressure": "25 kPa"}))
+    assert out["reynolds_number"] == pytest.approx(4 * out["mass_flow"] / (math.pi * 0.10226 * 1.002e-3), rel=1e-12)
+
+
+def test_p413_tends_to_liquid_result_at_small_differential():
+    gas = {
+        "inside_diameter": "102.26 mm",
+        "orifice_diameter": "60 mm",
+        "upstream_pressure": "600 kPa",
+        "differential_pressure": "0.06 kPa",
+        "temperature": "20 degC",
+        "molar_mass": "28.96 g/mol",
+        "heat_capacity_ratio": "1.4",
+        "dynamic_viscosity": "0.0182 mPa*s",
+        "tappings": "flange",
+    }
+    out = _values(api.run_calculation("mechanical/P-413", gas))
+    assert out["expansibility_factor"] == pytest.approx(1.0, abs=1e-4)
+    liquid = {
+        "inside_diameter": "102.26 mm",
+        "orifice_diameter": "60 mm",
+        "differential_pressure": "0.06 kPa",
+        "density": f"{out['upstream_density']} kg/m**3",
+        "dynamic_viscosity": "0.0182 mPa*s",
+        "tappings": "flange",
+    }
+    same = _values(api.run_calculation("mechanical/P-317", liquid))
+    assert out["mass_flow"] == pytest.approx(same["mass_flow"], rel=1e-4)
+
+
+_VALVE = {
+    "volumetric_flow": "360 m**3/h",
+    "inlet_pressure": "680 kPa",
+    "density": "965.4 kg/m**3",
+    "vapour_pressure": "70.1 kPa",
+    "critical_pressure": "22120 kPa",
+    "pressure_recovery_factor": "0.9",
+}
+
+
+def test_p315_kv_is_continuous_across_the_choking_point():
+    choked_drop = _values(api.run_calculation("mechanical/P-315", {**_VALVE, "outlet_pressure": "220 kPa"}))[
+        "choked_pressure_drop"
+    ]
+    below = _values(
+        api.run_calculation("mechanical/P-315", {**_VALVE, "outlet_pressure": f"{680 - choked_drop + 0.01} kPa"})
+    )
+    above = _values(
+        api.run_calculation("mechanical/P-315", {**_VALVE, "outlet_pressure": f"{680 - choked_drop - 0.01} kPa"})
+    )
+    assert below["kv"] == pytest.approx(above["kv"], rel=1e-4)
+    lower = _values(api.run_calculation("mechanical/P-315", {**_VALVE, "outlet_pressure": "100 kPa"}))
+    assert lower["kv"] == pytest.approx(above["kv"], rel=1e-12)
+
+
+def test_p315_line_size_valve_has_no_piping_correction():
+    sizes = {"valve_size": "150 mm", "inlet_pipe_diameter": "150 mm", "outlet_pipe_diameter": "150 mm"}
+    plain = _values(api.run_calculation("mechanical/P-315", {**_VALVE, "outlet_pressure": "220 kPa"}))
+    sized = _values(api.run_calculation("mechanical/P-315", {**_VALVE, **sizes, "outlet_pressure": "220 kPa"}))
+    assert sized["kv"] == pytest.approx(plain["kv"], rel=1e-12)
+    assert sized["piping_geometry_factor"] == pytest.approx(1.0, abs=1e-12)
+
+
+def test_p315_fittings_solution_satisfies_the_implicit_equation():
+    sizes = {"valve_size": "100 mm", "inlet_pipe_diameter": "150 mm", "outlet_pipe_diameter": "200 mm"}
+    plain = _values(api.run_calculation("mechanical/P-315", {**_VALVE, "outlet_pressure": "220 kPa"}))
+    sized = _values(api.run_calculation("mechanical/P-315", {**_VALVE, **sizes, "outlet_pressure": "220 kPa"}))
+    assert sized["kv"] * sized["piping_geometry_factor"] == pytest.approx(plain["kv"], rel=1e-12)
