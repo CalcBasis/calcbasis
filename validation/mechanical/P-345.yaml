@@ -1,0 +1,77 @@
+calculation: mechanical/P-345
+cases:
+  - id: P-345-V1
+    title: Triplex pump at 300 rpm on a 10 m suction line
+    kind: hand_calculation
+    source: >-
+      h_a = L·v·N·C/(K·g) = 10 x 0.6 x 300 x 0.066/(1.5 x 9.80665) = 118.8/14.70998 = 8.07615 m. For water of
+      998 kg/m³ this is 998 x 9.80665 x 8.07615 = 79.0416 kPa.
+    inputs:
+      length: {value: 10, unit: m}
+      velocity: {value: 0.6, unit: m/s}
+      speed: {value: 300, unit: rpm}
+      pump_type: triplex
+      liquid_factor: {value: 1.5, unit: "1"}
+      density: {value: 998, unit: kg/m**3}
+    expect:
+      no_warnings: true
+      results:
+        acceleration_head: {value: 8.07615, unit: m, rel_tol: 1.0e-5}
+        acceleration_pressure: {value: 79.0416, unit: kPa, rel_tol: 1.0e-5}
+        pump_constant: {value: 0.066, unit: "1", rel_tol: 1.0e-12}
+  - id: P-345-V2
+    title: Single-acting duplex pump on deaerated water
+    kind: hand_calculation
+    source: h_a = 6 x 0.5 x 120 x 0.200/(1.4 x 9.80665) = 72/13.72931 = 5.24425 m.
+    inputs:
+      length: {value: 6, unit: m}
+      velocity: {value: 0.5, unit: m/s}
+      speed: {value: 120, unit: rpm}
+      pump_type: duplex_single_acting
+      liquid_factor: {value: 1.4, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        acceleration_head: {value: 5.24425, unit: m, rel_tol: 1.0e-5}
+  - id: P-345-V3
+    title: Quintuplex pump on a compressible liquid
+    kind: hand_calculation
+    source: h_a = 4 x 0.3 x 400 x 0.040/(2.5 x 9.80665) = 19.2/24.51663 = 0.783142 m.
+    inputs:
+      length: {value: 4, unit: m}
+      velocity: {value: 0.3, unit: m/s}
+      speed: {value: 400, unit: rpm}
+      pump_type: quintuplex
+      liquid_factor: {value: 2.5, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        acceleration_head: {value: 0.783142, unit: m, rel_tol: 1.0e-5}
+  - id: P-345-B1
+    title: Long suction line
+    kind: boundary
+    source: >-
+      25 m of suction line at 0.8 m/s, triplex at 250 rpm: h_a = 25 x 0.8 x 250 x 0.066/(1.5 x 9.80665)
+      = 22.4338 m, more than any atmospheric suction can supply. The line is longer than 15 m, so the warning
+      about long lines is given.
+    inputs:
+      length: {value: 25, unit: m}
+      velocity: {value: 0.8, unit: m/s}
+      speed: {value: 250, unit: rpm}
+      pump_type: triplex
+      liquid_factor: {value: 1.5, unit: "1"}
+    expect:
+      warnings: [long_suction_line]
+      results:
+        acceleration_head: {value: 22.4338, unit: m, rel_tol: 1.0e-5}
+  - id: P-345-R1
+    title: Pump type not in the list
+    kind: reject
+    source: A nonuplex pump is not offered because its constant was not checked against a source.
+    inputs:
+      length: {value: 10, unit: m}
+      velocity: {value: 0.6, unit: m/s}
+      speed: {value: 300, unit: rpm}
+      pump_type: nonuplex
+      liquid_factor: {value: 1.5, unit: "1"}
+    expect_error: invalid_value

@@ -107,6 +107,9 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "ΔT_allow": r"\Delta T_{allow}",
+    "Δp_a": r"\Delta p_a",
+    "Δt": r"\Delta t",
     "γ̇_w": r"\dot{\gamma}_w",
     "μ_a": r"\mu_a",
     "q_max/q_0": r"q_{max}/q_0",
@@ -2394,6 +2397,33 @@ PIPING = {
             r"L_e = \frac{r\,\pi^2\,g\,d_1^5}{8\,f_1}",
         ],
     },
+    "mechanical/P-344": {
+        "group": "liquid-flow",
+        "slug": "p-344-pump-minimum-flow",
+        "guidance": (
+            "Use this to see how much a centrifugal pump heats the liquid at a given operating point, and to "
+            "size a minimum-flow bypass on thermal grounds. Read head, efficiency and low-flow power from the "
+            "pump curve. The maker's minimum stable flow is a separate, usually higher, limit."
+        ),
+        "formulas_latex": [
+            r"\Delta T = \frac{g\,H\left(\frac{1}{\eta} - 1\right)}{c_p}",
+            r"Q_{min} = \frac{P}{\rho\,c_p\,\Delta T_{allow}}",
+        ],
+    },
+    "mechanical/P-345": {
+        "group": "liquid-flow",
+        "slug": "p-345-pump-acceleration-head",
+        "guidance": (
+            "Use this when checking NPSH for a plunger, piston or diaphragm pump. Each stroke has to speed up "
+            "the liquid in the suction line, and that costs head on top of friction. Give the suction line "
+            "length and velocity, the crank speed and the pump type; subtract the result from NPSH available."
+        ),
+        "formulas_latex": [
+            r"h_a = \frac{L\,v\,N\,C}{K\,g}",
+            r"\Delta p_a = \rho\,g\,h_a",
+            r"NPSH_a = NPSH_{a,0} - h_a",
+        ],
+    },
     "mechanical/P-341": {
         "group": "liquid-flow",
         "slug": "p-341-pump-operating-point",
@@ -2933,6 +2963,22 @@ PIPING = {
             r"A = \frac{\pi}{4}\,d^2",
             r"F = \Delta p\,A\,\min\!\left(1,\ \frac{L}{a\,t_r}\right)",
             r"F_d = \mathrm{DLF}\cdot F",
+        ],
+    },
+    "mechanical/P-506": {
+        "group": "surge",
+        "slug": "p-506-liquid-column-acceleration",
+        "guidance": (
+            "Use this for slow changes of flow, where the liquid in the line moves as one mass: how long a "
+            "gravity line takes to come up to speed after a valve opens, or how much head it takes to speed "
+            "up or slow down the column over a given time. For fast valve closure use P-502 or P-503."
+        ),
+        "formulas_latex": [
+            r"\frac{L}{g}\,\frac{dv}{dt} = H\left(1 - \frac{v^2}{v_f^2}\right)",
+            r"v = v_f\tanh\frac{t}{\tau},\quad \tau = \frac{L\,v_f}{g\,H}",
+            r"t_e = \frac{\tau}{2}\ln\frac{1+\varphi}{1-\varphi}",
+            r"a_0 = \frac{g\,H}{L}",
+            r"h_i = \frac{L\,\Delta v}{g\,\Delta t}",
         ],
     },
     "mechanical/P-601": {

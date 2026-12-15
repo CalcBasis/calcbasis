@@ -3015,3 +3015,37 @@ def test_p807_break_even_radius_restores_bare_resistance():
     r0, k, h = 0.003, 0.04, 8.0
     r = r0 + out["break_even_thickness"] / 1e3
     assert math.log(r / r0) / k + 1 / (r * h) == pytest.approx(1 / (r0 * h), rel=1e-9)
+
+
+def test_p344_rise_vanishes_at_full_efficiency():
+    out = _values(
+        api.run_calculation("mechanical/P-344", {"specific_heat": "4180 J/(kg*K)", "head": "100 m", "efficiency": "1"})
+    )
+    assert out["temperature_rise"] == pytest.approx(0.0, abs=1e-12)
+
+
+def test_p345_head_scales_with_pump_constant():
+    base = {"length": "8 m", "velocity": "0.5 m/s", "speed": "200 rpm", "liquid_factor": "1.5"}
+    heads = {
+        kind: _values(api.run_calculation("mechanical/P-345", {**base, "pump_type": kind}))["acceleration_head"]
+        for kind in ("simplex_single_acting", "duplex_single_acting", "triplex", "septuplex")
+    }
+    assert heads["simplex_single_acting"] == pytest.approx(2 * heads["duplex_single_acting"], rel=1e-12)
+    assert heads["triplex"] / heads["septuplex"] == pytest.approx(0.066 / 0.028, rel=1e-12)
+
+
+def test_p506_velocity_at_establishment_time_matches_tanh():
+    out = _values(
+        api.run_calculation(
+            "mechanical/P-506",
+            {"length": "400 m", "driving_head": "12 m", "final_velocity": "1.8 m/s", "velocity_fraction": "0.95"},
+        )
+    )
+    assert math.tanh(out["establishment_time"] / out["time_constant"]) == pytest.approx(0.95, rel=1e-12)
+
+
+def test_p506_inertia_head_without_wave_speed_warns():
+    result = api.run_calculation(
+        "mechanical/P-506", {"length": "400 m", "velocity_change": "1 m/s", "change_time": "20 s"}
+    )
+    assert {w["code"] for w in result["warnings"]} == {"check_wave_time"}

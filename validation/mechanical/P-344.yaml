@@ -1,0 +1,56 @@
+calculation: mechanical/P-344
+cases:
+  - id: P-344-V1
+    title: Water pump at its duty point, 120 m head and 70 % efficiency
+    kind: hand_calculation
+    source: >-
+      ΔT = g·H·(1/η − 1)/c_p = 9.80665 x 120 x (1/0.70 − 1)/4180 = 1176.798 x 0.428571/4180 = 0.120656 K.
+    inputs:
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      head: {value: 120, unit: m}
+      efficiency: {value: 0.70, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        temperature_rise: {value: 0.120656, unit: delta_degC, rel_tol: 1.0e-5}
+  - id: P-344-V2
+    title: Thermal minimum flow for 45 kW absorbed near shut-off
+    kind: hand_calculation
+    source: >-
+      Q_min = P/(ρ·c_p·ΔT_allow) = 45 000/(998 x 4180 x 10) = 1.07871e-3 m³/s = 3.88336 m³/h.
+    inputs:
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      power_at_low_flow: {value: 45, unit: kW}
+      density: {value: 998, unit: kg/m**3}
+      allowable_temperature_rise: {value: 10, unit: delta_degC}
+    expect:
+      warnings: [thermal_limit_only]
+      results:
+        thermal_minimum_flow: {value: 3.88336, unit: m**3/h, rel_tol: 1.0e-5}
+  - id: P-344-B1
+    title: Low-flow operating point where the rise exceeds the allowable value
+    kind: boundary
+    source: >-
+      Boiler feed service: H = 800 m, η = 0.45, c_p = 4400 J/(kg·K): ΔT = 9.80665 x 800 x (1/0.45 − 1)/4400
+      = 2.17926 K, above an allowable rise of 2 K. With 300 kW absorbed and ρ = 900 kg/m³ the thermal minimum
+      flow is 300 000/(900 x 4400 x 2) x 3600 = 136.364 m³/h.
+    inputs:
+      specific_heat: {value: 4400, unit: J/(kg*K)}
+      head: {value: 800, unit: m}
+      efficiency: {value: 0.45, unit: "1"}
+      power_at_low_flow: {value: 300, unit: kW}
+      density: {value: 900, unit: kg/m**3}
+      allowable_temperature_rise: {value: 2, unit: delta_degC}
+    expect:
+      warnings: [rise_exceeds_allowable, thermal_limit_only]
+      results:
+        temperature_rise: {value: 2.17926, unit: delta_degC, rel_tol: 1.0e-5}
+        thermal_minimum_flow: {value: 136.364, unit: m**3/h, rel_tol: 1.0e-5}
+  - id: P-344-R1
+    title: Head given without efficiency
+    kind: reject
+    source: The temperature rise needs both head and efficiency; one alone is refused.
+    inputs:
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      head: {value: 120, unit: m}
+    expect_error: missing_input

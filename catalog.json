@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 208,
+    "available": 211,
     "hosted": 24,
     "planned": 0
   },
@@ -23516,7 +23516,7 @@
       "group": "liquid-flow",
       "slug": "p-325-power-law-drop",
       "guidance": "Use this for liquids whose viscosity changes with shear rate and that have no yield stress: polymer solutions, many food products, fine suspensions. You need the power-law constants K and n from viscometer data. For ordinary liquids use P-304; for pastes with a yield stress this is not the right model.",
-      "updated": "2026-12-15T13:15:42+00:00",
+      "updated": "2026-12-15T13:17:58+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -24082,7 +24082,7 @@
       "group": "liquid-flow",
       "slug": "p-331-tank-drain-time",
       "guidance": "Use this to estimate how long a vented vertical tank takes to drain by gravity through its outlet line. Give the tank diameter, the outlet bore, the start and end levels above the nozzle and the total loss coefficient of the drain line. Add the outlet drop when the pipe ends below the tank.",
-      "updated": "2026-12-15T13:15:42+00:00",
+      "updated": "2026-12-15T13:17:58+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -25666,6 +25666,382 @@
         }
       ],
       "featured_case": "P-342-V1"
+    },
+    {
+      "id": "mechanical/P-344",
+      "name": "Pump temperature rise and thermal minimum flow",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Temperature rise of the liquid through a centrifugal pump from the head and efficiency at the operating point, ΔT = g·H·(1/η − 1)/c_p, and the minimum flow that keeps the rise within an allowable value when the pump runs near shut-off, Q_min = P/(ρ·c_p·ΔT_allow).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "specific_heat",
+          "description": "Specific heat capacity of the fluid at constant pressure (water about 4180 J/(kg·K), light oils about 2000, air about 1005). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_p",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 100.0,
+            "soft_max": 15000.0,
+            "unit": "J/(kg*K)",
+            "reason": "fluids lie between about 400 and 14 300 J/(kg·K) (hydrogen); check the unit."
+          },
+          "symbol_latex": "c_{p}"
+        },
+        {
+          "name": "head",
+          "description": "Total head of the pump at the operating point considered.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "efficiency",
+          "description": "Pump efficiency at that operating point, from the pump curve, as a fraction. No default: it falls steeply towards low flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "η"
+        },
+        {
+          "name": "power_at_low_flow",
+          "description": "Shaft power absorbed near shut-off, from the pump curve.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "density",
+          "description": "Liquid density at pumping temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "allowable_temperature_rise",
+          "description": "Largest temperature rise accepted through the pump. No default: it depends on the margin to the vapour pressure at suction (NPSH) and on the maker's limit; values of roughly 8 to 15 K are common for cold liquids and much less for liquids near boiling.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΔT_allow",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta T_{allow}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "temperature_rise",
+          "description": "Temperature rise at the operating point.",
+          "unit": "delta_degC",
+          "symbol": "ΔT",
+          "symbol_latex": "\\Delta T"
+        },
+        {
+          "name": "thermal_minimum_flow",
+          "description": "Flow that keeps the rise at the allowable value.",
+          "unit": "m**3/h",
+          "symbol": "Q_min",
+          "symbol_latex": "Q_{\\min}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ΔT = g·H·(1/η − 1)/c_p",
+          "latex": "\\Delta T = \\frac{g\\,H\\left(\\frac{1}{\\eta} - 1\\right)}{c_p}"
+        },
+        {
+          "text": "Q_min = P/(ρ·c_p·ΔT_allow)",
+          "latex": "Q_{min} = \\frac{P}{\\rho\\,c_p\\,\\Delta T_{allow}}"
+        }
+      ],
+      "assumptions": [
+        "All losses in the pump end up as heat in the pumped liquid; none leaves through the casing.",
+        "Near shut-off the whole shaft power heats the liquid.",
+        "Constant specific heat and density."
+      ],
+      "limitations": [
+        "Gives the thermal limit only; the maker's minimum continuous stable flow usually governs.",
+        "With the discharge fully closed there is no through-flow and the temperature climbs with time; that transient is not calculated here.",
+        "Balance-drum leak-off and seal flush flows returned to suction add heat that is not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Energy balance on the liquid in a pump: losses appear as heat in the liquid",
+          "license_status": "own_derivation",
+          "note": "Per unit mass the shaft work is g·H/η, of which g·H is useful; the rest, g·H·(1/η − 1), heats the liquid, so ΔT = g·H·(1/η − 1)/c_p. At low flow nearly all the shaft power P becomes heat, so the flow that limits the rise to ΔT_allow is Q_min = P/(ρ·c_p·ΔT_allow). The same relations are given in pump handbooks (for example Karassik, Pump Handbook), which were not consulted. The small heating from compression of the liquid is neglected."
+        }
+      ],
+      "related": [
+        "mechanical/P-338",
+        "mechanical/P-337",
+        "mechanical/P-341"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-344.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-344-pump-minimum-flow",
+      "guidance": "Use this to see how much a centrifugal pump heats the liquid at a given operating point, and to size a minimum-flow bypass on thermal grounds. Read head, efficiency and low-flow power from the pump curve. The maker's minimum stable flow is a separate, usually higher, limit.",
+      "updated": "2026-12-15T13:23:35+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 95,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/95"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-344-V1"
+    },
+    {
+      "id": "mechanical/P-345",
+      "name": "Reciprocating pump acceleration head",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Acceleration head needed to speed up the liquid in the suction line of a reciprocating pump on each stroke, h_a = L·v·N·C/(K·g). It is subtracted from the available NPSH together with the friction loss.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "length",
+          "description": "Actual length of the suction line from the vessel, or from a suction stabilizer if fitted, to the pump.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "velocity",
+          "description": "Mean velocity in the suction line at the pump's average flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 3.0,
+            "unit": "m/s",
+            "reason": "suction lines of reciprocating pumps are normally sized well below 1 m/s."
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "speed",
+          "description": "Crankshaft speed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1500.0,
+            "unit": "rpm",
+            "reason": "reciprocating power pumps rarely run faster; check the unit."
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "pump_type",
+          "description": "Number of cylinders and action, which sets how uneven the flow is.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "simplex_single_acting",
+            "duplex_single_acting",
+            "duplex_double_acting",
+            "triplex",
+            "quintuplex",
+            "septuplex"
+          ]
+        },
+        {
+          "name": "liquid_factor",
+          "description": "Factor K for the compressibility of the liquid: 1.4 for liquids that are almost incompressible such as deaerated water, 1.5 for most liquids, 2.5 for compressible liquids such as ethane. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.5,
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "density",
+          "description": "Liquid density, to express the head as a pressure. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "acceleration_head",
+          "description": "Acceleration head in the suction line.",
+          "unit": "m",
+          "symbol": "h_a",
+          "symbol_latex": "h_{a}"
+        },
+        {
+          "name": "acceleration_pressure",
+          "description": "The same as a pressure.",
+          "unit": "kPa",
+          "symbol": "Δp_a",
+          "symbol_latex": "\\Delta p_a"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "pump_constant",
+          "description": "Pump type constant used.",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "h_a = L·v·N·C/(K·g)",
+          "latex": "h_a = \\frac{L\\,v\\,N\\,C}{K\\,g}"
+        },
+        {
+          "text": "Δp_a = ρ·g·h_a",
+          "latex": "\\Delta p_a = \\rho\\,g\\,h_a"
+        },
+        {
+          "text": "NPSHa = (NPSHa without pulsation) − h_a",
+          "latex": "NPSH_a = NPSH_{a,0} - h_a"
+        }
+      ],
+      "assumptions": [
+        "Short, rigid suction line of one diameter without a stabilizer or accumulator.",
+        "N in revolutions per minute, v in m/s, L in m and g in m/s²; C carries the remaining unit conversion, so the formula gives the same head in consistent US units."
+      ],
+      "limitations": [
+        "An empirical rule. It does not model pressure waves, so it becomes too conservative for long lines and says nothing about acoustic resonance.",
+        "The 15 m length at which a warning is given is a screening value chosen here, not a limit taken from the Hydraulic Institute.",
+        "For a suction line of several diameters, add L·v for each section.",
+        "Pump types and liquid factors other than those listed were not checked and are not offered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Acceleration head of reciprocating pumps, h_a = L·v·N·C/(K·g) (Hydraulic Institute method)",
+          "license_status": "method_cited",
+          "url": "https://www.pumpsandsystems.com/what-acceleration-head-and-how-can-it-be-calculated",
+          "note": "The formula, the pump type constants C (0.400, 0.200, 0.115, 0.066, 0.040, 0.028) and the liquid factors K (1.4, 1.5, 2.5) were read 2026-12-15 from a Hydraulic Institute question-and-answer column in Pumps & Systems. The Hydraulic Institute standard itself (ANSI/HI 6.1-6.5) was not read. Constants quoted elsewhere for other pump types or liquids are not included because they were not checked."
+        }
+      ],
+      "related": [
+        "mechanical/P-337",
+        "mechanical/P-506",
+        "mechanical/P-302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-345.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-345-pump-acceleration-head",
+      "guidance": "Use this when checking NPSH for a plunger, piston or diaphragm pump. Each stroke has to speed up the liquid in the suction line, and that costs head on top of friction. Give the suction line length and velocity, the crank speed and the pump type; subtract the result from NPSH available.",
+      "updated": "2026-12-15T13:23:35+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 95,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/95"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-345-V1"
     },
     {
       "id": "mechanical/P-401",
@@ -31247,6 +31623,237 @@
         }
       ],
       "featured_case": "P-505-V1"
+    },
+    {
+      "id": "mechanical/P-506",
+      "name": "Liquid column acceleration time and inertia head",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Rigid water column theory for slow changes of flow in a pipe: the time for the flow to establish after a valve opens under a constant head, t = (L·v_f/(2·g·H))·ln((1+φ)/(1−φ)), and the head needed to change the velocity of the liquid column at a given rate, h_i = L·Δv/(g·Δt).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "length",
+          "description": "Length of the liquid column: pipe of constant bore between two points of fixed head.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "driving_head",
+          "description": "Constant head difference that drives the flow, the same head that the losses use up at the final velocity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "final_velocity",
+          "description": "Steady velocity reached under the driving head (from mechanical/P-305 or P-320).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_f",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_{f}"
+        },
+        {
+          "name": "velocity_fraction",
+          "description": "Fraction of the final velocity taken as flow established. The final velocity itself is only approached, never reached.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 0.999,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.99,
+            "reason": "99 % of the final velocity is the usual definition of established flow",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "velocity_change",
+          "description": "Change of velocity for the inertia head.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δv",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "\\Delta v"
+        },
+        {
+          "name": "change_time",
+          "description": "Time over which the velocity changes at a steady rate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "wave_speed",
+          "description": "Pressure wave speed (mechanical/P-501), used only to check that the change is slow enough for rigid column theory.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "establishment_time",
+          "description": "Time to reach the chosen fraction of the final velocity.",
+          "unit": "s",
+          "symbol": "t_e",
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "time_constant",
+          "description": "L·v_f/(g·H).",
+          "unit": "s",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "initial_acceleration",
+          "description": "Acceleration of the column at the start.",
+          "unit": "m/s**2",
+          "symbol": "a_0",
+          "symbol_latex": "a_{0}"
+        },
+        {
+          "name": "inertia_head",
+          "description": "Head needed to change the velocity at the given rate.",
+          "unit": "m",
+          "symbol": "h_i",
+          "symbol_latex": "h_{i}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "wave_period",
+          "description": "Wave reflection time 2L/a.",
+          "unit": "s",
+          "symbol": "T_r",
+          "symbol_latex": "T_{r}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "(L/g)·dv/dt = H·(1 − v²/v_f²)",
+          "latex": "\\frac{L}{g}\\,\\frac{dv}{dt} = H\\left(1 - \\frac{v^2}{v_f^2}\\right)"
+        },
+        {
+          "text": "v = v_f·tanh(t/τ), τ = L·v_f/(g·H)",
+          "latex": "v = v_f\\tanh\\frac{t}{\\tau},\\quad \\tau = \\frac{L\\,v_f}{g\\,H}"
+        },
+        {
+          "text": "t_e = (τ/2)·ln((1+φ)/(1−φ))",
+          "latex": "t_e = \\frac{\\tau}{2}\\ln\\frac{1+\\varphi}{1-\\varphi}"
+        },
+        {
+          "text": "a_0 = g·H/L",
+          "latex": "a_0 = \\frac{g\\,H}{L}"
+        },
+        {
+          "text": "h_i = L·Δv/(g·Δt)",
+          "latex": "h_i = \\frac{L\\,\\Delta v}{g\\,\\Delta t}"
+        }
+      ],
+      "assumptions": [
+        "Incompressible liquid and rigid pipe: the whole column moves as one body.",
+        "Constant bore; for a pipe of several bores replace L by Σ(L_i·A_ref/A_i) with v on A_ref.",
+        "Losses are proportional to v² and the driving head stays constant."
+      ],
+      "limitations": [
+        "Valid only for changes slow compared with the wave reflection time 2L/a; faster changes are water hammer (mechanical/P-502, P-503).",
+        "A pump start is not a constant head: the pump curve and its run-up time change the result.",
+        "Column separation and entrained gas are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Rigid water column theory: establishment of flow in a pipe",
+          "license_status": "public_domain",
+          "note": "Newton's second law for an incompressible liquid column in a rigid pipe of constant bore, with losses proportional to v²: (L/g)·dv/dt = H·(1 − v²/v_f²). The solution from rest is v = v_f·tanh(g·H·t/(L·v_f)), so the time to reach a fraction φ of the final velocity is t = (L·v_f/(2·g·H))·ln((1+φ)/(1−φ)). A classical result found in fluid mechanics texts (for example Streeter and Wylie, Fluid Mechanics, 'establishment of flow'); derived here, the texts were not consulted."
+        }
+      ],
+      "related": [
+        "mechanical/P-503",
+        "mechanical/P-502",
+        "mechanical/P-345"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-506.yaml"
+      },
+      "group": "surge",
+      "slug": "p-506-liquid-column-acceleration",
+      "guidance": "Use this for slow changes of flow, where the liquid in the line moves as one mass: how long a gravity line takes to come up to speed after a valve opens, or how much head it takes to speed up or slow down the column over a given time. For fast valve closure use P-502 or P-503.",
+      "updated": "2026-12-15T13:23:35+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 95,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/95"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-506-V1"
     },
     {
       "id": "mechanical/P-601",
@@ -39723,7 +40330,7 @@
       "group": "insulation",
       "slug": "p-807-critical-insulation-radius",
       "guidance": "Use this when insulating small tubing, tracing tube or wire, to see whether a thin layer would raise the heat loss instead of lowering it. Give the conductivity of the covering and the outside surface coefficient; add the tube diameter to get the thickness beyond which insulation starts to save heat.",
-      "updated": "2026-12-15T13:15:42+00:00",
+      "updated": "2026-12-15T13:17:58+00:00",
       "changes": [
         {
           "version": "1.0.0",
