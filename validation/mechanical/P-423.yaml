@@ -1,0 +1,119 @@
+calculation: mechanical/P-423
+cases:
+  - id: P-423-V1
+    title: Low-pressure steam-water mixture in a 50 mm pipe
+    kind: hand_calculation
+    source: >-
+      A = π/4 x 0.05² = 1.96350e-3 m²; G = 0.6/A = 305.58 kg/(m²·s).
+      1/ρ_h = 0.1/2.67 + 0.9/915 = 0.038437, ρ_h = 26.017 kg/m³.
+      McAdams: 1/μ_h = 0.1/1.37e-5 + 0.9/1.8e-4 = 12,299.3, μ_h = 8.1306e-5 Pa·s.
+      Re = 305.58 x 0.05/8.1306e-5 = 187,919; f = 0.020800 (Colebrook, ε/d = 0.00092).
+      Δp_f = 0.020800 x (10/0.05) x 305.58²/(2 x 26.017) = 7465 Pa. v = 305.58/26.017 = 11.745 m/s;
+      α = 0.1 x 26.017/2.67 = 0.9744. Mass flux below 2000 with a density ratio of 343 draws the slip warning.
+    inputs:
+      inside_diameter: {value: 50, unit: mm}
+      length: {value: 10, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      mass_flow: {value: 0.6, unit: kg/s}
+      quality: {value: 0.1, unit: "1"}
+      liquid_density: {value: 915, unit: kg/m**3}
+      gas_density: {value: 2.67, unit: kg/m**3}
+      liquid_viscosity: {value: 0.18, unit: mPa*s}
+      gas_viscosity: {value: 0.0137, unit: mPa*s}
+    expect:
+      warnings: [slip_likely]
+      results:
+        pressure_drop: {value: 7.465, unit: kPa, rel_tol: 5.0e-4}
+        mixture_density: {value: 26.017, unit: kg/m**3, rel_tol: 1.0e-4}
+        mixture_velocity: {value: 11.745, unit: m/s, rel_tol: 1.0e-4}
+        void_fraction: {value: 0.9744, unit: "1", rel_tol: 1.0e-4}
+        mixture_viscosity: {value: 0.081306, unit: mPa*s, rel_tol: 1.0e-4}
+        friction_factor: {value: 0.020800, unit: "1", rel_tol: 5.0e-4}
+  - id: P-423-V2
+    title: High mass flux in a 25 mm riser with the Cicchitti viscosity
+    kind: hand_calculation
+    source: >-
+      G = 1.5/4.90874e-4 = 3055.8 kg/(m²·s). 1/ρ_h = 0.02/5.15 + 0.98/887 = 0.0049883, ρ_h = 200.47 kg/m³.
+      Cicchitti: μ_h = 0.02 x 1.5e-5 + 0.98 x 1.5e-4 = 1.473e-4 Pa·s. Re = 3055.8 x 0.025/1.473e-4 = 518,631;
+      f = 0.023287 (Colebrook, ε/d = 0.00184). Δp_f = 0.023287 x (20/0.025) x 3055.8²/(2 x 200.47) = 433.88 kPa.
+      Static head = 200.47 x 9.80665 x 5 = 9.830 kPa. Total 443.71 kPa.
+    inputs:
+      inside_diameter: {value: 25, unit: mm}
+      length: {value: 20, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      mass_flow: {value: 1.5, unit: kg/s}
+      quality: {value: 0.02, unit: "1"}
+      liquid_density: {value: 887, unit: kg/m**3}
+      gas_density: {value: 5.15, unit: kg/m**3}
+      liquid_viscosity: {value: 0.15, unit: mPa*s}
+      gas_viscosity: {value: 0.015, unit: mPa*s}
+      elevation_change: {value: 5, unit: m}
+      viscosity_model: cicchitti
+    expect:
+      warnings: []
+      results:
+        pressure_drop: {value: 443.71, unit: kPa, rel_tol: 5.0e-4}
+        friction_pressure_drop: {value: 433.88, unit: kPa, rel_tol: 5.0e-4}
+        static_pressure_change: {value: 9.830, unit: kPa, rel_tol: 2.0e-4}
+        mass_flux: {value: 3055.8, unit: kg/(m**2*s), rel_tol: 1.0e-4}
+        reynolds_number: {value: 518631, unit: "1", rel_tol: 1.0e-4}
+  - id: P-423-V3
+    title: Quality zero reduces to single-phase Darcy-Weisbach
+    kind: cross_check
+    source: >-
+      Water at 20 °C, 3 kg/s in 10 m of 50 mm pipe: v = 3/(998.2 x 1.96350e-3) = 1.5306 m/s,
+      Re = 76,242, f = 0.022547 (Colebrook); Δp = 0.022547 x 200 x 998.2 x 1.5306²/2 = 5273 Pa, the
+      mechanical/P-304 result.
+    inputs:
+      inside_diameter: {value: 50, unit: mm}
+      length: {value: 10, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      mass_flow: {value: 3, unit: kg/s}
+      quality: {value: 0, unit: "1"}
+      liquid_density: {value: 998.2, unit: kg/m**3}
+      gas_density: {value: 1.2, unit: kg/m**3}
+      liquid_viscosity: {value: 1.002, unit: mPa*s}
+      gas_viscosity: {value: 0.018, unit: mPa*s}
+    expect:
+      results:
+        pressure_drop: {value: 5.273, unit: kPa, rel_tol: 5.0e-4}
+        mixture_velocity: {value: 1.5306, unit: m/s, rel_tol: 1.0e-4}
+        void_fraction: {value: 0, unit: "1", abs_tol: 1.0e-12}
+  - id: P-423-R1
+    title: A quality above 1 is refused
+    kind: reject
+    source: "Quality is a mass fraction between 0 and 1."
+    inputs:
+      inside_diameter: {value: 50, unit: mm}
+      length: {value: 10, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      mass_flow: {value: 0.6, unit: kg/s}
+      quality: {value: 1.2, unit: "1"}
+      liquid_density: {value: 915, unit: kg/m**3}
+      gas_density: {value: 2.67, unit: kg/m**3}
+      liquid_viscosity: {value: 0.18, unit: mPa*s}
+      gas_viscosity: {value: 0.0137, unit: mPa*s}
+    expect_error: out_of_scope
+  - id: P-423-B1
+    title: Quality one is single-phase gas flow
+    kind: boundary
+    source: >-
+      All gas: ρ_h = ρ_g = 2.67 kg/m³, μ_h = μ_g, void fraction 1. G = 0.1/1.96350e-3 = 50.93 kg/(m²·s),
+      Re = 50.93 x 0.05/1.37e-5 = 185,874, f = 0.020815; Δp = 0.020815 x 200 x 50.93²/(2 x 2.67) = 2022.1 Pa;
+      v = 50.93/2.67 = 19.075 m/s.
+    inputs:
+      inside_diameter: {value: 50, unit: mm}
+      length: {value: 10, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      mass_flow: {value: 0.1, unit: kg/s}
+      quality: {value: 1, unit: "1"}
+      liquid_density: {value: 915, unit: kg/m**3}
+      gas_density: {value: 2.67, unit: kg/m**3}
+      liquid_viscosity: {value: 0.18, unit: mPa*s}
+      gas_viscosity: {value: 0.0137, unit: mPa*s}
+    expect:
+      warnings: []
+      results:
+        pressure_drop: {value: 2.0221, unit: kPa, rel_tol: 5.0e-4}
+        mixture_velocity: {value: 19.075, unit: m/s, rel_tol: 1.0e-4}
+        void_fraction: {value: 1, unit: "1", rel_tol: 1.0e-12}

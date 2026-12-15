@@ -1062,3 +1062,88 @@ def test_fanno_flow_conserves_energy_and_the_two_modes_agree():
     choked = _values(api.run_calculation("mechanical/P-406", {**line, "outlet_pressure": "101.325 kPa"}))
     assert choked["choked"] == 1.0 and choked["mass_flow"] > 2.5
     assert choked["outlet_pressure"] > 101.325
+
+
+def test_p409_gas_transmission_equations():
+    from calcbasis_mechanical.piping.p409_gas_transmission_flow import GENERAL_C
+
+    assert GENERAL_C == pytest.approx(13.3068, rel=1e-5)
+    line = {
+        "inside_diameter": "340 mm",
+        "length": "160 km",
+        "inlet_pressure": "9000 kPa",
+        "reference_conditions": "standard_60F_14.696psia",
+        "specific_gravity": "0.693",
+        "temperature": "4 degC",
+        "efficiency": "0.92",
+    }
+    # values of fluids.compressible (MIT) evaluated at Ts = 288.70556 K, m³/h
+    expected = {"weymouth": 115480.46820133866, "panhandle_a": 153222.13462919678, "panhandle_b": 152476.1751856582}
+    for equation, flow in expected.items():
+        forward = _values(
+            api.run_calculation("mechanical/P-409", {**line, "equation": equation, "outlet_pressure": "2000 kPa"})
+        )
+        assert forward["standard_flow"] == pytest.approx(flow, rel=1e-12)
+        back = _values(
+            api.run_calculation("mechanical/P-409", {**line, "equation": equation, "standard_flow": f"{flow} m**3/h"})
+        )
+        assert back["outlet_pressure"] == pytest.approx(2000.0, rel=1e-9)
+        assert "reynolds_number" not in back
+    general = {**line, "equation": "general", "roughness": "0.02 mm", "dynamic_viscosity": "0.011 mPa*s"}
+    forward = _values(api.run_calculation("mechanical/P-409", {**general, "outlet_pressure": "2000 kPa"}))
+    back = _values(
+        api.run_calculation("mechanical/P-409", {**general, "standard_flow": f"{forward['standard_flow']} m**3/h"})
+    )
+    assert back["outlet_pressure"] == pytest.approx(2000.0, rel=1e-9)
+    assert back["friction_factor"] == pytest.approx(forward["friction_factor"], rel=1e-9)
+    # Weymouth is the general equation with f = 0.032/d^(1/3), d in inches (to the precision of its constant)
+    weymouth = _values(
+        api.run_calculation(
+            "mechanical/P-409", {**line, "equation": "weymouth", "outlet_pressure": "2000 kPa", "efficiency": "1"}
+        )
+    )
+    assert weymouth["friction_factor"] == pytest.approx(0.032 / (340 / 25.4) ** (1 / 3), rel=3e-3)
+    both = api.run_calculation(
+        "mechanical/P-409",
+        {**line, "equation": "weymouth", "outlet_pressure": "2000 kPa", "standard_flow": "1000 m**3/h"},
+    )
+    assert both["status"] == "error" and both["error"]["code"] == "invalid_value"
+
+
+def test_p423_p424_two_phase():
+    from calcbasis_mechanical.piping.p423_homogeneous_two_phase import mixture_viscosity
+    from calcbasis_mechanical.piping.p424_lockhart_martinelli import chisholm_b
+
+    for model in ("mcadams", "cicchitti", "dukler"):
+        assert mixture_viscosity(model, 0.0, 900.0, 3.0, 2e-4, 1e-5) == pytest.approx(2e-4)
+        assert mixture_viscosity(model, 1.0, 900.0, 3.0, 2e-4, 1e-5) == pytest.approx(1e-5)
+    assert chisholm_b(5.0, 400.0) == 4.8
+    assert chisholm_b(5.0, 1000.0) == pytest.approx(2.4)
+    assert chisholm_b(5.0, 2500.0) == pytest.approx(1.1)
+    assert chisholm_b(20.0, 400.0) == pytest.approx(1.3)
+    assert chisholm_b(20.0, 700.0) == pytest.approx(1.05)
+    assert chisholm_b(50.0, 900.0) == pytest.approx(0.2)
+    mix = {
+        "inside_diameter": "50 mm",
+        "length": "10 m",
+        "roughness": "0.046 mm",
+        "mass_flow": "0.6 kg/s",
+        "quality": "0.1",
+        "liquid_density": "915 kg/m**3",
+        "gas_density": "2.67 kg/m**3",
+        "liquid_viscosity": "0.18 mPa*s",
+        "gas_viscosity": "0.0137 mPa*s",
+    }
+    # fluids.two_phase.Chisholm (MIT) for the same inputs: 15648.56746028984 Pa
+    chisholm = _values(api.run_calculation("mechanical/P-424", {**mix, "correlation": "chisholm_b"}))
+    assert chisholm["pressure_drop"] == pytest.approx(15.64856746028984, rel=1e-9)
+    martinelli = _values(api.run_calculation("mechanical/P-424", mix))
+    x_tt = martinelli["martinelli_parameter"]
+    assert martinelli["multiplier"] == pytest.approx(1 + 20 / x_tt + 1 / x_tt**2)
+    assert x_tt**2 == pytest.approx(martinelli["liquid_pressure_drop"] / martinelli["gas_pressure_drop"])
+    homogeneous = _values(api.run_calculation("mechanical/P-423", mix))
+    # the three methods bracket each other within the usual scatter of two-phase correlations
+    assert homogeneous["pressure_drop"] < martinelli["pressure_drop"] < chisholm["pressure_drop"]
+    riser = _values(api.run_calculation("mechanical/P-423", {**mix, "elevation_change": "10 m"}))
+    assert riser["static_pressure_change"] == pytest.approx(homogeneous["mixture_density"] * 9.80665 * 10 / 1e3)
+    assert riser["friction_pressure_drop"] == pytest.approx(homogeneous["pressure_drop"])
