@@ -21,4 +21,7 @@ from . import (  # noqa: F401
     w20_plug_slot,
     w21_intermittent_fillet,
     w22_welding_cost,
+    w24_gb50017_butt,
+    w25_flare_groove,
+    w26_arc_weld,
 )

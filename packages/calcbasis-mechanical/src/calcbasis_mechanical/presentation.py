@@ -601,6 +601,24 @@ CALCULATIONS = {
             r"\text{self-locking: } \pi \mu d_m \sec\alpha > l",
         ],
     },
+    "mechanical/B-57": {
+        "group": "bolted-joints",
+        "slug": "b-57-thread-tolerances",
+        "guidance": (
+            "Use this to turn a thread tolerance class such as 6g or 6H into numbers: the allowance, the "
+            "tolerances and the largest and smallest pitch and crest diameters of an ISO metric thread. It "
+            "calculates from the formulas behind ISO 965-1, so values can differ from the rounded tables by a "
+            "few micrometres; use the standard itself for gauges and drawings."
+        ),
+        "formulas_latex": [
+            r"T_{d2}(6) = 90\, P^{0.4}\, d_m^{0.1}\ \mu\text{m}, \quad T_{D2}(6) = 1.32\, T_{d2}(6)",
+            r"T_d(6) = 180\, P^{2/3} - \frac{3.15}{\sqrt{P}}\ \mu\text{m}",
+            r"T_{D1}(6) = 433 P - 190 P^{1.22}\ (P < 1), \quad 230\, P^{0.7}\ (P \ge 1)\ \mu\text{m}",
+            r"\text{grades 3 to 9: } \times\, 0.5,\ 0.63,\ 0.8,\ 1,\ 1.25,\ 1.6,\ 2",
+            r"es = -(15 + 11P)\ (g),\ -(30 + 11P)\ (f),\ -(50 + 11P)\ (e),\ 0\ (h); \quad "
+            r"EI = +(15 + 11P)\ (G),\ 0\ (H)\ \mu\text{m}",
+        ],
+    },
     "mechanical/W-01": {
         "group": "welds",
         "slug": "w-01-fillet-weld-throat",
@@ -931,6 +949,58 @@ CALCULATIONS = {
             r"m_{filler} = \frac{m}{\eta}",
             r"\text{cost} = t_{total} \cdot \text{labour rate} + m_{filler} \cdot \text{filler price} + "
             r"\text{gas flow} \cdot t_{arc} \cdot \text{gas price}",
+        ],
+    },
+    "mechanical/W-24": {
+        "group": "welds",
+        "slug": "w-24-gb50017-butt-weld",
+        "guidance": (
+            "Use this to check a full-penetration butt weld between plates under GB 50017: tension or "
+            "compression, in-plane bending and shear, and their combination. It matters mainly for grade 3 "
+            "welds and for welds made without run-off tabs, where the ends do not count. You supply the "
+            "design strengths of the weld."
+        ),
+        "formulas_latex": [
+            r"l_w = l \ \text{(with run-off tabs)}, \quad l_w = l - 2t \ \text{(without)}",
+            r"\sigma = \frac{N}{l_w t} \pm \frac{6 M}{t\, l_w^2} \le f_t^w \ \text{or}\ f_c^w",
+            r"\tau = \frac{1.5\, V}{l_w t} \le f_v^w",
+            r"\sqrt{\sigma_N^2 + 3 \tau^2} \le 1.1\, f_t^w",
+        ],
+    },
+    "mechanical/W-25": {
+        "group": "welds",
+        "slug": "w-25-flare-groove-weld",
+        "guidance": (
+            "Use this for the weld in the curved gap beside a round bar or the corner of a rectangular hollow "
+            "section (flare bevel or flare V groove) under AISC 360: it gives the effective throat for the "
+            "welding process and the shear strength per unit length. The wall of the hollow section often "
+            "governs and must be checked separately."
+        ),
+        "formulas_latex": [
+            r"\text{flare bevel: } E = \tfrac{5}{8} R \ \text{(GMAW, FCAW-G)}, \quad \tfrac{5}{16} R \ "
+            r"\text{(SMAW, FCAW-S, SAW)}",
+            r"\text{flare V: } E = \tfrac{3}{4} R \ \text{(GMAW, FCAW-G)}, \quad \tfrac{5}{8} R \ "
+            r"\text{(SMAW, FCAW-S)}, \quad \tfrac{1}{2} R \ \text{(SAW)}",
+            r"R = 2t \ \text{for a hollow section}",
+            r"R_n = 0.60\, F_{EXX}\, E; \quad \phi = 0.75,\ \Omega = 2.00",
+        ],
+    },
+    "mechanical/W-26": {
+        "group": "welds",
+        "slug": "w-26-arc-weld-properties",
+        "guidance": (
+            "Use this when part of a weld follows a circular arc, for example a weld part-way round a tube or "
+            "the rounded corners of a weld around a hollow section. It gives the length, centroid and "
+            "unit-throat second moments of the arc, which you combine with straight segments by the "
+            "parallel-axis rule. For a complete circle use mechanical/W-17."
+        ),
+        "formulas_latex": [
+            r"L = r \theta, \quad \theta = \theta_2 - \theta_1",
+            r"\bar{x} = \frac{r (\sin\theta_2 - \sin\theta_1)}{\theta}, \quad "
+            r"\bar{y} = \frac{r (\cos\theta_1 - \cos\theta_2)}{\theta}",
+            r"I_x = \frac{r^3}{2} \left( \theta - \frac{\sin 2\theta_2 - \sin 2\theta_1}{2} \right), \quad "
+            r"I_y = \frac{r^3}{2} \left( \theta + \frac{\sin 2\theta_2 - \sin 2\theta_1}{2} \right)",
+            r"I_{u,x} = I_x - L \bar{y}^2, \quad I_{u,y} = I_y - L \bar{x}^2, \quad J_u = I_{u,x} + I_{u,y}",
         ],
     },
     "mechanical/W-30": {

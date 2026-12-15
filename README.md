@@ -60,6 +60,7 @@ done in the open: if a result looks wrong, report it with the `report_issue` too
 | `mechanical/B-52` | Maximum and minimum preload from a torque specification (NASA-STD-5020) |
 | `mechanical/B-53` | Bolt margins of safety: tension, yield, separation, shear, interaction (NASA-STD-5020) |
 | `mechanical/B-54` | Power screw: torque to raise and lower, efficiency, self-locking |
+| `mechanical/B-57` | ISO metric thread tolerances and limits of size (ISO 965-1 formulas) |
 | `mechanical/W-01` | Fillet weld throat thickness and effective area |
 | `mechanical/W-02` | Weld group properties (welds treated as lines) |
 | `mechanical/W-03` | Combined stress in a fillet weld group |
@@ -80,6 +81,9 @@ done in the open: if a result looks wrong, report it with the `report_issue` too
 | `mechanical/W-20` | Plug and slot welds: shear strength (AISC 360) |
 | `mechanical/W-21` | Intermittent fillet weld: segment pitch |
 | `mechanical/W-22` | Welding time and cost from weld metal mass |
+| `mechanical/W-24` | Butt weld check (GB 50017) |
+| `mechanical/W-25` | Flare groove weld: effective throat and strength (AISC 360) |
+| `mechanical/W-26` | Circular-arc weld line: length, centroid, section properties |
 
 Inputs, outputs, limits, sources and verification cases of every calculation are in the
 [capability catalog](CATALOG.md) ([`catalog.json`](catalog.json) for programs). The catalog also lists the

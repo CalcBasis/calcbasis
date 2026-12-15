@@ -1,0 +1,98 @@
+calculation: mechanical/W-24
+cases:
+  - id: W-24-V1
+    title: 10 mm plate, 200 mm weld without run-off tabs, tension and shear
+    kind: hand_calculation
+    source: >-
+      Hand calculation with GB 50017-2017 clause 11.2.1. l_w = 200 − 2 × 10 = 180 mm, area 1 800 mm².
+      σ = 200 000/1 800 = 111.111 MPa; τ = 1.5 × 100 000/1 800 = 83.3333 MPa.
+      Reduced stress √(111.111² + 3 × 83.3333²) = 182.151 MPa against 1.1 × 185 = 203.5 MPa: 0.895091.
+      Tension 111.111/185 = 0.600601; shear 83.3333/125 = 0.666667.
+    inputs:
+      thickness: {value: 10, unit: mm}
+      weld_length: {value: 200, unit: mm}
+      run_off_tabs: "no"
+      axial_force: {value: 200, unit: kN}
+      shear_force: {value: 100, unit: kN}
+      tensile_strength: {value: 185, unit: MPa}
+      compressive_strength: {value: 215, unit: MPa}
+      shear_strength: {value: 125, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        effective_length: {value: 180, unit: mm, rel_tol: 1.0e-12}
+        max_tensile_stress: {value: 111.111, unit: MPa, rel_tol: 1.0e-5}
+        max_shear_stress: {value: 83.3333, unit: MPa, rel_tol: 1.0e-5}
+        reduced_stress: {value: 182.151, unit: MPa, rel_tol: 1.0e-5}
+        reduced_stress_utilization: {value: 0.895091, rel_tol: 1.0e-5}
+        tension_utilization: {value: 0.600601, rel_tol: 1.0e-5}
+        shear_utilization: {value: 0.666667, rel_tol: 1.0e-5}
+  - id: W-24-V2
+    title: With run-off tabs, tension and in-plane bending
+    kind: hand_calculation
+    source: >-
+      Hand calculation. l_w = 200 mm. Axial 100 000/2 000 = 50 MPa; bending 6 × 5 × 10⁶/(10 × 200²) = 75 MPa.
+      Tension side 125 MPa: 125/185 = 0.675676. Compression side 25 MPa: 25/215 = 0.116279.
+    inputs:
+      thickness: {value: 10, unit: mm}
+      weld_length: {value: 200, unit: mm}
+      run_off_tabs: "yes"
+      axial_force: {value: 100, unit: kN}
+      bending_moment: {value: 5, unit: kN*m}
+      tensile_strength: {value: 185, unit: MPa}
+      compressive_strength: {value: 215, unit: MPa}
+      shear_strength: {value: 125, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        max_tensile_stress: {value: 125, unit: MPa, rel_tol: 1.0e-9}
+        max_compressive_stress: {value: 25, unit: MPa, rel_tol: 1.0e-9}
+        tension_utilization: {value: 0.675676, rel_tol: 1.0e-5}
+        compression_utilization: {value: 0.116279, rel_tol: 1.0e-5}
+  - id: W-24-V3
+    title: Overloaded grade 3 weld
+    kind: hand_calculation
+    source: >-
+      As V1 with 400 kN tension: σ = 222.222 MPa, 222.222/185 = 1.20120, not met.
+    inputs:
+      thickness: {value: 10, unit: mm}
+      weld_length: {value: 200, unit: mm}
+      run_off_tabs: "no"
+      axial_force: {value: 400, unit: kN}
+      tensile_strength: {value: 185, unit: MPa}
+      compressive_strength: {value: 215, unit: MPa}
+      shear_strength: {value: 125, unit: MPa}
+    expect:
+      warnings: [strength_exceeded]
+      results:
+        tension_utilization: {value: 1.20120, rel_tol: 1.0e-5}
+  - id: W-24-V4
+    title: Short weld where the end deduction takes two thirds of the length
+    kind: boundary
+    source: >-
+      l = 30 mm, t = 10 mm, no run-off tabs: l_w = 10 mm. 10 kN: σ = 100 MPa, 100/185 = 0.540541.
+    inputs:
+      thickness: {value: 10, unit: mm}
+      weld_length: {value: 30, unit: mm}
+      run_off_tabs: "no"
+      axial_force: {value: 10, unit: kN}
+      tensile_strength: {value: 185, unit: MPa}
+      compressive_strength: {value: 215, unit: MPa}
+      shear_strength: {value: 125, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        effective_length: {value: 10, unit: mm, rel_tol: 1.0e-12}
+        tension_utilization: {value: 0.540541, rel_tol: 1.0e-5}
+  - id: W-24-V5
+    title: Weld no longer than twice the thickness, without run-off tabs
+    kind: reject
+    inputs:
+      thickness: {value: 10, unit: mm}
+      weld_length: {value: 20, unit: mm}
+      run_off_tabs: "no"
+      axial_force: {value: 10, unit: kN}
+      tensile_strength: {value: 185, unit: MPa}
+      compressive_strength: {value: 215, unit: MPa}
+      shear_strength: {value: 125, unit: MPa}
+    expect_error: out_of_scope

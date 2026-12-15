@@ -101,6 +101,7 @@ def test_published_slugs_never_change():
         "mechanical/B-52": "b-52-nasa-preload-range",
         "mechanical/B-53": "b-53-nasa-bolt-margins",
         "mechanical/B-54": "b-54-power-screw-torque",
+        "mechanical/B-57": "b-57-thread-tolerances",
         "mechanical/W-01": "w-01-fillet-weld-throat",
         "mechanical/W-02": "w-02-weld-group-properties",
         "mechanical/W-03": "w-03-weld-group-stress",
@@ -123,6 +124,9 @@ def test_published_slugs_never_change():
         "mechanical/W-20": "w-20-plug-slot-weld",
         "mechanical/W-21": "w-21-intermittent-fillet-pitch",
         "mechanical/W-22": "w-22-welding-time-cost",
+        "mechanical/W-24": "w-24-gb50017-butt-weld",
+        "mechanical/W-25": "w-25-flare-groove-weld",
+        "mechanical/W-26": "w-26-arc-weld-properties",
         "mechanical/W-30": "w-30-weld-group-instantaneous-centre",
         "mechanical/W-31": "w-31-hot-spot-fatigue",
     }
