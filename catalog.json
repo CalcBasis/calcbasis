@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 175,
+    "available": 178,
     "hosted": 24,
     "planned": 0
   },
@@ -13281,6 +13281,470 @@
         }
       ],
       "featured_case": "P-213-V1"
+    },
+    {
+      "id": "mechanical/P-214",
+      "name": "ASME B31.3 branch reinforcement by area replacement",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Area replacement check of a welded branch connection (stub-in or stub-on, with or without a reinforcing pad) under internal pressure by ASME B31.3 para. 304.3.3: required area A_1 against the excess metal in the run, the branch, the pad and the welds inside the reinforcement zone.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Internal design gauge pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "header_outside_diameter",
+          "description": "Outside diameter of the header (run pipe).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{h}"
+        },
+        {
+          "name": "header_thickness",
+          "description": "Nominal wall thickness of the header.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "T_{h}"
+        },
+        {
+          "name": "branch_outside_diameter",
+          "description": "Outside diameter of the branch pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{b}"
+        },
+        {
+          "name": "branch_thickness",
+          "description": "Nominal wall thickness of the branch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "T_{b}"
+        },
+        {
+          "name": "branch_angle",
+          "description": "Smaller angle β between the branch and header axes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β",
+          "unit": "deg",
+          "range": {
+            "hard_min": 45.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 90.0,
+            "reason": "a right-angle branch, the usual case",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress S of the material at the design temperature, from the code's stress table. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "branch_allowable_stress",
+          "description": "Allowable stress of the branch material. Optional: taken equal to the header when omitted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{b}"
+        },
+        {
+          "name": "header_quality_factor",
+          "description": "Quality factor E for the header thickness t_h. Use 1.0 when the branch does not cut the longitudinal weld of the header. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "E_{h}"
+        },
+        {
+          "name": "branch_quality_factor",
+          "description": "Quality factor E of the branch pipe. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "E_{b}"
+        },
+        {
+          "name": "weld_strength_reduction",
+          "description": "Weld joint strength reduction factor W.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "W is 1.0 at design temperatures up to 510 °C (950 °F); above that take it from mechanical/P-126",
+            "unit": "1"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "coefficient_y",
+          "description": "Coefficient Y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.4,
+            "reason": "0.4 holds for ferritic steels up to 482 °C, austenitic steels up to 566 °C and other ductile metals; for hotter service take it from mechanical/P-126",
+            "unit": "1"
+          },
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "allowances",
+          "description": "Sum of mechanical allowances c: corrosion, erosion, and thread or groove depth. Give 0 if there are none; there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "mill_tolerance",
+          "description": "Manufacturing under-tolerance on wall thickness, as a fraction of the nominal wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "u",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.125,
+            "reason": "12.5 % is the under-tolerance of seamless and welded pipe to ASTM A106, A53 and A312; plate-rolled pipe has a smaller, absolute tolerance",
+            "unit": "1"
+          },
+          "symbol_latex": "u"
+        },
+        {
+          "name": "pad_thickness",
+          "description": "Thickness of the reinforcing pad. Optional, with pad_outside_diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "T_{r}"
+        },
+        {
+          "name": "pad_outside_diameter",
+          "description": "Outside diameter of the reinforcing pad, measured along the run.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{r}"
+        },
+        {
+          "name": "pad_allowable_stress",
+          "description": "Allowable stress of the pad material. Optional: taken equal to the header when omitted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_r",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{r}"
+        },
+        {
+          "name": "weld_area",
+          "description": "Cross-section of the attachment fillet welds inside the reinforcement zone, both sides.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_w",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "leaving the welds out is on the safe side",
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{w}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "area_ratio",
+          "description": "Available area divided by required area; 1 or more passes.",
+          "unit": "",
+          "symbol": "U_A",
+          "symbol_latex": "U_{A}"
+        },
+        {
+          "name": "required_area",
+          "description": "Required reinforcement area.",
+          "unit": "mm**2",
+          "symbol": "A_1",
+          "symbol_latex": "A_{1}"
+        },
+        {
+          "name": "available_area",
+          "description": "Sum of A_2, A_3 and A_4.",
+          "unit": "mm**2",
+          "symbol": "A_avail",
+          "symbol_latex": "A_{\\mathrm{avail}}"
+        },
+        {
+          "name": "header_design_thickness",
+          "description": "Pressure design thickness of the header.",
+          "unit": "mm",
+          "symbol": "t_h",
+          "symbol_latex": "t_{h}"
+        },
+        {
+          "name": "branch_design_thickness",
+          "description": "Pressure design thickness of the branch.",
+          "unit": "mm",
+          "symbol": "t_b",
+          "symbol_latex": "t_{b}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "run_area",
+          "description": "Excess metal in the header wall.",
+          "unit": "mm**2",
+          "symbol": "A_2",
+          "symbol_latex": "A_{2}"
+        },
+        {
+          "name": "branch_area",
+          "description": "Excess metal in the branch wall.",
+          "unit": "mm**2",
+          "symbol": "A_3",
+          "symbol_latex": "A_{3}"
+        },
+        {
+          "name": "pad_weld_area",
+          "description": "Pad and weld metal in the zone.",
+          "unit": "mm**2",
+          "symbol": "A_4",
+          "symbol_latex": "A_{4}"
+        },
+        {
+          "name": "opening_length",
+          "description": "Effective length removed from the header.",
+          "unit": "mm",
+          "symbol": "d_1",
+          "symbol_latex": "d_{1}"
+        },
+        {
+          "name": "zone_half_width",
+          "description": "Half width of the reinforcement zone.",
+          "unit": "mm",
+          "symbol": "d_2",
+          "symbol_latex": "d_{2}"
+        },
+        {
+          "name": "zone_height",
+          "description": "Height of the zone along the branch.",
+          "unit": "mm",
+          "symbol": "L_4",
+          "symbol_latex": "L_{4}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "t = P·D/(2·(S·E·W + P·Y))",
+          "latex": "t = \\frac{P D}{2 (S E W + P Y)}"
+        },
+        {
+          "text": "d_1 = (D_b − 2·(T_b − c))/sin β",
+          "latex": "d_1 = \\frac{D_b - 2 (T_b - c)}{\\sin\\beta}"
+        },
+        {
+          "text": "d_2 = max(d_1, (T_b − c) + (T_h − c) + d_1/2) ≤ D_h",
+          "latex": "d_2 = \\max\\left(d_1,\\; (T_b - c) + (T_h - c) + \\frac{d_1}{2}\\right) \\le D_h"
+        },
+        {
+          "text": "L_4 = min(2.5·(T_h − c), 2.5·(T_b − c) + T_r)",
+          "latex": "L_4 = \\min\\left(2.5 (T_h - c),\\; 2.5 (T_b - c) + T_r\\right)"
+        },
+        {
+          "text": "A_1 = t_h·d_1·(2 − sin β)",
+          "latex": "A_1 = t_h\\,d_1\\,(2 - \\sin\\beta)"
+        },
+        {
+          "text": "A_2 = (2·d_2 − d_1)·(T_h − t_h − c)",
+          "latex": "A_2 = (2 d_2 - d_1)(T_h - t_h - c)"
+        },
+        {
+          "text": "A_3 = 2·L_4·(T_b − t_b − c)/sin β",
+          "latex": "A_3 = \\frac{2 L_4 (T_b - t_b - c)}{\\sin\\beta}"
+        },
+        {
+          "text": "A_4 = (D_r − D_b/sin β)·T_r·S_r/S_h + A_w",
+          "latex": "A_4 = \\left(D_r - \\frac{D_b}{\\sin\\beta}\\right) T_r\\,\\frac{S_r}{S_h} + A_w"
+        },
+        {
+          "text": "A_2 + A_3 + A_4 ≥ A_1",
+          "latex": "A_2 + A_3 + A_4 \\ge A_1"
+        }
+      ],
+      "assumptions": [
+        "T_h and T_b in the formulas are the minimum walls: the nominal thicknesses given, reduced by the mill tolerance.",
+        "Branch and pad metal weaker than the header is counted in the ratio of allowable stresses; stronger metal gets no extra credit.",
+        "The pad counts only inside the zone width 2·d_2, and negative excess areas are taken as zero."
+      ],
+      "limitations": [
+        "Internal pressure only; external loads and thermal moments on the branch need the stress intensification factors of mechanical/P-607.",
+        "Listed fittings (tees, integrally reinforced outlets) are qualified by their own standards and need no area replacement.",
+        "The rule is intended for D_h/T_h below 100 and branch to header diameter ratios up to 1; closely spaced branches with overlapping zones, extruded outlets and external pressure are not covered.",
+        "Weld sizes and pad vent holes required by the code are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME B31.3, Process Piping, para. 304.3.3, reinforcement of welded branch connections",
+          "license_status": "method_cited",
+          "note": "Required area A_1 = t_h·d_1·(2 − sin β); available areas A_2 = (2·d_2 − d_1)·(T_h − t_h − c) in the run, A_3 = 2·L_4·(T_b − t_b − c)/sin β in the branch, and A_4 from the pad and welds inside the zone. d_1 = (D_b − 2·(T_b − c))/sin β; d_2 is the greater of d_1 and (T_b − c) + (T_h − c) + d_1/2, but not more than D_h; L_4 is the lesser of 2.5·(T_h − c) and 2.5·(T_b − c) + T_r. T_h and T_b are minimum walls (nominal less mill tolerance). Restated from general knowledge of the code, not read against the current edition. B31.1 para. 104.3.1 and GB 50316 use the same area replacement idea with their own details."
+        }
+      ],
+      "related": [
+        "mechanical/P-201",
+        "mechanical/P-607",
+        "mechanical/P-126",
+        "mechanical/P-213"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-214.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-214-branch-reinforcement-area",
+      "guidance": "Use this when a branch pipe is welded straight into a header without a tee or a reinforced outlet fitting. It tells you whether the opening needs a reinforcing pad and whether a given pad is enough. A ratio of 1 or more passes.",
+      "updated": "2026-12-15T11:23:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-214-V1"
     },
     {
       "id": "mechanical/P-217",
@@ -26931,6 +27395,750 @@
       "featured_case": "P-607-V1"
     },
     {
+      "id": "mechanical/P-609",
+      "name": "ASME B31.1 sustained, occasional and displacement stresses",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Stress checks of ASME B31.1 para. 104.8 at one point of a power piping system: sustained stress S_L = P·D_o/(4·t_n) + 0.75·i·M_A/Z against S_h, occasional stress against k·S_h, and displacement stress range S_E = i·M_C/Z against S_A + f·(S_h − S_L), from resultant moments.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pressure",
+          "description": "Internal design gauge pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "nominal_thickness",
+          "description": "Nominal wall thickness of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "stress_intensification_factor",
+          "description": "Stress intensification factor i of the component at this point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "1.0 is the value for straight pipe; components come from mechanical/P-607",
+            "unit": "1"
+          },
+          "symbol_latex": "i"
+        },
+        {
+          "name": "allowable_stress_hot",
+          "description": "Basic allowable stress S_h at the design temperature. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_h",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{h}"
+        },
+        {
+          "name": "sustained_moment",
+          "description": "Resultant moment M_A from weight and other sustained loads, √(M_x² + M_y² + M_z²).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_A",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no sustained moment: pressure stress only",
+            "unit": "N*m"
+          },
+          "symbol_latex": "M_{A}"
+        },
+        {
+          "name": "occasional_moment",
+          "description": "Resultant moment M_B from occasional loads (wind, earthquake, relief valve thrust). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_B",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*m"
+          },
+          "symbol_latex": "M_{B}"
+        },
+        {
+          "name": "occasional_factor",
+          "description": "Factor k on S_h for occasional loads.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.2,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.15,
+            "reason": "1.15 applies to loads acting less than 10 % of any 24 h period; 1.2 may be used for less than 1 %",
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "displacement_moment",
+          "description": "Resultant moment range M_C from thermal expansion and anchor movements. Optional, with allowable_stress_range.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_C",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*m"
+          },
+          "symbol_latex": "M_{C}"
+        },
+        {
+          "name": "allowable_stress_range",
+          "description": "Allowable displacement stress range S_A = f·(1.25·S_c + 0.25·S_h), mechanical/P-604.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_A",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{A}"
+        },
+        {
+          "name": "cycle_factor",
+          "description": "Cyclic stress range factor f applied to the unused sustained allowance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.2,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "f is 1.0 up to 7000 equivalent full temperature cycles",
+            "unit": "1"
+          },
+          "symbol_latex": "f"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sustained_stress",
+          "description": "Sustained longitudinal stress.",
+          "unit": "MPa",
+          "symbol": "S_L",
+          "symbol_latex": "S_{L}"
+        },
+        {
+          "name": "sustained_ratio",
+          "description": "S_L divided by S_h.",
+          "unit": "",
+          "symbol": "U_L",
+          "symbol_latex": "U_{L}"
+        },
+        {
+          "name": "occasional_stress",
+          "description": "Sustained plus occasional stress.",
+          "unit": "MPa",
+          "symbol": "S_O",
+          "symbol_latex": "S_{O}"
+        },
+        {
+          "name": "occasional_allowable",
+          "description": "k·S_h.",
+          "unit": "MPa",
+          "symbol": "S_Oa",
+          "symbol_latex": "S_{O,\\mathrm{allow}}"
+        },
+        {
+          "name": "occasional_ratio",
+          "description": "Occasional stress divided by k·S_h.",
+          "unit": "",
+          "symbol": "U_O",
+          "symbol_latex": "U_{O}"
+        },
+        {
+          "name": "displacement_stress",
+          "description": "Displacement stress range.",
+          "unit": "MPa",
+          "symbol": "S_E",
+          "symbol_latex": "S_{E}"
+        },
+        {
+          "name": "displacement_allowable",
+          "description": "S_A plus the unused sustained allowance.",
+          "unit": "MPa",
+          "symbol": "S_Ea",
+          "symbol_latex": "S_{E,\\mathrm{allow}}"
+        },
+        {
+          "name": "displacement_ratio",
+          "description": "S_E divided by its allowable.",
+          "unit": "",
+          "symbol": "U_E",
+          "symbol_latex": "U_{E}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "pressure_stress",
+          "description": "Longitudinal pressure stress.",
+          "unit": "MPa",
+          "symbol": "S_lp",
+          "symbol_latex": "S_{lp}"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Section modulus of the nominal pipe.",
+          "unit": "cm**3",
+          "symbol": "Z",
+          "symbol_latex": "Z"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "S_L = P·D_o/(4·t_n) + 0.75·i·M_A/Z ≤ S_h",
+          "latex": "S_L = \\frac{P D_o}{4 t_n} + \\frac{0.75\\,i\\,M_A}{Z} \\le S_h"
+        },
+        {
+          "text": "S_O = S_L + 0.75·i·M_B/Z ≤ k·S_h",
+          "latex": "S_O = S_L + \\frac{0.75\\,i\\,M_B}{Z} \\le k\\,S_h"
+        },
+        {
+          "text": "S_E = i·M_C/Z ≤ S_A + f·(S_h − S_L)",
+          "latex": "S_E = \\frac{i\\,M_C}{Z} \\le S_A + f (S_h - S_L)"
+        },
+        {
+          "text": "Z = π·(D_o⁴ − d⁴)/(32·D_o)",
+          "latex": "Z = \\frac{\\pi (D_o^4 - d^4)}{32 D_o}"
+        }
+      ],
+      "assumptions": [
+        "The product 0.75·i is taken as at least 1.0.",
+        "Stresses are on the nominal pipe section, as the code specifies; allowances are not deducted.",
+        "Moments are resultants from a pipe stress analysis at the point checked."
+      ],
+      "limitations": [
+        "This is the equation set of B31.1 editions before 2020; later editions use separate indices for axial force, bending and torsion, which may give different results at fittings.",
+        "Reduced-outlet branch connections use an effective section modulus that is not implemented.",
+        "It checks one point; finding the moments needs a flexibility analysis of the whole system.",
+        "For process piping use mechanical/P-606 and mechanical/P-605."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME B31.1, Power Piping, para. 104.8, analysis of piping components",
+          "license_status": "method_cited",
+          "note": "Sustained: S_L = P·D_o/(4·t_n) + 0.75·i·M_A/Z ≤ S_h. Occasional: S_L + 0.75·i·M_B/Z ≤ k·S_h with k = 1.15 for loads acting less than 10 % of any 24 h period and 1.2 for less than 1 %. Displacement: S_E = i·M_C/Z ≤ S_A + f·(S_h − S_L). The product 0.75·i is not taken below 1.0. This is the long-standing form of the equations; editions from 2020 on restate them with separate stress indices for axial, bending and torsion. Restated from general knowledge of the code, not read against any edition."
+        }
+      ],
+      "related": [
+        "mechanical/P-604",
+        "mechanical/P-605",
+        "mechanical/P-606",
+        "mechanical/P-607"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 3,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-609.yaml"
+      },
+      "group": "pipe-stress",
+      "slug": "p-609-b311-stress-equations",
+      "guidance": "Use this to check one point of a power piping system (boiler and steam lines under B31.1) once you have the moments from a stress analysis. It covers the sustained, occasional and thermal displacement checks in one go. For process piping under B31.3 use P-606 and P-605.",
+      "updated": "2026-12-15T11:23:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-609-V1"
+    },
+    {
+      "id": "mechanical/P-610",
+      "name": "Pipeline hoop, longitudinal and combined stress",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Stresses in a liquid or gas transmission pipeline in the manner of ASME B31.4 and B31.8: hoop stress, longitudinal stress for fully restrained pipe (Poisson and thermal terms) or unrestrained pipe (pressure end load), and combined Tresca and von Mises stress, each against a fraction of SMYS.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pressure",
+          "description": "Internal gauge pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "restraint",
+          "description": "restrained: buried or anchored pipe that cannot move axially. unrestrained: above-ground pipe free to expand. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "restrained",
+            "unrestrained"
+          ]
+        },
+        {
+          "name": "specified_minimum_yield",
+          "description": "Specified minimum yield strength of the pipe (API 5L X52 is 359 MPa, X65 448 MPa). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "SMYS",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\mathrm{SMYS}"
+        },
+        {
+          "name": "hoop_design_factor",
+          "description": "Design factor F on SMYS for hoop stress: 0.72 for liquid pipelines to B31.4; 0.72, 0.60, 0.50 or 0.40 for B31.8 location classes 1 to 4. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Young's modulus of the pipe material: about 200 GPa for carbon steel and 195 GPa for austenitic stainless steel at ambient temperature, lower when hot. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "mean_expansion_coefficient",
+          "description": "Mean coefficient of linear thermal expansion between the installation and operating temperatures: about 12e-6 1/K for carbon steel and 17e-6 1/K for austenitic stainless steel near ambient, rising with temperature. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "1/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 0.0003,
+            "unit": "1/K",
+            "reason": "metals lie below about 25e-6 1/K and plastics below about 200e-6 1/K; check the unit."
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "operating_temperature",
+          "description": "Metal temperature in operation (or the coldest temperature, for contraction).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_op",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{\\mathrm{op}}"
+        },
+        {
+          "name": "installation_temperature",
+          "description": "Metal temperature when the line was installed and closed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_inst",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "a common installation temperature; piping code expansion tables are referred to 21 °C (70 °F)",
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{\\mathrm{inst}}"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio of the pipe material.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "0.3 is the value the pipeline codes give for steel",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "axial_force",
+          "description": "External axial force on the section, tension positive, other than pressure and thermal effects.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_a",
+          "unit": "N",
+          "default": {
+            "value": 0.0,
+            "reason": "no external axial force",
+            "unit": "N"
+          },
+          "symbol_latex": "F_{a}"
+        },
+        {
+          "name": "bending_moment",
+          "description": "Bending moment on the section from spans, settlement or elastic bends.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no bending",
+            "unit": "N*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "stress_intensification_factor",
+          "description": "Stress intensification factor applied to the bending moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "1.0 for straight pipe",
+            "unit": "1"
+          },
+          "symbol_latex": "i"
+        },
+        {
+          "name": "longitudinal_limit_factor",
+          "description": "Limit on longitudinal stress as a fraction of SMYS. Optional: 0.9 is used for restrained and 0.75 for unrestrained pipe when omitted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "k_{L}"
+        },
+        {
+          "name": "combined_limit_factor",
+          "description": "Limit on combined stress as a fraction of SMYS.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.9,
+            "reason": "0.9 is the usual limit for restrained pipe in B31.4 and B31.8",
+            "unit": "1"
+          },
+          "symbol_latex": "k_{c}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hoop_stress",
+          "description": "Hoop stress.",
+          "unit": "MPa",
+          "symbol": "σ_h",
+          "symbol_latex": "\\sigma_{h}"
+        },
+        {
+          "name": "hoop_ratio",
+          "description": "Hoop stress divided by F·SMYS.",
+          "unit": "",
+          "symbol": "U_h",
+          "symbol_latex": "U_{h}"
+        },
+        {
+          "name": "longitudinal_stress",
+          "description": "Governing longitudinal stress, tension positive.",
+          "unit": "MPa",
+          "symbol": "σ_L",
+          "symbol_latex": "\\sigma_{L}"
+        },
+        {
+          "name": "longitudinal_ratio",
+          "description": "|σ_L| divided by k_L·SMYS.",
+          "unit": "",
+          "symbol": "U_L",
+          "symbol_latex": "U_{L}"
+        },
+        {
+          "name": "combined_stress_tresca",
+          "description": "Combined stress, maximum shear theory.",
+          "unit": "MPa",
+          "symbol": "σ_eq",
+          "symbol_latex": "\\sigma_{eq}"
+        },
+        {
+          "name": "combined_stress_von_mises",
+          "description": "Combined stress, distortion energy theory.",
+          "unit": "MPa",
+          "symbol": "σ_vM",
+          "symbol_latex": "\\sigma_{vM}"
+        },
+        {
+          "name": "combined_ratio",
+          "description": "Tresca combined stress divided by k_c·SMYS.",
+          "unit": "",
+          "symbol": "U_c",
+          "symbol_latex": "U_{c}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "thermal_stress",
+          "description": "−E·α·ΔT in restrained pipe.",
+          "unit": "MPa",
+          "symbol": "σ_T",
+          "symbol_latex": "\\sigma_{T}"
+        },
+        {
+          "name": "poisson_stress",
+          "description": "ν·σ_h in restrained pipe.",
+          "unit": "MPa",
+          "symbol": "σ_ν",
+          "symbol_latex": "\\sigma_{\\nu}"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Bending stress amplitude.",
+          "unit": "MPa",
+          "symbol": "σ_b",
+          "symbol_latex": "\\sigma_{b}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "σ_h = P·D/(2·t)",
+          "latex": "\\sigma_h = \\frac{P D}{2 t}"
+        },
+        {
+          "text": "σ_L = ν·σ_h − E·α·(T_2 − T_1) + F_a/A ± i·M/Z",
+          "latex": "\\sigma_L = \\nu\\,\\sigma_h - E\\,\\alpha\\,(T_2 - T_1) + \\frac{F_a}{A} \\pm \\frac{i M}{Z}"
+        },
+        {
+          "text": "σ_L = P·D/(4·t) + F_a/A ± i·M/Z",
+          "latex": "\\sigma_L = \\frac{P D}{4 t} + \\frac{F_a}{A} \\pm \\frac{i M}{Z}"
+        },
+        {
+          "text": "σ_eq = max(|σ_h − σ_L|, |σ_h|, |σ_L|)",
+          "latex": "\\sigma_{eq} = \\max\\left(|\\sigma_h - \\sigma_L|,\\; |\\sigma_h|,\\; |\\sigma_L|\\right)"
+        },
+        {
+          "text": "σ_vM = √(σ_h² − σ_h·σ_L + σ_L²)",
+          "latex": "\\sigma_{vM} = \\sqrt{\\sigma_h^2 - \\sigma_h \\sigma_L + \\sigma_L^2}"
+        }
+      ],
+      "assumptions": [
+        "The second formula is for restrained pipe, the third for unrestrained pipe.",
+        "Bending acts with either sign; the sign giving the larger longitudinal and combined stress is used.",
+        "Thin-wall hoop stress on the outside diameter, as the pipeline codes use; radial stress is neglected."
+      ],
+      "limitations": [
+        "The limits are fractions of SMYS without the temperature derating factor, which applies above about 120 °C, and without a weld joint factor.",
+        "Partly restrained pipe near bends and risers, where soil friction builds up over the virtual anchor length (mechanical/P-717), lies between the two cases.",
+        "Buckling, fatigue, strain-based design, and external loads from soil and traffic (mechanical/P-713, mechanical/P-714) are not covered.",
+        "Code limits vary by edition and load case; confirm the factors used."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Stresses in a pressurised pipe with and without axial restraint",
+          "license_status": "own_derivation",
+          "note": "Hoop stress σ_h = P·D/(2·t). A fully restrained (buried, anchored) pipe cannot strain axially, so σ_L = ν·σ_h − E·α·(T_2 − T_1) plus any axial and bending stress. An unrestrained pipe carries the pressure end load, σ_L = P·D/(4·t), plus axial and bending stress. Combined stress by Tresca and von Mises for the biaxial state."
+        },
+        {
+          "title": "ASME B31.4 para. 402 and 403.3, and ASME B31.8 para. 833",
+          "license_status": "method_cited",
+          "note": "Source of the limits commonly applied: hoop stress to the design factor times SMYS; for restrained pipe, longitudinal and combined stress to 0.9·SMYS; for unrestrained pipe, longitudinal stress to 0.75·SMYS. Quoted from general knowledge of the codes, not read; the limits differ between editions, services and load cases, so confirm them in the governing code."
+        }
+      ],
+      "related": [
+        "mechanical/P-204",
+        "mechanical/P-205",
+        "mechanical/P-602",
+        "mechanical/P-717"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-610.yaml"
+      },
+      "group": "pipe-stress",
+      "slug": "p-610-pipeline-stresses",
+      "guidance": "Use this for cross-country oil and gas pipelines. Choose restrained for buried pipe, where temperature rise puts the pipe in compression, and unrestrained for above-ground runs free to expand. Each stress is compared with a fraction of the pipe's yield strength.",
+      "updated": "2026-12-15T11:23:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-610-V1"
+    },
+    {
       "id": "mechanical/P-612",
       "name": "ASME B31.3 simplified flexibility criterion",
       "version": "1.0.0",
@@ -35221,7 +36429,7 @@
       "group": "pressure-relief",
       "slug": "p-908-rupture-disk-sizing",
       "guidance": "Use this for a rupture disk that vents straight to atmosphere through a short, full-size pipe. Compare the area with the maker's minimum net flow area. For a disk in a longer line or feeding a header, the whole line must be sized by the flow resistance method instead.",
-      "updated": "2026-12-15T11:17:10+00:00",
+      "updated": "2026-12-15T11:19:26+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -35565,7 +36773,7 @@
       "group": "pressure-relief",
       "slug": "p-910-fire-relief-gas-vessel",
       "guidance": "Use this for the fire case of a vessel with no liquid inside, such as a gas receiver or a vapour-filled drum. Then size the valve with P-901 at the relieving temperature. Remember that a relief valve alone does not protect a dry wall from overheating.",
-      "updated": "2026-12-15T11:17:10+00:00",
+      "updated": "2026-12-15T11:19:26+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -36263,7 +37471,7 @@
       "group": "pressure-relief",
       "slug": "p-914-relief-outlet-back-pressure",
       "guidance": "Use this to check a relief valve tail pipe: it gives the back pressure the flow builds up at the valve outlet. Enter the valve's rated capacity, not the required load. Above 10 % of set pressure a conventional valve can chatter or lose capacity.",
-      "updated": "2026-12-15T11:17:10+00:00",
+      "updated": "2026-12-15T11:19:26+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -37557,7 +38765,7 @@
           "description": "√(σ⊥² + 3·(τ⊥² + τ∥²)).",
           "unit": "MPa",
           "symbol": "σ_eq",
-          "symbol_latex": "\\sigma_{\\mathrm{eq}}"
+          "symbol_latex": "\\sigma_{eq}"
         },
         {
           "name": "design_strength",
@@ -37793,7 +39001,7 @@
           "description": "Von Mises equivalent stress at the most stressed end.",
           "unit": "MPa",
           "symbol": "σ_eq",
-          "symbol_latex": "\\sigma_{\\mathrm{eq}}"
+          "symbol_latex": "\\sigma_{eq}"
         },
         {
           "name": "normal_stress",
@@ -42643,7 +43851,7 @@
           "description": "√(σ⊥² + 3·(τ⊥² + τ∥²)) (only when a stress is given).",
           "unit": "MPa",
           "symbol": "σ_eq",
-          "symbol_latex": "\\sigma_{\\mathrm{eq}}"
+          "symbol_latex": "\\sigma_{eq}"
         },
         {
           "name": "utilization_equivalent",

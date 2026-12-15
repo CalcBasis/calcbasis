@@ -1,0 +1,92 @@
+calculation: mechanical/P-214
+cases:
+  - id: P-214-V1
+    title: DN 150 branch on a DN 300 header at 2 MPa, no pad
+    kind: hand_calculation
+    source: >-
+      t_h = 2 x 323.9/(2 x (138 + 0.8)) = 2.3336 mm, t_b = 2 x 168.3/277.6 = 1.2125 mm. Minimum walls 9.53 x
+      0.875 = 8.3388 mm and 7.11 x 0.875 = 6.2213 mm. d1 = 168.3 - 2 x (6.2213 - 1.5) = 158.858 mm; d2 = d1
+      (the alternative 4.721 + 6.839 + 79.429 = 90.99 mm is smaller). L4 = min(2.5 x 6.8388, 2.5 x 4.7213) =
+      11.803 mm. A1 = 2.3336 x 158.858 = 370.71 mm². A2 = 158.858 x (8.3388 - 2.3336 - 1.5) = 715.68 mm².
+      A3 = 2 x 11.803 x (6.2213 - 1.2125 - 1.5) = 82.83 mm². Total 798.51 mm², ratio 2.154.
+    inputs:
+      design_pressure: {value: 2.0, unit: MPa}
+      header_outside_diameter: {value: 323.9, unit: mm}
+      header_thickness: {value: 9.53, unit: mm}
+      branch_outside_diameter: {value: 168.3, unit: mm}
+      branch_thickness: {value: 7.11, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      header_quality_factor: {value: 1.0}
+      branch_quality_factor: {value: 1.0}
+      allowances: {value: 1.5, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_area: {value: 370.7057, unit: mm**2, rel_tol: 1.0e-6}
+        run_area: {value: 715.6811, unit: mm**2, rel_tol: 1.0e-6}
+        branch_area: {value: 82.82758, unit: mm**2, rel_tol: 1.0e-6}
+        available_area: {value: 798.5087, unit: mm**2, rel_tol: 1.0e-6}
+        area_ratio: {value: 2.154023, rel_tol: 1.0e-6}
+  - id: P-214-V2
+    title: Same connection at 6 MPa with a 9.53 mm pad of 300 mm diameter
+    kind: hand_calculation
+    source: >-
+      t_h = 6 x 323.9/(2 x 140.4) = 6.9209 mm, t_b = 3.5962 mm. A1 = 6.9209 x 158.858 = 1099.44 mm². The header
+      has no excess (8.3388 - 6.9209 - 1.5 is negative), so A2 = 0. L4 = min(17.097, 2.5 x 4.7213 + 9.53) =
+      17.097 mm, A3 = 2 x 17.097 x (6.2213 - 3.5962 - 1.5) = 38.47 mm². Pad (300 - 168.3) x 9.53 = 1255.10 mm².
+      Total 1293.57 mm², ratio 1.1766. The header wall is below its own pressure design thickness, which is
+      flagged.
+    inputs:
+      design_pressure: {value: 6.0, unit: MPa}
+      header_outside_diameter: {value: 323.9, unit: mm}
+      header_thickness: {value: 9.53, unit: mm}
+      branch_outside_diameter: {value: 168.3, unit: mm}
+      branch_thickness: {value: 7.11, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      header_quality_factor: {value: 1.0}
+      branch_quality_factor: {value: 1.0}
+      allowances: {value: 1.5, unit: mm}
+      pad_thickness: {value: 9.53, unit: mm}
+      pad_outside_diameter: {value: 300, unit: mm}
+    expect:
+      warnings: [wall_below_pressure_design_thickness]
+      results:
+        required_area: {value: 1099.443, unit: mm**2, rel_tol: 1.0e-6}
+        run_area: {value: 0, unit: mm**2, abs_tol: 1.0e-9}
+        branch_area: {value: 38.47126, unit: mm**2, rel_tol: 1.0e-6}
+        pad_weld_area: {value: 1255.101, unit: mm**2, rel_tol: 1.0e-6}
+        area_ratio: {value: 1.176570, rel_tol: 1.0e-6}
+  - id: P-214-B1
+    title: Same 6 MPa connection without a pad fails
+    kind: boundary
+    source: Without the pad only A3 = 2 x 11.803 x 1.1251 = 26.56 mm² is available against 1099.44 mm².
+    inputs:
+      design_pressure: {value: 6.0, unit: MPa}
+      header_outside_diameter: {value: 323.9, unit: mm}
+      header_thickness: {value: 9.53, unit: mm}
+      branch_outside_diameter: {value: 168.3, unit: mm}
+      branch_thickness: {value: 7.11, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      header_quality_factor: {value: 1.0}
+      branch_quality_factor: {value: 1.0}
+      allowances: {value: 1.5, unit: mm}
+    expect:
+      warnings: [wall_below_pressure_design_thickness, reinforcement_insufficient]
+      results:
+        available_area: {value: 26.55930, unit: mm**2, rel_tol: 1.0e-6}
+        area_ratio: {value: 0.02415705, rel_tol: 1.0e-6}
+  - id: P-214-R1
+    title: Branch larger than the header
+    kind: reject
+    source: The branch cannot be larger than the run pipe.
+    inputs:
+      design_pressure: {value: 2.0, unit: MPa}
+      header_outside_diameter: {value: 168.3, unit: mm}
+      header_thickness: {value: 7.11, unit: mm}
+      branch_outside_diameter: {value: 323.9, unit: mm}
+      branch_thickness: {value: 9.53, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      header_quality_factor: {value: 1.0}
+      branch_quality_factor: {value: 1.0}
+      allowances: {value: 1.5, unit: mm}
+    expect_error: invalid_value
