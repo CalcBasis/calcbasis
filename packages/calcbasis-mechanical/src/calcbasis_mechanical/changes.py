@@ -40,6 +40,7 @@ CATALOG_CHANGES = {
             "kind": "verification",
             "summary": "Data review: pitch, head, nut, bearing diameter, washer and medium clearance hole "
             "dimensions compared with published supplier tables. No value changed.",
+            "pr": 46,
         },
     ],
     "mechanical/B-12": [
@@ -113,6 +114,7 @@ CATALOG_CHANGES = {
             "kind": "verification",
             "summary": "Data review: steel, bolt and bearing strengths and slip coefficients compared with a "
             "published scan of GB 50017-2017. No value changed.",
+            "pr": 46,
         },
     ],
     "mechanical/B-56": [
@@ -123,6 +125,7 @@ CATALOG_CHANGES = {
             "kind": "verification",
             "summary": "Data review: class 9.8 and all other classes compared with a second supplier summary "
             "of ISO 898-1. No value changed.",
+            "pr": 46,
         },
     ],
     "mechanical/B-57": [
@@ -136,6 +139,7 @@ CATALOG_CHANGES = {
             "kind": "verification",
             "summary": "Data review: all 18 guide values compared with the public eAssistant handbook. No "
             "value changed.",
+            "pr": 46,
         },
     ],
     "mechanical/B-59": [
@@ -152,6 +156,7 @@ CATALOG_CHANGES = {
             "by at most 0.04 (for example SV 6 at l_A/h 0.2, a_k/h 0.3: 0.11 instead of 0.07; SV 4 at l_A/h "
             "0.2, a_k/h 0: 0.23 instead of 0.25).",
             "erratum": "E-0002",
+            "pr": 46,
         },
     ],
     "mechanical/W-01": [

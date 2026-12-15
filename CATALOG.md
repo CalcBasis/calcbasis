@@ -736,7 +736,7 @@ Related: `mechanical/B-01`, `mechanical/B-04`, `mechanical/B-14`, `mechanical/B-
 
 **History**
 
-- 2026-12-15 · 1.0.0 · verification · Data review: pitch, head, nut, bearing diameter, washer and medium clearance hole dimensions compared with published supplier tables. No value changed.
+- 2026-12-15 · 1.0.0 · verification · Data review: pitch, head, nut, bearing diameter, washer and medium clearance hole dimensions compared with published supplier tables. No value changed. ([#46](https://github.com/CalcBasis/calcbasis/pull/46))
 - 2026-12-15 · 1.0.0 · added · First release in the open-source engine. The calculation was on the hosted service as a closed-source one since 2026-12-14; the dimension table is data and is now public. ([#36](https://github.com/CalcBasis/calcbasis/pull/36))
 
 ## mechanical/B-12
@@ -2334,7 +2334,7 @@ Related: `mechanical/B-28`, `mechanical/B-29`, `mechanical/W-16`, `mechanical/W-
 
 **History**
 
-- 2026-12-15 · 1.0.0 · verification · Data review: steel, bolt and bearing strengths and slip coefficients compared with a published scan of GB 50017-2017. No value changed.
+- 2026-12-15 · 1.0.0 · verification · Data review: steel, bolt and bearing strengths and slip coefficients compared with a published scan of GB 50017-2017. No value changed. ([#46](https://github.com/CalcBasis/calcbasis/pull/46))
 - 2026-12-15 · 1.0.0 · added · First release. ([#40](https://github.com/CalcBasis/calcbasis/pull/40))
 
 ## mechanical/B-56
@@ -2398,7 +2398,7 @@ Related: `mechanical/B-01`, `mechanical/B-10`, `mechanical/B-05`, `mechanical/B-
 
 **History**
 
-- 2026-12-15 · 1.0.0 · verification · Data review: class 9.8 and all other classes compared with a second supplier summary of ISO 898-1. No value changed.
+- 2026-12-15 · 1.0.0 · verification · Data review: class 9.8 and all other classes compared with a second supplier summary of ISO 898-1. No value changed. ([#46](https://github.com/CalcBasis/calcbasis/pull/46))
 - 2026-12-15 · 1.0.0 · added · First release. ([#39](https://github.com/CalcBasis/calcbasis/pull/39))
 
 ## mechanical/B-57
@@ -2525,7 +2525,7 @@ Related: `mechanical/B-03`, `mechanical/B-13`, `mechanical/B-14`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · verification · Data review: all 18 guide values compared with the public eAssistant handbook. No value changed.
+- 2026-12-15 · 1.0.0 · verification · Data review: all 18 guide values compared with the public eAssistant handbook. No value changed. ([#46](https://github.com/CalcBasis/calcbasis/pull/46))
 - 2026-12-15 · 1.0.0 · added · First release. ([#41](https://github.com/CalcBasis/calcbasis/pull/41))
 
 ## mechanical/B-59
@@ -2577,7 +2577,7 @@ Related: `mechanical/B-04`, `mechanical/B-05`, `mechanical/B-14`, `mechanical/B-
 
 **History**
 
-- 2026-12-15 · 1.0.1 · correction · Nine values of the joint types SV 4, SV 5 and SV 6 corrected after the whole table was compared with the one published in the FVA-Workbench help.
+- 2026-12-15 · 1.0.1 · correction · Nine values of the joint types SV 4, SV 5 and SV 6 corrected after the whole table was compared with the one published in the FVA-Workbench help. ([#46](https://github.com/CalcBasis/calcbasis/pull/46))
 - 2026-12-15 · 1.0.0 · added · First release. ([#41](https://github.com/CalcBasis/calcbasis/pull/41))
 
 ## mechanical/W-01

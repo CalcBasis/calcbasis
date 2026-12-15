@@ -19,7 +19,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - **Engine** · review_status of calculations without a named reviewer is now community_verification (was pending_engineering_review). Results are unchanged. Reason: Calculations are verified by public test cases and by reports from users; no separate engineering review step is planned. ([#34](https://github.com/CalcBasis/calcbasis/pull/34))
 - **Engine** · Public change history: every calculation lists its changes in catalog.json, CHANGELOG.md is generated from them, and CI refuses a calculation whose definition changed without a new version. ([#37](https://github.com/CalcBasis/calcbasis/pull/37))
 - `mechanical/B-11` 1.0.0 · added · First release in the open-source engine. The calculation was on the hosted service as a closed-source one since 2026-12-14; the dimension table is data and is now public. ([#36](https://github.com/CalcBasis/calcbasis/pull/36))
-- `mechanical/B-11` 1.0.0 · verification · Data review: pitch, head, nut, bearing diameter, washer and medium clearance hole dimensions compared with published supplier tables. No value changed.
+- `mechanical/B-11` 1.0.0 · verification · Data review: pitch, head, nut, bearing diameter, washer and medium clearance hole dimensions compared with published supplier tables. No value changed. ([#46](https://github.com/CalcBasis/calcbasis/pull/46))
 - `mechanical/B-22` 1.0.0 · added · First release. ([#25](https://github.com/CalcBasis/calcbasis/pull/25))
 - `mechanical/B-23` 1.0.0 · added · First release. ([#25](https://github.com/CalcBasis/calcbasis/pull/25))
 - `mechanical/B-24` 1.0.0 · added · First release. ([#25](https://github.com/CalcBasis/calcbasis/pull/25))
@@ -40,14 +40,14 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/B-53` 1.0.0 · added · First release. ([#31](https://github.com/CalcBasis/calcbasis/pull/31))
 - `mechanical/B-54` 1.0.0 · added · First release. ([#33](https://github.com/CalcBasis/calcbasis/pull/33))
 - `mechanical/B-55` 1.0.0 · added · First release. ([#40](https://github.com/CalcBasis/calcbasis/pull/40))
-- `mechanical/B-55` 1.0.0 · verification · Data review: steel, bolt and bearing strengths and slip coefficients compared with a published scan of GB 50017-2017. No value changed.
+- `mechanical/B-55` 1.0.0 · verification · Data review: steel, bolt and bearing strengths and slip coefficients compared with a published scan of GB 50017-2017. No value changed. ([#46](https://github.com/CalcBasis/calcbasis/pull/46))
 - `mechanical/B-56` 1.0.0 · added · First release. ([#39](https://github.com/CalcBasis/calcbasis/pull/39))
-- `mechanical/B-56` 1.0.0 · verification · Data review: class 9.8 and all other classes compared with a second supplier summary of ISO 898-1. No value changed.
+- `mechanical/B-56` 1.0.0 · verification · Data review: class 9.8 and all other classes compared with a second supplier summary of ISO 898-1. No value changed. ([#46](https://github.com/CalcBasis/calcbasis/pull/46))
 - `mechanical/B-57` 1.0.0 · added · First release. ([#35](https://github.com/CalcBasis/calcbasis/pull/35))
 - `mechanical/B-58` 1.0.0 · added · First release. ([#41](https://github.com/CalcBasis/calcbasis/pull/41))
-- `mechanical/B-58` 1.0.0 · verification · Data review: all 18 guide values compared with the public eAssistant handbook. No value changed.
+- `mechanical/B-58` 1.0.0 · verification · Data review: all 18 guide values compared with the public eAssistant handbook. No value changed. ([#46](https://github.com/CalcBasis/calcbasis/pull/46))
 - `mechanical/B-59` 1.0.0 · added · First release. ([#41](https://github.com/CalcBasis/calcbasis/pull/41))
-- `mechanical/B-59` 1.0.1 · correction · Nine values of the joint types SV 4, SV 5 and SV 6 corrected after the whole table was compared with the one published in the FVA-Workbench help. Reason: The first release was entered from memory. For l_A/h of 0.2 and above, some values of SV 4 to SV 6 differed from the published table by up to 0.04. Effect on results: SV 1 to SV 3 unchanged. SV 4 to SV 6 change only for l_A/h above 0.1: n moves by at most 0.04 (for example SV 6 at l_A/h 0.2, a_k/h 0.3: 0.11 instead of 0.07; SV 4 at l_A/h 0.2, a_k/h 0: 0.23 instead of 0.25). Erratum E-0002.
+- `mechanical/B-59` 1.0.1 · correction · Nine values of the joint types SV 4, SV 5 and SV 6 corrected after the whole table was compared with the one published in the FVA-Workbench help. Reason: The first release was entered from memory. For l_A/h of 0.2 and above, some values of SV 4 to SV 6 differed from the published table by up to 0.04. Effect on results: SV 1 to SV 3 unchanged. SV 4 to SV 6 change only for l_A/h above 0.1: n moves by at most 0.04 (for example SV 6 at l_A/h 0.2, a_k/h 0.3: 0.11 instead of 0.07; SV 4 at l_A/h 0.2, a_k/h 0: 0.23 instead of 0.25). Erratum E-0002. ([#46](https://github.com/CalcBasis/calcbasis/pull/46))
 - `mechanical/W-13` 1.0.0 · added · First release. ([#29](https://github.com/CalcBasis/calcbasis/pull/29))
 - `mechanical/W-16` 1.0.0 · added · First release. ([#28](https://github.com/CalcBasis/calcbasis/pull/28))
 - `mechanical/W-17` 1.0.0 · added · First release. ([#29](https://github.com/CalcBasis/calcbasis/pull/29))
