@@ -350,6 +350,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/B-33": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "verification", "summary": "Formula review: effective seating width, gasket reaction diameter, the bolt loads W_m1 and W_m2, the required bolt area and the flange design bolt load compared with a published worked calculation to ASME VIII-1 Appendix 2. No value changed."},
     ],
     "mechanical/B-34": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},

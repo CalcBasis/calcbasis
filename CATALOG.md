@@ -758,7 +758,7 @@ Methods: Stress-amplitude method for preloaded bolts.
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
-Related: `mechanical/B-04`, `mechanical/B-05`, `mechanical/B-06`
+Related: `mechanical/B-04`, `mechanical/B-05`, `mechanical/B-06`, `mechanical/B-14`
 
 ## mechanical/B-09
 
@@ -1982,7 +1982,7 @@ Methods: Prying action procedure of the AISC Steel Construction Manual.
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
-Related: `mechanical/B-09`, `mechanical/B-18`, `mechanical/B-19`, `mechanical/B-14`
+Related: `mechanical/B-09`, `mechanical/B-18`, `mechanical/B-19`, `mechanical/B-22`, `mechanical/B-14`
 
 ## mechanical/B-31
 
@@ -1998,7 +1998,7 @@ Methods: Instantaneous centre of rotation method of the AISC Steel Construction 
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
-Related: `mechanical/B-09`, `mechanical/B-12`, `mechanical/B-19`, `mechanical/W-30`
+Related: `mechanical/B-09`, `mechanical/B-12`, `mechanical/B-19`, `mechanical/B-22`, `mechanical/W-30`
 
 ## mechanical/B-32
 
@@ -2030,7 +2030,7 @@ Methods: Bolt load rules for flanges with ring type gaskets of ASME Section VIII
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
-Related: `mechanical/B-02-long`, `mechanical/B-05`, `mechanical/B-13`
+Related: `mechanical/B-35`, `mechanical/B-02-long`, `mechanical/B-05`, `mechanical/B-13`
 
 ## mechanical/B-34
 

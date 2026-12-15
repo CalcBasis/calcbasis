@@ -33,6 +33,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/B-31` 1.0.0 · added · First release.
 - `mechanical/B-32` 1.0.0 · added · First release.
 - `mechanical/B-33` 1.0.0 · added · First release.
+- `mechanical/B-33` 1.0.0 · verification · Formula review: effective seating width, gasket reaction diameter, the bolt loads W_m1 and W_m2, the required bolt area and the flange design bolt load compared with a published worked calculation to ASME VIII-1 Appendix 2. No value changed.
 - `mechanical/B-34` 1.0.0 · added · First release.
 - `mechanical/B-35` 1.0.0 · added · First release.
 - `mechanical/B-50` 1.0.0 · added · First release. ([#30](https://github.com/CalcBasis/calcbasis/pull/30))

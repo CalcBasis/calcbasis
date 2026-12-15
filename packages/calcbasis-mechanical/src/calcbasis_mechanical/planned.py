@@ -46,7 +46,7 @@ _PLANNED = (
         ),
         methods=("Stress-amplitude method for preloaded bolts.",),
         keywords=("fatigue", "alternating stress", "stress amplitude", "疲劳", "应力幅"),
-        related=("mechanical/B-04", "mechanical/B-05", "mechanical/B-06"),
+        related=("mechanical/B-04", "mechanical/B-05", "mechanical/B-06", "mechanical/B-14"),
     ),
     PlannedCalculation(
         id="mechanical/B-09",
@@ -100,7 +100,7 @@ _PLANNED = (
         ),
         methods=("Prying action procedure of the AISC Steel Construction Manual.",),
         keywords=("prying action", "T-stub", "hanger", "flange thickness", "撬力", "T 形件"),
-        related=("mechanical/B-09", "mechanical/B-18", "mechanical/B-19", "mechanical/B-14"),
+        related=("mechanical/B-09", "mechanical/B-18", "mechanical/B-19", "mechanical/B-22", "mechanical/B-14"),
     ),
     PlannedCalculation(
         id="mechanical/B-31",
@@ -114,7 +114,7 @@ _PLANNED = (
         ),
         methods=("Instantaneous centre of rotation method of the AISC Steel Construction Manual.",),
         keywords=("instantaneous center of rotation", "eccentric shear", "bolt group coefficient C", "瞬时转动中心", "螺栓群"),
-        related=("mechanical/B-09", "mechanical/B-12", "mechanical/B-19", "mechanical/W-30"),
+        related=("mechanical/B-09", "mechanical/B-12", "mechanical/B-19", "mechanical/B-22", "mechanical/W-30"),
     ),
     PlannedCalculation(
         id="mechanical/B-32",
@@ -138,7 +138,7 @@ _PLANNED = (
         ),
         methods=("Bolt load rules for flanges with ring type gaskets of ASME Section VIII Division 1, Appendix 2.",),
         keywords=("gasketed flange", "gasket factor m", "seating stress y", "bolt load", "法兰垫片", "螺栓载荷"),
-        related=("mechanical/B-02-long", "mechanical/B-05", "mechanical/B-13"),
+        related=("mechanical/B-35", "mechanical/B-02-long", "mechanical/B-05", "mechanical/B-13"),
     ),
     PlannedCalculation(
         id="mechanical/B-34",
