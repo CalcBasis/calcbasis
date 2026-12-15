@@ -90,7 +90,7 @@ def test_catalog_lists_closed_tier_calculations_without_details():
 def test_schema_2_fields_for_the_website():
     built = _catalog()
     assert built["schema_version"] == 2
-    assert set(built["groups"]) == {"bolted-joints", "welds", "pipe-data"}
+    assert set(built["groups"]) == {"bolted-joints", "welds", "pipe-data", "liquid-flow"}
     entries = {e["id"]: e for e in built["calculations"]}
     slugs = [e["slug"] for e in entries.values()]
     assert len(set(slugs)) == len(slugs)
@@ -195,6 +195,19 @@ def test_published_slugs_never_change():
         "mechanical/P-105": "p-105-pipe-section-properties",
         "mechanical/P-106": "p-106-pipe-roughness",
         "mechanical/P-122": "p-122-water-properties",
+        "mechanical/P-128": "p-128-fitting-resistance-data",
+        "mechanical/P-309": "p-309-fitting-k-crane",
+        "mechanical/P-310": "p-310-fitting-2k-3k",
+        "mechanical/P-311": "p-311-enlargement-contraction-losses",
+        "mechanical/P-314": "p-314-valve-cv-kv",
+        "mechanical/P-301": "p-301-reynolds-number",
+        "mechanical/P-302": "p-302-flow-velocity-diameter",
+        "mechanical/P-303": "p-303-friction-factor",
+        "mechanical/P-304": "p-304-darcy-weisbach-pressure-drop",
+        "mechanical/P-305": "p-305-flow-from-pressure-drop",
+        "mechanical/P-306": "p-306-diameter-for-pressure-drop",
+        "mechanical/P-307": "p-307-hazen-williams",
+        "mechanical/P-320": "p-320-line-pressure-drop",
     }
     slugs = {e["id"]: e["slug"] for e in _catalog()["calculations"]}
     for calc_id, slug in frozen.items():

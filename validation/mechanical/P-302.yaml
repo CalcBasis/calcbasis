@@ -1,0 +1,74 @@
+calculation: mechanical/P-302
+cases:
+  - id: P-302-V1
+    title: Velocity of 50 m³/h in NPS 4 schedule 40
+    kind: hand_calculation
+    source: >-
+      A = pi/4 x 0.10226² = 8.21299e-3 m². Q = 50/3600 = 0.0138889 m³/s. v = Q/A = 1.69109 m/s. Mass flow
+      1000 x 0.0138889 = 13.8889 kg/s. Velocity head 1.69109²/(2 x 9.80665) = 0.14581 m.
+    inputs:
+      volumetric_flow: {value: 50, unit: m**3/h}
+      inside_diameter: {value: 102.26, unit: mm}
+      density: {value: 1000, unit: kg/m**3}
+    expect:
+      results:
+        velocity: {value: 1.69109, unit: m/s, rel_tol: 1.0e-5}
+        mass_flow: {value: 13.8889, unit: kg/s, rel_tol: 1.0e-5}
+        flow_area: {value: 8212.99, unit: mm**2, rel_tol: 1.0e-6}
+        velocity_head: {value: 0.14581, unit: m, rel_tol: 1.0e-4}
+  - id: P-302-V2
+    title: Bore for a mass flow at a chosen velocity
+    kind: hand_calculation
+    source: "Q = 10/1000 = 0.01 m³/s = 36 m³/h. d = sqrt(4 x 0.01 / (pi x 2)) = sqrt(0.00636620) = 0.0797885 m."
+    inputs:
+      mass_flow: {value: 10, unit: kg/s}
+      velocity: {value: 2, unit: m/s}
+      density: {value: 1000, unit: kg/m**3}
+    expect:
+      results:
+        inside_diameter: {value: 79.7885, unit: mm, rel_tol: 1.0e-6}
+        volumetric_flow: {value: 36, unit: m**3/h, rel_tol: 1.0e-9}
+        dynamic_pressure: {value: 2000, unit: Pa, rel_tol: 1.0e-9}
+  - id: P-302-V3
+    title: 500 US gpm in 6 inch schedule 40, inch units
+    kind: hand_calculation
+    source: >-
+      Customary shortcut v [ft/s] = 0.4085 Q [gpm] / d² [in²] = 0.4085 x 500 / 6.065² = 204.25 / 36.784 =
+      5.553 ft/s.
+    inputs:
+      volumetric_flow: {value: 500, unit: gallon/minute}
+      inside_diameter: {value: 6.065, unit: inch}
+    expect:
+      results:
+        velocity: {value: 5.553, unit: ft/s, rel_tol: 2.0e-4}
+  - id: P-302-V4
+    title: Flow solved from velocity and bore, no density so no mass flow
+    kind: boundary
+    source: "Q = 3 x pi/4 x 0.2² = 0.0942478 m³/s = 339.292 m³/h. Without a density only the volumetric flow is returned."
+    inputs:
+      velocity: {value: 3, unit: m/s}
+      inside_diameter: {value: 200, unit: mm}
+    expect:
+      results:
+        volumetric_flow: {value: 339.292, unit: m**3/h, rel_tol: 1.0e-6}
+  - id: P-302-V5
+    title: Only one of the three quantities given
+    kind: reject
+    inputs:
+      velocity: {value: 3, unit: m/s}
+    expect_error: missing_input
+  - id: P-302-V6
+    title: All three given
+    kind: reject
+    inputs:
+      velocity: {value: 3, unit: m/s}
+      inside_diameter: {value: 200, unit: mm}
+      volumetric_flow: {value: 5, unit: m**3/h}
+    expect_error: invalid_value
+  - id: P-302-V7
+    title: Mass flow without density
+    kind: reject
+    inputs:
+      mass_flow: {value: 10, unit: kg/s}
+      velocity: {value: 2, unit: m/s}
+    expect_error: missing_input
