@@ -1,0 +1,73 @@
+calculation: mechanical/P-211
+cases:
+  - id: P-211-V1
+    title: Long radius elbow, NPS 6 at 5 MPa
+    kind: hand_calculation
+    source: >-
+      R_1/D = 228.6/168.3 = 1.35829. I_i = (5.43316 - 1)/(5.43316 - 2) = 1.29128;
+      I_e = 6.43316/7.43316 = 0.86547. Intrados: t = 841.5/(2 x (138/1.29128 + 2)) = 841.5/217.742 = 3.8647 mm,
+      t_m = 6.8647 mm. Extrados: t = 841.5/(2 x (138/0.86547 + 2)) = 841.5/322.90 = 2.6060 mm, t_m = 5.6060 mm.
+      Sides as straight pipe: t_m = 6.0054 mm.
+    inputs:
+      design_pressure: {value: 5, unit: MPa}
+      outside_diameter: {value: 168.3, unit: mm}
+      bend_radius: {value: 228.6, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: 1.0
+      allowances: {value: 3, unit: mm}
+    expect:
+      results:
+        intrados_factor: {value: 1.29128, unit: "1", rel_tol: 1.0e-5}
+        extrados_factor: {value: 0.86547, unit: "1", rel_tol: 1.0e-5}
+        intrados_required_thickness: {value: 6.8647, unit: mm, rel_tol: 1.0e-4}
+        extrados_required_thickness: {value: 5.6060, unit: mm, rel_tol: 1.0e-4}
+        side_required_thickness: {value: 6.0054, unit: mm, rel_tol: 1.0e-4}
+  - id: P-211-V2
+    title: Very large bend radius approaches straight pipe
+    kind: cross_check
+    source: >-
+      With R_1/D = 1000, I_i = 3999/3998 = 1.00025 and I_e = 4001/4002 = 0.99975, so all three thicknesses are
+      within 0.03 % of the straight pipe value of mechanical/P-201, 3.0054 mm (allowance zero).
+    inputs:
+      design_pressure: {value: 5, unit: MPa}
+      outside_diameter: {value: 168.3, unit: mm}
+      bend_radius: {value: 168300, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: 1.0
+      allowances: {value: 0, unit: mm}
+    expect:
+      results:
+        intrados_required_thickness: {value: 3.0054, unit: mm, rel_tol: 5.0e-4}
+        extrados_required_thickness: {value: 3.0054, unit: mm, rel_tol: 5.0e-4}
+  - id: P-211-B1
+    title: Tight bend, R_1 below one diameter
+    kind: boundary
+    source: >-
+      R_1/D = 0.75: I_i = (3 - 1)/(3 - 2) = 2, I_e = 4/5 = 0.8.
+      Intrados t = 841.5/(2 x (69 + 2)) = 5.9261 mm; extrados t = 841.5/(2 x (172.5 + 2)) = 2.4112 mm.
+    inputs:
+      design_pressure: {value: 5, unit: MPa}
+      outside_diameter: {value: 168.3, unit: mm}
+      bend_radius: {value: 126.225, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: 1.0
+      allowances: {value: 0, unit: mm}
+    expect:
+      warnings: [tight_bend]
+      results:
+        intrados_factor: {value: 2.0, unit: "1", rel_tol: 1.0e-9}
+        extrados_factor: {value: 0.8, unit: "1", rel_tol: 1.0e-9}
+        intrados_required_thickness: {value: 5.9261, unit: mm, rel_tol: 1.0e-4}
+        extrados_required_thickness: {value: 2.4112, unit: mm, rel_tol: 1.0e-4}
+  - id: P-211-R1
+    title: Bend radius at or below half the diameter
+    kind: reject
+    source: "With R_1/D = 0.475 the intrados factor has no meaning (the bend would fold onto itself)."
+    inputs:
+      design_pressure: {value: 5, unit: MPa}
+      outside_diameter: {value: 168.3, unit: mm}
+      bend_radius: {value: 80, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: 1.0
+      allowances: {value: 3, unit: mm}
+    expect_error: out_of_scope

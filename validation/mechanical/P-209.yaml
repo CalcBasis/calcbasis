@@ -1,0 +1,64 @@
+calculation: mechanical/P-209
+cases:
+  - id: P-209-V1
+    title: Cylinder with radius ratio 2 under 100 MPa internal pressure
+    kind: hand_calculation
+    source: >-
+      r_i = 50 mm, r_o = 100 mm. A = 100 x 2500/7500 = 33.333 MPa, B = 100 x 2500 x 10,000/7500 = 333,333 N.
+      Hoop stress: inner 33.333 + 133.333 = 166.67 MPa (the textbook result p(k² + 1)/(k² - 1) = 100 x 5/3),
+      outer 33.333 + 33.333 = 66.667 MPa. Radial stress at the bore = -100 MPa. Axial (closed ends) = 33.333 MPa.
+      Von Mises at the bore = sqrt((266.67² + 133.33² + 133.33²)/2) = 230.94 MPa.
+    inputs:
+      outside_diameter: {value: 200, unit: mm}
+      wall_thickness: {value: 50, unit: mm}
+      internal_pressure: {value: 100, unit: MPa}
+    expect:
+      results:
+        hoop_stress_inner: {value: 166.67, unit: MPa, rel_tol: 1.0e-4}
+        hoop_stress_outer: {value: 66.667, unit: MPa, rel_tol: 1.0e-4}
+        radial_stress_inner: {value: -100, unit: MPa, rel_tol: 1.0e-9}
+        axial_stress: {value: 33.333, unit: MPa, rel_tol: 1.0e-4}
+        von_mises_inner: {value: 230.94, unit: MPa, rel_tol: 1.0e-4}
+  - id: P-209-V2
+    title: Internal and external pressure, open ends
+    kind: hand_calculation
+    source: >-
+      p_i = 100, p_o = 50 MPa. A = (100 x 2500 - 50 x 10,000)/7500 = -33.333 MPa; B = 50 x 2500 x 10,000/7500
+      = 166,667 N. Hoop: inner -33.333 + 66.667 = 33.333 MPa, outer -33.333 + 16.667 = -16.667 MPa.
+      Radial at the bore = -33.333 - 66.667 = -100 MPa. Axial = 0.
+      Von Mises at the bore = sqrt((133.33² + 100² + 33.33²)/2) = 120.19 MPa.
+    inputs:
+      outside_diameter: {value: 200, unit: mm}
+      wall_thickness: {value: 50, unit: mm}
+      internal_pressure: {value: 100, unit: MPa}
+      external_pressure: {value: 50, unit: MPa}
+      end_condition: open
+    expect:
+      results:
+        hoop_stress_inner: {value: 33.333, unit: MPa, rel_tol: 1.0e-4}
+        hoop_stress_outer: {value: -16.667, unit: MPa, rel_tol: 1.0e-4}
+        radial_stress_inner: {value: -100, unit: MPa, rel_tol: 1.0e-9}
+        axial_stress: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+        von_mises_inner: {value: 120.19, unit: MPa, rel_tol: 1.0e-4}
+  - id: P-209-B1
+    title: Thin wall, where Lamé approaches the membrane formula
+    kind: boundary
+    source: >-
+      D = 1000 mm, t = 5 mm, p = 1 MPa. Mean-diameter membrane stress = 1 x 995/(2 x 5) = 99.5 MPa.
+      Lamé at the bore: p(r_o² + r_i²)/(r_o² - r_i²) = (250,000 + 245,025)/4975 = 99.503 MPa.
+    inputs:
+      outside_diameter: {value: 1000, unit: mm}
+      wall_thickness: {value: 5, unit: mm}
+      internal_pressure: {value: 1, unit: MPa}
+    expect:
+      results:
+        hoop_stress_inner: {value: 99.503, unit: MPa, rel_tol: 1.0e-4}
+  - id: P-209-R1
+    title: Wall as thick as the radius
+    kind: reject
+    source: "A wall of 100 mm on a 200 mm outside diameter leaves no bore."
+    inputs:
+      outside_diameter: {value: 200, unit: mm}
+      wall_thickness: {value: 100, unit: mm}
+      internal_pressure: {value: 100, unit: MPa}
+    expect_error: out_of_scope

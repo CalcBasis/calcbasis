@@ -22,10 +22,14 @@
     "liquid-flow": {
       "name": "Liquid flow and pressure drop",
       "description": "Velocity and Reynolds number, friction factor, pressure drop in straight pipe and through fittings, and the flow or pipe size that a given pressure drop allows."
+    },
+    "pressure-design": {
+      "name": "Pressure design and testing",
+      "description": "Wall thickness of pipe, bends and blanks for internal pressure, the pressure an existing wall allows, thick-wall stresses, and leak test pressures."
     }
   },
   "counts": {
-    "available": 77,
+    "available": 85,
     "hosted": 24,
     "planned": 0
   },
@@ -10083,6 +10087,145 @@
       "featured_case": "P-122-P1"
     },
     {
+      "id": "mechanical/P-126",
+      "name": "ASME B31.3 factors E, W and Y",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "The three factors of the ASME B31.3 straight-pipe wall thickness equation: the longitudinal weld joint quality factor E for the way the pipe is made, the weld joint strength reduction factor W at the design temperature, and the coefficient Y for the material and temperature. They feed mechanical/P-201, P-202 and P-211.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pipe_type",
+          "description": "How the pipe is made and examined.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "seamless",
+            "electric_resistance_welded",
+            "electric_fusion_welded_double_butt",
+            "electric_fusion_welded_single_butt",
+            "electric_fusion_welded_spot_radiographed",
+            "electric_fusion_welded_fully_radiographed",
+            "furnace_butt_welded"
+          ]
+        },
+        {
+          "name": "material",
+          "description": "Material class for the coefficient Y.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "ferritic_steel",
+            "austenitic_steel",
+            "other_ductile_metal",
+            "cast_iron"
+          ]
+        },
+        {
+          "name": "design_temperature",
+          "description": "Design metal temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "quality_factor",
+          "description": "Longitudinal weld joint quality factor.",
+          "unit": "1",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "weld_strength_reduction",
+          "description": "Weld joint strength reduction factor.",
+          "unit": "1",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "coefficient_y",
+          "description": "Coefficient Y for t < D/6.",
+          "unit": "1",
+          "symbol": "Y",
+          "symbol_latex": "Y"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "E: look-up by pipe type",
+          "latex": "E = E(\\text{pipe type})"
+        },
+        {
+          "text": "W = 1 (T ≤ 510 °C); W = 1 − 0.5·(T − 510)/(815 − 510) (510 °C < T ≤ 815 °C)",
+          "latex": "W = 1 \\ (T \\le 510\\,^\\circ\\mathrm{C});\\quad W = 1 - 0.5\\,\\frac{T - 510}{815 - 510} \\ (510 < T \\le 815\\,^\\circ\\mathrm{C})"
+        },
+        {
+          "text": "Y: look-up by material and temperature, linear between tabulated temperatures",
+          "latex": "Y = Y(\\text{material},\\,T)"
+        }
+      ],
+      "assumptions": [
+        "Wall thinner than one sixth of the outside diameter (for thicker pipe Y is computed from the diameters, see mechanical/P-201).",
+        "W as for materials without a specific creep-test basis."
+      ],
+      "limitations": [
+        "Restated from memory of the code; confirm against the governing edition.",
+        "No nickel alloys, no casting quality factor, no structural-grade or API 5L special cases.",
+        "W may be taken as 1 for some materials and services under the code's own conditions; not handled."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME B31.3, Process Piping: para. 302.3.4 and Table A-1B (quality factor E), para. 302.3.5(e) and Table 302.3.5 (weld joint strength reduction factor W), Table 304.1.1 (coefficient Y)",
+          "license_status": "method_cited",
+          "note": "Values restated from general knowledge of the code, not read against the current edition: E for the common pipe-making routes; W = 1.0 up to 510 °C (950 °F) and falling linearly to 0.5 at 815 °C (1500 °F); Y = 0.4 for ferritic steels up to 482 °C, 0.5 at 510 °C and 0.7 from 538 °C, and for austenitic steels 0.4 up to 566 °C, 0.5 at 593 °C and 0.7 from 621 °C. Nickel alloys and the casting quality factor are not included. Check the edition that governs the job."
+        }
+      ],
+      "related": [
+        "mechanical/P-201",
+        "mechanical/P-202",
+        "mechanical/P-211"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-126.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-126-b313-design-factors",
+      "guidance": "Use this to get the three factors that the ASME B31.3 wall thickness equations need: the quality factor E from how the pipe was made, the weld joint strength reduction factor W and the coefficient Y from the design temperature. Feed the results into P-201, P-202, P-211 and P-217. The allowable stress S itself is not included; take it from the code's stress tables.",
+      "updated": "2026-12-15T07:21:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-126-V1"
+    },
+    {
       "id": "mechanical/P-128",
       "name": "Fitting and valve resistance data (Crane L/D, 2-K, 3-K)",
       "version": "1.0.0",
@@ -10240,7 +10383,7 @@
       "group": "pipe-data",
       "slug": "p-128-fitting-resistance-data",
       "guidance": "Use this to look up the published resistance data of an elbow, tee or valve: the Crane equivalent length in diameters and the 2-K and 3-K coefficients. To get a resistance coefficient K for a given size and Reynolds number go straight to mechanical/P-309 (Crane) or P-310 (2-K, 3-K), which read this table themselves.",
-      "updated": "2026-12-15T07:11:50+00:00",
+      "updated": "2026-12-15T07:14:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -10257,6 +10400,1513 @@
         }
       ],
       "featured_case": "P-128-P1"
+    },
+    {
+      "id": "mechanical/P-201",
+      "name": "ASME B31.3 straight pipe wall thickness for internal pressure",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Wall thickness of straight pipe under internal pressure by ASME B31.3 para. 304.1.2: the pressure design thickness t = P·D/(2·(S·E·W + P·Y)), the minimum required thickness with corrosion and other allowances, and the nominal thickness to order once the mill under-tolerance is allowed for. Given the NPS size, the lightest tabulated schedule that is thick enough is named.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Internal design gauge pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress S of the material at the design temperature, from the code's stress table. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "quality_factor",
+          "description": "Longitudinal weld joint quality factor E (1.0 seamless, 0.85 ERW; mechanical/P-126). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "allowances",
+          "description": "Sum of mechanical allowances c: corrosion, erosion, and thread or groove depth. Give 0 if there are none; there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "weld_strength_reduction",
+          "description": "Weld joint strength reduction factor W.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "W is 1.0 at design temperatures up to 510 °C (950 °F); above that take it from mechanical/P-126",
+            "unit": "1"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "coefficient_y",
+          "description": "Coefficient Y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.4,
+            "reason": "0.4 holds for ferritic steels up to 482 °C, austenitic steels up to 566 °C and other ductile metals; for hotter service take it from mechanical/P-126",
+            "unit": "1"
+          },
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "mill_tolerance",
+          "description": "Manufacturing under-tolerance on wall thickness, as a fraction of the nominal wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "u",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.125,
+            "reason": "12.5 % is the under-tolerance of seamless and welded pipe to ASTM A106, A53 and A312; plate-rolled pipe has a smaller, absolute tolerance",
+            "unit": "1"
+          },
+          "symbol_latex": "u"
+        },
+        {
+          "name": "nominal_size",
+          "description": "NPS designation of the pipe (for example 4, 1-1/2), to pick a schedule from the mechanical/P-101 table. Optional.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "1/8",
+            "1/4",
+            "3/8",
+            "1/2",
+            "3/4",
+            "1",
+            "1-1/4",
+            "1-1/2",
+            "2",
+            "2-1/2",
+            "3",
+            "3-1/2",
+            "4",
+            "5",
+            "6",
+            "8",
+            "10",
+            "12",
+            "14",
+            "16",
+            "18",
+            "20",
+            "24"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_required_thickness",
+          "description": "Minimum required thickness including allowances.",
+          "unit": "mm",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "minimum_nominal_thickness",
+          "description": "Smallest nominal wall to order, t_m/(1 − u).",
+          "unit": "mm",
+          "symbol": "T_min",
+          "symbol_latex": "T_{\\min}"
+        },
+        {
+          "name": "pressure_design_thickness",
+          "description": "Pressure design thickness.",
+          "unit": "mm",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "selected_wall_thickness",
+          "description": "Nominal wall of the lightest tabulated schedule that is thick enough (when nominal_size is given).",
+          "unit": "mm"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t = P·D/(2·(S·E·W + P·Y))",
+          "latex": "t = \\frac{P\\,D}{2\\,(S\\,E\\,W + P\\,Y)}"
+        },
+        {
+          "text": "t_m = t + c",
+          "latex": "t_m = t + c"
+        },
+        {
+          "text": "T_min = t_m/(1 − u)",
+          "latex": "T_{\\min} = \\frac{t_m}{1 - u}"
+        }
+      ],
+      "assumptions": [
+        "Internal pressure only, t < D/6.",
+        "S, E, W and Y are for the design temperature and the governing edition of the code.",
+        "The mill under-tolerance is a fraction of the nominal wall."
+      ],
+      "limitations": [
+        "Not for external pressure, bends (mechanical/P-211), branches or other components.",
+        "Does not check sustained, occasional or expansion stresses, which can require a thicker wall.",
+        "Equation restated from general knowledge of the code; confirm against the governing edition."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME B31.3, Process Piping, para. 304.1.1 and 304.1.2, straight pipe under internal pressure",
+          "license_status": "method_cited",
+          "note": "t = P·D/(2·(S·E·W + P·Y)), t_m = t + c, for t < D/6; for t ≥ D/6 or P/(S·E) > 0.385 the code asks for special consideration. Equation restated from general knowledge of the code, not read against the current edition."
+        }
+      ],
+      "related": [
+        "mechanical/P-202",
+        "mechanical/P-126",
+        "mechanical/P-101",
+        "mechanical/P-211"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-201.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-201-b313-wall-thickness",
+      "guidance": "Use this to size the wall of straight process pipe for internal pressure to ASME B31.3. Give the design pressure, outside diameter, allowable stress at design temperature, quality factor and the sum of corrosion, erosion and thread or groove allowances. Give nominal_size as well to have the lightest schedule that is thick enough picked from the pipe table. It does not cover external pressure, and it refuses walls of D/6 or more.",
+      "updated": "2026-12-15T07:21:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-201-V1"
+    },
+    {
+      "id": "mechanical/P-202",
+      "name": "ASME B31.3 maximum allowable pressure of a pipe",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Maximum allowable internal pressure of an existing straight pipe by the ASME B31.3 wall thickness equation solved for pressure, P = 2·S·E·W·t/(D − 2·t·Y), where t is the nominal wall less the mill under-tolerance and the corrosion and other allowances.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "nominal_thickness",
+          "description": "Nominal wall thickness of the pipe (mechanical/P-101), or a measured thickness with mill_tolerance set to 0.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress S of the material at the design temperature, from the code's stress table. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "quality_factor",
+          "description": "Longitudinal weld joint quality factor E (1.0 seamless, 0.85 ERW; mechanical/P-126). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "allowances",
+          "description": "Sum of mechanical allowances c: corrosion, erosion, and thread or groove depth. Give 0 if there are none; there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "weld_strength_reduction",
+          "description": "Weld joint strength reduction factor W.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "W is 1.0 at design temperatures up to 510 °C (950 °F); above that take it from mechanical/P-126",
+            "unit": "1"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "coefficient_y",
+          "description": "Coefficient Y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.4,
+            "reason": "0.4 holds for ferritic steels up to 482 °C, austenitic steels up to 566 °C and other ductile metals; for hotter service take it from mechanical/P-126",
+            "unit": "1"
+          },
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "mill_tolerance",
+          "description": "Manufacturing under-tolerance on wall thickness, as a fraction of the nominal wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "u",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.125,
+            "reason": "12.5 % is the under-tolerance of seamless and welded pipe to ASTM A106, A53 and A312; plate-rolled pipe has a smaller, absolute tolerance",
+            "unit": "1"
+          },
+          "symbol_latex": "u"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "maximum_allowable_pressure",
+          "description": "Maximum allowable internal gauge pressure.",
+          "unit": "MPa",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "available_thickness",
+          "description": "Wall available for pressure, T·(1 − u) − c.",
+          "unit": "mm",
+          "symbol": "t",
+          "symbol_latex": "t"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t = T·(1 − u) − c",
+          "latex": "t = T\\,(1 - u) - c"
+        },
+        {
+          "text": "P = 2·S·E·W·t/(D − 2·t·Y)",
+          "latex": "P = \\frac{2\\,S\\,E\\,W\\,t}{D - 2\\,t\\,Y}"
+        }
+      ],
+      "assumptions": [
+        "Internal pressure only, t < D/6.",
+        "The straight pipe governs; fittings, flanges, branches and valves have their own ratings."
+      ],
+      "limitations": [
+        "The pressure rating of a line is the lowest of all its components, not of the pipe alone.",
+        "Not a fitness-for-service assessment of corroded pipe.",
+        "Equation restated from general knowledge of the code; confirm against the governing edition."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME B31.3, Process Piping, para. 304.1.1 and 304.1.2, straight pipe under internal pressure",
+          "license_status": "method_cited",
+          "note": "t = P·D/(2·(S·E·W + P·Y)), t_m = t + c, for t < D/6; for t ≥ D/6 or P/(S·E) > 0.385 the code asks for special consideration. Equation restated from general knowledge of the code, not read against the current edition."
+        }
+      ],
+      "related": [
+        "mechanical/P-201",
+        "mechanical/P-126",
+        "mechanical/P-208"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-202.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-202-b313-allowable-pressure",
+      "guidance": "Use this for the reverse of P-201: the highest internal pressure an existing pipe wall allows under ASME B31.3, after taking off the mill under-tolerance and the corrosion allowance. Typical uses are re-rating a line and checking a pipe class against a new design condition. Flanges and other components may limit the line to a lower pressure.",
+      "updated": "2026-12-15T07:21:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-202-V1"
+    },
+    {
+      "id": "mechanical/P-208",
+      "name": "Barlow's formula: hoop stress, pressure and burst estimate",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Barlow's thin-wall formula for a pipe under internal pressure, σ = P·D/(2·t). Give the pressure to get the hoop stress, or a stress to get the pressure that produces it: the yield strength gives the pressure at first yield, the tensile strength a burst estimate, an allowable stress a simple rating. No code factors are applied.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness to use: nominal, minimum or measured, as the purpose requires.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "pressure",
+          "description": "Internal gauge pressure. Give this or stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "stress",
+          "description": "Hoop stress to solve the pressure for: tensile strength for burst, yield strength for yield, or an allowable stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hoop_stress",
+          "description": "Hoop (circumferential) stress.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "pressure",
+          "description": "Internal pressure.",
+          "unit": "MPa",
+          "symbol": "P",
+          "symbol_latex": "P"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "diameter_to_thickness",
+          "description": "D/t.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "σ = P·D/(2·t)",
+          "latex": "\\sigma = \\frac{P\\,D}{2\\,t}"
+        },
+        {
+          "text": "P = 2·σ·t/D",
+          "latex": "P = \\frac{2\\,\\sigma\\,t}{D}"
+        }
+      ],
+      "assumptions": [
+        "Thin wall (D/t of 10 or more), uniform thickness, no bending or axial load.",
+        "Outside diameter used, which is slightly conservative."
+      ],
+      "limitations": [
+        "A burst pressure from the tensile strength is an estimate; real burst depends on strain hardening, defects and wall variation.",
+        "Not a code calculation: no joint factor, temperature derating, allowances or design factor (mechanical/P-201, P-202)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Barlow's formula for the hoop stress in a thin-walled cylinder under internal pressure, σ = P·D/(2·t)",
+          "license_status": "public_domain",
+          "note": "Static equilibrium of half the cylinder, with the outside diameter used conservatively. Peter Barlow, 1836; in every strength of materials text."
+        }
+      ],
+      "related": [
+        "mechanical/P-209",
+        "mechanical/P-202",
+        "mechanical/P-201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-208.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-208-barlow-formula",
+      "guidance": "Use this for a quick hoop stress from pressure, or the pressure that brings the wall to a given stress: yield strength for a yield pressure, tensile strength for a burst estimate. Give either pressure or stress. It uses the outside diameter and no code factors; for a code wall thickness use P-201, and for thick walls use P-209.",
+      "updated": "2026-12-15T07:21:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-208-V1"
+    },
+    {
+      "id": "mechanical/P-209",
+      "name": "Thick-walled cylinder stresses (Lamé)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Elastic stresses in a thick-walled pipe or cylinder under internal and external pressure by the Lamé equations: hoop and radial stress at the bore and at the outer surface, the axial stress for closed ends, open ends or plane strain, and the von Mises and Tresca equivalent stresses. Use it where the wall is too thick for the thin-wall formulas (D/t below about 10, or t ≥ D/6).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "internal_pressure",
+          "description": "Internal gauge pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_i",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{i}"
+        },
+        {
+          "name": "external_pressure",
+          "description": "External gauge pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_o",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "pipe in air, no external pressure",
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{o}"
+        },
+        {
+          "name": "end_condition",
+          "description": "closed: capped ends, the pressure thrust is carried by the wall; open: no axial stress; plane_strain: axial strain prevented.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "closed",
+            "open",
+            "plane_strain"
+          ],
+          "default": {
+            "value": "closed",
+            "reason": "a pressurised pipe with closed ends or elbows carries the end thrust in its wall"
+          }
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio, used only for plane_strain.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "steel",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "von_mises_inner",
+          "description": "von Mises equivalent stress at the bore.",
+          "unit": "MPa",
+          "symbol": "σ_e",
+          "symbol_latex": "\\sigma_e"
+        },
+        {
+          "name": "hoop_stress_inner",
+          "description": "Hoop stress at the bore.",
+          "unit": "MPa",
+          "symbol": "σ_θi",
+          "symbol_latex": "\\sigma_{\\theta i}"
+        },
+        {
+          "name": "hoop_stress_outer",
+          "description": "Hoop stress at the outer surface.",
+          "unit": "MPa",
+          "symbol": "σ_θo",
+          "symbol_latex": "\\sigma_{\\theta o}"
+        },
+        {
+          "name": "radial_stress_inner",
+          "description": "Radial stress at the bore (equals −p_i).",
+          "unit": "MPa",
+          "symbol": "σ_ri",
+          "symbol_latex": "\\sigma_{r i}"
+        },
+        {
+          "name": "axial_stress",
+          "description": "Axial stress, uniform over the wall.",
+          "unit": "MPa",
+          "symbol": "σ_z",
+          "symbol_latex": "\\sigma_z"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "radial_stress_outer",
+          "description": "Radial stress at the outer surface (equals −p_o).",
+          "unit": "MPa"
+        },
+        {
+          "name": "von_mises_outer",
+          "description": "von Mises equivalent stress at the outer surface.",
+          "unit": "MPa"
+        },
+        {
+          "name": "tresca_inner",
+          "description": "Tresca stress intensity at the bore.",
+          "unit": "MPa"
+        },
+        {
+          "name": "radius_ratio",
+          "description": "Outer over inner radius.",
+          "unit": "1"
+        },
+        {
+          "name": "thin_wall_hoop_stress",
+          "description": "Barlow value (p_i − p_o)·D/(2·t), for comparison.",
+          "unit": "MPa"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = (p_i·r_i² − p_o·r_o²)/(r_o² − r_i²)",
+          "latex": "A = \\frac{p_i\\,r_i^2 - p_o\\,r_o^2}{r_o^2 - r_i^2}"
+        },
+        {
+          "text": "B = (p_i − p_o)·r_i²·r_o²/(r_o² − r_i²)",
+          "latex": "B = \\frac{(p_i - p_o)\\,r_i^2\\,r_o^2}{r_o^2 - r_i^2}"
+        },
+        {
+          "text": "σ_θ(r) = A + B/r²",
+          "latex": "\\sigma_\\theta(r) = A + \\frac{B}{r^2}"
+        },
+        {
+          "text": "σ_r(r) = A − B/r²",
+          "latex": "\\sigma_r(r) = A - \\frac{B}{r^2}"
+        },
+        {
+          "text": "σ_z = A (closed ends), 0 (open ends), 2·ν·A (plane strain)",
+          "latex": "\\sigma_z = A \\ (\\text{closed ends}),\\quad 0 \\ (\\text{open ends}),\\quad 2\\,\\nu\\,A \\ (\\text{plane strain})"
+        },
+        {
+          "text": "σ_e = √(((σ_θ − σ_r)² + (σ_r − σ_z)² + (σ_z − σ_θ)²)/2)",
+          "latex": "\\sigma_e = \\sqrt{\\tfrac{1}{2}\\left[(\\sigma_\\theta - \\sigma_r)^2 + (\\sigma_r - \\sigma_z)^2 + (\\sigma_z - \\sigma_\\theta)^2\\right]}"
+        }
+      ],
+      "assumptions": [
+        "Linear elastic, homogeneous, isotropic material; long cylinder away from the ends.",
+        "Pressure loading only: no bending, torsion, thermal gradient or residual stress."
+      ],
+      "limitations": [
+        "Elastic stresses only; no yielding, autofrettage, creep or fatigue assessment.",
+        "No allowable stress or code check is applied; compare the result with the limit that applies."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Lamé equations for a thick-walled cylinder under internal and external pressure (Lamé and Clapeyron, 1833)",
+          "license_status": "public_domain",
+          "note": "σ_θ, σ_r = A ± B/r² with A = (p_i·r_i² − p_o·r_o²)/(r_o² − r_i²) and B = (p_i − p_o)·r_i²·r_o²/(r_o² − r_i²). In every text on elasticity or strength of materials."
+        }
+      ],
+      "related": [
+        "mechanical/P-208",
+        "mechanical/P-201",
+        "mechanical/P-202"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-209.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-209-lame-thick-cylinder",
+      "guidance": "Use this when the wall is too thick for the thin-wall formulas (roughly D/t below 10, or t at or above D/6): high-pressure tubing, hydraulic cylinders, heavy-wall pipe. It gives the elastic hoop, radial and axial stresses at the bore and the outside surface and the equivalent stress. It is elastic only: no autofrettage, no plastic collapse, no thermal stress.",
+      "updated": "2026-12-15T07:21:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-209-V1"
+    },
+    {
+      "id": "mechanical/P-211",
+      "name": "ASME B31.3 wall thickness of pipe bends and elbows",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Minimum wall thickness of a pipe bend after bending, by ASME B31.3 para. 304.2.1. The straight-pipe equation is modified by the factor I, which raises the required thickness on the inside of the bend (intrados) and lowers it on the outside (extrados). Returns the required thickness at the intrados, the extrados and the side, including allowances.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Internal design gauge pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "bend_radius",
+          "description": "Bend radius R1 to the pipe centreline (1.5 x nominal size for a long-radius elbow).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "R_{1}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress S of the material at the design temperature, from the code's stress table. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "quality_factor",
+          "description": "Longitudinal weld joint quality factor E (1.0 seamless, 0.85 ERW; mechanical/P-126). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "allowances",
+          "description": "Sum of mechanical allowances c: corrosion, erosion, and thread or groove depth. Give 0 if there are none; there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "weld_strength_reduction",
+          "description": "Weld joint strength reduction factor W.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "W is 1.0 at design temperatures up to 510 °C (950 °F); above that take it from mechanical/P-126",
+            "unit": "1"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "coefficient_y",
+          "description": "Coefficient Y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.4,
+            "reason": "0.4 holds for ferritic steels up to 482 °C, austenitic steels up to 566 °C and other ductile metals; for hotter service take it from mechanical/P-126",
+            "unit": "1"
+          },
+          "symbol_latex": "Y"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "intrados_required_thickness",
+          "description": "Minimum thickness at the inside of the bend, with allowances.",
+          "unit": "mm",
+          "symbol": "t_mi",
+          "symbol_latex": "t_{\\mathrm{mi}}"
+        },
+        {
+          "name": "extrados_required_thickness",
+          "description": "Minimum thickness at the outside of the bend, with allowances.",
+          "unit": "mm",
+          "symbol": "t_me",
+          "symbol_latex": "t_{\\mathrm{me}}"
+        },
+        {
+          "name": "side_required_thickness",
+          "description": "Minimum thickness at the side (as straight pipe), with allowances.",
+          "unit": "mm",
+          "symbol": "t_ms",
+          "symbol_latex": "t_{\\mathrm{ms}}"
+        },
+        {
+          "name": "intrados_factor",
+          "description": "Factor I at the intrados.",
+          "unit": "1",
+          "symbol": "I_i",
+          "symbol_latex": "I_{i}"
+        },
+        {
+          "name": "extrados_factor",
+          "description": "Factor I at the extrados.",
+          "unit": "1",
+          "symbol": "I_e",
+          "symbol_latex": "I_{e}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "intrados_design_thickness",
+          "description": "Pressure design thickness at the intrados.",
+          "unit": "mm"
+        },
+        {
+          "name": "extrados_design_thickness",
+          "description": "Pressure design thickness at the extrados.",
+          "unit": "mm"
+        },
+        {
+          "name": "radius_ratio",
+          "description": "R1/D.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "I_i = (4·(R_1/D) − 1)/(4·(R_1/D) − 2)",
+          "latex": "I_i = \\frac{4\\,(R_1/D) - 1}{4\\,(R_1/D) - 2}"
+        },
+        {
+          "text": "I_e = (4·(R_1/D) + 1)/(4·(R_1/D) + 2)",
+          "latex": "I_e = \\frac{4\\,(R_1/D) + 1}{4\\,(R_1/D) + 2}"
+        },
+        {
+          "text": "t = P·D/(2·(S·E·W/I + P·Y))",
+          "latex": "t = \\frac{P\\,D}{2\\,(S\\,E\\,W/I + P\\,Y)}"
+        },
+        {
+          "text": "t_m = t + c",
+          "latex": "t_m = t + c"
+        }
+      ],
+      "assumptions": [
+        "Internal pressure only; thicknesses are those after bending.",
+        "S, E, W and Y as for the straight pipe (mechanical/P-201)."
+      ],
+      "limitations": [
+        "The thickness before bending must allow for thinning at the extrados, which depends on the bending process and is not computed here.",
+        "Not for mitre bends, which have their own rules (para. 304.2.3).",
+        "Equation restated from general knowledge of the code; confirm against the governing edition."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME B31.3, Process Piping, para. 304.2.1, pipe bends",
+          "license_status": "method_cited",
+          "note": "t = P·D/(2·(S·E·W/I + P·Y)) with I = (4·(R1/D) − 1)/(4·(R1/D) − 2) at the intrados, (4·(R1/D) + 1)/(4·(R1/D) + 2) at the extrados and 1 at the side on the bend centreline. Restated from general knowledge of the code, not read against the current edition."
+        }
+      ],
+      "related": [
+        "mechanical/P-201",
+        "mechanical/P-126",
+        "mechanical/P-202"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-211.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-211-b313-bend-thickness",
+      "guidance": "Use this for the wall a pipe bend or elbow needs after bending, to ASME B31.3. The inside of the bend (intrados) needs more wall than straight pipe and the outside (extrados) less. Compare the results with the thickness left after bending, since bending thins the extrados. Mitre bends are not covered.",
+      "updated": "2026-12-15T07:21:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-211-V1"
+    },
+    {
+      "id": "mechanical/P-217",
+      "name": "ASME B31.3 thickness of blanks and spectacle blinds",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Minimum thickness of a blank (spade, line blind, the solid half of a spectacle blind) clamped between flanges, by ASME B31.3 para. 304.5.3: t_m = d_g·√(3·P/(16·S·E·W)) + c, with d_g the gasket inside diameter for raised or flat face flanges or the gasket pitch diameter for ring joints.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Internal design gauge pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "gasket_diameter",
+          "description": "d_g: inside diameter of the gasket for raised or flat face flanges; pitch diameter of the gasket for ring joint and fully retained gasketed flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{g}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress S of the material at the design temperature, from the code's stress table. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "quality_factor",
+          "description": "Longitudinal weld joint quality factor E (1.0 seamless, 0.85 ERW; mechanical/P-126). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "allowances",
+          "description": "Sum of mechanical allowances c: corrosion, erosion, and thread or groove depth. Give 0 if there are none; there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "weld_strength_reduction",
+          "description": "Weld joint strength reduction factor W.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "W is 1.0 at design temperatures up to 510 °C (950 °F); above that take it from mechanical/P-126",
+            "unit": "1"
+          },
+          "symbol_latex": "W"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_required_thickness",
+          "description": "Minimum required thickness including allowances.",
+          "unit": "mm",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "pressure_design_thickness",
+          "description": "Pressure design thickness.",
+          "unit": "mm",
+          "symbol": "t",
+          "symbol_latex": "t"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "t = d_g·√(3·P/(16·S·E·W))",
+          "latex": "t = d_g\\,\\sqrt{\\frac{3\\,P}{16\\,S\\,E\\,W}}"
+        },
+        {
+          "text": "t_m = t + c",
+          "latex": "t_m = t + c"
+        }
+      ],
+      "assumptions": [
+        "Flat circular plate held between flanges, uniformly loaded by the design pressure on one side.",
+        "E is 1.0 for a blank cut from seamless plate; a welded blank takes the factor of its weld."
+      ],
+      "limitations": [
+        "Does not size the handle, the web of a spectacle blind or the ring spacer, and does not check the flange bolting or gasket seating.",
+        "Standard line blinds to ASME B16.48 have tabulated thicknesses, which take precedence where that standard is specified.",
+        "Equation restated from general knowledge of the code; confirm against the governing edition."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME B31.3, Process Piping, para. 304.5.3, blanks",
+          "license_status": "method_cited",
+          "note": "t_m = d_g·√(3·P/(16·S·E·W)) + c, with d_g the inside diameter of the gasket for raised or flat face flanges, or the gasket pitch diameter for ring joint and fully retained gasketed flanges. Restated from general knowledge of the code, not read against the current edition."
+        }
+      ],
+      "related": [
+        "mechanical/P-201",
+        "mechanical/P-227"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-217.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-217-b313-blank-thickness",
+      "guidance": "Use this for the thickness of a permanent blank, spade or the solid half of a spectacle blind clamped between flanges, to ASME B31.3. Give the inside diameter of the gasket for raised or flat face flanges, or the gasket pitch diameter for ring joint flanges. A blank is wetted on both sides in some services; put the allowance for both sides into c.",
+      "updated": "2026-12-15T07:21:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-217-V1"
+    },
+    {
+      "id": "mechanical/P-227",
+      "name": "ASME B31.3 hydrostatic test pressure",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Hydrostatic leak test pressure of process piping by ASME B31.3 para. 345.4.2: 1.5 times the design pressure, multiplied by the ratio of the allowable stress at test temperature to that at design temperature (not above 6.5). With the pipe dimensions and the yield strength at test temperature, the hoop stress during the test is checked and the pressure reduced if it would exceed yield. The pneumatic test pressure of 1.1 times design is returned as well.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Internal design gauge pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "allowable_stress_design",
+          "description": "Allowable stress S at the design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "allowable_stress_test",
+          "description": "Allowable stress S_T at the test temperature. No default: give the same value as S when the design temperature is near ambient.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_T",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{T}"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter, for the optional yield check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness for the yield check (nominal less mill tolerance is the usual choice).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "yield_strength_test",
+          "description": "Specified minimum yield strength at the test temperature, for the yield check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{y}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hydrostatic_test_pressure",
+          "description": "Hydrostatic test gauge pressure (reduced to yield if needed).",
+          "unit": "MPa",
+          "symbol": "P_T",
+          "symbol_latex": "P_{T}"
+        },
+        {
+          "name": "pneumatic_test_pressure",
+          "description": "Pneumatic test gauge pressure, 1.1·P.",
+          "unit": "MPa",
+          "symbol": "P_Tp",
+          "symbol_latex": "P_{T,p}"
+        },
+        {
+          "name": "stress_ratio",
+          "description": "S_T/S used (between 1 and 6.5).",
+          "unit": "1",
+          "symbol": "R_r",
+          "symbol_latex": "R_{r}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "hoop_stress_at_test",
+          "description": "Hoop stress P_T·D/(2·t) at the unreduced test pressure.",
+          "unit": "MPa"
+        },
+        {
+          "name": "unreduced_test_pressure",
+          "description": "1.5·P·S_T/S before any reduction.",
+          "unit": "MPa"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "R_r = S_T/S, limited to 1 ≤ R_r ≤ 6.5",
+          "latex": "R_r = \\frac{S_T}{S},\\quad 1 \\le R_r \\le 6.5"
+        },
+        {
+          "text": "P_T = 1.5·P·R_r",
+          "latex": "P_T = 1.5\\,P\\,R_r"
+        },
+        {
+          "text": "if P_T·D/(2·t) > S_y: P_T = 2·S_y·t/D",
+          "latex": "P_T\\,\\frac{D}{2\\,t} > S_y \\ \\Rightarrow\\ P_T = \\frac{2\\,S_y\\,t}{D}"
+        },
+        {
+          "text": "P_Tp = 1.1·P",
+          "latex": "P_{T,p} = 1.1\\,P"
+        }
+      ],
+      "assumptions": [
+        "Internal-pressure piping tested as a system; the stress ratio is for the pipe material.",
+        "Hoop stress by the thin-wall formula with the outside diameter."
+      ],
+      "limitations": [
+        "Does not add the static head of the test liquid, which raises the pressure at low points.",
+        "Where the system contains more than one material or component rating, the lowest ratio and the component test limits govern; flanges, valves, vessels and expansion joints are not checked.",
+        "Pneumatic testing carries stored-energy hazards the code treats separately; later editions also apply the stress ratio to the pneumatic test pressure.",
+        "Restated from general knowledge of the code; confirm against the governing edition."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME B31.3, Process Piping, para. 345.4.2 (hydrostatic leak test pressure) and 345.5.4 (pneumatic leak test pressure)",
+          "license_status": "method_cited",
+          "note": "Hydrostatic: P_T = 1.5·P·S_T/S, with S_T/S not taken above 6.5, and the test pressure reduced where it would produce a stress above the yield strength at test temperature. Pneumatic: 1.1 times the design pressure in the edition this was restated from; later editions also apply the stress ratio to the pneumatic test. Restated from general knowledge of the code, not read against the current edition."
+        }
+      ],
+      "related": [
+        "mechanical/P-201",
+        "mechanical/P-202",
+        "mechanical/P-208"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-227.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-227-b313-hydrotest-pressure",
+      "guidance": "Use this for the minimum hydrostatic leak test pressure of an ASME B31.3 line, and the pneumatic test pressure if water cannot be used. Give the allowable stress at design temperature and at test temperature. Give the pipe size, wall and yield strength as well to have the test pressure reduced where it would take the pipe past yield. Check separately that flanges, valves and vessels in the test circuit can take the test pressure.",
+      "updated": "2026-12-15T07:21:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-227-V1"
     },
     {
       "id": "mechanical/P-301",
@@ -11938,7 +13588,7 @@
       "group": "liquid-flow",
       "slug": "p-309-fitting-k-crane",
       "guidance": "Use this for the K of fittings and open valves in ordinary turbulent flow, the Crane way. Name the fitting or give its L/D, with the pipe bore and the number of fittings. Add the K values of all fittings in a line and pass the sum to mechanical/P-320. For viscous or laminar flow use mechanical/P-310 instead.",
-      "updated": "2026-12-15T07:11:50+00:00",
+      "updated": "2026-12-15T07:14:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -12216,7 +13866,7 @@
       "group": "liquid-flow",
       "slug": "p-310-fitting-2k-3k",
       "guidance": "Use this for the K of fittings and open valves when the Reynolds number is low (viscous liquids, laminar flow) or the pipe is large, where a constant K is wrong. Choose the method explicitly: hooper_2k needs the inside diameter, darby_3k the nominal size in inches. Pass the result to mechanical/P-320.",
-      "updated": "2026-12-15T07:11:50+00:00",
+      "updated": "2026-12-15T07:14:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -12404,7 +14054,7 @@
       "group": "liquid-flow",
       "slug": "p-311-enlargement-contraction-losses",
       "guidance": "Use this for the loss at a reducer, a sudden change of bore, a pipe entrance from a tank or an exit into one. For size changes give the smaller and larger bore; the direction of flow is set by the kind. Use k_small with the velocity in the smaller pipe and k_large with the velocity in the larger pipe, never both.",
-      "updated": "2026-12-15T07:11:50+00:00",
+      "updated": "2026-12-15T07:14:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -12631,7 +14281,7 @@
       "group": "liquid-flow",
       "slug": "p-314-valve-cv-kv",
       "guidance": "Use this when a valve maker gives Cv or Kv and you need the other, the equivalent K for a pressure-drop calculation, or the liquid flow for a pressure drop (or the reverse). Give exactly one coefficient. It does not size control valves: there is no choked-flow or cavitation check.",
-      "updated": "2026-12-15T07:11:50+00:00",
+      "updated": "2026-12-15T07:14:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -13683,7 +15333,7 @@
           "description": "Component normal to the joint plane at that point (tension +).",
           "unit": "MPa",
           "symbol": "σ_z",
-          "symbol_latex": "\\sigma_{z}"
+          "symbol_latex": "\\sigma_z"
         },
         {
           "name": "weld_area",

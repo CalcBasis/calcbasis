@@ -90,7 +90,7 @@ def test_catalog_lists_closed_tier_calculations_without_details():
 def test_schema_2_fields_for_the_website():
     built = _catalog()
     assert built["schema_version"] == 2
-    assert set(built["groups"]) == {"bolted-joints", "welds", "pipe-data", "liquid-flow"}
+    assert set(built["groups"]) == {"bolted-joints", "welds", "pipe-data", "liquid-flow", "pressure-design"}
     entries = {e["id"]: e for e in built["calculations"]}
     slugs = [e["slug"] for e in entries.values()]
     assert len(set(slugs)) == len(slugs)
@@ -200,6 +200,14 @@ def test_published_slugs_never_change():
         "mechanical/P-310": "p-310-fitting-2k-3k",
         "mechanical/P-311": "p-311-enlargement-contraction-losses",
         "mechanical/P-314": "p-314-valve-cv-kv",
+        "mechanical/P-126": "p-126-b313-design-factors",
+        "mechanical/P-201": "p-201-b313-wall-thickness",
+        "mechanical/P-202": "p-202-b313-allowable-pressure",
+        "mechanical/P-208": "p-208-barlow-formula",
+        "mechanical/P-209": "p-209-lame-thick-cylinder",
+        "mechanical/P-211": "p-211-b313-bend-thickness",
+        "mechanical/P-217": "p-217-b313-blank-thickness",
+        "mechanical/P-227": "p-227-b313-hydrotest-pressure",
         "mechanical/P-301": "p-301-reynolds-number",
         "mechanical/P-302": "p-302-flow-velocity-diameter",
         "mechanical/P-303": "p-303-friction-factor",
