@@ -71,6 +71,7 @@ from . import (  # noqa: F401
     p328_recommended_velocity,
     p330_self_venting_flow,
     p331_tank_drain_time,
+    p332_coil_pressure_drop,
     p335_liquid_orifice_leak,
     p337_npsh_available,
     p338_pump_power,
