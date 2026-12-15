@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 276,
+    "available": 278,
     "hosted": 35,
     "planned": 0
   },
@@ -24904,6 +24904,143 @@
       "featured_case": "P-241-V1"
     },
     {
+      "id": "mechanical/P-242",
+      "name": "Minimum wall thickness for handling",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Thinnest wall of large-diameter welded steel pipe that withstands shipping, handling and laying, by the traditional AWWA M11 rules D/288 and (D + 20 in)/400, with a check of a chosen wall and its D/t ratio.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inside_diameter",
+          "description": "Nominal inside diameter of the steel cylinder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 300.0,
+            "unit": "mm",
+            "reason": "The rules were written for large welded steel water pipe; standard-weight pipe in smaller sizes is far thicker than they require."
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness chosen from pressure and external load design. Optional: when given it is compared with the handling minimum.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_thickness",
+          "description": "Minimum wall thickness for handling.",
+          "unit": "mm",
+          "symbol": "t_min",
+          "symbol_latex": "t_{\\min}"
+        },
+        {
+          "name": "thickness_ratio",
+          "description": "Chosen wall divided by the handling minimum.",
+          "unit": "",
+          "symbol": "t/t_min",
+          "symbol_latex": "\\mathrm{t/t}_{\\min}"
+        },
+        {
+          "name": "diameter_thickness_ratio",
+          "description": "D/t of the chosen wall.",
+          "unit": "",
+          "symbol": "D/t",
+          "symbol_latex": "\\mathrm{D/t}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "diameter_thickness_limit",
+          "description": "D/t at the handling minimum.",
+          "unit": "",
+          "symbol": "(D/t)_max",
+          "symbol_latex": "\\mathrm{(D/t)}_{\\max}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "t_min = D/288 for D ≤ 1372 mm (54 in)",
+          "latex": "t_{\\min} = \\frac{D}{288} \\quad (D \\le 1372\\ \\mathrm{mm})"
+        },
+        {
+          "text": "t_min = (D + 508 mm)/400 for D > 1372 mm",
+          "latex": "t_{\\min} = \\frac{D + 508\\ \\mathrm{mm}}{400} \\quad (D > 1372\\ \\mathrm{mm})"
+        }
+      ],
+      "assumptions": [
+        "Welded steel pipe handled and laid with ordinary care and equipment.",
+        "The larger of this thickness and the thickness for pressure and external load governs."
+      ],
+      "limitations": [
+        "An empirical rule, not a stress calculation. Cement-mortar lined pipe is often held to lower D/t values to protect the lining; the pipe maker and the current manual edition decide.",
+        "Thinner walls can be handled with stulls, strongbacks or spreader bars agreed with the maker.",
+        "Not for ductile iron, concrete or plastic pipe."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AWWA Manual M11, Steel Pipe: A Guide for Design and Installation, chapter 4: handling check",
+          "license_status": "method_cited",
+          "note": "t = D/288 for pipe up to 54 in (1372 mm) inside diameter and t = (D + 20 in)/400 above that, the two traditional rules for the thinnest wall that survives shipping and laying without special bracing. Not checked against the manual: no readable public copy was found, and the two formulas are quoted from memory of its fourth edition. Later editions express the same idea as limits on D/t that depend on the lining and coating; check the edition your project uses."
+        }
+      ],
+      "related": [
+        "mechanical/P-201",
+        "mechanical/P-715",
+        "mechanical/P-716"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-242.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-242-handling-minimum-thickness",
+      "guidance": "Use this after pressure design of large welded steel water pipe, to see whether the wall is also thick enough to be shipped and laid without damage. It is an empirical rule; lined pipe and current manual editions may ask for more.",
+      "updated": "2026-12-15T21:32:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 133,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/133"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-242-V1"
+    },
+    {
       "id": "mechanical/P-301",
       "name": "Reynolds number and flow regime in a pipe",
       "version": "1.0.0",
@@ -34036,7 +34173,7 @@
       "group": "liquid-flow",
       "slug": "p-346-pump-intake-submergence",
       "guidance": "Use this to set the lowest operating level of a sump, tank or basin a pump draws from, so that it does not pull air through surface vortices. Enter the largest flow. Check NPSH separately; the higher level of the two governs.",
-      "updated": "2026-12-15T21:15:30+00:00",
+      "updated": "2026-12-15T21:24:26+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -49453,6 +49590,267 @@
       "featured_case": "P-715-V1"
     },
     {
+      "id": "mechanical/P-716",
+      "name": "Buried pipe buckling",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Allowable external pressure against buckling of a buried flexible steel pipe supported by the soil, by the AWWA M11 relation, compared with groundwater, soil load and internal vacuum.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Steel wall thickness, without lining or coating.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of the pipe wall. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 60.0,
+            "soft_max": 215.0,
+            "unit": "GPa",
+            "reason": "Steel is near 200 to 210 GPa, ductile iron about 165 GPa."
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "soil_modulus",
+          "description": "Modulus of soil reaction E′ of the embedment, from the soil type and compaction. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E′",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 1000.0,
+            "soft_max": 21000.0,
+            "unit": "kPa",
+            "reason": "Published E′ values run from about 1.4 MPa for lightly compacted fine soil to 20 MPa for well compacted crushed rock."
+          },
+          "symbol_latex": "E'"
+        },
+        {
+          "name": "cover_depth",
+          "description": "Depth of fill from the ground surface to the top of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "water_height",
+          "description": "Height of the groundwater table above the top of the pipe; 0 if the pipe is above it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_w",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "h_{w}"
+        },
+        {
+          "name": "soil_load",
+          "description": "Earth load on the pipe per unit length (mechanical/P-713), with any live load to be combined.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_c",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "W_{c}"
+        },
+        {
+          "name": "internal_vacuum",
+          "description": "Internal vacuum, as pressure below atmospheric; 0 if none. A full vacuum is about 101 kPa.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_v",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 101.325,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{v}"
+        },
+        {
+          "name": "safety_factor",
+          "description": "Design factor against buckling. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "FS",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "soft_min": 2.0,
+            "soft_max": 4.0,
+            "unit": "1",
+            "reason": "Buried pipe manuals use factors of 2.5 to 3."
+          },
+          "symbol_latex": "\\mathrm{FS}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowable_buckling_pressure",
+          "description": "Allowable external pressure.",
+          "unit": "kPa",
+          "symbol": "q_a",
+          "symbol_latex": "q_{a}"
+        },
+        {
+          "name": "applied_pressure",
+          "description": "Groundwater, soil and vacuum pressure acting together.",
+          "unit": "kPa",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "utilisation",
+          "description": "Applied pressure divided by the allowable.",
+          "unit": "",
+          "symbol": "q/q_a",
+          "symbol_latex": "\\mathrm{q/q}_{a}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "water_buoyancy_factor",
+          "description": "Reduction of soil support by groundwater.",
+          "unit": "",
+          "symbol": "R_w",
+          "symbol_latex": "R_{w}"
+        },
+        {
+          "name": "elastic_support_coefficient",
+          "description": "Empirical coefficient of elastic support.",
+          "unit": "",
+          "symbol": "B'",
+          "symbol_latex": "\\mathrm{B'}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "R_w = 1 − 0.33·h_w/H",
+          "latex": "R_w = 1 - 0.33\\,\\frac{h_w}{H}"
+        },
+        {
+          "text": "B′ = 1/(1 + 4·e^(−0.213·H)), H in m",
+          "latex": "B' = \\frac{1}{1 + 4\\,e^{-0.213 H}} \\quad (H\\ \\text{in m})"
+        },
+        {
+          "text": "q_a = (1/FS)·√(32·R_w·B′·E′·E·I/D³), I = t³/12",
+          "latex": "q_a = \\frac{1}{FS}\\sqrt{\\frac{32\\,R_w\\,B'\\,E'\\,E I}{D^3}},\\quad I = \\frac{t^3}{12}"
+        },
+        {
+          "text": "q = γ_w·h_w + R_w·W_c/D + P_v",
+          "latex": "q = \\gamma_w h_w + R_w\\,\\frac{W_c}{D} + P_v"
+        }
+      ],
+      "assumptions": [
+        "A flexible pipe in a trench or embankment with uniform embedment all round.",
+        "Only the steel wall contributes stiffness; mortar lining and coating are neglected.",
+        "Water weighs 9.807 kN/m³."
+      ],
+      "limitations": [
+        "Live load and vacuum are not normally combined; run the check once with each.",
+        "Not for pipe under standing water with no soil cover, for rigid pipe, or for unburied pipe under vacuum (mechanical/P-220).",
+        "Ring deflection is a separate check (mechanical/P-715)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AWWA Manual M11, Steel Pipe: A Guide for Design and Installation: buckling of buried pipe",
+          "license_status": "method_cited",
+          "note": "q_a = (1/FS)·√(32·R_w·B′·E′·E·I/D³), R_w = 1 − 0.33·h_w/H, B′ = 1/(1 + 4·e^(−0.065·H)) with H in feet (0.213 per metre), and the check γ_w·h_w + R_w·W_c/D + P_v ≤ q_a. Not checked against the manual: no readable public copy was found, and the equations are quoted from memory of its fourth edition, which also gives FS = 2.5 for H/D ≥ 2 and 3.0 for H/D < 2. The safety factor is therefore an input without a default."
+        }
+      ],
+      "related": [
+        "mechanical/P-713",
+        "mechanical/P-714",
+        "mechanical/P-715",
+        "mechanical/P-220",
+        "mechanical/P-242"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-716.yaml"
+      },
+      "group": "pipe-supports",
+      "slug": "p-716-buried-pipe-buckling",
+      "guidance": "Use this for thin-walled buried steel pipe below the water table or subject to vacuum, after the deflection check. Get the soil load from the earth load calculation and E′ from the embedment specification. Check vacuum and live load as separate cases.",
+      "updated": "2026-12-15T21:32:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 133,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/133"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-716-V1"
+    },
+    {
       "id": "mechanical/P-717",
       "name": "Buried pipe soil friction and virtual anchor length",
       "version": "1.0.0",
@@ -57800,7 +58198,7 @@
       "group": "pressure-relief",
       "slug": "p-917-depressuring-orifice",
       "guidance": "Use this for a first size of the restriction orifice downstream of a blowdown valve and for the peak flow it sends to the flare. It treats a gas-only section at constant temperature. Sections with liquid, and the low temperatures of blowdown, need a dynamic simulation.",
-      "updated": "2026-12-15T21:15:30+00:00",
+      "updated": "2026-12-15T21:24:26+00:00",
       "changes": [
         {
           "version": "1.0.0",

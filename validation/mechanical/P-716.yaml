@@ -1,0 +1,87 @@
+calculation: mechanical/P-716
+cases:
+  - id: P-716-V1
+    title: 48 inch steel pipe, quarter-inch wall, 6 ft of cover, water table 3 ft above the pipe
+    kind: hand_calculation
+    source: >-
+      In US units: E·I = 30e6 x 0.25³/12 = 39,062.5 lb·in (SI: 207e9 x 0.00635³/12 = 4416.83 N·m).
+      R_w = 1 - 0.33 x 3/6 = 0.835. B′ = 1/(1 + 4 e^(-0.065 x 6)) = 1/(1 + 4 x 0.67706) = 0.26967 (SI exponent
+      0.213 x 1.8288 gives 0.26958). q_a = (1/3) x √(32 x 0.835 x 0.26958 x 6.895e6 x 4416.83/1.2192³) =
+      347,913/3 = 115.97 kPa (16.8 psi). Applied: 9.80665 x 0.9144 + 0.835 x 40/1.2192 + 20 =
+      8.967 + 27.395 + 20 = 56.362 kPa; utilisation 0.4860.
+    inputs:
+      outside_diameter: {value: 1219.2, unit: mm}
+      wall_thickness: {value: 6.35, unit: mm}
+      elastic_modulus: {value: 207, unit: GPa}
+      soil_modulus: {value: 6895, unit: kPa}
+      cover_depth: {value: 1.8288, unit: m}
+      water_height: {value: 0.9144, unit: m}
+      soil_load: {value: 40, unit: kN/m}
+      internal_vacuum: {value: 20, unit: kPa}
+      safety_factor: {value: 3.0}
+    expect:
+      no_warnings: true
+      results:
+        water_buoyancy_factor: {value: 0.835, rel_tol: 1.0e-9}
+        elastic_support_coefficient: {value: 0.2695789, rel_tol: 1.0e-6}
+        allowable_buckling_pressure: {value: 115.97110, unit: kPa, rel_tol: 1.0e-6}
+        applied_pressure: {value: 56.362214, unit: kPa, rel_tol: 1.0e-6}
+        utilisation: {value: 0.4860022, rel_tol: 1.0e-6}
+  - id: P-716-V2
+    title: Same pipe under full vacuum
+    kind: hand_calculation
+    source: >-
+      Applied pressure 8.967 + 27.395 + 101.325 = 137.687 kPa against 115.971 kPa allowable: utilisation
+      1.1873, so the check fails.
+    inputs:
+      outside_diameter: {value: 1219.2, unit: mm}
+      wall_thickness: {value: 6.35, unit: mm}
+      elastic_modulus: {value: 207, unit: GPa}
+      soil_modulus: {value: 6895, unit: kPa}
+      cover_depth: {value: 1.8288, unit: m}
+      water_height: {value: 0.9144, unit: m}
+      soil_load: {value: 40, unit: kN/m}
+      internal_vacuum: {value: 101.325, unit: kPa}
+      safety_factor: {value: 3.0}
+    expect:
+      warnings: [buckling_check_fails]
+      results:
+        applied_pressure: {value: 137.68721, unit: kPa, rel_tol: 1.0e-6}
+        utilisation: {value: 1.187255, rel_tol: 1.0e-5}
+  - id: P-716-B1
+    title: No groundwater, no load, no vacuum
+    kind: boundary
+    source: >-
+      With h_w = 0 the factor R_w is 1, and with no soil load or vacuum the applied pressure is zero. The
+      allowable rises to 115.971/√0.835 = 126.913 kPa.
+    inputs:
+      outside_diameter: {value: 1219.2, unit: mm}
+      wall_thickness: {value: 6.35, unit: mm}
+      elastic_modulus: {value: 207, unit: GPa}
+      soil_modulus: {value: 6895, unit: kPa}
+      cover_depth: {value: 1.8288, unit: m}
+      water_height: {value: 0, unit: m}
+      soil_load: {value: 0, unit: kN/m}
+      internal_vacuum: {value: 0, unit: kPa}
+      safety_factor: {value: 3.0}
+    expect:
+      no_warnings: true
+      results:
+        water_buoyancy_factor: {value: 1.0, rel_tol: 1.0e-12}
+        allowable_buckling_pressure: {value: 126.9130, unit: kPa, rel_tol: 1.0e-5}
+        utilisation: {value: 0, abs_tol: 1.0e-12}
+  - id: P-716-R1
+    title: Water table above the ground surface
+    kind: reject
+    source: The water height above the pipe is limited to the cover depth in this relation.
+    inputs:
+      outside_diameter: {value: 1219.2, unit: mm}
+      wall_thickness: {value: 6.35, unit: mm}
+      elastic_modulus: {value: 207, unit: GPa}
+      soil_modulus: {value: 6895, unit: kPa}
+      cover_depth: {value: 1.8288, unit: m}
+      water_height: {value: 2.5, unit: m}
+      soil_load: {value: 40, unit: kN/m}
+      internal_vacuum: {value: 0, unit: kPa}
+      safety_factor: {value: 3.0}
+    expect_error: invalid_value

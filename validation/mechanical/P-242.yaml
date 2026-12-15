@@ -1,0 +1,51 @@
+calculation: mechanical/P-242
+cases:
+  - id: P-242-V1
+    title: 48 inch pipe with a quarter-inch wall
+    kind: hand_calculation
+    source: >-
+      D = 1219.2 mm is below 1371.6 mm, so t_min = 1219.2/288 = 4.2333 mm (48/288 = 0.1667 in). The 6.35 mm
+      wall is 1.5 times that, with D/t = 192.
+    inputs:
+      inside_diameter: {value: 1219.2, unit: mm}
+      wall_thickness: {value: 6.35, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        minimum_thickness: {value: 4.233333, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 1.5, rel_tol: 1.0e-9}
+        diameter_thickness_ratio: {value: 192, rel_tol: 1.0e-9}
+  - id: P-242-V2
+    title: 96 inch pipe with a quarter-inch wall
+    kind: hand_calculation
+    source: >-
+      D = 2438.4 mm is above the 54 in limit, so t_min = (2438.4 + 508)/400 = 7.366 mm ((96 + 20)/400 =
+      0.29 in). The 6.35 mm wall is too thin: ratio 0.8621.
+    inputs:
+      inside_diameter: {value: 2438.4, unit: mm}
+      wall_thickness: {value: 6.35, unit: mm}
+    expect:
+      warnings: [wall_thinner_than_handling_minimum]
+      results:
+        minimum_thickness: {value: 7.366, unit: mm, rel_tol: 1.0e-9}
+        thickness_ratio: {value: 0.8620690, rel_tol: 1.0e-6}
+  - id: P-242-B1
+    title: Exactly 54 inches, where the two rules change over
+    kind: boundary
+    source: >-
+      At D = 1371.6 mm the first rule applies: 1371.6/288 = 4.7625 mm (0.1875 in). The second rule would give
+      (54 + 20)/400 = 0.185 in, so the two nearly meet.
+    inputs:
+      inside_diameter: {value: 1371.6, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        minimum_thickness: {value: 4.7625, unit: mm, rel_tol: 1.0e-9}
+        diameter_thickness_limit: {value: 288, rel_tol: 1.0e-9}
+  - id: P-242-R1
+    title: Zero diameter
+    kind: reject
+    source: The diameter must be positive.
+    inputs:
+      inside_diameter: {value: 0, unit: mm}
+    expect_error: out_of_scope
