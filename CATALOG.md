@@ -14977,7 +14977,7 @@ Related: `mechanical/W-02`, `mechanical/W-03`, `mechanical/W-06`, `mechanical/W-
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#111](https://github.com/CalcBasis/calcbasis/pull/111))
 
 ## mechanical/W-101
 
@@ -15042,7 +15042,7 @@ Related: `mechanical/W-15`, `mechanical/W-22`, `mechanical/W-700`, `mechanical/W
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#111](https://github.com/CalcBasis/calcbasis/pull/111))
 
 ## mechanical/W-11
 
@@ -15731,7 +15731,7 @@ Related: `mechanical/W-01`, `mechanical/W-05`, `mechanical/W-06`, `mechanical/W-
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#111](https://github.com/CalcBasis/calcbasis/pull/111))
 
 ## mechanical/W-21
 
@@ -16414,7 +16414,7 @@ Related: `mechanical/W-11`, `mechanical/W-01`, `mechanical/W-03`, `mechanical/W-
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#111](https://github.com/CalcBasis/calcbasis/pull/111))
 
 ## mechanical/W-600
 
@@ -16554,7 +16554,7 @@ Related: `mechanical/W-101`, `mechanical/W-15`, `mechanical/W-22`, `mechanical/W
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#111](https://github.com/CalcBasis/calcbasis/pull/111))
 
 ## mechanical/W-800
 
@@ -16610,7 +16610,7 @@ Related: `mechanical/W-101`, `mechanical/W-15`, `mechanical/W-14`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#111](https://github.com/CalcBasis/calcbasis/pull/111))
 
 ## mechanical/W-900
 
