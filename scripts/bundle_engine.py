@@ -27,7 +27,7 @@ PACKAGES = {
 }
 # Not needed at runtime in the Worker: the verification runner and catalog generator (PyYAML)
 # and the local stdio MCP server (MCP SDK).
-EXCLUDE = shutil.ignore_patterns("__pycache__", "*.pyc", "validation.py", "catalog.py", "mcp_server.py")
+EXCLUDE = shutil.ignore_patterns("__pycache__", "*.pyc", "validation.py", "catalog.py", "changelog.py", "mcp_server.py")
 
 
 def _copy(name: str, source: Path) -> None:

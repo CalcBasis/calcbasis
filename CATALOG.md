@@ -150,6 +150,10 @@ When to use: Start here for any ISO metric thread: it gives the pitch, pitch and
 
 Related: `mechanical/B-02-long`, `mechanical/B-05`
 
+**History**
+
+- 2026-12-14 · 1.0.0 · added · First release. ([#3](https://github.com/CalcBasis/calcbasis/pull/3))
+
 ## mechanical/B-02-long
 
 **Torque–preload, long form with separate thread and bearing friction**
@@ -229,6 +233,12 @@ When to use: Use this when you know, or can estimate, the friction in the thread
 
 Related: `mechanical/B-01`, `mechanical/B-02-short`, `mechanical/B-03`, `mechanical/B-05`
 
+**History**
+
+- 2026-12-14 · 1.0.0 · verification · Added a verification case from a published source. ([#11](https://github.com/CalcBasis/calcbasis/pull/11))
+- 2026-12-14 · 1.0.0 · maintenance · The torque lever arms moved into a shared helper so that other calculations can reuse them. ([#6](https://github.com/CalcBasis/calcbasis/pull/6))
+- 2026-12-14 · 1.0.0 · added · First release. ([#3](https://github.com/CalcBasis/calcbasis/pull/3))
+
 ## mechanical/B-02-short
 
 **Torque–preload, nut-factor (short) form**
@@ -281,6 +291,11 @@ When to use: The quick estimate T = K·F·d, for when a nut factor is known from
 **Verification**: 11 cases (2 boundary, 3 hand_calculation, 1 published, 5 reject), in [`validation/mechanical/B-02-short.yaml`](validation/mechanical/B-02-short.yaml).
 
 Related: `mechanical/B-02-long`, `mechanical/B-05`
+
+**History**
+
+- 2026-12-14 · 1.0.0 · verification · Added a verification case from a published source. ([#11](https://github.com/CalcBasis/calcbasis/pull/11))
+- 2026-12-14 · 1.0.0 · added · First release. ([#3](https://github.com/CalcBasis/calcbasis/pull/3))
 
 ## mechanical/B-03
 
@@ -361,6 +376,10 @@ When to use: Use this to see how much the preload can vary when a joint is tight
 **Verification**: 7 cases (2 boundary, 2 hand_calculation, 3 reject), in [`validation/mechanical/B-03.yaml`](validation/mechanical/B-03.yaml).
 
 Related: `mechanical/B-02-long`, `mechanical/B-05`
+
+**History**
+
+- 2026-12-14 · 1.0.0 · added · First release. ([#6](https://github.com/CalcBasis/calcbasis/pull/6))
 
 ## mechanical/B-04
 
@@ -447,6 +466,11 @@ When to use: Use this after the preload is known, to check the bolt under an ext
 **Verification**: 12 cases (3 boundary, 3 hand_calculation, 1 published, 5 reject), in [`validation/mechanical/B-05.yaml`](validation/mechanical/B-05.yaml).
 
 Related: `mechanical/B-01`, `mechanical/B-02-long`
+
+**History**
+
+- 2026-12-14 · 1.0.0 · verification · Added a verification case from a published source. ([#11](https://github.com/CalcBasis/calcbasis/pull/11))
+- 2026-12-14 · 1.0.0 · added · First release. ([#3](https://github.com/CalcBasis/calcbasis/pull/3))
 
 ## mechanical/B-06
 
@@ -543,6 +567,11 @@ When to use: Use this to check that the threads do not strip before the bolt bre
 
 Related: `mechanical/B-01`, `mechanical/B-05`
 
+**History**
+
+- 2026-12-14 · 1.0.0 · verification · Added a verification case from a published source. ([#11](https://github.com/CalcBasis/calcbasis/pull/11))
+- 2026-12-14 · 1.0.0 · added · First release. ([#6](https://github.com/CalcBasis/calcbasis/pull/6))
+
 ## mechanical/B-08
 
 **Bolt fatigue check**
@@ -626,6 +655,10 @@ When to use: Use this to turn a property class such as 8.8 or 10.9 into the nomi
 
 Related: `mechanical/B-01`, `mechanical/B-05`, `mechanical/B-12`
 
+**History**
+
+- 2026-12-14 · 1.0.0 · added · First release. ([#14](https://github.com/CalcBasis/calcbasis/pull/14))
+
 ## mechanical/B-11
 
 **Standard metric hexagon fastener dimensions**
@@ -688,6 +721,10 @@ When to use: Use this to look up the dimensions of a standard metric hexagon bol
 
 Related: `mechanical/B-01`, `mechanical/B-04`, `mechanical/B-14`, `mechanical/B-17`
 
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release in the open-source engine. The calculation was on the hosted service as a closed-source one since 2026-12-14; the dimension table is data and is now public. ([#36](https://github.com/CalcBasis/calcbasis/pull/36))
+
 ## mechanical/B-12
 
 **Bolt in shear and bearing on the hole wall**
@@ -747,6 +784,10 @@ When to use: Use this for a bolt or pin loaded across its axis: shear stress in 
 **Verification**: 7 cases (1 boundary, 3 hand_calculation, 3 reject), in [`validation/mechanical/B-12.yaml`](validation/mechanical/B-12.yaml).
 
 Related: `mechanical/B-01`, `mechanical/B-10`
+
+**History**
+
+- 2026-12-14 · 1.0.0 · added · First release. ([#14](https://github.com/CalcBasis/calcbasis/pull/14))
 
 ## mechanical/B-13
 
@@ -836,6 +877,10 @@ When to use: Use this for Unified inch threads (UNC, UNF, UNEF and constant-pitc
 
 Related: `mechanical/B-01`, `mechanical/B-02-short`
 
+**History**
+
+- 2026-12-14 · 1.0.0 · added · First release. ([#20](https://github.com/CalcBasis/calcbasis/pull/20))
+
 ## mechanical/B-16
 
 **Bolt stress during tightening and permissible assembly preload**
@@ -903,6 +948,10 @@ When to use: Use this to find how highly a bolt is stressed while it is being ti
 
 Related: `mechanical/B-02-long`, `mechanical/B-03`, `mechanical/B-05`, `mechanical/B-10`
 
+**History**
+
+- 2026-12-14 · 1.0.0 · added · First release. ([#20](https://github.com/CalcBasis/calcbasis/pull/20))
+
 ## mechanical/B-17
 
 **Surface pressure under the bolt head or nut**
@@ -958,6 +1007,10 @@ When to use: Use this to check the pressure under the bolt head, nut or washer a
 
 Related: `mechanical/B-02-long`, `mechanical/B-03`, `mechanical/B-16`
 
+**History**
+
+- 2026-12-14 · 1.0.0 · added · First release. ([#20](https://github.com/CalcBasis/calcbasis/pull/20))
+
 ## mechanical/B-18
 
 **Bolt under combined tension and shear**
@@ -1010,6 +1063,10 @@ When to use: Use this when one bolt carries tension and shear at the same time a
 **Verification**: 6 cases (1 boundary, 3 hand_calculation, 2 reject), in [`validation/mechanical/B-18.yaml`](validation/mechanical/B-18.yaml).
 
 Related: `mechanical/B-05`, `mechanical/B-12`
+
+**History**
+
+- 2026-12-14 · 1.0.0 · added · First release. ([#20](https://github.com/CalcBasis/calcbasis/pull/20))
 
 ## mechanical/B-19
 
@@ -1081,6 +1138,10 @@ When to use: Use this for a bolt in a steel structure designed to Eurocode 3: de
 
 Related: `mechanical/B-01`, `mechanical/B-12`, `mechanical/B-18`, `mechanical/B-21`
 
+**History**
+
+- 2026-12-14 · 1.0.0 · added · First release. ([#22](https://github.com/CalcBasis/calcbasis/pull/22))
+
 ## mechanical/B-20
 
 **Preload from the turn angle of the nut (elastic)**
@@ -1138,6 +1199,10 @@ When to use: Use this to estimate the preload gained by turning the nut through 
 **Verification**: 7 cases (1 boundary, 3 hand_calculation, 3 reject), in [`validation/mechanical/B-20.yaml`](validation/mechanical/B-20.yaml).
 
 Related: `mechanical/B-02-long`, `mechanical/B-03`
+
+**History**
+
+- 2026-12-14 · 1.0.0 · added · First release. ([#20](https://github.com/CalcBasis/calcbasis/pull/20))
 
 ## mechanical/B-21
 
@@ -1207,6 +1272,10 @@ When to use: Use this for the plate side of a bolted joint to Eurocode 3: it che
 
 Related: `mechanical/B-12`, `mechanical/B-19`
 
+**History**
+
+- 2026-12-14 · 1.0.0 · added · First release. ([#22](https://github.com/CalcBasis/calcbasis/pull/22))
+
 ## mechanical/B-22
 
 **Bolt tensile and shear strength (AISC 360)**
@@ -1269,6 +1338,10 @@ When to use: Use this for the strength of one structural bolt to the US steel sp
 
 Related: `mechanical/B-19`, `mechanical/B-23`, `mechanical/B-24`
 
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release. ([#25](https://github.com/CalcBasis/calcbasis/pull/25))
+
 ## mechanical/B-23
 
 **Bearing and tearout strength at bolt holes (AISC 360)**
@@ -1324,6 +1397,10 @@ When to use: Use this for the plate at one bolt hole to AISC 360, in LRFD or ASD
 **Verification**: 6 cases (1 boundary, 2 hand_calculation, 2 published, 1 reject), in [`validation/mechanical/B-23.yaml`](validation/mechanical/B-23.yaml).
 
 Related: `mechanical/B-21`, `mechanical/B-22`
+
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release. ([#25](https://github.com/CalcBasis/calcbasis/pull/25))
 
 ## mechanical/B-24
 
@@ -1382,6 +1459,10 @@ When to use: Use this when a bolted connection to AISC 360 must not slip: it ret
 **Verification**: 7 cases (1 boundary, 2 hand_calculation, 2 published, 2 reject), in [`validation/mechanical/B-24.yaml`](validation/mechanical/B-24.yaml).
 
 Related: `mechanical/B-19`, `mechanical/B-22`, `mechanical/B-23`
+
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release. ([#25](https://github.com/CalcBasis/calcbasis/pull/25))
 
 ## mechanical/B-25
 
@@ -1445,6 +1526,10 @@ When to use: Use this for a plate or member in tension that is weakened by bolt 
 
 Related: `mechanical/B-19`, `mechanical/B-21`, `mechanical/B-26`
 
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release. ([#26](https://github.com/CalcBasis/calcbasis/pull/26))
+
 ## mechanical/B-26
 
 **Tensile yielding, rupture and block shear (AISC 360)**
@@ -1505,6 +1590,10 @@ When to use: Use this for a tension member or connecting plate at bolt holes to 
 **Verification**: 6 cases (1 boundary, 3 hand_calculation, 2 reject), in [`validation/mechanical/B-26.yaml`](validation/mechanical/B-26.yaml).
 
 Related: `mechanical/B-22`, `mechanical/B-23`, `mechanical/B-25`
+
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release. ([#26](https://github.com/CalcBasis/calcbasis/pull/26))
 
 ## mechanical/B-27
 
@@ -1568,6 +1657,10 @@ When to use: Use this after mechanical/B-07 when a nut or tapped hole must not s
 **Verification**: 5 cases (1 boundary, 1 cross_check, 2 hand_calculation, 1 reject), in [`validation/mechanical/B-27.yaml`](validation/mechanical/B-27.yaml).
 
 Related: `mechanical/B-07`, `mechanical/B-01`
+
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release. ([#26](https://github.com/CalcBasis/calcbasis/pull/26))
 
 ## mechanical/B-28
 
@@ -1633,6 +1726,10 @@ When to use: Use this for one ordinary bolt, or one high-strength bolt in a bear
 
 Related: `mechanical/B-29`, `mechanical/B-19`, `mechanical/B-22`, `mechanical/B-01`
 
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release. ([#28](https://github.com/CalcBasis/calcbasis/pull/28))
+
 ## mechanical/B-29
 
 **Friction-type high-strength bolts (GB 50017)**
@@ -1691,6 +1788,10 @@ When to use: Use this for high-strength bolts in a friction-type connection to t
 **Verification**: 5 cases (1 boundary, 2 hand_calculation, 2 reject), in [`validation/mechanical/B-29.yaml`](validation/mechanical/B-29.yaml).
 
 Related: `mechanical/B-28`, `mechanical/B-19`, `mechanical/B-24`
+
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release. ([#28](https://github.com/CalcBasis/calcbasis/pull/28))
 
 ## mechanical/B-30
 
@@ -1821,6 +1922,10 @@ When to use: Use this when preload is controlled or checked by measuring how muc
 
 Related: `mechanical/B-01`, `mechanical/B-20`, `mechanical/B-02-long`, `mechanical/B-05`
 
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release. ([#30](https://github.com/CalcBasis/calcbasis/pull/30))
+
 ## mechanical/B-51
 
 **Friction coefficients from a torque/clamp-force test**
@@ -1885,6 +1990,10 @@ When to use: Use this to evaluate a tightening test where torque and clamp force
 **Verification**: 6 cases (1 boundary, 1 cross_check, 2 hand_calculation, 2 reject), in [`validation/mechanical/B-51.yaml`](validation/mechanical/B-51.yaml).
 
 Related: `mechanical/B-02-short`, `mechanical/B-02-long`, `mechanical/B-03`
+
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release. ([#30](https://github.com/CalcBasis/calcbasis/pull/30))
 
 ## mechanical/B-52
 
@@ -1957,6 +2066,10 @@ When to use: Use this to get the highest and lowest preload a torque specificati
 **Verification**: 6 cases (1 boundary, 1 cross_check, 2 hand_calculation, 2 reject), in [`validation/mechanical/B-52.yaml`](validation/mechanical/B-52.yaml).
 
 Related: `mechanical/B-53`, `mechanical/B-02-short`, `mechanical/B-51`, `mechanical/B-03`
+
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release. ([#31](https://github.com/CalcBasis/calcbasis/pull/31))
 
 ## mechanical/B-53
 
@@ -2037,6 +2150,10 @@ When to use: Use this for the strength and separation margins of a preloaded bol
 
 Related: `mechanical/B-52`, `mechanical/B-05`, `mechanical/B-18`, `mechanical/B-07`
 
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release. ([#31](https://github.com/CalcBasis/calcbasis/pull/31))
+
 ## mechanical/B-54
 
 **Power screw: torque, efficiency and self-locking**
@@ -2098,6 +2215,10 @@ When to use: Use this for a screw that moves a load rather than clamps a joint: 
 **Verification**: 5 cases (1 boundary, 2 hand_calculation, 1 published, 1 reject), in [`validation/mechanical/B-54.yaml`](validation/mechanical/B-54.yaml).
 
 Related: `mechanical/B-02-long`, `mechanical/B-51`, `mechanical/B-07`
+
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release. ([#33](https://github.com/CalcBasis/calcbasis/pull/33))
 
 ## mechanical/B-57
 
@@ -2164,6 +2285,10 @@ When to use: Use this to turn a thread tolerance class such as 6g or 6H into num
 
 Related: `mechanical/B-01`, `mechanical/B-07`, `mechanical/B-27`
 
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release. ([#35](https://github.com/CalcBasis/calcbasis/pull/35))
+
 ## mechanical/W-01
 
 **Fillet weld throat thickness and effective area**
@@ -2218,6 +2343,11 @@ When to use: Start here for a fillet weld: it turns the leg size on the drawing 
 **Verification**: 7 cases (2 boundary, 2 hand_calculation, 1 published, 2 reject), in [`validation/mechanical/W-01.yaml`](validation/mechanical/W-01.yaml).
 
 Related: `mechanical/W-02`, `mechanical/W-03`
+
+**History**
+
+- 2026-12-14 · 1.0.0 · verification · Added a verification case from a published source. ([#19](https://github.com/CalcBasis/calcbasis/pull/19))
+- 2026-12-14 · 1.0.0 · added · First release. ([#6](https://github.com/CalcBasis/calcbasis/pull/6))
 
 ## mechanical/W-02
 
@@ -2278,6 +2408,11 @@ When to use: Use this to get the centroid and the unit section properties of a w
 **Verification**: 9 cases (1 boundary, 3 cross_check, 1 hand_calculation, 1 published, 3 reject), in [`validation/mechanical/W-02.yaml`](validation/mechanical/W-02.yaml).
 
 Related: `mechanical/W-01`, `mechanical/W-03`
+
+**History**
+
+- 2026-12-14 · 1.0.0 · verification · Added a verification case from a published source. ([#11](https://github.com/CalcBasis/calcbasis/pull/11))
+- 2026-12-14 · 1.0.0 · added · First release. ([#6](https://github.com/CalcBasis/calcbasis/pull/6))
 
 ## mechanical/W-03
 
@@ -2360,6 +2495,12 @@ When to use: Use this for a bracket or plate held by several fillet welds under 
 
 Related: `mechanical/W-01`, `mechanical/W-02`, `mechanical/W-04`, `mechanical/W-06`
 
+**History**
+
+- 2026-12-14 · 1.0.0 · verification · Added a verification case from a published source. ([#11](https://github.com/CalcBasis/calcbasis/pull/11))
+- 2026-12-14 · 1.0.0 · maintenance · The stress evaluation became a reusable function, used by mechanical/W-06 to size the weld. ([#7](https://github.com/CalcBasis/calcbasis/pull/7))
+- 2026-12-14 · 1.0.0 · added · First release. ([#6](https://github.com/CalcBasis/calcbasis/pull/6))
+
 ## mechanical/W-04
 
 **Fillet weld resistance check, directional method (EN 1993-1-8)**
@@ -2419,6 +2560,11 @@ When to use: Use this for a fillet weld check to Eurocode 3 when you have the st
 **Verification**: 9 cases (2 boundary, 1 cross_check, 2 hand_calculation, 1 published, 3 reject), in [`validation/mechanical/W-04.yaml`](validation/mechanical/W-04.yaml).
 
 Related: `mechanical/W-01`, `mechanical/W-03`, `mechanical/W-06`
+
+**History**
+
+- 2026-12-14 · 1.0.0 · verification · Added a verification case from a published source. ([#11](https://github.com/CalcBasis/calcbasis/pull/11))
+- 2026-12-14 · 1.0.0 · added · First release. ([#7](https://github.com/CalcBasis/calcbasis/pull/7))
 
 ## mechanical/W-05
 
@@ -2485,6 +2631,11 @@ When to use: Use this for a butt weld under axial force, shear and in-plane bend
 **Verification**: 8 cases (2 boundary, 2 hand_calculation, 1 published, 3 reject), in [`validation/mechanical/W-05.yaml`](validation/mechanical/W-05.yaml).
 
 Related: `mechanical/W-01`, `mechanical/W-03`
+
+**History**
+
+- 2026-12-14 · 1.0.0 · verification · Added a verification case from a published source. ([#11](https://github.com/CalcBasis/calcbasis/pull/11))
+- 2026-12-14 · 1.0.0 · added · First release. ([#7](https://github.com/CalcBasis/calcbasis/pull/7))
 
 ## mechanical/W-06
 
@@ -2554,6 +2705,11 @@ When to use: Use this at the design stage, when the weld layout and the loads ar
 
 Related: `mechanical/W-01`, `mechanical/W-03`, `mechanical/W-04`
 
+**History**
+
+- 2026-12-14 · 1.0.0 · verification · Added a verification case from a published source. ([#19](https://github.com/CalcBasis/calcbasis/pull/19))
+- 2026-12-14 · 1.0.0 · added · First release. ([#7](https://github.com/CalcBasis/calcbasis/pull/7))
+
 ## mechanical/W-07
 
 **Carbon equivalents and preheat temperature**
@@ -2619,6 +2775,11 @@ When to use: Use this to judge how sensitive a steel is to hydrogen cracking and
 **Verification**: 10 cases (3 boundary, 2 hand_calculation, 1 published, 4 reject), in [`validation/mechanical/W-07.yaml`](validation/mechanical/W-07.yaml).
 
 Related: `mechanical/W-04`, `mechanical/W-05`
+
+**History**
+
+- 2026-12-14 · 1.0.0 · verification · Added a verification case from a published source. ([#11](https://github.com/CalcBasis/calcbasis/pull/11))
+- 2026-12-14 · 1.0.0 · added · First release. ([#7](https://github.com/CalcBasis/calcbasis/pull/7))
 
 ## mechanical/W-08
 
@@ -2706,6 +2867,10 @@ When to use: Use this for a quick fillet weld check or sizing to Eurocode 3 from
 
 Related: `mechanical/W-03`, `mechanical/W-04`, `mechanical/W-06`, `mechanical/W-12`
 
+**History**
+
+- 2026-12-14 · 1.0.0 · added · First release. ([#21](https://github.com/CalcBasis/calcbasis/pull/21))
+
 ## mechanical/W-11
 
 **Fillet weld strength per unit length (AISC 360 / AWS D1.1)**
@@ -2760,6 +2925,10 @@ When to use: Use this for a fillet weld designed to AISC 360 or AWS D1.1: availa
 
 Related: `mechanical/W-01`, `mechanical/W-03`, `mechanical/W-06`
 
+**History**
+
+- 2026-12-14 · 1.0.0 · added · First release. ([#21](https://github.com/CalcBasis/calcbasis/pull/21))
+
 ## mechanical/W-12
 
 **Fillet weld size and length rules (EN 1993-1-8)**
@@ -2809,6 +2978,10 @@ When to use: Use this next to a Eurocode strength check: it tells whether a fill
 **Verification**: 5 cases (2 boundary, 2 hand_calculation, 1 reject), in [`validation/mechanical/W-12.yaml`](validation/mechanical/W-12.yaml).
 
 Related: `mechanical/W-01`, `mechanical/W-04`, `mechanical/W-10`
+
+**History**
+
+- 2026-12-14 · 1.0.0 · added · First release. ([#21](https://github.com/CalcBasis/calcbasis/pull/21))
 
 ## mechanical/W-13
 
@@ -2866,6 +3039,10 @@ When to use: Use this for a groove weld that does not go through the full thickn
 **Verification**: 6 cases (1 boundary, 3 hand_calculation, 2 reject), in [`validation/mechanical/W-13.yaml`](validation/mechanical/W-13.yaml).
 
 Related: `mechanical/W-05`, `mechanical/W-11`, `mechanical/W-01`
+
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release. ([#29](https://github.com/CalcBasis/calcbasis/pull/29))
 
 ## mechanical/W-14
 
@@ -2932,6 +3109,10 @@ When to use: Use this when writing or checking a welding procedure: heat input f
 
 Related: `mechanical/W-07`
 
+**History**
+
+- 2026-12-14 · 1.0.0 · added · First release. ([#21](https://github.com/CalcBasis/calcbasis/pull/21))
+
 ## mechanical/W-15
 
 **Weld metal cross-section, volume and mass**
@@ -2993,6 +3174,10 @@ When to use: Use this for estimating: the cross-section, volume and mass of weld
 
 Related: `mechanical/W-01`
 
+**History**
+
+- 2026-12-14 · 1.0.0 · added · First release. ([#21](https://github.com/CalcBasis/calcbasis/pull/21))
+
 ## mechanical/W-16
 
 **Fillet weld check (GB 50017)**
@@ -3051,6 +3236,10 @@ When to use: Use this to check a right-angle fillet weld to the Chinese steel de
 **Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/W-16.yaml`](validation/mechanical/W-16.yaml).
 
 Related: `mechanical/W-01`, `mechanical/W-03`, `mechanical/W-04`, `mechanical/W-11`
+
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release. ([#28](https://github.com/CalcBasis/calcbasis/pull/28))
 
 ## mechanical/W-17
 
@@ -3115,6 +3304,10 @@ When to use: Use this for a fillet weld that runs all round a shaft, pin, tube o
 
 Related: `mechanical/W-03`, `mechanical/W-06`, `mechanical/W-01`
 
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release. ([#29](https://github.com/CalcBasis/calcbasis/pull/29))
+
 ## mechanical/W-18
 
 **Shear flow in a built-up beam and load on its welds**
@@ -3175,6 +3368,10 @@ When to use: Use this for the welds that hold a built-up beam together, such as 
 
 Related: `mechanical/W-12`, `mechanical/W-10`, `mechanical/W-11`, `mechanical/W-01`
 
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release. ([#29](https://github.com/CalcBasis/calcbasis/pull/29))
+
 ## mechanical/W-19
 
 **Fillet weld in a skewed T-joint: effective throat**
@@ -3234,6 +3431,10 @@ When to use: Use this when the two plates of a T-joint do not meet at 90°: it g
 
 Related: `mechanical/W-01`, `mechanical/W-11`, `mechanical/W-04`, `mechanical/W-15`
 
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release. ([#32](https://github.com/CalcBasis/calcbasis/pull/32))
+
 ## mechanical/W-20
 
 **Plug and slot welds: shear strength (AISC 360)**
@@ -3291,6 +3492,10 @@ When to use: Use this for the shear strength of plug welds or slot welds in a la
 **Verification**: 6 cases (1 boundary, 3 hand_calculation, 2 reject), in [`validation/mechanical/W-20.yaml`](validation/mechanical/W-20.yaml).
 
 Related: `mechanical/W-11`, `mechanical/W-13`, `mechanical/B-12`
+
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release. ([#32](https://github.com/CalcBasis/calcbasis/pull/32))
 
 ## mechanical/W-21
 
@@ -3353,6 +3558,10 @@ When to use: Use this to lay out intermittent (stitch) fillet welds: it gives th
 
 Related: `mechanical/W-18`, `mechanical/W-11`, `mechanical/W-12`, `mechanical/W-10`
 
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release. ([#32](https://github.com/CalcBasis/calcbasis/pull/32))
+
 ## mechanical/W-22
 
 **Welding time and cost**
@@ -3414,6 +3623,10 @@ When to use: Use this to estimate how long a weld takes and what it costs: give 
 **Verification**: 5 cases (1 boundary, 2 hand_calculation, 2 reject), in [`validation/mechanical/W-22.yaml`](validation/mechanical/W-22.yaml).
 
 Related: `mechanical/W-15`, `mechanical/W-14`, `mechanical/W-21`
+
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release. ([#33](https://github.com/CalcBasis/calcbasis/pull/33))
 
 ## mechanical/W-24
 
@@ -3479,6 +3692,10 @@ When to use: Use this to check a full-penetration butt weld between plates under
 
 Related: `mechanical/W-05`, `mechanical/W-16`, `mechanical/W-13`
 
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release. ([#35](https://github.com/CalcBasis/calcbasis/pull/35))
+
 ## mechanical/W-25
 
 **Flare groove weld: effective throat and strength (AISC 360)**
@@ -3540,6 +3757,10 @@ When to use: Use this for the weld in the curved gap beside a round bar or the c
 **Verification**: 6 cases (1 boundary, 3 hand_calculation, 1 published, 1 reject), in [`validation/mechanical/W-25.yaml`](validation/mechanical/W-25.yaml).
 
 Related: `mechanical/W-13`, `mechanical/W-11`, `mechanical/W-01`
+
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release. ([#35](https://github.com/CalcBasis/calcbasis/pull/35))
 
 ## mechanical/W-26
 
@@ -3603,6 +3824,10 @@ When to use: Use this when part of a weld follows a circular arc, for example a 
 **Verification**: 5 cases (1 boundary, 2 hand_calculation, 2 reject), in [`validation/mechanical/W-26.yaml`](validation/mechanical/W-26.yaml).
 
 Related: `mechanical/W-02`, `mechanical/W-03`, `mechanical/W-17`
+
+**History**
+
+- 2026-12-15 · 1.0.0 · added · First release. ([#35](https://github.com/CalcBasis/calcbasis/pull/35))
 
 ## mechanical/W-30
 
@@ -3668,6 +3893,6 @@ Available on the hosted service only. Call describe_calculation there for its in
 
 Related: `mechanical/W-08`, `mechanical/W-09`, `mechanical/W-31`
 
-## Errata
+## Changes and errata
 
-Confirmed errors and their fixes are recorded in [ERRATA.md](ERRATA.md).
+Every change to a calculation is recorded in [CHANGELOG.md](CHANGELOG.md); confirmed errors and their fixes also in [ERRATA.md](ERRATA.md).

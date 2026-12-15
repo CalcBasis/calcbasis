@@ -31,6 +31,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from . import changelog
 from ._version import ENGINE_VERSION
 from .registry import Registry, default_registry
 
@@ -138,6 +139,7 @@ def build(
     cases_root: Path | None = None,
     presentation: dict[str, Any] | None = None,
     planned_source: Path | None = None,
+    changes: dict[str, list[dict[str, Any]]] | None = None,
 ) -> dict:
     """Assemble the catalog. ``cases`` are verification cases from :mod:`calcbasis.validation`.
 
@@ -147,6 +149,7 @@ def build(
     reg = registry or default_registry
     shown = presentation or {}
     per_calc: dict[str, dict[str, Any]] = shown.get("calculations", {})
+    recorded = changes or {}
     dates = _GitDates(cases_root)
     by_calc: dict[str, list[Any]] = {}
     for case in cases or []:
@@ -160,6 +163,8 @@ def build(
         updated = dates.latest(files)
         if updated:
             entry["updated"] = updated
+        if changes is not None:
+            entry["changes"] = changelog.history(recorded.get(entry["id"], []))
         return extra
 
     entries: list[dict[str, Any]] = []
@@ -182,6 +187,7 @@ def build(
             {"text": text, "latex": latex[i] if i < len(latex) else ""} for i, text in enumerate(entry["formulas"])
         ]
         entry["formulas_latex_count"] = len(latex)
+        entry["definition_fingerprint"] = changelog.fingerprint(calc)
         table = extra.get("symbols_latex", {})
         for key in ("inputs", "outputs", "intermediates"):
             _add_symbol_latex(entry[key], table)
@@ -199,6 +205,14 @@ def build(
         present(entry, [planned_source] if planned_source else [])
         entries.append(entry)
     entries.sort(key=lambda e: e["id"])
+    change_problems: list[str] = []
+    if changes is not None:
+        known = {e["id"]: e.get("version") if e["availability"] == "available" else None for e in entries}
+        for calc_id in sorted(set(known) | set(recorded)):
+            if calc_id not in known:
+                change_problems.append(f"{calc_id}: CATALOG_CHANGES has entries for a calculation that does not exist")
+            else:
+                change_problems += changelog.problems(calc_id, recorded.get(calc_id, []), known[calc_id])
     return {
         "schema_version": SCHEMA_VERSION,
         "engine_version": ENGINE_VERSION,
@@ -209,8 +223,21 @@ def build(
             "hosted": sum(e["availability"] == "hosted" for e in entries),
             "planned": sum(e["availability"] == "planned" for e in entries),
         },
+        **({"engine_changes": changelog.history(changelog.ENGINE_CHANGES)} if changes is not None else {}),
         "calculations": entries,
+        "change_problems": change_problems,
     }
+
+
+def finish(catalog: dict) -> dict:
+    """Remove the working fields from a built catalog and return the lock: version and fingerprint per id."""
+    catalog.pop("change_problems", None)
+    lock = {}
+    for entry in catalog["calculations"]:
+        entry.pop("formulas_latex_count", None)
+        if "definition_fingerprint" in entry:
+            lock[entry["id"]] = {"version": entry["version"], "fingerprint": entry.pop("definition_fingerprint")}
+    return lock
 
 
 def without_dates(catalog: dict) -> dict:
@@ -223,7 +250,7 @@ def without_dates(catalog: dict) -> dict:
 
 def problems(catalog: dict) -> list[str]:
     """Catalog entries with missing fields. An incomplete entry must not be published."""
-    found: list[str] = []
+    found: list[str] = list(catalog.get("change_problems", []))
     groups = catalog.get("groups", {})
     for key, group in groups.items():
         if not group.get("name") or not group.get("description"):
@@ -403,7 +430,22 @@ def render_markdown(catalog: dict) -> str:
         ]
         if entry["related"]:
             lines += ["", "Related: " + ", ".join(f"`{r}`" for r in entry["related"])]
-    lines += ["", "## Errata", "", "Confirmed errors and their fixes are recorded in [ERRATA.md](ERRATA.md).", ""]
+        if entry.get("changes"):
+            lines += ["", "**History**", ""]
+            for change in entry["changes"]:
+                refs = ", ".join(f"[#{ref['number']}]({ref['url']})" for ref in change["references"])
+                lines.append(
+                    f"- {change['date']} · {change['version']} · {change['kind']} · {change['summary']}"
+                    + (f" ({refs})" if refs else "")
+                )
+    lines += [
+        "",
+        "## Changes and errata",
+        "",
+        "Every change to a calculation is recorded in [CHANGELOG.md](CHANGELOG.md); confirmed errors and their "
+        "fixes also in [ERRATA.md](ERRATA.md).",
+        "",
+    ]
     return "\n".join(lines)
 
 
@@ -413,10 +455,20 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--cases", help="directory of verification cases (YAML)")
     parser.add_argument("--json", dest="json_path", default="catalog.json")
     parser.add_argument("--markdown", dest="markdown_path", default="CATALOG.md")
+    parser.add_argument("--changelog", dest="changelog_path", default="CHANGELOG.md")
+    parser.add_argument("--lock", dest="lock_path", default="catalog.lock.json")
+    parser.add_argument(
+        "--accept",
+        action="append",
+        default=[],
+        metavar="ID",
+        help="accept a changed definition of this calculation without a new version (results must be unaffected)",
+    )
     parser.add_argument("--check", action="store_true", help="fail if the files on disk are out of date")
     args = parser.parse_args(argv)
 
     presentation: dict[str, Any] = {"groups": {}, "calculations": {}}
+    changes: dict[str, list[dict[str, Any]]] = {}
     planned_source = None
     for name in args.pack:
         module = importlib.import_module(name)
@@ -424,6 +476,7 @@ def main(argv: list[str] | None = None) -> int:
         if extra:
             presentation["groups"].update(extra.get("groups", {}))
             presentation["calculations"].update(extra.get("calculations", {}))
+        changes.update(getattr(module, "CATALOG_CHANGES", {}))
         planned_module = getattr(module, "planned", None)
         if planned_module is not None and planned_source is None:
             planned_source = _source_file(planned_module)
@@ -432,10 +485,23 @@ def main(argv: list[str] | None = None) -> int:
         from . import validation
 
         cases = validation.load_cases(args.cases)
-    catalog = build(cases=cases, cases_root=Path.cwd(), presentation=presentation, planned_source=planned_source)
+    catalog = build(
+        cases=cases,
+        cases_root=Path.cwd(),
+        presentation=presentation,
+        planned_source=planned_source,
+        changes=changes,
+    )
     found = problems(catalog)
-    for entry in catalog["calculations"]:
-        entry.pop("formulas_latex_count", None)
+    lock = finish(catalog)
+    lock_path, changelog_path = Path(args.lock_path), Path(args.changelog_path)
+    try:
+        old_lock = json.loads(lock_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        old_lock = {}
+    unchanged_version = changelog.lock_problems(old_lock, lock, set(args.accept))
+    found += unchanged_version
+    changelog_text = changelog.render_markdown(changes)
     for problem in found:
         print(f"CATALOG  {problem}")
     json_path, markdown_path = Path(args.json_path), Path(args.markdown_path)
@@ -449,11 +515,18 @@ def main(argv: list[str] | None = None) -> int:
             stale.append(str(json_path))
         if not markdown_path.exists() or markdown_path.read_text(encoding="utf-8") != render_markdown(catalog):
             stale.append(str(markdown_path))
+        if not changelog_path.exists() or changelog_path.read_text(encoding="utf-8") != changelog_text:
+            stale.append(str(changelog_path))
+        if old_lock != lock and not unchanged_version:
+            stale.append(str(lock_path))
     else:
+        if not unchanged_version:
+            lock_path.write_text(json.dumps(lock, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        changelog_path.write_text(changelog_text, encoding="utf-8")
         json_path.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         markdown_path.write_text(render_markdown(catalog), encoding="utf-8")
         print(f"wrote {json_path}")
-        print(f"wrote {markdown_path}")
+        print(f"wrote {markdown_path}, {changelog_path}" + ("" if unchanged_version else f", {lock_path}"))
     for path in stale:
         print(f"CATALOG  {path} is out of date. Regenerate it with: python -m calcbasis.catalog "
               + " ".join(f"--pack {m}" for m in args.pack) + (f" --cases {args.cases}" if args.cases else ""))  # fmt: skip

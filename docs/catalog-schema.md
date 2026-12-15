@@ -16,6 +16,7 @@ list of strings and is now a list of objects.
 | `tiers` | The tiers (`open`, `cloud`, `enterprise`) and what each means. |
 | `groups` | Table of groups: key, `name` for display, one-line `description`. |
 | `counts` | Number of calculations that are `available`, `hosted` and `planned`. |
+| `engine_changes` | Changes to the engine and the service that affect every calculation, newest first. Same fields as `changes` below, without `version` and `kind`. |
 | `calculations` | One entry per calculation, sorted by `id`. |
 
 ## Every calculation
@@ -28,6 +29,7 @@ list of strings and is now a list of objects.
 | `slug` | URL name: the lowercase id plus two to four English words, for example `b-02-long-torque-preload`. A slug never changes once published. |
 | `guidance` | Two to four hand-written sentences: when to use this calculation and when a neighbouring one fits better. |
 | `updated` | When the calculation last changed, ISO 8601 in UTC. See below. |
+| `changes` | The calculation's change history, newest first. See below. Closed-source entries may have an empty list. |
 
 ## Available calculations also have
 
@@ -43,6 +45,28 @@ list of strings and is now a list of objects.
 
 Closed-source entries (`hosted`, `planned`) have `summary`, `methods`, `note`, `group`, `slug`,
 `guidance` and `updated`, but no inputs, formulas or cases.
+
+## The `changes` history
+
+Every available calculation has at least one entry, and the newest entry always has the calculation's
+current `version`. The same history is in [CHANGELOG.md](../CHANGELOG.md) by date.
+
+| Field | Meaning |
+| --- | --- |
+| `version` | Version of the calculation that the entry applies to. |
+| `date` | Date of the change, `YYYY-MM-DD` (UTC). |
+| `kind` | `added` (first release), `correction` (a confirmed error was fixed), `change` (method, formula, default or limit changed without the old one being an error), `verification` (cases added, results unchanged) or `maintenance` (code or wording reorganised, results unchanged). |
+| `summary` | What changed, in one or two sentences. |
+| `reason` | Why. Always present for `correction` and `change`. |
+| `effect_on_results` | Size and direction of the difference, and for which inputs. Always present for `correction` and `change`. |
+| `erratum` | Id of the entry in [ERRATA.md](../ERRATA.md). Always present for `correction`. |
+| `reported_by` | Who reported the problem, when a report led to the change and the reporter agreed to be named. |
+| `references` | List of `{ "type": "issue" or "pull_request", "number", "url" }`. |
+
+A `correction` or a `change` always comes with a new version. `catalog.lock.json` holds a fingerprint of
+each calculation's inputs, outputs, formulas and code per version; CI fails when the fingerprint changes
+while the version stays the same, so a calculation cannot change silently. Wording (descriptions,
+summaries, notes) is not part of the fingerprint.
 
 ## The `updated` date
 

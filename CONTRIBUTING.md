@@ -8,7 +8,8 @@ below are strict on purpose.
 Open an issue with the **Calculation error** template. We need the calculation id and version, the
 inputs with units, the output you got, the value you expected, and where the expected value comes
 from (publication, public worked example or your hand calculation). Confirmed errors are fixed,
-covered by a new verification case and recorded in [ERRATA.md](ERRATA.md) with credit to the reporter.
+covered by a new verification case and recorded in [ERRATA.md](ERRATA.md) and in the calculation's
+change history ([CHANGELOG.md](CHANGELOG.md)) with credit to the reporter.
 
 ## Changing or adding a calculation
 
@@ -23,7 +24,14 @@ covered by a new verification case and recorded in [ERRATA.md](ERRATA.md) with c
    words. Prefer public-domain sources (NASA, NIST, FAA, MIL-HDBK, FED-STD).
 4. **Every default needs a reason.** If there is no defensible default, make the input required.
 5. **Declare the applicability range.** Hard limits reject the request; soft limits add a warning.
-6. **A change that alters existing results** must say why and bump the calculation's version.
+6. **Every change is recorded.** A change that can alter a result or the accepted input range bumps the
+   calculation's version and adds an entry to `CATALOG_CHANGES` in
+   `packages/calcbasis-mechanical/src/calcbasis_mechanical/changes.py`: version, date, kind, what changed,
+   why, the effect on results, and the issue or pull request. A new calculation gets an entry of kind
+   `added`. CI compares a fingerprint of each calculation with `catalog.lock.json` and fails if the
+   definition changed without a new version. For a change that cannot alter any result (a refactoring),
+   regenerate the catalog with `--accept <id>` and say so in the pull request. The entries are published in
+   [CHANGELOG.md](CHANGELOG.md) and in `catalog.json`.
 7. Run before you push:
 
    ```bash
@@ -33,7 +41,7 @@ covered by a new verification case and recorded in [ERRATA.md](ERRATA.md) with c
 
 CI runs lint, unit tests and all verification cases; a failing case blocks the merge.
 
-`CATALOG.md` and `catalog.json` are generated from the code and the verification cases. After adding or
+`CATALOG.md`, `catalog.json`, `CHANGELOG.md` and `catalog.lock.json` are generated from the code and the verification cases. After adding or
 changing a calculation, regenerate them and commit the result (CI fails if they are out of date):
 
 ```
