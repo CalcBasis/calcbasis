@@ -2,7 +2,8 @@
 title: One fillet weld, three design codes, three answers
 description: The same 6 mm fillet weld in mild steel checked to EN 1993-1-8, AISC 360 and GB 50017, with the numbers computed by the engine and the reasons they differ.
 pubDate: 2026-12-15T08:00:00Z
-calcs: [mechanical/W-10, mechanical/W-04, mechanical/W-11, mechanical/W-16, mechanical/W-01]
+updatedDate: 2026-12-15T12:00:00Z
+calcs: [mechanical/W-10, mechanical/W-04, mechanical/W-11, mechanical/W-16, mechanical/W-01, mechanical/W-27]
 shareBars:
   - { label: EN 1993-1-8, value: en-simplified.resistance_per_length }
   - { label: AISC 360, value: aisc-lrfd-longitudinal.available_strength_per_length }
@@ -126,7 +127,17 @@ As published summaries of the new edition describe it (we have not yet checked t
 
 where <Tex f="f_{u,FM}" /> is the ultimate strength of the filler metal and <Tex f="\beta_{w,mod}" /> a correlation factor that depends on the filler grade. Three quarters of the weight is on the filler metal. For high-strength steel this brings the Eurocode closer to the AISC view that the weld metal, not the plate, decides the strength of a fillet weld, and it lets a designer use a filler that is weaker than the plate and account for it.
 
-None of this should change the example above: the equations of the basic check are the same in both editions, and the reported revisions to the correlation factor concern S420 and S460, not S235. Check the value for your grade in Table 6.1 of the edition you design to. The CalcBasis calculations W-04 and W-10 implement the basic check; they do not yet include the alternative check for S460 and above.
+None of this should change the example above: the equations of the basic check are the same in both editions, and the reported revisions to the correlation factor concern S420 and S460, not S235. Check the value for your grade in Table 6.1 of the edition you design to. The CalcBasis calculations W-04 and W-10 implement the basic check of the 2005 edition.
+
+The 2024 check, with the alternative, is in [W-27](/calculations/mechanical/w-27-ec3-2024-fillet-weld/). Its correlation factors and filler metal values also come from published descriptions of the new edition and have not been compared with the standard itself, so treat the numbers below as an illustration of how the check behaves. For S460 with <Tex f="f_u" /> = 540 MPa and <Tex f="\gamma_{M2}" /> = 1.25, the engine returns these design strengths of the weld:
+
+| Check | Design strength |
+| --- | --- |
+| Standard check, filler not considered | {r.q('ec2024-s460-standard.design_strength', 4)} |
+| Alternative check, filler class 46 | {r.q('ec2024-s460-filler46.design_strength', 4)} |
+| Alternative check, filler class 69 | {r.q('ec2024-s460-filler69.design_strength', 4)} |
+
+A filler of about the same strength as the plate gives nearly the same answer as the standard check, and a stronger filler raises it by only a few percent, because the modified correlation factor rises with the filler class.
 
 ## Limits of this comparison
 
