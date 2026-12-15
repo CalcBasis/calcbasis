@@ -1029,3 +1029,36 @@ def test_closure_time_inverts_the_slow_closure_surge_and_force_scales_with_area(
         api.run_calculation("mechanical/P-505", {"surge_pressure": "1000 kPa", "inside_diameter": "200 mm"})
     )
     assert large["unbalanced_force"] == pytest.approx(4 * small["unbalanced_force"])
+
+
+def test_fanno_flow_conserves_energy_and_the_two_modes_agree():
+    from calcbasis_mechanical.piping.p406_adiabatic_gas_flow import fanno_parameter
+
+    assert fanno_parameter(0.5, 1.4) == pytest.approx(1.0691, abs=1e-4)
+    assert fanno_parameter(0.2, 1.4) == pytest.approx(14.533, abs=1e-3)
+    assert fanno_parameter(1.0, 1.4) == pytest.approx(0.0, abs=1e-12)
+    line = {
+        "inside_diameter": "80 mm",
+        "length": "60 m",
+        "roughness": "0.046 mm",
+        "inlet_pressure": "1200 kPa",
+        "temperature": "40 degC",
+        "molar_mass": "16.04 g/mol",
+        "heat_capacity_ratio": "1.31",
+        "dynamic_viscosity": "0.0115 mPa*s",
+    }
+    forward = _values(api.run_calculation("mechanical/P-406", {**line, "mass_flow": "2.5 kg/s"}))
+    k, t1 = 1.31, 313.15
+    stagnation_in = t1 * (1 + (k - 1) / 2 * forward["inlet_mach"] ** 2)
+    stagnation_out = (forward["outlet_temperature"] + 273.15) * (1 + (k - 1) / 2 * forward["outlet_mach"] ** 2)
+    assert stagnation_out == pytest.approx(stagnation_in, rel=1e-9)
+    # continuity: rho*v is the same at both ends
+    density_ratio = (forward["outlet_pressure"] / 1200) / ((forward["outlet_temperature"] + 273.15) / t1)
+    assert density_ratio * forward["outlet_velocity"] == pytest.approx(forward["inlet_velocity"], rel=1e-9)
+    back = _values(
+        api.run_calculation("mechanical/P-406", {**line, "outlet_pressure": f"{forward['outlet_pressure']} kPa"})
+    )
+    assert back["mass_flow"] == pytest.approx(2.5, rel=1e-6)
+    choked = _values(api.run_calculation("mechanical/P-406", {**line, "outlet_pressure": "101.325 kPa"}))
+    assert choked["choked"] == 1.0 and choked["mass_flow"] > 2.5
+    assert choked["outlet_pressure"] > 101.325

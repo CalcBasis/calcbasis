@@ -102,6 +102,8 @@ SYMBOLS = {
     "P_Tp": r"P_{T,p}",
     "T_min": r"T_{\min}",
     "SE": r"SE",
+    "Ma_1": r"\mathrm{Ma}_1",
+    "Ma_2": r"\mathrm{Ma}_2",
     "v_0": r"v_0",
     "H_0": r"H_0",
     "DLF": r"\mathrm{DLF}",
@@ -1979,6 +1981,23 @@ PIPING = {
             r"Re = \frac{4\,\dot{m}}{\pi\,d\,\mu}",
             r"v_2 = \frac{\dot{m}\,Z\,R\,T}{A\,M\,p_2}",
             r"v_2 \le \sqrt{\frac{Z\,R\,T}{M}}",
+        ],
+    },
+    "mechanical/P-406": {
+        "group": "gas-steam-flow",
+        "slug": "p-406-adiabatic-gas-flow",
+        "guidance": (
+            "Use this for gas lines that are short or insulated, such as vent, blowdown and relief discharge "
+            "lines, where the gas speeds up and cools along the pipe. Give the mass flow to get the outlet "
+            "pressure, or the outlet pressure to get the flow. When the result shows choked flow, the pressure "
+            "at the pipe end is above the back pressure and the flow shown is the maximum."
+        ),
+        "formulas_latex": [
+            r"\mathrm{Ma}_1 = \frac{\dot{m}}{A\,p_1}\sqrt{\frac{Z\,R\,T_1}{k\,M}}",
+            r"F(\mathrm{Ma}) = \frac{1 - \mathrm{Ma}^2}{k\,\mathrm{Ma}^2} + \frac{k + 1}{2k}\,\ln\frac{(k + 1)\,\mathrm{Ma}^2}{2 + (k - 1)\,\mathrm{Ma}^2}",
+            r"\frac{f\,L}{d} + \Sigma K = F(\mathrm{Ma}_1) - F(\mathrm{Ma}_2)",
+            r"\frac{T_2}{T_1} = \frac{2 + (k - 1)\,\mathrm{Ma}_1^2}{2 + (k - 1)\,\mathrm{Ma}_2^2}",
+            r"\frac{p_2}{p_1} = \frac{\mathrm{Ma}_1}{\mathrm{Ma}_2}\sqrt{\frac{T_2}{T_1}}",
         ],
     },
     "mechanical/P-408": {

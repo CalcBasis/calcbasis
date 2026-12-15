@@ -45,6 +45,7 @@ from . import (  # noqa: F401
     p401_gas_density_flow,
     p404_speed_of_sound,
     p405_isothermal_gas_flow,
+    p406_adiabatic_gas_flow,
     p408_gas_nozzle_flow,
     p430_erosional_velocity,
     p501_pressure_wave_speed,
