@@ -10,7 +10,8 @@ A result computed with an affected version can be identified by the calculation 
 
 | Erratum | Date | Calculation | Affected versions | Fixed in | Description | Effect on results | Reported by |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| – | – | – | – | – | No errata have been recorded yet. | – | – |
+| E-0002 | 2026-12-15 | mechanical/B-59 | 1.0.0 | 1.0.1 | The table was entered from memory. Nine values of joint types SV 4, SV 5 and SV 6 for l_A/h of 0.2 and above differed from the published table. | n changes by at most 0.04 for SV 4 to SV 6 with l_A/h above 0.1; SV 1 to SV 3 unchanged. | Found in our own review against the FVA-Workbench help |
+| E-0001 | 2026-12-15 | mechanical/W-23 | 1.0.0 | 1.1.0 | The table was entered from memory. Unwelded rolled material (IIW detail 111) was given S-N slope 3; it is 5. The class 125 for automatic longitudinal welds was described as covering fillet welds; an automatic longitudinal fillet weld (detail 322) and an as-welded longitudinal butt weld (detail 313) are FAT 112. | `base_metal_rolled`: slope 5 instead of 3, FAT unchanged. Automatic longitudinal fillet weld: FAT 112 instead of 125, about 28 % shorter calculated life. Other classes unchanged. | Found in our own review against IIW-1823-07 |
 
 <!--
 Template for a new entry (add it above the previous newest entry and remove the placeholder row):

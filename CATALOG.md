@@ -61,7 +61,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/B-56`](#mechanicalb-56) | Minimum strength and proof stress by property class (ISO 898-1 data) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/B-57`](#mechanicalb-57) | ISO metric thread tolerances and limits of size | `open` | available | 1.0.0 | 8 |
 | [`mechanical/B-58`](#mechanicalb-58) | Embedding guide values of a bolted joint (VDI 2230 data) | `open` | available | 1.0.0 | 6 |
-| [`mechanical/B-59`](#mechanicalb-59) | Load introduction factor n of a bolted joint (VDI 2230 data) | `open` | available | 1.0.0 | 7 |
+| [`mechanical/B-59`](#mechanicalb-59) | Load introduction factor n of a bolted joint (VDI 2230 data) | `open` | available | 1.0.1 | 8 |
 | [`mechanical/P-101`](#mechanicalp-101) | Steel pipe dimensions by NPS and schedule (ASME B36.10M data) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/P-102`](#mechanicalp-102) | Stainless steel pipe dimensions by NPS and schedule (ASME B36.19M data) | `open` | available | 1.0.0 | 4 |
 | [`mechanical/P-105`](#mechanicalp-105) | Pipe section properties and mass per length | `open` | available | 1.0.0 | 6 |
@@ -89,7 +89,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/W-20`](#mechanicalw-20) | Plug and slot welds: shear strength (AISC 360) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/W-21`](#mechanicalw-21) | Intermittent fillet weld: segment pitch | `open` | available | 1.0.0 | 6 |
 | [`mechanical/W-22`](#mechanicalw-22) | Welding time and cost | `open` | available | 1.0.0 | 5 |
-| [`mechanical/W-23`](#mechanicalw-23) | Fatigue class (FAT) of common welded details (IIW data) | `open` | available | 1.0.0 | 7 |
+| [`mechanical/W-23`](#mechanicalw-23) | Fatigue class (FAT) of common welded details (IIW data) | `open` | available | 1.1.0 | 9 |
 | [`mechanical/W-24`](#mechanicalw-24) | Butt weld check (GB 50017) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/W-25`](#mechanicalw-25) | Flare groove weld: effective throat and strength (AISC 360) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/W-26`](#mechanicalw-26) | Circular-arc weld line: section properties | `open` | available | 1.0.0 | 5 |
@@ -733,7 +733,7 @@ When to use: Use this to look up the dimensions of a standard metric hexagon bol
 
 **Methods and sources**
 
-- ISO 4014 / ISO 4017 (hexagon head bolts and screws, product grades A and B), ISO 4032 (hexagon regular nuts, style 1), ISO 7089 (plain washers, normal series, product grade A), ISO 273 (clearance holes for bolts and screws), ISO 261 / ISO 262 (general purpose metric threads, coarse pitch series) (ISO). Status: method_cited. Individual nominal dimensions of the first-choice sizes M3 to M36, entered as data. No text, drawings or complete tables are reproduced. Entered from memory; not yet checked line by line against the current editions.
+- ISO 4014 / ISO 4017 (hexagon head bolts and screws, product grades A and B), ISO 4032 (hexagon regular nuts, style 1), ISO 7089 (plain washers, normal series, product grade A), ISO 273 (clearance holes for bolts and screws), ISO 261 / ISO 262 (general purpose metric threads, coarse pitch series) (ISO). Status: method_cited. Individual nominal dimensions of the first-choice sizes M3 to M36, entered as data. No text, drawings or complete tables are reproduced. Pitch, width across flats, head height, bearing diameter, nut height, washer dimensions and the medium clearance holes up to M30 were compared with published dimension tables of fastener suppliers and engineering references. The fine and coarse clearance holes and the M36 medium hole were not confirmed from a public source.
 
 **Verification**: 7 cases (2 boundary, 1 hand_calculation, 2 published, 2 reject), in [`validation/mechanical/B-11.yaml`](validation/mechanical/B-11.yaml).
 
@@ -741,6 +741,7 @@ Related: `mechanical/B-01`, `mechanical/B-04`, `mechanical/B-14`, `mechanical/B-
 
 **History**
 
+- 2026-12-15 · 1.0.0 · verification · Data review: pitch, head, nut, bearing diameter, washer and medium clearance hole dimensions compared with published supplier tables. No value changed. ([#46](https://github.com/CalcBasis/calcbasis/pull/46))
 - 2026-12-15 · 1.0.0 · added · First release in the open-source engine. The calculation was on the hosted service as a closed-source one since 2026-12-14; the dimension table is data and is now public. ([#36](https://github.com/CalcBasis/calcbasis/pull/36))
 
 ## mechanical/B-12
@@ -2278,7 +2279,7 @@ Tier `open` · version 1.0.0 · verified by test cases, open to community checki
 
 Looks up the design values that the GB 50017 checks need: design strength of the steel in tension, compression and bending, in shear and in end bearing for grades Q235 to Q460 by thickness; design strengths of butt welds and fillet welds; tension, shear and bearing design strengths of ordinary and bearing-type high-strength bolts; the design pretension of high-strength bolts M16 to M30; and the slip coefficient of the faying surface. These are the inputs of mechanical/B-28, B-29, W-16 and W-24.
 
-When to use: Use this to look up the design values a GB 50017 check needs: steel, weld and bolt design strengths by grade and thickness, the pretension of a high-strength bolt and the slip coefficient of the faying surface. Feed the results into mechanical/B-28, B-29, W-16 or W-24. Part of the data was entered from memory, so confirm a value against the standard before relying on it.
+When to use: Use this to look up the design values a GB 50017 check needs: steel, weld and bolt design strengths by grade and thickness, the pretension of a high-strength bolt and the slip coefficient of the faying surface. Feed the results into mechanical/B-28, B-29, W-16 or W-24. The data were compared with a published copy of the standard.
 
 **Inputs**
 
@@ -2326,11 +2327,11 @@ When to use: Use this to look up the design values a GB 50017 check needs: steel
 - Grades Q235, Q355 (Q345), Q390, Q420 and Q460 up to 100 mm. No Q345GJ, cast steel, rivets, anchor bolts or bolts in space-grid joints.
 - Fillet weld strengths are returned only for the electrode and steel combinations listed here; automatic and semi-automatic welding with matching wire and flux uses the same values.
 - Slip coefficients for coated or otherwise treated surfaces must be determined by test.
-- The steel strengths, bearing strengths, slip coefficients and the strengths of bearing-type high-strength bolts were entered from memory and have not been checked against the standard. Confirm a value against the standard before relying on it.
+- The values were compared with a published scan of the standard, read by machine. Two items could not be read from it and rest on memory: the fillet weld strength for electrode E60, and that no slip coefficient is tabulated for wire-brushed Q420 and Q460 surfaces.
 
 **Methods and sources**
 
-- GB 50017-2017, Standard for design of steel structures: design strengths of steel, welds and bolted connections (section 4.4), pretension of high-strength bolts and slip coefficients (section 11.4) (Ministry of Housing and Urban-Rural Development of the People's Republic of China, 2017). Status: method_cited. Individual design values entered as data; no text or complete table is reproduced. Bolt pretension, fillet weld strengths and the tension and shear strengths of ordinary bolts were compared with a software vendor's published description of the standard; the steel strengths, bearing strengths, slip coefficients and the strengths of bearing-type high-strength bolts were entered from memory. Not checked against the standard itself.
+- GB 50017-2017, Standard for design of steel structures: design strengths of steel, welds and bolted connections (section 4.4), pretension of high-strength bolts and slip coefficients (section 11.4) (Ministry of Housing and Urban-Rural Development of the People's Republic of China, 2017). Status: method_cited. Individual design values entered as data; no text or complete table is reproduced. The steel strengths, end-bearing and tensile strengths, bolt strengths, bearing strengths and slip coefficients were compared with the text of the standard as published by a municipal construction authority (machine-read scan); bolt pretension and fillet weld strengths with a software vendor's description of the standard. Not confirmed from the scan: the fillet weld strength of electrode E60 and the absence of a slip coefficient for wire-brushed Q420 and Q460 surfaces.
 
 **Verification**: 8 cases (1 boundary, 1 hand_calculation, 2 published, 4 reject), in [`validation/mechanical/B-55.yaml`](validation/mechanical/B-55.yaml).
 
@@ -2338,6 +2339,7 @@ Related: `mechanical/B-28`, `mechanical/B-29`, `mechanical/W-16`, `mechanical/W-
 
 **History**
 
+- 2026-12-15 · 1.0.0 · verification · Data review: steel, bolt and bearing strengths and slip coefficients compared with a published scan of GB 50017-2017. No value changed. ([#46](https://github.com/CalcBasis/calcbasis/pull/46))
 - 2026-12-15 · 1.0.0 · added · First release. ([#40](https://github.com/CalcBasis/calcbasis/pull/40))
 
 ## mechanical/B-56
@@ -2389,11 +2391,11 @@ When to use: Use this when a check needs the minimum values a bolt of a property
 - No reduction for elevated or low temperature.
 - Not for stainless steel fasteners (ISO 3506), non-ferrous fasteners, nuts (ISO 898-2) or set screws.
 - The loads use the stress area you give. The standard tabulates loads for standard threads with its own rounding, which can differ in the last digits.
-- Class 9.8 was entered from memory; the other classes were compared with a supplier's summary of the standard. None were checked against the current edition itself.
+- All classes were compared with suppliers' published summaries of the standard, not with the current edition itself.
 
 **Methods and sources**
 
-- ISO 898-1, Mechanical properties of fasteners made of carbon steel and alloy steel — Part 1: Bolts, screws and studs with specified property classes — Coarse thread and fine pitch thread (ISO). Status: method_cited. Individual strength values per property class, entered as data. No text or complete table is reproduced. Classes 4.6 to 8.8, 10.9 and 12.9 were compared with a fastener supplier's published summary of the standard; class 9.8 was entered from memory. Not checked against the current edition itself.
+- ISO 898-1, Mechanical properties of fasteners made of carbon steel and alloy steel — Part 1: Bolts, screws and studs with specified property classes — Coarse thread and fine pitch thread (ISO). Status: method_cited. Individual strength values per property class, entered as data. No text or complete table is reproduced. All classes, 9.8 included, were compared with two fastener suppliers' published summaries of the standard. Not checked against the current edition itself.
 
 **Verification**: 7 cases (1 boundary, 1 hand_calculation, 3 published, 2 reject), in [`validation/mechanical/B-56.yaml`](validation/mechanical/B-56.yaml).
 
@@ -2401,6 +2403,7 @@ Related: `mechanical/B-01`, `mechanical/B-10`, `mechanical/B-05`, `mechanical/B-
 
 **History**
 
+- 2026-12-15 · 1.0.0 · verification · Data review: class 9.8 and all other classes compared with a second supplier summary of ISO 898-1. No value changed. ([#46](https://github.com/CalcBasis/calcbasis/pull/46))
 - 2026-12-15 · 1.0.0 · added · First release. ([#39](https://github.com/CalcBasis/calcbasis/pull/39))
 
 ## mechanical/B-57
@@ -2480,7 +2483,7 @@ Tier `open` · version 1.0.0 · verified by test cases, open to community checki
 
 Estimates how much a bolted joint of steel parts settles after tightening: the amount of embedding f_Z, from the roughness of the surfaces, the kind of working load and the number of contact faces, with the guide values of VDI 2230. The result is the embedding input of the preload loss calculations (mechanical/B-13 and B-14).
 
-When to use: Use this to estimate the amount of embedding of a steel bolted joint from the surface roughness, the kind of load and the number of contact faces. Pass the result to mechanical/B-13 or B-14 for the preload loss. The guide values were entered from memory, so confirm them against VDI 2230 before relying on them.
+When to use: Use this to estimate the amount of embedding of a steel bolted joint from the surface roughness, the kind of load and the number of contact faces. Pass the result to mechanical/B-13 or B-14 for the preload loss. The guide values were compared with a published software handbook that reproduces them.
 
 **Inputs**
 
@@ -2515,11 +2518,11 @@ When to use: Use this to estimate the amount of embedding of a steel bolted join
 
 - Roughness below 160 µm. No coated, painted, soft or sealed surfaces.
 - Guide values only: the scatter of real embedding is large, and thin or flexible joints lose more preload for the same embedding.
-- All values were entered from memory and have not been checked against the standard. Confirm them against the standard before relying on them.
+- The values were compared with a software handbook that reproduces the guide values, not with the standard itself.
 
 **Methods and sources**
 
-- VDI 2230 Part 1, Systematic calculation of highly stressed bolted joints: guide values for the amount of embedding of threads, head and nut bearing faces and inner interfaces (VDI, 2015). Status: method_cited. Individual guide values entered as data; no text or complete table is reproduced. All values were entered from memory and have not been checked against the standard.
+- VDI 2230 Part 1, Systematic calculation of highly stressed bolted joints: guide values for the amount of embedding of threads, head and nut bearing faces and inner interfaces (VDI, 2015). Status: method_cited. Individual guide values entered as data; no text or complete table is reproduced. All 18 values were compared with the table of guide values in the public eAssistant handbook (chapter on bolted joints according to VDI 2230). Not compared with the standard itself.
 
 **Verification**: 6 cases (1 boundary, 3 hand_calculation, 2 reject), in [`validation/mechanical/B-58.yaml`](validation/mechanical/B-58.yaml).
 
@@ -2527,17 +2530,18 @@ Related: `mechanical/B-03`, `mechanical/B-13`, `mechanical/B-14`
 
 **History**
 
+- 2026-12-15 · 1.0.0 · verification · Data review: all 18 guide values compared with the public eAssistant handbook. No value changed. ([#46](https://github.com/CalcBasis/calcbasis/pull/46))
 - 2026-12-15 · 1.0.0 · added · First release. ([#41](https://github.com/CalcBasis/calcbasis/pull/41))
 
 ## mechanical/B-59
 
 **Load introduction factor n of a bolted joint (VDI 2230 data)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Looks up the load introduction factor n of a single-bolt joint by the joint types SV 1 to SV 6 of VDI 2230: the share of the clamped length that lies between the points where the working load enters the parts. n scales the load factor, so it decides how much of the working load the bolt carries. The result is the load_introduction_factor input of mechanical/B-04, B-14 and B-32.
 
-When to use: Use this to pick the load introduction factor n for a single-bolt joint from its joint type (SV 1 to SV 6) and two geometry ratios. n is an input of mechanical/B-04, B-14 and B-32, where it scales the share of the working load carried by the bolt. The table was entered from memory, so confirm it against VDI 2230 before relying on it.
+When to use: Use this to pick the load introduction factor n for a single-bolt joint from its joint type (SV 1 to SV 6) and two geometry ratios. n is an input of mechanical/B-04, B-14 and B-32, where it scales the share of the working load carried by the bolt. The table was compared with the one published in the FVA-Workbench help.
 
 **Inputs**
 
@@ -2566,18 +2570,19 @@ When to use: Use this to pick the load introduction factor n for a single-bolt j
 
 - The joint type must be chosen by the user from the geometry. A wrong type errs in opposite directions for the bolt load and the clamp load: if in doubt, check the bolt with the larger n and the clamp load with the smaller n.
 - Not for joints where the load enters outside the clamped parts through a lever; those need the eccentric model (mechanical/B-32) or a finite element analysis.
-- All values and the descriptions of the joint types were written from memory and have not been checked against the standard. Confirm them against the standard before relying on them.
+- The values were compared with the table published in the FVA-Workbench help, not with the standard itself. In that table SV 6 at l_A/h = 0.2 and a_k/h = 0.3 (0.11) is slightly above the value one row earlier (0.10); it is kept as published.
 
 **Methods and sources**
 
-- VDI 2230 Part 1, Systematic calculation of highly stressed bolted joints: load introduction factor n for the joint types SV 1 to SV 6 (VDI, 2015). Status: method_cited. Individual values entered as data; no text, figure or complete table is reproduced. All values and the one-line descriptions of the joint types were written from memory and have not been checked against the standard.
+- VDI 2230 Part 1, Systematic calculation of highly stressed bolted joints: load introduction factor n for the joint types SV 1 to SV 6 (VDI, 2015). Status: method_cited. Individual values entered as data; no text, figure or complete table is reproduced. All 96 values were compared with the table as published in the online help of the FVA-Workbench software (load introduction factor, VDI 2230 Part 1 table 2). Not compared with the standard itself. The one-line descriptions of the joint types are our own.
 
-**Verification**: 7 cases (2 boundary, 3 hand_calculation, 2 reject), in [`validation/mechanical/B-59.yaml`](validation/mechanical/B-59.yaml).
+**Verification**: 8 cases (2 boundary, 3 hand_calculation, 1 published, 2 reject), in [`validation/mechanical/B-59.yaml`](validation/mechanical/B-59.yaml).
 
 Related: `mechanical/B-04`, `mechanical/B-05`, `mechanical/B-14`, `mechanical/B-32`
 
 **History**
 
+- 2026-12-15 · 1.0.1 · correction · Nine values of the joint types SV 4, SV 5 and SV 6 corrected after the whole table was compared with the one published in the FVA-Workbench help. ([#46](https://github.com/CalcBasis/calcbasis/pull/46))
 - 2026-12-15 · 1.0.0 · added · First release. ([#41](https://github.com/CalcBasis/calcbasis/pull/41))
 
 ## mechanical/P-101
@@ -4225,17 +4230,17 @@ Related: `mechanical/W-15`, `mechanical/W-14`, `mechanical/W-21`
 
 **Fatigue class (FAT) of common welded details (IIW data)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Looks up the fatigue class (FAT, the stress range in MPa at two million cycles) of a common welded steel detail for the nominal stress method of the IIW recommendations: base metal and cut edges, transverse and longitudinal butt welds, cruciform and T-joints (toe and root cracking), non-load-carrying attachments, longitudinal attachments by length, lap joints, and welds in shear. The class is the input of a fatigue check such as mechanical/W-08 or W-09.
 
-When to use: Use this to find the fatigue class (FAT) of a common welded steel detail before a nominal stress fatigue check, then pass the class to mechanical/W-08 or W-09. It covers a selection of details only, and the classes were entered from memory, so confirm the class against the IIW document before relying on it.
+When to use: Use this to find the fatigue class (FAT) of a common welded steel detail before a nominal stress fatigue check, then pass the class to mechanical/W-08 or W-09. It covers a selection of details only. The classes were compared with the 2008 IIW document; unwelded rolled material has an S-N slope of 5 instead of 3.
 
 **Inputs**
 
 | Name | Unit | Required | Limits | Description |
 | --- | --- | --- | --- | --- |
-| `detail` | — | yes | one of: `base_metal_rolled`, `edge_machine_gas_cut`, `edge_thermally_cut`, `butt_transverse_ground_flush`, `butt_transverse_shop_flat`, `butt_transverse_general`, `butt_transverse_on_backing`, `butt_transverse_one_side_ndt`, `butt_transverse_one_side_no_ndt`, `butt_longitudinal_automatic`, `weld_longitudinal_manual`, `cruciform_full_penetration_toe_ground`, `cruciform_full_penetration`, `cruciform_fillet_toe`, `cruciform_fillet_root`, `transverse_attachment_toe_ground`, `transverse_attachment`, `transverse_attachment_thick`, `lap_transverse_parent`, `lap_transverse_weld`, `lap_longitudinal_parent`, `shear_full_penetration`, `shear_fillet`, `longitudinal_attachment` | The welded detail. base_metal_rolled: rolled or extruded plate or section, no weld, sharp edges removed. edge_machine_gas_cut: machine gas cut or sheared edge, no drag lines, corners removed, no cracks by inspection. edge_thermally_cut: machine thermally cut edge with shallow regular drag lines, corners removed. butt_transverse_ground_flush: transverse butt weld ground flush to the plate, 100 % NDT. butt_transverse_shop_flat: transverse butt weld made in the shop in flat position, NDT, weld toe angle at most 30°. butt_transverse_general: transverse butt weld that does not meet the shop-weld conditions, NDT. butt_transverse_on_backing: transverse butt weld on a permanent backing bar. butt_transverse_one_side_ndt: transverse butt weld welded from one side without backing, full penetration, root checked by NDT. butt_transverse_one_side_no_ndt: transverse butt weld welded from one side without backing, root not inspected. butt_longitudinal_automatic: longitudinal butt or fillet seam weld made automatically without stop and start positions, stress along the weld. weld_longitudinal_manual: continuous manual longitudinal fillet or butt weld, stress along the weld. cruciform_full_penetration_toe_ground: cruciform or T-joint with full penetration K-butt welds, toes ground, no lamellar tearing; toe crack. cruciform_full_penetration: cruciform or T-joint with full penetration K-butt welds, as welded; toe crack. cruciform_fillet_toe: cruciform or T-joint with fillet welds or partial penetration welds; toe crack, stress in the loaded plate. cruciform_fillet_root: cruciform or T-joint with fillet welds or partial penetration welds; root crack, stress in the weld throat. transverse_attachment_toe_ground: transverse non-load-carrying attachment (stiffener) not thicker than the main plate, weld toes ground. transverse_attachment: transverse non-load-carrying attachment (stiffener) not thicker than the main plate, fillet welds as welded. transverse_attachment_thick: transverse non-load-carrying attachment thicker than the main plate. lap_transverse_parent: transversely loaded lap joint with fillet welds; crack in the parent plate at the weld toe. lap_transverse_weld: transversely loaded lap joint with fillet welds; crack through the weld throat, stress in the throat. lap_longitudinal_parent: longitudinally loaded lap joint with side fillet welds; crack in the parent plate at the weld end. shear_full_penetration: shear stress in a full penetration butt weld. shear_fillet: shear stress in the throat of a fillet weld or partial penetration weld. longitudinal_attachment: longitudinal fillet-welded attachment (gusset) on the plate surface, by its length. |
+| `detail` | — | yes | one of: `base_metal_rolled`, `edge_machine_gas_cut`, `edge_thermally_cut`, `butt_transverse_ground_flush`, `butt_transverse_shop_flat`, `butt_transverse_general`, `butt_transverse_on_backing`, `butt_transverse_one_side_ndt`, `butt_transverse_one_side_no_ndt`, `butt_longitudinal_automatic`, `butt_longitudinal_as_welded`, `fillet_longitudinal_automatic`, `weld_longitudinal_manual`, `cruciform_full_penetration_toe_ground`, `cruciform_full_penetration`, `cruciform_fillet_toe`, `cruciform_fillet_root`, `transverse_attachment_toe_ground`, `transverse_attachment`, `transverse_attachment_thick`, `lap_transverse_parent`, `lap_transverse_weld`, `lap_longitudinal_parent`, `shear_full_penetration`, `shear_fillet`, `longitudinal_attachment` | The welded detail. base_metal_rolled: rolled or extruded plate or section with machined edges, no weld, sharp edges and surface flaws removed (S-N slope 5). edge_machine_gas_cut: machine gas cut or sheared edge, afterwards machined or ground so that no visible imperfection is left, burrs removed, no repair by welding. edge_thermally_cut: machine thermally cut edge, corners removed, no cracks by inspection. butt_transverse_ground_flush: transverse butt weld welded from both sides and ground flush to the plate, 100 % NDT, misalignment below 5 % of the thickness. butt_transverse_shop_flat: transverse butt weld made in the shop in flat position from both sides, NDT, weld reinforcement below 0.1 times the thickness, misalignment below 5 % of the thickness. butt_transverse_general: transverse butt weld from both sides that does not meet the shop-weld conditions, NDT, misalignment below 10 % of the thickness. butt_transverse_on_backing: transverse butt weld on a permanent backing bar. butt_transverse_one_side_ndt: transverse butt weld welded from one side without backing, full penetration, root checked by NDT. butt_transverse_one_side_no_ndt: transverse butt weld welded from one side without backing, root not inspected. butt_longitudinal_automatic: continuous automatic longitudinal full penetration K-butt weld without stop and start positions, automatic seam weld of a hollow section without stop and start positions, or longitudinal butt weld ground flush on both sides; stress along the weld. butt_longitudinal_as_welded: longitudinal butt weld, as welded, without stop and start positions, NDT; stress along the weld. fillet_longitudinal_automatic: continuous automatic longitudinal double-sided fillet weld without stop and start positions; stress along the weld. weld_longitudinal_manual: continuous manual longitudinal fillet or butt weld, or an automatic one with stop and start positions; stress along the weld. cruciform_full_penetration_toe_ground: cruciform or T-joint with full penetration K-butt welds, toes ground, no lamellar tearing, misalignment below 15 % of the thickness; toe crack. cruciform_full_penetration: cruciform or T-joint with full penetration K-butt welds, as welded, misalignment below 15 % of the thickness; toe crack. cruciform_fillet_toe: cruciform or T-joint with fillet welds or partial penetration welds; toe crack, stress in the loaded plate. cruciform_fillet_root: cruciform or T-joint with fillet welds or partial penetration welds; root crack, stress in the weld throat; check the toe as well. transverse_attachment_toe_ground: transverse non-load-carrying attachment (stiffener) not thicker than the main plate, weld toes ground. transverse_attachment: transverse non-load-carrying attachment (stiffener) not thicker than the main plate, fillet welds as welded. transverse_attachment_thick: transverse non-load-carrying attachment thicker than the main plate. lap_transverse_parent: transversely loaded lap joint with fillet welds; crack in the parent plate at the weld toe. lap_transverse_weld: transversely loaded lap joint with fillet welds; crack through the weld throat, stress in the throat. lap_longitudinal_parent: longitudinally loaded lap joint with side fillet welds; crack in the parent plate at the weld end, with the larger stress of the two members. shear_full_penetration: shear stress in parent metal or in a full penetration butt weld. shear_fillet: shear stress in the throat of a fillet weld or partial penetration weld. longitudinal_attachment: longitudinal fillet-welded attachment (gusset) on the plate surface, by its length. |
 | `attachment_length` | mm | no | > 0 | Length of the longitudinal attachment along the stress direction. Needed only for the detail longitudinal_attachment. |
 
 **Outputs**
@@ -4249,7 +4254,7 @@ When to use: Use this to find the fatigue class (FAT) of a common welded steel d
 **Formulas**
 
 - `table look-up by detail (and by attachment length for a longitudinal attachment)`
-- `m = 3 for normal stress, m = 5 for shear stress`
+- `m = 3 for normal stress at a weld or a cut edge, m = 5 for shear stress and for unwelded rolled material`
 
 **Assumptions**
 
@@ -4262,18 +4267,19 @@ When to use: Use this to find the fatigue class (FAT) of a common welded steel d
 - A selection of common details only. Details not listed, tubular joints, cover plates, and aluminium need the catalogue of the IIW document itself.
 - No thickness correction, no stress ratio or post-weld improvement bonus: apply those in the fatigue check.
 - Choosing the detail is an engineering judgement; a wrong class is the most common error in weld fatigue checks.
-- All classes were entered from memory and have not been checked against the IIW document. Confirm the class against the document before relying on it.
+- The classes were compared with the 2008 IIW document, not with the 2016 edition. The classes for joints include a set amount of misalignment; a larger one needs a stress magnification factor.
 
 **Methods and sources**
 
-- Recommendations for Fatigue Design of Welded Joints and Components (A. F. Hobbacher, ed.), IIW document IIW-2259-15, 2nd edition: fatigue resistance of classified structural details in steel, nominal stress method (International Institute of Welding / Springer, 2016). Status: method_cited. Fatigue classes of a selection of common details, entered as data with descriptions in our own words. No figure, text or complete table of the catalogue is reproduced. All classes were entered from memory and have not been checked against the document.
+- Recommendations for Fatigue Design of Welded Joints and Components (A. F. Hobbacher, ed.), IIW document IIW-1823-07 (2008), carried on as IIW-2259-15 (2nd edition, 2016): fatigue resistance of classified structural details in steel, nominal stress method (International Institute of Welding, 2008). Status: method_cited. Fatigue classes of a selection of common details, entered as data with descriptions in our own words. No figure, text or complete table of the catalogue is reproduced. Every class and slope here was compared, detail number by detail number, with a public copy of the 2008 document (IIW-1823-07). They were not compared with the printed 2016 edition.
 
-**Verification**: 7 cases (1 boundary, 4 hand_calculation, 2 reject), in [`validation/mechanical/W-23.yaml`](validation/mechanical/W-23.yaml).
+**Verification**: 9 cases (1 boundary, 6 published, 2 reject), in [`validation/mechanical/W-23.yaml`](validation/mechanical/W-23.yaml).
 
 Related: `mechanical/W-08`, `mechanical/W-09`, `mechanical/W-32`, `mechanical/W-33`
 
 **History**
 
+- 2026-12-15 · 1.1.0 · correction · Two entries corrected after every class was compared with a public copy of IIW-1823-07 (2008): unwelded rolled material now returns S-N slope 5, and the class 125 for automatic longitudinal welds is limited to full penetration K-butt welds, hollow-section seam welds and butt welds ground flush. New details fillet_longitudinal_automatic and butt_longitudinal_as_welded (both FAT 112). Descriptions now state the misalignment and reinforcement limits that go with each class. ([#44](https://github.com/CalcBasis/calcbasis/pull/44))
 - 2026-12-15 · 1.0.0 · added · First release. ([#43](https://github.com/CalcBasis/calcbasis/pull/43))
 
 ## mechanical/W-24

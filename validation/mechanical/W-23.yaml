@@ -2,8 +2,8 @@ calculation: mechanical/W-23
 cases:
   - id: W-23-V1
     title: Fillet-welded cruciform joint, toe cracking
-    kind: hand_calculation
-    source: "Entry of the table as remembered: fillet-welded cruciform joint, toe crack, FAT 63; normal stress, slope 3."
+    kind: published
+    source: "IIW-1823-07 (2008), catalogue of structural details for nominal stress, detail 413 (fillet-welded cruciform joint, toe crack): FAT 63; normal stress, slope 3."
     inputs:
       detail: cruciform_fillet_toe
     expect:
@@ -13,8 +13,8 @@ cases:
         sn_slope: {value: 3, unit: "1", rel_tol: 1.0e-12}
   - id: W-23-V2
     title: Fillet-welded cruciform joint, root cracking
-    kind: hand_calculation
-    source: "Entry of the table as remembered: root crack, FAT 36 on the stress in the weld throat."
+    kind: published
+    source: "IIW-1823-07 (2008), catalogue of structural details for nominal stress, detail 414 (root crack): FAT 36 on the stress in the weld throat."
     inputs:
       detail: cruciform_fillet_root
     expect:
@@ -23,8 +23,8 @@ cases:
         fat_class: {value: 36, unit: MPa, rel_tol: 1.0e-12}
   - id: W-23-V3
     title: Longitudinal attachment 100 mm long
-    kind: hand_calculation
-    source: "Length classes as remembered: below 50 mm FAT 80, below 150 mm FAT 71, below 300 mm FAT 63, longer FAT 50. 100 mm gives 71."
+    kind: published
+    source: "IIW-1823-07 (2008), catalogue of structural details for nominal stress, detail 521: length below 50 mm FAT 80, below 150 mm FAT 71, below 300 mm FAT 63, longer FAT 50. 100 mm gives 71."
     inputs:
       detail: longitudinal_attachment
       attachment_length: {value: 100, unit: mm}
@@ -43,8 +43,8 @@ cases:
         fat_class: {value: 63, unit: MPa, rel_tol: 1.0e-12}
   - id: W-23-V5
     title: Fillet weld in shear
-    kind: hand_calculation
-    source: "Entry as remembered: fillet weld in shear FAT 80, S-N slope 5."
+    kind: published
+    source: "IIW-1823-07 (2008), fatigue resistance for shear, row 2 (fillet weld or partial penetration butt weld): FAT 80, S-N slope 5."
     inputs:
       detail: shear_fillet
     expect:
@@ -52,6 +52,28 @@ cases:
       results:
         fat_class: {value: 80, unit: MPa, rel_tol: 1.0e-12}
         sn_slope: {value: 5, unit: "1", rel_tol: 1.0e-12}
+  - id: W-23-V8
+    title: Unwelded rolled material has slope 5
+    kind: published
+    source: "IIW-1823-07 (2008), catalogue of structural details, detail 111 (rolled or extruded products, machined edges): FAT 160 with S-N slope 5."
+    inputs:
+      detail: base_metal_rolled
+    expect:
+      warnings: [base_metal_slope]
+      results:
+        fat_class: {value: 160, unit: MPa, rel_tol: 1.0e-12}
+        sn_slope: {value: 5, unit: "1", rel_tol: 1.0e-12}
+  - id: W-23-V9
+    title: Automatic longitudinal fillet weld without stop and start positions
+    kind: published
+    source: "IIW-1823-07 (2008), catalogue of structural details, detail 322 (continuous automatic longitudinal double-sided fillet weld, no stop and start positions): FAT 112. The full penetration K-butt weld of detail 321 is FAT 125."
+    inputs:
+      detail: fillet_longitudinal_automatic
+    expect:
+      no_warnings: true
+      results:
+        fat_class: {value: 112, unit: MPa, rel_tol: 1.0e-12}
+        sn_slope: {value: 3, unit: "1", rel_tol: 1.0e-12}
   - id: W-23-V6
     title: Longitudinal attachment without its length is refused
     kind: reject

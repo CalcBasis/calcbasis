@@ -34,6 +34,14 @@ CATALOG_CHANGES = {
     ],
     "mechanical/B-11": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release in the open-source engine. The calculation was on the hosted service as a closed-source one since 2026-12-14; the dimension table is data and is now public.", "pr": 36},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "verification",
+            "summary": "Data review: pitch, head, nut, bearing diameter, washer and medium clearance hole "
+            "dimensions compared with published supplier tables. No value changed.",
+            "pr": 46,
+        },
     ],
     "mechanical/B-12": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 14},
@@ -100,18 +108,56 @@ CATALOG_CHANGES = {
     ],
     "mechanical/B-55": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 40},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "verification",
+            "summary": "Data review: steel, bolt and bearing strengths and slip coefficients compared with a "
+            "published scan of GB 50017-2017. No value changed.",
+            "pr": 46,
+        },
     ],
     "mechanical/B-56": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 39},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "verification",
+            "summary": "Data review: class 9.8 and all other classes compared with a second supplier summary "
+            "of ISO 898-1. No value changed.",
+            "pr": 46,
+        },
     ],
     "mechanical/B-57": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 35},
     ],
     "mechanical/B-58": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 41},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "verification",
+            "summary": "Data review: all 18 guide values compared with the public eAssistant handbook. No "
+            "value changed.",
+            "pr": 46,
+        },
     ],
     "mechanical/B-59": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 41},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-15",
+            "kind": "correction",
+            "summary": "Nine values of the joint types SV 4, SV 5 and SV 6 corrected after the whole table was "
+            "compared with the one published in the FVA-Workbench help.",
+            "reason": "The first release was entered from memory. For l_A/h of 0.2 and above, some values of "
+            "SV 4 to SV 6 differed from the published table by up to 0.04.",
+            "effect_on_results": "SV 1 to SV 3 unchanged. SV 4 to SV 6 change only for l_A/h above 0.1: n moves "
+            "by at most 0.04 (for example SV 6 at l_A/h 0.2, a_k/h 0.3: 0.11 instead of 0.07; SV 4 at l_A/h "
+            "0.2, a_k/h 0: 0.23 instead of 0.25).",
+            "erratum": "E-0002",
+            "pr": 46,
+        },
     ],
     "mechanical/W-01": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 6},
@@ -183,6 +229,27 @@ CATALOG_CHANGES = {
     ],
     "mechanical/W-23": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 43},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-15",
+            "kind": "correction",
+            "summary": "Two entries corrected after every class was compared with a public copy of IIW-1823-07 "
+            "(2008): unwelded rolled material now returns S-N slope 5, and the class 125 for automatic "
+            "longitudinal welds is limited to full penetration K-butt welds, hollow-section seam welds and "
+            "butt welds ground flush. New details fillet_longitudinal_automatic and "
+            "butt_longitudinal_as_welded (both FAT 112). Descriptions now state the misalignment and "
+            "reinforcement limits that go with each class.",
+            "reason": "The first release was entered from memory. The review found that the slope of detail "
+            "111 is 5, not 3, and that an automatic longitudinal fillet weld or an as-welded longitudinal butt "
+            "weld is FAT 112, not 125. The condition of the shop butt weld (FAT 90) is a reinforcement below "
+            "0.1 times the thickness, not a toe angle.",
+            "effect_on_results": "base_metal_rolled: sn_slope 5 instead of 3 (FAT unchanged), plus a new "
+            "warning. A caller who chose butt_longitudinal_automatic for an automatic fillet weld got FAT 125 "
+            "and should use fillet_longitudinal_automatic, FAT 112 (about 10 % lower stress range, about 28 % "
+            "shorter life). All other classes are unchanged.",
+            "erratum": "E-0001",
+            "pr": 44,
+        },
     ],
     "mechanical/W-24": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 35},

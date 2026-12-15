@@ -12,9 +12,10 @@ VDI_2230_LOAD_INTRODUCTION = Source(
     publisher="VDI",
     year=2015,
     license_status="method_cited",
-    note="Individual values entered as data; no text, figure or complete table is reproduced. All values and "
-    "the one-line descriptions of the joint types were written from memory and have not been checked against "
-    "the standard.",
+    note="Individual values entered as data; no text, figure or complete table is reproduced. All 96 values "
+    "were compared with the table as published in the online help of the FVA-Workbench software (load "
+    "introduction factor, VDI 2230 Part 1 table 2). Not compared with the standard itself. The one-line "
+    "descriptions of the joint types are our own.",
 )
 
 L_RATIOS = (0.0, 0.1, 0.2, 0.3)  # l_A / h; the last row holds for 0.3 and above
@@ -24,9 +25,9 @@ TABLE: dict[str, tuple[tuple[float, float, float, float], ...]] = {
     "SV1": ((0.70, 0.55, 0.30, 0.13), (0.52, 0.41, 0.22, 0.10), (0.34, 0.28, 0.16, 0.07), (0.16, 0.14, 0.12, 0.04)),
     "SV2": ((0.57, 0.46, 0.30, 0.13), (0.44, 0.36, 0.21, 0.10), (0.30, 0.25, 0.16, 0.07), (0.16, 0.14, 0.12, 0.04)),
     "SV3": ((0.44, 0.37, 0.26, 0.12), (0.35, 0.30, 0.20, 0.09), (0.26, 0.23, 0.15, 0.07), (0.16, 0.14, 0.12, 0.04)),
-    "SV4": ((0.42, 0.34, 0.25, 0.12), (0.33, 0.27, 0.16, 0.08), (0.25, 0.21, 0.12, 0.06), (0.16, 0.14, 0.10, 0.03)),
-    "SV5": ((0.30, 0.25, 0.22, 0.10), (0.24, 0.21, 0.15, 0.07), (0.19, 0.17, 0.10, 0.06), (0.14, 0.13, 0.07, 0.03)),
-    "SV6": ((0.15, 0.14, 0.14, 0.07), (0.13, 0.12, 0.10, 0.06), (0.11, 0.10, 0.07, 0.06), (0.10, 0.10, 0.07, 0.03)),
+    "SV4": ((0.42, 0.34, 0.25, 0.12), (0.33, 0.27, 0.16, 0.08), (0.23, 0.19, 0.12, 0.06), (0.14, 0.13, 0.12, 0.03)),
+    "SV5": ((0.30, 0.25, 0.22, 0.10), (0.24, 0.21, 0.15, 0.07), (0.19, 0.17, 0.12, 0.06), (0.14, 0.13, 0.10, 0.03)),
+    "SV6": ((0.15, 0.14, 0.14, 0.07), (0.13, 0.12, 0.10, 0.06), (0.11, 0.11, 0.11, 0.06), (0.10, 0.10, 0.08, 0.03)),
 }
 
 
@@ -65,7 +66,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Load introduction factor n of a bolted joint (VDI 2230 data)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Looks up the load introduction factor n of a single-bolt joint by the joint types SV 1 to SV 6 of "
             "VDI 2230: the share of the clamped length that lies between the points where the working load "
@@ -122,8 +123,9 @@ register(
             "and the clamp load with the smaller n.",
             "Not for joints where the load enters outside the clamped parts through a lever; those need the "
             "eccentric model (mechanical/B-32) or a finite element analysis.",
-            "All values and the descriptions of the joint types were written from memory and have not been "
-            "checked against the standard. Confirm them against the standard before relying on them.",
+            "The values were compared with the table published in the FVA-Workbench help, not with the "
+            "standard itself. In that table SV 6 at l_A/h = 0.2 and a_k/h = 0.3 (0.11) is slightly above the "
+            "value one row earlier (0.10); it is kept as published.",
         ),
         sources=(VDI_2230_LOAD_INTRODUCTION,),
         related=("mechanical/B-04", "mechanical/B-05", "mechanical/B-14", "mechanical/B-32"),
