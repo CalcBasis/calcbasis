@@ -2612,6 +2612,20 @@ PIPING = {
             r"c_M,\ c_\delta,\ c_i = \tfrac{1}{8},\ \tfrac{5}{384},\ 3.2\ \text{(simple)};\quad \tfrac{1}{10},\ \tfrac{3}{384},\ 3.2\ \text{(continuous)};\quad \tfrac{1}{12},\ \tfrac{1}{384},\ 3.08\ \text{(fixed)}",
         ],
     },
+    "mechanical/P-704": {
+        "group": "pipe-supports",
+        "slug": "p-704-support-load-distribution",
+        "guidance": (
+            "Use this for the weight a single pipe support or hanger carries: half of each neighbouring span "
+            "plus its share of a valve or other heavy item. It is a weight-only estimate for cold or mildly "
+            "warm lines; hot lines with spring hangers need a stress analysis."
+        ),
+        "formulas_latex": [
+            r"R_w = k_c\,w\,\frac{L_1 + L_2}{2}",
+            r"R_P = P_1\left(1 - \frac{a_1}{L_1}\right) + P_2\left(1 - \frac{a_2}{L_2}\right)",
+            r"R = R_w + R_P",
+        ],
+    },
     "mechanical/P-711": {
         "group": "pipe-supports",
         "slug": "p-711-thrust-block-sizing",
@@ -2644,6 +2658,20 @@ PIPING = {
             r"W_c = C_d\,\gamma\,B_d\,D",
         ],
     },
+    "mechanical/P-714": {
+        "group": "pipe-supports",
+        "slug": "p-714-buried-pipe-live-load",
+        "guidance": (
+            "Use this for the extra pressure a wheel or other concentrated surface load puts on a buried pipe. "
+            "Take the wheel load and the impact factor from the governing highway or railway code. Feed the "
+            "pressure into P-715 together with the soil pressure from P-713."
+        ),
+        "formulas_latex": [
+            r"\sigma_z = \frac{3\,P\,H^3}{2\pi\,(r^2 + H^2)^{5/2}}",
+            r"p_L = F_i\,\sigma_z",
+            r"W_L = p_L\,D",
+        ],
+    },
     "mechanical/P-715": {
         "group": "pipe-supports",
         "slug": "p-715-flexible-pipe-deflection",
@@ -2657,6 +2685,21 @@ PIPING = {
             r"W_s = p_s\,D, \quad W_L = p_L\,D",
             r"\Delta x = \frac{(D_l\,W_s + W_L)\,K\,r^3}{E\,I + 0.061\,E'\,r^3}",
             r"\frac{\Delta x}{D} \times 100\,\%",
+        ],
+    },
+    "mechanical/P-717": {
+        "group": "pipe-supports",
+        "slug": "p-717-virtual-anchor-length",
+        "guidance": (
+            "Use this where a buried line comes out of the ground or meets a flexible section, to find how far "
+            "back the soil friction holds the pipe and how much the end moves with temperature and pressure. "
+            "The friction coefficient is uncertain, so run a low and a high value."
+        ),
+        "formulas_latex": [
+            r"f = \mu\,(2\,\gamma\,D\,H + w_p)",
+            r"F = A\,\left(E\,\alpha\,\Delta T + (0.5 - \nu)\,\sigma_h\right), \quad \sigma_h = \frac{p\,D}{2\,t}",
+            r"L_a = \frac{F}{f}",
+            r"\delta = \frac{F\,L_a}{2\,A\,E}",
         ],
     },
     "mechanical/P-719": {

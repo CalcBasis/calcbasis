@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 157,
+    "available": 160,
     "hosted": 24,
     "planned": 0
   },
@@ -27887,6 +27887,238 @@
       "featured_case": "P-703-V1"
     },
     {
+      "id": "mechanical/P-704",
+      "name": "Pipe support load from adjacent spans",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Vertical load on one pipe support: half the uniform weight of the span on each side plus the lever-rule share of a valve or other concentrated weight in either span, with an optional continuity factor on the uniform part.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "weight_per_length",
+          "description": "Total weight per unit length: pipe metal plus contents plus insulation and cladding (mechanical/P-105 gives the pipe and water weights).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "N/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "span_left",
+          "description": "Distance to the next support on the left. Use 0 where the pipe ends at this support.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{1}"
+        },
+        {
+          "name": "span_right",
+          "description": "Distance to the next support on the right. Use 0 where the pipe ends at this support.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_2",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{2}"
+        },
+        {
+          "name": "concentrated_load_left",
+          "description": "Weight of a valve, flange pair or other concentrated item in the left span.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_1",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no concentrated weight in this span",
+            "unit": "N"
+          },
+          "symbol_latex": "P_{1}"
+        },
+        {
+          "name": "distance_left",
+          "description": "Distance from this support to the concentrated load in the left span.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "a_{1}"
+        },
+        {
+          "name": "concentrated_load_right",
+          "description": "Weight of a valve, flange pair or other concentrated item in the right span.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_2",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no concentrated weight in this span",
+            "unit": "N"
+          },
+          "symbol_latex": "P_{2}"
+        },
+        {
+          "name": "distance_right",
+          "description": "Distance from this support to the concentrated load in the right span.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_2",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "a_{2}"
+        },
+        {
+          "name": "continuity_factor",
+          "description": "Multiplier on the uniform part for beam continuity: 1.0 for the tributary-span estimate, 1.25 for the centre support of two equal spans, 1.10 for the first interior support of three.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.375,
+            "hard_min_exclusive": false,
+            "hard_max": 1.25,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the tributary-span estimate, which is exact for an interior support of a long run of equal spans",
+            "unit": "1"
+          },
+          "symbol_latex": "k_{c}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "support_load",
+          "description": "Vertical load on the support.",
+          "unit": "kN",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "uniform_part",
+          "description": "Part from the distributed weight.",
+          "unit": "kN",
+          "symbol": "R_w",
+          "symbol_latex": "R_{w}"
+        },
+        {
+          "name": "concentrated_part",
+          "description": "Part from the concentrated loads.",
+          "unit": "kN",
+          "symbol": "R_P",
+          "symbol_latex": "R_{P}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "R_w = k_c·w·(L_1 + L_2)/2",
+          "latex": "R_w = k_c\\,w\\,\\frac{L_1 + L_2}{2}"
+        },
+        {
+          "text": "R_P = P_1·(1 − a_1/L_1) + P_2·(1 − a_2/L_2)",
+          "latex": "R_P = P_1\\left(1 - \\frac{a_1}{L_1}\\right) + P_2\\left(1 - \\frac{a_2}{L_2}\\right)"
+        },
+        {
+          "text": "R = R_w + R_P",
+          "latex": "R = R_w + R_P"
+        }
+      ],
+      "assumptions": [
+        "The pipe is horizontal and the supports are at the same level and do not settle.",
+        "Concentrated loads are shared between the two supports of their span by the lever rule.",
+        "Weight only: no thermal, friction, wind, seismic or dynamic loads."
+      ],
+      "limitations": [
+        "Hot piping redistributes weight as it moves; lines that lift off supports or use spring hangers need a pipe stress analysis.",
+        "Risers, elbows in the span and branch connections are not covered: use moments about the supports for each case.",
+        "Add the weight of the support attachment itself, hydrotest water if heavier, and the code's occasional loads separately."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Tributary-span load on a support: half of each adjacent span plus the lever-rule share of concentrated loads",
+          "license_status": "own_derivation",
+          "note": "Each span is treated as simply supported, so a support takes half the uniform weight of the span on either side and the share P·(1 − a/L) of a concentrated load at distance a. Continuity shifts load toward interior supports: under uniform load on equal spans the centre support of a two-span beam takes 1.25·w·L and the first interior support of a three-span beam 1.10·w·L (standard beam tables). The optional continuity factor applies such a multiplier to the uniform part."
+        }
+      ],
+      "related": [
+        "mechanical/P-105",
+        "mechanical/P-701",
+        "mechanical/P-703"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-704.yaml"
+      },
+      "group": "pipe-supports",
+      "slug": "p-704-support-load-distribution",
+      "guidance": "Use this for the weight a single pipe support or hanger carries: half of each neighbouring span plus its share of a valve or other heavy item. It is a weight-only estimate for cold or mildly warm lines; hot lines with spring hangers need a stress analysis.",
+      "updated": "2026-12-15T10:34:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 75,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/75"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-704-V1"
+    },
+    {
       "id": "mechanical/P-711",
       "name": "Pressure thrust and thrust block bearing area",
       "version": "1.0.0",
@@ -28107,7 +28339,7 @@
       "group": "pipe-supports",
       "slug": "p-711-thrust-block-sizing",
       "guidance": "Use this for buried pipe with push-on or mechanical gasketed joints, to find the thrust at a bend, tee or dead end and the bearing area of the concrete block that carries it into the soil. Use the test pressure and the allowable bearing pressure from the geotechnical report.",
-      "updated": "2026-12-15T10:25:50+00:00",
+      "updated": "2026-12-15T10:29:59+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -28320,7 +28552,7 @@
       "group": "pipe-supports",
       "slug": "p-713-buried-pipe-earth-load",
       "guidance": "Use this for the weight of soil a buried pipe carries. The prism load is the usual choice for flexible pipe; give the trench width and the friction product to also get the Marston trench loads for rigid and flexible pipe. Add live loads separately.",
-      "updated": "2026-12-15T10:25:50+00:00",
+      "updated": "2026-12-15T10:29:59+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -28337,6 +28569,186 @@
         }
       ],
       "featured_case": "P-713-V1"
+    },
+    {
+      "id": "mechanical/P-714",
+      "name": "Live load on a buried pipe (Boussinesq point load)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Vertical pressure at the top of a buried pipe from a concentrated surface load such as a wheel, by Boussinesq's point-load solution σ = 3·P·H³/(2π·(r² + H²)^2.5), multiplied by an impact factor, and the corresponding load per unit length of pipe.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "surface_load",
+          "description": "Concentrated load on the surface: one wheel or one dual-wheel set. Take it from the design vehicle of the governing code. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "cover_depth",
+          "description": "Depth of fill from the ground surface to the top of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "impact_factor",
+          "description": "Dynamic factor on the static load. It depends on the code, the surface and the depth, commonly from 1.0 (deep, or stationary load) to 1.5 (shallow, unpaved). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "F_{i}"
+        },
+        {
+          "name": "horizontal_offset",
+          "description": "Horizontal distance from the load to the point on the pipe.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "the load stands directly above the pipe, which gives the highest pressure",
+            "unit": "m"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe. Optional: when given, the load per unit length of pipe is returned.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "live_load_pressure",
+          "description": "Vertical pressure at the top of the pipe, with impact.",
+          "unit": "kPa",
+          "symbol": "p_L",
+          "symbol_latex": "p_{L}"
+        },
+        {
+          "name": "live_load_per_length",
+          "description": "Live load per unit length of pipe, p_L·D.",
+          "unit": "kN/m",
+          "symbol": "W_L",
+          "symbol_latex": "W_{L}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "static_pressure",
+          "description": "Pressure without the impact factor.",
+          "unit": "kPa",
+          "symbol": "σ_z",
+          "symbol_latex": "\\sigma_z"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "σ_z = 3·P·H³/(2π·(r² + H²)^(5/2))",
+          "latex": "\\sigma_z = \\frac{3\\,P\\,H^3}{2\\pi\\,(r^2 + H^2)^{5/2}}"
+        },
+        {
+          "text": "p_L = F_i·σ_z",
+          "latex": "p_L = F_i\\,\\sigma_z"
+        },
+        {
+          "text": "W_L = p_L·D",
+          "latex": "W_L = p_L\\,D"
+        }
+      ],
+      "assumptions": [
+        "The ground is a uniform elastic half-space and the pavement spreads no load.",
+        "The load acts at a point; the peak pressure is taken as acting over the whole pipe width.",
+        "One load only. For several wheels, run each with its offset and add the pressures."
+      ],
+      "limitations": [
+        "Conservative under rigid pavement, which spreads the load; highway codes use a tyre patch spread with depth instead, and give lower pressures at shallow cover.",
+        "The peak pressure applied over the full diameter overstates the load on large pipes, where the pressure falls off across the width.",
+        "Not for railway, aircraft or construction equipment loadings without the code's own load model."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Boussinesq, J., 'Application des potentiels à l'étude de l'équilibre et du mouvement des solides élastiques' (1885): vertical stress under a point load on an elastic half-space",
+          "license_status": "method_cited",
+          "note": "σ_z = 3·P·H³/(2π·(r² + H²)^(5/2)), which is 3·P/(2π·H²) directly below the load. A textbook result, quoted from memory; the original was not read. Impact factors and wheel loads come from the governing highway or railway code (AASHTO, Cooper E loadings and so on), which are not reproduced here."
+        }
+      ],
+      "related": [
+        "mechanical/P-713",
+        "mechanical/P-715"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-714.yaml"
+      },
+      "group": "pipe-supports",
+      "slug": "p-714-buried-pipe-live-load",
+      "guidance": "Use this for the extra pressure a wheel or other concentrated surface load puts on a buried pipe. Take the wheel load and the impact factor from the governing highway or railway code. Feed the pressure into P-715 together with the soil pressure from P-713.",
+      "updated": "2026-12-15T10:34:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 75,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/75"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-714-V1"
     },
     {
       "id": "mechanical/P-715",
@@ -28584,7 +28996,7 @@
       "group": "pipe-supports",
       "slug": "p-715-flexible-pipe-deflection",
       "guidance": "Use this to predict how much a buried steel, ductile iron or plastic pipe ovalises under the soil and traffic above it. The answer depends mostly on the modulus of soil reaction of the embedment, so take that from the project specification. Get the soil pressure from P-713.",
-      "updated": "2026-12-15T10:25:50+00:00",
+      "updated": "2026-12-15T10:29:59+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -28601,6 +29013,327 @@
         }
       ],
       "featured_case": "P-715-V1"
+    },
+    {
+      "id": "mechanical/P-717",
+      "name": "Buried pipe soil friction and virtual anchor length",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Axial soil friction on a buried pipe, f = μ·(2·γ·D·H + w_p), the force that fully restrains the line against temperature and pressure, F = A·(E·α·ΔT + (0.5 − ν)·σ_h), the length of pipe over which friction builds that force (virtual anchor length) and the movement of the free end.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe (over the coating for the friction surface, if it differs little).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Young's modulus of the pipe material, about 200 to 207 GPa for carbon steel. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "mean_expansion_coefficient",
+          "description": "Mean coefficient of linear thermal expansion between the installation and operating temperatures: about 12e-6 1/K for carbon steel and 17e-6 1/K for austenitic stainless steel near ambient, rising with temperature. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "1/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 0.0003,
+            "unit": "1/K",
+            "reason": "metals lie below about 25e-6 1/K and plastics below about 200e-6 1/K; check the unit."
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "operating_temperature",
+          "description": "Metal temperature in operation (or the coldest temperature, for contraction).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_op",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{\\mathrm{op}}"
+        },
+        {
+          "name": "installation_temperature",
+          "description": "Metal temperature when the line was installed and closed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_inst",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "a common installation temperature; piping code expansion tables are referred to 21 °C (70 °F)",
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{\\mathrm{inst}}"
+        },
+        {
+          "name": "pressure",
+          "description": "Internal gauge pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio of the pipe material.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "steel",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "cover_depth",
+          "description": "Depth of fill from the ground surface to the top of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "soil_unit_weight",
+          "description": "Unit weight of the backfill. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ",
+          "unit": "kN/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 14.0,
+            "soft_max": 23.0,
+            "unit": "kN/m**3",
+            "reason": "compacted mineral backfill lies between about 16 and 22 kN/m³."
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "pipe_weight",
+          "description": "Weight of the pipe with its contents per unit length (mechanical/P-105).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_p",
+          "unit": "N/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N/m"
+          },
+          "symbol_latex": "w_{p}"
+        },
+        {
+          "name": "friction_coefficient",
+          "description": "Coefficient of friction between the pipe coating and the soil. It depends on coating and soil: roughly 0.3 for clay or smooth coatings up to 0.5 for sand and 0.6 or more for rough coatings in gravel. Take it from the geotechnical report. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "virtual_anchor_length",
+          "description": "Length from the free end to the fully restrained pipe.",
+          "unit": "m",
+          "symbol": "L_a",
+          "symbol_latex": "L_{a}"
+        },
+        {
+          "name": "end_movement",
+          "description": "Axial movement of the free end.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "restraint_force",
+          "description": "Axial force in the fully restrained pipe relative to a free end.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "friction_force",
+          "description": "Axial soil friction per unit length.",
+          "unit": "kN/m",
+          "symbol": "f",
+          "symbol_latex": "f"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "hoop_stress",
+          "description": "Hoop stress p·D/(2t).",
+          "unit": "MPa",
+          "symbol": "σ_h",
+          "symbol_latex": "\\sigma_{h}"
+        },
+        {
+          "name": "metal_area",
+          "description": "Cross-section of the pipe wall.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f = μ·(2·γ·D·H + w_p)",
+          "latex": "f = \\mu\\,(2\\,\\gamma\\,D\\,H + w_p)"
+        },
+        {
+          "text": "F = A·(E·α·ΔT + (0.5 − ν)·σ_h),   σ_h = p·D/(2t)",
+          "latex": "F = A\\,\\left(E\\,\\alpha\\,\\Delta T + (0.5 - \\nu)\\,\\sigma_h\\right), \\quad \\sigma_h = \\frac{p\\,D}{2\\,t}"
+        },
+        {
+          "text": "L_a = F/f",
+          "latex": "L_a = \\frac{F}{f}"
+        },
+        {
+          "text": "δ = F·L_a/(2·A·E)",
+          "latex": "\\delta = \\frac{F\\,L_a}{2\\,A\\,E}"
+        }
+      ],
+      "assumptions": [
+        "The pipe is straight, and friction is fully mobilised and uniform along the moving length.",
+        "The end is free to move (it joins an above-ground section or a flexible bend) and carries the pressure end load.",
+        "The soil above and below presses on the pipe with γ·H; side pressure and adhesion are ignored."
+      ],
+      "limitations": [
+        "Any resistance at the end (a bend bearing on the soil, an above-ground anchor) shortens the length and the movement; bends need a beam-on-elastic-foundation analysis.",
+        "Friction coefficients are uncertain by a factor of two; check the movement with a low value and the anchor force with a high one.",
+        "If the line between two free ends is shorter than twice the virtual anchor length, no part is fully restrained and the movement is smaller than given here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Peng, L. C., 'Stress Analysis Methods for Underground Pipe Lines', Pipe Line Industry, April and May 1978",
+          "license_status": "method_cited",
+          "note": "Axial soil friction per unit length f = μ·(2·γ·D·H + w_p): soil pressure γ·H on the top and bottom of the pipe plus the pipe weight on the bottom. Quoted from memory; the article and ASME B31.1 Nonmandatory Appendix VII, which treats the same problem, were not consulted."
+        },
+        {
+          "title": "Force needed to hold a pipe end fully restrained, and the length of friction that supplies it",
+          "license_status": "own_derivation",
+          "note": "A fully restrained pipe has axial stress ν·σ_h − E·α·ΔT; a free capped end has σ_h/2. The difference times the metal area is F = A·(E·α·ΔT + (0.5 − ν)·σ_h). Friction builds this force up over L = F/f, and with the force varying linearly the free end moves δ = F·L/(2·A·E). σ_h is taken as p·D/(2t)."
+        }
+      ],
+      "related": [
+        "mechanical/P-601",
+        "mechanical/P-602",
+        "mechanical/P-603",
+        "mechanical/P-713"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 3,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-717.yaml"
+      },
+      "group": "pipe-supports",
+      "slug": "p-717-virtual-anchor-length",
+      "guidance": "Use this where a buried line comes out of the ground or meets a flexible section, to find how far back the soil friction holds the pipe and how much the end moves with temperature and pressure. The friction coefficient is uncertain, so run a low and a high value.",
+      "updated": "2026-12-15T10:34:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 75,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/75"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-717-V1"
     },
     {
       "id": "mechanical/P-719",
