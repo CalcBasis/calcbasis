@@ -1,0 +1,63 @@
+calculation: mechanical/P-324
+cases:
+  - id: P-324-V1
+    title: 400 x 200 mm rectangular duct
+    kind: hand_calculation
+    source: >-
+      A = 400 x 200 = 80000 mm²; P = 2 x 600 = 1200 mm; D_h = 4 x 80000/1200 = 266.67 mm. At 288 m³/h
+      (0.08 m³/s) the velocity is 0.08/0.08 = 1.0 m/s.
+    inputs:
+      shape: rectangle
+      width: 400 mm
+      height: 200 mm
+      volumetric_flow: 288 m**3/h
+    expect:
+      results:
+        hydraulic_diameter: {value: 266.6667, unit: mm, rel_tol: 1.0e-6}
+        flow_area: {value: 80000, unit: mm**2, rel_tol: 1.0e-9}
+        velocity: {value: 1.0, unit: m/s, rel_tol: 1.0e-9}
+      warnings: [use_true_area_for_velocity]
+  - id: P-324-V2
+    title: Annulus between a 4 in Sch 40 bore and a 2 in pipe
+    kind: hand_calculation
+    source: >-
+      D_h = D_o - D_i = 102.26 - 60.33 = 41.93 mm. A = pi/4 x (102.26² - 60.33²) = pi/4 x 6817.4 = 5354.4 mm².
+    inputs:
+      shape: annulus
+      outer_diameter: 102.26 mm
+      inner_diameter: 60.33 mm
+    expect:
+      results:
+        hydraulic_diameter: {value: 41.93, unit: mm, rel_tol: 1.0e-9}
+        flow_area: {value: 5354.37, unit: mm**2, rel_tol: 1.0e-5}
+      warnings: [use_true_area_for_velocity]
+  - id: P-324-B1
+    title: A circle given as a general shape returns its own diameter
+    kind: boundary
+    source: "Circle of 100 mm: A = 7853.98 mm², P = 314.159 mm, D_h = 4A/P = 100 mm."
+    inputs:
+      shape: general
+      flow_area: 7853.9816 mm**2
+      wetted_perimeter: 314.15927 mm
+    expect:
+      results:
+        hydraulic_diameter: {value: 100.0, unit: mm, rel_tol: 1.0e-6}
+      warnings: [use_true_area_for_velocity]
+  - id: P-324-R1
+    title: Perimeter too short for the area
+    kind: reject
+    source: "No shape encloses 100 mm² with a 30 mm perimeter; a circle needs 35.45 mm."
+    inputs:
+      shape: general
+      flow_area: 100 mm**2
+      wetted_perimeter: 30 mm
+    expect_error: invalid_value
+  - id: P-324-R2
+    title: Annulus with the inner pipe larger than the outer bore
+    kind: reject
+    source: "The inner pipe must fit inside the outer one."
+    inputs:
+      shape: annulus
+      outer_diameter: 50 mm
+      inner_diameter: 60 mm
+    expect_error: invalid_value

@@ -1,0 +1,58 @@
+calculation: mechanical/P-308
+cases:
+  - id: P-308-V1
+    title: 300 mm concrete drain running full at 0.5 % slope
+    kind: hand_calculation
+    source: >-
+      Full pipe: R = d/4 = 0.075 m; R^(2/3) = 0.17784; S^(1/2) = 0.070711; v = 0.17784 x 0.070711 / 0.013 =
+      0.96735 m/s. A = pi/4 x 0.3² = 0.070686 m²; Q = 0.068378 m³/s = 246.16 m³/h.
+    inputs:
+      inside_diameter: 300 mm
+      slope: "0.005"
+      manning_n: "0.013"
+    expect:
+      results:
+        velocity: {value: 0.96735, unit: m/s, rel_tol: 1.0e-4}
+        volumetric_flow: {value: 246.16, unit: m**3/h, rel_tol: 1.0e-4}
+        hydraulic_radius: {value: 75.0, unit: mm, rel_tol: 1.0e-9}
+  - id: P-308-C1
+    title: Half-full pipe has the full-pipe velocity and half the flow
+    kind: cross_check
+    source: >-
+      At y/d = 0.5 the area and the wetted perimeter are both half the full values, so the hydraulic radius
+      and the velocity are unchanged and the flow is exactly half. A standard property of the circular section.
+    inputs:
+      inside_diameter: 300 mm
+      slope: "0.005"
+      manning_n: "0.013"
+      depth_ratio: "0.5"
+    expect:
+      results:
+        velocity_ratio: {value: 1.0, unit: "1", rel_tol: 1.0e-9}
+        flow_ratio: {value: 0.5, unit: "1", rel_tol: 1.0e-9}
+        volumetric_flow: {value: 123.08, unit: m**3/h, rel_tol: 1.0e-4}
+  - id: P-308-B1
+    title: Depth above the maximum-flow depth gives more than full-pipe flow, with a warning
+    kind: boundary
+    source: >-
+      At y/d = 0.95: theta = 2 acos(-0.9) = 5.3811 rad; A/d² = (5.3811 + 0.7846)/8 = 0.77072; P/d = 2.69057;
+      R/d = 0.28645, against 0.25 full. Q/Q_full = (0.77072/0.78540) x (0.28645/0.25)^(2/3) = 1.0745.
+    inputs:
+      inside_diameter: 600 mm
+      slope: "0.002"
+      manning_n: "0.013"
+      depth_ratio: "0.95"
+    expect:
+      results:
+        flow_ratio: {value: 1.0745, unit: "1", rel_tol: 2.0e-4}
+      warnings: [above_maximum_flow_depth]
+  - id: P-308-R1
+    title: Depth ratio above 1 is refused
+    kind: reject
+    source: "The depth cannot exceed the diameter."
+    inputs:
+      inside_diameter: 300 mm
+      slope: "0.005"
+      manning_n: "0.013"
+      depth_ratio: "1.2"
+    expect_error: out_of_scope

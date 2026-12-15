@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 123,
+    "available": 128,
     "hosted": 24,
     "planned": 0
   },
@@ -10185,7 +10185,7 @@
       "group": "pipe-data",
       "slug": "p-107-allowable-stress-basis",
       "guidance": "Use this to get the basic allowable stress S for a wall thickness or stress check when the code table is not at hand. Pick the pipe grade, or give the strengths of a custom material. Add the yield and tensile strength at temperature when you have them. Above the creep range, and for final design, read Table A-1 of the governing code edition.",
-      "updated": "2026-12-15T08:32:07+00:00",
+      "updated": "2026-12-15T08:36:33+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -14878,6 +14878,201 @@
       "featured_case": "P-307-V1"
     },
     {
+      "id": "mechanical/P-308",
+      "name": "Manning formula for gravity flow in a circular pipe",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Flow and velocity in a sloping circular pipe running full or part full under gravity, from the Manning formula with the exact circular-segment geometry. Also gives the full-pipe flow and the ratios of part-full to full flow and velocity.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "slope",
+          "description": "Slope of the pipe (fall per unit length), equal to the energy gradient in uniform flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 0.1,
+            "unit": "1",
+            "reason": "above about 10 % slope the flow is steep and air-entrained; the formula is not reliable there."
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "manning_n",
+          "description": "Manning roughness coefficient, in SI form. No default: it depends on material and condition. Typical: plastic 0.009 to 0.011, concrete 0.012 to 0.015, cast iron 0.012 to 0.015, corrugated metal 0.022 to 0.026.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.008,
+            "soft_max": 0.035,
+            "unit": "1",
+            "reason": "closed conduits in common materials lie between about 0.008 and 0.035."
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "depth_ratio",
+          "description": "Depth of flow over inside diameter, y/d.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y/d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "pipe running full",
+            "unit": "1"
+          },
+          "symbol_latex": "y/d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "volumetric_flow",
+          "description": "Flow at the given depth.",
+          "unit": "m**3/h",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "velocity",
+          "description": "Mean velocity at the given depth.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "full_pipe_flow",
+          "description": "Flow with the pipe just full at the same slope.",
+          "unit": "m**3/h",
+          "symbol": "Q_full",
+          "symbol_latex": "Q_{\\mathrm{full}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "flow_area",
+          "description": "Cross-section of the flow.",
+          "unit": "m**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "hydraulic_radius",
+          "description": "Flow area over wetted perimeter.",
+          "unit": "mm",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "flow_ratio",
+          "description": "Flow over full-pipe flow.",
+          "unit": "1"
+        },
+        {
+          "name": "velocity_ratio",
+          "description": "Velocity over full-pipe velocity.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "theta = 2*acos(1 - 2*y/d)",
+          "latex": "\\theta = 2\\arccos\\!\\left(1 - \\frac{2y}{d}\\right)"
+        },
+        {
+          "text": "A = d^2/8*(theta - sin(theta)); P = d*theta/2; R = A/P",
+          "latex": "A = \\frac{d^2}{8}\\left(\\theta - \\sin\\theta\\right),\\quad P = \\frac{d\\,\\theta}{2},\\quad R = \\frac{A}{P}"
+        },
+        {
+          "text": "v = (1/n)*R^(2/3)*S^(1/2)",
+          "latex": "v = \\frac{1}{n}\\,R^{2/3}\\,S^{1/2}"
+        },
+        {
+          "text": "Q = v*A",
+          "latex": "Q = v\\,A"
+        }
+      ],
+      "assumptions": [
+        "Steady uniform flow: the water surface is parallel to the pipe, so the energy slope is the pipe slope.",
+        "Fully rough turbulent flow of water; n does not vary with depth.",
+        "A full pipe here is one flowing just full under gravity, not under pressure."
+      ],
+      "limitations": [
+        "Not for pressurised flow (use mechanical/P-304) or for backwater, inlet or outlet control.",
+        "Not for liquids much more viscous than water, or for laminar flow.",
+        "Other channel shapes are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Manning formula for uniform open-channel flow, v = (1/n)·R^(2/3)·S^(1/2) in SI units",
+          "license_status": "public_domain",
+          "note": "Nineteenth-century empirical formula (Gauckler 1867, Manning 1889) given in every hydraulics text. The circular-segment geometry is elementary. The roughness coefficient n is an input; typical values quoted in the input description are from general knowledge, not from a particular table."
+        }
+      ],
+      "related": [
+        "mechanical/P-304",
+        "mechanical/P-307",
+        "mechanical/P-324"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-308.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-308-manning-gravity-flow",
+      "guidance": "Use this for drains, sewers and other sloping pipes that run under gravity, full or part full. Give the bore, the slope, the Manning n for the pipe material and the depth ratio. For a pipe under pressure use the Darcy-Weisbach calculation instead.",
+      "updated": "2026-12-15T08:40:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-308-V1"
+    },
+    {
       "id": "mechanical/P-309",
       "name": "Fitting resistance coefficient: Crane K and equivalent length",
       "version": "1.0.0",
@@ -16088,6 +16283,632 @@
       "featured_case": "P-320-V1"
     },
     {
+      "id": "mechanical/P-322",
+      "name": "System head curve",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Head a pump must deliver at a given flow: static head (elevation and pressure difference between the vessels) plus friction head scaled from one known point with the flow to the power 2. Use it to tabulate a system curve and find where it meets a pump curve.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "volumetric_flow",
+          "description": "Volumetric flow rate at flowing conditions (mechanical/P-302 converts from mass flow or velocity).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "static_lift",
+          "description": "Elevation of the discharge liquid level (or outlet) above the suction liquid level. Negative when pumping downhill.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δz",
+          "unit": "m",
+          "symbol_latex": "\\Delta z"
+        },
+        {
+          "name": "reference_flow",
+          "description": "Flow at which the friction head is known.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_ref",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{\\mathrm{ref}}"
+        },
+        {
+          "name": "reference_friction_head",
+          "description": "Friction head of suction and discharge piping together at the reference flow (mechanical/P-320 gives the pressure drop).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_ref",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "h_{\\mathrm{ref}}"
+        },
+        {
+          "name": "pressure_difference",
+          "description": "Pressure at the discharge vessel minus pressure at the suction vessel. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp",
+          "unit": "kPa",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "density",
+          "description": "Liquid density, needed only with pressure_difference.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "exponent",
+          "description": "Exponent of flow in the friction term.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "fully turbulent flow with constant friction factor and fitting coefficients; use 1.85 with Hazen-Williams, and about 1.75 to 1.9 for smooth pipe at moderate Reynolds number",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "system_head",
+          "description": "Head required from the pump at the given flow.",
+          "unit": "m",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "static_head",
+          "description": "Elevation plus pressure head, independent of flow.",
+          "unit": "m",
+          "symbol": "H_s",
+          "symbol_latex": "H_{s}"
+        },
+        {
+          "name": "friction_head",
+          "description": "Friction head at the given flow.",
+          "unit": "m",
+          "symbol": "h_f",
+          "symbol_latex": "h_{f}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "resistance_coefficient",
+          "description": "k in h_f = k·Q^n with Q in m³/h.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "friction_fraction",
+          "description": "Friction head over system head.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "H_s = dz + dp/(rho*g)",
+          "latex": "H_s = \\Delta z + \\frac{\\Delta p}{\\rho\\,g}"
+        },
+        {
+          "text": "h_f = h_ref*(Q/Q_ref)^n",
+          "latex": "h_f = h_{\\mathrm{ref}}\\left(\\frac{Q}{Q_{\\mathrm{ref}}}\\right)^{n}"
+        },
+        {
+          "text": "H = H_s + h_f",
+          "latex": "H = H_s + h_f"
+        }
+      ],
+      "assumptions": [
+        "Liquid levels, vessel pressures and valve positions are fixed; each change gives another curve.",
+        "The friction head scales with a single power of flow from the reference point.",
+        "Velocity head difference between the two liquid surfaces is negligible."
+      ],
+      "limitations": [
+        "In laminar or transitional flow the exponent is nearer 1 and changes with flow.",
+        "Control valves that modulate, and branches that open or close, change the curve.",
+        "Does not find the operating point; compare with the pump curve at several flows."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "System head curve of a pumped system, H = H_static + k·Q^n",
+          "license_status": "public_domain",
+          "note": "Standard construction in pump and hydraulics texts: the static part (elevation and pressure difference) does not change with flow, and the friction part scales with flow to the power 2 in fully turbulent flow (1.85 with Hazen-Williams)."
+        }
+      ],
+      "related": [
+        "mechanical/P-320",
+        "mechanical/P-338",
+        "mechanical/P-339",
+        "mechanical/P-337"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-322.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-322-system-head-curve",
+      "guidance": "Use this to get the head a pump must deliver at a flow, from the static head and the friction head known at one flow. Run it at several flows to draw the system curve and compare it with the pump curve. Recalculate the friction head when the flow is far from the reference point.",
+      "updated": "2026-12-15T08:40:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-322-V1"
+    },
+    {
+      "id": "mechanical/P-324",
+      "name": "Hydraulic diameter of non-circular sections and annuli",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Hydraulic diameter 4A/P of a rectangular duct, an annulus between two pipes, or any section given by its flow area and wetted perimeter, for use in pipe friction calculations. Also gives the flow area and, with a flow rate, the velocity.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "Cross-section: rectangle (width and height), annulus (bore of the outer pipe and outside diameter of the inner pipe), or general (flow area and wetted perimeter).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rectangle",
+            "annulus",
+            "general"
+          ]
+        },
+        {
+          "name": "width",
+          "description": "Inside width of a rectangular duct.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "height",
+          "description": "Inside height of a rectangular duct.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "outer_diameter",
+          "description": "Annulus: inside diameter of the outer pipe.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "inner_diameter",
+          "description": "Annulus: outside diameter of the inner pipe.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{i}"
+        },
+        {
+          "name": "flow_area",
+          "description": "General shape: cross-section open to flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "wetted_perimeter",
+          "description": "General shape: perimeter in contact with the fluid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "volumetric_flow",
+          "description": "Flow rate, to get the mean velocity. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hydraulic_diameter",
+          "description": "Four times the flow area over the wetted perimeter.",
+          "unit": "mm",
+          "symbol": "D_h",
+          "symbol_latex": "D_{h}"
+        },
+        {
+          "name": "flow_area",
+          "description": "Cross-section open to flow.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "velocity",
+          "description": "Mean velocity, when a flow rate is given.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "wetted_perimeter",
+          "description": "Perimeter in contact with the fluid.",
+          "unit": "mm",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "equivalent_area_diameter",
+          "description": "Diameter of the circle with the same flow area (not for friction calculations).",
+          "unit": "mm"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "D_h = 4*A/P",
+          "latex": "D_h = \\frac{4A}{P}"
+        },
+        {
+          "text": "rectangle: A = a*b; P = 2*(a + b)",
+          "latex": "\\text{rectangle: } A = a\\,b,\\quad P = 2\\,(a + b)"
+        },
+        {
+          "text": "annulus: A = pi/4*(D_o^2 - D_i^2); P = pi*(D_o + D_i), so D_h = D_o - D_i",
+          "latex": "\\text{annulus: } A = \\frac{\\pi}{4}\\left(D_o^2 - D_i^2\\right),\\quad P = \\pi\\,(D_o + D_i),\\quad D_h = D_o - D_i"
+        },
+        {
+          "text": "v = Q/A",
+          "latex": "v = \\frac{Q}{A}"
+        }
+      ],
+      "assumptions": [
+        "The section runs full, so the whole perimeter is wetted.",
+        "Turbulent flow, where circular-pipe friction factors apply with D_h to within about 15 %."
+      ],
+      "limitations": [
+        "In laminar flow the friction factor depends on the shape (for example 96/Re for a thin annulus or wide slot instead of 64/Re); D_h alone is not enough.",
+        "Very flat or very narrow sections, and sections with sharp corners, deviate more.",
+        "For heat transfer in an annulus the heated perimeter may be the relevant one, not the wetted one."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Hydraulic diameter, D_h = 4·A/P",
+          "license_status": "public_domain",
+          "note": "Definition used in every fluid mechanics text to apply circular-pipe friction correlations to other cross-sections in turbulent flow."
+        }
+      ],
+      "related": [
+        "mechanical/P-301",
+        "mechanical/P-303",
+        "mechanical/P-304",
+        "mechanical/P-308"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-324.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-324-hydraulic-diameter",
+      "guidance": "Use this before a friction calculation for a rectangular duct, a jacket or annulus, or any other non-circular section running full. Put the hydraulic diameter into the Reynolds number and the pressure drop calculation, but take the velocity from the true flow area.",
+      "updated": "2026-12-15T08:40:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-324-V1"
+    },
+    {
+      "id": "mechanical/P-335",
+      "name": "Liquid leak rate through a hole or orifice",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Discharge of a non-flashing liquid through a hole, from the pressure difference and the liquid head above it, with the orifice equation. For leak and spill estimates, drain holes and tank outflow at a given level.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "hole_diameter",
+          "description": "Diameter of the hole, or of the circle with the same area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "density",
+          "description": "Fluid density at flowing conditions. No default: it must match the fluid and temperature (mechanical/P-122 for water).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 400.0,
+            "soft_max": 2000.0,
+            "unit": "kg/m**3",
+            "reason": "common liquids lie between about 400 and 2000 kg/m³; for a gas this incompressible calculation holds only while the pressure drop is a small fraction of the absolute pressure."
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "pressure_difference",
+          "description": "Pressure inside at the liquid surface (or in the pipe) minus the pressure outside. Optional when liquid_head is given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "liquid_head",
+          "description": "Height of liquid above the hole. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "discharge_coefficient",
+          "description": "Discharge coefficient of the opening.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.61,
+            "reason": "sharp-edged hole in fully turbulent flow; use up to 1.0 for a rounded opening or a full-bore rupture, which gives the conservative (largest) release",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{d}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "volumetric_flow",
+          "description": "Volume flow through the hole.",
+          "unit": "m**3/h",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Mass flow through the hole.",
+          "unit": "kg/s",
+          "symbol": "ṁ",
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "jet_velocity",
+          "description": "Ideal velocity of the jet, before the discharge coefficient.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "driving_pressure",
+          "description": "Pressure difference plus liquid head.",
+          "unit": "kPa",
+          "symbol": "Δp_t",
+          "symbol_latex": "\\Delta p_t"
+        },
+        {
+          "name": "hole_area",
+          "description": "Area of the hole.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "dp_t = dp + rho*g*h",
+          "latex": "\\Delta p_t = \\Delta p + \\rho\\,g\\,h"
+        },
+        {
+          "text": "v = sqrt(2*dp_t/rho)",
+          "latex": "v = \\sqrt{\\frac{2\\,\\Delta p_t}{\\rho}}"
+        },
+        {
+          "text": "Q = C_d*A*v",
+          "latex": "Q = C_d\\,A\\,v"
+        },
+        {
+          "text": "m = rho*Q",
+          "latex": "\\dot{m} = \\rho\\,Q"
+        }
+      ],
+      "assumptions": [
+        "Incompressible liquid that does not flash or cavitate in the opening.",
+        "The hole is small against the vessel or pipe, so the approach velocity is negligible.",
+        "Pressure and level are those at the moment considered; they fall as the contents drain."
+      ],
+      "limitations": [
+        "Not for flashing liquids, two-phase releases or gases (mechanical/P-408 for gas).",
+        "Not for long cracks or holes in thick walls at low Reynolds number, where C_d differs.",
+        "Does not give the time to empty a vessel."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Orifice equation for an incompressible liquid, Q = C_d·A·sqrt(2·Δp/ρ) (Torricelli, Bernoulli)",
+          "license_status": "public_domain",
+          "note": "Classical result given in every fluid mechanics text. The discharge coefficient 0.61 for a sharp-edged hole in fully turbulent flow is the commonly quoted value, from general knowledge; rounded or thick-walled openings discharge more (up to about 1.0)."
+        }
+      ],
+      "related": [
+        "mechanical/P-311",
+        "mechanical/P-314",
+        "mechanical/P-408"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-335.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-335-liquid-orifice-leak",
+      "guidance": "Use this to estimate how fast a liquid escapes through a hole in a pipe or tank, or drains through an opening. Give the hole size, the liquid density and the pressure difference or liquid level. It does not apply to liquids that flash on release.",
+      "updated": "2026-12-15T08:40:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-335-V1"
+    },
+    {
       "id": "mechanical/P-337",
       "name": "Net positive suction head available (NPSHa)",
       "version": "1.0.0",
@@ -16736,6 +17557,211 @@
         }
       ],
       "featured_case": "P-339-V1"
+    },
+    {
+      "id": "mechanical/P-340",
+      "name": "Pump specific speed and suction specific speed",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Specific speed of a rotodynamic pump at its best efficiency point, in metric, US and dimensionless forms, and with NPSHr the suction specific speed. Handles multistage pumps (head per stage) and double-suction impellers (half the flow per eye for the suction value).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "speed",
+          "description": "Rotational speed of the pump.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "volumetric_flow",
+          "description": "Flow at the best efficiency point with the full-diameter impeller.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "head",
+          "description": "Total head of the pump at the best efficiency point (all stages).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "stages",
+          "description": "Number of stages; the head is divided by it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "single-stage pump",
+            "unit": "1"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "suction",
+          "description": "Impeller suction: single, or double (two eyes share the flow).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "single",
+            "double"
+          ],
+          "default": {
+            "value": "single",
+            "reason": "most process pumps have a single-suction impeller"
+          }
+        },
+        {
+          "name": "npsh_required",
+          "description": "NPSH required at the best efficiency point (3 % head drop). Optional; gives the suction specific speed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "NPSH_r",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "\\mathrm{NPSH_r}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "specific_speed_us",
+          "description": "Specific speed with rpm, US gal/min and ft.",
+          "unit": "1",
+          "symbol": "N_s",
+          "symbol_latex": "N_{s}"
+        },
+        {
+          "name": "specific_speed_metric",
+          "description": "Specific speed with rpm, m³/s and m.",
+          "unit": "1",
+          "symbol": "n_q",
+          "symbol_latex": "n_{q}"
+        },
+        {
+          "name": "specific_speed_dimensionless",
+          "description": "Dimensionless specific speed with rad/s, m³/s and g·H.",
+          "unit": "1",
+          "symbol": "Ω_s",
+          "symbol_latex": "\\Omega_s"
+        },
+        {
+          "name": "suction_specific_speed_us",
+          "description": "Suction specific speed with rpm, US gal/min and ft.",
+          "unit": "1",
+          "symbol": "N_ss",
+          "symbol_latex": "N_{\\mathrm{ss}}"
+        },
+        {
+          "name": "suction_specific_speed_metric",
+          "description": "Suction specific speed with rpm, m³/s and m.",
+          "unit": "1",
+          "symbol": "n_ss",
+          "symbol_latex": "n_{\\mathrm{ss}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "head_per_stage",
+          "description": "Head divided by the number of stages.",
+          "unit": "m"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "N_s = N*sqrt(Q)/(H/z)^0.75",
+          "latex": "N_s = \\frac{N\\,\\sqrt{Q}}{(H/z)^{0.75}}"
+        },
+        {
+          "text": "Omega_s = omega*sqrt(Q)/(g*H/z)^0.75",
+          "latex": "\\Omega_s = \\frac{\\omega\\,\\sqrt{Q}}{(g\\,H/z)^{0.75}}"
+        },
+        {
+          "text": "N_ss = N*sqrt(Q_eye)/NPSH_r^0.75; Q_eye = Q/2 for double suction",
+          "latex": "N_{ss} = \\frac{N\\,\\sqrt{Q_{\\mathrm{eye}}}}{\\mathrm{NPSH_r}^{0.75}},\\quad Q_{\\mathrm{eye}} = Q/2 \\text{ for double suction}"
+        }
+      ],
+      "assumptions": [
+        "Values are at the best efficiency point of the maximum-diameter impeller.",
+        "Specific speed uses the total flow, also for a double-suction impeller; only the suction specific speed uses the flow per eye."
+      ],
+      "limitations": [
+        "The metric and US values are not dimensionless and depend on the units; state the units when comparing. Some sources use m³/h or l/s, which give other numbers.",
+        "Impeller-type ranges and the suction specific speed guide are rules of thumb."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Specific speed and suction specific speed of rotodynamic pumps (definitions as used by the Hydraulic Institute and in pump texts)",
+          "license_status": "method_cited",
+          "note": "N_s = N·sqrt(Q)/H^0.75 and N_ss = N·sqrt(Q)/NPSHr^0.75 at the best efficiency point, with the head per stage, and for N_ss the flow per impeller eye. Written from general knowledge; the Hydraulic Institute standards were not read. The impeller-type bands and the 11,000 (US units) guide for suction specific speed are widely quoted rules of thumb, not limits from a standard."
+        }
+      ],
+      "related": [
+        "mechanical/P-337",
+        "mechanical/P-338",
+        "mechanical/P-339"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-340.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-340-pump-specific-speed",
+      "guidance": "Use this to classify a pump by impeller type and to judge its suction design. Give speed, flow and head at the best efficiency point; add NPSHr for the suction specific speed. State the units when you quote the result, because the metric and US values differ by a factor of about 52.",
+      "updated": "2026-12-15T08:40:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-340-V1"
     },
     {
       "id": "mechanical/P-401",
