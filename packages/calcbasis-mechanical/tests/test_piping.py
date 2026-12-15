@@ -2676,3 +2676,91 @@ def test_p229_factor_rules():
         "mechanical/P-229", {"code": "asme_b31_4", "design_pressure": "8 MPa", "outside_diameter": "219 mm"}
     )
     assert half["error"]["code"] == "missing_input"
+
+
+def test_p112_tables_are_consistent():
+    from calcbasis_mechanical.piping import p112_line_pipe_grades as m
+
+    for grade, (iso, smys, smts) in m.PSL1.items():
+        assert iso == f"L{smys:.0f}"
+        assert smys < smts
+        if grade in m.PSL2:
+            assert m.PSL2[grade][1] == smys and m.PSL2[grade][3] == smts
+    previous = 0.0
+    for iso, smys, ymax, smts, tmax, ratio in m.PSL2.values():
+        assert iso == f"L{smys:.0f}"
+        assert previous < smys < ymax and smys < smts < tmax
+        assert ratio is None or smys / smts <= ratio
+        previous = smys
+    assert set(m.PSL1) | set(m.PSL2) == set(m.GRADES)
+
+
+def test_p225_area_basis_and_proportionality():
+    base = {
+        "bolt_diameter": "1.25 in",
+        "thread_pitch": "0.125 in",
+        "thread_form": "unified",
+        "target_bolt_stress": "345 MPa",
+        "nut_factor": "0.16",
+    }
+    root = _values(api.run_calculation("mechanical/P-225", base))
+    stress = _values(api.run_calculation("mechanical/P-225", {**base, "area_basis": "tensile_stress"}))
+    assert root["bolt_area"] == pytest.approx(0.929 * 645.16, rel=2e-3)  # 0.929 in² root area of 1-1/4 in 8UN
+    assert stress["bolt_area"] == pytest.approx(1.0 * 645.16, rel=2e-3)  # 1.000 in² tensile stress area
+    assert stress["target_torque"] / root["target_torque"] == pytest.approx(
+        stress["bolt_area"] / root["bolt_area"], rel=1e-12
+    )
+    double = _values(api.run_calculation("mechanical/P-225", {**base, "nut_factor": "0.32"}))
+    assert double["target_torque"] == pytest.approx(2.0 * root["target_torque"], rel=1e-12)
+    assert double["bolt_load"] == pytest.approx(root["bolt_load"], rel=1e-12)
+    bad = api.run_calculation("mechanical/P-225", {**base, "bolt_count": "7.5"})
+    assert bad["error"]["code"] == "invalid_value"
+
+
+def test_p906_matches_api_form_and_is_continuous():
+    gas = {
+        "medium": "gas",
+        "mass_flow": "10000 kg/h",
+        "relieving_pressure": "1201.3 kPa",
+        "derated_discharge_coefficient": "0.8",
+        "heat_capacity_ratio": "1.3",
+        "molar_mass": "44.01 g/mol",
+        "temperature": "80 degC",
+        "compressibility_factor": "0.95",
+    }
+    iso = _values(api.run_calculation("mechanical/P-906", gas))
+    api520 = _values(
+        api.run_calculation(
+            "mechanical/P-901",
+            {
+                "mass_flow": "10000 kg/h",
+                "relieving_pressure": "1201.3 kPa",
+                "discharge_coefficient": "0.8",
+                "heat_capacity_ratio": "1.3",
+                "molar_mass": "44.01 g/mol",
+                "temperature": "80 degC",
+                "compressibility_factor": "0.95",
+            },
+        )
+    )
+    assert iso["required_area"] == pytest.approx(api520["required_area"], rel=1e-9)
+    # same state given as a specific volume
+    v = 0.95 * 8.314462618 * 353.15 / (44.01e-3 * 1201.3e3)
+    vapour = {k: gas[k] for k in ("mass_flow", "relieving_pressure", "derated_discharge_coefficient")}
+    vapour.update(medium="vapour_by_specific_volume", heat_capacity_ratio="1.3", specific_volume=f"{v!r} m**3/kg")
+    assert _values(api.run_calculation("mechanical/P-906", vapour))["required_area"] == pytest.approx(
+        iso["required_area"], rel=1e-6
+    )
+    # K_b tends to 1 at the critical ratio and the area grows steadily beyond it
+    critical = (2.0 / 2.3) ** (1.3 / 0.3)
+    previous = iso["required_area"]
+    for ratio in (critical * 1.0001, 0.7, 0.9, 0.99):
+        out = _values(api.run_calculation("mechanical/P-906", {**gas, "back_pressure": f"{1201.3 * ratio!r} kPa"}))
+        assert out["required_area"] >= previous * (1.0 - 1e-9)
+        previous = out["required_area"]
+    near = _values(
+        api.run_calculation("mechanical/P-906", {**gas, "back_pressure": f"{1201.3 * critical * 1.0001!r} kPa"})
+    )
+    assert near["subcritical_factor"] == pytest.approx(1.0, abs=1e-6)
+    extra = api.run_calculation("mechanical/P-906", {**gas, "density": "900 kg/m**3"})
+    assert extra["error"]["code"] == "invalid_value"

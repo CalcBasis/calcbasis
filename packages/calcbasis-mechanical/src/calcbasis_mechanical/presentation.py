@@ -107,6 +107,14 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "SMTS": r"\mathrm{SMTS}",
+    "R_t,max": r"R_{t,\max}",
+    "R_m,max": r"R_{m,\max}",
+    "Y/T_max": r"(Y/T)_{\max}",
+    "SMYS/SMTS": r"\mathrm{SMYS}/\mathrm{SMTS}",
+    "S_b/S_y": r"S_b/S_y",
+    "A'": r"A'",
+    "K_v,min": r"K_{v,\min}",
     "R_p,t": r"R_{p,t}",
     "R_m,t": r"R_{m,t}",
     "P_T/P": r"P_T/P",
@@ -1560,6 +1568,18 @@ PIPING = {
             r"\Delta L = e\,L",
         ],
     },
+    "mechanical/P-112": {
+        "group": "pipe-data",
+        "slug": "p-112-line-pipe-grades",
+        "guidance": (
+            "Use this to look up the specified minimum yield and tensile strength of an API 5L or ISO 3183 "
+            "line pipe grade before a pipeline wall thickness (P-204, P-205) or test pressure (P-229) "
+            "calculation. Say whether the pipe is PSL 1 or PSL 2. The ISO grade name is given in the note."
+        ),
+        "formulas_latex": [
+            r"\mathrm{SMYS}/\mathrm{SMTS} = \frac{\mathrm{SMYS}}{\mathrm{SMTS}}",
+        ],
+    },
     "mechanical/P-113": {
         "group": "pipe-data",
         "slug": "p-113-flange-pressure-rating",
@@ -2153,6 +2173,23 @@ PIPING = {
             r"P_T = 1.5\,P\,\frac{S_T}{S} \quad \text{(GB/T 20801.5)}",
             r"P_T = F_t\,P\,\frac{S_T}{S} \quad \text{(own factor)}",
             r"\sigma_h = \frac{P_T\,D}{2\,t}",
+        ],
+    },
+    "mechanical/P-225": {
+        "group": "pressure-design",
+        "slug": "p-225-flange-bolt-torque",
+        "guidance": (
+            "Use this for the assembly torque of flange bolts once the target bolt stress is chosen. Give the "
+            "nut factor of the lubricant actually used; it has no default. Add the bolt count and gasket area "
+            "to see the gasket stress. It does not check the flange or choose the bolt stress. For general "
+            "bolted joints use B-02."
+        ),
+        "formulas_latex": [
+            r"A_b = \frac{\pi}{4}\left(D - c\,P\right)^2",
+            r"F = S_b\,A_b",
+            r"T = K\,D\,F",
+            r"W = n\,F",
+            r"S_g = \frac{W}{A_g}",
         ],
     },
     "mechanical/P-227": {
@@ -3487,6 +3524,25 @@ PIPING = {
             r"\Delta p_{\mathrm{in}} = K\,\frac{\rho\,v^2}{2}",
             r"x = 100\,\frac{\Delta p_{\mathrm{in}}}{P_{\mathrm{set}}}",
             r"K_{\max} = K\,\frac{\Delta p_{\mathrm{allow}}}{\Delta p_{\mathrm{in}}}",
+        ],
+    },
+    "mechanical/P-906": {
+        "group": "pressure-relief",
+        "slug": "p-906-iso4126-safety-valve",
+        "guidance": (
+            "Use this to size a safety valve the ISO 4126 way, with the maker's certified derated coefficient "
+            "K_dr and the actual flow area. Pressures are absolute. Choose gas, vapour by specific volume "
+            "(steam) or liquid. For API 520 effective areas and orifice letters use P-901 to P-905 instead; "
+            "do not mix the two systems."
+        ),
+        "formulas_latex": [
+            r"A = \frac{Q_m\,\sqrt{p_0\,v}}{p_0\,K_{dr}\,K_b\,\sqrt{k\left(\frac{2}{k+1}\right)^{\frac{k+1}{k-1}}}}",
+            r"p_0\,v = \frac{Z\,R\,T_0}{M}",
+            r"C = 3.948\sqrt{k\left(\frac{2}{k+1}\right)^{\frac{k+1}{k-1}}}",
+            r"K_b = \sqrt{\frac{\frac{2k}{k-1}\left[\left(\frac{p_b}{p_0}\right)^{2/k} - \left(\frac{p_b}{p_0}\right)^{(k+1)/k}\right]}{k\left(\frac{2}{k+1}\right)^{\frac{k+1}{k-1}}}}",
+            r"r_c = \left(\frac{2}{k+1}\right)^{\frac{k}{k-1}}",
+            r"A = \frac{Q_m}{K_{dr}\,K_v\,\sqrt{2\,\rho\,(p_0 - p_b)}}",
+            r"Re = \frac{4\,Q_m}{\pi\,\mu\,\sqrt{4A'/\pi}}",
         ],
     },
     "mechanical/P-908": {
