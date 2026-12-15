@@ -38,4 +38,6 @@ from . import (  # noqa: F401
     p405_isothermal_gas_flow,
     p408_gas_nozzle_flow,
     p430_erosional_velocity,
+    p501_pressure_wave_speed,
+    p502_joukowsky_surge,
 )

@@ -42,6 +42,11 @@ GROUPS = {
         "description": "Gas density and flow conversion, speed of sound and choking, compressible pressure drop "
         "in pipes, flow through nozzles and orifices, and velocity limits.",
     },
+    "surge": {
+        "name": "Surge and water hammer",
+        "description": "Pressure wave speed in liquid-filled pipes and first estimates of the pressure rise "
+        "from valve closure and pump trip.",
+    },
 }
 
 # Symbols whose plain-text form does not follow the base_subscript pattern.
@@ -77,6 +82,9 @@ SYMBOLS = {
     "P_Tp": r"P_{T,p}",
     "T_min": r"T_{\min}",
     "SE": r"SE",
+    "ΔH": r"\Delta H",
+    "Δv": r"\Delta v",
+    "p_max": r"p_{\max}",
     "ΣK": r"\Sigma K",
     "Ma": r"\mathrm{Ma}",
     "d_min": r"d_{\min}",
@@ -1827,6 +1835,37 @@ PIPING = {
             r"V_e = \frac{C}{\sqrt{\rho_m}} \quad (V_e\ \text{in ft/s},\ \rho_m\ \text{in lb/ft}^3)",
             r"V_e = \frac{1.22\,C}{\sqrt{\rho_m}} \quad (V_e\ \text{in m/s},\ \rho_m\ \text{in kg/m}^3)",
             r"d_{\min} = \sqrt{\frac{4\,Q}{\pi\,V_e}}",
+        ],
+    },
+    "mechanical/P-501": {
+        "group": "surge",
+        "slug": "p-501-pressure-wave-speed",
+        "guidance": (
+            "Use this to get the water hammer wave speed of a liquid line before estimating surge with P-502. "
+            "Give the bulk modulus and density of the liquid, the pipe bore and wall, the modulus of the pipe "
+            "material and how the pipe is restrained. Free gas in the liquid lowers the wave speed far below "
+            "this result."
+        ),
+        "formulas_latex": [
+            r"a_0 = \sqrt{\frac{K}{\rho}}",
+            r"a = \frac{a_0}{\sqrt{1 + \dfrac{K}{E}\,\dfrac{D}{e}\,c_1}}",
+            r"c_1 = 1 - \frac{\nu}{2} \ (\text{anchored upstream}),\quad 1 - \nu^2 \ (\text{anchored throughout}),\quad 1 \ (\text{expansion joints})",
+        ],
+    },
+    "mechanical/P-502": {
+        "group": "surge",
+        "slug": "p-502-joukowsky-surge-pressure",
+        "guidance": (
+            "Use this for a first estimate of the pressure rise when a valve closes quickly or a pump trips. "
+            "Give the liquid density, the wave speed from P-501 and the change of velocity. With the pipe "
+            "length it gives the pipe period: a closure faster than that produces the full Joukowsky pressure. "
+            "It is a screening value; lines that fail it need a transient analysis."
+        ),
+        "formulas_latex": [
+            r"\Delta p = \rho\,a\,\Delta v",
+            r"\Delta H = \frac{a\,\Delta v}{g}",
+            r"T_r = \frac{2\,L}{a}",
+            r"\Delta p_{\text{slow}} \approx \Delta p\,\frac{T_r}{t_c} \quad (t_c > T_r)",
         ],
     },
 }
