@@ -53,6 +53,14 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/P-105` 1.0.0 · added · First release. ([#47](https://github.com/CalcBasis/calcbasis/pull/47))
 - `mechanical/P-106` 1.0.0 · added · First release. ([#47](https://github.com/CalcBasis/calcbasis/pull/47))
 - `mechanical/P-122` 1.0.0 · added · First release. ([#47](https://github.com/CalcBasis/calcbasis/pull/47))
+- `mechanical/P-301` 1.0.0 · added · First release.
+- `mechanical/P-302` 1.0.0 · added · First release.
+- `mechanical/P-303` 1.0.0 · added · First release.
+- `mechanical/P-304` 1.0.0 · added · First release.
+- `mechanical/P-305` 1.0.0 · added · First release.
+- `mechanical/P-306` 1.0.0 · added · First release.
+- `mechanical/P-307` 1.0.0 · added · First release.
+- `mechanical/P-320` 1.0.0 · added · First release.
 - `mechanical/W-13` 1.0.0 · added · First release. ([#29](https://github.com/CalcBasis/calcbasis/pull/29))
 - `mechanical/W-16` 1.0.0 · added · First release. ([#28](https://github.com/CalcBasis/calcbasis/pull/28))
 - `mechanical/W-16` 1.0.1 · change · New warning long_weld when the effective length is more than 60 leg sizes. Reason: GB 50017 reduces the strength of long side fillet welds in lap joints. The calculation does not apply that reduction and did not say so in the result. Effect on results: Numbers unchanged. Results for welds longer than 60 leg sizes now carry a warning. ([#48](https://github.com/CalcBasis/calcbasis/pull/48))

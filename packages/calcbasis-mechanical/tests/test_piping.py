@@ -80,3 +80,64 @@ def test_vapour_pressure_matches_the_if97_verification_values_beyond_the_calcula
     assert water.vapour_pressure(500.0 - 273.15) / 1000 == pytest.approx(0.263889776e1, rel=1e-8)
     assert water.vapour_pressure(600.0 - 273.15) / 1000 == pytest.approx(0.123443146e2, rel=1e-8)
     assert math.isclose(water.vapour_pressure(26.85), 3.53658941, rel_tol=1e-8)
+
+
+def test_explicit_friction_formulas_stay_close_to_colebrook():
+    from calcbasis_mechanical.piping import p303_friction_factor as ff
+
+    limits = {"churchill": 0.035, "swamee_jain": 0.03, "haaland": 0.02, "serghides": 0.001}
+    for re in (5.0e3, 1.0e4, 1.0e5, 1.0e6, 1.0e7, 1.0e8):
+        for rr in (1.0e-6, 1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2):
+            exact = ff.colebrook(re, rr)
+            x = exact**-0.5
+            assert x == pytest.approx(-2.0 * math.log10(rr / 3.7 + 2.51 * x / re), rel=1e-12)
+            for name, limit in limits.items():
+                assert ff.TURBULENT[name](re, rr) == pytest.approx(exact, rel=limit), (name, re, rr)
+
+
+def test_pressure_drop_flow_and_diameter_are_inverses():
+    fluid = {"density": "870 kg/m**3", "dynamic_viscosity": "4.2 mPa*s", "roughness": "0.046 mm"}
+    for flow, bore in ((3.0, 26.64), (40.0, 77.92), (900.0, 303.2), (0.05, 15.8)):
+        line = {"inside_diameter": f"{bore} mm", "length": "250 m"}
+        drop = _values(api.run_calculation("mechanical/P-304", {**line, **fluid, "volumetric_flow": f"{flow} m**3/h"}))
+        back = _values(
+            api.run_calculation(
+                "mechanical/P-305", {**line, **fluid, "pressure_drop": f"{drop['pressure_drop']!r} kPa"}
+            )
+        )
+        assert back["volumetric_flow"] == pytest.approx(flow, rel=1e-9)
+        size = _values(
+            api.run_calculation(
+                "mechanical/P-306",
+                {
+                    "length": "250 m",
+                    **fluid,
+                    "volumetric_flow": f"{flow} m**3/h",
+                    "allowable_pressure_drop": f"{drop['pressure_drop']!r} kPa",
+                },
+            )
+        )
+        assert size["inside_diameter"] == pytest.approx(bore, rel=1e-9)
+
+
+def test_line_pressure_drop_adds_up_and_needs_roughness():
+    inputs = {
+        "inside_diameter": "52.5 mm",
+        "length": "80 m",
+        "volumetric_flow": "12 m**3/h",
+        "density": "998.2 kg/m**3",
+        "dynamic_viscosity": "1.002 mPa*s",
+        "roughness": "0.046 mm",
+        "fittings_k": 7.5,
+        "elevation_change": "-3 m",
+    }
+    out = _values(api.run_calculation("mechanical/P-320", inputs))
+    parts = out["pipe_friction_drop"] + out["fittings_drop"] + out["static_drop"]
+    assert out["total_pressure_drop"] == pytest.approx(parts, rel=1e-12)
+    straight = {k: v for k, v in inputs.items() if k not in ("fittings_k", "elevation_change")}
+    assert _values(api.run_calculation("mechanical/P-304", straight))["pressure_drop"] == pytest.approx(
+        out["pipe_friction_drop"], rel=1e-12
+    )
+    del inputs["roughness"]
+    result = api.run_calculation("mechanical/P-320", inputs)
+    assert result["status"] == "error" and result["error"]["code"] == "missing_input"

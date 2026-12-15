@@ -1,0 +1,75 @@
+calculation: mechanical/P-320
+cases:
+  - id: P-320-V1
+    title: Water line with fittings, rising 10 m
+    kind: hand_calculation
+    source: >-
+      50 m³/h of water at 20 °C in 100 m of 102.26 mm pipe (roughness 0.046 mm): pipe friction 26.299 kPa
+      (mechanical/P-304 case V2), dynamic pressure 998.2 x 1.69109²/2 = 1427.31 Pa. Fittings 5 x 1427.31 =
+      7.137 kPa. Static 998.2 x 9.80665 x 10 = 97.890 kPa. Total 131.325 kPa, or 131325/(998.2 x 9.80665) =
+      13.416 m of water.
+    inputs:
+      inside_diameter: {value: 102.26, unit: mm}
+      length: {value: 100, unit: m}
+      volumetric_flow: {value: 50, unit: m**3/h}
+      density: {value: 998.2, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.002, unit: mPa*s}
+      roughness: {value: 0.046, unit: mm}
+      fittings_k: 5
+      elevation_change: {value: 10, unit: m}
+    expect:
+      results:
+        total_pressure_drop: {value: 131.325, unit: kPa, rel_tol: 1.0e-4}
+        pipe_friction_drop: {value: 26.299, unit: kPa, rel_tol: 2.0e-4}
+        fittings_drop: {value: 7.1366, unit: kPa, rel_tol: 1.0e-4}
+        static_drop: {value: 97.890, unit: kPa, rel_tol: 1.0e-5}
+        total_head: {value: 13.4156, unit: m, rel_tol: 1.0e-4}
+  - id: P-320-V2
+    title: Laminar oil line, level, no fittings, equals the straight-pipe result
+    kind: cross_check
+    source: "With no fittings and no elevation change the total equals mechanical/P-304 case V1: 12.8 kPa."
+    inputs:
+      inside_diameter: {value: 50, unit: mm}
+      length: {value: 10, unit: m}
+      volumetric_flow: {value: 7.06858, unit: m**3/h}
+      density: {value: 900, unit: kg/m**3}
+      dynamic_viscosity: {value: 100, unit: mPa*s}
+      roughness: {value: 0.046, unit: mm}
+      fittings_k: 0
+      elevation_change: {value: 0, unit: m}
+    expect:
+      results:
+        total_pressure_drop: {value: 12.8, unit: kPa, rel_tol: 1.0e-5}
+        equivalent_k: {value: 28.4444, unit: "1", rel_tol: 1.0e-5}
+  - id: P-320-V3
+    title: Downhill line where the pressure rises
+    kind: boundary
+    source: >-
+      The same oil line falling 20 m: static part 900 x 9.80665 x (-20) = -176.520 kPa, friction 12.800 kPa,
+      total -163.720 kPa. A negative total means the outlet pressure is higher than the inlet pressure.
+    inputs:
+      inside_diameter: {value: 50, unit: mm}
+      length: {value: 10, unit: m}
+      volumetric_flow: {value: 7.06858, unit: m**3/h}
+      density: {value: 900, unit: kg/m**3}
+      dynamic_viscosity: {value: 100, unit: mPa*s}
+      roughness: {value: 0.046, unit: mm}
+      fittings_k: 0
+      elevation_change: {value: -20, unit: m}
+    expect:
+      warnings: [pressure_rises]
+      results:
+        total_pressure_drop: {value: -163.720, unit: kPa, rel_tol: 1.0e-5}
+        static_drop: {value: -176.520, unit: kPa, rel_tol: 1.0e-5}
+  - id: P-320-V4
+    title: Fittings K has no default
+    kind: reject
+    inputs:
+      inside_diameter: {value: 102.26, unit: mm}
+      length: {value: 100, unit: m}
+      volumetric_flow: {value: 50, unit: m**3/h}
+      density: {value: 998.2, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.002, unit: mPa*s}
+      roughness: {value: 0.046, unit: mm}
+      elevation_change: {value: 0, unit: m}
+    expect_error: missing_input

@@ -1,0 +1,74 @@
+calculation: mechanical/P-307
+cases:
+  - id: P-307-V1
+    title: 72 m³/h in 1000 m of 150 mm pipe, C = 120
+    kind: hand_calculation
+    source: >-
+      v = 0.02/(pi/4 x 0.15²) = 1.13177 m/s. R = d/4 = 0.0375 m; R^0.63 = 0.126369. 0.849 x 120 x 0.126369 =
+      12.8745. S = (1.13177/12.8745)^(1/0.54) = 0.087908^1.85185 = 0.011079. h_f = 11.079 m. The shortcut
+      10.67 L Q^1.852/(C^1.852 d^4.8704) gives 11.06 m.
+    inputs:
+      inside_diameter: {value: 150, unit: mm}
+      length: {value: 1000, unit: m}
+      volumetric_flow: {value: 72, unit: m**3/h}
+      c_factor: 120
+    expect:
+      results:
+        head_loss: {value: 11.079, unit: m, rel_tol: 2.0e-4}
+        velocity: {value: 1.13177, unit: m/s, rel_tol: 1.0e-5}
+        pressure_drop: {value: 108.45, unit: kPa, rel_tol: 2.0e-4}
+  - id: P-307-V2
+    title: Sprinkler-system form in US units
+    kind: cross_check
+    source: >-
+      Pressure-drop form used for sprinkler piping (NFPA 13, as quoted in the Wikipedia article
+      'Hazen–Williams equation'): p [psi/ft] = 4.52 Q^1.852/(C^1.852 d^4.8704) with Q in gpm and d in inches.
+      Q = 500, C = 120, d = 6.065: 4.52 x 99,440/(7090.6 x 6497.0) = 0.009757 psi/ft, 0.9757 psi per 100 ft.
+      The general form gives 0.9792 psi with water of 998.2 kg/m³, 0.4 % higher because of the rounded constants.
+    inputs:
+      inside_diameter: {value: 6.065, unit: inch}
+      length: {value: 100, unit: ft}
+      volumetric_flow: {value: 500, unit: gallon/minute}
+      c_factor: 120
+    expect:
+      results:
+        pressure_drop: {value: 0.9757, unit: psi, rel_tol: 1.0e-2}
+  - id: P-307-V3
+    title: C factor looked up for steel, a material with a range
+    kind: boundary
+    source: >-
+      Typical C for steel is 90 to 120; the lower value is used and a warning given. Head loss scales with
+      C^(-1/0.54): 11.079 x (120/90)^1.85185 = 11.079 x 1.70361 = 18.874 m.
+    inputs:
+      inside_diameter: {value: 150, unit: mm}
+      length: {value: 1000, unit: m}
+      volumetric_flow: {value: 72, unit: m**3/h}
+      material: steel
+    expect:
+      warnings: [c_factor_range]
+      results:
+        c_factor_used: {value: 90, unit: "1", rel_tol: 1.0e-12}
+        head_loss: {value: 18.874, unit: m, rel_tol: 2.0e-4}
+  - id: P-307-V4
+    title: Small bore and high velocity, outside the range of the formula
+    kind: boundary
+    source: >-
+      7 m³/h in a 25 mm PVC pipe (C = 150): v = 3.961 m/s. Both the diameter and the velocity warnings are
+      given. S = (3.96119/(0.849 x 150 x 0.00625^0.63))^(1/0.54) = 0.60313, so 6.0313 m in 10 m.
+    inputs:
+      inside_diameter: {value: 25, unit: mm}
+      length: {value: 10, unit: m}
+      volumetric_flow: {value: 7, unit: m**3/h}
+      material: pvc
+    expect:
+      warnings: [small_diameter, high_velocity]
+      results:
+        head_loss: {value: 6.0313, unit: m, rel_tol: 2.0e-4}
+  - id: P-307-V5
+    title: Neither C factor nor material given
+    kind: reject
+    inputs:
+      inside_diameter: {value: 150, unit: mm}
+      length: {value: 1000, unit: m}
+      volumetric_flow: {value: 72, unit: m**3/h}
+    expect_error: missing_input

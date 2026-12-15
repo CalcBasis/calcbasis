@@ -1,0 +1,69 @@
+calculation: mechanical/P-301
+cases:
+  - id: P-301-V1
+    title: Water-like fluid from kinematic viscosity, round numbers
+    kind: hand_calculation
+    source: "Re = v d / nu = 2 x 0.1 / 1e-6 = 200,000: turbulent (code 3)."
+    inputs:
+      velocity: {value: 2, unit: m/s}
+      inside_diameter: {value: 100, unit: mm}
+      kinematic_viscosity: {value: 1, unit: mm**2/s}
+    expect:
+      results:
+        reynolds_number: {value: 200000, unit: "1", rel_tol: 1.0e-12}
+        regime: {value: 3, unit: "1", rel_tol: 1.0e-12}
+  - id: P-301-V2
+    title: Water at 20 °C from density and dynamic viscosity
+    kind: hand_calculation
+    source: "Re = rho v d / mu = 998.2 x 2 x 0.1 / 1.002e-3 = 199.64 / 1.002e-3 = 199,241.5."
+    inputs:
+      velocity: {value: 2, unit: m/s}
+      inside_diameter: {value: 100, unit: mm}
+      density: {value: 998.2, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.002, unit: mPa*s}
+    expect:
+      results:
+        reynolds_number: {value: 199241.5, unit: "1", rel_tol: 1.0e-6}
+  - id: P-301-V3
+    title: Viscous oil in inch units is laminar
+    kind: hand_calculation
+    source: >-
+      v = 3 ft/s = 0.9144 m/s, d = 2 in = 0.0508 m, nu = 100 cSt = 1e-4 m²/s: Re = 0.9144 x 0.0508 / 1e-4 =
+      464.5: laminar (code 1).
+    inputs:
+      velocity: {value: 3, unit: ft/s}
+      inside_diameter: {value: 2, unit: inch}
+      kinematic_viscosity: {value: 100, unit: cSt}
+    expect:
+      results:
+        reynolds_number: {value: 464.5152, unit: "1", rel_tol: 1.0e-6}
+        regime: {value: 1, unit: "1", rel_tol: 1.0e-12}
+  - id: P-301-V4
+    title: Re of 3000 lies in the critical zone
+    kind: boundary
+    source: "Re = 0.03 x 0.1 / 1e-6 = 3000, between 2000 and 4000: code 2 with a warning."
+    inputs:
+      velocity: {value: 0.03, unit: m/s}
+      inside_diameter: {value: 100, unit: mm}
+      kinematic_viscosity: {value: 1, unit: mm**2/s}
+    expect:
+      warnings: [critical_zone]
+      results:
+        reynolds_number: {value: 3000, unit: "1", rel_tol: 1.0e-9}
+        regime: {value: 2, unit: "1", rel_tol: 1.0e-12}
+  - id: P-301-V5
+    title: No viscosity given
+    kind: reject
+    inputs:
+      velocity: {value: 1, unit: m/s}
+      inside_diameter: {value: 50, unit: mm}
+    expect_error: missing_input
+  - id: P-301-V6
+    title: Both viscosities given
+    kind: reject
+    inputs:
+      velocity: {value: 1, unit: m/s}
+      inside_diameter: {value: 50, unit: mm}
+      kinematic_viscosity: {value: 1, unit: mm**2/s}
+      dynamic_viscosity: {value: 1, unit: mPa*s}
+    expect_error: invalid_value

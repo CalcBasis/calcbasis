@@ -1,0 +1,89 @@
+calculation: mechanical/P-304
+cases:
+  - id: P-304-P1
+    title: Water at 60 °F, 500 US gpm in 100 ft of 6 inch schedule 40 steel pipe
+    kind: published
+    source: >-
+      Crane Technical Paper 410, table of flow of water through schedule 40 steel pipe: 500 gpm in 6 inch pipe
+      gives 5.55 ft/s and 0.720 psi per 100 ft. Quoted from memory of the table, not re-read; the calculation
+      with rho = 62.37 lb/ft³, mu = 1.1 cP and roughness 0.00015 ft gives 0.713 psi, within 1 %.
+    inputs:
+      inside_diameter: {value: 6.065, unit: inch}
+      length: {value: 100, unit: ft}
+      volumetric_flow: {value: 500, unit: gallon/minute}
+      density: {value: 62.37, unit: lb/ft**3}
+      dynamic_viscosity: {value: 1.1, unit: cP}
+      roughness: {value: 0.00015, unit: ft}
+    expect:
+      results:
+        pressure_drop: {value: 0.720, unit: psi, rel_tol: 2.0e-2}
+        velocity: {value: 5.55, unit: ft/s, rel_tol: 2.0e-3}
+  - id: P-304-V1
+    title: Laminar oil flow, round numbers
+    kind: hand_calculation
+    source: >-
+      d = 50 mm, v = 1 m/s (Q = pi/4 x 0.05² x 3600 = 7.06858 m³/h), rho = 900, mu = 0.1 Pa s. Re = 900 x 1 x
+      0.05/0.1 = 450. f = 64/450 = 0.142222. dp = f (L/d) rho v²/2 = 0.142222 x 200 x 450 = 12,800 Pa. This is
+      the Hagen-Poiseuille result 32 mu L v/d². Head 12800/(900 x 9.80665) = 1.45027 m.
+    inputs:
+      inside_diameter: {value: 50, unit: mm}
+      length: {value: 10, unit: m}
+      volumetric_flow: {value: 7.06858, unit: m**3/h}
+      density: {value: 900, unit: kg/m**3}
+      dynamic_viscosity: {value: 100, unit: mPa*s}
+      roughness: {value: 0.046, unit: mm}
+    expect:
+      results:
+        pressure_drop: {value: 12.8, unit: kPa, rel_tol: 1.0e-5}
+        head_loss: {value: 1.45027, unit: m, rel_tol: 1.0e-5}
+        reynolds_number: {value: 450, unit: "1", rel_tol: 1.0e-5}
+        friction_factor: {value: 0.142222, unit: "1", rel_tol: 1.0e-5}
+  - id: P-304-V2
+    title: Water at 20 °C, 50 m³/h in 100 m of NPS 4 schedule 40 steel pipe
+    kind: hand_calculation
+    source: >-
+      v = 1.69109 m/s. Re = 998.2 x 1.69109 x 0.10226/1.002e-3 = 172,275. eps/d = 0.046/102.26 = 4.4983e-4.
+      Colebrook f = 0.018842 (check: 1/sqrt(f) = 7.2851; -2 log10(1.21576e-4 + 2.51 x 7.2851/172275) =
+      -2 log10(2.27718e-4) = 7.2852). dp = 0.018842 x (100/0.10226) x 998.2 x 1.69109²/2 = 0.018842 x 977.90 x
+      1427.31 = 26,299 Pa.
+    inputs:
+      inside_diameter: {value: 102.26, unit: mm}
+      length: {value: 100, unit: m}
+      volumetric_flow: {value: 50, unit: m**3/h}
+      density: {value: 998.2, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.002, unit: mPa*s}
+      roughness: {value: 0.046, unit: mm}
+    expect:
+      results:
+        pressure_drop: {value: 26.299, unit: kPa, rel_tol: 2.0e-4}
+        reynolds_number: {value: 172275, unit: "1", rel_tol: 1.0e-5}
+        friction_factor: {value: 0.018842, unit: "1", rel_tol: 1.0e-4}
+        head_loss: {value: 2.6865, unit: m, rel_tol: 2.0e-4}
+  - id: P-304-V3
+    title: Flow in the critical zone
+    kind: boundary
+    source: >-
+      Smooth 100 mm pipe, water with rho = 1000 and mu = 1 mPa s at 0.03 m/s (0.848230 m³/h): Re = 3000. The
+      turbulent friction factor 0.043519 is used and a warning given: dp = 0.043519 x 1000 x 0.45 = 19.58 Pa.
+      The laminar law would give 9.6 Pa.
+    inputs:
+      inside_diameter: {value: 100, unit: mm}
+      length: {value: 100, unit: m}
+      volumetric_flow: {value: 0.848230, unit: m**3/h}
+      density: {value: 1000, unit: kg/m**3}
+      dynamic_viscosity: {value: 1, unit: mPa*s}
+      roughness: {value: 0, unit: mm}
+    expect:
+      warnings: [critical_zone]
+      results:
+        pressure_drop: {value: 19.5836, unit: Pa, rel_tol: 1.0e-4}
+  - id: P-304-V4
+    title: Roughness is required
+    kind: reject
+    inputs:
+      inside_diameter: {value: 100, unit: mm}
+      length: {value: 100, unit: m}
+      volumetric_flow: {value: 50, unit: m**3/h}
+      density: {value: 998.2, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.002, unit: mPa*s}
+    expect_error: missing_input

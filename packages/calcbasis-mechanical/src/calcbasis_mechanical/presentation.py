@@ -27,6 +27,11 @@ GROUPS = {
         "description": "Pipe dimensions by size and schedule, section properties and weights, wall roughness, "
         "and the fluid properties that piping calculations start from.",
     },
+    "liquid-flow": {
+        "name": "Liquid flow and pressure drop",
+        "description": "Velocity and Reynolds number, friction factor, pressure drop in straight pipe and through "
+        "fittings, and the flow or pipe size that a given pressure drop allows.",
+    },
 }
 
 # Symbols whose plain-text form does not follow the base_subscript pattern.
@@ -46,6 +51,13 @@ SYMBOLS = {
     "t8/5": r"t_{8/5}",
     "αA": r"\alpha_A",
     "ΔF": r"\Delta F",
+    "Δp": r"\Delta p",
+    "Δp_f": r"\Delta p_f",
+    "Δp_K": r"\Delta p_K",
+    "Δp_z": r"\Delta p_z",
+    "Δp_allow": r"\Delta p_{\mathrm{allow}}",
+    "Δz": r"\Delta z",
+    "ṁ": r"\dot{m}",
     "x̄": r"\bar{x}",
     "ȳ": r"\bar{y}",
     "σ⊥": r"\sigma_{\perp}",
@@ -1278,6 +1290,140 @@ PIPING = {
             r"3.06\times10^{-6}(20 - t)^2 + 2.55\times10^{-8}(20 - t)^3\right]",
             r"\nu = \frac{\mu}{\rho}",
             r"p_v = \left[\frac{2C}{-B + \sqrt{B^2 - 4AC}}\right]^4\ \text{MPa}",
+        ],
+    },
+    "mechanical/P-301": {
+        "group": "liquid-flow",
+        "slug": "p-301-reynolds-number",
+        "guidance": (
+            "Use this to find the Reynolds number and whether pipe flow is laminar or turbulent before choosing a "
+            "friction formula. Give the kinematic viscosity, or the dynamic viscosity together with the density. "
+            "Between 2000 and 4000 the regime is uncertain and a warning is returned."
+        ),
+        "formulas_latex": [
+            r"Re = \frac{\rho\,v\,d}{\mu} = \frac{v\,d}{\nu}",
+            r"\text{laminar: } Re < 2000;\quad \text{critical zone: } 2000 \le Re \le 4000;\quad "
+            r"\text{turbulent: } Re > 4000",
+        ],
+    },
+    "mechanical/P-302": {
+        "group": "liquid-flow",
+        "slug": "p-302-flow-velocity-diameter",
+        "guidance": (
+            "Use this to convert between flow rate, velocity and pipe bore. Give exactly two of the three and "
+            "the third is returned. The flow can be a volume flow or a mass flow with the density. A bore "
+            "solved for is exact; round up to a standard size with mechanical/P-101."
+        ),
+        "formulas_latex": [
+            r"A = \frac{\pi d^2}{4}",
+            r"Q = v\,A",
+            r"\dot m = \rho\,Q",
+            r"d = \sqrt{\frac{4Q}{\pi v}}",
+        ],
+    },
+    "mechanical/P-303": {
+        "group": "liquid-flow",
+        "slug": "p-303-friction-factor",
+        "guidance": (
+            "Use this for the Darcy friction factor from the Reynolds number and relative roughness. The default "
+            "is the Colebrook equation; choose an explicit formula only to match another calculation. The result "
+            "is the Darcy factor, four times the Fanning factor: check which one your pressure-drop formula uses."
+        ),
+        "formulas_latex": [
+            r"f = \frac{64}{Re} \quad (Re < 2000)",
+            r"\frac{1}{\sqrt f} = -2\log_{10}\!\left(\frac{\varepsilon}{3.7\,d} + \frac{2.51}{Re\sqrt f}\right)",
+            r"f = 8\left[\left(\frac{8}{Re}\right)^{12} + (A + B)^{-3/2}\right]^{1/12},\ "
+            r"A = \left[2.457\ln\frac{1}{(7/Re)^{0.9} + 0.27\,\varepsilon/d}\right]^{16},\ "
+            r"B = \left(\frac{37530}{Re}\right)^{16}",
+            r"f = \frac{0.25}{\left[\log_{10}\!\left(\frac{\varepsilon}{3.7\,d} + \frac{5.74}{Re^{0.9}}\right)\right]^2}",
+            r"\frac{1}{\sqrt f} = -1.8\log_{10}\!\left[\left(\frac{\varepsilon}{3.7\,d}\right)^{1.11} + "
+            r"\frac{6.9}{Re}\right]",
+            r"f = \left[A - \frac{(B - A)^2}{C - 2B + A}\right]^{-2},\ "
+            r"A = -2\log_{10}\!\left(\frac{\varepsilon}{3.7\,d} + \frac{12}{Re}\right),\ "
+            r"B = -2\log_{10}\!\left(\frac{\varepsilon}{3.7\,d} + \frac{2.51A}{Re}\right),\ "
+            r"C = -2\log_{10}\!\left(\frac{\varepsilon}{3.7\,d} + \frac{2.51B}{Re}\right)",
+            r"f_F = \frac{f}{4}",
+        ],
+    },
+    "mechanical/P-304": {
+        "group": "liquid-flow",
+        "slug": "p-304-darcy-weisbach-pressure-drop",
+        "guidance": (
+            "Use this for the friction pressure drop of a liquid in a straight pipe when you know the flow. It "
+            "works out the velocity, Reynolds number and friction factor itself. Roughness, density and viscosity "
+            "must be given; there are no defaults. For fittings and elevation use mechanical/P-320."
+        ),
+        "formulas_latex": [
+            r"v = \frac{4Q}{\pi d^2}",
+            r"Re = \frac{\rho\,v\,d}{\mu}",
+            r"f = \frac{64}{Re}\ (Re < 2000),\ \text{else } f(Re,\ \varepsilon/d)",
+            r"\Delta p = f\,\frac{L}{d}\,\frac{\rho v^2}{2}",
+            r"h_f = \frac{\Delta p}{\rho g}",
+        ],
+    },
+    "mechanical/P-305": {
+        "group": "liquid-flow",
+        "slug": "p-305-flow-from-pressure-drop",
+        "guidance": (
+            "Use this when the pressure drop is fixed (a head tank, a pump at a known duty, an allowable loss) "
+            "and you need the flow a pipe will pass. The pressure drop must be the friction part in straight "
+            "pipe only. No iteration is involved, so the answer is exact for the Colebrook equation."
+        ),
+        "formulas_latex": [
+            r"v = \frac{\Delta p\,d^2}{32\,\mu L} \quad (\text{laminar})",
+            r"v\sqrt f = \sqrt{\frac{2\,\Delta p\,d}{\rho L}}",
+            r"v = -2\sqrt{\frac{2\,\Delta p\,d}{\rho L}}\,\log_{10}\!\left(\frac{\varepsilon}{3.7\,d} + "
+            r"\frac{2.51\,\mu}{\rho\,d\sqrt{2\,\Delta p\,d/(\rho L)}}\right)",
+            r"Q = \frac{\pi d^2}{4}\,v",
+        ],
+    },
+    "mechanical/P-306": {
+        "group": "liquid-flow",
+        "slug": "p-306-diameter-for-pressure-drop",
+        "guidance": (
+            "Use this to size a line: it returns the smallest bore that passes the flow within the allowable "
+            "friction pressure drop. The result is an exact bore, not a pipe size, so pick the next standard "
+            "size above it (mechanical/P-101) and confirm with mechanical/P-304. Check the velocity against the "
+            "limits for the service."
+        ),
+        "formulas_latex": [
+            r"\Delta p(d) = f\,\frac{L}{d}\,\frac{\rho v^2}{2},\quad v = \frac{4Q}{\pi d^2}",
+            r"f = \frac{64}{Re}\ (Re < 2000),\ \text{else}\ \frac{1}{\sqrt f} = "
+            r"-2\log_{10}\!\left(\frac{\varepsilon}{3.7\,d} + \frac{2.51}{Re\sqrt f}\right)",
+            r"\Delta p(d) = \Delta p_{allow}",
+        ],
+    },
+    "mechanical/P-307": {
+        "group": "liquid-flow",
+        "slug": "p-307-hazen-williams",
+        "guidance": (
+            "Use this for water mains, irrigation and fire sprinkler piping where the Hazen-Williams formula is "
+            "the convention. Give the C factor, or the pipe material for a typical value. It is valid for water "
+            "near room temperature only; for anything else use mechanical/P-304."
+        ),
+        "formulas_latex": [
+            r"v = \frac{4Q}{\pi d^2}",
+            r"v = 0.849\,C\left(\frac{d}{4}\right)^{0.63} S^{0.54}",
+            r"h_f = S\,L = L\left[\frac{v}{0.849\,C\,(d/4)^{0.63}}\right]^{1/0.54}",
+            r"\Delta p = \rho\,g\,h_f",
+        ],
+    },
+    "mechanical/P-320": {
+        "group": "liquid-flow",
+        "slug": "p-320-line-pressure-drop",
+        "guidance": (
+            "Use this for the pressure a pump or upstream vessel must supply to push a liquid through one line: "
+            "pipe friction, fittings and the height difference together. Add up the K values of the fittings "
+            "first and include K = 1 for discharge into a tank. Elevation is the outlet height minus the inlet "
+            "height. For a line with several pipe sizes run each size separately."
+        ),
+        "formulas_latex": [
+            r"v = \frac{4Q}{\pi d^2}",
+            r"\Delta p_f = f\,\frac{L}{d}\,\frac{\rho v^2}{2}",
+            r"\Delta p_K = \Sigma K\,\frac{\rho v^2}{2}",
+            r"\Delta p_z = \rho\,g\,\Delta z",
+            r"\Delta p = \Delta p_f + \Delta p_K + \Delta p_z",
+            r"H = \frac{\Delta p}{\rho g}",
         ],
     },
 }
