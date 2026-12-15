@@ -47,6 +47,7 @@ export default {
   scope: {
     title: 'Starting with mechanical engineering and manufacturing',
     link: (n: number, name: string) => `${n} calculations: ${name}`,
+    total: (n: number, name: string) => `All ${n} calculations →`,
     all: (n: number) => `Browse all ${n} calculations`,
     items: [
       { icon: 'bolt', title: 'Threaded fasteners', text: 'Thread geometry, torque–preload and bolt stress are implemented and run against verification cases. Not released yet.', group: 'bolted-joints' },

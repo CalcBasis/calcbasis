@@ -11,9 +11,17 @@ const name = monthName(month);
 const i = months.indexOf(month);
 const newer = months[i - 1];
 const older = months[i + 1];
+const site = Astro.site!;
+const graph = [{
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { name: 'Changelog', item: new URL('/changelog/', site).href },
+    { name, item: new URL(monthUrl(month), site).href },
+  ].map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })),
+}];
 const description = `Every change to a CalcBasis calculation in ${name}: ${monthCount(month)} entries, with what changed, why, and the issue or pull request behind it.`;
 ---
-<Base title={`Changelog, ${name} | CalcBasis`} description={description} path={monthUrl(month)} graph={[]} modified={days[0]?.date}>
+<Base title={`Changelog, ${name} | CalcBasis`} description={description} path={monthUrl(month)} graph={graph} modified={days[0]?.date}>
   <Crumbs items={[{ name: 'Changelog', href: '/changelog/' }, { name }]} />
   <h1 class="calc-title">Changelog, {name}</h1>
   <p class="calc-lead">{monthCount(month)} entries on {days.length} {days.length === 1 ? 'day' : 'days'}. The <a href="/changelog/">changelog</a> explains each kind of entry.</p>

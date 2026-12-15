@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import Crumbs from '../../../components/calc/Crumbs.astro';
 import CalcTable from '../../../components/calc/CalcTable.astro';
 import CalcPage from '../../../components/calc/CalcPage.astro';
-import { calculations, groups, DOMAINS, domainOf, isOpen, domains, groupsOf, inGroup, groupUrl, linkIds, hasPage, type Calculation } from '../../../lib/catalog';
+import { calculations, groups, DOMAINS, domainOf, isOpen, domains, groupsOf, inGroup, groupUrl, linkIds, hasPage, type Calculation, brandTitle, clip } from '../../../lib/catalog';
 
 export function getStaticPaths() {
   const groupPages = domains().flatMap((domain) =>
@@ -29,7 +29,7 @@ const graph = group ? [{
 }] : [];
 ---
 {calc ? <CalcPage calc={calc} /> : (
-  <Base title={`${g!.name}: calculations | CalcBasis`} description={g!.description} path={path} graph={graph}>
+  <Base title={brandTitle(`${g!.name}: calculations`)} description={clip(g!.description)} path={path} graph={graph}>
     <Crumbs items={[{ name: 'Calculations', href: '/calculations/' }, { name: DOMAINS[domain].name, href: `/calculations/${domain}/` }, { name: g!.name }]} />
     <h1 class="calc-title">{g!.name}</h1>
     <p class="calc-lead">{g!.description}</p>
