@@ -1314,7 +1314,7 @@ Related: `mechanical/B-01`, `mechanical/B-12`, `mechanical/B-18`, `mechanical/B-
 
 **History**
 
-- 2026-12-15 · 1.1.0 · change · The slip resistance is now reduced for the tension in the bolt: F_s,Rd = k_s · n_f · μ · (F_p,C − 0.8 · F_t,Ed) / γ_M3.
+- 2026-12-15 · 1.1.0 · change · The slip resistance is now reduced for the tension in the bolt: F_s,Rd = k_s · n_f · μ · (F_p,C − 0.8 · F_t,Ed) / γ_M3. ([#101](https://github.com/CalcBasis/calcbasis/pull/101))
 - 2026-12-14 · 1.0.0 · added · First release. ([#22](https://github.com/CalcBasis/calcbasis/pull/22))
 
 ## mechanical/B-20
@@ -2630,7 +2630,7 @@ Related: `mechanical/B-01`, `mechanical/B-07`, `mechanical/B-27`
 
 **History**
 
-- 2026-12-15 · 1.0.1 · correction · Pitch diameter tolerance of internal threads in grades 4, 5, 7 and 8 now uses the multiples the standard gives: 0.85, 1.06, 1.7 and 2.12 times T_d2(6).
+- 2026-12-15 · 1.0.1 · correction · Pitch diameter tolerance of internal threads in grades 4, 5, 7 and 8 now uses the multiples the standard gives: 0.85, 1.06, 1.7 and 2.12 times T_d2(6). ([#101](https://github.com/CalcBasis/calcbasis/pull/101))
 - 2026-12-15 · 1.0.0 · added · First release. ([#35](https://github.com/CalcBasis/calcbasis/pull/35))
 
 ## mechanical/B-58

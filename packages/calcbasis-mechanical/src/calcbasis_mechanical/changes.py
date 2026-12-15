@@ -72,6 +72,7 @@ CATALOG_CHANGES = {
             "effect_on_results": "slip_resistance is lower when tension_force is given, by the share "
             "0.8 · F_t,Ed / F_p,C; it is zero, with a warning, when the tension reaches F_p,C / 0.8. Unchanged "
             "without tension_force. Shear and tension resistances are unchanged.",
+            "pr": 101,
         },
     ],
     "mechanical/B-20": [
@@ -156,6 +157,7 @@ CATALOG_CHANGES = {
             "in grades 4 and 5, 3 % in grade 7 and 0.4 % in grade 8 (a few micrometres). Grade 6 and all external "
             "threads are unchanged.",
             "erratum": "E-0005",
+            "pr": 101,
             "reported_by": "Found in our own review against published ISO 965-1 table values",
         },
     ],

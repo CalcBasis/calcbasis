@@ -1531,7 +1531,7 @@
       "group": "bolted-joints",
       "slug": "b-05-bolt-working-stress",
       "guidance": "Use this after the preload is known, to check the bolt under an external axial load: bolt force, tensile stress, safety against yield, and the stress during tightening when the thread torque is given. The share of the load taken by the bolt is an input; mechanical/B-04 calculates it. For shear loads use mechanical/B-12, and for tension with shear mechanical/B-18.",
-      "updated": "2026-12-15T14:06:49+00:00",
+      "updated": "2026-12-15T14:08:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -3088,7 +3088,7 @@
       "group": "bolted-joints",
       "slug": "b-16-tightening-stress",
       "guidance": "Use this to find how highly a bolt is stressed while it is being tightened, when tension and thread torsion act together, and the largest preload that keeps it below a chosen share of the yield strength. Use it to set a target preload. For the bolt under the working load afterwards use mechanical/B-05.",
-      "updated": "2026-12-15T14:06:49+00:00",
+      "updated": "2026-12-15T14:08:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -3791,7 +3791,7 @@
       "group": "bolted-joints",
       "slug": "b-19-eurocode-bolt-resistance",
       "guidance": "Use this for a bolt in a steel structure designed to Eurocode 3: design resistance in shear and in tension, slip resistance of a preloaded joint, and the combined check. It does not check the plate; bearing and hole spacing are in mechanical/B-21. For machine design with allowable stresses use mechanical/B-12 and B-18.",
-      "updated": "2026-12-15T14:06:49+00:00",
+      "updated": "2026-12-15T14:08:22+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -3800,7 +3800,13 @@
           "summary": "The slip resistance is now reduced for the tension in the bolt: F_s,Rd = k_s · n_f · μ · (F_p,C − 0.8 · F_t,Ed) / γ_M3.",
           "reason": "With slip_factor and tension_force both given, the slip resistance was returned for a bolt without tension, which is too high. The limitation said so, but the number could be read as valid for the forces given.",
           "effect_on_results": "slip_resistance is lower when tension_force is given, by the share 0.8 · F_t,Ed / F_p,C; it is zero, with a warning, when the tension reaches F_p,C / 0.8. Unchanged without tension_force. Shear and tension resistances are unchanged.",
-          "references": []
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 101,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/101"
+            }
+          ]
         },
         {
           "version": "1.0.0",
@@ -8802,7 +8808,7 @@
       "group": "bolted-joints",
       "slug": "b-57-thread-tolerances",
       "guidance": "Use this to turn a thread tolerance class such as 6g or 6H into numbers: the allowance, the tolerances and the largest and smallest pitch and crest diameters of an ISO metric thread. It calculates from the formulas behind ISO 965-1, so values can differ from the rounded tables by a few micrometres; use the standard itself for gauges and drawings.",
-      "updated": "2026-12-15T14:06:49+00:00",
+      "updated": "2026-12-15T14:08:22+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -8813,7 +8819,13 @@
           "effect_on_results": "T_D2 and the upper pitch diameter limit of internal threads grow by about 2 % in grades 4 and 5, 3 % in grade 7 and 0.4 % in grade 8 (a few micrometres). Grade 6 and all external threads are unchanged.",
           "erratum": "E-0005",
           "reported_by": "Found in our own review against published ISO 965-1 table values",
-          "references": []
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 101,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/101"
+            }
+          ]
         },
         {
           "version": "1.0.0",
