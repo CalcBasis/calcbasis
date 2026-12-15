@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 184,
+    "available": 187,
     "hosted": 24,
     "planned": 0
   },
@@ -11048,7 +11048,7 @@
       "group": "pipe-data",
       "slug": "p-123-steam-properties-if97",
       "guidance": "Use this as a steam table. Give pressure and temperature for water or superheated steam, or just one of them for saturated steam and condensate, with a dryness fraction for wet steam. Pressures are absolute.",
-      "updated": "2026-12-15T11:45:03+00:00",
+      "updated": "2026-12-15T11:47:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -22659,6 +22659,420 @@
       "featured_case": "P-401-V1"
     },
     {
+      "id": "mechanical/P-402",
+      "name": "Gas compressibility factor Z (Standing-Katz fit)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Compressibility factor Z of natural gas at a pressure and temperature, from the Dranchuk and Abou-Kassem fit of the Standing-Katz chart. Pseudo-critical properties come from the gas gravity (Sutton) or are given directly. The explicit Papay estimate is shown as a hand check.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pressure",
+          "description": "Absolute pressure of the gas at flowing conditions (gauge pressure plus atmospheric pressure).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "temperature",
+          "description": "Gas temperature at flowing conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "specific_gravity",
+          "description": "Gas gravity relative to air (molar mass over 28.96). Give this to get the pseudo-critical properties from Sutton's correlation for hydrocarbon gas mixtures.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.57,
+            "soft_max": 1.68,
+            "unit": "1",
+            "reason": "Sutton's correlation was fitted to gases with gravity between 0.57 and 1.68."
+          },
+          "symbol_latex": "\\gamma_{g}"
+        },
+        {
+          "name": "pseudo_critical_pressure",
+          "description": "Pseudo-critical pressure (absolute) of the gas mixture, or the critical pressure of a pure gas. Give this with pseudo_critical_temperature instead of specific_gravity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_pc",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{pc}"
+        },
+        {
+          "name": "pseudo_critical_temperature",
+          "description": "Pseudo-critical temperature (absolute) of the gas mixture, or the critical temperature of a pure gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_pc",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "K"
+          },
+          "symbol_latex": "T_{pc}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "compressibility_factor",
+          "description": "Compressibility factor at the given conditions.",
+          "unit": "1",
+          "symbol": "Z",
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "reduced_pressure",
+          "description": "Pressure over pseudo-critical pressure.",
+          "unit": "1",
+          "symbol": "p_pr",
+          "symbol_latex": "p_{pr}"
+        },
+        {
+          "name": "reduced_temperature",
+          "description": "Absolute temperature over pseudo-critical temperature.",
+          "unit": "1",
+          "symbol": "T_pr",
+          "symbol_latex": "T_{pr}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "papay_compressibility_factor",
+          "description": "Explicit Papay estimate, shown for T_pr ≥ 1.2 and p_pr ≤ 5 as a hand check.",
+          "unit": "1",
+          "symbol": "Z_Papay",
+          "symbol_latex": "Z_\\mathrm{Papay}"
+        },
+        {
+          "name": "pseudo_critical_pressure_used",
+          "description": "Pseudo-critical pressure used.",
+          "unit": "kPa"
+        },
+        {
+          "name": "pseudo_critical_temperature_used",
+          "description": "Pseudo-critical temperature used.",
+          "unit": "K"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "p_pr = p/p_pc;  T_pr = T/T_pc",
+          "latex": "p_{pr} = \\frac{p}{p_{pc}}, \\qquad T_{pr} = \\frac{T}{T_{pc}}"
+        },
+        {
+          "text": "p_pc = 756.8 − 131.0·γ_g − 3.6·γ_g² (psia);  T_pc = 169.2 + 349.5·γ_g − 74.0·γ_g² (°R)",
+          "latex": "p_{pc} = 756.8 - 131.0\\,\\gamma_g - 3.6\\,\\gamma_g^2 \\ \\text{(psia)}, \\qquad T_{pc} = 169.2 + 349.5\\,\\gamma_g - 74.0\\,\\gamma_g^2 \\ (^\\circ\\mathrm{R})"
+        },
+        {
+          "text": "Z = 1 + (A1 + A2/T_pr + A3/T_pr³ + A4/T_pr⁴ + A5/T_pr⁵)·ρ_r + (A6 + A7/T_pr + A8/T_pr²)·ρ_r² − A9·(A7/T_pr + A8/T_pr²)·ρ_r⁵ + A10·(1 + A11·ρ_r²)·(ρ_r²/T_pr³)·exp(−A11·ρ_r²)",
+          "latex": "Z = 1 + \\left(A_1 + \\frac{A_2}{T_{pr}} + \\frac{A_3}{T_{pr}^3} + \\frac{A_4}{T_{pr}^4} + \\frac{A_5}{T_{pr}^5}\\right)\\rho_r + \\left(A_6 + \\frac{A_7}{T_{pr}} + \\frac{A_8}{T_{pr}^2}\\right)\\rho_r^2 - A_9\\left(\\frac{A_7}{T_{pr}} + \\frac{A_8}{T_{pr}^2}\\right)\\rho_r^5 + A_{10}\\left(1 + A_{11}\\rho_r^2\\right)\\frac{\\rho_r^2}{T_{pr}^3}\\,e^{-A_{11}\\rho_r^2}"
+        },
+        {
+          "text": "ρ_r = 0.27·p_pr/(Z·T_pr)",
+          "latex": "\\rho_r = \\frac{0.27\\,p_{pr}}{Z\\,T_{pr}}"
+        },
+        {
+          "text": "Z_Papay = 1 − 3.52·p_pr/10^(0.9813·T_pr) + 0.274·p_pr²/10^(0.8157·T_pr)",
+          "latex": "Z_\\mathrm{Papay} = 1 - \\frac{3.52\\,p_{pr}}{10^{0.9813\\,T_{pr}}} + \\frac{0.274\\,p_{pr}^2}{10^{0.8157\\,T_{pr}}}"
+        }
+      ],
+      "assumptions": [
+        "Corresponding states: Z depends only on the reduced pressure and temperature.",
+        "Sweet hydrocarbon gas when the gravity route is used."
+      ],
+      "limitations": [
+        "No correction for hydrogen sulphide, carbon dioxide or nitrogen. For sour or inert-rich gas correct the pseudo-critical properties first (for example Wichert-Aziz) and give them directly.",
+        "Fitted range 1.0 ≤ T_pr ≤ 3.0 and p_pr ≤ 30; outside it no result is returned.",
+        "The Standing-Katz chart describes light hydrocarbon mixtures. For hydrogen, helium, steam, ammonia or refrigerants use a fluid-specific equation of state."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Dranchuk, P.M. and Abou-Kassem, J.H., Calculation of Z Factors for Natural Gases Using Equations of State, Journal of Canadian Petroleum Technology 14(3), 1975",
+          "license_status": "method_cited",
+          "url": "https://rdrr.io/cran/zFactor/src/R/Dranchuk-AbouKassem.R",
+          "note": "Eleven-constant equation of state fitted to the Standing-Katz chart; stated range 1.0 ≤ T_pr ≤ 3.0 and 0.2 ≤ p_pr ≤ 30. The paper was not read: the equation and the constants were taken from memory and then compared, constant by constant, with two independent open implementations (the zFactor R package and the GasCompressibility-py documentation), which agree."
+        },
+        {
+          "title": "Sutton, R.P., Compressibility Factors for High-Molecular-Weight Reservoir Gases, SPE 14265, 1985",
+          "license_status": "method_cited",
+          "url": "https://www.ipt.ntnu.no/~curtis/courses/PVT-Flow/2017-TPG4145/e-notes/Gas-PVT/Ex-2.pdf",
+          "note": "Pseudo-critical properties from gas gravity: p_pc = 756.8 − 131.0·γ − 3.6·γ² psia, T_pc = 169.2 + 349.5·γ − 74.0·γ² °R, for 0.57 < γ < 1.68. The paper was not read; the two formulas were checked against course notes (NTNU, Whitson) that quote them with a worked example (γ = 0.65 gives 365 °R and 670 psia)."
+        },
+        {
+          "title": "Papay, J., explicit fit of the Standing-Katz chart (1968), as quoted in petroleum engineering texts",
+          "license_status": "method_cited",
+          "note": "Z = 1 − 3.52·p_pr/10^(0.9813·T_pr) + 0.274·p_pr²/10^(0.8157·T_pr). Quoted from memory; neither the original nor a secondary source was read for it. It is shown only as a hand check, only for T_pr ≥ 1.2 and p_pr ≤ 5, and a warning is raised when it is more than 5 % away from the main result."
+        }
+      ],
+      "related": [
+        "mechanical/P-401",
+        "mechanical/P-403",
+        "mechanical/P-409"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-402.yaml"
+      },
+      "group": "gas-steam-flow",
+      "slug": "p-402-gas-compressibility-factor",
+      "guidance": "Use this for the compressibility factor Z of natural gas or another light hydrocarbon gas, to feed density, flow and pressure-drop calculations (P-401, P-405, P-409). Give the gas gravity, or the pseudo-critical pressure and temperature when you have a composition or the gas is sour. Not for steam, hydrogen, ammonia or refrigerants.",
+      "updated": "2026-12-15T11:55:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-402-V1"
+    },
+    {
+      "id": "mechanical/P-403",
+      "name": "Gas viscosity (Sutherland, Lee-Gonzalez-Eakin)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Dynamic viscosity of a gas at a temperature: Sutherland's law from a known reference point for any low-pressure gas, or the Lee-Gonzalez-Eakin correlation for natural gas at pressure, from molar mass and density.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "temperature",
+          "description": "Gas temperature at flowing conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "method",
+          "description": "sutherland: any gas at low pressure, from one known viscosity and the Sutherland constant. lee_gonzalez_eakin: hydrocarbon natural gas at pressure, from molar mass and density. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "sutherland",
+            "lee_gonzalez_eakin"
+          ]
+        },
+        {
+          "name": "reference_viscosity",
+          "description": "Sutherland: known dynamic viscosity of the gas at the reference temperature (air: 0.017894 mPa·s at 15 °C, U.S. Standard Atmosphere 1976).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_0",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{0}"
+        },
+        {
+          "name": "reference_temperature",
+          "description": "Sutherland: temperature at which the reference viscosity holds.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{0}"
+        },
+        {
+          "name": "sutherland_constant",
+          "description": "Sutherland constant of the gas (air: 110.4 K, U.S. Standard Atmosphere 1976). Take it from the same source as the reference viscosity. No default.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "K"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Lee-Gonzalez-Eakin: molar mass of the gas (28.96 times the gas gravity).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 16.0,
+            "soft_max": 50.0,
+            "unit": "g/mol",
+            "reason": "the correlation was fitted to natural gases, methane and heavier."
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "density",
+          "description": "Gas density at flowing conditions (mechanical/P-401 with Z from mechanical/P-402). Needed for lee_gonzalez_eakin; with sutherland it is optional and only gives the kinematic viscosity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "dynamic_viscosity",
+          "description": "Dynamic viscosity of the gas.",
+          "unit": "mPa*s",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "kinematic_viscosity",
+          "description": "Dynamic viscosity over density, when a density is given.",
+          "unit": "mm**2/s",
+          "symbol": "ν",
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "μ = μ_0·(T/T_0)^1.5·(T_0 + S)/(T + S)",
+          "latex": "\\mu = \\mu_0\\left(\\frac{T}{T_0}\\right)^{1.5}\\frac{T_0 + S}{T + S}"
+        },
+        {
+          "text": "μ = 10⁻⁴·K·exp(X·ρ^Y)  (mPa·s; T in °R, ρ in g/cm³)",
+          "latex": "\\mu = 10^{-4}\\,K\\,\\exp\\!\\left(X\\,\\rho^{\\,Y}\\right) \\quad (\\text{mPa·s};\\ T\\ \\text{in}\\ ^\\circ\\mathrm{R},\\ \\rho\\ \\text{in g/cm}^3)"
+        },
+        {
+          "text": "K = (9.379 + 0.01607·M)·T^1.5/(209.2 + 19.26·M + T)",
+          "latex": "K = \\frac{(9.379 + 0.01607\\,M)\\,T^{1.5}}{209.2 + 19.26\\,M + T}"
+        },
+        {
+          "text": "X = 3.448 + 986.4/T + 0.01009·M;  Y = 2.447 − 0.2224·X",
+          "latex": "X = 3.448 + \\frac{986.4}{T} + 0.01009\\,M, \\qquad Y = 2.447 - 0.2224\\,X"
+        },
+        {
+          "text": "ν = μ/ρ",
+          "latex": "\\nu = \\frac{\\mu}{\\rho}"
+        }
+      ],
+      "assumptions": [
+        "Sutherland: dilute gas, viscosity independent of pressure (good to a few MPa for most gases).",
+        "Lee-Gonzalez-Eakin: sweet hydrocarbon gas mixture; the effect of pressure enters through density."
+      ],
+      "limitations": [
+        "Sutherland's law does not show the rise of viscosity at high pressure.",
+        "Lee-Gonzalez-Eakin was fitted to natural gases with little carbon dioxide and nitrogen, 38 to 171 °C and 0.7 to 55 MPa; it is not for air, steam, hydrogen or refrigerants.",
+        "No table of Sutherland constants is included; the reference point and constant are inputs."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Sutherland's law for the viscosity of a dilute gas, as used in the U.S. Standard Atmosphere 1976",
+          "license_status": "public_domain",
+          "url": "https://ntrs.nasa.gov/citations/19770009539",
+          "note": "μ = μ_0·(T/T_0)^1.5·(T_0 + S)/(T + S). The U.S. Standard Atmosphere 1976 (NOAA/NASA/USAF) writes it for air as μ = β·T^1.5/(T + S) with β = 1.458e-6 kg/(s·m·K^0.5) and S = 110.4 K, which gives 1.7894e-5 Pa·s at 288.15 K and 1.4216e-5 Pa·s at 216.65 K."
+        },
+        {
+          "title": "Lee, A.L., Gonzalez, M.H. and Eakin, B.E., The Viscosity of Natural Gases, Journal of Petroleum Technology 18(8), 1966 (SPE-1340-PA)",
+          "license_status": "method_cited",
+          "url": "https://www.ipt.ntnu.no/~curtis/courses/PVT-Flow/2017-TPG4145/e-notes/Gas-PVT/Eq-6.pdf",
+          "note": "μ = 1e-4·K·exp(X·ρ^Y) cP with K = (9.379 + 0.01607·M)·T^1.5/(209.2 + 19.26·M + T), X = 3.448 + 986.4/T + 0.01009·M, Y = 2.447 − 0.2224·X, T in °R and ρ in g/cm³. The paper was not read; the constants were taken from memory and agree with course notes (NTNU, Whitson, eq. 3.65). The original paper prints rounded constants (9.4, 0.02, 209, 19, 3.5, 986, 0.01, 2.4, 0.2); the set used here is the later, widely used one. Data range 100 to 340 °F and 100 to 8000 psia; about 3 % standard deviation."
+        }
+      ],
+      "related": [
+        "mechanical/P-401",
+        "mechanical/P-402",
+        "mechanical/P-301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-403.yaml"
+      },
+      "group": "gas-steam-flow",
+      "slug": "p-403-gas-viscosity",
+      "guidance": "Use this for the viscosity of a gas when you need a Reynolds number or friction factor. Choose sutherland for air and other gases at low pressure, with a reference viscosity and constant from your data source; choose lee_gonzalez_eakin for natural gas at pipeline or wellhead pressure.",
+      "updated": "2026-12-15T11:55:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-403-V1"
+    },
+    {
       "id": "mechanical/P-404",
       "name": "Speed of sound, Mach number and critical pressure ratio of a gas",
       "version": "1.0.0",
@@ -23576,6 +23990,277 @@
         }
       ],
       "featured_case": "P-406-V1"
+    },
+    {
+      "id": "mechanical/P-407",
+      "name": "Compressible flow with net expansion factor Y and sonic limit",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mass flow of a gas through a line whose total resistance coefficient K is known, in the form ṁ = Y·A·√(2·ρ_1·Δp/K). The net expansion factor Y and the limiting pressure drop at sonic outlet velocity are calculated from the adiabatic (Fanno) solution rather than read from charts.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inlet_pressure",
+          "description": "Absolute pressure upstream of the resistance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "outlet_pressure",
+          "description": "Absolute pressure at the discharge (atmosphere or the downstream vessel).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{2}"
+        },
+        {
+          "name": "resistance_coefficient",
+          "description": "Total resistance coefficient of the line, f·L/d plus the K of all fittings, entrance and exit, referred to the inside diameter given (mechanical/P-309 and P-303 give the parts).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 1.0,
+            "unit": "1",
+            "reason": "below K of about 1 the line behaves as a nozzle or orifice; use mechanical/P-408."
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "temperature",
+          "description": "Gas temperature at flowing conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas (air 28.96, nitrogen 28.01, methane 16.04, steam 18.02, hydrogen 2.016, carbon dioxide 44.01 g/mol). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "Ratio of specific heats k = cp/cv (isentropic exponent) at flowing conditions: about 1.40 for air, nitrogen and hydrogen, 1.31 for methane, 1.30 for steam and carbon dioxide. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.67,
+            "unit": "1",
+            "reason": "1.67 is the value of a monatomic ideal gas, the highest that occurs."
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "compressibility_factor",
+          "description": "Compressibility factor Z at flowing conditions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.2,
+            "soft_max": 1.5,
+            "unit": "1",
+            "reason": "Z of common gases lies between about 0.2 and 1.5; check the value."
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal gas; within about 2 % for air and nitrogen up to 2 MPa at ambient temperature, but natural gas, carbon dioxide and steam near saturation need a real Z",
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mass_flow",
+          "description": "Mass flow through the line; the maximum when the flow is choked.",
+          "unit": "kg/s",
+          "symbol": "ṁ",
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "expansion_factor",
+          "description": "Net expansion factor at the pressure drop used.",
+          "unit": "1",
+          "symbol": "Y",
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "pressure_drop_used",
+          "description": "Pressure drop used in the flow formula: the available drop, or the sonic limit when choked.",
+          "unit": "kPa",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "flow_is_choked",
+          "description": "1 when the outlet velocity is sonic, otherwise 0.",
+          "unit": "1"
+        },
+        {
+          "name": "sonic_pressure_drop_ratio",
+          "description": "Pressure drop over inlet pressure at which the outlet becomes sonic.",
+          "unit": "1",
+          "symbol": "x_s",
+          "symbol_latex": "x_{s}"
+        },
+        {
+          "name": "sonic_expansion_factor",
+          "description": "Net expansion factor at the sonic limit.",
+          "unit": "1",
+          "symbol": "Y_s",
+          "symbol_latex": "Y_{s}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "inlet_density",
+          "description": "Gas density at the inlet.",
+          "unit": "kg/m**3",
+          "symbol": "ρ_1",
+          "symbol_latex": "\\rho_1"
+        },
+        {
+          "name": "inlet_mach",
+          "description": "Mach number at the inlet.",
+          "unit": "1",
+          "symbol": "Ma_1",
+          "symbol_latex": "\\mathrm{Ma}_1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ṁ = Y·A·√(2·ρ_1·Δp/K)",
+          "latex": "\\dot{m} = Y\\,A\\,\\sqrt{\\frac{2\\,\\rho_1\\,\\Delta p}{K}}"
+        },
+        {
+          "text": "K = (1 − Ma_1²)/(k·Ma_1²) − (1 − Ma_2²)/(k·Ma_2²) + ((k + 1)/(2k))·ln(Ma_1²·(2 + (k − 1)·Ma_2²)/(Ma_2²·(2 + (k − 1)·Ma_1²)))",
+          "latex": "K = \\frac{1 - \\mathrm{Ma}_1^2}{k\\,\\mathrm{Ma}_1^2} - \\frac{1 - \\mathrm{Ma}_2^2}{k\\,\\mathrm{Ma}_2^2} + \\frac{k + 1}{2k}\\ln\\frac{\\mathrm{Ma}_1^2\\left(2 + (k - 1)\\mathrm{Ma}_2^2\\right)}{\\mathrm{Ma}_2^2\\left(2 + (k - 1)\\mathrm{Ma}_1^2\\right)}"
+        },
+        {
+          "text": "p_2/p_1 = (Ma_1/Ma_2)·√((2 + (k − 1)·Ma_1²)/(2 + (k − 1)·Ma_2²))",
+          "latex": "\\frac{p_2}{p_1} = \\frac{\\mathrm{Ma}_1}{\\mathrm{Ma}_2}\\sqrt{\\frac{2 + (k - 1)\\mathrm{Ma}_1^2}{2 + (k - 1)\\mathrm{Ma}_2^2}}"
+        },
+        {
+          "text": "Y = Ma_1·√(k·K·p_1/(2·Δp))",
+          "latex": "Y = \\mathrm{Ma}_1\\sqrt{\\frac{k\\,K\\,p_1}{2\\,\\Delta p}}"
+        },
+        {
+          "text": "x_s = 1 − Ma_1s·√((2 + (k − 1)·Ma_1s²)/(k + 1))  (Ma_2 = 1)",
+          "latex": "x_s = 1 - \\mathrm{Ma}_{1s}\\sqrt{\\frac{2 + (k - 1)\\mathrm{Ma}_{1s}^2}{k + 1}} \\quad (\\mathrm{Ma}_2 = 1)"
+        }
+      ],
+      "assumptions": [
+        "Perfect gas, adiabatic flow, constant bore; the whole of K acts as distributed friction.",
+        "The inlet pressure, temperature and density are the state at the start of the resistance.",
+        "K does not change with the flow (fully turbulent friction factor)."
+      ],
+      "limitations": [
+        "Not for K below about 1 (nozzles and orifices: mechanical/P-408) or for lines of changing bore.",
+        "Long, uninsulated lines are closer to isothermal: mechanical/P-405.",
+        "When the friction factor must follow the Reynolds number, use mechanical/P-406."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Net expansion factor Y for compressible flow through a pipe system of resistance K (the form used in Crane Technical Paper 410)",
+          "license_status": "own_derivation",
+          "note": "ṁ = Y·A·√(2·ρ_1·Δp/K), with a limiting Δp/p_1 and Y at sonic outlet velocity. Crane TP-410 gives Y and the sonic limits as charts and tables; they are not reproduced here and the publication was not read for this entry. Y is instead calculated from the exact adiabatic (Fanno) solution for a perfect gas with the whole of K treated as friction, which is what such charts plot. As a plausibility check, the limiting values calculated this way for k = 1.4 and 1.3 and K from 1.2 to 100 were compared with the Crane table values as remembered: Δp/p_1 agrees within about 1 % and Y within about 2 %."
+        },
+        {
+          "title": "Adiabatic flow of a perfect gas with friction in a constant-area duct (Fanno flow)",
+          "license_status": "public_domain",
+          "note": "f·L*/d = (1 − Ma²)/(k·Ma²) + ((k + 1)/(2k))·ln((k + 1)·Ma²/(2 + (k − 1)·Ma²)), with the pressure and temperature ratios that follow from continuity and constant stagnation enthalpy. Standard result in compressible flow texts (Shapiro 1953 and later). The table values used in the validation cases are the usual k = 1.4 Fanno-line values, quoted from general knowledge and reproduced by the formula."
+        }
+      ],
+      "related": [
+        "mechanical/P-406",
+        "mechanical/P-405",
+        "mechanical/P-408",
+        "mechanical/P-309"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-407.yaml"
+      },
+      "group": "gas-steam-flow",
+      "slug": "p-407-net-expansion-factor",
+      "guidance": "Use this for a quick estimate of gas flow through a short line, vent or blowdown when you have the total resistance coefficient K: it gives the net expansion factor Y, the flow, and whether the outlet is sonic. Pressures are absolute. When the friction factor should follow the Reynolds number use P-406; for a plain orifice or nozzle use P-408.",
+      "updated": "2026-12-15T11:55:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-407-V1"
     },
     {
       "id": "mechanical/P-408",
@@ -25104,7 +25789,7 @@
       "group": "gas-steam-flow",
       "slug": "p-414-steam-pipe-sizing",
       "guidance": "Use this to check or pick the size of a steam main: it gives the velocity and the pressure drop for saturated or superheated steam, and the bore that would give a velocity you choose. Good while the drop is under about a tenth of the inlet pressure.",
-      "updated": "2026-12-15T11:45:03+00:00",
+      "updated": "2026-12-15T11:47:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -25311,7 +25996,7 @@
       "group": "gas-steam-flow",
       "slug": "p-415-flash-steam",
       "guidance": "Use this to find how much flash steam comes off when hot condensate is discharged to a lower pressure, for sizing a flash vessel, a vent or a condensate return line. Pressures are absolute.",
-      "updated": "2026-12-15T11:45:03+00:00",
+      "updated": "2026-12-15T11:47:27+00:00",
       "changes": [
         {
           "version": "1.0.0",

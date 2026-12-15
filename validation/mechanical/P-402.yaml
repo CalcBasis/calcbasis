@@ -1,0 +1,103 @@
+calculation: mechanical/P-402
+cases:
+  - id: P-402-P1
+    title: Gas of gravity 0.65 at 2015 psia and 160 °F
+    kind: published
+    source: >-
+      Course example (Whitson, NTNU, Gas PVT example 2, problem 6) for a gas of gravity 0.65 at 2015 psia and
+      160 °F. Sutton gives T_pc = 365 °R and p_pc = 670 psia, T_pr = 1.70, p_pr = 3.01, and the example finds
+      Z = 0.865 with the Hall-Yarborough equation, another fit of the same Standing-Katz chart. The Dranchuk and
+      Abou-Kassem equation used here gives 0.8645.
+    inputs:
+      pressure: {value: 2015, unit: psi}
+      temperature: {value: 160, unit: degF}
+      specific_gravity: 0.65
+    expect:
+      no_warnings: true
+      results:
+        compressibility_factor: {value: 0.865, unit: "1", rel_tol: 2.0e-3}
+        reduced_pressure: {value: 3.01, unit: "1", rel_tol: 2.0e-3}
+        reduced_temperature: {value: 1.70, unit: "1", rel_tol: 2.0e-3}
+        pseudo_critical_pressure_used: {value: 670.13, unit: psi, rel_tol: 1.0e-4}
+        pseudo_critical_temperature_used: {value: 202.839, unit: K, rel_tol: 1.0e-5}
+  - id: P-402-V1
+    title: Pseudo-critical properties and Papay estimate by hand
+    kind: hand_calculation
+    source: >-
+      p_pc = 756.8 - 131.0 x 0.65 - 3.6 x 0.4225 = 670.129 psia = 4620.38 kPa. T_pc = 169.2 + 349.5 x 0.65 -
+      74.0 x 0.4225 = 365.11 °R = 202.839 K. At 13,892.9 kPa and 344.261 K, p_pr = 3.00688 and T_pr = 1.69721.
+      Papay Z = 1 - 3.52 x 3.00688/10^1.66547 + 0.274 x 9.04135/10^1.38442 = 1 - 0.22865 + 0.10222 = 0.87357.
+    inputs:
+      pressure: {value: 13892.936, unit: kPa}
+      temperature: {value: 71.1111, unit: degC}
+      specific_gravity: 0.65
+    expect:
+      results:
+        reduced_pressure: {value: 3.00688, unit: "1", rel_tol: 1.0e-5}
+        reduced_temperature: {value: 1.69721, unit: "1", rel_tol: 1.0e-5}
+        papay_compressibility_factor: {value: 0.87357, unit: "1", rel_tol: 1.0e-4}
+  - id: P-402-C1
+    title: Methane at 7 MPa and 20 °C from its critical point
+    kind: cross_check
+    source: >-
+      Methane critical point 4599.2 kPa and 190.564 K, so p_pr = 1.5220 and T_pr = 1.5383. An independent
+      solution of the Dranchuk and Abou-Kassem equation (root scan and bisection in a separate script) gives
+      Z = 0.870547; Papay gives 0.86957. Reference equations of state for methane give about 0.875 here.
+    inputs:
+      pressure: {value: 7000, unit: kPa}
+      temperature: {value: 20, unit: degC}
+      pseudo_critical_pressure: {value: 4599.2, unit: kPa}
+      pseudo_critical_temperature: {value: 190.564, unit: K}
+    expect:
+      no_warnings: true
+      results:
+        compressibility_factor: {value: 0.870547, unit: "1", rel_tol: 1.0e-6}
+        papay_compressibility_factor: {value: 0.869571, unit: "1", rel_tol: 1.0e-5}
+  - id: P-402-B1
+    title: Upper corner of the fitted range
+    kind: boundary
+    source: >-
+      T_pr = 3.0 and p_pr = 30 exactly (p_pc = 1000 kPa, T_pc = 100 K, 30,000 kPa and 300 K). Independent
+      solution of the same equation gives Z = 1.825913. No Papay value is shown above p_pr = 5.
+    inputs:
+      pressure: {value: 30000, unit: kPa}
+      temperature: {value: 26.85, unit: degC}
+      pseudo_critical_pressure: {value: 1000, unit: kPa}
+      pseudo_critical_temperature: {value: 100, unit: K}
+    expect:
+      results:
+        compressibility_factor: {value: 1.825913, unit: "1", rel_tol: 1.0e-6}
+  - id: P-402-B2
+    title: Low reduced temperature where the Papay estimate fails
+    kind: boundary
+    source: >-
+      T_pr = 1.25 and p_pr = 2: the main equation gives Z = 0.6253 and Papay 0.6870, 10 % higher, so the
+      papay_differs warning is raised.
+    inputs:
+      pressure: {value: 2000, unit: kPa}
+      temperature: {value: -148.15, unit: degC}
+      pseudo_critical_pressure: {value: 1000, unit: kPa}
+      pseudo_critical_temperature: {value: 100, unit: K}
+    expect:
+      warnings: [papay_differs]
+      results:
+        compressibility_factor: {value: 0.6253, unit: "1", rel_tol: 5.0e-4}
+        papay_compressibility_factor: {value: 0.6870, unit: "1", rel_tol: 5.0e-4}
+  - id: P-402-R1
+    title: Below the pseudo-critical temperature
+    kind: reject
+    source: "T_pr = 0.9 is below the fitted range; the gas may be a liquid or two-phase."
+    inputs:
+      pressure: {value: 2000, unit: kPa}
+      temperature: {value: -183.15, unit: degC}
+      pseudo_critical_pressure: {value: 1000, unit: kPa}
+      pseudo_critical_temperature: {value: 100, unit: K}
+    expect_error: out_of_scope
+  - id: P-402-R2
+    title: Neither gravity nor pseudo-critical properties
+    kind: reject
+    source: "The reduced properties cannot be formed."
+    inputs:
+      pressure: {value: 2000, unit: kPa}
+      temperature: {value: 20, unit: degC}
+    expect_error: missing_input
