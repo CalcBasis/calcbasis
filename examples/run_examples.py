@@ -308,8 +308,7 @@ def render() -> str:
         "Three walkthroughs of the kind an AI agent does through the MCP tools: find the calculation, read what it "
         "needs, run it, and carry results into the next step. The inputs are illustrative and several are plain "
         "assumptions (friction, load share, shear strengths, allowable stress). They show how the calculations "
-        "chain together; they are not a design for any real joint, and every calculation used is still pending "
-        "engineering review.",
+        "chain together; they are not a design for any real joint.",
         "",
     ]
     return "\n".join(head + bolted_joint().lines + welded_bracket().lines + eurocode_lap_joint().lines).rstrip() + "\n"

@@ -33,7 +33,8 @@ list of strings and is now a list of objects.
 
 | Field | Meaning |
 | --- | --- |
-| `version`, `available_versions`, `review_status` | As in version 1. |
+| `version`, `available_versions` | As in version 1. |
+| `review_status` | `community_verification`: verified by the test cases in this repository and open to checking by anyone (the default). `reviewed`: additionally checked by a named reviewer. Until December 2026 the default value was `pending_engineering_review`; treat it the same way. |
 | `inputs`, `outputs`, `intermediates` | As in version 1. Each item with a `symbol` also has `symbol_latex`. Rows of table inputs (`row_fields`) too. |
 | `formulas` | List of `{ "text": ..., "latex": ... }`. `text` is the plain-text formula of version 1; `latex` is the same formula for KaTeX, without `$` delimiters. |
 | `assumptions`, `limitations`, `applicability_checks`, `sources` | As in version 1. |

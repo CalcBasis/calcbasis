@@ -2,8 +2,8 @@
 
 CalcBasis is used through MCP tools by an AI agent, not through a web page. This guide connects an assistant to
 the **staging** server, which is a test deployment: it can change or be reset at any time, has no uptime
-promise, and every calculation on it is still pending engineering review. Do not use its results for real
-design decisions.
+promise. Do not rely on its results for real design decisions without checking them; if one looks wrong,
+report it with the `report_issue` tool.
 
 Staging endpoint (MCP over Streamable HTTP, no sign-in):
 
