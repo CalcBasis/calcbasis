@@ -198,6 +198,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/P-423` 1.0.0 · added · First release. ([#66](https://github.com/CalcBasis/calcbasis/pull/66))
 - `mechanical/P-424` 1.0.0 · added · First release. ([#66](https://github.com/CalcBasis/calcbasis/pull/66))
 - `mechanical/P-425` 1.0.0 · added · First release. ([#104](https://github.com/CalcBasis/calcbasis/pull/104))
+- `mechanical/P-427` 1.0.0 · added · First release. ([#125](https://github.com/CalcBasis/calcbasis/pull/125))
 - `mechanical/P-429` 1.0.0 · added · First release. ([#102](https://github.com/CalcBasis/calcbasis/pull/102))
 - `mechanical/P-430` 1.0.0 · added · First release. ([#56](https://github.com/CalcBasis/calcbasis/pull/56))
 - `mechanical/P-430` 1.0.0 · verification · The C values and units were checked against a published review of API RP 14E; they agree. Results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))

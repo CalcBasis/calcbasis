@@ -3646,6 +3646,21 @@ PIPING = {
             r"\Delta p_f = \left[\Delta p_{lo} + 2\,(\Delta p_{go} - \Delta p_{lo})\,x\right](1 - x)^{1/3} + \Delta p_{go}\,x^3",
         ],
     },
+    "mechanical/P-427": {
+        "group": "gas-steam-flow",
+        "slug": "p-427-horizontal-flow-regime",
+        "guidance": (
+            "Use this to see which flow pattern a horizontal gas-liquid line will run in, mainly to find out "
+            "whether it will slug. Give the properties of both phases at flowing conditions. Treat a point "
+            "close to a boundary as either regime, and do not use the map for inclined or vertical lines."
+        ),
+        "formulas_latex": [
+            r"v_{sl} = \frac{\dot{m}\,(1 - x)}{\rho_l\,A},\quad v_{sg} = \frac{\dot{m}\,x}{\rho_g\,A},\quad A = \frac{\pi d^2}{4}",
+            r"X = \left(\frac{\rho_g}{1.294}\right)^{0.333}\left(\frac{0.0724\,\rho_l}{999.55\,\sigma}\right)^{0.25}\left(\frac{\mu_g}{1.8\times10^{-5}}\right)^{0.2}",
+            r"Y = \left(\frac{0.0724\,\rho_l}{999.55\,\sigma}\right)^{0.25}\left(\frac{\mu_l}{10^{-3}}\right)^{0.2}",
+            r"\text{regime} = f\left(v_{sg},\, v_{sl};\ \text{map boundaries scaled by } X \text{ and } Y\right)",
+        ],
+    },
     "mechanical/P-429": {
         "group": "gas-steam-flow",
         "slug": "p-429-void-fraction-slip",

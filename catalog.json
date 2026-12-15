@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 263,
+    "available": 264,
     "hosted": 35,
     "planned": 0
   },
@@ -35248,7 +35248,7 @@
       "group": "gas-steam-flow",
       "slug": "p-410-low-pressure-gas-flow",
       "guidance": "Use this for gas distribution mains and building gas piping at low pressure: Spitzglass when the drop is a few percent of the absolute pressure, IGT for distribution mains with larger drops. For long transmission lines use P-409.",
-      "updated": "2026-12-15T19:47:37+00:00",
+      "updated": "2026-12-15T19:52:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -35426,7 +35426,7 @@
       "group": "gas-steam-flow",
       "slug": "p-411-compressed-air-pipe",
       "guidance": "Use this to size a compressed air main or branch, or to check the drop of an existing one, from the compressor's free air delivery. Add the equivalent length of fittings to the pipe length, and keep the whole fixed network within about 0.1 bar.",
-      "updated": "2026-12-15T19:47:37+00:00",
+      "updated": "2026-12-15T19:52:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -38545,6 +38545,244 @@
         }
       ],
       "featured_case": "P-425-P1"
+    },
+    {
+      "id": "mechanical/P-427",
+      "name": "Horizontal two-phase flow regime (Mandhane map)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Flow regime of gas and liquid flowing together in a horizontal pipe from the superficial velocities on the Mandhane, Gregory and Aziz map with its physical property corrections: stratified, wave, elongated bubble, slug, annular mist or dispersed bubble.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass_flow",
+          "description": "Total mass flow of gas plus liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ṁ",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "quality",
+          "description": "Mass fraction of gas or vapour in the total flow; strictly between 0 and 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid phase at line conditions. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{l}"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the gas or vapour phase at line pressure and temperature (mechanical/P-401). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_g",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{g}"
+        },
+        {
+          "name": "liquid_viscosity",
+          "description": "Dynamic viscosity of the liquid phase. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_l",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{l}"
+        },
+        {
+          "name": "gas_viscosity",
+          "description": "Dynamic viscosity of the gas or vapour phase. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_g",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{g}"
+        },
+        {
+          "name": "surface_tension",
+          "description": "Gas-liquid surface tension (water-air at 20 °C is about 72.8 mN/m). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ",
+          "unit": "mN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mN/m"
+          },
+          "symbol_latex": "\\sigma"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "regime_code",
+          "description": "Flow regime as a number: 1 stratified, 2 wave, 3 elongated bubble, 4 slug, 5 annular mist, 6 dispersed bubble. The name is also given in the flow_regime note.",
+          "unit": "1"
+        },
+        {
+          "name": "superficial_liquid_velocity",
+          "description": "Liquid flow over the whole pipe area.",
+          "unit": "m/s",
+          "symbol": "v_sl",
+          "symbol_latex": "v_{\\mathrm{sl}}"
+        },
+        {
+          "name": "superficial_gas_velocity",
+          "description": "Gas flow over the whole pipe area.",
+          "unit": "m/s",
+          "symbol": "v_sg",
+          "symbol_latex": "v_{\\mathrm{sg}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "gas_property_factor",
+          "description": "Property factor X applied to the gas-velocity boundaries.",
+          "unit": "1",
+          "symbol": "X",
+          "symbol_latex": "X"
+        },
+        {
+          "name": "liquid_property_factor",
+          "description": "Property factor Y applied to the liquid-velocity boundaries.",
+          "unit": "1",
+          "symbol": "Y",
+          "symbol_latex": "Y"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "v_sl = ṁ·(1 − x)/(ρ_l·A), v_sg = ṁ·x/(ρ_g·A), A = π·d²/4",
+          "latex": "v_{sl} = \\frac{\\dot{m}\\,(1 - x)}{\\rho_l\\,A},\\quad v_{sg} = \\frac{\\dot{m}\\,x}{\\rho_g\\,A},\\quad A = \\frac{\\pi d^2}{4}"
+        },
+        {
+          "text": "X = (ρ_g/1.294)^0.333·(ρ_l·0.0724/(999.55·σ))^0.25·(μ_g/1.8e-5)^0.2",
+          "latex": "X = \\left(\\frac{\\rho_g}{1.294}\\right)^{0.333}\\left(\\frac{0.0724\\,\\rho_l}{999.55\\,\\sigma}\\right)^{0.25}\\left(\\frac{\\mu_g}{1.8\\times10^{-5}}\\right)^{0.2}"
+        },
+        {
+          "text": "Y = (ρ_l·0.0724/(999.55·σ))^0.25·(μ_l/1e-3)^0.2",
+          "latex": "Y = \\left(\\frac{0.0724\\,\\rho_l}{999.55\\,\\sigma}\\right)^{0.25}\\left(\\frac{\\mu_l}{10^{-3}}\\right)^{0.2}"
+        },
+        {
+          "text": "regime: position of (v_sg, v_sl) against the map's boundary segments scaled by X and Y",
+          "latex": "\\text{regime} = f\\left(v_{sg},\\, v_{sl};\\ \\text{map boundaries scaled by } X \\text{ and } Y\\right)"
+        }
+      ],
+      "assumptions": [
+        "Horizontal pipe, steady fully developed gas-liquid flow.",
+        "Boundaries are drawn as lines, but the change of regime is gradual; near a boundary either regime may occur."
+      ],
+      "limitations": [
+        "Horizontal only: a few degrees of slope move the stratified boundaries strongly. Vertical flow needs a different map.",
+        "An empirical map from mostly air-water data in small pipes; for large pipelines and high pressure a mechanistic model (Taitel and Dukler) is preferred.",
+        "Gives the regime only; pressure drop is in mechanical/P-424 and P-425."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Mandhane, Gregory and Aziz, A flow pattern map for gas-liquid flow in horizontal pipes, Int. J. Multiphase Flow 1 (1974) 537-553",
+          "license_status": "method_cited",
+          "url": "https://fluids.readthedocs.io/fluids.two_phase.html",
+          "note": "The map plots superficial liquid velocity against superficial gas velocity (ft/s) with the transition lines given as power-law segments, shifted by the physical property factors X = (ρ_g/1.294)^0.333·(ρ_l·0.0724/(999.55·σ))^0.25·(μ_g/1.8e-5)^0.2 and Y = (ρ_l·0.0724/(999.55·σ))^0.25·(μ_l/1e-3)^0.2 relative to air and water (0.0808 lb/ft³, 62.4 lb/ft³, 72.4 dyn/cm, 0.018 cP and 1 cP). The segment coefficients and the factors are those coded in the open-source fluids library (MIT licence, C. Bell), which states that it was validated against the Fortran listing in the paper. One deliberate difference: the SI line of that library multiplies the gas viscosity by 1.8e5 where its own imperial form divides by 0.018 cP, which makes X 1.265 times larger; here the gas viscosity is divided by 1.8e-5 Pa·s so that X = 1 for air and water. Regimes were compared with the library at points away from the boundaries. The paper itself was not read, so the exponents are not checked against the original."
+        }
+      ],
+      "related": [
+        "mechanical/P-423",
+        "mechanical/P-424",
+        "mechanical/P-425",
+        "mechanical/P-429",
+        "mechanical/P-431"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-427.yaml"
+      },
+      "group": "gas-steam-flow",
+      "slug": "p-427-horizontal-flow-regime",
+      "guidance": "Use this to see which flow pattern a horizontal gas-liquid line will run in, mainly to find out whether it will slug. Give the properties of both phases at flowing conditions. Treat a point close to a boundary as either regime, and do not use the map for inclined or vertical lines.",
+      "updated": "2026-12-15T19:59:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 125,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/125"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-427-V1"
     },
     {
       "id": "mechanical/P-429",

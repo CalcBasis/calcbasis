@@ -106,6 +106,7 @@ from . import (  # noqa: F401
     p423_homogeneous_two_phase,
     p424_lockhart_martinelli,
     p425_friedel_msh_drop,
+    p427_horizontal_flow_regime,
     p429_void_fraction_slip,
     p430_erosional_velocity,
     p431_slug_flow_force,
