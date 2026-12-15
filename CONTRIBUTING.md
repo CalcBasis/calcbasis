@@ -57,8 +57,12 @@ KaTeX. The fields of `catalog.json` are described in [docs/catalog-schema.md](do
 
 CalcBasis is open core and dual licensed, which requires that the project holds the rights to
 relicense every contribution. All outside contributors therefore sign the
-[Contributor License Agreement](CLA.md) once. A bot asks you to sign by commenting on your first
-pull request.
+[Contributor License Agreement](CLA.md) once. To sign, post a comment on your first pull request with
+exactly this sentence:
+
+> I have read the CLA Document and I hereby sign the CLA
+
+A bot records the signature. Pull requests from contributors who have not signed are not merged.
 
 ## Scope
 
