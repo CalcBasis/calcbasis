@@ -4015,3 +4015,66 @@ def test_p814_support_factor_and_fittings_multiply():
     )
     assert two["total_heat_loss"] == pytest.approx(12.5 * 250.0 / 200.0, rel=1e-12)
     assert two["bridge_share"] == pytest.approx(1.0 - 10.0 / two["total_heat_loss"], rel=1e-12)
+
+
+def test_p226_wide_and_narrow_rules_meet_at_the_limit():
+    base = {
+        "gasket_contact_outside_diameter": "330 mm",
+        "gasket_contact_inside_diameter": "290 mm",
+        "gasket_factor": "3",
+        "seating_stress": "69 MPa",
+        "design_pressure": "2 MPa",
+        "bolt_stress_operating": "172 MPa",
+        "bolt_stress_ambient": "172 MPa",
+    }
+    below = _values(api.run_calculation("mechanical/P-226", {**base, "basic_seating_width": "6.35 mm"}))
+    above = _values(api.run_calculation("mechanical/P-226", {**base, "basic_seating_width": "6.36 mm"}))
+    assert above["effective_width"] == pytest.approx(below["effective_width"], rel=1e-3)
+    no_pressure = _values(
+        api.run_calculation("mechanical/P-226", {**base, "basic_seating_width": "10 mm", "design_pressure": "0 MPa"})
+    )
+    assert no_pressure["operating_bolt_load"] == 0.0
+    assert no_pressure["required_bolt_area"] == pytest.approx(no_pressure["seating_bolt_load"] * 1e3 / 172.0)
+
+
+def test_p507_factor_matches_the_time_history():
+    for ratio in (0.1, 0.4, 0.75, 1.3, 2.5):
+        period, rise = 0.2, 0.2 * ratio
+        omega = 2.0 * math.pi / period
+        peak = 0.0
+        for i in range(40001):
+            t = rise + 3.0 * period * i / 40000.0
+            peak = max(peak, 1.0 + (math.sin(omega * (t - rise)) - math.sin(omega * t)) / (omega * rise))
+        got = _values(
+            api.run_calculation("mechanical/P-507", {"rise_time": f"{rise} s", "natural_period": f"{period} s"})
+        )
+        assert got["dynamic_load_factor"] == pytest.approx(peak, rel=1e-6)
+        assert got["envelope_factor"] >= got["dynamic_load_factor"] - 1e-12
+
+
+def test_p912_gas_flow_stops_rising_below_the_critical_ratio():
+    base = {
+        "fluid": "gas",
+        "tube_inside_diameter": "20 mm",
+        "high_side_pressure": "3000 kPa",
+        "discharge_coefficient": "0.6",
+        "molar_mass": "28.01 g/mol",
+        "temperature": "50 degC",
+        "heat_capacity_ratio": "1.4",
+    }
+    a = _values(api.run_calculation("mechanical/P-912", {**base, "low_side_relieving_pressure": "1000 kPa"}))
+    b = _values(api.run_calculation("mechanical/P-912", {**base, "low_side_relieving_pressure": "500 kPa"}))
+    c = _values(api.run_calculation("mechanical/P-912", {**base, "low_side_relieving_pressure": "2500 kPa"}))
+    assert a["mass_flow"] == pytest.approx(b["mass_flow"], rel=1e-12)
+    assert c["mass_flow"] < a["mass_flow"]
+    liquid = api.run_calculation(
+        "mechanical/P-912",
+        {
+            "fluid": "liquid",
+            "tube_inside_diameter": "20 mm",
+            "high_side_pressure": "3000 kPa",
+            "low_side_relieving_pressure": "1000 kPa",
+            "discharge_coefficient": "0.6",
+        },
+    )
+    assert liquid["status"] == "error" and liquid["error"]["code"] == "missing_input"

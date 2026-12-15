@@ -1,0 +1,55 @@
+calculation: mechanical/P-507
+cases:
+  - id: P-507-V1
+    title: Valve opening in 0.04 s on piping with a 10 Hz natural frequency
+    kind: hand_calculation
+    source: >-
+      T = 0.1 s, t_o/T = 0.4, π x 0.4 = 1.256637, sin = 0.951057, DLF = 1 + 0.951057/1.256637 = 1.756827.
+      A 20 kN static force becomes 35.137 kN. The envelope is 2 up to t_o/T = 0.5, so 40 kN.
+    inputs:
+      rise_time: {value: 0.04, unit: s}
+      natural_frequency: {value: 10, unit: Hz}
+      static_force: {value: 20, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        time_ratio: {value: 0.4, rel_tol: 1.0e-9}
+        dynamic_load_factor: {value: 1.7568267, rel_tol: 1.0e-6}
+        dynamic_force: {value: 35.136535, unit: kN, rel_tol: 1.0e-6}
+        envelope_factor: {value: 2.0, rel_tol: 1.0e-12}
+        envelope_force: {value: 40, unit: kN, rel_tol: 1.0e-12}
+  - id: P-507-V2
+    title: Rise time equal to the natural period
+    kind: hand_calculation
+    source: >-
+      At t_o/T = 1 the sine is zero and DLF = 1: the load comes on in step with the piping. The envelope is
+      1 + 1/π = 1.31831, and the calculation warns that the dip is sensitive to timing.
+    inputs:
+      rise_time: {value: 0.1, unit: s}
+      natural_period: {value: 0.1, unit: s}
+      static_force: {value: 20, unit: kN}
+    expect:
+      warnings: [factor_sensitive_to_timing]
+      results:
+        dynamic_load_factor: {value: 1.0, rel_tol: 1.0e-9}
+        envelope_factor: {value: 1.3183099, rel_tol: 1.0e-6}
+        envelope_force: {value: 26.366198, unit: kN, rel_tol: 1.0e-6}
+  - id: P-507-B1
+    title: Sudden load
+    kind: boundary
+    source: A force applied instantly to an undamped system gives twice the static response.
+    inputs:
+      rise_time: {value: 0, unit: s}
+      natural_period: {value: 0.1, unit: s}
+    expect:
+      no_warnings: true
+      results:
+        dynamic_load_factor: {value: 2.0, rel_tol: 1.0e-12}
+        envelope_factor: {value: 2.0, rel_tol: 1.0e-12}
+  - id: P-507-R1
+    title: Neither period nor frequency
+    kind: reject
+    source: The factor depends on the ratio of rise time to natural period.
+    inputs:
+      rise_time: {value: 0.1, unit: s}
+    expect_error: missing_input

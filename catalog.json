@@ -64,7 +64,7 @@
     }
   },
   "counts": {
-    "available": 286,
+    "available": 289,
     "hosted": 35,
     "planned": 0
   },
@@ -23910,6 +23910,285 @@
       "featured_case": "P-225-V1"
     },
     {
+      "id": "mechanical/P-226",
+      "name": "Gasket seating and operating bolt loads (factors m and y)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Minimum bolt load to keep a gasketed flange tight at the design pressure and to seat the gasket at assembly, with the effective gasket width, the load reaction diameter and the bolt root area the two loads call for, in the form of ASME VIII-1 Appendix 2.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gasket_contact_outside_diameter",
+          "description": "Outside diameter of the gasket contact face.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "G_{o}"
+        },
+        {
+          "name": "gasket_contact_inside_diameter",
+          "description": "Inside diameter of the gasket contact face.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "G_{i}"
+        },
+        {
+          "name": "basic_seating_width",
+          "description": "Basic gasket seating width from the code table for the facing. For a flat gasket in full contact on a raised or flat face it is half the contact width, N/2. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{0}"
+        },
+        {
+          "name": "gasket_factor",
+          "description": "Gasket factor m from the code table or the gasket maker. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 6.5,
+            "unit": "1",
+            "reason": "Tabulated factors run from 0 for self-energising seals to 6.5 for solid metal."
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "seating_stress",
+          "description": "Minimum design seating stress y from the code table or the gasket maker. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 180.0,
+            "unit": "MPa",
+            "reason": "Tabulated values run from 0 to about 180 MPa."
+          },
+          "symbol_latex": "y"
+        },
+        {
+          "name": "design_pressure",
+          "description": "Internal design pressure, gauge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "bolt_stress_operating",
+          "description": "Allowable bolt stress at the design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{b}"
+        },
+        {
+          "name": "bolt_stress_ambient",
+          "description": "Allowable bolt stress at ambient temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_a",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "operating_bolt_load",
+          "description": "Minimum bolt load for the operating condition.",
+          "unit": "kN",
+          "symbol": "W_m1",
+          "symbol_latex": "W_{\\mathrm{m1}}"
+        },
+        {
+          "name": "seating_bolt_load",
+          "description": "Minimum bolt load to seat the gasket.",
+          "unit": "kN",
+          "symbol": "W_m2",
+          "symbol_latex": "W_{\\mathrm{m2}}"
+        },
+        {
+          "name": "required_bolt_area",
+          "description": "Total bolt root area required, the larger of the two.",
+          "unit": "mm**2",
+          "symbol": "A_m",
+          "symbol_latex": "A_{m}"
+        },
+        {
+          "name": "effective_width",
+          "description": "Effective gasket seating width.",
+          "unit": "mm",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "reaction_diameter",
+          "description": "Diameter at the gasket load reaction.",
+          "unit": "mm",
+          "symbol": "G",
+          "symbol_latex": "G"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "hydrostatic_end_force",
+          "description": "Pressure end force π/4·G²·P.",
+          "unit": "kN",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "gasket_compression_load",
+          "description": "Gasket load 2·b·π·G·m·P.",
+          "unit": "kN",
+          "symbol": "H_p",
+          "symbol_latex": "H_{p}"
+        },
+        {
+          "name": "bolt_area_operating",
+          "description": "W_m1/S_b.",
+          "unit": "mm**2",
+          "symbol": "A_m1",
+          "symbol_latex": "A_{\\mathrm{m1}}"
+        },
+        {
+          "name": "bolt_area_seating",
+          "description": "W_m2/S_a.",
+          "unit": "mm**2",
+          "symbol": "A_m2",
+          "symbol_latex": "A_{\\mathrm{m2}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "b = b_0 and G = (G_o + G_i)/2 for b_0 ≤ 6.35 mm; b = 2.52·√b_0 (mm) and G = G_o − 2·b above",
+          "latex": "b = b_0,\\ G = \\frac{G_o + G_i}{2} \\ (b_0 \\le 6.35\\ \\text{mm});\\quad b = 2.52\\sqrt{b_0},\\ G = G_o - 2b \\ (b_0 > 6.35\\ \\text{mm})"
+        },
+        {
+          "text": "W_m1 = π/4·G²·P + 2·b·π·G·m·P",
+          "latex": "W_{m1} = \\frac{\\pi}{4} G^2 P + 2 b\\,\\pi\\,G\\,m\\,P"
+        },
+        {
+          "text": "W_m2 = π·b·G·y",
+          "latex": "W_{m2} = \\pi\\,b\\,G\\,y"
+        },
+        {
+          "text": "A_m = max(W_m1/S_b, W_m2/S_a)",
+          "latex": "A_m = \\max\\left(\\frac{W_{m1}}{S_b},\\ \\frac{W_{m2}}{S_a}\\right)"
+        }
+      ],
+      "assumptions": [
+        "A gasket lying wholly inside the bolt circle, without self-energising action.",
+        "Internal pressure only. External moments and forces can be added as an equivalent pressure (mechanical/P-222)."
+      ],
+      "limitations": [
+        "m and y are design constants for sizing bolts and flanges. They do not predict leak tightness, and assembly bolt loads are normally set higher from a target gasket stress (mechanical/P-225).",
+        "The flange itself is not checked: flange stresses and rigidity follow the rest of Appendix 2.",
+        "Full-face gaskets and ring-joint facings with their own b_0 rules must be entered through b_0 and the contact diameters; self-energising and pressure-energised seals are outside the scope."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME BPVC Section VIII Division 1, Mandatory Appendix 2, rules for bolted flange connections (2-5)",
+          "license_status": "method_cited",
+          "url": "https://www.pumpsandsystems.com/what-are-m-and-y-gasket-design-constants-and-how-are-they-used",
+          "note": "W_m1 = π/4·G²·P + 2·b·π·G·m·P, W_m2 = π·b·G·y, A_m = max(W_m1/S_b, W_m2/S_a); b = b_0 for b_0 up to 1/4 in and 0.5·√b_0 (inches) above, with G at the mean gasket contact diameter in the first case and the outside contact diameter less 2·b in the second. The effective-width rule and the structure of the two loads were checked against a published article of the Fluid Sealing Association; the code itself was not consulted. The tables of m, y and of the basic seating width b_0 by facing type are not reproduced: all three are inputs."
+        }
+      ],
+      "related": [
+        "mechanical/P-225",
+        "mechanical/P-222",
+        "mechanical/P-113"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-226.yaml"
+      },
+      "name_zh": "垫片压紧力与法兰螺栓载荷（系数 m、y）",
+      "keywords": [
+        "gasket seating load",
+        "gasket factor m and y",
+        "Wm1 Wm2 bolt load",
+        "ASME Appendix 2 flange bolt load",
+        "effective gasket width",
+        "垫片压紧力",
+        "垫片系数",
+        "预紧比压",
+        "法兰螺栓载荷"
+      ],
+      "group": "pressure-design",
+      "slug": "p-226-gasket-seating-loads",
+      "guidance": "Use this to find the bolt load a gasketed flange needs by the code rules: one load to hold the joint at design pressure and one to seat the gasket. Enter m, y and the basic seating width for your gasket and facing. For the assembly torque use P-225.",
+      "updated": "2026-12-15T22:58:15+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 139,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/139"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-226-V1"
+    },
+    {
       "id": "mechanical/P-227",
       "name": "ASME B31.3 hydrostatic test pressure",
       "version": "1.0.0",
@@ -34958,7 +35237,7 @@
       "group": "liquid-flow",
       "slug": "p-336-air-valve-capacity",
       "guidance": "Use this to size or check an air/vacuum valve on a pipeline. It gives the air the orifice passes at the differential you allow, as the water filling or draining rate it can follow. For draining, keep the differential below the vacuum the pipe wall can stand.",
-      "updated": "2026-12-15T22:45:16+00:00",
+      "updated": "2026-12-15T22:54:25+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -45795,6 +46074,207 @@
         }
       ],
       "featured_case": "P-506-V1"
+    },
+    {
+      "id": "mechanical/P-507",
+      "name": "Dynamic load factor for valve opening and closing loads",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Dynamic load factor for a force that rises linearly while a valve opens or closes and then stays, such as a safety valve reaction or a closure thrust, from the ratio of the rise time to the natural period of the piping, with the envelope of the curve and the amplified force.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "rise_time",
+          "description": "Time over which the force rises from zero to its full value: the opening time of the valve, or the effective closing time. Use 0 for a sudden load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_o",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "s"
+          },
+          "symbol_latex": "t_{o}"
+        },
+        {
+          "name": "natural_period",
+          "description": "Natural period of the piping or valve installation in the direction of the force. Give this or the frequency.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "natural_frequency",
+          "description": "Natural frequency in the direction of the force (mechanical/P-628 for a span). Give this or the period.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_n",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "f_{n}"
+        },
+        {
+          "name": "static_force",
+          "description": "Full value of the force applied statically (mechanical/P-915 for a relief valve reaction, mechanical/P-505 for a surge force). Give it to get the amplified force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "dynamic_load_factor",
+          "description": "Largest response divided by the static response.",
+          "unit": "1",
+          "symbol": "DLF",
+          "symbol_latex": "\\mathrm{DLF}"
+        },
+        {
+          "name": "dynamic_force",
+          "description": "Static force times the dynamic load factor.",
+          "unit": "kN",
+          "symbol": "F_dyn",
+          "symbol_latex": "F_{\\mathrm{dyn}}"
+        },
+        {
+          "name": "envelope_factor",
+          "description": "Upper envelope of the curve at this time ratio: 2 up to t_o/T = 0.5, then 1 + T/(π·t_o).",
+          "unit": "1",
+          "symbol": "DLF_env",
+          "symbol_latex": "\\mathrm{DLF}_{\\mathrm{env}}"
+        },
+        {
+          "name": "envelope_force",
+          "description": "Static force times the envelope factor.",
+          "unit": "kN",
+          "symbol": "F_env",
+          "symbol_latex": "F_{\\mathrm{env}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "time_ratio",
+          "description": "Rise time divided by the natural period.",
+          "unit": "1"
+        },
+        {
+          "name": "natural_period_used",
+          "description": "Natural period used.",
+          "unit": "s",
+          "symbol": "T",
+          "symbol_latex": "T"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "T = 1/f_n",
+          "latex": "T = \\frac{1}{f_n}"
+        },
+        {
+          "text": "DLF = 1 + |sin(π·t_o/T)|/(π·t_o/T), DLF = 2 for t_o = 0",
+          "latex": "DLF = 1 + \\frac{\\left|\\sin(\\pi t_o / T)\\right|}{\\pi t_o / T},\\quad DLF = 2 \\ \\text{for } t_o = 0"
+        },
+        {
+          "text": "DLF_env = 2 for t_o/T ≤ 0.5, DLF_env = 1 + T/(π·t_o) above",
+          "latex": "DLF_{env} = 2 \\ (t_o/T \\le 0.5),\\quad DLF_{env} = 1 + \\frac{T}{\\pi t_o} \\ (t_o/T > 0.5)"
+        },
+        {
+          "text": "F_dyn = DLF·F, F_env = DLF_env·F",
+          "latex": "F_{dyn} = DLF \\cdot F,\\quad F_{env} = DLF_{env} \\cdot F"
+        }
+      ],
+      "assumptions": [
+        "The piping responds in one mode as an undamped single-degree-of-freedom system.",
+        "The force rises linearly and then stays constant for longer than the natural period."
+      ],
+      "limitations": [
+        "A force that falls again within about one period (a short pressure pulse or a valve that reseats at once) has a different factor.",
+        "Several modes, gaps at supports and plastic behaviour need a time history analysis.",
+        "The factor multiplies loads on supports and stresses from the force; it does not change the force the fluid exerts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Response of an undamped single-degree-of-freedom system to a force rising linearly to a constant value",
+          "license_status": "own_derivation",
+          "note": "For a force that rises from zero to F over the time t_o and then stays, the displacement after t_o is u/u_static = 1 + (sin ω(t − t_o) − sin ωt)/(ω·t_o), whose largest value is DLF = 1 + |sin(π·t_o/T)|/(π·t_o/T). It tends to 2 for a sudden load and to 1 for a slow one. This is the textbook result (for example Biggs, Introduction to Structural Dynamics) and the curve that piping codes plot for safety valve discharge loads; the unit tests compare it with the time history."
+        },
+        {
+          "title": "ASME B31.1 Nonmandatory Appendix II; EN 13480-3 Annex A; GB/T 20801.3 Annex H",
+          "license_status": "method_cited",
+          "note": "These texts apply a dynamic load factor of this kind to the reaction force of an opening safety valve and to valve closure loads. None of them was consulted, and their expressions for the period of a valve installation are not reproduced: the natural period or frequency is an input."
+        }
+      ],
+      "related": [
+        "mechanical/P-915",
+        "mechanical/P-505",
+        "mechanical/P-628",
+        "mechanical/P-502"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-507.yaml"
+      },
+      "name_zh": "阀门启闭动载系数",
+      "keywords": [
+        "dynamic load factor",
+        "DLF safety valve opening",
+        "valve opening time load",
+        "ramp load response",
+        "relief valve reaction dynamic amplification",
+        "动载系数",
+        "阀门启闭动载荷",
+        "安全阀开启动载荷",
+        "动力放大系数"
+      ],
+      "group": "surge",
+      "slug": "p-507-valve-dynamic-load-factor",
+      "guidance": "Use this when a force comes on quickly as a valve opens or closes, such as a safety valve reaction. It gives the factor by which the piping response exceeds the static one, from the rise time and the natural period. Use the envelope value unless both times are well known.",
+      "updated": "2026-12-15T22:58:15+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 139,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/139"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-507-V1"
     },
     {
       "id": "mechanical/P-601",
@@ -58998,7 +59478,7 @@
       "group": "insulation",
       "slug": "p-814-thermal-bridge-losses",
       "guidance": "Use this after the heat loss per metre of the insulated pipe is known, to add what valves, flanges and supports lose. Enter the equivalent lengths and the support factor from the insulation standard or supplier. The result shows how much of the loss the thermal bridges cause.",
-      "updated": "2026-12-15T22:45:16+00:00",
+      "updated": "2026-12-15T22:54:25+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -61770,6 +62250,295 @@
         }
       ],
       "featured_case": "P-911-V1"
+    },
+    {
+      "id": "mechanical/P-912",
+      "name": "Relief load from a heat exchanger tube rupture",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Flow from the high-pressure side of a heat exchanger into the low-pressure side through both ends of one severed tube, for a liquid that does not flash or for a gas, as the relief load of the tube rupture case.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "fluid",
+          "description": "State of the high-pressure side fluid as it passes the break: liquid (no flashing) or gas. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "liquid",
+            "gas"
+          ]
+        },
+        {
+          "name": "tube_inside_diameter",
+          "description": "Inside diameter of one tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "high_side_pressure",
+          "description": "Absolute pressure on the high-pressure side, normally its maximum operating pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_h",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{h}"
+        },
+        {
+          "name": "low_side_relieving_pressure",
+          "description": "Absolute relieving pressure of the low-pressure side: set pressure plus allowed overpressure plus atmospheric pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_l",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{l}"
+        },
+        {
+          "name": "discharge_coefficient",
+          "description": "Discharge coefficient of the broken tube ends. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "soft_min": 0.55,
+            "unit": "1",
+            "reason": "A sharp-edged opening is near 0.6; a short tube stub flowing full approaches 0.8 or more. Lower values understate the load."
+          },
+          "symbol_latex": "C_{d}"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the high-pressure side liquid. Needed for a liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas (air 28.96, nitrogen 28.01, methane 16.04, steam 18.02, hydrogen 2.016, carbon dioxide 44.01 g/mol). No default. Needed for a gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature of the high-pressure side gas. Needed for a gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "Ratio of specific heats k = cp/cv (isentropic exponent) at flowing conditions: about 1.40 for air, nitrogen and hydrogen, 1.31 for methane, 1.30 for steam and carbon dioxide. No default. Needed for a gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "compressibility_factor",
+          "description": "Compressibility factor Z at flowing conditions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.2,
+            "soft_max": 1.5,
+            "unit": "1",
+            "reason": "Z of common gases lies between about 0.2 and 1.5; check the value."
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal gas; within about 2 % for air and nitrogen up to 2 MPa at ambient temperature, but natural gas, carbon dioxide and steam near saturation need a real Z",
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mass_flow",
+          "description": "Flow into the low-pressure side, the relief load of this case.",
+          "unit": "kg/h",
+          "symbol": "ṁ",
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "volumetric_flow",
+          "description": "Liquid volume flow at high-pressure side density.",
+          "unit": "m**3/h",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "choked",
+          "description": "1 if the gas flow is sonic, 0 otherwise.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "flow_area",
+          "description": "Area of both tube ends.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "p_l/p_h.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "critical_pressure_ratio",
+          "description": "Ratio at which the gas flow chokes.",
+          "unit": "1",
+          "symbol": "r_c",
+          "symbol_latex": "r_{c}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = 2·π·d²/4",
+          "latex": "A = 2\\,\\frac{\\pi d^2}{4}"
+        },
+        {
+          "text": "Liquid: ṁ = C_d·A·√(2·ρ·(p_h − p_l))",
+          "latex": "\\dot{m}_{liquid} = C_d\\,A\\,\\sqrt{2\\rho\\,(p_h - p_l)}"
+        },
+        {
+          "text": "Gas: ṁ = C_d·A·p_h·√((2·M/(Z·R·T))·(k/(k − 1))·(r^(2/k) − r^((k+1)/k))), r = p_l/p_h not below (2/(k+1))^(k/(k−1))",
+          "latex": "\\dot{m}_{gas} = C_d\\,A\\,p_h \\sqrt{\\frac{2M}{ZRT}\\,\\frac{k}{k-1}\\left(r^{2/k} - r^{(k+1)/k}\\right)},\\quad r = \\frac{p_l}{p_h} \\ge \\left(\\frac{2}{k+1}\\right)^{k/(k-1)}"
+        }
+      ],
+      "assumptions": [
+        "One tube is severed completely and both ends discharge freely into the low-pressure side.",
+        "The high-pressure side stays at its pressure; the supply does not limit the flow.",
+        "Steady flow. The pressure spike in a liquid-filled low-pressure side in the first milliseconds is a separate, dynamic question."
+      ],
+      "limitations": [
+        "Liquids that flash across the break and two-phase mixtures are outside the scope and need a two-phase method.",
+        "The load is the flow entering. The relief device is then sized for what must leave the low-pressure side, which can be this fluid, displaced low-pressure side liquid, or both, less any credit for normal outflow that the project allows.",
+        "Whether the case needs a relief device at all follows from the test and design pressures of the two sides under the governing code; that judgement is not made here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Flow through the two open ends of a severed tube treated as orifices",
+          "license_status": "own_derivation",
+          "note": "Area A = 2·π·d²/4 for one tube broken clean across. Liquid that does not flash: ṁ = C_d·A·√(2·ρ·(p_h − p_l)). Gas: isentropic nozzle flow ṁ = C_d·A·p_h·√((2·M/(Z·R·T))·(k/(k − 1))·(r^(2/k) − r^((k+1)/k))) with r = p_l/p_h held at the critical ratio when choked."
+        },
+        {
+          "title": "API Standard 521, Pressure-relieving and Depressuring Systems, heat exchanger tube rupture",
+          "license_status": "method_cited",
+          "note": "The standard describes this scenario: one tube severed, flow from the high-pressure side through both ends into the low-pressure side at its relieving pressure, and no relief device needed for this case where the low-pressure side test pressure covers the high-pressure design pressure. The standard was not consulted; the statements are from memory of it. The discharge coefficient is an input, and the other overpressure cases the standard lists (blocked outlet, control valve failure) are flow balances that need no formula of their own."
+        }
+      ],
+      "related": [
+        "mechanical/P-901",
+        "mechanical/P-903",
+        "mechanical/P-408",
+        "mechanical/P-335"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-912.yaml"
+      },
+      "name_zh": "换热管破裂泄放量",
+      "keywords": [
+        "tube rupture relief load",
+        "heat exchanger tube failure",
+        "API 521 tube rupture",
+        "relief scenario tube break",
+        "overpressure heat exchanger low pressure side",
+        "换热管破裂",
+        "泄放量",
+        "换热器管破裂工况",
+        "安全阀工况"
+      ],
+      "group": "pressure-relief",
+      "slug": "p-912-tube-rupture-relief-load",
+      "guidance": "Use this for the tube rupture case of a shell and tube heat exchanger. It gives the flow from the high-pressure side into the low-pressure side through one broken tube, for a liquid that does not flash or for a gas. Size the relief device for that load with P-901 or P-903.",
+      "updated": "2026-12-15T22:58:15+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 139,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/139"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-912-V1"
     },
     {
       "id": "mechanical/P-913",

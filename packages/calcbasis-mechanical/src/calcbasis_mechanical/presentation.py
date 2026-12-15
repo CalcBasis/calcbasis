@@ -2946,6 +2946,21 @@ PIPING = {
             r"S_g = \frac{W}{A_g}",
         ],
     },
+    "mechanical/P-226": {
+        "group": "pressure-design",
+        "slug": "p-226-gasket-seating-loads",
+        "guidance": (
+            "Use this to find the bolt load a gasketed flange needs by the code rules: one load to hold the "
+            "joint at design pressure and one to seat the gasket. Enter m, y and the basic seating width for "
+            "your gasket and facing. For the assembly torque use P-225."
+        ),
+        "formulas_latex": [
+            r"b = b_0,\ G = \frac{G_o + G_i}{2} \ (b_0 \le 6.35\ \text{mm});\quad b = 2.52\sqrt{b_0},\ G = G_o - 2b \ (b_0 > 6.35\ \text{mm})",
+            r"W_{m1} = \frac{\pi}{4} G^2 P + 2 b\,\pi\,G\,m\,P",
+            r"W_{m2} = \pi\,b\,G\,y",
+            r"A_m = \max\left(\frac{W_{m1}}{S_b},\ \frac{W_{m2}}{S_a}\right)",
+        ],
+    },
     "mechanical/P-227": {
         "group": "pressure-design",
         "slug": "p-227-b313-hydrotest-pressure",
@@ -3979,6 +3994,21 @@ PIPING = {
             r"h_i = \frac{L\,\Delta v}{g\,\Delta t}",
         ],
     },
+    "mechanical/P-507": {
+        "group": "surge",
+        "slug": "p-507-valve-dynamic-load-factor",
+        "guidance": (
+            "Use this when a force comes on quickly as a valve opens or closes, such as a safety valve "
+            "reaction. It gives the factor by which the piping response exceeds the static one, from the "
+            "rise time and the natural period. Use the envelope value unless both times are well known."
+        ),
+        "formulas_latex": [
+            r"T = \frac{1}{f_n}",
+            r"DLF = 1 + \frac{\left|\sin(\pi t_o / T)\right|}{\pi t_o / T},\quad DLF = 2 \ \text{for } t_o = 0",
+            r"DLF_{env} = 2 \ (t_o/T \le 0.5),\quad DLF_{env} = 1 + \frac{T}{\pi t_o} \ (t_o/T > 0.5)",
+            r"F_{dyn} = DLF \cdot F,\quad F_{env} = DLF_{env} \cdot F",
+        ],
+    },
     "mechanical/P-601": {
         "group": "pipe-stress",
         "slug": "p-601-pipe-thermal-expansion",
@@ -4899,6 +4929,20 @@ PIPING = {
         "formulas_latex": [
             r"q = \frac{\alpha_v\,\Phi}{\rho\,c_p}",
             r"\frac{dT}{dt} = \frac{\Phi}{\rho\,c_p\,V}",
+        ],
+    },
+    "mechanical/P-912": {
+        "group": "pressure-relief",
+        "slug": "p-912-tube-rupture-relief-load",
+        "guidance": (
+            "Use this for the tube rupture case of a shell and tube heat exchanger. It gives the flow from "
+            "the high-pressure side into the low-pressure side through one broken tube, for a liquid that "
+            "does not flash or for a gas. Size the relief device for that load with P-901 or P-903."
+        ),
+        "formulas_latex": [
+            r"A = 2\,\frac{\pi d^2}{4}",
+            r"\dot{m}_{liquid} = C_d\,A\,\sqrt{2\rho\,(p_h - p_l)}",
+            r"\dot{m}_{gas} = C_d\,A\,p_h \sqrt{\frac{2M}{ZRT}\,\frac{k}{k-1}\left(r^{2/k} - r^{(k+1)/k}\right)},\quad r = \frac{p_l}{p_h} \ge \left(\frac{2}{k+1}\right)^{k/(k-1)}",
         ],
     },
     "mechanical/P-913": {
