@@ -1,0 +1,90 @@
+calculation: mechanical/W-605
+cases:
+  - id: W-605-V1
+    title: Curve D in air
+    kind: published
+    source: "Della Santa et al., Wind 2024 (MDPI), quoting DNV-RP-C203 (2021) curve D in air: m1 = 3, log a1 = 12.164, m2 = 5, log a2 = 15.606, k = 0.20."
+    inputs:
+      curve: D
+      environment: air
+    expect:
+      no_warnings: true
+      results:
+        log_a1: {value: 12.164, unit: "1", rel_tol: 1.0e-12}
+        log_a2: {value: 15.606, unit: "1", rel_tol: 1.0e-12}
+        thickness_exponent: {value: 0.2, unit: "1", rel_tol: 1.0e-12}
+        stress_range_2e6: {value: 90.01675121, unit: MPa, rel_tol: 1.0e-8}
+  - id: W-605-V2
+    title: Curve C1 in air, fatigue limit at 10^7
+    kind: published
+    source: "Della Santa et al., Wind 2024 (MDPI): C1 in air log a1 = 12.449, log a2 = 16.081; fatigue limit at 10^7 cycles 10^((12.449 - 7)/3) = 65.51 MPa."
+    inputs:
+      curve: C1
+      environment: air
+    expect:
+      results:
+        stress_range_knee: {value: 65.51388188, unit: MPa, rel_tol: 1.0e-8}
+        knee_cycles: {value: 1.0e7, unit: "1", rel_tol: 1.0e-12}
+  - id: W-605-V3
+    title: Curve D in seawater with cathodic protection, knee at 10^6
+    kind: published
+    source: "Della Santa et al., Wind 2024 (MDPI): D with cathodic protection log a1 = 11.764, knee at 10^6 cycles: 10^((11.764 - 6)/3) = 83.43 MPa."
+    inputs:
+      curve: D
+      environment: seawater_cp
+    expect:
+      results:
+        log_a1: {value: 11.764, unit: "1", rel_tol: 1.0e-12}
+        stress_range_knee: {value: 83.43213042, unit: MPa, rel_tol: 1.0e-8}
+  - id: W-605-V4
+    title: Curve D free corrosion, single slope
+    kind: published
+    source: "Della Santa et al., Wind 2024 (MDPI): D free corrosion log a = 11.687, m = 3; at 2×10^6 cycles 62.42 MPa."
+    inputs:
+      curve: D
+      environment: free_corrosion
+    expect:
+      warnings: [single_slope]
+      results:
+        stress_range_2e6: {value: 62.41993826, unit: MPa, rel_tol: 1.0e-8}
+  - id: W-605-V5
+    title: Curve D in air at 10^8 cycles uses the second slope
+    kind: hand_calculation
+    source: "10^((15.606 - 8)/5) = 33.205 MPa."
+    inputs:
+      curve: D
+      environment: air
+      cycles: 1.0e8
+    expect:
+      results:
+        stress_range_at_n: {value: 33.20473358, unit: MPa, rel_tol: 1.0e-8}
+  - id: W-605-V6
+    title: Thickness factor at 50 mm
+    kind: hand_calculation
+    source: "(50/25)^0.20 = 1.1487 for curve D."
+    inputs:
+      curve: D
+      environment: air
+      thickness: {value: 50, unit: mm}
+    expect:
+      results:
+        thickness_factor: {value: 1.148698355, unit: "1", rel_tol: 1.0e-8}
+  - id: W-605-V7
+    title: Thin plate gives no reduction
+    kind: boundary
+    source: "Below the reference thickness of 25 mm the factor is 1."
+    inputs:
+      curve: F
+      environment: air
+      thickness: {value: 10, unit: mm}
+    expect:
+      warnings: [not_compared_with_source]
+      results:
+        thickness_factor: {value: 1, unit: "1", rel_tol: 1.0e-12}
+  - id: W-605-V8
+    title: Unknown environment is refused
+    kind: reject
+    inputs:
+      curve: D
+      environment: fresh_water
+    expect_error: invalid_value

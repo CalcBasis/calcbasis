@@ -1,0 +1,74 @@
+calculation: mechanical/W-604
+cases:
+  - id: W-604-V1
+    title: Class C design curve
+    kind: published
+    source: "Della Santa et al., Wind 2024 (MDPI), quoting BS 7608 class C: m = 3.5, design log C = 13.626 (mean minus two standard deviations)."
+    inputs:
+      weld_class: C
+    expect:
+      no_warnings: true
+      results:
+        slope: {value: 3.5, unit: "1", rel_tol: 1.0e-12}
+        log_c_design: {value: 13.626, unit: "1", rel_tol: 1.0e-5}
+  - id: W-604-V2
+    title: Class D design curve
+    kind: published
+    source: "Della Santa et al., Wind 2024 (MDPI), quoting BS 7608 class D: m = 3, design log C = 12.182."
+    inputs:
+      weld_class: D
+    expect:
+      no_warnings: true
+      results:
+        log_c_design: {value: 12.182, unit: "1", rel_tol: 5.0e-5}
+        stress_range_1e7: {value: 53.36215173, unit: MPa, rel_tol: 1.0e-8}
+  - id: W-604-V3
+    title: Class E mean and design curve
+    kind: published
+    source: "TWI paper quoting BS 7608 class E: mean log C = 12.5171, design log C = 12.0170."
+    inputs:
+      weld_class: E
+    expect:
+      results:
+        log_c_mean: {value: 12.5171, unit: "1", rel_tol: 1.0e-9}
+        log_c_design: {value: 12.0170, unit: "1", rel_tol: 1.0e-5}
+  - id: W-604-V4
+    title: Class D beyond the knee uses slope m + 2
+    kind: hand_calculation
+    source: "S at 10^7 = 10^((12.1817 - 7)/3) = 53.362 MPa; at 10^8: 53.362 × (0.1)^(1/5) = 33.669 MPa."
+    inputs:
+      weld_class: D
+      cycles: 1.0e8
+    expect:
+      warnings: [beyond_knee]
+      results:
+        stress_range_at_n: {value: 33.66924155, unit: MPa, rel_tol: 1.0e-8}
+  - id: W-604-V5
+    title: Class F not yet compared with a source
+    kind: hand_calculation
+    source: "log Cd = 12.2370 - 2 × 0.2183 = 11.8004; S at 10^6 = 10^((11.8004 - 6)/3) = 85.796 MPa."
+    inputs:
+      weld_class: F
+      cycles: 1.0e6
+    expect:
+      warnings: [not_compared_with_source]
+      results:
+        stress_range_at_n: {value: 85.79592614, unit: MPa, rel_tol: 1.0e-8}
+  - id: W-604-V6
+    title: Mean curve (zero standard deviations)
+    kind: boundary
+    source: "d = 0 returns the mean curve: log C = log C0 = 12.6007 for class D."
+    inputs:
+      weld_class: D
+      standard_deviations: 0
+    expect:
+      warnings: [below_design_curve]
+      results:
+        log_c_design: {value: 12.6007, unit: "1", rel_tol: 1.0e-12}
+  - id: W-604-V7
+    title: Fewer than 1000 cycles is refused
+    kind: reject
+    inputs:
+      weld_class: D
+      cycles: 100
+    expect_error: out_of_scope

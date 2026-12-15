@@ -102,6 +102,9 @@ done in the open: if a result looks wrong, report it with the `report_issue` too
 | `mechanical/W-26` | Circular-arc weld line: length, centroid, section properties |
 | `mechanical/W-27` | Fillet weld resistance to EN 1993-1-8:2024, with the filler metal alternative for S460 and above |
 | `mechanical/W-400` | AISC 360 fillet weld group with longitudinal and transverse welds |
+| `mechanical/W-604` | BS 7608 S-N curves of the weld classes |
+| `mechanical/W-605` | DNV-RP-C203 S-N curves (air, cathodic protection, free corrosion) |
+| `mechanical/W-606` | GB 50017 fatigue parameters of the detail categories and allowable stress range |
 | `mechanical/W-700` | Deposition rate and bead size from wire feed and travel speed |
 | `mechanical/W-800` | Transverse shrinkage of a butt weld (empirical) |
 

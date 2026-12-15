@@ -30,6 +30,9 @@ from . import (  # noqa: F401
     w101_groove_geometry,
     w200_full_strength_fillet,
     w400_aisc_longitudinal_transverse,
+    w604_bs7608_sn_curves,
+    w605_dnv_sn_curves,
+    w606_gb50017_fatigue_parameters,
     w700_deposition_rate,
     w800_transverse_shrinkage,
 )
