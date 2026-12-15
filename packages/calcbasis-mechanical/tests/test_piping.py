@@ -4101,3 +4101,19 @@ def test_p630_doubling_flow_adds_six_decibels():
         )
     )
     assert far["power_level_at_distance"] == pytest.approx(one["source_power_level"] - 15.0, rel=1e-12)
+
+
+def test_p920_curve_is_continuous_and_distance_follows_inverse_square():
+    base = {"mass_flow": "10 kg/s", "speed_of_sound": "350 m/s", "distance": "30 m"}
+    below = _values(api.run_calculation("mechanical/P-920", {**base, "upstream_pressure": "297.4 kPa"}))
+    above = _values(api.run_calculation("mechanical/P-920", {**base, "upstream_pressure": "297.5 kPa"}))
+    assert abs(above["curve_level"] - below["curve_level"]) < 0.02
+    far = _values(
+        api.run_calculation("mechanical/P-920", {**base, "upstream_pressure": "400 kPa", "distance": "300 m"})
+    )
+    near = _values(api.run_calculation("mechanical/P-920", {**base, "upstream_pressure": "400 kPa"}))
+    assert near["sound_pressure_level"] - far["sound_pressure_level"] == pytest.approx(20.0, rel=1e-12)
+    double = _values(
+        api.run_calculation("mechanical/P-920", {**base, "upstream_pressure": "400 kPa", "mass_flow": "20 kg/s"})
+    )
+    assert double["sound_pressure_level"] - near["sound_pressure_level"] == pytest.approx(10.0 * math.log10(2.0))

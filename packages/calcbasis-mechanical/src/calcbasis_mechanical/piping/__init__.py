@@ -201,4 +201,5 @@ from . import (  # noqa: F401
     p917_depressuring_orifice,
     p918_flare_header_back_pressure,
     p919_flare_radiation_stack_height,
+    p920_vent_noise,
 )
