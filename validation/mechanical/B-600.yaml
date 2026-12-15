@@ -1,0 +1,59 @@
+calculation: mechanical/B-600
+cases:
+  - id: B-600-V1
+    title: 600 mm joint in 22 mm holes
+    kind: hand_calculation
+    source: "l1/d0 = 600/22 = 27.27; η = 1.1 - 27.27/150 = 0.918182 (GB 50017-2017 formula 11.4.5)."
+    inputs:
+      joint_length: {value: 600, unit: mm}
+      hole_diameter: {value: 22, unit: mm}
+      bolt_resistance: {value: 100, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        reduction_factor: {value: 0.9181818181818182, unit: "1", rel_tol: 1.0e-12}
+        reduced_resistance: {value: 91.81818181818182, unit: kN, rel_tol: 1.0e-12}
+        count_increase: {value: 0.0, unit: "1", abs_tol: 1.0e-12}
+  - id: B-600-V2
+    title: Very long joint, factor fixed at 0.7
+    kind: boundary
+    source: "l1 = 1500 mm, d0 = 22: l1/d0 = 68.2 > 60, η = 0.7."
+    inputs:
+      joint_length: {value: 1500, unit: mm}
+      hole_diameter: {value: 22, unit: mm}
+    expect:
+      warnings: [lower_limit]
+      results:
+        reduction_factor: {value: 0.7, unit: "1", rel_tol: 1.0e-12}
+  - id: B-600-V3
+    title: Short joint, no reduction
+    kind: boundary
+    source: "l1 = 15 d0 gives η = 1."
+    inputs:
+      joint_length: {value: 330, unit: mm}
+      hole_diameter: {value: 22, unit: mm}
+    expect:
+      warnings: [not_long]
+      results:
+        reduction_factor: {value: 1.0, unit: "1", rel_tol: 1.0e-12}
+  - id: B-600-V4
+    title: Ten bolts through a filler plate
+    kind: hand_calculation
+    source: "11.4.4: 10 % more bolts through a filler plate, n' = 11."
+    inputs:
+      joint_length: {value: 200, unit: mm}
+      hole_diameter: {value: 22, unit: mm}
+      case: filler_plate
+      required_bolts: {value: 10, unit: "1"}
+    expect:
+      warnings: [not_long, friction_bolts_excluded]
+      results:
+        count_increase: {value: 0.10, unit: "1", rel_tol: 1.0e-12}
+        bolts_after_increase: {value: 11.0, unit: "1", rel_tol: 1.0e-12}
+  - id: B-600-V5
+    title: Hole below 3 mm is refused
+    kind: reject
+    inputs:
+      joint_length: {value: 100, unit: mm}
+      hole_diameter: {value: 2, unit: mm}
+    expect_error: out_of_scope

@@ -71,6 +71,23 @@ GROUPS = {
 
 # Symbols whose plain-text form does not follow the base_subscript pattern.
 SYMBOLS = {
+    "s_{min}": r"s_{min}",
+    "s_{max,o}": r"s_{max,o}",
+    "s_{max,⊥}": r"s_{max,\perp}",
+    "s_{max,c}": r"s_{max,c}",
+    "s_{max,t}": r"s_{max,t}",
+    "e_{1,min}": r"e_{1,min}",
+    "e_{2,min}": r"e_{2,min}",
+    "e_{max}": r"e_{max}",
+    "d_{0,std}": r"d_{0,std}",
+    "d_{0,os}": r"d_{0,os}",
+    "d_{0,s}": r"d_{0,s}",
+    "l_{slot}": r"l_{slot}",
+    "l_1/d_0": r"l_1/d_0",
+    "Δn/n": r"\Delta n/n",
+    "n'": r"n'",
+    "η N^b": r"\eta N^b",
+    "N^b": r"N^b",
     "F_t,Ed": r"F_{t,Ed}",
     "B_p,Rd": r"B_{p,Rd}",
     "F_v,Rd": r"F_{v,Rd}",
@@ -1097,6 +1114,30 @@ CALCULATIONS = {
             r"\Delta A_2 = t \left(n_2 d_0 - (n_2 - 1) \frac{s^2}{4 p}\right)",
             r"A_{net} = b\, t - \max(\Delta A_1,\ \Delta A_2)",
             r"N_{u,Rd} = \frac{0.9\, A_{net} f_u}{\gamma_{M2}}",
+        ],
+    },
+    "mechanical/B-600": {
+        "group": "bolted-joints",
+        "slug": "b-600-gb50017-long-joint",
+        "guidance": (
+            "Use this for a GB 50017 bolted joint with many bolts in a line, or one made through a filler plate, "
+            "a single lap or a lug angle: it gives the reduction on each bolt and how many more bolts to add."
+        ),
+        "formulas_latex": [
+            r"\eta = 1.1 - \frac{l_1}{150 d_0}, \quad 15 d_0 < l_1 \le 60 d_0; \quad \eta = 0.7, \; l_1 > 60 d_0",
+            r"n' = n \left(1 + \frac{\Delta n}{n}\right)",
+        ],
+    },
+    "mechanical/B-601": {
+        "group": "bolted-joints",
+        "slug": "b-601-gb50017-spacing-limits",
+        "guidance": (
+            "Use this to lay out bolt holes to GB 50017: least and largest spacing, end and edge distances, and "
+            "the standard, oversize and slotted hole sizes for slip-critical high-strength bolts."
+        ),
+        "formulas_latex": [
+            r"s \ge 3 d_0, \quad s_{max,o} = \min(8 d_0, 12 t), \quad s_{max,c} = \min(12 d_0, 18 t)",
+            r"e_1 \ge 2 d_0, \quad e_2 \ge 1.5 d_0 \text{ or } 1.2 d_0, \quad e_{max} = \min(4 d_0, 8 t)",
         ],
     },
     "mechanical/B-700": {
