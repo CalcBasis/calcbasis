@@ -107,6 +107,14 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "ΔT_m": r"\Delta T_m",
+    "T_in": r"T_{in}",
+    "T_out": r"T_{out}",
+    "NTU": r"NTU",
+    "Nu_DB": r"Nu_{DB}",
+    "RH": r"RH",
+    "Nu": r"Nu",
+    "Pr": r"Pr",
     "f_e/f_n": r"f_e/f_n",
     "Δh_min": r"\Delta h_{\min}",
     "i_min": r"i_{\min}",
@@ -2659,6 +2667,53 @@ PIPING = {
             r"T_s(s) = T_{\mathrm{lim}},\quad D_o = D + 2s",
             r"\frac{2\pi k\,(T_p - T_s)}{\ln(D_o/D)} = \pi\,D_o\,h\,(T_s - T_a)",
             r"h = h_c + h_r \quad (\text{surface model of P-801 at } T_s)",
+        ],
+    },
+    "mechanical/P-804": {
+        "group": "insulation",
+        "slug": "p-804-condensation-control-thickness",
+        "guidance": (
+            "Use this for chilled water, refrigerant and other cold lines that must not sweat. Give the humid "
+            "design condition of the space (air temperature and relative humidity), the pipe temperature and "
+            "the insulation conductivity. It returns the dew point and the thickness that keeps the outer "
+            "surface above it; round up to a commercial thickness and keep the vapour barrier sealed."
+        ),
+        "formulas_latex": [
+            r"\gamma = \ln\frac{RH}{100} + \frac{17.625\,T_a}{243.04 + T_a},\quad T_d = \frac{243.04\,\gamma}{17.625 - \gamma}",
+            r"\text{find } s:\ T_s(s) = T_d + \Delta T_m,\quad D_o = D + 2s",
+            r"\frac{(T_s - T_p)\,2\pi k}{\ln(D_o/D)} = \pi D_o\,h\,(T_a - T_s)",
+            r"h = h_c + h_r",
+        ],
+    },
+    "mechanical/P-808": {
+        "group": "insulation",
+        "slug": "p-808-fluid-temperature-drop",
+        "guidance": (
+            "Use this to find how much a liquid or gas cools (or a cold fluid warms) along an insulated line: "
+            "arrival temperature at the end of a transfer line, or the insulation needed to hold a temperature. "
+            "Give the mass flow and specific heat. Not for saturated steam, which condenses instead of cooling."
+        ),
+        "formulas_latex": [
+            r"T_{out} = T_a + (T_{in} - T_a)\,\exp\!\left(-\frac{U_l\,L}{\dot{m}\,c_p}\right)",
+            r"U_l = \frac{q_l}{T - T_a}\ \text{at}\ T = \frac{T_{in} + T_{out}}{2}",
+            r"Q = \dot{m}\,c_p\,(T_{in} - T_{out})",
+        ],
+    },
+    "mechanical/P-813": {
+        "group": "insulation",
+        "slug": "p-813-internal-convection-coefficient",
+        "guidance": (
+            "Use this when the film inside the pipe matters to a heat transfer calculation: gases, viscous "
+            "liquids, heat tracing, or heat exchange through the pipe wall. Give the fluid properties at the "
+            "bulk temperature. For water and other thin liquids in insulated lines the inside film is usually "
+            "negligible next to the insulation."
+        ),
+        "formulas_latex": [
+            r"Re = \frac{\rho\,v\,d}{\mu},\quad Pr = \frac{c_p\,\mu}{k}",
+            r"Nu = \frac{(f/8)\,(Re - 1000)\,Pr}{1 + 12.7\sqrt{f/8}\,\left(Pr^{2/3} - 1\right)}\quad (Re \ge 2300)",
+            r"f = \left(0.790\,\ln Re - 1.64\right)^{-2}",
+            r"Nu = 3.66\quad (Re < 2300)",
+            r"h_i = \frac{Nu\,k}{d}",
         ],
     },
     "mechanical/P-901": {

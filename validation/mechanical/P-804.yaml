@@ -1,0 +1,109 @@
+calculation: mechanical/P-804
+cases:
+  - id: P-804-V1
+    title: Chilled water line at 6 °C in air at 30 °C and 80 % humidity
+    kind: hand_calculation
+    source: >-
+      Dew point: γ = ln 0.8 + 17.625 x 30/273.04 = 1.713386, T_d = 243.04 x 1.713386/(17.625 − 1.713386)
+      = 26.171 °C; with the 1 K margin the surface must be at 27.171 °C. At the returned thickness of 24.714 mm
+      (D_o = 109.728 mm) the two sides of the balance agree: conduction (27.171 − 6) x 2π x 0.036/ln(109.728/60.3)
+      = 7.9990 W/m, and surface π x 0.109728 x 8.2020 x (30 − 27.171) = 7.9990 W/m, with h = 8.2020 W/(m²·K)
+      from the surface model of mechanical/P-801 (still air, ε = 0.9).
+    inputs:
+      outside_diameter: {value: 60.3, unit: mm}
+      pipe_temperature: {value: 6, unit: degC}
+      insulation_conductivity: {value: 0.036, unit: W/(m*K)}
+      ambient_temperature: {value: 30, unit: degC}
+      relative_humidity: {value: 80, unit: percent}
+      emissivity: {value: 0.9, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 24.7138, unit: mm, rel_tol: 1.0e-5}
+        dew_point: {value: 26.1709, unit: degC, abs_tol: 1.0e-4}
+        outer_diameter: {value: 109.728, unit: mm, rel_tol: 1.0e-5}
+        surface_temperature: {value: 27.1709, unit: degC, abs_tol: 1.0e-4}
+        heat_gain_per_length: {value: 7.99898, unit: W/m, rel_tol: 1.0e-5}
+  - id: P-804-C1
+    title: Dew point against a textbook value, mild humidity
+    kind: cross_check
+    source: >-
+      Air at 20 °C and 50 % relative humidity has a dew point of 9.3 °C in psychrometric tables; the formula
+      gives 9.261 °C. Only 1.707 mm of insulation is then needed on the same line.
+    inputs:
+      outside_diameter: {value: 60.3, unit: mm}
+      pipe_temperature: {value: 6, unit: degC}
+      insulation_conductivity: {value: 0.036, unit: W/(m*K)}
+      ambient_temperature: {value: 20, unit: degC}
+      relative_humidity: {value: 50, unit: percent}
+      emissivity: {value: 0.9, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        dew_point: {value: 9.2611, unit: degC, abs_tol: 1.0e-4}
+        required_thickness: {value: 1.70742, unit: mm, rel_tol: 1.0e-5}
+  - id: P-804-V2
+    title: No margin
+    kind: hand_calculation
+    source: >-
+      Case V1 with the margin set to zero: the surface sits at the dew point, 26.171 °C, at 17.900 mm
+      (D_o = 96.100 mm); heat gain 9.7896 W/m, larger than V1 because the insulation is thinner.
+    inputs:
+      outside_diameter: {value: 60.3, unit: mm}
+      pipe_temperature: {value: 6, unit: degC}
+      insulation_conductivity: {value: 0.036, unit: W/(m*K)}
+      ambient_temperature: {value: 30, unit: degC}
+      relative_humidity: {value: 80, unit: percent}
+      emissivity: {value: 0.9, unit: "1"}
+      dew_point_margin: {value: 0, unit: delta_degC}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 17.9001, unit: mm, rel_tol: 1.0e-5}
+        surface_temperature: {value: 26.1709, unit: degC, abs_tol: 1.0e-4}
+        heat_gain_per_length: {value: 9.78962, unit: W/m, rel_tol: 1.0e-5}
+  - id: P-804-B1
+    title: Very high humidity
+    kind: boundary
+    source: >-
+      At 92 % the dew point is 28.557 °C, 1.44 K below the air; holding the surface 1 K above it takes
+      132.64 mm. The warning is expected.
+    inputs:
+      outside_diameter: {value: 60.3, unit: mm}
+      pipe_temperature: {value: 6, unit: degC}
+      insulation_conductivity: {value: 0.036, unit: W/(m*K)}
+      ambient_temperature: {value: 30, unit: degC}
+      relative_humidity: {value: 92, unit: percent}
+      emissivity: {value: 0.9, unit: "1"}
+    expect:
+      warnings: [very_high_humidity]
+      results:
+        dew_point: {value: 28.5565, unit: degC, abs_tol: 1.0e-4}
+        required_thickness: {value: 132.635, unit: mm, rel_tol: 1.0e-5}
+  - id: P-804-B2
+    title: Pipe warmer than the dew point
+    kind: boundary
+    source: A line at 28 °C is above the 27.171 °C target, so nothing condenses on the bare pipe.
+    inputs:
+      outside_diameter: {value: 60.3, unit: mm}
+      pipe_temperature: {value: 28, unit: degC}
+      insulation_conductivity: {value: 0.036, unit: W/(m*K)}
+      ambient_temperature: {value: 30, unit: degC}
+      relative_humidity: {value: 80, unit: percent}
+      emissivity: {value: 0.9, unit: "1"}
+    expect:
+      warnings: [no_insulation_needed]
+      results:
+        required_thickness: {value: 0, unit: mm, abs_tol: 1.0e-12}
+  - id: P-804-R1
+    title: Saturated air
+    kind: reject
+    source: At 100 % humidity the dew point equals the air temperature; no thickness keeps the surface above it.
+    inputs:
+      outside_diameter: {value: 60.3, unit: mm}
+      pipe_temperature: {value: 6, unit: degC}
+      insulation_conductivity: {value: 0.036, unit: W/(m*K)}
+      ambient_temperature: {value: 30, unit: degC}
+      relative_humidity: {value: 100, unit: percent}
+      emissivity: {value: 0.9, unit: "1"}
+    expect_error: out_of_scope
