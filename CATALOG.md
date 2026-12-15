@@ -6639,7 +6639,7 @@ Related: `mechanical/P-317`, `mechanical/P-413`, `mechanical/P-301`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#108](https://github.com/CalcBasis/calcbasis/pull/108))
 
 ## mechanical/P-320
 
