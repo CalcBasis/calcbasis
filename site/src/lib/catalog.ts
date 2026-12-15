@@ -208,8 +208,21 @@ export function plainSymbol(latex?: string): string {
  * Title for the browser tab and the search result: the calculation name, then the site name once.
  * Google sets no length limit and shortens long title links itself, so the name is never cut here.
  */
+/** "Name | CalcBasis", or the name alone when the suffix would push the title past about 60 characters (search results cut it there). */
+export function brandTitle(name: string): string {
+  return `${name} | CalcBasis`.length <= 60 ? `${name} | CalcBasis` : name;
+}
 export function metaTitle(c: Calculation): string {
-  return `${c.name} | CalcBasis`;
+  return brandTitle(c.name);
+}
+/** Whole sentences up to max characters; the first sentence cut at a word when it alone is longer. */
+export function clip(text: string, max = 160): string {
+  let out = '';
+  for (const s of text.split(/(?<=[.!?])\s+(?=[A-Z])/)) {
+    if ((out ? out.length + 1 : 0) + s.length > max) break;
+    out = out ? `${out} ${s}` : s;
+  }
+  return out || `${text.slice(0, text.lastIndexOf(' ', max - 2)).replace(/[,;:\s]+$/, '')}…`;
 }
 /**
  * Meta description: what the calculation is, then what it returns, in at most about 160 characters.
