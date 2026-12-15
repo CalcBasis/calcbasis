@@ -1,0 +1,72 @@
+calculation: mechanical/P-338
+cases:
+  - id: P-338-V1
+    title: Water pump, 100 m³/h at 50 m
+    kind: hand_calculation
+    source: >-
+      P_h = 1000 x 9.80665 x (100/3600) x 50 = 13,620 W. Shaft power = 13.620/0.75 = 18.160 kW.
+      Motor input = 18.160/0.93 = 19.527 kW. Δp = 1000 x 9.80665 x 50 = 490.33 kPa.
+    inputs:
+      volumetric_flow: {value: 100, unit: m**3/h}
+      density: {value: 1000, unit: kg/m**3}
+      pump_efficiency: 0.75
+      head: {value: 50, unit: m}
+      motor_efficiency: 0.93
+    expect:
+      results:
+        hydraulic_power: {value: 13.620, unit: kW, rel_tol: 1.0e-4}
+        shaft_power: {value: 18.160, unit: kW, rel_tol: 1.0e-4}
+        motor_input_power: {value: 19.527, unit: kW, rel_tol: 1.0e-4}
+        differential_pressure: {value: 490.33, unit: kPa, rel_tol: 1.0e-4}
+  - id: P-338-V2
+    title: Light oil from a differential pressure
+    kind: hand_calculation
+    source: >-
+      H = 500,000/(850 x 9.80665) = 59.983 m. P_h = (100/3600) x 500 kPa = 13.889 kW. Shaft = 13.889/0.70 = 19.841 kW.
+    inputs:
+      volumetric_flow: {value: 100, unit: m**3/h}
+      density: {value: 850, unit: kg/m**3}
+      pump_efficiency: 0.70
+      differential_pressure: {value: 500, unit: kPa}
+    expect:
+      results:
+        head: {value: 59.983, unit: m, rel_tol: 1.0e-4}
+        hydraulic_power: {value: 13.889, unit: kW, rel_tol: 1.0e-4}
+        shaft_power: {value: 19.841, unit: kW, rel_tol: 1.0e-4}
+  - id: P-338-V3
+    title: US customary rule, bhp = gpm x ft x SG/(3960 x efficiency)
+    kind: cross_check
+    source: >-
+      500 US gpm of water (SG 1.0, taken as 999.0 kg/m³) at 200 ft and 70 % efficiency:
+      500 x 200 x 1.0/(3960 x 0.70) = 36.08 hp. The constant 3960 is rounded, so agreement is to about 0.1 %.
+    inputs:
+      volumetric_flow: {value: 500, unit: gallon/minute}
+      density: {value: 999.0, unit: kg/m**3}
+      pump_efficiency: 0.70
+      head: {value: 200, unit: ft}
+    expect:
+      results:
+        shaft_power: {value: 36.08, unit: horsepower, rel_tol: 2.0e-3}
+  - id: P-338-B1
+    title: Very low efficiency triggers a note
+    kind: boundary
+    source: "P_h = (10/3600) x 100 kPa = 0.27778 kW; shaft = 0.27778/0.25 = 1.1111 kW."
+    inputs:
+      volumetric_flow: {value: 10, unit: m**3/h}
+      density: {value: 1000, unit: kg/m**3}
+      pump_efficiency: 0.25
+      differential_pressure: {value: 100, unit: kPa}
+    expect:
+      warnings: [low_pump_efficiency]
+      results:
+        shaft_power: {value: 1.1111, unit: kW, rel_tol: 1.0e-4}
+  - id: P-338-R1
+    title: Efficiency entered as a percentage
+    kind: reject
+    source: "An efficiency of 75 is not a fraction."
+    inputs:
+      volumetric_flow: {value: 100, unit: m**3/h}
+      density: {value: 1000, unit: kg/m**3}
+      pump_efficiency: 75
+      head: {value: 50, unit: m}
+    expect_error: out_of_scope

@@ -72,6 +72,9 @@ SYMBOLS = {
     "P_Tp": r"P_{T,p}",
     "T_min": r"T_{\min}",
     "SE": r"SE",
+    "NPSHa": r"\mathrm{NPSH_a}",
+    "NPSHr": r"\mathrm{NPSH_r}",
+    "NPSHr_1": r"\mathrm{NPSH_{r,1}}",
     "x̄": r"\bar{x}",
     "ȳ": r"\bar{y}",
     "σ⊥": r"\sigma_{\perp}",
@@ -1690,6 +1693,53 @@ PIPING = {
             r"t = \frac{P\,D}{2\,S\,F\,E\,T}",
             r"F = F(\text{location class})",
             r"T = T(\text{design temperature})",
+        ],
+    },
+    "mechanical/P-337": {
+        "group": "liquid-flow",
+        "slug": "p-337-npsh-available",
+        "guidance": (
+            "Use this to check that a pump will not cavitate. Give the vapour pressure of the liquid at pumping "
+            "temperature, the height of the lowest liquid level above the pump (negative if the pump is above "
+            "the liquid) and the friction loss of the suction line at the highest flow. Give the pump's NPSHr to "
+            "get the margin. All pressures are absolute."
+        ),
+        "formulas_latex": [
+            r"h_f = \frac{\Delta p_f}{\rho\,g}",
+            r"\mathrm{NPSH_a} = \frac{p_s - p_v}{\rho\,g} + z_s - h_f",
+            r"\text{margin} = \mathrm{NPSH_a} - \mathrm{NPSH_r};\quad \text{ratio} = \frac{\mathrm{NPSH_a}}{\mathrm{NPSH_r}}",
+        ],
+    },
+    "mechanical/P-338": {
+        "group": "liquid-flow",
+        "slug": "p-338-pump-head-power",
+        "guidance": (
+            "Use this to turn a required pressure rise into pump head (or the reverse) and to get the hydraulic "
+            "power, the shaft power and the electrical power of a pump. Give the flow, the liquid density, the "
+            "pump efficiency from the curve and either head or differential pressure. Efficiencies are "
+            "fractions, not percentages."
+        ),
+        "formulas_latex": [
+            r"H = \frac{\Delta p}{\rho\,g}",
+            r"P_h = \rho\,g\,Q\,H",
+            r"P_s = \frac{P_h}{\eta_p}",
+            r"P_e = \frac{P_s}{\eta_m}",
+        ],
+    },
+    "mechanical/P-339": {
+        "group": "liquid-flow",
+        "slug": "p-339-pump-affinity-laws",
+        "guidance": (
+            "Use this to move a point of a pump curve to another speed (variable speed drive) or to a trimmed "
+            "impeller. Give the known flow and head, and the two speeds, the two diameters or both. The result "
+            "is the corresponding point on the new curve; the new operating point is where that curve crosses "
+            "the system curve, which is at a different flow whenever the system has static head."
+        ),
+        "formulas_latex": [
+            r"Q_2 = Q_1\,\frac{N_2}{N_1}\,\frac{D_2}{D_1}",
+            r"H_2 = H_1\left(\frac{N_2}{N_1}\right)^2\left(\frac{D_2}{D_1}\right)^2",
+            r"P_2 = P_1\left(\frac{N_2}{N_1}\right)^3\left(\frac{D_2}{D_1}\right)^3",
+            r"\mathrm{NPSH_{r,2}} = \mathrm{NPSH_{r,1}}\left(\frac{N_2}{N_1}\right)^2",
         ],
     },
 }

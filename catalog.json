@@ -29,7 +29,7 @@
     }
   },
   "counts": {
-    "available": 88,
+    "available": 91,
     "hosted": 24,
     "planned": 0
   },
@@ -11121,7 +11121,7 @@
       "group": "pressure-design",
       "slug": "p-203-b311-wall-thickness",
       "guidance": "Use this to size the wall of straight power piping (steam, feedwater, boiler external piping) for internal pressure to ASME B31.1. Give the outside diameter for pipe bought to nominal size, or the inside diameter for pipe bought to a minimum bore. The stress to enter is the tabulated S·E value at design temperature. For process piping use P-201.",
-      "updated": "2026-12-15T07:28:03+00:00",
+      "updated": "2026-12-15T07:29:52+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -11342,7 +11342,7 @@
       "group": "pressure-design",
       "slug": "p-204-b314-pipeline-wall-thickness",
       "guidance": "Use this for the wall thickness or the internal design pressure of a liquid pipeline (crude oil, products, water, slurry) to ASME B31.4. Give the specified minimum yield strength of the line pipe grade and either the design pressure or the nominal wall. For gas pipelines use P-205; for plant piping use P-201.",
-      "updated": "2026-12-15T07:28:03+00:00",
+      "updated": "2026-12-15T07:29:52+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -11581,7 +11581,7 @@
       "group": "pressure-design",
       "slug": "p-205-b318-gas-pipeline-pressure",
       "guidance": "Use this for the design pressure or the wall thickness of a steel gas transmission or distribution line to ASME B31.8. Choose the location class of the section; the design factor follows from it. For crossings, stations and fabricated assemblies give the lower design factor the code sets for them. For liquid pipelines use P-204.",
-      "updated": "2026-12-15T07:28:03+00:00",
+      "updated": "2026-12-15T07:29:52+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -15356,6 +15356,638 @@
         }
       ],
       "featured_case": "P-320-V1"
+    },
+    {
+      "id": "mechanical/P-337",
+      "name": "Net positive suction head available (NPSHa)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Net positive suction head available at a pump inlet, NPSHa = (p_s − p_v)/(ρ·g) + z_s − h_f, from the absolute pressure on the liquid surface, the vapour pressure at pumping temperature, the height of the liquid above the pump and the suction line loss. With the pump's NPSHr it also gives the margin and the margin ratio.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "vapor_pressure",
+          "description": "Vapour pressure of the liquid at the pumping temperature, absolute (mechanical/P-122 for water). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_v",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{v}"
+        },
+        {
+          "name": "density",
+          "description": "Fluid density at flowing conditions. No default: it must match the fluid and temperature (mechanical/P-122 for water).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 400.0,
+            "soft_max": 2000.0,
+            "unit": "kg/m**3",
+            "reason": "common liquids lie between about 400 and 2000 kg/m³; for a gas this incompressible calculation holds only while the pressure drop is a small fraction of the absolute pressure."
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "static_height",
+          "description": "Height of the liquid surface above the pump inlet centreline, at the lowest operating level. Negative for a suction lift (pump above the liquid). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_s",
+          "unit": "m",
+          "symbol_latex": "z_{s}"
+        },
+        {
+          "name": "suction_pressure_drop",
+          "description": "Friction pressure drop of the suction line from the vessel to the pump inlet, with fittings, strainer and entrance loss, at the highest flow (mechanical/P-320 without its elevation term). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp_f",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "\\Delta p_f"
+        },
+        {
+          "name": "surface_pressure",
+          "description": "Absolute pressure on the liquid surface in the suction vessel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_s",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "open tank at sea level; give the local atmospheric pressure at altitude, or the vessel pressure for a closed vessel (for a boiling liquid it equals the vapour pressure)",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{s}"
+        },
+        {
+          "name": "npsh_required",
+          "description": "NPSH required by the pump at the same flow, from the pump curve (NPSH3). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "NPSHr",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "\\mathrm{NPSH_r}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "npsh_available",
+          "description": "Net positive suction head available.",
+          "unit": "m",
+          "symbol": "NPSHa",
+          "symbol_latex": "\\mathrm{NPSH_a}"
+        },
+        {
+          "name": "npsh_margin",
+          "description": "NPSHa − NPSHr, when NPSHr is given.",
+          "unit": "m"
+        },
+        {
+          "name": "npsh_margin_ratio",
+          "description": "NPSHa/NPSHr, when NPSHr is given.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "pressure_head",
+          "description": "(p_s − p_v)/(ρ·g).",
+          "unit": "m"
+        },
+        {
+          "name": "friction_head",
+          "description": "Suction line loss as head, h_f = Δp_f/(ρ·g).",
+          "unit": "m",
+          "symbol": "h_f",
+          "symbol_latex": "h_{f}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "h_f = Δp_f/(ρ·g)",
+          "latex": "h_f = \\frac{\\Delta p_f}{\\rho\\,g}"
+        },
+        {
+          "text": "NPSHa = (p_s − p_v)/(ρ·g) + z_s − h_f",
+          "latex": "\\mathrm{NPSH_a} = \\frac{p_s - p_v}{\\rho\\,g} + z_s - h_f"
+        },
+        {
+          "text": "margin = NPSHa − NPSHr; ratio = NPSHa/NPSHr",
+          "latex": "\\text{margin} = \\mathrm{NPSH_a} - \\mathrm{NPSH_r};\\quad \\text{ratio} = \\frac{\\mathrm{NPSH_a}}{\\mathrm{NPSH_r}}"
+        }
+      ],
+      "assumptions": [
+        "Steady flow; the velocity head at the pump inlet is part of NPSHa and is not deducted.",
+        "The velocity of the liquid surface in the vessel is negligible.",
+        "Density and vapour pressure are at the pumping temperature."
+      ],
+      "limitations": [
+        "No acceleration head: reciprocating pumps need it deducted as well.",
+        "Dissolved gas, entrained vapour and viscous or hydrocarbon corrections to NPSHr are not considered.",
+        "The margin a pump needs depends on its type and suction energy; 1.1 is only the warning threshold."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Definition of net positive suction head available: total absolute suction head at the pump inlet less the vapour pressure head of the liquid",
+          "license_status": "public_domain",
+          "note": "NPSHa = (p_s − p_v)/(ρ·g) + z_s − h_f, an energy balance from the liquid surface to the pump inlet. Found in any pump text; ANSI/HI 9.6.1 gives guidance on the margin over NPSHr."
+        },
+        {
+          "title": "ANSI/HI 9.6.1, Rotodynamic Pumps: Guideline for NPSH Margin",
+          "license_status": "method_cited",
+          "note": "Recommends a margin ratio NPSHa/NPSHr above 1, typically 1.1 to well above 2 depending on pump type, suction energy and service. The 1.1 used here as the warning threshold is the low end of that range, quoted from memory and not read against the standard."
+        }
+      ],
+      "related": [
+        "mechanical/P-338",
+        "mechanical/P-320",
+        "mechanical/P-122",
+        "mechanical/P-339"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-337.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-337-npsh-available",
+      "guidance": "Use this to check that a pump will not cavitate. Give the vapour pressure of the liquid at pumping temperature, the height of the lowest liquid level above the pump (negative if the pump is above the liquid) and the friction loss of the suction line at the highest flow. Give the pump's NPSHr to get the margin. All pressures are absolute.",
+      "updated": "2026-12-15T07:32:31+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-337-V1"
+    },
+    {
+      "id": "mechanical/P-338",
+      "name": "Pump head, hydraulic power, shaft power and motor power",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Converts between pump differential pressure and total head, H = Δp/(ρ·g), and gives the hydraulic power ρ·g·Q·H, the shaft power at the pump efficiency and, with a motor efficiency, the electrical input power.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "volumetric_flow",
+          "description": "Volumetric flow rate at flowing conditions (mechanical/P-302 converts from mass flow or velocity).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "density",
+          "description": "Fluid density at flowing conditions. No default: it must match the fluid and temperature (mechanical/P-122 for water).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 400.0,
+            "soft_max": 2000.0,
+            "unit": "kg/m**3",
+            "reason": "common liquids lie between about 400 and 2000 kg/m³; for a gas this incompressible calculation holds only while the pressure drop is a small fraction of the absolute pressure."
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "pump_efficiency",
+          "description": "Pump efficiency at the duty point as a fraction (0.75 for 75 %), from the pump curve. No default: it ranges from under 0.4 for small pumps to about 0.9 for large ones.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "η_{p}"
+        },
+        {
+          "name": "head",
+          "description": "Total head of the pump in metres of the pumped liquid. Give this or differential_pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "differential_pressure",
+          "description": "Pressure rise across the pump. Give this or head.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "motor_efficiency",
+          "description": "Efficiency of the motor (and drive, if any) as a fraction. Optional; without it no electrical power is returned.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "η_{m}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shaft_power",
+          "description": "Power at the pump shaft (brake power).",
+          "unit": "kW",
+          "symbol": "P_s",
+          "symbol_latex": "P_{s}"
+        },
+        {
+          "name": "hydraulic_power",
+          "description": "Power given to the liquid.",
+          "unit": "kW",
+          "symbol": "P_h",
+          "symbol_latex": "P_{h}"
+        },
+        {
+          "name": "head",
+          "description": "Total head, as given or from the differential pressure.",
+          "unit": "m",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "differential_pressure",
+          "description": "Pressure rise, as given or from the head.",
+          "unit": "kPa",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "motor_input_power",
+          "description": "Electrical input power, when motor_efficiency is given.",
+          "unit": "kW",
+          "symbol": "P_e",
+          "symbol_latex": "P_{e}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "H = Δp/(ρ·g)",
+          "latex": "H = \\frac{\\Delta p}{\\rho\\,g}"
+        },
+        {
+          "text": "P_h = ρ·g·Q·H",
+          "latex": "P_h = \\rho\\,g\\,Q\\,H"
+        },
+        {
+          "text": "P_s = P_h/η_p",
+          "latex": "P_s = \\frac{P_h}{\\eta_p}"
+        },
+        {
+          "text": "P_e = P_s/η_m",
+          "latex": "P_e = \\frac{P_s}{\\eta_m}"
+        }
+      ],
+      "assumptions": [
+        "Incompressible liquid; the differential pressure is the total (static plus velocity) pressure rise.",
+        "Standard gravity 9.80665 m/s²."
+      ],
+      "limitations": [
+        "Does not select a motor size; standards add a margin over the shaft power at the end of the curve.",
+        "No viscosity correction of pump performance."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Definitions of pump total head, hydraulic (water) power and efficiency",
+          "license_status": "public_domain",
+          "note": "H = Δp/(ρ·g); P_h = ρ·g·Q·H = Q·Δp; P_s = P_h/η_p; P_e = P_s/η_m. Elementary; found in any pump text."
+        }
+      ],
+      "related": [
+        "mechanical/P-337",
+        "mechanical/P-339",
+        "mechanical/P-320"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-338.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-338-pump-head-power",
+      "guidance": "Use this to turn a required pressure rise into pump head (or the reverse) and to get the hydraulic power, the shaft power and the electrical power of a pump. Give the flow, the liquid density, the pump efficiency from the curve and either head or differential pressure. Efficiencies are fractions, not percentages.",
+      "updated": "2026-12-15T07:32:31+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-338-V1"
+    },
+    {
+      "id": "mechanical/P-339",
+      "name": "Pump affinity laws (speed change and impeller trim)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Scales a pump duty point to a new speed or a trimmed impeller by the affinity laws: flow in proportion to speed and diameter, head to the square, power to the cube. Each point of the pump curve moves along a parabola H ∝ Q² at constant efficiency.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "volumetric_flow_1",
+          "description": "Flow at the known point.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_1",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{1}"
+        },
+        {
+          "name": "head_1",
+          "description": "Head at the known point.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_{1}"
+        },
+        {
+          "name": "speed_1",
+          "description": "Speed at the known point. Give with speed_2 for a speed change.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_1",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "N_{1}"
+        },
+        {
+          "name": "speed_2",
+          "description": "New speed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_2",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "N_{2}"
+        },
+        {
+          "name": "impeller_diameter_1",
+          "description": "Impeller diameter at the known point. Give with impeller_diameter_2 for a trim.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{1}"
+        },
+        {
+          "name": "impeller_diameter_2",
+          "description": "New impeller diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{2}"
+        },
+        {
+          "name": "power_1",
+          "description": "Shaft power at the known point. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_1",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "P_{1}"
+        },
+        {
+          "name": "npsh_required_1",
+          "description": "NPSH required at the known point. Optional; scaled with the square of the speed ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "NPSHr_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "\\mathrm{NPSH_{r,1}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "volumetric_flow_2",
+          "description": "Flow at the corresponding new point.",
+          "unit": "m**3/h",
+          "symbol": "Q_2",
+          "symbol_latex": "Q_{2}"
+        },
+        {
+          "name": "head_2",
+          "description": "Head at the corresponding new point.",
+          "unit": "m",
+          "symbol": "H_2",
+          "symbol_latex": "H_{2}"
+        },
+        {
+          "name": "power_2",
+          "description": "Shaft power at the new point, when power_1 is given.",
+          "unit": "kW",
+          "symbol": "P_2",
+          "symbol_latex": "P_{2}"
+        },
+        {
+          "name": "npsh_required_2",
+          "description": "NPSH required at the new speed, when npsh_required_1 is given.",
+          "unit": "m"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "speed_ratio",
+          "description": "N_2/N_1 (1 if the speed does not change).",
+          "unit": "1"
+        },
+        {
+          "name": "diameter_ratio",
+          "description": "D_2/D_1 (1 if the impeller does not change).",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Q_2 = Q_1·(N_2/N_1)·(D_2/D_1)",
+          "latex": "Q_2 = Q_1\\,\\frac{N_2}{N_1}\\,\\frac{D_2}{D_1}"
+        },
+        {
+          "text": "H_2 = H_1·(N_2/N_1)²·(D_2/D_1)²",
+          "latex": "H_2 = H_1\\left(\\frac{N_2}{N_1}\\right)^2\\left(\\frac{D_2}{D_1}\\right)^2"
+        },
+        {
+          "text": "P_2 = P_1·(N_2/N_1)³·(D_2/D_1)³",
+          "latex": "P_2 = P_1\\left(\\frac{N_2}{N_1}\\right)^3\\left(\\frac{D_2}{D_1}\\right)^3"
+        },
+        {
+          "text": "NPSHr_2 = NPSHr_1·(N_2/N_1)²",
+          "latex": "\\mathrm{NPSH_{r,2}} = \\mathrm{NPSH_{r,1}}\\left(\\frac{N_2}{N_1}\\right)^2"
+        }
+      ],
+      "assumptions": [
+        "The same pump and liquid; efficiency is unchanged between corresponding points.",
+        "The new point is the corresponding point on the scaled curve, not the new operating point: that is where the scaled pump curve meets the system curve."
+      ],
+      "limitations": [
+        "Against a system with static head the flow does not fall in proportion to speed; scale several points of the curve and intersect with the system curve.",
+        "Impeller trim follows the laws only approximately, and best for small trims of radial impellers.",
+        "The NPSHr scaling is approximate, least reliable at reduced speed."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Affinity laws of rotodynamic pumps",
+          "license_status": "public_domain",
+          "note": "For a given pump, Q ∝ N, H ∝ N², P ∝ N³; for a trimmed impeller in the same casing the same proportions are applied to the diameter as an approximation. Found in any pump text."
+        }
+      ],
+      "related": [
+        "mechanical/P-338",
+        "mechanical/P-337"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-339.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-339-pump-affinity-laws",
+      "guidance": "Use this to move a point of a pump curve to another speed (variable speed drive) or to a trimmed impeller. Give the known flow and head, and the two speeds, the two diameters or both. The result is the corresponding point on the new curve; the new operating point is where that curve crosses the system curve, which is at a different flow whenever the system has static head.",
+      "updated": "2026-12-15T07:32:31+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-339-V1"
     },
     {
       "id": "mechanical/W-01",

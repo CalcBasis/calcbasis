@@ -1,0 +1,78 @@
+calculation: mechanical/P-337
+cases:
+  - id: P-337-V1
+    title: Water at 20 °C from an open tank with flooded suction
+    kind: hand_calculation
+    source: >-
+      ρ·g = 998.2 x 9.80665 = 9789.0 N/m³. Pressure head = (101,325 - 2339)/9789.0 = 10.112 m.
+      Friction head = 8000/9789.0 = 0.817 m. NPSHa = 10.112 + 3 - 0.817 = 12.295 m.
+    inputs:
+      vapor_pressure: {value: 2.339, unit: kPa}
+      density: {value: 998.2, unit: kg/m**3}
+      static_height: {value: 3, unit: m}
+      suction_pressure_drop: {value: 8, unit: kPa}
+    expect:
+      results:
+        npsh_available: {value: 12.295, unit: m, rel_tol: 1.0e-4}
+        friction_head: {value: 0.8172, unit: m, rel_tol: 1.0e-3}
+  - id: P-337-V2
+    title: Hot water at 80 °C with a 4 m suction lift
+    kind: hand_calculation
+    source: >-
+      ρ·g = 971.8 x 9.80665 = 9530.1 N/m³. Pressure head = (101,325 - 47,400)/9530.1 = 5.658 m.
+      Friction head = 10,000/9530.1 = 1.049 m. NPSHa = 5.658 - 4 - 1.049 = 0.609 m, far below the 3 m required.
+    inputs:
+      vapor_pressure: {value: 47.4, unit: kPa}
+      density: {value: 971.8, unit: kg/m**3}
+      static_height: {value: -4, unit: m}
+      suction_pressure_drop: {value: 10, unit: kPa}
+      npsh_required: {value: 3, unit: m}
+    expect:
+      warnings: [npsh_insufficient]
+      results:
+        npsh_available: {value: 0.609, unit: m, rel_tol: 2.0e-3}
+        npsh_margin: {value: -2.391, unit: m, rel_tol: 1.0e-3}
+  - id: P-337-V3
+    title: Boiling liquid in a closed vessel
+    kind: hand_calculation
+    source: >-
+      The vessel pressure equals the vapour pressure, so only the static head less friction remains:
+      NPSHa = 5 - 6000/(950 x 9.80665) = 5 - 0.644 = 4.356 m. Ratio to NPSHr = 4.356/4 = 1.089, below 1.1.
+    inputs:
+      vapor_pressure: {value: 200, unit: kPa}
+      density: {value: 950, unit: kg/m**3}
+      static_height: {value: 5, unit: m}
+      suction_pressure_drop: {value: 6, unit: kPa}
+      surface_pressure: {value: 200, unit: kPa}
+      npsh_required: {value: 4, unit: m}
+    expect:
+      warnings: [npsh_margin_low]
+      results:
+        npsh_available: {value: 4.356, unit: m, rel_tol: 1.0e-4}
+        npsh_margin_ratio: {value: 1.089, unit: "1", rel_tol: 1.0e-4}
+  - id: P-337-B1
+    title: US customary units, no friction loss
+    kind: boundary
+    source: >-
+      Water at 60 °F (62.37 lb/ft³, vapour pressure 0.2563 psia) under 14.696 psia with 10 ft of static head and
+      no friction: (14.696 - 0.2563) x 144/62.37 = 33.34 ft; NPSHa = 43.34 ft.
+    inputs:
+      vapor_pressure: {value: 0.2563, unit: psi}
+      density: {value: 62.37, unit: lb/ft**3}
+      static_height: {value: 10, unit: ft}
+      suction_pressure_drop: {value: 0, unit: psi}
+      surface_pressure: {value: 14.696, unit: psi}
+    expect:
+      results:
+        npsh_available: {value: 43.34, unit: ft, rel_tol: 1.0e-3}
+  - id: P-337-R1
+    title: Vapour pressure above the surface pressure with no static head
+    kind: reject
+    source: "A liquid whose vapour pressure exceeds the vessel pressure boils at the surface; the inputs are inconsistent."
+    inputs:
+      vapor_pressure: {value: 200, unit: kPa}
+      density: {value: 950, unit: kg/m**3}
+      static_height: {value: 0, unit: m}
+      suction_pressure_drop: {value: 6, unit: kPa}
+      surface_pressure: {value: 150, unit: kPa}
+    expect_error: out_of_scope
