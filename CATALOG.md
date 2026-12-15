@@ -3530,7 +3530,7 @@ Related: `mechanical/W-01`, `mechanical/W-03`, `mechanical/W-24`, `mechanical/B-
 
 **History**
 
-- 2026-12-15 · 1.0.1 · change · New warning long_weld when the effective length is more than 60 leg sizes.
+- 2026-12-15 · 1.0.1 · change · New warning long_weld when the effective length is more than 60 leg sizes. ([#48](https://github.com/CalcBasis/calcbasis/pull/48))
 - 2026-12-15 · 1.0.0 · added · First release. ([#28](https://github.com/CalcBasis/calcbasis/pull/28))
 
 ## mechanical/W-17
@@ -3599,7 +3599,7 @@ Related: `mechanical/W-03`, `mechanical/W-06`, `mechanical/W-01`
 
 **History**
 
-- 2026-12-15 · 1.1.0 · correction · Shear and torsion are now added before they are combined with the normal component: f = √((f_F + f_M)² + (f_V + f_T)²).
+- 2026-12-15 · 1.1.0 · correction · Shear and torsion are now added before they are combined with the normal component: f = √((f_F + f_M)² + (f_V + f_T)²). ([#48](https://github.com/CalcBasis/calcbasis/pull/48))
 - 2026-12-15 · 1.0.0 · added · First release. ([#29](https://github.com/CalcBasis/calcbasis/pull/29))
 
 ## mechanical/W-18

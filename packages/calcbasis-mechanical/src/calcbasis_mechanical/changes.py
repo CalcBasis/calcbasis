@@ -217,6 +217,7 @@ CATALOG_CHANGES = {
             "does not apply that reduction and did not say so in the result.",
             "effect_on_results": "Numbers unchanged. Results for welds longer than 60 leg sizes now carry a "
             "warning.",
+            "pr": 48,
         },
     ],
     "mechanical/W-17": [
@@ -235,6 +236,7 @@ CATALOG_CHANGES = {
             "example with all four loads (309.6 to 324.9 N/mm). Throat stress, utilization and required size "
             "scale the same way.",
             "erratum": "E-0003",
+            "pr": 48,
         },
     ],
     "mechanical/W-18": [
