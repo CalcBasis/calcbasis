@@ -1,0 +1,80 @@
+calculation: mechanical/P-414
+cases:
+  - id: P-414-V1
+    title: 5 t/h of saturated steam at 10 bar gauge in 100 m of DN 100 pipe
+    kind: hand_calculation
+    source: >-
+      Dry saturated steam at 1101.325 kPa abs has ρ = 5.64234 kg/m³ ('iapws' package), T_sat = 184.12 °C.
+      v = (5000/3600)/(5.64234 x π/4 x 0.1023²) = 29.948 m/s. f = (2 log10(3.7 x 102.3/0.046))⁻² = 0.0163082.
+      Δp = (0.0163082 x 100/0.1023 + 5) x 5.64234 x 29.948²/2 = 52.987 kPa, 4.81 % of the inlet pressure;
+      40.336 kPa per 100 m of straight pipe. For 30 m/s the bore is √(4 x 1.38889/(π x 5.64234 x 30)) =
+      102.21 mm.
+    inputs:
+      mass_flow: {value: 5000, unit: kg/h}
+      pressure: {value: 1101.325, unit: kPa}
+      inside_diameter: {value: 102.3, unit: mm}
+      length: {value: 100, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      fittings_k: {value: 5}
+      target_velocity: {value: 30, unit: m/s}
+    expect:
+      no_warnings: true
+      results:
+        density: {value: 5.64233502, unit: kg/m**3, rel_tol: 1.0e-7}
+        velocity: {value: 29.9479766, unit: m/s, rel_tol: 1.0e-7}
+        friction_factor_used: {value: 0.0163081834, rel_tol: 1.0e-7}
+        pressure_drop: {value: 52.9873522, unit: kPa, rel_tol: 1.0e-7}
+        pressure_drop_per_100m: {value: 40.3360902, unit: kPa, rel_tol: 1.0e-7}
+        pressure_drop_fraction: {value: 4.81123666, unit: percent, rel_tol: 1.0e-7}
+        diameter_for_target_velocity: {value: 102.211262, unit: mm, rel_tol: 1.0e-7}
+        saturation_temperature: {value: 184.123069, unit: degC, abs_tol: 1.0e-4}
+  - id: P-414-V2
+    title: 20 t/h of superheated steam at 4 MPa and 400 °C in 50 m of DN 150 pipe
+    kind: hand_calculation
+    source: >-
+      ρ = 13.6181 kg/m³ ('iapws' package). v = (20000/3600)/(13.6181 x π/4 x 0.1541²) = 21.873 m/s.
+      f = (2 log10(3.7 x 154.1/0.046))⁻² = 0.0149212. Δp = 0.0149212 x 50/0.1541 x 13.6181 x 21.873²/2 =
+      15.772 kPa.
+    inputs:
+      mass_flow: {value: 20000, unit: kg/h}
+      pressure: {value: 4000, unit: kPa}
+      temperature: {value: 400, unit: degC}
+      inside_diameter: {value: 154.1, unit: mm}
+      length: {value: 50, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      fittings_k: {value: 0}
+    expect:
+      no_warnings: true
+      results:
+        density: {value: 13.6180775, unit: kg/m**3, rel_tol: 1.0e-7}
+        velocity: {value: 21.8734120, unit: m/s, rel_tol: 1.0e-7}
+        pressure_drop: {value: 15.7721335, unit: kPa, rel_tol: 1.0e-7}
+  - id: P-414-B1
+    title: Zero-length pipe
+    kind: boundary
+    source: With no length and no fittings the pressure drop is zero; the velocity is unchanged at 29.948 m/s.
+    inputs:
+      mass_flow: {value: 5000, unit: kg/h}
+      pressure: {value: 1101.325, unit: kPa}
+      inside_diameter: {value: 102.3, unit: mm}
+      length: {value: 0, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      fittings_k: {value: 0}
+    expect:
+      no_warnings: true
+      results:
+        pressure_drop: {value: 0, unit: kPa, abs_tol: 1.0e-12}
+        velocity: {value: 29.9479766, unit: m/s, rel_tol: 1.0e-7}
+  - id: P-414-R1
+    title: Temperature below saturation
+    kind: reject
+    source: At 1101.325 kPa abs steam cannot exist below 184.1 °C.
+    inputs:
+      mass_flow: {value: 5000, unit: kg/h}
+      pressure: {value: 1101.325, unit: kPa}
+      temperature: {value: 150, unit: degC}
+      inside_diameter: {value: 102.3, unit: mm}
+      length: {value: 100, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      fittings_k: {value: 0}
+    expect_error: invalid_value

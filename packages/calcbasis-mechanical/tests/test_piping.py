@@ -2311,3 +2311,63 @@ def test_p236_short_defect_approaches_flow_stress_and_warnings():
         "mechanical/P-236", {**base, "defect_depth": "0.5 mm", "defect_length": "200 mm", "method": "modified"}
     )
     assert "shallow_defect" in {w["code"] for w in shallow["warnings"]}
+
+
+def test_p123_saturation_is_consistent_between_pressure_and_temperature():
+    by_p = _values(api.run_calculation("mechanical/P-123", {"pressure": "1000 kPa"}))
+    by_t = _values(api.run_calculation("mechanical/P-123", {"temperature": f"{by_p['saturation_temperature']} degC"}))
+    assert by_t["saturation_pressure"] == pytest.approx(1000.0, rel=1e-7)
+    assert by_t["evaporation_enthalpy"] == pytest.approx(by_p["evaporation_enthalpy"], rel=1e-7)
+    # the vapour pressure agrees with P-122, which uses the same region 4 equation
+    p122 = _values(api.run_calculation("mechanical/P-122", {"temperature": "100 degC"}))
+    p123 = _values(api.run_calculation("mechanical/P-123", {"temperature": "100 degC"}))
+    assert p123["saturation_pressure"] == pytest.approx(p122["vapour_pressure"], rel=1e-12)
+
+
+def test_p123_phase_selection_and_limits():
+    liquid = _values(api.run_calculation("mechanical/P-123", {"pressure": "1000 kPa", "temperature": "100 degC"}))
+    assert liquid["phase_is_vapour"] == 0.0 and liquid["superheat"] < 0.0
+    assert liquid["enthalpy"] == pytest.approx(419.774152, rel=1e-7)
+    steam = _values(api.run_calculation("mechanical/P-123", {"pressure": "1000 kPa", "temperature": "200 degC"}))
+    assert steam["phase_is_vapour"] == 1.0 and steam["superheat"] > 0.0
+    for bad in (
+        {"pressure": "20000 kPa"},
+        {"temperature": "360 degC"},
+        {"pressure": "1000 kPa", "temperature": "900 degC"},
+    ):
+        result = api.run_calculation("mechanical/P-123", bad)
+        assert result["status"] == "error" and result["error"]["code"] == "out_of_scope"
+    both = api.run_calculation(
+        "mechanical/P-123", {"pressure": "1000 kPa", "temperature": "200 degC", "quality": "0.5"}
+    )
+    assert both["status"] == "error" and both["error"]["code"] == "invalid_value"
+
+
+def test_p415_matches_p123_enthalpies():
+    flash = _values(
+        api.run_calculation("mechanical/P-415", {"upstream_pressure": "1101.325 kPa", "flash_pressure": "151.325 kPa"})
+    )
+    up = _values(api.run_calculation("mechanical/P-123", {"pressure": "1101.325 kPa"}))
+    down = _values(api.run_calculation("mechanical/P-123", {"pressure": "151.325 kPa"}))
+    x = (up["liquid_enthalpy"] - down["liquid_enthalpy"]) / down["evaporation_enthalpy"]
+    assert flash["flash_fraction"] == pytest.approx(100.0 * x, rel=1e-12)
+
+
+def test_p414_friction_override_and_large_drop_warning():
+    base = {
+        "mass_flow": "5000 kg/h",
+        "pressure": "1101.325 kPa",
+        "inside_diameter": "102.3 mm",
+        "length": "100 m",
+        "roughness": "0.046 mm",
+        "fittings_k": "0",
+    }
+    rough = _values(api.run_calculation("mechanical/P-414", base))
+    doubled = _values(
+        api.run_calculation("mechanical/P-414", {**base, "friction_factor": str(2 * rough["friction_factor_used"])})
+    )
+    assert doubled["pressure_drop"] == pytest.approx(2.0 * rough["pressure_drop"], rel=1e-12)
+    long = api.run_calculation("mechanical/P-414", {**base, "length": "400 m"})
+    assert "large_pressure_drop" in {w["code"] for w in long["warnings"]}
+    steam = _values(api.run_calculation("mechanical/P-123", {"pressure": "1101.325 kPa"}))
+    assert rough["density"] == pytest.approx(1.0 / steam["vapour_specific_volume"], rel=1e-12)

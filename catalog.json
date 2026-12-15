@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 181,
+    "available": 184,
     "hosted": 24,
     "planned": 0
   },
@@ -10817,6 +10817,250 @@
       "featured_case": "P-122-P1"
     },
     {
+      "id": "mechanical/P-123",
+      "name": "Water and steam properties (IAPWS-IF97)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Steam table values from the IAPWS-IF97 industrial formulation: specific volume, density, enthalpy, entropy and heat capacity of compressed water and superheated steam from pressure and temperature, or saturated liquid and vapour properties (and wet steam with a quality) from pressure or temperature alone.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pressure",
+          "description": "Absolute pressure. Alone, it gives saturation properties at that pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature. Alone, it gives saturation properties at that temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "quality",
+          "description": "Dryness fraction x of wet steam (mass of vapour over total mass). Optional, saturation only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "enthalpy",
+          "description": "Specific enthalpy.",
+          "unit": "kJ/kg",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "specific_volume",
+          "description": "Specific volume.",
+          "unit": "m**3/kg",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "density",
+          "description": "Density.",
+          "unit": "kg/m**3",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "entropy",
+          "description": "Specific entropy.",
+          "unit": "kJ/(kg*K)",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "isobaric_heat_capacity",
+          "description": "Specific heat capacity at constant pressure.",
+          "unit": "kJ/(kg*K)",
+          "symbol": "c_p",
+          "symbol_latex": "c_{p}"
+        },
+        {
+          "name": "saturation_temperature",
+          "description": "Saturation temperature at the pressure.",
+          "unit": "degC",
+          "symbol": "T_sat",
+          "symbol_latex": "T_{\\mathrm{sat}}"
+        },
+        {
+          "name": "saturation_pressure",
+          "description": "Saturation pressure, absolute.",
+          "unit": "kPa",
+          "symbol": "p_sat",
+          "symbol_latex": "p_{\\mathrm{sat}}"
+        },
+        {
+          "name": "superheat",
+          "description": "Temperature above saturation; negative for subcooled water.",
+          "unit": "K",
+          "symbol": "ΔT_sh",
+          "symbol_latex": "\\Delta T_{sh}"
+        },
+        {
+          "name": "phase_is_vapour",
+          "description": "1 for steam, 0 for liquid water.",
+          "unit": "1"
+        },
+        {
+          "name": "liquid_enthalpy",
+          "description": "Enthalpy of saturated liquid.",
+          "unit": "kJ/kg",
+          "symbol": "h_f",
+          "symbol_latex": "h_{f}"
+        },
+        {
+          "name": "vapour_enthalpy",
+          "description": "Enthalpy of saturated vapour.",
+          "unit": "kJ/kg",
+          "symbol": "h_g",
+          "symbol_latex": "h_{g}"
+        },
+        {
+          "name": "evaporation_enthalpy",
+          "description": "Latent heat of evaporation.",
+          "unit": "kJ/kg",
+          "symbol": "h_fg",
+          "symbol_latex": "h_{fg}"
+        },
+        {
+          "name": "liquid_specific_volume",
+          "description": "Specific volume of saturated liquid.",
+          "unit": "m**3/kg",
+          "symbol": "v_f",
+          "symbol_latex": "v_{f}"
+        },
+        {
+          "name": "vapour_specific_volume",
+          "description": "Specific volume of saturated vapour.",
+          "unit": "m**3/kg",
+          "symbol": "v_g",
+          "symbol_latex": "v_{g}"
+        },
+        {
+          "name": "liquid_entropy",
+          "description": "Entropy of saturated liquid.",
+          "unit": "kJ/(kg*K)",
+          "symbol": "s_f",
+          "symbol_latex": "s_{f}"
+        },
+        {
+          "name": "vapour_entropy",
+          "description": "Entropy of saturated vapour.",
+          "unit": "kJ/(kg*K)",
+          "symbol": "s_g",
+          "symbol_latex": "s_{g}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "g/(R·T) = γ(π, τ)",
+          "latex": "\\frac{g}{R T} = \\gamma(\\pi, \\tau)"
+        },
+        {
+          "text": "v = (R·T/p)·π·γ_π",
+          "latex": "v = \\frac{R T}{p}\\,\\pi\\,\\gamma_\\pi"
+        },
+        {
+          "text": "h = R·T·τ·γ_τ",
+          "latex": "h = R T\\,\\tau\\,\\gamma_\\tau"
+        },
+        {
+          "text": "s = R·(τ·γ_τ − γ)",
+          "latex": "s = R\\,(\\tau\\,\\gamma_\\tau - \\gamma)"
+        },
+        {
+          "text": "c_p = −R·τ²·γ_ττ",
+          "latex": "c_p = -R\\,\\tau^2\\,\\gamma_{\\tau\\tau}"
+        },
+        {
+          "text": "h = h_f + x·h_fg",
+          "latex": "h = h_f + x\\,h_{fg}"
+        }
+      ],
+      "assumptions": [
+        "γ is the dimensionless Gibbs energy of IF97: region 1 for liquid (π = p/16.53 MPa, τ = 1386 K/T), region 2 for vapour (π = p/1 MPa, τ = 540 K/T) with ideal-gas and residual parts.",
+        "Saturation pressure and temperature come from the region 4 equation; saturated liquid uses region 1 and saturated vapour region 2 at that point.",
+        "Enthalpy and entropy use the IF97 reference: internal energy and entropy of saturated liquid are zero at the triple point."
+      ],
+      "limitations": [
+        "Covers liquid water from 0.01 °C to 350 °C up to 100 MPa, steam up to 800 °C, and saturation up to 350 °C (16.53 MPa). The near-critical region 3 and the high-temperature region 5 are not included.",
+        "Viscosity and thermal conductivity are not returned (mechanical/P-122 gives liquid water viscosity up to 150 °C).",
+        "Metastable states (subcooled vapour, superheated liquid) are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IAPWS, Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam (IAPWS-IF97), 2007",
+          "license_status": "method_cited",
+          "url": "http://www.iapws.org/relguide/IF97-Rev.html",
+          "note": "Region 1 (liquid) and region 2 (vapour) Gibbs energy equations, the region 4 saturation equations and the boundary between regions 2 and 3. The coefficient tables were taken from the open source 'iapws' Python package, which transcribes the release, and this implementation reproduces the verification values of the release (for example v = 0.00100215168 m³/kg and h = 115.331273 kJ/kg at 300 K and 3 MPa; v = 39.4913866 m³/kg and h = 2549.91145 kJ/kg at 300 K and 0.0035 MPa) as quoted in that package. The release itself was not read here."
+        }
+      ],
+      "related": [
+        "mechanical/P-122",
+        "mechanical/P-902",
+        "mechanical/P-401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "published": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-123.yaml"
+      },
+      "group": "pipe-data",
+      "slug": "p-123-steam-properties-if97",
+      "guidance": "Use this as a steam table. Give pressure and temperature for water or superheated steam, or just one of them for saturated steam and condensate, with a dryness fraction for wet steam. Pressures are absolute.",
+      "updated": "2026-12-15T11:43:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-123-P1"
+    },
+    {
       "id": "mechanical/P-125",
       "name": "Viscosity and density unit conversions",
       "version": "1.0.0",
@@ -11040,7 +11284,7 @@
       "group": "pipe-data",
       "slug": "p-125-viscosity-density-conversion",
       "guidance": "Use this to turn the viscosity and density figures on a data sheet into the units a pressure drop calculation needs: centipoise, centistokes, Saybolt seconds, specific gravity or API gravity. Give one viscosity form and one density form.",
-      "updated": "2026-12-15T11:34:10+00:00",
+      "updated": "2026-12-15T11:38:26+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -14608,7 +14852,7 @@
       "group": "pressure-design",
       "slug": "p-222-flange-equivalent-pressure",
       "guidance": "Use this as a quick screen of whether pipe loads from a stress analysis could make a flanged joint leak. It is conservative: passing means the joint is fine, failing means look closer before changing the flange class.",
-      "updated": "2026-12-15T11:34:10+00:00",
+      "updated": "2026-12-15T11:38:26+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -15835,7 +16079,7 @@
       "group": "pressure-design",
       "slug": "p-236-corroded-pipe-strength",
       "guidance": "Use this when an inspection finds a corrosion pit or patch in a pipeline and you need to know whether the line can stay at its operating pressure. Enter the deepest point and the axial length. The modified method is less conservative for long, shallow defects.",
-      "updated": "2026-12-15T11:34:10+00:00",
+      "updated": "2026-12-15T11:38:26+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -24593,6 +24837,479 @@
         }
       ],
       "featured_case": "P-413-V1"
+    },
+    {
+      "id": "mechanical/P-414",
+      "name": "Steam pipe velocity and pressure drop",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Velocity and frictional pressure drop of saturated or superheated steam in a pipe, with the steam density from IAPWS-IF97 and the Darcy-Weisbach equation using the fully rough friction factor, plus the inside diameter that gives a chosen velocity.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass_flow",
+          "description": "Steam mass flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ṁ",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "pressure",
+          "description": "Absolute steam pressure at the pipe inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "temperature",
+          "description": "Steam temperature. Optional: dry saturated steam is assumed when omitted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "length",
+          "description": "Length of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "roughness",
+          "description": "Absolute roughness of the pipe wall (mechanical/P-106): new commercial steel is about 0.046 mm. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "ε"
+        },
+        {
+          "name": "fittings_k",
+          "description": "Sum of resistance coefficients of valves and fittings. Give 0 if none; there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ΣK",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\Sigma K"
+        },
+        {
+          "name": "friction_factor",
+          "description": "Darcy friction factor. Optional: overrides the fully rough value when given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "target_velocity",
+          "description": "Velocity to size for. Optional: when given, the inside diameter that gives it is returned.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_t",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_{t}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "velocity",
+          "description": "Steam velocity at inlet conditions.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "pressure_drop",
+          "description": "Frictional pressure drop of pipe and fittings.",
+          "unit": "kPa",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "pressure_drop_per_100m",
+          "description": "Pressure drop of 100 m of straight pipe.",
+          "unit": "kPa",
+          "symbol": "Δp_100",
+          "symbol_latex": "\\Delta p_{100}"
+        },
+        {
+          "name": "pressure_drop_fraction",
+          "description": "Pressure drop as a percentage of inlet pressure.",
+          "unit": "percent",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "diameter_for_target_velocity",
+          "description": "Inside diameter for the target velocity.",
+          "unit": "mm",
+          "symbol": "D_t",
+          "symbol_latex": "D_{t}"
+        },
+        {
+          "name": "saturation_temperature",
+          "description": "Saturation temperature at the pressure.",
+          "unit": "degC",
+          "symbol": "T_sat",
+          "symbol_latex": "T_{\\mathrm{sat}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "density",
+          "description": "Steam density at inlet conditions.",
+          "unit": "kg/m**3",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "friction_factor_used",
+          "description": "Darcy friction factor used.",
+          "unit": "",
+          "symbol": "f",
+          "symbol_latex": "f"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "v = 4·ṁ/(π·D²·ρ)",
+          "latex": "v = \\frac{4\\,\\dot{m}}{\\pi D^2 \\rho}"
+        },
+        {
+          "text": "f = (2·log10(3.7·D/ε))⁻²",
+          "latex": "f = \\left(2\\log_{10}\\frac{3.7\\,D}{\\varepsilon}\\right)^{-2}"
+        },
+        {
+          "text": "Δp = (f·L/D + ΣK)·ρ·v²/2",
+          "latex": "\\Delta p = \\left(\\frac{f L}{D} + \\Sigma K\\right)\\frac{\\rho v^2}{2}"
+        },
+        {
+          "text": "D_t = √(4·ṁ/(π·ρ·v_t))",
+          "latex": "D_t = \\sqrt{\\frac{4\\,\\dot{m}}{\\pi \\rho\\,v_t}}"
+        }
+      ],
+      "assumptions": [
+        "Dry steam with the density at inlet conditions held constant along the pipe.",
+        "Fully rough turbulent flow, unless a friction factor is given.",
+        "No elevation term: the static head of steam is negligible."
+      ],
+      "limitations": [
+        "Valid while the pressure drop stays below about 10 % of the inlet pressure; beyond that the steam expands and accelerates, and a compressible calculation is needed.",
+        "Wet steam and condensate carry-over are not modelled.",
+        "Velocity limits are left to the user: common practice is roughly 25 to 40 m/s for saturated steam mains and higher for superheated steam, lower for wet or small-bore lines; these figures are general guidance from memory, not from a cited standard.",
+        "Pressures up to 16.53 MPa absolute and temperatures up to 800 °C."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Darcy-Weisbach equation with the fully rough friction factor",
+          "license_status": "public_domain",
+          "note": "Δp = (f·L/D + ΣK)·ρ·v²/2 with f = (2·log10(3.7·D/ε))⁻², the limit of the Colebrook equation at high Reynolds number (von Kármán rough-pipe law). Steam lines run at Reynolds numbers of 10⁵ to 10⁷, where f is at or slightly above this value, so the pressure drop is slightly underestimated in smooth, small or lightly loaded lines. Steam density from IAPWS-IF97 (mechanical/P-123)."
+        },
+        {
+          "title": "IAPWS, Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam (IAPWS-IF97), 2007",
+          "license_status": "method_cited",
+          "url": "http://www.iapws.org/relguide/IF97-Rev.html",
+          "note": "Region 1 (liquid) and region 2 (vapour) Gibbs energy equations, the region 4 saturation equations and the boundary between regions 2 and 3. The coefficient tables were taken from the open source 'iapws' Python package, which transcribes the release, and this implementation reproduces the verification values of the release (for example v = 0.00100215168 m³/kg and h = 115.331273 kJ/kg at 300 K and 3 MPa; v = 39.4913866 m³/kg and h = 2549.91145 kJ/kg at 300 K and 0.0035 MPa) as quoted in that package. The release itself was not read here."
+        }
+      ],
+      "related": [
+        "mechanical/P-123",
+        "mechanical/P-304",
+        "mechanical/P-405",
+        "mechanical/P-415"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-414.yaml"
+      },
+      "group": "gas-steam-flow",
+      "slug": "p-414-steam-pipe-sizing",
+      "guidance": "Use this to check or pick the size of a steam main: it gives the velocity and the pressure drop for saturated or superheated steam, and the bore that would give a velocity you choose. Good while the drop is under about a tenth of the inlet pressure.",
+      "updated": "2026-12-15T11:43:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-414-V1"
+    },
+    {
+      "id": "mechanical/P-415",
+      "name": "Flash steam from condensate",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Fraction of hot condensate that flashes to steam when it is let down to a lower pressure, from the enthalpy balance x = (h_1 − h_f2)/h_fg2 with IAPWS-IF97 properties; with a condensate flow it also gives the flash steam mass and volume flow and the remaining condensate.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "upstream_pressure",
+          "description": "Absolute pressure of the condensate before let-down.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "flash_pressure",
+          "description": "Absolute pressure in the flash vessel or condensate line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{2}"
+        },
+        {
+          "name": "condensate_temperature",
+          "description": "Temperature of the condensate before let-down. Optional: saturated condensate at the upstream pressure is assumed when omitted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{1}"
+        },
+        {
+          "name": "condensate_flow",
+          "description": "Mass flow of condensate before let-down. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ṁ",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "\\dot{m}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "flash_fraction",
+          "description": "Mass fraction of the condensate that flashes.",
+          "unit": "percent",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "flash_steam_flow",
+          "description": "Mass flow of flash steam.",
+          "unit": "kg/h",
+          "symbol": "ṁ_s",
+          "symbol_latex": "\\dot{m}_s"
+        },
+        {
+          "name": "remaining_condensate_flow",
+          "description": "Mass flow of condensate left.",
+          "unit": "kg/h",
+          "symbol": "ṁ_c",
+          "symbol_latex": "\\dot{m}_c"
+        },
+        {
+          "name": "flash_steam_volume_flow",
+          "description": "Volume flow of flash steam at the flash pressure.",
+          "unit": "m**3/h",
+          "symbol": "Q_s",
+          "symbol_latex": "Q_{s}"
+        },
+        {
+          "name": "flash_temperature",
+          "description": "Saturation temperature at the flash pressure.",
+          "unit": "degC",
+          "symbol": "T_2",
+          "symbol_latex": "T_{2}"
+        },
+        {
+          "name": "upstream_enthalpy",
+          "description": "Enthalpy of the condensate before let-down.",
+          "unit": "kJ/kg",
+          "symbol": "h_1",
+          "symbol_latex": "h_{1}"
+        },
+        {
+          "name": "flash_liquid_enthalpy",
+          "description": "Saturated liquid enthalpy at the flash pressure.",
+          "unit": "kJ/kg",
+          "symbol": "h_f2",
+          "symbol_latex": "h_{f2}"
+        },
+        {
+          "name": "flash_evaporation_enthalpy",
+          "description": "Latent heat at the flash pressure.",
+          "unit": "kJ/kg",
+          "symbol": "h_fg2",
+          "symbol_latex": "h_{fg2}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "x = (h_1 − h_f2)/h_fg2",
+          "latex": "x = \\frac{h_1 - h_{f2}}{h_{fg2}}"
+        },
+        {
+          "text": "ṁ_s = x·ṁ",
+          "latex": "\\dot{m}_s = x\\,\\dot{m}"
+        },
+        {
+          "text": "ṁ_c = (1 − x)·ṁ",
+          "latex": "\\dot{m}_c = (1 - x)\\,\\dot{m}"
+        },
+        {
+          "text": "Q_s = ṁ_s·v_g2",
+          "latex": "Q_s = \\dot{m}_s\\,v_{g2}"
+        }
+      ],
+      "assumptions": [
+        "Adiabatic let-down with no work and negligible kinetic energy: enthalpy is conserved.",
+        "The flash steam is dry saturated and the remaining condensate is saturated at the flash pressure.",
+        "Without a condensate temperature, the condensate is saturated liquid at the upstream pressure."
+      ],
+      "limitations": [
+        "Heat loss from the line or vessel reduces the flash steam; it is not included.",
+        "Live steam blown through traps adds to the vapour flow and is not included.",
+        "Pressures from 0.6117 kPa to 16.53 MPa absolute.",
+        "Sizing of the flash vessel and of the two-phase condensate line is not covered (mechanical/P-423 gives a homogeneous two-phase pressure drop)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Energy balance of adiabatic flashing",
+          "license_status": "own_derivation",
+          "note": "Throttling keeps the enthalpy constant, so h_1 = h_f2 + x·h_fg2 and the flash fraction is x = (h_1 − h_f2)/h_fg2. Enthalpies are from IAPWS-IF97 (mechanical/P-123)."
+        },
+        {
+          "title": "IAPWS, Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam (IAPWS-IF97), 2007",
+          "license_status": "method_cited",
+          "url": "http://www.iapws.org/relguide/IF97-Rev.html",
+          "note": "Region 1 (liquid) and region 2 (vapour) Gibbs energy equations, the region 4 saturation equations and the boundary between regions 2 and 3. The coefficient tables were taken from the open source 'iapws' Python package, which transcribes the release, and this implementation reproduces the verification values of the release (for example v = 0.00100215168 m³/kg and h = 115.331273 kJ/kg at 300 K and 3 MPa; v = 39.4913866 m³/kg and h = 2549.91145 kJ/kg at 300 K and 0.0035 MPa) as quoted in that package. The release itself was not read here."
+        }
+      ],
+      "related": [
+        "mechanical/P-123",
+        "mechanical/P-423",
+        "mechanical/P-414"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-415.yaml"
+      },
+      "group": "gas-steam-flow",
+      "slug": "p-415-flash-steam",
+      "guidance": "Use this to find how much flash steam comes off when hot condensate is discharged to a lower pressure, for sizing a flash vessel, a vent or a condensate return line. Pressures are absolute.",
+      "updated": "2026-12-15T11:43:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-415-V1"
     },
     {
       "id": "mechanical/P-423",
