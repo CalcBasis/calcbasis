@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 256,
+    "available": 259,
     "hosted": 35,
     "planned": 0
   },
@@ -4631,6 +4631,470 @@
         }
       ],
       "featured_case": "B-20-V1"
+    },
+    {
+      "id": "mechanical/B-200",
+      "name": "Tightening factor αA by tightening method (VDI 2230 data)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Gives the VDI 2230 reference range of the tightening factor αA = F_M,max / F_M,min for a tightening method, from elongation or ultrasonic control (about 1.1) to torque control with estimated friction (up to 2.5) and impact wrenches (up to 4), with the matching ± preload scatter. With a required minimum assembly preload it returns the maximum preload the bolt must carry, using the upper end of the range.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "method",
+          "description": "Tightening method: ultrasonic_elongation (elongation measured by ultrasound); mechanical_elongation (elongation measured mechanically); hydraulic_tensioning (friction- and torsion-free stretching); yield_controlled or angle_controlled (power or manual); torque_wrench_measured (torque wrench, signalling wrench or nutrunner, torque set from tests on the real joint); torque_friction_class_b or torque_friction_class_a (torque estimated from the friction class, see mechanical/B-201); impact_or_hand (impact wrench, stall driver or hand tightening).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "ultrasonic_elongation",
+            "mechanical_elongation",
+            "hydraulic_tensioning",
+            "yield_controlled",
+            "angle_controlled",
+            "torque_wrench_measured",
+            "torque_friction_class_b",
+            "torque_friction_class_a",
+            "impact_or_hand"
+          ]
+        },
+        {
+          "name": "min_preload",
+          "description": "Required minimum assembly preload F_M,min. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_{M,min}",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{M,min}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tightening_factor_low",
+          "description": "Lower end of the reference range of αA.",
+          "unit": "1",
+          "symbol": "α_{A,low}",
+          "symbol_latex": "\\alpha_{A,low}"
+        },
+        {
+          "name": "tightening_factor_high",
+          "description": "Upper end of the reference range of αA (use for design).",
+          "unit": "1",
+          "symbol": "α_{A,high}",
+          "symbol_latex": "\\alpha_{A,high}"
+        },
+        {
+          "name": "scatter_low",
+          "description": "± preload scatter at the lower end.",
+          "unit": "1",
+          "symbol": "ε_{low}",
+          "symbol_latex": "\\varepsilon_{low}"
+        },
+        {
+          "name": "scatter_high",
+          "description": "± preload scatter at the upper end.",
+          "unit": "1",
+          "symbol": "ε_{high}",
+          "symbol_latex": "\\varepsilon_{high}"
+        },
+        {
+          "name": "max_preload",
+          "description": "Maximum assembly preload α_A,high · F_M,min.",
+          "unit": "kN",
+          "symbol": "F_{M,max}",
+          "symbol_latex": "F_{M,max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "αA = F_M,max / F_M,min; ε = (αA - 1)/(αA + 1)",
+          "latex": "\\alpha_A = \\frac{F_{M,max}}{F_{M,min}}, \\quad \\varepsilon = \\frac{\\alpha_A - 1}{\\alpha_A + 1}"
+        },
+        {
+          "text": "F_M,max = αA · F_M,min",
+          "latex": "F_{M,max} = \\alpha_A F_{M,min}"
+        }
+      ],
+      "assumptions": [
+        "The ranges cover a typical spread of tool accuracy, friction and test effort; the lower end needs many tests on the real joint and well-controlled friction."
+      ],
+      "limitations": [
+        "Reference values only. For torque control with known friction ranges and tool accuracy, compute the factor with mechanical/B-03 instead.",
+        "Values were compared with supplier summaries of the guideline, not with the guideline itself."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "VDI 2230 Part 1, Systematic calculation of highly stressed bolted joints: guide values for the tightening factor, friction coefficient classes and assembly preloads and tightening torques",
+          "license_status": "method_cited",
+          "publisher": "VDI",
+          "year": 2015,
+          "note": "Ranges entered as data in our own words; no text or complete table is reproduced. Tightening factors were compared with two public fastener-supplier summaries of the guideline (Bossard technical information F.051, 2015 edition, and Würth DINO technical chapter 6, which follows an earlier edition). Friction classes were compared with the Würth chapter and the amesweb friction table. Not compared with the guideline itself."
+        },
+        {
+          "title": "Bossard technical information: tightening methods and tightening factor; preload and tightening torques for metric coarse threads (tables based on VDI 2230:2015, 90 % yield utilisation, ISO 273 medium clearance holes)",
+          "license_status": "method_cited",
+          "publisher": "Bossard",
+          "url": "https://www.bossard.com/en/assembly-technology-expert/technical-information-and-tools/technical-resources/preload-and-tightening-torques/",
+          "note": "Used to check the values; individual published values are quoted only in the validation cases."
+        },
+        {
+          "title": "Würth Industrie Service, DINO technical part, chapter 6 (tightening factors and friction classes)",
+          "license_status": "method_cited",
+          "publisher": "Würth",
+          "url": "https://prueflabor.wuerth-industrie.com/web/media/en/pictures/wuerthindustrie/technikportal/dinokapitel/Kapitel_06_DINO_techn_Teil.pdf"
+        }
+      ],
+      "related": [
+        "mechanical/B-03",
+        "mechanical/B-201",
+        "mechanical/B-202",
+        "mechanical/B-52"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/B-200.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-200-tightening-factor",
+      "guidance": "Use this early in a design, before tests: it says how far apart the highest and lowest preload will be for the tightening method you plan, so the bolt can be sized for the highest one.",
+      "updated": "2026-12-15T16:02:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "B-200-P1"
+    },
+    {
+      "id": "mechanical/B-201",
+      "name": "Friction coefficient classes A to E (VDI 2230 data)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Gives the range of the thread and bearing-face friction coefficients μG and μK for the VDI 2230 friction classes: A 0.04 to 0.10 (solid lubricants, waxes), B 0.08 to 0.16 (most oiled or greased steel and zinc surfaces, the usual design class), C 0.14 to 0.24 (lightly oiled as delivered, austenitic steel with paste), D 0.20 to 0.35 and E 0.30 or more (dry zinc, austenitic steel or light alloys).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "friction_class",
+          "description": "Friction class: A (solid lubricants such as MoS2, graphite or PTFE, or wax on bright, black oxide, phosphated or plated steel); B (oils, greases or the same lubricants, also on aluminium and magnesium alloys); C (bright or phosphated steel as delivered and lightly oiled, austenitic steel with wax or paste); D (austenitic steel with oil, dry zinc-plated or hot-dip galvanized); E (dry zinc-iron or zinc-nickel, dry austenitic steel or light alloys). No default: it depends on the surface and lubricant.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "friction_low",
+          "description": "Lower end of the friction range.",
+          "unit": "1",
+          "symbol": "μ_{low}",
+          "symbol_latex": "\\mu_{low}"
+        },
+        {
+          "name": "friction_high",
+          "description": "Upper end of the friction range.",
+          "unit": "1",
+          "symbol": "μ_{high}",
+          "symbol_latex": "\\mu_{high}"
+        },
+        {
+          "name": "friction_mid",
+          "description": "Middle of the range.",
+          "unit": "1",
+          "symbol": "μ_{mid}",
+          "symbol_latex": "\\mu_{mid}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "μ_mid = (μ_low + μ_high)/2",
+          "latex": "\\mu_{mid} = \\frac{\\mu_{low} + \\mu_{high}}{2}"
+        }
+      ],
+      "assumptions": [
+        "The same class applies to the thread and the bearing face unless the two differ in surface or lubricant."
+      ],
+      "limitations": [
+        "The ranges overlap; the surface and lubricant examples are a guide only. Measure the friction (mechanical/B-51) where the preload matters.",
+        "Values were compared with supplier summaries of the guideline, not with the guideline itself."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "VDI 2230 Part 1, Systematic calculation of highly stressed bolted joints: guide values for the tightening factor, friction coefficient classes and assembly preloads and tightening torques",
+          "license_status": "method_cited",
+          "publisher": "VDI",
+          "year": 2015,
+          "note": "Ranges entered as data in our own words; no text or complete table is reproduced. Tightening factors were compared with two public fastener-supplier summaries of the guideline (Bossard technical information F.051, 2015 edition, and Würth DINO technical chapter 6, which follows an earlier edition). Friction classes were compared with the Würth chapter and the amesweb friction table. Not compared with the guideline itself."
+        },
+        {
+          "title": "Würth Industrie Service, DINO technical part, chapter 6 (tightening factors and friction classes)",
+          "license_status": "method_cited",
+          "publisher": "Würth",
+          "url": "https://prueflabor.wuerth-industrie.com/web/media/en/pictures/wuerthindustrie/technikportal/dinokapitel/Kapitel_06_DINO_techn_Teil.pdf"
+        }
+      ],
+      "related": [
+        "mechanical/B-200",
+        "mechanical/B-202",
+        "mechanical/B-51",
+        "mechanical/B-03"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/B-201.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-201-friction-classes",
+      "guidance": "Use this to pick a friction range for torque calculations when the coating and lubricant are known but no friction test has been made.",
+      "updated": "2026-12-15T16:02:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "B-201-P1"
+    },
+    {
+      "id": "mechanical/B-202",
+      "name": "Assembly preload and tightening torque of a standard hexagon bolt (VDI 2230 table values)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Generates one row of the VDI 2230 assembly preload table for a standard ISO metric coarse hexagon bolt M3 to M36 of class 8.8, 10.9 or 12.9: the preload F_M,zul that brings the equivalent stress during torque tightening to 90 % of the minimum yield strength, and the torque M_A that produces it, with the same friction coefficient in the thread and under the head (bearing diameter of ISO 4014 and the medium ISO 273 clearance hole).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "nominal_diameter",
+          "description": "Nominal diameter d of a first-choice coarse thread size (M3 to M36).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "property_class",
+          "description": "ISO 898-1 property class.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "8.8",
+            "10.9",
+            "12.9"
+          ]
+        },
+        {
+          "name": "friction",
+          "description": "Friction coefficient μ, used for both the thread (μG) and the bearing face (μK). No default: see mechanical/B-201 for the friction classes; use the lowest expected value for the preload limit.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.04,
+            "hard_min_exclusive": false,
+            "hard_max": 0.3,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "utilization",
+          "description": "Share ν of the minimum yield strength allowed for the equivalent stress during tightening.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.9,
+            "reason": "The VDI 2230 table and supplier tables are drawn up for 90 %.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "permissible_preload",
+          "description": "Permissible assembly preload F_M,zul.",
+          "unit": "kN",
+          "symbol": "F_{M,zul}",
+          "symbol_latex": "F_{M,zul}"
+        },
+        {
+          "name": "tightening_torque",
+          "description": "Tightening torque M_A for that preload.",
+          "unit": "N*m",
+          "symbol": "M_A",
+          "symbol_latex": "M_{A}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stress_area",
+          "description": "Stress area A_s = π d_s²/4.",
+          "unit": "mm**2",
+          "symbol": "A_s",
+          "symbol_latex": "A_{s}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Minimum yield strength R_p0.2 of the class.",
+          "unit": "MPa",
+          "symbol": "R_{p0.2}",
+          "symbol_latex": "R_{\\mathrm{{p0.2}}}"
+        },
+        {
+          "name": "bearing_mean_diameter",
+          "description": "Mean bearing diameter D_km = (d_w + d_h)/2.",
+          "unit": "mm",
+          "symbol": "D_km",
+          "symbol_latex": "D_{\\mathrm{km}}"
+        },
+        {
+          "name": "pitch",
+          "description": "Coarse pitch P.",
+          "unit": "mm",
+          "symbol": "P",
+          "symbol_latex": "P"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_M,zul = ν R_p0.2 A_s / √(1 + 3 [ (3/d_s) (P/(2π) + μ d_2 /(2 cos 30°)) ]²)",
+          "latex": "F_{M,zul} = \\frac{\\nu R_{p0.2} A_s}{\\sqrt{1 + 3 \\left[ \\frac{3}{d_s} \\left( \\frac{P}{2\\pi} + \\frac{\\mu d_2}{2 \\cos 30^\\circ} \\right) \\right]^2}}"
+        },
+        {
+          "text": "M_A = F_M,zul (P/(2π) + μ d_2/(2 cos 30°) + μ D_km/2)",
+          "latex": "M_A = F_{M,zul} \\left( \\frac{P}{2\\pi} + \\frac{\\mu d_2}{2 \\cos 30^\\circ} + \\frac{\\mu D_{km}}{2} \\right)"
+        }
+      ],
+      "assumptions": [
+        "Torque-controlled tightening of a shank bolt with a full-size stress area; d_w is the minimum bearing diameter of a product grade A hexagon head and d_h the medium clearance hole.",
+        "Exact lever arms P/(2π) and 1/(2 cos 30°) are used; the guideline rounds them to 0.16 P and 0.58, which changes the torque by less than 1 %."
+      ],
+      "limitations": [
+        "Gives the largest preload for the class, not the preload the joint needs; check the joint with the tightening factor (mechanical/B-200) and the working load.",
+        "Socket head cap screws have a larger bearing face, so their torque for the same preload is a few per cent higher.",
+        "Not for reduced-shank bolts, fine threads or tensioning methods without torque."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "VDI 2230 Part 1, Systematic calculation of highly stressed bolted joints",
+          "license_status": "method_cited",
+          "publisher": "VDI",
+          "note": "Method cited only; no text, tables or friction-class data are reproduced."
+        },
+        {
+          "title": "Bossard technical information: tightening methods and tightening factor; preload and tightening torques for metric coarse threads (tables based on VDI 2230:2015, 90 % yield utilisation, ISO 273 medium clearance holes)",
+          "license_status": "method_cited",
+          "publisher": "Bossard",
+          "url": "https://www.bossard.com/en/assembly-technology-expert/technical-information-and-tools/technical-resources/preload-and-tightening-torques/",
+          "note": "Used to check the values; individual published values are quoted only in the validation cases."
+        },
+        {
+          "title": "ISO 4014 / ISO 4017 (hexagon head bolts and screws, product grades A and B), ISO 4032 (hexagon regular nuts, style 1), ISO 7089 (plain washers, normal series, product grade A), ISO 273 (clearance holes for bolts and screws), ISO 261 / ISO 262 (general purpose metric threads, coarse pitch series)",
+          "license_status": "method_cited",
+          "publisher": "ISO",
+          "note": "Individual nominal dimensions of the first-choice sizes M3 to M36, entered as data. No text, drawings or complete tables are reproduced. Pitch, width across flats, head height, bearing diameter, nut height, washer dimensions and the medium clearance holes up to M30 were compared with published dimension tables of fastener suppliers and engineering references. The fine and coarse clearance holes and the M36 medium hole were not confirmed from a public source."
+        },
+        {
+          "title": "ISO 898-1, Mechanical properties of fasteners made of carbon steel and alloy steel — Part 1: Bolts, screws and studs with specified property classes — Coarse thread and fine pitch thread",
+          "license_status": "method_cited",
+          "publisher": "ISO",
+          "note": "Individual strength values per property class, entered as data. No text or complete table is reproduced. All classes, 9.8 included, were compared with two fastener suppliers' published summaries of the standard. Not checked against the current edition itself."
+        },
+        {
+          "title": "ISO 68-1, ISO general purpose screw threads — Basic profile — Part 1: Metric screw threads",
+          "license_status": "method_cited",
+          "publisher": "ISO",
+          "note": "Basic profile relations for the 60° metric thread. Method cited; standard text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/B-16",
+        "mechanical/B-02-long",
+        "mechanical/B-200",
+        "mechanical/B-201",
+        "mechanical/B-11"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "published": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/B-202.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-202-assembly-preload-torque",
+      "guidance": "Use this to look up the largest preload and the matching wrench torque of a standard hexagon bolt, the same values as the usual tightening torque tables, for any friction coefficient.",
+      "updated": "2026-12-15T16:02:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "B-202-P1"
     },
     {
       "id": "mechanical/B-21",
@@ -10763,7 +11227,7 @@
       "group": "bolted-joints",
       "slug": "b-600-gb50017-long-joint",
       "guidance": "Use this for a GB 50017 bolted joint with many bolts in a line, or one made through a filler plate, a single lap or a lug angle: it gives the reduction on each bolt and how many more bolts to add.",
-      "updated": "2026-12-15T15:54:46+00:00",
+      "updated": "2026-12-15T15:56:50+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -10993,7 +11457,7 @@
       "group": "bolted-joints",
       "slug": "b-601-gb50017-spacing-limits",
       "guidance": "Use this to lay out bolt holes to GB 50017: least and largest spacing, end and edge distances, and the standard, oversize and slotted hole sizes for slip-critical high-strength bolts.",
-      "updated": "2026-12-15T15:54:46+00:00",
+      "updated": "2026-12-15T15:56:50+00:00",
       "changes": [
         {
           "version": "1.0.0",

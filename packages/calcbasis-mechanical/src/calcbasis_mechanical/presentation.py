@@ -71,6 +71,16 @@ GROUPS = {
 
 # Symbols whose plain-text form does not follow the base_subscript pattern.
 SYMBOLS = {
+    "F_{M,min}": r"F_{M,min}",
+    "F_{M,max}": r"F_{M,max}",
+    "F_{M,zul}": r"F_{M,zul}",
+    "α_{A,low}": r"\alpha_{A,low}",
+    "α_{A,high}": r"\alpha_{A,high}",
+    "ε_{low}": r"\varepsilon_{low}",
+    "ε_{high}": r"\varepsilon_{high}",
+    "μ_{low}": r"\mu_{low}",
+    "μ_{high}": r"\mu_{high}",
+    "μ_{mid}": r"\mu_{mid}",
     "s_{min}": r"s_{min}",
     "s_{max,o}": r"s_{max,o}",
     "s_{max,⊥}": r"s_{max,\perp}",
@@ -1067,6 +1077,39 @@ CALCULATIONS = {
             "A325, A490, A193 B7, A307) for a diameter. Pair it with the stress area of mechanical/B-15."
         ),
         "formulas_latex": [r"(S_p,\ S_y,\ S_u) = f(\text{grade},\ d)"],
+    },
+    "mechanical/B-200": {
+        "group": "bolted-joints",
+        "slug": "b-200-tightening-factor",
+        "guidance": (
+            "Use this early in a design, before tests: it says how far apart the highest and lowest preload "
+            "will be for the tightening method you plan, so the bolt can be sized for the highest one."
+        ),
+        "formulas_latex": [
+            r"\alpha_A = \frac{F_{M,max}}{F_{M,min}}, \quad \varepsilon = \frac{\alpha_A - 1}{\alpha_A + 1}",
+            r"F_{M,max} = \alpha_A F_{M,min}",
+        ],
+    },
+    "mechanical/B-201": {
+        "group": "bolted-joints",
+        "slug": "b-201-friction-classes",
+        "guidance": (
+            "Use this to pick a friction range for torque calculations when the coating and lubricant are known "
+            "but no friction test has been made."
+        ),
+        "formulas_latex": [r"\mu_{mid} = \frac{\mu_{low} + \mu_{high}}{2}"],
+    },
+    "mechanical/B-202": {
+        "group": "bolted-joints",
+        "slug": "b-202-assembly-preload-torque",
+        "guidance": (
+            "Use this to look up the largest preload and the matching wrench torque of a standard hexagon bolt, "
+            "the same values as the usual tightening torque tables, for any friction coefficient."
+        ),
+        "formulas_latex": [
+            r"F_{M,zul} = \frac{\nu R_{p0.2} A_s}{\sqrt{1 + 3 \left[ \frac{3}{d_s} \left( \frac{P}{2\pi} + \frac{\mu d_2}{2 \cos 30^\circ} \right) \right]^2}}",
+            r"M_A = F_{M,zul} \left( \frac{P}{2\pi} + \frac{\mu d_2}{2 \cos 30^\circ} + \frac{\mu D_{km}}{2} \right)",
+        ],
     },
     "mechanical/B-401": {
         "group": "bolted-joints",

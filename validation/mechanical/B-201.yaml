@@ -1,0 +1,41 @@
+calculation: mechanical/B-201
+cases:
+  - id: B-201-P1
+    title: Friction class B
+    kind: published
+    source: "Würth DINO chapter 6 table 3 and the amesweb friction table: 0.08 to 0.16."
+    inputs:
+      friction_class: B
+    expect:
+      no_warnings: true
+      results:
+        friction_low: {value: 0.08, unit: "1", rel_tol: 1.0e-12}
+        friction_high: {value: 0.16, unit: "1", rel_tol: 1.0e-12}
+        friction_mid: {value: 0.12, unit: "1", rel_tol: 1.0e-12}
+  - id: B-201-P2
+    title: Friction class D
+    kind: published
+    source: "Same sources: 0.20 to 0.35."
+    inputs:
+      friction_class: D
+    expect:
+      no_warnings: true
+      results:
+        friction_low: {value: 0.20, unit: "1", rel_tol: 1.0e-12}
+        friction_high: {value: 0.35, unit: "1", rel_tol: 1.0e-12}
+  - id: B-201-V1
+    title: Class E has no upper limit
+    kind: boundary
+    source: "Class E is 0.30 and above."
+    inputs:
+      friction_class: E
+    expect:
+      warnings: [open_upper_limit]
+      results:
+        friction_low: {value: 0.30, unit: "1", rel_tol: 1.0e-12}
+  - id: B-201-V2
+    title: Unknown class is refused
+    kind: reject
+    inputs:
+      friction_class: F
+    expect_error: invalid_value
