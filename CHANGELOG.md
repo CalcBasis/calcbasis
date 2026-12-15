@@ -124,7 +124,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/P-330` 1.0.0 · added · First release. ([#69](https://github.com/CalcBasis/calcbasis/pull/69))
 - `mechanical/P-331` 1.0.0 · added · First release. ([#94](https://github.com/CalcBasis/calcbasis/pull/94))
 - `mechanical/P-332` 1.0.0 · added · First release. ([#105](https://github.com/CalcBasis/calcbasis/pull/105))
-- `mechanical/P-334` 1.0.0 · added · First release.
+- `mechanical/P-334` 1.0.0 · added · First release. ([#110](https://github.com/CalcBasis/calcbasis/pull/110))
 - `mechanical/P-335` 1.0.0 · added · First release. ([#63](https://github.com/CalcBasis/calcbasis/pull/63))
 - `mechanical/P-337` 1.0.0 · added · First release. ([#55](https://github.com/CalcBasis/calcbasis/pull/55))
 - `mechanical/P-338` 1.0.0 · added · First release. ([#55](https://github.com/CalcBasis/calcbasis/pull/55))
@@ -147,7 +147,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/P-413` 1.0.0 · added · First release. ([#70](https://github.com/CalcBasis/calcbasis/pull/70))
 - `mechanical/P-414` 1.0.0 · added · First release. ([#83](https://github.com/CalcBasis/calcbasis/pull/83))
 - `mechanical/P-415` 1.0.0 · added · First release. ([#83](https://github.com/CalcBasis/calcbasis/pull/83))
-- `mechanical/P-417` 1.0.0 · added · First release.
+- `mechanical/P-417` 1.0.0 · added · First release. ([#110](https://github.com/CalcBasis/calcbasis/pull/110))
 - `mechanical/P-419` 1.0.0 · added · First release. ([#99](https://github.com/CalcBasis/calcbasis/pull/99))
 - `mechanical/P-420` 1.0.0 · added · First release. ([#96](https://github.com/CalcBasis/calcbasis/pull/96))
 - `mechanical/P-421` 1.0.0 · added · First release. ([#109](https://github.com/CalcBasis/calcbasis/pull/109))
