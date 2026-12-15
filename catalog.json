@@ -64,7 +64,7 @@
     }
   },
   "counts": {
-    "available": 290,
+    "available": 291,
     "hosted": 35,
     "planned": 0
   },
@@ -51325,7 +51325,7 @@
       "group": "pipe-stress",
       "slug": "p-630-acoustic-induced-vibration",
       "guidance": "Use this for gas lines downstream of relief valves, blowdown valves and other large pressure letdowns. It gives the sound power level that drives high-frequency fatigue at branches and welded attachments. Compare it with the allowable level of the guideline your project uses.",
-      "updated": "2026-12-15T23:10:12+00:00",
+      "updated": "2026-12-15T23:19:17+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -64941,6 +64941,220 @@
         }
       ],
       "featured_case": "P-919-V1"
+    },
+    {
+      "id": "mechanical/P-920",
+      "name": "Noise from a relief vent or flare tip",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Sound pressure level at a distance from an atmospheric relief vent or flare tip by the method of API 521: a level read from the standard's curve for the pressure ratio, plus a term for the kinetic power of the jet, corrected for distance by spherical spreading.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass_flow",
+          "description": "Mass flow discharged.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ṁ",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "upstream_pressure",
+          "description": "Absolute pressure upstream of the relief device or restriction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "atmospheric_pressure",
+          "description": "Absolute pressure at the outlet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "Standard atmosphere at sea level.",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{2}"
+        },
+        {
+          "name": "speed_of_sound",
+          "description": "Speed of sound in the gas at the relief device (mechanical/P-404).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 150.0,
+            "soft_max": 1400.0,
+            "unit": "m/s",
+            "reason": "Gases lie between about 150 m/s (heavy vapours) and 1300 m/s (hydrogen)."
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "distance",
+          "description": "Distance from the vent or flare tip to the receiver.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sound_pressure_level",
+          "description": "Sound pressure level at the receiver.",
+          "unit": "dB",
+          "symbol": "L_p",
+          "symbol_latex": "L_{p}"
+        },
+        {
+          "name": "level_at_30_m",
+          "description": "Sound pressure level 30 m from the tip.",
+          "unit": "dB",
+          "symbol": "L_30",
+          "symbol_latex": "L_{\\mathrm{30}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "curve_level",
+          "description": "Level from the curve for the pressure ratio.",
+          "unit": "dB",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "p_1/p_2.",
+          "unit": "1",
+          "symbol": "PR",
+          "symbol_latex": "\\mathrm{PR}"
+        },
+        {
+          "name": "acoustic_power_term",
+          "description": "10·log10(0.5·ṁ·c²).",
+          "unit": "dB"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "PR = p_1/p_2",
+          "latex": "PR = \\frac{p_1}{p_2}"
+        },
+        {
+          "text": "L = min(87.9084·lg PR + 12.7647, 4.8239·lg PR + 51.6217)",
+          "latex": "L = \\min\\left(87.9084\\,\\lg PR + 12.7647,\\ 4.8239\\,\\lg PR + 51.6217\\right)"
+        },
+        {
+          "text": "L_30 = L + 10·lg(0.5·ṁ·c²), ṁ in kg/s and c in m/s",
+          "latex": "L_{30} = L + 10\\,\\lg\\left(0.5\\,\\dot{m}\\,c^2\\right)"
+        },
+        {
+          "text": "L_p = L_30 − 20·lg(r/30 m)",
+          "latex": "L_p = L_{30} - 20\\,\\lg\\frac{r}{30\\ \\text{m}}"
+        }
+      ],
+      "assumptions": [
+        "A single point source radiating equally in all directions, with no reflection, shielding or atmospheric absorption.",
+        "The level is an overall, unweighted sound pressure level."
+      ],
+      "limitations": [
+        "The curve is a fit to the figure of the standard, which covers pressure ratios of about 1.5 to 10 (range quoted from memory); outside it the result is extrapolated.",
+        "Combustion noise of a flare is not included: at a flare tip it adds to the jet noise.",
+        "Silencers, low-noise tips and the noise radiated through the wall of the outlet pipe are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 521, Pressure-relieving and Depressuring Systems, noise from atmospheric discharge",
+          "license_status": "method_cited",
+          "url": "https://fluids.readthedocs.io/fluids.safety_valve.html",
+          "note": "L_30 = L + 10·log10(0.5·ṁ·c²) at 30 m from the tip and L_p = L_30 − 20·log10(r/30 m) at other distances, with L read from the standard's curve against the pressure ratio across the device. The curve is taken from the two-line fit in the open-source fluids library (MIT licence), L = 87.9084·lg(PR) + 12.7647 below the intersection at PR ≈ 2.94 and 4.8239·lg(PR) + 51.6217 above, and the result reproduces the standard's worked example as that library quotes it (113.68 dB). The standard itself was not consulted."
+        }
+      ],
+      "related": [
+        "mechanical/P-404",
+        "mechanical/P-901",
+        "mechanical/P-915",
+        "mechanical/P-919"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-920.yaml"
+      },
+      "name_zh": "放空与火炬排放噪声估算",
+      "keywords": [
+        "relief valve noise",
+        "vent noise API 521",
+        "flare noise level",
+        "sound pressure level atmospheric discharge",
+        "blowdown noise",
+        "排放噪声",
+        "安全阀噪声",
+        "放空噪声",
+        "火炬噪声"
+      ],
+      "group": "pressure-relief",
+      "slug": "p-920-vent-noise",
+      "guidance": "Use this to estimate how loud a relief vent or flare tip is at a given distance while it discharges. Enter the relieving flow, the pressure upstream of the device and the speed of sound in the gas. Compare the result with the noise limit for the area.",
+      "updated": "2026-12-15T23:21:58+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 141,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/141"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-920-V2"
     },
     {
       "id": "mechanical/W-01",

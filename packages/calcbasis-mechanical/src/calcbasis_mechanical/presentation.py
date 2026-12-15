@@ -5107,6 +5107,21 @@ PIPING = {
             r"p(t) = p_0\,e^{-t/t_c},\quad t_c = \frac{t}{\ln(p_0/p_1)}",
         ],
     },
+    "mechanical/P-920": {
+        "group": "pressure-relief",
+        "slug": "p-920-vent-noise",
+        "guidance": (
+            "Use this to estimate how loud a relief vent or flare tip is at a given distance while it "
+            "discharges. Enter the relieving flow, the pressure upstream of the device and the speed of "
+            "sound in the gas. Compare the result with the noise limit for the area."
+        ),
+        "formulas_latex": [
+            r"PR = \frac{p_1}{p_2}",
+            r"L = \min\left(87.9084\,\lg PR + 12.7647,\ 4.8239\,\lg PR + 51.6217\right)",
+            r"L_{30} = L + 10\,\lg\left(0.5\,\dot{m}\,c^2\right)",
+            r"L_p = L_{30} - 20\,\lg\frac{r}{30\ \text{m}}",
+        ],
+    },
     "mechanical/P-919": {
         "group": "pressure-relief",
         "slug": "p-919-flare-radiation-stack-height",

@@ -1,0 +1,78 @@
+calculation: mechanical/P-920
+cases:
+  - id: P-920-V1
+    title: 14.6 kg/s relieving from 330 kPa abs, speed of sound 353 m/s, at 30 m
+    kind: published
+    source: >-
+      Example of API Standard 521 as reproduced in the documentation of the open-source fluids library,
+      API521_noise(m=14.6, P1=330E3, P2=101325, c=353.0, r=30) = 113.684 dB. Steps: PR = 3.2568, L = 4.8239 x
+      lg 3.2568 + 51.6217 = 54.095 dB, 10 lg(0.5 x 14.6 x 353²) = 59.589 dB, sum 113.684 dB.
+    inputs:
+      mass_flow: {value: 14.6, unit: kg/s}
+      upstream_pressure: {value: 330, unit: kPa}
+      speed_of_sound: {value: 353, unit: m/s}
+      distance: {value: 30, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        sound_pressure_level: {value: 113.68411, unit: dB, rel_tol: 1.0e-7}
+        level_at_30_m: {value: 113.68411, unit: dB, rel_tol: 1.0e-7}
+        curve_level: {value: 54.095383, unit: dB, rel_tol: 1.0e-6}
+        pressure_ratio: {value: 3.2568468, rel_tol: 1.0e-6}
+  - id: P-920-V2
+    title: Same discharge heard at 150 m
+    kind: hand_calculation
+    source: >-
+      Five times the distance lowers the level by 20 lg 5 = 13.979 dB, to 99.705 dB. The fluids library gives
+      the same value.
+    inputs:
+      mass_flow: {value: 14.6, unit: kg/s}
+      upstream_pressure: {value: 330, unit: kPa}
+      speed_of_sound: {value: 353, unit: m/s}
+      distance: {value: 150, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        sound_pressure_level: {value: 99.704706, unit: dB, rel_tol: 1.0e-7}
+  - id: P-920-V3
+    title: Low pressure ratio on the steep part of the curve
+    kind: cross_check
+    source: >-
+      5 kg/s from 200 kPa abs with c = 400 m/s at 60 m. PR = 1.9738 is below the intersection of the two
+      lines, so L = 87.9084 x lg 1.9738 + 12.7647 = 38.725 dB; 10 lg(0.5 x 5 x 400²) = 56.021 dB; less
+      20 lg 2 = 6.021 dB gives 88.725 dB. The fluids library returns 88.7252.
+    inputs:
+      mass_flow: {value: 5, unit: kg/s}
+      upstream_pressure: {value: 200, unit: kPa}
+      speed_of_sound: {value: 400, unit: m/s}
+      distance: {value: 60, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        sound_pressure_level: {value: 88.725227, unit: dB, rel_tol: 1.0e-7}
+        level_at_30_m: {value: 94.745827, unit: dB, rel_tol: 1.0e-7}
+  - id: P-920-B1
+    title: High pressure ratio close to the source
+    kind: boundary
+    source: >-
+      PR = 19.74 is beyond the figure and 5 m is close to the source, so both warnings appear. The formula
+      gives 57.870 + 56.021 + 20 lg 6 = 129.454 dB.
+    inputs:
+      mass_flow: {value: 5, unit: kg/s}
+      upstream_pressure: {value: 2000, unit: kPa}
+      speed_of_sound: {value: 400, unit: m/s}
+      distance: {value: 5, unit: m}
+    expect:
+      warnings: [pressure_ratio_beyond_curve, close_to_source]
+      results:
+        sound_pressure_level: {value: 129.45379, unit: dB, rel_tol: 1.0e-7}
+  - id: P-920-R1
+    title: Upstream pressure not above atmospheric
+    kind: reject
+    source: Without a pressure ratio above 1 there is no discharge.
+    inputs:
+      mass_flow: {value: 5, unit: kg/s}
+      upstream_pressure: {value: 100, unit: kPa}
+      speed_of_sound: {value: 400, unit: m/s}
+      distance: {value: 60, unit: m}
+    expect_error: invalid_value

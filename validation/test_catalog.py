@@ -344,6 +344,7 @@ def test_published_slugs_never_change():
         "mechanical/P-913": "p-913-relief-inlet-loss",
         "mechanical/P-915": "p-915-relief-reaction-force",
         "mechanical/P-617": "p-617-expansion-joint-forces",
+        "mechanical/P-920": "p-920-vent-noise",
         "mechanical/P-630": "p-630-acoustic-induced-vibration",
         "mechanical/P-226": "p-226-gasket-seating-loads",
         "mechanical/P-507": "p-507-valve-dynamic-load-factor",
