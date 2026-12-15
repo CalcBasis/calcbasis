@@ -1,0 +1,69 @@
+calculation: mechanical/P-809
+cases:
+  - id: P-809-V1
+    title: Water in a 2 inch line cooling from 10 °C to freezing and a quarter frozen, air at −20 °C
+    kind: hand_calculation
+    source: >-
+      Bore area π/4 x 0.05248² = 0.00216311 m², water 2.16311 kg/m; metal 0.00069267 m². C = 2.16311 x 4200
+      + 7850 x 0.00069267 x 480 = 11695.0 J/(m·K). mechanical/P-802 at the mean temperature of 5 °C gives
+      10.0125 W/m, so U_l = 10.0125/25 = 0.400499 W/(m·K). t_c = 11695.0/0.400499 x ln(30/20) = 11840 s
+      = 3.2889 h. At 0 °C the loss is 8.00996 W/m, so freezing a quarter takes
+      0.25 x 2.16311 x 334000/8.00996 = 22549 s = 6.2637 h. Total 9.5526 h.
+    inputs:
+      outside_diameter: {value: 60.3, unit: mm}
+      wall_thickness: {value: 3.91, unit: mm}
+      insulation_thickness: {value: 25, unit: mm}
+      insulation_conductivity: {value: 0.04, unit: W/(m*K)}
+      initial_temperature: {value: 10, unit: degC}
+      final_temperature: {value: 0, unit: degC}
+      ambient_temperature: {value: -20, unit: degC}
+      emissivity: {value: 0.9, unit: "1"}
+      liquid_density: {value: 1000, unit: kg/m**3}
+      specific_heat: {value: 4200, unit: J/(kg*K)}
+      wind_speed: {value: 5, unit: m/s}
+      latent_heat: {value: 334, unit: kJ/kg}
+      frozen_fraction: {value: 25, unit: percent}
+    expect:
+      no_warnings: true
+      results:
+        cooling_time: {value: 3.28891, unit: h, rel_tol: 1.0e-5}
+        freezing_time: {value: 6.26370, unit: h, rel_tol: 1.0e-5}
+        total_time: {value: 9.55261, unit: h, rel_tol: 1.0e-5}
+        linear_transmittance: {value: 0.400499, unit: W/(m*K), rel_tol: 1.0e-5}
+        heat_capacity_per_length: {value: 11.6950, unit: kJ/(m*K), rel_tol: 1.0e-5}
+  - id: P-809-B1
+    title: Cooling only, no freezing inputs
+    kind: boundary
+    source: Same line without latent heat and fraction; only the 3.2889 h cooling time is returned.
+    inputs:
+      outside_diameter: {value: 60.3, unit: mm}
+      wall_thickness: {value: 3.91, unit: mm}
+      insulation_thickness: {value: 25, unit: mm}
+      insulation_conductivity: {value: 0.04, unit: W/(m*K)}
+      initial_temperature: {value: 10, unit: degC}
+      final_temperature: {value: 0, unit: degC}
+      ambient_temperature: {value: -20, unit: degC}
+      emissivity: {value: 0.9, unit: "1"}
+      liquid_density: {value: 1000, unit: kg/m**3}
+      specific_heat: {value: 4200, unit: J/(kg*K)}
+      wind_speed: {value: 5, unit: m/s}
+    expect:
+      no_warnings: true
+      results:
+        cooling_time: {value: 3.28891, unit: h, rel_tol: 1.0e-5}
+  - id: P-809-R1
+    title: Final temperature below the ambient temperature
+    kind: reject
+    source: A line in air at −20 °C cannot cool to −25 °C.
+    inputs:
+      outside_diameter: {value: 60.3, unit: mm}
+      wall_thickness: {value: 3.91, unit: mm}
+      insulation_thickness: {value: 25, unit: mm}
+      insulation_conductivity: {value: 0.04, unit: W/(m*K)}
+      initial_temperature: {value: 10, unit: degC}
+      final_temperature: {value: -25, unit: degC}
+      ambient_temperature: {value: -20, unit: degC}
+      emissivity: {value: 0.9, unit: "1"}
+      liquid_density: {value: 1000, unit: kg/m**3}
+      specific_heat: {value: 4200, unit: J/(kg*K)}
+    expect_error: out_of_scope

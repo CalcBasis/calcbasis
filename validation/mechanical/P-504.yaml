@@ -1,0 +1,65 @@
+calculation: mechanical/P-504
+cases:
+  - id: P-504-V1
+    title: Limit the rise to 400 kPa in a 1000 m water line at 2 m/s
+    kind: hand_calculation
+    source: >-
+      Joukowsky 1000 x 1000 x 2 = 2000 kPa, so slow closure is needed. Michaud: t = 2 x 1000 x 1000 x 2/400000
+      = 10.0 s. T_r = 2 s; ratio 400/2000 = 0.2.
+    inputs:
+      density: 1000 kg/m**3
+      wave_speed: 1000 m/s
+      length: 1000 m
+      velocity: 2 m/s
+      allowable_surge_pressure: 400 kPa
+    expect:
+      results:
+        closure_time_michaud: {value: 10.0, unit: s, rel_tol: 1.0e-9}
+        pipe_period: {value: 2.0, unit: s, rel_tol: 1.0e-9}
+        surge_ratio: {value: 0.2, unit: "1", rel_tol: 1.0e-9}
+      warnings: [effective_closure_time]
+  - id: P-504-C1
+    title: Allievi closure time is the inverse of P-503
+    kind: cross_check
+    source: >-
+      With H_0 = 100 m the Allievi time is 6.139 s. Running mechanical/P-503 with that closure time returns a
+      rise of 400 kPa (first phase governs: r = 1.0197, tau_1 = 0.6742, z = 1.18643, z² - 1 = 0.40789 x 100 m
+      = 40.789 m = 400.0 kPa).
+    inputs:
+      density: 1000 kg/m**3
+      wave_speed: 1000 m/s
+      length: 1000 m
+      velocity: 2 m/s
+      allowable_surge_pressure: 400 kPa
+      static_head: 100 m
+    expect:
+      results:
+        closure_time_allievi: {value: 6.1392, unit: s, rel_tol: 1.0e-4}
+        closure_time_michaud: {value: 10.0, unit: s, rel_tol: 1.0e-9}
+      warnings: [effective_closure_time]
+  - id: P-504-B1
+    title: Allowable rise above the Joukowsky pressure
+    kind: boundary
+    source: "2500 kPa allowed against 2000 kPa for instant closure: any closure time is acceptable."
+    inputs:
+      density: 1000 kg/m**3
+      wave_speed: 1000 m/s
+      length: 1000 m
+      velocity: 2 m/s
+      allowable_surge_pressure: 2500 kPa
+    expect:
+      results:
+        closure_time_michaud: {value: 0.0, unit: s, abs_tol: 1.0e-12}
+        joukowsky_surge_pressure: {value: 2000.0, unit: kPa, rel_tol: 1.0e-9}
+      warnings: [any_closure_time]
+  - id: P-504-R1
+    title: Zero allowable rise is refused
+    kind: reject
+    source: "No finite closure time gives zero pressure rise."
+    inputs:
+      density: 1000 kg/m**3
+      wave_speed: 1000 m/s
+      length: 1000 m
+      velocity: 2 m/s
+      allowable_surge_pressure: 0 kPa
+    expect_error: out_of_scope

@@ -1,0 +1,48 @@
+calculation: mechanical/P-601
+cases:
+  - id: P-601-V1
+    title: 50 m of carbon steel pipe heated from 20 to 200 °C
+    kind: hand_calculation
+    source: "ΔL = 12e-6 x 50 x 180 = 0.108 m = 108 mm; 2.16 mm per metre."
+    inputs:
+      length: {value: 50, unit: m}
+      mean_expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      operating_temperature: {value: 200, unit: degC}
+    expect:
+      results:
+        expansion: {value: 108, unit: mm, rel_tol: 1.0e-9}
+        unit_expansion: {value: 2.16, unit: mm/m, rel_tol: 1.0e-9}
+  - id: P-601-V2
+    title: US customary units
+    kind: hand_calculation
+    source: >-
+      100 ft from 70 to 400 °F with 6.5e-6 per °F: 6.5e-6 x 100 x 330 = 0.2145 ft = 2.574 in. Piping code
+      expansion tables list about 2.7 in per 100 ft for carbon steel at 400 °F, the same order.
+    inputs:
+      length: {value: 100, unit: ft}
+      mean_expansion_coefficient: {value: 6.5e-6, unit: 1/delta_degF}
+      operating_temperature: {value: 400, unit: degF}
+      installation_temperature: {value: 70, unit: degF}
+    expect:
+      results:
+        expansion: {value: 2.574, unit: inch, rel_tol: 1.0e-6}
+  - id: P-601-B1
+    title: Contraction of a cold line
+    kind: boundary
+    source: "Stainless steel, 30 m, from 20 °C to -160 °C with a mean coefficient of 15e-6 1/K: 15e-6 x 30 x (-180) = -81 mm."
+    inputs:
+      length: {value: 30, unit: m}
+      mean_expansion_coefficient: {value: 15.0e-6, unit: 1/K}
+      operating_temperature: {value: -160, unit: degC}
+    expect:
+      results:
+        expansion: {value: -81, unit: mm, rel_tol: 1.0e-9}
+  - id: P-601-R1
+    title: Temperature below absolute zero
+    kind: reject
+    source: "-300 °C does not exist."
+    inputs:
+      length: {value: 30, unit: m}
+      mean_expansion_coefficient: {value: 15.0e-6, unit: 1/K}
+      operating_temperature: {value: -300, unit: degC}
+    expect_error: out_of_scope

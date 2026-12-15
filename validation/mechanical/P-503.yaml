@@ -1,0 +1,72 @@
+calculation: mechanical/P-503
+cases:
+  - id: P-503-V1
+    title: 1000 m water line, 2 m/s, closed uniformly in 10 s against 100 m head
+    kind: hand_calculation
+    source: >-
+      T_r = 2 x 1000/1000 = 2 s. Michaud: 2 x 1000 x 2/(9.80665 x 10) = 40.789 m = 400.0 kPa. Allievi limit:
+      N = (1000 x 2/(9.80665 x 100 x 10))² = 0.041593; dH/H = 0.020797 + sqrt(0.000433 + 0.041593) = 0.22580.
+      First phase: r = 1000 x 2/(2 x 9.80665 x 100) = 1.01972, tau_1 = 0.8; z = -0.81578 + sqrt(0.66549 +
+      3.03944) = 1.10904; z² - 1 = 0.22998, which governs: 22.998 m = 225.53 kPa.
+    inputs:
+      density: 1000 kg/m**3
+      wave_speed: 1000 m/s
+      length: 1000 m
+      velocity: 2 m/s
+      closure_time: 10 s
+      static_head: 100 m
+    expect:
+      results:
+        michaud_surge_pressure: {value: 400.0, unit: kPa, rel_tol: 1.0e-9}
+        michaud_surge_head: {value: 40.7887, unit: m, rel_tol: 1.0e-5}
+        allievi_surge_head: {value: 22.998, unit: m, rel_tol: 1.0e-4}
+        allievi_surge_pressure: {value: 225.53, unit: kPa, rel_tol: 1.0e-4}
+        pipe_period: {value: 2.0, unit: s, rel_tol: 1.0e-9}
+      warnings: [effective_closure_time]
+  - id: P-503-C1
+    title: Low Allievi parameter, first phase governs; compared with a characteristics model
+    kind: cross_check
+    source: >-
+      A frictionless method-of-characteristics model (200 reaches, reservoir, valve with linear closure and
+      square-root head law) of a 2000 m line at 1.5 m/s, a = 1000 m/s, H_0 = 150 m, closed in 20 s gives a peak
+      rise of 21.95 m. The first-phase formula gives 21.946 m; the limiting formula alone gives only 16.1 m.
+    inputs:
+      density: 1000 kg/m**3
+      wave_speed: 1000 m/s
+      length: 2000 m
+      velocity: 1.5 m/s
+      closure_time: 20 s
+      static_head: 150 m
+    expect:
+      results:
+        allievi_surge_head: {value: 21.95, unit: m, rel_tol: 1.0e-3}
+        allievi_parameter: {value: 0.50986, unit: "1", rel_tol: 1.0e-4}
+      warnings: [effective_closure_time]
+  - id: P-503-B1
+    title: Closure just slower than the pipe period approaches the Joukowsky pressure
+    kind: boundary
+    source: >-
+      At t_c = 2.0001 s with T_r = 2 s the Michaud value is 2 x 1000 x 1000 x 2/2.0001 = 1999.9 kPa, against
+      the Joukowsky pressure 1000 x 1000 x 2 = 2000 kPa.
+    inputs:
+      density: 1000 kg/m**3
+      wave_speed: 1000 m/s
+      length: 1000 m
+      velocity: 2 m/s
+      closure_time: 2.0001 s
+    expect:
+      results:
+        michaud_surge_pressure: {value: 1999.9, unit: kPa, rel_tol: 1.0e-6}
+        joukowsky_surge_pressure: {value: 2000.0, unit: kPa, rel_tol: 1.0e-9}
+      warnings: [effective_closure_time]
+  - id: P-503-R1
+    title: Closure faster than the pipe period is refused
+    kind: reject
+    source: "1.5 s is shorter than T_r = 2 s; the closure is rapid and P-502 applies."
+    inputs:
+      density: 1000 kg/m**3
+      wave_speed: 1000 m/s
+      length: 1000 m
+      velocity: 2 m/s
+      closure_time: 1.5 s
+    expect_error: out_of_scope

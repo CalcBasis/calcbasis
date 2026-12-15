@@ -1,0 +1,71 @@
+calculation: mechanical/P-908
+cases:
+  - id: P-908-V1
+    title: API 520 example 1 relief stream through a rupture disk
+    kind: cross_check
+    source: >-
+      The API 520 Part I example 1 stream (24,270 kg/h, 670 kPa abs, 348 K, M = 51, k = 1.11, Z = 0.90) needs
+      3699 mm² with K_d = 0.975, as reproduced in the documentation of the MIT-licensed 'fluids' library. With
+      K_d = 0.62 the area scales to 3699 x 0.975/0.62 = 5817 mm²; fluids.safety_valve.API520_A_g with
+      Kd = 0.62 returns 5817.05 mm². The standard itself was not read.
+    inputs:
+      service: gas
+      relieving_pressure: {value: 670, unit: kPa}
+      mass_flow: {value: 24270, unit: kg/h}
+      temperature: {value: 348, unit: K}
+      molar_mass: {value: 51, unit: g/mol}
+      heat_capacity_ratio: {value: 1.11}
+      compressibility_factor: {value: 0.90}
+    expect:
+      warnings: [check_installation_limits]
+      results:
+        required_area: {value: 5817.05, unit: mm**2, rel_tol: 1.0e-4}
+        flow_is_critical: {value: 1, unit: "1", abs_tol: 1.0e-12}
+  - id: P-908-V2
+    title: Water, 100 m³/h across 1000 kPa
+    kind: hand_calculation
+    source: >-
+      A = (100/3600)/0.62 x √(1000/(2 x 1.0e6)) = 0.0448029 x 0.0223607 = 1.001823e-3 m² = 1001.82 mm².
+      d = √(4 x 1001.82/π) = 35.715 mm.
+    inputs:
+      service: liquid
+      relieving_pressure: {value: 1101.325, unit: kPa}
+      volume_flow: {value: 100, unit: m**3/h}
+      density: {value: 1000, unit: kg/m**3}
+    expect:
+      warnings: [check_installation_limits]
+      results:
+        required_area: {value: 1001.823, unit: mm**2, rel_tol: 1.0e-6}
+        minimum_bore_diameter: {value: 35.71498, unit: mm, rel_tol: 1.0e-6}
+  - id: P-908-B1
+    title: Subcritical gas flow at a high back pressure
+    kind: boundary
+    source: >-
+      With 532 kPa abs back pressure the API 520 example stream is subcritical (critical flow pressure about
+      390 kPa). fluids.safety_valve.API520_A_g with Kd = 0.62 returns 6680.89 mm², which is the API example 2
+      result of 4248 mm² scaled by 0.975/0.62 within its rounding. That library uses the rounded API constant
+      17.9; the exact SI form here gives 6684.68 mm², 0.06 % more, the same gap as in mechanical/P-901.
+    inputs:
+      service: gas
+      relieving_pressure: {value: 670, unit: kPa}
+      back_pressure: {value: 532, unit: kPa}
+      mass_flow: {value: 24270, unit: kg/h}
+      temperature: {value: 348, unit: K}
+      molar_mass: {value: 51, unit: g/mol}
+      heat_capacity_ratio: {value: 1.11}
+      compressibility_factor: {value: 0.90}
+    expect:
+      warnings: [check_installation_limits]
+      results:
+        required_area: {value: 6680.89, unit: mm**2, rel_tol: 1.0e-3}
+        flow_is_critical: {value: 0, unit: "1", abs_tol: 1.0e-12}
+  - id: P-908-R1
+    title: Gas service without the gas properties
+    kind: reject
+    source: Gas sizing needs the mass flow, temperature, molar mass and k.
+    inputs:
+      service: gas
+      relieving_pressure: {value: 670, unit: kPa}
+      volume_flow: {value: 100, unit: m**3/h}
+      density: {value: 1000, unit: kg/m**3}
+    expect_error: missing_input

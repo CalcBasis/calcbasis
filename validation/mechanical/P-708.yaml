@@ -1,0 +1,73 @@
+calculation: mechanical/P-708
+cases:
+  - id: P-708-V1
+    title: DN 300 line, 855 cm² bellows at 1000 kPa, compressed 40 mm
+    kind: hand_calculation
+    source: >-
+      I = π/64 x (323.9⁴ - 304.84⁴) = 11637.91 cm⁴. F = 1000 kPa x 855 cm² + 250 x 40 = 85500 + 10000 =
+      95500 N. L = π x √(200000 x 1.163791e8/(4 x 95500)) = 24523 mm = 24.523 m. First guide within 4 x 323.9
+      = 1295.6 mm, second within 14 x 323.9 = 4534.6 mm.
+    inputs:
+      pressure: {value: 1000, unit: kPa}
+      effective_area: {value: 855, unit: cm**2}
+      outside_diameter: {value: 323.9, unit: mm}
+      wall_thickness: {value: 9.53, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      movement: compression
+      axial_spring_rate: {value: 250, unit: N/mm}
+      axial_movement: {value: 40, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        maximum_guide_spacing: {value: 24.52284, unit: m, rel_tol: 1.0e-6}
+        axial_force: {value: 95.5, unit: kN, rel_tol: 1.0e-12}
+        moment_of_inertia: {value: 11637.91, unit: cm**4, rel_tol: 1.0e-6}
+        first_guide_distance: {value: 1295.6, unit: mm, rel_tol: 1.0e-12}
+        second_guide_distance: {value: 4534.6, unit: mm, rel_tol: 1.0e-12}
+  - id: P-708-V2
+    title: Same case by the EJMA formula in inch and pound units
+    kind: cross_check
+    source: >-
+      EJMA form L = 0.131 x √(E I/F) ft with E = 29007548 psi (200 GPa), I = 279.602 in⁴, F = 21469.3 lbf
+      gives 80.49 ft = 24.53 m, against 24.52 m here; the 0.07 % gap is the rounding of 0.131.
+    inputs:
+      pressure: {value: 1000, unit: kPa}
+      effective_area: {value: 855, unit: cm**2}
+      outside_diameter: {value: 323.9, unit: mm}
+      wall_thickness: {value: 9.53, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      movement: compression
+      axial_spring_rate: {value: 250, unit: N/mm}
+      axial_movement: {value: 40, unit: mm}
+    expect:
+      results:
+        maximum_guide_spacing: {value: 24.53, unit: m, rel_tol: 2.0e-3}
+  - id: P-708-B1
+    title: Pressure thrust alone, no spring force
+    kind: boundary
+    source: F = 85500 N. L = π x √(200000 x 1.163791e8/(4 x 85500)) = 25.917 m.
+    inputs:
+      pressure: {value: 1000, unit: kPa}
+      effective_area: {value: 855, unit: cm**2}
+      outside_diameter: {value: 323.9, unit: mm}
+      wall_thickness: {value: 9.53, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      movement: compression
+    expect:
+      no_warnings: true
+      results:
+        maximum_guide_spacing: {value: 25.91727, unit: m, rel_tol: 1.0e-6}
+  - id: P-708-R1
+    title: Unpressurised line with the bellows extended
+    kind: reject
+    source: With no pressure and the bellows in extension the pipe is in tension, so there is no column load.
+    inputs:
+      pressure: {value: 0, unit: kPa}
+      effective_area: {value: 855, unit: cm**2}
+      outside_diameter: {value: 323.9, unit: mm}
+      wall_thickness: {value: 9.53, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      movement: extension
+      axial_spring_rate: {value: 250, unit: N/mm}
+      axial_movement: {value: 40, unit: mm}
+    expect_error: out_of_scope

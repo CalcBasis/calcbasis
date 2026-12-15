@@ -1,0 +1,89 @@
+calculation: mechanical/P-914
+cases:
+  - id: P-914-V1
+    title: 20,000 kg/h of air at 80 °C in 30 m of DN 150 pipe to atmosphere
+    kind: hand_calculation
+    source: >-
+      G = (20000/3600)/(π/4 x 0.1541²) = 297.874 kg/(m² s). ZRT/M = 8.314463 x 353.15/0.02896 = 101389.9 J/kg.
+      Isothermal choke pressure G√(ZRT/M) = 94.85 kPa, below atmospheric, so p2 = 101.325 kPa. Resistance
+      0.015 x 30/0.1541 + 1.5 = 4.4202. Solving p1² - p2² = G² x 101389.9 x (4.4202 + 2 ln(p1/p2)) by bisection
+      in an independent script gives p1 = 258.635 kPa abs, so the built-up back pressure is 157.31 kPa, 15.73 %
+      of a 1000 kPa set pressure. Exit Mach (297.874/101325) x √(101389.9/1.4) = 0.7911.
+    inputs:
+      mass_flow: {value: 20000, unit: kg/h}
+      inside_diameter: {value: 154.1, unit: mm}
+      length: {value: 30, unit: m}
+      friction_factor: {value: 0.015}
+      fittings_k: {value: 1.5}
+      outlet_pressure: {value: 101.325, unit: kPa}
+      temperature: {value: 80, unit: degC}
+      molar_mass: {value: 28.96, unit: g/mol}
+      heat_capacity_ratio: {value: 1.4}
+      set_pressure: {value: 1000, unit: kPa}
+    expect:
+      warnings: [built_up_back_pressure_above_10_percent]
+      results:
+        valve_outlet_pressure: {value: 258.6350, unit: kPa, rel_tol: 1.0e-6}
+        built_up_back_pressure: {value: 157.3100, unit: kPa, rel_tol: 1.0e-6}
+        back_pressure_ratio: {value: 15.73100, unit: percent, rel_tol: 1.0e-6}
+        exit_mach_number: {value: 0.7911323, rel_tol: 1.0e-6}
+        valve_outlet_mach_number: {value: 0.3099406, rel_tol: 1.0e-6}
+  - id: P-914-V2
+    title: Same flow in DN 80 pipe, choked at the exit
+    kind: hand_calculation
+    source: >-
+      G = 1165.635 kg/(m² s), so the isothermal choke pressure is 1165.635 x √101389.9 = 371.159 kPa abs,
+      above atmospheric: the exit stays at 371.159 kPa. Resistance 0.015 x 30/0.0779 + 1.5 = 7.2766; the same
+      independent bisection gives p1 = 1210.763 kPa abs and a built-up back pressure of 1109.44 kPa. Exit Mach
+      is 1/√1.4 = 0.8452.
+    inputs:
+      mass_flow: {value: 20000, unit: kg/h}
+      inside_diameter: {value: 77.9, unit: mm}
+      length: {value: 30, unit: m}
+      friction_factor: {value: 0.015}
+      fittings_k: {value: 1.5}
+      outlet_pressure: {value: 101.325, unit: kPa}
+      temperature: {value: 80, unit: degC}
+      molar_mass: {value: 28.96, unit: g/mol}
+      heat_capacity_ratio: {value: 1.4}
+    expect:
+      warnings: [exit_is_choked]
+      results:
+        exit_pressure: {value: 371.1591, unit: kPa, rel_tol: 1.0e-6}
+        valve_outlet_pressure: {value: 1210.763, unit: kPa, rel_tol: 1.0e-6}
+        built_up_back_pressure: {value: 1109.438, unit: kPa, rel_tol: 1.0e-6}
+        exit_mach_number: {value: 0.8451543, rel_tol: 1.0e-6}
+  - id: P-914-B1
+    title: Zero-length pipe with no fittings
+    kind: boundary
+    source: With no resistance the valve outlet is at the exit pressure, so the built-up back pressure is zero.
+    inputs:
+      mass_flow: {value: 20000, unit: kg/h}
+      inside_diameter: {value: 154.1, unit: mm}
+      length: {value: 0, unit: m}
+      friction_factor: {value: 0.015}
+      fittings_k: {value: 0}
+      outlet_pressure: {value: 101.325, unit: kPa}
+      temperature: {value: 80, unit: degC}
+      molar_mass: {value: 28.96, unit: g/mol}
+      heat_capacity_ratio: {value: 1.4}
+    expect:
+      no_warnings: true
+      results:
+        valve_outlet_pressure: {value: 101.325, unit: kPa, rel_tol: 1.0e-9}
+        built_up_back_pressure: {value: 0, unit: kPa, abs_tol: 1.0e-6}
+  - id: P-914-R1
+    title: Friction factor of zero
+    kind: reject
+    source: The friction factor must be positive.
+    inputs:
+      mass_flow: {value: 20000, unit: kg/h}
+      inside_diameter: {value: 154.1, unit: mm}
+      length: {value: 30, unit: m}
+      friction_factor: {value: 0}
+      fittings_k: {value: 1.5}
+      outlet_pressure: {value: 101.325, unit: kPa}
+      temperature: {value: 80, unit: degC}
+      molar_mass: {value: 28.96, unit: g/mol}
+      heat_capacity_ratio: {value: 1.4}
+    expect_error: out_of_scope

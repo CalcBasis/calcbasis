@@ -1,0 +1,133 @@
+calculation: mechanical/P-123
+cases:
+  - id: P-123-P1
+    title: IAPWS-IF97 verification point, region 1, 300 K and 3 MPa
+    kind: published
+    source: >-
+      IAPWS-IF97 release, Table 5: at T = 300 K and p = 3 MPa, v = 0.100215168e-2 m³/kg, h = 0.115331273e3
+      kJ/kg, s = 0.392294792 kJ/(kg K), cp = 0.417301218e1 kJ/(kg K). Values as quoted in the documentation of
+      the open source 'iapws' Python package; the release itself was not read.
+    inputs:
+      pressure: {value: 3000, unit: kPa}
+      temperature: {value: 300, unit: K}
+    expect:
+      no_warnings: true
+      results:
+        specific_volume: {value: 0.00100215168, unit: m**3/kg, rel_tol: 1.0e-8}
+        enthalpy: {value: 115.331273, unit: kJ/kg, rel_tol: 1.0e-8}
+        entropy: {value: 0.392294792, unit: kJ/(kg*K), rel_tol: 1.0e-8}
+        isobaric_heat_capacity: {value: 4.17301218, unit: kJ/(kg*K), rel_tol: 1.0e-8}
+        phase_is_vapour: {value: 0, unit: "1", abs_tol: 1.0e-12}
+  - id: P-123-P2
+    title: IAPWS-IF97 verification point, region 1, 300 K and 80 MPa
+    kind: published
+    source: >-
+      IAPWS-IF97 release, Table 5: at 300 K and 80 MPa, v = 0.971180894e-3 m³/kg, h = 0.184142828e3 kJ/kg,
+      s = 0.368563852 kJ/(kg K), cp = 0.401008987e1 kJ/(kg K), as quoted in the 'iapws' package documentation.
+    inputs:
+      pressure: {value: 80000, unit: kPa}
+      temperature: {value: 300, unit: K}
+    expect:
+      results:
+        specific_volume: {value: 0.000971180894, unit: m**3/kg, rel_tol: 1.0e-8}
+        enthalpy: {value: 184.142828, unit: kJ/kg, rel_tol: 1.0e-8}
+        entropy: {value: 0.368563852, unit: kJ/(kg*K), rel_tol: 1.0e-8}
+        isobaric_heat_capacity: {value: 4.01008987, unit: kJ/(kg*K), rel_tol: 1.0e-8}
+  - id: P-123-P3
+    title: IAPWS-IF97 verification point, region 2, 300 K and 0.0035 MPa
+    kind: published
+    source: >-
+      IAPWS-IF97 release, Table 15: at 300 K and 0.0035 MPa, v = 0.394913866e2 m³/kg, h = 0.254991145e4 kJ/kg,
+      s = 0.852238967e1 kJ/(kg K), cp = 0.191300162e1 kJ/(kg K), as quoted in the 'iapws' package documentation.
+    inputs:
+      pressure: {value: 3.5, unit: kPa}
+      temperature: {value: 300, unit: K}
+    expect:
+      results:
+        specific_volume: {value: 39.4913866, unit: m**3/kg, rel_tol: 1.0e-8}
+        enthalpy: {value: 2549.91145, unit: kJ/kg, rel_tol: 1.0e-8}
+        entropy: {value: 8.52238967, unit: kJ/(kg*K), rel_tol: 1.0e-8}
+        isobaric_heat_capacity: {value: 1.91300162, unit: kJ/(kg*K), rel_tol: 1.0e-8}
+        phase_is_vapour: {value: 1, unit: "1", abs_tol: 1.0e-12}
+  - id: P-123-P4
+    title: IAPWS-IF97 verification point, region 2, 700 K and 30 MPa
+    kind: published
+    source: >-
+      IAPWS-IF97 release, Table 15: at 700 K and 30 MPa, v = 0.542946619e-2 m³/kg, h = 0.263149474e4 kJ/kg,
+      s = 0.517540298e1 kJ/(kg K), cp = 0.103505092e2 kJ/(kg K), as quoted in the 'iapws' package documentation.
+    inputs:
+      pressure: {value: 30000, unit: kPa}
+      temperature: {value: 700, unit: K}
+    expect:
+      results:
+        specific_volume: {value: 0.00542946619, unit: m**3/kg, rel_tol: 1.0e-8}
+        enthalpy: {value: 2631.49474, unit: kJ/kg, rel_tol: 1.0e-8}
+        entropy: {value: 5.17540298, unit: kJ/(kg*K), rel_tol: 1.0e-8}
+        isobaric_heat_capacity: {value: 10.3505092, unit: kJ/(kg*K), rel_tol: 1.0e-8}
+  - id: P-123-V1
+    title: Saturation at 1 MPa with 90 % dry steam
+    kind: cross_check
+    source: >-
+      The 'iapws' package (IAPWS97 with P = 1 MPa and x = 0, 1, 0.9) gives T_sat = 179.8856 °C, h_f = 762.683,
+      h_g = 2777.120, h_fg = 2014.437 kJ/kg, v_f = 0.00112723, v_g = 0.194349 m³/kg, and for x = 0.9
+      h = 2575.676 kJ/kg and v = 0.175027 m³/kg. These agree with common steam tables (179.9 °C, 762.8,
+      2778.1 kJ/kg) to table accuracy.
+    inputs:
+      pressure: {value: 1000, unit: kPa}
+      quality: {value: 0.9}
+    expect:
+      no_warnings: true
+      results:
+        saturation_temperature: {value: 179.88563, unit: degC, abs_tol: 1.0e-4}
+        liquid_enthalpy: {value: 762.68284, unit: kJ/kg, rel_tol: 1.0e-7}
+        vapour_enthalpy: {value: 2777.11954, unit: kJ/kg, rel_tol: 1.0e-7}
+        evaporation_enthalpy: {value: 2014.43669, unit: kJ/kg, rel_tol: 1.0e-7}
+        liquid_specific_volume: {value: 0.00112723375, unit: m**3/kg, rel_tol: 1.0e-7}
+        vapour_specific_volume: {value: 0.194348884, unit: m**3/kg, rel_tol: 1.0e-7}
+        enthalpy: {value: 2575.67587, unit: kJ/kg, rel_tol: 1.0e-7}
+        specific_volume: {value: 0.175026719, unit: m**3/kg, rel_tol: 1.0e-7}
+  - id: P-123-V2
+    title: Superheated steam at 1 MPa and 300 °C
+    kind: cross_check
+    source: >-
+      The 'iapws' package gives v = 0.257979 m³/kg, h = 3051.703 kJ/kg, s = 7.124712 kJ/(kg K) and a superheat
+      of 120.114 K; steam tables list 0.2579 m³/kg and 3051.2 kJ/kg for this state.
+    inputs:
+      pressure: {value: 1000, unit: kPa}
+      temperature: {value: 300, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        specific_volume: {value: 0.257979190, unit: m**3/kg, rel_tol: 1.0e-7}
+        enthalpy: {value: 3051.70319, unit: kJ/kg, rel_tol: 1.0e-7}
+        entropy: {value: 7.12471248, unit: kJ/(kg*K), rel_tol: 1.0e-7}
+        superheat: {value: 120.11437, unit: K, abs_tol: 1.0e-4}
+  - id: P-123-B1
+    title: Saturation at 100 °C from temperature alone
+    kind: boundary
+    source: >-
+      At 100 °C the 'iapws' package gives p_sat = 101.418 kPa, h_f = 419.099 and h_g = 2675.572 kJ/kg, the
+      familiar steam table values at the normal boiling point.
+    inputs:
+      temperature: {value: 100, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        saturation_pressure: {value: 101.417978, unit: kPa, rel_tol: 1.0e-7}
+        liquid_enthalpy: {value: 419.099155, unit: kJ/kg, rel_tol: 1.0e-7}
+        vapour_enthalpy: {value: 2675.57203, unit: kJ/kg, rel_tol: 1.0e-7}
+  - id: P-123-R1
+    title: Near-critical state in region 3
+    kind: reject
+    source: 400 °C and 30 MPa lies above the boundary between regions 2 and 3, which is not covered.
+    inputs:
+      pressure: {value: 30000, unit: kPa}
+      temperature: {value: 400, unit: degC}
+    expect_error: out_of_scope
+  - id: P-123-R2
+    title: Neither pressure nor temperature
+    kind: reject
+    source: At least one of the two is needed.
+    inputs:
+      quality: {value: 0.9}
+    expect_error: missing_input

@@ -1,0 +1,129 @@
+calculation: mechanical/P-412
+cases:
+  - id: P-412-V1
+    title: Carbon dioxide, line-size valve, not choked
+    kind: hand_calculation
+    source: >-
+      Service of the standard's example 3 (as quoted in the fluids documentation): CO₂ at 433 K, M = 44.01,
+      Z = 0.988, k = 1.30, p₁ = 680 kPa, p₂ = 310 kPa, 3800 m³/h at 0 °C and 101.325 kPa, x_T = 0.60. As mass:
+      3800/22.41396 x 44.01 = 7461.33 kg/h = 2.0725923 kg/s. x = 370/680 = 0.544118, F_γ = 1.3/1.4 = 0.928571,
+      choking at F_γ·x_T = 0.557143, so not choked. Y = 1 − 0.544118/(3 x 0.557143) = 0.674460.
+      Kv = 3800/(24.6 x 680 x 0.674460) x √(44.01 x 433 x 0.988/0.544118) = 62.652.
+    inputs:
+      mass_flow: {value: 2.0725923, unit: kg/s}
+      inlet_pressure: {value: 680, unit: kPa}
+      outlet_pressure: {value: 310, unit: kPa}
+      temperature: {value: 159.85, unit: degC}
+      molar_mass: {value: 44.01, unit: g/mol}
+      compressibility_factor: {value: 0.988, unit: "1"}
+      heat_capacity_ratio: {value: 1.3, unit: "1"}
+      pressure_differential_ratio_factor: {value: 0.6, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        kv: {value: 62.652, unit: "1", rel_tol: 1.0e-5}
+        cv: {value: 72.430, unit: "1", rel_tol: 1.0e-5}
+        expansion_factor: {value: 0.674460, unit: "1", rel_tol: 1.0e-5}
+        pressure_drop_ratio: {value: 0.544118, unit: "1", rel_tol: 1.0e-5}
+        choked_pressure_drop_ratio: {value: 0.557143, unit: "1", rel_tol: 1.0e-5}
+  - id: P-412-C1
+    title: Same case against the fluids library
+    kind: cross_check
+    source: >-
+      fluids (MIT) size_control_valve_g(T=433, MW=44.01, mu=1.4665e-4, gamma=1.30, Z=0.988, P1=680e3, P2=310e3,
+      Q=38/36, D1=0.05, D2=0.05, d=0.05, FL=0.85, Fd=0.42, xT=0.60) returns Kv = 62.652064 with Y = 0.6744595.
+    inputs:
+      mass_flow: {value: 2.0725923, unit: kg/s}
+      inlet_pressure: {value: 680, unit: kPa}
+      outlet_pressure: {value: 310, unit: kPa}
+      temperature: {value: 159.85, unit: degC}
+      molar_mass: {value: 44.01, unit: g/mol}
+      compressibility_factor: {value: 0.988, unit: "1"}
+      heat_capacity_ratio: {value: 1.3, unit: "1"}
+      pressure_differential_ratio_factor: {value: 0.6, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        kv: {value: 62.652064, unit: "1", rel_tol: 1.0e-7}
+        expansion_factor: {value: 0.6744595, unit: "1", rel_tol: 1.0e-7}
+  - id: P-412-V2
+    title: 50 mm valve between an 80 mm inlet and a 100 mm outlet
+    kind: hand_calculation
+    source: >-
+      Service of V1 with d = 50 mm, D₁ = 80 mm, D₂ = 100 mm. ζ₁ + ζ_B1 = (1 − 0.625⁴) + 0.5·(1 − 0.625²)²
+      = 1.033081; Σζ = 1.033081 + (1 − 0.5²)² − (1 − 0.5⁴) = 0.658081. At Kv = 70.889: (Kv/d²)² = 8.04041e-4,
+      F_P = 1/√(1 + 0.658081/0.0016 x 8.04041e-4) = 0.866881, x_TP = 0.6/0.866881²/(1 + 0.6 x 1.033081/0.0018
+      x 8.04041e-4) = 0.625291, Y = 1 − 0.544118/(3 x 0.928571 x 0.625291) = 0.687627, and
+      Kv = 3800/(24.6 x 0.866881 x 680 x 0.687627) x √(44.01 x 433 x 0.988/0.544118) = 70.889, which closes the
+      iteration. (The fluids library keeps x_T in Y and stops within 1 %, returning 72.587.)
+    inputs:
+      mass_flow: {value: 2.0725923, unit: kg/s}
+      inlet_pressure: {value: 680, unit: kPa}
+      outlet_pressure: {value: 310, unit: kPa}
+      temperature: {value: 159.85, unit: degC}
+      molar_mass: {value: 44.01, unit: g/mol}
+      compressibility_factor: {value: 0.988, unit: "1"}
+      heat_capacity_ratio: {value: 1.3, unit: "1"}
+      pressure_differential_ratio_factor: {value: 0.6, unit: "1"}
+      valve_size: {value: 50, unit: mm}
+      inlet_pipe_diameter: {value: 80, unit: mm}
+      outlet_pipe_diameter: {value: 100, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        kv: {value: 70.889, unit: "1", rel_tol: 1.0e-5}
+        piping_geometry_factor: {value: 0.866881, unit: "1", rel_tol: 1.0e-5}
+        ratio_factor_with_fittings: {value: 0.625291, unit: "1", rel_tol: 1.0e-5}
+        expansion_factor: {value: 0.687627, unit: "1", rel_tol: 1.0e-5}
+  - id: P-412-B1
+    title: Choked flow
+    kind: boundary
+    source: >-
+      Outlet at 200 kPa: x = 0.705882 is above 0.557143, so x is held at 0.557143 and Y = 2/3.
+      Kv = 3800/(24.6 x 680 x 2/3) x √(44.01 x 433 x 0.988/0.557143) = 62.639, the same as the fluids library
+      (62.639121). Lowering the outlet pressure further does not change it.
+    inputs:
+      mass_flow: {value: 2.0725923, unit: kg/s}
+      inlet_pressure: {value: 680, unit: kPa}
+      outlet_pressure: {value: 200, unit: kPa}
+      temperature: {value: 159.85, unit: degC}
+      molar_mass: {value: 44.01, unit: g/mol}
+      compressibility_factor: {value: 0.988, unit: "1"}
+      heat_capacity_ratio: {value: 1.3, unit: "1"}
+      pressure_differential_ratio_factor: {value: 0.6, unit: "1"}
+    expect:
+      warnings: [choked_flow]
+      results:
+        kv: {value: 62.639121, unit: "1", rel_tol: 1.0e-7}
+        expansion_factor: {value: 0.666667, unit: "1", rel_tol: 1.0e-6}
+  - id: P-412-R1
+    title: Valve too small for the flow between its reducers
+    kind: reject
+    source: A 25 mm valve between these reducers cannot pass the flow at any Kv.
+    inputs:
+      mass_flow: {value: 2.0725923, unit: kg/s}
+      inlet_pressure: {value: 680, unit: kPa}
+      outlet_pressure: {value: 310, unit: kPa}
+      temperature: {value: 159.85, unit: degC}
+      molar_mass: {value: 44.01, unit: g/mol}
+      compressibility_factor: {value: 0.988, unit: "1"}
+      heat_capacity_ratio: {value: 1.3, unit: "1"}
+      pressure_differential_ratio_factor: {value: 0.6, unit: "1"}
+      valve_size: {value: 25, unit: mm}
+      inlet_pipe_diameter: {value: 80, unit: mm}
+      outlet_pipe_diameter: {value: 100, unit: mm}
+    expect_error: out_of_scope
+  - id: P-412-R2
+    title: Outlet pressure above inlet pressure
+    kind: reject
+    source: No flow in the stated direction.
+    inputs:
+      mass_flow: {value: 2.0725923, unit: kg/s}
+      inlet_pressure: {value: 680, unit: kPa}
+      outlet_pressure: {value: 700, unit: kPa}
+      temperature: {value: 159.85, unit: degC}
+      molar_mass: {value: 44.01, unit: g/mol}
+      compressibility_factor: {value: 0.988, unit: "1"}
+      heat_capacity_ratio: {value: 1.3, unit: "1"}
+      pressure_differential_ratio_factor: {value: 0.6, unit: "1"}
+    expect_error: invalid_value

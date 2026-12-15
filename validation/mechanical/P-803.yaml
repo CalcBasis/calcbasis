@@ -1,0 +1,78 @@
+calculation: mechanical/P-803
+cases:
+  - id: P-803-V1
+    title: DN 150 line at 250 °C with bright aluminium cladding
+    kind: hand_calculation
+    source: >-
+      168.3 mm pipe, k = 0.06 W/(m·K), air 30 °C, emissivity 0.1, limit 60 °C, still air. The balance was
+      solved for the thickness outside the engine (scipy root finder with the 'ht' library correlations):
+      57.42 mm. Check by substitution: D_o = 283.14 mm; conduction 2π x 0.06 x 190/ln(283.14/168.3) = 71.63/
+      0.5202 = 137.69 W/m; surface π x 0.28314 x 5.160 x 30 = 137.69 W/m with h = h_c + h_r = 5.160 W/(m²·K).
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      pipe_temperature: {value: 250, unit: degC}
+      insulation_conductivity: {value: 0.06, unit: W/(m*K)}
+      ambient_temperature: {value: 30, unit: degC}
+      emissivity: {value: 0.1, unit: "1"}
+    expect:
+      results:
+        required_thickness: {value: 57.421, unit: mm, rel_tol: 1.0e-4}
+        heat_loss_per_length: {value: 137.69, unit: W/m, rel_tol: 1.0e-4}
+        surface_temperature: {value: 60, unit: degC, abs_tol: 1.0e-6}
+  - id: P-803-V2
+    title: The same line with a painted finish needs about half the thickness
+    kind: cross_check
+    source: "As V1 with emissivity 0.9: 29.54 mm and 238.05 W/m by the same independent solution."
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      pipe_temperature: {value: 250, unit: degC}
+      insulation_conductivity: {value: 0.06, unit: W/(m*K)}
+      ambient_temperature: {value: 30, unit: degC}
+      emissivity: {value: 0.9, unit: "1"}
+    expect:
+      results:
+        required_thickness: {value: 29.542, unit: mm, rel_tol: 1.0e-4}
+        heat_loss_per_length: {value: 238.05, unit: W/m, rel_tol: 1.0e-4}
+  - id: P-803-V3
+    title: DN 50 line at 180 °C with a 55 °C limit
+    kind: cross_check
+    source: >-
+      60.3 mm pipe, k = 0.045 W/(m·K), air 35 °C, emissivity 0.3, limit 55 °C: 30.99 mm and 49.99 W/m by the
+      same independent solution.
+    inputs:
+      outside_diameter: {value: 60.3, unit: mm}
+      pipe_temperature: {value: 180, unit: degC}
+      insulation_conductivity: {value: 0.045, unit: W/(m*K)}
+      ambient_temperature: {value: 35, unit: degC}
+      emissivity: {value: 0.3, unit: "1"}
+      max_surface_temperature: {value: 55, unit: degC}
+    expect:
+      results:
+        required_thickness: {value: 30.991, unit: mm, rel_tol: 1.0e-4}
+        heat_loss_per_length: {value: 49.990, unit: W/m, rel_tol: 1.0e-4}
+  - id: P-803-B1
+    title: Pipe already below the limit
+    kind: boundary
+    source: "A 50 °C line needs no insulation for a 60 °C limit."
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      pipe_temperature: {value: 50, unit: degC}
+      insulation_conductivity: {value: 0.06, unit: W/(m*K)}
+      ambient_temperature: {value: 30, unit: degC}
+      emissivity: {value: 0.1, unit: "1"}
+    expect:
+      warnings: [no_insulation_needed]
+      results:
+        required_thickness: {value: 0, unit: mm, abs_tol: 1.0e-12}
+  - id: P-803-R1
+    title: Limit not above the air temperature
+    kind: reject
+    source: "A 40 °C limit cannot be met in 45 °C air."
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      pipe_temperature: {value: 250, unit: degC}
+      insulation_conductivity: {value: 0.06, unit: W/(m*K)}
+      ambient_temperature: {value: 45, unit: degC}
+      emissivity: {value: 0.1, unit: "1"}
+      max_surface_temperature: {value: 40, unit: degC}
+    expect_error: out_of_scope

@@ -42,6 +42,31 @@ GROUPS = {
         "description": "Gas density and flow conversion, speed of sound and choking, compressible pressure drop "
         "in pipes, flow through nozzles and orifices, and velocity limits.",
     },
+    "surge": {
+        "name": "Surge and water hammer",
+        "description": "Pressure wave speed in liquid-filled pipes and first estimates of the pressure rise "
+        "from valve closure and pump trip.",
+    },
+    "pipe-stress": {
+        "name": "Thermal expansion, flexibility and pipe stress",
+        "description": "Thermal growth, restrained thermal loads, pressure stresses, the ASME B31.3 sustained and "
+        "displacement stress checks with their factors, and hand methods for expansion legs and loops.",
+    },
+    "pipe-supports": {
+        "name": "Pipe supports and spans",
+        "description": "Spans between pipe supports by bending stress and deflection, and the loads the "
+        "supports carry.",
+    },
+    "insulation": {
+        "name": "Pipe insulation and heat loss",
+        "description": "Heat loss from bare and insulated pipes, surface temperatures, and insulation thickness "
+        "for personnel protection.",
+    },
+    "pressure-relief": {
+        "name": "Pressure relief",
+        "description": "Relief valve sizing for gas, steam and liquid in the form of API 520, standard orifice "
+        "selection, and relief loads for the fire case and thermal expansion.",
+    },
 }
 
 # Symbols whose plain-text form does not follow the base_subscript pattern.
@@ -77,6 +102,139 @@ SYMBOLS = {
     "P_Tp": r"P_{T,p}",
     "T_min": r"T_{\min}",
     "SE": r"SE",
+    "Δϖ": r"\Delta\varpi",
+    "Fr_max": r"Fr_{max}",
+    "p_at": r"p_{at}",
+    "Δp_choked": r"\Delta p_{\mathrm{choked}}",
+    "p_2/p_1": r"p_2/p_1",
+    "Z_Papay": r"Z_\mathrm{Papay}",
+    "p_pr": r"p_{pr}",
+    "T_pr": r"T_{pr}",
+    "p_pc": r"p_{pc}",
+    "T_pc": r"T_{pc}",
+    "ΔT_sh": r"\Delta T_{sh}",
+    "ṁ_s": r"\dot{m}_s",
+    "ṁ_c": r"\dot{m}_c",
+    "Δp_100": r"\Delta p_{100}",
+    "h_fg": r"h_{fg}",
+    "h_fg2": r"h_{fg2}",
+    "h_f2": r"h_{f2}",
+    "T_sat": r"T_{\mathrm{sat}}",
+    "p_sat": r"p_{\mathrm{sat}}",
+    "d/t": r"d/t",
+    "S_flow": r"S_{\mathrm{flow}}",
+    "SUS": r"\mathrm{SUS}",
+    "API": r"{}^{\circ}\mathrm{API}",
+    "SG": r"\mathrm{SG}",
+    "A_avail": r"A_{\mathrm{avail}}",
+    "S_Oa": r"S_{O,\mathrm{allow}}",
+    "S_Ea": r"S_{E,\mathrm{allow}}",
+    "S_lp": r"S_{lp}",
+    "SMYS": r"\mathrm{SMYS}",
+    "σ_eq": r"\sigma_{eq}",
+    "σ_vM": r"\sigma_{vM}",
+    "Δp_b": r"\Delta p_b",
+    "P/P_m": r"P/P_m",
+    "R_1min": r"R_{1,\min}",
+    "P_4a": r"P_{4a}",
+    "P_4b": r"P_{4b}",
+    "P_4c": r"P_{4c}",
+    "V_allow": r"V_{\mathrm{allow}}",
+    "k_max": r"k_{\max}",
+    "F_pt": r"F_{pt}",
+    "ΣN_i": r"\Sigma N_i",
+    "f_raw": r"f_{\mathrm{raw}}",
+    "w/w_g": r"w/w_g",
+    "P_set": r"P_{\mathrm{set}}",
+    "x_allow": r"x_{\mathrm{allow}}",
+    "Δp_in": r"\Delta p_{\mathrm{in}}",
+    "K_max": r"K_{\max}",
+    "Ma_e": r"\mathrm{Ma}_e",
+    "p_atm": r"p_{\mathrm{atm}}",
+    "t_act": r"t_{\mathrm{act}}",
+    "t_req": r"t_{\mathrm{req}}",
+    "t_init": r"t_{\mathrm{init}}",
+    "t_prev": r"t_{\mathrm{prev}}",
+    "Δt_LT": r"\Delta t_{LT}",
+    "Δt_ST": r"\Delta t_{ST}",
+    "CR": r"CR",
+    "RL": r"RL",
+    "RL/2": r"RL/2",
+    "CR_gov": r"CR_{\mathrm{gov}}",
+    "CR_LT": r"CR_{LT}",
+    "CR_ST": r"CR_{ST}",
+    "t_act − t_req": r"t_{\mathrm{act}} - t_{\mathrm{req}}",
+    "q_l,allow": r"q_{l,\mathrm{allow}}",
+    "q_allow": r"q_{\mathrm{allow}}",
+    "c_pipe": r"c_{\mathrm{pipe}}",
+    "t_fr": r"t_{\mathrm{fr}}",
+    "t_tot": r"t_{\mathrm{tot}}",
+    "P_inst": r"P_{\mathrm{inst}}",
+    "P_tot": r"P_{\mathrm{tot}}",
+    "Kμ′": r"K\mu'",
+    "E′": r"E'",
+    "Δx": r"\Delta x",
+    "Δx/D": r"\Delta x/D",
+    "EI/r³": r"EI/r^3",
+    "0.061E′": r"0.061\,E'",
+    "W_c/W_p": r"W_c/W_p",
+    "f_soil": r"f_{\mathrm{soil}}",
+    "ΔT_m": r"\Delta T_m",
+    "T_in": r"T_{in}",
+    "T_out": r"T_{out}",
+    "NTU": r"NTU",
+    "Nu_DB": r"Nu_{DB}",
+    "RH": r"RH",
+    "Nu": r"Nu",
+    "Pr": r"Pr",
+    "f_e/f_n": r"f_e/f_n",
+    "Δh_min": r"\Delta h_{\min}",
+    "i_min": r"i_{\min}",
+    "γ′": r"\gamma'",
+    "SF_req": r"SF_{\mathrm{req}}",
+    "H_min": r"H_{\min}",
+    "F_net": r"F_{\mathrm{net}}",
+    "w_add": r"w_{\mathrm{add}}",
+    "EI": r"EI",
+    "SF": r"SF",
+    "x_choked": r"x_{\mathrm{choked}}",
+    "x_TP": r"x_{TP}",
+    "F_γ": r"F_\gamma",
+    "Re_D": r"Re_D",
+    "N_2/N_1": r"N_2/N_1",
+    "Q_BEP": r"Q_{BEP}",
+    "ΔV": r"\Delta V",
+    "Ma_1": r"\mathrm{Ma}_1",
+    "Ma_2": r"\mathrm{Ma}_2",
+    "v_0": r"v_0",
+    "H_0": r"H_0",
+    "DLF": r"\mathrm{DLF}",
+    "F_d": r"F_d",
+    "Δp_t": r"\Delta p_t",
+    "Ω_s": r"\Omega_s",
+    "y/d": r"y/d",
+    "NPSH_r": r"\mathrm{NPSH_r}",
+    "Q_full": r"Q_{\mathrm{full}}",
+    "Q_ref": r"Q_{\mathrm{ref}}",
+    "h_ref": r"h_{\mathrm{ref}}",
+    "L_max": r"L_{\max}",
+    "ΔP": r"\Delta P",
+    "K_SH": r"K_{SH}",
+    "P_cf": r"P_{cf}",
+    "δ_allow": r"\delta_{\mathrm{allow}}",
+    "L_δ": r"L_{\delta}",
+    "T_lim": r"T_{\mathrm{lim}}",
+    "ΔL": r"\Delta L",
+    "ΔT": r"\Delta T",
+    "Δ": r"\Delta",
+    "S_A,lib": r"S_{A,\mathrm{lib}}",
+    "W/H": r"W/H",
+    "L_req": r"L_{\mathrm{req}}",
+    "T_op": r"T_{\mathrm{op}}",
+    "T_inst": r"T_{\mathrm{inst}}",
+    "ΔH": r"\Delta H",
+    "Δv": r"\Delta v",
+    "p_max": r"p_{\max}",
     "ΣK": r"\Sigma K",
     "Ma": r"\mathrm{Ma}",
     "d_min": r"d_{\min}",
@@ -1304,6 +1462,61 @@ PIPING = {
             r"\varepsilon/d = \frac{\varepsilon}{d}",
         ],
     },
+    "mechanical/P-107": {
+        "group": "pipe-data",
+        "slug": "p-107-allowable-stress-basis",
+        "guidance": (
+            "Use this to get the basic allowable stress S for a wall thickness or stress check when the code "
+            "table is not at hand. Pick the pipe grade, or give the strengths of a custom material. Add the yield "
+            "and tensile strength at temperature when you have them. Above the creep range, and for final "
+            "design, read Table A-1 of the governing code edition."
+        ),
+        "formulas_latex": [
+            r"S = \min\!\left(\frac{S_T}{3},\ \frac{S_{Th}}{3},\ \frac{2}{3}S_y,\ f\,S_{yh}\right)",
+            r"f = \tfrac{2}{3};\quad f = 0.9 \text{ for austenitic stainless steel}",
+            r"\text{Grade B carbon steel: } S = \min\!\left(S,\ S_{\mathrm{tab}}(T)\right)",
+        ],
+    },
+    "mechanical/P-110": {
+        "group": "pipe-data",
+        "slug": "p-110-elastic-modulus-temperature",
+        "guidance": (
+            "Use this to get Young's modulus of a piping material at operating temperature, for thermal stress, "
+            "flexibility and span calculations. Pick the material group and give the temperature. Temperatures "
+            "outside the tabulated range of a material are refused, not extrapolated."
+        ),
+        "formulas_latex": [
+            r"E(T) = E_i + (E_{i+1} - E_i)\,\frac{T - T_i}{T_{i+1} - T_i}",
+            r"\text{ratio} = \frac{E(T)}{E(21\,^{\circ}\mathrm{C})}",
+        ],
+    },
+    "mechanical/P-111": {
+        "group": "pipe-data",
+        "slug": "p-111-thermal-expansion-data",
+        "guidance": (
+            "Use this to get the thermal expansion of carbon steel, stainless steel, copper or aluminium pipe "
+            "between installation and operating temperature without looking up a coefficient. It returns the "
+            "expansion per metre, the mean coefficient for P-601 and P-602, and the growth of a given run."
+        ),
+        "formulas_latex": [
+            r"e = e_0(T_{\mathrm{op}}) - e_0(T_{\mathrm{inst}})",
+            r"\alpha = \frac{e}{T_{\mathrm{op}} - T_{\mathrm{inst}}}",
+            r"\Delta L = e\,L",
+        ],
+    },
+    "mechanical/P-113": {
+        "group": "pipe-data",
+        "slug": "p-113-flange-pressure-rating",
+        "guidance": (
+            "Use this to check a carbon steel flange class against design pressure and temperature, or to find "
+            "the lowest class that is adequate. Give the temperature and either the class, the design pressure "
+            "or both. Only ASME B16.5 material group 1.1 (A105, WCB, LF2) is covered so far; stainless steel "
+            "flanges have lower ratings."
+        ),
+        "formulas_latex": [
+            r"P_r(T) = P_i + (P_{i+1} - P_i)\,\frac{T - T_i}{T_{i+1} - T_i}",
+        ],
+    },
     "mechanical/P-122": {
         "group": "pipe-data",
         "slug": "p-122-water-properties",
@@ -1454,6 +1667,23 @@ PIPING = {
             r"H = \frac{\Delta p}{\rho g}",
         ],
     },
+    "mechanical/P-125": {
+        "group": "pipe-data",
+        "slug": "p-125-viscosity-density-conversion",
+        "guidance": (
+            "Use this to turn the viscosity and density figures on a data sheet into the units a pressure "
+            "drop calculation needs: centipoise, centistokes, Saybolt seconds, specific gravity or API "
+            "gravity. Give one viscosity form and one density form."
+        ),
+        "formulas_latex": [
+            r"\nu = \frac{\mu}{\rho}",
+            r"\mathrm{SG} = \frac{\rho}{\rho_w}",
+            r"{}^{\circ}\mathrm{API} = \frac{141.5}{\mathrm{SG}} - 131.5",
+            r"\mathrm{SUS}_{100} = 4.6324\,\nu + \frac{1 + 0.03264\,\nu}"
+            r"{(3930.2 + 262.7\,\nu + 23.97\,\nu^2 + 1.646\,\nu^3)\times 10^{-5}}",
+            r"\mathrm{SUS}_t = \left(1 + 0.000061\,(t - 100)\right)\mathrm{SUS}_{100}",
+        ],
+    },
     "mechanical/P-128": {
         "group": "pipe-data",
         "slug": "p-128-fitting-resistance-data",
@@ -1533,6 +1763,23 @@ PIPING = {
             r"K = \frac{2\times10^{5}\,(3600\,\pi/4)^2\,d^4}{1000\,K_v^2} \approx 1.599\times10^{9}\,\frac{d^4}{K_v^2}",
             r"Q = K_v\sqrt{\frac{\Delta p / 1\,\text{bar}}{\rho / 1000\,\text{kg/m}^3}}",
             r"\Delta p = \left(\frac{Q}{K_v}\right)^2 \frac{\rho}{1000\,\text{kg/m}^3}\cdot 1\,\text{bar}",
+        ],
+    },
+    "mechanical/P-123": {
+        "group": "pipe-data",
+        "slug": "p-123-steam-properties-if97",
+        "guidance": (
+            "Use this as a steam table. Give pressure and temperature for water or superheated steam, or "
+            "just one of them for saturated steam and condensate, with a dryness fraction for wet steam. "
+            "Pressures are absolute."
+        ),
+        "formulas_latex": [
+            r"\frac{g}{R T} = \gamma(\pi, \tau)",
+            r"v = \frac{R T}{p}\,\pi\,\gamma_\pi",
+            r"h = R T\,\tau\,\gamma_\tau",
+            r"s = R\,(\tau\,\gamma_\tau - \gamma)",
+            r"c_p = -R\,\tau^2\,\gamma_{\tau\tau}",
+            r"h = h_f + x\,h_{fg}",
         ],
     },
     "mechanical/P-126": {
@@ -1642,6 +1889,117 @@ PIPING = {
             r"t_m = t + c",
         ],
     },
+    "mechanical/P-220": {
+        "group": "pressure-design",
+        "slug": "p-220-external-pressure-buckling",
+        "guidance": (
+            "Use this to judge whether a thin-walled pipe or duct can stand vacuum or external pressure: large "
+            "low-pressure lines, jacketed pipe, lines that can be steamed out and then cool. It gives the "
+            "elastic collapse pressure, the effect of stiffener spacing and of ovality. For code design use "
+            "the external pressure rules of the governing code; this is the physics behind them."
+        ),
+        "formulas_latex": [
+            r"p_{cr} = \frac{E}{4\,(1 - \nu^2)}\left(\frac{t}{R}\right)^3",
+            r"p = \frac{E\,t/R}{n^2 - 1 + Z^2/2}\left(\frac{1}{(n^2/Z^2 + 1)^2} + \frac{t^2}{12\,R^2\,(1 - \nu^2)}\,(n^2 - 1 + Z^2)^2\right),\quad Z = \frac{\pi R}{L}",
+            r"p_y^2 - \left(\sigma_y\,\frac{t}{R} + \left(1 + 3\,\frac{R}{t}\,O\right)p_{cr}\right)p_y + \sigma_y\,\frac{t}{R}\,p_{cr} = 0",
+            r"p_{allow} = \frac{\min(p_{cr},\,p_y)}{SF}",
+        ],
+    },
+    "mechanical/P-228": {
+        "group": "pressure-design",
+        "slug": "p-228-pneumatic-test-energy",
+        "guidance": (
+            "Use this when a line or vessel is to be tested with air or nitrogen instead of water: it gives "
+            "the energy stored in the gas, its TNT equivalent and the distances to keep people back. Split the "
+            "system into smaller test sections if the energy is high. The site procedure and the governing "
+            "code decide the actual exclusion zone."
+        ),
+        "formulas_latex": [
+            r"E = \frac{1}{k - 1}\,p_{at}\,V\left(1 - \left(\frac{p_a}{p_{at}}\right)^{(k - 1)/k}\right)",
+            r"\mathrm{TNT} = \frac{E}{4.26692\ \mathrm{MJ/kg}}",
+            r"R = R_{scaled}\,\mathrm{TNT}^{1/3}",
+            r"V = \frac{\pi}{4}\,d^2\cdot 8\,d \quad \text{(piping, single failure)}",
+        ],
+    },
+    "mechanical/P-231": {
+        "group": "pressure-design",
+        "slug": "p-231-fill-pressurizing-volume",
+        "guidance": (
+            "Use this when planning a hydrostatic test: how much water fills the line, and how much more the "
+            "test pump must add to reach test pressure. The litres per bar also show how a small leak or a "
+            "temperature change will move the gauge. If the measured volume is well above the calculated one, "
+            "air is trapped in the line."
+        ),
+        "formulas_latex": [
+            r"V = \frac{\pi}{4}\,d^2\,L",
+            r"\Delta V = V\,\Delta p\left(\frac{1}{K} + \frac{c\,d}{E\,e}\right)",
+            r"c = \tfrac{5}{4} - \nu \ \text{(free, closed ends)};\quad 1 - \nu^2 \ \text{(axially restrained)};\quad 1 \ \text{(hoop strain only)}",
+            r"\Delta V_{air} = V\,\varphi\left(1 - \frac{p_0}{p_0 + \Delta p}\right)",
+        ],
+    },
+    "mechanical/P-232": {
+        "group": "pressure-design",
+        "slug": "p-232-trapped-liquid-heating",
+        "guidance": (
+            "Use this for a liquid-full section that can be closed at both ends and then warm up: sun on a "
+            "blocked line, heat tracing, a hydrotest left overnight. It shows how fast the pressure climbs "
+            "per degree, which is usually several bar, and so whether thermal relief is needed. P-911 gives "
+            "the relief flow."
+        ),
+        "formulas_latex": [
+            r"\Delta p = \frac{(\beta - k_\alpha\,\alpha)\,\Delta T}{\dfrac{1}{K} + \dfrac{c\,d}{E\,e}}",
+            r"k_\alpha = 3 \ \text{(pipe free to grow)};\quad 2\,(1 + \nu) \ \text{(axially restrained)}",
+            r"c = \tfrac{5}{4} - \nu \ \text{(free, closed ends)};\quad 1 - \nu^2 \ \text{(axially restrained)};\quad 1 \ \text{(hoop strain only)}",
+            r"\frac{\Delta V}{V} = (\beta - k_\alpha\,\alpha)\,\Delta T",
+        ],
+    },
+    "mechanical/P-222": {
+        "group": "pressure-design",
+        "slug": "p-222-flange-equivalent-pressure",
+        "guidance": (
+            "Use this as a quick screen of whether pipe loads from a stress analysis could make a flanged "
+            "joint leak. It is conservative: passing means the joint is fine, failing means look closer "
+            "before changing the flange class."
+        ),
+        "formulas_latex": [
+            r"P_{eq} = \frac{16 M}{\pi G^3} + \frac{4 F}{\pi G^2}",
+            r"P_{\mathrm{tot}} = P + P_{eq}",
+            r"U = \frac{P_{\mathrm{tot}}}{P_r}",
+        ],
+    },
+    "mechanical/P-236": {
+        "group": "pressure-design",
+        "slug": "p-236-corroded-pipe-strength",
+        "guidance": (
+            "Use this when an inspection finds a corrosion pit or patch in a pipeline and you need to know "
+            "whether the line can stay at its operating pressure. Enter the deepest point and the axial "
+            "length. The modified method is less conservative for long, shallow defects."
+        ),
+        "formulas_latex": [
+            r"z = \frac{L^2}{D\,t}",
+            r"M = \sqrt{1 + 0.8\,z}",
+            r"S_F = 1.1\,\mathrm{SMYS}\;\frac{1 - \tfrac{2}{3}\,\tfrac{d}{t}}{1 - \tfrac{2}{3}\,\tfrac{d}{t}\,\tfrac{1}{M}}",
+            r"M = \sqrt{1 + 0.6275\,z - 0.003375\,z^2}",
+            r"S_F = (\mathrm{SMYS} + 69\ \mathrm{MPa})\;\frac{1 - 0.85\,\tfrac{d}{t}}{1 - 0.85\,\tfrac{d}{t}\,\tfrac{1}{M}}",
+            r"P_F = \frac{2\,S_F\,t}{D}",
+            r"P_S = \frac{P_F}{SF}",
+        ],
+    },
+    "mechanical/P-239": {
+        "group": "pressure-design",
+        "slug": "p-239-corrosion-remaining-life",
+        "guidance": (
+            "Use this after a thickness survey to turn readings into a corrosion rate and the years left "
+            "before the pipe reaches its minimum required thickness. Give the required thickness from P-201 "
+            "or the owner's structural minimum. Half the remaining life is the usual basis for the next "
+            "inspection date."
+        ),
+        "formulas_latex": [
+            r"CR_{LT} = \frac{t_{\mathrm{init}} - t_{\mathrm{act}}}{\Delta t_{LT}}",
+            r"CR_{ST} = \frac{t_{\mathrm{prev}} - t_{\mathrm{act}}}{\Delta t_{ST}}",
+            r"RL = \frac{t_{\mathrm{act}} - t_{\mathrm{req}}}{CR_{\mathrm{gov}}}, \quad CR_{\mathrm{gov}} = \max(CR_{LT}, CR_{ST}, CR)",
+        ],
+    },
     "mechanical/P-227": {
         "group": "pressure-design",
         "slug": "p-227-b313-hydrotest-pressure",
@@ -1706,6 +2064,176 @@ PIPING = {
             r"T = T(\text{design temperature})",
         ],
     },
+    "mechanical/P-308": {
+        "group": "liquid-flow",
+        "slug": "p-308-manning-gravity-flow",
+        "guidance": (
+            "Use this for drains, sewers and other sloping pipes that run under gravity, full or part full. Give "
+            "the bore, the slope, the Manning n for the pipe material and the depth ratio. For a pipe under "
+            "pressure use the Darcy-Weisbach calculation instead."
+        ),
+        "formulas_latex": [
+            r"\theta = 2\arccos\!\left(1 - \frac{2y}{d}\right)",
+            r"A = \frac{d^2}{8}\left(\theta - \sin\theta\right),\quad P = \frac{d\,\theta}{2},\quad R = \frac{A}{P}",
+            r"v = \frac{1}{n}\,R^{2/3}\,S^{1/2}",
+            r"Q = v\,A",
+        ],
+    },
+    "mechanical/P-315": {
+        "group": "liquid-flow",
+        "slug": "p-315-control-valve-liquid",
+        "guidance": (
+            "Use this to find the Kv or Cv a control valve needs at one operating point of a liquid service, "
+            "including the check for choked flow from cavitation or flashing. Give the valve and pipe sizes when "
+            "the valve is smaller than the line so the reducers are accounted for. Run it at minimum, normal "
+            "and maximum flow and choose a valve whose rated Kv comfortably exceeds the largest result."
+        ),
+        "formulas_latex": [
+            r"F_F = 0.96 - 0.28\sqrt{\frac{p_v}{p_c}}",
+            r"K_v = \frac{Q}{N_1\,F_P}\sqrt{\frac{\rho/\rho_0}{p_1 - p_2}}",
+            r"K_v = \frac{Q}{N_1\,F_{LP}}\sqrt{\frac{\rho/\rho_0}{p_1 - F_F\,p_v}}\quad\text{(choked)}",
+            r"F_P = \frac{1}{\sqrt{1 + \frac{\Sigma\zeta}{N_2}\left(\frac{K_v}{d^2}\right)^2}},\quad F_{LP} = \frac{F_L}{\sqrt{1 + \frac{F_L^2\,\zeta_1}{N_2}\left(\frac{K_v}{d^2}\right)^2}}",
+            r"\Delta p_{\mathrm{choked}} = \left(\frac{F_{LP}}{F_P}\right)^2\left(p_1 - F_F\,p_v\right)",
+        ],
+    },
+    "mechanical/P-316": {
+        "group": "liquid-flow",
+        "slug": "p-316-restriction-orifice",
+        "guidance": (
+            "Use this to size a restriction orifice that takes a set pressure drop at a given liquid flow, or "
+            "to find the drop of an existing plate: minimum-flow bypasses, flow balancing, pressure letdown. "
+            "The result is the permanent loss, not the larger differential read across the plate. Check "
+            "cavitation separately when the drop is a large part of the upstream pressure."
+        ),
+        "formulas_latex": [
+            r"\beta = \frac{d_o}{d}",
+            r"\Delta p = \frac{\rho}{2}\,(1 - \beta^4)\left(\frac{Q}{C\,A_o}\right)^2",
+            r"\Delta\varpi = \Delta p\,\frac{\sqrt{1 - \beta^4\,(1 - C^2)} - C\,\beta^2}{\sqrt{1 - \beta^4\,(1 - C^2)} + C\,\beta^2}",
+            r"K = \frac{\Delta\varpi}{\rho\,v^2/2}",
+        ],
+    },
+    "mechanical/P-317": {
+        "group": "liquid-flow",
+        "slug": "p-317-orifice-flow-meter",
+        "guidance": (
+            "Use this to turn the differential pressure read across a metering orifice plate into a liquid flow, "
+            "or to check the range of a plate before it is ordered. Choose the tapping arrangement that is "
+            "actually installed. For a plate used only to drop pressure, P-316 is simpler; for gases use P-413."
+        ),
+        "formulas_latex": [
+            r"q_m = \frac{C}{\sqrt{1 - \beta^4}}\,\frac{\pi}{4}\,d_o^2\,\sqrt{2\,\Delta p\,\rho}",
+            r"C = f(\beta,\ Re_D,\ \text{tappings})",
+            r"Re_D = \frac{4\,q_m}{\pi\,d\,\mu}",
+            r"\Delta\varpi = \Delta p\,\frac{\sqrt{1 - \beta^4\,(1 - C^2)} - C\,\beta^2}{\sqrt{1 - \beta^4\,(1 - C^2)} + C\,\beta^2}",
+        ],
+    },
+    "mechanical/P-321": {
+        "group": "liquid-flow",
+        "slug": "p-321-series-parallel-pipes",
+        "guidance": (
+            "Use this when a line changes size along its length, or when two or more pipes run side by side "
+            "between the same points, such as a looped section or a bypass. It gives the total head loss and, "
+            "for parallel pipes, how the flow divides. Take each friction factor from P-303 and rerun once "
+            "with the factors for the reported branch flows."
+        ),
+        "formulas_latex": [
+            r"r_i = \frac{8\left(f_i\,L_i/d_i + \Sigma K_i\right)}{\pi^2\,g\,d_i^4}",
+            r"\text{series: } r = \sum r_i",
+            r"\text{parallel: } \frac{1}{\sqrt{r}} = \sum \frac{1}{\sqrt{r_i}},\quad Q_i = Q\,\sqrt{\frac{r}{r_i}}",
+            r"h = r\,Q^2",
+            r"L_e = \frac{r\,\pi^2\,g\,d_1^5}{8\,f_1}",
+        ],
+    },
+    "mechanical/P-341": {
+        "group": "liquid-flow",
+        "slug": "p-341-pump-operating-point",
+        "guidance": (
+            "Use this to find the flow a pump will actually deliver in a system. Enter points read from the "
+            "manufacturer's head-flow curve and describe the system by its static head and one friction "
+            "point (P-322). Change the speed ratio to see a variable-speed pump. Then check NPSH with P-337 "
+            "and power with P-338 at the reported flow."
+        ),
+        "formulas_latex": [
+            r"H_{pump}(Q) = H_s + h_{ref}\left(\frac{Q}{Q_{ref}}\right)^{n}",
+            r"Q' = Q\,\frac{N_2}{N_1},\quad H' = H\left(\frac{N_2}{N_1}\right)^2",
+            r"P_h = \rho\,g\,Q\,H",
+        ],
+    },
+    "mechanical/P-342": {
+        "group": "liquid-flow",
+        "slug": "p-342-pumps-series-parallel",
+        "guidance": (
+            "Use this to see what a second or third identical pump adds. In parallel the gain in flow is "
+            "always less than the number of pumps and can be small in a friction-dominated system; in series "
+            "the pumps add head. The comparison with one pump running alone also shows whether a single pump "
+            "would run off the end of its curve."
+        ),
+        "formulas_latex": [
+            r"\text{parallel: } Q_N(H) = N\,Q_1(H)",
+            r"\text{series: } H_N(Q) = N\,H_1(Q)",
+            r"H_N(Q) = H_s + h_{ref}\left(\frac{Q}{Q_{ref}}\right)^{n}",
+        ],
+    },
+    "mechanical/P-322": {
+        "group": "liquid-flow",
+        "slug": "p-322-system-head-curve",
+        "guidance": (
+            "Use this to get the head a pump must deliver at a flow, from the static head and the friction head "
+            "known at one flow. Run it at several flows to draw the system curve and compare it with the pump "
+            "curve. Recalculate the friction head when the flow is far from the reference point."
+        ),
+        "formulas_latex": [
+            r"H_s = \Delta z + \frac{\Delta p}{\rho\,g}",
+            r"h_f = h_{\mathrm{ref}}\left(\frac{Q}{Q_{\mathrm{ref}}}\right)^{n}",
+            r"H = H_s + h_f",
+        ],
+    },
+    "mechanical/P-324": {
+        "group": "liquid-flow",
+        "slug": "p-324-hydraulic-diameter",
+        "guidance": (
+            "Use this before a friction calculation for a rectangular duct, a jacket or annulus, or any other "
+            "non-circular section running full. Put the hydraulic diameter into the Reynolds number and the "
+            "pressure drop calculation, but take the velocity from the true flow area."
+        ),
+        "formulas_latex": [
+            r"D_h = \frac{4A}{P}",
+            r"\text{rectangle: } A = a\,b,\quad P = 2\,(a + b)",
+            r"\text{annulus: } A = \frac{\pi}{4}\left(D_o^2 - D_i^2\right),\quad P = \pi\,(D_o + D_i),\quad D_h = D_o - D_i",
+            r"v = \frac{Q}{A}",
+        ],
+    },
+    "mechanical/P-330": {
+        "group": "liquid-flow",
+        "slug": "p-330-self-venting-flow",
+        "guidance": (
+            "Use this for lines that drain by gravity with gas above the liquid: tank overflows, vessel drains, "
+            "column side draws, condensate drains. A self-venting line runs partly full and lets gas pass "
+            "back up, so it does not gulp or siphon. Give the flow to get the minimum bore, or add the bore "
+            "to check an existing line."
+        ),
+        "formulas_latex": [
+            r"Fr = \frac{v}{\sqrt{g\,d}},\quad v = \frac{4\,Q}{\pi\,d^2}",
+            r"Fr < Fr_{max}",
+            r"d_{min} = \left(\frac{4\,Q}{\pi\,Fr_{max}\,\sqrt{g}}\right)^{0.4}",
+            r"Q_{max} = Fr_{max}\,\sqrt{g\,d}\;\frac{\pi}{4}\,d^2",
+        ],
+    },
+    "mechanical/P-335": {
+        "group": "liquid-flow",
+        "slug": "p-335-liquid-orifice-leak",
+        "guidance": (
+            "Use this to estimate how fast a liquid escapes through a hole in a pipe or tank, or drains through "
+            "an opening. Give the hole size, the liquid density and the pressure difference or liquid level. It "
+            "does not apply to liquids that flash on release."
+        ),
+        "formulas_latex": [
+            r"\Delta p_t = \Delta p + \rho\,g\,h",
+            r"v = \sqrt{\frac{2\,\Delta p_t}{\rho}}",
+            r"Q = C_d\,A\,v",
+            r"\dot{m} = \rho\,Q",
+        ],
+    },
     "mechanical/P-337": {
         "group": "liquid-flow",
         "slug": "p-337-npsh-available",
@@ -1753,6 +2281,20 @@ PIPING = {
             r"\mathrm{NPSH_{r,2}} = \mathrm{NPSH_{r,1}}\left(\frac{N_2}{N_1}\right)^2",
         ],
     },
+    "mechanical/P-340": {
+        "group": "liquid-flow",
+        "slug": "p-340-pump-specific-speed",
+        "guidance": (
+            "Use this to classify a pump by impeller type and to judge its suction design. Give speed, flow and "
+            "head at the best efficiency point; add NPSHr for the suction specific speed. State the units when "
+            "you quote the result, because the metric and US values differ by a factor of about 52."
+        ),
+        "formulas_latex": [
+            r"N_s = \frac{N\,\sqrt{Q}}{(H/z)^{0.75}}",
+            r"\Omega_s = \frac{\omega\,\sqrt{Q}}{(g\,H/z)^{0.75}}",
+            r"N_{ss} = \frac{N\,\sqrt{Q_{\mathrm{eye}}}}{\mathrm{NPSH_r}^{0.75}},\quad Q_{\mathrm{eye}} = Q/2 \text{ for double suction}",
+        ],
+    },
     "mechanical/P-401": {
         "group": "gas-steam-flow",
         "slug": "p-401-gas-density-flow",
@@ -1767,6 +2309,45 @@ PIPING = {
             r"\rho_n = \frac{p_n\,M}{Z_n\,R\,T_n}",
             r"\dot{m} = \rho\,Q = \rho_n\,Q_n",
             r"Q = Q_n\,\frac{p_n}{p}\,\frac{T}{T_n}\,\frac{Z}{Z_n}",
+        ],
+    },
+    "mechanical/P-402": {
+        "group": "gas-steam-flow",
+        "slug": "p-402-gas-compressibility-factor",
+        "guidance": (
+            "Use this for the compressibility factor Z of natural gas or another light hydrocarbon gas, to feed "
+            "density, flow and pressure-drop calculations (P-401, P-405, P-409). Give the gas gravity, or the "
+            "pseudo-critical pressure and temperature when you have a composition or the gas is sour. Not for "
+            "steam, hydrogen, ammonia or refrigerants."
+        ),
+        "formulas_latex": [
+            r"p_{pr} = \frac{p}{p_{pc}}, \qquad T_{pr} = \frac{T}{T_{pc}}",
+            r"p_{pc} = 756.8 - 131.0\,\gamma_g - 3.6\,\gamma_g^2 \ \text{(psia)}, \qquad "
+            r"T_{pc} = 169.2 + 349.5\,\gamma_g - 74.0\,\gamma_g^2 \ (^\circ\mathrm{R})",
+            r"Z = 1 + \left(A_1 + \frac{A_2}{T_{pr}} + \frac{A_3}{T_{pr}^3} + \frac{A_4}{T_{pr}^4} + "
+            r"\frac{A_5}{T_{pr}^5}\right)\rho_r + \left(A_6 + \frac{A_7}{T_{pr}} + \frac{A_8}{T_{pr}^2}\right)"
+            r"\rho_r^2 - A_9\left(\frac{A_7}{T_{pr}} + \frac{A_8}{T_{pr}^2}\right)\rho_r^5 + A_{10}\left(1 + "
+            r"A_{11}\rho_r^2\right)\frac{\rho_r^2}{T_{pr}^3}\,e^{-A_{11}\rho_r^2}",
+            r"\rho_r = \frac{0.27\,p_{pr}}{Z\,T_{pr}}",
+            r"Z_\mathrm{Papay} = 1 - \frac{3.52\,p_{pr}}{10^{0.9813\,T_{pr}}} + "
+            r"\frac{0.274\,p_{pr}^2}{10^{0.8157\,T_{pr}}}",
+        ],
+    },
+    "mechanical/P-403": {
+        "group": "gas-steam-flow",
+        "slug": "p-403-gas-viscosity",
+        "guidance": (
+            "Use this for the viscosity of a gas when you need a Reynolds number or friction factor. Choose "
+            "sutherland for air and other gases at low pressure, with a reference viscosity and constant from "
+            "your data source; choose lee_gonzalez_eakin for natural gas at pipeline or wellhead pressure."
+        ),
+        "formulas_latex": [
+            r"\mu = \mu_0\left(\frac{T}{T_0}\right)^{1.5}\frac{T_0 + S}{T + S}",
+            r"\mu = 10^{-4}\,K\,\exp\!\left(X\,\rho^{\,Y}\right) \quad (\text{mPa·s};\ T\ \text{in}\ "
+            r"^\circ\mathrm{R},\ \rho\ \text{in g/cm}^3)",
+            r"K = \frac{(9.379 + 0.01607\,M)\,T^{1.5}}{209.2 + 19.26\,M + T}",
+            r"X = 3.448 + \frac{986.4}{T} + 0.01009\,M, \qquad Y = 2.447 - 0.2224\,X",
+            r"\nu = \frac{\mu}{\rho}",
         ],
     },
     "mechanical/P-404": {
@@ -1799,6 +2380,160 @@ PIPING = {
             r"v_2 \le \sqrt{\frac{Z\,R\,T}{M}}",
         ],
     },
+    "mechanical/P-406": {
+        "group": "gas-steam-flow",
+        "slug": "p-406-adiabatic-gas-flow",
+        "guidance": (
+            "Use this for gas lines that are short or insulated, such as vent, blowdown and relief discharge "
+            "lines, where the gas speeds up and cools along the pipe. Give the mass flow to get the outlet "
+            "pressure, or the outlet pressure to get the flow. When the result shows choked flow, the pressure "
+            "at the pipe end is above the back pressure and the flow shown is the maximum."
+        ),
+        "formulas_latex": [
+            r"\mathrm{Ma}_1 = \frac{\dot{m}}{A\,p_1}\sqrt{\frac{Z\,R\,T_1}{k\,M}}",
+            r"F(\mathrm{Ma}) = \frac{1 - \mathrm{Ma}^2}{k\,\mathrm{Ma}^2} + \frac{k + 1}{2k}\,\ln\frac{(k + 1)\,\mathrm{Ma}^2}{2 + (k - 1)\,\mathrm{Ma}^2}",
+            r"\frac{f\,L}{d} + \Sigma K = F(\mathrm{Ma}_1) - F(\mathrm{Ma}_2)",
+            r"\frac{T_2}{T_1} = \frac{2 + (k - 1)\,\mathrm{Ma}_1^2}{2 + (k - 1)\,\mathrm{Ma}_2^2}",
+            r"\frac{p_2}{p_1} = \frac{\mathrm{Ma}_1}{\mathrm{Ma}_2}\sqrt{\frac{T_2}{T_1}}",
+        ],
+    },
+    "mechanical/P-409": {
+        "group": "gas-steam-flow",
+        "slug": "p-409-gas-transmission-flow",
+        "guidance": (
+            "Use this for long gas pipelines, kilometres rather than metres: capacity between two pressures, or "
+            "the delivery pressure at a given flow. Choose the equation your company or code uses; the general "
+            "equation with a calculated friction factor is the neutral choice. For plant piping and short "
+            "lines use P-405 instead. Pressures are absolute and the flow is at the base conditions you choose."
+        ),
+        "formulas_latex": [
+            r"Q_n = C\,E\left(\frac{T_b}{p_b}\right)^{a}\left(\frac{p_1^2 - p_2^2}{L\,S^{b}\,T\,Z}\right)^{c} d^{\,e}",
+            r"\text{general: } Q_n = \frac{\pi}{4}\sqrt{\frac{R}{M_{air}}}\;E\,\frac{T_b}{p_b}\left(\frac{(p_1^2 - p_2^2)\,d^5}{f\,L\,S\,T\,Z}\right)^{0.5}",
+            r"\text{Weymouth: } C = 137.33,\ a = 1,\ b = 1,\ c = 0.5,\ e = 2.667",
+            r"\text{Panhandle A: } C = 158.02,\ a = 1.0788,\ b = 0.8539,\ c = 0.5394,\ e = 2.6182",
+            r"\text{Panhandle B: } C = 152.88,\ a = 1.02,\ b = 0.961,\ c = 0.51,\ e = 2.53",
+            r"F = \frac{2}{\sqrt{f}}",
+        ],
+    },
+    "mechanical/P-412": {
+        "group": "gas-steam-flow",
+        "slug": "p-412-control-valve-gas",
+        "guidance": (
+            "Use this to find the Kv or Cv a control valve needs at one operating point of a gas, vapour or "
+            "steam service, including the expansion factor and the check for choked flow. Give the valve and "
+            "pipe sizes when the valve is smaller than the line. Run it at minimum, normal and maximum flow, "
+            "and check noise and outlet velocity separately."
+        ),
+        "formulas_latex": [
+            r"x = \frac{p_1 - p_2}{p_1},\quad F_\gamma = \frac{k}{1.4}",
+            r"Y = 1 - \frac{x}{3\,F_\gamma\,x_{TP}},\quad x \le F_\gamma\,x_{TP}",
+            r"K_v = \frac{Q_n}{N_9\,F_P\,p_1\,Y}\sqrt{\frac{M\,T\,Z}{x}}",
+            r"F_P = \frac{1}{\sqrt{1 + \frac{\Sigma\zeta}{N_2}\left(\frac{K_v}{d^2}\right)^2}},\quad x_{TP} = \frac{x_T/F_P^2}{1 + \frac{x_T\,\zeta_1}{N_5}\left(\frac{K_v}{d^2}\right)^2}",
+        ],
+    },
+    "mechanical/P-413": {
+        "group": "gas-steam-flow",
+        "slug": "p-413-gas-orifice-flow",
+        "guidance": (
+            "Use this for gas, vapour or steam flow through a metering orifice plate, or through a restriction "
+            "orifice whose downstream pressure stays above about three quarters of the upstream pressure. Give "
+            "the absolute upstream pressure. For a restriction orifice at a larger drop, compare with the "
+            "critical flow from P-408."
+        ),
+        "formulas_latex": [
+            r"\rho_1 = \frac{p_1\,M}{Z\,R\,T}",
+            r"\varepsilon = 1 - \left(0.351 + 0.256\,\beta^4 + 0.93\,\beta^8\right)\left[1 - \left(\frac{p_2}{p_1}\right)^{1/k}\right]",
+            r"q_m = \frac{C}{\sqrt{1 - \beta^4}}\,\varepsilon\,\frac{\pi}{4}\,d_o^2\,\sqrt{2\,\Delta p\,\rho_1}",
+            r"\Delta\varpi = \Delta p\,\frac{\sqrt{1 - \beta^4\,(1 - C^2)} - C\,\beta^2}{\sqrt{1 - \beta^4\,(1 - C^2)} + C\,\beta^2}",
+        ],
+    },
+    "mechanical/P-414": {
+        "group": "gas-steam-flow",
+        "slug": "p-414-steam-pipe-sizing",
+        "guidance": (
+            "Use this to check or pick the size of a steam main: it gives the velocity and the pressure "
+            "drop for saturated or superheated steam, and the bore that would give a velocity you choose. "
+            "Good while the drop is under about a tenth of the inlet pressure."
+        ),
+        "formulas_latex": [
+            r"v = \frac{4\,\dot{m}}{\pi D^2 \rho}",
+            r"f = \left(2\log_{10}\frac{3.7\,D}{\varepsilon}\right)^{-2}",
+            r"\Delta p = \left(\frac{f L}{D} + \Sigma K\right)\frac{\rho v^2}{2}",
+            r"D_t = \sqrt{\frac{4\,\dot{m}}{\pi \rho\,v_t}}",
+        ],
+    },
+    "mechanical/P-415": {
+        "group": "gas-steam-flow",
+        "slug": "p-415-flash-steam",
+        "guidance": (
+            "Use this to find how much flash steam comes off when hot condensate is discharged to a lower "
+            "pressure, for sizing a flash vessel, a vent or a condensate return line. Pressures are "
+            "absolute."
+        ),
+        "formulas_latex": [
+            r"x = \frac{h_1 - h_{f2}}{h_{fg2}}",
+            r"\dot{m}_s = x\,\dot{m}",
+            r"\dot{m}_c = (1 - x)\,\dot{m}",
+            r"Q_s = \dot{m}_s\,v_{g2}",
+        ],
+    },
+    "mechanical/P-423": {
+        "group": "gas-steam-flow",
+        "slug": "p-423-homogeneous-two-phase",
+        "guidance": (
+            "Use this for a first estimate of two-phase pressure drop when gas and liquid are well mixed: high "
+            "velocity, high pressure, flashing condensate or mist flow. It treats the mixture as one fluid. "
+            "When the warning about slip appears, compare with P-424. For long lines where the quality "
+            "changes, run it in segments."
+        ),
+        "formulas_latex": [
+            r"\frac{1}{\rho_h} = \frac{x}{\rho_g} + \frac{1 - x}{\rho_l}",
+            r"\text{McAdams: } \frac{1}{\mu_h} = \frac{x}{\mu_g} + \frac{1 - x}{\mu_l}",
+            r"Re = \frac{G\,d}{\mu_h}",
+            r"\Delta p_f = f\,\frac{L}{d}\,\frac{G^2}{2\,\rho_h}",
+            r"\Delta p_z = \rho_h\,g\,\Delta z",
+            r"\alpha = \frac{x\,\rho_h}{\rho_g}",
+        ],
+    },
+    "mechanical/P-424": {
+        "group": "gas-steam-flow",
+        "slug": "p-424-lockhart-martinelli-drop",
+        "guidance": (
+            "Use this for the friction pressure drop of gas-liquid flow in horizontal pipes when the phases do "
+            "not move as one mixture: stratified, slug or annular flow at low to moderate pressure. "
+            "lockhart_martinelli is the classical estimate; chisholm_b suits higher mass flux. Expect an "
+            "uncertainty of 30 % or more and keep a margin."
+        ),
+        "formulas_latex": [
+            r"X^2 = \frac{\Delta p_l}{\Delta p_g}",
+            r"\phi_l^2 = 1 + \frac{C}{X} + \frac{1}{X^2}",
+            r"\Delta p_f = \phi_l^2\,\Delta p_l",
+            r"\Gamma^2 = \frac{\Delta p_{go}}{\Delta p_{lo}}",
+            r"\phi_{lo}^2 = 1 + (\Gamma^2 - 1)\left(B\,x^{0.875}(1 - x)^{0.875} + x^{1.75}\right)",
+            r"\Delta p_f = \phi_{lo}^2\,\Delta p_{lo}",
+        ],
+    },
+    "mechanical/P-407": {
+        "group": "gas-steam-flow",
+        "slug": "p-407-net-expansion-factor",
+        "guidance": (
+            "Use this for a quick estimate of gas flow through a short line, vent or blowdown when you have "
+            "the total resistance coefficient K: it gives the net expansion factor Y, the flow, and whether "
+            "the outlet is sonic. Pressures are absolute. When the friction factor should follow the Reynolds "
+            "number use P-406; for a plain orifice or nozzle use P-408."
+        ),
+        "formulas_latex": [
+            r"\dot{m} = Y\,A\,\sqrt{\frac{2\,\rho_1\,\Delta p}{K}}",
+            r"K = \frac{1 - \mathrm{Ma}_1^2}{k\,\mathrm{Ma}_1^2} - \frac{1 - \mathrm{Ma}_2^2}{k\,\mathrm{Ma}_2^2} "
+            r"+ \frac{k + 1}{2k}\ln\frac{\mathrm{Ma}_1^2\left(2 + (k - 1)\mathrm{Ma}_2^2\right)}"
+            r"{\mathrm{Ma}_2^2\left(2 + (k - 1)\mathrm{Ma}_1^2\right)}",
+            r"\frac{p_2}{p_1} = \frac{\mathrm{Ma}_1}{\mathrm{Ma}_2}\sqrt{\frac{2 + (k - 1)\mathrm{Ma}_1^2}"
+            r"{2 + (k - 1)\mathrm{Ma}_2^2}}",
+            r"Y = \mathrm{Ma}_1\sqrt{\frac{k\,K\,p_1}{2\,\Delta p}}",
+            r"x_s = 1 - \mathrm{Ma}_{1s}\sqrt{\frac{2 + (k - 1)\mathrm{Ma}_{1s}^2}{k + 1}} \quad "
+            r"(\mathrm{Ma}_2 = 1)",
+        ],
+    },
     "mechanical/P-408": {
         "group": "gas-steam-flow",
         "slug": "p-408-gas-nozzle-orifice-flow",
@@ -1827,6 +2562,835 @@ PIPING = {
             r"V_e = \frac{C}{\sqrt{\rho_m}} \quad (V_e\ \text{in ft/s},\ \rho_m\ \text{in lb/ft}^3)",
             r"V_e = \frac{1.22\,C}{\sqrt{\rho_m}} \quad (V_e\ \text{in m/s},\ \rho_m\ \text{in kg/m}^3)",
             r"d_{\min} = \sqrt{\frac{4\,Q}{\pi\,V_e}}",
+        ],
+    },
+    "mechanical/P-501": {
+        "group": "surge",
+        "slug": "p-501-pressure-wave-speed",
+        "guidance": (
+            "Use this to get the water hammer wave speed of a liquid line before estimating surge with P-502. "
+            "Give the bulk modulus and density of the liquid, the pipe bore and wall, the modulus of the pipe "
+            "material and how the pipe is restrained. Free gas in the liquid lowers the wave speed far below "
+            "this result."
+        ),
+        "formulas_latex": [
+            r"a_0 = \sqrt{\frac{K}{\rho}}",
+            r"a = \frac{a_0}{\sqrt{1 + \dfrac{K}{E}\,\dfrac{D}{e}\,c_1}}",
+            r"c_1 = 1 - \frac{\nu}{2} \ (\text{anchored upstream}),\quad 1 - \nu^2 \ (\text{anchored throughout}),\quad 1 \ (\text{expansion joints})",
+        ],
+    },
+    "mechanical/P-502": {
+        "group": "surge",
+        "slug": "p-502-joukowsky-surge-pressure",
+        "guidance": (
+            "Use this for a first estimate of the pressure rise when a valve closes quickly or a pump trips. "
+            "Give the liquid density, the wave speed from P-501 and the change of velocity. With the pipe "
+            "length it gives the pipe period: a closure faster than that produces the full Joukowsky pressure. "
+            "It is a screening value; lines that fail it need a transient analysis."
+        ),
+        "formulas_latex": [
+            r"\Delta p = \rho\,a\,\Delta v",
+            r"\Delta H = \frac{a\,\Delta v}{g}",
+            r"T_r = \frac{2\,L}{a}",
+            r"\Delta p_{\text{slow}} \approx \Delta p\,\frac{T_r}{t_c} \quad (t_c > T_r)",
+        ],
+    },
+    "mechanical/P-503": {
+        "group": "surge",
+        "slug": "p-503-slow-closure-surge",
+        "guidance": (
+            "Use this when a valve closes more slowly than the pipe period, where the Joukowsky pressure is too "
+            "pessimistic. Give the effective closure time, not the stroke time. The Michaud value is the upper "
+            "estimate; with the static head the Allievi value for uniform closure is also returned."
+        ),
+        "formulas_latex": [
+            r"T_r = \frac{2L}{a}",
+            r"\Delta H_{\mathrm{Michaud}} = \frac{2\,L\,v_0}{g\,t_c}",
+            r"\frac{\Delta H}{H_0} = \frac{N}{2} + \sqrt{\frac{N^2}{4} + N},\quad N = \left(\frac{L\,v_0}{g\,H_0\,t_c}\right)^2",
+            r"\frac{\Delta H}{H_0} = \zeta^2 - 1,\quad \zeta^2 + 2\rho_A\tau_1\zeta - (1 + 2\rho_A) = 0,\quad \rho_A = \frac{a\,v_0}{2\,g\,H_0},\quad \tau_1 = 1 - \frac{T_r}{t_c}",
+        ],
+    },
+    "mechanical/P-504": {
+        "group": "surge",
+        "slug": "p-504-closure-time-surge",
+        "guidance": (
+            "Use this to find how slowly a valve must close to keep the surge within an allowable pressure rise. "
+            "The answer is an effective closure time; the actuator stroke time has to be longer. If the "
+            "allowable rise already covers the Joukowsky pressure, any closure time will do."
+        ),
+        "formulas_latex": [
+            r"T_r = \frac{2L}{a},\quad \Delta p_J = \rho\,a\,v_0",
+            r"t_c = \frac{2\,L\,\rho\,v_0}{\Delta p_{\mathrm{allow}}}",
+            r"\text{Allievi: smallest } t_c \ge T_r \text{ with } \Delta H(t_c) \le \frac{\Delta p_{\mathrm{allow}}}{\rho\,g}",
+        ],
+    },
+    "mechanical/P-505": {
+        "group": "surge",
+        "slug": "p-505-surge-unbalanced-force",
+        "guidance": (
+            "Use this to size restraints and check supports for water hammer. Give the surge pressure and the "
+            "bore; add the leg length, wave speed and pressure rise time to allow for a wave front longer than "
+            "the leg. Apply the design force along each straight leg in turn."
+        ),
+        "formulas_latex": [
+            r"A = \frac{\pi}{4}\,d^2",
+            r"F = \Delta p\,A\,\min\!\left(1,\ \frac{L}{a\,t_r}\right)",
+            r"F_d = \mathrm{DLF}\cdot F",
+        ],
+    },
+    "mechanical/P-601": {
+        "group": "pipe-stress",
+        "slug": "p-601-pipe-thermal-expansion",
+        "guidance": (
+            "Use this for how much a pipe run grows or shrinks between installation and operating temperature. "
+            "Give the mean expansion coefficient of the material over that temperature range. The result feeds "
+            "the leg and loop sizing in P-613 and P-614 and the screening rule in P-612."
+        ),
+        "formulas_latex": [
+            r"\Delta T = T_{\mathrm{op}} - T_{\mathrm{inst}}",
+            r"\Delta L = \alpha\,L\,\Delta T",
+        ],
+    },
+    "mechanical/P-602": {
+        "group": "pipe-stress",
+        "slug": "p-602-restrained-thermal-stress",
+        "guidance": (
+            "Use this to see the stress and anchor force when a straight pipe is held so it cannot expand: "
+            "between two anchors, buried, or cast into a wall. Give the pipe size as well to get the force. The "
+            "numbers are usually large enough to show that the line needs flexibility."
+        ),
+        "formulas_latex": [
+            r"\sigma_T = E\,\alpha\,\Delta T",
+            r"F = \sigma_T\,A",
+        ],
+    },
+    "mechanical/P-603": {
+        "group": "pipe-stress",
+        "slug": "p-603-pressure-stress-end-thrust",
+        "guidance": (
+            "Use this for the hoop and longitudinal stress that internal pressure puts in a pipe wall, and for "
+            "the pressure end force that an anchor, a blind flange or the tie rods of an expansion joint must "
+            "carry. For a code wall thickness use P-201; for thick walls use P-209."
+        ),
+        "formulas_latex": [
+            r"\sigma_h = \frac{P\,(D - t)}{2\,t}",
+            r"\sigma_L = \frac{P\,d^2}{D^2 - d^2}",
+            r"F_p = P\,\frac{\pi\,d^2}{4}",
+        ],
+    },
+    "mechanical/P-604": {
+        "group": "pipe-stress",
+        "slug": "p-604-b313-allowable-stress-range",
+        "guidance": (
+            "Use this for the allowable displacement stress range S_A that the expansion stress of an ASME B31.3 "
+            "line is compared with. Give the basic allowable stress cold and hot and the number of temperature "
+            "cycles over the plant life. Give the sustained stress as well to get the higher liberal allowable."
+        ),
+        "formulas_latex": [
+            r"f = 6\,N^{-0.2} \le f_m",
+            r"S_A = f\,(1.25\,S_c + 0.25\,S_h)",
+            r"S_A = f\,\left(1.25\,(S_c + S_h) - S_L\right)",
+        ],
+    },
+    "mechanical/P-605": {
+        "group": "pipe-stress",
+        "slug": "p-605-b313-displacement-stress-range",
+        "guidance": (
+            "Use this to turn the moment ranges from a flexibility analysis at one point (an elbow, a tee, an "
+            "anchor) into the ASME B31.3 displacement stress range S_E. Take the stress intensification factors "
+            "from P-607 and compare the result with S_A from P-604."
+        ),
+        "formulas_latex": [
+            r"S_b = \frac{\sqrt{(i_i\,M_i)^2 + (i_o\,M_o)^2}}{Z}",
+            r"S_t = \frac{i_t\,M_t}{2\,Z}",
+            r"S_a = \frac{i_a\,F_a}{A}",
+            r"S_E = \sqrt{(|S_a| + S_b)^2 + 4\,S_t^2}",
+        ],
+    },
+    "mechanical/P-606": {
+        "group": "pipe-stress",
+        "slug": "p-606-b313-sustained-stress",
+        "guidance": (
+            "Use this for the ASME B31.3 sustained stress check at one point: pressure plus the bending moments "
+            "from weight, compared with S_h. For wind, earthquake or relief loads choose the occasional case and "
+            "give the combined moments; the limit is then 1.33 S_h. Take the stress intensification factors from "
+            "P-607."
+        ),
+        "formulas_latex": [
+            r"I_i = \max(0.75\,i_i,\ 1);\quad I_o = \max(0.75\,i_o,\ 1)",
+            r"S_b = \frac{\sqrt{(I_i\,M_i)^2 + (I_o\,M_o)^2}}{Z}",
+            r"S_t = \frac{M_t}{2\,Z}",
+            r"S_a = \left|\frac{P\,A_i}{A_m} + \frac{F_a}{A_m}\right|",
+            r"S_L = \sqrt{(S_a + S_b)^2 + (2\,S_t)^2}",
+        ],
+    },
+    "mechanical/P-607": {
+        "group": "pipe-stress",
+        "slug": "p-607-flexibility-sif-factors",
+        "guidance": (
+            "Use this to get the stress intensification factors and the flexibility factor of an elbow, bend, "
+            "mitre bend or tee for the stress checks in P-605 and P-606. Give the outside diameter and wall of "
+            "the matching pipe and the dimension the component needs. The formulas are those of B31.3 Appendix D "
+            "before the code referred to ASME B31J."
+        ),
+        "formulas_latex": [
+            r"r_2 = \frac{D - T}{2}",
+            r"h = \frac{T\,R_1}{r_2^2};\quad k = \frac{1.65}{h};\quad i_o = \frac{0.75}{h^{2/3}};\quad i_i = \frac{0.9}{h^{2/3}}",
+            r"h = \frac{\cot\theta\,T\,s}{2\,r_2^2} \ \text{or}\ \frac{(1 + \cot\theta)\,T}{2\,r_2};\quad k = \frac{1.52}{h^{5/6}};\quad i = \frac{0.9}{h^{2/3}}",
+            r"h = \frac{3.1\,T}{r_2},\ \frac{(T + T_r/2)^{2.5}}{T^{1.5}\,r_2},\ \frac{T}{r_2},\ \left(1 + \frac{r_x}{r_2}\right)\frac{T}{r_2},\ \frac{3.3\,T}{r_2}",
+            r"k = 1;\quad i_o = \frac{0.9}{h^{2/3}};\quad i_i = 0.75\,i_o + 0.25",
+            r"k,\ i \times h^{1/6} \ (\text{one end flanged}),\ h^{1/3} \ (\text{both});\quad k,\ i \ge 1",
+        ],
+    },
+    "mechanical/P-612": {
+        "group": "pipe-stress",
+        "slug": "p-612-b313-flexibility-screening",
+        "guidance": (
+            "Use this quick ASME B31.3 rule to see whether a simple line between two anchors, of one size and "
+            "with no supports that restrain it, needs a formal flexibility analysis. Give the displacement to "
+            "absorb, the developed pipe length and the straight distance between the anchors. It says nothing "
+            "about anchor or nozzle loads."
+        ),
+        "formulas_latex": [
+            r"K_1 = 208\,000\,\frac{S_A}{E_a}",
+            r"\frac{D\,y}{(L - U)^2} \le K_1",
+        ],
+    },
+    "mechanical/P-613": {
+        "group": "pipe-stress",
+        "slug": "p-613-guided-cantilever-method",
+        "guidance": (
+            "Use this at layout stage for the length of pipe leg needed to take up a sideways movement by "
+            "bending, for example the leg at right angles to a run that expands. Give the expansion from P-601 "
+            "and the allowable stress range from P-604. With a leg length it returns the stress in that leg "
+            "instead."
+        ),
+        "formulas_latex": [
+            r"L_{\mathrm{req}} = \sqrt{\frac{3\,E\,D\,\delta}{S_A}}",
+            r"S = \frac{3\,E\,D\,\delta}{L^2}",
+            r"F = \frac{12\,E\,I\,\delta}{L^3}",
+            r"M = \frac{6\,E\,I\,\delta}{L^2}",
+        ],
+    },
+    "mechanical/P-614": {
+        "group": "pipe-stress",
+        "slug": "p-614-expansion-loop-sizing",
+        "guidance": (
+            "Use this for a first size of an L-bend, Z-bend or U-loop that absorbs a known thermal expansion. "
+            "Give the total expansion from P-601 and the allowable stress range from P-604. The result is a "
+            "layout estimate on the safe side; confirm the final layout and the anchor loads with a flexibility "
+            "analysis."
+        ),
+        "formulas_latex": [
+            r"H = \sqrt{\frac{3\,E\,D\,\Delta}{S_A}} \quad (\text{L-bend, Z-bend})",
+            r"H = \sqrt{\frac{1.5\,E\,D\,\Delta}{S_A}};\quad W = (W/H)\,H \quad (\text{U-loop})",
+        ],
+    },
+    "mechanical/P-617": {
+        "group": "pipe-stress",
+        "slug": "p-617-expansion-joint-forces",
+        "guidance": (
+            "Use this for the load an untied bellows expansion joint puts on the main anchors. Take the "
+            "effective area and spring rate from the bellows data sheet, and give the test pressure, which "
+            "usually governs. Tied, hinged and gimbal joints do not load the anchors this way."
+        ),
+        "formulas_latex": [
+            r"A_e = \frac{\pi d_m^2}{4}",
+            r"F_p = p\,A_e",
+            r"F_s = k\,x",
+            r"F = F_p + F_s",
+        ],
+    },
+    "mechanical/P-213": {
+        "group": "pressure-design",
+        "slug": "p-213-miter-bend-pressure",
+        "guidance": (
+            "Use this to rate a fabricated miter (segmented) bend for internal pressure under B31.3. Give the "
+            "cut angle, which is half the direction change at each joint, and for a multi-cut bend the "
+            "centreline radius. Miters are usually rated well below the straight pipe."
+        ),
+        "formulas_latex": [
+            r"r_2 = \frac{D - T}{2}",
+            r"P_{4a} = \frac{S E W (T-c)}{r_2}\cdot\frac{T-c}{(T-c) + 0.643\tan\theta\sqrt{r_2 (T-c)}}",
+            r"P_{4b} = \frac{S E W (T-c)}{r_2}\cdot\frac{R_1 - r_2}{R_1 - 0.5\,r_2}",
+            r"P_{4c} = \frac{S E W (T-c)}{r_2}\cdot\frac{T-c}{(T-c) + 1.25\tan\theta\sqrt{r_2 (T-c)}}",
+            r"R_{1,\min} = \frac{A}{\tan\theta} + \frac{D}{2}",
+        ],
+    },
+    "mechanical/P-705": {
+        "group": "pipe-supports",
+        "slug": "p-705-spring-hanger-variability",
+        "guidance": (
+            "Use this when a support point moves vertically with temperature and a rigid support would lift "
+            "off or overload. It tells you whether a variable spring is acceptable or a constant support is "
+            "needed, and gives the cold load to set the spring to."
+        ),
+        "formulas_latex": [
+            r"\Delta F = k\,\Delta",
+            r"V = \frac{\Delta F}{W_h}",
+            r"W_c = W_h \pm \Delta F",
+            r"k_{\max} = \frac{V_{\mathrm{allow}}\,W_h}{\Delta}",
+        ],
+    },
+    "mechanical/P-708": {
+        "group": "pipe-supports",
+        "slug": "p-708-expansion-joint-guides",
+        "guidance": (
+            "Use this to space the alignment guides on a line with an untied axial bellows, so the pipe does "
+            "not buckle under the pressure thrust. Check it at the test pressure, and also keep within the "
+            "ordinary weight span."
+        ),
+        "formulas_latex": [
+            r"I = \frac{\pi\left(D^4 - (D - 2t)^4\right)}{64}",
+            r"F = p\,A_e \pm k\,x",
+            r"L_{\max} = \pi\sqrt{\frac{E I}{n F}}",
+            r"L_1 = 4D,\quad L_2 = 14D",
+        ],
+    },
+    "mechanical/P-214": {
+        "group": "pressure-design",
+        "slug": "p-214-branch-reinforcement-area",
+        "guidance": (
+            "Use this when a branch pipe is welded straight into a header without a tee or a reinforced "
+            "outlet fitting. It tells you whether the opening needs a reinforcing pad and whether a given "
+            "pad is enough. A ratio of 1 or more passes."
+        ),
+        "formulas_latex": [
+            r"t = \frac{P D}{2 (S E W + P Y)}",
+            r"d_1 = \frac{D_b - 2 (T_b - c)}{\sin\beta}",
+            r"d_2 = \max\left(d_1,\; (T_b - c) + (T_h - c) + \frac{d_1}{2}\right) \le D_h",
+            r"L_4 = \min\left(2.5 (T_h - c),\; 2.5 (T_b - c) + T_r\right)",
+            r"A_1 = t_h\,d_1\,(2 - \sin\beta)",
+            r"A_2 = (2 d_2 - d_1)(T_h - t_h - c)",
+            r"A_3 = \frac{2 L_4 (T_b - t_b - c)}{\sin\beta}",
+            r"A_4 = \left(D_r - \frac{D_b}{\sin\beta}\right) T_r\,\frac{S_r}{S_h} + A_w",
+            r"A_2 + A_3 + A_4 \ge A_1",
+        ],
+    },
+    "mechanical/P-609": {
+        "group": "pipe-stress",
+        "slug": "p-609-b311-stress-equations",
+        "guidance": (
+            "Use this to check one point of a power piping system (boiler and steam lines under B31.1) once "
+            "you have the moments from a stress analysis. It covers the sustained, occasional and thermal "
+            "displacement checks in one go. For process piping under B31.3 use P-606 and P-605."
+        ),
+        "formulas_latex": [
+            r"S_L = \frac{P D_o}{4 t_n} + \frac{0.75\,i\,M_A}{Z} \le S_h",
+            r"S_O = S_L + \frac{0.75\,i\,M_B}{Z} \le k\,S_h",
+            r"S_E = \frac{i\,M_C}{Z} \le S_A + f (S_h - S_L)",
+            r"Z = \frac{\pi (D_o^4 - d^4)}{32 D_o}",
+        ],
+    },
+    "mechanical/P-610": {
+        "group": "pipe-stress",
+        "slug": "p-610-pipeline-stresses",
+        "guidance": (
+            "Use this for cross-country oil and gas pipelines. Choose restrained for buried pipe, where "
+            "temperature rise puts the pipe in compression, and unrestrained for above-ground runs free to "
+            "expand. Each stress is compared with a fraction of the pipe's yield strength."
+        ),
+        "formulas_latex": [
+            r"\sigma_h = \frac{P D}{2 t}",
+            r"\sigma_L = \nu\,\sigma_h - E\,\alpha\,(T_2 - T_1) + \frac{F_a}{A} \pm \frac{i M}{Z}",
+            r"\sigma_L = \frac{P D}{4 t} + \frac{F_a}{A} \pm \frac{i M}{Z}",
+            r"\sigma_{eq} = \max\left(|\sigma_h - \sigma_L|,\; |\sigma_h|,\; |\sigma_L|\right)",
+            r"\sigma_{vM} = \sqrt{\sigma_h^2 - \sigma_h \sigma_L + \sigma_L^2}",
+        ],
+    },
+    "mechanical/P-619": {
+        "group": "pipe-stress",
+        "slug": "p-619-equivalent-cycles-factor",
+        "guidance": (
+            "Use this when a line sees several kinds of thermal cycle, such as daily swings plus occasional "
+            "start-ups, to combine them into the equivalent cycle count and the factor f that B31.3 uses. Feed "
+            "f or N into P-604."
+        ),
+        "formulas_latex": [
+            r"r_i = \frac{S_i}{S_E}",
+            r"N = N_E + \sum r_i^5\,N_i",
+            r"f = 6\,N^{-0.2} \le f_m",
+        ],
+    },
+    "mechanical/P-626": {
+        "group": "pipe-stress",
+        "slug": "p-626-pipe-wind-load",
+        "guidance": (
+            "Use this for the sideways wind force on an exposed pipe, per metre and per span, for guide and "
+            "support loads and the occasional-load stress check. Take the design wind speed, the code factors "
+            "and the force coefficient from the wind code for the site."
+        ),
+        "formulas_latex": [
+            r"q = \frac{\rho\,V^2}{2}",
+            r"q_d = k\,q",
+            r"w = q_d\,C_f\,D",
+            r"F = w\,L",
+        ],
+    },
+    "mechanical/P-628": {
+        "group": "pipe-stress",
+        "slug": "p-628-span-natural-frequency",
+        "guidance": (
+            "Use this to screen a straight pipe span for vibration: it gives the first bending natural "
+            "frequency for the span, end condition and total weight per metre. Compare it with pump or "
+            "compressor frequencies and keep it away from them. Runs with elbows or heavy valves vibrate at "
+            "lower frequencies than this value."
+        ),
+        "formulas_latex": [
+            r"m = \frac{w}{g}",
+            r"f_n = \frac{\lambda^2}{2\pi L^2}\sqrt{\frac{E\,I}{m}}",
+            r"\lambda^2 = 9.8696\ \text{(simple)},\ 15.418\ \text{(fixed-pinned)},\ 22.373\ \text{(fixed)},\ 3.5160\ \text{(cantilever)}",
+        ],
+    },
+    "mechanical/P-701": {
+        "group": "pipe-supports",
+        "slug": "p-701-allowable-pipe-span",
+        "guidance": (
+            "Use this to space the supports of a straight horizontal pipe run. Give the total weight per metre "
+            "(pipe, contents and insulation), the bending stress you allow for weight and the sag you accept. "
+            "It returns the span by each limit and the smaller one. Put extra supports next to valves and "
+            "other heavy items, which this does not include."
+        ),
+        "formulas_latex": [
+            r"M = c_M\,w\,L^2;\quad \delta = \frac{c_\delta\,w\,L^4}{E\,I}",
+            r"L_S = \sqrt{\frac{S_b\,Z}{c_M\,w}}",
+            r"L_\delta = \left(\frac{\delta_{\mathrm{allow}}\,E\,I}{c_\delta\,w}\right)^{1/4}",
+            r"L = \min(L_S,\,L_\delta)",
+            r"(c_M,\,c_\delta) = \left(\tfrac{1}{8},\tfrac{5}{384}\right),\ \left(\tfrac{1}{10},\tfrac{3}{384}\right),\ "
+            r"\left(\tfrac{1}{12},\tfrac{1}{384}\right)",
+        ],
+    },
+    "mechanical/P-702": {
+        "group": "pipe-supports",
+        "slug": "p-702-support-spacing-table",
+        "guidance": (
+            "Use this for a quick support spacing of ordinary steel pipe or copper tube from the usual table, "
+            "by nominal size and service. With a run length it also gives the number of equal spans. For "
+            "thin-wall, heavy, hot or draining lines, or where valves sit in the span, calculate with P-701."
+        ),
+        "formulas_latex": [
+            r"L_{\max} = \text{table value for the size and service}",
+            r"n = \left\lceil \frac{L}{L_{\max}} \right\rceil;\quad \text{span} = \frac{L}{n}",
+        ],
+    },
+    "mechanical/P-703": {
+        "group": "pipe-supports",
+        "slug": "p-703-span-deflection-slope",
+        "guidance": (
+            "Use this to check the sag and weight stress of a pipe span of known length, and to find how much "
+            "slope a line needs so that the sag between supports does not trap liquid. Give the total weight "
+            "per metre. P-701 works the other way and gives the longest span for a stress and sag limit."
+        ),
+        "formulas_latex": [
+            r"\delta = c_\delta\,\frac{w\,L^4}{E\,I}",
+            r"\sigma_b = c_M\,\frac{w\,L^2}{Z}",
+            r"i_{\min} = c_i\,\frac{\delta}{L},\quad \Delta h_{\min} = i_{\min}\,L",
+            r"c_M,\ c_\delta,\ c_i = \tfrac{1}{8},\ \tfrac{5}{384},\ 3.2\ \text{(simple)};\quad \tfrac{1}{10},\ \tfrac{3}{384},\ 3.2\ \text{(continuous)};\quad \tfrac{1}{12},\ \tfrac{1}{384},\ 3.08\ \text{(fixed)}",
+        ],
+    },
+    "mechanical/P-704": {
+        "group": "pipe-supports",
+        "slug": "p-704-support-load-distribution",
+        "guidance": (
+            "Use this for the weight a single pipe support or hanger carries: half of each neighbouring span "
+            "plus its share of a valve or other heavy item. It is a weight-only estimate for cold or mildly "
+            "warm lines; hot lines with spring hangers need a stress analysis."
+        ),
+        "formulas_latex": [
+            r"R_w = k_c\,w\,\frac{L_1 + L_2}{2}",
+            r"R_P = P_1\left(1 - \frac{a_1}{L_1}\right) + P_2\left(1 - \frac{a_2}{L_2}\right)",
+            r"R = R_w + R_P",
+        ],
+    },
+    "mechanical/P-711": {
+        "group": "pipe-supports",
+        "slug": "p-711-thrust-block-sizing",
+        "guidance": (
+            "Use this for buried pipe with push-on or mechanical gasketed joints, to find the thrust at a bend, "
+            "tee or dead end and the bearing area of the concrete block that carries it into the soil. Use the "
+            "test pressure and the allowable bearing pressure from the geotechnical report."
+        ),
+        "formulas_latex": [
+            r"A = \frac{\pi D^2}{4}",
+            r"T = 2\,p\,A\,\sin\frac{\theta}{2} \quad \text{(bend)}",
+            r"T = p\,A \quad \text{(tee branch, dead end, closed valve)}",
+            r"A_b = \frac{SF\cdot T}{q_a}",
+            r"b = \frac{A_b}{h}",
+        ],
+    },
+    "mechanical/P-713": {
+        "group": "pipe-supports",
+        "slug": "p-713-buried-pipe-earth-load",
+        "guidance": (
+            "Use this for the weight of soil a buried pipe carries. The prism load is the usual choice for "
+            "flexible pipe; give the trench width and the friction product to also get the Marston trench "
+            "loads for rigid and flexible pipe. Add live loads separately."
+        ),
+        "formulas_latex": [
+            r"p_s = \gamma\,H",
+            r"W_p = \gamma\,H\,D",
+            r"C_d = \frac{1 - e^{-2 K\mu' H/B_d}}{2 K\mu'}",
+            r"W_d = C_d\,\gamma\,B_d^2",
+            r"W_c = C_d\,\gamma\,B_d\,D",
+        ],
+    },
+    "mechanical/P-714": {
+        "group": "pipe-supports",
+        "slug": "p-714-buried-pipe-live-load",
+        "guidance": (
+            "Use this for the extra pressure a wheel or other concentrated surface load puts on a buried pipe. "
+            "Take the wheel load and the impact factor from the governing highway or railway code. Feed the "
+            "pressure into P-715 together with the soil pressure from P-713."
+        ),
+        "formulas_latex": [
+            r"\sigma_z = \frac{3\,P\,H^3}{2\pi\,(r^2 + H^2)^{5/2}}",
+            r"p_L = F_i\,\sigma_z",
+            r"W_L = p_L\,D",
+        ],
+    },
+    "mechanical/P-715": {
+        "group": "pipe-supports",
+        "slug": "p-715-flexible-pipe-deflection",
+        "guidance": (
+            "Use this to predict how much a buried steel, ductile iron or plastic pipe ovalises under the soil "
+            "and traffic above it. The answer depends mostly on the modulus of soil reaction of the embedment, "
+            "so take that from the project specification. Get the soil pressure from P-713."
+        ),
+        "formulas_latex": [
+            r"I = \frac{t^3}{12}, \quad r = \frac{D - t}{2}",
+            r"W_s = p_s\,D, \quad W_L = p_L\,D",
+            r"\Delta x = \frac{(D_l\,W_s + W_L)\,K\,r^3}{E\,I + 0.061\,E'\,r^3}",
+            r"\frac{\Delta x}{D} \times 100\,\%",
+        ],
+    },
+    "mechanical/P-717": {
+        "group": "pipe-supports",
+        "slug": "p-717-virtual-anchor-length",
+        "guidance": (
+            "Use this where a buried line comes out of the ground or meets a flexible section, to find how far "
+            "back the soil friction holds the pipe and how much the end moves with temperature and pressure. "
+            "The friction coefficient is uncertain, so run a low and a high value."
+        ),
+        "formulas_latex": [
+            r"f = \mu\,(2\,\gamma\,D\,H + w_p)",
+            r"F = A\,\left(E\,\alpha\,\Delta T + (0.5 - \nu)\,\sigma_h\right), \quad \sigma_h = \frac{p\,D}{2\,t}",
+            r"L_a = \frac{F}{f}",
+            r"\delta = \frac{F\,L_a}{2\,A\,E}",
+        ],
+    },
+    "mechanical/P-719": {
+        "group": "pipe-supports",
+        "slug": "p-719-buried-pipe-buoyancy",
+        "guidance": (
+            "Use this to check that a buried pipe will not float when the ground is flooded, and to find the "
+            "cover or extra weight needed. Check the empty pipe. Give the submerged unit weight of the backfill "
+            "from the geotechnical report and the diameter over any coating."
+        ),
+        "formulas_latex": [
+            r"F_b = \rho_w\,g\,\frac{\pi D^2}{4}",
+            r"F_r = w_p + w_c + \gamma'\,D\,H",
+            r"SF = \frac{F_r}{F_b}",
+            r"H_{\min} = \frac{SF_{\mathrm{req}}\,F_b - w_p - w_c}{\gamma'\,D}",
+        ],
+    },
+    "mechanical/P-801": {
+        "group": "insulation",
+        "slug": "p-801-bare-pipe-heat-loss",
+        "guidance": (
+            "Use this for the heat lost by an uninsulated horizontal pipe whose surface temperature you know, "
+            "indoors or in wind. The emissivity of the surface must be given because radiation is often half "
+            "the loss. For an insulated pipe use P-802."
+        ),
+        "formulas_latex": [
+            r"T_f = \frac{T_s + T_a}{2};\quad Ra = \frac{g\,|T_s - T_a|\,D^3\,Pr}{T_f\,\nu^2};\quad Re = \frac{v\,D}{\nu}",
+            r"Nu_n = \left\{0.60 + \frac{0.387\,Ra^{1/6}}{\left[1 + (0.559/Pr)^{9/16}\right]^{8/27}}\right\}^2",
+            r"Nu_f = 0.3 + \frac{0.62\,Re^{1/2}\,Pr^{1/3}}{\left[1 + (0.4/Pr)^{2/3}\right]^{1/4}}"
+            r"\left[1 + \left(\frac{Re}{282000}\right)^{5/8}\right]^{4/5}",
+            r"h_c = \left(Nu_n^4 + Nu_f^4\right)^{1/4}\,\frac{k}{D}",
+            r"h_r = \varepsilon\,\sigma\,(T_s^2 + T_a^2)(T_s + T_a)",
+            r"q_l = \pi\,D\,(h_c + h_r)\,(T_s - T_a)",
+        ],
+    },
+    "mechanical/P-802": {
+        "group": "insulation",
+        "slug": "p-802-insulated-pipe-heat-loss",
+        "guidance": (
+            "Use this for the heat loss per metre and the outer surface temperature of an insulated pipe, hot "
+            "or cold, with one or two insulation layers. Give the conductivity at the mean insulation "
+            "temperature and the emissivity of the outer finish. Fittings, supports and wet insulation lose "
+            "extra heat that is not included."
+        ),
+        "formulas_latex": [
+            r"D_o = D + 2\,(s + s_2)",
+            r"R = \frac{\ln\!\left(\frac{D + 2s}{D}\right)}{2\pi k} + \frac{\ln\!\left(\frac{D_o}{D + 2s}\right)}{2\pi k_2}",
+            r"q_l = \frac{T_p - T_s}{R} = \pi\,D_o\,h\,(T_s - T_a)",
+            r"h = h_c + h_r \quad (\text{surface model of P-801 at } T_s)",
+            r"T_i = T_p - q_l\,\frac{\ln\!\left(\frac{D + 2s}{D}\right)}{2\pi k}",
+        ],
+    },
+    "mechanical/P-803": {
+        "group": "insulation",
+        "slug": "p-803-personnel-protection-insulation",
+        "guidance": (
+            "Use this for the insulation thickness that keeps the outside of a hot pipe cool enough to touch, "
+            "60 °C unless you give another limit. Use the highest air temperature and still air. Bright metal "
+            "cladding needs noticeably more thickness than a painted finish. Round the result up to a "
+            "commercial thickness."
+        ),
+        "formulas_latex": [
+            r"T_s(s) = T_{\mathrm{lim}},\quad D_o = D + 2s",
+            r"\frac{2\pi k\,(T_p - T_s)}{\ln(D_o/D)} = \pi\,D_o\,h\,(T_s - T_a)",
+            r"h = h_c + h_r \quad (\text{surface model of P-801 at } T_s)",
+        ],
+    },
+    "mechanical/P-804": {
+        "group": "insulation",
+        "slug": "p-804-condensation-control-thickness",
+        "guidance": (
+            "Use this for chilled water, refrigerant and other cold lines that must not sweat. Give the humid "
+            "design condition of the space (air temperature and relative humidity), the pipe temperature and "
+            "the insulation conductivity. It returns the dew point and the thickness that keeps the outer "
+            "surface above it; round up to a commercial thickness and keep the vapour barrier sealed."
+        ),
+        "formulas_latex": [
+            r"\gamma = \ln\frac{RH}{100} + \frac{17.625\,T_a}{243.04 + T_a},\quad T_d = \frac{243.04\,\gamma}{17.625 - \gamma}",
+            r"\text{find } s:\ T_s(s) = T_d + \Delta T_m,\quad D_o = D + 2s",
+            r"\frac{(T_s - T_p)\,2\pi k}{\ln(D_o/D)} = \pi D_o\,h\,(T_a - T_s)",
+            r"h = h_c + h_r",
+        ],
+    },
+    "mechanical/P-805": {
+        "group": "insulation",
+        "slug": "p-805-thickness-for-heat-loss",
+        "guidance": (
+            "Use this to size insulation from a heat loss limit, given per metre of pipe or per square metre of "
+            "surface as insulation standards do. Use the design wind speed. Compare with the burn-protection "
+            "(P-803) and condensation (P-804) thicknesses and use the largest."
+        ),
+        "formulas_latex": [
+            r"\text{Find } s:\ |q_l(s)| = q_{l,\mathrm{allow}} \ \text{or}\ \frac{|q_l(s)|}{\pi D_o} = q_{\mathrm{allow}}, \quad D_o = D + 2s",
+            r"q_l = \frac{2\pi k\,(T_p - T_s)}{\ln(D_o/D)} = \pi D_o\,h\,(T_s - T_a)",
+            r"h = h_c + h_r",
+        ],
+    },
+    "mechanical/P-808": {
+        "group": "insulation",
+        "slug": "p-808-fluid-temperature-drop",
+        "guidance": (
+            "Use this to find how much a liquid or gas cools (or a cold fluid warms) along an insulated line: "
+            "arrival temperature at the end of a transfer line, or the insulation needed to hold a temperature. "
+            "Give the mass flow and specific heat. Not for saturated steam, which condenses instead of cooling."
+        ),
+        "formulas_latex": [
+            r"T_{out} = T_a + (T_{in} - T_a)\,\exp\!\left(-\frac{U_l\,L}{\dot{m}\,c_p}\right)",
+            r"U_l = \frac{q_l}{T - T_a}\ \text{at}\ T = \frac{T_{in} + T_{out}}{2}",
+            r"Q = \dot{m}\,c_p\,(T_{in} - T_{out})",
+        ],
+    },
+    "mechanical/P-809": {
+        "group": "insulation",
+        "slug": "p-809-cooling-freezing-time",
+        "guidance": (
+            "Use this to find how long a shut-in line can stand before the liquid reaches a critical "
+            "temperature or starts to freeze solid, for frost protection and for deciding whether tracing is "
+            "needed. Use the lowest ambient temperature and the design wind. Small lines are the critical ones."
+        ),
+        "formulas_latex": [
+            r"C = \rho\,A_i\,c_p + \rho_p\,A_m\,c_{\mathrm{pipe}}",
+            r"U_l = \frac{q_l(T_m)}{T_m - T_a}, \quad T_m = \frac{T_i + T_f}{2}",
+            r"t_c = \frac{C}{U_l}\,\ln\frac{T_i - T_a}{T_f - T_a}",
+            r"t_{\mathrm{fr}} = \frac{f\,\rho\,A_i\,h_{fs}}{q_l(T_f)}",
+        ],
+    },
+    "mechanical/P-810": {
+        "group": "insulation",
+        "slug": "p-810-heat-tracing-power",
+        "guidance": (
+            "Use this for the watts per metre an electric heating cable must deliver to hold a line at "
+            "temperature in the coldest design weather. Give the design wind speed and a safety factor, and "
+            "the cable output at the maintain temperature to get the number of passes."
+        ),
+        "formulas_latex": [
+            r"q_l = q_l(T_m, T_a) \ \text{from the heat balance of P-802}",
+            r"P_d = SF\cdot q_l",
+            r"n = \left\lceil \frac{P_d}{P_h} \right\rceil, \quad P_{\mathrm{inst}} = n\,P_h",
+            r"P_{\mathrm{tot}} = P_{\mathrm{inst}}\,L",
+        ],
+    },
+    "mechanical/P-813": {
+        "group": "insulation",
+        "slug": "p-813-internal-convection-coefficient",
+        "guidance": (
+            "Use this when the film inside the pipe matters to a heat transfer calculation: gases, viscous "
+            "liquids, heat tracing, or heat exchange through the pipe wall. Give the fluid properties at the "
+            "bulk temperature. For water and other thin liquids in insulated lines the inside film is usually "
+            "negligible next to the insulation."
+        ),
+        "formulas_latex": [
+            r"Re = \frac{\rho\,v\,d}{\mu},\quad Pr = \frac{c_p\,\mu}{k}",
+            r"Nu = \frac{(f/8)\,(Re - 1000)\,Pr}{1 + 12.7\sqrt{f/8}\,\left(Pr^{2/3} - 1\right)}\quad (Re \ge 2300)",
+            r"f = \left(0.790\,\ln Re - 1.64\right)^{-2}",
+            r"Nu = 3.66\quad (Re < 2300)",
+            r"h_i = \frac{Nu\,k}{d}",
+        ],
+    },
+    "mechanical/P-901": {
+        "group": "pressure-relief",
+        "slug": "p-901-relief-valve-gas",
+        "guidance": (
+            "Use this for the orifice area a relief valve needs to pass a known gas or vapour relieving rate. "
+            "Give the absolute relieving pressure (set pressure plus overpressure plus atmospheric) and the gas "
+            "properties at the inlet. It decides between critical and subcritical flow from the back pressure. "
+            "Take the result to P-905 for the standard orifice. Use P-902 for steam."
+        ),
+        "formulas_latex": [
+            r"P_{cf} = P_1\left(\frac{2}{k+1}\right)^{k/(k-1)}",
+            r"A = \frac{W}{K_d\,K_b\,K_c\,P_1}\sqrt{\frac{Z\,R\,T}{k\,M}}\left(\frac{k+1}{2}\right)^{\frac{k+1}{2(k-1)}}"
+            r"\quad (P_2 \le P_{cf})",
+            r"A = \frac{W}{F_2\,K_d\,K_c}\sqrt{\frac{Z\,R\,T}{2\,M\,P_1\,(P_1 - P_2)}}\quad (P_2 > P_{cf})",
+            r"F_2 = \sqrt{\frac{k}{k-1}\,r^{2/k}\,\frac{1 - r^{(k-1)/k}}{1 - r}};\quad r = \frac{P_2}{P_1}",
+        ],
+    },
+    "mechanical/P-902": {
+        "group": "pressure-relief",
+        "slug": "p-902-relief-valve-steam",
+        "guidance": (
+            "Use this for the orifice area of a relief valve on steam. Give the absolute relieving pressure. "
+            "For superheated steam look up the superheat correction and enter it, otherwise the valve comes out "
+            "too small. Take the result to P-905 for the standard orifice."
+        ),
+        "formulas_latex": [
+            r"A = \frac{190.5\,W}{P_1\,K_d\,K_b\,K_c\,K_N\,K_{SH}}",
+            r"K_N = 1\ (P_1 \le 10339\ \mathrm{kPa});\quad K_N = \frac{0.02764\,P_1 - 1000}{0.03324\,P_1 - 1061}"
+            r"\ (P_1 \le 22057\ \mathrm{kPa})",
+        ],
+    },
+    "mechanical/P-903": {
+        "group": "pressure-relief",
+        "slug": "p-903-relief-valve-liquid",
+        "guidance": (
+            "Use this for the orifice area of a relief valve on a liquid that does not flash. Give the "
+            "relieving pressure and back pressure on the same basis. Add the viscosity for thick liquids to get "
+            "the viscosity correction. Take the result to P-905 for the standard orifice. For blocked-in "
+            "liquid heated from outside, get the rate from P-911 first."
+        ),
+        "formulas_latex": [
+            r"A = \frac{Q}{K_d\,K_w\,K_c\,K_v}\sqrt{\frac{\rho}{2\,(P_1 - P_2)}}",
+            r"Re = \frac{2\,\rho\,Q}{\mu\,\sqrt{\pi A}}",
+            r"K_v = \left(1 + \frac{170}{Re}\right)^{-1/2}",
+        ],
+    },
+    "mechanical/P-905": {
+        "group": "pressure-relief",
+        "slug": "p-905-relief-orifice-selection",
+        "guidance": (
+            "Use this after P-901, P-902 or P-903 to turn a required area into a standard relief valve orifice "
+            "letter (D to T). The letter is given in the note. If one valve is not enough, raise the number of "
+            "valves. The purchased valve must still be checked against the maker's certified capacity."
+        ),
+        "formulas_latex": [
+            r"A_o = \min\{A_{\mathrm{std}} : A_{\mathrm{std}} \ge A/n\}",
+        ],
+    },
+    "mechanical/P-909": {
+        "group": "pressure-relief",
+        "slug": "p-909-fire-relief-load",
+        "guidance": (
+            "Use this for the fire case of a vessel that holds liquid: the heat a pool fire puts into the "
+            "wetted surface and the vapour rate the relief valve must pass. Give the wetted area up to 7.6 m "
+            "above grade and say whether drainage and firefighting are adequate. Size the valve with P-901 "
+            "using the relief rate."
+        ),
+        "formulas_latex": [
+            r"Q = C\,F\,A_w^{0.82};\quad C = 43200\ \text{or}\ 70900\ \mathrm{W/m^{1.64}}",
+            r"W = \frac{Q}{\lambda}",
+        ],
+    },
+    "mechanical/P-911": {
+        "group": "pressure-relief",
+        "slug": "p-911-thermal-relief-rate",
+        "guidance": (
+            "Use this for a pipe or vessel that can be blocked in full of liquid and then warmed by the sun, "
+            "heat tracing or a hot stream. It gives the small volume rate that must be relieved to stop the "
+            "pressure rising. Size the valve with P-903."
+        ),
+        "formulas_latex": [
+            r"q = \frac{\alpha_v\,\Phi}{\rho\,c_p}",
+            r"\frac{dT}{dt} = \frac{\Phi}{\rho\,c_p\,V}",
+        ],
+    },
+    "mechanical/P-913": {
+        "group": "pressure-relief",
+        "slug": "p-913-relief-inlet-loss",
+        "guidance": (
+            "Use this to check the line between a vessel and its relief valve against the 3 % inlet loss rule. "
+            "Use the valve's rated capacity, not the required rate, and add up the entrance, pipe friction and "
+            "fittings into one resistance coefficient."
+        ),
+        "formulas_latex": [
+            r"v = \frac{W}{\rho\,\pi d^2/4}",
+            r"\Delta p_{\mathrm{in}} = K\,\frac{\rho\,v^2}{2}",
+            r"x = 100\,\frac{\Delta p_{\mathrm{in}}}{P_{\mathrm{set}}}",
+            r"K_{\max} = K\,\frac{\Delta p_{\mathrm{allow}}}{\Delta p_{\mathrm{in}}}",
+        ],
+    },
+    "mechanical/P-908": {
+        "group": "pressure-relief",
+        "slug": "p-908-rupture-disk-sizing",
+        "guidance": (
+            "Use this for a rupture disk that vents straight to atmosphere through a short, full-size pipe. "
+            "Compare the area with the maker's minimum net flow area. For a disk in a longer line or feeding "
+            "a header, the whole line must be sized by the flow resistance method instead."
+        ),
+        "formulas_latex": [
+            r"A = \frac{W}{K_d P_1}\sqrt{\frac{Z R T}{k M}}\left(\frac{k+1}{2}\right)^{\frac{k+1}{2(k-1)}}",
+            r"A = \frac{W}{K_d F_2}\sqrt{\frac{Z R T}{2 M P_1 (P_1 - P_2)}}",
+            r"A = \frac{Q}{K_d}\sqrt{\frac{\rho}{2 (P_1 - P_2)}}",
+            r"d = \sqrt{\frac{4A}{\pi}}",
+        ],
+    },
+    "mechanical/P-910": {
+        "group": "pressure-relief",
+        "slug": "p-910-fire-relief-gas-vessel",
+        "guidance": (
+            "Use this for the fire case of a vessel with no liquid inside, such as a gas receiver or a "
+            "vapour-filled drum. Then size the valve with P-901 at the relieving temperature. Remember that "
+            "a relief valve alone does not protect a dry wall from overheating."
+        ),
+        "formulas_latex": [
+            r"T_1 = T_n\,\frac{P_1}{P_n}",
+            r"W = 0.2772\sqrt{M P_1}\;\frac{A_s (T_w - T_1)^{1.25}}{T_1^{1.1506}}",
+        ],
+    },
+    "mechanical/P-914": {
+        "group": "pressure-relief",
+        "slug": "p-914-relief-outlet-back-pressure",
+        "guidance": (
+            "Use this to check a relief valve tail pipe: it gives the back pressure the flow builds up at the "
+            "valve outlet. Enter the valve's rated capacity, not the required load. Above 10 % of set "
+            "pressure a conventional valve can chatter or lose capacity."
+        ),
+        "formulas_latex": [
+            r"G = \frac{4W}{\pi D^2}",
+            r"p_2 = \max\left(p_a,\; G\sqrt{\frac{Z R T}{M}}\right)",
+            r"p_1^2 - p_2^2 = G^2\,\frac{Z R T}{M}\left(\frac{f L}{D} + \Sigma K + 2\ln\frac{p_1}{p_2}\right)",
+            r"\Delta p_b = p_1 - p_a",
+            r"\mathrm{Ma} = \frac{G}{p}\sqrt{\frac{Z R T}{k M}}",
+        ],
+    },
+    "mechanical/P-915": {
+        "group": "pressure-relief",
+        "slug": "p-915-relief-reaction-force",
+        "guidance": (
+            "Use this for the thrust on a relief valve and its supports when it discharges gas or vapour "
+            "straight to atmosphere. Give the diameter at the point of discharge and the valve's rated "
+            "capacity. The design force includes a dynamic load factor for the sudden opening."
+        ),
+        "formulas_latex": [
+            r"F = W\,v_e + (p_e - p_{\mathrm{atm}})\,A",
+            r"v_e = \sqrt{\frac{2\,k\,R\,T_0}{(k + 1)\,M}}, \quad p_e = \frac{W}{A}\sqrt{\frac{2\,R\,T_0}{k\,(k + 1)\,M}} \quad \text{(sonic exit)}",
+            r"\frac{W}{A} = \frac{p_{\mathrm{atm}}\,M\,v_e}{R\,T_e}, \quad T_e = T_0 - \frac{v_e^2\,(k - 1)\,M}{2\,k\,R} \quad \text{(subsonic exit)}",
+            r"F_d = DLF\cdot F",
         ],
     },
 }

@@ -1,0 +1,85 @@
+calculation: mechanical/P-606
+cases:
+  - id: P-606-V1
+    title: Pressure only on a corroded NPS 6 schedule 40 pipe
+    kind: hand_calculation
+    source: >-
+      Wall = 7.11 - 1.5 = 5.61 mm, d = 157.08 mm. A_i = π/4 x 157.08² = 19,379 mm²;
+      A_m = π/4 x (168.3² - 157.08²) = 2867.3 mm². S_L = 5 x 19,379/2867.3 = 33.793 MPa.
+    inputs:
+      pressure: {value: 5, unit: MPa}
+      outside_diameter: {value: 168.3, unit: mm}
+      nominal_thickness: {value: 7.11, unit: mm}
+      allowances: {value: 1.5, unit: mm}
+      allowable_stress_hot: {value: 130, unit: MPa}
+    expect:
+      results:
+        longitudinal_stress: {value: 33.793, unit: MPa, rel_tol: 1.0e-4}
+        stress_ratio: {value: 0.25995, unit: "1", rel_tol: 1.0e-4}
+  - id: P-606-V2
+    title: Pressure plus weight moment at an elbow
+    kind: hand_calculation
+    source: >-
+      Corroded section modulus Z = π x (168.3⁴ - 157.08⁴)/(32 x 168.3) = 112.87 cm³. I_i = 0.75 x 2.27 = 1.7025.
+      S_b = 1.7025 x 6000/112.87e-6 = 90.50 MPa. S_L = 33.793 + 90.50 = 124.30 MPa, 95.6 % of S_h = 130 MPa.
+    inputs:
+      pressure: {value: 5, unit: MPa}
+      outside_diameter: {value: 168.3, unit: mm}
+      nominal_thickness: {value: 7.11, unit: mm}
+      allowances: {value: 1.5, unit: mm}
+      allowable_stress_hot: {value: 130, unit: MPa}
+      in_plane_moment: {value: 6000, unit: N*m}
+      in_plane_sif: 2.27
+    expect:
+      results:
+        bending_stress: {value: 90.50, unit: MPa, rel_tol: 2.0e-4}
+        longitudinal_stress: {value: 124.30, unit: MPa, rel_tol: 2.0e-4}
+  - id: P-606-V3
+    title: Occasional case with the 1.33 limit
+    kind: hand_calculation
+    source: >-
+      The same point with a wind moment bringing the total to 9000 N·m: S_b = 1.7025 x 9000/112.87e-6 = 135.76 MPa,
+      S_L = 169.55 MPa. Limit 1.33 x 130 = 172.9 MPa; ratio 0.9806.
+    inputs:
+      pressure: {value: 5, unit: MPa}
+      outside_diameter: {value: 168.3, unit: mm}
+      nominal_thickness: {value: 7.11, unit: mm}
+      allowances: {value: 1.5, unit: mm}
+      allowable_stress_hot: {value: 130, unit: MPa}
+      in_plane_moment: {value: 9000, unit: N*m}
+      in_plane_sif: 2.27
+      load_case: occasional
+    expect:
+      results:
+        allowable_stress: {value: 172.9, unit: MPa, rel_tol: 1.0e-9}
+        longitudinal_stress: {value: 169.55, unit: MPa, rel_tol: 2.0e-4}
+        stress_ratio: {value: 0.9806, unit: "1", rel_tol: 5.0e-4}
+  - id: P-606-B1
+    title: Low stress intensification factor, index floor of 1
+    kind: boundary
+    source: >-
+      With i = 1.2 the index 0.75 x 1.2 = 0.9 is raised to 1: S_b = 14,000/112.87e-6 = 124.04 MPa;
+      S_L = 33.793 + 124.04 = 157.83 MPa, above S_h = 130 MPa.
+    inputs:
+      pressure: {value: 5, unit: MPa}
+      outside_diameter: {value: 168.3, unit: mm}
+      nominal_thickness: {value: 7.11, unit: mm}
+      allowances: {value: 1.5, unit: mm}
+      allowable_stress_hot: {value: 130, unit: MPa}
+      in_plane_moment: {value: 14000, unit: N*m}
+      in_plane_sif: 1.2
+    expect:
+      warnings: [exceeds_allowable]
+      results:
+        longitudinal_stress: {value: 157.83, unit: MPa, rel_tol: 2.0e-4}
+  - id: P-606-R1
+    title: Allowances larger than the wall
+    kind: reject
+    source: "A 7.11 mm wall less 8 mm of allowances leaves nothing."
+    inputs:
+      pressure: {value: 5, unit: MPa}
+      outside_diameter: {value: 168.3, unit: mm}
+      nominal_thickness: {value: 7.11, unit: mm}
+      allowances: {value: 8, unit: mm}
+      allowable_stress_hot: {value: 130, unit: MPa}
+    expect_error: out_of_scope

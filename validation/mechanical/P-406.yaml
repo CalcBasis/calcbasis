@@ -1,0 +1,111 @@
+calculation: mechanical/P-406
+cases:
+  - id: P-406-P1
+    title: Mach 0.2 to Mach 0.5 against the k = 1.4 Fanno table
+    kind: published
+    source: >-
+      Fanno-line tables for k = 1.4 in compressible flow texts give f·L*/d = 14.533, p/p* = 5.4554 and
+      T/T* = 1.1905 at Mach 0.2, and 1.0691, 2.1381 and 1.1429 at Mach 0.5 (values quoted from general
+      knowledge of those tables). A resistance of 14.533 - 1.0691 = 13.464 therefore takes the flow from Mach
+      0.2 to Mach 0.5 with p_2/p_1 = 0.39192 and T_2/T_1 = 0.96000. Air at 300 K (26.85 °C), 500 kPa in a
+      100 mm bore: sonic speed 347.24 m/s, density 5.8054 kg/m³, Mach 0.2 is 3.1665 kg/s. The resistance is
+      given as ΣK with a negligible length. Expected outlet 195.96 kPa and 288.0 K (14.85 °C).
+    inputs:
+      inside_diameter: 100 mm
+      length: 0.001 mm
+      roughness: 0 mm
+      inlet_pressure: 500 kPa
+      temperature: {value: 26.85, unit: degC}
+      molar_mass: 28.9647 g/mol
+      heat_capacity_ratio: "1.4"
+      dynamic_viscosity: 0.0185 mPa*s
+      fittings_k: "13.4642"
+      mass_flow: 3.16648 kg/s
+    expect:
+      results:
+        inlet_mach: {value: 0.2, unit: "1", rel_tol: 2.0e-4}
+        outlet_mach: {value: 0.5, unit: "1", rel_tol: 1.0e-3}
+        outlet_pressure: {value: 195.96, unit: kPa, rel_tol: 1.0e-3}
+        outlet_temperature: {value: 14.85, unit: degC, abs_tol: 0.05}
+  - id: P-406-V1
+    title: Compressed air line, 30 m of 2 in Sch 40 at 1 kg/s
+    kind: hand_calculation
+    source: >-
+      A = 2.1648e-3 m², G = 461.94 kg/(m²·s). Z·R·T/M = 8.314463 x 293.15/0.02896 = 84164 J/kg; sonic speed
+      sqrt(1.4 x 84164) = 343.26 m/s; Ma_1 = 461.94 x 84164/(700000 x 343.26) = 0.16181. Re = 461.94 x
+      0.0525/1.82e-5 = 1.3325e6, Colebrook f = 0.01937; f·L/d = 11.07. F(Ma_1) = 22.33; F(Ma_2) = 11.26 gives
+      Ma_2 = 0.2126. T_2/T_1 = 2.010473/2.018080 = 0.99623 (18.90 °C); p_2 = 700 x (0.16181/0.2126) x
+      sqrt(0.99623) = 531.8 kPa.
+    inputs:
+      inside_diameter: 52.5 mm
+      length: 30 m
+      roughness: 0.046 mm
+      inlet_pressure: 700 kPa
+      temperature: {value: 20, unit: degC}
+      molar_mass: 28.96 g/mol
+      heat_capacity_ratio: "1.4"
+      dynamic_viscosity: 0.0182 mPa*s
+      mass_flow: 1.0 kg/s
+    expect:
+      results:
+        inlet_mach: {value: 0.16181, unit: "1", rel_tol: 1.0e-4}
+        outlet_mach: {value: 0.2126, unit: "1", rel_tol: 1.0e-3}
+        outlet_pressure: {value: 531.76, unit: kPa, rel_tol: 1.0e-3}
+        outlet_temperature: {value: 18.895, unit: degC, abs_tol: 0.02}
+  - id: P-406-C1
+    title: Same line by the isothermal calculation
+    kind: cross_check
+    source: >-
+      mechanical/P-405 gives 531.30 kPa for the same line at constant temperature. At Mach 0.2 the adiabatic
+      and isothermal results differ by less than 0.1 %, as expected.
+    inputs:
+      inside_diameter: 52.5 mm
+      length: 30 m
+      roughness: 0.046 mm
+      inlet_pressure: 700 kPa
+      temperature: {value: 20, unit: degC}
+      molar_mass: 28.96 g/mol
+      heat_capacity_ratio: "1.4"
+      dynamic_viscosity: 0.0182 mPa*s
+      mass_flow: 1.0 kg/s
+    expect:
+      results:
+        outlet_pressure: {value: 531.30, unit: kPa, rel_tol: 2.0e-3}
+  - id: P-406-B1
+    title: Discharge to atmosphere chokes at the pipe end
+    kind: boundary
+    source: >-
+      With 101.325 kPa back pressure the line chokes: outlet Mach 1, pipe-end pressure 144.6 kPa, above the
+      back pressure. T_2/T_1 = (2 + 0.4 x 0.2251²)/2.4 = 0.84178, so T_2 = 246.77 K = -26.38 °C.
+    inputs:
+      inside_diameter: 52.5 mm
+      length: 30 m
+      roughness: 0.046 mm
+      inlet_pressure: 700 kPa
+      temperature: {value: 20, unit: degC}
+      molar_mass: 28.96 g/mol
+      heat_capacity_ratio: "1.4"
+      dynamic_viscosity: 0.0182 mPa*s
+      outlet_pressure: 101.325 kPa
+    expect:
+      results:
+        choked: {value: 1.0, unit: "1", rel_tol: 1.0e-9}
+        outlet_mach: {value: 1.0, unit: "1", rel_tol: 1.0e-4}
+        mass_flow: {value: 1.3912, unit: kg/s, rel_tol: 1.0e-3}
+        outlet_temperature: {value: -26.38, unit: degC, abs_tol: 0.05}
+      warnings: [choked_flow]
+  - id: P-406-R1
+    title: Flow above the choking flow is refused
+    kind: reject
+    source: "The line chokes at 1.39 kg/s; 3 kg/s cannot pass from 700 kPa."
+    inputs:
+      inside_diameter: 52.5 mm
+      length: 30 m
+      roughness: 0.046 mm
+      inlet_pressure: 700 kPa
+      temperature: {value: 20, unit: degC}
+      molar_mass: 28.96 g/mol
+      heat_capacity_ratio: "1.4"
+      dynamic_viscosity: 0.0182 mPa*s
+      mass_flow: 3.0 kg/s
+    expect_error: out_of_scope

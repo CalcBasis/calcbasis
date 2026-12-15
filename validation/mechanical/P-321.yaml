@@ -1,0 +1,79 @@
+calculation: mechanical/P-321
+cases:
+  - id: P-321-V1
+    title: A 4 inch section followed by a 3 inch section
+    kind: hand_calculation
+    source: >-
+      π²·g = 96.7878. Pipe 1: f·L/d + K = 0.018 x 200/0.1023 + 2 = 37.191; r_1 = 8 x 37.191/(96.7878 x 0.1023⁴)
+      = 28,067 s²/m⁵. Pipe 2: 0.019 x 150/0.0779 = 36.585; r_2 = 8 x 36.585/(96.7878 x 0.0779⁴) = 82,116 s²/m⁵.
+      Series: r = 110,183; Q = 60/3600 = 0.016667 m³/s; h = 110,183 x 0.016667² = 30.606 m
+      (7.796 m + 22.810 m). Pressure drop = 998.2 x 9.80665 x 30.606 = 299.61 kPa.
+      Equivalent 4 inch length = 110,183 x 96.7878 x 0.1023⁵/(8 x 0.018) = 829.76 m.
+      Highest velocity, in the 3 inch pipe: 0.016667/(π/4 x 0.0779²) = 3.497 m/s.
+    inputs:
+      pipes:
+        - {inside_diameter: "102.3 mm", length: "200 m", friction_factor: "0.018", fittings_k: "2"}
+        - {inside_diameter: "77.9 mm", length: "150 m", friction_factor: "0.019", fittings_k: "0"}
+      arrangement: series
+      volumetric_flow: {value: 60, unit: m**3/h}
+      density: {value: 998.2, unit: kg/m**3}
+    expect:
+      warnings: [section_losses]
+      results:
+        head_loss: {value: 30.606, unit: m, rel_tol: 1.0e-4}
+        pressure_drop: {value: 299.61, unit: kPa, rel_tol: 1.0e-4}
+        equivalent_length: {value: 829.76, unit: m, rel_tol: 1.0e-4}
+        highest_velocity: {value: 3.497, unit: m/s, rel_tol: 2.0e-4}
+        equivalent_resistance: {value: 110183, unit: s**2/m**5, rel_tol: 1.0e-5}
+  - id: P-321-V2
+    title: The same two pipes side by side
+    kind: hand_calculation
+    source: >-
+      1/√r_1 = 1/√28,067 = 0.0059690; 1/√r_2 = 1/√82,116 = 0.0034897; sum 0.0094587, r = 11,177.4 s²/m⁵.
+      h = 11,177.4 x 0.016667² = 3.1048 m. Shares: 0.0059690/0.0094587 = 0.63106 (37.864 m³/h) and 0.36894.
+      Check: r_1 x (0.63106 x 0.016667)² = 3.105 m. Equivalent 4 inch length = 84.17 m.
+    inputs:
+      pipes:
+        - {inside_diameter: "102.3 mm", length: "200 m", friction_factor: "0.018", fittings_k: "2"}
+        - {inside_diameter: "77.9 mm", length: "150 m", friction_factor: "0.019", fittings_k: "0"}
+      arrangement: parallel
+      volumetric_flow: {value: 60, unit: m**3/h}
+      density: {value: 998.2, unit: kg/m**3}
+    expect:
+      warnings: [branch_flows]
+      results:
+        head_loss: {value: 3.1048, unit: m, rel_tol: 1.0e-4}
+        pressure_drop: {value: 30.393, unit: kPa, rel_tol: 1.0e-4}
+        largest_branch_share: {value: 0.63106, unit: "1", rel_tol: 1.0e-4}
+        smallest_branch_share: {value: 0.36894, unit: "1", rel_tol: 1.0e-4}
+        first_pipe_flow: {value: 37.864, unit: m**3/h, rel_tol: 1.0e-4}
+        equivalent_length: {value: 84.17, unit: m, rel_tol: 2.0e-4}
+  - id: P-321-B1
+    title: Two identical branches share the flow equally and carry a quarter of the head loss
+    kind: boundary
+    source: >-
+      Two equal pipes in parallel each carry half the flow, so the head loss is a quarter of that of one pipe
+      at the full flow: r = r_1/4 = 28,067/4 = 7016.8 s²/m⁵, h = 7016.8 x 0.016667² = 1.9491 m; the equivalent
+      length of the same size is 37.191 x 0.1023/0.018/4 = 52.84 m.
+    inputs:
+      pipes:
+        - {inside_diameter: "102.3 mm", length: "200 m", friction_factor: "0.018", fittings_k: "2"}
+        - {inside_diameter: "102.3 mm", length: "200 m", friction_factor: "0.018", fittings_k: "2"}
+      arrangement: parallel
+      volumetric_flow: {value: 60, unit: m**3/h}
+    expect:
+      warnings: [branch_flows]
+      results:
+        head_loss: {value: 1.9491, unit: m, rel_tol: 2.0e-4}
+        largest_branch_share: {value: 0.5, unit: "1", rel_tol: 1.0e-12}
+        equivalent_length: {value: 52.84, unit: m, rel_tol: 2.0e-4}
+  - id: P-321-R1
+    title: A single pipe is refused
+    kind: reject
+    source: "Series and parallel arrangements need at least two pipes; one pipe is mechanical/P-304."
+    inputs:
+      pipes:
+        - {inside_diameter: "102.3 mm", length: "200 m", friction_factor: "0.018", fittings_k: "2"}
+      arrangement: series
+      volumetric_flow: {value: 60, unit: m**3/h}
+    expect_error: invalid_value

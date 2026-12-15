@@ -1,0 +1,59 @@
+calculation: mechanical/P-810
+cases:
+  - id: P-810-V1
+    title: Frost protection of a 2 inch line at 5 °C in air at −20 °C and 5 m/s wind
+    kind: hand_calculation
+    source: >-
+      mechanical/P-802 gives a loss of 10.0125 W/m for this pipe (25 mm of 0.04 W/(m·K) insulation, ε = 0.9).
+      With a safety factor of 1.2 the design power is 12.0150 W/m. A 10 W/m cable needs ceil(12.015/10) = 2
+      passes, 20 W/m installed, and 20 x 120 = 2400 W = 2.4 kW for 120 m.
+    inputs:
+      outside_diameter: {value: 60.3, unit: mm}
+      maintain_temperature: {value: 5, unit: degC}
+      insulation_thickness: {value: 25, unit: mm}
+      insulation_conductivity: {value: 0.04, unit: W/(m*K)}
+      ambient_temperature: {value: -20, unit: degC}
+      emissivity: {value: 0.9, unit: "1"}
+      wind_speed: {value: 5, unit: m/s}
+      safety_factor: {value: 1.2, unit: "1"}
+      heater_output: {value: 10, unit: W/m}
+      length: {value: 120, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        heat_loss_per_length: {value: 10.0125, unit: W/m, rel_tol: 1.0e-5}
+        design_power_per_length: {value: 12.0150, unit: W/m, rel_tol: 1.0e-5}
+        tracer_passes: {value: 2, unit: "1", abs_tol: 1.0e-12}
+        installed_power_per_length: {value: 20, unit: W/m, rel_tol: 1.0e-12}
+        total_power: {value: 2.4, unit: kW, rel_tol: 1.0e-12}
+  - id: P-810-B1
+    title: Ambient warmer than the maintain temperature
+    kind: boundary
+    source: In still air at 20 °C a line held at 5 °C gains heat (−5.381 W/m), so no heating power is needed.
+    inputs:
+      outside_diameter: {value: 60.3, unit: mm}
+      maintain_temperature: {value: 5, unit: degC}
+      insulation_thickness: {value: 25, unit: mm}
+      insulation_conductivity: {value: 0.04, unit: W/(m*K)}
+      ambient_temperature: {value: 20, unit: degC}
+      emissivity: {value: 0.9, unit: "1"}
+      safety_factor: {value: 1.2, unit: "1"}
+    expect:
+      warnings: [no_heating_needed]
+      results:
+        design_power_per_length: {value: 0, unit: W/m, abs_tol: 1.0e-12}
+        heat_loss_per_length: {value: -5.38104, unit: W/m, rel_tol: 1.0e-5}
+  - id: P-810-R1
+    title: Safety factor below 1
+    kind: reject
+    source: A margin cannot reduce the calculated loss; the factor is limited to 1.0 to 2.0.
+    inputs:
+      outside_diameter: {value: 60.3, unit: mm}
+      maintain_temperature: {value: 5, unit: degC}
+      insulation_thickness: {value: 25, unit: mm}
+      insulation_conductivity: {value: 0.04, unit: W/(m*K)}
+      ambient_temperature: {value: -20, unit: degC}
+      emissivity: {value: 0.9, unit: "1"}
+      wind_speed: {value: 5, unit: m/s}
+      safety_factor: {value: 0.9, unit: "1"}
+    expect_error: out_of_scope

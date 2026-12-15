@@ -1,0 +1,87 @@
+calculation: mechanical/P-413
+cases:
+  - id: P-413-V1
+    title: Air at 600 kPa absolute through a 50 mm plate, 30 kPa differential
+    kind: hand_calculation
+    source: >-
+      d = 102.26 mm, d_o = 50 mm, β = 0.488950. ρ₁ = 600 000 x 0.02896/(8.314463 x 293.15) = 7.12895 kg/m³.
+      p₂/p₁ = 0.95: ε = 1 − (0.351 + 0.256β⁴ + 0.93β⁸)·(1 − 0.95^(1/1.4)) = 0.986737. With C = 0.603284 (flange
+      tappings, from the coefficient equation at the solved Reynolds number):
+      q_m = 0.603284/√(1 − β⁴) x 0.986737 x (π/4) x 0.05² x √(2 x 30000 x 7.12895) = 0.787267 kg/s,
+      Re_D = 4·q_m/(π·d·μ) = 538 586 with μ = 0.0182 mPa·s.
+    inputs:
+      inside_diameter: {value: 102.26, unit: mm}
+      orifice_diameter: {value: 50, unit: mm}
+      upstream_pressure: {value: 600, unit: kPa}
+      differential_pressure: {value: 30, unit: kPa}
+      temperature: {value: 20, unit: degC}
+      molar_mass: {value: 28.96, unit: g/mol}
+      heat_capacity_ratio: {value: 1.4, unit: "1"}
+      dynamic_viscosity: {value: 0.0182, unit: mPa*s}
+      tappings: flange
+    expect:
+      no_warnings: true
+      results:
+        mass_flow: {value: 0.787267, unit: kg/s, rel_tol: 1.0e-5}
+        expansibility_factor: {value: 0.986737, unit: "1", rel_tol: 2.0e-6}
+        upstream_density: {value: 7.12895, unit: kg/m**3, rel_tol: 1.0e-5}
+        pressure_ratio: {value: 0.95, unit: "1", rel_tol: 1.0e-9}
+  - id: P-413-C1
+    title: Same case against the fluids library
+    kind: cross_check
+    source: >-
+      fluids (MIT) differential_pressure_meter_solver(D=0.10226, D2=0.05, P1=600e3, P2=570e3, rho=7.1289526,
+      mu=1.82e-5, k=1.4, meter_type='ISO 5167 orifice', taps='flange') returns 0.78726662 kg/s;
+      orifice_expansibility gives 0.98673710 and C_Reader_Harris_Gallagher 0.60328437.
+    inputs:
+      inside_diameter: {value: 102.26, unit: mm}
+      orifice_diameter: {value: 50, unit: mm}
+      upstream_pressure: {value: 600, unit: kPa}
+      differential_pressure: {value: 30, unit: kPa}
+      temperature: {value: 20, unit: degC}
+      molar_mass: {value: 28.96, unit: g/mol}
+      heat_capacity_ratio: {value: 1.4, unit: "1"}
+      dynamic_viscosity: {value: 0.0182, unit: mPa*s}
+      tappings: flange
+    expect:
+      no_warnings: true
+      results:
+        mass_flow: {value: 0.78726662, unit: kg/s, rel_tol: 1.0e-7}
+        expansibility_factor: {value: 0.98673710, unit: "1", rel_tol: 1.0e-7}
+        discharge_coefficient: {value: 0.60328437, unit: "1", rel_tol: 1.0e-7}
+  - id: P-413-B1
+    title: Pressure ratio 0.6, below the range of the expansibility equation
+    kind: boundary
+    source: >-
+      Same plate with a 240 kPa differential: p₂/p₁ = 0.6, ε = 0.887291. The same fluids call with P2=360e3
+      returns 2.0000001 kg/s. The equation is stated for ratios of 0.75 and above, so the warning is expected.
+    inputs:
+      inside_diameter: {value: 102.26, unit: mm}
+      orifice_diameter: {value: 50, unit: mm}
+      upstream_pressure: {value: 600, unit: kPa}
+      differential_pressure: {value: 240, unit: kPa}
+      temperature: {value: 20, unit: degC}
+      molar_mass: {value: 28.96, unit: g/mol}
+      heat_capacity_ratio: {value: 1.4, unit: "1"}
+      dynamic_viscosity: {value: 0.0182, unit: mPa*s}
+      tappings: flange
+    expect:
+      warnings: [pressure_ratio_below_expansibility_range]
+      results:
+        mass_flow: {value: 2.0000001, unit: kg/s, rel_tol: 1.0e-6}
+        expansibility_factor: {value: 0.887291, unit: "1", rel_tol: 2.0e-6}
+  - id: P-413-R1
+    title: Differential larger than the absolute upstream pressure
+    kind: reject
+    source: A 700 kPa differential cannot exist below a 600 kPa absolute upstream pressure.
+    inputs:
+      inside_diameter: {value: 102.26, unit: mm}
+      orifice_diameter: {value: 50, unit: mm}
+      upstream_pressure: {value: 600, unit: kPa}
+      differential_pressure: {value: 700, unit: kPa}
+      temperature: {value: 20, unit: degC}
+      molar_mass: {value: 28.96, unit: g/mol}
+      heat_capacity_ratio: {value: 1.4, unit: "1"}
+      dynamic_viscosity: {value: 0.0182, unit: mPa*s}
+      tappings: flange
+    expect_error: invalid_value

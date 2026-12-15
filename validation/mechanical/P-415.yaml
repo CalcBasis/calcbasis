@@ -1,0 +1,58 @@
+calculation: mechanical/P-415
+cases:
+  - id: P-415-V1
+    title: Saturated condensate from 10 bar gauge to 0.5 bar gauge
+    kind: hand_calculation
+    source: >-
+      Enthalpy balance by hand with steam table values taken from the 'iapws' package: h_f at 1101.325 kPa abs = 781.434 kJ/kg; at 151.325 kPa abs h_f = 468.200 and
+      h_fg = 2225.312 kJ/kg. x = (781.434 - 468.200)/2225.312 = 14.076 %. For 2000 kg/h: 281.52 kg/h of flash
+      steam (323.71 m³/h) and 1718.48 kg/h of condensate at 111.61 °C. Steam trap tables give about 14 % for
+      this let-down.
+    inputs:
+      upstream_pressure: {value: 1101.325, unit: kPa}
+      flash_pressure: {value: 151.325, unit: kPa}
+      condensate_flow: {value: 2000, unit: kg/h}
+    expect:
+      no_warnings: true
+      results:
+        flash_fraction: {value: 14.0759902, unit: percent, rel_tol: 1.0e-6}
+        flash_steam_flow: {value: 281.519803, unit: kg/h, rel_tol: 1.0e-6}
+        remaining_condensate_flow: {value: 1718.48020, unit: kg/h, rel_tol: 1.0e-6}
+        flash_steam_volume_flow: {value: 323.707871, unit: m**3/h, rel_tol: 1.0e-6}
+        flash_temperature: {value: 111.614199, unit: degC, abs_tol: 1.0e-4}
+        upstream_enthalpy: {value: 781.434477, unit: kJ/kg, rel_tol: 1.0e-7}
+  - id: P-415-V2
+    title: Subcooled condensate at 150 °C
+    kind: cross_check
+    source: >-
+      Water at 150 °C and 1101.325 kPa has h = 632.638 kJ/kg ('iapws' package, region 1), so
+      x = (632.638 - 468.200)/2225.312 = 7.389 %.
+    inputs:
+      upstream_pressure: {value: 1101.325, unit: kPa}
+      flash_pressure: {value: 151.325, unit: kPa}
+      condensate_temperature: {value: 150, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        flash_fraction: {value: 7.38942452, unit: percent, rel_tol: 1.0e-6}
+        upstream_enthalpy: {value: 632.637501, unit: kJ/kg, rel_tol: 1.0e-7}
+  - id: P-415-B1
+    title: Condensate already cooler than the flash temperature
+    kind: boundary
+    source: Water at 100 °C is below the 111.61 °C saturation temperature at 151.325 kPa, so nothing flashes.
+    inputs:
+      upstream_pressure: {value: 1101.325, unit: kPa}
+      flash_pressure: {value: 151.325, unit: kPa}
+      condensate_temperature: {value: 100, unit: degC}
+    expect:
+      warnings: [no_flashing]
+      results:
+        flash_fraction: {value: 0, unit: percent, abs_tol: 1.0e-12}
+  - id: P-415-R1
+    title: Flash pressure above the upstream pressure
+    kind: reject
+    source: Flashing needs a pressure reduction.
+    inputs:
+      upstream_pressure: {value: 151.325, unit: kPa}
+      flash_pressure: {value: 1101.325, unit: kPa}
+    expect_error: invalid_value

@@ -1,0 +1,67 @@
+calculation: mechanical/P-717
+cases:
+  - id: P-717-V1
+    title: DN 300 steel line at 80 °C and 4000 kPa under 1.2 m of cover
+    kind: hand_calculation
+    source: >-
+      A = π x 0.3144 x 0.0095 = 0.00938333 m². E·α·ΔT = 203e9 x 12e-6 x 60 = 146.16 MPa.
+      σ_h = 4 x 0.3239/0.019 = 68.1895 MPa and 0.2·σ_h = 13.6379 MPa. F = 159.798 MPa x A = 1499.43 kN.
+      f = 0.4 x (2 x 18000 x 0.3239 x 1.2 + 1400) = 6156.99 N/m. L_a = 1499433/6156.99 = 243.533 m.
+      δ = 1499433 x 243.533/(2 x 0.00938333 x 203e9) = 0.095853 m.
+    inputs:
+      outside_diameter: {value: 323.9, unit: mm}
+      wall_thickness: {value: 9.5, unit: mm}
+      elastic_modulus: {value: 203, unit: GPa}
+      mean_expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      operating_temperature: {value: 80, unit: degC}
+      pressure: {value: 4000, unit: kPa}
+      cover_depth: {value: 1.2, unit: m}
+      soil_unit_weight: {value: 18, unit: kN/m**3}
+      pipe_weight: {value: 1400, unit: N/m}
+      friction_coefficient: {value: 0.4, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        friction_force: {value: 6.15699, unit: kN/m, rel_tol: 1.0e-5}
+        restraint_force: {value: 1499.43, unit: kN, rel_tol: 1.0e-5}
+        virtual_anchor_length: {value: 243.533, unit: m, rel_tol: 1.0e-5}
+        end_movement: {value: 95.8525, unit: mm, rel_tol: 1.0e-5}
+  - id: P-717-B1
+    title: Cold unpressurised line, the end pulls in
+    kind: boundary
+    source: >-
+      At −20 °C from 20 °C with no pressure: E·α·ΔT = −97.44 MPa, F = −914.310 kN (tension).
+      L_a = 914310/6156.99 = 148.499 m and the end moves 35.6399 mm inward. The warning is expected.
+    inputs:
+      outside_diameter: {value: 323.9, unit: mm}
+      wall_thickness: {value: 9.5, unit: mm}
+      elastic_modulus: {value: 203, unit: GPa}
+      mean_expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      operating_temperature: {value: -20, unit: degC}
+      pressure: {value: 0, unit: kPa}
+      cover_depth: {value: 1.2, unit: m}
+      soil_unit_weight: {value: 18, unit: kN/m**3}
+      pipe_weight: {value: 1400, unit: N/m}
+      friction_coefficient: {value: 0.4, unit: "1"}
+    expect:
+      warnings: [pipe_contracts]
+      results:
+        restraint_force: {value: -914.310, unit: kN, rel_tol: 1.0e-5}
+        virtual_anchor_length: {value: 148.499, unit: m, rel_tol: 1.0e-5}
+        end_movement: {value: 35.6399, unit: mm, rel_tol: 1.0e-5}
+  - id: P-717-R1
+    title: Friction coefficient above 1
+    kind: reject
+    source: Pipe-to-soil friction coefficients lie below 1; 1.5 is out of range.
+    inputs:
+      outside_diameter: {value: 323.9, unit: mm}
+      wall_thickness: {value: 9.5, unit: mm}
+      elastic_modulus: {value: 203, unit: GPa}
+      mean_expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      operating_temperature: {value: 80, unit: degC}
+      pressure: {value: 4000, unit: kPa}
+      cover_depth: {value: 1.2, unit: m}
+      soil_unit_weight: {value: 18, unit: kN/m**3}
+      pipe_weight: {value: 1400, unit: N/m}
+      friction_coefficient: {value: 1.5, unit: "1"}
+    expect_error: out_of_scope

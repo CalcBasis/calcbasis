@@ -460,3 +460,2029 @@ def test_erosional_velocity_si_constant_matches_the_customary_formula():
     for density in (5.0, 80.0, 800.0):
         out = _values(api.run_calculation("mechanical/P-430", {"density": f"{density} kg/m**3", "c_factor": 100}))
         assert out["erosional_velocity"] == pytest.approx(122.0 / math.sqrt(density), rel=2e-3)
+
+
+def test_wave_speed_orders_by_restraint_and_stays_below_the_liquid_sound_speed():
+    pipe = {
+        "bulk_modulus": "2.19 GPa",
+        "density": "998.2 kg/m**3",
+        "inside_diameter": "300 mm",
+        "wall_thickness": "8 mm",
+        "elastic_modulus": "200 GPa",
+    }
+    speeds = {
+        restraint: _values(api.run_calculation("mechanical/P-501", {**pipe, "restraint": restraint}))
+        for restraint in ("anchored_upstream_only", "anchored_throughout", "expansion_joints_throughout")
+    }
+    assert (
+        speeds["expansion_joints_throughout"]["wave_speed"]
+        < speeds["anchored_throughout"]["wave_speed"]
+        < speeds["anchored_upstream_only"]["wave_speed"]
+        < speeds["anchored_upstream_only"]["rigid_pipe_wave_speed"]
+    )
+    stiff = _values(
+        api.run_calculation(
+            "mechanical/P-501", {**pipe, "elastic_modulus": "1e9 GPa", "restraint": "anchored_throughout"}
+        )
+    )
+    assert stiff["wave_speed"] == pytest.approx(stiff["rigid_pipe_wave_speed"], rel=1e-6)
+
+
+def test_joukowsky_is_linear_and_slow_closure_estimate_is_continuous_at_the_pipe_period():
+    base = {"density": "850 kg/m**3", "wave_speed": "1050 m/s", "length": "2100 m"}
+    one = _values(api.run_calculation("mechanical/P-502", {**base, "velocity_change": "1 m/s"}))
+    three = _values(api.run_calculation("mechanical/P-502", {**base, "velocity_change": "3 m/s"}))
+    assert three["surge_pressure"] == pytest.approx(3 * one["surge_pressure"])
+    assert one["pipe_period"] == pytest.approx(4.0)
+    just_slow = _values(
+        api.run_calculation("mechanical/P-502", {**base, "velocity_change": "1 m/s", "closure_time": "4.0001 s"})
+    )
+    assert just_slow["slow_closure_surge_pressure"] == pytest.approx(one["surge_pressure"], rel=1e-4)
+
+
+def test_thermal_expansion_is_linear_in_length_and_reverses_sign_when_cooling():
+    base = {"mean_expansion_coefficient": "12e-6 1/K", "installation_temperature": "20 degC"}
+    hot = _values(
+        api.run_calculation("mechanical/P-601", {**base, "length": "50 m", "operating_temperature": "200 degC"})
+    )
+    double = _values(
+        api.run_calculation("mechanical/P-601", {**base, "length": "100 m", "operating_temperature": "200 degC"})
+    )
+    cold = _values(
+        api.run_calculation("mechanical/P-601", {**base, "length": "50 m", "operating_temperature": "-160 degC"})
+    )
+    assert double["expansion"] == pytest.approx(2 * hot["expansion"])
+    assert double["unit_expansion"] == pytest.approx(hot["unit_expansion"])
+    assert cold["expansion"] == pytest.approx(-hot["expansion"])
+
+
+def test_restrained_thermal_stress_does_not_depend_on_the_pipe_size():
+    base = {
+        "elastic_modulus": "200 GPa",
+        "mean_expansion_coefficient": "12e-6 1/K",
+        "operating_temperature": "120 degC",
+        "installation_temperature": "20 degC",
+    }
+    small = _values(
+        api.run_calculation("mechanical/P-602", {**base, "outside_diameter": "60.3 mm", "wall_thickness": "3.91 mm"})
+    )
+    large = _values(
+        api.run_calculation("mechanical/P-602", {**base, "outside_diameter": "168.3 mm", "wall_thickness": "7.11 mm"})
+    )
+    assert abs(small["thermal_stress"]) == pytest.approx(240.0, rel=1e-9)
+    assert small["thermal_stress"] == pytest.approx(large["thermal_stress"])
+    assert abs(large["anchor_force"]) > abs(small["anchor_force"])
+
+
+def test_stress_range_factor_never_rises_with_the_number_of_cycles():
+    base = {"allowable_stress_cold": "138 MPa", "allowable_stress_hot": "130 MPa"}
+    previous = None
+    for cycles in (1000, 7000, 20000, 100000, 1000000):
+        out = _values(api.run_calculation("mechanical/P-604", {**base, "equivalent_cycles": cycles}))
+        if previous is not None:
+            assert out["stress_range_factor"] <= previous["stress_range_factor"] + 1e-12
+            assert out["allowable_displacement_stress_range"] <= previous["allowable_displacement_stress_range"] + 1e-9
+        previous = out
+
+
+def test_guided_cantilever_leg_reproduces_its_own_allowable_stress():
+    base = {
+        "outside_diameter": "168.3 mm",
+        "displacement": "50 mm",
+        "elastic_modulus": "200 GPa",
+        "allowable_stress_range": "200 MPa",
+        "wall_thickness": "7.11 mm",
+    }
+    sized = _values(api.run_calculation("mechanical/P-613", base))
+    checked = _values(
+        api.run_calculation("mechanical/P-613", {**base, "leg_length": f"{sized['required_leg_length']} m"})
+    )
+    assert checked["bending_stress"] == pytest.approx(200.0, rel=1e-6)
+    assert checked["stress_ratio"] == pytest.approx(1.0, rel=1e-6)
+
+
+def test_elbow_flexibility_factor_and_sif_grow_as_the_wall_gets_thinner():
+    base = {"component": "elbow_or_bend", "outside_diameter": "168.3 mm", "bend_radius": "228.6 mm"}
+    thick = _values(api.run_calculation("mechanical/P-607", {**base, "nominal_thickness": "10.97 mm"}))
+    thin = _values(api.run_calculation("mechanical/P-607", {**base, "nominal_thickness": "3.4 mm"}))
+    assert thin["flexibility_characteristic"] < thick["flexibility_characteristic"]
+    assert thin["flexibility_factor"] > thick["flexibility_factor"]
+    assert thin["in_plane_sif"] > thick["in_plane_sif"] >= 1.0
+    assert thin["in_plane_sif"] >= thin["out_plane_sif"]
+
+
+def test_span_orders_by_end_condition_and_shortens_with_weight():
+    base = {
+        "outside_diameter": "168.3 mm",
+        "wall_thickness": "7.11 mm",
+        "weight_per_length": "460 N/m",
+        "elastic_modulus": "200 GPa",
+        "allowable_bending_stress": "30 MPa",
+        "allowable_deflection": "2.5 mm",
+    }
+    spans = {
+        end: _values(api.run_calculation("mechanical/P-701", {**base, "end_condition": end}))
+        for end in ("simply_supported", "continuous_typical", "fixed_ends")
+    }
+    for name in ("span_by_stress", "span_by_deflection", "allowable_span"):
+        assert spans["simply_supported"][name] < spans["continuous_typical"][name] < spans["fixed_ends"][name]
+    heavier = _values(api.run_calculation("mechanical/P-701", {**base, "weight_per_length": "920 N/m"}))
+    default = spans["continuous_typical"]
+    assert heavier["span_by_stress"] == pytest.approx(default["span_by_stress"] / math.sqrt(2.0))
+    assert heavier["span_by_deflection"] == pytest.approx(default["span_by_deflection"] / 2.0**0.25)
+
+
+def test_bare_pipe_loss_rises_with_wind_and_emissivity_and_vanishes_without_a_temperature_difference():
+    base = {"outside_diameter": "114.3 mm", "surface_temperature": "120 degC", "ambient_temperature": "20 degC"}
+    dull = _values(api.run_calculation("mechanical/P-801", {**base, "emissivity": 0.9}))
+    bright = _values(api.run_calculation("mechanical/P-801", {**base, "emissivity": 0.1}))
+    windy = _values(api.run_calculation("mechanical/P-801", {**base, "emissivity": 0.9, "wind_speed": "8 m/s"}))
+    assert bright["heat_loss_per_length"] < dull["heat_loss_per_length"] < windy["heat_loss_per_length"]
+    assert bright["convection_coefficient"] == pytest.approx(dull["convection_coefficient"])
+    assert windy["radiation_coefficient"] == pytest.approx(dull["radiation_coefficient"])
+    level = _values(
+        api.run_calculation("mechanical/P-801", {**base, "surface_temperature": "20 degC", "emissivity": 0.9})
+    )
+    assert level["heat_loss_per_length"] == pytest.approx(0.0, abs=1e-9)
+
+
+def test_insulation_cuts_the_loss_and_more_insulation_cools_the_surface():
+    base = {
+        "outside_diameter": "114.3 mm",
+        "pipe_temperature": "200 degC",
+        "insulation_conductivity": "0.05 W/(m*K)",
+        "ambient_temperature": "20 degC",
+        "emissivity": 0.3,
+    }
+    bare = _values(
+        api.run_calculation(
+            "mechanical/P-801",
+            {
+                "outside_diameter": "114.3 mm",
+                "surface_temperature": "200 degC",
+                "ambient_temperature": "20 degC",
+                "emissivity": 0.3,
+            },
+        )
+    )
+    previous = None
+    for thickness in (25, 50, 100, 200):
+        out = _values(api.run_calculation("mechanical/P-802", {**base, "insulation_thickness": f"{thickness} mm"}))
+        assert 20.0 < out["surface_temperature"] < 200.0
+        assert out["heat_loss_per_length"] < bare["heat_loss_per_length"]
+        if previous is not None:
+            assert out["surface_temperature"] < previous["surface_temperature"]
+            assert out["heat_loss_per_length"] < previous["heat_loss_per_length"]
+        previous = out
+
+
+def test_two_equal_layers_match_one_layer_of_the_combined_thickness():
+    base = {
+        "outside_diameter": "219.1 mm",
+        "pipe_temperature": "300 degC",
+        "insulation_conductivity": "0.06 W/(m*K)",
+        "ambient_temperature": "25 degC",
+        "emissivity": 0.2,
+    }
+    single = _values(api.run_calculation("mechanical/P-802", {**base, "insulation_thickness": "80 mm"}))
+    double = _values(
+        api.run_calculation(
+            "mechanical/P-802",
+            {
+                **base,
+                "insulation_thickness": "50 mm",
+                "outer_layer_thickness": "30 mm",
+                "outer_layer_conductivity": "0.06 W/(m*K)",
+            },
+        )
+    )
+    assert double["heat_loss_per_length"] == pytest.approx(single["heat_loss_per_length"], rel=1e-9)
+    assert double["surface_temperature"] == pytest.approx(single["surface_temperature"], abs=1e-6)
+    assert single["surface_temperature"] < double["interface_temperature"] < 300.0
+
+
+def test_personnel_protection_thickness_reproduces_the_limit_in_the_heat_loss_calculation():
+    base = {
+        "outside_diameter": "88.9 mm",
+        "pipe_temperature": "320 degC",
+        "insulation_conductivity": "0.07 W/(m*K)",
+        "ambient_temperature": "35 degC",
+        "emissivity": 0.15,
+    }
+    sized = _values(api.run_calculation("mechanical/P-803", base))
+    checked = _values(
+        api.run_calculation("mechanical/P-802", {**base, "insulation_thickness": f"{sized['required_thickness']} mm"})
+    )
+    assert checked["surface_temperature"] == pytest.approx(60.0, abs=1e-4)
+    assert checked["heat_loss_per_length"] == pytest.approx(sized["heat_loss_per_length"], rel=1e-6)
+    windy = _values(api.run_calculation("mechanical/P-803", {**base, "wind_speed": "5 m/s"}))
+    assert windy["required_thickness"] < sized["required_thickness"]
+
+
+def test_gas_relief_area_is_continuous_across_the_critical_pressure_ratio():
+    base = {
+        "mass_flow": "5000 kg/h",
+        "relieving_pressure": "1201.3 kPa",
+        "temperature": "50 degC",
+        "molar_mass": "28.96 g/mol",
+        "heat_capacity_ratio": 1.4,
+    }
+    choked = _values(api.run_calculation("mechanical/P-901", base))
+    limit = choked["critical_flow_pressure"]
+    below = _values(api.run_calculation("mechanical/P-901", {**base, "back_pressure": f"{limit * 0.999} kPa"}))
+    above = _values(api.run_calculation("mechanical/P-901", {**base, "back_pressure": f"{limit * 1.001} kPa"}))
+    assert below["flow_is_critical"] == 1.0 and above["flow_is_critical"] == 0.0
+    assert below["required_area"] == pytest.approx(choked["required_area"])
+    assert above["required_area"] == pytest.approx(choked["required_area"], rel=1e-4)
+    high = _values(api.run_calculation("mechanical/P-901", {**base, "back_pressure": "1100 kPa"}))
+    assert high["required_area"] > above["required_area"]
+
+
+def test_gas_relief_agrees_with_the_nozzle_flow_calculation():
+    sized = _values(
+        api.run_calculation(
+            "mechanical/P-901",
+            {
+                "mass_flow": "5000 kg/h",
+                "relieving_pressure": "1201.3 kPa",
+                "temperature": "50 degC",
+                "molar_mass": "28.96 g/mol",
+                "heat_capacity_ratio": 1.4,
+                "discharge_coefficient": 1.0,
+            },
+        )
+    )
+    assert sized["mass_flux"] * sized["required_area"] * 1e-6 * 3600 == pytest.approx(5000.0)
+
+
+def test_steam_relief_area_scales_with_flow_and_napier_correction_starts_near_one():
+    low = _values(
+        api.run_calculation("mechanical/P-902", {"mass_flow": "10000 kg/h", "relieving_pressure": "10339 kPa"})
+    )
+    just_above = _values(
+        api.run_calculation("mechanical/P-902", {"mass_flow": "10000 kg/h", "relieving_pressure": "10340 kPa"})
+    )
+    assert low["napier_correction"] == 1.0
+    assert just_above["napier_correction"] == pytest.approx(0.9957, abs=1e-4)  # the published form steps here
+    double = _values(
+        api.run_calculation("mechanical/P-902", {"mass_flow": "20000 kg/h", "relieving_pressure": "10339 kPa"})
+    )
+    assert double["required_area"] == pytest.approx(2 * low["required_area"])
+
+
+def test_liquid_relief_viscosity_correction_tends_to_one_for_thin_liquids():
+    base = {"volume_flow": "50 m**3/h", "density": "850 kg/m**3", "relieving_pressure": "1500 kPa"}
+    plain = _values(api.run_calculation("mechanical/P-903", base))
+    thin = _values(api.run_calculation("mechanical/P-903", {**base, "viscosity": "0.5 mPa*s"}))
+    thick = _values(api.run_calculation("mechanical/P-903", {**base, "viscosity": "2000 mPa*s"}))
+    assert thin["viscosity_correction"] == pytest.approx(1.0, abs=1e-3)
+    assert thin["required_area"] == pytest.approx(plain["required_area"], rel=1e-3)
+    assert thick["viscosity_correction"] < thin["viscosity_correction"]
+    assert thick["required_area"] == pytest.approx(plain["required_area"] / thick["viscosity_correction"], rel=1e-9)
+
+
+def test_every_orifice_letter_is_selected_for_its_own_area_and_the_next_for_slightly_more():
+    from calcbasis_mechanical.piping.p905_relief_orifice_selection import INCH2_MM2, ORIFICES
+
+    areas = [inch2 * INCH2_MM2 for _, inch2 in ORIFICES]
+    assert areas == sorted(areas) and len(areas) == 14
+    for index, area in enumerate(areas):
+        exact = _values(api.run_calculation("mechanical/P-905", {"required_area": f"{area} mm**2"}))
+        assert exact["orifice_area"] == pytest.approx(area)
+        if index + 1 < len(areas):
+            more = _values(api.run_calculation("mechanical/P-905", {"required_area": f"{area * 1.0001} mm**2"}))
+            assert more["orifice_area"] == pytest.approx(areas[index + 1])
+
+
+def test_fire_heat_input_follows_the_area_exponent_and_thermal_relief_is_linear_in_heat():
+    small = _values(
+        api.run_calculation("mechanical/P-909", {"wetted_area": "10 m**2", "drainage_and_firefighting": "adequate"})
+    )
+    large = _values(
+        api.run_calculation("mechanical/P-909", {"wetted_area": "100 m**2", "drainage_and_firefighting": "adequate"})
+    )
+    poor = _values(
+        api.run_calculation("mechanical/P-909", {"wetted_area": "100 m**2", "drainage_and_firefighting": "inadequate"})
+    )
+    assert large["heat_input"] == pytest.approx(small["heat_input"] * 10**0.82)
+    assert poor["heat_input"] == pytest.approx(large["heat_input"] * 70900 / 43200)
+    base = {"cubic_expansion_coefficient": "0.001 1/K", "density": "800 kg/m**3", "specific_heat": "2.1 kJ/(kg*K)"}
+    one = _values(api.run_calculation("mechanical/P-911", {**base, "heat_input": "10 kW"}))
+    ten = _values(api.run_calculation("mechanical/P-911", {**base, "heat_input": "100 kW"}))
+    assert ten["relief_rate"] == pytest.approx(10 * one["relief_rate"])
+
+
+def test_modulus_table_is_complete_and_falls_with_temperature():
+    from calcbasis_mechanical.piping.p110_elastic_modulus_temperature import MODULUS_MSI, TEMPERATURES_F, points_f
+
+    assert list(TEMPERATURES_F) == sorted(TEMPERATURES_F)
+    for material, row in MODULUS_MSI.items():
+        assert len(row) == len(TEMPERATURES_F), material
+        values = [e for _, e in points_f(material)]
+        assert len(values) >= 7, material
+        assert values == sorted(values, reverse=True), material
+    hot = _values(
+        api.run_calculation("mechanical/P-110", {"material": "cr_mo_steel_2_25_to_3_cr", "temperature": "550 degC"})
+    )
+    assert hot["elastic_modulus"] < hot["ambient_modulus"]
+    assert hot["modulus_ratio"] == pytest.approx(hot["elastic_modulus"] / hot["ambient_modulus"])
+
+
+def test_expansion_data_is_monotonic_additive_and_feeds_the_expansion_formula():
+    from calcbasis_mechanical.piping.p111_thermal_expansion_data import EXPANSION_IN_PER_100FT
+
+    for material, points in EXPANSION_IN_PER_100FT.items():
+        temps = [t for t, _ in points]
+        values = [e for _, e in points]
+        assert temps == sorted(temps) and values == sorted(values), material
+        assert (0, 0.0) in points, material
+    whole = _values(
+        api.run_calculation(
+            "mechanical/P-111",
+            {
+                "material": "austenitic_stainless_steel",
+                "installation_temperature": "-50 degC",
+                "operating_temperature": "400 degC",
+            },
+        )
+    )
+    first = _values(
+        api.run_calculation(
+            "mechanical/P-111",
+            {
+                "material": "austenitic_stainless_steel",
+                "installation_temperature": "-50 degC",
+                "operating_temperature": "150 degC",
+            },
+        )
+    )
+    second = _values(
+        api.run_calculation(
+            "mechanical/P-111",
+            {
+                "material": "austenitic_stainless_steel",
+                "installation_temperature": "150 degC",
+                "operating_temperature": "400 degC",
+            },
+        )
+    )
+    assert whole["unit_expansion"] == pytest.approx(first["unit_expansion"] + second["unit_expansion"])
+    run = _values(
+        api.run_calculation(
+            "mechanical/P-601",
+            {
+                "length": "40 m",
+                "mean_expansion_coefficient": f"{whole['mean_expansion_coefficient']} 1/K",
+                "installation_temperature": "-50 degC",
+                "operating_temperature": "400 degC",
+            },
+        )
+    )
+    assert run["expansion"] == pytest.approx(whole["unit_expansion"] * 40.0)
+
+
+def test_flange_ratings_fall_with_temperature_and_rise_with_class():
+    from calcbasis_mechanical.piping.p113_flange_ratings import CLASSES, RATINGS_BAR, TEMPERATURES_C
+
+    table = RATINGS_BAR["1.1"]
+    for name in CLASSES:
+        row = table[name]
+        assert len(row) == len(TEMPERATURES_C)
+        assert list(row) == sorted(row, reverse=True), name
+    for lower, higher in zip(CLASSES, CLASSES[1:], strict=False):
+        assert all(a < b for a, b in zip(table[lower], table[higher], strict=True))
+    # Above Class 150 the ratings scale with the class number within rounding.
+    for name in CLASSES[2:]:
+        for base, value in zip(table["300"], table[name], strict=True):
+            assert value == pytest.approx(base * int(name) / 300, abs=0.05 * int(name) / 300 + 0.051)
+    only_pressure = _values(
+        api.run_calculation("mechanical/P-113", {"temperature": "350 degC", "design_pressure": "100 bar"})
+    )
+    assert only_pressure["lowest_adequate_class"] == 900.0
+
+
+def test_support_spacing_grows_with_size_and_gas_lines_span_further_than_water_lines():
+    from calcbasis_mechanical.piping.p702_support_spacing_table import SPANS_FT
+
+    previous = None
+    for size, (liquid, vapour, copper) in SPANS_FT.items():
+        assert vapour > liquid, size
+        if copper is not None:
+            assert copper < liquid, size
+        if previous is not None:
+            assert liquid >= previous[0] and vapour >= previous[1], size
+        previous = (liquid, vapour)
+    exact = _values(
+        api.run_calculation(
+            "mechanical/P-702", {"nominal_size": "2", "service": "steel_pipe_water", "run_length": "30 ft"}
+        )
+    )
+    assert exact["number_of_spans"] == 3.0
+    assert exact["actual_span"] == pytest.approx(10 * 0.3048)
+
+
+def test_allowable_stress_basis_matches_known_room_temperature_values_and_steps_down():
+    from calcbasis_mechanical.piping.p107_allowable_stress import GRADE_B_STRESS_KSI, KSI_TO_MPA, MATERIALS
+
+    # Room-temperature allowable stresses in ksi that the one-third / two-thirds basis must reproduce.
+    expected = {"a106_grade_a": 16.0, "a106_grade_b": 20.0, "api_5l_x52": 22.0, "a312_tp304": 20.0, "a335_p91": 85 / 3}
+    for material, ksi in expected.items():
+        got = _values(api.run_calculation("mechanical/P-107", {"material": material}))
+        assert got["allowable_stress"] == pytest.approx(ksi * KSI_TO_MPA), material
+    for tensile, yield_, _ in MATERIALS.values():
+        assert yield_ < tensile
+    stresses = [s for _, s in GRADE_B_STRESS_KSI]
+    assert stresses == sorted(stresses, reverse=True)
+    previous = None
+    for celsius in (20, 204, 205, 300, 350, 380, 420, 450):
+        got = _values(
+            api.run_calculation("mechanical/P-107", {"material": "api_5l_grade_b", "temperature": f"{celsius} degC"})
+        )
+        assert previous is None or got["allowable_stress"] <= previous
+        previous = got["allowable_stress"]
+    result = api.run_calculation("mechanical/P-107", {"material": "a106_grade_b", "yield_strength": "300 MPa"})
+    assert result["status"] == "error" and result["error"]["code"] == "invalid_value"
+
+
+def test_manning_part_full_ratios_peak_near_the_known_depths():
+    base = {"inside_diameter": "500 mm", "slope": "0.004", "manning_n": "0.012"}
+    ratios = {}
+    for depth in (0.2, 0.5, 0.81, 0.938, 1.0):
+        got = _values(api.run_calculation("mechanical/P-308", {**base, "depth_ratio": str(depth)}))
+        ratios[depth] = (got["flow_ratio"], got["velocity_ratio"])
+    assert ratios[1.0] == pytest.approx((1.0, 1.0))
+    # Classic results: maximum velocity about 1.14 at y/d = 0.81, maximum flow about 1.076 at y/d = 0.938.
+    assert ratios[0.81][1] == pytest.approx(1.140, abs=2e-3)
+    assert ratios[0.938][0] == pytest.approx(1.076, abs=2e-3)
+    assert ratios[0.2][0] < ratios[0.5][0] < ratios[0.938][0]
+
+
+def test_hydraulic_diameter_of_square_and_thin_annulus():
+    square = _values(
+        api.run_calculation("mechanical/P-324", {"shape": "rectangle", "width": "80 mm", "height": "80 mm"})
+    )
+    assert square["hydraulic_diameter"] == pytest.approx(80.0)
+    annulus = _values(
+        api.run_calculation(
+            "mechanical/P-324", {"shape": "annulus", "outer_diameter": "100 mm", "inner_diameter": "90 mm"}
+        )
+    )
+    assert annulus["hydraulic_diameter"] == pytest.approx(10.0)
+    mixed = api.run_calculation(
+        "mechanical/P-324", {"shape": "rectangle", "width": "80 mm", "outer_diameter": "100 mm"}
+    )
+    assert mixed["status"] == "error"
+
+
+def test_liquid_leak_scales_with_area_and_root_of_pressure():
+    base = {"hole_diameter": "10 mm", "density": "900 kg/m**3", "pressure_difference": "400 kPa"}
+    one = _values(api.run_calculation("mechanical/P-335", base))
+    bigger = _values(api.run_calculation("mechanical/P-335", {**base, "hole_diameter": "20 mm"}))
+    higher = _values(api.run_calculation("mechanical/P-335", {**base, "pressure_difference": "1600 kPa"}))
+    assert bigger["volumetric_flow"] == pytest.approx(4 * one["volumetric_flow"])
+    assert higher["volumetric_flow"] == pytest.approx(2 * one["volumetric_flow"])
+    assert one["mass_flow"] == pytest.approx(one["volumetric_flow"] / 3600 * 900)
+
+
+def test_specific_speed_is_unchanged_by_the_affinity_laws_and_system_curve_is_quadratic():
+    duty = {"speed": "1480 rpm", "volumetric_flow": "200 m**3/h", "head": "50 m"}
+    scaled = {"speed": "2960 rpm", "volumetric_flow": "400 m**3/h", "head": "200 m"}
+    first = _values(api.run_calculation("mechanical/P-340", duty))
+    second = _values(api.run_calculation("mechanical/P-340", scaled))
+    assert second["specific_speed_metric"] == pytest.approx(first["specific_speed_metric"])
+    assert first["specific_speed_us"] / first["specific_speed_metric"] == pytest.approx(51.65, rel=1e-3)
+    assert first["specific_speed_us"] / first["specific_speed_dimensionless"] == pytest.approx(2733, rel=1e-3)
+    base = {"static_lift": "10 m", "reference_flow": "100 m**3/h", "reference_friction_head": "8 m"}
+    heads = [
+        _values(api.run_calculation("mechanical/P-322", {**base, "volumetric_flow": f"{q} m**3/h"}))["system_head"]
+        for q in (50, 100, 200)
+    ]
+    assert heads == pytest.approx([12.0, 18.0, 42.0])
+
+
+def _characteristics_peak_rise(length, wave, velocity, head, closure_time, reaches=120):
+    """Frictionless method of characteristics: reservoir, pipe, valve whose opening closes linearly."""
+    g = 9.80665
+    dt = length / reaches / wave
+    b = wave / g
+    heads = [head] * (reaches + 1)
+    vels = [velocity] * (reaches + 1)
+    peak, t = head, 0.0
+    while t < closure_time + 4 * length / wave:
+        t += dt
+        new_h, new_v = heads[:], vels[:]
+        for i in range(1, reaches):
+            cp = heads[i - 1] + b * vels[i - 1]
+            cm = heads[i + 1] - b * vels[i + 1]
+            new_h[i], new_v[i] = (cp + cm) / 2, (cp - cm) / (2 * b)
+        new_v[0] = (head - (heads[1] - b * vels[1])) / b
+        cp = heads[-2] + b * vels[-2]
+        k = (max(0.0, 1 - t / closure_time) * velocity) ** 2 / head
+        new_v[-1] = (-b * k + math.sqrt((b * k) ** 2 + 4 * k * cp)) / 2 if k > 0 else 0.0
+        new_h[-1] = cp - b * new_v[-1]
+        heads, vels = new_h, new_v
+        peak = max(peak, heads[-1])
+    return peak - head
+
+
+@pytest.mark.parametrize(
+    ("length", "wave", "velocity", "head", "closure_time"),
+    [(1000, 1000, 2.0, 100, 10), (500, 1200, 3.0, 60, 8), (2000, 1000, 1.5, 150, 20), (1000, 1000, 2.0, 100, 40)],
+)
+def test_slow_closure_surge_agrees_with_a_characteristics_model(length, wave, velocity, head, closure_time):
+    got = _values(
+        api.run_calculation(
+            "mechanical/P-503",
+            {
+                "density": "1000 kg/m**3",
+                "wave_speed": f"{wave} m/s",
+                "length": f"{length} m",
+                "velocity": f"{velocity} m/s",
+                "closure_time": f"{closure_time} s",
+                "static_head": f"{head} m",
+            },
+        )
+    )
+    model = _characteristics_peak_rise(length, wave, velocity, head, closure_time)
+    assert got["allievi_surge_head"] == pytest.approx(model, rel=0.05)
+    assert got["rigid_column_surge_head"] < got["allievi_surge_head"] < got["michaud_surge_head"]
+
+
+def test_closure_time_inverts_the_slow_closure_surge_and_force_scales_with_area():
+    line = {"density": "1000 kg/m**3", "wave_speed": "1100 m/s", "length": "800 m", "velocity": "2.5 m/s"}
+    need = _values(
+        api.run_calculation("mechanical/P-504", {**line, "allowable_surge_pressure": "600 kPa", "static_head": "80 m"})
+    )
+    for key, out in (
+        ("closure_time_michaud", "michaud_surge_pressure"),
+        ("closure_time_allievi", "allievi_surge_pressure"),
+    ):
+        back = _values(
+            api.run_calculation("mechanical/P-503", {**line, "closure_time": f"{need[key]} s", "static_head": "80 m"})
+        )
+        assert back[out] == pytest.approx(600.0, rel=1e-6)
+    assert need["pipe_period"] < need["closure_time_allievi"] < need["closure_time_michaud"]
+    small = _values(
+        api.run_calculation("mechanical/P-505", {"surge_pressure": "1000 kPa", "inside_diameter": "100 mm"})
+    )
+    large = _values(
+        api.run_calculation("mechanical/P-505", {"surge_pressure": "1000 kPa", "inside_diameter": "200 mm"})
+    )
+    assert large["unbalanced_force"] == pytest.approx(4 * small["unbalanced_force"])
+
+
+def test_fanno_flow_conserves_energy_and_the_two_modes_agree():
+    from calcbasis_mechanical.piping.p406_adiabatic_gas_flow import fanno_parameter
+
+    assert fanno_parameter(0.5, 1.4) == pytest.approx(1.0691, abs=1e-4)
+    assert fanno_parameter(0.2, 1.4) == pytest.approx(14.533, abs=1e-3)
+    assert fanno_parameter(1.0, 1.4) == pytest.approx(0.0, abs=1e-12)
+    line = {
+        "inside_diameter": "80 mm",
+        "length": "60 m",
+        "roughness": "0.046 mm",
+        "inlet_pressure": "1200 kPa",
+        "temperature": "40 degC",
+        "molar_mass": "16.04 g/mol",
+        "heat_capacity_ratio": "1.31",
+        "dynamic_viscosity": "0.0115 mPa*s",
+    }
+    forward = _values(api.run_calculation("mechanical/P-406", {**line, "mass_flow": "2.5 kg/s"}))
+    k, t1 = 1.31, 313.15
+    stagnation_in = t1 * (1 + (k - 1) / 2 * forward["inlet_mach"] ** 2)
+    stagnation_out = (forward["outlet_temperature"] + 273.15) * (1 + (k - 1) / 2 * forward["outlet_mach"] ** 2)
+    assert stagnation_out == pytest.approx(stagnation_in, rel=1e-9)
+    # continuity: rho*v is the same at both ends
+    density_ratio = (forward["outlet_pressure"] / 1200) / ((forward["outlet_temperature"] + 273.15) / t1)
+    assert density_ratio * forward["outlet_velocity"] == pytest.approx(forward["inlet_velocity"], rel=1e-9)
+    back = _values(
+        api.run_calculation("mechanical/P-406", {**line, "outlet_pressure": f"{forward['outlet_pressure']} kPa"})
+    )
+    assert back["mass_flow"] == pytest.approx(2.5, rel=1e-6)
+    choked = _values(api.run_calculation("mechanical/P-406", {**line, "outlet_pressure": "101.325 kPa"}))
+    assert choked["choked"] == 1.0 and choked["mass_flow"] > 2.5
+    assert choked["outlet_pressure"] > 101.325
+
+
+def test_p409_gas_transmission_equations():
+    from calcbasis_mechanical.piping.p409_gas_transmission_flow import GENERAL_C
+
+    assert GENERAL_C == pytest.approx(13.3068, rel=1e-5)
+    line = {
+        "inside_diameter": "340 mm",
+        "length": "160 km",
+        "inlet_pressure": "9000 kPa",
+        "reference_conditions": "standard_60F_14.696psia",
+        "specific_gravity": "0.693",
+        "temperature": "4 degC",
+        "efficiency": "0.92",
+    }
+    # values of fluids.compressible (MIT) evaluated at Ts = 288.70556 K, m³/h
+    expected = {"weymouth": 115480.46820133866, "panhandle_a": 153222.13462919678, "panhandle_b": 152476.1751856582}
+    for equation, flow in expected.items():
+        forward = _values(
+            api.run_calculation("mechanical/P-409", {**line, "equation": equation, "outlet_pressure": "2000 kPa"})
+        )
+        assert forward["standard_flow"] == pytest.approx(flow, rel=1e-12)
+        back = _values(
+            api.run_calculation("mechanical/P-409", {**line, "equation": equation, "standard_flow": f"{flow} m**3/h"})
+        )
+        assert back["outlet_pressure"] == pytest.approx(2000.0, rel=1e-9)
+        assert "reynolds_number" not in back
+    general = {**line, "equation": "general", "roughness": "0.02 mm", "dynamic_viscosity": "0.011 mPa*s"}
+    forward = _values(api.run_calculation("mechanical/P-409", {**general, "outlet_pressure": "2000 kPa"}))
+    back = _values(
+        api.run_calculation("mechanical/P-409", {**general, "standard_flow": f"{forward['standard_flow']} m**3/h"})
+    )
+    assert back["outlet_pressure"] == pytest.approx(2000.0, rel=1e-9)
+    assert back["friction_factor"] == pytest.approx(forward["friction_factor"], rel=1e-9)
+    # Weymouth is the general equation with f = 0.032/d^(1/3), d in inches (to the precision of its constant)
+    weymouth = _values(
+        api.run_calculation(
+            "mechanical/P-409", {**line, "equation": "weymouth", "outlet_pressure": "2000 kPa", "efficiency": "1"}
+        )
+    )
+    assert weymouth["friction_factor"] == pytest.approx(0.032 / (340 / 25.4) ** (1 / 3), rel=3e-3)
+    both = api.run_calculation(
+        "mechanical/P-409",
+        {**line, "equation": "weymouth", "outlet_pressure": "2000 kPa", "standard_flow": "1000 m**3/h"},
+    )
+    assert both["status"] == "error" and both["error"]["code"] == "invalid_value"
+
+
+def test_p423_p424_two_phase():
+    from calcbasis_mechanical.piping.p423_homogeneous_two_phase import mixture_viscosity
+    from calcbasis_mechanical.piping.p424_lockhart_martinelli import chisholm_b
+
+    for model in ("mcadams", "cicchitti", "dukler"):
+        assert mixture_viscosity(model, 0.0, 900.0, 3.0, 2e-4, 1e-5) == pytest.approx(2e-4)
+        assert mixture_viscosity(model, 1.0, 900.0, 3.0, 2e-4, 1e-5) == pytest.approx(1e-5)
+    assert chisholm_b(5.0, 400.0) == 4.8
+    assert chisholm_b(5.0, 1000.0) == pytest.approx(2.4)
+    assert chisholm_b(5.0, 2500.0) == pytest.approx(1.1)
+    assert chisholm_b(20.0, 400.0) == pytest.approx(1.3)
+    assert chisholm_b(20.0, 700.0) == pytest.approx(1.05)
+    assert chisholm_b(50.0, 900.0) == pytest.approx(0.2)
+    mix = {
+        "inside_diameter": "50 mm",
+        "length": "10 m",
+        "roughness": "0.046 mm",
+        "mass_flow": "0.6 kg/s",
+        "quality": "0.1",
+        "liquid_density": "915 kg/m**3",
+        "gas_density": "2.67 kg/m**3",
+        "liquid_viscosity": "0.18 mPa*s",
+        "gas_viscosity": "0.0137 mPa*s",
+    }
+    # fluids.two_phase.Chisholm (MIT) for the same inputs: 15648.56746028984 Pa
+    chisholm = _values(api.run_calculation("mechanical/P-424", {**mix, "correlation": "chisholm_b"}))
+    assert chisholm["pressure_drop"] == pytest.approx(15.64856746028984, rel=1e-9)
+    martinelli = _values(api.run_calculation("mechanical/P-424", mix))
+    x_tt = martinelli["martinelli_parameter"]
+    assert martinelli["multiplier"] == pytest.approx(1 + 20 / x_tt + 1 / x_tt**2)
+    assert x_tt**2 == pytest.approx(martinelli["liquid_pressure_drop"] / martinelli["gas_pressure_drop"])
+    homogeneous = _values(api.run_calculation("mechanical/P-423", mix))
+    # the three methods bracket each other within the usual scatter of two-phase correlations
+    assert homogeneous["pressure_drop"] < martinelli["pressure_drop"] < chisholm["pressure_drop"]
+    riser = _values(api.run_calculation("mechanical/P-423", {**mix, "elevation_change": "10 m"}))
+    assert riser["static_pressure_change"] == pytest.approx(homogeneous["mixture_density"] * 9.80665 * 10 / 1e3)
+    assert riser["friction_pressure_drop"] == pytest.approx(homogeneous["pressure_drop"])
+
+
+def test_p220_external_pressure_buckling():
+    from calcbasis_mechanical.piping.p220_external_pressure_buckling import long_tube, von_mises
+
+    e_mod, nu = 200e3, 0.3
+    # a very long cylinder buckles in two lobes at the long-tube pressure
+    p, lobes = von_mises(e_mod, nu, 10.0, 495.0, 1.0e6)
+    assert lobes == 2
+    assert p == pytest.approx(long_tube(e_mod, nu, 10.0, 495.0), rel=1e-3)
+    # Windenburg-Trilling approximation (U.S. Experimental Model Basin, 1934) for short cylinders
+    for d_out, t, length in (
+        (1000.0, 10.0, 2000.0),
+        (500.0, 5.0, 500.0),
+        (1000.0, 5.0, 5000.0),
+        (2000.0, 10.0, 1000.0),
+    ):
+        radius = (d_out - t) / 2
+        d_mean = 2 * radius
+        approx = (
+            2.42 * e_mod * (t / d_mean) ** 2.5 / ((1 - nu**2) ** 0.75 * (length / d_mean - 0.45 * (t / d_mean) ** 0.5))
+        )
+        assert von_mises(e_mod, nu, t, radius, length)[0] == pytest.approx(approx, rel=0.04)
+    pipe = {"outside_diameter": "1016 mm", "wall_thickness": "6.35 mm", "elastic_modulus": "200 GPa"}
+    plain = _values(api.run_calculation("mechanical/P-220", pipe))
+    assert plain["critical_pressure"] == pytest.approx(2 * 200e6 / 0.91 * (6.35 / (1016 - 6.35)) ** 3, rel=1e-12)
+    assert "yield_onset_pressure" not in plain and "allowable_external_pressure" not in plain
+    # a perfectly round tube first yields at the lower of the yield and buckling pressures
+    round_tube = _values(api.run_calculation("mechanical/P-220", {**pipe, "yield_strength": "240 MPa", "ovality": "0"}))
+    assert round_tube["yield_onset_pressure"] == pytest.approx(plain["critical_pressure"], rel=1e-9)
+    oval = _values(api.run_calculation("mechanical/P-220", {**pipe, "yield_strength": "240 MPa", "ovality": "0.02"}))
+    assert oval["yield_onset_pressure"] < round_tube["yield_onset_pressure"]
+    alone = api.run_calculation("mechanical/P-220", {**pipe, "ovality": "0.01"})
+    assert alone["status"] == "error" and alone["error"]["code"] == "missing_input"
+    solid = api.run_calculation("mechanical/P-220", {**pipe, "wall_thickness": "600 mm"})
+    assert solid["status"] == "error" and solid["error"]["code"] == "invalid_value"
+
+
+def test_p231_p232_liquid_filled_line():
+    line = {
+        "inside_diameter": "202.7 mm",
+        "wall_thickness": "8.18 mm",
+        "bulk_modulus": "2.2 GPa",
+        "elastic_modulus": "200 GPa",
+        "restraint": "hoop_only",
+    }
+    fill = _values(api.run_calculation("mechanical/P-231", {**line, "length": "1000 m", "pressure_rise": "3000 kPa"}))
+    assert fill["pressurizing_volume"] == pytest.approx(
+        fill["liquid_compression_volume"] + fill["pipe_expansion_volume"]
+    )
+    assert fill["volume_per_pressure"] * 30 == pytest.approx(fill["pressurizing_volume"])
+    # consistency with the wave speed of P-501: 1/(ρ·a²) is the same compliance 1/K + d/(E·e)
+    wave = _values(
+        api.run_calculation(
+            "mechanical/P-501",
+            {
+                "bulk_modulus": "2.2 GPa",
+                "density": "998.2 kg/m**3",
+                "inside_diameter": "202.7 mm",
+                "wall_thickness": "8.18 mm",
+                "elastic_modulus": "200 GPa",
+                "restraint": "expansion_joints_throughout",
+            },
+        )
+    )
+    compliance = 1 / (998.2 * wave["wave_speed"] ** 2)
+    assert fill["pressurizing_volume"] / 1e3 == pytest.approx(fill["fill_volume"] * 3e6 * compliance, rel=1e-9)
+    heat = {
+        "temperature_rise": "30 K",
+        "liquid_expansion_coefficient": "3.0e-4 1/K",
+        "pipe_expansion_coefficient": "1.2e-5 1/K",
+    }
+    warm = _values(api.run_calculation("mechanical/P-232", {**line, **heat}))
+    # relieving the excess volume through the P-231 compliance brings the pressure back
+    per_bar = fill["volume_per_pressure"] / (fill["fill_volume"] * 1e3)  # volume fraction per bar
+    assert warm["relief_volume_fraction"] / per_bar == pytest.approx(warm["pressure_rise"] * 10, rel=1e-9)
+    rigid = _values(api.run_calculation("mechanical/P-232", {**line, **heat, "elastic_modulus": "1e9 GPa"}))
+    assert rigid["pressure_rise"] == pytest.approx(2.64e-4 * 30 * 2.2e3, rel=1e-6)
+
+
+def test_p341_p342_pump_operating_points():
+    from calcbasis_mechanical.piping.p341_pump_operating_point import intersect
+
+    points = [(0.0, 60.0), (40.0, 56.8), (80.0, 47.2), (120.0, 31.2), (160.0, 8.8)]
+    crossings, first, last = intersect(points, 20.0, 15.0, 100.0, 2.0)
+    assert len(crossings) == 1 and first == pytest.approx(40.0) and last == pytest.approx(8.8 - 58.4)
+    # a crossing exactly at a curve point is found once
+    exact, _, _ = intersect(points, 47.2 - 15.0 * 0.64, 15.0, 100.0, 2.0)
+    assert [round(q, 9) for q, _ in exact] == [80.0]
+    curve = [{"flow": f"{q} m**3/h", "head": f"{h} m"} for q, h in points]
+    system = {"static_head": "20 m", "reference_flow": "100 m**3/h", "reference_friction_head": "15 m"}
+    one = _values(api.run_calculation("mechanical/P-341", {"pump_curve": curve, **system}))
+    # the operating point lies on both curves
+    assert one["operating_head"] == pytest.approx(20 + 15 * (one["operating_flow"] / 100) ** 2)
+    assert one["operating_head"] == pytest.approx(47.2 - 0.4 * (one["operating_flow"] - 80))
+    assert "hydraulic_power" not in one
+    # row order does not matter
+    shuffled = _values(api.run_calculation("mechanical/P-341", {"pump_curve": curve[::-1], **system}))
+    assert shuffled["operating_flow"] == pytest.approx(one["operating_flow"], rel=1e-12)
+    # with no static head, speed scales the operating point by the affinity laws exactly
+    loop = {**system, "static_head": "0 m", "reference_friction_head": "40 m"}
+    full = _values(api.run_calculation("mechanical/P-341", {"pump_curve": curve, **loop}))
+    slow = _values(api.run_calculation("mechanical/P-341", {"pump_curve": curve, **loop, "speed_ratio": "0.7"}))
+    assert slow["operating_flow"] == pytest.approx(0.7 * full["operating_flow"], rel=1e-9)
+    assert slow["operating_head"] == pytest.approx(0.49 * full["operating_head"], rel=1e-9)
+    repeated = api.run_calculation("mechanical/P-341", {"pump_curve": [*curve, curve[2]], **system})
+    assert repeated["status"] == "error" and repeated["error"]["code"] == "invalid_value"
+    for arrangement in ("parallel", "series"):
+        pair = _values(
+            api.run_calculation(
+                "mechanical/P-342",
+                {"pump_curve": curve, **system, "number_of_pumps": "2", "arrangement": arrangement},
+            )
+        )
+        assert pair["single_pump_flow"] == pytest.approx(one["operating_flow"], rel=1e-12)
+        assert 1.0 < pair["flow_gain"] < 2.0
+        assert pair["operating_head"] == pytest.approx(20 + 15 * (pair["operating_flow"] / 100) ** 2)
+    runout = api.run_calculation(
+        "mechanical/P-342",
+        {
+            "pump_curve": curve,
+            "static_head": "0 m",
+            "reference_flow": "100 m**3/h",
+            "reference_friction_head": "1 m",
+            "number_of_pumps": "2",
+            "arrangement": "parallel",
+        },
+    )
+    assert runout["status"] == "ok"
+    assert [w["code"] for w in runout["warnings"]] == ["single_pump_beyond_curve"]
+
+
+def test_p321_series_parallel_pipes():
+    pipes = [
+        {"inside_diameter": "102.3 mm", "length": "200 m", "friction_factor": "0.018", "fittings_k": "2"},
+        {"inside_diameter": "77.9 mm", "length": "150 m", "friction_factor": "0.019", "fittings_k": "0"},
+        {"inside_diameter": "52.5 mm", "length": "80 m", "friction_factor": "0.021", "fittings_k": "5"},
+    ]
+    flow = {"volumetric_flow": "60 m**3/h"}
+    series = _values(api.run_calculation("mechanical/P-321", {"pipes": pipes, "arrangement": "series", **flow}))
+    parts = [
+        _values(api.run_calculation("mechanical/P-321", {"pipes": [p, p], "arrangement": "series", **flow}))[
+            "head_loss"
+        ]
+        / 2
+        for p in pipes
+    ]
+    assert series["head_loss"] == pytest.approx(sum(parts))
+    assert "largest_branch_share" not in series and "pressure_drop" not in series
+    parallel = _values(api.run_calculation("mechanical/P-321", {"pipes": pipes, "arrangement": "parallel", **flow}))
+    assert parallel["head_loss"] < min(parts)
+    # the first branch alone, at its share of the flow, has the common head loss
+    share = parallel["first_pipe_flow"]
+    alone = _values(
+        api.run_calculation(
+            "mechanical/P-321",
+            {"pipes": [pipes[0], pipes[0]], "arrangement": "series", "volumetric_flow": f"{share} m**3/h"},
+        )
+    )
+    assert alone["head_loss"] / 2 == pytest.approx(parallel["head_loss"], rel=1e-9)
+
+
+def test_p316_bore_and_drop_are_inverse():
+    base = {"inside_diameter": "77.9 mm", "volumetric_flow": "40 m**3/h", "density": "998.2 kg/m**3"}
+    drop = _values(api.run_calculation("mechanical/P-316", {**base, "orifice_diameter": "35 mm"}))["pressure_drop"]
+    bore = _values(api.run_calculation("mechanical/P-316", {**base, "pressure_drop": f"{drop} kPa"}))[
+        "orifice_diameter"
+    ]
+    assert bore == pytest.approx(35.0, rel=1e-8)
+
+
+def test_p316_drop_scales_with_flow_squared():
+    base = {"inside_diameter": "77.9 mm", "density": "998.2 kg/m**3", "orifice_diameter": "35 mm"}
+    one = _values(api.run_calculation("mechanical/P-316", {**base, "volumetric_flow": "20 m**3/h"}))["pressure_drop"]
+    two = _values(api.run_calculation("mechanical/P-316", {**base, "volumetric_flow": "40 m**3/h"}))["pressure_drop"]
+    assert two == pytest.approx(4 * one, rel=1e-10)
+
+
+def test_p316_needs_exactly_one_of_bore_and_drop():
+    base = {"inside_diameter": "77.9 mm", "volumetric_flow": "40 m**3/h", "density": "998.2 kg/m**3"}
+    assert api.run_calculation("mechanical/P-316", base)["status"] == "error"
+    both = {**base, "orifice_diameter": "35 mm", "pressure_drop": "100 kPa"}
+    assert api.run_calculation("mechanical/P-316", both)["status"] == "error"
+
+
+def test_p330_line_at_minimum_diameter_sits_on_the_limit():
+    d_min = _values(api.run_calculation("mechanical/P-330", {"volumetric_flow": "20 m**3/h"}))["minimum_diameter"]
+    out = _values(
+        api.run_calculation("mechanical/P-330", {"volumetric_flow": "20 m**3/h", "inside_diameter": f"{d_min} mm"})
+    )
+    assert out["froude_number"] == pytest.approx(0.3, rel=1e-9)
+    assert out["maximum_self_venting_flow"] == pytest.approx(20.0, rel=1e-9)
+
+
+def test_p228_energy_is_proportional_to_volume():
+    one = _values(api.run_calculation("mechanical/P-228", {"test_pressure": "1100 kPa", "volume": "1 m**3"}))
+    ten = _values(api.run_calculation("mechanical/P-228", {"test_pressure": "1100 kPa", "volume": "10 m**3"}))
+    assert ten["stored_energy"] == pytest.approx(10 * one["stored_energy"], rel=1e-12)
+    assert ten["safe_distance"] == pytest.approx(one["safe_distance"] * 10 ** (1 / 3), rel=1e-12)
+
+
+def test_p228_approaches_isothermal_limit_from_below():
+    inputs = {"test_pressure": "1100 kPa", "volume": "10 m**3", "heat_capacity_ratio": "1.001"}
+    out = _values(api.run_calculation("mechanical/P-228", inputs))
+    isothermal = 1201.325e3 * 10 * math.log(1201.325 / 101.325) / 1e6
+    assert out["stored_energy"] < isothermal
+
+
+_ORIFICE_WATER = {
+    "inside_diameter": "102.26 mm",
+    "orifice_diameter": "60 mm",
+    "density": "998.2 kg/m**3",
+    "dynamic_viscosity": "1.002 mPa*s",
+    "tappings": "flange",
+}
+
+
+def test_p317_flow_scales_close_to_root_of_differential():
+    one = _values(api.run_calculation("mechanical/P-317", {**_ORIFICE_WATER, "differential_pressure": "10 kPa"}))
+    four = _values(api.run_calculation("mechanical/P-317", {**_ORIFICE_WATER, "differential_pressure": "40 kPa"}))
+    assert four["mass_flow"] / one["mass_flow"] == pytest.approx(2.0, rel=5e-3)
+    assert four["discharge_coefficient"] < one["discharge_coefficient"]
+
+
+def test_p317_reynolds_is_consistent_with_flow():
+    out = _values(api.run_calculation("mechanical/P-317", {**_ORIFICE_WATER, "differential_pressure": "25 kPa"}))
+    assert out["reynolds_number"] == pytest.approx(4 * out["mass_flow"] / (math.pi * 0.10226 * 1.002e-3), rel=1e-12)
+
+
+def test_p413_tends_to_liquid_result_at_small_differential():
+    gas = {
+        "inside_diameter": "102.26 mm",
+        "orifice_diameter": "60 mm",
+        "upstream_pressure": "600 kPa",
+        "differential_pressure": "0.06 kPa",
+        "temperature": "20 degC",
+        "molar_mass": "28.96 g/mol",
+        "heat_capacity_ratio": "1.4",
+        "dynamic_viscosity": "0.0182 mPa*s",
+        "tappings": "flange",
+    }
+    out = _values(api.run_calculation("mechanical/P-413", gas))
+    assert out["expansibility_factor"] == pytest.approx(1.0, abs=1e-4)
+    liquid = {
+        "inside_diameter": "102.26 mm",
+        "orifice_diameter": "60 mm",
+        "differential_pressure": "0.06 kPa",
+        "density": f"{out['upstream_density']} kg/m**3",
+        "dynamic_viscosity": "0.0182 mPa*s",
+        "tappings": "flange",
+    }
+    same = _values(api.run_calculation("mechanical/P-317", liquid))
+    assert out["mass_flow"] == pytest.approx(same["mass_flow"], rel=1e-4)
+
+
+_VALVE = {
+    "volumetric_flow": "360 m**3/h",
+    "inlet_pressure": "680 kPa",
+    "density": "965.4 kg/m**3",
+    "vapour_pressure": "70.1 kPa",
+    "critical_pressure": "22120 kPa",
+    "pressure_recovery_factor": "0.9",
+}
+
+
+def test_p315_kv_is_continuous_across_the_choking_point():
+    choked_drop = _values(api.run_calculation("mechanical/P-315", {**_VALVE, "outlet_pressure": "220 kPa"}))[
+        "choked_pressure_drop"
+    ]
+    below = _values(
+        api.run_calculation("mechanical/P-315", {**_VALVE, "outlet_pressure": f"{680 - choked_drop + 0.01} kPa"})
+    )
+    above = _values(
+        api.run_calculation("mechanical/P-315", {**_VALVE, "outlet_pressure": f"{680 - choked_drop - 0.01} kPa"})
+    )
+    assert below["kv"] == pytest.approx(above["kv"], rel=1e-4)
+    lower = _values(api.run_calculation("mechanical/P-315", {**_VALVE, "outlet_pressure": "100 kPa"}))
+    assert lower["kv"] == pytest.approx(above["kv"], rel=1e-12)
+
+
+def test_p315_line_size_valve_has_no_piping_correction():
+    sizes = {"valve_size": "150 mm", "inlet_pipe_diameter": "150 mm", "outlet_pipe_diameter": "150 mm"}
+    plain = _values(api.run_calculation("mechanical/P-315", {**_VALVE, "outlet_pressure": "220 kPa"}))
+    sized = _values(api.run_calculation("mechanical/P-315", {**_VALVE, **sizes, "outlet_pressure": "220 kPa"}))
+    assert sized["kv"] == pytest.approx(plain["kv"], rel=1e-12)
+    assert sized["piping_geometry_factor"] == pytest.approx(1.0, abs=1e-12)
+
+
+def test_p315_fittings_solution_satisfies_the_implicit_equation():
+    sizes = {"valve_size": "100 mm", "inlet_pipe_diameter": "150 mm", "outlet_pipe_diameter": "200 mm"}
+    plain = _values(api.run_calculation("mechanical/P-315", {**_VALVE, "outlet_pressure": "220 kPa"}))
+    sized = _values(api.run_calculation("mechanical/P-315", {**_VALVE, **sizes, "outlet_pressure": "220 kPa"}))
+    assert sized["kv"] * sized["piping_geometry_factor"] == pytest.approx(plain["kv"], rel=1e-12)
+
+
+_GAS_VALVE = {
+    "mass_flow": "2.0725923 kg/s",
+    "inlet_pressure": "680 kPa",
+    "temperature": "159.85 degC",
+    "molar_mass": "44.01 g/mol",
+    "compressibility_factor": "0.988",
+    "heat_capacity_ratio": "1.3",
+    "pressure_differential_ratio_factor": "0.6",
+}
+
+
+def test_p412_kv_stops_changing_once_choked():
+    first = _values(api.run_calculation("mechanical/P-412", {**_GAS_VALVE, "outlet_pressure": "250 kPa"}))
+    second = _values(api.run_calculation("mechanical/P-412", {**_GAS_VALVE, "outlet_pressure": "50 kPa"}))
+    assert first["kv"] == pytest.approx(second["kv"], rel=1e-12)
+    assert first["expansion_factor"] == pytest.approx(2 / 3, rel=1e-12)
+
+
+def test_p412_kv_is_continuous_across_the_choking_point():
+    limit = 680 * (1 - 0.6 * 1.3 / 1.4)
+    below = _values(api.run_calculation("mechanical/P-412", {**_GAS_VALVE, "outlet_pressure": f"{limit + 0.01} kPa"}))
+    above = _values(api.run_calculation("mechanical/P-412", {**_GAS_VALVE, "outlet_pressure": f"{limit - 0.01} kPa"}))
+    assert below["kv"] == pytest.approx(above["kv"], rel=1e-6)
+
+
+def test_p412_line_size_valve_has_no_piping_correction():
+    sizes = {"valve_size": "80 mm", "inlet_pipe_diameter": "80 mm", "outlet_pipe_diameter": "80 mm"}
+    plain = _values(api.run_calculation("mechanical/P-412", {**_GAS_VALVE, "outlet_pressure": "310 kPa"}))
+    sized = _values(api.run_calculation("mechanical/P-412", {**_GAS_VALVE, **sizes, "outlet_pressure": "310 kPa"}))
+    assert sized["kv"] == pytest.approx(plain["kv"], rel=1e-10)
+
+
+def test_p412_reducers_always_raise_the_required_kv():
+    sizes = {"valve_size": "65 mm", "inlet_pipe_diameter": "100 mm", "outlet_pipe_diameter": "100 mm"}
+    for outlet in ("500 kPa", "310 kPa", "100 kPa"):
+        plain = _values(api.run_calculation("mechanical/P-412", {**_GAS_VALVE, "outlet_pressure": outlet}))
+        sized = _values(api.run_calculation("mechanical/P-412", {**_GAS_VALVE, **sizes, "outlet_pressure": outlet}))
+        assert sized["kv"] > plain["kv"]
+
+
+_SPAN = {
+    "outside_diameter": "168.3 mm",
+    "wall_thickness": "7.11 mm",
+    "weight_per_length": "460 N/m",
+    "elastic_modulus": "200 GPa",
+}
+
+
+def test_p703_agrees_with_p701_at_its_allowable_span():
+    limits = {"allowable_bending_stress": "20 MPa", "allowable_deflection": "5 mm"}
+    for end in ("simply_supported", "continuous_typical", "fixed_ends"):
+        span = _values(api.run_calculation("mechanical/P-701", {**_SPAN, **limits, "end_condition": end}))
+        back = _values(
+            api.run_calculation(
+                "mechanical/P-703", {**_SPAN, "span": f"{span['allowable_span']} m", "end_condition": end}
+            )
+        )
+        assert back["deflection"] == pytest.approx(span["deflection"], rel=1e-9)
+        assert back["bending_stress"] == pytest.approx(span["bending_stress"], rel=1e-9)
+
+
+def test_p703_fixed_end_slope_ratio_is_the_peak_of_the_curve():
+    from calcbasis_mechanical.piping.p703_span_deflection_slope import SLOPE_RATIO
+
+    peak = max(2 * x * (1 - x) * (1 - 2 * x) / 24 for x in (i / 20000 for i in range(10001)))
+    assert SLOPE_RATIO["fixed_ends"] == pytest.approx(384 * peak, rel=1e-7)
+
+
+def test_p628_frequency_scales_with_inverse_span_squared():
+    short = _values(api.run_calculation("mechanical/P-628", {**_SPAN, "span": "4 m"}))
+    long = _values(api.run_calculation("mechanical/P-628", {**_SPAN, "span": "8 m"}))
+    assert short["natural_frequency"] == pytest.approx(4 * long["natural_frequency"], rel=1e-12)
+
+
+def test_p628_matches_static_sag_relation():
+    sag = _values(
+        api.run_calculation("mechanical/P-703", {**_SPAN, "span": "6 m", "end_condition": "simply_supported"})
+    )
+    freq = _values(api.run_calculation("mechanical/P-628", {**_SPAN, "span": "6 m"}))
+    expected = math.pi / 2 * math.sqrt(5 * 9.80665 / (384 * sag["deflection"] * 1e-3))
+    assert freq["natural_frequency"] == pytest.approx(expected, rel=1e-9)
+
+
+def test_p719_minimum_cover_gives_exactly_the_required_factor():
+    base = {
+        "outside_diameter": "610 mm",
+        "pipe_weight_per_length": "1400 N/m",
+        "submerged_soil_unit_weight": "9 kN/m**3",
+        "required_safety_factor": "1.3",
+    }
+    cover = _values(api.run_calculation("mechanical/P-719", {**base, "cover_depth": "2 m"}))["minimum_cover"]
+    at = _values(api.run_calculation("mechanical/P-719", {**base, "cover_depth": f"{cover} m"}))
+    assert at["safety_factor"] == pytest.approx(1.3, rel=1e-9)
+
+
+def test_p719_heavy_pipe_needs_no_cover():
+    heavy = {
+        "outside_diameter": "610 mm",
+        "pipe_weight_per_length": "5000 N/m",
+        "cover_depth": "0 m",
+        "submerged_soil_unit_weight": "9 kN/m**3",
+        "required_safety_factor": "1.2",
+    }
+    out = _values(api.run_calculation("mechanical/P-719", heavy))
+    assert out["minimum_cover"] == 0.0
+    assert out["safety_factor"] > 1.2
+
+
+_COLD_LINE = {
+    "outside_diameter": "60.3 mm",
+    "pipe_temperature": "6 degC",
+    "insulation_conductivity": "0.036 W/(m*K)",
+    "ambient_temperature": "30 degC",
+    "emissivity": "0.9",
+}
+
+
+def test_p804_thickness_reproduces_the_target_in_p802():
+    out = _values(api.run_calculation("mechanical/P-804", {**_COLD_LINE, "relative_humidity": "80 percent"}))
+    check = _values(
+        api.run_calculation(
+            "mechanical/P-802", {**_COLD_LINE, "insulation_thickness": f"{out['required_thickness']} mm"}
+        )
+    )
+    assert check["surface_temperature"] == pytest.approx(out["dew_point"] + 1.0, abs=1e-6)
+    assert check["heat_loss_per_length"] == pytest.approx(-out["heat_gain_per_length"], rel=1e-9)
+
+
+def test_p804_more_humidity_needs_more_insulation():
+    thicknesses = [
+        _values(api.run_calculation("mechanical/P-804", {**_COLD_LINE, "relative_humidity": f"{rh} percent"}))[
+            "required_thickness"
+        ]
+        for rh in (50, 60, 70, 80, 90)
+    ]
+    assert thicknesses == sorted(thicknesses)
+    assert thicknesses[0] > 0.0
+
+
+_TRANSFER_LINE = {
+    "outside_diameter": "114.3 mm",
+    "insulation_thickness": "50 mm",
+    "insulation_conductivity": "0.045 W/(m*K)",
+    "inlet_temperature": "150 degC",
+    "ambient_temperature": "10 degC",
+    "mass_flow": "2 kg/s",
+    "specific_heat": "2200 J/(kg*K)",
+    "emissivity": "0.2",
+}
+
+
+def test_p808_two_half_lengths_equal_one_full_length_closely():
+    full = _values(api.run_calculation("mechanical/P-808", {**_TRANSFER_LINE, "length": "1000 m"}))
+    first = _values(api.run_calculation("mechanical/P-808", {**_TRANSFER_LINE, "length": "500 m"}))
+    second = _values(
+        api.run_calculation(
+            "mechanical/P-808",
+            {**_TRANSFER_LINE, "length": "500 m", "inlet_temperature": f"{first['outlet_temperature']} degC"},
+        )
+    )
+    assert second["outlet_temperature"] == pytest.approx(full["outlet_temperature"], abs=0.01)
+
+
+def test_p808_short_line_loss_matches_p802_inlet_loss():
+    out = _values(api.run_calculation("mechanical/P-808", {**_TRANSFER_LINE, "length": "1 m"}))
+    assert out["heat_loss"] * 1e3 == pytest.approx(out["inlet_heat_loss_per_length"], rel=1e-3)
+
+
+def test_p813_gnielinski_is_continuous_in_reynolds_above_transition():
+    base = {
+        "inside_diameter": "52.5 mm",
+        "density": "998.2 kg/m**3",
+        "dynamic_viscosity": "1.002 mPa*s",
+        "specific_heat": "4182 J/(kg*K)",
+        "thermal_conductivity": "0.598 W/(m*K)",
+        "fluid_is": "heated",
+    }
+    values = [
+        _values(api.run_calculation("mechanical/P-813", {**base, "volumetric_flow": f"{q} m**3/h"}))[
+            "heat_transfer_coefficient"
+        ]
+        for q in (0.5, 1, 2, 5, 10, 20)
+    ]
+    assert values == sorted(values)
+
+
+_MAIN = {"outside_diameter": "630 mm", "pressure": "1500 kPa", "allowable_bearing_pressure": "100 kPa"}
+
+
+def test_p711_bend_thrust_is_the_vector_sum_of_two_end_thrusts():
+    end = _values(api.run_calculation("mechanical/P-711", {**_MAIN, "fitting": "tee_or_dead_end"}))["thrust_force"]
+    for angle in (11.25, 22.5, 45.0, 90.0):
+        bend = _values(
+            api.run_calculation("mechanical/P-711", {**_MAIN, "fitting": "bend", "bend_angle": f"{angle} deg"})
+        )["thrust_force"]
+        a = math.radians(angle)
+        resultant = math.hypot(end - end * math.cos(a), end * math.sin(a))
+        assert bend == pytest.approx(resultant, rel=1e-12)
+
+
+def test_p711_area_scales_with_safety_factor_and_bearing_pressure():
+    base = _values(api.run_calculation("mechanical/P-711", {**_MAIN, "fitting": "tee_or_dead_end"}))
+    other = _values(
+        api.run_calculation(
+            "mechanical/P-711",
+            {**_MAIN, "fitting": "tee_or_dead_end", "safety_factor": "3", "allowable_bearing_pressure": "200 kPa"},
+        )
+    )
+    assert other["bearing_area"] == pytest.approx(base["bearing_area"], rel=1e-12)
+
+
+_FILL = {"outside_diameter": "610 mm", "cover_depth": "2.4 m", "soil_unit_weight": "19 kN/m**3"}
+
+
+def test_p713_shallow_trench_load_tends_to_the_fill_weight():
+    out = _values(
+        api.run_calculation(
+            "mechanical/P-713", {**_FILL, "cover_depth": "0.01 m", "trench_width": "1.2 m", "friction_product": "0.15"}
+        )
+    )
+    assert out["trench_load_rigid"] == pytest.approx(19 * 0.01 * 1.2, rel=2e-3)
+    assert out["trench_load_flexible"] == pytest.approx(out["prism_load"], rel=2e-3)
+
+
+def test_p713_less_wall_friction_gives_more_load():
+    loads = [
+        _values(
+            api.run_calculation("mechanical/P-713", {**_FILL, "trench_width": "1.2 m", "friction_product": str(k)})
+        )["trench_load_rigid"]
+        for k in (0.1924, 0.165, 0.15, 0.13, 0.11)
+    ]
+    assert loads == sorted(loads)
+
+
+_RING = {
+    "outside_diameter": "1016 mm",
+    "wall_thickness": "8 mm",
+    "elastic_modulus": "207 GPa",
+    "soil_pressure": "45.6 kPa",
+    "soil_reaction_modulus": "7 MPa",
+    "deflection_lag_factor": "1.0",
+}
+
+
+def test_p715_deflection_is_linear_in_load_and_lag_applies_to_soil_only():
+    base = _values(api.run_calculation("mechanical/P-715", _RING))["deflection"]
+    lag = _values(api.run_calculation("mechanical/P-715", {**_RING, "deflection_lag_factor": "1.5"}))["deflection"]
+    live = _values(api.run_calculation("mechanical/P-715", {**_RING, "live_load_pressure": "45.6 kPa"}))["deflection"]
+    assert lag == pytest.approx(1.5 * base, rel=1e-12)
+    assert live == pytest.approx(2.0 * base, rel=1e-12)
+
+
+def test_p715_stiffer_soil_or_wall_reduces_deflection():
+    base = _values(api.run_calculation("mechanical/P-715", _RING))["deflection"]
+    soil = _values(api.run_calculation("mechanical/P-715", {**_RING, "soil_reaction_modulus": "14 MPa"}))
+    wall = _values(api.run_calculation("mechanical/P-715", {**_RING, "wall_thickness": "12 mm"}))
+    assert soil["deflection"] < base and wall["deflection"] < base
+    assert soil["deflection"] > base / 2.0
+
+
+def test_p715_thick_pipe_is_flagged():
+    result = api.run_calculation("mechanical/P-715", {**_RING, "wall_thickness": "60 mm"})
+    assert "thick_wall_pipe" in {w["code"] for w in result["warnings"]}
+
+
+def test_p704_two_supports_share_a_span_completely():
+    span = {"weight_per_length": "1200 N/m", "concentrated_load_right": "5000 N"}
+    left = _values(
+        api.run_calculation(
+            "mechanical/P-704", {**span, "span_left": "0 m", "span_right": "6 m", "distance_right": "2 m"}
+        )
+    )
+    right = _values(
+        api.run_calculation(
+            "mechanical/P-704",
+            {
+                "weight_per_length": "1200 N/m",
+                "span_left": "6 m",
+                "span_right": "0 m",
+                "concentrated_load_left": "5000 N",
+                "distance_left": "4 m",
+            },
+        )
+    )
+    assert left["support_load"] + right["support_load"] == pytest.approx((1200 * 6 + 5000) / 1e3, rel=1e-12)
+
+
+def test_p704_no_pipe_on_either_side_is_rejected():
+    result = api.run_calculation(
+        "mechanical/P-704", {"weight_per_length": "1200 N/m", "span_left": "0 m", "span_right": "0 m"}
+    )
+    assert result["status"] == "error" and result["error"]["code"] == "invalid_value"
+
+
+def test_p714_pressure_integrates_to_the_surface_load():
+    # Boussinesq stresses on a horizontal plane must add up to the applied load.
+    total, dr = 0.0, 0.05
+    for i in range(2000):
+        r = (i + 0.5) * dr
+        p = _values(
+            api.run_calculation(
+                "mechanical/P-714",
+                {"surface_load": "72 kN", "cover_depth": "1 m", "impact_factor": "1", "horizontal_offset": f"{r} m"},
+            )
+        )["live_load_pressure"]
+        total += p * 2.0 * math.pi * r * dr
+    assert total == pytest.approx(72.0, rel=1e-3)
+
+
+def test_p714_pressure_falls_with_the_square_of_depth():
+    base = {"surface_load": "72 kN", "impact_factor": "1"}
+    one = _values(api.run_calculation("mechanical/P-714", {**base, "cover_depth": "1 m"}))["live_load_pressure"]
+    two = _values(api.run_calculation("mechanical/P-714", {**base, "cover_depth": "2 m"}))["live_load_pressure"]
+    assert one == pytest.approx(4.0 * two, rel=1e-12)
+
+
+_BURIED_LINE = {
+    "outside_diameter": "323.9 mm",
+    "wall_thickness": "9.5 mm",
+    "elastic_modulus": "203 GPa",
+    "mean_expansion_coefficient": "12e-6 1/K",
+    "operating_temperature": "80 degC",
+    "pressure": "0 kPa",
+    "cover_depth": "1.2 m",
+    "soil_unit_weight": "18 kN/m**3",
+    "pipe_weight": "1400 N/m",
+    "friction_coefficient": "0.4",
+}
+
+
+def test_p717_force_without_pressure_matches_the_restrained_anchor_force_of_p602():
+    out = _values(api.run_calculation("mechanical/P-717", _BURIED_LINE))
+    p602 = _values(
+        api.run_calculation(
+            "mechanical/P-602",
+            {
+                k: _BURIED_LINE[k]
+                for k in (
+                    "outside_diameter",
+                    "wall_thickness",
+                    "elastic_modulus",
+                    "mean_expansion_coefficient",
+                    "operating_temperature",
+                )
+            },
+        )
+    )
+    assert out["restraint_force"] == pytest.approx(abs(p602["anchor_force"]), rel=1e-3)
+
+
+def test_p717_end_movement_is_half_the_free_expansion_of_the_active_length():
+    out = _values(api.run_calculation("mechanical/P-717", _BURIED_LINE))
+    free = 12e-6 * 60 * out["virtual_anchor_length"] * 1e3
+    assert out["end_movement"] == pytest.approx(free / 2.0, rel=1e-9)
+
+
+def test_p717_doubling_friction_halves_length_and_movement():
+    one = _values(api.run_calculation("mechanical/P-717", _BURIED_LINE))
+    two = _values(api.run_calculation("mechanical/P-717", {**_BURIED_LINE, "friction_coefficient": "0.8"}))
+    assert two["virtual_anchor_length"] == pytest.approx(one["virtual_anchor_length"] / 2.0, rel=1e-12)
+    assert two["end_movement"] == pytest.approx(one["end_movement"] / 2.0, rel=1e-12)
+
+
+_HOT_LINE = {
+    "outside_diameter": "114.3 mm",
+    "pipe_temperature": "150 degC",
+    "insulation_conductivity": "0.045 W/(m*K)",
+    "ambient_temperature": "10 degC",
+    "emissivity": "0.2",
+}
+
+
+@pytest.mark.parametrize("limit", ["allowable_loss_per_length", "allowable_surface_flux"])
+def test_p805_thickness_reproduces_the_limit_in_p802(limit):
+    unit = "W/m" if limit.endswith("length") else "W/m**2"
+    out = _values(api.run_calculation("mechanical/P-805", {**_HOT_LINE, limit: f"80 {unit}"}))
+    check = _values(
+        api.run_calculation(
+            "mechanical/P-802", {**_HOT_LINE, "insulation_thickness": f"{out['required_thickness']} mm"}
+        )
+    )
+    key = "heat_loss_per_length" if limit.endswith("length") else "heat_flux"
+    assert check[key] == pytest.approx(80.0, rel=1e-9)
+    assert check["surface_temperature"] == pytest.approx(out["surface_temperature"], abs=1e-9)
+
+
+def test_p805_cold_line_uses_the_magnitude_of_the_gain():
+    cold = {**_HOT_LINE, "pipe_temperature": "-40 degC", "ambient_temperature": "30 degC", "emissivity": "0.9"}
+    out = _values(api.run_calculation("mechanical/P-805", {**cold, "allowable_loss_per_length": "15 W/m"}))
+    assert out["heat_loss_per_length"] == pytest.approx(-15.0, rel=1e-9)
+    assert out["required_thickness"] > 0.0
+
+
+_SHUT_IN = {
+    "outside_diameter": "60.3 mm",
+    "wall_thickness": "3.91 mm",
+    "insulation_thickness": "25 mm",
+    "insulation_conductivity": "0.04 W/(m*K)",
+    "initial_temperature": "10 degC",
+    "final_temperature": "0 degC",
+    "ambient_temperature": "-20 degC",
+    "emissivity": "0.9",
+    "liquid_density": "1000 kg/m**3",
+    "specific_heat": "4200 J/(kg*K)",
+    "wind_speed": "5 m/s",
+}
+
+
+def test_p809_freezing_time_is_proportional_to_the_fraction():
+    quarter = _values(
+        api.run_calculation(
+            "mechanical/P-809", {**_SHUT_IN, "latent_heat": "334 kJ/kg", "frozen_fraction": "25 percent"}
+        )
+    )
+    full = _values(
+        api.run_calculation(
+            "mechanical/P-809", {**_SHUT_IN, "latent_heat": "334 kJ/kg", "frozen_fraction": "100 percent"}
+        )
+    )
+    assert full["freezing_time"] == pytest.approx(4.0 * quarter["freezing_time"], rel=1e-12)
+    assert quarter["total_time"] == pytest.approx(quarter["cooling_time"] + quarter["freezing_time"], rel=1e-12)
+    assert 1.0 < quarter["freezing_time"] < 24.0
+
+
+def test_p809_more_insulation_and_a_bigger_pipe_last_longer():
+    base = _values(api.run_calculation("mechanical/P-809", _SHUT_IN))["cooling_time"]
+    thick = _values(api.run_calculation("mechanical/P-809", {**_SHUT_IN, "insulation_thickness": "50 mm"}))
+    big = _values(
+        api.run_calculation(
+            "mechanical/P-809", {**_SHUT_IN, "outside_diameter": "168.3 mm", "wall_thickness": "7.11 mm"}
+        )
+    )
+    bare = _values(api.run_calculation("mechanical/P-809", {**_SHUT_IN, "insulation_thickness": "0 mm"}))
+    assert thick["cooling_time"] > base and big["cooling_time"] > base
+    assert bare["cooling_time"] < base
+
+
+def test_p809_warming_line_works_but_cannot_freeze():
+    warm = {
+        **_SHUT_IN,
+        "initial_temperature": "5 degC",
+        "final_temperature": "15 degC",
+        "ambient_temperature": "30 degC",
+    }
+    assert _values(api.run_calculation("mechanical/P-809", warm))["cooling_time"] > 0.0
+    result = api.run_calculation(
+        "mechanical/P-809", {**warm, "latent_heat": "334 kJ/kg", "frozen_fraction": "25 percent"}
+    )
+    assert result["status"] == "error" and result["error"]["code"] == "invalid_value"
+
+
+_TRACED = {
+    "outside_diameter": "60.3 mm",
+    "maintain_temperature": "5 degC",
+    "insulation_thickness": "25 mm",
+    "insulation_conductivity": "0.04 W/(m*K)",
+    "ambient_temperature": "-20 degC",
+    "emissivity": "0.9",
+    "wind_speed": "5 m/s",
+    "safety_factor": "1.2",
+}
+
+
+def test_p810_loss_equals_p802_and_passes_cover_the_design_power():
+    out = _values(api.run_calculation("mechanical/P-810", {**_TRACED, "heater_output": "5 W/m"}))
+    p802 = _values(
+        api.run_calculation(
+            "mechanical/P-802",
+            {
+                **{k: v for k, v in _TRACED.items() if k not in ("maintain_temperature", "safety_factor")},
+                "pipe_temperature": "5 degC",
+            },
+        )
+    )
+    assert out["heat_loss_per_length"] == pytest.approx(p802["heat_loss_per_length"], rel=1e-12)
+    assert out["tracer_passes"] == 3.0
+    assert out["installed_power_per_length"] >= out["design_power_per_length"]
+
+
+def test_p810_exact_multiple_does_not_add_a_pass():
+    loss = _values(api.run_calculation("mechanical/P-810", _TRACED))["design_power_per_length"]
+    out = _values(api.run_calculation("mechanical/P-810", {**_TRACED, "heater_output": f"{loss / 2} W/m"}))
+    assert out["tracer_passes"] == 2.0
+
+
+def test_p810_still_air_is_flagged():
+    result = api.run_calculation("mechanical/P-810", {**_TRACED, "wind_speed": "0 m/s"})
+    assert "still_air_assumed" in {w["code"] for w in result["warnings"]}
+
+
+_INLET = {
+    "set_pressure": "1000 kPa",
+    "rated_mass_flow": "20000 kg/h",
+    "density": "12 kg/m**3",
+    "inside_diameter": "77.9 mm",
+    "resistance_coefficient": "0.5",
+}
+
+
+def test_p913_maximum_k_sits_exactly_on_the_limit():
+    out = _values(api.run_calculation("mechanical/P-913", _INLET))
+    at = api.run_calculation(
+        "mechanical/P-913", {**_INLET, "resistance_coefficient": str(out["maximum_resistance_coefficient"])}
+    )
+    assert _values(at)["loss_percent"] == pytest.approx(3.0, rel=1e-12)
+
+
+def test_p913_loss_scales_with_the_fourth_power_of_diameter():
+    base = _values(api.run_calculation("mechanical/P-913", _INLET))["inlet_pressure_loss"]
+    double = _values(api.run_calculation("mechanical/P-913", {**_INLET, "inside_diameter": "155.8 mm"}))
+    assert double["inlet_pressure_loss"] == pytest.approx(base / 16.0, rel=1e-12)
+
+
+_DISCHARGE = {
+    "mass_flow": "20000 kg/h",
+    "relieving_temperature": "200 degC",
+    "molar_mass": "28.96 g/mol",
+    "heat_capacity_ratio": "1.4",
+    "exit_diameter": "102.3 mm",
+}
+
+
+def test_p915_sonic_case_matches_the_api_520_si_formula():
+    out = _values(api.run_calculation("mechanical/P-915", _DISCHARGE))
+    w, t, k, m = 20000 / 3600, 473.15, 1.4, 28.96
+    area_mm2 = math.pi / 4 * 102.3**2
+    api_force = 129 * w * math.sqrt(k * t / ((k + 1) * m)) + 0.1 * area_mm2 * out["exit_pressure"] / 100.0
+    assert out["reaction_force"] * 1e3 == pytest.approx(api_force, rel=5e-4)
+
+
+def test_p915_force_is_continuous_where_the_exit_turns_subsonic():
+    # find the diameter at which the sonic exit pressure equals atmospheric
+    w, t0, k, rs = 20000 / 3600, 473.15, 1.4, 8.314462618 / 0.02896
+    area = w * math.sqrt(rs * 2 * t0 / (k + 1) / k) / 101325.0
+    d = math.sqrt(4 * area / math.pi) * 1e3
+    below = _values(api.run_calculation("mechanical/P-915", {**_DISCHARGE, "exit_diameter": f"{d * 0.9999} mm"}))
+    above = _values(api.run_calculation("mechanical/P-915", {**_DISCHARGE, "exit_diameter": f"{d * 1.0001} mm"}))
+    assert below["exit_mach_number"] == 1.0 and above["exit_mach_number"] < 1.0
+    assert above["reaction_force"] == pytest.approx(below["reaction_force"], rel=1e-3)
+    assert above["exit_mach_number"] == pytest.approx(1.0, abs=1e-3)
+
+
+def test_p239_given_rate_governs_when_highest():
+    out = _values(
+        api.run_calculation(
+            "mechanical/P-239",
+            {
+                "actual_thickness": "6.8 mm",
+                "required_thickness": "4.5 mm",
+                "initial_thickness": "8.2 mm",
+                "years_since_initial": "14 year",
+                "corrosion_rate": "0.23 mm/year",
+            },
+        )
+    )
+    assert out["governing_rate"] == pytest.approx(0.23)
+    assert out["remaining_life"] == pytest.approx(10.0, rel=1e-12)
+
+
+def test_p239_no_metal_loss_returns_no_life():
+    result = api.run_calculation(
+        "mechanical/P-239",
+        {
+            "actual_thickness": "6.8 mm",
+            "required_thickness": "4.5 mm",
+            "previous_thickness": "6.7 mm",
+            "years_since_previous": "4 year",
+        },
+    )
+    codes = {w["code"] for w in result["warnings"]}
+    assert {"thickness_increased", "no_measurable_corrosion"} <= codes
+    assert "remaining_life" not in _values(result)
+
+
+def test_p239_half_given_pair_is_rejected():
+    result = api.run_calculation(
+        "mechanical/P-239", {"actual_thickness": "6.8 mm", "required_thickness": "4.5 mm", "previous_thickness": "7 mm"}
+    )
+    assert result["status"] == "error" and result["error"]["code"] == "missing_input"
+
+
+def test_p617_area_and_diameter_routes_agree():
+    by_d = _values(api.run_calculation("mechanical/P-617", {"pressure": "1000 kPa", "mean_diameter": "330 mm"}))
+    area = math.pi / 4 * 33.0**2
+    by_a = _values(api.run_calculation("mechanical/P-617", {"pressure": "1000 kPa", "effective_area": f"{area} cm**2"}))
+    assert by_d["pressure_thrust"] == pytest.approx(by_a["pressure_thrust"], rel=1e-12)
+
+
+def test_p617_both_area_inputs_are_rejected():
+    result = api.run_calculation(
+        "mechanical/P-617", {"pressure": "1000 kPa", "mean_diameter": "330 mm", "effective_area": "855 cm**2"}
+    )
+    assert result["status"] == "error" and result["error"]["code"] == "invalid_value"
+
+
+def test_p619_row_order_does_not_matter_and_feeds_p604():
+    rows = [
+        {"stress_range": "70 MPa", "cycles": "200000"},
+        {"stress_range": "140 MPa", "cycles": "1000"},
+        {"stress_range": "105 MPa", "cycles": "20000"},
+    ]
+    a = _values(api.run_calculation("mechanical/P-619", {"stress_cycles": rows}))
+    b = _values(api.run_calculation("mechanical/P-619", {"stress_cycles": rows[::-1]}))
+    assert a["equivalent_cycles"] == pytest.approx(b["equivalent_cycles"], rel=1e-12)
+    p604 = _values(
+        api.run_calculation(
+            "mechanical/P-604",
+            {
+                "allowable_stress_cold": "138 MPa",
+                "allowable_stress_hot": "130 MPa",
+                "equivalent_cycles": str(a["equivalent_cycles"]),
+            },
+        )
+    )
+    assert p604["stress_range_factor"] == pytest.approx(a["stress_range_factor"], rel=1e-12)
+
+
+def test_p619_small_cycles_count_for_little():
+    one = _values(
+        api.run_calculation("mechanical/P-619", {"stress_cycles": [{"stress_range": "140 MPa", "cycles": "1000"}]})
+    )
+    more = _values(
+        api.run_calculation(
+            "mechanical/P-619",
+            {
+                "stress_cycles": [
+                    {"stress_range": "140 MPa", "cycles": "1000"},
+                    {"stress_range": "14 MPa", "cycles": "1000000"},
+                ]
+            },
+        )
+    )
+    assert more["equivalent_cycles"] == pytest.approx(one["equivalent_cycles"] + 10.0, rel=1e-9)
+
+
+def test_p626_load_scales_with_speed_squared_and_diameter():
+    base = {"design_wind_speed": "30 m/s", "outside_diameter": "300 mm", "force_coefficient": "0.7"}
+    one = _values(api.run_calculation("mechanical/P-626", base))["wind_load_per_length"]
+    fast = _values(api.run_calculation("mechanical/P-626", {**base, "design_wind_speed": "60 m/s"}))
+    wide = _values(api.run_calculation("mechanical/P-626", {**base, "outside_diameter": "600 mm"}))
+    assert fast["wind_load_per_length"] == pytest.approx(4.0 * one, rel=1e-12)
+    assert wide["wind_load_per_length"] == pytest.approx(2.0 * one, rel=1e-12)
+
+
+def test_p213_small_angle_approaches_straight_pipe_and_radius_warns():
+    common = {
+        "outside_diameter": "610 mm",
+        "wall_thickness": "9.53 mm",
+        "allowances": "1.5 mm",
+        "allowable_stress": "138 MPa",
+        "quality_factor": "1.0",
+    }
+    shallow = api.run_calculation("mechanical/P-213", {**common, "miter_type": "single", "miter_angle": "0.001 deg"})
+    straight = 138.0 * 8.03 / 300.235
+    assert _values(shallow)["maximum_allowable_pressure"] == pytest.approx(straight, rel=1e-3)
+    tight = api.run_calculation(
+        "mechanical/P-213",
+        {**common, "miter_type": "multiple", "miter_angle": "22.5 deg", "effective_radius": "320 mm"},
+    )
+    assert "effective_radius_below_minimum" in {w["code"] for w in tight["warnings"]}
+    assert _values(tight)["maximum_allowable_pressure"] == pytest.approx(_values(tight)["pressure_torus"])
+    missing = api.run_calculation("mechanical/P-213", {**common, "miter_type": "multiple", "miter_angle": "15 deg"})
+    assert missing["status"] == "error" and missing["error"]["code"] == "missing_input"
+
+
+def test_p705_maximum_rate_gives_the_allowed_variability():
+    base = {"hot_load": "9000 N", "vertical_movement": "32 mm", "movement_direction": "down"}
+    k_max = _values(api.run_calculation("mechanical/P-705", {**base, "allowable_variability": "10 percent"}))[
+        "maximum_spring_rate"
+    ]
+    out = _values(
+        api.run_calculation(
+            "mechanical/P-705", {**base, "allowable_variability": "10 percent", "spring_rate": f"{k_max} N/mm"}
+        )
+    )
+    assert out["variability"] == pytest.approx(10.0, rel=1e-12)
+    assert out["cold_load"] == pytest.approx(8100.0, rel=1e-12)
+
+
+def test_p708_spacing_scales_with_force_and_safety_factor():
+    base = {
+        "pressure": "1000 kPa",
+        "effective_area": "855 cm**2",
+        "outside_diameter": "323.9 mm",
+        "wall_thickness": "9.53 mm",
+        "elastic_modulus": "200 GPa",
+        "movement": "compression",
+    }
+    a = _values(api.run_calculation("mechanical/P-708", base))["maximum_guide_spacing"]
+    b = _values(api.run_calculation("mechanical/P-708", {**base, "pressure": "4000 kPa"}))["maximum_guide_spacing"]
+    c = _values(api.run_calculation("mechanical/P-708", {**base, "safety_factor": "1"}))["maximum_guide_spacing"]
+    assert a / b == pytest.approx(2.0, rel=1e-12)
+    assert c / a == pytest.approx(2.0, rel=1e-12)
+    ext = {**base, "movement": "extension", "axial_spring_rate": "250 N/mm", "axial_movement": "40 mm"}
+    assert _values(api.run_calculation("mechanical/P-708", ext))["axial_force"] == pytest.approx(75.5, rel=1e-12)
+
+
+def test_p908_gas_matches_p901_scaled_by_discharge_coefficient():
+    stream = {
+        "mass_flow": "24270 kg/h",
+        "relieving_pressure": "670 kPa",
+        "temperature": "348 K",
+        "molar_mass": "51 g/mol",
+        "heat_capacity_ratio": "1.11",
+        "compressibility_factor": "0.90",
+    }
+    for back in ("101.325 kPa", "532 kPa"):
+        valve = _values(api.run_calculation("mechanical/P-901", {**stream, "back_pressure": back}))
+        disk = _values(api.run_calculation("mechanical/P-908", {**stream, "service": "gas", "back_pressure": back}))
+        assert disk["required_area"] == pytest.approx(valve["required_area"] * 0.975 / 0.62, rel=1e-12)
+    liquid = api.run_calculation("mechanical/P-908", {"service": "liquid", "relieving_pressure": "670 kPa"})
+    assert liquid["status"] == "error" and liquid["error"]["code"] == "missing_input"
+
+
+def test_p910_load_scales_with_area_and_falls_as_gas_heats():
+    base = {
+        "exposed_area": "50 m**2",
+        "relieving_pressure": "1201.325 kPa",
+        "normal_pressure": "801.325 kPa",
+        "normal_temperature": "25 degC",
+        "molar_mass": "28.01 g/mol",
+    }
+    one = _values(api.run_calculation("mechanical/P-910", base))["relief_load"]
+    two = _values(api.run_calculation("mechanical/P-910", {**base, "exposed_area": "100 m**2"}))["relief_load"]
+    hot = _values(api.run_calculation("mechanical/P-910", {**base, "normal_temperature": "80 degC"}))["relief_load"]
+    assert two == pytest.approx(2.0 * one, rel=1e-12)
+    assert hot < one
+
+
+def test_p914_agrees_with_p405_run_forwards():
+    back = _values(
+        api.run_calculation(
+            "mechanical/P-914",
+            {
+                "mass_flow": "20000 kg/h",
+                "inside_diameter": "154.1 mm",
+                "length": "30 m",
+                "friction_factor": "0.015",
+                "fittings_k": "1.5",
+                "outlet_pressure": "101.325 kPa",
+                "temperature": "80 degC",
+                "molar_mass": "28.96 g/mol",
+                "heat_capacity_ratio": "1.4",
+            },
+        )
+    )
+    p1, p2 = back["valve_outlet_pressure"] * 1e3, back["exit_pressure"] * 1e3
+    flux = 20000.0 / 3600.0 / (math.pi / 4 * 0.1541**2)
+    a = 8.314462618 * 353.15 / 0.02896
+    assert p1**2 - p2**2 == pytest.approx(flux**2 * a * (0.015 * 30 / 0.1541 + 1.5 + 2 * math.log(p1 / p2)), rel=1e-9)
+    assert back["built_up_back_pressure"] == pytest.approx((p1 - 101325.0) / 1e3, rel=1e-12)
+
+
+def test_p214_design_thickness_matches_p201_and_weaker_pad_counts_less():
+    base = {
+        "design_pressure": "6 MPa",
+        "header_outside_diameter": "323.9 mm",
+        "header_thickness": "9.53 mm",
+        "branch_outside_diameter": "168.3 mm",
+        "branch_thickness": "7.11 mm",
+        "allowable_stress": "138 MPa",
+        "header_quality_factor": "1.0",
+        "branch_quality_factor": "1.0",
+        "allowances": "1.5 mm",
+        "pad_thickness": "9.53 mm",
+        "pad_outside_diameter": "300 mm",
+    }
+    out = _values(api.run_calculation("mechanical/P-214", base))
+    p201 = _values(
+        api.run_calculation(
+            "mechanical/P-201",
+            {
+                "design_pressure": "6 MPa",
+                "outside_diameter": "323.9 mm",
+                "allowable_stress": "138 MPa",
+                "quality_factor": "1.0",
+                "allowances": "1.5 mm",
+            },
+        )
+    )
+    assert out["header_design_thickness"] == pytest.approx(p201["pressure_design_thickness"], rel=1e-12)
+    weak = _values(api.run_calculation("mechanical/P-214", {**base, "pad_allowable_stress": "69 MPa"}))
+    assert weak["pad_weld_area"] == pytest.approx(out["pad_weld_area"] / 2.0, rel=1e-12)
+    wide = api.run_calculation("mechanical/P-214", {**base, "pad_outside_diameter": "400 mm"})
+    assert "pad_wider_than_zone" in {w["code"] for w in wide["warnings"]}
+    assert _values(wide)["pad_weld_area"] == pytest.approx((2 * out["zone_half_width"] - 168.3) * 9.53, rel=1e-12)
+
+
+def test_p609_index_floor_and_overstress_warning():
+    base = {
+        "pressure": "4 MPa",
+        "outside_diameter": "273.1 mm",
+        "nominal_thickness": "9.27 mm",
+        "allowable_stress_hot": "120 MPa",
+        "sustained_moment": "8000 N*m",
+    }
+    straight = _values(api.run_calculation("mechanical/P-609", base))
+    low_sif = _values(api.run_calculation("mechanical/P-609", {**base, "stress_intensification_factor": "1.2"}))
+    assert straight["sustained_stress"] == pytest.approx(low_sif["sustained_stress"], rel=1e-12)
+    heavy = api.run_calculation("mechanical/P-609", {**base, "sustained_moment": "60000 N*m"})
+    assert "sustained_exceeds_allowable" in {w["code"] for w in heavy["warnings"]}
+
+
+def test_p610_restrained_matches_p602_thermal_stress_and_overrides_limit():
+    base = {
+        "pressure": "0 MPa",
+        "outside_diameter": "610 mm",
+        "wall_thickness": "12.7 mm",
+        "restraint": "restrained",
+        "specified_minimum_yield": "448 MPa",
+        "hoop_design_factor": "0.72",
+        "elastic_modulus": "207 GPa",
+        "mean_expansion_coefficient": "11.7e-6 1/K",
+        "operating_temperature": "60 degC",
+        "installation_temperature": "10 degC",
+    }
+    out = _values(api.run_calculation("mechanical/P-610", base))
+    assert out["longitudinal_stress"] == pytest.approx(-207e3 * 11.7e-6 * 50, rel=1e-12)
+    half = _values(api.run_calculation("mechanical/P-610", {**base, "longitudinal_limit_factor": "0.45"}))
+    assert half["longitudinal_ratio"] == pytest.approx(2.0 * out["longitudinal_ratio"], rel=1e-12)
+
+
+def test_p125_round_trips_between_forms():
+    first = _values(
+        api.run_calculation("mechanical/P-125", {"dynamic_viscosity": "46 mPa*s", "specific_gravity": "0.88"})
+    )
+    back = _values(
+        api.run_calculation(
+            "mechanical/P-125",
+            {
+                "saybolt_universal_seconds": f"{first['saybolt_universal_seconds']} s",
+                "api_gravity": str(first["api_gravity"]),
+            },
+        )
+    )
+    assert back["dynamic_viscosity"] == pytest.approx(46.0, rel=1e-9)
+    assert back["specific_gravity"] == pytest.approx(0.88, rel=1e-12)
+    short = api.run_calculation("mechanical/P-125", {"saybolt_universal_seconds": "20 s", "density": "850 kg/m**3"})
+    assert short["status"] == "error" and short["error"]["code"] == "out_of_scope"
+    none = api.run_calculation("mechanical/P-125", {"kinematic_viscosity": "32 mm**2/s"})
+    assert none["status"] == "error" and none["error"]["code"] == "missing_input"
+
+
+def test_p222_scales_with_gasket_diameter():
+    base = {"design_pressure": "0 MPa", "bending_moment": "20000 N*m", "axial_force": "50000 N"}
+    a = _values(api.run_calculation("mechanical/P-222", {**base, "gasket_diameter": "220 mm"}))
+    b = _values(api.run_calculation("mechanical/P-222", {**base, "gasket_diameter": "440 mm"}))
+    assert a["moment_pressure"] / b["moment_pressure"] == pytest.approx(8.0, rel=1e-12)
+    assert a["force_pressure"] / b["force_pressure"] == pytest.approx(4.0, rel=1e-12)
+
+
+def test_p236_short_defect_approaches_flow_stress_and_warnings():
+    base = {
+        "outside_diameter": "610 mm",
+        "wall_thickness": "9.53 mm",
+        "defect_depth": "3.8 mm",
+        "specified_minimum_yield": "359 MPa",
+    }
+    for method, flow in (("original", 1.1 * 359.0), ("modified", 359.0 + 69.0)):
+        tiny = _values(api.run_calculation("mechanical/P-236", {**base, "defect_length": "0.01 mm", "method": method}))
+        assert tiny["failure_stress"] == pytest.approx(flow, rel=1e-6)
+    over = api.run_calculation(
+        "mechanical/P-236", {**base, "defect_length": "200 mm", "method": "original", "operating_pressure": "9 MPa"}
+    )
+    assert "operating_pressure_above_safe_pressure" in {w["code"] for w in over["warnings"]}
+    shallow = api.run_calculation(
+        "mechanical/P-236", {**base, "defect_depth": "0.5 mm", "defect_length": "200 mm", "method": "modified"}
+    )
+    assert "shallow_defect" in {w["code"] for w in shallow["warnings"]}
+
+
+def test_p123_saturation_is_consistent_between_pressure_and_temperature():
+    by_p = _values(api.run_calculation("mechanical/P-123", {"pressure": "1000 kPa"}))
+    by_t = _values(api.run_calculation("mechanical/P-123", {"temperature": f"{by_p['saturation_temperature']} degC"}))
+    assert by_t["saturation_pressure"] == pytest.approx(1000.0, rel=1e-7)
+    assert by_t["evaporation_enthalpy"] == pytest.approx(by_p["evaporation_enthalpy"], rel=1e-7)
+    # the vapour pressure agrees with P-122, which uses the same region 4 equation
+    p122 = _values(api.run_calculation("mechanical/P-122", {"temperature": "100 degC"}))
+    p123 = _values(api.run_calculation("mechanical/P-123", {"temperature": "100 degC"}))
+    assert p123["saturation_pressure"] == pytest.approx(p122["vapour_pressure"], rel=1e-12)
+
+
+def test_p123_phase_selection_and_limits():
+    liquid = _values(api.run_calculation("mechanical/P-123", {"pressure": "1000 kPa", "temperature": "100 degC"}))
+    assert liquid["phase_is_vapour"] == 0.0 and liquid["superheat"] < 0.0
+    assert liquid["enthalpy"] == pytest.approx(419.774152, rel=1e-7)
+    steam = _values(api.run_calculation("mechanical/P-123", {"pressure": "1000 kPa", "temperature": "200 degC"}))
+    assert steam["phase_is_vapour"] == 1.0 and steam["superheat"] > 0.0
+    for bad in (
+        {"pressure": "20000 kPa"},
+        {"temperature": "360 degC"},
+        {"pressure": "1000 kPa", "temperature": "900 degC"},
+    ):
+        result = api.run_calculation("mechanical/P-123", bad)
+        assert result["status"] == "error" and result["error"]["code"] == "out_of_scope"
+    both = api.run_calculation(
+        "mechanical/P-123", {"pressure": "1000 kPa", "temperature": "200 degC", "quality": "0.5"}
+    )
+    assert both["status"] == "error" and both["error"]["code"] == "invalid_value"
+
+
+def test_p415_matches_p123_enthalpies():
+    flash = _values(
+        api.run_calculation("mechanical/P-415", {"upstream_pressure": "1101.325 kPa", "flash_pressure": "151.325 kPa"})
+    )
+    up = _values(api.run_calculation("mechanical/P-123", {"pressure": "1101.325 kPa"}))
+    down = _values(api.run_calculation("mechanical/P-123", {"pressure": "151.325 kPa"}))
+    x = (up["liquid_enthalpy"] - down["liquid_enthalpy"]) / down["evaporation_enthalpy"]
+    assert flash["flash_fraction"] == pytest.approx(100.0 * x, rel=1e-12)
+
+
+def test_p414_friction_override_and_large_drop_warning():
+    base = {
+        "mass_flow": "5000 kg/h",
+        "pressure": "1101.325 kPa",
+        "inside_diameter": "102.3 mm",
+        "length": "100 m",
+        "roughness": "0.046 mm",
+        "fittings_k": "0",
+    }
+    rough = _values(api.run_calculation("mechanical/P-414", base))
+    doubled = _values(
+        api.run_calculation("mechanical/P-414", {**base, "friction_factor": str(2 * rough["friction_factor_used"])})
+    )
+    assert doubled["pressure_drop"] == pytest.approx(2.0 * rough["pressure_drop"], rel=1e-12)
+    long = api.run_calculation("mechanical/P-414", {**base, "length": "400 m"})
+    assert "large_pressure_drop" in {w["code"] for w in long["warnings"]}
+    steam = _values(api.run_calculation("mechanical/P-123", {"pressure": "1101.325 kPa"}))
+    assert rough["density"] == pytest.approx(1.0 / steam["vapour_specific_volume"], rel=1e-12)
+
+
+def test_p402_tends_to_ideal_gas_and_matches_gravity_route():
+    low = _values(
+        api.run_calculation(
+            "mechanical/P-402",
+            {
+                "pressure": "1 kPa",
+                "temperature": "20 degC",
+                "pseudo_critical_pressure": "4599.2 kPa",
+                "pseudo_critical_temperature": "190.564 K",
+            },
+        )
+    )
+    assert low["compressibility_factor"] == pytest.approx(1.0, abs=1e-4)
+    by_gravity = _values(
+        api.run_calculation(
+            "mechanical/P-402", {"pressure": "8000 kPa", "temperature": "40 degC", "specific_gravity": "0.7"}
+        )
+    )
+    direct = _values(
+        api.run_calculation(
+            "mechanical/P-402",
+            {
+                "pressure": "8000 kPa",
+                "temperature": "40 degC",
+                "pseudo_critical_pressure": f"{by_gravity['pseudo_critical_pressure_used']!r} kPa",
+                "pseudo_critical_temperature": f"{by_gravity['pseudo_critical_temperature_used']!r} K",
+            },
+        )
+    )
+    assert direct["compressibility_factor"] == pytest.approx(by_gravity["compressibility_factor"], rel=1e-12)
+    both = api.run_calculation(
+        "mechanical/P-402",
+        {
+            "pressure": "8000 kPa",
+            "temperature": "40 degC",
+            "specific_gravity": "0.7",
+            "pseudo_critical_pressure": "4600 kPa",
+        },
+    )
+    assert both["error"]["code"] == "invalid_value"
+
+
+def test_p402_dak_satisfies_its_own_equation():
+    from calcbasis_mechanical.piping.p402_gas_compressibility_factor import DAK, dak_z
+
+    a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11 = DAK
+    for t_pr in (1.0, 1.05, 1.3, 2.0, 3.0):
+        for p_pr in (0.2, 1.0, 3.0, 10.0, 30.0):
+            z = dak_z(p_pr, t_pr)
+            rho = 0.27 * p_pr / (z * t_pr)
+            rhs = (
+                1.0
+                + (a1 + a2 / t_pr + a3 / t_pr**3 + a4 / t_pr**4 + a5 / t_pr**5) * rho
+                + (a6 + a7 / t_pr + a8 / t_pr**2) * rho**2
+                - a9 * (a7 / t_pr + a8 / t_pr**2) * rho**5
+                + a10 * (1.0 + a11 * rho**2) * rho**2 / t_pr**3 * math.exp(-a11 * rho**2)
+            )
+            assert z == pytest.approx(rhs, rel=1e-9)
+
+
+def test_p403_sutherland_reference_point_and_kinematic():
+    base = {
+        "method": "sutherland",
+        "reference_viscosity": "0.017894 mPa*s",
+        "reference_temperature": "15 degC",
+        "sutherland_constant": "110.4 K",
+    }
+    at_ref = _values(
+        api.run_calculation("mechanical/P-403", {**base, "temperature": "15 degC", "density": "1.225 kg/m**3"})
+    )
+    assert at_ref["dynamic_viscosity"] == pytest.approx(0.017894, rel=1e-12)
+    assert at_ref["kinematic_viscosity"] == pytest.approx(14.607, rel=1e-4)
+    hot = api.run_calculation("mechanical/P-403", {**base, "temperature": "700 degC"})
+    assert "far_from_reference" in {w["code"] for w in hot["warnings"]}
+    missing = api.run_calculation("mechanical/P-403", {"method": "lee_gonzalez_eakin", "temperature": "60 degC"})
+    assert missing["error"]["code"] == "missing_input"
+
+
+def test_p407_agrees_with_fanno_and_flow_stops_rising_when_choked():
+    base = {
+        "inlet_pressure": "1000 kPa",
+        "resistance_coefficient": "10",
+        "inside_diameter": "52.5 mm",
+        "temperature": "20 degC",
+        "molar_mass": "28.9647 g/mol",
+        "heat_capacity_ratio": "1.4",
+    }
+    flows = [
+        _values(api.run_calculation("mechanical/P-407", {**base, "outlet_pressure": f"{p} kPa"}))["mass_flow"]
+        for p in (900, 700, 500, 300, 214.6, 100, 0)
+    ]
+    assert all(b >= a for a, b in zip(flows, flows[1:], strict=False))
+    assert flows[-1] == pytest.approx(flows[-2], rel=1e-12)
+    assert flows[-3] == pytest.approx(flows[-1], rel=1e-3)
+    # the same line in P-406 with a fixed resistance: K as fittings, a negligible length of smooth pipe
+    fanno = _values(
+        api.run_calculation(
+            "mechanical/P-406",
+            {
+                "inside_diameter": "52.5 mm",
+                "length": "0.000001 m",
+                "roughness": "0 mm",
+                "fittings_k": "10",
+                "inlet_pressure": "1000 kPa",
+                "outlet_pressure": "700 kPa",
+                "temperature": "20 degC",
+                "molar_mass": "28.9647 g/mol",
+                "heat_capacity_ratio": "1.4",
+                "dynamic_viscosity": "0.0182 mPa*s",
+            },
+        )
+    )
+    assert flows[1] == pytest.approx(fanno["mass_flow"], rel=1e-6)

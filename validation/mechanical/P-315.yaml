@@ -1,0 +1,146 @@
+calculation: mechanical/P-315
+cases:
+  - id: P-315-P1
+    title: Standard's example 1, globe valve, non-choked, line size
+    kind: published
+    source: >-
+      IEC 60534-2-1 / ISA-75.01.01 example 1 as reproduced in the documentation of the fluids library
+      (size_control_valve_l): water at 363 K, ρ = 965.4 kg/m³, p_v = 70.1 kPa, p_c = 22 120 kPa, p₁ = 680 kPa,
+      p₂ = 220 kPa, Q = 360 m³/h, F_L = 0.9, valve and pipe 150 mm. Kv = 165 m³/h (164.995 in the library).
+      F_F = 0.944238. The standard itself was not read.
+    inputs:
+      volumetric_flow: {value: 360, unit: m**3/h}
+      inlet_pressure: {value: 680, unit: kPa}
+      outlet_pressure: {value: 220, unit: kPa}
+      density: {value: 965.4, unit: kg/m**3}
+      vapour_pressure: {value: 70.1, unit: kPa}
+      critical_pressure: {value: 22120, unit: kPa}
+      pressure_recovery_factor: {value: 0.9, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        kv: {value: 164.995, unit: "1", rel_tol: 1.0e-5}
+        critical_pressure_ratio_factor: {value: 0.944238, unit: "1", rel_tol: 1.0e-6}
+        choked_pressure_drop: {value: 497.185, unit: kPa, rel_tol: 1.0e-5}
+  - id: P-315-P2
+    title: Standard's example 2, segmented ball valve, choked
+    kind: published
+    source: >-
+      Example 2 from the same source: same service with F_L = 0.6, valve and pipe 100 mm. The flow is choked
+      (460 kPa drop against a choked drop of 0.36 x 613.809 = 220.971 kPa) and Kv = 238 m³/h (238.058 in the
+      library).
+    inputs:
+      volumetric_flow: {value: 360, unit: m**3/h}
+      inlet_pressure: {value: 680, unit: kPa}
+      outlet_pressure: {value: 220, unit: kPa}
+      density: {value: 965.4, unit: kg/m**3}
+      vapour_pressure: {value: 70.1, unit: kPa}
+      critical_pressure: {value: 22120, unit: kPa}
+      pressure_recovery_factor: {value: 0.6, unit: "1"}
+    expect:
+      warnings: [choked_flow]
+      results:
+        kv: {value: 238.058, unit: "1", rel_tol: 1.0e-5}
+        cv: {value: 275.212, unit: "1", rel_tol: 1.0e-5}
+        choked_pressure_drop: {value: 220.971, unit: kPa, rel_tol: 1.0e-5}
+  - id: P-315-V1
+    title: 100 mm valve between 150 mm reducers, non-choked
+    kind: hand_calculation
+    source: >-
+      Service of P1 with d = 100 mm, D₁ = D₂ = 150 mm. (d/D)² = 0.444444. ζ₁ + ζ_B1 = (1 − 0.444444²) +
+      0.5·(1 − 0.444444)² = 0.956790; Σζ = 0.956790 + (1 − 0.444444)² − (1 − 0.444444²) = 0.462963.
+      Without fittings Kv₀ = 164.996. Kv = Kv₀/F_P with F_P = 1/√(1 + Σζ/N2·(Kv/d²)²) solves to
+      Kv² = Kv₀²/(1 − Σζ·Kv₀²/(N2·d⁴)) = 164.996²/(1 − 0.462963 x 27223.6/160000): Kv = 171.905, F_P = 0.959806.
+      The choked value with F_LP is 169.374, smaller, so the flow is not choked. F_LP = 0.841769 and
+      Δp_choked = (0.841769/0.959806)² x 613.809 = 472.119 kPa. (The fluids library stops its iteration at 1 %
+      and returns 171.863.)
+    inputs:
+      volumetric_flow: {value: 360, unit: m**3/h}
+      inlet_pressure: {value: 680, unit: kPa}
+      outlet_pressure: {value: 220, unit: kPa}
+      density: {value: 965.4, unit: kg/m**3}
+      vapour_pressure: {value: 70.1, unit: kPa}
+      critical_pressure: {value: 22120, unit: kPa}
+      pressure_recovery_factor: {value: 0.9, unit: "1"}
+      valve_size: {value: 100, unit: mm}
+      inlet_pipe_diameter: {value: 150, unit: mm}
+      outlet_pipe_diameter: {value: 150, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        kv: {value: 171.905, unit: "1", rel_tol: 1.0e-5}
+        piping_geometry_factor: {value: 0.959806, unit: "1", rel_tol: 1.0e-5}
+        combined_recovery_factor: {value: 0.841769, unit: "1", rel_tol: 1.0e-5}
+        choked_pressure_drop: {value: 472.119, unit: kPa, rel_tol: 1.0e-5}
+  - id: P-315-V2
+    title: 100 mm valve between 150 mm reducers, choked
+    kind: hand_calculation
+    source: >-
+      As V1 with F_L = 0.6. Choked without fittings Kv₀ = 238.059. Kv² = Kv₀²/(1 − F_L²·ζ₁·Kv₀²/(N2·d⁴))
+      = 238.059²/(1 − 0.36 x 0.956790 x 56672/160000): Kv = 254.060, F_LP = 0.562209. (The fluids library
+      returns 253.829 at its 1 % stopping tolerance.)
+    inputs:
+      volumetric_flow: {value: 360, unit: m**3/h}
+      inlet_pressure: {value: 680, unit: kPa}
+      outlet_pressure: {value: 220, unit: kPa}
+      density: {value: 965.4, unit: kg/m**3}
+      vapour_pressure: {value: 70.1, unit: kPa}
+      critical_pressure: {value: 22120, unit: kPa}
+      pressure_recovery_factor: {value: 0.6, unit: "1"}
+      valve_size: {value: 100, unit: mm}
+      inlet_pipe_diameter: {value: 150, unit: mm}
+      outlet_pipe_diameter: {value: 150, unit: mm}
+    expect:
+      warnings: [choked_flow]
+      results:
+        kv: {value: 254.060, unit: "1", rel_tol: 1.0e-5}
+        combined_recovery_factor: {value: 0.562209, unit: "1", rel_tol: 1.0e-5}
+  - id: P-315-B1
+    title: Outlet below the vapour pressure, flashing service
+    kind: boundary
+    source: >-
+      p₁ = 200 kPa, p₂ = 50 kPa, below p_v = 70.1 kPa. Choked drop 0.81 x (200 − 0.944238 x 70.1) = 108.385 kPa
+      is less than the 150 kPa drop: Kv = 3600/0.9 x √(0.966270/133.809) = 339.912.
+    inputs:
+      volumetric_flow: {value: 360, unit: m**3/h}
+      inlet_pressure: {value: 200, unit: kPa}
+      outlet_pressure: {value: 50, unit: kPa}
+      density: {value: 965.4, unit: kg/m**3}
+      vapour_pressure: {value: 70.1, unit: kPa}
+      critical_pressure: {value: 22120, unit: kPa}
+      pressure_recovery_factor: {value: 0.9, unit: "1"}
+    expect:
+      warnings: [choked_flow]
+      results:
+        kv: {value: 339.912, unit: "1", rel_tol: 1.0e-5}
+        choked_pressure_drop: {value: 108.385, unit: kPa, rel_tol: 1.0e-5}
+  - id: P-315-R1
+    title: Valve too small for the flow between its reducers
+    kind: reject
+    source: >-
+      A 50 mm valve in a 150 mm line: Σζ·Kv₀²/(N2·d⁴) is above 1, so no Kv satisfies the equation.
+    inputs:
+      volumetric_flow: {value: 360, unit: m**3/h}
+      inlet_pressure: {value: 680, unit: kPa}
+      outlet_pressure: {value: 220, unit: kPa}
+      density: {value: 965.4, unit: kg/m**3}
+      vapour_pressure: {value: 70.1, unit: kPa}
+      critical_pressure: {value: 22120, unit: kPa}
+      pressure_recovery_factor: {value: 0.9, unit: "1"}
+      valve_size: {value: 50, unit: mm}
+      inlet_pipe_diameter: {value: 150, unit: mm}
+      outlet_pipe_diameter: {value: 150, unit: mm}
+    expect_error: out_of_scope
+  - id: P-315-R2
+    title: Outlet pressure above inlet pressure
+    kind: reject
+    source: No flow in the stated direction.
+    inputs:
+      volumetric_flow: {value: 360, unit: m**3/h}
+      inlet_pressure: {value: 680, unit: kPa}
+      outlet_pressure: {value: 700, unit: kPa}
+      density: {value: 965.4, unit: kg/m**3}
+      vapour_pressure: {value: 70.1, unit: kPa}
+      critical_pressure: {value: 22120, unit: kPa}
+      pressure_recovery_factor: {value: 0.9, unit: "1"}
+    expect_error: invalid_value

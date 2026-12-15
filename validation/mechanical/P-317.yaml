@@ -1,0 +1,93 @@
+calculation: mechanical/P-317
+cases:
+  - id: P-317-V1
+    title: Water through a 60 mm plate in a 4 inch Schedule 40 line, corner tappings
+    kind: hand_calculation
+    source: >-
+      d = 102.26 mm, d_o = 60 mm, Δp = 25 kPa, ρ = 998.2 kg/m³, μ = 1.002 mPa·s. β = 0.586740. With corner
+      tappings L1 = L2′ = 0, so only the first five terms remain. At Re_D = 160 889: A = (19000β/Re_D)^0.8
+      = 0.118178; C = 0.5961 + 0.008985 − 0.003034 + 0.001289 + 0.005231 = 0.608572. E = 1/√(1 − β⁴) = 1.065107.
+      q_m = 0.608572 x 1.065107 x (π/4) x 0.06² x √(2 x 25000 x 998.2) = 12.9476 kg/s, which gives back
+      Re_D = 4·q_m/(π·d·μ) = 160 889. Q = 46.6956 m³/h. Loss ratio 0.642316, permanent loss 16.0579 kPa.
+    inputs:
+      inside_diameter: {value: 102.26, unit: mm}
+      orifice_diameter: {value: 60, unit: mm}
+      differential_pressure: {value: 25, unit: kPa}
+      density: {value: 998.2, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.002, unit: mPa*s}
+      tappings: corner
+    expect:
+      no_warnings: true
+      results:
+        volumetric_flow: {value: 46.6956, unit: m**3/h, rel_tol: 1.0e-5}
+        mass_flow: {value: 12.9476, unit: kg/s, rel_tol: 1.0e-5}
+        discharge_coefficient: {value: 0.608572, unit: "1", rel_tol: 2.0e-6}
+        permanent_pressure_loss: {value: 16.0579, unit: kPa, rel_tol: 1.0e-5}
+        reynolds_number: {value: 160889, unit: "1", rel_tol: 1.0e-5}
+  - id: P-317-C1
+    title: Flange tappings against the fluids library
+    kind: cross_check
+    source: >-
+      fluids (MIT) differential_pressure_meter_solver(D=0.10226, D2=0.06, P1=200e3, P2=175e3, rho=998.2,
+      mu=1.002e-3, k=1e20, meter_type='ISO 5167 orifice', taps='flange') returns 12.953445 kg/s with
+      C = 0.6088440; dP_orifice gives a permanent loss of 16 054.76 Pa.
+    inputs:
+      inside_diameter: {value: 102.26, unit: mm}
+      orifice_diameter: {value: 60, unit: mm}
+      differential_pressure: {value: 25, unit: kPa}
+      density: {value: 998.2, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.002, unit: mPa*s}
+      tappings: flange
+    expect:
+      no_warnings: true
+      results:
+        mass_flow: {value: 12.953445, unit: kg/s, rel_tol: 1.0e-7}
+        discharge_coefficient: {value: 0.6088440, unit: "1", rel_tol: 1.0e-7}
+        permanent_pressure_loss: {value: 16.05476, unit: kPa, rel_tol: 1.0e-6}
+  - id: P-317-C2
+    title: D and D/2 tappings against the fluids library
+    kind: cross_check
+    source: >-
+      Same call as C1 with taps='D': 12.970029 kg/s, C = 0.6096234, permanent loss 16 045.81 Pa.
+    inputs:
+      inside_diameter: {value: 102.26, unit: mm}
+      orifice_diameter: {value: 60, unit: mm}
+      differential_pressure: {value: 25, unit: kPa}
+      density: {value: 998.2, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.002, unit: mPa*s}
+      tappings: d_and_d2
+    expect:
+      no_warnings: true
+      results:
+        mass_flow: {value: 12.970029, unit: kg/s, rel_tol: 1.0e-7}
+        discharge_coefficient: {value: 0.6096234, unit: "1", rel_tol: 1.0e-7}
+  - id: P-317-B1
+    title: Bore below 12.5 mm in a 2 inch line
+    kind: boundary
+    source: >-
+      A 10 mm bore in a 52.5 mm pipe is below the 12.5 mm minimum bore. The equation still evaluates (with the
+      small-pipe term, since the pipe is below 71.12 mm): C = 0.605827, 0.336371 kg/s. The warning is expected.
+    inputs:
+      inside_diameter: {value: 52.5, unit: mm}
+      orifice_diameter: {value: 10, unit: mm}
+      differential_pressure: {value: 25, unit: kPa}
+      density: {value: 998.2, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.002, unit: mPa*s}
+      tappings: flange
+    expect:
+      warnings: [outside_standard_limits]
+      results:
+        mass_flow: {value: 0.336371, unit: kg/s, rel_tol: 1.0e-5}
+        discharge_coefficient: {value: 0.605827, unit: "1", rel_tol: 1.0e-5}
+  - id: P-317-R1
+    title: Bore larger than the pipe
+    kind: reject
+    source: A 110 mm bore cannot sit in a 102.26 mm pipe.
+    inputs:
+      inside_diameter: {value: 102.26, unit: mm}
+      orifice_diameter: {value: 110, unit: mm}
+      differential_pressure: {value: 25, unit: kPa}
+      density: {value: 998.2, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.002, unit: mPa*s}
+      tappings: flange
+    expect_error: invalid_value

@@ -1,0 +1,48 @@
+calculation: mechanical/P-909
+cases:
+  - id: P-909-V1
+    title: 50 m² wetted, bare vessel, adequate drainage
+    kind: hand_calculation
+    source: >-
+      50^0.82 = 24.726; Q = 43,200 x 24.726 = 1,068,170 W = 1068.2 kW. With λ = 300 kJ/kg: W = 1068.17/300 x 3600
+      = 12,818 kg/h. In US units 21,000 x (538.2 ft²)^0.82 Btu/h gives 1068.0 kW, the same within rounding of
+      the constants.
+    inputs:
+      wetted_area: {value: 50, unit: m**2}
+      drainage_and_firefighting: adequate
+      latent_heat: {value: 300, unit: kJ/kg}
+    expect:
+      results:
+        heat_input: {value: 1068.17, unit: kW, rel_tol: 1.0e-5}
+        relief_rate: {value: 12818.0, unit: kg/h, rel_tol: 1.0e-5}
+  - id: P-909-V2
+    title: 120 m², inadequate drainage, fireproof insulation with F = 0.3
+    kind: hand_calculation
+    source: "120^0.82 = 50.691; Q = 70,900 x 0.3 x 50.691 = 1,078,190 W = 1078.2 kW."
+    inputs:
+      wetted_area: {value: 120, unit: m**2}
+      drainage_and_firefighting: inadequate
+      environment_factor: {value: 0.3, unit: "1"}
+    expect:
+      results:
+        heat_input: {value: 1078.19, unit: kW, rel_tol: 1.0e-5}
+  - id: P-909-B1
+    title: One square metre returns the constant itself
+    kind: boundary
+    source: "A_w = 1 m² gives Q = 43.2 kW, the figure quoted for API 521 in the IChemE paper."
+    inputs:
+      wetted_area: {value: 1, unit: m**2}
+      drainage_and_firefighting: adequate
+    expect:
+      results:
+        heat_input: {value: 43.2, unit: kW, rel_tol: 1.0e-9}
+        heat_flux: {value: 43.2, unit: kW/m**2, rel_tol: 1.0e-9}
+  - id: P-909-R1
+    title: Environment factor above one
+    kind: reject
+    source: "F cannot exceed 1, the bare vessel value."
+    inputs:
+      wetted_area: {value: 50, unit: m**2}
+      drainage_and_firefighting: adequate
+      environment_factor: {value: 1.5, unit: "1"}
+    expect_error: out_of_scope

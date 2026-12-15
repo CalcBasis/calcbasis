@@ -1,0 +1,64 @@
+calculation: mechanical/P-619
+cases:
+  - id: P-619-V1
+    title: Start-ups plus two kinds of smaller swing
+    kind: hand_calculation
+    source: >-
+      Reference range 140 MPa with 1000 cycles. r = 105/140 = 0.75, r⁵ = 0.237305, x 20000 = 4746.09.
+      r = 70/140 = 0.5, r⁵ = 0.03125, x 200000 = 6250. N = 1000 + 4746.09 + 6250 = 11996.09.
+      f = 6 x 11996.09^−0.2 = 0.916945.
+    inputs:
+      stress_cycles:
+        - {stress_range: "140 MPa", cycles: "1000"}
+        - {stress_range: "105 MPa", cycles: "20000"}
+        - {stress_range: "70 MPa", cycles: "200000"}
+    expect:
+      no_warnings: true
+      results:
+        equivalent_cycles: {value: 11996.09, unit: "1", rel_tol: 1.0e-6}
+        stress_range_factor: {value: 0.916945, unit: "1", rel_tol: 1.0e-5}
+        reference_stress_range: {value: 140, unit: MPa, rel_tol: 1.0e-12}
+  - id: P-619-V2
+    title: 3000 cycles with the 1.2 limit for qualifying ferrous materials
+    kind: hand_calculation
+    source: 6 x 3000^−0.2 = 1.2097, limited to f_m = 1.2.
+    inputs:
+      stress_cycles:
+        - {stress_range: "140 MPa", cycles: "3000"}
+      maximum_factor: {value: 1.2, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        stress_range_factor: {value: 1.2, unit: "1", rel_tol: 1.0e-12}
+  - id: P-619-B1
+    title: 7000 cycles, where f reaches 1
+    kind: boundary
+    source: 6 x 7000^−0.2 = 1.0210, limited to 1.0. This is the familiar 7000-cycle point.
+    inputs:
+      stress_cycles:
+        - {stress_range: "140 MPa", cycles: "7000"}
+    expect:
+      no_warnings: true
+      results:
+        stress_range_factor: {value: 1.0, unit: "1", rel_tol: 1.0e-12}
+        equivalent_cycles: {value: 7000, unit: "1", rel_tol: 1.0e-12}
+  - id: P-619-B2
+    title: Beyond the range of the equation
+    kind: boundary
+    source: 6 x (2e8)^−0.2 = 0.131203, below 0.15, so a warning asks for a fatigue analysis.
+    inputs:
+      stress_cycles:
+        - {stress_range: "140 MPa", cycles: "2.0e8"}
+    expect:
+      warnings: [very_high_cycles]
+      results:
+        stress_range_factor: {value: 0.131203, unit: "1", rel_tol: 1.0e-5}
+  - id: P-619-R1
+    title: Limit above 1.2
+    kind: reject
+    source: The code allows f_m of 1.0, or 1.2 for qualifying materials; 1.5 is not allowed.
+    inputs:
+      stress_cycles:
+        - {stress_range: "140 MPa", cycles: "1000"}
+      maximum_factor: {value: 1.5, unit: "1"}
+    expect_error: out_of_scope

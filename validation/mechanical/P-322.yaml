@@ -1,0 +1,57 @@
+calculation: mechanical/P-322
+cases:
+  - id: P-322-V1
+    title: Open tanks, 15 m lift, 10 m friction at 100 m³/h, evaluated at 120 m³/h
+    kind: hand_calculation
+    source: "h_f = 10 x (120/100)² = 14.4 m; H = 15 + 14.4 = 29.4 m; friction fraction 14.4/29.4 = 0.4898."
+    inputs:
+      volumetric_flow: 120 m**3/h
+      static_lift: 15 m
+      reference_flow: 100 m**3/h
+      reference_friction_head: 10 m
+    expect:
+      results:
+        system_head: {value: 29.4, unit: m, rel_tol: 1.0e-9}
+        friction_head: {value: 14.4, unit: m, rel_tol: 1.0e-9}
+        friction_fraction: {value: 0.489796, unit: "1", rel_tol: 1.0e-5}
+  - id: P-322-V2
+    title: Pumping into a pressurised vessel
+    kind: hand_calculation
+    source: >-
+      Pressure head 200000/(1000 x 9.80665) = 20.394 m; static 8 + 20.394 = 28.394 m; friction
+      12 x 0.5² = 3.0 m; H = 31.394 m.
+    inputs:
+      volumetric_flow: 50 m**3/h
+      static_lift: 8 m
+      reference_flow: 100 m**3/h
+      reference_friction_head: 12 m
+      pressure_difference: 200 kPa
+      density: 1000 kg/m**3
+    expect:
+      results:
+        system_head: {value: 31.3943, unit: m, rel_tol: 1.0e-5}
+        static_head: {value: 28.3943, unit: m, rel_tol: 1.0e-5}
+  - id: P-322-B1
+    title: Downhill system where gravity delivers the flow
+    kind: boundary
+    source: "Static -20 m, friction 10 x 1² = 10 m: H = -10 m, so no pump head is needed at this flow."
+    inputs:
+      volumetric_flow: 100 m**3/h
+      static_lift: -20 m
+      reference_flow: 100 m**3/h
+      reference_friction_head: 10 m
+    expect:
+      results:
+        system_head: {value: -10.0, unit: m, rel_tol: 1.0e-9}
+      warnings: [no_pump_needed]
+  - id: P-322-R1
+    title: Pressure difference without density
+    kind: reject
+    source: "A pressure difference cannot be turned into head without the density."
+    inputs:
+      volumetric_flow: 50 m**3/h
+      static_lift: 8 m
+      reference_flow: 100 m**3/h
+      reference_friction_head: 12 m
+      pressure_difference: 200 kPa
+    expect_error: missing_input

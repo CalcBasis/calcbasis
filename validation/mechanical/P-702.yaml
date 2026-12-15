@@ -1,0 +1,45 @@
+calculation: mechanical/P-702
+cases:
+  - id: P-702-P1
+    title: NPS 4 steel pipe, water service, 30 m run
+    kind: published
+    source: >-
+      Hanger spacing table as listed by The Engineering ToolBox: NPS 4 standard steel pipe in water service,
+      14 ft (4.267 m). A 30 m run needs 8 spans of 3.75 m (7 spans would be 4.286 m each, just over).
+    inputs:
+      nominal_size: "4"
+      service: steel_pipe_water
+      run_length: {value: 30, unit: m}
+    expect:
+      results:
+        suggested_span: {value: 14, unit: ft, rel_tol: 1.0e-9}
+        number_of_spans: {value: 8, unit: "1", abs_tol: 1.0e-9}
+        actual_span: {value: 3.75, unit: m, rel_tol: 1.0e-9}
+  - id: P-702-P2
+    title: NPS 8 steel pipe, steam service
+    kind: published
+    source: "Same table: NPS 8 steel pipe in steam service, 24 ft = 7.3152 m."
+    inputs:
+      nominal_size: "8"
+      service: steel_pipe_steam_gas_air
+    expect:
+      results:
+        suggested_span: {value: 7.3152, unit: m, rel_tol: 1.0e-9}
+  - id: P-702-B1
+    title: Smallest size, copper tube
+    kind: boundary
+    source: "Same table: NPS 1/2 copper tube in water service, 5 ft = 1.524 m."
+    inputs:
+      nominal_size: "1/2"
+      service: copper_tube_water
+    expect:
+      results:
+        suggested_span: {value: 1.524, unit: m, rel_tol: 1.0e-9}
+  - id: P-702-R1
+    title: Copper tube above NPS 12 is not listed
+    kind: reject
+    source: "The copper tube column ends at NPS 12."
+    inputs:
+      nominal_size: "16"
+      service: copper_tube_water
+    expect_error: out_of_scope

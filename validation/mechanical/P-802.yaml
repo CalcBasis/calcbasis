@@ -1,0 +1,94 @@
+calculation: mechanical/P-802
+cases:
+  - id: P-802-V1
+    title: DN 150 pipe at 150 °C, 50 mm of insulation, aluminium cladding, still air
+    kind: hand_calculation
+    source: >-
+      R = ln(268.3/168.3)/(2π x 0.05) = 1.4845 m·K/W. The balance was solved outside the engine (scipy root
+      finder with the 'ht' library correlations): T_s = 39.17 °C. Check by substitution: conduction (150 -
+      39.17)/1.4845 = 74.66 W/m; surface h_r = 0.1 x σ x (312.32² + 293.15²) x 605.47 = 0.630, h_c = 3.990,
+      and π x 0.2683 x 4.620 x 19.17 = 74.66 W/m.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      pipe_temperature: {value: 150, unit: degC}
+      insulation_thickness: {value: 50, unit: mm}
+      insulation_conductivity: {value: 0.05, unit: W/(m*K)}
+      ambient_temperature: {value: 20, unit: degC}
+      emissivity: {value: 0.1, unit: "1"}
+    expect:
+      results:
+        heat_loss_per_length: {value: 74.658, unit: W/m, rel_tol: 1.0e-4}
+        surface_temperature: {value: 39.174, unit: degC, abs_tol: 0.01}
+        outer_diameter: {value: 268.3, unit: mm, rel_tol: 1.0e-9}
+        insulation_resistance: {value: 1.48446, unit: m*K/W, rel_tol: 1.0e-5}
+  - id: P-802-V2
+    title: Two layers on a DN 200 line at 400 °C in a 2 m/s wind
+    kind: cross_check
+    source: >-
+      219.1 mm pipe, 50 mm at 0.09 W/(m·K) then 40 mm at 0.045 W/(m·K), emissivity 0.3, air 25 °C. Independent
+      solution as in V1: T_s = 42.63 °C, q_l = 245.43 W/m, interface 236.82 °C, diameter 399.1 mm.
+    inputs:
+      outside_diameter: {value: 219.1, unit: mm}
+      pipe_temperature: {value: 400, unit: degC}
+      insulation_thickness: {value: 50, unit: mm}
+      insulation_conductivity: {value: 0.09, unit: W/(m*K)}
+      outer_layer_thickness: {value: 40, unit: mm}
+      outer_layer_conductivity: {value: 0.045, unit: W/(m*K)}
+      ambient_temperature: {value: 25, unit: degC}
+      emissivity: {value: 0.3, unit: "1"}
+      wind_speed: {value: 2, unit: m/s}
+    expect:
+      results:
+        heat_loss_per_length: {value: 245.43, unit: W/m, rel_tol: 1.0e-4}
+        surface_temperature: {value: 42.631, unit: degC, abs_tol: 0.01}
+        interface_temperature: {value: 236.82, unit: degC, abs_tol: 0.02}
+        outer_diameter: {value: 399.1, unit: mm, rel_tol: 1.0e-9}
+  - id: P-802-V3
+    title: DN 50 line at 120 °C outdoors
+    kind: cross_check
+    source: >-
+      60.3 mm pipe, 30 mm at 0.04 W/(m·K), emissivity 0.9, air 10 °C, wind 3 m/s. Independent solution as in
+      V1: T_s = 14.30 °C, q_l = 38.46 W/m.
+    inputs:
+      outside_diameter: {value: 60.3, unit: mm}
+      pipe_temperature: {value: 120, unit: degC}
+      insulation_thickness: {value: 30, unit: mm}
+      insulation_conductivity: {value: 0.04, unit: W/(m*K)}
+      ambient_temperature: {value: 10, unit: degC}
+      emissivity: {value: 0.9, unit: "1"}
+      wind_speed: {value: 3, unit: m/s}
+    expect:
+      results:
+        heat_loss_per_length: {value: 38.463, unit: W/m, rel_tol: 1.0e-4}
+        surface_temperature: {value: 14.303, unit: degC, abs_tol: 0.01}
+  - id: P-802-B1
+    title: Cold line gains heat
+    kind: boundary
+    source: >-
+      88.9 mm pipe at -30 °C, 40 mm at 0.035 W/(m·K), emissivity 0.9, still air at 30 °C. Independent solution
+      as in V1: T_s = 25.67 °C, q_l = -19.07 W/m.
+    inputs:
+      outside_diameter: {value: 88.9, unit: mm}
+      pipe_temperature: {value: -30, unit: degC}
+      insulation_thickness: {value: 40, unit: mm}
+      insulation_conductivity: {value: 0.035, unit: W/(m*K)}
+      ambient_temperature: {value: 30, unit: degC}
+      emissivity: {value: 0.9, unit: "1"}
+    expect:
+      warnings: [cold_line_condensation_not_checked]
+      results:
+        heat_loss_per_length: {value: -19.074, unit: W/m, rel_tol: 1.0e-4}
+        surface_temperature: {value: 25.666, unit: degC, abs_tol: 0.01}
+  - id: P-802-R1
+    title: Second layer thickness without its conductivity
+    kind: reject
+    source: "A second layer cannot be evaluated without its conductivity."
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      pipe_temperature: {value: 150, unit: degC}
+      insulation_thickness: {value: 50, unit: mm}
+      insulation_conductivity: {value: 0.05, unit: W/(m*K)}
+      outer_layer_thickness: {value: 30, unit: mm}
+      ambient_temperature: {value: 20, unit: degC}
+      emissivity: {value: 0.1, unit: "1"}
+    expect_error: missing_input

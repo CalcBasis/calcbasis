@@ -1,0 +1,63 @@
+calculation: mechanical/P-239
+cases:
+  - id: P-239-V1
+    title: Line at 6.8 mm after 14 years, 7.3 mm four years ago
+    kind: hand_calculation
+    source: >-
+      Long-term rate (8.2 − 6.8)/14 = 0.100 mm/year; short-term rate (7.3 − 6.8)/4 = 0.125 mm/year, which
+      governs. Remaining life (6.8 − 4.5)/0.125 = 18.4 years; half of it 9.2 years.
+    inputs:
+      actual_thickness: {value: 6.8, unit: mm}
+      required_thickness: {value: 4.5, unit: mm}
+      initial_thickness: {value: 8.2, unit: mm}
+      years_since_initial: {value: 14, unit: year}
+      previous_thickness: {value: 7.3, unit: mm}
+      years_since_previous: {value: 4, unit: year}
+    expect:
+      no_warnings: true
+      results:
+        long_term_rate: {value: 0.1, unit: mm/year, rel_tol: 1.0e-9}
+        short_term_rate: {value: 0.125, unit: mm/year, rel_tol: 1.0e-9}
+        governing_rate: {value: 0.125, unit: mm/year, rel_tol: 1.0e-9}
+        remaining_life: {value: 18.4, unit: year, rel_tol: 1.0e-9}
+        half_remaining_life: {value: 9.2, unit: year, rel_tol: 1.0e-9}
+        corrosion_allowance_remaining: {value: 2.3, unit: mm, rel_tol: 1.0e-9}
+  - id: P-239-V2
+    title: Short-term rate much higher than the long-term rate
+    kind: hand_calculation
+    source: >-
+      With 7.9 mm four years ago the short-term rate is (7.9 − 6.8)/4 = 0.275 mm/year, more than twice the
+      long-term 0.100. Remaining life 2.3/0.275 = 8.3636 years, and a warning about acceleration.
+    inputs:
+      actual_thickness: {value: 6.8, unit: mm}
+      required_thickness: {value: 4.5, unit: mm}
+      initial_thickness: {value: 8.2, unit: mm}
+      years_since_initial: {value: 14, unit: year}
+      previous_thickness: {value: 7.9, unit: mm}
+      years_since_previous: {value: 4, unit: year}
+    expect:
+      warnings: [corrosion_accelerating]
+      results:
+        governing_rate: {value: 0.275, unit: mm/year, rel_tol: 1.0e-9}
+        remaining_life: {value: 8.36364, unit: year, rel_tol: 1.0e-5}
+  - id: P-239-B1
+    title: Already below the required thickness
+    kind: boundary
+    source: At 4.2 mm against a required 4.5 mm there is no remaining life; the result is zero with a warning.
+    inputs:
+      actual_thickness: {value: 4.2, unit: mm}
+      required_thickness: {value: 4.5, unit: mm}
+      corrosion_rate: {value: 0.2, unit: mm/year}
+    expect:
+      warnings: [below_required_thickness]
+      results:
+        remaining_life: {value: 0, unit: year, abs_tol: 1.0e-12}
+        corrosion_allowance_remaining: {value: -0.3, unit: mm, rel_tol: 1.0e-9}
+  - id: P-239-R1
+    title: No rate and no earlier measurement
+    kind: reject
+    source: A remaining life needs a corrosion rate or an earlier thickness to derive one.
+    inputs:
+      actual_thickness: {value: 6.8, unit: mm}
+      required_thickness: {value: 4.5, unit: mm}
+    expect_error: missing_input

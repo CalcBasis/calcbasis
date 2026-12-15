@@ -1,0 +1,72 @@
+calculation: mechanical/P-502
+cases:
+  - id: P-502-V1
+    title: Sudden stop of water flowing at 2 m/s
+    kind: hand_calculation
+    source: "Δp = 1000 x 1200 x 2 = 2.4e6 Pa = 2400 kPa. ΔH = 1200 x 2/9.80665 = 244.73 m."
+    inputs:
+      density: {value: 1000, unit: kg/m**3}
+      wave_speed: {value: 1200, unit: m/s}
+      velocity_change: {value: 2, unit: m/s}
+    expect:
+      results:
+        surge_pressure: {value: 2400, unit: kPa, rel_tol: 1.0e-12}
+        surge_head: {value: 244.73, unit: m, rel_tol: 1.0e-4}
+  - id: P-502-V2
+    title: Rule of thumb, about 100 m of head per 1 m/s
+    kind: cross_check
+    source: >-
+      With a = 1000 m/s the Joukowsky head rise is a/g = 101.97 m per m/s of velocity change, the familiar
+      "100 m per metre per second" rule for water in steel pipe.
+    inputs:
+      density: {value: 998.2, unit: kg/m**3}
+      wave_speed: {value: 1000, unit: m/s}
+      velocity_change: {value: 1, unit: m/s}
+    expect:
+      results:
+        surge_head: {value: 101.97, unit: m, rel_tol: 1.0e-4}
+        surge_pressure: {value: 998.2, unit: kPa, rel_tol: 1.0e-12}
+  - id: P-502-V3
+    title: Slow closure, five pipe periods
+    kind: hand_calculation
+    source: >-
+      T_r = 2 x 600/1200 = 1 s. Closure in 5 s: estimate 2400 x 1/5 = 480 kPa; peak = 600 + 480 = 1080 kPa.
+    inputs:
+      density: {value: 1000, unit: kg/m**3}
+      wave_speed: {value: 1200, unit: m/s}
+      velocity_change: {value: 2, unit: m/s}
+      length: {value: 600, unit: m}
+      closure_time: {value: 5, unit: s}
+      operating_pressure: {value: 600, unit: kPa}
+    expect:
+      warnings: [slow_closure_estimate]
+      results:
+        pipe_period: {value: 1.0, unit: s, rel_tol: 1.0e-12}
+        slow_closure_surge_pressure: {value: 480, unit: kPa, rel_tol: 1.0e-12}
+        peak_pressure: {value: 1080, unit: kPa, rel_tol: 1.0e-12}
+  - id: P-502-B1
+    title: Closure exactly at the pipe period is still rapid
+    kind: boundary
+    source: "t_c = T_r = 1 s: the full 2400 kPa applies; peak = 3000 kPa. The surge exceeds the absolute operating pressure, so column separation is possible."
+    inputs:
+      density: {value: 1000, unit: kg/m**3}
+      wave_speed: {value: 1200, unit: m/s}
+      velocity_change: {value: 2, unit: m/s}
+      length: {value: 600, unit: m}
+      closure_time: {value: 1, unit: s}
+      operating_pressure: {value: 600, unit: kPa}
+    expect:
+      warnings: [column_separation_possible]
+      results:
+        peak_pressure: {value: 3000, unit: kPa, rel_tol: 1.0e-12}
+        closure_time_ratio: {value: 1.0, unit: "1", rel_tol: 1.0e-12}
+  - id: P-502-R1
+    title: Closure time without a length
+    kind: reject
+    source: "The closure time can only be judged against the pipe period, which needs the length."
+    inputs:
+      density: {value: 1000, unit: kg/m**3}
+      wave_speed: {value: 1200, unit: m/s}
+      velocity_change: {value: 2, unit: m/s}
+      closure_time: {value: 0.5, unit: s}
+    expect_error: missing_input

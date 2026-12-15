@@ -1,0 +1,52 @@
+calculation: mechanical/P-602
+cases:
+  - id: P-602-V1
+    title: NPS 6 schedule 40 carbon steel, restrained, heated by 100 K
+    kind: hand_calculation
+    source: >-
+      σ = 200,000 x 12e-6 x 100 = 240 MPa. A = π/4 x (168.3² - 154.08²) = 3600.5 mm².
+      F = 240 x 3600.5 = 864,110 N = 864.1 kN.
+    inputs:
+      elastic_modulus: {value: 200, unit: GPa}
+      mean_expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      operating_temperature: {value: 120, unit: degC}
+      outside_diameter: {value: 168.3, unit: mm}
+      wall_thickness: {value: 7.11, unit: mm}
+    expect:
+      results:
+        thermal_stress: {value: 240, unit: MPa, rel_tol: 1.0e-9}
+        anchor_force: {value: 864.1, unit: kN, rel_tol: 1.0e-4}
+  - id: P-602-V2
+    title: Rule of thumb, about 2.4 MPa per kelvin for steel
+    kind: cross_check
+    source: "E·α = 200,000 x 12e-6 = 2.4 MPa/K, the familiar figure for restrained carbon steel; for 1 K the stress is 2.4 MPa."
+    inputs:
+      elastic_modulus: {value: 200, unit: GPa}
+      mean_expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      operating_temperature: {value: 21, unit: degC}
+    expect:
+      results:
+        thermal_stress: {value: 2.4, unit: MPa, rel_tol: 1.0e-9}
+  - id: P-602-B1
+    title: Stress beyond yield
+    kind: boundary
+    source: "Stainless steel, 195 GPa x 17e-6 x 180 K = 596.7 MPa, far above a yield strength of 170 MPa."
+    inputs:
+      elastic_modulus: {value: 195, unit: GPa}
+      mean_expansion_coefficient: {value: 17.0e-6, unit: 1/K}
+      operating_temperature: {value: 200, unit: degC}
+      yield_strength: {value: 170, unit: MPa}
+    expect:
+      warnings: [above_yield]
+      results:
+        thermal_stress: {value: 596.7, unit: MPa, rel_tol: 1.0e-9}
+  - id: P-602-R1
+    title: Diameter without wall thickness
+    kind: reject
+    source: "The metal area needs both dimensions."
+    inputs:
+      elastic_modulus: {value: 200, unit: GPa}
+      mean_expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      operating_temperature: {value: 120, unit: degC}
+      outside_diameter: {value: 168.3, unit: mm}
+    expect_error: missing_input

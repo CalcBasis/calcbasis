@@ -1,0 +1,87 @@
+calculation: mechanical/P-808
+cases:
+  - id: P-808-V1
+    title: Hot oil at 150 °C through 500 m of insulated 4 inch pipe
+    kind: hand_calculation
+    source: >-
+      ṁ·c_p = 2 x 2200 = 4400 W/K. mechanical/P-802 for this pipe at the mean fluid temperature of 146.909 °C
+      gives 54.4034 W/m, so U_l = 54.4034/(146.909 − 10) = 0.397368 W/(m·K). U_l·L/(ṁ·c_p) = 0.0451554.
+      T_out = 10 + 140 x exp(−0.0451554) = 143.819 °C, which reproduces the mean of 146.909 °C. Drop 6.181 K,
+      heat loss 4400 x 6.181 = 27.197 kW.
+    inputs:
+      outside_diameter: {value: 114.3, unit: mm}
+      insulation_thickness: {value: 50, unit: mm}
+      insulation_conductivity: {value: 0.045, unit: W/(m*K)}
+      inlet_temperature: {value: 150, unit: degC}
+      ambient_temperature: {value: 10, unit: degC}
+      mass_flow: {value: 2, unit: kg/s}
+      specific_heat: {value: 2200, unit: J/(kg*K)}
+      length: {value: 500, unit: m}
+      emissivity: {value: 0.2, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        outlet_temperature: {value: 143.8188, unit: degC, abs_tol: 1.0e-4}
+        temperature_drop: {value: 6.18115, unit: delta_degC, rel_tol: 1.0e-5}
+        heat_loss: {value: 27.1971, unit: kW, rel_tol: 1.0e-5}
+        linear_transmittance: {value: 0.397368, unit: W/(m*K), rel_tol: 1.0e-5}
+  - id: P-808-V2
+    title: Cold line warming up
+    kind: hand_calculation
+    source: >-
+      Same line carrying fluid at −20 °C in 25 °C air. The model returns U_l = 0.387023 W/(m·K) at the mean
+      temperature; T_out = 25 − 45 x exp(−0.387023 x 500/4400) = 25 − 45 x 0.956973 = −18.064 °C. The drop is
+      negative (the fluid warms by 1.936 K) and the heat loss is −8.519 kW.
+    inputs:
+      outside_diameter: {value: 114.3, unit: mm}
+      insulation_thickness: {value: 50, unit: mm}
+      insulation_conductivity: {value: 0.045, unit: W/(m*K)}
+      inlet_temperature: {value: -20, unit: degC}
+      ambient_temperature: {value: 25, unit: degC}
+      mass_flow: {value: 2, unit: kg/s}
+      specific_heat: {value: 2200, unit: J/(kg*K)}
+      length: {value: 500, unit: m}
+      emissivity: {value: 0.2, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        outlet_temperature: {value: -18.0638, unit: degC, abs_tol: 1.0e-4}
+        temperature_drop: {value: -1.93621, unit: delta_degC, rel_tol: 1.0e-5}
+        heat_loss: {value: -8.51931, unit: kW, rel_tol: 1.0e-5}
+  - id: P-808-B1
+    title: Low flow, most of the temperature difference lost
+    kind: boundary
+    source: >-
+      V1 at 0.05 kg/s: ṁ·c_p = 110 W/K, U_l = 0.392508 W/(m·K), U_l·L/(ṁ·c_p) = 1.78413,
+      T_out = 10 + 140 x exp(−1.78413) = 33.512 °C. The fluid loses 83 % of its excess temperature; the
+      warning is expected.
+    inputs:
+      outside_diameter: {value: 114.3, unit: mm}
+      insulation_thickness: {value: 50, unit: mm}
+      insulation_conductivity: {value: 0.045, unit: W/(m*K)}
+      inlet_temperature: {value: 150, unit: degC}
+      ambient_temperature: {value: 10, unit: degC}
+      mass_flow: {value: 0.05, unit: kg/s}
+      specific_heat: {value: 2200, unit: J/(kg*K)}
+      length: {value: 500, unit: m}
+      emissivity: {value: 0.2, unit: "1"}
+    expect:
+      warnings: [large_temperature_change]
+      results:
+        outlet_temperature: {value: 33.5120, unit: degC, abs_tol: 1.0e-4}
+        linear_transmittance: {value: 0.392508, unit: W/(m*K), rel_tol: 1.0e-5}
+  - id: P-808-R1
+    title: Fluid at air temperature
+    kind: reject
+    source: With no temperature difference there is no heat exchange to calculate.
+    inputs:
+      outside_diameter: {value: 114.3, unit: mm}
+      insulation_thickness: {value: 50, unit: mm}
+      insulation_conductivity: {value: 0.045, unit: W/(m*K)}
+      inlet_temperature: {value: 10, unit: degC}
+      ambient_temperature: {value: 10, unit: degC}
+      mass_flow: {value: 2, unit: kg/s}
+      specific_heat: {value: 2200, unit: J/(kg*K)}
+      length: {value: 500, unit: m}
+      emissivity: {value: 0.2, unit: "1"}
+    expect_error: out_of_scope
