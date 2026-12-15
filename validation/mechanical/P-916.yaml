@@ -1,0 +1,138 @@
+calculation: mechanical/P-916
+cases:
+  - id: P-916-P1
+    title: 50 000 barrel tank below 42° latitude, inbreathing
+    kind: published
+    source: >-
+      CN Control Valve, 'Tank blanketing breather valve API 2000 7th edition', read 2026-12-15 - a 50 000 bbl
+      (7949 m³) tank below 42° latitude with unknown vapour pressure, storage above 77 °F and 100 gal/min
+      (22.7 m³/h) pump-out needs more than 130 000 SCFH (3483 Nm³/h). Here C = 6.5 gives 6.5 x 7949.36^0.7 =
+      3492.6 plus 22.7 = 3515.3 Nm³/h (131 200 SCFH).
+    inputs:
+      tank_volume: {value: 7949.36, unit: "m**3"}
+      latitude_band: below_42
+      vapour_pressure_class: higher_or_unknown
+      storage_temperature: {value: 30, unit: degC}
+      empty_rate: {value: 22.7125, unit: "m**3/h"}
+    expect:
+      no_warnings: true
+      results:
+        inbreathing_total: {value: 3483, unit: "m**3/h", rel_tol: 2.0e-2}
+        c_factor: {value: 6.5, unit: "1", rel_tol: 1.0e-12}
+        y_factor: {value: 0.32, unit: "1", rel_tol: 1.0e-12}
+  - id: P-916-V1
+    title: 1000 m³ tank of volatile liquid, 42° to 58°
+    kind: hand_calculation
+    source: >-
+      Y = 0.25, C = 3 (hexane-like, below 25 °C). Outbreathing 2 x 100 + 0.25 x 1000^0.9 = 200 + 125.30 =
+      325.30 Nm³/h. Inbreathing 80 + 3 x 1000^0.7 = 80 + 377.68 = 457.68 Nm³/h.
+    inputs:
+      tank_volume: {value: 1000, unit: "m**3"}
+      latitude_band: 42_to_58
+      vapour_pressure_class: hexane_like
+      storage_temperature: {value: 15, unit: degC}
+      fill_rate: {value: 100, unit: "m**3/h"}
+      empty_rate: {value: 80, unit: "m**3/h"}
+      liquid_volatility: volatile
+    expect:
+      no_warnings: true
+      results:
+        outbreathing_total: {value: 325.30, unit: "m**3/h", rel_tol: 1.0e-4}
+        inbreathing_total: {value: 457.68, unit: "m**3/h", rel_tol: 1.0e-4}
+        outbreathing_thermal: {value: 125.30, unit: "m**3/h", rel_tol: 1.0e-4}
+        inbreathing_thermal: {value: 377.68, unit: "m**3/h", rel_tol: 1.0e-4}
+  - id: P-916-V2
+    title: Fire case with own vapour properties and insulation credit
+    kind: hand_calculation
+    source: >-
+      A_w = 100 m², Q = 630 400 x 100^0.338 = 2989.6 kW. Vapour rate 2 989 621 x 0.3/400 000 = 2.2422 kg/s.
+      q = 3600 x 22.414 x 2.2422 x √(393.15/(100 x 28.96 x 273.15)) = 4033.5 Nm³/h of air.
+    inputs:
+      tank_volume: {value: 7949.36, unit: "m**3"}
+      latitude_band: below_42
+      vapour_pressure_class: higher_or_unknown
+      storage_temperature: {value: 30, unit: degC}
+      wetted_area: {value: 100, unit: "m**2"}
+      environment_factor: 0.3
+      latent_heat: {value: 400, unit: kJ/kg}
+      vapour_molar_mass: {value: 100, unit: g/mol}
+      vapour_temperature: {value: 120, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        fire_heat_input: {value: 2989.6, unit: kW, rel_tol: 1.0e-4}
+        emergency_venting: {value: 4033.5, unit: "m**3/h", rel_tol: 1.0e-4}
+  - id: P-916-X1
+    title: Hexane table value at 150 m² wetted area
+    kind: cross_check
+    source: >-
+      API 2000 5th edition table 3B (Public.Resource.Org copy) lists 16 532 Nm³/h for 150 m². This
+      calculation gives 17 003, 2.9 % more, because the older table refers the air volume to a different
+      base temperature inside the square root; the heat input is the same.
+    inputs:
+      tank_volume: {value: 7949.36, unit: "m**3"}
+      latitude_band: below_42
+      vapour_pressure_class: higher_or_unknown
+      storage_temperature: {value: 30, unit: degC}
+      wetted_area: {value: 150, unit: "m**2"}
+    expect:
+      warnings: [hexane_basis]
+      results:
+        emergency_venting: {value: 16532, unit: "m**3/h", rel_tol: 3.5e-2}
+  - id: P-916-X2
+    title: Hexane table value at 260 m² wetted area
+    kind: cross_check
+    source: >-
+      Same table, 19 910 Nm³/h at 260 m² (also 208.2 x 260^0.82 = 19 894). This calculation gives 20 472 for a
+      design pressure above 7 kPa, 2.8 % more for the reason given in X1.
+    inputs:
+      tank_volume: {value: 7949.36, unit: "m**3"}
+      latitude_band: below_42
+      vapour_pressure_class: higher_or_unknown
+      storage_temperature: {value: 30, unit: degC}
+      wetted_area: {value: 260, unit: "m**2"}
+      design_pressure: {value: 10, unit: kPa}
+    expect:
+      warnings: [hexane_basis]
+      results:
+        emergency_venting: {value: 19910, unit: "m**3/h", rel_tol: 3.5e-2}
+  - id: P-916-B1
+    title: Large wetted area on a tank designed for 5 kPa
+    kind: boundary
+    source: >-
+      From 260 m² the heat input of a tank with design pressure at or below 7 kPa stays at 4129.7 kW.
+      q = 3600 x 22.414 x (4 129 700/334 900) x √(288.75/(86.17 x 28.96 x 273.15)) = 20 479 Nm³/h.
+    inputs:
+      tank_volume: {value: 7949.36, unit: "m**3"}
+      latitude_band: below_42
+      vapour_pressure_class: higher_or_unknown
+      storage_temperature: {value: 30, unit: degC}
+      wetted_area: {value: 400, unit: "m**2"}
+      design_pressure: {value: 5, unit: kPa}
+    expect:
+      warnings: [hexane_basis]
+      results:
+        fire_heat_input: {value: 4129.7, unit: kW, rel_tol: 1.0e-9}
+        emergency_venting: {value: 20479, unit: "m**3/h", rel_tol: 1.0e-4}
+  - id: P-916-R1
+    title: Large wetted area without design pressure
+    kind: reject
+    source: "From 260 m² the heat input depends on the design pressure."
+    inputs:
+      tank_volume: {value: 7949.36, unit: "m**3"}
+      latitude_band: below_42
+      vapour_pressure_class: higher_or_unknown
+      storage_temperature: {value: 30, unit: degC}
+      wetted_area: {value: 400, unit: "m**2"}
+    expect_error: missing_input
+  - id: P-916-R2
+    title: Fill rate without volatility
+    kind: reject
+    source: "The filling term doubles for volatile liquids, so the class must be stated."
+    inputs:
+      tank_volume: {value: 1000, unit: "m**3"}
+      latitude_band: 42_to_58
+      vapour_pressure_class: hexane_like
+      storage_temperature: {value: 15, unit: degC}
+      fill_rate: {value: 10, unit: "m**3/h"}
+    expect_error: missing_input

@@ -154,6 +154,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/P-614` 1.0.0 · added · First release. ([#58](https://github.com/CalcBasis/calcbasis/pull/58))
 - `mechanical/P-617` 1.0.0 · added · First release. ([#78](https://github.com/CalcBasis/calcbasis/pull/78))
 - `mechanical/P-619` 1.0.0 · added · First release. ([#78](https://github.com/CalcBasis/calcbasis/pull/78))
+- `mechanical/P-622` 1.0.0 · added · First release. ([#92](https://github.com/CalcBasis/calcbasis/pull/92))
 - `mechanical/P-626` 1.0.0 · added · First release. ([#78](https://github.com/CalcBasis/calcbasis/pull/78))
 - `mechanical/P-628` 1.0.0 · added · First release. ([#72](https://github.com/CalcBasis/calcbasis/pull/72))
 - `mechanical/P-701` 1.0.0 · added · First release. ([#59](https://github.com/CalcBasis/calcbasis/pull/59))
@@ -190,6 +191,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/P-913` 1.0.0 · added · First release. ([#77](https://github.com/CalcBasis/calcbasis/pull/77))
 - `mechanical/P-914` 1.0.0 · added · First release. ([#80](https://github.com/CalcBasis/calcbasis/pull/80))
 - `mechanical/P-915` 1.0.0 · added · First release. ([#77](https://github.com/CalcBasis/calcbasis/pull/77))
+- `mechanical/P-916` 1.0.0 · added · First release. ([#92](https://github.com/CalcBasis/calcbasis/pull/92))
 - `mechanical/W-08` 1.0.0 · verification · Constants review: slopes 3 and 5, knee points at 10⁷ and 10⁸ cycles, slope 22 beyond the knee, the 25 mm reference thickness and the limit of 1.5·f_y on the nominal stress range compared with the public text of the IIW recommendations (IIW-1823-07). No value changed.
 - `mechanical/W-13` 1.0.0 · added · First release. ([#29](https://github.com/CalcBasis/calcbasis/pull/29))
 - `mechanical/W-16` 1.0.0 · added · First release. ([#28](https://github.com/CalcBasis/calcbasis/pull/28))

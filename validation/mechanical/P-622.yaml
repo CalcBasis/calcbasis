@@ -1,0 +1,84 @@
+calculation: mechanical/P-622
+cases:
+  - id: P-622-V1
+    title: 8 in turbine nozzle
+    kind: hand_calculation
+    source: >-
+      F_R = 2000 N = 449.62 lbf, M_R = 3000 N·m = 2212.69 ft·lbf, D_e = 8 in. 3 x 449.62 + 2212.69 = 3561.5
+      against 500 x 8 = 4000, utilisation 0.8904. Moment still allowed with this force (4000 - 1348.85) =
+      2651.15 ft·lbf = 3594.5 N·m.
+    inputs:
+      standard: nema_sm23
+      nozzle_diameter: {value: 8, unit: in}
+      resultant_force: {value: 2000, unit: N}
+      resultant_moment: {value: 3000, unit: "N*m"}
+    expect:
+      no_warnings: true
+      results:
+        utilisation: {value: 0.8904, unit: "1", rel_tol: 1.0e-4}
+        allowable_moment: {value: 3594.5, unit: "N*m", rel_tol: 1.0e-4}
+        equivalent_diameter: {value: 8, unit: in, rel_tol: 1.0e-12}
+  - id: P-622-V2
+    title: 20 in compressor nozzle, overloaded
+    kind: hand_calculation
+    source: >-
+      D_e = (16 + 20)/3 = 12 in. F_R = 15 000 N = 3372.1 lbf, M_R = 12 000 N·m = 8850.7 ft·lbf. 3 x 3372.1 +
+      8850.7 = 18 967 against 1.85 x 500 x 12 = 11 100, utilisation 1.7088.
+    inputs:
+      standard: api_617
+      nozzle_diameter: {value: 20, unit: in}
+      resultant_force: {value: 15000, unit: N}
+      resultant_moment: {value: 12000, unit: "N*m"}
+    expect:
+      warnings: [nozzle_load_exceeded]
+      results:
+        utilisation: {value: 1.7088, unit: "1", rel_tol: 1.0e-4}
+        equivalent_diameter: {value: 12, unit: in, rel_tol: 1.0e-12}
+  - id: P-622-V3
+    title: Combined check at the machine centre
+    kind: hand_calculation
+    source: >-
+      D_t = 12 in gives D_c = (18 + 12)/3 = 10 in. F_c = 3000 N = 674.43 lbf, M_c = 4000 N·m = 2950.25 ft·lbf.
+      2 x 674.43 + 2950.25 = 4299.1 against 250 x 10 = 2500, utilisation 1.7196. The nozzle itself -
+      3 x 449.62 + 3687.81 = 5036.7 against 4000, 1.2592.
+    inputs:
+      standard: nema_sm23
+      nozzle_diameter: {value: 8, unit: in}
+      resultant_force: {value: 2000, unit: N}
+      resultant_moment: {value: 5000, unit: "N*m"}
+      combined_force: {value: 3000, unit: N}
+      combined_moment: {value: 4000, unit: "N*m"}
+      combined_diameter: {value: 12, unit: in}
+    expect:
+      warnings: [nozzle_load_exceeded, combined_load_exceeded]
+      results:
+        utilisation: {value: 1.2592, unit: "1", rel_tol: 1.0e-4}
+        combined_utilisation: {value: 1.7196, unit: "1", rel_tol: 1.0e-4}
+  - id: P-622-B1
+    title: No load on the nozzle
+    kind: boundary
+    source: >-
+      With zero force and moment the utilisation is 0 and the full limit is available - 500 x 8 = 4000 ft·lbf =
+      5423.3 N·m of moment, or 4000/3 = 1333.3 lbf = 5931.0 N of force.
+    inputs:
+      standard: nema_sm23
+      nozzle_diameter: {value: 8, unit: in}
+      resultant_force: {value: 0, unit: N}
+      resultant_moment: {value: 0, unit: "N*m"}
+    expect:
+      no_warnings: true
+      results:
+        utilisation: {value: 0, unit: "1", abs_tol: 1.0e-12}
+        allowable_moment: {value: 5423.3, unit: "N*m", rel_tol: 1.0e-4}
+        allowable_force: {value: 5931.0, unit: N, rel_tol: 1.0e-4}
+  - id: P-622-R1
+    title: Combined check with one value only
+    kind: reject
+    source: "The combined check needs force, moment and diameter together."
+    inputs:
+      standard: nema_sm23
+      nozzle_diameter: {value: 8, unit: in}
+      resultant_force: {value: 2000, unit: N}
+      resultant_moment: {value: 3000, unit: "N*m"}
+      combined_force: {value: 3000, unit: N}
+    expect_error: missing_input
