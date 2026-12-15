@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 135,
+    "available": 138,
     "hosted": 24,
     "planned": 0
   },
@@ -13179,6 +13179,261 @@
       "featured_case": "P-217-V1"
     },
     {
+      "id": "mechanical/P-220",
+      "name": "External pressure and vacuum: elastic buckling of pipe",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Elastic critical (collapse) pressure of a pipe under external pressure or internal vacuum: the long-tube value p_cr = 2·E/(1 − ν²)·(t/D)³, or with an unsupported length between stiffeners the von Mises formula minimised over the lobe number. With a yield strength and ovality it adds Timoshenko's pressure of first yield for an out-of-round tube, and with a safety factor the allowable external pressure. This is a physical estimate, not a code design by ASME B31.3 304.1.3 or Section VIII UG-28.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe (mechanical/P-101).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness available to resist collapse: nominal less mill tolerance and corrosion allowance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Young's modulus of the pipe wall at temperature: about 200 GPa for steel, 195 for austenitic stainless steel, 170 for ductile iron (mechanical/P-110). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio of the pipe wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "steel; plastics are 0.38 to 0.46",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "unsupported_length",
+          "description": "Length between stiffening rings, flanges or other sections held circular. Leave out for a long pipe.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the pipe material at temperature; give it with ovality to get the pressure of first yield.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{y}"
+        },
+        {
+          "name": "ovality",
+          "description": "Out-of-roundness (D_max − D_min)/D as a fraction, for example 0.01 for 1 %. No default: it depends on the product standard, bending and handling.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.1,
+            "unit": "1"
+          }
+        },
+        {
+          "name": "safety_factor",
+          "description": "Factor dividing the governing pressure to give the allowable external pressure. No default; values of about 3 on elastic buckling are common in pressure equipment practice.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "critical_pressure",
+          "description": "Elastic critical external pressure of the round tube (for the unsupported length if given).",
+          "unit": "kPa",
+          "symbol": "p_cr",
+          "symbol_latex": "p_{\\mathrm{cr}}"
+        },
+        {
+          "name": "yield_onset_pressure",
+          "description": "External pressure at first yield of the out-of-round tube.",
+          "unit": "kPa",
+          "symbol": "p_y",
+          "symbol_latex": "p_{y}"
+        },
+        {
+          "name": "allowable_external_pressure",
+          "description": "Lower of the critical and first-yield pressures divided by the safety factor.",
+          "unit": "kPa"
+        },
+        {
+          "name": "long_tube_critical_pressure",
+          "description": "Critical pressure of an infinitely long tube.",
+          "unit": "kPa"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "buckling_lobes",
+          "description": "Number of circumferential lobes of the buckling mode.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "yield_pressure",
+          "description": "External pressure giving a hoop stress equal to yield in the round tube, σ_y·t/R.",
+          "unit": "kPa"
+        },
+        {
+          "name": "diameter_to_thickness",
+          "description": "D_o/t.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "p_cr = E/(4·(1 − ν²))·(t/R)³",
+          "latex": "p_{cr} = \\frac{E}{4\\,(1 - \\nu^2)}\\left(\\frac{t}{R}\\right)^3"
+        },
+        {
+          "text": "p = (E·t/R)/(n² − 1 + Z²/2)·(1/(n²/Z² + 1)² + t²/(12·R²·(1 − ν²))·(n² − 1 + Z²)²), Z = π·R/L",
+          "latex": "p = \\frac{E\\,t/R}{n^2 - 1 + Z^2/2}\\left(\\frac{1}{(n^2/Z^2 + 1)^2} + \\frac{t^2}{12\\,R^2\\,(1 - \\nu^2)}\\,(n^2 - 1 + Z^2)^2\\right),\\quad Z = \\frac{\\pi R}{L}"
+        },
+        {
+          "text": "p_y² − (σ_y·t/R + (1 + 3·(R/t)·O)·p_cr)·p_y + σ_y·(t/R)·p_cr = 0",
+          "latex": "p_y^2 - \\left(\\sigma_y\\,\\frac{t}{R} + \\left(1 + 3\\,\\frac{R}{t}\\,O\\right)p_{cr}\\right)p_y + \\sigma_y\\,\\frac{t}{R}\\,p_{cr} = 0"
+        },
+        {
+          "text": "p_allow = min(p_cr, p_y)/SF",
+          "latex": "p_{allow} = \\frac{\\min(p_{cr},\\,p_y)}{SF}"
+        }
+      ],
+      "assumptions": [
+        "Thin, linearly elastic cylinder under uniform external pressure on the wall; R is the mean radius.",
+        "With an unsupported length the ends are held circular but free to rotate; the end thrust of the pressure is included.",
+        "Ovality is a two-lobe initial shape; first yield is taken as the limit for the out-of-round tube."
+      ],
+      "limitations": [
+        "Not a code calculation: ASME B31.3 refers external pressure design to Section VIII UG-28 charts, and EN 13480-3 clause 9 has its own rules; use those for design.",
+        "Elastic theory only: for D/t below about 20 to 30 collapse is partly plastic, and the first-yield pressure, not p_cr, is the meaningful figure.",
+        "No axial load, bending, external point loads, soil load or creep (plastics lose stiffness with time)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Elastic collapse pressure of a long thin tube (Bresse, Bryan)",
+          "license_status": "method_cited",
+          "note": "p_cr = E/(4·(1 − ν²))·(t/R)³ = 2·E/(1 − ν²)·(t/D)³ with the mean radius and diameter. Given in Timoshenko and Gere, Theory of Elastic Stability, and in every pressure vessel text."
+        },
+        {
+          "title": "von Mises formula for a cylinder of finite length under external pressure",
+          "license_status": "method_cited",
+          "note": "p = (E·t/R)/(n² − 1 + Z²/2)·{1/(n²/Z² + 1)² + t²/(12·R²·(1 − ν²))·(n² − 1 + Z²)²}, Z = π·R/L, minimised over the number of lobes n ≥ 2 (ends held circular). Written from memory of the form used in pressure vessel codes; not checked against the original paper or a code text. It reduces to the long-tube formula for large L and agrees within about 3 % with the Windenburg-Trilling approximation (U.S. Experimental Model Basin, 1934), 2.42·E·(t/D)^2.5/((1 − ν²)^0.75·(L/D − 0.45·(t/D)^0.5))."
+        },
+        {
+          "title": "Timoshenko's formula for a tube with initial ovality under external pressure",
+          "license_status": "method_cited",
+          "note": "The pressure at which the wall first yields is the smaller root of p² − (σ_y/m + (1 + 6·m·n_0)·p_cr)·p + σ_y·p_cr/m = 0, with m = R/t and n_0 = w_0/R, the initial radial deviation over the radius (half the ovality (D_max − D_min)/D). Timoshenko, Strength of Materials, Part II. Written from memory; not checked against the book."
+        }
+      ],
+      "related": [
+        "mechanical/P-209",
+        "mechanical/P-201",
+        "mechanical/P-101",
+        "mechanical/P-110"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-220.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-220-external-pressure-buckling",
+      "guidance": "Use this to judge whether a thin-walled pipe or duct can stand vacuum or external pressure: large low-pressure lines, jacketed pipe, lines that can be steamed out and then cool. It gives the elastic collapse pressure, the effect of stiffener spacing and of ovality. For code design use the external pressure rules of the governing code; this is the physics behind them.",
+      "updated": "2026-12-15T09:18:14+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 67,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/67"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-220-V1"
+    },
+    {
       "id": "mechanical/P-227",
       "name": "ASME B31.3 hydrostatic test pressure",
       "version": "1.0.0",
@@ -13380,6 +13635,547 @@
         }
       ],
       "featured_case": "P-227-V1"
+    },
+    {
+      "id": "mechanical/P-231",
+      "name": "Line fill volume and pressurizing volume for a hydrostatic test",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Volume of liquid to fill a pipe, V = (π/4)·d²·L, and the extra volume that must be pumped in to raise the full line by a pressure Δp: ΔV = V·Δp·(1/K + c·d/(E·e)), the compression of the liquid plus the elastic expansion of the pipe. Optionally adds the compression of a trapped air fraction. The volume per bar also tells how much pressure a given leak or temperature change costs.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "length",
+          "description": "Length of straight pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "pressure_rise",
+          "description": "Pressure increase from the filled, vented line to the test pressure (the gauge test pressure when filling ends at atmospheric pressure).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "bulk_modulus",
+          "description": "Bulk modulus of the liquid at the test temperature: about 2.2 GPa for water at 20 °C, 1.0 to 1.7 GPa for oils. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Young's modulus of the pipe wall at temperature: about 200 GPa for steel, 195 for austenitic stainless steel, 170 for ductile iron (mechanical/P-110). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "restraint",
+          "description": "How the pipe can strain: free_closed_ends (free to lengthen, end caps carry the pressure thrust), axially_restrained (anchored or buried, no axial strain) or hoop_only (hoop strain alone, the usual simplified formula). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "free_closed_ends",
+            "axially_restrained",
+            "hoop_only"
+          ]
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio of the pipe wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "steel; plastics are 0.38 to 0.46",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "air_fraction",
+          "description": "Fraction of the line volume occupied by trapped air at atmospheric pressure after filling.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.2,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "fully vented line; even 0.1 % of air can add as much volume as the liquid compression at moderate test pressures",
+            "unit": "1"
+          }
+        },
+        {
+          "name": "atmospheric_pressure",
+          "description": "Absolute pressure of the trapped air after filling.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "standard atmosphere; only used when air_fraction is above zero",
+            "unit": "kPa"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "fill_volume",
+          "description": "Volume of liquid to fill the line.",
+          "unit": "m**3",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "pressurizing_volume",
+          "description": "Extra volume to pump in to reach the pressure rise.",
+          "unit": "l",
+          "symbol": "ΔV",
+          "symbol_latex": "\\Delta V"
+        },
+        {
+          "name": "volume_per_pressure",
+          "description": "Volume added per bar of pressure rise (liquid and pipe).",
+          "unit": "l/bar"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "liquid_compression_volume",
+          "description": "Part taken up by compression of the liquid.",
+          "unit": "l"
+        },
+        {
+          "name": "pipe_expansion_volume",
+          "description": "Part taken up by expansion of the pipe.",
+          "unit": "l"
+        },
+        {
+          "name": "air_compression_volume",
+          "description": "Part taken up by the trapped air; only with air_fraction above zero.",
+          "unit": "l"
+        },
+        {
+          "name": "volume_per_metre",
+          "description": "Fill volume per metre of pipe.",
+          "unit": "l/m"
+        },
+        {
+          "name": "wall_factor",
+          "description": "Factor c of the wall term.",
+          "unit": "1",
+          "symbol": "c",
+          "symbol_latex": "c"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V = (π/4)·d²·L",
+          "latex": "V = \\frac{\\pi}{4}\\,d^2\\,L"
+        },
+        {
+          "text": "ΔV = V·Δp·(1/K + c·d/(E·e))",
+          "latex": "\\Delta V = V\\,\\Delta p\\left(\\frac{1}{K} + \\frac{c\\,d}{E\\,e}\\right)"
+        },
+        {
+          "text": "c = 5/4 − ν (free, closed ends); 1 − ν² (axially restrained); 1 (hoop strain only)",
+          "latex": "c = \\tfrac{5}{4} - \\nu \\ \\text{(free, closed ends)};\\quad 1 - \\nu^2 \\ \\text{(axially restrained)};\\quad 1 \\ \\text{(hoop strain only)}"
+        },
+        {
+          "text": "ΔV_air = V·φ·(1 − p_0/(p_0 + Δp))",
+          "latex": "\\Delta V_{air} = V\\,\\varphi\\left(1 - \\frac{p_0}{p_0 + \\Delta p}\\right)"
+        }
+      ],
+      "assumptions": [
+        "Thin-walled, linearly elastic pipe of one size; constant bulk modulus over the pressure range.",
+        "Constant temperature during pressurizing; trapped air is compressed isothermally."
+      ],
+      "limitations": [
+        "Fittings, valves, vessels and hoses in the test section are not included; add their volumes.",
+        "The bulk modulus of water rises by about 5 % per 10 MPa and changes with temperature; plastic pipe creeps, so its volume keeps growing during the test.",
+        "A temperature change during the test shifts the pressure (mechanical/P-232)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Compressibility of the liquid and elastic strain of a thin-walled pipe under internal pressure",
+          "license_status": "own_derivation",
+          "note": "ΔV/V = Δp·(1/K + c·d/(E·e)). From Hooke's law with hoop stress p·d/(2e): a free pipe with closed ends also carries the axial stress p·d/(4e), giving 2·ε_θ + ε_x = (p·d/(E·e))·(5/4 − ν); a pipe held against axial movement gives (p·d/(E·e))·(1 − ν²); counting the hoop strain alone gives p·d/(E·e)."
+        }
+      ],
+      "related": [
+        "mechanical/P-227",
+        "mechanical/P-232",
+        "mechanical/P-101",
+        "mechanical/P-501"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-231.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-231-fill-pressurizing-volume",
+      "guidance": "Use this when planning a hydrostatic test: how much water fills the line, and how much more the test pump must add to reach test pressure. The litres per bar also show how a small leak or a temperature change will move the gauge. If the measured volume is well above the calculated one, air is trapped in the line.",
+      "updated": "2026-12-15T09:18:14+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 67,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/67"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-231-V1"
+    },
+    {
+      "id": "mechanical/P-232",
+      "name": "Pressure rise of trapped liquid on heating",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure rise in a pipe section blocked in full of liquid when its temperature rises by ΔT: Δp = (β − k_α·α)·ΔT/(1/K + c·d/(E·e)), the thermal expansion of the liquid in excess of that of the pipe, taken up by compression of the liquid and elastic stretch of the wall. Also gives the fraction of the volume that must be relieved to hold the pressure.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "temperature_rise",
+          "description": "Temperature rise of the trapped liquid and the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ΔT",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "K"
+          },
+          "symbol_latex": "\\Delta T"
+        },
+        {
+          "name": "liquid_expansion_coefficient",
+          "description": "Volumetric thermal expansion coefficient of the liquid at the mean temperature: water is about 2.1e-4 1/K at 20 °C and 4.6e-4 at 50 °C; light hydrocarbons are 9e-4 to 15e-4. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "β",
+          "unit": "1/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/K"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "pipe_expansion_coefficient",
+          "description": "Linear thermal expansion coefficient of the pipe material: about 1.2e-5 1/K for carbon steel, 1.7e-5 for austenitic stainless steel (mechanical/P-111). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "1/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/K"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "bulk_modulus",
+          "description": "Bulk modulus of the liquid at the test temperature: about 2.2 GPa for water at 20 °C, 1.0 to 1.7 GPa for oils. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Young's modulus of the pipe wall at temperature: about 200 GPa for steel, 195 for austenitic stainless steel, 170 for ductile iron (mechanical/P-110). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "restraint",
+          "description": "How the pipe can strain: free_closed_ends (free to lengthen, end caps carry the pressure thrust), axially_restrained (anchored or buried, no axial strain) or hoop_only (hoop strain alone, the usual simplified formula). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "free_closed_ends",
+            "axially_restrained",
+            "hoop_only"
+          ]
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio of the pipe wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "steel; plastics are 0.38 to 0.46",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure_rise",
+          "description": "Pressure rise over the temperature rise.",
+          "unit": "MPa",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "pressure_rise_per_kelvin",
+          "description": "Pressure rise per kelvin.",
+          "unit": "kPa/K"
+        },
+        {
+          "name": "added_hoop_stress",
+          "description": "Hoop stress added by the pressure rise, Δp·d/(2e).",
+          "unit": "MPa"
+        },
+        {
+          "name": "relief_volume_fraction",
+          "description": "Fraction of the trapped volume to be relieved to keep the pressure constant, (β − k_α·α)·ΔT.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "net_expansion_coefficient",
+          "description": "β − k_α·α.",
+          "unit": "1/K"
+        },
+        {
+          "name": "wall_share",
+          "description": "Share of the excess volume taken up by the pipe wall rather than the liquid.",
+          "unit": "1"
+        },
+        {
+          "name": "wall_factor",
+          "description": "Factor c of the wall term.",
+          "unit": "1",
+          "symbol": "c",
+          "symbol_latex": "c"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Δp = (β − k_α·α)·ΔT/(1/K + c·d/(E·e))",
+          "latex": "\\Delta p = \\frac{(\\beta - k_\\alpha\\,\\alpha)\\,\\Delta T}{\\dfrac{1}{K} + \\dfrac{c\\,d}{E\\,e}}"
+        },
+        {
+          "text": "k_α = 3 (pipe free to grow); 2·(1 + ν) (axially restrained)",
+          "latex": "k_\\alpha = 3 \\ \\text{(pipe free to grow)};\\quad 2\\,(1 + \\nu) \\ \\text{(axially restrained)}"
+        },
+        {
+          "text": "c = 5/4 − ν (free, closed ends); 1 − ν² (axially restrained); 1 (hoop strain only)",
+          "latex": "c = \\tfrac{5}{4} - \\nu \\ \\text{(free, closed ends)};\\quad 1 - \\nu^2 \\ \\text{(axially restrained)};\\quad 1 \\ \\text{(hoop strain only)}"
+        },
+        {
+          "text": "ΔV/V = (β − k_α·α)·ΔT",
+          "latex": "\\frac{\\Delta V}{V} = (\\beta - k_\\alpha\\,\\alpha)\\,\\Delta T"
+        }
+      ],
+      "assumptions": [
+        "The section is completely full of liquid, with no gas pocket, and nothing leaks past the valves.",
+        "Liquid and pipe warm by the same amount; properties are constant over the range.",
+        "Thin-walled pipe that stays elastic."
+      ],
+      "limitations": [
+        "β of water changes strongly with temperature (it is zero at 4 °C); use the mean value over the range.",
+        "A small gas pocket or a slightly leaking valve reduces the rise greatly, but neither can be relied on.",
+        "The relief flow rate for a given heat input is mechanical/P-911."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Pressure rise of a blocked-in liquid: thermal expansion against liquid compressibility and pipe elasticity",
+          "license_status": "own_derivation",
+          "note": "Equating the volume change of the liquid, V·(β·ΔT − Δp/K), with that of the pipe bore, V·(k_α·α·ΔT + Δp·c·d/(E·e)), gives Δp = (β − k_α·α)·ΔT/(1/K + c·d/(E·e)). k_α = 3 for a pipe free to grow and 2·(1 + ν) for a pipe held against axial movement. The same balance underlies the thermal relief rules of API 521."
+        }
+      ],
+      "related": [
+        "mechanical/P-911",
+        "mechanical/P-231",
+        "mechanical/P-111",
+        "mechanical/P-201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-232.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-232-trapped-liquid-heating",
+      "guidance": "Use this for a liquid-full section that can be closed at both ends and then warm up: sun on a blocked line, heat tracing, a hydrotest left overnight. It shows how fast the pressure climbs per degree, which is usually several bar, and so whether thermal relief is needed. P-911 gives the relief flow.",
+      "updated": "2026-12-15T09:18:14+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 67,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/67"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-232-V1"
     },
     {
       "id": "mechanical/P-301",
@@ -19599,7 +20395,7 @@
       "group": "gas-steam-flow",
       "slug": "p-409-gas-transmission-flow",
       "guidance": "Use this for long gas pipelines, kilometres rather than metres: capacity between two pressures, or the delivery pressure at a given flow. Choose the equation your company or code uses; the general equation with a calculated friction factor is the neutral choice. For plant piping and short lines use P-405 instead. Pressures are absolute and the flow is at the base conditions you choose.",
-      "updated": "2026-12-15T09:09:40+00:00",
+      "updated": "2026-12-15T09:11:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -19944,7 +20740,7 @@
       "group": "gas-steam-flow",
       "slug": "p-423-homogeneous-two-phase",
       "guidance": "Use this for a first estimate of two-phase pressure drop when gas and liquid are well mixed: high velocity, high pressure, flashing condensate or mist flow. It treats the mixture as one fluid. When the warning about slip appears, compare with P-424. For long lines where the quality changes, run it in segments.",
-      "updated": "2026-12-15T09:09:40+00:00",
+      "updated": "2026-12-15T09:11:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -20283,7 +21079,7 @@
       "group": "gas-steam-flow",
       "slug": "p-424-lockhart-martinelli-drop",
       "guidance": "Use this for the friction pressure drop of gas-liquid flow in horizontal pipes when the phases do not move as one mixture: stratified, slug or annular flow at low to moderate pressure. lockhart_martinelli is the classical estimate; chisholm_b suits higher mass flux. Expect an uncertainty of 30 % or more and keep a margin.",
-      "updated": "2026-12-15T09:09:40+00:00",
+      "updated": "2026-12-15T09:11:35+00:00",
       "changes": [
         {
           "version": "1.0.0",

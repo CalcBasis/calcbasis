@@ -1,0 +1,81 @@
+calculation: mechanical/P-220
+cases:
+  - id: P-220-V1
+    title: Long NPS 40 pipe with 6.35 mm wall, 1 % ovality
+    kind: hand_calculation
+    source: >-
+      Mean radius R = (1016 − 6.35)/2 = 504.825 mm, R/t = 79.5.
+      p_cr = 200,000/(4 x 0.91) x (1/79.5)³ = 0.109352 MPa = 109.35 kPa.
+      Yield pressure = 240/79.5 = 3.01887 MPa. Ovality 0.01 gives w_0/R = 0.005:
+      b = 3.01887 + (1 + 6 x 79.5 x 0.005) x 0.109352 = 3.38902;
+      p_y = (3.38902 − √(3.38902² − 4 x 3.01887 x 0.109352))/2 = 0.100382 MPa = 100.38 kPa.
+      Allowable = 100.38/3 = 33.46 kPa, below one atmosphere.
+    inputs:
+      outside_diameter: {value: 1016, unit: mm}
+      wall_thickness: {value: 6.35, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      yield_strength: {value: 240, unit: MPa}
+      ovality: {value: 0.01, unit: "1"}
+      safety_factor: {value: 3, unit: "1"}
+    expect:
+      warnings: [below_full_vacuum]
+      results:
+        critical_pressure: {value: 109.35, unit: kPa, rel_tol: 1.0e-4}
+        yield_onset_pressure: {value: 100.38, unit: kPa, rel_tol: 1.0e-4}
+        allowable_external_pressure: {value: 33.46, unit: kPa, rel_tol: 2.0e-4}
+        yield_pressure: {value: 3018.87, unit: kPa, rel_tol: 1.0e-5}
+        diameter_to_thickness: {value: 160, unit: "1", rel_tol: 1.0e-12}
+  - id: P-220-V2
+    title: The same pipe with stiffening rings every 3 m
+    kind: hand_calculation
+    source: >-
+      Z = π x 504.825/3000 = 0.528652. von Mises for n = 3: membrane term 1/(9/Z² + 1)² = 9.0705e-4;
+      bending term t²/(12·R²·0.91) x (8 + Z²)² = 9.9323e-4; p = (200,000 x 6.35/504.825)/(8 + Z²/2) x 1.90028e-3
+      = 0.58731 MPa. n = 2 gives 3.542 MPa and n = 4 gives 0.6111 MPa, so n = 3 governs: 587.31 kPa.
+      The Windenburg-Trilling approximation gives 555.1 kPa, 5 % lower.
+      First yield with 1 % ovality: b = 3.01887 + 3.385 x 0.58731 = 5.00692; p_y = 0.38349 MPa;
+      allowable = 383.49/3 = 127.83 kPa.
+    inputs:
+      outside_diameter: {value: 1016, unit: mm}
+      wall_thickness: {value: 6.35, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      unsupported_length: {value: 3, unit: m}
+      yield_strength: {value: 240, unit: MPa}
+      ovality: {value: 0.01, unit: "1"}
+      safety_factor: {value: 3, unit: "1"}
+    expect:
+      warnings: []
+      results:
+        critical_pressure: {value: 587.31, unit: kPa, rel_tol: 1.0e-4}
+        buckling_lobes: {value: 3, unit: "1", rel_tol: 1.0e-12}
+        long_tube_critical_pressure: {value: 109.35, unit: kPa, rel_tol: 1.0e-4}
+        yield_onset_pressure: {value: 383.49, unit: kPa, rel_tol: 1.0e-4}
+        allowable_external_pressure: {value: 127.83, unit: kPa, rel_tol: 1.0e-4}
+  - id: P-220-B1
+    title: NPS 6 schedule 40 yields before it buckles
+    kind: boundary
+    source: >-
+      R = (168.3 − 7.11)/2 = 80.595 mm, R/t = 11.3354. p_cr = 200,000/3.64 x (1/11.3354)³ = 37.724 MPa, at which
+      the hoop stress would be 427.6 MPa, above the 240 MPa yield. Yield pressure = 240/11.3354 = 21.173 MPa;
+      b = 21.173 + (1 + 6 x 11.3354 x 0.005) x 37.724 = 71.725; p_y = 13.785 MPa.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      wall_thickness: {value: 7.11, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      yield_strength: {value: 240, unit: MPa}
+      ovality: {value: 0.01, unit: "1"}
+    expect:
+      warnings: [inelastic_buckling]
+      results:
+        critical_pressure: {value: 37724, unit: kPa, rel_tol: 1.0e-4}
+        yield_onset_pressure: {value: 13785, unit: kPa, rel_tol: 1.0e-4}
+  - id: P-220-R1
+    title: Yield strength without ovality is refused
+    kind: reject
+    source: "The first-yield pressure depends strongly on ovality, which has no default."
+    inputs:
+      outside_diameter: {value: 1016, unit: mm}
+      wall_thickness: {value: 6.35, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      yield_strength: {value: 240, unit: MPa}
+    expect_error: missing_input
