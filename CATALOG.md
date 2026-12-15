@@ -8501,7 +8501,7 @@ Related: `mechanical/P-401`, `mechanical/P-409`, `mechanical/P-405`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#96](https://github.com/CalcBasis/calcbasis/pull/96))
 
 ## mechanical/P-423
 
@@ -9902,7 +9902,7 @@ Related: `mechanical/P-605`, `mechanical/P-604`, `mechanical/P-602`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#96](https://github.com/CalcBasis/calcbasis/pull/96))
 
 ## mechanical/P-617
 
@@ -10270,7 +10270,7 @@ Related: `mechanical/P-628`, `mechanical/P-626`, `mechanical/P-701`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#96](https://github.com/CalcBasis/calcbasis/pull/96))
 
 ## mechanical/P-701
 
