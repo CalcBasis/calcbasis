@@ -1,0 +1,75 @@
+calculation: mechanical/P-213
+cases:
+  - id: P-213-V1
+    title: DN 600 three-cut bend, 22.5° cuts, 914 mm radius
+    kind: hand_calculation
+    source: >-
+      T - c = 9.53 - 1.5 = 8.03 mm, r2 = (610 - 9.53)/2 = 300.235 mm. SEW(T-c)/r2 = 138 x 8.03/300.235 =
+      3.69091 MPa. (4a) 3.69091 x 8.03/(8.03 + 0.643 x tan 22.5° x √(300.235 x 8.03)) = 1.40415 MPa. (4b)
+      3.69091 x (914 - 300.235)/(914 - 150.1175) = 2.96557 MPa. The lesser is 1.40415 MPa. Minimum R1 =
+      25/tan 22.5° + 305 = 365.355 mm.
+    inputs:
+      outside_diameter: {value: 610, unit: mm}
+      wall_thickness: {value: 9.53, unit: mm}
+      allowances: {value: 1.5, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: {value: 1.0}
+      miter_type: multiple
+      miter_angle: {value: 22.5, unit: deg}
+      effective_radius: {value: 914, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        maximum_allowable_pressure: {value: 1.404147, unit: MPa, rel_tol: 1.0e-6}
+        pressure_torus: {value: 2.965575, unit: MPa, rel_tol: 1.0e-6}
+        minimum_effective_radius: {value: 365.3553, unit: mm, rel_tol: 1.0e-6}
+  - id: P-213-V2
+    title: Single 30° miter in the same pipe
+    kind: hand_calculation
+    source: >-
+      Above 22.5° equation (4c) applies. 3.69091 x 8.03/(8.03 + 1.25 x tan 30° x √(300.235 x 8.03)) =
+      0.681875 MPa.
+    inputs:
+      outside_diameter: {value: 610, unit: mm}
+      wall_thickness: {value: 9.53, unit: mm}
+      allowances: {value: 1.5, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: {value: 1.0}
+      miter_type: single
+      miter_angle: {value: 30, unit: deg}
+    expect:
+      no_warnings: true
+      results:
+        maximum_allowable_pressure: {value: 0.6818750, unit: MPa, rel_tol: 1.0e-6}
+  - id: P-213-B1
+    title: Single miter exactly at 22.5° uses equation (4a)
+    kind: boundary
+    source: >-
+      At the 22.5° limit the single miter is still rated by (4a), 1.40415 MPa, not by (4c), which would
+      give 0.885966 MPa.
+    inputs:
+      outside_diameter: {value: 610, unit: mm}
+      wall_thickness: {value: 9.53, unit: mm}
+      allowances: {value: 1.5, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: {value: 1.0}
+      miter_type: single
+      miter_angle: {value: 22.5, unit: deg}
+    expect:
+      no_warnings: true
+      results:
+        maximum_allowable_pressure: {value: 1.404147, unit: MPa, rel_tol: 1.0e-6}
+  - id: P-213-R1
+    title: Multiple miter with 30° cuts
+    kind: reject
+    source: Closely spaced miters are covered only up to θ = 22.5°.
+    inputs:
+      outside_diameter: {value: 610, unit: mm}
+      wall_thickness: {value: 9.53, unit: mm}
+      allowances: {value: 1.5, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: {value: 1.0}
+      miter_type: multiple
+      miter_angle: {value: 30, unit: deg}
+      effective_radius: {value: 914, unit: mm}
+    expect_error: out_of_scope
