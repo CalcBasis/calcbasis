@@ -17,7 +17,7 @@
     }
   },
   "counts": {
-    "available": 39,
+    "available": 41,
     "hosted": 13,
     "planned": 0
   },
@@ -5612,6 +5612,498 @@
       "updated": "2026-12-15T04:44:30+00:00"
     },
     {
+      "id": "mechanical/B-50",
+      "name": "Preload from bolt elongation",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Preload of a bolt from its measured elongation (micrometer, dial gauge or ultrasonic), or the elongation to tighten to for a target preload. The bolt is treated as springs in series: the unthreaded shank, the loaded thread inside the grip, and an allowance for the deformation in the head and in the nut. Far more accurate than torque control because friction does not enter. Valid while the bolt stays elastic.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "elongation",
+          "description": "Elongation of the bolt between untightened and tightened. Give either this or preload.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "preload",
+          "description": "Bolt preload F. Give either this or elongation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "shank_diameter",
+          "description": "Diameter of the unthreaded shank (the nominal diameter for a normal bolt).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "shank_length",
+          "description": "Unthreaded length inside the grip; 0 for a fully threaded bolt.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{s}"
+        },
+        {
+          "name": "threaded_length",
+          "description": "Threaded length inside the grip that carries the load (not engaged in the nut).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{t}"
+        },
+        {
+          "name": "stress_area",
+          "description": "Tensile stress area of the thread A_s, from mechanical/B-01.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_s",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{s}"
+        },
+        {
+          "name": "end_allowance_length",
+          "description": "Extra length, at the shank cross-section, that stands for the deformation in the head and in the engaged threads of the nut. No default: commonly about 0.4 to 0.5 diameters for each end; give 0 to ignore it, which overstates the preload.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{e}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus of the bolt material at the temperature of the measurement. No default: it depends on the material (about 205 000 MPa for steel).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 40000.0,
+            "soft_max": 230000.0,
+            "unit": "MPa",
+            "reason": "Bolt materials lie between magnesium and steel."
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the bolt. Optional: used to warn when the bolt is no longer elastic.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_p0.2",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{p0.2}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "preload",
+          "description": "Bolt preload.",
+          "unit": "N",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "elongation",
+          "description": "Bolt elongation.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "tensile_stress",
+          "description": "preload / stress_area.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "yield_utilization",
+          "description": "tensile_stress / yield_strength.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "bolt_stiffness",
+          "description": "Axial stiffness of the bolt over the measured length.",
+          "unit": "N/mm",
+          "symbol": "k_b",
+          "symbol_latex": "k_{b}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "δ = (F / E) · (l_s / A + l_t / A_s + l_e / A),   A = π · d² / 4",
+          "latex": "\\delta = \\frac{F}{E} \\left( \\frac{l_s}{A} + \\frac{l_t}{A_s} + \\frac{l_e}{A} \\right), \\quad A = \\frac{\\pi d^2}{4}"
+        },
+        {
+          "text": "k_b = F / δ",
+          "latex": "k_b = \\frac{F}{\\delta}"
+        },
+        {
+          "text": "σ = F / A_s",
+          "latex": "\\sigma = \\frac{F}{A_s}"
+        }
+      ],
+      "assumptions": [
+        "The bolt is elastic and the elongation is measured over the whole bolt, head to end.",
+        "The modulus is that at the measuring temperature; bolt and gauge are at the same temperature for both readings."
+      ],
+      "limitations": [
+        "Reduced shanks or several diameters need the series sum extended by hand (add their length scaled to the shank area into end_allowance_length).",
+        "Ultrasonic measurement needs its own stress and temperature calibration; this uses the mechanical elongation.",
+        "Says nothing about preload loss after tightening (hosted mechanical/B-13)."
+      ],
+      "applicability_checks": [
+        {
+          "id": "elongation_xor_preload",
+          "severity": "hard",
+          "description": "give exactly one of \"elongation\" or \"preload\"; the other one is calculated",
+          "hint": "To find the preload from a measured elongation pass only \"elongation\". To find the elongation to tighten to, pass only \"preload\"."
+        },
+        {
+          "id": "no_loaded_length",
+          "severity": "hard",
+          "description": "shank_length and threaded_length are both zero, so there is no loaded length",
+          "hint": "Give the unthreaded and the threaded length inside the grip."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Standard machine-design theory of preloaded bolted joints (for example Shigley's Mechanical Engineering Design, chapter on screws and fasteners)",
+          "license_status": "method_cited",
+          "note": "Textbook method, restated in our own words."
+        },
+        {
+          "title": "NASA Reference Publication 1228, Fastener Design Manual (R. T. Barrett)",
+          "license_status": "public_domain",
+          "publisher": "NASA Lewis Research Center",
+          "year": 1990,
+          "url": "https://ntrs.nasa.gov/citations/19900009424"
+        }
+      ],
+      "related": [
+        "mechanical/B-01",
+        "mechanical/B-20",
+        "mechanical/B-02-long",
+        "mechanical/B-05"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/B-50.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-50-preload-from-elongation",
+      "guidance": "Use this when preload is controlled or checked by measuring how much the bolt stretches: it turns a measured elongation into preload, or a target preload into the elongation to tighten to. Friction does not enter, so it is far more accurate than torque. It needs the shank and thread lengths inside the grip and holds only while the bolt is elastic.",
+      "updated": "2026-12-15T05:05:41+00:00",
+      "featured_case": "B-50-V1"
+    },
+    {
+      "id": "mechanical/B-51",
+      "name": "Friction coefficients from a torque/clamp-force test",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Evaluates a tightening test in which torque and clamp force were measured together: returns the nut factor K and the total friction coefficient, and, when the thread torque was measured too, the friction coefficients of the thread and of the bearing face separately. These are the inputs of mechanical/B-02-short and B-02-long, so measured values can replace assumed ones. Uses the same three-term torque relation as B-02, inverted.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "torque",
+          "description": "Tightening torque measured.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "clamp_force",
+          "description": "Clamp force (bolt tension) measured at the same instant.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "nominal_diameter",
+          "description": "Nominal thread diameter d.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "pitch",
+          "description": "Thread pitch P. Optional for ISO coarse sizes: defaults to the ISO coarse pitch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "bearing_outer_diameter",
+          "description": "Outer diameter of the bearing face under the turned head or nut.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Diameter of the clearance hole (inner diameter of the bearing face).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{h}"
+        },
+        {
+          "name": "thread_torque",
+          "description": "Part of the torque that passes through the thread, if it was measured. Optional: gives thread and bearing friction separately.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_th",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T_{\\mathrm{th}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "nut_factor",
+          "description": "K = T / (F · d).",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "total_friction",
+          "description": "Single coefficient for thread and bearing face together.",
+          "unit": "1",
+          "symbol": "μ_tot",
+          "symbol_latex": "\\mu_{\\mathrm{tot}}"
+        },
+        {
+          "name": "thread_friction",
+          "description": "Friction coefficient in the thread (needs thread_torque).",
+          "unit": "1",
+          "symbol": "μ_th",
+          "symbol_latex": "\\mu_{\\mathrm{th}}"
+        },
+        {
+          "name": "bearing_friction",
+          "description": "Friction coefficient under the head or nut (needs thread_torque).",
+          "unit": "1",
+          "symbol": "μ_b",
+          "symbol_latex": "\\mu_{b}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "pitch",
+          "description": "Pitch used.",
+          "unit": "mm",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "pitch_diameter",
+          "description": "Basic pitch diameter d_2.",
+          "unit": "mm",
+          "symbol": "d_2",
+          "symbol_latex": "d_{2}"
+        },
+        {
+          "name": "bearing_mean_diameter",
+          "description": "D_b = (D_o + d_h) / 2.",
+          "unit": "mm",
+          "symbol": "D_b",
+          "symbol_latex": "D_{b}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "K = T / (F · d)",
+          "latex": "K = \\frac{T}{F\\, d}"
+        },
+        {
+          "text": "μ_tot = (T / F − P / (2π)) / (d_2 / (2 · cos 30°) + D_b / 2)",
+          "latex": "\\mu_{tot} = \\frac{T/F - P/(2\\pi)}{\\dfrac{d_2}{2 \\cos 30^\\circ} + \\dfrac{D_b}{2}}"
+        },
+        {
+          "text": "μ_th = (T_th / F − P / (2π)) / (d_2 / (2 · cos 30°))",
+          "latex": "\\mu_{th} = \\frac{T_{th}/F - P/(2\\pi)}{d_2 / (2 \\cos 30^\\circ)}"
+        },
+        {
+          "text": "μ_b = (T − T_th) / (F · D_b / 2),   D_b = (D_o + d_h) / 2",
+          "latex": "\\mu_b = \\frac{T - T_{th}}{F\\, D_b / 2}, \\quad D_b = \\frac{D_o + d_h}{2}"
+        }
+      ],
+      "assumptions": [
+        "60° thread with basic pitch diameter; uniform pressure on the bearing face, so friction acts at its mean diameter.",
+        "Torque and clamp force are simultaneous readings in the elastic range."
+      ],
+      "limitations": [
+        "One reading gives one value; friction scatters, so evaluate several specimens and use the range (mechanical/B-03).",
+        "Prevailing torque of locking elements must be subtracted from the torque first."
+      ],
+      "applicability_checks": [
+        {
+          "id": "pitch_too_large",
+          "severity": "hard",
+          "description": "pitch is larger than 0.3 of the nominal diameter, which is not a fastener thread",
+          "hint": "Check the pitch and its unit."
+        },
+        {
+          "id": "bearing_face",
+          "severity": "hard",
+          "description": "bearing_outer_diameter must be larger than hole_diameter",
+          "hint": "The bearing face is the ring between the hole and the outside of the head or nut face."
+        }
+      ],
+      "sources": [
+        {
+          "title": "ISO 16047, Fasteners — Torque/clamp force testing",
+          "license_status": "method_cited",
+          "publisher": "ISO",
+          "note": "Uses the same three-term relation between tightening torque and clamp force. Method cited; text not reproduced."
+        },
+        {
+          "title": "N. Motosh, Development of Design Charts for Bolts Preloaded up to the Plastic Range, Journal of Engineering for Industry 98(3)",
+          "license_status": "method_cited",
+          "publisher": "ASME",
+          "year": 1976,
+          "note": "Three-term torque equation (pitch, thread friction, bearing friction). Equation cited, restated in our own words."
+        }
+      ],
+      "related": [
+        "mechanical/B-02-short",
+        "mechanical/B-02-long",
+        "mechanical/B-03"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/B-51.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-51-friction-from-test",
+      "guidance": "Use this to evaluate a tightening test where torque and clamp force were measured together: it returns the nut factor and the friction coefficients, which you can then put into mechanical/B-02-short or B-02-long instead of assumed values. With the thread torque it separates thread friction from friction under the head. Evaluate several specimens, because friction scatters.",
+      "updated": "2026-12-15T05:05:41+00:00",
+      "featured_case": "B-51-V1"
+    },
+    {
       "id": "mechanical/W-01",
       "name": "Fillet weld throat thickness and effective area",
       "version": "1.0.0",
@@ -8226,7 +8718,7 @@
       "group": "welds",
       "slug": "w-13-partial-penetration-groove",
       "guidance": "Use this for a groove weld that does not go through the full thickness, to AISC 360: it gives the effective throat from the groove depth and the weld metal strength per unit length in shear or in tension across the weld, in LRFD or ASD. Check the base metal next to the weld separately. For a full-penetration butt weld use mechanical/W-05.",
-      "updated": "2026-12-15T04:59:34+00:00",
+      "updated": "2026-12-15T05:01:16+00:00",
       "featured_case": "W-13-V1"
     },
     {
@@ -9187,7 +9679,7 @@
       "group": "welds",
       "slug": "w-17-circular-fillet-weld",
       "guidance": "Use this for a fillet weld that runs all round a shaft, pin, tube or boss: it gives the largest force per unit length under axial force, shear, bending and torsion, the throat stress, and the weld size needed for an allowable stress that you choose. It is an elastic machine-design method. For welds made of straight runs use mechanical/W-03.",
-      "updated": "2026-12-15T04:59:34+00:00",
+      "updated": "2026-12-15T05:01:16+00:00",
       "featured_case": "W-17-V1"
     },
     {
@@ -9404,7 +9896,7 @@
       "group": "welds",
       "slug": "w-18-beam-shear-flow",
       "guidance": "Use this for the welds that hold a built-up beam together, such as flange to web in a plate girder or a cover plate: it turns the beam shear force into the force per unit length on each weld, for continuous or intermittent welds, and sizes the weld for an allowable stress. You supply Q and I of the section. The force per segment also applies to bolts at that spacing.",
-      "updated": "2026-12-15T04:59:34+00:00",
+      "updated": "2026-12-15T05:01:16+00:00",
       "featured_case": "W-18-V1"
     },
     {

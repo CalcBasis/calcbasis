@@ -1,0 +1,112 @@
+calculation: mechanical/B-51
+cases:
+  - id: B-51-V1
+    title: M12 test with thread torque measured
+    kind: hand_calculation
+    source: >-
+      Hand calculation. M12 × 1.75: d_2 = 12 − 0.649519 × 1.75 = 10.8633 mm. D_o = 18, d_h = 13.5 mm:
+      D_b = 15.75 mm. Arms: P/(2π) = 0.278521 mm; d_2/(2·cos 30°) = 6.27195 mm; D_b/2 = 7.875 mm.
+      T = 80 N·m, F = 40 kN: T/F = 2 mm. K = 80 000/(40 000 × 12) = 0.166667.
+      μ_tot = (2 − 0.278521)/(6.27195 + 7.875) = 0.121685. T_th = 38 N·m: μ_th = (0.95 − 0.278521)/6.27195 =
+      0.107061; μ_b = (42 000/40 000)/7.875 = 0.133333.
+    inputs:
+      torque: {value: 80, unit: N*m}
+      clamp_force: {value: 40, unit: kN}
+      nominal_diameter: {value: 12, unit: mm}
+      pitch: {value: 1.75, unit: mm}
+      bearing_outer_diameter: {value: 18, unit: mm}
+      hole_diameter: {value: 13.5, unit: mm}
+      thread_torque: {value: 38, unit: N*m}
+    expect:
+      no_warnings: true
+      results:
+        nut_factor: {value: 0.166667, rel_tol: 1.0e-5}
+        total_friction: {value: 0.121685, rel_tol: 1.0e-5}
+        thread_friction: {value: 0.107061, rel_tol: 1.0e-5}
+        bearing_friction: {value: 0.133333, rel_tol: 1.0e-5}
+        pitch_diameter: {value: 10.8633, unit: mm, rel_tol: 1.0e-5}
+        bearing_mean_diameter: {value: 15.75, unit: mm, rel_tol: 1.0e-9}
+  - id: B-51-V2
+    title: Inverse of the three-term torque equation of B-02-long
+    kind: cross_check
+    source: >-
+      Forward with the three-term equation for μ_th = 0.12, μ_b = 0.10, F = 40 kN, same geometry:
+      T = 40 000 × (0.278521 + 0.12 × 6.27195 + 0.10 × 7.875) = 72 746.2 N·mm = 72.7462 N·m, of which
+      41.2462 N·m passes through the thread. Evaluating that as a test must return 0.12 and 0.10;
+      K = 72 746.2/(40 000 × 12) = 0.151555.
+    inputs:
+      torque: {value: 72.7462215, unit: N*m}
+      clamp_force: {value: 40, unit: kN}
+      nominal_diameter: {value: 12, unit: mm}
+      pitch: {value: 1.75, unit: mm}
+      bearing_outer_diameter: {value: 18, unit: mm}
+      hole_diameter: {value: 13.5, unit: mm}
+      thread_torque: {value: 41.2462215, unit: N*m}
+    expect:
+      no_warnings: true
+      results:
+        thread_friction: {value: 0.12, rel_tol: 1.0e-6}
+        bearing_friction: {value: 0.10, rel_tol: 1.0e-6}
+        nut_factor: {value: 0.151555, rel_tol: 1.0e-5}
+  - id: B-51-V3
+    title: Total torque only
+    kind: hand_calculation
+    source: >-
+      Same reading without the thread torque: K = 0.166667 and μ_tot = 0.121685 only.
+    inputs:
+      torque: {value: 80, unit: N*m}
+      clamp_force: {value: 40, unit: kN}
+      nominal_diameter: {value: 12, unit: mm}
+      pitch: {value: 1.75, unit: mm}
+      bearing_outer_diameter: {value: 18, unit: mm}
+      hole_diameter: {value: 13.5, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        nut_factor: {value: 0.166667, rel_tol: 1.0e-5}
+        total_friction: {value: 0.121685, rel_tol: 1.0e-5}
+  - id: B-51-V4
+    title: Torque no larger than the frictionless torque
+    kind: reject
+    source: >-
+      F = 40 kN needs 40 000 × 0.278521 = 11 140.8 N·mm = 11.14 N·m with no friction at all. A reading of
+      10 N·m is impossible.
+    inputs:
+      torque: {value: 10, unit: N*m}
+      clamp_force: {value: 40, unit: kN}
+      nominal_diameter: {value: 12, unit: mm}
+      pitch: {value: 1.75, unit: mm}
+      bearing_outer_diameter: {value: 18, unit: mm}
+      hole_diameter: {value: 13.5, unit: mm}
+    expect_error: out_of_scope
+  - id: B-51-V5
+    title: Thread torque larger than the total torque
+    kind: reject
+    inputs:
+      torque: {value: 80, unit: N*m}
+      clamp_force: {value: 40, unit: kN}
+      nominal_diameter: {value: 12, unit: mm}
+      pitch: {value: 1.75, unit: mm}
+      bearing_outer_diameter: {value: 18, unit: mm}
+      hole_diameter: {value: 13.5, unit: mm}
+      thread_torque: {value: 90, unit: N*m}
+    expect_error: out_of_scope
+  - id: B-51-V6
+    title: Torque just above the frictionless torque
+    kind: boundary
+    source: >-
+      Hand calculation at the edge of the valid range. F = 40 kN needs 11.1408 N·m with no friction; a reading
+      of 11.2 N·m is just above it. T/F = 0.28 mm; μ_tot = (0.28 − 0.2785212)/(6.271953 + 7.875) = 1.04535e-4;
+      K = 11 200/(40 000 × 12) = 0.0233333. A result is returned, however implausible the friction.
+    inputs:
+      torque: {value: 11.2, unit: N*m}
+      clamp_force: {value: 40, unit: kN}
+      nominal_diameter: {value: 12, unit: mm}
+      pitch: {value: 1.75, unit: mm}
+      bearing_outer_diameter: {value: 18, unit: mm}
+      hole_diameter: {value: 13.5, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        nut_factor: {value: 0.0233333, rel_tol: 1.0e-5}
+        total_friction: {value: 1.04535e-4, rel_tol: 1.0e-4}
