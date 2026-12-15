@@ -1090,6 +1090,13 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-233": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 87},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "maintenance",
+            "summary": "Related calculations now include mechanical/P-121 (dimensions from SDR); results unchanged.",
+            "pr": 127,
+        },
     ],
     "mechanical/P-108": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 89},
@@ -1223,8 +1230,21 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-121": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 126},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "maintenance",
+            "summary": "Points to mechanical/P-233 for temperature derating and the HDB method; results unchanged.",
+            "pr": 127,
+        },
     ],
     "mechanical/P-212": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 126},
+    ],
+    "mechanical/P-218": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 127},
+    ],
+    "mechanical/P-219": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 127},
     ],
 }  # fmt: skip

@@ -3530,3 +3530,49 @@ def test_p212_allowance_table_and_geometry():
         api.run_calculation("mechanical/P-212", {**base, "wall_thickness": f"{geo['starting_thickness_geometric']} mm"})
     )
     assert again["extrados_thickness"] == pytest.approx(required)
+
+
+def test_p218_blank_formula_is_the_c_3_over_16_case():
+    common = {"design_pressure": "1.6 MPa", "allowable_stress": "120 MPa", "quality_factor": 1, "allowances": "0 mm"}
+    cover = _values(
+        api.run_calculation("mechanical/P-218", {**common, "cover_diameter": "300 mm", "attachment_factor": 3 / 16})
+    )
+    blank = _values(api.run_calculation("mechanical/P-217", {**common, "gasket_diameter": "300 mm"}))
+    assert cover["pressure_design_thickness"] == pytest.approx(blank["pressure_design_thickness"])
+    # A bolt load with no moment arm changes nothing.
+    bolted = _values(
+        api.run_calculation(
+            "mechanical/P-218",
+            {
+                **common,
+                "cover_diameter": "300 mm",
+                "attachment_factor": 3 / 16,
+                "bolt_load": "1e5 N",
+                "gasket_moment_arm": "0 mm",
+            },
+        )
+    )
+    assert bolted["pressure_design_thickness"] == pytest.approx(cover["pressure_design_thickness"])
+
+
+def test_p219_shapes_order_and_limits():
+    common = {
+        "design_pressure": "1 MPa",
+        "inside_diameter": "600 mm",
+        "allowable_stress": "130 MPa",
+        "quality_factor": 1,
+        "allowances": "0 mm",
+    }
+
+    def t(shape, **extra):
+        return _values(api.run_calculation("mechanical/P-219", {**common, "shape": shape, **extra}))
+
+    hemi, ell = t("hemispherical"), t("ellipsoidal_2to1")
+    assert ell["pressure_design_thickness"] == pytest.approx(2 * hemi["pressure_design_thickness"])
+    # A torispherical head whose knuckle equals its crown is a sphere of that radius: M = 1.
+    sphere = t("torispherical", crown_radius="300 mm", knuckle_radius="300 mm")
+    assert sphere["stress_factor"] == pytest.approx(1.0)
+    assert sphere["pressure_design_thickness"] == pytest.approx(hemi["pressure_design_thickness"])
+    # A cone of zero angle is the cylinder.
+    cone = t("conical", half_apex_angle="0 deg")
+    assert cone["pressure_design_thickness"] == pytest.approx(cone["cylinder_thickness"])
