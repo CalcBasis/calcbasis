@@ -60,6 +60,8 @@ const next = at < siblings.length - 1 ? siblings[at + 1] : undefined;
 const sym = (p: Param) => (p.symbol_latex ? tex(p.symbol_latex) : '');
 const showDefault = (d: unknown): string => (d && typeof d === 'object' && 'value' in d ? quantity(d as any) : typeof d === 'number' ? num(d) : String(d));
 const required = (p: Param) => (p.required ? 'Yes' : p.default !== undefined && p.default !== null ? `No, default ${showDefault(p.default)}` : 'No');
+/** Why the default is what it is, where the catalog says so. */
+const defaultReason = (p: Param): string => { const d = p.default as { reason?: string } | null | undefined; return !p.required && d && typeof d === 'object' && d.reason ? d.reason : ''; };
 const allowed = (p: Param) => (p.kind === 'choice' ? (p.choices ?? []).join(', ') : p.kind === 'table' ? `${p.min_rows ?? 0} to ${p.max_rows} rows` : rangeText(p.range));
 
 // Torque split chart: only where the engine reports the three torque shares.
@@ -198,7 +200,7 @@ const graph = [
                     {p.kind === 'table' && <span class="small block">One row per item, with: {(p.row_fields ?? []).map((r) => `${r.name}${r.unit && r.unit !== '1' ? ` (${unit(r.unit)})` : ''}`).join(', ')}.</span>}
                   </td>
                   <td>{p.kind === 'quantity' ? unit(p.unit) : p.kind === 'choice' ? 'choice' : 'table'}</td>
-                  <td>{required(p)}</td>
+                  <td>{required(p)}{defaultReason(p) && <span class="small block">{defaultReason(p)}</span>}</td>
                   <td>{allowed(p)}{p.range?.reason && <span class="small block">{p.range.reason}</span>}</td>
                 </tr>
               ))}

@@ -650,4 +650,124 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { P1: 'P_1', P2: 'P_2', A: 'A' },
     caption: 'For a liquid the flow depends on the difference between the relieving pressure at the inlet and the back pressure at the outlet.',
   },
+  'mechanical/P-103': {
+    figure: 'pipe-section', title: 'Pipe cross section',
+    labels: { D: 'D', t: 'T' },
+    caption: 'Cross section of the pipe with the diameter and wall thickness the calculation uses.',
+  },
+  'mechanical/P-206': {
+    figure: 'pipe-section', title: 'Pipe cross section',
+    labels: { D: 'D', t: 'e' },
+    caption: 'Cross section of the pipe with the diameter and wall thickness the calculation uses.',
+  },
+  'mechanical/P-207': {
+    figure: 'pipe-section', title: 'Pipe cross section',
+    labels: { D: 'D', t: 't' },
+    caption: 'Cross section of the pipe with the diameter and wall thickness the calculation uses.',
+  },
+  'mechanical/P-220': {
+    figure: 'pipe-section', title: 'Pipe cross section',
+    labels: { D: 'D_o', t: 't' },
+    caption: 'Cross section of the pipe with the diameter and wall thickness the calculation uses.',
+  },
+  'mechanical/P-229': {
+    figure: 'pipe-section', title: 'Pipe cross section',
+    labels: { D: 'D', t: 't' },
+    caption: 'Cross section of the pipe with the diameter and wall thickness the calculation uses.',
+  },
+  'mechanical/P-231': {
+    figure: 'pipe-run', title: 'Pipe run',
+    labels: { d: 'd', L: 'L' },
+    caption: 'A straight run of pipe, seen from the side, with the symbols the calculation uses for its size and for the flow through it.',
+  },
+  'mechanical/P-236': {
+    figure: 'pipe-section', title: 'Pipe cross section',
+    labels: { D: 'D', t: 't' },
+    caption: 'Cross section of the pipe with the diameter and wall thickness the calculation uses.',
+  },
+  'mechanical/P-325': {
+    figure: 'pipe-run', title: 'Pipe run',
+    labels: { d: 'd', L: 'L', Q: 'Q' },
+    caption: 'A straight run of pipe, seen from the side, with the symbols the calculation uses for its size and for the flow through it.',
+  },
+  'mechanical/P-326': {
+    figure: 'pipe-run', title: 'Pipe run',
+    labels: { d: 'd', L: 'L', Q: 'Q' },
+    caption: 'A straight run of pipe, seen from the side, with the symbols the calculation uses for its size and for the flow through it.',
+  },
+  'mechanical/P-406': {
+    figure: 'pipe-run', title: 'Pipe run',
+    labels: { d: 'd', L: 'L', dp: 'Δ p' },
+    caption: 'A straight run of pipe, seen from the side, with the symbols the calculation uses for its size and for the flow through it.',
+  },
+  'mechanical/P-409': {
+    figure: 'pipe-run', title: 'Pipe run',
+    labels: { d: 'd', L: 'L', dp: 'Δ p' },
+    caption: 'A straight run of pipe, seen from the side, with the symbols the calculation uses for its size and for the flow through it.',
+  },
+  'mechanical/P-423': {
+    figure: 'pipe-run', title: 'Pipe run',
+    labels: { d: 'd', L: 'L', dp: 'Δ p' },
+    caption: 'A straight run of pipe, seen from the side, with the symbols the calculation uses for its size and for the flow through it.',
+  },
+  'mechanical/P-505': {
+    figure: 'pipe-run', title: 'Pipe run',
+    labels: { d: 'd', L: 'L' },
+    caption: 'A straight run of pipe, seen from the side, with the symbols the calculation uses for its size and for the flow through it.',
+  },
+  'mechanical/P-609': {
+    figure: 'pipe-section', title: 'Pipe cross section',
+    labels: { D: 'D', t: 'T' },
+    caption: 'Cross section of the pipe with the diameter and wall thickness the calculation uses.',
+  },
+  'mechanical/P-610': {
+    figure: 'pipe-section', title: 'Pipe cross section',
+    labels: { D: 'D', t: 't' },
+    caption: 'Cross section of the pipe with the diameter and wall thickness the calculation uses.',
+  },
+  'mechanical/P-628': {
+    figure: 'pipe-span', title: 'Pipe between two supports',
+    labels: { L: 'L', w: 'w' },
+    caption: 'The pipe spans between supports and carries its own weight, its contents and any insulation as a load spread along its length.',
+  },
+  'mechanical/P-702': {
+    figure: 'pipe-span', title: 'Pipe between two supports',
+    labels: { L: 'L' },
+    caption: 'The pipe spans between supports and carries its own weight, its contents and any insulation as a load spread along its length.',
+  },
+  'mechanical/P-703': {
+    figure: 'pipe-span', title: 'Pipe between two supports',
+    labels: { L: 'L', w: 'w', delta: 'δ', R: 'R' },
+    caption: 'The pipe spans between supports and carries its own weight, its contents and any insulation as a load spread along its length.',
+  },
+  'mechanical/P-804': {
+    figure: 'insulated-pipe', title: 'Insulated pipe',
+    labels: { D: 'D', s: 's', Do: 'D_o', Tp: 'T_p', Ts: 'T_s', Ta: 'T_a', q: 'q_l' },
+    caption: 'Cross section of the pipe and its insulation. Heat flows between the pipe and the surrounding air through the insulation and across its outside surface.',
+  },
+  'mechanical/P-805': {
+    figure: 'insulated-pipe', title: 'Insulated pipe',
+    labels: { D: 'D', s: 's', Do: 'D_o', Tp: 'T_p', Ts: 'T_s', Ta: 'T_a', q: 'q_l' },
+    caption: 'Cross section of the pipe and its insulation. Heat flows between the pipe and the surrounding air through the insulation and across its outside surface.',
+  },
+  'mechanical/P-808': {
+    figure: 'insulated-pipe', title: 'Insulated pipe',
+    labels: { D: 'D', s: 's', Ta: 'T_a' },
+    caption: 'Cross section of the pipe and its insulation. Heat flows between the pipe and the surrounding air through the insulation and across its outside surface.',
+  },
+  'mechanical/P-810': {
+    figure: 'insulated-pipe', title: 'Insulated pipe',
+    labels: { D: 'D', s: 's', Ta: 'T_a', q: 'q_l' },
+    caption: 'Cross section of the pipe and its insulation. Heat flows between the pipe and the surrounding air through the insulation and across its outside surface.',
+  },
+  'mechanical/P-906': {
+    figure: 'relief-valve', title: 'Relief valve on a vessel',
+    labels: { P1: 'P_1', P2: 'p_b', W: 'W', A: 'A' },
+    caption: 'The required flow area follows from the flow to be relieved and the relieving pressure at the valve inlet.',
+  },
+  'mechanical/P-907': {
+    figure: 'relief-valve', title: 'Relief valve on a vessel',
+    labels: { P1: 'P_1', W: 'W', A: 'A' },
+    caption: 'The required flow area follows from the flow to be relieved and the relieving pressure at the valve inlet.',
+  },
 };
