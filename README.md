@@ -61,6 +61,7 @@ done in the open: if a result looks wrong, report it with the `report_issue` too
 | `mechanical/B-52` | Maximum and minimum preload from a torque specification (NASA-STD-5020) |
 | `mechanical/B-53` | Bolt margins of safety: tension, yield, separation, shear, interaction (NASA-STD-5020) |
 | `mechanical/B-54` | Power screw: torque to raise and lower, efficiency, self-locking |
+| `mechanical/B-55` | GB 50017 design strengths of steel, welds and bolts, bolt pretension, slip coefficients (data) |
 | `mechanical/B-56` | Minimum strength, proof stress and proof load by property class (ISO 898-1 data) |
 | `mechanical/B-57` | ISO metric thread tolerances and limits of size (ISO 965-1 formulas) |
 | `mechanical/W-01` | Fillet weld throat thickness and effective area |
@@ -93,7 +94,8 @@ closed-source calculations that the hosted service adds (joint stiffness and loa
 slip, embedding and thermal preload change, the complete bolted joint check, bolt fatigue, bolt groups, weld
 fatigue including variable-amplitude load spectra, hot-spot stress and the Eurocode detail category method,
 prying action, bolt and weld groups by the instantaneous-centre method, eccentric bolted joints, gasketed
-flange bolt loads) and any that are planned.
+flange bolt loads, bolt circles and bolt groups with a compression zone, notch stress and crack growth fatigue
+methods, post-weld improvement, the AISC fatigue stress range) and any that are planned.
 
 To try it from an AI assistant, see the [quick start](docs/quickstart.md). Two step-by-step sessions (a
 preloaded bolt in a tapped housing, a bracket welded on three sides) are in the

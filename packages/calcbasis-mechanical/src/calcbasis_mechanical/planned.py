@@ -141,6 +141,30 @@ _PLANNED = (
         related=("mechanical/B-02-long", "mechanical/B-05", "mechanical/B-13"),
     ),
     PlannedCalculation(
+        id="mechanical/B-34",
+        name="Bolt group in bending with a compression zone",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Bolt tensions in a bracket, end plate or base plate that is bent about an axis parallel to its bolt rows, when the plate bears on the support on the compression side: finds the neutral axis from the balance of the bearing area and the bolts in tension, then the tension in the most loaded bolt, the edge bearing pressure and the total tension. Also returns the bolt tension of the simpler method with the neutral axis at the centroid of the bolts, for comparison."
+        ),
+        methods=("Elastic analysis of a bolt group in bending with a compression zone in the contact face.",),
+        keywords=("bolt group bending", "compression zone", "neutral axis", "end plate", "受弯螺栓群", "受压区"),
+        related=("mechanical/B-09", "mechanical/B-18", "mechanical/B-30", "mechanical/B-35"),
+    ),
+    PlannedCalculation(
+        id="mechanical/B-35",
+        name="Bolt circle under moment, axial force, torque and shear",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Forces on the bolts of a circular flange with equally spaced bolts from external loads: the largest and smallest axial bolt force from a bending moment and an axial force, and the largest bolt shear from a torque and a transverse force. With the gasket reaction diameter it also converts moment and axial force to the equivalent pressure used to check a pressure flange for external loads."
+        ),
+        methods=("Elastic distribution of moment, axial force, torque and shear over a circular bolt pattern, and the equivalent pressure method for flanges.",),
+        keywords=("bolt circle", "flange bolts", "overturning moment", "equivalent pressure", "螺栓圆", "法兰螺栓"),
+        related=("mechanical/B-09", "mechanical/B-33", "mechanical/B-34", "mechanical/B-05"),
+    ),
+    PlannedCalculation(
         id="mechanical/W-08",
         name="Weld fatigue check (FAT class method)",
         tier="cloud",
@@ -218,6 +242,78 @@ _PLANNED = (
         methods=("Stress ratio enhancement and misalignment magnification of the IIW fatigue recommendations.",),
         keywords=("stress ratio", "misalignment", "FAT class", "stress magnification", "应力比", "错边"),
         related=("mechanical/W-08", "mechanical/W-09", "mechanical/W-31"),
+    ),
+    PlannedCalculation(
+        id="mechanical/W-34",
+        name="Weld fatigue check (effective notch stress method)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Fatigue check of a weld toe or weld root from the effective notch stress range, the elastic peak stress computed in a finite element model in which the toe or root is rounded with a 1 mm reference radius. One S-N curve applies to all details: FAT 225 for steel and FAT 71 for aluminium. Returns the allowable cycles and, for a required life, the permissible stress range, utilisation and damage. Applies the rule that the notch stress is at least 1.6 times the structural stress."
+        ),
+        methods=("Effective notch stress method of the IIW fatigue recommendations (reference radius, FAT 225).",),
+        keywords=("effective notch stress", "FAT 225", "weld root fatigue", "finite element", "有效缺口应力", "焊根疲劳"),
+        related=("mechanical/W-08", "mechanical/W-31", "mechanical/W-09"),
+    ),
+    PlannedCalculation(
+        id="mechanical/W-35",
+        name="Weld fatigue check with post-weld improvement",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Fatigue check of a steel welded detail whose weld toe has been improved by burr grinding, TIG dressing, hammer peening or needle peening, by the IIW rules: the fatigue class is raised by a factor of 1.3 (1.5 for peened steel with yield strength of 355 MPa or more) up to a highest class, and for peening the stress range depends on the stress ratio. Returns the improved class, the allowable cycles and, for a required life, the utilisation and damage."
+        ),
+        methods=("Post-weld improvement rules of the IIW recommendations (grinding, TIG dressing, hammer and needle peening, HFMI).",),
+        keywords=("post-weld improvement", "HFMI", "burr grinding", "TIG dressing", "焊后处理", "高频冲击"),
+        related=("mechanical/W-08", "mechanical/W-33", "mechanical/W-31"),
+    ),
+    PlannedCalculation(
+        id="mechanical/W-36",
+        name="Allowable fatigue stress range (AISC 360 Appendix 3)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Allowable stress range of a steel detail for a number of load cycles by Appendix 3 of the AISC specification, from its stress category (A, B, B′, C, D, E, E′ or F): the value from the S-N curve of the category, not less than the threshold of the category. With the applied stress range it also returns the utilisation and the number of cycles the detail can sustain."
+        ),
+        methods=("Design stress range for fatigue of AISC 360 Appendix 3.",),
+        keywords=("AISC 360 Appendix 3", "stress category", "allowable stress range", "threshold", "应力类别", "疲劳应力幅"),
+        related=("mechanical/W-08", "mechanical/W-32", "mechanical/W-11"),
+    ),
+    PlannedCalculation(
+        id="mechanical/W-37",
+        name="Weld fatigue under combined normal and shear stress",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Fatigue check of a welded detail that sees a normal stress range and a shear stress range in the same load cycles, by the IIW interaction formula (squared ratios against a comparison value that is lower for non-proportional loading of steel) or by the Eurocode 3 Part 1-9 rule (damage from normal stress plus damage from shear stress not above 1). Returns the two terms, their sum, the limit and the utilisation."
+        ),
+        methods=("Interaction of normal and shear stress ranges in fatigue by the IIW recommendations and EN 1993-1-9.",),
+        keywords=("combined fatigue", "normal and shear stress", "interaction", "multiaxial", "正应力剪应力组合", "疲劳相互作用"),
+        related=("mechanical/W-08", "mechanical/W-32", "mechanical/W-09"),
+    ),
+    PlannedCalculation(
+        id="mechanical/W-38",
+        name="Fatigue crack growth life (Paris law)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Number of constant-amplitude load cycles for a crack to grow from an initial to a final size by the Paris law da/dN = C·ΔK^m with ΔK = Y·Δσ·√(π·a) and a constant geometry factor Y, integrated in closed form. Uses the IIW characteristic constants for steel or aluminium or your own, and compares the initial stress intensity range with the threshold and, optionally, the final one with the fracture toughness."
+        ),
+        methods=("Fatigue crack growth by the Paris law with the parameters of the IIW recommendations or user values.",),
+        keywords=("fatigue crack growth", "Paris law", "fracture mechanics", "stress intensity factor", "裂纹扩展", "断裂力学"),
+        related=("mechanical/W-08", "mechanical/W-34", "mechanical/W-09"),
+    ),
+    PlannedCalculation(
+        id="mechanical/W-39",
+        name="Fatigue crack growth from a weld toe (with M_k)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Number of constant-amplitude cycles for a crack at the toe of a transverse weld (butt weld, attachment or cruciform joint) to grow through the plate, by the Paris law integrated numerically with the weld toe magnification M_k, which raises the stress intensity of shallow cracks and decays with depth. Handles membrane and bending stress ranges, uses the IIW constants for steel or aluminium, and returns the life without M_k for comparison."
+        ),
+        methods=("Fatigue crack growth from a weld toe by the Paris law with the weld toe magnification M_k.",),
+        keywords=("weld toe crack", "crack growth", "M_k factor", "Paris law", "焊趾裂纹", "裂纹扩展"),
+        related=("mechanical/W-38", "mechanical/W-08", "mechanical/W-31"),
     ),
 )  # fmt: skip
 
