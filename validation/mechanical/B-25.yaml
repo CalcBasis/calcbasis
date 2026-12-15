@@ -1,0 +1,102 @@
+calculation: mechanical/B-25
+cases:
+  - id: B-25-V1
+    title: 200 x 12 plate in S355 with two 22 mm holes, eccentric block
+    kind: hand_calculation
+    source: >-
+      Hand calculation. A = 200 × 12 = 2 400 mm²; A_net = 2 400 − 2 × 22 × 12 = 1 872 mm². f_y = 355,
+      f_u = 490 MPa. N_pl,Rd = 2 400 × 355/1.0 = 852 000 N. N_u,Rd = 0.9 × 1 872 × 490/1.25 = 660 441.6 N.
+      Block: A_nt = 600, A_nv = 1 800 mm², eccentric: 0.5 × 490 × 600/1.25 + 355 × 1 800/√3 = 117 600 +
+      368 926.8 = 486 526.8 N, which governs. N_Ed = 500 kN: 1.02769, resistance_exceeded warning.
+    inputs:
+      gross_area: {value: 2400, unit: mm**2}
+      net_area: {value: 1872, unit: mm**2}
+      yield_strength: {value: 355, unit: MPa}
+      ultimate_strength: {value: 490, unit: MPa}
+      net_tension_area: {value: 600, unit: mm**2}
+      net_shear_area: {value: 1800, unit: mm**2}
+      tension_force: {value: 500, unit: kN}
+    expect:
+      warnings: [resistance_exceeded]
+      results:
+        plastic_resistance: {value: 852000, unit: N, rel_tol: 1.0e-9}
+        net_section_resistance: {value: 660441.6, unit: N, rel_tol: 1.0e-9}
+        tension_resistance: {value: 660441.6, unit: N, rel_tol: 1.0e-9}
+        block_tearing_resistance: {value: 486526.8, unit: N, rel_tol: 1.0e-6}
+        design_resistance: {value: 486526.8, unit: N, rel_tol: 1.0e-6}
+        utilization: {value: 1.02769, rel_tol: 1.0e-5}
+  - id: B-25-V2
+    title: The same block under concentric load
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Concentric: 490 × 600/1.25 + 355 × 1 800/√3 = 235 200 + 368 926.8 = 604 126.8 N.
+      Lower than N_u,Rd = 660 441.6 N, so block tearing still governs. N_Ed = 500 kN: 0.827641.
+    inputs:
+      gross_area: {value: 2400, unit: mm**2}
+      net_area: {value: 1872, unit: mm**2}
+      yield_strength: {value: 355, unit: MPa}
+      ultimate_strength: {value: 490, unit: MPa}
+      net_tension_area: {value: 600, unit: mm**2}
+      net_shear_area: {value: 1800, unit: mm**2}
+      block_loading: concentric
+      tension_force: {value: 500, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        block_tearing_resistance: {value: 604126.8, unit: N, rel_tol: 1.0e-6}
+        design_resistance: {value: 604126.8, unit: N, rel_tol: 1.0e-6}
+        utilization: {value: 0.827641, rel_tol: 1.0e-5}
+  - id: B-25-V3
+    title: Net section governs without a block check
+    kind: hand_calculation
+    source: >-
+      Hand calculation. S235: f_y = 235, f_u = 360 MPa; A = 1 500, A_net = 1 200 mm². N_pl,Rd = 352 500 N;
+      N_u,Rd = 0.9 × 1 200 × 360/1.25 = 311 040 N (governs). N_Ed = 300 kN: 0.964506.
+    inputs:
+      gross_area: {value: 1500, unit: mm**2}
+      net_area: {value: 1200, unit: mm**2}
+      yield_strength: {value: 235, unit: MPa}
+      ultimate_strength: {value: 360, unit: MPa}
+      tension_force: {value: 300, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        plastic_resistance: {value: 352500, unit: N, rel_tol: 1.0e-9}
+        net_section_resistance: {value: 311040, unit: N, rel_tol: 1.0e-9}
+        design_resistance: {value: 311040, unit: N, rel_tol: 1.0e-9}
+        utilization: {value: 0.964506, rel_tol: 1.0e-5}
+  - id: B-25-V4
+    title: No holes, net area equal to gross area
+    kind: boundary
+    source: >-
+      A_net = A = 1 500 mm², S235: N_pl,Rd = 352 500 N; N_u,Rd = 0.9 × 1 500 × 360/1.25 = 388 800 N. Yielding
+      of the gross section governs.
+    inputs:
+      gross_area: {value: 1500, unit: mm**2}
+      net_area: {value: 1500, unit: mm**2}
+      yield_strength: {value: 235, unit: MPa}
+      ultimate_strength: {value: 360, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        net_section_resistance: {value: 388800, unit: N, rel_tol: 1.0e-9}
+        design_resistance: {value: 352500, unit: N, rel_tol: 1.0e-9}
+  - id: B-25-V5
+    title: Net area larger than gross area
+    kind: reject
+    inputs:
+      gross_area: {value: 1500, unit: mm**2}
+      net_area: {value: 1600, unit: mm**2}
+      yield_strength: {value: 235, unit: MPa}
+      ultimate_strength: {value: 360, unit: MPa}
+    expect_error: out_of_scope
+  - id: B-25-V6
+    title: Only one block area given
+    kind: reject
+    inputs:
+      gross_area: {value: 1500, unit: mm**2}
+      net_area: {value: 1200, unit: mm**2}
+      yield_strength: {value: 235, unit: MPa}
+      ultimate_strength: {value: 360, unit: MPa}
+      net_tension_area: {value: 300, unit: mm**2}
+    expect_error: out_of_scope

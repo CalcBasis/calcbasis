@@ -207,6 +207,13 @@ CALCULATIONS = {
             r"F = R\, A_s",
         ],
     },
+    "mechanical/B-11": {
+        "group": "bolted-joints",
+        "slug": "b-11-hex-fastener-dimensions",
+        "guidance": (
+            "Use this to look up the dimensions of a standard metric hexagon bolt, nut, washer and clearance hole for M3 to M36. The bearing diameter and hole diameter it returns are inputs of mechanical/B-04, B-14 and B-17. It is part of the hosted service. For thread geometry and stress area use mechanical/B-01."
+        ),
+    },
     "mechanical/B-12": {
         "group": "bolted-joints",
         "slug": "b-12-bolt-shear-bearing",
@@ -402,6 +409,74 @@ CALCULATIONS = {
             r"k_{sc} = 1 - \frac{T}{D_u\, T_b\, n_b} \ \text{(LRFD)}, \quad "
             r"k_{sc} = 1 - \frac{1.5\, T}{D_u\, T_b\, n_b} \ \text{(ASD)}",
         ],
+    },
+    "mechanical/B-25": {
+        "group": "bolted-joints",
+        "slug": "b-25-eurocode-net-section",
+        "guidance": (
+            "Use this for a plate or member in tension that is weakened by bolt holes, to Eurocode 3: it compares "
+            "yielding of the gross section, fracture of the net section and block tearing of the bolt group, and "
+            "returns the governing resistance. You supply the areas. Use it with mechanical/B-19 and B-21, which "
+            "cover the bolt and the bearing at the holes."
+        ),
+        "formulas_latex": [
+            r"N_{pl,Rd} = \frac{A\, f_y}{\gamma_{M0}}",
+            r"N_{u,Rd} = \frac{0.9\, A_{net}\, f_u}{\gamma_{M2}}",
+            r"V_{eff,1,Rd} = \frac{f_u\, A_{nt}}{\gamma_{M2}} + \frac{f_y\, A_{nv}}{\sqrt{3}\, \gamma_{M0}} \quad "
+            r"\text{(concentric bolt group)}",
+            r"V_{eff,2,Rd} = \frac{0.5\, f_u\, A_{nt}}{\gamma_{M2}} + \frac{f_y\, A_{nv}}{\sqrt{3}\, \gamma_{M0}} \quad "
+            r"\text{(eccentric bolt group)}",
+        ],
+    },
+    "mechanical/B-26": {
+        "group": "bolted-joints",
+        "slug": "b-26-aisc-tension-block-shear",
+        "guidance": (
+            "Use this for a tension member or connecting plate at bolt holes to AISC 360, in LRFD or ASD: it "
+            "compares tensile yielding, tensile rupture of the effective net section and block shear, and returns "
+            "the governing strength. You supply the areas and the shear lag factor. Use it with mechanical/B-22 "
+            "and B-23 for the bolts and the holes."
+        ),
+        "formulas_latex": [
+            r"P_n = F_y\, A_g, \quad \phi = 0.90 \ \text{(LRFD)}, \quad \Omega = 1.67 \ \text{(ASD)}",
+            r"P_n = F_u\, A_e, \quad A_e = A_n\, U, \quad \phi = 0.75, \quad \Omega = 2.00",
+            r"R_n = 0.60\, F_u\, A_{nv} + U_{bs}\, F_u\, A_{nt} \le 0.60\, F_y\, A_{gv} + U_{bs}\, F_u\, A_{nt}, "
+            r"\quad \phi = 0.75, \quad \Omega = 2.00",
+        ],
+    },
+    "mechanical/B-27": {
+        "group": "bolted-joints",
+        "slug": "b-27-thread-stripping-nut-dilation",
+        "guidance": (
+            "Use this after mechanical/B-07 when a nut or tapped hole must not strip and a realistic strength is "
+            "needed: it applies the corrections for the nut widening under load and for thread bending, which "
+            "usually lower the strip force. Give the two shear areas from B-07, the tensile strengths and the "
+            "nut's width across flats. It was calibrated on steel bolts and nuts."
+        ),
+        "formulas_latex": [
+            r"F_{Sb} = 0.6\, R_m\, A_{Sb}\, C_1\, C_2, \quad F_{Sn} = 0.6\, R_{mn}\, A_{Sn}\, C_1\, C_3",
+            r"C_1 = -\left(\frac{s}{d}\right)^2 + 3.8\, \frac{s}{d} - 2.61 \quad \text{for } 1.4 \le \frac{s}{d} < 1.9, "
+            r"\quad C_1 = 1 \ \text{for } \frac{s}{d} \ge 1.9",
+            r"R_s = \frac{R_{mn}\, A_{Sn}}{R_m\, A_{Sb}}",
+            r"C_2 = 0.897 \ \text{for } R_s \le 1, \quad C_2 = 5.594 - 13.682\, R_s + 14.107\, R_s^2 - 6.057\, R_s^3 "
+            r"+ 0.9353\, R_s^4 \ \text{for } 1 < R_s < 2.2",
+            r"C_3 = 0.728 + 1.769\, R_s - 2.896\, R_s^2 + 1.296\, R_s^3 \ \text{for } 0.4 < R_s < 1, \quad "
+            r"C_3 = 0.897 \ \text{for } R_s \ge 1",
+        ],
+    },
+    "mechanical/B-30": {
+        "group": "bolted-joints",
+        "slug": "b-30-prying-action",
+        "guidance": (
+            "Use this when bolts are loaded in tension through a flange that can bend, such as a T-stub hanger or an angle: it gives the extra bolt force from prying and the flange thickness needed. It is part of the hosted service. For the tension strength of the bolt itself use mechanical/B-19 or B-05."
+        ),
+    },
+    "mechanical/B-31": {
+        "group": "bolted-joints",
+        "slug": "b-31-bolt-group-instantaneous-centre",
+        "guidance": (
+            "Use this for the ultimate strength of a bolt group loaded in its plane by an eccentric force, as in structural steel design: it returns the coefficient C of the instantaneous-centre method. It is part of the hosted service. For the elastic bolt forces, slip-critical joints, fatigue or out-of-plane moments use mechanical/B-09."
+        ),
     },
     "mechanical/W-01": {
         "group": "welds",
@@ -610,6 +685,20 @@ CALCULATIONS = {
             r"\text{double V: } A = g\, t + \frac{(t - c)^2}{2} \tan\frac{\alpha}{2}",
             r"V = A\, L\, k_{excess}, \quad m = \rho\, V",
         ],
+    },
+    "mechanical/W-30": {
+        "group": "welds",
+        "slug": "w-30-weld-group-instantaneous-centre",
+        "guidance": (
+            "Use this for the strength of a fillet weld group loaded in its plane by an eccentric force by the instantaneous-centre method of AISC 360, which gives more strength than the elastic method. It is part of the hosted service. For the elastic stress, out-of-plane bending or other design codes use mechanical/W-03."
+        ),
+    },
+    "mechanical/W-31": {
+        "group": "welds",
+        "slug": "w-31-hot-spot-fatigue",
+        "guidance": (
+            "Use this to check a weld toe for fatigue from finite element or strain gauge results when the detail has no clear nominal stress or no matching FAT class. It is part of the hosted service. When a nominal stress and a FAT class exist, mechanical/W-08 is simpler; for weld root failure use W-08 too."
+        ),
     },
 }
 

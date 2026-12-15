@@ -50,6 +50,9 @@ cases, but have not yet been reviewed by an independent engineer.
 | `mechanical/B-22` | Bolt tensile and shear strength, combined check (AISC 360, LRFD/ASD) |
 | `mechanical/B-23` | Bearing and tearout strength at bolt holes (AISC 360) |
 | `mechanical/B-24` | Slip resistance of slip-critical connections (AISC 360) |
+| `mechanical/B-25` | Net section and block tearing at bolt holes (EN 1993) |
+| `mechanical/B-26` | Tensile yielding, rupture and block shear (AISC 360) |
+| `mechanical/B-27` | Thread stripping with nut dilation and thread bending (Alexander model) |
 | `mechanical/W-01` | Fillet weld throat thickness and effective area |
 | `mechanical/W-02` | Weld group properties (welds treated as lines) |
 | `mechanical/W-03` | Combined stress in a fillet weld group |
@@ -67,7 +70,8 @@ Inputs, outputs, limits, sources and verification cases of every calculation are
 [capability catalog](CATALOG.md) ([`catalog.json`](catalog.json) for programs). The catalog also lists the
 closed-source calculations that the hosted service adds (joint stiffness and load factor, joint separation and
 slip, embedding and thermal preload change, the complete bolted joint check, bolt fatigue, bolt groups, weld
-fatigue including variable-amplitude load spectra) and any that are planned.
+fatigue including variable-amplitude load spectra and hot-spot stress, prying action, bolt and weld groups by the
+instantaneous-centre method, standard fastener dimensions) and any that are planned.
 
 To try it from an AI assistant, see the [quick start](docs/quickstart.md). Two step-by-step sessions (a
 preloaded bolt in a tapped housing, a bracket welded on three sides) are in the
