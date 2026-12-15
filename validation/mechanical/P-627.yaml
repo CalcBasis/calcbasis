@@ -1,0 +1,73 @@
+calculation: mechanical/P-627
+cases:
+  - id: P-627-V1
+    title: Roof-level piping, S_DS = 1.0, a_p = 2.5, R_p = 6, I_p = 1.5
+    kind: hand_calculation
+    source: >-
+      C_h = 0.4 x 2.5 x 1.0 x (1 + 2 x 1)/(6/1.5) = 3.0/4 = 0.75, between the bounds 0.3 x 1.0 x 1.5 = 0.45
+      and 1.6 x 1.0 x 1.5 = 2.4. On 10 kN the horizontal force is 7.5 kN; the vertical force is 0.2 x 1.0 x
+      10 = 2.0 kN.
+    inputs:
+      sds: {value: 1.0}
+      amplification_factor: {value: 2.5}
+      response_factor: {value: 6}
+      importance_factor: {value: 1.5}
+      height_ratio: {value: 1}
+      weight: {value: 10, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        horizontal_coefficient: {value: 0.75, rel_tol: 1.0e-9}
+        horizontal_force: {value: 7.5, unit: kN, rel_tol: 1.0e-9}
+        vertical_coefficient: {value: 0.2, rel_tol: 1.0e-9}
+        vertical_force: {value: 2.0, unit: kN, rel_tol: 1.0e-9}
+        unbounded_coefficient: {value: 0.75, rel_tol: 1.0e-9}
+  - id: P-627-V2
+    title: Welded steel piping at grade, where the lower bound governs
+    kind: hand_calculation
+    source: >-
+      0.4 x 2.5 x 1.0 x 1/(12/1.0) = 0.08333, below the minimum 0.3 x 1.0 x 1.0 = 0.3, so C_h = 0.3 and the
+      force on 10 kN is 3.0 kN.
+    inputs:
+      sds: {value: 1.0}
+      amplification_factor: {value: 2.5}
+      response_factor: {value: 12}
+      importance_factor: {value: 1.0}
+      height_ratio: {value: 0}
+      weight: {value: 10, unit: kN}
+    expect:
+      warnings: [minimum_force_governs]
+      results:
+        horizontal_coefficient: {value: 0.3, rel_tol: 1.0e-9}
+        horizontal_force: {value: 3.0, unit: kN, rel_tol: 1.0e-9}
+        unbounded_coefficient: {value: 0.083333333, rel_tol: 1.0e-6}
+  - id: P-627-B1
+    title: Brittle system at the roof, where the upper bound governs
+    kind: boundary
+    source: >-
+      0.4 x 2.5 x 1.0 x 3/(1/1.5) = 4.5, above the maximum 1.6 x 1.0 x 1.5 = 2.4, so C_h = 2.4 and the force
+      on 10 kN is 24 kN.
+    inputs:
+      sds: {value: 1.0}
+      amplification_factor: {value: 2.5}
+      response_factor: {value: 1}
+      importance_factor: {value: 1.5}
+      height_ratio: {value: 1}
+      weight: {value: 10, unit: kN}
+    expect:
+      warnings: [maximum_force_governs]
+      results:
+        horizontal_coefficient: {value: 2.4, rel_tol: 1.0e-9}
+        horizontal_force: {value: 24, unit: kN, rel_tol: 1.0e-9}
+  - id: P-627-R1
+    title: Attachment above the roof height
+    kind: reject
+    source: z/h is limited to 1.
+    inputs:
+      sds: {value: 1.0}
+      amplification_factor: {value: 2.5}
+      response_factor: {value: 6}
+      importance_factor: {value: 1.5}
+      height_ratio: {value: 1.5}
+      weight: {value: 10, unit: kN}
+    expect_error: out_of_scope

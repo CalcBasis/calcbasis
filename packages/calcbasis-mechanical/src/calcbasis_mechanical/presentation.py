@@ -186,6 +186,8 @@ SYMBOLS = {
     "Δ_l": r"\Delta_l",
     "ṁ_1": r"\dot{m}_1",
     "Δm": r"\Delta m",
+    "Δp_1": r"\Delta p_1",
+    "Δp_n": r"\Delta p_n",
     "Δp_0": r"\Delta p_0",
     "Δp_obs": r"\Delta p_{obs}",
     "Δp_T": r"\Delta p_T",
@@ -3037,6 +3039,37 @@ PIPING = {
             r"\Delta p_{\mathrm{choked}} = \left(\frac{F_{LP}}{F_P}\right)^2\left(p_1 - F_F\,p_v\right)",
         ],
     },
+    "mechanical/P-319": {
+        "group": "liquid-flow",
+        "slug": "p-319-multistage-orifice-cavitation",
+        "guidance": (
+            "Use this when a liquid has to lose a large pressure across restriction orifices and one plate "
+            "would cavitate. It gives the cavitation index of a single stage, the fewest stages that meet the "
+            "allowable index, and the drop of each stage. Size each plate for its drop with P-316."
+        ),
+        "formulas_latex": [
+            r"\sigma_1 = \frac{p_{up} - p_v}{\Delta p},\quad \sigma_2 = \frac{p_{down} - p_v}{\Delta p} = \sigma_1 - 1",
+            r"n_{min} = \left\lceil \frac{\ln\dfrac{p_{out} - p_v}{p_{in} - p_v}}{\ln\left(1 - \dfrac{1}{\sigma_{1,allow}}\right)} \right\rceil",
+            r"r = \left(\frac{p_{out} - p_v}{p_{in} - p_v}\right)^{1/n},\quad \sigma_{1,stage} = \frac{1}{1 - r}",
+            r"\Delta p_i = (p_{in} - p_v)\,r^{\,i-1}\,(1 - r),\quad i = 1 \ldots n",
+        ],
+    },
+    "mechanical/P-333": {
+        "group": "liquid-flow",
+        "slug": "p-333-screen-perforated-plate",
+        "guidance": (
+            "Use this for the pressure drop of a perforated plate, a wire screen or a strainer element from "
+            "its free area ratio. Enter the velocity over the face of the element, and repeat the calculation "
+            "with the blockage at which the strainer is cleaned."
+        ),
+        "formulas_latex": [
+            r"f = f_0\,(1 - b)",
+            r"\zeta_{thin} = \frac{\left(0.707\,(1 - f)^{0.375} + 1 - f\right)^2}{f^2}",
+            r"\zeta_{thick} = \frac{0.5\,(1 - f)^{0.75} + (1 - f)^2}{f^2}",
+            r"\zeta_{screen} = 1.3\,(1 - f) + \left(\frac{1}{f} - 1\right)^2",
+            r"\Delta p = \zeta\,\frac{\rho v^2}{2},\quad h = \frac{\Delta p}{\rho g}",
+        ],
+    },
     "mechanical/P-316": {
         "group": "liquid-flow",
         "slug": "p-316-restriction-orifice",
@@ -4289,6 +4322,21 @@ PIPING = {
             r"q_d = k\,q",
             r"w = q_d\,C_f\,D",
             r"F = w\,L",
+        ],
+    },
+    "mechanical/P-627": {
+        "group": "pipe-stress",
+        "slug": "p-627-seismic-static-load",
+        "guidance": (
+            "Use this for the static equivalent earthquake load on piping in or on a structure, in the form "
+            "of ASCE 7-16. It gives the horizontal and vertical forces as fractions of weight, ready to enter "
+            "as g loads in a pipe stress analysis or to apply to the weight on a support."
+        ),
+        "formulas_latex": [
+            r"C_h = \frac{F_p}{W_p} = \frac{0.4\,a_p\,S_{DS}\,(1 + 2 z/h)}{R_p / I_p}",
+            r"0.3\,S_{DS}\,I_p \le C_h \le 1.6\,S_{DS}\,I_p",
+            r"C_v = 0.2\,S_{DS}",
+            r"F_p = C_h\,W_p,\quad F_v = C_v\,W_p",
         ],
     },
     "mechanical/P-628": {
