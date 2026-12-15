@@ -25,14 +25,18 @@ def _formula(v, ctx):
         out["max_gauge"] = min(14.0 * t, 175.0)
         ctx.warn("weathering_steel", "Weathering steel: t is the thinner outer connected part.")
     else:
+        out["max_pitch_compression"] = min(14.0 * t, 200.0)
+        out["max_gauge"] = min(14.0 * t, 200.0)
         if steel == "exposed":
             out["max_edge_distance"] = 4.0 * t + 40.0
+            out["max_pitch_tension_outer"] = min(14.0 * t, 200.0)
+            out["max_pitch_tension_inner"] = min(28.0 * t, 400.0)
         else:
-            ctx.warn("no_edge_maximum", "Steel not exposed to weather or corrosion: no maximum end or edge distance.")
-        out["max_pitch_compression"] = min(14.0 * t, 200.0)
-        out["max_pitch_tension_outer"] = min(14.0 * t, 200.0)
-        out["max_pitch_tension_inner"] = min(28.0 * t, 400.0)
-        out["max_gauge"] = min(14.0 * t, 200.0)
+            ctx.warn(
+                "no_edge_maximum",
+                "Steel not exposed to weather or corrosion: no maximum end or edge distance, and no maximum pitch "
+                "in tension members; the pitch maxima apply to compression members against local buckling.",
+            )
     return out
 
 
@@ -40,12 +44,12 @@ register(
     Calculation(
         id=CALC_ID,
         name="Bolt spacing and edge distance limits (EN 1993-1-8)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Gives the minimum end and edge distances (1.2 d0), pitch (2.2 d0) and gauge (2.4 d0) and the maximum "
             "edge distance and spacings of EN 1993-1-8 table 3.3: for steel exposed to weather or corrosion "
             "4t + 40 mm at edges, pitches up to the smaller of 14t and 200 mm (28t and 400 mm for inner rows in "
-            "tension); for weathering steel the larger of 8t and 125 mm at edges and the smaller of 14t and "
+            "tension; for steel not exposed only the compression limits apply); for weathering steel the larger of 8t and 125 mm at edges and the smaller of 14t and "
             "175 mm for spacings."
         ),
         keywords=("maximum spacing", "edge distance", "pitch", "EN 1993-1-8 table 3.3", "螺栓间距", "边距", "孔距限值"),

@@ -14,8 +14,8 @@ ISO_4762 = Source(
     note="Individual dimensions entered as data in our own layout. M1.6 to M12 were compared with the free "
     "preview pages of ISO 4762:2004; all sizes with the DIN EN ISO 4762 table on fasten.it; head diameter, head "
     "height and socket size of M16 to M36 also with the table of engineersedge.com, and the socket sizes of M42 "
-    "to M64 with the Wikipedia article ISO metric screw thread. The socket depth t of M14 and larger has one "
-    "public source only (fasten.it).",
+    "to M64 with the Wikipedia article ISO metric screw thread. The socket size and depth of M14 to M64 also "
+    "with the ISO 4762 table of Westfield Fasteners.",
 )
 
 # d: (pitch P, head diameter dk max (plain head), head height k max, socket size s nominal, socket depth t min)
@@ -54,11 +54,6 @@ def _formula(v, ctx):
             hint="Use one of the listed sizes; M18, M22, M27 and M33 are not in ISO 4762.",
         )
     p, dk, k, s, t = row
-    if d >= 14.0:
-        ctx.warn(
-            "socket_depth_one_source",
-            "The socket depth t of M14 and larger was compared with one public source only.",
-        )
     return {
         "pitch": p,
         "head_diameter": dk,
@@ -73,7 +68,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="ISO 4762 socket head cap screw dimensions",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Gives the dimensions of an ISO 4762 hexagon socket head cap screw (M1.6 to M64): pitch, head "
             "diameter, head height, hexagon socket size (key size) and minimum socket depth. The bearing "

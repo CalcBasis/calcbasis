@@ -17,8 +17,8 @@ ISO_3506 = Source(
     note="Minimum tensile strength and 0.2 % stress of each property class entered as data in our own layout. "
     "Compared with the Fastenal reference Mechanical Properties of Metric Fasteners (2016) for the austenitic "
     "classes 50, 70 and 80 and the martensitic and ferritic classes, and with the torqbolt.com table for the "
-    "austenitic classes including class 100 and the elongation factors. Class 100 (added in 2020) has the "
-    "second source only.",
+    "austenitic classes including class 100 and the elongation factors. The strengths of class 100 (added in 2020) also "
+    "with the Total Materia entry for A4-100; its elongation factor has the torqbolt.com source only.",
 )
 
 # class: (steel groups, Rm min, Rp0.2 min [MPa], elongation after fracture as a multiple of d or None)
@@ -44,7 +44,10 @@ def _formula(v, ctx):
     if elong is not None:
         out["elongation_factor"] = elong
     if pc == "A-100":
-        ctx.warn("one_public_source", "Class A-100 was compared with one public source only.")
+        ctx.warn(
+            "one_public_source",
+            "The elongation factor of class A-100 was compared with one public source only; its strengths with two.",
+        )
     d = v["nominal_diameter"]
     if d is not None:
         row = next((r for size, r in SIZES.items() if abs(size - d) <= 1.0e-6), None)
@@ -69,7 +72,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="ISO 3506-1 stainless steel bolt property classes",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Gives the minimum tensile strength and 0.2 % stress of an ISO 3506-1 stainless steel bolt property "
             "class (austenitic A-50 to A-100, martensitic C1, C3, C4, ferritic F1), the elongation factor for the "

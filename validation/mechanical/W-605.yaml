@@ -78,9 +78,36 @@ cases:
       environment: air
       thickness: {value: 10, unit: mm}
     expect:
-      warnings: [not_compared_with_source]
+      no_warnings: true
       results:
         thickness_factor: {value: 1, unit: "1", rel_tol: 1.0e-12}
+  - id: W-605-P5
+    title: Curve C1 in free corrosion, 50 mm plate
+    kind: published
+    source: "DNVGL-RP-C203 (April 2016) table 2-4: C1 free corrosion log a = 11.972, k = 0.15 (tables 2-1 and 2-2 give k = 0.10). Factor (50/25)^0.15 = 1.109569."
+    inputs:
+      curve: C1
+      environment: free_corrosion
+      thickness: {value: 50, unit: mm}
+    expect:
+      warnings: [single_slope]
+      results:
+        log_a1: {value: 11.972, unit: "1", rel_tol: 1.0e-12}
+        thickness_exponent: {value: 0.15, unit: "1", rel_tol: 1.0e-12}
+        thickness_factor: {value: 1.1095694720678451, unit: "1", rel_tol: 1.0e-9}
+  - id: W-605-P6
+    title: Curve G in seawater with cathodic protection
+    kind: published
+    source: "DNVGL-RP-C203 (April 2016) table 2-2: G, m1 = 3, log a1 = 10.998, log a2 = 14.330, k = 0.25."
+    inputs:
+      curve: G
+      environment: seawater_cp
+    expect:
+      no_warnings: true
+      results:
+        log_a1: {value: 10.998, unit: "1", rel_tol: 1.0e-12}
+        log_a2: {value: 14.330, unit: "1", rel_tol: 1.0e-12}
+        thickness_exponent: {value: 0.25, unit: "1", rel_tol: 1.0e-12}
   - id: W-605-V8
     title: Unknown environment is refused
     kind: reject

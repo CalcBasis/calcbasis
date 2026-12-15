@@ -1,0 +1,58 @@
+calculation: mechanical/B-500
+cases:
+  - id: B-500-P1
+    title: 3/4 in bolt in a standard hole, 1/2 in plate
+    kind: published
+    source: "AISC 360-16 table J3.4 (reproduced from the Steel Construction Manual, 15th ed.): 3/4 in bolt, 1 in. J3.3: 2-2/3 d = 2 in. J3.5: min(12 t, 6) = 6 in; min(24 t, 12) = 12 in."
+    inputs:
+      bolt_diameter: {value: 0.75, unit: inch}
+      plate_thickness: {value: 0.5, unit: inch}
+      steel: painted
+    expect:
+      no_warnings: true
+      results:
+        min_spacing: {value: 2.0, unit: inch, rel_tol: 1.0e-12}
+        preferred_spacing: {value: 2.25, unit: inch, rel_tol: 1.0e-12}
+        min_edge_distance: {value: 1.0, unit: inch, rel_tol: 1.0e-12}
+        max_edge_distance: {value: 6.0, unit: inch, rel_tol: 1.0e-12}
+        max_spacing: {value: 12.0, unit: inch, rel_tol: 1.0e-12}
+  - id: B-500-P2
+    title: 1-1/8 in bolt in a short slot across the edge, weathering steel
+    kind: published
+    source: "Table J3.4: 1-1/8 in bolt, 1-1/2 in; table J3.5: 1-1/8 in and larger, short slot C2 = 3/16 in. J3.5: min(14 × 0.375, 7) = 5.25 in."
+    inputs:
+      bolt_diameter: {value: 1.125, unit: inch}
+      plate_thickness: {value: 0.375, unit: inch}
+      hole_type: short_slot_perpendicular
+      steel: weathering_unpainted
+    expect:
+      no_warnings: true
+      results:
+        min_edge_distance_standard: {value: 1.5, unit: inch, rel_tol: 1.0e-12}
+        edge_increment: {value: 0.1875, unit: inch, rel_tol: 1.0e-12}
+        min_edge_distance: {value: 1.6875, unit: inch, rel_tol: 1.0e-12}
+        max_spacing: {value: 5.25, unit: inch, rel_tol: 1.0e-12}
+        max_edge_distance: {value: 4.5, unit: inch, rel_tol: 1.0e-12}
+  - id: B-500-V1
+    title: Bolt over 1-1/4 in, long slot
+    kind: boundary
+    source: "Over 1-1/4 in: 1-1/4 d = 1.875 in for 1-1/2 in; long slot C2 = 3/4 d = 1.125 in."
+    inputs:
+      bolt_diameter: {value: 1.5, unit: inch}
+      plate_thickness: {value: 1.0, unit: inch}
+      hole_type: long_slot_perpendicular
+      steel: painted
+    expect:
+      warnings: [long_slot_reduction]
+      results:
+        min_edge_distance_standard: {value: 1.875, unit: inch, rel_tol: 1.0e-12}
+        edge_increment: {value: 1.125, unit: inch, rel_tol: 1.0e-12}
+        min_edge_distance: {value: 3.0, unit: inch, rel_tol: 1.0e-12}
+  - id: B-500-V2
+    title: Non-standard diameter refused
+    kind: reject
+    inputs:
+      bolt_diameter: {value: 0.7, unit: inch}
+      plate_thickness: {value: 0.5, unit: inch}
+      steel: painted
+    expect_error: out_of_scope

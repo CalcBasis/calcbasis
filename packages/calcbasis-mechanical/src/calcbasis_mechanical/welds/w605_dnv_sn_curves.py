@@ -12,13 +12,13 @@ DNV = Source(
     title="DNV-RP-C203 Fatigue design of offshore steel structures, S-N curves in air, in seawater with "
     "cathodic protection and for free corrosion",
     publisher="DNV",
-    year=2021,
+    year=2016,
     license_status="method_cited",
-    note="Curve constants entered as data in our own layout. Compared with public sources: curves C1 and D in "
-    "all three environments with Della Santa et al., Wind 2024 (MDPI), which quotes the 2021 edition; B1 in air "
-    "with the SIMA user documentation of SINTEF; W3 in air with a University of Stavanger master thesis. The "
-    "other values have not been compared with a public source; each curve was checked for internal "
-    "consistency (both segments meet at the knee).",
+    note="Curve constants entered as data in our own layout. All constants and thickness exponents of the three "
+    "tables were compared with the April 2016 edition (public copy hosted by Instituto Superior Técnico, Lisbon); "
+    "the air table also with the 2011 edition. Curves C1 and D agree with Della Santa et al., Wind 2024 (MDPI), "
+    "which quotes the 2021 edition. The 2024 edition revised the shape and slopes of several curves and is not "
+    "covered.",
 )
 
 # curve: (m1, log a1 air, log a2 air and seawater, log a1 seawater with cathodic protection,
@@ -39,12 +39,8 @@ CURVES: dict[str, tuple[float, float, float, float, float, float]] = {
     "W2": (3.0, 11.107, 13.845, 10.707, 10.630, 0.25),
     "W3": (3.0, 10.970, 13.617, 10.570, 10.493, 0.25),
 }
-# (curve, environment) pairs compared with a public source
-CHECKED = {
-    ("B1", "air"),
-    ("W3", "air"),
-    *((c, e) for c in ("C1", "D") for e in ("air", "seawater_cp", "free_corrosion")),
-}
+# Thickness exponent of the free corrosion table where it differs from the air and cathodic protection tables.
+FREE_CORROSION_K = {"C": 0.15, "C1": 0.15}
 ENVIRONMENTS = ("air", "seawater_cp", "free_corrosion")
 KNEE = {"air": 1.0e7, "seawater_cp": 1.0e6}
 M2 = 5.0
@@ -72,12 +68,8 @@ def _formula(v, ctx):
     name, env = v["curve"], v["environment"]
     m1, a1, m2, a2, knee = curve(name, env)
     k = CURVES[name][5]
-    if (name, env) not in CHECKED:
-        ctx.warn(
-            "not_compared_with_source",
-            f"Curve {name} ({env}) has not been compared with DNV-RP-C203 or another public source yet; only its "
-            "internal consistency was checked. Check it against your copy of the recommended practice.",
-        )
+    if env == "free_corrosion":
+        k = FREE_CORROSION_K.get(name, k)
     out = {
         "slope_1": m1,
         "log_a1": a1,
@@ -105,7 +97,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="DNV-RP-C203 S-N curves",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Gives the constants of a DNV-RP-C203 S-N curve (B1 to W3) in air, in seawater with cathodic "
             "protection, or for free corrosion: slopes m1 and m2, log a1 and log a2, the knee at 10^7 cycles "
@@ -187,11 +179,11 @@ register(
             "Reference thickness 25 mm for welded connections other than tubular joints.",
         ),
         limitations=(
-            "Tubular joints (curve T, reference thickness 32 mm), bolts, high strength steel and improved "
-            "welds are not covered.",
-            "Values were compared with public sources for B1 and W3 in air and C1 and D in all environments; "
-            "the calculation warns for the others.",
-            "Editions differ in some values; this follows the 2021 edition as quoted by the public sources.",
+            "Tubular joints (curve T), bolts, high strength steel and improved welds are not covered.",
+            "Follows the 2016 edition, whose curves the 2021 edition keeps; the 2024 edition changed the shape "
+            "and slopes of several curves.",
+            "In free corrosion curves C and C1 use the thickness exponent 0.15 of that table, not 0.05 and 0.10 "
+            "of the air and cathodic protection tables.",
         ),
         sources=(DNV,),
         related=("mechanical/W-601", "mechanical/W-23", "mechanical/W-604", "mechanical/W-606"),

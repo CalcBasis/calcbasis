@@ -16,8 +16,9 @@ BS7608 = Source(
     license_status="method_cited",
     note="Curve constants entered as data in our own layout. Class C and D design curves (mean minus two "
     "standard deviations) were compared with Della Santa et al., Wind 2024 (MDPI), which quotes them; class E "
-    "with a TWI paper that gives its mean and design log C (12.5171 and 12.0170). The constants of classes B, "
-    "F, F2, G and W1 have not been compared with the standard or another public source.",
+    "with a TWI paper that gives its mean and design log C (12.5171 and 12.0170). The mean log C and standard "
+    "deviation of all classes were also compared with the S-N table of a classification society's offshore "
+    "rules (2022), which follows the same curves; it gives 12.5169 and 0.2509 for class E.",
 )
 TWI_E = Source(
     title="TWI technical paper quoting the BS 7608 class E S-N curve: mean log10 C = 12.5171, design (mean "
@@ -30,14 +31,14 @@ TWI_E = Source(
 
 # class: (m, log10 C0 of the mean curve, standard deviation of log10 N, compared with a public source)
 CLASSES: dict[str, tuple[float, float, float, bool]] = {
-    "B": (4.0, 15.3697, 0.1821, False),
+    "B": (4.0, 15.3697, 0.1821, True),
     "C": (3.5, 14.0342, 0.2041, True),
     "D": (3.0, 12.6007, 0.2095, True),
     "E": (3.0, 12.5171, 0.2500, True),
-    "F": (3.0, 12.2370, 0.2183, False),
-    "F2": (3.0, 12.0900, 0.2279, False),
-    "G": (3.0, 11.7525, 0.1793, False),
-    "W1": (3.0, 11.5662, 0.1846, False),
+    "F": (3.0, 12.2370, 0.2183, True),
+    "F2": (3.0, 12.0900, 0.2279, True),
+    "G": (3.0, 11.7525, 0.1793, True),
+    "W1": (3.0, 11.5662, 0.1846, True),
 }
 KNEE_CYCLES = 1.0e7
 
@@ -51,15 +52,9 @@ def stress_at(cycles: float, m: float, log_c: float) -> float:
 
 
 def _formula(v, ctx):
-    m, log_c0, sd, checked = CLASSES[v["weld_class"]]
+    m, log_c0, sd, _ = CLASSES[v["weld_class"]]
     d = v["standard_deviations"]
     log_cd = log_c0 - d * sd
-    if not checked:
-        ctx.warn(
-            "not_compared_with_source",
-            f"The constants of class {v['weld_class']} have not been compared with BS 7608 or another public "
-            "source yet. Check them against your copy of the standard.",
-        )
     if d < 2.0:
         ctx.warn(
             "below_design_curve",
@@ -89,7 +84,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="BS 7608 S-N curves of the weld classes",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Gives the S-N curve of a BS 7608 weld class (B, C, D, E, F, F2, G, W1): slope m, mean log C, "
             "standard deviation of log N, and the design curve a chosen number of standard deviations below the "
@@ -162,8 +157,7 @@ register(
         limitations=(
             "No thickness correction, no seawater curves, no class S, T or X: apply those yourself or use the "
             "fatigue check mechanical/W-600.",
-            "Classes B, F, F2, G and W1 are not yet compared with a public source; the calculation warns when one "
-            "of them is used.",
+            "Class W1 is the class W of older tables.",
             "Choosing the class is an engineering judgement.",
         ),
         sources=(BS7608, TWI_E),

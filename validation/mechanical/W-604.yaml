@@ -43,15 +43,38 @@ cases:
       warnings: [beyond_knee]
       results:
         stress_range_at_n: {value: 33.66924155, unit: MPa, rel_tol: 1.0e-8}
+  - id: W-604-P4
+    title: Class G design curve
+    kind: published
+    source: "Offshore classification rules (2022), S-N table after BS 7608: class G mean log C 11.7525, standard deviation 0.1793, stress at 10^7 cycles 29 MPa (rounded)."
+    inputs:
+      weld_class: G
+    expect:
+      no_warnings: true
+      results:
+        log_c_mean: {value: 11.7525, unit: "1", rel_tol: 1.0e-12}
+        log_std_dev: {value: 0.1793, unit: "1", rel_tol: 1.0e-12}
+        stress_range_1e7: {value: 29, unit: MPa, rel_tol: 1.0e-2}
+  - id: W-604-P5
+    title: Class B design curve
+    kind: published
+    source: "Same table: class B mean log C 15.3697, m 4, standard deviation 0.1821, stress at 10^7 cycles 100 MPa (rounded)."
+    inputs:
+      weld_class: B
+    expect:
+      no_warnings: true
+      results:
+        slope: {value: 4, unit: "1", rel_tol: 1.0e-12}
+        stress_range_1e7: {value: 100, unit: MPa, rel_tol: 1.0e-2}
   - id: W-604-V5
-    title: Class F not yet compared with a source
+    title: Class F at one million cycles
     kind: hand_calculation
     source: "log Cd = 12.2370 - 2 × 0.2183 = 11.8004; S at 10^6 = 10^((11.8004 - 6)/3) = 85.796 MPa."
     inputs:
       weld_class: F
       cycles: 1.0e6
     expect:
-      warnings: [not_compared_with_source]
+      no_warnings: true
       results:
         stress_range_at_n: {value: 85.79592614, unit: MPa, rel_tol: 1.0e-8}
   - id: W-604-V6

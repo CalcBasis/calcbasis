@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 259,
+    "available": 261,
     "hosted": 35,
     "planned": 0
   },
@@ -2323,7 +2323,7 @@
     {
       "id": "mechanical/B-101",
       "name": "ISO 4762 socket head cap screw dimensions",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Gives the dimensions of an ISO 4762 hexagon socket head cap screw (M1.6 to M64): pitch, head diameter, head height, hexagon socket size (key size) and minimum socket depth. The bearing diameter for a joint calculation is about the head diameter; the head height is the least counterbore depth for a flush head.",
@@ -2410,7 +2410,7 @@
           "license_status": "method_cited",
           "publisher": "ISO",
           "year": 2004,
-          "note": "Individual dimensions entered as data in our own layout. M1.6 to M12 were compared with the free preview pages of ISO 4762:2004; all sizes with the DIN EN ISO 4762 table on fasten.it; head diameter, head height and socket size of M16 to M36 also with the table of engineersedge.com, and the socket sizes of M42 to M64 with the Wikipedia article ISO metric screw thread. The socket depth t of M14 and larger has one public source only (fasten.it)."
+          "note": "Individual dimensions entered as data in our own layout. M1.6 to M12 were compared with the free preview pages of ISO 4762:2004; all sizes with the DIN EN ISO 4762 table on fasten.it; head diameter, head height and socket size of M16 to M36 also with the table of engineersedge.com, and the socket sizes of M42 to M64 with the Wikipedia article ISO metric screw thread. The socket size and depth of M14 to M64 also with the ISO 4762 table of Westfield Fasteners."
         }
       ],
       "related": [
@@ -2419,7 +2419,7 @@
         "mechanical/B-01"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 5,
@@ -2433,8 +2433,21 @@
       "group": "bolted-joints",
       "slug": "b-101-socket-head-cap-screws",
       "guidance": "Use this to get the head diameter, head height, key size and socket depth of an ISO 4762 socket head cap screw, for example for the bearing diameter of a joint or a counterbore.",
-      "updated": "2026-12-15T15:40:59+00:00",
+      "updated": "2026-12-15T17:48:14+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-15",
+          "kind": "verification",
+          "summary": "Socket depth t and key size s for M14 to M64 compared with a second public table; the one-source warning is removed. No value changed.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 118,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/118"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -2452,9 +2465,167 @@
       "featured_case": "B-101-V1"
     },
     {
+      "id": "mechanical/B-102",
+      "name": "Proof load of steel nuts by property class (ISO 898-2 data)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Gives the ISO 898-2 proof load of a carbon or alloy steel nut with coarse thread, M5 to M39, for property classes 04, 05, 5, 6, 8, 10 and 12, the matching proof stress over the stress area of the mating bolt, and optionally how much of the proof load a given bolt load uses. A nut of class 8 goes with bolts up to 8.8, class 10 with 10.9, class 12 with 12.9.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "nominal_diameter",
+          "description": "Nominal thread diameter D (M5 to M39).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "property_class",
+          "description": "Nut property class: 04 or 05 (thin nuts), 5, 6, 8, 10 or 12.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "04",
+            "05",
+            "5",
+            "6",
+            "8",
+            "10",
+            "12"
+          ]
+        },
+        {
+          "name": "bolt_load",
+          "description": "Tensile load in the bolt, to compare with the proof load. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "proof_load",
+          "description": "Proof load of the nut.",
+          "unit": "kN",
+          "symbol": "F_p",
+          "symbol_latex": "F_{p}"
+        },
+        {
+          "name": "proof_stress",
+          "description": "Proof load divided by the stress area of the mating bolt.",
+          "unit": "MPa",
+          "symbol": "S_p",
+          "symbol_latex": "S_{p}"
+        },
+        {
+          "name": "utilization",
+          "description": "Bolt load / proof load.",
+          "unit": "1",
+          "symbol": "F/F_p",
+          "symbol_latex": "F / F_p"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stress_area",
+          "description": "Stress area A_s of the mating bolt thread.",
+          "unit": "mm**2",
+          "symbol": "A_s",
+          "symbol_latex": "A_{s}"
+        },
+        {
+          "name": "pitch",
+          "description": "Coarse pitch P.",
+          "unit": "mm",
+          "symbol": "P",
+          "symbol_latex": "P"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "S_p = F_p / A_s, A_s = π/4 ((d_2 + d_3)/2)²",
+          "latex": "S_p = \\frac{F_p}{A_s}, \\quad A_s = \\frac{\\pi}{4} \\left(\\frac{d_2 + d_3}{2}\\right)^2"
+        },
+        {
+          "text": "F / F_p",
+          "latex": "\\eta = \\frac{F}{F_p}"
+        }
+      ],
+      "assumptions": [
+        "Nut tested on a hardened mandrel as in the standard; coarse thread only."
+      ],
+      "limitations": [
+        "Fine pitch nuts, class 9 and nuts below M5 or above M39 are not covered.",
+        "Values of the 2012 edition; the 2022 edition raised classes 6 and 8 for M27 to M39."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ISO 898-2:2012 Mechanical properties of fasteners made of carbon steel and alloy steel, part 2: nuts with specified property classes, coarse thread and fine pitch thread (table of proof loads, coarse thread)",
+          "license_status": "method_cited",
+          "publisher": "ISO",
+          "year": 2012,
+          "note": "Individual proof loads entered as data in our own layout; no text is reproduced. All values were compared with the metric nut proof load table of The Engineering ToolBox, classes 8, 10 and 12 also with the nut table of SLS Bearings, and twelve values of classes 6, 8 and 10 with a public copy of the 2012 edition. The 2022 edition deleted class 9 (not included here) and raised the proof loads of classes 6 and 8 for M27 to M39; those new values were not found in a public source."
+        }
+      ],
+      "related": [
+        "mechanical/B-56",
+        "mechanical/B-07",
+        "mechanical/B-11",
+        "mechanical/B-27"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "published": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/B-102.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-102-nut-proof-loads",
+      "guidance": "Use this to get the proof load of an ISO 898-2 coarse-thread nut (class 04 to 12) and check that the nut is not the weak part when the bolt is loaded to its proof or tensile load.",
+      "updated": "2026-12-15T17:48:14+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 118,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/118"
+            }
+          ]
+        }
+      ],
+      "featured_case": "B-102-P1"
+    },
+    {
       "id": "mechanical/B-103",
       "name": "ISO 3506-1 stainless steel bolt property classes",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Gives the minimum tensile strength and 0.2 % stress of an ISO 3506-1 stainless steel bolt property class (austenitic A-50 to A-100, martensitic C1, C3, C4, ferritic F1), the elongation factor for the austenitic classes, and with a nominal size the coarse thread stress area and the corresponding minimum tensile and 0.2 % loads.",
@@ -2571,7 +2742,7 @@
           "license_status": "method_cited",
           "publisher": "ISO",
           "year": 2020,
-          "note": "Minimum tensile strength and 0.2 % stress of each property class entered as data in our own layout. Compared with the Fastenal reference Mechanical Properties of Metric Fasteners (2016) for the austenitic classes 50, 70 and 80 and the martensitic and ferritic classes, and with the torqbolt.com table for the austenitic classes including class 100 and the elongation factors. Class 100 (added in 2020) has the second source only."
+          "note": "Minimum tensile strength and 0.2 % stress of each property class entered as data in our own layout. Compared with the Fastenal reference Mechanical Properties of Metric Fasteners (2016) for the austenitic classes 50, 70 and 80 and the martensitic and ferritic classes, and with the torqbolt.com table for the austenitic classes including class 100 and the elongation factors. The strengths of class 100 (added in 2020) also with the Total Materia entry for A4-100; its elongation factor has the torqbolt.com source only."
         }
       ],
       "related": [
@@ -2581,7 +2752,7 @@
         "mechanical/B-02-short"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 5,
@@ -2596,8 +2767,21 @@
       "group": "bolted-joints",
       "slug": "b-103-stainless-property-classes",
       "guidance": "Use this to get the minimum strengths of a stainless steel bolt class such as A2-70 or A4-80, and the tensile and 0.2 % loads for a size, before a preload or joint calculation.",
-      "updated": "2026-12-15T15:40:59+00:00",
+      "updated": "2026-12-15T17:48:14+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-15",
+          "kind": "verification",
+          "summary": "A4-100 strengths confirmed with a second public source. The A-100 warning now says only the elongation factor rests on one source. No value changed.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 118,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/118"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -2617,7 +2801,7 @@
     {
       "id": "mechanical/B-104",
       "name": "Inch bolt grades: proof, yield and tensile strength",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Gives the minimum proof stress, yield strength and tensile strength of a common inch bolt grade for a diameter: SAE J429 grades 2, 5 and 8, ASTM A307 grade A, ASTM F3125 grades A325 and A490 (structural bolts) and ASTM A193 B7 (high temperature studs). Values in ksi; ask for MPa if needed. Loads follow with the stress area of mechanical/B-15.",
@@ -2688,7 +2872,7 @@
       ],
       "limitations": [
         "A490 also has a maximum tensile strength (173 ksi) and must not be galvanized; A193 B7 values are for the bolting material, its elevated temperature allowables come from the pressure code.",
-        "Grade 2 proof stress and the larger diameter range of grades 2 and 5 were not compared with a public source."
+        "Grade 2 bolts of 1/4 to 3/4 in longer than 6 in only have to meet the lower values of the larger sizes; the calculation warns."
       ],
       "applicability_checks": [],
       "sources": [
@@ -2696,7 +2880,7 @@
           "title": "SAE J429 (grades 2, 5, 8); ASTM A307 grade A; ASTM F3125 (grades A325 and A490); ASTM A193 grade B7",
           "license_status": "method_cited",
           "publisher": "SAE International; ASTM International",
-          "note": "Minimum proof stress, yield strength and tensile strength by diameter range entered as data in our own layout. Compared with the Fastenal reference Mechanical Properties of Inch Fasteners (2016). Not found there and so not compared with a public source: the proof stress of grade 2 and the larger diameter range of grades 2 and 5; the calculation warns when they are used."
+          "note": "Minimum proof stress, yield strength and tensile strength by diameter range entered as data in our own layout. Compared with the Fastenal reference Mechanical Properties of Inch Fasteners (2016); the SAE J429 grades, including grade 2 and the larger diameter range of grades 2 and 5, also with the SAE J429 table of Portland Bolt."
         }
       ],
       "related": [
@@ -2706,14 +2890,14 @@
         "mechanical/B-103"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 7,
         "by_kind": {
-          "boundary": 2,
+          "boundary": 1,
           "cross_check": 1,
-          "published": 2,
+          "published": 4,
           "reject": 1
         },
         "file": "validation/mechanical/B-104.yaml"
@@ -2721,8 +2905,21 @@
       "group": "bolted-joints",
       "slug": "b-104-inch-bolt-grades",
       "guidance": "Use this to get the proof, yield and tensile strength of an inch bolt grade (SAE grade 5 or 8, A325, A490, A193 B7, A307) for a diameter. Pair it with the stress area of mechanical/B-15.",
-      "updated": "2026-12-15T15:40:59+00:00",
+      "updated": "2026-12-15T17:48:14+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-15",
+          "kind": "verification",
+          "summary": "All SAE J429 rows compared with a second public table; the not-compared warning is removed. New warning: grade 2 values for diameters up to 3/4 in apply only to bolts up to 6 in long.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 118,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/118"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -4772,7 +4969,7 @@
       "group": "bolted-joints",
       "slug": "b-200-tightening-factor",
       "guidance": "Use this early in a design, before tests: it says how far apart the highest and lowest preload will be for the tightening method you plan, so the bolt can be sized for the highest one.",
-      "updated": "2026-12-15T16:02:30+00:00",
+      "updated": "2026-12-15T16:04:33+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -4887,7 +5084,7 @@
       "group": "bolted-joints",
       "slug": "b-201-friction-classes",
       "guidance": "Use this to pick a friction range for torque calculations when the coating and lubricant are known but no friction test has been made.",
-      "updated": "2026-12-15T16:02:30+00:00",
+      "updated": "2026-12-15T16:04:33+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -5096,7 +5293,7 @@
       "group": "bolted-joints",
       "slug": "b-202-assembly-preload-torque",
       "guidance": "Use this to look up the largest preload and the matching wrench torque of a standard hexagon bolt, the same values as the usual tightening torque tables, for any friction coefficient.",
-      "updated": "2026-12-15T16:02:30+00:00",
+      "updated": "2026-12-15T16:04:33+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -8054,10 +8251,10 @@
     {
       "id": "mechanical/B-403",
       "name": "Bolt spacing and edge distance limits (EN 1993-1-8)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
-      "summary": "Gives the minimum end and edge distances (1.2 d0), pitch (2.2 d0) and gauge (2.4 d0) and the maximum edge distance and spacings of EN 1993-1-8 table 3.3: for steel exposed to weather or corrosion 4t + 40 mm at edges, pitches up to the smaller of 14t and 200 mm (28t and 400 mm for inner rows in tension); for weathering steel the larger of 8t and 125 mm at edges and the smaller of 14t and 175 mm for spacings.",
+      "summary": "Gives the minimum end and edge distances (1.2 d0), pitch (2.2 d0) and gauge (2.4 d0) and the maximum edge distance and spacings of EN 1993-1-8 table 3.3: for steel exposed to weather or corrosion 4t + 40 mm at edges, pitches up to the smaller of 14t and 200 mm (28t and 400 mm for inner rows in tension; for steel not exposed only the compression limits apply); for weathering steel the larger of 8t and 125 mm at edges and the smaller of 14t and 175 mm for spacings.",
       "review_status": "community_verification",
       "inputs": [
         {
@@ -8208,7 +8405,7 @@
         "mechanical/B-404"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 5,
@@ -8222,8 +8419,23 @@
       "group": "bolted-joints",
       "slug": "b-403-ec3-spacing-limits",
       "guidance": "Use this to lay out bolt holes: the least distances for which the bearing formulas apply and the largest ones that keep water out and the plate from buckling between bolts.",
-      "updated": "2026-12-15T15:48:05+00:00",
+      "updated": "2026-12-15T17:48:14+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-15",
+          "kind": "change",
+          "summary": "Steel not exposed to weather or corrosion no longer gets maximum pitches for members in tension; EN 1993-1-8 table 3.3 gives those only for exposed steel (footnote 1).",
+          "reason": "Footnote 1 of the table limits the tension pitches to steel exposed to weather or other corrosive influences; they had been given for all steel.",
+          "effect_on_results": "For protected steel the outputs max_pitch_tension_outer and max_pitch_tension_inner are no longer returned. All other outputs unchanged.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 118,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/118"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -8768,6 +8980,190 @@
         }
       ],
       "featured_case": "B-50-V1"
+    },
+    {
+      "id": "mechanical/B-500",
+      "name": "Bolt spacing and edge distance limits (AISC 360)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Gives the AISC 360-16 limits for a bolt layout: minimum spacing 2-2/3 d (3 d preferred), minimum edge distance from table J3.4 plus the increment C2 of table J3.5 for oversized and slotted holes, maximum edge distance 12 t up to 6 in, and maximum spacing 24 t up to 12 in for painted or protected members or 14 t up to 7 in for unpainted weathering steel. Inch bolts.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bolt_diameter",
+          "description": "Nominal bolt diameter d.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "inch",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "inch"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness t of the thinner connected part.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "inch",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "inch"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "hole_type",
+          "description": "Hole: standard; oversized; short_slot_perpendicular or long_slot_perpendicular (slot across the edge); slot_parallel (long axis parallel to the edge).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "standard",
+            "oversized",
+            "short_slot_perpendicular",
+            "long_slot_perpendicular",
+            "slot_parallel"
+          ],
+          "default": {
+            "value": "standard",
+            "reason": "Standard holes are the usual case."
+          }
+        },
+        {
+          "name": "steel",
+          "description": "painted: painted, or unpainted and not subject to corrosion; weathering_unpainted: unpainted weathering steel exposed to atmospheric corrosion.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "painted",
+            "weathering_unpainted"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "min_spacing",
+          "description": "Minimum centre-to-centre spacing 2-2/3 d.",
+          "unit": "inch",
+          "symbol": "s_{min}",
+          "symbol_latex": "s_{min}"
+        },
+        {
+          "name": "preferred_spacing",
+          "description": "Preferred spacing 3 d.",
+          "unit": "inch",
+          "symbol": "s_{pref}",
+          "symbol_latex": "s_{pref}"
+        },
+        {
+          "name": "min_edge_distance_standard",
+          "description": "Minimum edge distance for a standard hole (table J3.4).",
+          "unit": "inch",
+          "symbol": "e_{min,std}",
+          "symbol_latex": "e_{min,std}"
+        },
+        {
+          "name": "edge_increment",
+          "description": "Edge distance increment C2 (table J3.5).",
+          "unit": "inch",
+          "symbol": "C_2",
+          "symbol_latex": "C_{2}"
+        },
+        {
+          "name": "min_edge_distance",
+          "description": "Minimum edge distance for the hole type.",
+          "unit": "inch",
+          "symbol": "e_{min}",
+          "symbol_latex": "e_{min}"
+        },
+        {
+          "name": "max_edge_distance",
+          "description": "Maximum distance from the centre to the nearest edge.",
+          "unit": "inch",
+          "symbol": "e_{max}",
+          "symbol_latex": "e_{max}"
+        },
+        {
+          "name": "max_spacing",
+          "description": "Maximum longitudinal spacing.",
+          "unit": "inch",
+          "symbol": "s_{max}",
+          "symbol_latex": "s_{max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "s_min = 2-2/3 d (preferred 3 d); e_min = table J3.4 + C2; bolts over 1-1/4 in: 1-1/4 d",
+          "latex": "s_{min} = 2\\tfrac{2}{3} d, \\quad e_{min} = e_{min,std}(d) + C_2"
+        },
+        {
+          "text": "e_max = min(12 t, 6 in); s_max = min(24 t, 12 in) painted, min(14 t, 7 in) unpainted weathering steel",
+          "latex": "e_{max} = \\min(12 t,\\ 6\\ \\text{in}), \\quad s_{max} = \\min(24 t,\\ 12\\ \\text{in}) \\text{ or } \\min(14 t,\\ 7\\ \\text{in})"
+        }
+      ],
+      "assumptions": [
+        "Spacing and edge distances measured to the centre of the hole."
+      ],
+      "limitations": [
+        "Smaller edge distances are allowed where the bearing and tearout checks are met (J3.10), but not less than one bolt diameter without approval; check bearing and tearout with mechanical/B-23.",
+        "Inch bolts only; the metric table J3.4M is not included.",
+        "Compared with reproductions of the tables, not with the specification itself."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360-16 Specification for Structural Steel Buildings, J3.3 minimum spacing, J3.4 minimum edge distance (table J3.4), J3.5 maximum spacing and edge distance (with table J3.5 edge distance increments)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "year": 2016,
+          "note": "Rules restated in our own words and the edge distances entered as data. Tables J3.4 and J3.5 were compared with their reproduction from the AISC Steel Construction Manual, 15th edition, on Engineering Express; J3.3 and J3.5 with the equivalent clauses 510.3.3 and 510.3.5 of the Philippine structural code NSCP 2015 (based on AISC 360). Not compared with the specification itself."
+        }
+      ],
+      "related": [
+        "mechanical/B-23",
+        "mechanical/B-22",
+        "mechanical/B-403",
+        "mechanical/B-601"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/B-500.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-500-aisc-spacing-edge",
+      "guidance": "Use this to lay out inch bolt holes to AISC 360: least spacing, least edge distance for standard, oversized and slotted holes, and the largest edge distance and spacing.",
+      "updated": "2026-12-15T17:48:14+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 118,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/118"
+            }
+          ]
+        }
+      ],
+      "featured_case": "B-500-P1"
     },
     {
       "id": "mechanical/B-51",
@@ -61640,7 +62036,7 @@
     {
       "id": "mechanical/W-604",
       "name": "BS 7608 S-N curves of the weld classes",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Gives the S-N curve of a BS 7608 weld class (B, C, D, E, F, F2, G, W1): slope m, mean log C, standard deviation of log N, and the design curve a chosen number of standard deviations below the mean (two for the usual design curve). Returns the design stress range at two million and ten million cycles and, if you give a number of cycles, at that number, with slope m + 2 beyond ten million cycles. These are the data that a BS 7608 fatigue check such as mechanical/W-600 uses.",
@@ -61770,7 +62166,7 @@
       ],
       "limitations": [
         "No thickness correction, no seawater curves, no class S, T or X: apply those yourself or use the fatigue check mechanical/W-600.",
-        "Classes B, F, F2, G and W1 are not yet compared with a public source; the calculation warns when one of them is used.",
+        "Class W1 is the class W of older tables.",
         "Choosing the class is an engineering judgement."
       ],
       "applicability_checks": [],
@@ -61780,7 +62176,7 @@
           "license_status": "method_cited",
           "publisher": "BSI",
           "year": 2015,
-          "note": "Curve constants entered as data in our own layout. Class C and D design curves (mean minus two standard deviations) were compared with Della Santa et al., Wind 2024 (MDPI), which quotes them; class E with a TWI paper that gives its mean and design log C (12.5171 and 12.0170). The constants of classes B, F, F2, G and W1 have not been compared with the standard or another public source."
+          "note": "Curve constants entered as data in our own layout. Class C and D design curves (mean minus two standard deviations) were compared with Della Santa et al., Wind 2024 (MDPI), which quotes them; class E with a TWI paper that gives its mean and design log C (12.5171 and 12.0170). The mean log C and standard deviation of all classes were also compared with the S-N table of a classification society's offshore rules (2022), which follows the same curves; it gives 12.5169 and 0.2509 for class E."
         },
         {
           "title": "TWI technical paper quoting the BS 7608 class E S-N curve: mean log10 C = 12.5171, design (mean minus two standard deviations) log10 C = 12.0170, m = 3",
@@ -61796,14 +62192,14 @@
         "mechanical/W-606"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 7,
+        "cases": 9,
         "by_kind": {
           "boundary": 1,
           "hand_calculation": 2,
-          "published": 3,
+          "published": 5,
           "reject": 1
         },
         "file": "validation/mechanical/W-604.yaml"
@@ -61811,8 +62207,21 @@
       "group": "welds",
       "slug": "w-604-bs7608-sn-curves",
       "guidance": "Use this to get the S-N curve of a BS 7608 weld class and the design stress range at a number of cycles before a BS 7608 fatigue check (mechanical/W-600). Classes C, D and E were compared with public sources; the calculation warns for the others.",
-      "updated": "2026-12-15T15:31:28+00:00",
+      "updated": "2026-12-15T17:48:14+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-15",
+          "kind": "verification",
+          "summary": "All classes compared with a published offshore-rules table of BS 7608 curves; the not-compared warning is removed. No value changed.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 118,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/118"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -61832,7 +62241,7 @@
     {
       "id": "mechanical/W-605",
       "name": "DNV-RP-C203 S-N curves",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Gives the constants of a DNV-RP-C203 S-N curve (B1 to W3) in air, in seawater with cathodic protection, or for free corrosion: slopes m1 and m2, log a1 and log a2, the knee at 10^7 cycles (air) or 10^6 cycles (cathodic protection), the thickness exponent k, and the stress range at two million cycles, at the knee and, if you give it, at a number of cycles. With a thickness it gives the thickness factor (t/25)^k. These are the data of a DNV fatigue check such as mechanical/W-601.",
@@ -62004,9 +62413,9 @@
         "Reference thickness 25 mm for welded connections other than tubular joints."
       ],
       "limitations": [
-        "Tubular joints (curve T, reference thickness 32 mm), bolts, high strength steel and improved welds are not covered.",
-        "Values were compared with public sources for B1 and W3 in air and C1 and D in all environments; the calculation warns for the others.",
-        "Editions differ in some values; this follows the 2021 edition as quoted by the public sources."
+        "Tubular joints (curve T), bolts, high strength steel and improved welds are not covered.",
+        "Follows the 2016 edition, whose curves the 2021 edition keeps; the 2024 edition changed the shape and slopes of several curves.",
+        "In free corrosion curves C and C1 use the thickness exponent 0.15 of that table, not 0.05 and 0.10 of the air and cathodic protection tables."
       ],
       "applicability_checks": [],
       "sources": [
@@ -62014,8 +62423,8 @@
           "title": "DNV-RP-C203 Fatigue design of offshore steel structures, S-N curves in air, in seawater with cathodic protection and for free corrosion",
           "license_status": "method_cited",
           "publisher": "DNV",
-          "year": 2021,
-          "note": "Curve constants entered as data in our own layout. Compared with public sources: curves C1 and D in all three environments with Della Santa et al., Wind 2024 (MDPI), which quotes the 2021 edition; B1 in air with the SIMA user documentation of SINTEF; W3 in air with a University of Stavanger master thesis. The other values have not been compared with a public source; each curve was checked for internal consistency (both segments meet at the knee)."
+          "year": 2016,
+          "note": "Curve constants entered as data in our own layout. All constants and thickness exponents of the three tables were compared with the April 2016 edition (public copy hosted by Instituto Superior Técnico, Lisbon); the air table also with the 2011 edition. Curves C1 and D agree with Della Santa et al., Wind 2024 (MDPI), which quotes the 2021 edition. The 2024 edition revised the shape and slopes of several curves and is not covered."
         }
       ],
       "related": [
@@ -62025,14 +62434,14 @@
         "mechanical/W-606"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 8,
+        "cases": 10,
         "by_kind": {
           "boundary": 1,
           "hand_calculation": 2,
-          "published": 4,
+          "published": 6,
           "reject": 1
         },
         "file": "validation/mechanical/W-605.yaml"
@@ -62040,8 +62449,25 @@
       "group": "welds",
       "slug": "w-605-dnv-sn-curves",
       "guidance": "Use this to get the constants of a DNV-RP-C203 S-N curve for an offshore fatigue check (mechanical/W-601): in air, in seawater with cathodic protection, or for free corrosion. B1, C1, D and W3 were compared with public sources; the calculation warns for the others.",
-      "updated": "2026-12-15T15:31:28+00:00",
+      "updated": "2026-12-15T17:48:14+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-15",
+          "kind": "correction",
+          "summary": "In free corrosion the thickness exponent k of curves C and C1 is now 0.15. All other curve constants were compared with DNVGL-RP-C203 (2016) and are unchanged; the not-compared warning is removed.",
+          "reason": "The exponents for air (0.05 for C, 0.10 for C1) had been used in free corrosion too. The free corrosion table of the 2016 edition gives 0.15 for both.",
+          "effect_on_results": "Only free corrosion with curve C or C1 and t above the reference thickness: the thickness factor grows, for a 50 mm plate from 1.035 to 1.110 (C) and from 1.072 to 1.110 (C1), so the allowed stress range was up to 7 % too high. Air, cathodic protection and other curves unchanged.",
+          "erratum": "E-0006",
+          "reported_by": "Found in our own review against DNVGL-RP-C203 (2016)",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 118,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/118"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",

@@ -1,0 +1,57 @@
+calculation: mechanical/B-102
+cases:
+  - id: B-102-P1
+    title: M12 class 8 nut
+    kind: published
+    source: "ISO 898-2:2012 table of proof loads (public copy), The Engineering ToolBox and SLS Bearings: M12 class 8, 74 200 N. Stress area 84.27 mm², 880 MPa."
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+      property_class: "8"
+    expect:
+      no_warnings: true
+      results:
+        proof_load: {value: 74.2, unit: kN, rel_tol: 1.0e-12}
+        proof_stress: {value: 880, unit: MPa, rel_tol: 2.0e-3}
+  - id: B-102-P2
+    title: M20 class 10 nut
+    kind: published
+    source: "Same sources: M20 class 10, 259 700 N."
+    inputs:
+      nominal_diameter: {value: 20, unit: mm}
+      property_class: "10"
+      bolt_load: {value: 200, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        proof_load: {value: 259.7, unit: kN, rel_tol: 1.0e-12}
+        utilization: {value: 0.770119368502118, unit: "1", rel_tol: 1.0e-9}
+  - id: B-102-P3
+    title: M30 class 6 nut, raised in 2022
+    kind: published
+    source: "ISO 898-2:2012 (public copy) and The Engineering ToolBox: M30 class 6, 403 900 N; the 2022 edition raised it."
+    inputs:
+      nominal_diameter: {value: 30, unit: mm}
+      property_class: "6"
+    expect:
+      warnings: [edition_2022_higher]
+      results:
+        proof_load: {value: 403.9, unit: kN, rel_tol: 1.0e-12}
+  - id: B-102-V1
+    title: Load above the proof load
+    kind: boundary
+    source: "M6 class 8: 17.2 kN; 20 kN is above it."
+    inputs:
+      nominal_diameter: {value: 6, unit: mm}
+      property_class: "8"
+      bolt_load: {value: 20, unit: kN}
+    expect:
+      warnings: [above_proof_load]
+      results:
+        proof_load: {value: 17.2, unit: kN, rel_tol: 1.0e-12}
+  - id: B-102-V2
+    title: M4 is not in the table
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 4, unit: mm}
+      property_class: "8"
+    expect_error: out_of_scope
