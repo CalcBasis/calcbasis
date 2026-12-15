@@ -70,6 +70,10 @@ done in the open: if a result looks wrong, report it with the `report_issue` too
 | `mechanical/B-101` | ISO 4762 socket head cap screw dimensions |
 | `mechanical/B-103` | ISO 3506-1 stainless steel bolt property classes |
 | `mechanical/B-104` | Inch bolt grades (SAE J429, A307, F3125, A193 B7): proof, yield, tensile |
+| `mechanical/B-401` | Punching shear resistance under a bolt head or nut (EN 1993-1-8) |
+| `mechanical/B-402` | Long joint reduction factor β_Lf (EN 1993-1-8) |
+| `mechanical/B-403` | Bolt spacing and edge distance limits (EN 1993-1-8 table 3.3) |
+| `mechanical/B-404` | Net area with staggered holes, s²/4p rule (EN 1993-1-1) |
 | `mechanical/B-700` | Bolt group properties: centroid, Σx², Σy², Σxy, Σr² and moduli |
 | `mechanical/B-701` | Bolt group in eccentric shear, elastic vector method |
 | `mechanical/B-702` | Bolt group in tension and bending (rigid plate, no compression zone) |

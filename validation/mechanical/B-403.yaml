@@ -1,0 +1,61 @@
+calculation: mechanical/B-403
+cases:
+  - id: B-403-V1
+    title: 22 mm holes, 10 mm exposed plate
+    kind: hand_calculation
+    source: "e min 26.4, p1 min 48.4, p2 min 52.8; e max 4×10+40 = 80; p max min(140, 200) = 140; inner tension min(280, 400) = 280."
+    inputs:
+      hole_diameter: {value: 22, unit: mm}
+      plate_thickness: {value: 10, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        min_end_distance: {value: 26.4, unit: mm, rel_tol: 1.0e-12}
+        min_pitch: {value: 48.4, unit: mm, rel_tol: 1.0e-12}
+        min_gauge: {value: 52.8, unit: mm, rel_tol: 1.0e-12}
+        max_edge_distance: {value: 80, unit: mm, rel_tol: 1.0e-12}
+        max_pitch_compression: {value: 140, unit: mm, rel_tol: 1.0e-12}
+        max_pitch_tension_inner: {value: 280, unit: mm, rel_tol: 1.0e-12}
+  - id: B-403-V2
+    title: Thick plate hits the 200 mm cap
+    kind: boundary
+    source: "t = 20: 14t = 280 > 200, so p max = 200; 28t = 560 > 400, so 400."
+    inputs:
+      hole_diameter: {value: 26, unit: mm}
+      plate_thickness: {value: 20, unit: mm}
+    expect:
+      results:
+        max_pitch_compression: {value: 200, unit: mm, rel_tol: 1.0e-12}
+        max_pitch_tension_inner: {value: 400, unit: mm, rel_tol: 1.0e-12}
+  - id: B-403-V3
+    title: Weathering steel
+    kind: hand_calculation
+    source: "t = 8: e max max(64, 125) = 125; p max min(112, 175) = 112."
+    inputs:
+      hole_diameter: {value: 18, unit: mm}
+      plate_thickness: {value: 8, unit: mm}
+      steel: weathering
+    expect:
+      warnings: [weathering_steel]
+      results:
+        max_edge_distance: {value: 125, unit: mm, rel_tol: 1.0e-12}
+        max_gauge: {value: 112, unit: mm, rel_tol: 1.0e-12}
+  - id: B-403-V4
+    title: Protected steel has no maximum edge distance
+    kind: boundary
+    source: "Steel not exposed: no maximum end or edge distance."
+    inputs:
+      hole_diameter: {value: 22, unit: mm}
+      plate_thickness: {value: 10, unit: mm}
+      steel: protected
+    expect:
+      warnings: [no_edge_maximum]
+      results:
+        max_pitch_compression: {value: 140, unit: mm, rel_tol: 1.0e-12}
+  - id: B-403-V5
+    title: Hole below 3 mm is refused
+    kind: reject
+    inputs:
+      hole_diameter: {value: 2, unit: mm}
+      plate_thickness: {value: 10, unit: mm}
+    expect_error: out_of_scope

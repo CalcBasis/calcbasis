@@ -71,6 +71,16 @@ GROUPS = {
 
 # Symbols whose plain-text form does not follow the base_subscript pattern.
 SYMBOLS = {
+    "F_t,Ed": r"F_{t,Ed}",
+    "B_p,Rd": r"B_{p,Rd}",
+    "F_v,Rd": r"F_{v,Rd}",
+    "β_Lf": r"\beta_{Lf}",
+    "β_Lf F_v,Rd": r"\beta_{Lf} F_{v,Rd}",
+    "L_j/d": r"L_j/d",
+    "ΔA_1": r"\Delta A_1",
+    "ΔA_2": r"\Delta A_2",
+    "A_net/A": r"A_{net}/A",
+    "N_u,Rd": r"N_{u,Rd}",
     "A_s,c": r"A_{s,c}",
     "A_s/A_s,c": r"A_s/A_{s,c}",
     "R_{p0.2}/R_m": r"R_{p0.2}/R_m",
@@ -1040,6 +1050,54 @@ CALCULATIONS = {
             "A325, A490, A193 B7, A307) for a diameter. Pair it with the stress area of mechanical/B-15."
         ),
         "formulas_latex": [r"(S_p,\ S_y,\ S_u) = f(\text{grade},\ d)"],
+    },
+    "mechanical/B-401": {
+        "group": "bolted-joints",
+        "slug": "b-401-ec3-punching-shear",
+        "guidance": (
+            "Use this for a bolt in tension through a thin plate: the head or nut can punch through before the "
+            "bolt breaks. Check the head side and the nut side with the plate under each."
+        ),
+        "formulas_latex": [
+            r"d_m = \frac{s + e}{2}, \quad e = \frac{2 s}{\sqrt{3}}",
+            r"B_{p,Rd} = \frac{0.6\, \pi\, d_m\, t_p\, f_u}{\gamma_{M2}}",
+        ],
+    },
+    "mechanical/B-402": {
+        "group": "bolted-joints",
+        "slug": "b-402-ec3-long-joint",
+        "guidance": (
+            "Use this when a lap or splice joint has many bolts in a line: the end bolts carry more than the "
+            "middle ones, so EN 1993-1-8 reduces the shear resistance of every bolt beyond 15 d."
+        ),
+        "formulas_latex": [r"\beta_{Lf} = 1 - \frac{L_j - 15 d}{200 d}, \quad 0.75 \le \beta_{Lf} \le 1"],
+    },
+    "mechanical/B-403": {
+        "group": "bolted-joints",
+        "slug": "b-403-ec3-spacing-limits",
+        "guidance": (
+            "Use this to lay out bolt holes: the least distances for which the bearing formulas apply and the "
+            "largest ones that keep water out and the plate from buckling between bolts."
+        ),
+        "formulas_latex": [
+            r"e_1, e_2 \ge 1.2\, d_0, \quad p_1 \ge 2.2\, d_0, \quad p_2 \ge 2.4\, d_0",
+            r"e \le 4 t + 40, \quad p \le \min(14 t,\ 200), \quad p_{1,i} \le \min(28 t,\ 400)",
+            r"\text{weathering: } e \le \max(8 t,\ 125), \quad p \le \min(14 t,\ 175)",
+        ],
+    },
+    "mechanical/B-404": {
+        "group": "bolted-joints",
+        "slug": "b-404-staggered-net-section",
+        "guidance": (
+            "Use this for a tension member with staggered holes: a zig-zag failure path can take less area than "
+            "a straight one. Check each plausible path."
+        ),
+        "formulas_latex": [
+            r"\Delta A_1 = t\, n_1 d_0",
+            r"\Delta A_2 = t \left(n_2 d_0 - (n_2 - 1) \frac{s^2}{4 p}\right)",
+            r"A_{net} = b\, t - \max(\Delta A_1,\ \Delta A_2)",
+            r"N_{u,Rd} = \frac{0.9\, A_{net} f_u}{\gamma_{M2}}",
+        ],
     },
     "mechanical/B-700": {
         "group": "bolted-joints",

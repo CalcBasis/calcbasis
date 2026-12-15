@@ -1,0 +1,44 @@
+calculation: mechanical/B-402
+cases:
+  - id: B-402-V1
+    title: 600 mm joint with M20 bolts
+    kind: hand_calculation
+    source: "β_Lf = 1 - (600 - 300)/(4000) = 0.925."
+    inputs:
+      joint_length: {value: 600, unit: mm}
+      bolt_diameter: {value: 20, unit: mm}
+      shear_resistance: {value: 100, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        reduction_factor: {value: 0.925, unit: "1", rel_tol: 1.0e-12}
+        reduced_resistance: {value: 92.5, unit: kN, rel_tol: 1.0e-12}
+  - id: B-402-V2
+    title: Short joint, no reduction
+    kind: boundary
+    source: "L_j = 15 d gives β_Lf = 1."
+    inputs:
+      joint_length: {value: 300, unit: mm}
+      bolt_diameter: {value: 20, unit: mm}
+    expect:
+      warnings: [not_long]
+      results:
+        reduction_factor: {value: 1.0, unit: "1", rel_tol: 1.0e-12}
+  - id: B-402-V3
+    title: Very long joint at the lower limit
+    kind: boundary
+    source: "L_j = 1500 mm, d = 20: raw 1 - 1200/4000 = 0.70, limited to 0.75."
+    inputs:
+      joint_length: {value: 1500, unit: mm}
+      bolt_diameter: {value: 20, unit: mm}
+    expect:
+      warnings: [lower_limit]
+      results:
+        reduction_factor: {value: 0.75, unit: "1", rel_tol: 1.0e-12}
+  - id: B-402-V4
+    title: Bolt diameter below 3 mm is refused
+    kind: reject
+    inputs:
+      joint_length: {value: 100, unit: mm}
+      bolt_diameter: {value: 2, unit: mm}
+    expect_error: out_of_scope
