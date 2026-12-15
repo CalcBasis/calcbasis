@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 160,
+    "available": 163,
     "hosted": 24,
     "planned": 0
   },
@@ -28100,7 +28100,7 @@
       "group": "pipe-supports",
       "slug": "p-704-support-load-distribution",
       "guidance": "Use this for the weight a single pipe support or hanger carries: half of each neighbouring span plus its share of a valve or other heavy item. It is a weight-only estimate for cold or mildly warm lines; hot lines with spring hangers need a stress analysis.",
-      "updated": "2026-12-15T10:34:39+00:00",
+      "updated": "2026-12-15T10:38:45+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -28732,7 +28732,7 @@
       "group": "pipe-supports",
       "slug": "p-714-buried-pipe-live-load",
       "guidance": "Use this for the extra pressure a wheel or other concentrated surface load puts on a buried pipe. Take the wheel load and the impact factor from the governing highway or railway code. Feed the pressure into P-715 together with the soil pressure from P-713.",
-      "updated": "2026-12-15T10:34:39+00:00",
+      "updated": "2026-12-15T10:38:45+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -29317,7 +29317,7 @@
       "group": "pipe-supports",
       "slug": "p-717-virtual-anchor-length",
       "guidance": "Use this where a buried line comes out of the ground or meets a flexible section, to find how far back the soil friction holds the pipe and how much the end moves with temperature and pressure. The friction coefficient is uncertain, so run a low and a high value.",
-      "updated": "2026-12-15T10:34:39+00:00",
+      "updated": "2026-12-15T10:38:45+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -30838,6 +30838,304 @@
       "featured_case": "P-804-V1"
     },
     {
+      "id": "mechanical/P-805",
+      "name": "Insulation thickness for an allowable heat loss",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Smallest insulation thickness on a horizontal pipe that keeps the heat loss at or below an allowable value, given per metre of pipe (W/m) or per square metre of outer surface (W/m²), using the heat balance of P-802. Returns the calculated thickness before rounding up to a commercial size.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe, which is the inside diameter of the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 5000.0,
+            "unit": "mm",
+            "reason": "the cylinder correlations are for pipe-sized cylinders; check the unit."
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "pipe_temperature",
+          "description": "Temperature of the pipe outer surface under the insulation. The pipe wall and the fluid film are taken to have no resistance, so this is the fluid temperature for liquids and condensing steam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_p",
+          "unit": "degC",
+          "range": {
+            "hard_min": -200.0,
+            "hard_min_exclusive": false,
+            "hard_max": 700.0,
+            "unit": "degC",
+            "reason": "outside the range intended for the surface model."
+          },
+          "symbol_latex": "T_{p}"
+        },
+        {
+          "name": "insulation_conductivity",
+          "description": "Thermal conductivity of the insulation at its mean temperature (the average of pipe and surface temperature). It rises with temperature: mineral wool is about 0.04 W/(m·K) near ambient and about 0.07 at a mean of 200 °C. Use the maker's curve. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.0,
+            "unit": "W/(m*K)",
+            "reason": "insulation materials lie below about 0.2 W/(m·K); check the unit."
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the surrounding air; the surroundings seen by radiation are taken at the same temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC",
+            "reason": "the air property fits are intended for ordinary ambient air."
+          },
+          "symbol_latex": "T_{a}"
+        },
+        {
+          "name": "emissivity",
+          "description": "Emissivity of the outer surface. Roughly 0.8 to 0.95 for oxidised or painted steel and most non-metallic coverings, 0.3 to 0.5 for weathered galvanised or stainless cladding, about 0.05 to 0.15 for bright aluminium cladding. It matters a great deal, so there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "ε"
+        },
+        {
+          "name": "allowable_loss_per_length",
+          "description": "Allowable heat loss (or gain, for a cold line) per metre of pipe. Give this or the surface flux.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_l,allow",
+          "unit": "W/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/m"
+          },
+          "symbol_latex": "q_{l,\\mathrm{allow}}"
+        },
+        {
+          "name": "allowable_surface_flux",
+          "description": "Allowable heat loss per square metre of the insulation outer surface, the form in which insulation standards tabulate it. Give this or the per-length value.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_allow",
+          "unit": "W/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/m**2"
+          },
+          "symbol_latex": "q_{\\mathrm{allow}}"
+        },
+        {
+          "name": "wind_speed",
+          "description": "Air speed across the pipe. Zero means still air (indoors).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 40.0,
+            "unit": "m/s",
+            "reason": "above storm wind speeds; check the unit."
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "still air, the indoor case; outdoors give the design wind speed",
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "air_pressure",
+          "description": "Absolute pressure of the surrounding air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_a",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 30.0,
+            "hard_min_exclusive": false,
+            "hard_max": 120.0,
+            "unit": "kPa",
+            "reason": "atmospheric air only."
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "standard atmosphere at sea level; lower it for sites at altitude",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_thickness",
+          "description": "Calculated minimum insulation thickness.",
+          "unit": "mm",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "heat_loss_per_length",
+          "description": "Heat loss per metre at that thickness (negative: gain).",
+          "unit": "W/m",
+          "symbol": "q_l",
+          "symbol_latex": "q_{l}"
+        },
+        {
+          "name": "surface_heat_flux",
+          "description": "Heat loss per unit outer surface at that thickness.",
+          "unit": "W/m**2",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "surface_temperature",
+          "description": "Surface temperature at that thickness.",
+          "unit": "degC",
+          "symbol": "T_s",
+          "symbol_latex": "T_{s}"
+        },
+        {
+          "name": "outer_diameter",
+          "description": "Diameter over that insulation.",
+          "unit": "mm",
+          "symbol": "D_o",
+          "symbol_latex": "D_{o}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Find s so that |q_l(s)| = q_l,allow, or |q_l(s)|/(π·D_o) = q_allow, with D_o = D + 2·s",
+          "latex": "\\text{Find } s:\\ |q_l(s)| = q_{l,\\mathrm{allow}} \\ \\text{or}\\ \\frac{|q_l(s)|}{\\pi D_o} = q_{\\mathrm{allow}}, \\quad D_o = D + 2s"
+        },
+        {
+          "text": "q_l = (T_p − T_s)·2·π·k/ln(D_o/D) = π·D_o·h·(T_s − T_a)",
+          "latex": "q_l = \\frac{2\\pi k\\,(T_p - T_s)}{\\ln(D_o/D)} = \\pi D_o\\,h\\,(T_s - T_a)"
+        },
+        {
+          "text": "h = h_c + h_r, from the surface model of P-801 at T_s",
+          "latex": "h = h_c + h_r"
+        }
+      ],
+      "assumptions": [
+        "Same model as P-802: steady state, single horizontal pipe, one insulation layer, surroundings at the air temperature.",
+        "The loss falls as thickness grows, which holds for pipes larger than the critical diameter 2k/h (a few millimetres for insulation in air).",
+        "For a loss limit use the design wind speed, which raises the loss; still air is not conservative here."
+      ],
+      "limitations": [
+        "The result is not rounded: choose the next commercial thickness above it.",
+        "The conductivity is a constant: take it at the mean of the pipe and surface temperatures and rerun if the surface temperature differs much from the first guess.",
+        "This is the thickness for a loss limit only. The economic thickness, the burn-protection thickness (P-803) and the condensation thickness (P-804) are separate checks; use the largest.",
+        "Supports, valves and flanges add loss that the plain-run value does not include."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Thickness for an allowable heat loss, found by solving the insulated-pipe heat balance of mechanical/P-802 for the thickness",
+          "license_status": "own_derivation",
+          "note": "Insulation standards such as GB 50264 and GB/T 8175 size thickness from a maximum allowable heat loss, tabulated against the operating temperature. Those tables were not read and are not reproduced: the allowable loss is an input, either per metre of pipe or per square metre of the outer surface."
+        },
+        {
+          "title": "Steady radial conduction through cylindrical layers, R = ln(D_o/D_i)/(2·π·k) per unit length",
+          "license_status": "public_domain",
+          "note": "Fourier's law for a hollow cylinder. This is the same thermal model as in ISO 12241 and ASTM C680 for pipe insulation; those standards were not read and their surface coefficient equations are not the ones used here."
+        },
+        {
+          "title": "Churchill, S.W. and Chu, H.H.S., Correlating equations for laminar and turbulent free convection from a horizontal cylinder, Int. J. Heat Mass Transfer 18 (1975)",
+          "license_status": "method_cited",
+          "note": "Nu = {0.60 + 0.387·Ra^(1/6)/[1 + (0.559/Pr)^(9/16)]^(8/27)}², for Ra up to about 1e12. The equation was checked against the implementation in the MIT-licensed 'ht' library; the paper itself was not read."
+        },
+        {
+          "title": "Churchill, S.W. and Bernstein, M., A correlating equation for forced convection from gases and liquids to a circular cylinder in crossflow, J. Heat Transfer 99 (1977)",
+          "license_status": "method_cited",
+          "note": "Nu = 0.3 + 0.62·Re^(1/2)·Pr^(1/3)/[1 + (0.4/Pr)^(2/3)]^(1/4)·[1 + (Re/282000)^(5/8)]^(4/5), for Re·Pr above 0.2. Checked against the 'ht' library; the paper itself was not read."
+        },
+        {
+          "title": "Combined natural and forced convection, Nu⁴ = Nu_forced⁴ + Nu_natural⁴ for a cylinder in transverse flow",
+          "license_status": "method_cited",
+          "note": "The blending form with exponent 4 for cylinders is the one given in heat transfer textbooks (for example Incropera and DeWitt, mixed convection). Written from memory; the exponent was not compared with the book."
+        },
+        {
+          "title": "Dry air properties: ideal gas density, Sutherland viscosity and conductivity, quadratic heat capacity",
+          "license_status": "own_derivation",
+          "note": "μ = 1.716e-5·(T/273.15)^1.5·383.55/(T + 110.4) Pa·s; k = 0.0241·(T/273.15)^1.5·467.15/(T + 194) W/(m·K); c_p = 1002.5 + 275e-6·(T − 200)² J/(kg·K), T in kelvin. Within about 1 % of tabulated dry air values from 250 to 600 K, which is far inside the scatter of the convection correlations."
+        },
+        {
+          "title": "Grey surface radiating to large surroundings, q = ε·σ·(T_s⁴ − T_a⁴)",
+          "license_status": "public_domain",
+          "note": "Stefan-Boltzmann law with the surroundings taken at the air temperature."
+        }
+      ],
+      "related": [
+        "mechanical/P-802",
+        "mechanical/P-803",
+        "mechanical/P-804"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-805.yaml"
+      },
+      "group": "insulation",
+      "slug": "p-805-thickness-for-heat-loss",
+      "guidance": "Use this to size insulation from a heat loss limit, given per metre of pipe or per square metre of surface as insulation standards do. Use the design wind speed. Compare with the burn-protection (P-803) and condensation (P-804) thicknesses and use the largest.",
+      "updated": "2026-12-15T10:43:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 76,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/76"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-805-V1"
+    },
+    {
       "id": "mechanical/P-808",
       "name": "Temperature drop of a fluid along an insulated pipe",
       "version": "1.0.0",
@@ -31172,6 +31470,757 @@
         }
       ],
       "featured_case": "P-808-V1"
+    },
+    {
+      "id": "mechanical/P-809",
+      "name": "Cooling and freezing time of a stagnant liquid in a pipe",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Time for the liquid in a shut-in insulated pipe to cool (or warm) from a start temperature to a given temperature, t = (C/U_l)·ln((T_i − T_a)/(T_f − T_a)), and, if wanted, the extra time to freeze a given fraction of it at the freezing point. Heat loss from the insulated-pipe model of P-802.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe, which is the inside diameter of the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 5000.0,
+            "unit": "mm",
+            "reason": "the cylinder correlations are for pipe-sized cylinders; check the unit."
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "insulation_thickness",
+          "description": "Thickness of the insulation. Use 0 for a bare pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "insulation_conductivity",
+          "description": "Thermal conductivity of the insulation at its mean temperature (the average of pipe and surface temperature). It rises with temperature: mineral wool is about 0.04 W/(m·K) near ambient and about 0.07 at a mean of 200 °C. Use the maker's curve. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.0,
+            "unit": "W/(m*K)",
+            "reason": "insulation materials lie below about 0.2 W/(m·K); check the unit."
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "initial_temperature",
+          "description": "Temperature of the liquid when the flow stops.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_i",
+          "unit": "degC",
+          "range": {
+            "hard_min": -200.0,
+            "hard_min_exclusive": false,
+            "hard_max": 700.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{i}"
+        },
+        {
+          "name": "final_temperature",
+          "description": "Temperature to cool to: the freezing point for a freeze calculation, or a pour point, wax or minimum handling temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_f",
+          "unit": "degC",
+          "range": {
+            "hard_min": -200.0,
+            "hard_min_exclusive": false,
+            "hard_max": 700.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{f}"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the surrounding air; the surroundings seen by radiation are taken at the same temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC",
+            "reason": "the air property fits are intended for ordinary ambient air."
+          },
+          "symbol_latex": "T_{a}"
+        },
+        {
+          "name": "emissivity",
+          "description": "Emissivity of the outer surface. Roughly 0.8 to 0.95 for oxidised or painted steel and most non-metallic coverings, 0.3 to 0.5 for weathered galvanised or stainless cladding, about 0.05 to 0.15 for bright aluminium cladding. It matters a great deal, so there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "ε"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid (water about 1000 kg/m³). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat capacity of the fluid at constant pressure (water about 4180 J/(kg·K), light oils about 2000, air about 1005). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_p",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 100.0,
+            "soft_max": 15000.0,
+            "unit": "J/(kg*K)",
+            "reason": "fluids lie between about 400 and 14 300 J/(kg·K) (hydrogen); check the unit."
+          },
+          "symbol_latex": "c_{p}"
+        },
+        {
+          "name": "pipe_density",
+          "description": "Density of the pipe material.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_p",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 7850.0,
+            "reason": "carbon steel; use about 7900 for stainless steel, 8900 for copper, 950 for polyethylene",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{p}"
+        },
+        {
+          "name": "pipe_specific_heat",
+          "description": "Specific heat capacity of the pipe material.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_pipe",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "J/(kg*K)"
+          },
+          "default": {
+            "value": 480.0,
+            "reason": "carbon steel near ambient temperature; use about 500 for stainless steel, 385 for copper, 1900 for polyethylene",
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_{\\mathrm{pipe}}"
+        },
+        {
+          "name": "latent_heat",
+          "description": "Latent heat of freezing of the liquid (water 334 kJ/kg). Optional, with frozen_fraction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_fs",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "h_{\\mathrm{fs}}"
+        },
+        {
+          "name": "frozen_fraction",
+          "description": "Mass fraction of the liquid allowed to freeze, in percent. A quarter is a common criterion for water lines; 100 % is complete freezing. Optional, with latent_heat. No default.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "percent"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "wind_speed",
+          "description": "Air speed across the pipe. Zero means still air (indoors).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 40.0,
+            "unit": "m/s",
+            "reason": "above storm wind speeds; check the unit."
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "still air, the indoor case; outdoors give the design wind speed",
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "air_pressure",
+          "description": "Absolute pressure of the surrounding air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_a",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 30.0,
+            "hard_min_exclusive": false,
+            "hard_max": 120.0,
+            "unit": "kPa",
+            "reason": "atmospheric air only."
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "standard atmosphere at sea level; lower it for sites at altitude",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cooling_time",
+          "description": "Time to reach the final temperature.",
+          "unit": "h",
+          "symbol": "t_c",
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "freezing_time",
+          "description": "Extra time to freeze the given fraction.",
+          "unit": "h",
+          "symbol": "t_fr",
+          "symbol_latex": "t_{\\mathrm{fr}}"
+        },
+        {
+          "name": "total_time",
+          "description": "Cooling time plus freezing time.",
+          "unit": "h",
+          "symbol": "t_tot",
+          "symbol_latex": "t_{\\mathrm{tot}}"
+        },
+        {
+          "name": "linear_transmittance",
+          "description": "Heat loss per metre and kelvin.",
+          "unit": "W/(m*K)",
+          "symbol": "U_l",
+          "symbol_latex": "U_{l}"
+        },
+        {
+          "name": "heat_capacity_per_length",
+          "description": "Heat capacity of liquid and pipe per metre.",
+          "unit": "kJ/(m*K)",
+          "symbol": "C",
+          "symbol_latex": "C"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "time_constant",
+          "description": "Time constant C/U_l of the cooling.",
+          "unit": "h",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "C = ρ·A_i·c_p + ρ_p·A_m·c_pipe",
+          "latex": "C = \\rho\\,A_i\\,c_p + \\rho_p\\,A_m\\,c_{\\mathrm{pipe}}"
+        },
+        {
+          "text": "U_l = q_l(T_m)/(T_m − T_a),   T_m = (T_i + T_f)/2",
+          "latex": "U_l = \\frac{q_l(T_m)}{T_m - T_a}, \\quad T_m = \\frac{T_i + T_f}{2}"
+        },
+        {
+          "text": "t_c = (C/U_l)·ln((T_i − T_a)/(T_f − T_a))",
+          "latex": "t_c = \\frac{C}{U_l}\\,\\ln\\frac{T_i - T_a}{T_f - T_a}"
+        },
+        {
+          "text": "t_fr = f·ρ·A_i·h_fs/q_l(T_f)",
+          "latex": "t_{\\mathrm{fr}} = \\frac{f\\,\\rho\\,A_i\\,h_{fs}}{q_l(T_f)}"
+        }
+      ],
+      "assumptions": [
+        "The liquid and the pipe wall are at one temperature (well mixed), and the insulation stores no heat.",
+        "The pipe is full, horizontal and long; heat leaves only through the insulation to air at a constant temperature.",
+        "Freezing happens at one temperature, with no supercooling, and the loss stays at its value at the freezing point."
+      ],
+      "limitations": [
+        "Valves, flanges, supports, instrument legs and dead ends cool faster than the plain run and freeze first; small-bore lines are the critical ones.",
+        "Ignoring the heat stored in the insulation makes the time a little short, which is on the safe side.",
+        "How much ice is acceptable is a project decision; a line can burst well before it is frozen solid.",
+        "Not for liquids that gel or wax over a temperature range rather than freeze at one temperature."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Lumped-capacity cooling of a stagnant liquid in a pipe, followed by freezing at constant temperature",
+          "license_status": "own_derivation",
+          "note": "C·dT/dt = −U_l·(T − T_a) gives t = (C/U_l)·ln((T_i − T_a)/(T_f − T_a)), with C the heat capacity of liquid and pipe wall per metre and U_l the loss per metre and kelvin from the P-802 model at the mean of the start and end temperatures. Freezing a mass fraction f then takes f·ρ·A_i·h_fs/q_l, with q_l the loss at the freezing temperature. ISO 12241 treats cooling and freezing times the same way; it was not read."
+        },
+        {
+          "title": "Steady radial conduction through cylindrical layers, R = ln(D_o/D_i)/(2·π·k) per unit length",
+          "license_status": "public_domain",
+          "note": "Fourier's law for a hollow cylinder. This is the same thermal model as in ISO 12241 and ASTM C680 for pipe insulation; those standards were not read and their surface coefficient equations are not the ones used here."
+        },
+        {
+          "title": "Churchill, S.W. and Chu, H.H.S., Correlating equations for laminar and turbulent free convection from a horizontal cylinder, Int. J. Heat Mass Transfer 18 (1975)",
+          "license_status": "method_cited",
+          "note": "Nu = {0.60 + 0.387·Ra^(1/6)/[1 + (0.559/Pr)^(9/16)]^(8/27)}², for Ra up to about 1e12. The equation was checked against the implementation in the MIT-licensed 'ht' library; the paper itself was not read."
+        },
+        {
+          "title": "Churchill, S.W. and Bernstein, M., A correlating equation for forced convection from gases and liquids to a circular cylinder in crossflow, J. Heat Transfer 99 (1977)",
+          "license_status": "method_cited",
+          "note": "Nu = 0.3 + 0.62·Re^(1/2)·Pr^(1/3)/[1 + (0.4/Pr)^(2/3)]^(1/4)·[1 + (Re/282000)^(5/8)]^(4/5), for Re·Pr above 0.2. Checked against the 'ht' library; the paper itself was not read."
+        },
+        {
+          "title": "Combined natural and forced convection, Nu⁴ = Nu_forced⁴ + Nu_natural⁴ for a cylinder in transverse flow",
+          "license_status": "method_cited",
+          "note": "The blending form with exponent 4 for cylinders is the one given in heat transfer textbooks (for example Incropera and DeWitt, mixed convection). Written from memory; the exponent was not compared with the book."
+        },
+        {
+          "title": "Dry air properties: ideal gas density, Sutherland viscosity and conductivity, quadratic heat capacity",
+          "license_status": "own_derivation",
+          "note": "μ = 1.716e-5·(T/273.15)^1.5·383.55/(T + 110.4) Pa·s; k = 0.0241·(T/273.15)^1.5·467.15/(T + 194) W/(m·K); c_p = 1002.5 + 275e-6·(T − 200)² J/(kg·K), T in kelvin. Within about 1 % of tabulated dry air values from 250 to 600 K, which is far inside the scatter of the convection correlations."
+        },
+        {
+          "title": "Grey surface radiating to large surroundings, q = ε·σ·(T_s⁴ − T_a⁴)",
+          "license_status": "public_domain",
+          "note": "Stefan-Boltzmann law with the surroundings taken at the air temperature."
+        }
+      ],
+      "related": [
+        "mechanical/P-802",
+        "mechanical/P-808",
+        "mechanical/P-810"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 3,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-809.yaml"
+      },
+      "group": "insulation",
+      "slug": "p-809-cooling-freezing-time",
+      "guidance": "Use this to find how long a shut-in line can stand before the liquid reaches a critical temperature or starts to freeze solid, for frost protection and for deciding whether tracing is needed. Use the lowest ambient temperature and the design wind. Small lines are the critical ones.",
+      "updated": "2026-12-15T10:43:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 76,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/76"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-809-V1"
+    },
+    {
+      "id": "mechanical/P-810",
+      "name": "Electric heat tracing power",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heating power per metre needed to hold an insulated pipe at its maintain temperature: the heat loss at the lowest ambient temperature and design wind from the P-802 model, times a safety factor. With a heater output per metre it gives the number of tracer passes and the total power.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe, which is the inside diameter of the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 5000.0,
+            "unit": "mm",
+            "reason": "the cylinder correlations are for pipe-sized cylinders; check the unit."
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "maintain_temperature",
+          "description": "Temperature the pipe is to be held at.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_m",
+          "unit": "degC",
+          "range": {
+            "hard_min": -200.0,
+            "hard_min_exclusive": false,
+            "hard_max": 700.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{m}"
+        },
+        {
+          "name": "insulation_thickness",
+          "description": "Thickness of the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "insulation_conductivity",
+          "description": "Thermal conductivity of the insulation at its mean temperature (the average of pipe and surface temperature). It rises with temperature: mineral wool is about 0.04 W/(m·K) near ambient and about 0.07 at a mean of 200 °C. Use the maker's curve. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.0,
+            "unit": "W/(m*K)",
+            "reason": "insulation materials lie below about 0.2 W/(m·K); check the unit."
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the surrounding air; the surroundings seen by radiation are taken at the same temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC",
+            "reason": "the air property fits are intended for ordinary ambient air."
+          },
+          "symbol_latex": "T_{a}"
+        },
+        {
+          "name": "emissivity",
+          "description": "Emissivity of the outer surface. Roughly 0.8 to 0.95 for oxidised or painted steel and most non-metallic coverings, 0.3 to 0.5 for weathered galvanised or stainless cladding, about 0.05 to 0.15 for bright aluminium cladding. It matters a great deal, so there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "ε"
+        },
+        {
+          "name": "wind_speed",
+          "description": "Air speed across the pipe. Zero means still air (indoors).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 40.0,
+            "unit": "m/s",
+            "reason": "above storm wind speeds; check the unit."
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "still air, the indoor case; outdoors give the design wind speed",
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "safety_factor",
+          "description": "Margin on the calculated loss for insulation ageing, moisture, supports and voltage tolerance. Margins of 10 to 25 % (1.10 to 1.25) are typical; the project specification governs. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "SF",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "SF"
+        },
+        {
+          "name": "heater_output",
+          "description": "Rated output of the heating cable per metre at the maintain temperature. Optional: when given, the number of parallel passes is returned. Self-regulating cable output falls with temperature, so read it from the maker's curve at the maintain temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_h",
+          "unit": "W/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/m"
+          },
+          "symbol_latex": "P_{h}"
+        },
+        {
+          "name": "length",
+          "description": "Length of the traced pipe. Optional: when given, the total power is returned.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "air_pressure",
+          "description": "Absolute pressure of the surrounding air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_a",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 30.0,
+            "hard_min_exclusive": false,
+            "hard_max": 120.0,
+            "unit": "kPa",
+            "reason": "atmospheric air only."
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "standard atmosphere at sea level; lower it for sites at altitude",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_power_per_length",
+          "description": "Required heating power per metre of pipe.",
+          "unit": "W/m",
+          "symbol": "P_d",
+          "symbol_latex": "P_{d}"
+        },
+        {
+          "name": "heat_loss_per_length",
+          "description": "Calculated heat loss per metre.",
+          "unit": "W/m",
+          "symbol": "q_l",
+          "symbol_latex": "q_{l}"
+        },
+        {
+          "name": "tracer_passes",
+          "description": "Number of parallel passes of the given heater.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "installed_power_per_length",
+          "description": "Heater output installed per metre of pipe.",
+          "unit": "W/m",
+          "symbol": "P_inst",
+          "symbol_latex": "P_{\\mathrm{inst}}"
+        },
+        {
+          "name": "total_power",
+          "description": "Power for the given length (installed if a heater is given).",
+          "unit": "kW",
+          "symbol": "P_tot",
+          "symbol_latex": "P_{\\mathrm{tot}}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "q_l from the insulated-pipe heat balance of P-802 at T_m and T_a",
+          "latex": "q_l = q_l(T_m, T_a) \\ \\text{from the heat balance of P-802}"
+        },
+        {
+          "text": "P_d = SF·q_l",
+          "latex": "P_d = SF\\cdot q_l"
+        },
+        {
+          "text": "n = ceil(P_d/P_h),   P_inst = n·P_h",
+          "latex": "n = \\left\\lceil \\frac{P_d}{P_h} \\right\\rceil, \\quad P_{\\mathrm{inst}} = n\\,P_h"
+        },
+        {
+          "text": "P_tot = P_inst·L   (or P_d·L without a heater)",
+          "latex": "P_{\\mathrm{tot}} = P_{\\mathrm{inst}}\\,L"
+        }
+      ],
+      "assumptions": [
+        "Same model as P-802: steady state, single horizontal pipe, one insulation layer, surroundings at the air temperature.",
+        "The pipe wall is at the maintain temperature all round; the tracer adds no resistance.",
+        "The ambient temperature is the lowest design value and the wind speed the design value for the site."
+      ],
+      "limitations": [
+        "Valves, flanges, pumps and supports need extra tracer length (allowances come from the heater maker); they are not included.",
+        "This is a maintenance load. Heating a line up from cold, or melting a frozen line, needs more power or time.",
+        "Does not check the maximum sheath temperature, the temperature class in hazardous areas or the circuit length; those come from the standard and the maker's data."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat tracing power as the heat loss of the insulated pipe at the maintain temperature, times a safety factor",
+          "license_status": "own_derivation",
+          "note": "The tracer has to replace the loss through the insulation at the lowest design ambient temperature with the design wind. IEEE 515 and IEC/IEEE 60079-30-2 (formerly IEC 62395 for industrial use) set out the design procedure and recommend a safety margin on the calculated loss; they were not read, and the margin is an input here."
+        },
+        {
+          "title": "Steady radial conduction through cylindrical layers, R = ln(D_o/D_i)/(2·π·k) per unit length",
+          "license_status": "public_domain",
+          "note": "Fourier's law for a hollow cylinder. This is the same thermal model as in ISO 12241 and ASTM C680 for pipe insulation; those standards were not read and their surface coefficient equations are not the ones used here."
+        },
+        {
+          "title": "Churchill, S.W. and Chu, H.H.S., Correlating equations for laminar and turbulent free convection from a horizontal cylinder, Int. J. Heat Mass Transfer 18 (1975)",
+          "license_status": "method_cited",
+          "note": "Nu = {0.60 + 0.387·Ra^(1/6)/[1 + (0.559/Pr)^(9/16)]^(8/27)}², for Ra up to about 1e12. The equation was checked against the implementation in the MIT-licensed 'ht' library; the paper itself was not read."
+        },
+        {
+          "title": "Churchill, S.W. and Bernstein, M., A correlating equation for forced convection from gases and liquids to a circular cylinder in crossflow, J. Heat Transfer 99 (1977)",
+          "license_status": "method_cited",
+          "note": "Nu = 0.3 + 0.62·Re^(1/2)·Pr^(1/3)/[1 + (0.4/Pr)^(2/3)]^(1/4)·[1 + (Re/282000)^(5/8)]^(4/5), for Re·Pr above 0.2. Checked against the 'ht' library; the paper itself was not read."
+        },
+        {
+          "title": "Combined natural and forced convection, Nu⁴ = Nu_forced⁴ + Nu_natural⁴ for a cylinder in transverse flow",
+          "license_status": "method_cited",
+          "note": "The blending form with exponent 4 for cylinders is the one given in heat transfer textbooks (for example Incropera and DeWitt, mixed convection). Written from memory; the exponent was not compared with the book."
+        },
+        {
+          "title": "Dry air properties: ideal gas density, Sutherland viscosity and conductivity, quadratic heat capacity",
+          "license_status": "own_derivation",
+          "note": "μ = 1.716e-5·(T/273.15)^1.5·383.55/(T + 110.4) Pa·s; k = 0.0241·(T/273.15)^1.5·467.15/(T + 194) W/(m·K); c_p = 1002.5 + 275e-6·(T − 200)² J/(kg·K), T in kelvin. Within about 1 % of tabulated dry air values from 250 to 600 K, which is far inside the scatter of the convection correlations."
+        },
+        {
+          "title": "Grey surface radiating to large surroundings, q = ε·σ·(T_s⁴ − T_a⁴)",
+          "license_status": "public_domain",
+          "note": "Stefan-Boltzmann law with the surroundings taken at the air temperature."
+        }
+      ],
+      "related": [
+        "mechanical/P-802",
+        "mechanical/P-809",
+        "mechanical/P-804"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 3,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-810.yaml"
+      },
+      "group": "insulation",
+      "slug": "p-810-heat-tracing-power",
+      "guidance": "Use this for the watts per metre an electric heating cable must deliver to hold a line at temperature in the coldest design weather. Give the design wind speed and a safety factor, and the cable output at the maintain temperature to get the number of passes.",
+      "updated": "2026-12-15T10:43:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 76,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/76"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-810-V1"
     },
     {
       "id": "mechanical/P-813",

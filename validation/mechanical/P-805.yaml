@@ -1,0 +1,73 @@
+calculation: mechanical/P-805
+cases:
+  - id: P-805-V1
+    title: 4 inch line at 150 °C limited to 60 W/m
+    kind: hand_calculation
+    source: >-
+      At the returned thickness of 44.415 mm (D_o = 203.130 mm) the surface is at 27.977 °C and the conduction
+      side of the balance gives (150 − 27.977) x 2π x 0.045/ln(203.130/114.3) = 60.00 W/m, the allowable value.
+      That is 60/(π x 0.203130) = 94.02 W/m² of outer surface. For comparison mechanical/P-802 gives 55.66 W/m
+      at 50 mm.
+    inputs:
+      outside_diameter: {value: 114.3, unit: mm}
+      pipe_temperature: {value: 150, unit: degC}
+      insulation_conductivity: {value: 0.045, unit: W/(m*K)}
+      ambient_temperature: {value: 10, unit: degC}
+      emissivity: {value: 0.2, unit: "1"}
+      allowable_loss_per_length: {value: 60, unit: W/m}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 44.4148, unit: mm, rel_tol: 1.0e-5}
+        heat_loss_per_length: {value: 60, unit: W/m, rel_tol: 1.0e-8}
+        surface_heat_flux: {value: 94.0217, unit: W/m**2, rel_tol: 1.0e-5}
+        surface_temperature: {value: 27.9774, unit: degC, abs_tol: 1.0e-4}
+        outer_diameter: {value: 203.130, unit: mm, rel_tol: 1.0e-5}
+  - id: P-805-V2
+    title: Same line limited to 90 W/m² of outer surface
+    kind: hand_calculation
+    source: >-
+      At 46.252 mm (D_o = 206.804 mm) the loss is 58.4725 W/m, and 58.4725/(π x 0.206804) = 90.00 W/m².
+      Conduction check: (150 − 27.376) x 2π x 0.045/ln(206.804/114.3) = 58.47 W/m.
+    inputs:
+      outside_diameter: {value: 114.3, unit: mm}
+      pipe_temperature: {value: 150, unit: degC}
+      insulation_conductivity: {value: 0.045, unit: W/(m*K)}
+      ambient_temperature: {value: 10, unit: degC}
+      emissivity: {value: 0.2, unit: "1"}
+      allowable_surface_flux: {value: 90, unit: W/m**2}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 46.2522, unit: mm, rel_tol: 1.0e-5}
+        heat_loss_per_length: {value: 58.4725, unit: W/m, rel_tol: 1.0e-5}
+        surface_heat_flux: {value: 90, unit: W/m**2, rel_tol: 1.0e-8}
+  - id: P-805-B1
+    title: Limit above the bare-pipe loss
+    kind: boundary
+    source: >-
+      The bare pipe loses 470.975 W/m (mechanical/P-801 surface model at 150 °C, ε = 0.2), below the 5000 W/m
+      allowed, so the thickness is zero and a warning says no insulation is needed.
+    inputs:
+      outside_diameter: {value: 114.3, unit: mm}
+      pipe_temperature: {value: 150, unit: degC}
+      insulation_conductivity: {value: 0.045, unit: W/(m*K)}
+      ambient_temperature: {value: 10, unit: degC}
+      emissivity: {value: 0.2, unit: "1"}
+      allowable_loss_per_length: {value: 5000, unit: W/m}
+    expect:
+      warnings: [no_insulation_needed]
+      results:
+        required_thickness: {value: 0, unit: mm, abs_tol: 1.0e-12}
+        heat_loss_per_length: {value: 470.975, unit: W/m, rel_tol: 1.0e-5}
+  - id: P-805-R1
+    title: No limit given
+    kind: reject
+    source: One of the two allowable values is needed to size the thickness.
+    inputs:
+      outside_diameter: {value: 114.3, unit: mm}
+      pipe_temperature: {value: 150, unit: degC}
+      insulation_conductivity: {value: 0.045, unit: W/(m*K)}
+      ambient_temperature: {value: 10, unit: degC}
+      emissivity: {value: 0.2, unit: "1"}
+    expect_error: missing_input

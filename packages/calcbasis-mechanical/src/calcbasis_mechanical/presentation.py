@@ -107,6 +107,13 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "q_l,allow": r"q_{l,\mathrm{allow}}",
+    "q_allow": r"q_{\mathrm{allow}}",
+    "c_pipe": r"c_{\mathrm{pipe}}",
+    "t_fr": r"t_{\mathrm{fr}}",
+    "t_tot": r"t_{\mathrm{tot}}",
+    "P_inst": r"P_{\mathrm{inst}}",
+    "P_tot": r"P_{\mathrm{tot}}",
     "Kμ′": r"K\mu'",
     "E′": r"E'",
     "Δx": r"\Delta x",
@@ -2783,6 +2790,20 @@ PIPING = {
             r"h = h_c + h_r",
         ],
     },
+    "mechanical/P-805": {
+        "group": "insulation",
+        "slug": "p-805-thickness-for-heat-loss",
+        "guidance": (
+            "Use this to size insulation from a heat loss limit, given per metre of pipe or per square metre of "
+            "surface as insulation standards do. Use the design wind speed. Compare with the burn-protection "
+            "(P-803) and condensation (P-804) thicknesses and use the largest."
+        ),
+        "formulas_latex": [
+            r"\text{Find } s:\ |q_l(s)| = q_{l,\mathrm{allow}} \ \text{or}\ \frac{|q_l(s)|}{\pi D_o} = q_{\mathrm{allow}}, \quad D_o = D + 2s",
+            r"q_l = \frac{2\pi k\,(T_p - T_s)}{\ln(D_o/D)} = \pi D_o\,h\,(T_s - T_a)",
+            r"h = h_c + h_r",
+        ],
+    },
     "mechanical/P-808": {
         "group": "insulation",
         "slug": "p-808-fluid-temperature-drop",
@@ -2795,6 +2816,36 @@ PIPING = {
             r"T_{out} = T_a + (T_{in} - T_a)\,\exp\!\left(-\frac{U_l\,L}{\dot{m}\,c_p}\right)",
             r"U_l = \frac{q_l}{T - T_a}\ \text{at}\ T = \frac{T_{in} + T_{out}}{2}",
             r"Q = \dot{m}\,c_p\,(T_{in} - T_{out})",
+        ],
+    },
+    "mechanical/P-809": {
+        "group": "insulation",
+        "slug": "p-809-cooling-freezing-time",
+        "guidance": (
+            "Use this to find how long a shut-in line can stand before the liquid reaches a critical "
+            "temperature or starts to freeze solid, for frost protection and for deciding whether tracing is "
+            "needed. Use the lowest ambient temperature and the design wind. Small lines are the critical ones."
+        ),
+        "formulas_latex": [
+            r"C = \rho\,A_i\,c_p + \rho_p\,A_m\,c_{\mathrm{pipe}}",
+            r"U_l = \frac{q_l(T_m)}{T_m - T_a}, \quad T_m = \frac{T_i + T_f}{2}",
+            r"t_c = \frac{C}{U_l}\,\ln\frac{T_i - T_a}{T_f - T_a}",
+            r"t_{\mathrm{fr}} = \frac{f\,\rho\,A_i\,h_{fs}}{q_l(T_f)}",
+        ],
+    },
+    "mechanical/P-810": {
+        "group": "insulation",
+        "slug": "p-810-heat-tracing-power",
+        "guidance": (
+            "Use this for the watts per metre an electric heating cable must deliver to hold a line at "
+            "temperature in the coldest design weather. Give the design wind speed and a safety factor, and "
+            "the cable output at the maintain temperature to get the number of passes."
+        ),
+        "formulas_latex": [
+            r"q_l = q_l(T_m, T_a) \ \text{from the heat balance of P-802}",
+            r"P_d = SF\cdot q_l",
+            r"n = \left\lceil \frac{P_d}{P_h} \right\rceil, \quad P_{\mathrm{inst}} = n\,P_h",
+            r"P_{\mathrm{tot}} = P_{\mathrm{inst}}\,L",
         ],
     },
     "mechanical/P-813": {
