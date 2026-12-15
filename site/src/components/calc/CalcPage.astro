@@ -1,0 +1,398 @@
+---
+import 'katex/dist/katex.min.css';
+import Base from '../../layouts/Base.astro';
+import Crumbs from './Crumbs.astro';
+import Figure from '../figures/Figure.astro';
+import { FIGURES } from '../../lib/figures';
+import { GITHUB_REPO } from '../../i18n';
+import {
+  type Calculation, type Param, DOMAINS, groups, domainOf, shortId, generatedFor, groupUrl, calcUrl, byId,
+  tex, unit, num, quantity, plainSymbol, isOpen, inGroup, hasPage, metaTitle, metaDescription, rangeText, KIND, LICENSE, date, linkIds, firstSentence,
+} from '../../lib/catalog';
+
+interface Props { calc: Calculation }
+const { calc } = Astro.props;
+const domain = domainOf(calc);
+const id = shortId(calc);
+const open = isOpen(calc);
+// Open calculations: the engine ran the featured case when the site was built.
+// Closed calculations: the private repository published these cases with their expected values.
+const gen = open ? generatedFor(calc) : undefined;
+const f = gen?.featured;
+const published = open ? [] : (calc.featured_cases ?? []);
+const anyValue = (x: unknown): string[] => {
+  if (Array.isArray(x)) return x.map((r) => Object.entries(r as Record<string, unknown>).map(([k, val]) => `${k} ${anyValue(val)[0]}`).join(', '));
+  if (x && typeof x === 'object' && 'value' in x) { const q = x as { value: unknown; unit?: string }; const v = typeof q.value === 'string' && q.value !== '' && !Number.isNaN(Number(q.value)) ? Number(q.value) : q.value; return [quantity({ value: v as number, unit: q.unit })]; }
+  return [typeof x === 'number' ? num(x) : String(x)];
+};
+const tolerance = (r: { rel_tol?: number; abs_tol?: number; unit?: string }) => (r.rel_tol !== undefined ? `within ${num(r.rel_tol * 100)} %` : r.abs_tol !== undefined ? `within ${num(r.abs_tol)}${r.unit ? ' ' + unit(r.unit) : ''}` : '');
+const outDesc = (k: string) => (calc.outputs ?? []).concat(calc.intermediates ?? []).find((p) => p.name === k)?.description ?? k;
+const fig = FIGURES[calc.id];
+if (fig) {
+  // A figure may only carry symbols that this calculation defines.
+  const known = new Set([...(calc.inputs ?? []), ...(calc.outputs ?? [])].map((p) => plainSymbol(p.symbol_latex)).filter(Boolean));
+  for (const s of Object.values(fig.labels)) if (!known.has(s)) throw new Error(`${calc.id}: figure label "${s}" is not a symbol of this calculation (${[...known].join(', ')})`);
+}
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const rowsText = (x: any) => (x.value as Record<string, unknown>[]).map((r) => Object.entries(r).map(([k, val]) => `${k} ${typeof val === 'number' ? num(val) : val}${x.units?.[k] && x.units[k] !== '1' ? ' ' + unit(x.units[k]) : ''}`).join(', '));
+const short = (x: { value: unknown; unit?: string }) => `${Number((x.value as number).toPrecision(3))} ${unit(x.unit)}`;
+const path = calcUrl(calc)!;
+const site = Astro.site!;
+const url = new URL(path, site).href;
+const group = groups[calc.group];
+const inputs = calc.inputs ?? [];
+const outputs = calc.outputs ?? [];
+const intermediates = calc.intermediates ?? [];
+const checks = calc.applicability_checks ?? [];
+const sources = calc.sources ?? [];
+const v = calc.verification!;
+const kinds = Object.entries(v.by_kind).map(([k, n]) => `${n} ${KIND[k].toLowerCase()}`).join(', ');
+const related = calc.related.map(byId).filter((c): c is Calculation => !!c);
+// Previous and next calculation with a page in the same group, in catalog order.
+const siblings = inGroup(domain, calc.group).filter(hasPage);
+const at = siblings.findIndex((c) => c.id === calc.id);
+const prev = at > 0 ? siblings[at - 1] : undefined;
+const next = at < siblings.length - 1 ? siblings[at + 1] : undefined;
+const sym = (p: Param) => (p.symbol_latex ? tex(p.symbol_latex) : '');
+const showDefault = (d: unknown): string => (d && typeof d === 'object' && 'value' in d ? quantity(d as any) : typeof d === 'number' ? num(d) : String(d));
+const required = (p: Param) => (p.required ? 'Yes' : p.default !== undefined && p.default !== null ? `No, default ${showDefault(p.default)}` : 'No');
+const allowed = (p: Param) => (p.kind === 'choice' ? (p.choices ?? []).join(', ') : p.kind === 'table' ? `${p.min_rows ?? 0} to ${p.max_rows} rows` : rangeText(p.range));
+
+// Torque split chart: only where the engine reports the three torque shares.
+const shares = ['torque_pitch', 'torque_thread_friction', 'torque_bearing_friction'].map((k) => f?.intermediates[k]);
+const hasShares = shares.every((s) => s && typeof s.value === 'number');
+const total = hasShares ? shares.reduce((a, s) => a + (s.value as number), 0) : 0;
+const split = hasShares
+  ? [
+      { cls: 'a', label: 'Stretches the bolt (pitch term)', v: shares[0] },
+      { cls: 'b', label: 'Lost to thread friction', v: shares[1] },
+      { cls: 'c', label: 'Lost to friction under the head', v: shares[2] },
+    ].map((s) => ({ ...s, pct: ((s.v.value as number) / total) * 100 }))
+  : [];
+
+const callInputs = !f ? (published[0]?.inputs ?? {}) : Object.fromEntries(
+  Object.entries(f.inputs).filter(([, x]) => !x.default).map(([k, x]) => {
+    const g = (x as any).given ?? x;
+    if (Array.isArray(g.value)) return [k, { rows: g.value, units: (x as any).units }];
+    return [k, g.unit && g.unit !== '1' ? { value: g.value, unit: g.unit } : g.value];
+  }),
+);
+const call = `calculate(\n  calculation = "${calc.id}",\n  inputs = ${JSON.stringify(callInputs, null, 2).replace(/\n/g, '\n  ')}\n)`;
+
+const sections = [
+  ['use', 'When to use it'],
+  ...(fig ? [['figure', 'Geometry and symbols']] : []),
+  ['formulas', 'Formulas'], ['inputs', 'Inputs'], ['outputs', 'Outputs'], ['scope', 'Scope and limits'],
+  ['example', open ? 'Worked example' : published.length > 1 ? 'Published cases' : 'Published case'], ['verification', 'Verification'], ['sources', 'Sources'], ['call', 'Call it'],
+  ...(related.length ? [['related', 'Related calculations']] : []),
+  ['versions', 'Versions and errata'],
+];
+const n = (key: string) => String(sections.findIndex((s) => s[0] === key) + 1).padStart(2, '0');
+
+const title = metaTitle(calc);
+const description = metaDescription(calc);
+const graph = [
+  {
+    '@type': 'TechArticle',
+    '@id': `${url}#article`,
+    headline: calc.name,
+    description,
+    url,
+    mainEntityOfPage: url,
+    dateModified: calc.updated,
+    inLanguage: 'en',
+    author: { '@id': `${site.href}#org` },
+    publisher: { '@id': `${site.href}#org` },
+    isPartOf: { '@id': `${site.href}#website` },
+    about: group.name,
+    ...(open ? { license: 'https://www.gnu.org/licenses/agpl-3.0.html' } : {}),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { name: 'Calculations', item: new URL('/calculations/', site).href },
+      { name: DOMAINS[domain].name, item: new URL(`/calculations/${domain}/`, site).href },
+      { name: group.name, item: new URL(groupUrl(domain, calc.group), site).href },
+      { name: id, item: url },
+    ].map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })),
+  },
+];
+---
+<Base title={title} description={description} path={path} graph={graph} ogType="article" modified={calc.updated}>
+  <Crumbs items={[
+    { name: 'Calculations', href: '/calculations/' },
+    { name: DOMAINS[domain].name, href: `/calculations/${domain}/` },
+    { name: group.name, href: groupUrl(domain, calc.group) },
+    { name: id },
+  ]} />
+  <div class="calc-meta">
+    {open ? <span class="badge solid">Open source</span> : <span class="badge">Cloud · closed source</span>}
+    <span class="badge">v{calc.version}</span>
+    <a class="review" href={`${GITHUB_REPO}/issues/new/choose`}>Checked in the open · report a problem</a>
+  </div>
+  <h1 class="calc-title">{calc.name}</h1>
+  <p class="calc-lead" set:html={linkIds(calc.summary, domain)} />
+  {!open && <p class="closed-note">The method, formulas, limits and sources of this calculation are public and listed here. Its code is closed source, and it runs only on the hosted CalcBasis service.</p>}
+
+  <div class="calc-layout">
+    <article class="calc-main">
+      <section id="use">
+        <h2><span class="n">{n('use')}</span>When to use it</h2>
+        <p class="measure" set:html={linkIds(calc.guidance)} />
+      </section>
+
+      {fig && (
+        <section id="figure">
+          <h2><span class="n">{n('figure')}</span>Geometry and symbols</h2>
+          <figure class="figcard">
+            <div class="figcard-head"><strong>Fig. 1</strong><span>{fig.title}</span></div>
+            <div class="figcard-body">
+              <div class="figcard-svg"><Figure figure={fig.figure} labels={fig.labels} cone={fig.cone} /></div>
+              {hasShares && (
+                <div class="split-chart">
+                  <p class="label">Where the torque goes · worked example</p>
+                  <div class="split-bar" role="img" aria-label={split.map((s) => `${s.label}: ${s.pct.toFixed(0)} percent`).join('. ')}>
+                    {split.map((s) => <span class={s.cls} style={`width:${s.pct.toFixed(2)}%`}>{s.pct.toFixed(0)}%</span>)}
+                  </div>
+                  <ul class="split-legend">
+                    {split.map((s) => <li><i class={s.cls} /><span>{s.label}</span><b>{short(s.v)}</b></li>)}
+                  </ul>
+                  <p class="small">Only {split[0].pct.toFixed(0)}% of the torque becomes preload in this example. That is why a small change in friction changes the preload so much.</p>
+                </div>
+              )}
+            </div>
+            <figcaption>{fig.caption}{hasShares && ` Chart values are computed by the engine from verification case ${f!.id}.`}</figcaption>
+          </figure>
+        </section>
+      )}
+
+      <section id="formulas">
+        <h2><span class="n">{n('formulas')}</span>Formulas</h2>
+        <ol class="eqs">
+          {calc.formulas!.map((fm, i) => (
+            <li class="eq"><div class="eq-body" set:html={tex(fm.latex, true)} /><span class="eq-no">({i + 1})</span></li>
+          ))}
+        </ol>
+        <details class="plain">
+          <summary>Formulas as plain text</summary>
+          <pre>{calc.formulas!.map((fm) => fm.text).join('\n')}</pre>
+        </details>
+      </section>
+
+      <section id="inputs">
+        <h2><span class="n">{n('inputs')}</span>Inputs</h2>
+        <div class="scroll">
+          <table class="t">
+            <thead><tr><th scope="col" style="width:11%">Symbol</th><th scope="col">Input</th><th scope="col" style="width:10%">Unit</th><th scope="col" style="width:15%">Required</th><th scope="col" style="width:22%">Allowed</th></tr></thead>
+            <tbody>
+              {inputs.map((p) => (
+                <tr>
+                  <td set:html={sym(p) || '–'} />
+                  <td>
+                    <Fragment set:html={linkIds(p.description, domain)} /><br /><code>{p.name}</code>
+                    {p.kind === 'table' && <span class="small block">One row per item, with: {(p.row_fields ?? []).map((r) => `${r.name}${r.unit && r.unit !== '1' ? ` (${unit(r.unit)})` : ''}`).join(', ')}.</span>}
+                  </td>
+                  <td>{p.kind === 'quantity' ? unit(p.unit) : p.kind === 'choice' ? 'choice' : 'table'}</td>
+                  <td>{required(p)}</td>
+                  <td>{allowed(p)}{p.range?.reason && <span class="small block">{p.range.reason}</span>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="outputs">
+        <h2><span class="n">{n('outputs')}</span>Outputs</h2>
+        <div class="scroll">
+          <table class="t">
+            <thead><tr><th scope="col" style="width:14%">Symbol</th><th scope="col">Output</th><th scope="col" style="width:14%">Unit</th></tr></thead>
+            <tbody>
+              {outputs.map((p) => (
+                <tr><td set:html={sym(p) || '–'} /><td><Fragment set:html={linkIds(p.description)} /><br /><code>{p.name}</code></td><td>{unit(p.unit)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {intermediates.length > 0 && (
+          <details class="plain">
+            <summary>Intermediate values also returned ({intermediates.length})</summary>
+            <ul class="tight">
+              {intermediates.map((p) => <li><code>{p.name}</code>: {p.description}{p.unit && p.unit !== '1' ? ` (${unit(p.unit)})` : ''}</li>)}
+            </ul>
+          </details>
+        )}
+      </section>
+
+      <section id="scope">
+        <h2><span class="n">{n('scope')}</span>Scope and limits</h2>
+        <p class="label">Assumptions</p>
+        <ul class="list">{(calc.assumptions ?? []).map((a) => <li set:html={linkIds(a)} />)}</ul>
+        <p class="label">Limits</p>
+        <ul class="list">{(calc.limitations ?? []).map((a) => <li set:html={linkIds(a)} />)}</ul>
+        {checks.length > 0 && (
+          <>
+            <p class="label">Checks the engine runs on your inputs</p>
+            <div class="scroll">
+              <table class="t">
+                <thead><tr><th scope="col" style="width:16%">Result</th><th scope="col" style="width:42%">Check</th><th scope="col">What to do</th></tr></thead>
+                <tbody>
+                  {checks.map((c) => (
+                    <tr>
+                      <td><span class:list={['badge', { solid: c.severity === 'hard' }]}>{c.severity === 'hard' ? 'Rejects' : 'Warns'}</span></td>
+                      <td>{cap(c.description)}</td>
+                      <td>{c.hint ?? '–'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+      </section>
+
+      <section id="example">
+        <h2><span class="n">{n('example')}</span>{open ? 'Worked example' : published.length > 1 ? 'Published cases' : 'Published case'}</h2>
+        {f && (
+          <>
+            <p class="measure">{f.title}. This is verification case {f.id}; the results below were computed by the engine when this page was built.</p>
+            <div class="xsheet">
+              <div class="xsheet-head"><strong>{f.id}</strong><span>{KIND[f.kind]}</span></div>
+              <dl class="xsheet-rows">
+                {Object.entries(f.inputs).map(([k, x]) => (
+                  <div><dt><code>{k}</code>{x.default && <span class="small"> (default)</span>}</dt><dd>{Array.isArray(x.value) ? rowsText(x).map((r) => <span class="block">{r}</span>) : quantity(x)}</dd></div>
+                ))}
+              </dl>
+              <p class="xsheet-work">{f.source}</p>
+              <dl class="xsheet-results">
+                {Object.entries(f.results).map(([k, x]) => (
+                  <div><dt>{x.description ?? k}<br /><code>{k}</code></dt><dd>{quantity(x)}</dd></div>
+                ))}
+              </dl>
+              <div class="xsheet-check">
+                <strong>CHECK</strong>
+                {f.warnings.length === 0
+                  ? <span>All inputs inside their usual ranges. No warnings.</span>
+                  : <ul>{f.warnings.map((w) => <li>{w.message}</li>)}</ul>}
+              </div>
+            </div>
+          </>
+        )}
+        {!open && (
+          <>
+            <p class="measure">{published.length > 1 ? 'These verification cases are' : 'This verification case is'} published in full. The values shown are the reference values the calculation has to reproduce within the stated tolerance; they come from the case file and were not recomputed when this page was built.</p>
+            {published.map((pc) => (
+              <div class="xsheet">
+                <div class="xsheet-head"><strong>{pc.id}</strong><span>{KIND[pc.kind] ?? pc.kind}</span></div>
+                <p class="xsheet-title">{pc.title}</p>
+                <dl class="xsheet-rows">
+                  {Object.entries(pc.inputs).map(([k, x]) => (
+                    <div><dt><code>{k}</code></dt><dd>{anyValue(x).map((r, i, all) => (all.length > 1 ? <span class="block">{r}</span> : r))}</dd></div>
+                  ))}
+                </dl>
+                <p class="xsheet-work">{pc.source}</p>
+                <dl class="xsheet-results">
+                  {Object.entries(pc.expect.results ?? {}).map(([k, x]) => (
+                    <div><dt>{outDesc(k)}<br /><code>{k}</code></dt><dd>{anyValue(x)[0]}<span class="small block">{tolerance(x)}</span></dd></div>
+                  ))}
+                </dl>
+                <div class="xsheet-check">
+                  <strong>CHECK</strong>
+                  {(pc.expect.warnings ?? []).length === 0
+                    ? <span>The case expects no warnings.</span>
+                    : <span>The case expects {pc.expect.warnings!.length === 1 ? 'this warning' : 'these warnings'}: {pc.expect.warnings!.map((w, i) => <>{i > 0 && ', '}<code>{w}</code></>)}.</span>}
+                </div>
+              </div>
+            ))}
+          </>
+        )}
+      </section>
+
+      <section id="verification">
+        <h2><span class="n">{n('verification')}</span>Verification</h2>
+        <p class="measure">{v.cases} cases run on every change to the code: {kinds}.</p>
+        {gen ? (
+          <>
+            <div class="scroll">
+              <table class="t">
+                <thead><tr><th scope="col" style="width:18%">Case</th><th scope="col">What it checks</th><th scope="col" style="width:22%">Kind</th></tr></thead>
+                <tbody>
+                  {gen.cases.map((c) => <tr><td class="mono small">{c.id}</td><td>{c.title}</td><td>{KIND[c.kind]}</td></tr>)}
+                </tbody>
+              </table>
+            </div>
+            <p class="small after"><a href={`${GITHUB_REPO}/blob/main/${v.file}`}>All cases with inputs and expected values on GitHub</a></p>
+          </>
+        ) : (
+          <p class="measure after">{published.length} of them {published.length === 1 ? 'is' : 'are'} published above. The rest of the suite is not public. If a result looks wrong, <a href={`${GITHUB_REPO}/issues/new/choose`}>report it</a>: confirmed errors are fixed and listed in the <a href="/errata/">errata log</a>.</p>
+        )}
+      </section>
+
+      <section id="sources">
+        <h2><span class="n">{n('sources')}</span>Sources</h2>
+        <div class="scroll">
+          <table class="t">
+            <thead><tr><th scope="col" style="width:46%">Source</th><th scope="col" style="width:16%">Status</th><th scope="col">How it is used</th></tr></thead>
+            <tbody>
+              {sources.map((s) => (
+                <tr>
+                  <td>{s.url ? <a href={s.url}>{s.title}</a> : s.title}{(s.publisher || s.year) && <span class="small block">{[s.publisher, s.year].filter(Boolean).join(', ')}</span>}</td>
+                  <td>{LICENSE[s.license_status] ?? s.license_status}</td>
+                  <td>{s.note ?? '–'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="call">
+        <h2><span class="n">{n('call')}</span>Call it</h2>
+        <p class="measure">From an AI assistant connected to {open ? 'a CalcBasis MCP server' : 'the hosted CalcBasis MCP server'}, with the inputs of the {open ? 'worked example' : 'published case'}:</p>
+        <pre class="code">{call}</pre>
+        {open
+          ? <p class="small after">There is no calculator on this page. The engine runs from source today; see the <a href={`${GITHUB_REPO}#readme`}>repository</a> for how to connect.</p>
+          : <p class="small after">This calculation cannot be run from the open-source code. The hosted service is not open to the public yet.</p>}
+      </section>
+
+      {related.length > 0 && (
+        <section id="related">
+          <h2><span class="n">{n('related')}</span>Related calculations</h2>
+          <ul class="related">
+            {related.map((r) => (
+              <li>
+                <span class="mono small">{shortId(r)}</span>
+                <span>{calcUrl(r) ? <a href={calcUrl(r)}>{r.name}</a> : <>{r.name} <span class="badge">Cloud</span></>}<span class="small block">{firstSentence(r.summary)}</span></span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section id="versions">
+        <h2><span class="n">{n('versions')}</span>Versions and errata</h2>
+        <p class="measure">Available versions: {(calc.available_versions ?? []).join(', ')}. Confirmed errors in released calculations are listed in the <a href="/errata/">errata log</a>. Found a problem? <a href={`${GITHUB_REPO}/issues/new/choose`}>Report it on GitHub</a>.</p>
+      </section>
+
+      <nav class="pager" aria-label={`More in ${group.name}`}>
+        {prev ? <a href={calcUrl(prev)} rel="prev"><span class="label">Previous · {shortId(prev)}</span>{prev.name}</a> : <span />}
+        {next ? <a href={calcUrl(next)} rel="next" class="next"><span class="label">Next · {shortId(next)}</span>{next.name}</a> : <span />}
+        <a class="all" href={groupUrl(domain, calc.group)}>All {siblings.length} calculations in {group.name}</a>
+      </nav>
+    </article>
+
+    <aside class="calc-side">
+      <dl class="facts">
+        <div><dt>ID</dt><dd>{calc.id}</dd></div>
+        <div><dt>Licence</dt><dd>{open ? 'AGPL-3.0' : 'Closed source'}</dd></div>
+        <div><dt>Version</dt><dd>{calc.version}</dd></div>
+        <div><dt>Cases</dt><dd>{v.cases}</dd></div>
+        <div><dt>Updated</dt><dd><time datetime={calc.updated}>{date(calc.updated)}</time></dd></div>
+      </dl>
+      <nav aria-label="On this page">
+        <p class="label">On this page</p>
+        <ol>{sections.map(([k, name]) => <li><a href={`#${k}`}>{name}</a></li>)}</ol>
+      </nav>
+    </aside>
+  </div>
+</Base>

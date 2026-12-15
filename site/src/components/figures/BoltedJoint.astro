@@ -1,0 +1,47 @@
+---
+/** Section through a bolted joint. Slots: d, P, d_w, d_h, mu_th, mu_b, T, F. `cone` draws the pressure cones in the clamped parts. */
+import Defs from './Defs.astro';
+import Sym from './Sym.astro';
+interface Props { labels: Record<string, string>; cone?: boolean }
+const { labels: l, cone } = Astro.props;
+const threads = Array.from({ length: 11 }, (_, i) => 204 + i * 12);
+---
+<svg class="fig" viewBox="0 0 440 384" role="img" aria-label="Section through a bolted joint: a bolt with head and nut clamping two plates, with the dimensions, friction surfaces and loads used in this calculation.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">
+    <rect x="60" y="100" width="320" height="80" fill="url(#hatch)" />
+    <rect x="60" y="180" width="320" height="80" fill="url(#hatch)" />
+    {cone && <path d="M170 100 L124 180 L170 260 L270 260 L316 180 L270 100 z" fill="#b93a0a" fill-opacity="0.10" stroke="#b93a0a" stroke-dasharray="6 4" />}
+    <rect x="190" y="100" width="60" height="160" fill="#f3f5f4" stroke-width="1" />
+    <rect x="195" y="100" width="50" height="232" fill="#ffffff" />
+    {threads.map((y) => <line x1="195" y1={y + 6} x2="245" y2={y} stroke-width="1" />)}
+    <rect x="170" y="60" width="100" height="40" fill="#ffffff" />
+    <rect x="170" y="260" width="100" height="40" fill="#ffffff" />
+  </g>
+  <line x1="220" y1="14" x2="220" y2="372" stroke="#56666e" stroke-width="1" stroke-dasharray="14 4 2 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.d_w && <><line x1="170" y1="44" x2="270" y2="44" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="170" y1="38" x2="170" y2="58" /><line x1="270" y1="38" x2="270" y2="58" /></>}
+    {l.d_h && <><line x1="150" y1="140" x2="189" y2="140" marker-end="url(#ah)" /><line x1="290" y1="140" x2="251" y2="140" marker-end="url(#ah)" /></>}
+    {l.d && <><line x1="195" y1="336" x2="195" y2="362" /><line x1="245" y1="336" x2="245" y2="362" /><line x1="195" y1="356" x2="245" y2="356" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.P && <><line x1="256" y1="306" x2="256" y2="318" /><line x1="250" y1="306" x2="262" y2="306" /><line x1="250" y1="318" x2="262" y2="318" /></>}
+    {l.mu_b && <line x1="100" y1="84" x2="172" y2="99" marker-end="url(#ah)" />}
+    {l.mu_th && <line x1="104" y1="318" x2="194" y2="284" marker-end="url(#ah)" />}
+  </g>
+  {l.d_h && <rect x="292" y="124" width="34" height="28" fill="#ffffff" />}
+  <g class="sym">
+    <Sym s={l.d_w} x={280} y={49} />
+    <Sym s={l.d_h} x={296} y={145} />
+    <Sym s={l.d} x={254} y={362} />
+    <Sym s={l.P} x={268} y={319} />
+    <Sym s={l.mu_b} x={96} y={86} anchor="end" />
+    <Sym s={l.mu_th} x={100} y={326} anchor="end" />
+  </g>
+  <g stroke="#b93a0a" stroke-width="2.5" fill="none">
+    {l.F && <><line x1="345" y1="48" x2="345" y2="97" marker-end="url(#af)" /><line x1="345" y1="312" x2="345" y2="263" marker-end="url(#af)" /></>}
+    {l.T && <path d="M196 26 A 26 9 0 1 1 244 26" marker-end="url(#af)" />}
+  </g>
+  <g class="sym load">
+    <Sym s={l.F} x={354} y={76} /><Sym s={l.F} x={354} y={296} />
+    <Sym s={l.T} x={186} y={30} anchor="end" />
+  </g>
+</svg>

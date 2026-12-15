@@ -4,11 +4,23 @@ on:
   pull_request:
     paths:
       - 'site/**'
+      - 'catalog.json'
+      - 'ERRATA.md'
+      - 'packages/**'
+      - 'validation/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
       - '.github/workflows/site.yml'
   push:
     branches: [main]
     paths:
       - 'site/**'
+      - 'catalog.json'
+      - 'ERRATA.md'
+      - 'packages/**'
+      - 'validation/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
       - '.github/workflows/site.yml'
   workflow_dispatch:
 
@@ -36,6 +48,8 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: site/package-lock.json
+      # The build runs the engine to compute the worked examples shown on the pages.
+      - uses: astral-sh/setup-uv@v6
       - run: npm ci
       - run: npm run build
       - name: Check the deploy without uploading

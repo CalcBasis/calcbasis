@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/calc/Crumbs.astro';
+import CalcTable from '../../components/calc/CalcTable.astro';
+import { GITHUB_REPO } from '../../i18n';
+import { calculations, groups, DOMAINS, domains, groupsOf, inGroup, groupUrl, isOpen } from '../../lib/catalog';
+
+const open = calculations.filter(isOpen);
+const cases = open.reduce((a, c) => a + (c.verification?.cases ?? 0), 0);
+const description = 'Every calculation CalcBasis offers, with its formulas, limits, sources and verification cases. Open-source and cloud-only calculations are both listed.';
+---
+<Base title="Engineering calculations: formulas and sources | CalcBasis" description={description} path="/calculations/" graph={[]}>
+  <Crumbs items={[{ name: 'Calculations' }]} />
+  <h1 class="calc-title">Calculations</h1>
+  <p class="calc-lead">Every calculation CalcBasis offers, with its formulas, limits, sources and verification cases. Closed-source calculations are listed too: what they do and what they are based on is public even where the code is not.</p>
+  <ul class="stats">
+    <li><b>{calculations.length}</b><span>calculations</span></li>
+    <li><b>{open.length}</b><span>open source</span></li>
+    <li><b>{calculations.length - open.length}</b><span>cloud only</span></li>
+    <li><b>{cases}</b><span>verification cases</span></li>
+  </ul>
+  <p class="measure soft after">Formulas, sources and verification cases are public so that anyone can check them. If something looks wrong, <a href={`${GITHUB_REPO}/issues/new/choose`}>report it on GitHub</a>; confirmed errors are fixed and listed in the <a href="/errata/">errata log</a>.</p>
+  <section class="list-section">
+    <h2 class="h-small">How to read a calculation page</h2>
+    <dl class="guide">
+      <div><dt>Formulas and symbols</dt><dd>The equations the engine evaluates, typeset, with every symbol tied to a named input or output and its unit. Where a drawing helps, a figure shows what each dimension means.</dd></div>
+      <div><dt>Scope and limits</dt><dd>The assumptions behind the method, where it stops being valid, and the checks the engine runs on the inputs. A check either rejects the input or returns the result with a warning.</dd></div>
+      <div><dt>Worked example</dt><dd>One verification case with its inputs and results. For open-source calculations the numbers are computed by the engine each time this site is built. For closed-source calculations the published reference values are shown.</dd></div>
+      <div><dt>Verification and sources</dt><dd>The cases that run on every change to the code, and the standards, handbooks and papers the method comes from, with a note on how each is used.</dd></div>
+      <div><dt>Open and cloud</dt><dd>Open calculations are AGPL-3.0 source code in the public repository and can be self-hosted. Cloud calculations are closed source and run only on the hosted service; their formulas, limits and sources are still published here.</dd></div>
+    </dl>
+  </section>
+  {domains().map((domain) => groupsOf(domain).map((g) => (
+    <section class="list-section">
+      <h2 class="h-small"><a href={`/calculations/${domain}/`}>{DOMAINS[domain].name}</a> · <a href={groupUrl(domain, g)}>{groups[g].name}</a></h2>
+      <p class="measure soft">{groups[g].description}</p>
+      <CalcTable items={inGroup(domain, g)} />
+    </section>
+  )))}
+</Base>

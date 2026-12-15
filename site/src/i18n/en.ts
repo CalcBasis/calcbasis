@@ -5,7 +5,7 @@ export default {
     description:
       'CalcBasis is an open-source engineering calculation engine with an MCP server. Results carry units, validity checks and cited sources. Early development.',
   },
-  nav: { checks: 'Checks', scope: 'Scope', open: 'Open core', github: 'GitHub' },
+  nav: { calculations: 'Calculations', checks: 'Checks', errata: 'Errata', github: 'GitHub' },
   hero: {
     status: 'Status: early development · no release yet',
     title: 'Engineering calculations an AI agent can show its work for.',
@@ -46,9 +46,11 @@ export default {
   },
   scope: {
     title: 'Starting with mechanical engineering and manufacturing',
+    link: (n: number, name: string) => `${n} calculations: ${name}`,
+    all: (n: number) => `Browse all ${n} calculations`,
     items: [
-      { icon: 'bolt', title: 'Threaded fasteners', text: 'Thread geometry, torque–preload and bolt stress are implemented and run against verification cases. Not released yet.' },
-      { icon: 'weld', title: 'Welds', text: 'Fillet and butt weld strength checks. Next in line.' },
+      { icon: 'bolt', title: 'Threaded fasteners', text: 'Thread geometry, torque–preload and bolt stress are implemented and run against verification cases. Not released yet.', group: 'bolted-joints' },
+      { icon: 'weld', title: 'Welds', text: 'Fillet and butt weld strength, weld groups and preheat are implemented and run against verification cases. Not released yet.', group: 'welds' },
       { icon: 'pipe', title: 'Piping', text: 'Planned after fasteners and welds.' },
     ],
   },
@@ -78,7 +80,7 @@ export default {
     github: 'GitHub',
     contact: 'Contact',
     disclaimer:
-      'Results are for reference only and must be reviewed by a qualified engineer. CalcBasis provides no engineering certification or sign-off. The calculations have not yet been reviewed by an independent engineer.',
+      'Results are for reference only and must be reviewed by a qualified engineer. CalcBasis provides no engineering certification or sign-off. Formulas, sources and verification cases are public so that anyone can check them. Found an error? Report it on GitHub.',
   },
   notFound: { title: 'Page not found', text: 'This page does not exist.', home: 'Back to the home page' },
 } as const;

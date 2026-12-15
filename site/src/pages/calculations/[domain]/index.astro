@@ -1,0 +1,37 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Crumbs from '../../../components/calc/Crumbs.astro';
+import CalcTable from '../../../components/calc/CalcTable.astro';
+import { groups, DOMAINS, domains, groupsOf, inGroup, groupUrl } from '../../../lib/catalog';
+
+export function getStaticPaths() {
+  return domains().map((domain) => ({ params: { domain } }));
+}
+const domain = Astro.params.domain!;
+const d = DOMAINS[domain];
+const site = Astro.site!;
+const path = `/calculations/${domain}/`;
+const graph = [{
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { name: 'Calculations', item: new URL('/calculations/', site).href },
+    { name: d.name, item: new URL(path, site).href },
+  ].map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })),
+}];
+---
+<Base title={`${d.name} engineering calculations | CalcBasis`} description={d.intro} path={path} graph={graph}>
+  <Crumbs items={[{ name: 'Calculations', href: '/calculations/' }, { name: d.name }]} />
+  <h1 class="calc-title">{d.name}</h1>
+  <p class="calc-lead">{d.intro}</p>
+  <div class="two">
+    <div><p class="label">Covers</p><ul class="list">{d.scope.map((s) => <li>{s}</li>)}</ul></div>
+    <div><p class="label">Does not cover</p><ul class="list">{d.notCovered.map((s) => <li>{s}</li>)}</ul></div>
+  </div>
+  {groupsOf(domain).map((g) => (
+    <section class="list-section">
+      <h2 class="h-small"><a href={groupUrl(domain, g)}>{groups[g].name}</a></h2>
+      <p class="measure soft">{groups[g].description}</p>
+      <CalcTable items={inGroup(domain, g)} />
+    </section>
+  ))}
+</Base>

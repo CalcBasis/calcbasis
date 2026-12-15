@@ -1,0 +1,110 @@
+"""Write the data the website is built from that is not already in catalog.json.
+
+For every open-source calculation this lists its verification cases and runs the
+featured case through the engine, so the numbers on a calculation page are the
+engine's own. It also parses ERRATA.md and writes short-id redirects.
+
+Run from the repository root:  uv run python site/scripts/export_site_data.py
+Output (not committed):         site/src/data/generated.json, site/public/_redirects
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+import calcbasis_mechanical  # noqa: F401  (registers the pack)
+from calcbasis import api, validation
+
+ROOT = Path(__file__).resolve().parents[2]
+SITE = ROOT / "site"
+
+
+def run_featured(case: validation.Case) -> dict:
+    data = case.data
+    result = api.run_calculation(
+        case.calculation,
+        data.get("inputs", {}),
+        output_units=data.get("output_units"),
+        calculation_version=data.get("calculation_version"),
+    )
+    outcome = validation.run_case(case)
+    if result["status"] != "ok" or not outcome.passed:
+        raise SystemExit(f"featured case {case.id} does not pass: {outcome.messages}")
+    return {
+        "id": case.id,
+        "title": case.title,
+        "kind": case.kind,
+        "source": " ".join(str(data.get("source", "")).split()),
+        "inputs": result["inputs"],
+        "defaults_used": result.get("defaults_used", []),
+        "results": result["results"],
+        "intermediates": result["intermediates"],
+        "warnings": result.get("warnings", []),
+        "expected": (data.get("expect") or {}).get("results") or {},
+    }
+
+
+def errata() -> list[dict]:
+    rows = []
+    for line in (ROOT / "ERRATA.md").read_text(encoding="utf-8").splitlines():
+        if not line.startswith("| E-"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) < 8:
+            continue
+        keys = ["id", "date", "calculation", "affected", "fixed_in", "description", "effect", "reported_by"]
+        rows.append(dict(zip(keys, cells, strict=False)))
+    return rows
+
+
+def main() -> int:
+    catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+    cases = validation.load_cases(ROOT / "validation")
+    by_calc: dict[str, list[validation.Case]] = {}
+    for case in cases:
+        by_calc.setdefault(case.calculation, []).append(case)
+
+    # Closed calculations get a read-only page when their public description has been exported.
+    closed_file = SITE / "src" / "data" / "closed-catalog.json"
+    closed_pages = {c["id"] for c in json.loads(closed_file.read_text(encoding="utf-8"))["calculations"]}
+
+    out: dict[str, dict] = {}
+    redirects: list[str] = []
+    for calc in catalog["calculations"]:
+        domain, short = calc["id"].split("/")
+        short_slug = short.lower()
+        has_page = calc["availability"] == "available" or calc["id"] in closed_pages
+        if has_page and calc["slug"] != short_slug:
+            redirects.append(f"/calculations/{domain}/{short_slug}/ /calculations/{domain}/{calc['slug']}/ 301")
+        if calc["availability"] != "available":
+            continue
+        mine = by_calc.get(calc["id"], [])
+        featured = next((c for c in mine if c.id == calc.get("featured_case")), None)
+        if featured is None:
+            raise SystemExit(f"{calc['id']}: featured_case {calc.get('featured_case')!r} not found")
+        out[calc["id"]] = {
+            "cases": [
+                {
+                    "id": c.id,
+                    "title": c.title or re.sub(r"[_-]", " ", str(c.data.get("expect_error", ""))),
+                    "kind": c.kind,
+                }
+                for c in mine
+            ],
+            "featured": run_featured(featured),
+        }
+
+    (SITE / "src" / "data").mkdir(parents=True, exist_ok=True)
+    (SITE / "src" / "data" / "generated.json").write_text(
+        json.dumps({"calculations": out, "errata": errata()}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
+    (SITE / "public" / "_redirects").write_text("\n".join(redirects) + "\n", encoding="utf-8")
+    print(f"site data: {len(out)} calculations, {len(redirects)} redirects")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

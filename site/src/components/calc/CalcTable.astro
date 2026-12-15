@@ -1,0 +1,23 @@
+---
+import { type Calculation, shortId, calcUrl, isOpen } from '../../lib/catalog';
+interface Props { items: Calculation[] }
+const { items } = Astro.props;
+---
+<div class="scroll">
+  <table class="t">
+    <thead>
+      <tr><th scope="col" style="width:13%">ID</th><th scope="col">Calculation</th><th scope="col" style="width:12%">Tier</th><th scope="col" style="width:11%">Version</th><th scope="col" style="width:10%">Cases</th></tr>
+    </thead>
+    <tbody>
+      {items.map((c) => (
+        <tr>
+          <td class="mono small">{shortId(c)}</td>
+          <td>{calcUrl(c) ? <a href={calcUrl(c)}>{c.name}</a> : c.name}</td>
+          <td><span class:list={['badge', { solid: isOpen(c) }]}>{isOpen(c) ? 'Open' : 'Cloud'}</span></td>
+          <td class="mono small">{c.version ?? '–'}</td>
+          <td class="mono small">{c.verification?.cases ?? '–'}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

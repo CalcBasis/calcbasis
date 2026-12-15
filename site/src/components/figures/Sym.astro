@@ -1,0 +1,8 @@
+---
+/** One symbol label inside a figure: "d_w" is drawn as an italic d with an upright subscript w. */
+interface Props { s?: string; x: number; y: number; anchor?: 'start' | 'middle' | 'end' }
+const { s, x, y, anchor = 'start' } = Astro.props;
+const [base, ...rest] = (s ?? '').split('_');
+const sub = rest.join('_');
+---
+{s && <text x={x} y={y} text-anchor={anchor}>{base}{sub && <tspan class="sub" dy="5">{sub}</tspan>}</text>}
