@@ -102,6 +102,9 @@ SYMBOLS = {
     "P_Tp": r"P_{T,p}",
     "T_min": r"T_{\min}",
     "SE": r"SE",
+    "Δϖ": r"\Delta\varpi",
+    "Fr_max": r"Fr_{max}",
+    "p_at": r"p_{at}",
     "N_2/N_1": r"N_2/N_1",
     "Q_BEP": r"Q_{BEP}",
     "ΔV": r"\Delta V",
@@ -1772,6 +1775,22 @@ PIPING = {
             r"p_{allow} = \frac{\min(p_{cr},\,p_y)}{SF}",
         ],
     },
+    "mechanical/P-228": {
+        "group": "pressure-design",
+        "slug": "p-228-pneumatic-test-energy",
+        "guidance": (
+            "Use this when a line or vessel is to be tested with air or nitrogen instead of water: it gives "
+            "the energy stored in the gas, its TNT equivalent and the distances to keep people back. Split the "
+            "system into smaller test sections if the energy is high. The site procedure and the governing "
+            "code decide the actual exclusion zone."
+        ),
+        "formulas_latex": [
+            r"E = \frac{1}{k - 1}\,p_{at}\,V\left(1 - \left(\frac{p_a}{p_{at}}\right)^{(k - 1)/k}\right)",
+            r"\mathrm{TNT} = \frac{E}{4.26692\ \mathrm{MJ/kg}}",
+            r"R = R_{scaled}\,\mathrm{TNT}^{1/3}",
+            r"V = \frac{\pi}{4}\,d^2\cdot 8\,d \quad \text{(piping, single failure)}",
+        ],
+    },
     "mechanical/P-231": {
         "group": "pressure-design",
         "slug": "p-231-fill-pressurizing-volume",
@@ -1883,6 +1902,22 @@ PIPING = {
             r"Q = v\,A",
         ],
     },
+    "mechanical/P-316": {
+        "group": "liquid-flow",
+        "slug": "p-316-restriction-orifice",
+        "guidance": (
+            "Use this to size a restriction orifice that takes a set pressure drop at a given liquid flow, or "
+            "to find the drop of an existing plate: minimum-flow bypasses, flow balancing, pressure letdown. "
+            "The result is the permanent loss, not the larger differential read across the plate. Check "
+            "cavitation separately when the drop is a large part of the upstream pressure."
+        ),
+        "formulas_latex": [
+            r"\beta = \frac{d_o}{d}",
+            r"\Delta p = \frac{\rho}{2}\,(1 - \beta^4)\left(\frac{Q}{C\,A_o}\right)^2",
+            r"\Delta\varpi = \Delta p\,\frac{\sqrt{1 - \beta^4\,(1 - C^2)} - C\,\beta^2}{\sqrt{1 - \beta^4\,(1 - C^2)} + C\,\beta^2}",
+            r"K = \frac{\Delta\varpi}{\rho\,v^2/2}",
+        ],
+    },
     "mechanical/P-321": {
         "group": "liquid-flow",
         "slug": "p-321-series-parallel-pipes",
@@ -1957,6 +1992,22 @@ PIPING = {
             r"\text{rectangle: } A = a\,b,\quad P = 2\,(a + b)",
             r"\text{annulus: } A = \frac{\pi}{4}\left(D_o^2 - D_i^2\right),\quad P = \pi\,(D_o + D_i),\quad D_h = D_o - D_i",
             r"v = \frac{Q}{A}",
+        ],
+    },
+    "mechanical/P-330": {
+        "group": "liquid-flow",
+        "slug": "p-330-self-venting-flow",
+        "guidance": (
+            "Use this for lines that drain by gravity with gas above the liquid: tank overflows, vessel drains, "
+            "column side draws, condensate drains. A self-venting line runs partly full and lets gas pass "
+            "back up, so it does not gulp or siphon. Give the flow to get the minimum bore, or add the bore "
+            "to check an existing line."
+        ),
+        "formulas_latex": [
+            r"Fr = \frac{v}{\sqrt{g\,d}},\quad v = \frac{4\,Q}{\pi\,d^2}",
+            r"Fr < Fr_{max}",
+            r"d_{min} = \left(\frac{4\,Q}{\pi\,Fr_{max}\,\sqrt{g}}\right)^{0.4}",
+            r"Q_{max} = Fr_{max}\,\sqrt{g\,d}\;\frac{\pi}{4}\,d^2",
         ],
     },
     "mechanical/P-335": {

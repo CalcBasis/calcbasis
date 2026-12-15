@@ -1,0 +1,58 @@
+calculation: mechanical/P-228
+cases:
+  - id: P-228-V1
+    title: 10 m³ of air at 1100 kPa gauge
+    kind: hand_calculation
+    source: >-
+      p_at = 1100 + 101.325 = 1201.325 kPa, k = 1.4. E = p_at·V/(k − 1)·(1 − (p_a/p_at)^((k−1)/k))
+      = 1 201 325 x 10/0.4 x (1 − 0.0843444^0.285714) = 15.2162 MJ. TNT = 15.2162e6/4 266 920 = 3.56607 kg.
+      R = 20 x 3.56607^(1/3) = 30.556 m; 18.333 m and 9.167 m for scaled distances 12 and 6.
+    inputs:
+      test_pressure: {value: 1100, unit: kPa}
+      volume: {value: 10, unit: m**3}
+    expect:
+      no_warnings: true
+      results:
+        stored_energy: {value: 15.2162, unit: MJ, rel_tol: 1.0e-5}
+        tnt_equivalent: {value: 3.56607, unit: kg, rel_tol: 1.0e-5}
+        safe_distance: {value: 30.5558, unit: m, rel_tol: 1.0e-5}
+        distance_scaled_12: {value: 18.3335, unit: m, rel_tol: 1.0e-5}
+        distance_scaled_6: {value: 9.16674, unit: m, rel_tol: 1.0e-5}
+  - id: P-228-V2
+    title: Piping by diameter, volume of eight diameters
+    kind: hand_calculation
+    source: >-
+      d = 303.2 mm: V = 8·d·π·d²/4 = 2π·d³ = 0.175133 m³. Same pressure as V1: E = 0.266485 MJ,
+      TNT = 0.0624537 kg, R = 20 x 0.0624537^(1/3) = 7.935 m.
+    inputs:
+      test_pressure: {value: 1100, unit: kPa}
+      inside_diameter: {value: 303.2, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        stored_energy: {value: 0.266485, unit: MJ, rel_tol: 1.0e-5}
+        tnt_equivalent: {value: 0.0624537, unit: kg, rel_tol: 1.0e-5}
+        safe_distance: {value: 7.93504, unit: m, rel_tol: 1.0e-5}
+  - id: P-228-B1
+    title: Stored energy above 271 MJ
+    kind: boundary
+    source: >-
+      50 m³ at 5000 kPa gauge: p_at = 5101.325 kPa, E = 5 101 325 x 50/0.4 x (1 − 0.0198625^0.285714)
+      = 429.544 MJ, TNT = 100.668 kg, R = 93.038 m. Above the 271 MJ at which a pneumatic test needs a
+      formal hazard review; the warning is expected.
+    inputs:
+      test_pressure: {value: 5000, unit: kPa}
+      volume: {value: 50, unit: m**3}
+    expect:
+      warnings: [energy_above_recommended_limit]
+      results:
+        stored_energy: {value: 429.544, unit: MJ, rel_tol: 1.0e-5}
+        tnt_equivalent: {value: 100.668, unit: kg, rel_tol: 1.0e-5}
+        safe_distance: {value: 93.0382, unit: m, rel_tol: 1.0e-5}
+  - id: P-228-R1
+    title: Neither volume nor diameter given
+    kind: reject
+    source: The stored energy needs a volume; nothing is assumed.
+    inputs:
+      test_pressure: {value: 5000, unit: kPa}
+    expect_error: missing_input
