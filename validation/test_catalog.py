@@ -344,6 +344,8 @@ def test_published_slugs_never_change():
         "mechanical/P-913": "p-913-relief-inlet-loss",
         "mechanical/P-915": "p-915-relief-reaction-force",
         "mechanical/P-617": "p-617-expansion-joint-forces",
+        "mechanical/P-121": "p-121-plastic-pipe-sdr",
+        "mechanical/P-212": "p-212-bend-thinning-flattening",
         "mechanical/P-427": "p-427-horizontal-flow-regime",
         "mechanical/P-410": "p-410-low-pressure-gas-flow",
         "mechanical/P-411": "p-411-compressed-air-pipe",

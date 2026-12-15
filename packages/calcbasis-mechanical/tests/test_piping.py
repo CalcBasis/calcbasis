@@ -3496,3 +3496,37 @@ def test_p427_every_regime_has_a_code_and_a_note():
         assert any(w["code"] == "flow_regime" for w in result["warnings"])
         seen.add(_values(result)["regime_code"])
     assert seen == {1.0, 2.0, 4.0, 5.0, 6.0}
+
+
+@pytest.mark.parametrize(("sdr", "pn"), [(7.4, 25.0), (11, 16.0), (17, 10.0), (26, 6.4), (41, 4.0)])
+def test_p121_pe100_water_classes(sdr, pn):
+    result = api.run_calculation(
+        "mechanical/P-121",
+        {"outside_diameter": "110 mm", "sdr": sdr, "minimum_required_strength": "10 MPa", "design_coefficient": 1.25},
+    )
+    values = _values(result)
+    assert values["pressure_rating"] == pytest.approx(pn, rel=1e-9)
+    # Hoop stress at the mean diameter under PN equals the design stress.
+    wall = values["wall_thickness"]
+    assert values["pressure_rating"] / 10 * (110 - wall) / (2 * wall) == pytest.approx(8.0)
+
+
+def test_p212_allowance_table_and_geometry():
+    from calcbasis_mechanical.piping.p212_bend_thinning_ovality import allowance_factor
+
+    assert allowance_factor(2.99) is None
+    assert [allowance_factor(r) for r in (3, 4, 5, 6, 10)] == pytest.approx([1.25, 1.14, 1.08, 1.06, 1.06])
+    assert allowance_factor(3.5) == pytest.approx(1.195)
+    assert allowance_factor(5.5) == pytest.approx(1.07)
+    base = {"outside_diameter": "168.3 mm", "wall_thickness": "7.11 mm", "bend_radius": "841.5 mm"}
+    values = _values(api.run_calculation("mechanical/P-212", base))
+    # Extrados and intrados change in inverse proportion to their arc lengths.
+    assert values["extrados_thickness"] * (841.5 + 84.15) == pytest.approx(7.11 * 841.5)
+    assert values["intrados_thickness"] * (841.5 - 84.15) == pytest.approx(7.11 * 841.5)
+    # Starting from T_geo leaves exactly the required thickness.
+    required = 5.0
+    geo = _values(api.run_calculation("mechanical/P-212", {**base, "required_thickness": f"{required} mm"}))
+    again = _values(
+        api.run_calculation("mechanical/P-212", {**base, "wall_thickness": f"{geo['starting_thickness_geometric']} mm"})
+    )
+    assert again["extrados_thickness"] == pytest.approx(required)

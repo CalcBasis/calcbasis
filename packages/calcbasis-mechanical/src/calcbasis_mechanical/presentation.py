@@ -2209,6 +2209,22 @@ PIPING = {
             r"P_r(T) = P_i + (P_{i+1} - P_i)\,\frac{T - T_i}{T_{i+1} - T_i}",
         ],
     },
+    "mechanical/P-121": {
+        "group": "pipe-data",
+        "slug": "p-121-plastic-pipe-sdr",
+        "guidance": (
+            "Use this for polyethylene, PVC and other thermoplastic pressure pipe sold by outside diameter and "
+            "SDR: it gives the wall, the bore for hydraulic calculations and the pressure class at 20 °C. "
+            "Take MRS from the material designation and the design coefficient from the product standard for "
+            "the fluid; derate for temperature separately."
+        ),
+        "formulas_latex": [
+            r"e_n = \frac{d_n}{SDR},\quad d_i = d_n - 2\,e_n",
+            r"S = \frac{SDR - 1}{2}",
+            r"\sigma_s = \frac{MRS}{C}",
+            r"PN = \frac{10\,\sigma_s}{S} = \frac{20\,MRS}{C\,(SDR - 1)}",
+        ],
+    },
     "mechanical/P-122": {
         "group": "pipe-data",
         "slug": "p-122-water-properties",
@@ -3973,6 +3989,23 @@ PIPING = {
             r"F_p = p\,A_e",
             r"F_s = k\,x",
             r"F = F_p + F_s",
+        ],
+    },
+    "mechanical/P-212": {
+        "group": "pressure-design",
+        "slug": "p-212-bend-thinning-flattening",
+        "guidance": (
+            "Use this when ordering pipe that will be bent, to choose a wall that still meets the required "
+            "thickness at the outside of the bend, and to check a finished bend's measured flattening. The "
+            "thinning is an estimate; accept the bend on measured thickness."
+        ),
+        "formulas_latex": [
+            r"t_{ext} = \frac{T\,R}{R + D/2},\quad \text{thinning} = 100\left(1 - \frac{t_{ext}}{T}\right)",
+            r"t_{int} = \frac{T\,R}{R - D/2}",
+            r"T_{geo} = t_m\,\frac{R + D/2}{R}",
+            r"T_{rec} = k\,t_m,\quad k = 1.25,\ 1.14,\ 1.08,\ 1.06 \text{ at } R/D = 3,\ 4,\ 5,\ \ge 6",
+            r"\text{flattening} = 100\,\frac{D_{\max} - D_{\min}}{D} \le 8\,\% \text{ (internal)},\ 3\,\% \text{ (external)}",
+            r"u = 200\,\frac{D_{\max} - D_{\min}}{D_{\max} + D_{\min}}",
         ],
     },
     "mechanical/P-213": {
