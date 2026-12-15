@@ -1,0 +1,82 @@
+calculation: mechanical/P-204
+cases:
+  - id: P-204-V1
+    title: NPS 20 X52 crude oil line at 10 MPa
+    kind: hand_calculation
+    source: "S = 0.72 x 1 x 359 = 258.48 MPa. t = 10 x 508/(2 x 258.48) = 5080/516.96 = 9.8267 mm."
+    inputs:
+      outside_diameter: {value: 508, unit: mm}
+      specified_minimum_yield_strength: {value: 359, unit: MPa}
+      joint_factor: 1.0
+      allowance: {value: 0, unit: mm}
+      design_pressure: {value: 10, unit: MPa}
+    expect:
+      results:
+        allowable_stress: {value: 258.48, unit: MPa, rel_tol: 1.0e-9}
+        nominal_thickness: {value: 9.8267, unit: mm, rel_tol: 1.0e-4}
+  - id: P-204-V2
+    title: Design pressure of a 9.53 mm wall with 1 mm corrosion allowance
+    kind: hand_calculation
+    source: "t = 9.53 - 1 = 8.53 mm. P = 2 x 258.48 x 8.53/508 = 4409.67/508 = 8.6805 MPa."
+    inputs:
+      outside_diameter: {value: 508, unit: mm}
+      specified_minimum_yield_strength: {value: 359, unit: MPa}
+      joint_factor: 1.0
+      allowance: {value: 1, unit: mm}
+      nominal_thickness: {value: 9.53, unit: mm}
+    expect:
+      results:
+        pressure_design_thickness: {value: 8.53, unit: mm, rel_tol: 1.0e-9}
+        design_pressure: {value: 8.6805, unit: MPa, rel_tol: 1.0e-4}
+  - id: P-204-V3
+    title: US customary units
+    kind: hand_calculation
+    source: >-
+      NPS 12 (12.75 in) X42, 0.250 in wall: S = 0.72 x 42,000 = 30,240 psi.
+      P = 2 x 30,240 x 0.250/12.75 = 15,120/12.75 = 1185.9 psi.
+    inputs:
+      outside_diameter: {value: 12.75, unit: inch}
+      specified_minimum_yield_strength: {value: 42000, unit: psi}
+      joint_factor: 1.0
+      allowance: {value: 0, unit: inch}
+      nominal_thickness: {value: 0.250, unit: inch}
+    expect:
+      results:
+        design_pressure: {value: 1185.9, unit: psi, rel_tol: 1.0e-4}
+  - id: P-204-B1
+    title: Small heavy pipe, D/t below 20
+    kind: boundary
+    source: >-
+      NPS 2 schedule 40 grade B: S = 0.72 x 241 = 173.52 MPa. P = 2 x 173.52 x 3.91/60.3 = 22.503 MPa.
+      D/t = 15.4.
+    inputs:
+      outside_diameter: {value: 60.3, unit: mm}
+      specified_minimum_yield_strength: {value: 241, unit: MPa}
+      joint_factor: 1.0
+      allowance: {value: 0, unit: mm}
+      nominal_thickness: {value: 3.91, unit: mm}
+    expect:
+      warnings: [low_diameter_to_thickness]
+      results:
+        design_pressure: {value: 22.503, unit: MPa, rel_tol: 1.0e-4}
+  - id: P-204-R1
+    title: Neither pressure nor thickness given
+    kind: reject
+    source: "One of the two must be given; the other is the result."
+    inputs:
+      outside_diameter: {value: 508, unit: mm}
+      specified_minimum_yield_strength: {value: 359, unit: MPa}
+      joint_factor: 1.0
+      allowance: {value: 0, unit: mm}
+    expect_error: missing_input
+  - id: P-204-R2
+    title: Allowance larger than the wall
+    kind: reject
+    source: "A 3.91 mm wall with a 4 mm allowance leaves nothing for pressure."
+    inputs:
+      outside_diameter: {value: 60.3, unit: mm}
+      specified_minimum_yield_strength: {value: 241, unit: MPa}
+      joint_factor: 1.0
+      allowance: {value: 4, unit: mm}
+      nominal_thickness: {value: 3.91, unit: mm}
+    expect_error: out_of_scope

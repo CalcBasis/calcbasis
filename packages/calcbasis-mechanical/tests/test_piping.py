@@ -286,3 +286,58 @@ def test_hydrotest_pressure_never_below_one_and_a_half_times_design_without_yiel
         )
         assert 6.0 - 1e-12 <= out["hydrostatic_test_pressure"] <= 6.0 * 6.5 + 1e-12
         assert out["pneumatic_test_pressure"] == pytest.approx(4.4)
+
+
+def test_b311_and_b313_wall_thickness_agree_for_the_same_factors():
+    b313 = _values(api.run_calculation("mechanical/P-201", _B313))
+    b311 = _values(
+        api.run_calculation(
+            "mechanical/P-203",
+            {
+                "design_pressure": "5 MPa",
+                "allowable_stress_se": "138 MPa",
+                "additional_thickness": "3 mm",
+                "outside_diameter": "168.3 mm",
+            },
+        )
+    )
+    assert b311["minimum_required_thickness"] == pytest.approx(b313["minimum_required_thickness"])
+    bore = 168.3 - 2 * b311["minimum_required_thickness"]
+    by_bore = _values(
+        api.run_calculation(
+            "mechanical/P-203",
+            {
+                "design_pressure": "5 MPa",
+                "allowable_stress_se": "138 MPa",
+                "additional_thickness": "3 mm",
+                "inside_diameter": f"{bore} mm",
+            },
+        )
+    )
+    assert by_bore["minimum_required_thickness"] == pytest.approx(b311["minimum_required_thickness"])
+    assert by_bore["outside_diameter"] == pytest.approx(168.3)
+
+
+def test_pipeline_codes_round_trip_and_gas_factor_falls_with_location_class():
+    line = {"outside_diameter": "610 mm", "specified_minimum_yield_strength": "414 MPa", "joint_factor": 1.0}
+    liquid = _values(api.run_calculation("mechanical/P-204", {**line, "allowance": "0 mm", "design_pressure": "9 MPa"}))
+    back = _values(
+        api.run_calculation(
+            "mechanical/P-204", {**line, "allowance": "0 mm", "nominal_thickness": f"{liquid['nominal_thickness']} mm"}
+        )
+    )
+    assert back["design_pressure"] == pytest.approx(9.0)
+    pressures = []
+    for location in ("class_1_division_1", "class_1_division_2", "class_2", "class_3", "class_4"):
+        gas = _values(
+            api.run_calculation(
+                "mechanical/P-205", {**line, "location_class": location, "nominal_thickness": "12.7 mm"}
+            )
+        )
+        pressures.append(gas["design_pressure"])
+    assert pressures == sorted(pressures, reverse=True)
+    # B31.4 and B31.8 class 1 division 2 share the 0.72 factor
+    same = _values(
+        api.run_calculation("mechanical/P-204", {**line, "allowance": "0 mm", "nominal_thickness": "12.7 mm"})
+    )
+    assert same["design_pressure"] == pytest.approx(pressures[1])
