@@ -1,0 +1,22 @@
+---
+// Horizontal bar chart for a note. Values come from the engine runs of the note; the chart only draws them.
+interface Props { title: string; unit: string; items: { label: string; value: number; group?: string }[]; max?: number }
+const { title, unit, items } = Astro.props;
+const max = Astro.props.max ?? Math.max(...items.map((i) => i.value)) * 1.08;
+const row = 34, left = 250, width = 720, bar = width - left - 90;
+const h = items.length * row + 14;
+const fmt = (v: number) => String(Number(v.toPrecision(3))).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+---
+<figure class="note-figure">
+  <svg viewBox={`0 0 ${width} ${h}`} role="img" aria-label={`${title}: ${items.map((i) => `${i.label} ${fmt(i.value)} ${unit}`).join('; ')}`}>
+    <line x1={left} y1="0" x2={left} y2={h - 8} stroke="#14232b" stroke-width="1" />
+    {items.map((it, i) => (
+      <g transform={`translate(0 ${i * row + 6})`}>
+        <text x={left - 12} y="17" text-anchor="end" font-size="14" fill="#14232b">{it.label}</text>
+        <rect x={left} y="3" width={(it.value / max) * bar} height="20" fill={it.group === 'b' ? '#b93a0a' : '#14232b'} />
+        <text x={left + (it.value / max) * bar + 8} y="18" font-size="14" font-family="IBM Plex Mono, ui-monospace, monospace" fill="#14232b">{fmt(it.value)} {unit}</text>
+      </g>
+    ))}
+  </svg>
+  <figcaption>{title}</figcaption>
+</figure>

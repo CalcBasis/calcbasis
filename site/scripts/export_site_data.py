@@ -62,6 +62,27 @@ def errata() -> list[dict]:
     return rows
 
 
+def note_runs() -> dict:
+    """Run the calculations each note quotes (src/content/notes/<slug>.runs.json), so its numbers are the engine's."""
+    out: dict[str, dict] = {}
+    for path in sorted((SITE / "src" / "content" / "notes").glob("*.runs.json")):
+        slug = path.name.removesuffix(".runs.json")
+        out[slug] = {}
+        for name, run in json.loads(path.read_text(encoding="utf-8")).items():
+            result = api.run_calculation(run["calculation"], run["inputs"])
+            if result["status"] != "ok":
+                raise SystemExit(f"note {slug}: run {name!r} failed: {result.get('error')}")
+            out[slug][name] = {
+                "calculation": run["calculation"],
+                "version": result.get("calculation_version"),
+                "inputs": result["inputs"],
+                "results": result["results"],
+                "intermediates": result["intermediates"],
+                "warnings": result.get("warnings", []),
+            }
+    return out
+
+
 def main() -> int:
     catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
     cases = validation.load_cases(ROOT / "validation")
@@ -101,7 +122,9 @@ def main() -> int:
 
     (SITE / "src" / "data").mkdir(parents=True, exist_ok=True)
     (SITE / "src" / "data" / "generated.json").write_text(
-        json.dumps({"calculations": out, "errata": errata()}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+        json.dumps({"calculations": out, "errata": errata(), "notes": note_runs()}, ensure_ascii=False, indent=1)
+        + "\n",
+        encoding="utf-8",
     )
     (SITE / "public" / "_redirects").write_text("\n".join(redirects) + "\n", encoding="utf-8")
     print(f"site data: {len(out)} calculations, {len(redirects)} redirects")

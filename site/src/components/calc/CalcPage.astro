@@ -3,6 +3,7 @@ import 'katex/dist/katex.min.css';
 import Base from '../../layouts/Base.astro';
 import Crumbs from './Crumbs.astro';
 import ChangeRefs from './ChangeRefs.astro';
+import { notes, noteUrl, longDate } from '../../lib/notes';
 import Figure from '../figures/Figure.astro';
 import { FIGURES } from '../../lib/figures';
 import { GITHUB_REPO } from '../../i18n';
@@ -30,6 +31,7 @@ const tolerance = (r: { rel_tol?: number; abs_tol?: number; unit?: string }) => 
 const outDesc = (k: string) => (calc.outputs ?? []).concat(calc.intermediates ?? []).find((p) => p.name === k)?.description ?? k;
 const fig = FIGURES[calc.id];
 const changes = calc.changes ?? [];
+const aboutThis = (await notes()).filter((n) => n.data.calcs.includes(calc.id));
 if (fig) {
   // A figure may only carry symbols that this calculation defines.
   const known = new Set([...(calc.inputs ?? []), ...(calc.outputs ?? [])].map((p) => plainSymbol(p.symbol_latex)).filter(Boolean));
@@ -87,6 +89,7 @@ const sections = [
   ['formulas', 'Formulas'], ['inputs', 'Inputs'], ['outputs', 'Outputs'], ['scope', 'Scope and limits'],
   ['example', open ? 'Worked example' : published.length > 1 ? 'Published cases' : 'Published case'], ['verification', 'Verification'], ['sources', 'Sources'], ['call', 'Call it'],
   ...(related.length ? [['related', 'Related calculations']] : []),
+  ...(aboutThis.length ? [['notes', 'Notes']] : []),
   ['versions', 'Change history'],
 ];
 const n = (key: string) => String(sections.findIndex((s) => s[0] === key) + 1).padStart(2, '0');
@@ -365,6 +368,21 @@ const graph = [
               <li>
                 <span class="mono small">{shortId(r)}</span>
                 <span>{calcUrl(r) ? <a href={calcUrl(r)}>{r.name}</a> : <>{r.name} <span class="badge">Cloud</span></>}<span class="small block">{firstSentence(r.summary)}</span></span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {aboutThis.length > 0 && (
+        <section id="notes">
+          <h2><span class="n">{n('notes')}</span>Notes</h2>
+          <p class="measure">Articles that use this calculation in a worked comparison or explain how it is checked.</p>
+          <ul class="related">
+            {aboutThis.map((x) => (
+              <li>
+                <span class="mono small nowrap">{longDate(x.data.pubDate)}</span>
+                <span><a href={noteUrl(x)}>{x.data.title}</a><span class="small block">{x.data.description}</span></span>
               </li>
             ))}
           </ul>
