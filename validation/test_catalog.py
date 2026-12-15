@@ -242,6 +242,7 @@ def test_published_slugs_never_change():
         "mechanical/P-315": "p-315-control-valve-liquid",
         "mechanical/P-317": "p-317-orifice-flow-meter",
         "mechanical/P-413": "p-413-gas-orifice-flow",
+        "mechanical/P-412": "p-412-control-valve-gas",
         "mechanical/P-330": "p-330-self-venting-flow",
         "mechanical/P-401": "p-401-gas-density-flow",
         "mechanical/P-404": "p-404-speed-of-sound",

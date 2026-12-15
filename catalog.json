@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 147,
+    "available": 148,
     "hosted": 24,
     "planned": 0
   },
@@ -17249,7 +17249,7 @@
       "group": "liquid-flow",
       "slug": "p-315-control-valve-liquid",
       "guidance": "Use this to find the Kv or Cv a control valve needs at one operating point of a liquid service, including the check for choked flow from cavitation or flashing. Give the valve and pipe sizes when the valve is smaller than the line so the reducers are accounted for. Run it at minimum, normal and maximum flow and choose a valve whose rated Kv comfortably exceeds the largest result.",
-      "updated": "2026-12-15T09:52:30+00:00",
+      "updated": "2026-12-15T09:56:36+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -17708,7 +17708,7 @@
       "group": "liquid-flow",
       "slug": "p-317-orifice-flow-meter",
       "guidance": "Use this to turn the differential pressure read across a metering orifice plate into a liquid flow, or to check the range of a plate before it is ordered. Choose the tapping arrangement that is actually installed. For a plate used only to drop pressure, P-316 is simpler; for gases use P-413.",
-      "updated": "2026-12-15T09:52:30+00:00",
+      "updated": "2026-12-15T09:56:36+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -22278,6 +22278,329 @@
       "featured_case": "P-409-V1"
     },
     {
+      "id": "mechanical/P-412",
+      "name": "Control valve sizing for gases",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Required flow coefficient Kv (and Cv) of a control valve for a gas or vapour in turbulent flow: Kv = Q_n/(N9·F_P·p₁·Y)·√(M·T·Z/x), with the expansion factor Y = 1 − x/(3·F_γ·x_TP) and choked flow when x = Δp/p₁ reaches F_γ·x_TP. Reducers on either side of a valve smaller than the line are covered by F_P and x_TP.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass_flow",
+          "description": "Mass flow of gas or vapour through the valve.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ṁ",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "inlet_pressure",
+          "description": "Absolute pressure at the valve inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "outlet_pressure",
+          "description": "Absolute pressure at the valve outlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{2}"
+        },
+        {
+          "name": "temperature",
+          "description": "Gas temperature at flowing conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas (air 28.96, nitrogen 28.01, methane 16.04, steam 18.02, hydrogen 2.016, carbon dioxide 44.01 g/mol). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "compressibility_factor",
+          "description": "Compressibility factor Z at flowing conditions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.2,
+            "soft_max": 1.5,
+            "unit": "1",
+            "reason": "Z of common gases lies between about 0.2 and 1.5; check the value."
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal gas; within about 2 % for air and nitrogen up to 2 MPa at ambient temperature, but natural gas, carbon dioxide and steam near saturation need a real Z",
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "Ratio of specific heats k = cp/cv (isentropic exponent) at flowing conditions: about 1.40 for air, nitrogen and hydrogen, 1.31 for methane, 1.30 for steam and carbon dioxide. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.67,
+            "unit": "1",
+            "reason": "1.67 is the value of a monatomic ideal gas, the highest that occurs."
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "pressure_differential_ratio_factor",
+          "description": "Pressure differential ratio factor x_T of the valve without fittings at choked flow, from the valve maker at the sizing travel. No default: it sets both the expansion factor and the choking point, and it varies widely between valve styles.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_T",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "soft_min": 0.1,
+            "unit": "1",
+            "reason": "published x_T values lie between about 0.1 and 0.85."
+          },
+          "symbol_latex": "x_{T}"
+        },
+        {
+          "name": "valve_size",
+          "description": "Nominal valve size (inside diameter of the valve ends). Give it with both pipe diameters when the valve is smaller than the line.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "inlet_pipe_diameter",
+          "description": "Inside diameter of the upstream pipe.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{1}"
+        },
+        {
+          "name": "outlet_pipe_diameter",
+          "description": "Inside diameter of the downstream pipe.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{2}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "kv",
+          "description": "Required Kv (m³/h of water at 1 bar drop).",
+          "unit": "1",
+          "symbol": "K_v",
+          "symbol_latex": "K_{v}"
+        },
+        {
+          "name": "cv",
+          "description": "Required Cv (US gal/min of water at 1 psi drop), Kv/0.865.",
+          "unit": "1",
+          "symbol": "C_v",
+          "symbol_latex": "C_{v}"
+        },
+        {
+          "name": "expansion_factor",
+          "description": "Expansion factor (2/3 when choked).",
+          "unit": "1",
+          "symbol": "Y",
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "pressure_drop_ratio",
+          "description": "Pressure drop over absolute inlet pressure.",
+          "unit": "1",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "choked_pressure_drop_ratio",
+          "description": "Ratio at which the flow chokes, F_γ·x_TP.",
+          "unit": "1",
+          "symbol": "x_choked",
+          "symbol_latex": "x_{\\mathrm{choked}}"
+        },
+        {
+          "name": "piping_geometry_factor",
+          "description": "Piping geometry factor (1 without reducers).",
+          "unit": "1",
+          "symbol": "F_P",
+          "symbol_latex": "F_{P}"
+        },
+        {
+          "name": "ratio_factor_with_fittings",
+          "description": "x_T corrected for the reducers (x_T without them).",
+          "unit": "1",
+          "symbol": "x_TP",
+          "symbol_latex": "x_{TP}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "normal_volumetric_flow",
+          "description": "Flow as volume at 0 °C and 101.325 kPa, the basis of the constant N9.",
+          "unit": "m**3/h",
+          "symbol": "Q_n",
+          "symbol_latex": "Q_{n}"
+        },
+        {
+          "name": "specific_heat_ratio_factor",
+          "description": "F_γ = k/1.4.",
+          "unit": "1",
+          "symbol": "F_γ",
+          "symbol_latex": "F_\\gamma"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "x = (p₁ − p₂)/p₁, F_γ = k/1.4",
+          "latex": "x = \\frac{p_1 - p_2}{p_1},\\quad F_\\gamma = \\frac{k}{1.4}"
+        },
+        {
+          "text": "Y = 1 − x/(3·F_γ·x_TP), with x not above F_γ·x_TP",
+          "latex": "Y = 1 - \\frac{x}{3\\,F_\\gamma\\,x_{TP}},\\quad x \\le F_\\gamma\\,x_{TP}"
+        },
+        {
+          "text": "Kv = Q_n/(N9·F_P·p₁·Y)·√(M·T·Z/x)",
+          "latex": "K_v = \\frac{Q_n}{N_9\\,F_P\\,p_1\\,Y}\\sqrt{\\frac{M\\,T\\,Z}{x}}"
+        },
+        {
+          "text": "F_P = 1/√(1 + Σζ/N2·(Kv/d²)²), x_TP = x_T/F_P²/(1 + x_T·ζ₁/N5·(Kv/d²)²)",
+          "latex": "F_P = \\frac{1}{\\sqrt{1 + \\frac{\\Sigma\\zeta}{N_2}\\left(\\frac{K_v}{d^2}\\right)^2}},\\quad x_{TP} = \\frac{x_T/F_P^2}{1 + \\frac{x_T\\,\\zeta_1}{N_5}\\left(\\frac{K_v}{d^2}\\right)^2}"
+        }
+      ],
+      "assumptions": [
+        "Single-phase gas or vapour in fully turbulent flow through the valve (valve Reynolds number above 10 000), so the Reynolds number factor is 1.",
+        "Density follows the gas law with the given Z at inlet conditions.",
+        "Reducers are short concentric reducers directly on the valve, with the same loss coefficients as in mechanical/P-315.",
+        "With reducers, Kv is found by bisection as the value at which the valve passes the required flow."
+      ],
+      "limitations": [
+        "Small-flow trims and laminar or transitional flow need the Reynolds number factor F_R and are not covered.",
+        "This is the required Kv at one operating point. Selecting a valve also needs the maker's Kv against travel and the x_T at that travel.",
+        "No noise prediction and no outlet velocity check, both of which often govern gas valve selection.",
+        "Not for two-phase flow or for vapours that condense in the valve."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Sizing equations for control valves, compressible turbulent flow (form of IEC 60534-2-1 / ISA-75.01.01)",
+          "license_status": "method_cited",
+          "url": "https://fluids.readthedocs.io/fluids.control_valve.html",
+          "note": "Kv = Q_n/(N9·F_P·p₁·Y)·√(M·T·Z/x), with Y = 1 − x/(3·F_γ·x_TP), F_γ = k/1.4, the pressure ratio x limited to F_γ·x_TP (choked flow, Y = 2/3), and x_TP = x_T/F_P²/(1 + x_T·ζ₁/N5·(Kv/d²)²). N9 = 24.6 for Kv with the flow in m³/h at 0 °C and 101.325 kPa; N5 = 0.0018 and N2 = 0.0016 for mm. Written from the equations as implemented in the open-source fluids library (MIT licence) and equal to it without reducers. With reducers this calculation puts x_TP into the expansion factor and solves the implicit equation to convergence; the library keeps x_T in Y and stops within 1 %, so for the service of the standard's example 3 it returns Kv 72.6 where this calculation returns 70.9. The standard itself was not read, so which of the two it prints is not confirmed."
+        }
+      ],
+      "related": [
+        "mechanical/P-315",
+        "mechanical/P-401",
+        "mechanical/P-404",
+        "mechanical/P-408"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-412.yaml"
+      },
+      "group": "gas-steam-flow",
+      "slug": "p-412-control-valve-gas",
+      "guidance": "Use this to find the Kv or Cv a control valve needs at one operating point of a gas, vapour or steam service, including the expansion factor and the check for choked flow. Give the valve and pipe sizes when the valve is smaller than the line. Run it at minimum, normal and maximum flow, and check noise and outlet velocity separately.",
+      "updated": "2026-12-15T10:00:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 71,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/71"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-412-V1"
+    },
+    {
       "id": "mechanical/P-413",
       "name": "Orifice plate gas flow",
       "version": "1.0.0",
@@ -22566,7 +22889,7 @@
       "group": "gas-steam-flow",
       "slug": "p-413-gas-orifice-flow",
       "guidance": "Use this for gas, vapour or steam flow through a metering orifice plate, or through a restriction orifice whose downstream pressure stays above about three quarters of the upstream pressure. Give the absolute upstream pressure. For a restriction orifice at a larger drop, compare with the critical flow from P-408.",
-      "updated": "2026-12-15T09:52:30+00:00",
+      "updated": "2026-12-15T09:56:36+00:00",
       "changes": [
         {
           "version": "1.0.0",

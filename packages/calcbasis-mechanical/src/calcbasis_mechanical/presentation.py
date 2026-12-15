@@ -107,6 +107,9 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "x_choked": r"x_{\mathrm{choked}}",
+    "x_TP": r"x_{TP}",
+    "F_γ": r"F_\gamma",
     "Re_D": r"Re_D",
     "N_2/N_1": r"N_2/N_1",
     "Q_BEP": r"Q_{BEP}",
@@ -2200,6 +2203,22 @@ PIPING = {
             r"\text{Panhandle A: } C = 158.02,\ a = 1.0788,\ b = 0.8539,\ c = 0.5394,\ e = 2.6182",
             r"\text{Panhandle B: } C = 152.88,\ a = 1.02,\ b = 0.961,\ c = 0.51,\ e = 2.53",
             r"F = \frac{2}{\sqrt{f}}",
+        ],
+    },
+    "mechanical/P-412": {
+        "group": "gas-steam-flow",
+        "slug": "p-412-control-valve-gas",
+        "guidance": (
+            "Use this to find the Kv or Cv a control valve needs at one operating point of a gas, vapour or "
+            "steam service, including the expansion factor and the check for choked flow. Give the valve and "
+            "pipe sizes when the valve is smaller than the line. Run it at minimum, normal and maximum flow, "
+            "and check noise and outlet velocity separately."
+        ),
+        "formulas_latex": [
+            r"x = \frac{p_1 - p_2}{p_1},\quad F_\gamma = \frac{k}{1.4}",
+            r"Y = 1 - \frac{x}{3\,F_\gamma\,x_{TP}},\quad x \le F_\gamma\,x_{TP}",
+            r"K_v = \frac{Q_n}{N_9\,F_P\,p_1\,Y}\sqrt{\frac{M\,T\,Z}{x}}",
+            r"F_P = \frac{1}{\sqrt{1 + \frac{\Sigma\zeta}{N_2}\left(\frac{K_v}{d^2}\right)^2}},\quad x_{TP} = \frac{x_T/F_P^2}{1 + \frac{x_T\,\zeta_1}{N_5}\left(\frac{K_v}{d^2}\right)^2}",
         ],
     },
     "mechanical/P-413": {

@@ -59,6 +59,7 @@ from . import (  # noqa: F401
     p406_adiabatic_gas_flow,
     p408_gas_nozzle_flow,
     p409_gas_transmission_flow,
+    p412_control_valve_gas,
     p413_gas_orifice_flow,
     p423_homogeneous_two_phase,
     p424_lockhart_martinelli,
