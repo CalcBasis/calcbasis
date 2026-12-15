@@ -385,7 +385,7 @@ _PLANNED = (
         ),
         methods=('BS 7608:2014+A1:2015, Guide to fatigue design and assessment of steel products',),
         keywords=('BS 7608', 'fatigue of welded steel', 'weld class', 'S-N curve', '焊缝疲劳', 'BS 7608'),
-        related=('mechanical/W-08', 'mechanical/W-09', 'mechanical/W-32', 'mechanical/W-601'),
+        related=('mechanical/W-604', 'mechanical/W-08', 'mechanical/W-09', 'mechanical/W-32', 'mechanical/W-601'),
     ),
     PlannedCalculation(
         id='mechanical/W-601',
@@ -397,7 +397,7 @@ _PLANNED = (
         ),
         methods=('DNV-RP-C203, Fatigue design of offshore steel structures',),
         keywords=('DNV-RP-C203', 'offshore fatigue', 'S-N curve', 'thickness effect', 'seawater cathodic protection', '海工疲劳', 'DNV'),
-        related=('mechanical/W-08', 'mechanical/W-31', 'mechanical/W-32', 'mechanical/W-600'),
+        related=('mechanical/W-605', 'mechanical/W-08', 'mechanical/W-31', 'mechanical/W-32', 'mechanical/W-600'),
     ),
     PlannedCalculation(
         id='mechanical/W-602',
@@ -409,7 +409,7 @@ _PLANNED = (
         ),
         methods=('GB 50017-2017 钢结构设计标准 (Standard for design of steel structures), chapter 16 fatigue',),
         keywords=('GB 50017 fatigue', 'steel structure fatigue', 'stress range', '钢结构疲劳', 'GB 50017 第 16 章', '容许应力幅'),
-        related=('mechanical/W-16', 'mechanical/W-24', 'mechanical/W-32', 'mechanical/W-600'),
+        related=('mechanical/W-606', 'mechanical/W-16', 'mechanical/W-24', 'mechanical/W-32', 'mechanical/W-600'),
     ),
     PlannedCalculation(
         id='mechanical/W-603',

@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 246,
+    "available": 250,
     "hosted": 35,
     "planned": 0
   },
@@ -1278,7 +1278,7 @@
       "group": "bolted-joints",
       "slug": "b-04-joint-stiffness-load-factor",
       "guidance": "Use this to find how an external axial load is shared between the bolt and the clamped parts: it returns the bolt stiffness, the stiffness of the clamped parts and the load factor. That load factor is an input of mechanical/B-05. It is part of the hosted service.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1581,7 +1581,7 @@
       "group": "bolted-joints",
       "slug": "b-06-separation-and-slip",
       "guidance": "Use this to check that a preloaded joint stays closed under the axial load and does not slip under the transverse load, using the lowest preload that can occur. It is part of the hosted service. For the lowest preload itself see mechanical/B-03.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1974,7 +1974,7 @@
       "group": "bolted-joints",
       "slug": "b-08-bolt-fatigue",
       "guidance": "Use this when the external load on a preloaded bolt varies in service: it compares the stress amplitude in the bolt with what the thread can endure. It is part of the hosted service. It needs the load factor from mechanical/B-04.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -2004,7 +2004,7 @@
       "group": "bolted-joints",
       "slug": "b-09-bolt-group-loads",
       "guidance": "Use this to find the force on each bolt of a pattern under a load that does not pass through its centre, by the elastic method. Then check the most loaded bolt with mechanical/B-12, B-18 or B-19. It is part of the hosted service.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -2157,6 +2157,587 @@
         }
       ],
       "featured_case": "B-10-V2"
+    },
+    {
+      "id": "mechanical/B-100",
+      "name": "ISO 262 fine pitch metric threads",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Gives the fine pitch of an ISO 262 selected metric size (M1 to M64), with the coarse pitch for comparison, the basic pitch and minor diameters, the tensile stress area of the fine and coarse thread, and how much larger the fine thread area is. For sizes with two fine pitches (M8, M10, M12, M18, M20, M22) choose the first or the second.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "nominal_diameter",
+          "description": "Nominal thread diameter d, for example 12 mm for M12.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "fine_pitch",
+          "description": "first: the first fine pitch listed in ISO 262 (for example 1.25 mm for M10); second: the second one where ISO 262 lists two (1 mm for M10).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "first",
+            "second"
+          ],
+          "default": {
+            "value": "first",
+            "reason": "The first fine pitch is the usual one."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pitch",
+          "description": "Fine pitch P.",
+          "unit": "mm",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "coarse_pitch",
+          "description": "Coarse pitch of the same size.",
+          "unit": "mm",
+          "symbol": "P_c",
+          "symbol_latex": "P_{c}"
+        },
+        {
+          "name": "pitch_diameter",
+          "description": "Basic pitch diameter d2 = d - 0.649519 P.",
+          "unit": "mm",
+          "symbol": "d_2",
+          "symbol_latex": "d_{2}"
+        },
+        {
+          "name": "minor_diameter",
+          "description": "Basic minor diameter of the bolt d3 = d - 1.226869 P.",
+          "unit": "mm",
+          "symbol": "d_3",
+          "symbol_latex": "d_{3}"
+        },
+        {
+          "name": "stress_area",
+          "description": "Tensile stress area of the fine thread.",
+          "unit": "mm**2",
+          "symbol": "A_s",
+          "symbol_latex": "A_{s}"
+        },
+        {
+          "name": "area_ratio",
+          "description": "Fine thread stress area over coarse thread stress area.",
+          "unit": "1",
+          "symbol": "A_s/A_s,c",
+          "symbol_latex": "A_s/A_{s,c}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "coarse_stress_area",
+          "description": "Tensile stress area of the coarse thread.",
+          "unit": "mm**2",
+          "symbol": "A_s,c",
+          "symbol_latex": "A_{s,c}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "d2 = d - 0.649519 P",
+          "latex": "d_2 = d - 0.649519\\, P"
+        },
+        {
+          "text": "d3 = d - 1.226869 P",
+          "latex": "d_3 = d - 1.226869\\, P"
+        },
+        {
+          "text": "A_s = π/4 ((d2 + d3)/2)²",
+          "latex": "A_s = \\frac{\\pi}{4} \\left(\\frac{d_2 + d_3}{2}\\right)^2"
+        }
+      ],
+      "assumptions": [
+        "Basic profile of ISO 68-1; the stress area formula of ISO 898-1."
+      ],
+      "limitations": [
+        "Only the ISO 262 selected sizes and their fine pitches. Other ISO 261 combinations (for example M16x1) can be computed with mechanical/B-01.",
+        "Fine threads strip more easily in soft nut materials; check the engagement length (mechanical/B-07)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ISO 262:1998 ISO general purpose metric screw threads, selected sizes for screws, bolts and nuts; ISO 68-1 basic profile; ISO 898-1 stress area",
+          "license_status": "method_cited",
+          "publisher": "ISO",
+          "year": 1998,
+          "note": "Coarse and fine pitches of the selected sizes M1 to M64 entered as data. They were compared with the table of ISO 262 selected sizes in the Wikipedia article ISO metric screw thread (wikitext of December 2026). Basic diameters and the stress area follow from the ISO 68-1 profile and the ISO 898-1 formula."
+        }
+      ],
+      "related": [
+        "mechanical/B-01",
+        "mechanical/B-57",
+        "mechanical/B-56",
+        "mechanical/B-07"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/B-100.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-100-fine-pitch-threads",
+      "guidance": "Use this to find the fine pitch of a standard metric size and how much stress area it gains over the coarse thread. For a pitch that is not an ISO 262 selected one, use mechanical/B-01.",
+      "updated": "2026-12-15T15:38:43+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 113,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/113"
+            }
+          ]
+        }
+      ],
+      "featured_case": "B-100-V2"
+    },
+    {
+      "id": "mechanical/B-101",
+      "name": "ISO 4762 socket head cap screw dimensions",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Gives the dimensions of an ISO 4762 hexagon socket head cap screw (M1.6 to M64): pitch, head diameter, head height, hexagon socket size (key size) and minimum socket depth. The bearing diameter for a joint calculation is about the head diameter; the head height is the least counterbore depth for a flush head.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "nominal_diameter",
+          "description": "Nominal thread diameter d, for example 8 mm for M8.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pitch",
+          "description": "Coarse thread pitch P.",
+          "unit": "mm",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "head_diameter",
+          "description": "Head diameter dk, maximum, plain head.",
+          "unit": "mm",
+          "symbol": "d_k",
+          "symbol_latex": "d_{k}"
+        },
+        {
+          "name": "head_height",
+          "description": "Head height k, maximum.",
+          "unit": "mm",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "socket_size",
+          "description": "Hexagon socket size s, nominal (key size).",
+          "unit": "mm",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "socket_depth",
+          "description": "Socket depth t, minimum.",
+          "unit": "mm",
+          "symbol": "t",
+          "symbol_latex": "t"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "counterbore_depth",
+          "description": "Least counterbore depth for a flush head: the maximum head height.",
+          "unit": "mm",
+          "symbol": "k_{max}",
+          "symbol_latex": "k_{\\max}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "table look-up by nominal diameter",
+          "latex": "(P,\\ d_k,\\ k,\\ s,\\ t) = f(d)"
+        }
+      ],
+      "assumptions": [
+        "Steel screws to ISO 4762:2004, coarse thread, plain (not knurled) head."
+      ],
+      "limitations": [
+        "No lengths, thread lengths, under-head fillet or tolerances other than the listed maximum and minimum.",
+        "Counterbore diameter and clearance holes are not given; see ISO 273 or mechanical/B-11 for holes."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ISO 4762:2004 Hexagon socket head cap screws, dimensions",
+          "license_status": "method_cited",
+          "publisher": "ISO",
+          "year": 2004,
+          "note": "Individual dimensions entered as data in our own layout. M1.6 to M12 were compared with the free preview pages of ISO 4762:2004; all sizes with the DIN EN ISO 4762 table on fasten.it; head diameter, head height and socket size of M16 to M36 also with the table of engineersedge.com, and the socket sizes of M42 to M64 with the Wikipedia article ISO metric screw thread. The socket depth t of M14 and larger has one public source only (fasten.it)."
+        }
+      ],
+      "related": [
+        "mechanical/B-11",
+        "mechanical/B-17",
+        "mechanical/B-01"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/B-101.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-101-socket-head-cap-screws",
+      "guidance": "Use this to get the head diameter, head height, key size and socket depth of an ISO 4762 socket head cap screw, for example for the bearing diameter of a joint or a counterbore.",
+      "updated": "2026-12-15T15:38:43+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 113,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/113"
+            }
+          ]
+        }
+      ],
+      "featured_case": "B-101-V1"
+    },
+    {
+      "id": "mechanical/B-103",
+      "name": "ISO 3506-1 stainless steel bolt property classes",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Gives the minimum tensile strength and 0.2 % stress of an ISO 3506-1 stainless steel bolt property class (austenitic A-50 to A-100, martensitic C1, C3, C4, ferritic F1), the elongation factor for the austenitic classes, and with a nominal size the coarse thread stress area and the corresponding minimum tensile and 0.2 % loads.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "property_class",
+          "description": "Property class; the steel group letter and number (A2, A4 ...) does not change the strength. A2-70 is A-70, A4-80 is A-80.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A-50",
+            "A-70",
+            "A-80",
+            "A-100",
+            "C1-50",
+            "C1-70",
+            "C3-80",
+            "C4-50",
+            "C4-70",
+            "F1-45",
+            "F1-60"
+          ]
+        },
+        {
+          "name": "nominal_diameter",
+          "description": "Nominal thread diameter, coarse pitch, for the loads. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tensile_strength",
+          "description": "Minimum tensile strength Rm.",
+          "unit": "MPa",
+          "symbol": "R_m",
+          "symbol_latex": "R_{m}"
+        },
+        {
+          "name": "stress_0p2",
+          "description": "Minimum stress at 0.2 % non-proportional elongation Rp0.2.",
+          "unit": "MPa",
+          "symbol": "R_{p0.2}",
+          "symbol_latex": "R_{\\mathrm{{p0.2}}}"
+        },
+        {
+          "name": "elongation_factor",
+          "description": "Minimum elongation after fracture as a multiple of d.",
+          "unit": "1",
+          "symbol": "A/d",
+          "symbol_latex": "A/d"
+        },
+        {
+          "name": "stress_area",
+          "description": "Tensile stress area of the coarse thread.",
+          "unit": "mm**2",
+          "symbol": "A_s",
+          "symbol_latex": "A_{s}"
+        },
+        {
+          "name": "tensile_load",
+          "description": "Minimum tensile load A_s Rm.",
+          "unit": "kN",
+          "symbol": "F_m",
+          "symbol_latex": "F_{m}"
+        },
+        {
+          "name": "load_at_0p2",
+          "description": "Minimum load at 0.2 % stress A_s Rp0.2.",
+          "unit": "kN",
+          "symbol": "F_{p0.2}",
+          "symbol_latex": "F_{\\mathrm{{p0.2}}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "yield_ratio",
+          "description": "Rp0.2 over Rm.",
+          "unit": "1",
+          "symbol": "R_{p0.2}/R_m",
+          "symbol_latex": "R_{p0.2}/R_m"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_m = A_s R_m",
+          "latex": "F_m = A_s\\, R_m"
+        },
+        {
+          "text": "F_p0.2 = A_s R_p0.2",
+          "latex": "F_{p0.2} = A_s\\, R_{p0.2}"
+        }
+      ],
+      "assumptions": [
+        "Bolts, screws and studs of the full loadability type, coarse thread."
+      ],
+      "limitations": [
+        "Room temperature properties; stainless steels lose strength at higher temperatures and austenitic classes gall easily, so tightening torques need a suitable lubricant.",
+        "Nuts (ISO 3506-2) and set screws are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ISO 3506-1:2020 Fasteners, mechanical properties of corrosion-resistant stainless steel fasteners, part 1: bolts, screws and studs",
+          "license_status": "method_cited",
+          "publisher": "ISO",
+          "year": 2020,
+          "note": "Minimum tensile strength and 0.2 % stress of each property class entered as data in our own layout. Compared with the Fastenal reference Mechanical Properties of Metric Fasteners (2016) for the austenitic classes 50, 70 and 80 and the martensitic and ferritic classes, and with the torqbolt.com table for the austenitic classes including class 100 and the elongation factors. Class 100 (added in 2020) has the second source only."
+        }
+      ],
+      "related": [
+        "mechanical/B-56",
+        "mechanical/B-10",
+        "mechanical/B-100",
+        "mechanical/B-02-short"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/B-103.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-103-stainless-property-classes",
+      "guidance": "Use this to get the minimum strengths of a stainless steel bolt class such as A2-70 or A4-80, and the tensile and 0.2 % loads for a size, before a preload or joint calculation.",
+      "updated": "2026-12-15T15:38:43+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 113,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/113"
+            }
+          ]
+        }
+      ],
+      "featured_case": "B-103-V2"
+    },
+    {
+      "id": "mechanical/B-104",
+      "name": "Inch bolt grades: proof, yield and tensile strength",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Gives the minimum proof stress, yield strength and tensile strength of a common inch bolt grade for a diameter: SAE J429 grades 2, 5 and 8, ASTM A307 grade A, ASTM F3125 grades A325 and A490 (structural bolts) and ASTM A193 B7 (high temperature studs). Values in ksi; ask for MPa if needed. Loads follow with the stress area of mechanical/B-15.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "grade",
+          "description": "Bolt grade.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "SAE_J429_grade_2",
+            "SAE_J429_grade_5",
+            "SAE_J429_grade_8",
+            "ASTM_A307_grade_A",
+            "ASTM_F3125_A325",
+            "ASTM_F3125_A490",
+            "ASTM_A193_B7"
+          ]
+        },
+        {
+          "name": "diameter",
+          "description": "Nominal bolt diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "inch",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "inch"
+          },
+          "symbol_latex": "d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "proof_stress",
+          "description": "Minimum proof stress.",
+          "unit": "ksi",
+          "symbol": "S_p",
+          "symbol_latex": "S_{p}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Minimum yield strength (0.2 % offset).",
+          "unit": "ksi",
+          "symbol": "S_y",
+          "symbol_latex": "S_{y}"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Minimum tensile strength.",
+          "unit": "ksi",
+          "symbol": "S_u",
+          "symbol_latex": "S_{u}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "table look-up by grade and diameter range",
+          "latex": "(S_p,\\ S_y,\\ S_u) = f(\\text{grade},\\ d)"
+        }
+      ],
+      "assumptions": [
+        "Room temperature properties of full-size bolts."
+      ],
+      "limitations": [
+        "A490 also has a maximum tensile strength (173 ksi) and must not be galvanized; A193 B7 values are for the bolting material, its elevated temperature allowables come from the pressure code.",
+        "Grade 2 proof stress and the larger diameter range of grades 2 and 5 were not compared with a public source."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SAE J429 (grades 2, 5, 8); ASTM A307 grade A; ASTM F3125 (grades A325 and A490); ASTM A193 grade B7",
+          "license_status": "method_cited",
+          "publisher": "SAE International; ASTM International",
+          "note": "Minimum proof stress, yield strength and tensile strength by diameter range entered as data in our own layout. Compared with the Fastenal reference Mechanical Properties of Inch Fasteners (2016). Not found there and so not compared with a public source: the proof stress of grade 2 and the larger diameter range of grades 2 and 5; the calculation warns when they are used."
+        }
+      ],
+      "related": [
+        "mechanical/B-15",
+        "mechanical/B-22",
+        "mechanical/B-56",
+        "mechanical/B-103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/B-104.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-104-inch-bolt-grades",
+      "guidance": "Use this to get the proof, yield and tensile strength of an inch bolt grade (SAE grade 5 or 8, A325, A490, A193 B7, A307) for a diameter. Pair it with the stress area of mechanical/B-15.",
+      "updated": "2026-12-15T15:38:43+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 113,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/113"
+            }
+          ]
+        }
+      ],
+      "featured_case": "B-104-V1"
     },
     {
       "id": "mechanical/B-11",
@@ -2624,7 +3205,7 @@
       "group": "bolted-joints",
       "slug": "b-13-preload-loss-in-service",
       "guidance": "Use this to estimate how much preload a joint loses after tightening through embedding of the surfaces, and how it changes when bolt and parts warm up differently. It is part of the hosted service. Subtract the loss before checking clamping and slip.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -2661,7 +3242,7 @@
       "group": "bolted-joints",
       "slug": "b-14-bolted-joint-check",
       "guidance": "Use this for a complete check of one concentrically loaded preloaded bolt in a single call: tightening, stiffness, working stress, clamping, fatigue and preload loss together. It is part of the hosted service. Use the single calculations when only one of these questions is open.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -6427,7 +7008,7 @@
       "group": "bolted-joints",
       "slug": "b-30-prying-action",
       "guidance": "Use this when bolts are loaded in tension through a flange that can bend, such as a T-stub hanger or an angle: it gives the extra bolt force from prying and the flange thickness needed. It is part of the hosted service. For the tension strength of the bolt itself use mechanical/B-19 or B-05.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -6458,7 +7039,7 @@
       "group": "bolted-joints",
       "slug": "b-300-vdi-variable-cone-resiliences",
       "guidance": "Use this for the bolt and clamped-part stiffness of a single bolted joint by VDI 2230, with the cone angle that depends on grip and part width and the flexibility of head, nut and engaged thread. It is part of the hosted service. For several clamped materials use mechanical/B-04.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -6489,7 +7070,7 @@
       "group": "bolted-joints",
       "slug": "b-31-bolt-group-instantaneous-centre",
       "guidance": "Use this for the ultimate strength of a bolt group loaded in its plane by an eccentric force, as in structural steel design: it returns the coefficient C of the instantaneous-centre method. It is part of the hosted service. For the elastic bolt forces, slip-critical joints, fatigue or out-of-plane moments use mechanical/B-09.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -6520,7 +7101,7 @@
       "group": "bolted-joints",
       "slug": "b-32-eccentric-bolted-joint",
       "guidance": "Use this when the bolt or the working load is offset from the centre of the clamped parts, as in flanged covers, bearing caps and brackets: it gives the higher load factor, the preload needed to keep the interface from opening on one side and the bolt stress with bending. It is part of the hosted service. For a concentric joint use mechanical/B-14; for thin flexible flanges B-30.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -6550,7 +7131,7 @@
       "group": "bolted-joints",
       "slug": "b-33-gasketed-flange-bolt-load",
       "guidance": "Use this for the bolt load and bolt area of a pressure flange with a ring gasket, by the ASME Appendix 2 rules with gasket factors m and y. It is part of the hosted service. It does not check the flange itself; for the tightening torque of the resulting bolt load use mechanical/B-02-long.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -6587,7 +7168,7 @@
       "group": "bolted-joints",
       "slug": "b-34-bolt-group-compression-zone",
       "guidance": "Use this for a bracket, end plate or base plate with snug-tight bolts that is bent so that one edge bears on the support: it finds the neutral axis and the tension in the top bolts. It is part of the hosted service. For forces and moments in all directions without bearing use mechanical/B-09; for a round flange use mechanical/B-35.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -6617,7 +7198,7 @@
       "group": "bolted-joints",
       "slug": "b-35-bolt-circle-external-loads",
       "guidance": "Use this for a round flange with equally spaced bolts under a bending moment, axial force, torque or shear: it gives the most loaded bolt and, for pressure flanges, the equivalent pressure of the external loads. It is part of the hosted service. For other bolt patterns use mechanical/B-09.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -6647,7 +7228,7 @@
       "group": "bolted-joints",
       "slug": "b-400-ec3-t-stub-tension",
       "guidance": "Use this for the tension resistance of an end plate, column flange or base plate bolt row by the Eurocode T-stub: it compares flange yielding, bolt failure with prying and bolt failure. It is part of the hosted service. The effective lengths come from EN 1993-1-8 tables 6.4 to 6.6.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -11156,7 +11737,7 @@
       "group": "bolted-joints",
       "slug": "b-800-asme-flange-stresses",
       "guidance": "Use this to check a pressure flange by ASME VIII-1 Appendix 2: hub, radial and tangential stress for operating and seating, the five stress limits and the rigidity index. It is part of the hosted service. Get the bolt loads and G from mechanical/B-33 first.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -11186,7 +11767,7 @@
       "group": "bolted-joints",
       "slug": "b-801-pcc1-assembly-bolt-stress",
       "guidance": "Use this to choose the assembly bolt stress and torque of a gasketed flange so that the gasket is seated, not crushed and still tight in operation, in the way of ASME PCC-1 Appendix O. It is part of the hosted service. The gasket data come from the gasket maker.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -11215,7 +11796,7 @@
       "group": "bolted-joints",
       "slug": "b-950-base-plate-anchor-tension",
       "guidance": "Use this for a moment-resisting column base: it finds whether the anchor rods are in tension, how much, and the concrete bearing length, by AISC Design Guide 1. It is part of the hosted service. Check the plate thickness and the anchors' own strength separately.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -53960,7 +54541,7 @@
       "group": "welds",
       "slug": "w-08-weld-fatigue-fat-class",
       "guidance": "Use this for a welded detail under a repeated load of constant range: it compares the stress range with the S-N curve of the detail's FAT class. It is part of the hosted service. For a load spectrum with several stress ranges use mechanical/W-09.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -53997,7 +54578,7 @@
       "group": "welds",
       "slug": "w-09-weld-fatigue-spectrum",
       "guidance": "Use this when the stress range in a welded detail varies: it adds up the fatigue damage of a load spectrum by the Miner rule. It is part of the hosted service. For a single constant stress range mechanical/W-08 is enough.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58711,7 +59292,7 @@
       "group": "welds",
       "slug": "w-30-weld-group-instantaneous-centre",
       "guidance": "Use this for the strength of a fillet weld group loaded in its plane by an eccentric force by the instantaneous-centre method of AISC 360, which gives more strength than the elastic method. It is part of the hosted service. For the elastic stress, out-of-plane bending or other design codes use mechanical/W-03.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58740,7 +59321,7 @@
       "group": "welds",
       "slug": "w-31-hot-spot-fatigue",
       "guidance": "Use this to check a weld toe for fatigue from finite element or strain gauge results when the detail has no clear nominal stress or no matching FAT class. It is part of the hosted service. When a nominal stress and a FAT class exist, mechanical/W-08 is simpler; for weld root failure use W-08 too.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -58787,7 +59368,7 @@
       "group": "welds",
       "slug": "w-32-eurocode-fatigue-check",
       "guidance": "Use this for a fatigue check to Eurocode 3 Part 1-9 when you know the detail category: it handles constant amplitude and load spectra with the partial factors of the code. It is part of the hosted service. For the IIW FAT class method use mechanical/W-08 or W-09.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58817,7 +59398,7 @@
       "group": "welds",
       "slug": "w-33-fatigue-ratio-misalignment",
       "guidance": "Use this in place of mechanical/W-08 when the weld is stress relieved and the load cycle is partly compressive, or when the plates are offset: it applies the IIW stress ratio enhancement and the misalignment magnification before the fatigue check. It is part of the hosted service.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58853,7 +59434,7 @@
       "group": "welds",
       "slug": "w-34-effective-notch-stress-fatigue",
       "guidance": "Use this when you have a finite element model with the weld toe or root rounded to a 1 mm radius and want the fatigue life from the peak stress there; it also covers weld root failure. It is part of the hosted service. With nominal stress use mechanical/W-08; with hot-spot stress W-31.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58890,7 +59471,7 @@
       "group": "welds",
       "slug": "w-35-post-weld-improvement-fatigue",
       "guidance": "Use this to see how much fatigue life grinding, TIG dressing or peening of the weld toe adds to a steel detail under the IIW rules. It is part of the hosted service. The weld root is not improved by these treatments: check it with mechanical/W-08.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58919,7 +59500,7 @@
       "group": "welds",
       "slug": "w-36-aisc-fatigue-stress-range",
       "guidance": "Use this for fatigue design to the AISC specification when you know the stress category of the detail: it returns the allowable stress range for the number of cycles and the threshold. It is part of the hosted service. For the IIW or Eurocode methods use mechanical/W-08 or W-32.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58956,7 +59537,7 @@
       "group": "welds",
       "slug": "w-37-combined-normal-shear-fatigue",
       "guidance": "Use this when a weld sees a normal and a shear stress range in the same cycles, for example a shaft-to-flange weld in bending and torsion: it applies the IIW or the Eurocode interaction rule. It is part of the hosted service. With one stress component only use mechanical/W-08 or W-32.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58992,7 +59573,7 @@
       "group": "welds",
       "slug": "w-38-fatigue-crack-growth-life",
       "guidance": "Use this to estimate how many load cycles a known or assumed crack needs to grow to a critical size, for setting inspection intervals or judging a found flaw. It is part of the hosted service. It uses a constant geometry factor; for design of uncracked welds use mechanical/W-08.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -59021,7 +59602,7 @@
       "group": "welds",
       "slug": "w-39-weld-toe-crack-growth",
       "guidance": "Use this to estimate the life of a crack growing from the toe of a transverse weld, where the weld shape raises the crack driving force of shallow cracks: for fitness-for-service of a found toe crack or inspection intervals. It is part of the hosted service. For a crack away from a weld use mechanical/W-38; for design of uncracked welds mechanical/W-08.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -59262,6 +59843,7 @@
         "BS 7608:2014+A1:2015, Guide to fatigue design and assessment of steel products"
       ],
       "related": [
+        "mechanical/W-604",
         "mechanical/W-08",
         "mechanical/W-09",
         "mechanical/W-32",
@@ -59271,7 +59853,7 @@
       "group": "welds",
       "slug": "w-600-bs7608-fatigue-check",
       "guidance": "Use this for the fatigue life of a welded steel joint designed to BS 7608, with the joint class constants and a stress spectrum. It is part of the hosted service. The class constants are given with the class, not looked up.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -59292,6 +59874,7 @@
         "DNV-RP-C203, Fatigue design of offshore steel structures"
       ],
       "related": [
+        "mechanical/W-605",
         "mechanical/W-08",
         "mechanical/W-31",
         "mechanical/W-32",
@@ -59301,7 +59884,7 @@
       "group": "welds",
       "slug": "w-601-dnv-fatigue-check",
       "guidance": "Use this for offshore and marine steel details checked to DNV-RP-C203: in air, in seawater with cathodic protection or in free corrosion, with the design fatigue factor. It is part of the hosted service. The curve constants are inputs.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -59322,6 +59905,7 @@
         "GB 50017-2017 钢结构设计标准 (Standard for design of steel structures), chapter 16 fatigue"
       ],
       "related": [
+        "mechanical/W-606",
         "mechanical/W-16",
         "mechanical/W-24",
         "mechanical/W-32",
@@ -59331,7 +59915,7 @@
       "group": "welds",
       "slug": "w-602-gb50017-fatigue-check",
       "guidance": "Use this for the fatigue check of steel members and connections to GB 50017-2017 chapter 16, for constant or variable amplitude. It is part of the hosted service. The category constants C and β are inputs.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -59361,7 +59945,7 @@
       "group": "welds",
       "slug": "w-603-fillet-weld-root-fatigue",
       "guidance": "Use this when the load of a cruciform or T joint passes through fillet welds, to see whether the weld root or the toe fails first in fatigue and how large the throat must be. It is part of the hosted service.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -59546,7 +60130,7 @@
       "group": "welds",
       "slug": "w-604-bs7608-sn-curves",
       "guidance": "Use this to get the S-N curve of a BS 7608 weld class and the design stress range at a number of cycles before a BS 7608 fatigue check (mechanical/W-600). Classes C, D and E were compared with public sources; the calculation warns for the others.",
-      "updated": "2026-12-15T15:28:56+00:00",
+      "updated": "2026-12-15T15:31:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -59775,7 +60359,7 @@
       "group": "welds",
       "slug": "w-605-dnv-sn-curves",
       "guidance": "Use this to get the constants of a DNV-RP-C203 S-N curve for an offshore fatigue check (mechanical/W-601): in air, in seawater with cathodic protection, or for free corrosion. B1, C1, D and W3 were compared with public sources; the calculation warns for the others.",
-      "updated": "2026-12-15T15:28:56+00:00",
+      "updated": "2026-12-15T15:31:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -59989,7 +60573,7 @@
       "group": "welds",
       "slug": "w-606-gb50017-fatigue-parameters",
       "guidance": "Use this to get the fatigue parameters of a GB 50017 detail category (Z1 to Z14, J1 to J3) and the allowable stress range at a number of cycles, with the thickness factor. All values were compared with a public scan of the standard. The full fatigue check is mechanical/W-602.",
-      "updated": "2026-12-15T15:28:56+00:00",
+      "updated": "2026-12-15T15:31:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -60024,7 +60608,7 @@
       "group": "welds",
       "slug": "w-660-failure-assessment-diagram",
       "guidance": "Use this to decide whether a crack found in a weld or a component is acceptable, by the failure assessment diagram of BS 7910 Option 1 or API 579-1 Level 2, once the stress intensity factors and reference stress of the flaw are known. It is part of the hosted service.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -60438,7 +61022,7 @@
       "group": "welds",
       "slug": "w-900-nozzle-weld-strength-paths",
       "guidance": "Use this after the reinforcement areas of a pressure vessel nozzle are known, to check that the attachment welds and nozzle wall can carry the reinforcement load along every failure path of ASME VIII-1 UG-41. It is part of the hosted service.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:38:43+00:00",
       "changes": [
         {
           "version": "1.0.0",

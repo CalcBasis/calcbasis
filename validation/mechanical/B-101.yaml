@@ -1,0 +1,54 @@
+calculation: mechanical/B-101
+cases:
+  - id: B-101-V1
+    title: M8 socket head cap screw
+    kind: published
+    source: "ISO 4762:2004 preview pages, table 1, M8: P 1.25, dk max 13.00, k max 8.00, s 6, t min 4."
+    inputs:
+      nominal_diameter: {value: 8, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        pitch: {value: 1.25, unit: mm, rel_tol: 1.0e-12}
+        head_diameter: {value: 13, unit: mm, rel_tol: 1.0e-12}
+        head_height: {value: 8, unit: mm, rel_tol: 1.0e-12}
+        socket_size: {value: 6, unit: mm, rel_tol: 1.0e-12}
+        socket_depth: {value: 4, unit: mm, rel_tol: 1.0e-12}
+  - id: B-101-V2
+    title: M20 socket head cap screw
+    kind: published
+    source: "DIN EN ISO 4762 table (fasten.it) and engineersedge.com: M20 dk 30, k 20, s 17; t min 10 (fasten.it)."
+    inputs:
+      nominal_diameter: {value: 20, unit: mm}
+    expect:
+      warnings: [socket_depth_one_source]
+      results:
+        head_diameter: {value: 30, unit: mm, rel_tol: 1.0e-12}
+        socket_size: {value: 17, unit: mm, rel_tol: 1.0e-12}
+        socket_depth: {value: 10, unit: mm, rel_tol: 1.0e-12}
+  - id: B-101-V3
+    title: Smallest size M1.6
+    kind: boundary
+    source: "ISO 4762:2004 preview pages, M1.6: dk 3.00, k 1.60, s 1.5, t 0.7."
+    inputs:
+      nominal_diameter: {value: 1.6, unit: mm}
+    expect:
+      results:
+        head_diameter: {value: 3, unit: mm, rel_tol: 1.0e-12}
+        socket_size: {value: 1.5, unit: mm, rel_tol: 1.0e-12}
+  - id: B-101-V4
+    title: Largest size M64
+    kind: boundary
+    source: "fasten.it: M64 dk 96, k 64, s 46, t 38; key size 46 also in the Wikipedia spanner size table."
+    inputs:
+      nominal_diameter: {value: 64, unit: mm}
+    expect:
+      results:
+        head_diameter: {value: 96, unit: mm, rel_tol: 1.0e-12}
+        socket_size: {value: 46, unit: mm, rel_tol: 1.0e-12}
+  - id: B-101-V5
+    title: M18 is not an ISO 4762 size
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 18, unit: mm}
+    expect_error: out_of_scope

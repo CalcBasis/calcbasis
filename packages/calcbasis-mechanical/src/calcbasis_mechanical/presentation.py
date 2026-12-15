@@ -71,6 +71,11 @@ GROUPS = {
 
 # Symbols whose plain-text form does not follow the base_subscript pattern.
 SYMBOLS = {
+    "A_s,c": r"A_{s,c}",
+    "A_s/A_s,c": r"A_s/A_{s,c}",
+    "R_{p0.2}/R_m": r"R_{p0.2}/R_m",
+    "A/d": r"A/d",
+    "k_{max}": r"k_{\max}",
     "log C_0": r"\log C_0",
     "s_{log N}": r"s_{\log N}",
     "log C_d": r"\log C_d",
@@ -995,6 +1000,46 @@ CALCULATIONS = {
         "formulas_latex": [
             r"n = n\!\left(\text{SV},\ l_A/h,\ a_k/h\right) \ \text{by linear interpolation}",
         ],
+    },
+    "mechanical/B-100": {
+        "group": "bolted-joints",
+        "slug": "b-100-fine-pitch-threads",
+        "guidance": (
+            "Use this to find the fine pitch of a standard metric size and how much stress area it gains over "
+            "the coarse thread. For a pitch that is not an ISO 262 selected one, use mechanical/B-01."
+        ),
+        "formulas_latex": [
+            r"d_2 = d - 0.649519\, P",
+            r"d_3 = d - 1.226869\, P",
+            r"A_s = \frac{\pi}{4} \left(\frac{d_2 + d_3}{2}\right)^2",
+        ],
+    },
+    "mechanical/B-101": {
+        "group": "bolted-joints",
+        "slug": "b-101-socket-head-cap-screws",
+        "guidance": (
+            "Use this to get the head diameter, head height, key size and socket depth of an ISO 4762 socket "
+            "head cap screw, for example for the bearing diameter of a joint or a counterbore."
+        ),
+        "formulas_latex": [r"(P,\ d_k,\ k,\ s,\ t) = f(d)"],
+    },
+    "mechanical/B-103": {
+        "group": "bolted-joints",
+        "slug": "b-103-stainless-property-classes",
+        "guidance": (
+            "Use this to get the minimum strengths of a stainless steel bolt class such as A2-70 or A4-80, and "
+            "the tensile and 0.2 % loads for a size, before a preload or joint calculation."
+        ),
+        "formulas_latex": [r"F_m = A_s\, R_m", r"F_{p0.2} = A_s\, R_{p0.2}"],
+    },
+    "mechanical/B-104": {
+        "group": "bolted-joints",
+        "slug": "b-104-inch-bolt-grades",
+        "guidance": (
+            "Use this to get the proof, yield and tensile strength of an inch bolt grade (SAE grade 5 or 8, "
+            "A325, A490, A193 B7, A307) for a diameter. Pair it with the stress area of mechanical/B-15."
+        ),
+        "formulas_latex": [r"(S_p,\ S_y,\ S_u) = f(\text{grade},\ d)"],
     },
     "mechanical/B-700": {
         "group": "bolted-joints",

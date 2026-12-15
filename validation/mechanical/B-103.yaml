@@ -1,0 +1,53 @@
+calculation: mechanical/B-103
+cases:
+  - id: B-103-V1
+    title: A2-70 strengths
+    kind: published
+    source: "ISO 3506-1 class 70 (austenitic), as listed by Fastenal and torqbolt.com: Rm 700 MPa, Rp0.2 450 MPa, elongation 0.4d."
+    inputs:
+      property_class: A-70
+    expect:
+      no_warnings: true
+      results:
+        tensile_strength: {value: 700, unit: MPa, rel_tol: 1.0e-12}
+        stress_0p2: {value: 450, unit: MPa, rel_tol: 1.0e-12}
+        elongation_factor: {value: 0.4, unit: "1", rel_tol: 1.0e-12}
+  - id: B-103-V2
+    title: A4-80 M12 loads
+    kind: hand_calculation
+    source: "A_s(M12) = 84.267 mm²; F_m = 84.267 × 800 = 67.41 kN; F_p0.2 = 84.267 × 600 = 50.56 kN."
+    inputs:
+      property_class: A-80
+      nominal_diameter: {value: 12, unit: mm}
+    expect:
+      results:
+        stress_area: {value: 84.267, unit: mm**2, rel_tol: 1.0e-4}
+        tensile_load: {value: 67.414, unit: kN, rel_tol: 1.0e-4}
+        load_at_0p2: {value: 50.560, unit: kN, rel_tol: 1.0e-4}
+  - id: B-103-V3
+    title: Martensitic C3-80
+    kind: published
+    source: "ISO 3506-1 C3 class 80, Fastenal: Rm 800, Rp0.2 640 MPa."
+    inputs:
+      property_class: C3-80
+    expect:
+      results:
+        tensile_strength: {value: 800, unit: MPa, rel_tol: 1.0e-12}
+        stress_0p2: {value: 640, unit: MPa, rel_tol: 1.0e-12}
+  - id: B-103-V4
+    title: Ferritic class above M24 warns
+    kind: boundary
+    source: "F1 classes apply up to M24."
+    inputs:
+      property_class: F1-60
+      nominal_diameter: {value: 30, unit: mm}
+    expect:
+      warnings: [ferritic_size_limit]
+      results:
+        tensile_strength: {value: 600, unit: MPa, rel_tol: 1.0e-12}
+  - id: B-103-V5
+    title: Unknown class is refused
+    kind: reject
+    inputs:
+      property_class: A2-70
+    expect_error: invalid_value
