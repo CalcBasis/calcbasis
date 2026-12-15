@@ -2949,7 +2949,7 @@ Related: `mechanical/P-302`, `mechanical/P-303`, `mechanical/P-122`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#50](https://github.com/CalcBasis/calcbasis/pull/50))
 
 ## mechanical/P-302
 
@@ -3010,7 +3010,7 @@ Related: `mechanical/P-301`, `mechanical/P-101`, `mechanical/P-304`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#50](https://github.com/CalcBasis/calcbasis/pull/50))
 
 ## mechanical/P-303
 
@@ -3075,7 +3075,7 @@ Related: `mechanical/P-301`, `mechanical/P-106`, `mechanical/P-304`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#50](https://github.com/CalcBasis/calcbasis/pull/50))
 
 ## mechanical/P-304
 
@@ -3143,7 +3143,7 @@ Related: `mechanical/P-303`, `mechanical/P-305`, `mechanical/P-306`, `mechanical
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#50](https://github.com/CalcBasis/calcbasis/pull/50))
 
 ## mechanical/P-305
 
@@ -3208,7 +3208,7 @@ Related: `mechanical/P-304`, `mechanical/P-306`, `mechanical/P-303`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#50](https://github.com/CalcBasis/calcbasis/pull/50))
 
 ## mechanical/P-306
 
@@ -3272,7 +3272,7 @@ Related: `mechanical/P-304`, `mechanical/P-305`, `mechanical/P-101`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#50](https://github.com/CalcBasis/calcbasis/pull/50))
 
 ## mechanical/P-307
 
@@ -3335,7 +3335,7 @@ Related: `mechanical/P-304`, `mechanical/P-302`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#50](https://github.com/CalcBasis/calcbasis/pull/50))
 
 ## mechanical/P-320
 
@@ -3412,7 +3412,7 @@ Related: `mechanical/P-304`, `mechanical/P-303`, `mechanical/P-302`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#50](https://github.com/CalcBasis/calcbasis/pull/50))
 
 ## mechanical/W-01
 
