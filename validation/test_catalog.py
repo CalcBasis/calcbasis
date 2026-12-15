@@ -302,6 +302,8 @@ def test_published_slugs_never_change():
         "mechanical/P-913": "p-913-relief-inlet-loss",
         "mechanical/P-915": "p-915-relief-reaction-force",
         "mechanical/P-617": "p-617-expansion-joint-forces",
+        "mechanical/P-334": "p-334-sprinkler-k-factor",
+        "mechanical/P-417": "p-417-steam-condensate-load",
         "mechanical/P-327": "p-327-slurry-deposition-velocity",
         "mechanical/P-421": "p-421-joule-thomson-cooling",
         "mechanical/P-318": "p-318-venturi-nozzle-meter",

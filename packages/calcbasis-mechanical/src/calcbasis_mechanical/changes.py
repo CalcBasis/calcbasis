@@ -908,4 +908,10 @@ CATALOG_CHANGES = {
     "mechanical/P-421": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 109},
     ],
+    "mechanical/P-334": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 110},
+    ],
+    "mechanical/P-417": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 110},
+    ],
 }  # fmt: skip

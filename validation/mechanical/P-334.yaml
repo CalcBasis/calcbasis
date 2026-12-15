@@ -1,0 +1,59 @@
+calculation: mechanical/P-334
+cases:
+  - id: P-334-V1
+    title: K80 sprinkler at 1 bar
+    kind: hand_calculation
+    source: Q = 80 x √1 = 80 L/min.
+    inputs:
+      k_factor: {value: 80, unit: L/min/bar**0.5}
+      pressure: {value: 1, unit: bar}
+    expect:
+      no_warnings: true
+      results:
+        flow: {value: 80, unit: L/min, rel_tol: 1.0e-12}
+  - id: P-334-V2
+    title: Pressure for 5 mm/min over 12 m² with a K80 sprinkler
+    kind: hand_calculation
+    source: Q = 5 x 12 = 60 L/min; p = (60/80)² = 0.5625 bar.
+    inputs:
+      k_factor: {value: 80, unit: L/min/bar**0.5}
+      design_density: {value: 5, unit: mm/min}
+      coverage_area: {value: 12, unit: m**2}
+    expect:
+      no_warnings: true
+      results:
+        flow: {value: 60, unit: L/min, rel_tol: 1.0e-12}
+        pressure: {value: 0.5625, unit: bar, rel_tol: 1.0e-12}
+  - id: P-334-V3
+    title: US K5.6 sprinkler for 25 gpm
+    kind: hand_calculation
+    source: p = (25/5.6)² = 19.9298 psi = 1.37411 bar.
+    inputs:
+      k_factor: {value: 5.6, unit: gal/min/psi**0.5}
+      flow: {value: 25, unit: gal/min}
+    expect:
+      no_warnings: true
+      results:
+        pressure: {value: 19.9298, unit: psi, rel_tol: 1.0e-5}
+  - id: P-334-B1
+    title: Exactly 7 psi is not flagged, just below is
+    kind: boundary
+    source: >-
+      At 7 psi a K5.6 gives 5.6 x √7 = 14.8162 gpm with no warning; at 6.9 psi the minimum pressure warning is
+      given.
+    inputs:
+      k_factor: {value: 5.6, unit: gal/min/psi**0.5}
+      pressure: {value: 6.9, unit: psi}
+    expect:
+      warnings: [below_minimum_pressure]
+      results:
+        flow: {value: 14.7099, unit: gal/min, rel_tol: 1.0e-4}
+  - id: P-334-R1
+    title: Pressure and flow together are refused
+    kind: reject
+    source: Only one of pressure, flow, or density with area may be given.
+    inputs:
+      k_factor: {value: 80, unit: L/min/bar**0.5}
+      pressure: {value: 1, unit: bar}
+      flow: {value: 80, unit: L/min}
+    expect_error: missing_input
