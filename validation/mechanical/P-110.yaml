@@ -1,0 +1,50 @@
+calculation: mechanical/P-110
+cases:
+  - id: P-110-P1
+    title: Austenitic stainless steel at 400 °F, a tabulated point
+    kind: published
+    source: >-
+      ASME B31.1-1995 modulus table as reproduced by The Engineering ToolBox (Young's Modulus of Elasticity
+      page): austenitic steels 26.5 x 10⁶ psi at 400 °F and 28.3 x 10⁶ psi at 70 °F. 26.5 x 6.894757 = 182.71 GPa.
+    inputs:
+      material: austenitic_stainless_steel
+      temperature: {value: 400, unit: degF}
+    expect:
+      results:
+        elastic_modulus: {value: 26.5e+6, unit: psi, rel_tol: 1.0e-9}
+        ambient_modulus: {value: 28.3e+6, unit: psi, rel_tol: 1.0e-9}
+        modulus_ratio: {value: 0.936396, unit: "1", rel_tol: 1.0e-5}
+  - id: P-110-V1
+    title: Carbon steel at 300 °C, between tabulated points
+    kind: hand_calculation
+    source: >-
+      300 °C = 572 °F, between 500 °F (27.3) and 600 °F (26.7): 27.3 - 0.6 x 0.72 = 26.868 x 10⁶ psi = 185.25
+      GPa. Ambient 29.5 x 10⁶ psi = 203.40 GPa; ratio 0.91078.
+    inputs:
+      material: carbon_steel_c_up_to_0_3
+      temperature: {value: 300, unit: degC}
+    expect:
+      results:
+        elastic_modulus: {value: 185.248, unit: GPa, rel_tol: 1.0e-5}
+        ambient_modulus: {value: 203.395, unit: GPa, rel_tol: 1.0e-5}
+        modulus_ratio: {value: 0.91078, unit: "1", rel_tol: 1.0e-5}
+  - id: P-110-B1
+    title: Stainless steel at liquid nitrogen temperature, stiffer than at ambient
+    kind: boundary
+    source: >-
+      -196 °C = -320.8 °F, between -325 °F (30.3) and -200 °F (29.7): 30.3 - 0.6 x 4.2/125 = 30.280 x 10⁶ psi =
+      208.77 GPa.
+    inputs:
+      material: austenitic_stainless_steel
+      temperature: {value: -196, unit: degC}
+    expect:
+      results:
+        elastic_modulus: {value: 208.772, unit: GPa, rel_tol: 1.0e-5}
+  - id: P-110-R1
+    title: Aluminium above its tabulated range
+    kind: reject
+    source: "The aluminium row ends at 400 °F (204 °C); 250 °C is refused, not extrapolated."
+    inputs:
+      material: aluminium_alloys
+      temperature: {value: 250, unit: degC}
+    expect_error: out_of_scope

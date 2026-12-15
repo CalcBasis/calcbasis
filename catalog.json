@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 118,
+    "available": 122,
     "hosted": 24,
     "planned": 0
   },
@@ -9960,6 +9960,452 @@
         }
       ],
       "featured_case": "P-106-V1"
+    },
+    {
+      "id": "mechanical/P-110",
+      "name": "Modulus of elasticity of piping materials by temperature",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Young's modulus of common piping material groups at a given temperature, interpolated from the values tabulated in the ASME B31 piping codes, with the ambient value and their ratio. Covers carbon, low-alloy and stainless steels, cast iron, copper, Monel 400, titanium and aluminium.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "material",
+          "description": "Material group: carbon steel with carbon up to or above 0.3 %, carbon-molybdenum steel, nickel steel, chromium-molybdenum steels by chromium content, 12 to 27 % chromium steel, austenitic stainless steel (304, 310, 316, 321, 347), gray cast iron, copper C11000, Monel 400, unalloyed titanium, or aluminium alloys (1060, 1100, 3003, 3004, 6063).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "carbon_steel_c_up_to_0_3",
+            "carbon_steel_c_above_0_3",
+            "carbon_moly_steel",
+            "nickel_steel_2_to_9_ni",
+            "cr_mo_steel_half_to_2_cr",
+            "cr_mo_steel_2_25_to_3_cr",
+            "cr_mo_steel_5_to_9_cr",
+            "chromium_steel_12_to_27_cr",
+            "austenitic_stainless_steel",
+            "gray_cast_iron",
+            "copper_c11000",
+            "monel_400",
+            "titanium_unalloyed",
+            "aluminium_alloys"
+          ]
+        },
+        {
+          "name": "temperature",
+          "description": "Metal temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity at the given temperature.",
+          "unit": "GPa",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "ambient_modulus",
+          "description": "Modulus of elasticity at 21 °C (70 °F).",
+          "unit": "GPa",
+          "symbol": "E_a",
+          "symbol_latex": "E_{a}"
+        },
+        {
+          "name": "modulus_ratio",
+          "description": "Modulus at temperature over the ambient value.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "E(T): linear interpolation between tabulated temperatures",
+          "latex": "E(T) = E_i + (E_{i+1} - E_i)\\,\\frac{T - T_i}{T_{i+1} - T_i}"
+        },
+        {
+          "text": "ratio = E(T)/E(21 °C)",
+          "latex": "\\text{ratio} = \\frac{E(T)}{E(21\\,^{\\circ}\\mathrm{C})}"
+        }
+      ],
+      "assumptions": [
+        "The value is typical for the material group, not for a particular heat or product form.",
+        "Linear interpolation between tabulated points, which are 100 °F (56 K) apart above ambient."
+      ],
+      "limitations": [
+        "No extrapolation: temperatures outside the tabulated range of a material are refused.",
+        "The table is from the 1995 edition of ASME B31.1 as reproduced on a public web page; check the edition of the code that governs the job.",
+        "Plastics and duplex stainless steels are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Modulus of elasticity of piping materials against temperature, as tabulated in ASME B31.1 (1995 edition) and reproduced by The Engineering ToolBox, 'Metals and Alloys - Young's Modulus of Elasticity'",
+          "license_status": "method_cited",
+          "url": "https://www.engineeringtoolbox.com/young-modulus-d_773.html",
+          "note": "The numbers were read from the Engineering ToolBox page, which attributes them to ASME B31.1-1995; two separate readings of the page agreed. The code itself was not read, and later editions of the B31 codes may differ by a few tenths of a percent. Values are stored here per material in this project's own layout and interpolated linearly between the tabulated temperatures."
+        }
+      ],
+      "related": [
+        "mechanical/P-111",
+        "mechanical/P-602",
+        "mechanical/P-605",
+        "mechanical/P-613"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-110.yaml"
+      },
+      "group": "pipe-data",
+      "slug": "p-110-elastic-modulus-temperature",
+      "guidance": "Use this to get Young's modulus of a piping material at operating temperature, for thermal stress, flexibility and span calculations. Pick the material group and give the temperature. Temperatures outside the tabulated range of a material are refused, not extrapolated.",
+      "updated": "2026-12-15T08:23:15+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-110-V1"
+    },
+    {
+      "id": "mechanical/P-111",
+      "name": "Thermal expansion data for piping materials",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Expansion per metre of carbon steel, austenitic stainless steel, copper and aluminium pipe between an installation and an operating temperature, from tabulated total expansion data, with the mean expansion coefficient over that range and the change of length of a given run.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "material",
+          "description": "Pipe material: carbon steel (also carbon-molybdenum steel), austenitic stainless steel (18Cr-8Ni, type 304), copper or aluminium.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "carbon_steel",
+            "austenitic_stainless_steel",
+            "copper",
+            "aluminium"
+          ]
+        },
+        {
+          "name": "operating_temperature",
+          "description": "Metal temperature in operation (or the coldest temperature, for contraction).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_op",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{\\mathrm{op}}"
+        },
+        {
+          "name": "installation_temperature",
+          "description": "Metal temperature when the line was installed and closed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_inst",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "a common installation temperature; piping code expansion tables are referred to 21 °C (70 °F)",
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{\\mathrm{inst}}"
+        },
+        {
+          "name": "length",
+          "description": "Length of the pipe run, to get its change of length. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "unit_expansion",
+          "description": "Expansion per metre between the two temperatures; negative for cooling.",
+          "unit": "mm/m",
+          "symbol": "e",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "mean_expansion_coefficient",
+          "description": "Mean linear expansion coefficient over the range.",
+          "unit": "1/K",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "expansion",
+          "description": "Change of length of the given run.",
+          "unit": "mm",
+          "symbol": "ΔL",
+          "symbol_latex": "\\Delta L"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "temperature_change",
+          "description": "Operating minus installation temperature.",
+          "unit": "delta_degC",
+          "symbol": "ΔT",
+          "symbol_latex": "\\Delta T"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "e = e₀(T_op) − e₀(T_inst), with e₀ the tabulated expansion from −18 °C (0 °F), interpolated linearly",
+          "latex": "e = e_0(T_{\\mathrm{op}}) - e_0(T_{\\mathrm{inst}})"
+        },
+        {
+          "text": "α = e/(T_op − T_inst)",
+          "latex": "\\alpha = \\frac{e}{T_{\\mathrm{op}} - T_{\\mathrm{inst}}}"
+        },
+        {
+          "text": "ΔL = e·L",
+          "latex": "\\Delta L = e\\,L"
+        }
+      ],
+      "assumptions": [
+        "Typical values for the material group; individual grades differ by a few percent.",
+        "Linear interpolation between tabulated points, which are up to 100 °F (56 K) apart."
+      ],
+      "limitations": [
+        "Tabulated range: −129 to 538 °C for carbon steel, stainless steel and copper, −129 to 260 °C for aluminium. No extrapolation.",
+        "The data come from public reproductions of handbook tables, not from the code that governs a particular job; check against that code for final design.",
+        "Low-alloy, chromium and nickel steels, duplex stainless steel and plastics are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Linear thermal expansion of pipe in inches per 100 ft from 0 °F for carbon steel, type 304 stainless steel and copper, attributed to the ASHRAE Handbook, Fundamentals (2019), as reproduced by Engineers Edge, 'Thermal Expansion of Metal Pipe'",
+          "license_status": "method_cited",
+          "url": "https://www.engineersedge.com/heat_transfer/thermal_expansion_of_metal_pipe_15701.htm",
+          "note": "Used from 0 to 1000 °F. Two separate readings of the page agreed. The handbook itself was not read. The page prints 4.87 for copper at 400 °F, which does not fit its neighbours; 4.67 is used, in line with the 4.666 of the second source. Differences from 70 °F reproduce the carbon steel expansion figures commonly quoted from the ASME B31 codes (0.99, 1.82, 2.70, 3.62, 4.60 in/100 ft at 200 to 600 °F)."
+        },
+        {
+          "title": "The Engineering ToolBox, 'Piping Materials - Temperature Heat Expansion and Cooling Contraction': expansion in inches per 100 ft from 0 °F for carbon steel, 18Cr-8Ni stainless steel, copper and aluminium",
+          "license_status": "method_cited",
+          "url": "https://www.engineeringtoolbox.com/thermal-expansion-steam-pipes-d_358.html",
+          "note": "Used below 0 °F for steel, stainless steel and copper and for the whole aluminium column (to 500 °F). The page names no primary source. Where the two sources overlap for carbon steel they agree within 0.01 in/100 ft."
+        }
+      ],
+      "related": [
+        "mechanical/P-601",
+        "mechanical/P-110",
+        "mechanical/P-613",
+        "mechanical/P-614"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-111.yaml"
+      },
+      "group": "pipe-data",
+      "slug": "p-111-thermal-expansion-data",
+      "guidance": "Use this to get the thermal expansion of carbon steel, stainless steel, copper or aluminium pipe between installation and operating temperature without looking up a coefficient. It returns the expansion per metre, the mean coefficient for P-601 and P-602, and the growth of a given run.",
+      "updated": "2026-12-15T08:23:15+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-111-V1"
+    },
+    {
+      "id": "mechanical/P-113",
+      "name": "Flange pressure-temperature rating (ASME B16.5, group 1.1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Working pressure of ASME B16.5 flanges of material group 1.1 (carbon steel such as A105, A216 WCB, A350 LF2) for Classes 150 to 2500 at a given temperature, interpolated between tabulated temperatures. With a design pressure it also names the lowest class that is adequate.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "temperature",
+          "description": "Design temperature of the flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "pressure_class",
+          "description": "Flange class. Optional if a design pressure is given.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "150",
+            "300",
+            "400",
+            "600",
+            "900",
+            "1500",
+            "2500"
+          ]
+        },
+        {
+          "name": "design_pressure",
+          "description": "Design gauge pressure, to compare with the rating and to find the lowest adequate class. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "bar"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "material_group",
+          "description": "ASME B16.5 material group. Only group 1.1 is tabulated so far.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "1.1"
+          ],
+          "default": {
+            "value": "1.1",
+            "reason": "the common carbon steel group (A105 forgings, A216 WCB castings, A350 LF2); other groups have different ratings and are not yet included"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rated_pressure",
+          "description": "Working pressure of the given class at the temperature.",
+          "unit": "bar",
+          "symbol": "P_r",
+          "symbol_latex": "P_{r}"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Design pressure over the rating of the given class.",
+          "unit": "1"
+        },
+        {
+          "name": "lowest_adequate_class",
+          "description": "Lowest class rated for the design pressure at the temperature.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P_r(T): linear interpolation between tabulated temperatures; constant from −29 to 38 °C",
+          "latex": "P_r(T) = P_i + (P_{i+1} - P_i)\\,\\frac{T - T_i}{T_{i+1} - T_i}"
+        }
+      ],
+      "assumptions": [
+        "Standard B16.5 flanges NPS ½ to 24 of a group 1.1 material, used with suitable bolting and gaskets.",
+        "The rating is a gauge pressure at the coincident temperature."
+      ],
+      "limitations": [
+        "Only material group 1.1. Stainless steel groups (2.1, 2.2 and others) and low-temperature or alloy steels have lower or different ratings.",
+        "Not for B16.47 large-diameter flanges, B16.34 valves with special class ratings, or flanges to EN 1092-1 (PN).",
+        "Does not check flange leakage under external moments or the bolting and gasket.",
+        "Check the edition of the standard that governs the job; the page the data came from does not name one."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME B16.5, Pipe Flanges and Flanged Fittings: pressure-temperature ratings for material group 1.1 in bar and °C, as reproduced by The Engineering ToolBox, 'Carbon Steel Flanges - Group 1.1 Pressure and Temperature Ratings'",
+          "license_status": "method_cited",
+          "url": "https://www.engineeringtoolbox.com/steel-flanges-pressure-rating-d_49.html",
+          "note": "The numbers were read from the Engineering ToolBox page, which names ASME B16.5 without an edition; they are the metric ratings used from the 2003 edition onward as far as this project can tell from memory. The standard itself was not read. Values are stored per class in this project's own layout. Linear interpolation between tabulated temperatures is the rule the standard gives."
+        }
+      ],
+      "related": [
+        "mechanical/P-201",
+        "mechanical/P-227"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-113.yaml"
+      },
+      "group": "pipe-data",
+      "slug": "p-113-flange-pressure-rating",
+      "guidance": "Use this to check a carbon steel flange class against design pressure and temperature, or to find the lowest class that is adequate. Give the temperature and either the class, the design pressure or both. Only ASME B16.5 material group 1.1 (A105, WCB, LF2) is covered so far; stainless steel flanges have lower ratings.",
+      "updated": "2026-12-15T08:23:15+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-113-V1"
     },
     {
       "id": "mechanical/P-122",
@@ -20113,6 +20559,146 @@
       "featured_case": "P-701-V1"
     },
     {
+      "id": "mechanical/P-702",
+      "name": "Suggested pipe support spacing",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Suggested maximum distance between supports of straight horizontal pipe by nominal size: standard-weight steel pipe filled with water or carrying steam, gas or air, and copper tube with water. Table values of the kind given in ASME B31.1 and MSS SP-58. With a run length it also gives the number of equal spans.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "nominal_size",
+          "description": "Nominal pipe size (NPS), for example 2, 1-1/2 or 10.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "1/2",
+            "3/4",
+            "1",
+            "1-1/2",
+            "2",
+            "2-1/2",
+            "3",
+            "4",
+            "6",
+            "8",
+            "10",
+            "12",
+            "14",
+            "16",
+            "18",
+            "20",
+            "24"
+          ]
+        },
+        {
+          "name": "service",
+          "description": "'steel_pipe_water' for liquid-filled steel pipe, 'steel_pipe_steam_gas_air' for steel pipe carrying steam, gas or air, 'copper_tube_water' for copper tube with water. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "steel_pipe_water",
+            "steel_pipe_steam_gas_air",
+            "copper_tube_water"
+          ]
+        },
+        {
+          "name": "run_length",
+          "description": "Length of a straight run to divide into equal spans. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "suggested_span",
+          "description": "Suggested maximum distance between supports.",
+          "unit": "m",
+          "symbol": "L_max",
+          "symbol_latex": "L_{\\max}"
+        },
+        {
+          "name": "number_of_spans",
+          "description": "Smallest number of equal spans that keeps each within the suggested span.",
+          "unit": "1"
+        },
+        {
+          "name": "actual_span",
+          "description": "Span length when the run is divided into that number of spans.",
+          "unit": "m"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "L_max: table value for the nominal size and service",
+          "latex": "L_{\\max} = \\text{table value for the size and service}"
+        },
+        {
+          "text": "n = ⌈L/L_max⌉;  span = L/n",
+          "latex": "n = \\left\\lceil \\frac{L}{L_{\\max}} \\right\\rceil;\\quad \\text{span} = \\frac{L}{n}"
+        }
+      ],
+      "assumptions": [
+        "Straight horizontal runs of standard-weight (schedule 40 or STD) steel pipe, or copper tube, with ordinary insulation.",
+        "No valves, flanges or other concentrated loads in the span, and no change of direction."
+      ],
+      "limitations": [
+        "A gas or steam line that will be hydrotested on its permanent supports should use the water spacing or be checked with P-701.",
+        "Thin-wall, plastic, lined and heavily insulated pipe, and lines that must drain, need shorter spans: calculate with P-701.",
+        "Does not give hanger rod sizes or support loads.",
+        "High-temperature service reduces the allowable span; these tables are usually limited to about 400 °C."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Suggested maximum spacing of hangers for straight horizontal pipe: standard-weight steel pipe in water and in steam, gas or air service, and copper tube in water service, as listed by The Engineering ToolBox, 'Horizontal Pipe Hanger Supports - Spacing and Rod Size'",
+          "license_status": "method_cited",
+          "url": "https://www.engineeringtoolbox.com/piping-support-d_362.html",
+          "note": "The page names no standard. The steel values are those of the suggested support spacing table of ASME B31.1 (para. 121.5) and of MSS SP-58 (formerly SP-69) as far as this project can tell from memory; neither document was read. Those tables are stated to be for standard-weight pipe, insulated, without concentrated loads, with a bending stress of about 16 MPa (2300 psi) and a sag of 2.5 mm (0.1 in); that basis is also quoted from memory."
+        }
+      ],
+      "related": [
+        "mechanical/P-701",
+        "mechanical/P-105"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-702.yaml"
+      },
+      "group": "pipe-supports",
+      "slug": "p-702-support-spacing-table",
+      "guidance": "Use this for a quick support spacing of ordinary steel pipe or copper tube from the usual table, by nominal size and service. With a run length it also gives the number of equal spans. For thin-wall, heavy, hot or draining lines, or where valves sit in the span, calculate with P-701.",
+      "updated": "2026-12-15T08:23:15+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-702-P1"
+    },
+    {
       "id": "mechanical/P-801",
       "name": "Heat loss from a bare pipe",
       "version": "1.0.0",
@@ -21336,7 +21922,7 @@
       "group": "pressure-relief",
       "slug": "p-901-relief-valve-gas",
       "guidance": "Use this for the orifice area a relief valve needs to pass a known gas or vapour relieving rate. Give the absolute relieving pressure (set pressure plus overpressure plus atmospheric) and the gas properties at the inlet. It decides between critical and subcritical flow from the back pressure. Take the result to P-905 for the standard orifice. Use P-902 for steam.",
-      "updated": "2026-12-15T08:15:40+00:00",
+      "updated": "2026-12-15T08:18:20+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -21539,7 +22125,7 @@
       "group": "pressure-relief",
       "slug": "p-902-relief-valve-steam",
       "guidance": "Use this for the orifice area of a relief valve on steam. Give the absolute relieving pressure. For superheated steam look up the superheat correction and enter it, otherwise the valve comes out too small. Take the result to P-905 for the standard orifice.",
-      "updated": "2026-12-15T08:15:40+00:00",
+      "updated": "2026-12-15T08:18:20+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -21792,7 +22378,7 @@
       "group": "pressure-relief",
       "slug": "p-903-relief-valve-liquid",
       "guidance": "Use this for the orifice area of a relief valve on a liquid that does not flash. Give the relieving pressure and back pressure on the same basis. Add the viscosity for thick liquids to get the viscosity correction. Take the result to P-905 for the standard orifice. For blocked-in liquid heated from outside, get the rate from P-911 first.",
-      "updated": "2026-12-15T08:15:40+00:00",
+      "updated": "2026-12-15T08:18:20+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -21928,7 +22514,7 @@
       "group": "pressure-relief",
       "slug": "p-905-relief-orifice-selection",
       "guidance": "Use this after P-901, P-902 or P-903 to turn a required area into a standard relief valve orifice letter (D to T). The letter is given in the note. If one valve is not enough, raise the number of valves. The purchased valve must still be checked against the maker's certified capacity.",
-      "updated": "2026-12-15T08:15:40+00:00",
+      "updated": "2026-12-15T08:18:20+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -22089,7 +22675,7 @@
       "group": "pressure-relief",
       "slug": "p-909-fire-relief-load",
       "guidance": "Use this for the fire case of a vessel that holds liquid: the heat a pool fire puts into the wetted surface and the vapour rate the relief valve must pass. Give the wetted area up to 7.6 m above grade and say whether drainage and firefighting are adequate. Size the valve with P-901 using the relief rate.",
-      "updated": "2026-12-15T08:15:40+00:00",
+      "updated": "2026-12-15T08:18:20+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -22262,7 +22848,7 @@
       "group": "pressure-relief",
       "slug": "p-911-thermal-relief-rate",
       "guidance": "Use this for a pipe or vessel that can be blocked in full of liquid and then warmed by the sun, heat tracing or a hot stream. It gives the small volume rate that must be relieved to stop the pressure rising. Size the valve with P-903.",
-      "updated": "2026-12-15T08:15:40+00:00",
+      "updated": "2026-12-15T08:18:20+00:00",
       "changes": [
         {
           "version": "1.0.0",
