@@ -57,9 +57,9 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/P-128` 1.0.0 · added · First release. ([#52](https://github.com/CalcBasis/calcbasis/pull/52))
 - `mechanical/P-201` 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
 - `mechanical/P-202` 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
-- `mechanical/P-203` 1.0.0 · added · First release.
-- `mechanical/P-204` 1.0.0 · added · First release.
-- `mechanical/P-205` 1.0.0 · added · First release.
+- `mechanical/P-203` 1.0.0 · added · First release. ([#54](https://github.com/CalcBasis/calcbasis/pull/54))
+- `mechanical/P-204` 1.0.0 · added · First release. ([#54](https://github.com/CalcBasis/calcbasis/pull/54))
+- `mechanical/P-205` 1.0.0 · added · First release. ([#54](https://github.com/CalcBasis/calcbasis/pull/54))
 - `mechanical/P-208` 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
 - `mechanical/P-209` 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
 - `mechanical/P-211` 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
