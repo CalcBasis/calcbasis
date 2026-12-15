@@ -1,0 +1,98 @@
+calculation: mechanical/P-342
+cases:
+  - id: P-342-V1
+    title: Two pumps in parallel
+    kind: hand_calculation
+    source: >-
+      Combined curve (flows doubled): (0, 60), (80, 56.8), (160, 47.2), (240, 31.2), (320, 8.8). System
+      H = 20 + 0.0015·Q². Crossing between 80 and 160 m³/h: 56.8 − 0.12·(Q − 80) = 20 + 0.0015·Q², so
+      Q = (−0.12 + √(0.0144 + 4 x 0.0015 x 46.4))/0.003 = 140.370 m³/h, H = 49.556 m; 70.185 m³/h per pump.
+      One pump alone gives 105.925 m³/h (mechanical/P-341 case V1): the second pump adds 32.5 %.
+    inputs:
+      pump_curve:
+        - {flow: "0 m**3/h", head: "60 m"}
+        - {flow: "40 m**3/h", head: "56.8 m"}
+        - {flow: "80 m**3/h", head: "47.2 m"}
+        - {flow: "120 m**3/h", head: "31.2 m"}
+        - {flow: "160 m**3/h", head: "8.8 m"}
+      number_of_pumps: {value: 2, unit: "1"}
+      arrangement: parallel
+      static_head: {value: 20, unit: m}
+      reference_flow: {value: 100, unit: m**3/h}
+      reference_friction_head: {value: 15, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        operating_flow: {value: 140.370, unit: m**3/h, rel_tol: 1.0e-5}
+        operating_head: {value: 49.556, unit: m, rel_tol: 2.0e-5}
+        flow_per_pump: {value: 70.185, unit: m**3/h, rel_tol: 1.0e-5}
+        head_per_pump: {value: 49.556, unit: m, rel_tol: 2.0e-5}
+        single_pump_flow: {value: 105.925, unit: m**3/h, rel_tol: 1.0e-5}
+        flow_gain: {value: 1.32519, unit: "1", rel_tol: 1.0e-5}
+  - id: P-342-V2
+    title: Two pumps in series
+    kind: hand_calculation
+    source: >-
+      Combined curve (heads doubled): (0, 120), (40, 113.6), (80, 94.4), (120, 62.4), (160, 17.6). Crossing between
+      120 and 160 m³/h: 62.4 − 1.12·(Q − 120) = 20 + 0.0015·Q², so
+      Q = (−1.12 + √(1.2544 + 4 x 0.0015 x 176.8))/0.003 = 133.859 m³/h, H = 46.877 m; 23.439 m per pump.
+    inputs:
+      pump_curve:
+        - {flow: "0 m**3/h", head: "60 m"}
+        - {flow: "40 m**3/h", head: "56.8 m"}
+        - {flow: "80 m**3/h", head: "47.2 m"}
+        - {flow: "120 m**3/h", head: "31.2 m"}
+        - {flow: "160 m**3/h", head: "8.8 m"}
+      number_of_pumps: {value: 2, unit: "1"}
+      arrangement: series
+      static_head: {value: 20, unit: m}
+      reference_flow: {value: 100, unit: m**3/h}
+      reference_friction_head: {value: 15, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        operating_flow: {value: 133.859, unit: m**3/h, rel_tol: 1.0e-5}
+        operating_head: {value: 46.877, unit: m, rel_tol: 2.0e-5}
+        head_per_pump: {value: 23.439, unit: m, rel_tol: 2.0e-5}
+        flow_gain: {value: 1.26372, unit: "1", rel_tol: 1.0e-5}
+  - id: P-342-B1
+    title: Series pumps against a static head one pump cannot reach
+    kind: boundary
+    source: >-
+      Static head 70 m is above the 60 m shut-off head of one pump. Two in series cross between 80 and 120 m³/h:
+      94.4 − 0.8·(Q − 80) = 70 + 0.0015·Q², so Q = (−0.8 + √(0.64 + 4 x 0.0015 x 88.4))/0.003 = 93.950 m³/h,
+      H = 83.240 m. No single-pump comparison is possible.
+    inputs:
+      pump_curve:
+        - {flow: "0 m**3/h", head: "60 m"}
+        - {flow: "40 m**3/h", head: "56.8 m"}
+        - {flow: "80 m**3/h", head: "47.2 m"}
+        - {flow: "120 m**3/h", head: "31.2 m"}
+        - {flow: "160 m**3/h", head: "8.8 m"}
+      number_of_pumps: {value: 2, unit: "1"}
+      arrangement: series
+      static_head: {value: 70, unit: m}
+      reference_flow: {value: 100, unit: m**3/h}
+      reference_friction_head: {value: 15, unit: m}
+    expect:
+      warnings: [single_pump_cannot_deliver]
+      results:
+        operating_flow: {value: 93.950, unit: m**3/h, rel_tol: 1.0e-5}
+        operating_head: {value: 83.240, unit: m, rel_tol: 1.0e-5}
+  - id: P-342-R1
+    title: A fractional number of pumps is refused
+    kind: reject
+    source: "The number of pumps must be a whole number."
+    inputs:
+      pump_curve:
+        - {flow: "0 m**3/h", head: "60 m"}
+        - {flow: "40 m**3/h", head: "56.8 m"}
+        - {flow: "80 m**3/h", head: "47.2 m"}
+        - {flow: "120 m**3/h", head: "31.2 m"}
+        - {flow: "160 m**3/h", head: "8.8 m"}
+      number_of_pumps: {value: 2.5, unit: "1"}
+      arrangement: series
+      static_head: {value: 20, unit: m}
+      reference_flow: {value: 100, unit: m**3/h}
+      reference_friction_head: {value: 15, unit: m}
+    expect_error: invalid_value

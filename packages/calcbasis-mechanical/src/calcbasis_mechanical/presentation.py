@@ -102,6 +102,8 @@ SYMBOLS = {
     "P_Tp": r"P_{T,p}",
     "T_min": r"T_{\min}",
     "SE": r"SE",
+    "N_2/N_1": r"N_2/N_1",
+    "Q_BEP": r"Q_{BEP}",
     "ΔV": r"\Delta V",
     "Ma_1": r"\mathrm{Ma}_1",
     "Ma_2": r"\mathrm{Ma}_2",
@@ -1879,6 +1881,53 @@ PIPING = {
             r"A = \frac{d^2}{8}\left(\theta - \sin\theta\right),\quad P = \frac{d\,\theta}{2},\quad R = \frac{A}{P}",
             r"v = \frac{1}{n}\,R^{2/3}\,S^{1/2}",
             r"Q = v\,A",
+        ],
+    },
+    "mechanical/P-321": {
+        "group": "liquid-flow",
+        "slug": "p-321-series-parallel-pipes",
+        "guidance": (
+            "Use this when a line changes size along its length, or when two or more pipes run side by side "
+            "between the same points, such as a looped section or a bypass. It gives the total head loss and, "
+            "for parallel pipes, how the flow divides. Take each friction factor from P-303 and rerun once "
+            "with the factors for the reported branch flows."
+        ),
+        "formulas_latex": [
+            r"r_i = \frac{8\left(f_i\,L_i/d_i + \Sigma K_i\right)}{\pi^2\,g\,d_i^4}",
+            r"\text{series: } r = \sum r_i",
+            r"\text{parallel: } \frac{1}{\sqrt{r}} = \sum \frac{1}{\sqrt{r_i}},\quad Q_i = Q\,\sqrt{\frac{r}{r_i}}",
+            r"h = r\,Q^2",
+            r"L_e = \frac{r\,\pi^2\,g\,d_1^5}{8\,f_1}",
+        ],
+    },
+    "mechanical/P-341": {
+        "group": "liquid-flow",
+        "slug": "p-341-pump-operating-point",
+        "guidance": (
+            "Use this to find the flow a pump will actually deliver in a system. Enter points read from the "
+            "manufacturer's head-flow curve and describe the system by its static head and one friction "
+            "point (P-322). Change the speed ratio to see a variable-speed pump. Then check NPSH with P-337 "
+            "and power with P-338 at the reported flow."
+        ),
+        "formulas_latex": [
+            r"H_{pump}(Q) = H_s + h_{ref}\left(\frac{Q}{Q_{ref}}\right)^{n}",
+            r"Q' = Q\,\frac{N_2}{N_1},\quad H' = H\left(\frac{N_2}{N_1}\right)^2",
+            r"P_h = \rho\,g\,Q\,H",
+        ],
+    },
+    "mechanical/P-342": {
+        "group": "liquid-flow",
+        "slug": "p-342-pumps-series-parallel",
+        "guidance": (
+            "Use this to see what a second or third identical pump adds. In parallel the gain in flow is "
+            "always less than the number of pumps and can be small in a friction-dominated system; in series "
+            "the pumps add head. The comparison with one pump running alone also shows whether a single pump "
+            "would run off the end of its curve."
+        ),
+        "formulas_latex": [
+            r"\text{parallel: } Q_N(H) = N\,Q_1(H)",
+            r"\text{series: } H_N(Q) = N\,H_1(Q)",
+            r"H_N(Q) = H_s + h_{ref}\left(\frac{Q}{Q_{ref}}\right)^{n}",
         ],
     },
     "mechanical/P-322": {

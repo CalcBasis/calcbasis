@@ -1225,3 +1225,85 @@ def test_p231_p232_liquid_filled_line():
     assert warm["relief_volume_fraction"] / per_bar == pytest.approx(warm["pressure_rise"] * 10, rel=1e-9)
     rigid = _values(api.run_calculation("mechanical/P-232", {**line, **heat, "elastic_modulus": "1e9 GPa"}))
     assert rigid["pressure_rise"] == pytest.approx(2.64e-4 * 30 * 2.2e3, rel=1e-6)
+
+
+def test_p341_p342_pump_operating_points():
+    from calcbasis_mechanical.piping.p341_pump_operating_point import intersect
+
+    points = [(0.0, 60.0), (40.0, 56.8), (80.0, 47.2), (120.0, 31.2), (160.0, 8.8)]
+    crossings, first, last = intersect(points, 20.0, 15.0, 100.0, 2.0)
+    assert len(crossings) == 1 and first == pytest.approx(40.0) and last == pytest.approx(8.8 - 58.4)
+    # a crossing exactly at a curve point is found once
+    exact, _, _ = intersect(points, 47.2 - 15.0 * 0.64, 15.0, 100.0, 2.0)
+    assert [round(q, 9) for q, _ in exact] == [80.0]
+    curve = [{"flow": f"{q} m**3/h", "head": f"{h} m"} for q, h in points]
+    system = {"static_head": "20 m", "reference_flow": "100 m**3/h", "reference_friction_head": "15 m"}
+    one = _values(api.run_calculation("mechanical/P-341", {"pump_curve": curve, **system}))
+    # the operating point lies on both curves
+    assert one["operating_head"] == pytest.approx(20 + 15 * (one["operating_flow"] / 100) ** 2)
+    assert one["operating_head"] == pytest.approx(47.2 - 0.4 * (one["operating_flow"] - 80))
+    assert "hydraulic_power" not in one
+    # row order does not matter
+    shuffled = _values(api.run_calculation("mechanical/P-341", {"pump_curve": curve[::-1], **system}))
+    assert shuffled["operating_flow"] == pytest.approx(one["operating_flow"], rel=1e-12)
+    # with no static head, speed scales the operating point by the affinity laws exactly
+    loop = {**system, "static_head": "0 m", "reference_friction_head": "40 m"}
+    full = _values(api.run_calculation("mechanical/P-341", {"pump_curve": curve, **loop}))
+    slow = _values(api.run_calculation("mechanical/P-341", {"pump_curve": curve, **loop, "speed_ratio": "0.7"}))
+    assert slow["operating_flow"] == pytest.approx(0.7 * full["operating_flow"], rel=1e-9)
+    assert slow["operating_head"] == pytest.approx(0.49 * full["operating_head"], rel=1e-9)
+    repeated = api.run_calculation("mechanical/P-341", {"pump_curve": [*curve, curve[2]], **system})
+    assert repeated["status"] == "error" and repeated["error"]["code"] == "invalid_value"
+    for arrangement in ("parallel", "series"):
+        pair = _values(
+            api.run_calculation(
+                "mechanical/P-342",
+                {"pump_curve": curve, **system, "number_of_pumps": "2", "arrangement": arrangement},
+            )
+        )
+        assert pair["single_pump_flow"] == pytest.approx(one["operating_flow"], rel=1e-12)
+        assert 1.0 < pair["flow_gain"] < 2.0
+        assert pair["operating_head"] == pytest.approx(20 + 15 * (pair["operating_flow"] / 100) ** 2)
+    runout = api.run_calculation(
+        "mechanical/P-342",
+        {
+            "pump_curve": curve,
+            "static_head": "0 m",
+            "reference_flow": "100 m**3/h",
+            "reference_friction_head": "1 m",
+            "number_of_pumps": "2",
+            "arrangement": "parallel",
+        },
+    )
+    assert runout["status"] == "ok"
+    assert [w["code"] for w in runout["warnings"]] == ["single_pump_beyond_curve"]
+
+
+def test_p321_series_parallel_pipes():
+    pipes = [
+        {"inside_diameter": "102.3 mm", "length": "200 m", "friction_factor": "0.018", "fittings_k": "2"},
+        {"inside_diameter": "77.9 mm", "length": "150 m", "friction_factor": "0.019", "fittings_k": "0"},
+        {"inside_diameter": "52.5 mm", "length": "80 m", "friction_factor": "0.021", "fittings_k": "5"},
+    ]
+    flow = {"volumetric_flow": "60 m**3/h"}
+    series = _values(api.run_calculation("mechanical/P-321", {"pipes": pipes, "arrangement": "series", **flow}))
+    parts = [
+        _values(api.run_calculation("mechanical/P-321", {"pipes": [p, p], "arrangement": "series", **flow}))[
+            "head_loss"
+        ]
+        / 2
+        for p in pipes
+    ]
+    assert series["head_loss"] == pytest.approx(sum(parts))
+    assert "largest_branch_share" not in series and "pressure_drop" not in series
+    parallel = _values(api.run_calculation("mechanical/P-321", {"pipes": pipes, "arrangement": "parallel", **flow}))
+    assert parallel["head_loss"] < min(parts)
+    # the first branch alone, at its share of the flow, has the common head loss
+    share = parallel["first_pipe_flow"]
+    alone = _values(
+        api.run_calculation(
+            "mechanical/P-321",
+            {"pipes": [pipes[0], pipes[0]], "arrangement": "series", "volumetric_flow": f"{share} m**3/h"},
+        )
+    )
+    assert alone["head_loss"] / 2 == pytest.approx(parallel["head_loss"], rel=1e-9)

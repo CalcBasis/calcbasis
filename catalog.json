@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 138,
+    "available": 141,
     "hosted": 24,
     "planned": 0
   },
@@ -13415,7 +13415,7 @@
       "group": "pressure-design",
       "slug": "p-220-external-pressure-buckling",
       "guidance": "Use this to judge whether a thin-walled pipe or duct can stand vacuum or external pressure: large low-pressure lines, jacketed pipe, lines that can be steamed out and then cool. It gives the elastic collapse pressure, the effect of stiffener spacing and of ovality. For code design use the external pressure rules of the governing code; this is the physics behind them.",
-      "updated": "2026-12-15T09:18:14+00:00",
+      "updated": "2026-12-15T09:22:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -13902,7 +13902,7 @@
       "group": "pressure-design",
       "slug": "p-231-fill-pressurizing-volume",
       "guidance": "Use this when planning a hydrostatic test: how much water fills the line, and how much more the test pump must add to reach test pressure. The litres per bar also show how a small leak or a temperature change will move the gauge. If the measured volume is well above the calculated one, air is trapped in the line.",
-      "updated": "2026-12-15T09:18:14+00:00",
+      "updated": "2026-12-15T09:22:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -14159,7 +14159,7 @@
       "group": "pressure-design",
       "slug": "p-232-trapped-liquid-heating",
       "guidance": "Use this for a liquid-full section that can be closed at both ends and then warm up: sun on a blocked line, heat tracing, a hydrotest left overnight. It shows how fast the pressure climbs per degree, which is usually several bar, and so whether thermal relief is needed. P-911 gives the relief flow.",
-      "updated": "2026-12-15T09:18:14+00:00",
+      "updated": "2026-12-15T09:22:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -17085,6 +17085,245 @@
       "featured_case": "P-320-V1"
     },
     {
+      "id": "mechanical/P-321",
+      "name": "Pipes in series and in parallel",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Head loss of several pipes in series, or flow split and common head loss of pipes in parallel, by the resistance of each pipe, r = 8·(f·L/d + ΣK)/(π²·g·d⁴) with h = r·Q². Series: r = Σ r_i. Parallel: 1/√r = Σ 1/√r_i and Q_i = Q·√(r/r_i). Also gives the length of the first pipe size that would have the same loss. Friction factors are inputs, one per pipe.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pipes",
+          "description": "The pipes: sections one after another (series) or branches between the same two points (parallel).",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "inside_diameter",
+              "description": "Inside diameter.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              }
+            },
+            {
+              "name": "length",
+              "description": "Length.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              }
+            },
+            {
+              "name": "friction_factor",
+              "description": "Darcy friction factor at the expected flow (mechanical/P-303).",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "soft_min": 0.006,
+                "soft_max": 0.1,
+                "unit": "1",
+                "reason": "Darcy friction factors of turbulent pipe flow lie between about 0.006 and 0.1; a Fanning factor is a quarter of the Darcy value."
+              }
+            },
+            {
+              "name": "fittings_k",
+              "description": "Sum of fitting and valve resistance coefficients K of this pipe; 0 if none.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              }
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 20
+        },
+        {
+          "name": "arrangement",
+          "description": "series (same flow through every pipe) or parallel (same head loss across every pipe). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "series",
+            "parallel"
+          ]
+        },
+        {
+          "name": "volumetric_flow",
+          "description": "Volumetric flow rate at flowing conditions (mechanical/P-302 converts from mass flow or velocity).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "density",
+          "description": "Liquid density; give it to get the pressure drop.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "head_loss",
+          "description": "Head loss across the whole arrangement.",
+          "unit": "m",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "pressure_drop",
+          "description": "ρ·g·h; needs density.",
+          "unit": "kPa",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "equivalent_length",
+          "description": "Length of a single pipe with the diameter and friction factor of the first row that has the same head loss at the total flow.",
+          "unit": "m",
+          "symbol": "L_e",
+          "symbol_latex": "L_{e}"
+        },
+        {
+          "name": "highest_velocity",
+          "description": "Highest velocity in any pipe.",
+          "unit": "m/s"
+        },
+        {
+          "name": "largest_branch_share",
+          "description": "Largest share of the total flow in one branch (parallel).",
+          "unit": "1"
+        },
+        {
+          "name": "smallest_branch_share",
+          "description": "Smallest share of the total flow in one branch (parallel).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "first_pipe_flow",
+          "description": "Flow in the first pipe of the table.",
+          "unit": "m**3/h"
+        },
+        {
+          "name": "equivalent_resistance",
+          "description": "Resistance r of the arrangement, h = r·Q².",
+          "unit": "s**2/m**5",
+          "symbol": "r",
+          "symbol_latex": "r"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "r_i = 8·(f_i·L_i/d_i + ΣK_i)/(π²·g·d_i⁴)",
+          "latex": "r_i = \\frac{8\\left(f_i\\,L_i/d_i + \\Sigma K_i\\right)}{\\pi^2\\,g\\,d_i^4}"
+        },
+        {
+          "text": "series: r = Σ r_i",
+          "latex": "\\text{series: } r = \\sum r_i"
+        },
+        {
+          "text": "parallel: 1/√r = Σ 1/√r_i, Q_i = Q·√(r/r_i)",
+          "latex": "\\text{parallel: } \\frac{1}{\\sqrt{r}} = \\sum \\frac{1}{\\sqrt{r_i}},\\quad Q_i = Q\\,\\sqrt{\\frac{r}{r_i}}"
+        },
+        {
+          "text": "h = r·Q²",
+          "latex": "h = r\\,Q^2"
+        },
+        {
+          "text": "L_e = r·π²·g·d_1⁵/(8·f_1)",
+          "latex": "L_e = \\frac{r\\,\\pi^2\\,g\\,d_1^5}{8\\,f_1}"
+        }
+      ],
+      "assumptions": [
+        "Incompressible flow with the friction factor of each pipe constant at the value given.",
+        "Parallel branches join at common points with no elevation difference between branches; junction losses belong in the K of each branch."
+      ],
+      "limitations": [
+        "The friction factor depends on the flow in each branch: after the first run, recalculate each f (mechanical/P-303) at the reported branch flow and repeat until it stops changing.",
+        "Networks with loops and several supply points need a network solver (Hardy Cross or similar).",
+        "Not for compressible flow with large pressure drops."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Equivalent resistance of pipes in series and in parallel (h = r·Q²)",
+          "license_status": "public_domain",
+          "note": "With Darcy-Weisbach, each pipe has h = r·Q², r = 8·(f·L/d + ΣK)/(π²·g·d⁴). In series the flow is common and the resistances add; in parallel the head loss is common, so 1/√r = Σ 1/√r_i and each branch carries Q·√(r/r_i). Standard in hydraulics texts."
+        }
+      ],
+      "related": [
+        "mechanical/P-304",
+        "mechanical/P-320",
+        "mechanical/P-303",
+        "mechanical/P-309"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-321.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-321-series-parallel-pipes",
+      "guidance": "Use this when a line changes size along its length, or when two or more pipes run side by side between the same points, such as a looped section or a bypass. It gives the total head loss and, for parallel pipes, how the flow divides. Take each friction factor from P-303 and rerun once with the factors for the reported branch flows.",
+      "updated": "2026-12-15T09:28:42+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 68,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/68"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-321-V1"
+    },
+    {
       "id": "mechanical/P-322",
       "name": "System head curve",
       "version": "1.0.0",
@@ -18588,6 +18827,510 @@
         }
       ],
       "featured_case": "P-340-V1"
+    },
+    {
+      "id": "mechanical/P-341",
+      "name": "Pump operating point: pump curve against system curve",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Flow and head at which a centrifugal pump runs in a given system: the intersection of the pump's head-flow curve (given as points, interpolated linearly) with the system curve H = H_s + h_ref·(Q/Q_ref)^n. A speed ratio scales the pump curve by the affinity laws. No operating point is reported when the curves do not cross within the given points.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pump_curve",
+          "description": "Points of the head-flow curve of one pump at the running speed and impeller diameter, from the manufacturer's curve, starting at or near shut-off (zero flow). Five or more points are recommended; the curve is interpolated linearly between them and not extended beyond the last point.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "flow",
+              "description": "Flow of the point.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m**3/h",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m**3/h"
+              }
+            },
+            {
+              "name": "head",
+              "description": "Total head of the pump at that flow.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m"
+              }
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 50
+        },
+        {
+          "name": "static_head",
+          "description": "Static head of the system: elevation difference plus the pressure difference between the vessels expressed as head of liquid (mechanical/P-322). Zero for a closed circulating loop.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_s",
+          "unit": "m",
+          "symbol_latex": "H_{s}"
+        },
+        {
+          "name": "reference_flow",
+          "description": "Flow at which the friction head of the system is known.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_ref",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{\\mathrm{ref}}"
+        },
+        {
+          "name": "reference_friction_head",
+          "description": "Friction head of the suction and discharge piping together at the reference flow (mechanical/P-320).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_ref",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "h_{\\mathrm{ref}}"
+        },
+        {
+          "name": "exponent",
+          "description": "Exponent of flow in the friction term of the system curve.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "fully turbulent flow with constant friction factor and fitting coefficients; use 1.85 with Hazen-Williams, and about 1.75 to 1.9 for smooth pipe at moderate Reynolds number",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "speed_ratio",
+          "description": "Running speed over the speed the curve was given at; flows scale with it and heads with its square (mechanical/P-339).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_2/N_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.5,
+            "soft_max": 1.2,
+            "unit": "1",
+            "reason": "the affinity laws hold well for moderate speed changes; far from the curve speed efficiency and curve shape shift, and overspeed is limited by the pump design."
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the pump runs at the speed of the given curve",
+            "unit": "1"
+          },
+          "symbol_latex": "N_2/N_1"
+        },
+        {
+          "name": "best_efficiency_flow",
+          "description": "Best-efficiency flow of the pump at the curve speed; give it to see how far from it the pump runs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_BEP",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{BEP}"
+        },
+        {
+          "name": "density",
+          "description": "Liquid density; give it to get the hydraulic power.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "operating_flow",
+          "description": "Flow at the operating point.",
+          "unit": "m**3/h",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "operating_head",
+          "description": "Pump head, equal to the system head, at the operating point.",
+          "unit": "m",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "friction_head",
+          "description": "Friction part of the system head at the operating point.",
+          "unit": "m",
+          "symbol": "h_f",
+          "symbol_latex": "h_{f}"
+        },
+        {
+          "name": "hydraulic_power",
+          "description": "Power delivered to the liquid, ρ·g·Q·H; needs density.",
+          "unit": "kW",
+          "symbol": "P_h",
+          "symbol_latex": "P_{h}"
+        },
+        {
+          "name": "flow_to_best_efficiency",
+          "description": "Operating flow over the best-efficiency flow at the running speed.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "curve_position",
+          "description": "Position of the operating flow within the given curve: 0 at the first point, 1 at the last.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "H_pump(Q) = H_s + h_ref·(Q/Q_ref)^n",
+          "latex": "H_{pump}(Q) = H_s + h_{ref}\\left(\\frac{Q}{Q_{ref}}\\right)^{n}"
+        },
+        {
+          "text": "Q' = Q·(N_2/N_1), H' = H·(N_2/N_1)²",
+          "latex": "Q' = Q\\,\\frac{N_2}{N_1},\\quad H' = H\\left(\\frac{N_2}{N_1}\\right)^2"
+        },
+        {
+          "text": "P_h = ρ·g·Q·H",
+          "latex": "P_h = \\rho\\,g\\,Q\\,H"
+        }
+      ],
+      "assumptions": [
+        "Steady operation of one pump; the pump curve is for the liquid pumped (water curves need viscosity correction for viscous liquids).",
+        "Straight-line interpolation between curve points; the result is as good as the spacing of the points.",
+        "System friction follows one power of the flow; static head is constant."
+      ],
+      "limitations": [
+        "NPSH is not checked (mechanical/P-337); a pump short of NPSH does not reach this point.",
+        "Control valves, changing tank levels and several duty points need a system curve for each state.",
+        "Pumps in series or parallel are mechanical/P-342."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Operating point of a centrifugal pump as the intersection of pump and system head curves",
+          "license_status": "public_domain",
+          "note": "Standard construction in pump texts and manufacturers' handbooks. The pump curve is interpolated linearly between the given points and the system curve is H_static + h_ref·(Q/Q_ref)^n (mechanical/P-322); the intersection is found numerically."
+        }
+      ],
+      "related": [
+        "mechanical/P-322",
+        "mechanical/P-342",
+        "mechanical/P-339",
+        "mechanical/P-338",
+        "mechanical/P-337"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-341.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-341-pump-operating-point",
+      "guidance": "Use this to find the flow a pump will actually deliver in a system. Enter points read from the manufacturer's head-flow curve and describe the system by its static head and one friction point (P-322). Change the speed ratio to see a variable-speed pump. Then check NPSH with P-337 and power with P-338 at the reported flow.",
+      "updated": "2026-12-15T09:28:42+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 68,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/68"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-341-V1"
+    },
+    {
+      "id": "mechanical/P-342",
+      "name": "Pumps in series and parallel",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Operating point of several identical pumps working together: in parallel the flows add at equal head, in series the heads add at equal flow. The combined curve is met with the system curve H = H_s + h_ref·(Q/Q_ref)^n, and the result is compared with one pump running alone, which shows how much flow the extra pumps really add.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pump_curve",
+          "description": "Points of the head-flow curve of one pump at the running speed and impeller diameter, from the manufacturer's curve, starting at or near shut-off (zero flow). Five or more points are recommended; the curve is interpolated linearly between them and not extended beyond the last point.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "flow",
+              "description": "Flow of the point.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m**3/h",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m**3/h"
+              }
+            },
+            {
+              "name": "head",
+              "description": "Total head of the pump at that flow.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m"
+              }
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 50
+        },
+        {
+          "name": "number_of_pumps",
+          "description": "Number of identical pumps running together.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 2.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "arrangement",
+          "description": "parallel (flows add) or series (heads add). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "parallel",
+            "series"
+          ]
+        },
+        {
+          "name": "static_head",
+          "description": "Static head of the system: elevation difference plus the pressure difference between the vessels expressed as head of liquid (mechanical/P-322). Zero for a closed circulating loop.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_s",
+          "unit": "m",
+          "symbol_latex": "H_{s}"
+        },
+        {
+          "name": "reference_flow",
+          "description": "Flow at which the friction head of the system is known.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_ref",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{\\mathrm{ref}}"
+        },
+        {
+          "name": "reference_friction_head",
+          "description": "Friction head of the suction and discharge piping together at the reference flow (mechanical/P-320).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_ref",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "h_{\\mathrm{ref}}"
+        },
+        {
+          "name": "exponent",
+          "description": "Exponent of flow in the friction term of the system curve.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "fully turbulent flow with constant friction factor and fitting coefficients; use 1.85 with Hazen-Williams, and about 1.75 to 1.9 for smooth pipe at moderate Reynolds number",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "operating_flow",
+          "description": "Total flow at the operating point.",
+          "unit": "m**3/h",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "operating_head",
+          "description": "Total head at the operating point.",
+          "unit": "m",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "flow_per_pump",
+          "description": "Flow through each pump.",
+          "unit": "m**3/h"
+        },
+        {
+          "name": "head_per_pump",
+          "description": "Head developed by each pump.",
+          "unit": "m"
+        },
+        {
+          "name": "single_pump_flow",
+          "description": "Flow with one pump running alone in the same system.",
+          "unit": "m**3/h"
+        },
+        {
+          "name": "flow_gain",
+          "description": "Total flow with all pumps over the flow of one pump alone.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "single_pump_head",
+          "description": "Head with one pump running alone.",
+          "unit": "m"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "parallel: Q_N(H) = N·Q_1(H)",
+          "latex": "\\text{parallel: } Q_N(H) = N\\,Q_1(H)"
+        },
+        {
+          "text": "series: H_N(Q) = N·H_1(Q)",
+          "latex": "\\text{series: } H_N(Q) = N\\,H_1(Q)"
+        },
+        {
+          "text": "H_N(Q) = H_s + h_ref·(Q/Q_ref)^n",
+          "latex": "H_N(Q) = H_s + h_{ref}\\left(\\frac{Q}{Q_{ref}}\\right)^{n}"
+        }
+      ],
+      "assumptions": [
+        "Identical pumps at the same speed, each with its own equal share; suction and discharge manifold losses are part of the system curve.",
+        "Straight-line interpolation between curve points, as in mechanical/P-341."
+      ],
+      "limitations": [
+        "Unequal pumps or speeds are not covered: in parallel the weaker pump can be pushed to shut-off.",
+        "In series the later pumps see the discharge pressure of the earlier ones; casing and seal pressure ratings are not checked.",
+        "The system curve must include the losses common to all pumps at the total flow; friction in each pump's own branch is not modelled separately."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Combined head curve of pumps in parallel and in series",
+          "license_status": "public_domain",
+          "note": "Parallel pumps share one head and their flows add; pumps in series share one flow and their heads add. Standard construction in pump texts and manufacturers' handbooks. The combined curve is met with the system curve as in mechanical/P-341."
+        }
+      ],
+      "related": [
+        "mechanical/P-341",
+        "mechanical/P-322",
+        "mechanical/P-339",
+        "mechanical/P-337"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-342.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-342-pumps-series-parallel",
+      "guidance": "Use this to see what a second or third identical pump adds. In parallel the gain in flow is always less than the number of pumps and can be small in a friction-dominated system; in series the pumps add head. The comparison with one pump running alone also shows whether a single pump would run off the end of its curve.",
+      "updated": "2026-12-15T09:28:42+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 68,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/68"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-342-V1"
     },
     {
       "id": "mechanical/P-401",

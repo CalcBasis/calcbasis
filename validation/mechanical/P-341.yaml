@@ -1,0 +1,110 @@
+calculation: mechanical/P-341
+cases:
+  - id: P-341-V1
+    title: Pump against a system with 20 m static head
+    kind: hand_calculation
+    source: >-
+      System: H = 20 + 15·(Q/100)² = 20 + 0.0015·Q². At 80 m³/h the pump gives 47.2 m and the system needs 29.6 m;
+      at 120 m³/h the pump gives 31.2 m and the system needs 41.6 m, so the curves cross in this interval.
+      Pump line there: 47.2 − 0.4·(Q − 80) = 79.2 − 0.4·Q. Setting 79.2 − 0.4·Q = 20 + 0.0015·Q²:
+      Q = (−0.4 + √(0.16 + 4 x 0.0015 x 59.2))/0.003 = 105.925 m³/h; H = 20 + 0.0015 x 105.925² = 36.830 m.
+      Hydraulic power = 998 x 9.80665 x (105.925/3600) x 36.830 = 10.606 kW. Flow is 105.9 % of best efficiency.
+    inputs:
+      pump_curve:
+        - {flow: "0 m**3/h", head: "60 m"}
+        - {flow: "40 m**3/h", head: "56.8 m"}
+        - {flow: "80 m**3/h", head: "47.2 m"}
+        - {flow: "120 m**3/h", head: "31.2 m"}
+        - {flow: "160 m**3/h", head: "8.8 m"}
+      static_head: {value: 20, unit: m}
+      reference_flow: {value: 100, unit: m**3/h}
+      reference_friction_head: {value: 15, unit: m}
+      density: {value: 998, unit: kg/m**3}
+      best_efficiency_flow: {value: 100, unit: m**3/h}
+    expect:
+      no_warnings: true
+      results:
+        operating_flow: {value: 105.925, unit: m**3/h, rel_tol: 1.0e-5}
+        operating_head: {value: 36.830, unit: m, rel_tol: 1.0e-5}
+        friction_head: {value: 16.830, unit: m, rel_tol: 1.0e-4}
+        hydraulic_power: {value: 10.606, unit: kW, rel_tol: 1.0e-4}
+        flow_to_best_efficiency: {value: 1.05925, unit: "1", rel_tol: 1.0e-5}
+  - id: P-341-V2
+    title: The same pump slowed to 80 % speed
+    kind: hand_calculation
+    source: >-
+      Affinity laws: flows x 0.8, heads x 0.64, giving (0, 38.4), (32, 36.352), (64, 30.208), (96, 19.968),
+      (128, 5.632). Crossing between 64 and 96 m³/h: 30.208 − 0.32·(Q − 64) = 20 + 0.0015·Q², so
+      Q = (−0.32 + √(0.1024 + 4 x 0.0015 x 30.688))/0.003 = 71.761 m³/h and H = 27.724 m.
+      Best-efficiency flow at this speed is 80 m³/h, so the pump runs at 89.7 % of it.
+    inputs:
+      pump_curve:
+        - {flow: "0 m**3/h", head: "60 m"}
+        - {flow: "40 m**3/h", head: "56.8 m"}
+        - {flow: "80 m**3/h", head: "47.2 m"}
+        - {flow: "120 m**3/h", head: "31.2 m"}
+        - {flow: "160 m**3/h", head: "8.8 m"}
+      static_head: {value: 20, unit: m}
+      reference_flow: {value: 100, unit: m**3/h}
+      reference_friction_head: {value: 15, unit: m}
+      speed_ratio: {value: 0.8, unit: "1"}
+      best_efficiency_flow: {value: 100, unit: m**3/h}
+    expect:
+      no_warnings: true
+      results:
+        operating_flow: {value: 71.761, unit: m**3/h, rel_tol: 1.0e-5}
+        operating_head: {value: 27.724, unit: m, rel_tol: 2.0e-5}
+        flow_to_best_efficiency: {value: 0.89701, unit: "1", rel_tol: 1.0e-4}
+  - id: P-341-B1
+    title: A drooping curve crosses the system curve twice
+    kind: boundary
+    source: >-
+      Curve (0, 50), (40, 56), (80, 52), (120, 36) against H = 51 + 2·(Q/100)². First interval:
+      50 + 0.15·Q = 51 + 0.0002·Q² gives Q = 6.727 m³/h. Third interval: 52 − 0.4·(Q − 80) = 51 + 0.0002·Q² gives
+      Q = (−0.4 + √(0.16 + 0.0264))/0.0004 = 77.872 m³/h, H = 52.213 m. The higher flow is reported with a warning.
+    inputs:
+      pump_curve:
+        - {flow: "0 m**3/h", head: "50 m"}
+        - {flow: "40 m**3/h", head: "56 m"}
+        - {flow: "80 m**3/h", head: "52 m"}
+        - {flow: "120 m**3/h", head: "36 m"}
+      static_head: {value: 51, unit: m}
+      reference_flow: {value: 100, unit: m**3/h}
+      reference_friction_head: {value: 2, unit: m}
+    expect:
+      warnings: [multiple_intersections]
+      results:
+        operating_flow: {value: 77.872, unit: m**3/h, rel_tol: 1.0e-5}
+        operating_head: {value: 52.213, unit: m, rel_tol: 1.0e-5}
+  - id: P-341-R1
+    title: A static head above the shut-off head is refused
+    kind: reject
+    source: "The pump's shut-off head is 60 m and the system needs 65 m at zero flow; the curves never meet."
+    inputs:
+      pump_curve:
+        - {flow: "0 m**3/h", head: "60 m"}
+        - {flow: "40 m**3/h", head: "56.8 m"}
+        - {flow: "80 m**3/h", head: "47.2 m"}
+        - {flow: "120 m**3/h", head: "31.2 m"}
+        - {flow: "160 m**3/h", head: "8.8 m"}
+      static_head: {value: 65, unit: m}
+      reference_flow: {value: 100, unit: m**3/h}
+      reference_friction_head: {value: 15, unit: m}
+    expect_error: out_of_scope
+  - id: P-341-R2
+    title: An operating point beyond the last curve point is refused
+    kind: reject
+    source: >-
+      With no static head and 0.5 m of friction at 100 m³/h the system needs 1.28 m at 160 m³/h, where the pump
+      still gives 8.8 m; the curve is not extrapolated.
+    inputs:
+      pump_curve:
+        - {flow: "0 m**3/h", head: "60 m"}
+        - {flow: "40 m**3/h", head: "56.8 m"}
+        - {flow: "80 m**3/h", head: "47.2 m"}
+        - {flow: "120 m**3/h", head: "31.2 m"}
+        - {flow: "160 m**3/h", head: "8.8 m"}
+      static_head: {value: 0, unit: m}
+      reference_flow: {value: 100, unit: m**3/h}
+      reference_friction_head: {value: 0.5, unit: m}
+    expect_error: out_of_scope
