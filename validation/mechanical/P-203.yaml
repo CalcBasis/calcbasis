@@ -1,0 +1,85 @@
+calculation: mechanical/P-203
+cases:
+  - id: P-203-V1
+    title: NPS 10 steam line at 10 MPa, outside diameter form
+    kind: hand_calculation
+    source: >-
+      t_m = 10 x 273.05/(2 x (100 + 10 x 0.4)) + 1.5 = 2730.5/208 + 1.5 = 13.1274 + 1.5 = 14.627 mm.
+      Nominal minimum = 14.627/0.875 = 16.717 mm.
+    inputs:
+      design_pressure: {value: 10, unit: MPa}
+      allowable_stress_se: {value: 100, unit: MPa}
+      additional_thickness: {value: 1.5, unit: mm}
+      outside_diameter: {value: 273.05, unit: mm}
+    expect:
+      results:
+        minimum_required_thickness: {value: 14.627, unit: mm, rel_tol: 1.0e-4}
+        minimum_nominal_thickness: {value: 16.717, unit: mm, rel_tol: 1.0e-4}
+  - id: P-203-V2
+    title: Inside diameter form
+    kind: hand_calculation
+    source: >-
+      d = 250 mm. t_m = (10 x 250 + 2 x 100 x 1.5 + 2 x 0.4 x 10 x 1.5)/(2 x (100 + 4 - 10))
+      = (2500 + 300 + 12)/188 = 14.957 mm. Outside diameter = 250 + 2 x 14.957 = 279.91 mm.
+    inputs:
+      design_pressure: {value: 10, unit: MPa}
+      allowable_stress_se: {value: 100, unit: MPa}
+      additional_thickness: {value: 1.5, unit: mm}
+      inside_diameter: {value: 250, unit: mm}
+    expect:
+      results:
+        minimum_required_thickness: {value: 14.957, unit: mm, rel_tol: 1.0e-4}
+        outside_diameter: {value: 279.91, unit: mm, rel_tol: 1.0e-4}
+  - id: P-203-V3
+    title: The two forms agree
+    kind: cross_check
+    source: >-
+      The outside diameter from P-203-V2, 279.9149 mm, put into the outside diameter form:
+      10 x 279.9149/208 + 1.5 = 13.4574 + 1.5 = 14.957 mm, the same wall.
+    inputs:
+      design_pressure: {value: 10, unit: MPa}
+      allowable_stress_se: {value: 100, unit: MPa}
+      additional_thickness: {value: 1.5, unit: mm}
+      outside_diameter: {value: 279.9149, unit: mm}
+    expect:
+      results:
+        minimum_required_thickness: {value: 14.957, unit: mm, rel_tol: 1.0e-4}
+  - id: P-203-B1
+    title: Hot service with weld strength reduction, US customary units
+    kind: boundary
+    source: >-
+      P = 1500 psi, D_o = 8.625 in, SE = 12,000 psi, W = 0.9, y = 0.7, A = 0.
+      t_m = 1500 x 8.625/(2 x (10,800 + 1050)) = 12,937.5/23,700 = 0.54589 in.
+    inputs:
+      design_pressure: {value: 1500, unit: psi}
+      allowable_stress_se: {value: 12000, unit: psi}
+      additional_thickness: {value: 0, unit: inch}
+      outside_diameter: {value: 8.625, unit: inch}
+      weld_strength_reduction: 0.9
+      coefficient_y: 0.7
+      mill_tolerance: 0
+    expect:
+      results:
+        minimum_required_thickness: {value: 0.54589, unit: inch, rel_tol: 1.0e-4}
+        minimum_nominal_thickness: {value: 0.54589, unit: inch, rel_tol: 1.0e-4}
+  - id: P-203-R1
+    title: Thick wall, D_o/t_m below 6
+    kind: reject
+    source: "At 80 MPa with SE = 100 MPa: t_m = 8000/264 = 30.3 mm on a 100 mm pipe, D_o/t_m = 3.3."
+    inputs:
+      design_pressure: {value: 80, unit: MPa}
+      allowable_stress_se: {value: 100, unit: MPa}
+      additional_thickness: {value: 0, unit: mm}
+      outside_diameter: {value: 100, unit: mm}
+    expect_error: out_of_scope
+  - id: P-203-R2
+    title: Both diameters given
+    kind: reject
+    source: "Exactly one of the outside and inside diameter defines the pipe."
+    inputs:
+      design_pressure: {value: 10, unit: MPa}
+      allowable_stress_se: {value: 100, unit: MPa}
+      additional_thickness: {value: 1.5, unit: mm}
+      outside_diameter: {value: 273.05, unit: mm}
+      inside_diameter: {value: 250, unit: mm}
+    expect_error: invalid_value

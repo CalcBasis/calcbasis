@@ -286,3 +286,177 @@ def test_hydrotest_pressure_never_below_one_and_a_half_times_design_without_yiel
         )
         assert 6.0 - 1e-12 <= out["hydrostatic_test_pressure"] <= 6.0 * 6.5 + 1e-12
         assert out["pneumatic_test_pressure"] == pytest.approx(4.4)
+
+
+def test_b311_and_b313_wall_thickness_agree_for_the_same_factors():
+    b313 = _values(api.run_calculation("mechanical/P-201", _B313))
+    b311 = _values(
+        api.run_calculation(
+            "mechanical/P-203",
+            {
+                "design_pressure": "5 MPa",
+                "allowable_stress_se": "138 MPa",
+                "additional_thickness": "3 mm",
+                "outside_diameter": "168.3 mm",
+            },
+        )
+    )
+    assert b311["minimum_required_thickness"] == pytest.approx(b313["minimum_required_thickness"])
+    bore = 168.3 - 2 * b311["minimum_required_thickness"]
+    by_bore = _values(
+        api.run_calculation(
+            "mechanical/P-203",
+            {
+                "design_pressure": "5 MPa",
+                "allowable_stress_se": "138 MPa",
+                "additional_thickness": "3 mm",
+                "inside_diameter": f"{bore} mm",
+            },
+        )
+    )
+    assert by_bore["minimum_required_thickness"] == pytest.approx(b311["minimum_required_thickness"])
+    assert by_bore["outside_diameter"] == pytest.approx(168.3)
+
+
+def test_pipeline_codes_round_trip_and_gas_factor_falls_with_location_class():
+    line = {"outside_diameter": "610 mm", "specified_minimum_yield_strength": "414 MPa", "joint_factor": 1.0}
+    liquid = _values(api.run_calculation("mechanical/P-204", {**line, "allowance": "0 mm", "design_pressure": "9 MPa"}))
+    back = _values(
+        api.run_calculation(
+            "mechanical/P-204", {**line, "allowance": "0 mm", "nominal_thickness": f"{liquid['nominal_thickness']} mm"}
+        )
+    )
+    assert back["design_pressure"] == pytest.approx(9.0)
+    pressures = []
+    for location in ("class_1_division_1", "class_1_division_2", "class_2", "class_3", "class_4"):
+        gas = _values(
+            api.run_calculation(
+                "mechanical/P-205", {**line, "location_class": location, "nominal_thickness": "12.7 mm"}
+            )
+        )
+        pressures.append(gas["design_pressure"])
+    assert pressures == sorted(pressures, reverse=True)
+    # B31.4 and B31.8 class 1 division 2 share the 0.72 factor
+    same = _values(
+        api.run_calculation("mechanical/P-204", {**line, "allowance": "0 mm", "nominal_thickness": "12.7 mm"})
+    )
+    assert same["design_pressure"] == pytest.approx(pressures[1])
+
+
+def test_npsh_falls_metre_for_metre_with_suction_lift_and_with_friction_head():
+    base = {"vapor_pressure": "2.339 kPa", "density": "998.2 kg/m**3", "suction_pressure_drop": "5 kPa"}
+    high = _values(api.run_calculation("mechanical/P-337", {**base, "static_height": "2 m"}))
+    low = _values(api.run_calculation("mechanical/P-337", {**base, "static_height": "-1.5 m"}))
+    assert high["npsh_available"] - low["npsh_available"] == pytest.approx(3.5)
+    more_loss = _values(
+        api.run_calculation("mechanical/P-337", {**base, "static_height": "2 m", "suction_pressure_drop": "15 kPa"})
+    )
+    assert high["npsh_available"] - more_loss["npsh_available"] == pytest.approx(10e3 / (998.2 * 9.80665))
+
+
+def test_pump_power_is_the_same_from_head_or_pressure_and_follows_the_affinity_cube():
+    duty = {"volumetric_flow": "120 m**3/h", "density": "880 kg/m**3", "pump_efficiency": 0.72}
+    by_head = _values(api.run_calculation("mechanical/P-338", {**duty, "head": "64 m"}))
+    by_pressure = _values(
+        api.run_calculation(
+            "mechanical/P-338", {**duty, "differential_pressure": f"{by_head['differential_pressure']} kPa"}
+        )
+    )
+    assert by_pressure["shaft_power"] == pytest.approx(by_head["shaft_power"])
+    assert by_pressure["head"] == pytest.approx(64.0)
+    scaled = _values(
+        api.run_calculation(
+            "mechanical/P-339",
+            {
+                "volumetric_flow_1": "120 m**3/h",
+                "head_1": "64 m",
+                "power_1": f"{by_head['shaft_power']} kW",
+                "speed_1": "2900 rpm",
+                "speed_2": "2320 rpm",
+            },
+        )
+    )
+    at_new_speed = _values(
+        api.run_calculation(
+            "mechanical/P-338",
+            {
+                **duty,
+                "volumetric_flow": f"{scaled['volumetric_flow_2']} m**3/h",
+                "head": f"{scaled['head_2']} m",
+            },
+        )
+    )
+    assert at_new_speed["shaft_power"] == pytest.approx(scaled["power_2"])
+
+
+_AIR = {"temperature": "20 degC", "molar_mass": "28.9647 g/mol"}
+
+
+def test_gas_flow_conversions_conserve_mass_whatever_flow_is_given():
+    line = {**_AIR, "pressure": "900 kPa", "reference_conditions": "standard_20C_101.325kPa"}
+    first = _values(api.run_calculation("mechanical/P-401", {**line, "standard_flow": "2500 m**3/h"}))
+    by_mass = _values(api.run_calculation("mechanical/P-401", {**line, "mass_flow": f"{first['mass_flow']} kg/s"}))
+    by_actual = _values(
+        api.run_calculation("mechanical/P-401", {**line, "actual_flow": f"{first['actual_flow']} m**3/h"})
+    )
+    assert by_mass["standard_flow"] == pytest.approx(2500.0)
+    assert by_actual["standard_flow"] == pytest.approx(2500.0)
+    # same temperature at line and reference: pure pressure ratio
+    assert first["actual_flow"] == pytest.approx(2500.0 * 101.325 / 900.0)
+
+
+def test_isothermal_flow_round_trips_and_exceeds_incompressible_drop():
+    pipe = {
+        **_AIR,
+        "inside_diameter": "77.9 mm",
+        "length": "250 m",
+        "roughness": "0.046 mm",
+        "inlet_pressure": "600 kPa",
+        "dynamic_viscosity": "0.0182 mPa*s",
+        "fittings_k": 6.0,
+    }
+    previous = 0.0
+    for outlet in (550.0, 400.0, 200.0):
+        flow = _values(api.run_calculation("mechanical/P-405", {**pipe, "outlet_pressure": f"{outlet} kPa"}))
+        back = _values(api.run_calculation("mechanical/P-405", {**pipe, "mass_flow": f"{flow['mass_flow']} kg/s"}))
+        assert back["outlet_pressure"] == pytest.approx(outlet, rel=1e-7)
+        assert flow["pressure_drop"] > flow["incompressible_pressure_drop"]
+        assert flow["limiting_velocity_ratio"] < 1.0
+        assert flow["mass_flow"] > previous
+        previous = flow["mass_flow"]
+
+
+def test_nozzle_flow_is_continuous_at_choking_and_constant_below_it():
+    nozzle = {
+        **_AIR,
+        "throat_diameter": "8 mm",
+        "discharge_coefficient": 0.97,
+        "upstream_pressure": "1000 kPa",
+        "heat_capacity_ratio": 1.4,
+    }
+    critical = _values(api.run_calculation("mechanical/P-404", {**_AIR, "heat_capacity_ratio": 1.4}))
+    ratio = critical["critical_pressure_ratio"]
+    flows = [
+        _values(api.run_calculation("mechanical/P-408", {**nozzle, "downstream_pressure": f"{1000 * r} kPa"}))[
+            "mass_flow"
+        ]
+        for r in (0.95, 0.8, ratio * 1.0001, ratio * 0.9999, 0.3, 0.1)
+    ]
+    assert flows[0] < flows[1] < flows[2]
+    assert flows[2] == pytest.approx(flows[3], rel=1e-6)
+    assert flows[3] == pytest.approx(flows[4]) == pytest.approx(flows[5])
+    sonic = _values(api.run_calculation("mechanical/P-408", {**nozzle, "downstream_pressure": "100 kPa"}))
+    throat_temp = 293.15 * critical["critical_temperature_ratio"] - 273.15
+    at_throat = _values(
+        api.run_calculation(
+            "mechanical/P-404",
+            {"temperature": f"{throat_temp} degC", "molar_mass": "28.9647 g/mol", "heat_capacity_ratio": 1.4},
+        )
+    )
+    assert sonic["throat_velocity"] == pytest.approx(at_throat["speed_of_sound"])
+
+
+def test_erosional_velocity_si_constant_matches_the_customary_formula():
+    for density in (5.0, 80.0, 800.0):
+        out = _values(api.run_calculation("mechanical/P-430", {"density": f"{density} kg/m**3", "c_factor": 100}))
+        assert out["erosional_velocity"] == pytest.approx(122.0 / math.sqrt(density), rel=2e-3)

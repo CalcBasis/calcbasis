@@ -448,4 +448,37 @@ CATALOG_CHANGES = {
     "mechanical/P-227": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 53},
     ],
+    "mechanical/P-203": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 54},
+    ],
+    "mechanical/P-204": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 54},
+    ],
+    "mechanical/P-205": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 54},
+    ],
+    "mechanical/P-337": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 55},
+    ],
+    "mechanical/P-338": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 55},
+    ],
+    "mechanical/P-339": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 55},
+    ],
+    "mechanical/P-401": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 56},
+    ],
+    "mechanical/P-404": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 56},
+    ],
+    "mechanical/P-405": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 56},
+    ],
+    "mechanical/P-408": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 56},
+    ],
+    "mechanical/P-430": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 56},
+    ],
 }  # fmt: skip

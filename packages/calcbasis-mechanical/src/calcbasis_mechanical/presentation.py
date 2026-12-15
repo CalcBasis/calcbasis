@@ -37,6 +37,11 @@ GROUPS = {
         "description": "Wall thickness of pipe, bends and blanks for internal pressure, the pressure an existing "
         "wall allows, thick-wall stresses, and leak test pressures.",
     },
+    "gas-steam-flow": {
+        "name": "Gas and steam flow",
+        "description": "Gas density and flow conversion, speed of sound and choking, compressible pressure drop "
+        "in pipes, flow through nozzles and orifices, and velocity limits.",
+    },
 }
 
 # Symbols whose plain-text form does not follow the base_subscript pattern.
@@ -71,6 +76,16 @@ SYMBOLS = {
     "σ_e": r"\sigma_e",
     "P_Tp": r"P_{T,p}",
     "T_min": r"T_{\min}",
+    "SE": r"SE",
+    "ΣK": r"\Sigma K",
+    "Ma": r"\mathrm{Ma}",
+    "d_min": r"d_{\min}",
+    "ρ_n": r"\rho_n",
+    "ρ_m": r"\rho_m",
+    "ρ_1": r"\rho_1",
+    "NPSHa": r"\mathrm{NPSH_a}",
+    "NPSHr": r"\mathrm{NPSH_r}",
+    "NPSHr_1": r"\mathrm{NPSH_{r,1}}",
     "x̄": r"\bar{x}",
     "ȳ": r"\bar{y}",
     "σ⊥": r"\sigma_{\perp}",
@@ -1642,6 +1657,176 @@ PIPING = {
             r"P_T = 1.5\,P\,R_r",
             r"P_T\,\frac{D}{2\,t} > S_y \ \Rightarrow\ P_T = \frac{2\,S_y\,t}{D}",
             r"P_{T,p} = 1.1\,P",
+        ],
+    },
+    "mechanical/P-203": {
+        "group": "pressure-design",
+        "slug": "p-203-b311-wall-thickness",
+        "guidance": (
+            "Use this to size the wall of straight power piping (steam, feedwater, boiler external piping) for "
+            "internal pressure to ASME B31.1. Give the outside diameter for pipe bought to nominal size, or the "
+            "inside diameter for pipe bought to a minimum bore. The stress to enter is the tabulated S·E value "
+            "at design temperature. For process piping use P-201."
+        ),
+        "formulas_latex": [
+            r"t_m = \frac{P\,D_o}{2\,(SE\,W + P\,y)} + A",
+            r"t_m = \frac{P\,d + 2\,SE\,W\,A + 2\,y\,P\,A}{2\,(SE\,W + P\,y - P)}",
+            r"T_{\min} = \frac{t_m}{1 - u}",
+        ],
+    },
+    "mechanical/P-204": {
+        "group": "pressure-design",
+        "slug": "p-204-b314-pipeline-wall-thickness",
+        "guidance": (
+            "Use this for the wall thickness or the internal design pressure of a liquid pipeline (crude oil, "
+            "products, water, slurry) to ASME B31.4. Give the specified minimum yield strength of the line "
+            "pipe grade and either the design pressure or the nominal wall. For gas pipelines use P-205; for "
+            "plant piping use P-201."
+        ),
+        "formulas_latex": [
+            r"S = F\,E\,S_y",
+            r"t = \frac{P\,D}{2\,S}",
+            r"t_n = t + A",
+            r"P = \frac{2\,S\,(t_n - A)}{D}",
+        ],
+    },
+    "mechanical/P-205": {
+        "group": "pressure-design",
+        "slug": "p-205-b318-gas-pipeline-pressure",
+        "guidance": (
+            "Use this for the design pressure or the wall thickness of a steel gas transmission or distribution "
+            "line to ASME B31.8. Choose the location class of the section; the design factor follows from it. "
+            "For crossings, stations and fabricated assemblies give the lower design factor the code sets for "
+            "them. For liquid pipelines use P-204."
+        ),
+        "formulas_latex": [
+            r"P = \frac{2\,S\,t}{D}\,F\,E\,T",
+            r"t = \frac{P\,D}{2\,S\,F\,E\,T}",
+            r"F = F(\text{location class})",
+            r"T = T(\text{design temperature})",
+        ],
+    },
+    "mechanical/P-337": {
+        "group": "liquid-flow",
+        "slug": "p-337-npsh-available",
+        "guidance": (
+            "Use this to check that a pump will not cavitate. Give the vapour pressure of the liquid at pumping "
+            "temperature, the height of the lowest liquid level above the pump (negative if the pump is above "
+            "the liquid) and the friction loss of the suction line at the highest flow. Give the pump's NPSHr to "
+            "get the margin. All pressures are absolute."
+        ),
+        "formulas_latex": [
+            r"h_f = \frac{\Delta p_f}{\rho\,g}",
+            r"\mathrm{NPSH_a} = \frac{p_s - p_v}{\rho\,g} + z_s - h_f",
+            r"\text{margin} = \mathrm{NPSH_a} - \mathrm{NPSH_r};\quad \text{ratio} = \frac{\mathrm{NPSH_a}}{\mathrm{NPSH_r}}",
+        ],
+    },
+    "mechanical/P-338": {
+        "group": "liquid-flow",
+        "slug": "p-338-pump-head-power",
+        "guidance": (
+            "Use this to turn a required pressure rise into pump head (or the reverse) and to get the hydraulic "
+            "power, the shaft power and the electrical power of a pump. Give the flow, the liquid density, the "
+            "pump efficiency from the curve and either head or differential pressure. Efficiencies are "
+            "fractions, not percentages."
+        ),
+        "formulas_latex": [
+            r"H = \frac{\Delta p}{\rho\,g}",
+            r"P_h = \rho\,g\,Q\,H",
+            r"P_s = \frac{P_h}{\eta_p}",
+            r"P_e = \frac{P_s}{\eta_m}",
+        ],
+    },
+    "mechanical/P-339": {
+        "group": "liquid-flow",
+        "slug": "p-339-pump-affinity-laws",
+        "guidance": (
+            "Use this to move a point of a pump curve to another speed (variable speed drive) or to a trimmed "
+            "impeller. Give the known flow and head, and the two speeds, the two diameters or both. The result "
+            "is the corresponding point on the new curve; the new operating point is where that curve crosses "
+            "the system curve, which is at a different flow whenever the system has static head."
+        ),
+        "formulas_latex": [
+            r"Q_2 = Q_1\,\frac{N_2}{N_1}\,\frac{D_2}{D_1}",
+            r"H_2 = H_1\left(\frac{N_2}{N_1}\right)^2\left(\frac{D_2}{D_1}\right)^2",
+            r"P_2 = P_1\left(\frac{N_2}{N_1}\right)^3\left(\frac{D_2}{D_1}\right)^3",
+            r"\mathrm{NPSH_{r,2}} = \mathrm{NPSH_{r,1}}\left(\frac{N_2}{N_1}\right)^2",
+        ],
+    },
+    "mechanical/P-401": {
+        "group": "gas-steam-flow",
+        "slug": "p-401-gas-density-flow",
+        "guidance": (
+            "Use this for the density of a gas at line conditions and to convert a gas flow between actual "
+            "m³/h, normal or standard m³/h and kg/s. Pressure is absolute. Choose the reference condition the "
+            "standard flow was stated at; there is no default because 0 °C, 15 °C, 20 °C and 60 °F are all in "
+            "use. Give a compressibility factor for natural gas, carbon dioxide or any gas at high pressure."
+        ),
+        "formulas_latex": [
+            r"\rho = \frac{p\,M}{Z\,R\,T}",
+            r"\rho_n = \frac{p_n\,M}{Z_n\,R\,T_n}",
+            r"\dot{m} = \rho\,Q = \rho_n\,Q_n",
+            r"Q = Q_n\,\frac{p_n}{p}\,\frac{T}{T_n}\,\frac{Z}{Z_n}",
+        ],
+    },
+    "mechanical/P-404": {
+        "group": "gas-steam-flow",
+        "slug": "p-404-speed-of-sound",
+        "guidance": (
+            "Use this for the speed of sound in a gas, to see how close a line velocity is to sonic, and for "
+            "the pressure ratio at which a valve, orifice or nozzle chokes. A Mach number above about 0.3 means "
+            "an incompressible pressure-drop calculation is no longer good enough."
+        ),
+        "formulas_latex": [
+            r"c = \sqrt{\frac{k\,Z\,R\,T}{M}}",
+            r"\mathrm{Ma} = \frac{v}{c}",
+            r"r_c = \left(\frac{2}{k + 1}\right)^{k/(k - 1)}",
+        ],
+    },
+    "mechanical/P-405": {
+        "group": "gas-steam-flow",
+        "slug": "p-405-isothermal-gas-flow",
+        "guidance": (
+            "Use this for the pressure drop of a gas line when the drop is more than about 10 % of the inlet "
+            "pressure, or to find the flow a gas line passes between two pressures: compressed air, nitrogen, "
+            "fuel gas, vent lines. Pressures are absolute. For smaller drops P-304 or P-320 with the gas "
+            "density is enough. Flows beyond the choking limit are refused."
+        ),
+        "formulas_latex": [
+            r"\dot{m}^2 = \frac{A^2\,(p_1^2 - p_2^2)}{\dfrac{Z\,R\,T}{M}\left(f\,\dfrac{L}{d} + \Sigma K + 2\ln\dfrac{p_1}{p_2}\right)}",
+            r"Re = \frac{4\,\dot{m}}{\pi\,d\,\mu}",
+            r"v_2 = \frac{\dot{m}\,Z\,R\,T}{A\,M\,p_2}",
+            r"v_2 \le \sqrt{\frac{Z\,R\,T}{M}}",
+        ],
+    },
+    "mechanical/P-408": {
+        "group": "gas-steam-flow",
+        "slug": "p-408-gas-nozzle-orifice-flow",
+        "guidance": (
+            "Use this for the gas flow through a nozzle, a restriction orifice, a small hole or a leak between "
+            "two pressures. It decides between subcritical and choked flow itself. Pressures are absolute and "
+            "the discharge coefficient must be given: near 1 for a rounded nozzle, about 0.6 for a sharp edge. "
+            "It is not a flow-meter or relief-valve sizing calculation."
+        ),
+        "formulas_latex": [
+            r"r = \frac{p_2}{p_1};\quad r_c = \left(\frac{2}{k + 1}\right)^{k/(k - 1)}",
+            r"\dot{m} = C_d\,A\,p_1\sqrt{\frac{2\,M}{Z\,R\,T_1}\,\frac{k}{k - 1}\left(r^{2/k} - r^{(k + 1)/k}\right)} \quad (r > r_c)",
+            r"\dot{m} = C_d\,A\,p_1\sqrt{\frac{k\,M}{Z\,R\,T_1}}\left(\frac{2}{k + 1}\right)^{\frac{k + 1}{2\,(k - 1)}} \quad (r \le r_c)",
+        ],
+    },
+    "mechanical/P-430": {
+        "group": "gas-steam-flow",
+        "slug": "p-430-erosional-velocity",
+        "guidance": (
+            "Use this as a screening limit on velocity in gas, liquid and two-phase production lines by the "
+            "API RP 14E formula. Give the density of the stream at flowing conditions; for two-phase flow use "
+            "the mixture density. It does not cover sand erosion, and for clean single-phase service noise and "
+            "pressure drop usually govern before erosion does."
+        ),
+        "formulas_latex": [
+            r"V_e = \frac{C}{\sqrt{\rho_m}} \quad (V_e\ \text{in ft/s},\ \rho_m\ \text{in lb/ft}^3)",
+            r"V_e = \frac{1.22\,C}{\sqrt{\rho_m}} \quad (V_e\ \text{in m/s},\ \rho_m\ \text{in kg/m}^3)",
+            r"d_{\min} = \sqrt{\frac{4\,Q}{\pi\,V_e}}",
         ],
     },
 }

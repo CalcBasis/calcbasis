@@ -1,0 +1,78 @@
+calculation: mechanical/P-339
+cases:
+  - id: P-339-V1
+    title: Speed reduced to 80 %
+    kind: hand_calculation
+    source: >-
+      N_2/N_1 = 2360/2950 = 0.8. Q = 100 x 0.8 = 80 m³/h; H = 50 x 0.64 = 32 m; P = 18 x 0.512 = 9.216 kW;
+      NPSHr = 4 x 0.64 = 2.56 m.
+    inputs:
+      volumetric_flow_1: {value: 100, unit: m**3/h}
+      head_1: {value: 50, unit: m}
+      speed_1: {value: 2950, unit: rpm}
+      speed_2: {value: 2360, unit: rpm}
+      power_1: {value: 18, unit: kW}
+      npsh_required_1: {value: 4, unit: m}
+    expect:
+      results:
+        volumetric_flow_2: {value: 80, unit: m**3/h, rel_tol: 1.0e-9}
+        head_2: {value: 32, unit: m, rel_tol: 1.0e-9}
+        power_2: {value: 9.216, unit: kW, rel_tol: 1.0e-9}
+        npsh_required_2: {value: 2.56, unit: m, rel_tol: 1.0e-9}
+  - id: P-339-V2
+    title: Impeller trimmed from 250 to 225 mm
+    kind: hand_calculation
+    source: "D_2/D_1 = 0.9. Q = 90 m³/h; H = 50 x 0.81 = 40.5 m; P = 18 x 0.729 = 13.122 kW."
+    inputs:
+      volumetric_flow_1: {value: 100, unit: m**3/h}
+      head_1: {value: 50, unit: m}
+      impeller_diameter_1: {value: 250, unit: mm}
+      impeller_diameter_2: {value: 225, unit: mm}
+      power_1: {value: 18, unit: kW}
+    expect:
+      results:
+        volumetric_flow_2: {value: 90, unit: m**3/h, rel_tol: 1.0e-9}
+        head_2: {value: 40.5, unit: m, rel_tol: 1.0e-9}
+        power_2: {value: 13.122, unit: kW, rel_tol: 1.0e-9}
+  - id: P-339-V3
+    title: Speed change and trim together, US customary units
+    kind: hand_calculation
+    source: >-
+      1780 to 1480 rpm (ratio 0.83146) and 12 in to 11 in (0.91667): combined 0.76217.
+      Q = 1000 x 0.76217 = 762.2 gpm; H = 150 x 0.58091 = 87.14 ft.
+    inputs:
+      volumetric_flow_1: {value: 1000, unit: gallon/minute}
+      head_1: {value: 150, unit: ft}
+      speed_1: {value: 1780, unit: rpm}
+      speed_2: {value: 1480, unit: rpm}
+      impeller_diameter_1: {value: 12, unit: inch}
+      impeller_diameter_2: {value: 11, unit: inch}
+    expect:
+      results:
+        volumetric_flow_2: {value: 762.2, unit: gallon/minute, rel_tol: 2.0e-4}
+        head_2: {value: 87.14, unit: ft, rel_tol: 2.0e-4}
+  - id: P-339-B1
+    title: Large trim and large speed reduction
+    kind: boundary
+    source: "Ratios 0.4 (speed) and 0.75 (trim): combined 0.3. Q = 30 m³/h, H = 50 x 0.09 = 4.5 m. Both are outside the range where the laws hold well."
+    inputs:
+      volumetric_flow_1: {value: 100, unit: m**3/h}
+      head_1: {value: 50, unit: m}
+      speed_1: {value: 1000, unit: rpm}
+      speed_2: {value: 400, unit: rpm}
+      impeller_diameter_1: {value: 200, unit: mm}
+      impeller_diameter_2: {value: 150, unit: mm}
+    expect:
+      warnings: [trim_outside_range, speed_ratio_outside_range]
+      results:
+        volumetric_flow_2: {value: 30, unit: m**3/h, rel_tol: 1.0e-9}
+        head_2: {value: 4.5, unit: m, rel_tol: 1.0e-9}
+  - id: P-339-R1
+    title: Only one speed given
+    kind: reject
+    source: "A ratio needs both speeds."
+    inputs:
+      volumetric_flow_1: {value: 100, unit: m**3/h}
+      head_1: {value: 50, unit: m}
+      speed_1: {value: 1450, unit: rpm}
+    expect_error: missing_input

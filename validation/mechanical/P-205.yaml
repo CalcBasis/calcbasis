@@ -1,0 +1,92 @@
+calculation: mechanical/P-205
+cases:
+  - id: P-205-V1
+    title: NPS 30 X65 line in class 1 division 2
+    kind: hand_calculation
+    source: "P = (2 x 448 x 12.7/762) x 0.72 x 1 x 1 = 14.9333 x 0.72 = 10.752 MPa."
+    inputs:
+      outside_diameter: {value: 762, unit: mm}
+      specified_minimum_yield_strength: {value: 448, unit: MPa}
+      joint_factor: 1.0
+      location_class: class_1_division_2
+      nominal_thickness: {value: 12.7, unit: mm}
+    expect:
+      results:
+        design_factor: {value: 0.72, unit: "1", rel_tol: 1.0e-12}
+        temperature_derating_factor: {value: 1.0, unit: "1", rel_tol: 1.0e-12}
+        design_pressure: {value: 10.752, unit: MPa, rel_tol: 1.0e-9}
+  - id: P-205-V2
+    title: Wall thickness in class 3 with hot gas
+    kind: hand_calculation
+    source: >-
+      325 °F lies midway between 300 °F (0.967) and 350 °F (0.933): T = 0.950. F = 0.50.
+      t = 7 x 762/(2 x 448 x 0.50 x 1 x 0.950) = 5334/425.6 = 12.533 mm.
+    inputs:
+      outside_diameter: {value: 762, unit: mm}
+      specified_minimum_yield_strength: {value: 448, unit: MPa}
+      joint_factor: 1.0
+      location_class: class_3
+      design_pressure: {value: 7, unit: MPa}
+      design_temperature: {value: 325, unit: degF}
+    expect:
+      results:
+        temperature_derating_factor: {value: 0.950, unit: "1", rel_tol: 1.0e-4}
+        nominal_thickness: {value: 12.533, unit: mm, rel_tol: 2.0e-4}
+  - id: P-205-V3
+    title: US customary units, class 2
+    kind: hand_calculation
+    source: >-
+      NPS 16 X52, 0.375 in wall, class 2: P = (2 x 52,000 x 0.375/16) x 0.60 = 2437.5 x 0.60 = 1462.5 psi.
+    inputs:
+      outside_diameter: {value: 16, unit: inch}
+      specified_minimum_yield_strength: {value: 52000, unit: psi}
+      joint_factor: 1.0
+      location_class: class_2
+      nominal_thickness: {value: 0.375, unit: inch}
+    expect:
+      results:
+        design_pressure: {value: 1462.5, unit: psi, rel_tol: 1.0e-9}
+  - id: P-205-V4
+    title: Design factor override for a crossing
+    kind: cross_check
+    source: >-
+      A class 1 division 2 section at a road crossing designed with F = 0.60:
+      t = 7 x 762/(2 x 448 x 0.60) = 5334/537.6 = 9.9219 mm, the same as a class 2 section.
+    inputs:
+      outside_diameter: {value: 762, unit: mm}
+      specified_minimum_yield_strength: {value: 448, unit: MPa}
+      joint_factor: 1.0
+      location_class: class_1_division_2
+      design_pressure: {value: 7, unit: MPa}
+      design_factor: 0.60
+    expect:
+      results:
+        design_factor: {value: 0.60, unit: "1", rel_tol: 1.0e-12}
+        nominal_thickness: {value: 9.9219, unit: mm, rel_tol: 1.0e-4}
+  - id: P-205-B1
+    title: Last point of the temperature derating table, 450 °F
+    kind: boundary
+    source: "At 450 °F T = 0.867 and class 4 has F = 0.40: P = (2 x 448 x 12.7/762) x 0.40 x 0.867 = 5.1789 MPa."
+    inputs:
+      outside_diameter: {value: 762, unit: mm}
+      specified_minimum_yield_strength: {value: 448, unit: MPa}
+      joint_factor: 1.0
+      location_class: class_4
+      nominal_thickness: {value: 12.7, unit: mm}
+      design_temperature: {value: 450, unit: degF}
+    expect:
+      results:
+        temperature_derating_factor: {value: 0.867, unit: "1", rel_tol: 1.0e-6}
+        design_pressure: {value: 5.1789, unit: MPa, rel_tol: 1.0e-4}
+  - id: P-205-R1
+    title: Above the temperature derating table
+    kind: reject
+    source: "250 °C (482 °F) is above 450 °F, the end of the table."
+    inputs:
+      outside_diameter: {value: 762, unit: mm}
+      specified_minimum_yield_strength: {value: 448, unit: MPa}
+      joint_factor: 1.0
+      location_class: class_3
+      design_pressure: {value: 7, unit: MPa}
+      design_temperature: {value: 250, unit: degC}
+    expect_error: out_of_scope
