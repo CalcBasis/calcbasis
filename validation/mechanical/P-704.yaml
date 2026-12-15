@@ -1,0 +1,73 @@
+calculation: mechanical/P-704
+cases:
+  - id: P-704-V1
+    title: Support between a 6 m and a 5 m span with a valve 1 m away
+    kind: hand_calculation
+    source: >-
+      Uniform part 1200 x (6 + 5)/2 = 6600 N. The 3000 N valve is 1 m into the 5 m span, so this support takes
+      3000 x (1 − 1/5) = 2400 N. Total 9000 N = 9.0 kN.
+    inputs:
+      weight_per_length: {value: 1200, unit: N/m}
+      span_left: {value: 6, unit: m}
+      span_right: {value: 5, unit: m}
+      concentrated_load_right: {value: 3000, unit: N}
+      distance_right: {value: 1, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        support_load: {value: 9.0, unit: kN, rel_tol: 1.0e-9}
+        uniform_part: {value: 6.6, unit: kN, rel_tol: 1.0e-9}
+        concentrated_part: {value: 2.4, unit: kN, rel_tol: 1.0e-9}
+  - id: P-704-V2
+    title: Centre support of two equal continuous spans
+    kind: hand_calculation
+    source: >-
+      Beam tables give 1.25·w·L for the centre reaction of a two-span continuous beam under uniform load:
+      1.25 x 1200 x 6 = 9000 N.
+    inputs:
+      weight_per_length: {value: 1200, unit: N/m}
+      span_left: {value: 6, unit: m}
+      span_right: {value: 6, unit: m}
+      continuity_factor: {value: 1.25, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        support_load: {value: 9.0, unit: kN, rel_tol: 1.0e-9}
+  - id: P-704-B1
+    title: End support with a heavy valve close by
+    kind: boundary
+    source: >-
+      No span on the left. Uniform part 1200 x 6/2 = 3600 N; valve share 20000 x (1 − 0.5/6) = 18333.3 N.
+      Total 21.9333 kN, mostly from the valve, so the warning is expected.
+    inputs:
+      weight_per_length: {value: 1200, unit: N/m}
+      span_left: {value: 0, unit: m}
+      span_right: {value: 6, unit: m}
+      concentrated_load_right: {value: 20000, unit: N}
+      distance_right: {value: 0.5, unit: m}
+    expect:
+      warnings: [concentrated_load_governs]
+      results:
+        support_load: {value: 21.9333, unit: kN, rel_tol: 1.0e-5}
+        concentrated_part: {value: 18.3333, unit: kN, rel_tol: 1.0e-5}
+  - id: P-704-R1
+    title: Concentrated load beyond the next support
+    kind: reject
+    source: A load 7 m away is not in the 5 m span and belongs to the next support.
+    inputs:
+      weight_per_length: {value: 1200, unit: N/m}
+      span_left: {value: 6, unit: m}
+      span_right: {value: 5, unit: m}
+      concentrated_load_right: {value: 3000, unit: N}
+      distance_right: {value: 7, unit: m}
+    expect_error: invalid_value
+  - id: P-704-R2
+    title: Concentrated load without its position
+    kind: reject
+    source: The share of a concentrated load depends on where it is, so the distance is required.
+    inputs:
+      weight_per_length: {value: 1200, unit: N/m}
+      span_left: {value: 6, unit: m}
+      span_right: {value: 5, unit: m}
+      concentrated_load_right: {value: 3000, unit: N}
+    expect_error: missing_input

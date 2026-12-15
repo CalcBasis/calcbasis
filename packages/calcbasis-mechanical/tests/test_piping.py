@@ -1705,3 +1705,101 @@ def test_p715_stiffer_soil_or_wall_reduces_deflection():
 def test_p715_thick_pipe_is_flagged():
     result = api.run_calculation("mechanical/P-715", {**_RING, "wall_thickness": "60 mm"})
     assert "thick_wall_pipe" in {w["code"] for w in result["warnings"]}
+
+
+def test_p704_two_supports_share_a_span_completely():
+    span = {"weight_per_length": "1200 N/m", "concentrated_load_right": "5000 N"}
+    left = _values(
+        api.run_calculation(
+            "mechanical/P-704", {**span, "span_left": "0 m", "span_right": "6 m", "distance_right": "2 m"}
+        )
+    )
+    right = _values(
+        api.run_calculation(
+            "mechanical/P-704",
+            {
+                "weight_per_length": "1200 N/m",
+                "span_left": "6 m",
+                "span_right": "0 m",
+                "concentrated_load_left": "5000 N",
+                "distance_left": "4 m",
+            },
+        )
+    )
+    assert left["support_load"] + right["support_load"] == pytest.approx((1200 * 6 + 5000) / 1e3, rel=1e-12)
+
+
+def test_p704_no_pipe_on_either_side_is_rejected():
+    result = api.run_calculation(
+        "mechanical/P-704", {"weight_per_length": "1200 N/m", "span_left": "0 m", "span_right": "0 m"}
+    )
+    assert result["status"] == "error" and result["error"]["code"] == "invalid_value"
+
+
+def test_p714_pressure_integrates_to_the_surface_load():
+    # Boussinesq stresses on a horizontal plane must add up to the applied load.
+    total, dr = 0.0, 0.05
+    for i in range(2000):
+        r = (i + 0.5) * dr
+        p = _values(
+            api.run_calculation(
+                "mechanical/P-714",
+                {"surface_load": "72 kN", "cover_depth": "1 m", "impact_factor": "1", "horizontal_offset": f"{r} m"},
+            )
+        )["live_load_pressure"]
+        total += p * 2.0 * math.pi * r * dr
+    assert total == pytest.approx(72.0, rel=1e-3)
+
+
+def test_p714_pressure_falls_with_the_square_of_depth():
+    base = {"surface_load": "72 kN", "impact_factor": "1"}
+    one = _values(api.run_calculation("mechanical/P-714", {**base, "cover_depth": "1 m"}))["live_load_pressure"]
+    two = _values(api.run_calculation("mechanical/P-714", {**base, "cover_depth": "2 m"}))["live_load_pressure"]
+    assert one == pytest.approx(4.0 * two, rel=1e-12)
+
+
+_BURIED_LINE = {
+    "outside_diameter": "323.9 mm",
+    "wall_thickness": "9.5 mm",
+    "elastic_modulus": "203 GPa",
+    "mean_expansion_coefficient": "12e-6 1/K",
+    "operating_temperature": "80 degC",
+    "pressure": "0 kPa",
+    "cover_depth": "1.2 m",
+    "soil_unit_weight": "18 kN/m**3",
+    "pipe_weight": "1400 N/m",
+    "friction_coefficient": "0.4",
+}
+
+
+def test_p717_force_without_pressure_matches_the_restrained_anchor_force_of_p602():
+    out = _values(api.run_calculation("mechanical/P-717", _BURIED_LINE))
+    p602 = _values(
+        api.run_calculation(
+            "mechanical/P-602",
+            {
+                k: _BURIED_LINE[k]
+                for k in (
+                    "outside_diameter",
+                    "wall_thickness",
+                    "elastic_modulus",
+                    "mean_expansion_coefficient",
+                    "operating_temperature",
+                )
+            },
+        )
+    )
+    assert out["restraint_force"] == pytest.approx(abs(p602["anchor_force"]), rel=1e-3)
+
+
+def test_p717_end_movement_is_half_the_free_expansion_of_the_active_length():
+    out = _values(api.run_calculation("mechanical/P-717", _BURIED_LINE))
+    free = 12e-6 * 60 * out["virtual_anchor_length"] * 1e3
+    assert out["end_movement"] == pytest.approx(free / 2.0, rel=1e-9)
+
+
+def test_p717_doubling_friction_halves_length_and_movement():
+    one = _values(api.run_calculation("mechanical/P-717", _BURIED_LINE))
+    two = _values(api.run_calculation("mechanical/P-717", {**_BURIED_LINE, "friction_coefficient": "0.8"}))
+    assert two["virtual_anchor_length"] == pytest.approx(one["virtual_anchor_length"] / 2.0, rel=1e-12)
+    assert two["end_movement"] == pytest.approx(one["end_movement"] / 2.0, rel=1e-12)

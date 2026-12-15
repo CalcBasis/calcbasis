@@ -1,0 +1,55 @@
+calculation: mechanical/P-714
+cases:
+  - id: P-714-V1
+    title: 72 kN wheel directly above a 610 mm pipe under 1 m of cover
+    kind: hand_calculation
+    source: >-
+      σ_z = 3 x 72/(2π x 1²) = 34.3775 kPa. With impact 1.3, p_L = 44.6907 kPa. Load per length
+      44.6907 x 0.61 = 27.2613 kN/m.
+    inputs:
+      surface_load: {value: 72, unit: kN}
+      cover_depth: {value: 1, unit: m}
+      impact_factor: {value: 1.3, unit: "1"}
+      outside_diameter: {value: 610, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        live_load_pressure: {value: 44.6907, unit: kPa, rel_tol: 1.0e-5}
+        live_load_per_length: {value: 27.2613, unit: kN/m, rel_tol: 1.0e-5}
+  - id: P-714-V2
+    title: Same wheel 1 m to the side
+    kind: hand_calculation
+    source: >-
+      With r = H the stress is the on-axis value divided by 2^2.5 = 5.65685, so 34.3775/5.65685 = 6.07714 kPa.
+    inputs:
+      surface_load: {value: 72, unit: kN}
+      cover_depth: {value: 1, unit: m}
+      impact_factor: {value: 1.0, unit: "1"}
+      horizontal_offset: {value: 1, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        live_load_pressure: {value: 6.07714, unit: kPa, rel_tol: 1.0e-5}
+  - id: P-714-B1
+    title: Very shallow cover
+    kind: boundary
+    source: >-
+      At 0.3 m the point-load stress is 3 x 72/(2π x 0.09) = 381.972 kPa, 572.958 kPa with impact 1.5. The
+      point-load idealisation is not realistic this close to the tyre, so the warning is expected.
+    inputs:
+      surface_load: {value: 72, unit: kN}
+      cover_depth: {value: 0.3, unit: m}
+      impact_factor: {value: 1.5, unit: "1"}
+    expect:
+      warnings: [shallow_cover]
+      results:
+        live_load_pressure: {value: 572.958, unit: kPa, rel_tol: 1.0e-5}
+  - id: P-714-R1
+    title: Impact factor below 1
+    kind: reject
+    source: An impact factor cannot reduce the static load; it is limited to 1.0 to 2.0.
+    inputs:
+      surface_load: {value: 72, unit: kN}
+      cover_depth: {value: 1, unit: m}
+      impact_factor: {value: 0.8, unit: "1"}
+    expect_error: out_of_scope
