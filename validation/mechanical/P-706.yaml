@@ -1,0 +1,84 @@
+calculation: mechanical/P-706
+cases:
+  - id: P-706-P1
+    title: 1/2 in rod at the manufacturer's 650 °F basis
+    kind: published
+    source: >-
+      Piping Technology & Products, hanger rod Fig. 128/129, read 2026-12-15, lists a maximum recommended load
+      of 1350 lb for a 1/2 in rod at 650 °F. Root area π/4 x (0.5 − 1.3/13)² = 0.125664 in² = 81.073 mm²; with
+      10.7 ksi the load is 1344.6 lbf = 5981.1 N, within 0.5 % of the table value (6005 N).
+    inputs:
+      rod_size: "1/2"
+      allowable_stress: {value: 10.7, unit: ksi}
+    expect:
+      no_warnings: true
+      results:
+        allowable_load: {value: 6005, unit: N, rel_tol: 5.0e-3}
+        root_area: {value: 81.073, unit: mm**2, rel_tol: 1.0e-5}
+  - id: P-706-P2
+    title: 2 in rod at the same basis
+    kind: published
+    source: >-
+      The same table lists 24 600 lb for a 2 in rod. Root area π/4 x (2 − 1.3/4.5)² = 2.29957 in²; x 10.7 ksi =
+      24 605 lbf = 109 450 N (table 109 426 N).
+    inputs:
+      rod_size: "2"
+      allowable_stress: {value: 10.7, unit: ksi}
+    expect:
+      no_warnings: true
+      results:
+        allowable_load: {value: 109426, unit: N, rel_tol: 1.0e-3}
+        root_area: {value: 1483.59, unit: mm**2, rel_tol: 1.0e-5}
+  - id: P-706-P3
+    title: 1 in rod at 9 ksi, the Engineering ToolBox table
+    kind: published
+    source: >-
+      Engineering ToolBox, threaded rods, read 2026-12-15, lists root area 0.55 in² and 4900 lb for a 1 in rod
+      at 9 ksi. Here A_r = π/4 x (1 − 1.3/8)² = 0.550883 in² and the load is 4958 lbf = 22 054 N; the table
+      value is the rounded area times 9 ksi, rounded down (1.2 % lower).
+    inputs:
+      rod_size: "1"
+      allowable_stress: {value: 9, unit: ksi}
+    expect:
+      no_warnings: true
+      results:
+        allowable_load: {value: 21796, unit: N, rel_tol: 1.5e-2}
+        root_area: {value: 355.408, unit: mm**2, rel_tol: 1.0e-5}
+  - id: P-706-V1
+    title: Metric M20 rod with a hanger load
+    kind: hand_calculation
+    source: >-
+      Root diameter 20 − 1.22687 x 2.5 = 16.9328 mm, A_r = π/4 x 16.9328² = 225.190 mm². With S = 73.8 MPa
+      F_allow = 16 619.0 N; a 12 kN load uses 12 000/16 619.0 = 0.72207.
+    inputs:
+      rod_size: M20
+      allowable_stress: {value: 73.8, unit: MPa}
+      applied_load: {value: 12, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        root_area: {value: 225.190, unit: mm**2, rel_tol: 1.0e-5}
+        allowable_load: {value: 16619.0, unit: N, rel_tol: 1.0e-5}
+        utilisation: {value: 0.72207, unit: "1", rel_tol: 1.0e-4}
+  - id: P-706-B1
+    title: Overloaded 1/2 in rod
+    kind: boundary
+    source: At 9 ksi the 1/2 in rod carries 0.125664 x 9000 = 1131 lbf = 5030.8 N; an 8 kN load is 1.590 times that.
+    inputs:
+      rod_size: "1/2"
+      allowable_stress: {value: 9, unit: ksi}
+      applied_load: {value: 8, unit: kN}
+    expect:
+      warnings: [rod_overloaded]
+      results:
+        allowable_load: {value: 5030.82, unit: N, rel_tol: 1.0e-5}
+        utilisation: {value: 1.5902, unit: "1", rel_tol: 1.0e-4}
+  - id: P-706-R1
+    title: Negative load
+    kind: reject
+    source: A hanger rod carries tension only; a negative load is refused.
+    inputs:
+      rod_size: "1/2"
+      allowable_stress: {value: 9, unit: ksi}
+      applied_load: {value: -1, unit: kN}
+    expect_error: out_of_scope

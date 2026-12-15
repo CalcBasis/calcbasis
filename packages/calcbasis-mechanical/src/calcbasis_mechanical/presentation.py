@@ -3196,6 +3196,21 @@ PIPING = {
             r"v = \frac{4\,Q}{\pi\,d^2}",
         ],
     },
+    "mechanical/P-329": {
+        "group": "liquid-flow",
+        "slug": "p-329-economic-pipe-diameter",
+        "guidance": (
+            "Use this at the start of line sizing for a pumped line that runs many hours a year, to see where "
+            "pumping energy and pipe cost balance. Get the cost exponent from two quotations for neighbouring "
+            "sizes. Round to a standard size and then check velocity, NPSH and surge."
+        ),
+        "formulas_latex": [
+            r"\frac{\Delta p}{L} = \frac{f\,\rho\,v^2}{2\,d},\quad v = \frac{4\,Q}{\pi d^2}",
+            r"K_E = \frac{\Delta p}{L}\,\frac{Q\,\tau\,c_E}{1000\,\eta}",
+            r"K_P = b\,C_{ref}\left(\frac{d}{d_{ref}}\right)^{n}",
+            r"K(d) = K_E + K_P \rightarrow \min \ \text{at } d = d_{ec}",
+        ],
+    },
     "mechanical/P-330": {
         "group": "liquid-flow",
         "slug": "p-330-self-venting-flow",
@@ -4082,6 +4097,20 @@ PIPING = {
             r"V = \frac{\Delta F}{W_h}",
             r"W_c = W_h \pm \Delta F",
             r"k_{\max} = \frac{V_{\mathrm{allow}}\,W_h}{\Delta}",
+        ],
+    },
+    "mechanical/P-706": {
+        "group": "pipe-supports",
+        "slug": "p-706-hanger-rod-capacity",
+        "guidance": (
+            "Use this to pick or check the threaded rod of a pipe hanger from the hanger load. Give the "
+            "allowable stress of the governing code or hanger standard for the rod material and temperature. "
+            "The clamp, the beam attachment and the structure have their own ratings."
+        ),
+        "formulas_latex": [
+            r"A_r = \frac{\pi}{4}\left(D - \frac{1.3}{n}\right)^2",
+            r"A_r = \frac{\pi}{4}\left(d - 1.22687\,P\right)^2",
+            r"F_{\mathrm{allow}} = S\,A_r,\quad U = \frac{F}{F_{\mathrm{allow}}}",
         ],
     },
     "mechanical/P-707": {

@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 270,
+    "available": 272,
     "hosted": 35,
     "planned": 0
   },
@@ -24885,7 +24885,7 @@
       "group": "pressure-design",
       "slug": "p-241-pressure-variation-allowance",
       "guidance": "Use this when an upset, a relieving event or a start-up takes a process line above its allowable pressure for a short time, to see whether ASME B31.3 accepts it without raising the design pressure. Take the allowable pressure at the temperature of the upset, and confirm the other conditions listed in the note.",
-      "updated": "2026-12-15T20:27:00+00:00",
+      "updated": "2026-12-15T20:32:07+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -30803,6 +30803,315 @@
         }
       ],
       "featured_case": "P-328-V1"
+    },
+    {
+      "id": "mechanical/P-329",
+      "name": "Economic pipe diameter",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Inside diameter of a pumped line with the lowest total yearly cost per metre: the energy to overcome friction (Darcy-Weisbach with the Colebrook friction factor, operating hours, energy price and pump efficiency) plus the yearly charge on the installed pipe, whose cost follows a power law of the diameter given by the user.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "volumetric_flow",
+          "description": "Volumetric flow rate at flowing conditions (mechanical/P-302 converts from mass flow or velocity).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "density",
+          "description": "Fluid density at flowing conditions. No default: it must match the fluid and temperature (mechanical/P-122 for water).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 400.0,
+            "soft_max": 2000.0,
+            "unit": "kg/m**3",
+            "reason": "common liquids lie between about 400 and 2000 kg/m³; for a gas this incompressible calculation holds only while the pressure drop is a small fraction of the absolute pressure."
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "dynamic_viscosity",
+          "description": "Dynamic viscosity at flowing conditions. No default (mechanical/P-122 for water).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "roughness",
+          "description": "Absolute roughness of the pipe wall. No default: it depends on material and condition (mechanical/P-106; new commercial steel is 0.046 mm). Use 0 for a smooth pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "ε"
+        },
+        {
+          "name": "operating_hours",
+          "description": "Hours per year the line runs at this flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 8784.0,
+            "unit": "h"
+          },
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "energy_price",
+          "description": "Price of the energy that drives the pump or compressor, per kilowatt-hour, in any currency; all prices must use the same one. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_E",
+          "unit": "1/(kW*h)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/(kW*h)"
+          },
+          "symbol_latex": "c_{E}"
+        },
+        {
+          "name": "pump_efficiency",
+          "description": "Overall efficiency of pump and driver, from energy bought to hydraulic power. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "η"
+        },
+        {
+          "name": "reference_diameter",
+          "description": "Inside diameter for which the pipe cost is known.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_ref",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{\\mathrm{ref}}"
+        },
+        {
+          "name": "reference_pipe_cost",
+          "description": "Installed cost per metre of the line at the reference diameter, with fittings, supports and insulation as far as they scale with the size.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_ref",
+          "unit": "1/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/m"
+          },
+          "symbol_latex": "C_{\\mathrm{ref}}"
+        },
+        {
+          "name": "cost_exponent",
+          "description": "Exponent n of the cost law C = C_ref·(d/d_ref)^n, from two quotations: n = ln(C_2/C_1)/ln(d_2/d_1). Usually between 1 and 1.5. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.5,
+            "soft_max": 2.5,
+            "unit": "1",
+            "reason": "installed pipe cost rarely rises slower than d^0.5 or faster than d^2.5."
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "annual_charge_rate",
+          "description": "Share of the pipe investment charged to each year: capital recovery plus maintenance. 0.15 means 15 % per year. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.0,
+            "unit": "1",
+            "reason": "a charge above 100 % per year writes the pipe off in under a year."
+          },
+          "symbol_latex": "b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "economic_diameter",
+          "description": "Inside diameter with the lowest total yearly cost, before rounding.",
+          "unit": "mm",
+          "symbol": "d_ec",
+          "symbol_latex": "d_{\\mathrm{ec}}"
+        },
+        {
+          "name": "velocity",
+          "description": "Velocity at the economic diameter.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "pressure_gradient",
+          "description": "Friction pressure drop per metre at the economic diameter.",
+          "unit": "Pa/m"
+        },
+        {
+          "name": "total_annual_cost",
+          "description": "Pumping plus pipe charge per metre and year.",
+          "unit": "1/m",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "annual_pumping_cost",
+          "description": "Cost of the friction energy per metre and year.",
+          "unit": "1/m",
+          "symbol": "K_E",
+          "symbol_latex": "K_{E}"
+        },
+        {
+          "name": "annual_pipe_cost",
+          "description": "Yearly charge on the pipe per metre.",
+          "unit": "1/m",
+          "symbol": "K_P",
+          "symbol_latex": "K_{P}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "friction_factor",
+          "description": "Darcy friction factor at the economic diameter.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Δp/L = f·ρ·v²/(2·d), v = 4·Q/(π·d²)",
+          "latex": "\\frac{\\Delta p}{L} = \\frac{f\\,\\rho\\,v^2}{2\\,d},\\quad v = \\frac{4\\,Q}{\\pi d^2}"
+        },
+        {
+          "text": "K_E = (Δp/L)·Q·τ·c_E/(1000·η)",
+          "latex": "K_E = \\frac{\\Delta p}{L}\\,\\frac{Q\\,\\tau\\,c_E}{1000\\,\\eta}"
+        },
+        {
+          "text": "K_P = b·C_ref·(d/d_ref)^n",
+          "latex": "K_P = b\\,C_{ref}\\left(\\frac{d}{d_{ref}}\\right)^{n}"
+        },
+        {
+          "text": "K(d) = K_E + K_P → minimum at d = d_ec",
+          "latex": "K(d) = K_E + K_P \\rightarrow \\min \\ \\text{at } d = d_{ec}"
+        }
+      ],
+      "assumptions": [
+        "Incompressible flow at constant rate for all operating hours; friction in straight pipe only.",
+        "Installed cost follows one power law of the diameter over the range of interest; constant prices."
+      ],
+      "limitations": [
+        "The minimum is flat: the next standard size either side costs almost the same, so velocity limits, NPSH, surge and available pressure often decide (mechanical/P-328).",
+        "No cost of the pump itself, no static head (it does not depend on the diameter) and no fittings unless included in the cost law and an equivalent length.",
+        "For gases with a large pressure drop the density changes along the line and the result is only a first estimate."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Economic pipe diameter: least sum of the yearly pumping energy cost and the yearly charge on the installed pipe",
+          "license_status": "own_derivation",
+          "note": "The principle behind the Genereaux equation and the economic diameter charts of the handbooks and of AWWA M11. Those give closed forms with built-in cost data of their time and were not read; here the pipe cost is the user's own power law C = C_ref·(d/d_ref)^n, the friction loss is Darcy-Weisbach with the Colebrook friction factor, and the total is minimised numerically. For a constant friction factor the minimum has the closed form d = (5·A/(n·B))^(1/(5+n)) with pumping cost A·d⁻⁵ and pipe cost B·dⁿ, which the unit tests use as a check."
+        },
+        {
+          "title": "Darcy-Weisbach equation for friction loss in pipe flow, h_f = f·(L/d)·v²/(2g)",
+          "license_status": "public_domain",
+          "note": "Nineteenth-century result (Weisbach 1845, Darcy 1857) given in every fluid mechanics text."
+        },
+        {
+          "title": "Colebrook, C. F., Turbulent flow in pipes, with particular reference to the transition region between the smooth and rough pipe laws, J. Inst. Civil Engineers 11 (1939) 133–156",
+          "license_status": "method_cited",
+          "note": "The implicit equation 1/√f = −2·log10(ε/(3.7·d) + 2.51/(Re·√f))."
+        }
+      ],
+      "related": [
+        "mechanical/P-304",
+        "mechanical/P-328",
+        "mechanical/P-338",
+        "mechanical/P-303"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-329.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-329-economic-pipe-diameter",
+      "guidance": "Use this at the start of line sizing for a pumped line that runs many hours a year, to see where pumping energy and pipe cost balance. Get the cost exponent from two quotations for neighbouring sizes. Round to a standard size and then check velocity, NPSH and surge.",
+      "updated": "2026-12-15T20:35:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 129,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/129"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-329-V1"
     },
     {
       "id": "mechanical/P-330",
@@ -47294,6 +47603,177 @@
       "featured_case": "P-705-V1"
     },
     {
+      "id": "mechanical/P-706",
+      "name": "Hanger rod load capacity",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Allowable tensile load of a threaded hanger rod as an allowable stress times the root area of its coarse thread, for unified sizes 3/8 to 2 1/2 in and metric M10 to M48, the basis of the load tables in pipe hanger catalogues; with the utilisation for a given hanger load.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "rod_size",
+          "description": "Nominal rod size: unified coarse thread in inches or ISO metric coarse thread.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "3/8",
+            "1/2",
+            "5/8",
+            "3/4",
+            "7/8",
+            "1",
+            "1 1/8",
+            "1 1/4",
+            "1 1/2",
+            "1 3/4",
+            "2",
+            "2 1/4",
+            "2 1/2",
+            "M10",
+            "M12",
+            "M16",
+            "M20",
+            "M24",
+            "M30",
+            "M36",
+            "M42",
+            "M48"
+          ]
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable tensile stress on the root area. Hanger catalogues for carbon steel rod up to 650 °F (343 °C) correspond to about 73.8 MPa (10.7 ksi), and to 78 % of that at 750 °F (399 °C); older tables use 62 MPa (9 ksi). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 250.0,
+            "unit": "MPa",
+            "reason": "well above the allowable stress used for hanger rod; check the unit."
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "applied_load",
+          "description": "Load on the rod, including pipe, contents, insulation and, where it governs, hydrotest water.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "F"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowable_load",
+          "description": "Allowable tensile load of the rod.",
+          "unit": "N",
+          "symbol": "F_allow",
+          "symbol_latex": "F_{\\mathrm{allow}}"
+        },
+        {
+          "name": "root_area",
+          "description": "Root area of the thread.",
+          "unit": "mm**2",
+          "symbol": "A_r",
+          "symbol_latex": "A_{r}"
+        },
+        {
+          "name": "utilisation",
+          "description": "Applied load over allowable load.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A_r = π/4·(D − 1.3/n)²   (unified, n threads per inch)",
+          "latex": "A_r = \\frac{\\pi}{4}\\left(D - \\frac{1.3}{n}\\right)^2"
+        },
+        {
+          "text": "A_r = π/4·(d − 1.22687·P)²   (ISO metric, pitch P)",
+          "latex": "A_r = \\frac{\\pi}{4}\\left(d - 1.22687\\,P\\right)^2"
+        },
+        {
+          "text": "F_allow = S·A_r, U = F/F_allow",
+          "latex": "F_{\\mathrm{allow}} = S\\,A_r,\\quad U = \\frac{F}{F_{\\mathrm{allow}}}"
+        }
+      ],
+      "assumptions": [
+        "Straight rod in pure tension; the hanger is free to swing, so the rod carries no bending.",
+        "Coarse thread series, cut or rolled, with the full root area effective."
+      ],
+      "limitations": [
+        "Only the rod: clamps, clevises, eye nuts, beam attachments, welds and the structure each have their own rating and often govern.",
+        "No bending from horizontal pipe movement; keep the rod swing within about 4° or use a longer rod or a roller.",
+        "The allowable stress is an input; take it from the governing code or the hanger standard for the rod material and temperature."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Published hanger rod load tables: Piping Technology & Products, Fig. 128/129 hanger rod (maximum recommended load at 650 °F and 750 °F); Engineering ToolBox, threaded rods, loads",
+          "license_status": "method_cited",
+          "url": "https://pipingtech.com/?p=22262",
+          "note": "Both tables are an allowable tensile stress times the root area of the coarse thread. Read on 2026-12-15: the manufacturer's 650 °F loads (730 lb for 3/8 in, 1350 lb for 1/2 in, 5900 lb for 1 in, 9500 lb for 1 1/4 in, 24 600 lb for 2 in, 39 800 lb for 2 1/2 in) equal 10.7 ksi (73.8 MPa) times the root area computed here to within rounding, and its 750 °F loads are 78 % of those; the Engineering ToolBox table uses 9 ksi (12 ksi reduced by 25 %) and lists root areas that agree with the ones computed here. The 10.7 ksi figure is inferred from the table, not quoted from a standard. MSS SP-58, which hanger catalogues cite for these loads, was not read."
+        },
+        {
+          "title": "Thread root (minor diameter) area of unified and ISO metric threads",
+          "license_status": "public_domain",
+          "note": "Unified: A_r = π/4·(D − 1.3/n)² with n threads per inch. ISO metric: A_r = π/4·(d − 1.22687·P)². Basic profile geometry (ASME B1.1, ISO 68-1 and ISO 724); the root area is smaller than the tensile stress area used for bolts, which is the convention of hanger rod tables."
+        }
+      ],
+      "related": [
+        "mechanical/P-704",
+        "mechanical/P-705",
+        "mechanical/P-709",
+        "mechanical/P-701"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-706.yaml"
+      },
+      "group": "pipe-supports",
+      "slug": "p-706-hanger-rod-capacity",
+      "guidance": "Use this to pick or check the threaded rod of a pipe hanger from the hanger load. Give the allowable stress of the governing code or hanger standard for the rod material and temperature. The clamp, the beam attachment and the structure have their own ratings.",
+      "updated": "2026-12-15T20:35:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 129,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/129"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-706-V1"
+    },
+    {
       "id": "mechanical/P-707",
       "name": "Support friction force",
       "version": "1.0.0",
@@ -51287,7 +51767,7 @@
       "group": "insulation",
       "slug": "p-806-economic-insulation-thickness",
       "guidance": "Use this to choose an insulation thickness on cost: it balances the yearly cost of the heat lost against the yearly charge on the installed insulation. Put all prices in one currency. The minimum is flat, so round to a commercial thickness and check surface temperature separately.",
-      "updated": "2026-12-15T20:27:00+00:00",
+      "updated": "2026-12-15T20:32:07+00:00",
       "changes": [
         {
           "version": "1.0.0",

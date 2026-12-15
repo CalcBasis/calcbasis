@@ -344,6 +344,8 @@ def test_published_slugs_never_change():
         "mechanical/P-913": "p-913-relief-inlet-loss",
         "mechanical/P-915": "p-915-relief-reaction-force",
         "mechanical/P-617": "p-617-expansion-joint-forces",
+        "mechanical/P-329": "p-329-economic-pipe-diameter",
+        "mechanical/P-706": "p-706-hanger-rod-capacity",
         "mechanical/P-241": "p-241-pressure-variation-allowance",
         "mechanical/P-806": "p-806-economic-insulation-thickness",
         "mechanical/P-218": "p-218-flat-cover-thickness",

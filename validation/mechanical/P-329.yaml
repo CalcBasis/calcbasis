@@ -1,0 +1,91 @@
+calculation: mechanical/P-329
+cases:
+  - id: P-329-V1
+    title: 100 m³/h of water, 8000 h per year
+    kind: hand_calculation
+    source: >-
+      Returned diameter 132.736 mm. mechanical/P-304 at that bore gives 264.725 Pa/m (f = 0.017475,
+      v = 2.0074 m/s), so the friction power is 264.725 x 100/3600 = 7.3535 W/m and K_E = 7.3535 x 8000 x
+      0.10/(1000 x 0.7) = 8.4040 per metre and year. K_P = 0.15 x 150 x 1.32736^1.3 = 22.5 x 1.44505 = 32.5137.
+      Total 40.9177. Checked as a minimum with P-304 at 119.46 mm (450.254 Pa/m, 14.294 + 28.352 = 42.645) and
+      146.01 mm (164.075 Pa/m, 5.209 + 36.802 = 42.011).
+    inputs:
+      volumetric_flow: {value: 100, unit: m**3/h}
+      density: {value: 998, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.0, unit: mPa*s}
+      roughness: {value: 0.046, unit: mm}
+      operating_hours: {value: 8000, unit: h}
+      energy_price: {value: 0.10, unit: 1/(kW*h)}
+      pump_efficiency: {value: 0.7, unit: "1"}
+      reference_diameter: {value: 100, unit: mm}
+      reference_pipe_cost: {value: 150, unit: 1/m}
+      cost_exponent: {value: 1.3, unit: "1"}
+      annual_charge_rate: {value: 0.15, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        economic_diameter: {value: 132.736, unit: mm, rel_tol: 1.0e-3}
+        velocity: {value: 2.0074, unit: m/s, rel_tol: 2.0e-3}
+        total_annual_cost: {value: 40.9177, unit: 1/m, rel_tol: 1.0e-5}
+        annual_pumping_cost: {value: 8.404, unit: 1/m, rel_tol: 5.0e-3}
+        annual_pipe_cost: {value: 32.5137, unit: 1/m, rel_tol: 2.0e-3}
+  - id: P-329-B1
+    title: Viscous oil at a small flow, laminar at the optimum
+    kind: boundary
+    source: >-
+      0.05 m³/h at 500 mPa·s gives an optimum near 10.4 mm with v = 0.164 m/s and Re = 998 x 0.164 x 0.0104/0.5
+      = 3.4, laminar, so the result carries a note.
+    inputs:
+      volumetric_flow: {value: 0.05, unit: m**3/h}
+      density: {value: 998, unit: kg/m**3}
+      dynamic_viscosity: {value: 500, unit: mPa*s}
+      roughness: {value: 0.046, unit: mm}
+      operating_hours: {value: 8000, unit: h}
+      energy_price: {value: 0.10, unit: 1/(kW*h)}
+      pump_efficiency: {value: 0.7, unit: "1"}
+      reference_diameter: {value: 100, unit: mm}
+      reference_pipe_cost: {value: 150, unit: 1/m}
+      cost_exponent: {value: 1.3, unit: "1"}
+      annual_charge_rate: {value: 0.15, unit: "1"}
+    expect:
+      warnings: [not_turbulent]
+      results:
+        economic_diameter: {value: 10.391, unit: mm, rel_tol: 1.0e-3}
+        total_annual_cost: {value: 1.57056, unit: 1/m, rel_tol: 1.0e-5}
+  - id: P-329-B2
+    title: Cheap energy and dear pipe push the velocity too high
+    kind: boundary
+    source: With energy at 0.001 per kWh and pipe at 5000 per metre the optimum is 37.9 mm at 24.6 m/s, flagged as above the usual liquid velocity.
+    inputs:
+      volumetric_flow: {value: 100, unit: m**3/h}
+      density: {value: 998, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.0, unit: mPa*s}
+      roughness: {value: 0.046, unit: mm}
+      operating_hours: {value: 8000, unit: h}
+      energy_price: {value: 0.001, unit: 1/(kW*h)}
+      pump_efficiency: {value: 0.7, unit: "1"}
+      reference_diameter: {value: 100, unit: mm}
+      reference_pipe_cost: {value: 5000, unit: 1/m}
+      cost_exponent: {value: 1.3, unit: "1"}
+      annual_charge_rate: {value: 0.15, unit: "1"}
+    expect:
+      warnings: [velocity_high]
+      results:
+        economic_diameter: {value: 37.903, unit: mm, rel_tol: 1.0e-3}
+  - id: P-329-R1
+    title: Pipe that costs nothing has no optimum in range
+    kind: reject
+    source: With a negligible pipe cost the total keeps falling to the largest diameter searched.
+    inputs:
+      volumetric_flow: {value: 100, unit: m**3/h}
+      density: {value: 998, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.0, unit: mPa*s}
+      roughness: {value: 0.046, unit: mm}
+      operating_hours: {value: 8000, unit: h}
+      energy_price: {value: 0.10, unit: 1/(kW*h)}
+      pump_efficiency: {value: 0.7, unit: "1"}
+      reference_diameter: {value: 100, unit: mm}
+      reference_pipe_cost: {value: 1.0e-9, unit: 1/m}
+      cost_exponent: {value: 1.3, unit: "1"}
+      annual_charge_rate: {value: 0.15, unit: "1"}
+    expect_error: out_of_scope
