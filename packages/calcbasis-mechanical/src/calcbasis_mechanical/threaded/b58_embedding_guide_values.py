@@ -12,8 +12,9 @@ VDI_2230_EMBEDDING = Source(
     publisher="VDI",
     year=2015,
     license_status="method_cited",
-    note="Individual guide values entered as data; no text or complete table is reproduced. All values were "
-    "entered from memory and have not been checked against the standard.",
+    note="Individual guide values entered as data; no text or complete table is reproduced. All 18 values were "
+    "compared with the table of guide values in the public eAssistant handbook (chapter on bolted joints "
+    "according to VDI 2230). Not compared with the standard itself.",
 )
 
 # upper limit of the roughness range Rz [µm]: {load: (thread, per head or nut bearing face, per inner interface)} [µm]
@@ -148,8 +149,8 @@ register(
             "Roughness below 160 µm. No coated, painted, soft or sealed surfaces.",
             "Guide values only: the scatter of real embedding is large, and thin or flexible joints lose more "
             "preload for the same embedding.",
-            "All values were entered from memory and have not been checked against the standard. Confirm them "
-            "against the standard before relying on them.",
+            "The values were compared with a software handbook that reproduces the guide values, not with "
+            "the standard itself.",
         ),
         sources=(VDI_2230_EMBEDDING,),
         related=("mechanical/B-03", "mechanical/B-13", "mechanical/B-14"),

@@ -76,3 +76,15 @@ cases:
       load_point_ratio: 0
       edge_distance_ratio: 0
     expect_error: invalid_value
+  - id: B-59-V8
+    title: SV4 at a corrected grid point
+    kind: published
+    source: "FVA-Workbench online help, load introduction factor (VDI 2230 Part 1 table 2): SV 4 at l_A/h = 0.2 and a_k/h = 0 is 0.23."
+    inputs:
+      joint_type: SV4
+      load_point_ratio: 0.2
+      edge_distance_ratio: 0
+    expect:
+      no_warnings: true
+      results:
+        load_introduction_factor: {value: 0.23, unit: "1", rel_tol: 1.0e-9}

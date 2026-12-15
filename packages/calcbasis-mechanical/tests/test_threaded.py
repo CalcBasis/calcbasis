@@ -226,10 +226,12 @@ def test_thread_stripping_rejects_implausible_limit_diameters():
 def test_load_introduction_factor_table_is_monotonic():
     from calcbasis_mechanical.threaded.b59_load_introduction_factor import TABLE
 
-    for rows in TABLE.values():
+    for joint, rows in TABLE.items():
         for row in rows:
             assert list(row) == sorted(row, reverse=True)  # n does not rise with a_k/h
-        for column in zip(*rows, strict=True):
+        for index, column in enumerate(zip(*rows, strict=True)):
+            if (joint, index) == ("SV6", 2):  # the published table has 0.10 then 0.11 here
+                continue
             assert list(column) == sorted(column, reverse=True)  # nor with l_A/h
     corner = [rows[0][0] for rows in TABLE.values()]
     assert corner == sorted(corner, reverse=True)  # and falls from SV1 to SV6

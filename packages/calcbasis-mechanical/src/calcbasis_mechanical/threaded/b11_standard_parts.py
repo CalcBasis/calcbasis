@@ -15,7 +15,10 @@ ISO_FASTENER_DIMENSIONS = Source(
     publisher="ISO",
     license_status="method_cited",
     note="Individual nominal dimensions of the first-choice sizes M3 to M36, entered as data. No text, "
-    "drawings or complete tables are reproduced. Entered from memory; not yet checked line by line against the current editions.",
+    "drawings or complete tables are reproduced. Pitch, width across flats, head height, bearing diameter, nut height, washer dimensions and the medium "
+    "clearance holes up to M30 were compared with published dimension tables of fastener suppliers and "
+    "engineering references. The fine and coarse clearance holes and the M36 medium hole were not confirmed "
+    "from a public source.",
 )
 
 # d: (pitch, width across flats s, head height k, washer-face diameter d_w min, nut height m max,

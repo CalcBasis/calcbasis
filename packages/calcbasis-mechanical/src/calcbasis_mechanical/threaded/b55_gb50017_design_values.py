@@ -12,11 +12,12 @@ GB_50017_DATA = Source(
     publisher="Ministry of Housing and Urban-Rural Development of the People's Republic of China",
     year=2017,
     license_status="method_cited",
-    note="Individual design values entered as data; no text or complete table is reproduced. Bolt pretension, "
-    "fillet weld strengths and the tension and shear strengths of ordinary bolts were compared with a software "
-    "vendor's published description of the standard; the steel strengths, bearing strengths, slip coefficients "
-    "and the strengths of bearing-type high-strength bolts were entered from memory. Not checked against the "
-    "standard itself.",
+    note="Individual design values entered as data; no text or complete table is reproduced. The steel strengths, "
+    "end-bearing and tensile strengths, bolt strengths, bearing strengths and slip coefficients were compared "
+    "with the text of the standard as published by a municipal construction authority (machine-read scan); "
+    "bolt pretension and fillet weld strengths with a software vendor's description of the standard. Not "
+    "confirmed from the scan: the fillet weld strength of electrode E60 and the absence of a slip coefficient "
+    "for wire-brushed Q420 and Q460 surfaces.",
 )
 
 # grade: fu, end-bearing strength fce, then (upper thickness limit, f, fv) per thickness range   [mm, MPa]
@@ -275,9 +276,9 @@ register(
             "Fillet weld strengths are returned only for the electrode and steel combinations listed here; "
             "automatic and semi-automatic welding with matching wire and flux uses the same values.",
             "Slip coefficients for coated or otherwise treated surfaces must be determined by test.",
-            "The steel strengths, bearing strengths, slip coefficients and the strengths of bearing-type "
-            "high-strength bolts were entered from memory and have not been checked against the standard. "
-            "Confirm a value against the standard before relying on it.",
+            "The values were compared with a published scan of the standard, read by machine. Two items "
+            "could not be read from it and rest on memory: the fillet weld strength for electrode E60, and "
+            "that no slip coefficient is tabulated for wire-brushed Q420 and Q460 surfaces.",
         ),
         sources=(GB_50017_DATA,),
         related=("mechanical/B-28", "mechanical/B-29", "mechanical/W-16", "mechanical/W-24"),

@@ -640,8 +640,8 @@ CALCULATIONS = {
         "guidance": (
             "Use this to look up the design values a GB 50017 check needs: steel, weld and bolt design "
             "strengths by grade and thickness, the pretension of a high-strength bolt and the slip coefficient "
-            "of the faying surface. Feed the results into mechanical/B-28, B-29, W-16 or W-24. Part of the data "
-            "was entered from memory, so confirm a value against the standard before relying on it."
+            "of the faying surface. Feed the results into mechanical/B-28, B-29, W-16 or W-24. The data were "
+            "compared with a published copy of the standard."
         ),
         "formulas_latex": [
             r"\text{look-up by steel grade and thickness } t",
@@ -687,8 +687,8 @@ CALCULATIONS = {
         "guidance": (
             "Use this to estimate the amount of embedding of a steel bolted joint from the surface roughness, "
             "the kind of load and the number of contact faces. Pass the result to mechanical/B-13 or B-14 for "
-            "the preload loss. The guide values were entered from memory, so confirm them against VDI 2230 "
-            "before relying on them."
+            "the preload loss. The guide values were compared with a published software handbook that "
+            "reproduces them."
         ),
         "formulas_latex": [
             r"f_Z = f_{thread} + n_{faces}\, f_{face} + n_{interfaces}\, f_{interface}",
@@ -701,8 +701,8 @@ CALCULATIONS = {
         "guidance": (
             "Use this to pick the load introduction factor n for a single-bolt joint from its joint type "
             "(SV 1 to SV 6) and two geometry ratios. n is an input of mechanical/B-04, B-14 and B-32, where it "
-            "scales the share of the working load carried by the bolt. The table was entered from memory, so "
-            "confirm it against VDI 2230 before relying on it."
+            "scales the share of the working load carried by the bolt. The table was compared with the one published in "
+            "the FVA-Workbench help."
         ),
         "formulas_latex": [
             r"n = n\!\left(\text{SV},\ l_A/h,\ a_k/h\right) \ \text{by linear interpolation}",
