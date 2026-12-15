@@ -24,7 +24,7 @@ export default defineConfig({
       filter: (page) => !page.endsWith('/404/'),
       serialize(item) {
         const path = new URL(item.url).pathname;
-        const lastmod = updated.get(path) ?? (path.startsWith('/calculations/') ? newest : undefined);
+        const lastmod = updated.get(path) ?? (path.startsWith('/calculations/') || path === '/changelog/' ? newest : undefined);
         return lastmod ? { ...item, lastmod } : item;
       },
     }),

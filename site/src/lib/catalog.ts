@@ -26,6 +26,13 @@ export interface Calculation {
   verification?: { cases: number; by_kind: Record<string, number>; file: string };
   featured_case?: string; methods?: string[]; note?: string;
   featured_cases?: PublishedCase[];
+  changes?: Change[];
+}
+/** One entry of a calculation's public change history (newest first in the catalog). */
+export interface Change {
+  version?: string; date: string; kind?: 'added' | 'correction' | 'change' | 'verification' | 'maintenance';
+  summary: string; reason?: string; effect_on_results?: string; erratum?: string; reported_by?: string;
+  references?: { type: 'issue' | 'pull_request'; number: number; url: string }[];
 }
 /** A verification case of a closed-source calculation that is published in full. */
 export interface PublishedCase {
@@ -47,6 +54,7 @@ export interface Erratum { id: string; date: string; calculation: string; affect
 
 const catalog = catalogJson as unknown as {
   engine_version: string;
+  engine_changes?: Change[];
   groups: Record<string, { name: string; description: string }>;
   calculations: Calculation[];
 };
@@ -56,7 +64,36 @@ const closed = Object.fromEntries((closedJson as unknown as { calculations: Calc
 /** Catalog entries; a closed-source calculation is completed with its exported public description where there is one. */
 export const calculations: Calculation[] = catalog.calculations.map((c) => (c.availability !== 'available' && closed[c.id] ? { ...c, ...closed[c.id] } : c));
 export const groups = catalog.groups;
-export const errata = generated.errata;
+export const engineChanges: Change[] = catalog.engine_changes ?? [];
+export const CHANGE_KIND: Record<string, string> = {
+  added: 'Added', correction: 'Correction', change: 'Change', verification: 'Verification', maintenance: 'Maintenance',
+};
+/** Every change of every calculation, newest first; entries of one day keep the catalog order. */
+export const allChanges: { calc: Calculation; change: Change }[] = calculations
+  .flatMap((calc) => (calc.changes ?? []).map((change) => ({ calc, change })))
+  .map((x, i) => ({ x, i }))
+  .sort((a, b) => b.x.change.date.localeCompare(a.x.change.date) || a.i - b.i)
+  .map(({ x }) => x);
+/**
+ * The errata log: every correction in the change history, completed with the affected versions from ERRATA.md.
+ * A row of ERRATA.md without a matching correction is still listed, so nothing confirmed can go missing.
+ */
+export const errata: (Erratum & { references: NonNullable<Change['references']> })[] = (() => {
+  const rows = new Map(generated.errata.map((e) => [e.id, e]));
+  const fromChanges = allChanges
+    .filter(({ change }) => change.kind === 'correction')
+    .map(({ calc, change }) => {
+      const row = change.erratum ? rows.get(change.erratum) : undefined;
+      if (change.erratum) rows.delete(change.erratum);
+      return {
+        id: change.erratum ?? '–', date: change.date, calculation: calc.id, affected: row?.affected ?? '–',
+        fixed_in: change.version ?? row?.fixed_in ?? '–', description: change.summary,
+        effect: change.effect_on_results ?? row?.effect ?? '–', reported_by: change.reported_by ?? row?.reported_by ?? '–',
+        references: change.references ?? [],
+      };
+    });
+  return [...fromChanges, ...[...rows.values()].map((e) => ({ ...e, references: [] }))].sort((a, b) => b.date.localeCompare(a.date));
+})();
 export const engineVersion = catalog.engine_version;
 
 export const DOMAINS: Record<string, { name: string; intro: string; scope: string[]; notCovered: string[] }> = {

@@ -49,7 +49,9 @@ def run_featured(case: validation.Case) -> dict:
 
 def errata() -> list[dict]:
     rows = []
-    for line in (ROOT / "ERRATA.md").read_text(encoding="utf-8").splitlines():
+    # The file ends with a commented-out template row; a comment is never an erratum.
+    text = re.sub(r"<!--.*?-->", "", (ROOT / "ERRATA.md").read_text(encoding="utf-8"), flags=re.S)
+    for line in text.splitlines():
         if not line.startswith("| E-"):
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]

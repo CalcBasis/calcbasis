@@ -5,7 +5,7 @@ export default {
     description:
       'CalcBasis is an open-source engineering calculation engine with an MCP server. Results carry units, validity checks and cited sources. Early development.',
   },
-  nav: { calculations: 'Calculations', checks: 'Checks', errata: 'Errata', github: 'GitHub' },
+  nav: { calculations: 'Calculations', checks: 'Checks', errata: 'Errata', changelog: 'Changelog', github: 'GitHub' },
   hero: {
     status: 'Status: early development · no release yet',
     title: 'Engineering calculations an AI agent can show its work for.',
