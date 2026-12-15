@@ -302,6 +302,8 @@ def test_published_slugs_never_change():
         "mechanical/P-913": "p-913-relief-inlet-loss",
         "mechanical/P-915": "p-915-relief-reaction-force",
         "mechanical/P-617": "p-617-expansion-joint-forces",
+        "mechanical/P-622": "p-622-nozzle-load-check",
+        "mechanical/P-916": "p-916-storage-tank-venting",
         "mechanical/P-127": "p-127-insulation-thermal-conductivity",
         "mechanical/P-328": "p-328-recommended-pipe-velocity",
         "mechanical/P-907": "p-907-gb-safety-valve",

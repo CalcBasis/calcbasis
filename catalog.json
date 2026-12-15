@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 201,
+    "available": 203,
     "hosted": 24,
     "planned": 0
   },
@@ -12094,7 +12094,7 @@
       "group": "pipe-data",
       "slug": "p-127-insulation-thermal-conductivity",
       "guidance": "Use this to get the thermal conductivity of an insulation material at its mean temperature before a heat loss or thickness calculation (P-802 to P-805). Give the mean temperature, or the two surface temperatures. The values are specification-level; use the maker's curve for a final design.",
-      "updated": "2026-12-15T12:45:09+00:00",
+      "updated": "2026-12-15T12:49:42+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -23111,7 +23111,7 @@
       "group": "liquid-flow",
       "slug": "p-328-recommended-pipe-velocity",
       "guidance": "Use this at the start of line sizing: pick the service to get the usual velocity range, add the flow at flowing conditions to get the range of inside diameters, then pick a standard pipe (P-101) and check the pressure drop (P-320). Rules of thumb only; project standards come first.",
-      "updated": "2026-12-15T12:45:09+00:00",
+      "updated": "2026-12-15T12:49:42+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -33738,6 +33738,227 @@
       "featured_case": "P-619-V1"
     },
     {
+      "id": "mechanical/P-622",
+      "name": "Turbine and compressor nozzle load check (NEMA SM 23)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks the resultant force and moment that piping puts on a steam turbine nozzle against the NEMA SM 23 limit, or on a compressor nozzle against 1.85 times that limit as in API 617. Optionally checks the loads of all nozzles combined at the machine centre.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "standard",
+          "description": "nema_sm23 for steam turbines, api_617 for centrifugal compressors (1.85 times the NEMA limit). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "nema_sm23",
+            "api_617"
+          ]
+        },
+        {
+          "name": "nozzle_diameter",
+          "description": "Nominal size of the nozzle as a length: 203.2 mm (8 in) for NPS 8.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 25.0,
+            "soft_max": 2000.0,
+            "unit": "mm",
+            "reason": "machine nozzles lie between 1 in and about 80 in; check the unit."
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "resultant_force",
+          "description": "Resultant force on the nozzle from the pipe stress analysis, all load cases combined as the standard requires.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_R",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "F_{R}"
+        },
+        {
+          "name": "resultant_moment",
+          "description": "Resultant moment on the nozzle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_R",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*m"
+          },
+          "symbol_latex": "M_{R}"
+        },
+        {
+          "name": "combined_force",
+          "description": "Resultant of the forces of all nozzles, resolved at the machine centre. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_c",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "F_{c}"
+        },
+        {
+          "name": "combined_moment",
+          "description": "Resultant of the moments of all nozzles and of the forces about the machine centre. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_c",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*m"
+          },
+          "symbol_latex": "M_{c}"
+        },
+        {
+          "name": "combined_diameter",
+          "description": "Diameter of a circle whose area equals the total area of all nozzle openings. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{t}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilisation",
+          "description": "Nozzle load over allowable; at most 1 passes.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "allowable_moment",
+          "description": "Largest resultant moment allowed with the given force.",
+          "unit": "N*m",
+          "symbol": "M_allow",
+          "symbol_latex": "M_{\\mathrm{allow}}"
+        },
+        {
+          "name": "allowable_force",
+          "description": "Largest resultant force allowed with the given moment.",
+          "unit": "N",
+          "symbol": "F_allow",
+          "symbol_latex": "F_{\\mathrm{allow}}"
+        },
+        {
+          "name": "combined_utilisation",
+          "description": "Combined load over allowable (with the combined inputs).",
+          "unit": "1",
+          "symbol": "U_c",
+          "symbol_latex": "U_{c}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "equivalent_diameter",
+          "description": "Equivalent nozzle diameter D_e.",
+          "unit": "mm",
+          "symbol": "D_e",
+          "symbol_latex": "D_{e}"
+        },
+        {
+          "name": "combined_equivalent_diameter",
+          "description": "Equivalent diameter D_c for the combined check.",
+          "unit": "mm",
+          "symbol": "D_c",
+          "symbol_latex": "D_{c}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "D_e = D (D ≤ 8 in), (16 + D)/3 (D > 8 in)",
+          "latex": "D_e = D\\ (D \\le 8\\,\\mathrm{in}),\\quad \\frac{16 + D}{3}\\ (D > 8\\,\\mathrm{in})"
+        },
+        {
+          "text": "U = (3·F_R + M_R) / (k·500·D_e)",
+          "latex": "U = \\frac{3\\,F_R + M_R}{k \\cdot 500\\,D_e}"
+        },
+        {
+          "text": "D_c = D_t (D_t ≤ 9 in), (18 + D_t)/3 (D_t > 9 in)",
+          "latex": "D_c = D_t\\ (D_t \\le 9\\,\\mathrm{in}),\\quad \\frac{18 + D_t}{3}\\ (D_t > 9\\,\\mathrm{in})"
+        },
+        {
+          "text": "U_c = (2·F_c + M_c) / (k·250·D_c)",
+          "latex": "U_c = \\frac{2\\,F_c + M_c}{k \\cdot 250\\,D_c}"
+        }
+      ],
+      "assumptions": [
+        "Inside the formulas forces are in lbf, moments in ft·lbf and diameters in inches; k is 1 for NEMA SM 23 and 1.85 for API 617.",
+        "The loads are the resultants at the nozzle flange face from the pipe stress analysis."
+      ],
+      "limitations": [
+        "The limits on the single components of the combined load (for example F_y ≤ 125·D_c) are not checked here.",
+        "Pumps to API 610 use a table of loads by nozzle size and their own combination rules, not included; use the pump maker's allowable loads.",
+        "The machine maker may allow more, or less; the purchase documents govern."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NEMA SM 23, Steam Turbines for Mechanical Drive Service: allowable forces and moments on nozzles; API 617 (compressors) uses 1.85 times these values",
+          "license_status": "method_cited",
+          "url": "https://edu.truboprovod.ru/kbase/doc/start/WebHelp_en/NozzleLoads.htm",
+          "note": "Neither standard was read. The relations are stated from memory and marked as such: 3·F_R + M_R ≤ 500·D_e on one nozzle and 2·F_c + M_c ≤ 250·D_c for all nozzles combined, with forces in lbf, moments in ft·lbf and diameters in inches; D_e is the nominal size up to 8 in and (16 + D)/3 above; D_c is the diameter of a circle with the total area of all openings up to 9 in and (18 + D)/3 above. The factor 1.85 for API 617 is confirmed by the public help text of a pipe stress program (PASS/START-PROF, 'Loads on Nozzles and Equipment', read 2026-12-15)."
+        }
+      ],
+      "related": [
+        "mechanical/P-602",
+        "mechanical/P-613",
+        "mechanical/P-617"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-622.yaml"
+      },
+      "group": "pipe-stress",
+      "slug": "p-622-nozzle-load-check",
+      "guidance": "Use this after a pipe stress analysis to check the loads on a steam turbine nozzle (NEMA SM 23) or a compressor nozzle (API 617, 1.85 times NEMA). Give the resultant force and moment at the flange. It also returns how much moment is still allowed with that force. Not for API 610 pumps.",
+      "updated": "2026-12-15T12:55:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-622-V1"
+    },
+    {
       "id": "mechanical/P-626",
       "name": "Wind load on a pipe",
       "version": "1.0.0",
@@ -41448,7 +41669,7 @@
       "group": "pressure-relief",
       "slug": "p-907-gb-safety-valve",
       "guidance": "Use this to size a safety valve or bursting disc on a pressure vessel designed to Chinese standards, with the equations and constants of GB/T 150.1 Annex B. Pressures are absolute. For ISO 4126 use P-906, for API 520 use P-901 to P-905.",
-      "updated": "2026-12-15T12:45:09+00:00",
+      "updated": "2026-12-15T12:49:42+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -43040,6 +43261,380 @@
         }
       ],
       "featured_case": "P-915-V1"
+    },
+    {
+      "id": "mechanical/P-916",
+      "name": "Storage tank venting (API 2000)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Normal venting of an atmospheric or low-pressure storage tank in the form of API 2000 and ISO 28300: outbreathing and inbreathing from liquid movement and from weather changes, in normal cubic metres of air per hour. With a wetted area it adds the emergency venting for fire exposure.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "tank_volume",
+          "description": "Tank volume V_tk.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_tk",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V_{tk}"
+        },
+        {
+          "name": "latitude_band",
+          "description": "Latitude of the site: below_42, 42_to_58 or above_58 degrees. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "below_42",
+            "42_to_58",
+            "above_58"
+          ]
+        },
+        {
+          "name": "vapour_pressure_class",
+          "description": "hexane_like: vapour pressure similar to or below hexane. higher_or_unknown: more volatile, or not known. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "hexane_like",
+            "higher_or_unknown"
+          ]
+        },
+        {
+          "name": "storage_temperature",
+          "description": "Average storage temperature. It selects the C-factor column (below 25 °C, or 25 °C and above).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{s}"
+        },
+        {
+          "name": "fill_rate",
+          "description": "Maximum filling rate. Optional; without it the liquid movement part of outbreathing is zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_pf",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "V_{pf}"
+        },
+        {
+          "name": "empty_rate",
+          "description": "Maximum emptying rate. Optional; without it the liquid movement part of inbreathing is zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_pe",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "V_{pe}"
+        },
+        {
+          "name": "liquid_volatility",
+          "description": "nonvolatile: vapour pressure up to 5 kPa at storage temperature. volatile: above 5 kPa, which doubles the filling term. Needed with fill_rate.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "nonvolatile",
+            "volatile"
+          ]
+        },
+        {
+          "name": "insulation_factor",
+          "description": "Reduction factor for insulation R_i, from the standard's formulas for full or partial insulation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "a tank without insulation",
+            "unit": "1"
+          },
+          "symbol_latex": "R_{i}"
+        },
+        {
+          "name": "wetted_area",
+          "description": "Wetted surface exposed to fire: for a vertical tank the shell up to 9.14 m above grade, 75 % of the surface of a horizontal tank, 55 % of a sphere. Optional, for emergency venting.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_w",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_{w}"
+        },
+        {
+          "name": "environment_factor",
+          "description": "Environmental factor F: 1.0 bare tank, 0.3, 0.15 or 0.075 for 50, 100 or 150 mm of fire-resistant insulation, 0.03 earth-covered above grade, 0.5 with remote impounding.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "a bare tank; water sprays and depressuring earn no credit",
+            "unit": "1"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "design_pressure",
+          "description": "Tank design pressure, gauge. Needed only when the wetted area is 260 m² or more.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_d",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{d}"
+        },
+        {
+          "name": "latent_heat",
+          "description": "Latent heat of vaporisation of the stored liquid at relieving conditions. Optional, with the next two; without them hexane is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "vapour_molar_mass",
+          "description": "Molar mass of the vapour.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "vapour_temperature",
+          "description": "Temperature of the relieving vapour.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outbreathing_total",
+          "description": "Normal outbreathing, air at normal conditions.",
+          "unit": "m**3/h",
+          "symbol": "V_out",
+          "symbol_latex": "V_{\\mathrm{out}}"
+        },
+        {
+          "name": "inbreathing_total",
+          "description": "Normal inbreathing, air at normal conditions.",
+          "unit": "m**3/h",
+          "symbol": "V_in",
+          "symbol_latex": "V_{\\mathrm{in}}"
+        },
+        {
+          "name": "outbreathing_liquid",
+          "description": "Outbreathing from filling.",
+          "unit": "m**3/h",
+          "symbol": "V_op",
+          "symbol_latex": "V_{op}"
+        },
+        {
+          "name": "outbreathing_thermal",
+          "description": "Outbreathing from warming.",
+          "unit": "m**3/h",
+          "symbol": "V_OT",
+          "symbol_latex": "V_{OT}"
+        },
+        {
+          "name": "inbreathing_liquid",
+          "description": "Inbreathing from emptying.",
+          "unit": "m**3/h",
+          "symbol": "V_ip",
+          "symbol_latex": "V_{ip}"
+        },
+        {
+          "name": "inbreathing_thermal",
+          "description": "Inbreathing from cooling.",
+          "unit": "m**3/h",
+          "symbol": "V_IT",
+          "symbol_latex": "V_{IT}"
+        },
+        {
+          "name": "fire_heat_input",
+          "description": "Heat input from fire (with a wetted area).",
+          "unit": "kW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "emergency_venting",
+          "description": "Emergency venting for fire, air at normal conditions (with a wetted area).",
+          "unit": "m**3/h",
+          "symbol": "q",
+          "symbol_latex": "q"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "y_factor",
+          "description": "Latitude factor for outbreathing.",
+          "unit": "1",
+          "symbol": "Y",
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "c_factor",
+          "description": "Factor for inbreathing.",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V_op = V_pf (nonvolatile), 2·V_pf (volatile)",
+          "latex": "V_{op} = V_{pf}\\ \\text{(nonvolatile)},\\quad 2\\,V_{pf}\\ \\text{(volatile)}"
+        },
+        {
+          "text": "V_OT = Y·V_tk^0.9·R_i",
+          "latex": "V_{OT} = Y\\,V_{tk}^{0.9}\\,R_i"
+        },
+        {
+          "text": "V_ip = V_pe",
+          "latex": "V_{ip} = V_{pe}"
+        },
+        {
+          "text": "V_IT = C·V_tk^0.7·R_i",
+          "latex": "V_{IT} = C\\,V_{tk}^{0.7}\\,R_i"
+        },
+        {
+          "text": "V_out = V_op + V_OT",
+          "latex": "V_{\\mathrm{out}} = V_{op} + V_{OT}"
+        },
+        {
+          "text": "V_in = V_ip + V_IT",
+          "latex": "V_{\\mathrm{in}} = V_{ip} + V_{IT}"
+        },
+        {
+          "text": "Q = 63150·A_w; 224200·A_w^0.566; 630400·A_w^0.338; 43200·A_w^0.82 or 4129700",
+          "latex": "Q = 63150\\,A_w;\\ 224200\\,A_w^{0.566};\\ 630400\\,A_w^{0.338};\\ 43200\\,A_w^{0.82}\\ \\text{or}\\ 4129700"
+        },
+        {
+          "text": "q = 907·(Q·F/L)·√(T/M)",
+          "latex": "q = 907\\,\\frac{Q\\,F}{L}\\sqrt{\\frac{T}{M}}"
+        }
+      ],
+      "assumptions": [
+        "Flows are normal cubic metres per hour of air (0 °C, 101.325 kPa). In the formulas V_tk is in m³, V_pf and V_pe in m³/h, Q in W, L in J/kg, T in K and M in kg/kmol.",
+        "The heat input steps change at 18.6, 93 and 260 m² of wetted area; from 260 m² it is 43200·A_w^0.82 for a design pressure above 7 kPa gauge and constant below.",
+        "The stored liquid is below its boiling point and is not fed hotter than the tank contents."
+      ],
+      "limitations": [
+        "Flashing feed, hot feed, blanketing gas failure, control valve failure and other upset cases must be added separately.",
+        "Refrigerated tanks and tanks with design pressure above 103 kPa gauge are outside the method.",
+        "The result is the required flow. The vent or breather valve itself is chosen from the maker's capacity curves at the allowed tank pressure and vacuum."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 2000, Venting Atmospheric and Low-pressure Storage Tanks, 7th edition (identical in method to ISO 28300): normal venting for liquid movement and thermal effects, emergency venting for fire",
+          "license_status": "method_cited",
+          "url": "https://cncontrolvalve.com/tank-blanketing-breather-valve-api-2000-7th-edition/",
+          "note": "The standard was not read. The Y-factors, the C-factor table and the outbreathing relations were checked 2026-12-15 against two valve makers' public summaries of the 7th edition (Emerson, 'Tank Blanketing Pressure Regulation Calculations'; CN Control Valve, 'Tank blanketing breather valve API 2000 7th edition'), which give them in US units; the SI forms used here follow by unit conversion. The thermal inbreathing relation C·V_tk^0.7·R_i is from memory and reproduces the example in the second summary (50 000 bbl tank, C = 6.5, more than 130 000 SCFH). The 5 kPa vapour pressure limit for doubling the filling term is from the first summary."
+        },
+        {
+          "title": "API Standard 2000, 5th edition (1998), section 4.3.3.2 and tables 3 and 4: heat input from fire exposure against wetted area, environmental factors",
+          "license_status": "method_cited",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.2000.1998.pdf",
+          "note": "Read 2026-12-15 from the copy published by Public.Resource.Org (scanned text, some digits uncertain). The heat input steps are 20 000·A, 199 300·A^0.566, 963 400·A^0.338 and 21 000·A^0.82 in Btu/h and ft², with limits at 200, 1000 and 2800 ft²; the SI constants used here (63 150, 224 200, 630 400, 43 200 in W and m², limits 18.6, 93 and 260 m²) are the values of the later SI editions, from memory, and agree with the conversion. The constant 4 129 700 W above 260 m² for tanks designed for 7 kPa gauge or less is from memory. The air-equivalent flow is derived here from the vapour rate with normal conditions of 0 °C and 101.325 kPa (coefficient 907; the standard prints about 906.6). With hexane this gives values 2.9 % above the 5th edition table 3B, which used a different volume basis."
+        }
+      ],
+      "related": [
+        "mechanical/P-909",
+        "mechanical/P-910",
+        "mechanical/P-901"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-916.yaml"
+      },
+      "group": "pressure-relief",
+      "slug": "p-916-storage-tank-venting",
+      "guidance": "Use this for the breathing of an atmospheric storage tank: how much air must flow out when it is filled or warms up, and in when it is emptied or cools down. Results are normal cubic metres of air per hour. Add the wetted area to get the emergency venting for fire. Size the breather valve from the maker's curves.",
+      "updated": "2026-12-15T12:55:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-916-V1"
     },
     {
       "id": "mechanical/W-01",

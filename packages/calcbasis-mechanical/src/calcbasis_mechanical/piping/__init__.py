@@ -107,6 +107,7 @@ from . import (  # noqa: F401
     p614_expansion_loop_sizing,
     p617_expansion_joint_forces,
     p619_equivalent_cycles,
+    p622_nozzle_load_check,
     p626_pipe_wind_load,
     p628_span_natural_frequency,
     p701_allowable_span,
@@ -143,4 +144,5 @@ from . import (  # noqa: F401
     p913_relief_inlet_loss,
     p914_relief_outlet_back_pressure,
     p915_relief_reaction_force,
+    p916_tank_venting,
 )

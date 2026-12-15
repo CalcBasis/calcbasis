@@ -107,6 +107,17 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "V_tk": r"V_{tk}",
+    "V_pf": r"V_{pf}",
+    "V_pe": r"V_{pe}",
+    "V_out": r"V_{\mathrm{out}}",
+    "V_in": r"V_{\mathrm{in}}",
+    "V_op": r"V_{op}",
+    "V_OT": r"V_{OT}",
+    "V_ip": r"V_{ip}",
+    "V_IT": r"V_{IT}",
+    "M_allow": r"M_{\mathrm{allow}}",
+    "F_allow": r"F_{\mathrm{allow}}",
     "v_low": r"v_{\mathrm{low}}",
     "v_high": r"v_{\mathrm{high}}",
     "d_max": r"d_{\max}",
@@ -3135,6 +3146,21 @@ PIPING = {
             r"f = 6\,N^{-0.2} \le f_m",
         ],
     },
+    "mechanical/P-622": {
+        "group": "pipe-stress",
+        "slug": "p-622-nozzle-load-check",
+        "guidance": (
+            "Use this after a pipe stress analysis to check the loads on a steam turbine nozzle (NEMA SM 23) or "
+            "a compressor nozzle (API 617, 1.85 times NEMA). Give the resultant force and moment at the flange. "
+            "It also returns how much moment is still allowed with that force. Not for API 610 pumps."
+        ),
+        "formulas_latex": [
+            r"D_e = D\ (D \le 8\,\mathrm{in}),\quad \frac{16 + D}{3}\ (D > 8\,\mathrm{in})",
+            r"U = \frac{3\,F_R + M_R}{k \cdot 500\,D_e}",
+            r"D_c = D_t\ (D_t \le 9\,\mathrm{in}),\quad \frac{18 + D_t}{3}\ (D_t > 9\,\mathrm{in})",
+            r"U_c = \frac{2\,F_c + M_c}{k \cdot 250\,D_c}",
+        ],
+    },
     "mechanical/P-626": {
         "group": "pipe-stress",
         "slug": "p-626-pipe-wind-load",
@@ -3608,6 +3634,26 @@ PIPING = {
             r"A = \frac{W}{K_d F_2}\sqrt{\frac{Z R T}{2 M P_1 (P_1 - P_2)}}",
             r"A = \frac{Q}{K_d}\sqrt{\frac{\rho}{2 (P_1 - P_2)}}",
             r"d = \sqrt{\frac{4A}{\pi}}",
+        ],
+    },
+    "mechanical/P-916": {
+        "group": "pressure-relief",
+        "slug": "p-916-storage-tank-venting",
+        "guidance": (
+            "Use this for the breathing of an atmospheric storage tank: how much air must flow out when it is "
+            "filled or warms up, and in when it is emptied or cools down. Results are normal cubic metres of "
+            "air per hour. Add the wetted area to get the emergency venting for fire. Size the breather valve "
+            "from the maker's curves."
+        ),
+        "formulas_latex": [
+            r"V_{op} = V_{pf}\ \text{(nonvolatile)},\quad 2\,V_{pf}\ \text{(volatile)}",
+            r"V_{OT} = Y\,V_{tk}^{0.9}\,R_i",
+            r"V_{ip} = V_{pe}",
+            r"V_{IT} = C\,V_{tk}^{0.7}\,R_i",
+            r"V_{\mathrm{out}} = V_{op} + V_{OT}",
+            r"V_{\mathrm{in}} = V_{ip} + V_{IT}",
+            r"Q = 63150\,A_w;\ 224200\,A_w^{0.566};\ 630400\,A_w^{0.338};\ 43200\,A_w^{0.82}\ \text{or}\ 4129700",
+            r"q = 907\,\frac{Q\,F}{L}\sqrt{\frac{T}{M}}",
         ],
     },
     "mechanical/P-910": {

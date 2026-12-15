@@ -2856,3 +2856,67 @@ def test_p907_agrees_with_iso_and_api_forms():
         },
     )
     assert extra["error"]["code"] == "invalid_value"
+
+
+def test_p916_factors_and_fire_steps():
+    from calcbasis_mechanical.piping import p916_tank_venting as m
+
+    for band in m.LATITUDES:
+        low, high, other = m.C_FACTOR[band]
+        assert low < high == other
+        assert m.c_factor(band, "hexane_like", 24.9) == low
+        assert m.c_factor(band, "hexane_like", 25.0) == high
+        assert m.c_factor(band, "higher_or_unknown", 0.0) == other
+    assert m.Y_FACTOR["below_42"] > m.Y_FACTOR["42_to_58"] > m.Y_FACTOR["above_58"]
+    # the heat input steps join within 1 % at 18.6, 93 and 260 m²
+    for edge in (18.6, 93.0, 260.0):
+        below = m.fire_heat_input(edge * (1 - 1e-9), 10.0)
+        above = m.fire_heat_input(edge, 10.0)
+        assert above == pytest.approx(below, rel=1e-2)
+    assert m.fire_heat_input(260.0, 5.0) == pytest.approx(m.fire_heat_input(260.0, 10.0), rel=1e-3)
+    # SI constants against the Btu/h and ft² forms of the 5th edition
+    btu_h, ft2 = 0.29307107, 0.09290304
+    for area in (10.0, 50.0, 150.0, 500.0):
+        a_ft2 = area / ft2
+        if a_ft2 < 200:
+            english = 20000.0 * a_ft2
+        elif a_ft2 < 1000:
+            english = 199300.0 * a_ft2**0.566
+        elif a_ft2 < 2800:
+            english = 963400.0 * a_ft2**0.338
+        else:
+            english = 21000.0 * a_ft2**0.82
+        assert m.fire_heat_input(area, 10.0) == pytest.approx(english * btu_h, rel=2e-3)
+    base = {
+        "tank_volume": "500 m**3",
+        "latitude_band": "above_58",
+        "vapour_pressure_class": "hexane_like",
+        "storage_temperature": "10 degC",
+    }
+    bare = _values(api.run_calculation("mechanical/P-916", base))
+    insulated = _values(api.run_calculation("mechanical/P-916", {**base, "insulation_factor": "0.25"}))
+    assert insulated["inbreathing_thermal"] == pytest.approx(0.25 * bare["inbreathing_thermal"], rel=1e-12)
+    assert bare["outbreathing_liquid"] == 0.0 and bare["inbreathing_liquid"] == 0.0
+    stray = api.run_calculation("mechanical/P-916", {**base, "latent_heat": "300 kJ/kg"})
+    assert stray["error"]["code"] == "invalid_value"
+
+
+def test_p622_equivalent_diameter_and_linearity():
+    from calcbasis_mechanical.piping.p622_nozzle_load_check import equivalent_diameter
+
+    assert equivalent_diameter(8.0, 8.0) == 8.0
+    assert equivalent_diameter(8.0001, 8.0) == pytest.approx(8.0, rel=1e-4)  # continuous at the knee
+    assert equivalent_diameter(24.0, 8.0) == pytest.approx(40.0 / 3.0)
+    assert equivalent_diameter(30.0, 9.0) == pytest.approx(16.0)
+    base = {"nozzle_diameter": "10 in", "resultant_force": "4000 N", "resultant_moment": "2500 N*m"}
+    nema = _values(api.run_calculation("mechanical/P-622", {**base, "standard": "nema_sm23"}))
+    api617 = _values(api.run_calculation("mechanical/P-622", {**base, "standard": "api_617"}))
+    assert nema["utilisation"] == pytest.approx(1.85 * api617["utilisation"], rel=1e-12)
+    # at the allowable moment the utilisation is exactly 1
+    at_limit = _values(
+        api.run_calculation(
+            "mechanical/P-622",
+            {**base, "standard": "api_617", "resultant_moment": f"{api617['allowable_moment']!r} N*m"},
+        )
+    )
+    assert at_limit["utilisation"] == pytest.approx(1.0, rel=1e-9)
