@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 148,
+    "available": 151,
     "hosted": 24,
     "planned": 0
   },
@@ -22582,7 +22582,7 @@
       "group": "gas-steam-flow",
       "slug": "p-412-control-valve-gas",
       "guidance": "Use this to find the Kv or Cv a control valve needs at one operating point of a gas, vapour or steam service, including the expansion factor and the check for choked flow. Give the valve and pipe sizes when the valve is smaller than the line. Run it at minimum, normal and maximum flow, and check noise and outlet velocity separately.",
-      "updated": "2026-12-15T10:00:04+00:00",
+      "updated": "2026-12-15T10:04:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -27008,6 +27008,234 @@
       "featured_case": "P-614-V1"
     },
     {
+      "id": "mechanical/P-628",
+      "name": "Natural frequency of a pipe span",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "First bending natural frequency of a straight pipe span, f = λ²/(2π·L²)·√(E·I/m), for pinned, fixed, fixed-pinned and cantilever ends, with the mass per length taken from the total weight of pipe, contents and insulation. Compares it with an excitation frequency if one is given.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "weight_per_length",
+          "description": "Total weight per unit length: pipe metal plus contents plus insulation and cladding (mechanical/P-105 gives the pipe and water weights).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "N/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Young's modulus of the pipe material: about 200 GPa for carbon steel and 195 GPa for austenitic stainless steel at ambient temperature, lower when hot. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "span",
+          "description": "Distance between supports.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 30.0,
+            "unit": "m",
+            "reason": "pipe spans above 30 m are bridges or suspended crossings, not beam spans between supports."
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "end_condition",
+          "description": "How the span is held: 'simply_supported' (resting supports, the conservative choice for a run), 'fixed_pinned', 'fixed_ends' (anchors or clamps that prevent rotation) or 'cantilever' (free end, such as an unsupported vent or drain stub).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "simply_supported",
+            "fixed_pinned",
+            "fixed_ends",
+            "cantilever"
+          ],
+          "default": {
+            "value": "simply_supported",
+            "reason": "ordinary pipe supports do not prevent rotation, and this gives the lowest frequency of the supported cases"
+          }
+        },
+        {
+          "name": "excitation_frequency",
+          "description": "Frequency of a known excitation to compare with (pump or compressor speed, vane or plunger passing, pulsation). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_e",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "f_{e}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "natural_frequency",
+          "description": "First bending natural frequency.",
+          "unit": "Hz",
+          "symbol": "f_n",
+          "symbol_latex": "f_{n}"
+        },
+        {
+          "name": "frequency_ratio",
+          "description": "Excitation over natural frequency (when an excitation is given).",
+          "unit": "1",
+          "symbol": "f_e/f_n",
+          "symbol_latex": "f_e/f_n"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "period",
+          "description": "Period of the first mode.",
+          "unit": "s",
+          "symbol": "T_n",
+          "symbol_latex": "T_{n}"
+        },
+        {
+          "name": "mass_per_length",
+          "description": "Mass per unit length, w/g.",
+          "unit": "kg/m",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "bending_stiffness",
+          "description": "E·I of the pipe.",
+          "unit": "kN*m**2",
+          "symbol": "EI",
+          "symbol_latex": "EI"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "m = w/g",
+          "latex": "m = \\frac{w}{g}"
+        },
+        {
+          "text": "f_n = λ²/(2π·L²)·√(E·I/m)",
+          "latex": "f_n = \\frac{\\lambda^2}{2\\pi L^2}\\sqrt{\\frac{E\\,I}{m}}"
+        },
+        {
+          "text": "λ² = 9.8696 (simply supported), 15.418 (fixed-pinned), 22.373 (fixed ends), 3.5160 (cantilever)",
+          "latex": "\\lambda^2 = 9.8696\\ \\text{(simple)},\\ 15.418\\ \\text{(fixed-pinned)},\\ 22.373\\ \\text{(fixed)},\\ 3.5160\\ \\text{(cantilever)}"
+        }
+      ],
+      "assumptions": [
+        "Straight uniform pipe vibrating as a slender elastic beam in one plane; no axial force.",
+        "The contents and insulation move with the pipe and add mass but no stiffness.",
+        "Supports are rigid in the direction of vibration."
+      ],
+      "limitations": [
+        "Valves, flanges and other concentrated masses lower the frequency and are not included.",
+        "Bends, branches and flexible supports lower the frequency of a real system below the straight-span value; a run with elbows needs a model of the whole system.",
+        "Internal pressure, axial load and flow velocity effects are neglected.",
+        "This is a screening value, not a vibration assessment: no excitation force, damping or stress is calculated."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Euler-Bernoulli beam: natural frequencies of uniform beams in bending",
+          "license_status": "public_domain",
+          "note": "f_n = λ²/(2π·L²)·√(E·I/m) with λ² = π² (pinned-pinned), 15.4182 (fixed-pinned), 22.3733 (fixed-fixed) and 3.5160 (cantilever) for the first mode. Standard results found in any vibration text."
+        },
+        {
+          "title": "Screening practice for low-frequency piping vibration",
+          "license_status": "method_cited",
+          "note": "Keeping the first mechanical natural frequency of piping spans above a few hertz (4 Hz is a widely quoted figure) and at least 20 % away from known excitation frequencies is common screening practice. Written from memory of general practice and not compared with a specific guideline."
+        }
+      ],
+      "related": [
+        "mechanical/P-701",
+        "mechanical/P-703",
+        "mechanical/P-105"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-628.yaml"
+      },
+      "group": "pipe-stress",
+      "slug": "p-628-span-natural-frequency",
+      "guidance": "Use this to screen a straight pipe span for vibration: it gives the first bending natural frequency for the span, end condition and total weight per metre. Compare it with pump or compressor frequencies and keep it away from them. Runs with elbows or heavy valves vibrate at lower frequencies than this value.",
+      "updated": "2026-12-15T10:08:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 72,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/72"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-628-V1"
+    },
+    {
       "id": "mechanical/P-701",
       "name": "Allowable pipe span between supports",
       "version": "1.0.0",
@@ -27410,6 +27638,502 @@
         }
       ],
       "featured_case": "P-702-P1"
+    },
+    {
+      "id": "mechanical/P-703",
+      "name": "Pipe span deflection and drainage slope",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mid-span sag and weight bending stress of a horizontal pipe span of given length under a uniform weight, and the smallest slope of the line at which the sagging span still drains completely.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "weight_per_length",
+          "description": "Total weight per unit length: pipe metal plus contents plus insulation and cladding (mechanical/P-105 gives the pipe and water weights).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "N/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Young's modulus of the pipe material: about 200 GPa for carbon steel and 195 GPa for austenitic stainless steel at ambient temperature, lower when hot. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "span",
+          "description": "Distance between supports.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 30.0,
+            "unit": "m",
+            "reason": "pipe spans above 30 m are bridges or suspended crossings, not beam spans between supports."
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "end_condition",
+          "description": "How the span is held: 'simply_supported' (single span, or the conservative choice), 'continuous_typical' (a run over many supports) or 'fixed_ends' (both ends clamped against rotation).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "simply_supported",
+            "continuous_typical",
+            "fixed_ends"
+          ],
+          "default": {
+            "value": "continuous_typical",
+            "reason": "most pipe runs pass over several supports; choose simply_supported for a single span or to be conservative"
+          }
+        },
+        {
+          "name": "pipe_slope",
+          "description": "Slope of the line, to check whether the span drains. Leave out to get only the required slope.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i",
+          "unit": "mm/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm/m"
+          },
+          "symbol_latex": "i"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "deflection",
+          "description": "Largest sag in the span.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Largest weight bending stress.",
+          "unit": "MPa",
+          "symbol": "σ_b",
+          "symbol_latex": "\\sigma_{b}"
+        },
+        {
+          "name": "minimum_drainage_slope",
+          "description": "Smallest slope of the line that leaves no low point.",
+          "unit": "mm/m",
+          "symbol": "i_min",
+          "symbol_latex": "i_{\\min}"
+        },
+        {
+          "name": "minimum_drop_between_supports",
+          "description": "Elevation difference between the two supports at that slope.",
+          "unit": "mm",
+          "symbol": "Δh_min",
+          "symbol_latex": "\\Delta h_{\\min}"
+        },
+        {
+          "name": "support_load",
+          "description": "Weight carried by one intermediate support.",
+          "unit": "kN",
+          "symbol": "R",
+          "symbol_latex": "R"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "deflection_ratio",
+          "description": "Span over sag, L/δ.",
+          "unit": "1"
+        },
+        {
+          "name": "moment_of_inertia",
+          "description": "Moment of inertia of the pipe.",
+          "unit": "cm**4",
+          "symbol": "I",
+          "symbol_latex": "I"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "δ = c_δ·w·L⁴/(E·I)",
+          "latex": "\\delta = c_\\delta\\,\\frac{w\\,L^4}{E\\,I}"
+        },
+        {
+          "text": "σ_b = c_M·w·L²/Z",
+          "latex": "\\sigma_b = c_M\\,\\frac{w\\,L^2}{Z}"
+        },
+        {
+          "text": "i_min = c_i·δ/L, Δh_min = i_min·L",
+          "latex": "i_{\\min} = c_i\\,\\frac{\\delta}{L},\\quad \\Delta h_{\\min} = i_{\\min}\\,L"
+        },
+        {
+          "text": "c_M, c_δ, c_i = 1/8, 5/384, 3.2 (simply supported); 1/10, 3/384, 3.2 (continuous, typical); 1/12, 1/384, 3.08 (fixed ends)",
+          "latex": "c_M,\\ c_\\delta,\\ c_i = \\tfrac{1}{8},\\ \\tfrac{5}{384},\\ 3.2\\ \\text{(simple)};\\quad \\tfrac{1}{10},\\ \\tfrac{3}{384},\\ 3.2\\ \\text{(continuous)};\\quad \\tfrac{1}{12},\\ \\tfrac{1}{384},\\ 3.08\\ \\text{(fixed)}"
+        }
+      ],
+      "assumptions": [
+        "Straight pipe of constant section with a uniformly distributed weight, behaving as an elastic beam.",
+        "The slope is small, so the sag is the same as for a level span.",
+        "The modulus of elasticity is the value at the operating temperature."
+      ],
+      "limitations": [
+        "Valves, flanges and other concentrated weights add sag and are not included.",
+        "The continuous case uses blended coefficients (see mechanical/P-701), not the exact curve of a particular run; end spans sag more than interior spans.",
+        "Creep sag of plastic and hot lines and settlement of supports are not covered; allow margin on the slope for both."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Euler-Bernoulli beam under uniform load: maximum moment and deflection for simply supported and fixed-ended spans",
+          "license_status": "public_domain",
+          "note": "M = wL²/8 and δ = 5wL⁴/(384EI) for simple supports; M = wL²/12 and δ = wL⁴/(384EI) for fixed ends. Standard results found in any strength of materials text."
+        },
+        {
+          "title": "Piping practice for continuous runs: moment wL²/10, between the simply supported and fixed-ended values",
+          "license_status": "method_cited",
+          "note": "The moment coefficient 1/10 is the usual hand-calculation choice for a pipe run over many supports. The deflection coefficient used with it here, 3/384, is the arithmetic mean of the simply supported and fixed values and is this project's own choice; handbooks differ. Written from memory of common practice and not compared with a specific handbook or with MSS SP-58."
+        },
+        {
+          "title": "Slope at which a sagging span has no low point (derived from the beam deflection curves)",
+          "license_status": "own_derivation",
+          "note": "A sloped span drains fully when the slope of the line is at least the steepest upward slope of the deflection curve. Simply supported: the steepest slope is at the support, w·L³/(24·E·I) = 3.2·δ/L. Fixed ends: v′ = w·x·(L − x)·(L − 2x)/(12·E·I) peaks at x = L·(1 ± 1/√3)/2, giving w·L³/(124.7·E·I) = 3.08·δ/L. Handbooks round this to a drop between supports of four times the sag. For the continuous case this calculation uses the simply supported ratio 3.2, the larger of the two."
+        }
+      ],
+      "related": [
+        "mechanical/P-701",
+        "mechanical/P-702",
+        "mechanical/P-105",
+        "mechanical/P-628"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-703.yaml"
+      },
+      "group": "pipe-supports",
+      "slug": "p-703-span-deflection-slope",
+      "guidance": "Use this to check the sag and weight stress of a pipe span of known length, and to find how much slope a line needs so that the sag between supports does not trap liquid. Give the total weight per metre. P-701 works the other way and gives the longest span for a stress and sag limit.",
+      "updated": "2026-12-15T10:08:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 72,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/72"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-703-V1"
+    },
+    {
+      "id": "mechanical/P-719",
+      "name": "Buried pipe buoyancy check",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Safety factor against flotation of a buried pipe with the water table at the ground surface: uplift ρ_w·g·π·D²/4 against the weight of the pipe plus the submerged soil prism above it, γ′·D·H. Gives the minimum cover and the extra weight needed for a required safety factor.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe including any coating or insulation that displaces water.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "pipe_weight_per_length",
+          "description": "Weight in air of the pipe with its lining and coating, per unit length (mechanical/P-105).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_p",
+          "unit": "N/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/m"
+          },
+          "symbol_latex": "w_{p}"
+        },
+        {
+          "name": "contents_weight_per_length",
+          "description": "Weight of the contents per unit length that can be relied on to be present.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_c",
+          "unit": "N/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "an empty pipe is the governing case: lines are empty during construction, maintenance and gas service",
+            "unit": "N/m"
+          },
+          "symbol_latex": "w_{c}"
+        },
+        {
+          "name": "cover_depth",
+          "description": "Depth of soil from the ground surface to the top of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "submerged_soil_unit_weight",
+          "description": "Submerged (buoyant) unit weight of the backfill: saturated unit weight minus the unit weight of water. Often 8 to 11 kN/m³ for mineral soils; take it from the geotechnical report. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ′",
+          "unit": "kN/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 4.0,
+            "soft_max": 13.0,
+            "unit": "kN/m**3",
+            "reason": "submerged unit weights of mineral soils lie between about 7 and 12 kN/m³; lower values mean peat or liquefiable fill, which gives little reliable restraint."
+          },
+          "symbol_latex": "\\gamma'"
+        },
+        {
+          "name": "water_density",
+          "description": "Density of the groundwater.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_w",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 900.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2200.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1000.0,
+            "reason": "fresh groundwater; use about 1025 kg/m³ for seawater and more for drilling mud or liquefied soil",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{w}"
+        },
+        {
+          "name": "required_safety_factor",
+          "description": "Safety factor against flotation required by the project. Optional: when given, the minimum cover and the extra weight needed are returned. Values between 1.1 and 1.5 are common; the owner's specification governs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "SF_req",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "SF_{\\mathrm{req}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "safety_factor",
+          "description": "Resisting force over buoyant force.",
+          "unit": "1",
+          "symbol": "SF",
+          "symbol_latex": "SF"
+        },
+        {
+          "name": "buoyant_force",
+          "description": "Uplift per unit length.",
+          "unit": "N/m",
+          "symbol": "F_b",
+          "symbol_latex": "F_{b}"
+        },
+        {
+          "name": "resisting_force",
+          "description": "Pipe, contents and soil prism per unit length.",
+          "unit": "N/m",
+          "symbol": "F_r",
+          "symbol_latex": "F_{r}"
+        },
+        {
+          "name": "net_downward_force",
+          "description": "Resisting minus buoyant force (negative: the pipe floats).",
+          "unit": "N/m",
+          "symbol": "F_net",
+          "symbol_latex": "F_{\\mathrm{net}}"
+        },
+        {
+          "name": "minimum_cover",
+          "description": "Cover at which the required safety factor is just met.",
+          "unit": "m",
+          "symbol": "H_min",
+          "symbol_latex": "H_{\\min}"
+        },
+        {
+          "name": "added_weight_needed",
+          "description": "Extra submerged weight per unit length needed at the given cover (0 if none).",
+          "unit": "N/m",
+          "symbol": "w_add",
+          "symbol_latex": "w_{\\mathrm{add}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "soil_weight",
+          "description": "Submerged weight of the soil prism per unit length.",
+          "unit": "N/m",
+          "symbol": "w_s",
+          "symbol_latex": "w_{s}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_b = ρ_w·g·π·D²/4",
+          "latex": "F_b = \\rho_w\\,g\\,\\frac{\\pi D^2}{4}"
+        },
+        {
+          "text": "F_r = w_p + w_c + γ′·D·H",
+          "latex": "F_r = w_p + w_c + \\gamma'\\,D\\,H"
+        },
+        {
+          "text": "SF = F_r/F_b",
+          "latex": "SF = \\frac{F_r}{F_b}"
+        },
+        {
+          "text": "H_min = (SF_req·F_b − w_p − w_c)/(γ′·D)",
+          "latex": "H_{\\min} = \\frac{SF_{\\mathrm{req}}\\,F_b - w_p - w_c}{\\gamma'\\,D}"
+        }
+      ],
+      "assumptions": [
+        "The water table is at the ground surface, so all the cover is submerged: the worst case.",
+        "Only the soil prism of width D directly above the crown resists uplift; shear on its sides and the soil between crown and springline are ignored.",
+        "The pipe is long and straight, so the check is per unit length."
+      ],
+      "limitations": [
+        "Added weight must be the submerged weight of the weights or coating: concrete loses about 40 % of its weight under water. Coating also increases the diameter, so rerun with the coated diameter.",
+        "Not for liquefiable soils, river and sea crossings with scour, or pipes in open water.",
+        "Does not design anchors, saddle weights or their spacing, and does not check the pipe for the bending between weights."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Archimedes' principle applied to a buried pipe: uplift against pipe weight and the submerged soil prism above the pipe",
+          "license_status": "own_derivation",
+          "note": "Uplift per unit length is ρ_w·g·π·D²/4. Resistance is the weight of the pipe (and contents, if counted) plus the submerged weight of the soil prism of width D above the crown, γ′·D·H. Soil friction on the sides of the prism and the soil between crown and springline are neglected, which is conservative. The same balance appears in buried-pipe design manuals such as AWWA M11 and M45, which were not consulted."
+        }
+      ],
+      "related": [
+        "mechanical/P-105",
+        "mechanical/P-702"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-719.yaml"
+      },
+      "group": "pipe-supports",
+      "slug": "p-719-buried-pipe-buoyancy",
+      "guidance": "Use this to check that a buried pipe will not float when the ground is flooded, and to find the cover or extra weight needed. Check the empty pipe. Give the submerged unit weight of the backfill from the geotechnical report and the diameter over any coating.",
+      "updated": "2026-12-15T10:08:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 72,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/72"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-719-V1"
     },
     {
       "id": "mechanical/P-801",

@@ -107,6 +107,16 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "f_e/f_n": r"f_e/f_n",
+    "Δh_min": r"\Delta h_{\min}",
+    "i_min": r"i_{\min}",
+    "γ′": r"\gamma'",
+    "SF_req": r"SF_{\mathrm{req}}",
+    "H_min": r"H_{\min}",
+    "F_net": r"F_{\mathrm{net}}",
+    "w_add": r"w_{\mathrm{add}}",
+    "EI": r"EI",
+    "SF": r"SF",
     "x_choked": r"x_{\mathrm{choked}}",
     "x_TP": r"x_{TP}",
     "F_γ": r"F_\gamma",
@@ -2525,6 +2535,21 @@ PIPING = {
             r"H = \sqrt{\frac{1.5\,E\,D\,\Delta}{S_A}};\quad W = (W/H)\,H \quad (\text{U-loop})",
         ],
     },
+    "mechanical/P-628": {
+        "group": "pipe-stress",
+        "slug": "p-628-span-natural-frequency",
+        "guidance": (
+            "Use this to screen a straight pipe span for vibration: it gives the first bending natural "
+            "frequency for the span, end condition and total weight per metre. Compare it with pump or "
+            "compressor frequencies and keep it away from them. Runs with elbows or heavy valves vibrate at "
+            "lower frequencies than this value."
+        ),
+        "formulas_latex": [
+            r"m = \frac{w}{g}",
+            r"f_n = \frac{\lambda^2}{2\pi L^2}\sqrt{\frac{E\,I}{m}}",
+            r"\lambda^2 = 9.8696\ \text{(simple)},\ 15.418\ \text{(fixed-pinned)},\ 22.373\ \text{(fixed)},\ 3.5160\ \text{(cantilever)}",
+        ],
+    },
     "mechanical/P-701": {
         "group": "pipe-supports",
         "slug": "p-701-allowable-pipe-span",
@@ -2554,6 +2579,36 @@ PIPING = {
         "formulas_latex": [
             r"L_{\max} = \text{table value for the size and service}",
             r"n = \left\lceil \frac{L}{L_{\max}} \right\rceil;\quad \text{span} = \frac{L}{n}",
+        ],
+    },
+    "mechanical/P-703": {
+        "group": "pipe-supports",
+        "slug": "p-703-span-deflection-slope",
+        "guidance": (
+            "Use this to check the sag and weight stress of a pipe span of known length, and to find how much "
+            "slope a line needs so that the sag between supports does not trap liquid. Give the total weight "
+            "per metre. P-701 works the other way and gives the longest span for a stress and sag limit."
+        ),
+        "formulas_latex": [
+            r"\delta = c_\delta\,\frac{w\,L^4}{E\,I}",
+            r"\sigma_b = c_M\,\frac{w\,L^2}{Z}",
+            r"i_{\min} = c_i\,\frac{\delta}{L},\quad \Delta h_{\min} = i_{\min}\,L",
+            r"c_M,\ c_\delta,\ c_i = \tfrac{1}{8},\ \tfrac{5}{384},\ 3.2\ \text{(simple)};\quad \tfrac{1}{10},\ \tfrac{3}{384},\ 3.2\ \text{(continuous)};\quad \tfrac{1}{12},\ \tfrac{1}{384},\ 3.08\ \text{(fixed)}",
+        ],
+    },
+    "mechanical/P-719": {
+        "group": "pipe-supports",
+        "slug": "p-719-buried-pipe-buoyancy",
+        "guidance": (
+            "Use this to check that a buried pipe will not float when the ground is flooded, and to find the "
+            "cover or extra weight needed. Check the empty pipe. Give the submerged unit weight of the backfill "
+            "from the geotechnical report and the diameter over any coating."
+        ),
+        "formulas_latex": [
+            r"F_b = \rho_w\,g\,\frac{\pi D^2}{4}",
+            r"F_r = w_p + w_c + \gamma'\,D\,H",
+            r"SF = \frac{F_r}{F_b}",
+            r"H_{\min} = \frac{SF_{\mathrm{req}}\,F_b - w_p - w_c}{\gamma'\,D}",
         ],
     },
     "mechanical/P-801": {

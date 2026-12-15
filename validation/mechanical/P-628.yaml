@@ -1,0 +1,112 @@
+calculation: mechanical/P-628
+cases:
+  - id: P-628-V1
+    title: Water-filled 6 inch Schedule 40 pipe, 6 m simply supported span
+    kind: hand_calculation
+    source: >-
+      I = 1.17162e7 mm⁴, so E·I = 200e9 x 1.17162e-5 = 2.34325e6 N·m². m = 460/9.80665 = 46.9069 kg/m.
+      f = π²/(2π x 6²) x √(2.34325e6/46.9069) = 0.0436332 x 223.507 = 9.7523 Hz.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      wall_thickness: {value: 7.11, unit: mm}
+      weight_per_length: {value: 460, unit: N/m}
+      elastic_modulus: {value: 200, unit: GPa}
+      span: {value: 6, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        natural_frequency: {value: 9.7523, unit: Hz, rel_tol: 1.0e-5}
+  - id: P-628-V2
+    title: Same span with fixed ends
+    kind: hand_calculation
+    source: >-
+      λ² = 4.730041² = 22.3733: f = 22.3733/(2π x 36) x 223.507 = 22.107 Hz, 2.267 times the simply
+      supported value.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      wall_thickness: {value: 7.11, unit: mm}
+      weight_per_length: {value: 460, unit: N/m}
+      elastic_modulus: {value: 200, unit: GPa}
+      span: {value: 6, unit: m}
+      end_condition: fixed_ends
+    expect:
+      no_warnings: true
+      results:
+        natural_frequency: {value: 22.1074, unit: Hz, rel_tol: 1.0e-5}
+  - id: P-628-V3
+    title: Fixed-pinned span
+    kind: hand_calculation
+    source: λ² = 3.926602² = 15.4182, f = 15.4182/(2π x 36) x 223.507 = 15.235 Hz.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      wall_thickness: {value: 7.11, unit: mm}
+      weight_per_length: {value: 460, unit: N/m}
+      elastic_modulus: {value: 200, unit: GPa}
+      span: {value: 6, unit: m}
+      end_condition: fixed_pinned
+    expect:
+      no_warnings: true
+      results:
+        natural_frequency: {value: 15.2350, unit: Hz, rel_tol: 1.0e-5}
+  - id: P-628-C1
+    title: Frequency from the static sag
+    kind: cross_check
+    source: >-
+      For a simply supported uniform beam f = (π/2)·√(5·g/(384·δ)) with δ the static sag under its own weight.
+      mechanical/P-703 case V1 gives δ = 3.3127 mm: f = 1.5708 x √(5 x 9.80665/(384 x 0.0033127)) = 9.7523 Hz.
+      Compared with a 25 Hz excitation the ratio is 2.5635.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      wall_thickness: {value: 7.11, unit: mm}
+      weight_per_length: {value: 460, unit: N/m}
+      elastic_modulus: {value: 200, unit: GPa}
+      span: {value: 6, unit: m}
+      excitation_frequency: {value: 25, unit: Hz}
+    expect:
+      no_warnings: true
+      results:
+        natural_frequency: {value: 9.7523, unit: Hz, rel_tol: 1.0e-5}
+        frequency_ratio: {value: 2.56349, unit: "1", rel_tol: 1.0e-5}
+  - id: P-628-B1
+    title: Cantilever, below 4 Hz
+    kind: boundary
+    source: >-
+      λ² = 1.875104² = 3.5160: f = 3.5160/(2π x 36) x 223.507 = 3.4742 Hz, below the 4 Hz screening value;
+      the warning is expected.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      wall_thickness: {value: 7.11, unit: mm}
+      weight_per_length: {value: 460, unit: N/m}
+      elastic_modulus: {value: 200, unit: GPa}
+      span: {value: 6, unit: m}
+      end_condition: cantilever
+    expect:
+      warnings: [low_natural_frequency]
+      results:
+        natural_frequency: {value: 3.47423, unit: Hz, rel_tol: 1.0e-5}
+  - id: P-628-B2
+    title: Excitation close to the natural frequency
+    kind: boundary
+    source: A 10.5 Hz excitation is 1.0767 times the 9.7523 Hz of V1, inside the 20 % band.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      wall_thickness: {value: 7.11, unit: mm}
+      weight_per_length: {value: 460, unit: N/m}
+      elastic_modulus: {value: 200, unit: GPa}
+      span: {value: 6, unit: m}
+      excitation_frequency: {value: 10.5, unit: Hz}
+    expect:
+      warnings: [near_resonance]
+      results:
+        frequency_ratio: {value: 1.07667, unit: "1", rel_tol: 1.0e-5}
+  - id: P-628-R1
+    title: Wall thicker than the radius
+    kind: reject
+    source: A 90 mm wall does not fit in a 168.3 mm pipe.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      wall_thickness: {value: 90, unit: mm}
+      weight_per_length: {value: 460, unit: N/m}
+      elastic_modulus: {value: 200, unit: GPa}
+      span: {value: 6, unit: m}
+    expect_error: out_of_scope

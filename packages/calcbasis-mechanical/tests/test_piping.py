@@ -1480,3 +1480,71 @@ def test_p412_reducers_always_raise_the_required_kv():
         plain = _values(api.run_calculation("mechanical/P-412", {**_GAS_VALVE, "outlet_pressure": outlet}))
         sized = _values(api.run_calculation("mechanical/P-412", {**_GAS_VALVE, **sizes, "outlet_pressure": outlet}))
         assert sized["kv"] > plain["kv"]
+
+
+_SPAN = {
+    "outside_diameter": "168.3 mm",
+    "wall_thickness": "7.11 mm",
+    "weight_per_length": "460 N/m",
+    "elastic_modulus": "200 GPa",
+}
+
+
+def test_p703_agrees_with_p701_at_its_allowable_span():
+    limits = {"allowable_bending_stress": "20 MPa", "allowable_deflection": "5 mm"}
+    for end in ("simply_supported", "continuous_typical", "fixed_ends"):
+        span = _values(api.run_calculation("mechanical/P-701", {**_SPAN, **limits, "end_condition": end}))
+        back = _values(
+            api.run_calculation(
+                "mechanical/P-703", {**_SPAN, "span": f"{span['allowable_span']} m", "end_condition": end}
+            )
+        )
+        assert back["deflection"] == pytest.approx(span["deflection"], rel=1e-9)
+        assert back["bending_stress"] == pytest.approx(span["bending_stress"], rel=1e-9)
+
+
+def test_p703_fixed_end_slope_ratio_is_the_peak_of_the_curve():
+    from calcbasis_mechanical.piping.p703_span_deflection_slope import SLOPE_RATIO
+
+    peak = max(2 * x * (1 - x) * (1 - 2 * x) / 24 for x in (i / 20000 for i in range(10001)))
+    assert SLOPE_RATIO["fixed_ends"] == pytest.approx(384 * peak, rel=1e-7)
+
+
+def test_p628_frequency_scales_with_inverse_span_squared():
+    short = _values(api.run_calculation("mechanical/P-628", {**_SPAN, "span": "4 m"}))
+    long = _values(api.run_calculation("mechanical/P-628", {**_SPAN, "span": "8 m"}))
+    assert short["natural_frequency"] == pytest.approx(4 * long["natural_frequency"], rel=1e-12)
+
+
+def test_p628_matches_static_sag_relation():
+    sag = _values(
+        api.run_calculation("mechanical/P-703", {**_SPAN, "span": "6 m", "end_condition": "simply_supported"})
+    )
+    freq = _values(api.run_calculation("mechanical/P-628", {**_SPAN, "span": "6 m"}))
+    expected = math.pi / 2 * math.sqrt(5 * 9.80665 / (384 * sag["deflection"] * 1e-3))
+    assert freq["natural_frequency"] == pytest.approx(expected, rel=1e-9)
+
+
+def test_p719_minimum_cover_gives_exactly_the_required_factor():
+    base = {
+        "outside_diameter": "610 mm",
+        "pipe_weight_per_length": "1400 N/m",
+        "submerged_soil_unit_weight": "9 kN/m**3",
+        "required_safety_factor": "1.3",
+    }
+    cover = _values(api.run_calculation("mechanical/P-719", {**base, "cover_depth": "2 m"}))["minimum_cover"]
+    at = _values(api.run_calculation("mechanical/P-719", {**base, "cover_depth": f"{cover} m"}))
+    assert at["safety_factor"] == pytest.approx(1.3, rel=1e-9)
+
+
+def test_p719_heavy_pipe_needs_no_cover():
+    heavy = {
+        "outside_diameter": "610 mm",
+        "pipe_weight_per_length": "5000 N/m",
+        "cover_depth": "0 m",
+        "submerged_soil_unit_weight": "9 kN/m**3",
+        "required_safety_factor": "1.2",
+    }
+    out = _values(api.run_calculation("mechanical/P-719", heavy))
+    assert out["minimum_cover"] == 0.0
+    assert out["safety_factor"] > 1.2

@@ -1,0 +1,92 @@
+calculation: mechanical/P-703
+cases:
+  - id: P-703-V1
+    title: Water-filled 6 inch Schedule 40 pipe on a single 6 m span
+    kind: hand_calculation
+    source: >-
+      D = 168.3 mm, t = 7.11 mm: I = π/64·(168.3⁴ − 154.08⁴) = 1.17162e7 mm⁴, Z = 139 230 mm³. w = 460 N/m
+      = 0.46 N/mm, L = 6000 mm, E = 200 000 MPa. δ = 5 x 0.46 x 6000⁴/(384 x 200000 x 1.17162e7) = 3.3127 mm.
+      σ_b = 0.46 x 6000²/(8 x 139230) = 14.867 MPa. End slope w·L³/(24·E·I) = 1.7668e-3 = 3.2·δ/L, so the line
+      needs 1.7668 mm/m, a drop of 10.601 mm between supports. Support load 460 x 6 = 2.76 kN.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      wall_thickness: {value: 7.11, unit: mm}
+      weight_per_length: {value: 460, unit: N/m}
+      elastic_modulus: {value: 200, unit: GPa}
+      span: {value: 6, unit: m}
+      end_condition: simply_supported
+    expect:
+      no_warnings: true
+      results:
+        deflection: {value: 3.3127, unit: mm, rel_tol: 1.0e-5}
+        bending_stress: {value: 14.8675, unit: MPa, rel_tol: 1.0e-5}
+        minimum_drainage_slope: {value: 1.76678, unit: mm/m, rel_tol: 1.0e-5}
+        minimum_drop_between_supports: {value: 10.6007, unit: mm, rel_tol: 1.0e-5}
+        support_load: {value: 2.76, unit: kN, rel_tol: 1.0e-9}
+  - id: P-703-V2
+    title: Same span with fixed ends
+    kind: hand_calculation
+    source: >-
+      δ = w·L⁴/(384·E·I) = 0.66254 mm, one fifth of V1. σ_b = w·L²/(12·Z) = 9.9116 MPa. The steepest slope of
+      the curve v = w·x²·(L − x)²/(24·E·I) is at x = L·(1 − 1/√3)/2 = 0.21132·L and equals 3.0792·δ/L
+      = 0.34002 mm/m; drop between supports 2.0401 mm.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      wall_thickness: {value: 7.11, unit: mm}
+      weight_per_length: {value: 460, unit: N/m}
+      elastic_modulus: {value: 200, unit: GPa}
+      span: {value: 6, unit: m}
+      end_condition: fixed_ends
+    expect:
+      no_warnings: true
+      results:
+        deflection: {value: 0.662542, unit: mm, rel_tol: 1.0e-5}
+        bending_stress: {value: 9.91163, unit: MPa, rel_tol: 1.0e-5}
+        minimum_drainage_slope: {value: 0.340017, unit: mm/m, rel_tol: 1.0e-5}
+  - id: P-703-V3
+    title: Continuous run, default end condition
+    kind: hand_calculation
+    source: >-
+      δ = 3·w·L⁴/(384·E·I) = 1.98763 mm, σ_b = w·L²/(10·Z) = 11.894 MPa, slope 3.2·δ/L = 1.06007 mm/m.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      wall_thickness: {value: 7.11, unit: mm}
+      weight_per_length: {value: 460, unit: N/m}
+      elastic_modulus: {value: 200, unit: GPa}
+      span: {value: 6, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        deflection: {value: 1.98763, unit: mm, rel_tol: 1.0e-5}
+        bending_stress: {value: 11.8940, unit: MPa, rel_tol: 1.0e-5}
+        minimum_drainage_slope: {value: 1.06007, unit: mm/m, rel_tol: 1.0e-5}
+  - id: P-703-B1
+    title: Line slope too small to drain
+    kind: boundary
+    source: >-
+      Case V1 with a line slope of 1 mm/m, below the 1.7668 mm/m needed: a low point remains and the warning
+      is expected. The numbers are those of V1.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      wall_thickness: {value: 7.11, unit: mm}
+      weight_per_length: {value: 460, unit: N/m}
+      elastic_modulus: {value: 200, unit: GPa}
+      span: {value: 6, unit: m}
+      end_condition: simply_supported
+      pipe_slope: {value: 1, unit: mm/m}
+    expect:
+      warnings: [span_does_not_drain]
+      results:
+        deflection: {value: 3.3127, unit: mm, rel_tol: 1.0e-5}
+        minimum_drainage_slope: {value: 1.76678, unit: mm/m, rel_tol: 1.0e-5}
+  - id: P-703-R1
+    title: Wall thicker than the radius
+    kind: reject
+    source: A 90 mm wall does not fit in a 168.3 mm pipe.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      wall_thickness: {value: 90, unit: mm}
+      weight_per_length: {value: 460, unit: N/m}
+      elastic_modulus: {value: 200, unit: GPa}
+      span: {value: 6, unit: m}
+    expect_error: out_of_scope
