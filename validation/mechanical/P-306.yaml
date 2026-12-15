@@ -1,0 +1,66 @@
+calculation: mechanical/P-306
+cases:
+  - id: P-306-V1
+    title: Turbulent water flow, inverse of mechanical/P-304 case V2
+    kind: cross_check
+    source: >-
+      mechanical/P-304 gives 26.2985 kPa for 50 m³/h of water at 20 °C in 100 m of 102.26 mm pipe with
+      0.046 mm roughness. Asking for that pressure drop must return the 102.26 mm bore.
+    inputs:
+      volumetric_flow: {value: 50, unit: m**3/h}
+      length: {value: 100, unit: m}
+      allowable_pressure_drop: {value: 26.298518, unit: kPa}
+      density: {value: 998.2, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.002, unit: mPa*s}
+      roughness: {value: 0.046, unit: mm}
+    expect:
+      warnings: [exact_bore]
+      results:
+        inside_diameter: {value: 102.26, unit: mm, rel_tol: 1.0e-6}
+        velocity: {value: 1.69109, unit: m/s, rel_tol: 1.0e-5}
+        friction_factor: {value: 0.018842, unit: "1", rel_tol: 1.0e-4}
+  - id: P-306-V2
+    title: Laminar oil flow, closed form
+    kind: hand_calculation
+    source: >-
+      Laminar: dp = 128 mu L Q/(pi d⁴), so d = (128 mu L Q/(pi dp))^(1/4) = (128 x 0.1 x 10 x 1.96350e-3/
+      (pi x 12800))^(1/4) = (6.2500e-6)^(1/4) = 0.0500 m. Re = 450, so the laminar law applies.
+    inputs:
+      volumetric_flow: {value: 7.06858, unit: m**3/h}
+      length: {value: 10, unit: m}
+      allowable_pressure_drop: {value: 12.8, unit: kPa}
+      density: {value: 900, unit: kg/m**3}
+      dynamic_viscosity: {value: 100, unit: mPa*s}
+      roughness: {value: 0.046, unit: mm}
+    expect:
+      warnings: [exact_bore]
+      results:
+        inside_diameter: {value: 50, unit: mm, rel_tol: 1.0e-5}
+        reynolds_number: {value: 450, unit: "1", rel_tol: 1.0e-5}
+  - id: P-306-V3
+    title: Bore at which the flow is in the critical zone
+    kind: boundary
+    source: >-
+      Smooth pipe, 0.848230 m³/h of water (rho 1000, mu 1 mPa s) and 19.5836 Pa over 100 m: the bore is 100 mm,
+      where Re = 3000 (mechanical/P-304 case V3). The turbulent friction factor is used and a warning given.
+    inputs:
+      volumetric_flow: {value: 0.848230, unit: m**3/h}
+      length: {value: 100, unit: m}
+      allowable_pressure_drop: {value: 19.5836343, unit: Pa}
+      density: {value: 1000, unit: kg/m**3}
+      dynamic_viscosity: {value: 1, unit: mPa*s}
+      roughness: {value: 0, unit: mm}
+    expect:
+      warnings: [critical_zone, exact_bore]
+      results:
+        inside_diameter: {value: 100, unit: mm, rel_tol: 1.0e-6}
+  - id: P-306-V4
+    title: Allowable pressure drop is required
+    kind: reject
+    inputs:
+      volumetric_flow: {value: 50, unit: m**3/h}
+      length: {value: 100, unit: m}
+      density: {value: 998.2, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.002, unit: mPa*s}
+      roughness: {value: 0.046, unit: mm}
+    expect_error: missing_input

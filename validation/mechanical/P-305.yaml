@@ -1,0 +1,84 @@
+calculation: mechanical/P-305
+cases:
+  - id: P-305-V1
+    title: Laminar oil flow, inverse of the Hagen-Poiseuille case
+    kind: hand_calculation
+    source: >-
+      v = dp d²/(32 mu L) = 12800 x 0.05²/(32 x 0.1 x 10) = 1.000 m/s; Re = 450, laminar. Q = pi/4 x 0.05² x 1
+      = 1.96350e-3 m³/s = 7.06858 m³/h; mass flow 1.76715 kg/s.
+    inputs:
+      inside_diameter: {value: 50, unit: mm}
+      length: {value: 10, unit: m}
+      pressure_drop: {value: 12.8, unit: kPa}
+      density: {value: 900, unit: kg/m**3}
+      dynamic_viscosity: {value: 100, unit: mPa*s}
+      roughness: {value: 0.046, unit: mm}
+    expect:
+      results:
+        volumetric_flow: {value: 7.06858, unit: m**3/h, rel_tol: 1.0e-6}
+        mass_flow: {value: 1.76715, unit: kg/s, rel_tol: 1.0e-5}
+        reynolds_number: {value: 450, unit: "1", rel_tol: 1.0e-6}
+  - id: P-305-V2
+    title: Turbulent water flow, inverse of mechanical/P-304 case V2
+    kind: cross_check
+    source: >-
+      mechanical/P-304 gives 26.2985 kPa for 50 m³/h of water at 20 °C in 100 m of 102.26 mm pipe with
+      0.046 mm roughness (Colebrook by iteration). The direct solution here must return 50 m³/h.
+    inputs:
+      inside_diameter: {value: 102.26, unit: mm}
+      length: {value: 100, unit: m}
+      pressure_drop: {value: 26.298518, unit: kPa}
+      density: {value: 998.2, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.002, unit: mPa*s}
+      roughness: {value: 0.046, unit: mm}
+    expect:
+      results:
+        volumetric_flow: {value: 50, unit: m**3/h, rel_tol: 1.0e-6}
+        friction_factor: {value: 0.018842, unit: "1", rel_tol: 1.0e-4}
+  - id: P-305-V3
+    title: Hand check of the direct turbulent formula
+    kind: hand_calculation
+    source: >-
+      Smooth 100 mm pipe, L = 100 m, dp = 19.5836 Pa, rho = 1000, mu = 1e-3. v sqrt(f) = sqrt(2 x 19.5836 x
+      0.1/(1000 x 100)) = 6.25837e-3. Re sqrt(f) = 1000 x 0.1 x 6.25837e-3/1e-3 = 625.837. v = -2 x 6.25837e-3
+      x log10(2.51/625.837) = -0.0125167 x (-2.39678) = 0.0300 m/s. Re = 3000, in the critical zone.
+    inputs:
+      inside_diameter: {value: 100, unit: mm}
+      length: {value: 100, unit: m}
+      pressure_drop: {value: 19.5836343, unit: Pa}
+      density: {value: 1000, unit: kg/m**3}
+      dynamic_viscosity: {value: 1, unit: mPa*s}
+      roughness: {value: 0, unit: mm}
+    expect:
+      warnings: [critical_zone]
+      results:
+        velocity: {value: 0.0300, unit: m/s, rel_tol: 1.0e-4}
+        reynolds_number: {value: 3000, unit: "1", rel_tol: 1.0e-4}
+  - id: P-305-V4
+    title: Two solutions near the critical zone
+    kind: boundary
+    source: >-
+      Same pipe with dp = 7 Pa. The laminar law gives v = 7 x 0.01/(32 x 1e-3 x 100) = 0.021875 m/s, Re = 2188,
+      which is not laminar by the 2000 rule; the turbulent formula gives v = 0.016264 m/s, Re = 1626. The
+      regime is uncertain: the lower flow is returned with a warning.
+    inputs:
+      inside_diameter: {value: 100, unit: mm}
+      length: {value: 100, unit: m}
+      pressure_drop: {value: 7, unit: Pa}
+      density: {value: 1000, unit: kg/m**3}
+      dynamic_viscosity: {value: 1, unit: mPa*s}
+      roughness: {value: 0, unit: mm}
+    expect:
+      warnings: [critical_zone]
+      results:
+        velocity: {value: 0.016264, unit: m/s, rel_tol: 1.0e-4}
+  - id: P-305-V5
+    title: Pressure drop is required
+    kind: reject
+    inputs:
+      inside_diameter: {value: 100, unit: mm}
+      length: {value: 100, unit: m}
+      density: {value: 1000, unit: kg/m**3}
+      dynamic_viscosity: {value: 1, unit: mPa*s}
+      roughness: {value: 0, unit: mm}
+    expect_error: missing_input
