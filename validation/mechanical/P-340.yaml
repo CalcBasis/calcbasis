@@ -1,0 +1,64 @@
+calculation: mechanical/P-340
+cases:
+  - id: P-340-V1
+    title: 1750 rpm, 1000 US gal/min, 100 ft, NPSHr 10 ft
+    kind: hand_calculation
+    source: >-
+      In US units: N_s = 1750 x sqrt(1000)/100^0.75 = 1750 x 31.623/31.623 = 1750. N_ss = 1750 x 31.623/10^0.75
+      = 55340/5.6234 = 9841. Dimensionless: N_s/2733 = 0.6403. Inputs are the same duty in SI (227.125 m³/h,
+      30.48 m, 3.048 m).
+    inputs:
+      speed: 1750 rpm
+      volumetric_flow: 227.125 m**3/h
+      head: 30.48 m
+      npsh_required: 3.048 m
+    expect:
+      results:
+        specific_speed_us: {value: 1750.0, unit: "1", rel_tol: 1.0e-5}
+        suction_specific_speed_us: {value: 9841.0, unit: "1", rel_tol: 1.0e-5}
+        specific_speed_dimensionless: {value: 0.6403, unit: "1", rel_tol: 2.0e-4}
+        specific_speed_metric: {value: 33.885, unit: "1", rel_tol: 1.0e-4}
+      warnings: [impeller_type]
+  - id: P-340-V2
+    title: Five-stage double-suction pump
+    kind: hand_calculation
+    source: >-
+      Head per stage 400/5 = 80 m; Q = 0.1 m³/s. n_q = 2950 x sqrt(0.1)/80^0.75 = 932.87/26.750 = 34.874.
+      Eye flow 0.05 m³/s: n_ss = 2950 x sqrt(0.05)/3^0.75 = 659.64/2.2795 = 289.38; x 51.65 = 14945 in US
+      units, above the 11000 guide.
+    inputs:
+      speed: 2950 rpm
+      volumetric_flow: 360 m**3/h
+      head: 400 m
+      stages: "5"
+      suction: double
+      npsh_required: 3 m
+    expect:
+      results:
+        specific_speed_metric: {value: 34.874, unit: "1", rel_tol: 1.0e-4}
+        head_per_stage: {value: 80.0, unit: m, rel_tol: 1.0e-9}
+        suction_specific_speed_metric: {value: 289.38, unit: "1", rel_tol: 1.0e-4}
+        suction_specific_speed_us: {value: 14945, unit: "1", rel_tol: 2.0e-4}
+      warnings: [impeller_type, high_suction_specific_speed]
+  - id: P-340-B1
+    title: High-flow low-head duty lands in the axial-flow range
+    kind: boundary
+    source: >-
+      980 rpm, 3 m³/s, 4 m: n_q = 980 x 1.7321/2.8284 = 600.1; x 51.65 = 30995 in US units.
+    inputs:
+      speed: 980 rpm
+      volumetric_flow: 10800 m**3/h
+      head: 4 m
+    expect:
+      results:
+        specific_speed_metric: {value: 600.13, unit: "1", rel_tol: 1.0e-4}
+      warnings: [impeller_type]
+  - id: P-340-R1
+    title: Zero head is refused
+    kind: reject
+    source: "Specific speed is undefined at zero head."
+    inputs:
+      speed: 1750 rpm
+      volumetric_flow: 100 m**3/h
+      head: 0 m
+    expect_error: out_of_scope

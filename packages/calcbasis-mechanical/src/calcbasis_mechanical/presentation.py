@@ -102,6 +102,13 @@ SYMBOLS = {
     "P_Tp": r"P_{T,p}",
     "T_min": r"T_{\min}",
     "SE": r"SE",
+    "Δp_t": r"\Delta p_t",
+    "Ω_s": r"\Omega_s",
+    "y/d": r"y/d",
+    "NPSH_r": r"\mathrm{NPSH_r}",
+    "Q_full": r"Q_{\mathrm{full}}",
+    "Q_ref": r"Q_{\mathrm{ref}}",
+    "h_ref": r"h_{\mathrm{ref}}",
     "L_max": r"L_{\max}",
     "ΔP": r"\Delta P",
     "K_SH": r"K_{SH}",
@@ -1804,6 +1811,65 @@ PIPING = {
             r"T = T(\text{design temperature})",
         ],
     },
+    "mechanical/P-308": {
+        "group": "liquid-flow",
+        "slug": "p-308-manning-gravity-flow",
+        "guidance": (
+            "Use this for drains, sewers and other sloping pipes that run under gravity, full or part full. Give "
+            "the bore, the slope, the Manning n for the pipe material and the depth ratio. For a pipe under "
+            "pressure use the Darcy-Weisbach calculation instead."
+        ),
+        "formulas_latex": [
+            r"\theta = 2\arccos\!\left(1 - \frac{2y}{d}\right)",
+            r"A = \frac{d^2}{8}\left(\theta - \sin\theta\right),\quad P = \frac{d\,\theta}{2},\quad R = \frac{A}{P}",
+            r"v = \frac{1}{n}\,R^{2/3}\,S^{1/2}",
+            r"Q = v\,A",
+        ],
+    },
+    "mechanical/P-322": {
+        "group": "liquid-flow",
+        "slug": "p-322-system-head-curve",
+        "guidance": (
+            "Use this to get the head a pump must deliver at a flow, from the static head and the friction head "
+            "known at one flow. Run it at several flows to draw the system curve and compare it with the pump "
+            "curve. Recalculate the friction head when the flow is far from the reference point."
+        ),
+        "formulas_latex": [
+            r"H_s = \Delta z + \frac{\Delta p}{\rho\,g}",
+            r"h_f = h_{\mathrm{ref}}\left(\frac{Q}{Q_{\mathrm{ref}}}\right)^{n}",
+            r"H = H_s + h_f",
+        ],
+    },
+    "mechanical/P-324": {
+        "group": "liquid-flow",
+        "slug": "p-324-hydraulic-diameter",
+        "guidance": (
+            "Use this before a friction calculation for a rectangular duct, a jacket or annulus, or any other "
+            "non-circular section running full. Put the hydraulic diameter into the Reynolds number and the "
+            "pressure drop calculation, but take the velocity from the true flow area."
+        ),
+        "formulas_latex": [
+            r"D_h = \frac{4A}{P}",
+            r"\text{rectangle: } A = a\,b,\quad P = 2\,(a + b)",
+            r"\text{annulus: } A = \frac{\pi}{4}\left(D_o^2 - D_i^2\right),\quad P = \pi\,(D_o + D_i),\quad D_h = D_o - D_i",
+            r"v = \frac{Q}{A}",
+        ],
+    },
+    "mechanical/P-335": {
+        "group": "liquid-flow",
+        "slug": "p-335-liquid-orifice-leak",
+        "guidance": (
+            "Use this to estimate how fast a liquid escapes through a hole in a pipe or tank, or drains through "
+            "an opening. Give the hole size, the liquid density and the pressure difference or liquid level. It "
+            "does not apply to liquids that flash on release."
+        ),
+        "formulas_latex": [
+            r"\Delta p_t = \Delta p + \rho\,g\,h",
+            r"v = \sqrt{\frac{2\,\Delta p_t}{\rho}}",
+            r"Q = C_d\,A\,v",
+            r"\dot{m} = \rho\,Q",
+        ],
+    },
     "mechanical/P-337": {
         "group": "liquid-flow",
         "slug": "p-337-npsh-available",
@@ -1849,6 +1915,20 @@ PIPING = {
             r"H_2 = H_1\left(\frac{N_2}{N_1}\right)^2\left(\frac{D_2}{D_1}\right)^2",
             r"P_2 = P_1\left(\frac{N_2}{N_1}\right)^3\left(\frac{D_2}{D_1}\right)^3",
             r"\mathrm{NPSH_{r,2}} = \mathrm{NPSH_{r,1}}\left(\frac{N_2}{N_1}\right)^2",
+        ],
+    },
+    "mechanical/P-340": {
+        "group": "liquid-flow",
+        "slug": "p-340-pump-specific-speed",
+        "guidance": (
+            "Use this to classify a pump by impeller type and to judge its suction design. Give speed, flow and "
+            "head at the best efficiency point; add NPSHr for the suction specific speed. State the units when "
+            "you quote the result, because the metric and US values differ by a factor of about 52."
+        ),
+        "formulas_latex": [
+            r"N_s = \frac{N\,\sqrt{Q}}{(H/z)^{0.75}}",
+            r"\Omega_s = \frac{\omega\,\sqrt{Q}}{(g\,H/z)^{0.75}}",
+            r"N_{ss} = \frac{N\,\sqrt{Q_{\mathrm{eye}}}}{\mathrm{NPSH_r}^{0.75}},\quad Q_{\mathrm{eye}} = Q/2 \text{ for double suction}",
         ],
     },
     "mechanical/P-401": {

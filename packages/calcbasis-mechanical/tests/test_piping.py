@@ -902,3 +902,59 @@ def test_allowable_stress_basis_matches_known_room_temperature_values_and_steps_
         previous = got["allowable_stress"]
     result = api.run_calculation("mechanical/P-107", {"material": "a106_grade_b", "yield_strength": "300 MPa"})
     assert result["status"] == "error" and result["error"]["code"] == "invalid_value"
+
+
+def test_manning_part_full_ratios_peak_near_the_known_depths():
+    base = {"inside_diameter": "500 mm", "slope": "0.004", "manning_n": "0.012"}
+    ratios = {}
+    for depth in (0.2, 0.5, 0.81, 0.938, 1.0):
+        got = _values(api.run_calculation("mechanical/P-308", {**base, "depth_ratio": str(depth)}))
+        ratios[depth] = (got["flow_ratio"], got["velocity_ratio"])
+    assert ratios[1.0] == pytest.approx((1.0, 1.0))
+    # Classic results: maximum velocity about 1.14 at y/d = 0.81, maximum flow about 1.076 at y/d = 0.938.
+    assert ratios[0.81][1] == pytest.approx(1.140, abs=2e-3)
+    assert ratios[0.938][0] == pytest.approx(1.076, abs=2e-3)
+    assert ratios[0.2][0] < ratios[0.5][0] < ratios[0.938][0]
+
+
+def test_hydraulic_diameter_of_square_and_thin_annulus():
+    square = _values(
+        api.run_calculation("mechanical/P-324", {"shape": "rectangle", "width": "80 mm", "height": "80 mm"})
+    )
+    assert square["hydraulic_diameter"] == pytest.approx(80.0)
+    annulus = _values(
+        api.run_calculation(
+            "mechanical/P-324", {"shape": "annulus", "outer_diameter": "100 mm", "inner_diameter": "90 mm"}
+        )
+    )
+    assert annulus["hydraulic_diameter"] == pytest.approx(10.0)
+    mixed = api.run_calculation(
+        "mechanical/P-324", {"shape": "rectangle", "width": "80 mm", "outer_diameter": "100 mm"}
+    )
+    assert mixed["status"] == "error"
+
+
+def test_liquid_leak_scales_with_area_and_root_of_pressure():
+    base = {"hole_diameter": "10 mm", "density": "900 kg/m**3", "pressure_difference": "400 kPa"}
+    one = _values(api.run_calculation("mechanical/P-335", base))
+    bigger = _values(api.run_calculation("mechanical/P-335", {**base, "hole_diameter": "20 mm"}))
+    higher = _values(api.run_calculation("mechanical/P-335", {**base, "pressure_difference": "1600 kPa"}))
+    assert bigger["volumetric_flow"] == pytest.approx(4 * one["volumetric_flow"])
+    assert higher["volumetric_flow"] == pytest.approx(2 * one["volumetric_flow"])
+    assert one["mass_flow"] == pytest.approx(one["volumetric_flow"] / 3600 * 900)
+
+
+def test_specific_speed_is_unchanged_by_the_affinity_laws_and_system_curve_is_quadratic():
+    duty = {"speed": "1480 rpm", "volumetric_flow": "200 m**3/h", "head": "50 m"}
+    scaled = {"speed": "2960 rpm", "volumetric_flow": "400 m**3/h", "head": "200 m"}
+    first = _values(api.run_calculation("mechanical/P-340", duty))
+    second = _values(api.run_calculation("mechanical/P-340", scaled))
+    assert second["specific_speed_metric"] == pytest.approx(first["specific_speed_metric"])
+    assert first["specific_speed_us"] / first["specific_speed_metric"] == pytest.approx(51.65, rel=1e-3)
+    assert first["specific_speed_us"] / first["specific_speed_dimensionless"] == pytest.approx(2733, rel=1e-3)
+    base = {"static_lift": "10 m", "reference_flow": "100 m**3/h", "reference_friction_head": "8 m"}
+    heads = [
+        _values(api.run_calculation("mechanical/P-322", {**base, "volumetric_flow": f"{q} m**3/h"}))["system_head"]
+        for q in (50, 100, 200)
+    ]
+    assert heads == pytest.approx([12.0, 18.0, 42.0])
