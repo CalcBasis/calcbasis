@@ -61,6 +61,7 @@ done in the open: if a result looks wrong, report it with the `report_issue` too
 | `mechanical/B-52` | Maximum and minimum preload from a torque specification (NASA-STD-5020) |
 | `mechanical/B-53` | Bolt margins of safety: tension, yield, separation, shear, interaction (NASA-STD-5020) |
 | `mechanical/B-54` | Power screw: torque to raise and lower, efficiency, self-locking |
+| `mechanical/B-56` | Minimum strength, proof stress and proof load by property class (ISO 898-1 data) |
 | `mechanical/B-57` | ISO metric thread tolerances and limits of size (ISO 965-1 formulas) |
 | `mechanical/W-01` | Fillet weld throat thickness and effective area |
 | `mechanical/W-02` | Weld group properties (welds treated as lines) |

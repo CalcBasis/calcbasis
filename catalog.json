@@ -17,7 +17,7 @@
     }
   },
   "counts": {
-    "available": 53,
+    "available": 54,
     "hosted": 16,
     "planned": 0
   },
@@ -7869,6 +7869,197 @@
         }
       ],
       "featured_case": "B-54-V1"
+    },
+    {
+      "id": "mechanical/B-56",
+      "name": "Minimum strength and proof stress by property class (ISO 898-1 data)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Minimum mechanical properties of a carbon or alloy steel bolt, screw or stud of a given ISO 898-1 property class (4.6 to 12.9): minimum tensile strength, minimum yield or 0.2 % proof strength, and the stress under proof load, with the difference between class 8.8 up to 16 mm and above. With a stress area it also returns the minimum ultimate tensile load and the proof load. These are the tabulated minimum values of the standard; mechanical/B-10 gives only the nominal values encoded in the designation.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "property_class",
+          "description": "Property class as marked on the fastener, as text, for example \"8.8\".",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "4.6",
+            "4.8",
+            "5.6",
+            "5.8",
+            "6.8",
+            "8.8",
+            "9.8",
+            "10.9",
+            "12.9"
+          ]
+        },
+        {
+          "name": "nominal_diameter",
+          "description": "Nominal thread diameter. Required for class 8.8, whose minimum values change above 16 mm; used to refuse class 9.8 above 16 mm; otherwise optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 1.6,
+            "soft_max": 39.0,
+            "unit": "mm",
+            "reason": "the standard covers coarse threads M1.6 to M39; outside that range the values need agreement with the manufacturer."
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "stress_area",
+          "description": "Tensile stress area A_s of the thread (from mechanical/B-01). Optional: if given, the loads are returned.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_s",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{s}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "min_tensile_strength",
+          "description": "Minimum tensile strength.",
+          "unit": "MPa",
+          "symbol": "R_m,min",
+          "symbol_latex": "R_{m,\\min}"
+        },
+        {
+          "name": "min_yield_strength",
+          "description": "Minimum lower yield strength, 0.2 % proof strength or R_pf, whichever the standard specifies for the class (named in the warning yield_definition).",
+          "unit": "MPa",
+          "symbol": "R_e,min",
+          "symbol_latex": "R_{e,\\min}"
+        },
+        {
+          "name": "proof_stress",
+          "description": "Stress under proof load.",
+          "unit": "MPa",
+          "symbol": "S_p",
+          "symbol_latex": "S_{p}"
+        },
+        {
+          "name": "min_tensile_load",
+          "description": "R_m,min · A_s (only when stress_area is given).",
+          "unit": "N",
+          "symbol": "F_m,min",
+          "symbol_latex": "F_{m,\\min}"
+        },
+        {
+          "name": "proof_load",
+          "description": "S_p · A_s (only when stress_area is given).",
+          "unit": "N",
+          "symbol": "F_p",
+          "symbol_latex": "F_{p}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "nominal_tensile_strength",
+          "description": "Nominal tensile strength of the class.",
+          "unit": "MPa"
+        },
+        {
+          "name": "nominal_yield_strength",
+          "description": "Nominal yield strength of the class.",
+          "unit": "MPa"
+        },
+        {
+          "name": "proof_to_yield_ratio",
+          "description": "S_p / R_e,min.",
+          "unit": "1"
+        },
+        {
+          "name": "min_yield_load",
+          "description": "R_e,min · A_s (only when stress_area is given).",
+          "unit": "N"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "table look-up by property class (and by diameter for class 8.8)",
+          "latex": "\\text{look-up by property class and } d"
+        },
+        {
+          "text": "F_m,min = R_m,min · A_s",
+          "latex": "F_{m,min} = R_{m,min}\\, A_s"
+        },
+        {
+          "text": "F_p = S_p · A_s",
+          "latex": "F_p = S_p\\, A_s"
+        }
+      ],
+      "assumptions": [
+        "The fastener is made, tested and marked to ISO 898-1, with coarse or fine pitch ISO metric thread.",
+        "Values at ambient temperature (10 °C to 35 °C)."
+      ],
+      "limitations": [
+        "Strength values only: no hardness, elongation, impact or torsional requirements.",
+        "No reduction for elevated or low temperature.",
+        "Not for stainless steel fasteners (ISO 3506), non-ferrous fasteners, nuts (ISO 898-2) or set screws.",
+        "The loads use the stress area you give. The standard tabulates loads for standard threads with its own rounding, which can differ in the last digits.",
+        "Class 9.8 was entered from memory; the other classes were compared with a supplier's summary of the standard. None were checked against the current edition itself."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ISO 898-1, Mechanical properties of fasteners made of carbon steel and alloy steel — Part 1: Bolts, screws and studs with specified property classes — Coarse thread and fine pitch thread",
+          "license_status": "method_cited",
+          "publisher": "ISO",
+          "note": "Individual strength values per property class, entered as data. No text or complete table is reproduced. Classes 4.6 to 8.8, 10.9 and 12.9 were compared with a fastener supplier's published summary of the standard; class 9.8 was entered from memory. Not checked against the current edition itself."
+        }
+      ],
+      "related": [
+        "mechanical/B-01",
+        "mechanical/B-10",
+        "mechanical/B-05",
+        "mechanical/B-16"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/B-56.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-56-iso898-property-data",
+      "guidance": "Use this when a check needs the minimum values a bolt of a property class must reach: minimum tensile strength, minimum yield or 0.2 % proof strength, proof stress and proof load. For class 8.8 give the diameter, because the values change above 16 mm. For the nominal values encoded in the designation alone, mechanical/B-10 is enough.",
+      "updated": "2026-12-15T06:01:52+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 38,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/38"
+            }
+          ]
+        }
+      ],
+      "featured_case": "B-56-V2"
     },
     {
       "id": "mechanical/B-57",

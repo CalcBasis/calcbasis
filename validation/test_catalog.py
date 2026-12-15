@@ -146,6 +146,7 @@ def test_published_slugs_never_change():
         "mechanical/B-52": "b-52-nasa-preload-range",
         "mechanical/B-53": "b-53-nasa-bolt-margins",
         "mechanical/B-54": "b-54-power-screw-torque",
+        "mechanical/B-56": "b-56-iso898-property-data",
         "mechanical/B-57": "b-57-thread-tolerances",
         "mechanical/W-01": "w-01-fillet-weld-throat",
         "mechanical/W-02": "w-02-weld-group-properties",

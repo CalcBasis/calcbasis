@@ -620,6 +620,21 @@ CALCULATIONS = {
             r"\text{self-locking: } \pi \mu d_m \sec\alpha > l",
         ],
     },
+    "mechanical/B-56": {
+        "group": "bolted-joints",
+        "slug": "b-56-iso898-property-data",
+        "guidance": (
+            "Use this when a check needs the minimum values a bolt of a property class must reach: minimum "
+            "tensile strength, minimum yield or 0.2 % proof strength, proof stress and proof load. For class 8.8 "
+            "give the diameter, because the values change above 16 mm. For the nominal values encoded in the "
+            "designation alone, mechanical/B-10 is enough."
+        ),
+        "formulas_latex": [
+            r"\text{look-up by property class and } d",
+            r"F_{m,min} = R_{m,min}\, A_s",
+            r"F_p = S_p\, A_s",
+        ],
+    },
     "mechanical/B-57": {
         "group": "bolted-joints",
         "slug": "b-57-thread-tolerances",

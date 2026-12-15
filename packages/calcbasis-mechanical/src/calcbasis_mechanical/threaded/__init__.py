@@ -29,5 +29,6 @@ from . import (  # noqa: F401
     b52_nasa_preload_range,
     b53_nasa_margins,
     b54_power_screw,
+    b56_iso898_properties,
     b57_thread_tolerances,
 )
