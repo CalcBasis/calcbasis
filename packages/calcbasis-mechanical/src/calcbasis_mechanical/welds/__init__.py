@@ -11,7 +11,10 @@ from . import (  # noqa: F401
     w10_simplified_method,
     w11_aisc_fillet_strength,
     w12_fillet_rules,
+    w13_partial_penetration_groove,
     w14_heat_input_cooling,
     w15_weld_metal,
     w16_gb50017_fillet,
+    w17_circular_weld,
+    w18_shear_flow,
 )

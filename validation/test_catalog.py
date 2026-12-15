@@ -108,9 +108,12 @@ def test_published_slugs_never_change():
         "mechanical/W-10": "w-10-simplified-method",
         "mechanical/W-11": "w-11-aisc-fillet-strength",
         "mechanical/W-12": "w-12-fillet-weld-rules",
+        "mechanical/W-13": "w-13-partial-penetration-groove",
         "mechanical/W-14": "w-14-heat-input-cooling-time",
         "mechanical/W-15": "w-15-weld-metal-quantity",
         "mechanical/W-16": "w-16-gb50017-fillet-weld",
+        "mechanical/W-17": "w-17-circular-fillet-weld",
+        "mechanical/W-18": "w-18-beam-shear-flow",
         "mechanical/W-30": "w-30-weld-group-instantaneous-centre",
         "mechanical/W-31": "w-31-hot-spot-fatigue",
     }

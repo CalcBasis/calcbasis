@@ -1,0 +1,106 @@
+calculation: mechanical/W-18
+cases:
+  - id: W-18-V1
+    title: Welded plate girder, flange to web, two continuous fillets
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Flanges 300 × 20 mm, web 1 000 × 10 mm. I = 10 × 1 000³/12 + 2 × (300 × 20³/12 +
+      6 000 × 510²) = 3.954933 × 10⁹ mm⁴. Q of one flange = 6 000 × 510 = 3.06 × 10⁶ mm³. V = 500 kN:
+      q = 500 000 × 3.06 × 10⁶/3.954933 × 10⁹ = 386.859 N/mm; two welds: 193.429 N/mm each. Throat 4 mm:
+      48.3573 MPa; allowable 100 MPa: 0.483573; throat needed 1.93429 mm, leg 2.73550 mm.
+    inputs:
+      shear_force: {value: 500, unit: kN}
+      first_moment: {value: 3060000, unit: mm**3}
+      second_moment: {value: 3954933333.33, unit: mm**4}
+      weld_lines: 2
+      throat_thickness: {value: 4, unit: mm}
+      allowable_stress: {value: 100, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        shear_flow: {value: 386.859, unit: N/mm, rel_tol: 1.0e-5}
+        force_per_length: {value: 193.429, unit: N/mm, rel_tol: 1.0e-5}
+        throat_stress: {value: 48.3573, unit: MPa, rel_tol: 1.0e-5}
+        utilization: {value: 0.483573, rel_tol: 1.0e-5}
+        required_throat: {value: 1.93429, unit: mm, rel_tol: 1.0e-5}
+        required_leg_size: {value: 2.73550, unit: mm, rel_tol: 1.0e-5}
+  - id: W-18-V2
+    title: The same joint with intermittent welds, 80 mm at 200 mm pitch
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Force per segment = 386.859 × 200/2 = 38 685.9 N; over 80 mm: 483.573 N/mm. Throat
+      5 mm: 96.7147 MPa; allowable 100 MPa: 0.967147.
+    inputs:
+      shear_force: {value: 500, unit: kN}
+      first_moment: {value: 3060000, unit: mm**3}
+      second_moment: {value: 3954933333.33, unit: mm**4}
+      weld_lines: 2
+      weld_length: {value: 80, unit: mm}
+      pitch: {value: 200, unit: mm}
+      throat_thickness: {value: 5, unit: mm}
+      allowable_stress: {value: 100, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        force_per_segment: {value: 38685.9, unit: N, rel_tol: 1.0e-5}
+        force_per_length: {value: 483.573, unit: N/mm, rel_tol: 1.0e-5}
+        throat_stress: {value: 96.7147, unit: MPa, rel_tol: 1.0e-5}
+        utilization: {value: 0.967147, rel_tol: 1.0e-5}
+  - id: W-18-V3
+    title: Rectangular section gives the textbook maximum shear stress
+    kind: cross_check
+    source: >-
+      For a solid rectangle b × h cut at the neutral axis, q/b = 1.5 · V/(b·h). b = 100, h = 200 mm:
+      Q = 100 × 100 × 50 = 500 000 mm³, I = 100 × 200³/12 = 66 666 666.7 mm⁴. V = 100 kN:
+      q = 100 000 × 500 000/66 666 666.7 = 750 N/mm = 1.5 × 100 000/200. One joint line.
+    inputs:
+      shear_force: {value: 100, unit: kN}
+      first_moment: {value: 500000, unit: mm**3}
+      second_moment: {value: 66666666.6667, unit: mm**4}
+      weld_lines: 1
+    expect:
+      no_warnings: true
+      results:
+        shear_flow: {value: 750, unit: N/mm, rel_tol: 1.0e-8}
+        force_per_length: {value: 750, unit: N/mm, rel_tol: 1.0e-8}
+  - id: W-18-V4
+    title: Pitch equal to the segment length is a continuous weld
+    kind: boundary
+    source: >-
+      l = p = 100 mm: the force per unit length equals the continuous value 193.429 N/mm. Throat 1.5 mm:
+      128.953 MPa; allowable 100 MPa: 1.28953, stress_exceeded warning.
+    inputs:
+      shear_force: {value: 500, unit: kN}
+      first_moment: {value: 3060000, unit: mm**3}
+      second_moment: {value: 3954933333.33, unit: mm**4}
+      weld_lines: 2
+      weld_length: {value: 100, unit: mm}
+      pitch: {value: 100, unit: mm}
+      throat_thickness: {value: 1.5, unit: mm}
+      allowable_stress: {value: 100, unit: MPa}
+    expect:
+      warnings: [stress_exceeded]
+      results:
+        force_per_length: {value: 193.429, unit: N/mm, rel_tol: 1.0e-5}
+        utilization: {value: 1.28953, rel_tol: 1.0e-5}
+  - id: W-18-V5
+    title: Segment longer than the pitch
+    kind: reject
+    inputs:
+      shear_force: {value: 500, unit: kN}
+      first_moment: {value: 3060000, unit: mm**3}
+      second_moment: {value: 3954933333.33, unit: mm**4}
+      weld_lines: 2
+      weld_length: {value: 250, unit: mm}
+      pitch: {value: 200, unit: mm}
+    expect_error: out_of_scope
+  - id: W-18-V6
+    title: Pitch without a segment length
+    kind: reject
+    inputs:
+      shear_force: {value: 500, unit: kN}
+      first_moment: {value: 3060000, unit: mm**3}
+      second_moment: {value: 3954933333.33, unit: mm**4}
+      weld_lines: 2
+      pitch: {value: 200, unit: mm}
+    expect_error: missing_input

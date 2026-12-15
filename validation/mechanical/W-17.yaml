@@ -1,0 +1,87 @@
+calculation: mechanical/W-17
+cases:
+  - id: W-17-V1
+    title: 50 mm shaft with all four loads
+    kind: hand_calculation
+    source: >-
+      Hand calculation. d = 50 mm: π·d = 157.080 mm. F = 10 kN: 63.6620 N/mm. V = 5 kN: 31.8310 N/mm.
+      M = 400 N·m: 4 × 400 000/(π × 2 500) = 203.718 N/mm. T = 600 N·m: 2 × 600 000/(π × 2 500) =
+      152.789 N/mm. f = √((63.6620 + 203.718)² + 31.8310² + 152.789²) = 309.596 N/mm. Throat 5 mm:
+      61.9193 MPa; allowable 100 MPa: 0.619193; throat needed 3.09596 mm, leg 4.37835 mm.
+    inputs:
+      weld_diameter: {value: 50, unit: mm}
+      axial_force: {value: 10, unit: kN}
+      shear_force: {value: 5, unit: kN}
+      bending_moment: {value: 400, unit: N*m}
+      torsion: {value: 600, unit: N*m}
+      throat_thickness: {value: 5, unit: mm}
+      allowable_stress: {value: 100, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        weld_length: {value: 157.080, unit: mm, rel_tol: 1.0e-5}
+        axial_force_per_length: {value: 63.6620, unit: N/mm, rel_tol: 1.0e-5}
+        shear_force_per_length: {value: 31.8310, unit: N/mm, rel_tol: 1.0e-5}
+        bending_force_per_length: {value: 203.718, unit: N/mm, rel_tol: 1.0e-5}
+        torsion_force_per_length: {value: 152.789, unit: N/mm, rel_tol: 1.0e-5}
+        force_per_length: {value: 309.596, unit: N/mm, rel_tol: 1.0e-5}
+        throat_stress: {value: 61.9193, unit: MPa, rel_tol: 1.0e-5}
+        utilization: {value: 0.619193, rel_tol: 1.0e-5}
+        required_throat: {value: 3.09596, unit: mm, rel_tol: 1.0e-5}
+        required_leg_size: {value: 4.37835, unit: mm, rel_tol: 1.0e-5}
+  - id: W-17-V2
+    title: Pure torsion agrees with the thin-ring formula
+    kind: cross_check
+    source: >-
+      Thin ring in torsion: τ = T / (2 · A_m · a) with A_m = π·d²/4, which is 2·T/(π·d²·a). d = 40 mm,
+      T = 500 N·m, a = 4 mm: 2 × 500 000/(π × 1 600) = 198.944 N/mm; τ = 49.7359 MPa.
+    inputs:
+      weld_diameter: {value: 40, unit: mm}
+      torsion: {value: 500, unit: N*m}
+      throat_thickness: {value: 4, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        force_per_length: {value: 198.944, unit: N/mm, rel_tol: 1.0e-5}
+        throat_stress: {value: 49.7359, unit: MPa, rel_tol: 1.0e-5}
+  - id: W-17-V3
+    title: Sizing for bending alone
+    kind: hand_calculation
+    source: >-
+      Hand calculation. d = 60 mm, M = 1 kN·m: 4 × 1 000 000/(π × 3 600) = 353.678 N/mm. Allowable 80 MPa:
+      throat 4.42097 mm, leg 6.25220 mm.
+    inputs:
+      weld_diameter: {value: 60, unit: mm}
+      bending_moment: {value: 1, unit: kN*m}
+      allowable_stress: {value: 80, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        force_per_length: {value: 353.678, unit: N/mm, rel_tol: 1.0e-5}
+        required_throat: {value: 4.42097, unit: mm, rel_tol: 1.0e-5}
+        required_leg_size: {value: 6.25220, unit: mm, rel_tol: 1.0e-5}
+  - id: W-17-V4
+    title: Throat too small for the allowable stress
+    kind: boundary
+    source: >-
+      Same loads as W-17-V1 with a 2.5 mm throat: 309.596/2.5 = 123.838 MPa; 1.23838, stress_exceeded warning.
+    inputs:
+      weld_diameter: {value: 50, unit: mm}
+      axial_force: {value: 10, unit: kN}
+      shear_force: {value: 5, unit: kN}
+      bending_moment: {value: 400, unit: N*m}
+      torsion: {value: 600, unit: N*m}
+      throat_thickness: {value: 2.5, unit: mm}
+      allowable_stress: {value: 100, unit: MPa}
+    expect:
+      warnings: [stress_exceeded]
+      results:
+        throat_stress: {value: 123.838, unit: MPa, rel_tol: 1.0e-5}
+        utilization: {value: 1.23838, rel_tol: 1.0e-5}
+  - id: W-17-V5
+    title: No load given
+    kind: reject
+    inputs:
+      weld_diameter: {value: 50, unit: mm}
+      throat_thickness: {value: 5, unit: mm}
+    expect_error: missing_input

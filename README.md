@@ -65,9 +65,12 @@ cases, but have not yet been reviewed by an independent engineer.
 | `mechanical/W-10` | Fillet weld resistance, simplified method (EN 1993-1-8) |
 | `mechanical/W-11` | Fillet weld strength per unit length (AISC 360 / AWS D1.1) |
 | `mechanical/W-12` | Fillet weld size and length rules (EN 1993-1-8) |
+| `mechanical/W-13` | Partial-penetration groove weld: effective throat and strength (AISC 360) |
 | `mechanical/W-14` | Heat input and cooling time t8/5 |
 | `mechanical/W-15` | Weld metal cross-section, volume and mass |
 | `mechanical/W-16` | Fillet weld check (GB 50017) |
+| `mechanical/W-17` | Circular fillet weld on a round bar or tube |
+| `mechanical/W-18` | Shear flow in a built-up beam and load on its welds |
 
 Inputs, outputs, limits, sources and verification cases of every calculation are in the
 [capability catalog](CATALOG.md) ([`catalog.json`](catalog.json) for programs). The catalog also lists the

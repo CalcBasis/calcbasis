@@ -1,0 +1,96 @@
+calculation: mechanical/W-13
+cases:
+  - id: W-13-V1
+    title: 12 mm bevel groove with the 3 mm deduction, shear, LRFD
+    kind: hand_calculation
+    source: >-
+      Hand calculation. S = 12 mm, deduction 3 mm: E = 9 mm. F_EXX = 490 MPa: R_n = 0.60 × 490 × 9 =
+      2 646 N/mm; φR_n = 0.75 × 2 646 = 1 984.5 N/mm. Force 1 500 N/mm: 0.755858. Plate 20 mm: ratio 0.45.
+    inputs:
+      groove_depth: {value: 12, unit: mm}
+      electrode_strength: {value: 490, unit: MPa}
+      load: shear
+      design_basis: LRFD
+      throat_deduction: {value: 3, unit: mm}
+      plate_thickness: {value: 20, unit: mm}
+      force_per_length: {value: 1500, unit: N/mm}
+    expect:
+      no_warnings: true
+      results:
+        effective_throat: {value: 9, unit: mm, rel_tol: 1.0e-9}
+        nominal_strength_per_length: {value: 2646, unit: N/mm, rel_tol: 1.0e-9}
+        available_strength_per_length: {value: 1984.5, unit: N/mm, rel_tol: 1.0e-9}
+        utilization: {value: 0.755858, rel_tol: 1.0e-5}
+        penetration_ratio: {value: 0.45, rel_tol: 1.0e-9}
+  - id: W-13-V2
+    title: 10 mm J groove in tension across the weld, ASD
+    kind: hand_calculation
+    source: >-
+      Hand calculation. S = 10 mm, no deduction: E = 10 mm. R_n = 0.60 × 490 × 10 = 2 940 N/mm;
+      R_n/Ω = 2 940/1.88 = 1 563.83 N/mm.
+    inputs:
+      groove_depth: {value: 10, unit: mm}
+      electrode_strength: {value: 490, unit: MPa}
+      load: tension
+      design_basis: ASD
+      throat_deduction: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        effective_throat: {value: 10, unit: mm, rel_tol: 1.0e-9}
+        available_strength_per_length: {value: 1563.83, unit: N/mm, rel_tol: 1.0e-5}
+  - id: W-13-V3
+    title: 1/2 in groove with E70 filler, inch units
+    kind: hand_calculation
+    source: >-
+      Hand calculation. S = 1/2 in, deduction 1/8 in: E = 3/8 in. F_EXX = 70 ksi. Shear, LRFD:
+      0.75 × 0.60 × 70 × 0.375 = 11.8125 kip/in. This is six times the familiar 1.392 kip/in per sixteenth of
+      fillet leg divided by 0.7071, as expected for the same throat rule: 1.392 × 6/0.7071 = 11.81.
+    inputs:
+      groove_depth: {value: 0.5, unit: inch}
+      electrode_strength: {value: 70, unit: ksi}
+      load: shear
+      design_basis: LRFD
+      throat_deduction: {value: 0.125, unit: inch}
+    expect:
+      no_warnings: true
+      results:
+        effective_throat: {value: 0.375, unit: inch, rel_tol: 1.0e-9}
+        available_strength_per_length: {value: 11.8125, unit: kip/in, rel_tol: 1.0e-9}
+  - id: W-13-V4
+    title: Overloaded weld is reported
+    kind: boundary
+    source: >-
+      E = 9 mm, φR_n = 1 984.5 N/mm; force 2 500 N/mm: 1.25976, strength_exceeded warning.
+    inputs:
+      groove_depth: {value: 12, unit: mm}
+      electrode_strength: {value: 490, unit: MPa}
+      load: shear
+      design_basis: LRFD
+      throat_deduction: {value: 3, unit: mm}
+      force_per_length: {value: 2500, unit: N/mm}
+    expect:
+      warnings: [strength_exceeded]
+      results:
+        utilization: {value: 1.25976, rel_tol: 1.0e-5}
+  - id: W-13-V5
+    title: Deduction as large as the groove depth
+    kind: reject
+    inputs:
+      groove_depth: {value: 3, unit: mm}
+      electrode_strength: {value: 490, unit: MPa}
+      load: shear
+      design_basis: LRFD
+      throat_deduction: {value: 3, unit: mm}
+    expect_error: out_of_scope
+  - id: W-13-V6
+    title: Throat equal to the plate thickness is a full-penetration weld
+    kind: reject
+    inputs:
+      groove_depth: {value: 12, unit: mm}
+      electrode_strength: {value: 490, unit: MPa}
+      load: shear
+      design_basis: LRFD
+      throat_deduction: {value: 0, unit: mm}
+      plate_thickness: {value: 12, unit: mm}
+    expect_error: out_of_scope

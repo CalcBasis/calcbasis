@@ -688,6 +688,22 @@ CALCULATIONS = {
             r"\beta_{Lw,1} = 1.2 - \frac{0.2\, L_j}{150\, a} \le 1",
         ],
     },
+    "mechanical/W-13": {
+        "group": "welds",
+        "slug": "w-13-partial-penetration-groove",
+        "guidance": (
+            "Use this for a groove weld that does not go through the full thickness, to AISC 360: it gives the "
+            "effective throat from the groove depth and the weld metal strength per unit length in shear or in "
+            "tension across the weld, in LRFD or ASD. Check the base metal next to the weld separately. For a "
+            "full-penetration butt weld use mechanical/W-05."
+        ),
+        "formulas_latex": [
+            r"E = S - \text{deduction}",
+            r"R_n = 0.60\, F_{EXX}\, E",
+            r"\phi = 0.75,\ \Omega = 2.00 \ \text{(shear)}; \quad \phi = 0.80,\ \Omega = 1.88 \ "
+            r"\text{(tension across the weld axis)}",
+        ],
+    },
     "mechanical/W-14": {
         "group": "welds",
         "slug": "w-14-heat-input-cooling-time",
@@ -737,6 +753,37 @@ CALCULATIONS = {
             r"\sqrt{\left(\frac{\sigma_f}{\beta_f}\right)^2 + \tau_f^2} \le f_f^w",
             r"\beta_f = 1.22 \ \text{(static or indirect dynamic load)}, \quad \beta_f = 1.0 \ "
             r"\text{(direct dynamic load)}",
+        ],
+    },
+    "mechanical/W-17": {
+        "group": "welds",
+        "slug": "w-17-circular-fillet-weld",
+        "guidance": (
+            "Use this for a fillet weld that runs all round a shaft, pin, tube or boss: it gives the largest "
+            "force per unit length under axial force, shear, bending and torsion, the throat stress, and the "
+            "weld size needed for an allowable stress that you choose. It is an elastic machine-design method. "
+            "For welds made of straight runs use mechanical/W-03."
+        ),
+        "formulas_latex": [
+            r"f_F = \frac{F}{\pi d}, \quad f_V = \frac{V}{\pi d}",
+            r"f_M = \frac{M}{Z_w} = \frac{4 M}{\pi d^2}, \quad f_T = \frac{T\, d/2}{J_w} = \frac{2 T}{\pi d^2}",
+            r"f = \sqrt{(f_F + f_M)^2 + f_V^2 + f_T^2}",
+            r"\tau = \frac{f}{a}, \quad a_{required} = \frac{f}{\tau_{allowable}}",
+        ],
+    },
+    "mechanical/W-18": {
+        "group": "welds",
+        "slug": "w-18-beam-shear-flow",
+        "guidance": (
+            "Use this for the welds that hold a built-up beam together, such as flange to web in a plate girder or "
+            "a cover plate: it turns the beam shear force into the force per unit length on each weld, for "
+            "continuous or intermittent welds, and sizes the weld for an allowable stress. You supply Q and I of "
+            "the section. The force per segment also applies to bolts at that spacing."
+        ),
+        "formulas_latex": [
+            r"q = \frac{V\, Q}{I}",
+            r"f = \frac{q}{n} \ \text{(continuous welds)}, \quad f = \frac{q\, p}{n\, l} \ \text{(intermittent welds)}",
+            r"\tau = \frac{f}{a}, \quad a_{required} = \frac{f}{\tau_{allowable}}",
         ],
     },
     "mechanical/W-30": {
