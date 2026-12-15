@@ -856,6 +856,50 @@ CALCULATIONS = {
             r"\tau = \frac{f}{a}, \quad a_{required} = \frac{f}{\tau_{allowable}}",
         ],
     },
+    "mechanical/W-19": {
+        "group": "welds",
+        "slug": "w-19-skewed-fillet-throat",
+        "guidance": (
+            "Use this when the two plates of a T-joint do not meet at 90°: it gives the effective throat of the "
+            "fillet weld on the obtuse or the acute side from its leg size, or the leg needed for a required "
+            "throat. Put the throat into a strength check such as mechanical/W-04 or W-11. For a square joint "
+            "use mechanical/W-01."
+        ),
+        "formulas_latex": [
+            r"a = w \cos\frac{\Psi}{2} - Z",
+            r"w = \frac{a_{required} + Z}{\cos(\Psi / 2)}",
+            r"\text{face width} = 2 w \sin\frac{\Psi}{2}, \quad A = \frac{w^2 \sin\Psi}{2}",
+        ],
+    },
+    "mechanical/W-20": {
+        "group": "welds",
+        "slug": "w-20-plug-slot-weld",
+        "guidance": (
+            "Use this for the shear strength of plug welds or slot welds in a lap joint under AISC 360, in LRFD or "
+            "ASD. It takes the hole diameter or the slot size and the filler metal strength. These welds carry "
+            "shear only, and the size and spacing rules of the specification still have to be checked by hand."
+        ),
+        "formulas_latex": [
+            r"\text{plug: } A = \frac{\pi d^2}{4}; \quad \text{slot: } A = b (L - b) + \frac{\pi b^2}{4}",
+            r"R_n = 0.60\, F_{EXX}\, A\, n",
+            r"\phi = 0.75 \ \text{(LRFD)}, \quad \Omega = 2.00 \ \text{(ASD)}",
+        ],
+    },
+    "mechanical/W-21": {
+        "group": "welds",
+        "slug": "w-21-intermittent-fillet-pitch",
+        "guidance": (
+            "Use this to lay out intermittent (stitch) fillet welds: it gives the largest spacing of the segments "
+            "that still carries the force per unit length, or the utilization of a spacing you chose. Take the "
+            "force from mechanical/W-18 or the joint loads and the strength per unit length from W-10, W-11 or "
+            "W-16. Avoid intermittent welds under fatigue loading."
+        ),
+        "formulas_latex": [
+            r"\text{required fraction} = \frac{q}{n\, r}",
+            r"p_{max} = \frac{l\, n\, r}{q}",
+            r"\text{utilization} = \frac{q\, p}{n\, r\, l}",
+        ],
+    },
     "mechanical/W-30": {
         "group": "welds",
         "slug": "w-30-weld-group-instantaneous-centre",

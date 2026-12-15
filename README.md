@@ -75,6 +75,9 @@ cases, but have not yet been reviewed by an independent engineer.
 | `mechanical/W-16` | Fillet weld check (GB 50017) |
 | `mechanical/W-17` | Circular fillet weld on a round bar or tube |
 | `mechanical/W-18` | Shear flow in a built-up beam and load on its welds |
+| `mechanical/W-19` | Fillet weld in a skewed T-joint: throat from leg and dihedral angle |
+| `mechanical/W-20` | Plug and slot welds: shear strength (AISC 360) |
+| `mechanical/W-21` | Intermittent fillet weld: segment pitch |
 
 Inputs, outputs, limits, sources and verification cases of every calculation are in the
 [capability catalog](CATALOG.md) ([`catalog.json`](catalog.json) for programs). The catalog also lists the

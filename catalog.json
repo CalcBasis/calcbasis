@@ -17,7 +17,7 @@
     }
   },
   "counts": {
-    "available": 43,
+    "available": 46,
     "hosted": 13,
     "planned": 0
   },
@@ -6453,7 +6453,7 @@
       "group": "bolted-joints",
       "slug": "b-52-nasa-preload-range",
       "guidance": "Use this to get the highest and lowest preload a torque specification can leave in the joint, the NASA-STD-5020 way: torque tolerance, running torque of a locking feature, preload scatter of the method, relaxation, creep and temperature. Use the maximum for strength and the minimum for separation and slip, for example in mechanical/B-53.",
-      "updated": "2026-12-15T05:12:32+00:00",
+      "updated": "2026-12-15T05:14:08+00:00",
       "featured_case": "B-52-V1"
     },
     {
@@ -6819,7 +6819,7 @@
       "group": "bolted-joints",
       "slug": "b-53-nasa-bolt-margins",
       "guidance": "Use this for the strength and separation margins of a preloaded bolt under NASA-STD-5020: it applies the fitting factor and factors of safety to the limit loads, decides whether preload adds to the bolt load at ultimate, and checks separation with the minimum preload, shear, and combined tension and shear. Get the preloads from mechanical/B-52 first.",
-      "updated": "2026-12-15T05:12:16+00:00",
+      "updated": "2026-12-15T05:14:08+00:00",
       "featured_case": "B-53-V1"
     },
     {
@@ -10617,6 +10617,583 @@
       "guidance": "Use this for the welds that hold a built-up beam together, such as flange to web in a plate girder or a cover plate: it turns the beam shear force into the force per unit length on each weld, for continuous or intermittent welds, and sizes the weld for an allowable stress. You supply Q and I of the section. The force per segment also applies to bolts at that spacing.",
       "updated": "2026-12-15T05:01:16+00:00",
       "featured_case": "W-18-V1"
+    },
+    {
+      "id": "mechanical/W-19",
+      "name": "Fillet weld in a skewed T-joint: effective throat",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective throat of an equal-leg fillet weld between two plates that meet at an angle other than 90°, or the leg needed for a required throat. On the obtuse side the throat is much smaller than 0.707 times the leg, on the acute side larger, less a loss for the root that cannot be fused in a narrow angle. Also returns the leg of the 90° fillet with the same throat, the face width and the weld cross-section.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "dihedral_angle",
+          "description": "Angle between the two fusion faces on the side of this weld (90° for a square T-joint).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Ψ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 30.0,
+            "hard_min_exclusive": false,
+            "hard_max": 150.0,
+            "soft_min": 60.0,
+            "soft_max": 135.0,
+            "unit": "deg",
+            "reason": "Welding codes treat welds between 60° and 135° as fillet welds; sharper angles need a Z loss and special procedure qualification, flatter ones are not effective fillets."
+          },
+          "symbol_latex": "Ψ"
+        },
+        {
+          "name": "leg",
+          "description": "Leg size measured along each fusion face from the root. Give either this or required_throat.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "required_throat",
+          "description": "Effective throat the weld must have. Give either this or leg.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "z_loss",
+          "description": "Loss of throat at the root of an acute joint that the arc cannot reach (Z loss), from the welding code for the angle, process and position.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No loss: dihedral angle of 60° or more.",
+            "unit": "mm"
+          },
+          "symbol_latex": "Z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_throat",
+          "description": "Shortest distance from the root to the weld face, less the Z loss.",
+          "unit": "mm",
+          "symbol": "a",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "leg",
+          "description": "Leg size along each fusion face.",
+          "unit": "mm",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "equivalent_right_angle_leg",
+          "description": "Leg of the 90° fillet with the same throat, √2 · a.",
+          "unit": "mm"
+        },
+        {
+          "name": "cross_section_area",
+          "description": "Area of the weld triangle, for weld metal volume.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "face_width",
+          "description": "Width of the weld face.",
+          "unit": "mm"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "a = w · cos(Ψ / 2) − Z",
+          "latex": "a = w \\cos\\frac{\\Psi}{2} - Z"
+        },
+        {
+          "text": "w = (a_required + Z) / cos(Ψ / 2)",
+          "latex": "w = \\frac{a_{required} + Z}{\\cos(\\Psi / 2)}"
+        },
+        {
+          "text": "face width = 2 · w · sin(Ψ / 2),   A = w² · sin(Ψ) / 2",
+          "latex": "\\text{face width} = 2 w \\sin\\frac{\\Psi}{2}, \\quad A = \\frac{w^2 \\sin\\Psi}{2}"
+        }
+      ],
+      "assumptions": [
+        "Equal legs along both fusion faces, a flat weld face, and no root opening.",
+        "The throat is measured from the root, so penetration beyond the root is not counted."
+      ],
+      "limitations": [
+        "The Z loss is an input; the code tables for it are not included.",
+        "A root opening reduces the throat further and is not handled.",
+        "Gives geometry only: use the throat in mechanical/W-03, W-04, W-10 or W-11 for the strength."
+      ],
+      "applicability_checks": [
+        {
+          "id": "leg_xor_throat",
+          "severity": "hard",
+          "description": "give exactly one of \"leg\" or \"required_throat\"; the other one is calculated",
+          "hint": "To check a weld pass only \"leg\". To size it pass only \"required_throat\"."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Plane geometry and statics (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Derived from first principles; see the formulas listed with the calculation."
+        },
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J (welds), and AWS D1.1 Structural Welding Code — Steel",
+          "license_status": "method_cited",
+          "publisher": "AISC / AWS",
+          "note": "Nominal weld metal strength, directional strength increase and resistance and safety factors. Method cited; text and tables not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/W-01",
+        "mechanical/W-11",
+        "mechanical/W-04",
+        "mechanical/W-15"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/W-19.yaml"
+      },
+      "group": "welds",
+      "slug": "w-19-skewed-fillet-throat",
+      "guidance": "Use this when the two plates of a T-joint do not meet at 90°: it gives the effective throat of the fillet weld on the obtuse or the acute side from its leg size, or the leg needed for a required throat. Put the throat into a strength check such as mechanical/W-04 or W-11. For a square joint use mechanical/W-01.",
+      "updated": "2026-12-15T05:17:25+00:00",
+      "featured_case": "W-19-V2"
+    },
+    {
+      "id": "mechanical/W-20",
+      "name": "Plug and slot welds: shear strength (AISC 360)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear strength of plug welds (round holes filled with weld metal) or slot welds in a lap joint to AISC 360, in LRFD or ASD. The effective area is the area of the hole or slot in the plane of the contact surface, and the nominal stress is 0.60 times the filler metal strength. Plug and slot welds carry shear only; they also hold lapped plates together against buckling.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "plug: round hole. slot: elongated hole with semicircular ends. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "plug",
+            "slot"
+          ]
+        },
+        {
+          "name": "diameter",
+          "description": "Hole diameter of a plug weld at the contact surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "slot_width",
+          "description": "Width of a slot weld.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "slot_length",
+          "description": "Overall length of a slot weld, including the rounded ends.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "count",
+          "description": "Number of equal welds that share the shear force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "A single weld.",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "electrode_strength",
+          "description": "Filler metal classification strength F_EXX (for example 490 MPa for E70).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_EXX",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{EXX}"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: available strength φ · R_n, to compare with factored loads. ASD: R_n / Ω, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "shear_force",
+          "description": "Shear force on the welds in the plane of the contact surface, on the same basis as design_basis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "V"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "φ · R_n or R_n / Ω of all welds together.",
+          "unit": "N"
+        },
+        {
+          "name": "utilization",
+          "description": "shear_force / available_strength.",
+          "unit": "1"
+        },
+        {
+          "name": "area_per_weld",
+          "description": "Area of one hole or slot at the contact surface.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "nominal_strength",
+          "description": "R_n = 0.60 · F_EXX · A · n.",
+          "unit": "N",
+          "symbol": "R_n",
+          "symbol_latex": "R_{n}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "plug: A = π · d² / 4;   slot: A = b · (L − b) + π · b² / 4",
+          "latex": "\\text{plug: } A = \\frac{\\pi d^2}{4}; \\quad \\text{slot: } A = b (L - b) + \\frac{\\pi b^2}{4}"
+        },
+        {
+          "text": "R_n = 0.60 · F_EXX · A · n",
+          "latex": "R_n = 0.60\\, F_{EXX}\\, A\\, n"
+        },
+        {
+          "text": "φ = 0.75 (LRFD),   Ω = 2.00 (ASD)",
+          "latex": "\\phi = 0.75 \\ \\text{(LRFD)}, \\quad \\Omega = 2.00 \\ \\text{(ASD)}"
+        }
+      ],
+      "assumptions": [
+        "The hole or slot is filled to the depth the specification requires, so the whole area is fused to the lower plate.",
+        "All welds share the shear force equally."
+      ],
+      "limitations": [
+        "The dimensional rules of the specification (hole diameter and slot size against plate thickness, spacing, depth of filling) are not checked here.",
+        "Weld metal only: the base metal around the welds is not checked.",
+        "Shear in the contact plane only; plug and slot welds must not be counted on for tension.",
+        "A fillet weld run around the inside of a hole is not a plug weld: use mechanical/W-11 for it."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J (welds), and AWS D1.1 Structural Welding Code — Steel",
+          "license_status": "method_cited",
+          "publisher": "AISC / AWS",
+          "note": "Nominal weld metal strength, directional strength increase and resistance and safety factors. Method cited; text and tables not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/W-11",
+        "mechanical/W-13",
+        "mechanical/B-12"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/W-20.yaml"
+      },
+      "group": "welds",
+      "slug": "w-20-plug-slot-weld",
+      "guidance": "Use this for the shear strength of plug welds or slot welds in a lap joint under AISC 360, in LRFD or ASD. It takes the hole diameter or the slot size and the filler metal strength. These welds carry shear only, and the size and spacing rules of the specification still have to be checked by hand.",
+      "updated": "2026-12-15T05:17:25+00:00",
+      "featured_case": "W-20-V1"
+    },
+    {
+      "id": "mechanical/W-21",
+      "name": "Intermittent fillet weld: segment pitch",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest centre-to-centre pitch of intermittent (stitch) fillet weld segments that still carries a given force per unit length, or the utilization of a chosen pitch. The force per unit length comes from the joint (for example the shear flow of mechanical/W-18) and the strength per unit length from a fillet weld check of the chosen size. Use it where the smallest practical continuous weld would be far stronger than needed.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "force_per_length",
+          "description": "Force per unit length of joint that the welds must transfer.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q",
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/mm"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "strength_per_length",
+          "description": "Available strength per unit length of one continuous weld line of the chosen size, on the same basis as the force (mechanical/W-10, W-11 or W-16).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "segment_length",
+          "description": "Length of each weld segment.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "lines",
+          "description": "Number of weld lines with segments opposite each other (2 for chain intermittent welds on both sides). For staggered welds use 1 and read the pitch along one side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "One weld line.",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "pitch",
+          "description": "Centre-to-centre spacing of the segments along one line. Optional: gives the utilization.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "leg",
+          "description": "Leg size of the fillet weld. Optional: used to warn about segments that are too short.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "max_pitch",
+          "description": "Largest pitch that carries the force.",
+          "unit": "mm",
+          "symbol": "p_max",
+          "symbol_latex": "p_{\\max}"
+        },
+        {
+          "name": "utilization",
+          "description": "Force on a segment over its strength, for the chosen pitch.",
+          "unit": "1"
+        },
+        {
+          "name": "required_weld_fraction",
+          "description": "Share of the length that must be welded, q / (n · r).",
+          "unit": "1"
+        },
+        {
+          "name": "weld_fraction",
+          "description": "Share of the length welded with the chosen pitch, l / p.",
+          "unit": "1"
+        },
+        {
+          "name": "clear_gap",
+          "description": "Unwelded length between segments, p − l.",
+          "unit": "mm"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "required fraction = q / (n · r)",
+          "latex": "\\text{required fraction} = \\frac{q}{n\\, r}"
+        },
+        {
+          "text": "p_max = l · n · r / q",
+          "latex": "p_{max} = \\frac{l\\, n\\, r}{q}"
+        },
+        {
+          "text": "utilization = q · p / (n · r · l)",
+          "latex": "\\text{utilization} = \\frac{q\\, p}{n\\, r\\, l}"
+        }
+      ],
+      "assumptions": [
+        "Each segment carries the force collected over one pitch, spread evenly over its length.",
+        "The force per unit length is constant over a pitch; use its largest value along the joint."
+      ],
+      "limitations": [
+        "The largest clear spacing allowed for plate buckling between segments, corrosion and sealing requirements are not checked.",
+        "Intermittent welds have a low fatigue class at every start and stop; not for fatigue-loaded joints without a fatigue check.",
+        "End craters are not deducted from the segment length."
+      ],
+      "applicability_checks": [
+        {
+          "id": "pitch_below_segment",
+          "severity": "hard",
+          "description": "pitch must not be smaller than segment_length",
+          "hint": "pitch is measured centre to centre, so it is the segment length plus the gap."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Plane geometry and statics (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Derived from first principles; see the formulas listed with the calculation."
+        },
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J (welds), and AWS D1.1 Structural Welding Code — Steel",
+          "license_status": "method_cited",
+          "publisher": "AISC / AWS",
+          "note": "Nominal weld metal strength, directional strength increase and resistance and safety factors. Method cited; text and tables not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/W-18",
+        "mechanical/W-11",
+        "mechanical/W-12",
+        "mechanical/W-10"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/W-21.yaml"
+      },
+      "group": "welds",
+      "slug": "w-21-intermittent-fillet-pitch",
+      "guidance": "Use this to lay out intermittent (stitch) fillet welds: it gives the largest spacing of the segments that still carries the force per unit length, or the utilization of a spacing you chose. Take the force from mechanical/W-18 or the joint loads and the strength per unit length from W-10, W-11 or W-16. Avoid intermittent welds under fatigue loading.",
+      "updated": "2026-12-15T05:17:25+00:00",
+      "featured_case": "W-21-V1"
     },
     {
       "id": "mechanical/W-30",

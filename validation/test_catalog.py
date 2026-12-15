@@ -118,6 +118,9 @@ def test_published_slugs_never_change():
         "mechanical/W-16": "w-16-gb50017-fillet-weld",
         "mechanical/W-17": "w-17-circular-fillet-weld",
         "mechanical/W-18": "w-18-beam-shear-flow",
+        "mechanical/W-19": "w-19-skewed-fillet-throat",
+        "mechanical/W-20": "w-20-plug-slot-weld",
+        "mechanical/W-21": "w-21-intermittent-fillet-pitch",
         "mechanical/W-30": "w-30-weld-group-instantaneous-centre",
         "mechanical/W-31": "w-31-hot-spot-fatigue",
     }
