@@ -17,7 +17,7 @@
     }
   },
   "counts": {
-    "available": 57,
+    "available": 58,
     "hosted": 24,
     "planned": 0
   },
@@ -8848,7 +8848,7 @@
       "group": "bolted-joints",
       "slug": "b-58-embedding-guide-values",
       "guidance": "Use this to estimate the amount of embedding of a steel bolted joint from the surface roughness, the kind of load and the number of contact faces. Pass the result to mechanical/B-13 or B-14 for the preload loss. The guide values were entered from memory, so confirm them against VDI 2230 before relying on them.",
-      "updated": "2026-12-15T06:21:38+00:00",
+      "updated": "2026-12-15T06:26:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -8974,7 +8974,7 @@
       "group": "bolted-joints",
       "slug": "b-59-load-introduction-factor",
       "guidance": "Use this to pick the load introduction factor n for a single-bolt joint from its joint type (SV 1 to SV 6) and two geometry ratios. n is an input of mechanical/B-04, B-14 and B-32, where it scales the share of the working load carried by the bolt. The table was entered from memory, so confirm it against VDI 2230 before relying on it.",
-      "updated": "2026-12-15T06:21:38+00:00",
+      "updated": "2026-12-15T06:26:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -14009,6 +14009,149 @@
         }
       ],
       "featured_case": "W-22-V1"
+    },
+    {
+      "id": "mechanical/W-23",
+      "name": "Fatigue class (FAT) of common welded details (IIW data)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Looks up the fatigue class (FAT, the stress range in MPa at two million cycles) of a common welded steel detail for the nominal stress method of the IIW recommendations: base metal and cut edges, transverse and longitudinal butt welds, cruciform and T-joints (toe and root cracking), non-load-carrying attachments, longitudinal attachments by length, lap joints, and welds in shear. The class is the input of a fatigue check such as mechanical/W-08 or W-09.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "detail",
+          "description": "The welded detail. base_metal_rolled: rolled or extruded plate or section, no weld, sharp edges removed. edge_machine_gas_cut: machine gas cut or sheared edge, no drag lines, corners removed, no cracks by inspection. edge_thermally_cut: machine thermally cut edge with shallow regular drag lines, corners removed. butt_transverse_ground_flush: transverse butt weld ground flush to the plate, 100 % NDT. butt_transverse_shop_flat: transverse butt weld made in the shop in flat position, NDT, weld toe angle at most 30°. butt_transverse_general: transverse butt weld that does not meet the shop-weld conditions, NDT. butt_transverse_on_backing: transverse butt weld on a permanent backing bar. butt_transverse_one_side_ndt: transverse butt weld welded from one side without backing, full penetration, root checked by NDT. butt_transverse_one_side_no_ndt: transverse butt weld welded from one side without backing, root not inspected. butt_longitudinal_automatic: longitudinal butt or fillet seam weld made automatically without stop and start positions, stress along the weld. weld_longitudinal_manual: continuous manual longitudinal fillet or butt weld, stress along the weld. cruciform_full_penetration_toe_ground: cruciform or T-joint with full penetration K-butt welds, toes ground, no lamellar tearing; toe crack. cruciform_full_penetration: cruciform or T-joint with full penetration K-butt welds, as welded; toe crack. cruciform_fillet_toe: cruciform or T-joint with fillet welds or partial penetration welds; toe crack, stress in the loaded plate. cruciform_fillet_root: cruciform or T-joint with fillet welds or partial penetration welds; root crack, stress in the weld throat. transverse_attachment_toe_ground: transverse non-load-carrying attachment (stiffener) not thicker than the main plate, weld toes ground. transverse_attachment: transverse non-load-carrying attachment (stiffener) not thicker than the main plate, fillet welds as welded. transverse_attachment_thick: transverse non-load-carrying attachment thicker than the main plate. lap_transverse_parent: transversely loaded lap joint with fillet welds; crack in the parent plate at the weld toe. lap_transverse_weld: transversely loaded lap joint with fillet welds; crack through the weld throat, stress in the throat. lap_longitudinal_parent: longitudinally loaded lap joint with side fillet welds; crack in the parent plate at the weld end. shear_full_penetration: shear stress in a full penetration butt weld. shear_fillet: shear stress in the throat of a fillet weld or partial penetration weld. longitudinal_attachment: longitudinal fillet-welded attachment (gusset) on the plate surface, by its length.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "base_metal_rolled",
+            "edge_machine_gas_cut",
+            "edge_thermally_cut",
+            "butt_transverse_ground_flush",
+            "butt_transverse_shop_flat",
+            "butt_transverse_general",
+            "butt_transverse_on_backing",
+            "butt_transverse_one_side_ndt",
+            "butt_transverse_one_side_no_ndt",
+            "butt_longitudinal_automatic",
+            "weld_longitudinal_manual",
+            "cruciform_full_penetration_toe_ground",
+            "cruciform_full_penetration",
+            "cruciform_fillet_toe",
+            "cruciform_fillet_root",
+            "transverse_attachment_toe_ground",
+            "transverse_attachment",
+            "transverse_attachment_thick",
+            "lap_transverse_parent",
+            "lap_transverse_weld",
+            "lap_longitudinal_parent",
+            "shear_full_penetration",
+            "shear_fillet",
+            "longitudinal_attachment"
+          ]
+        },
+        {
+          "name": "attachment_length",
+          "description": "Length of the longitudinal attachment along the stress direction. Needed only for the detail longitudinal_attachment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "fat_class",
+          "description": "Fatigue class: characteristic stress range at two million cycles.",
+          "unit": "MPa",
+          "symbol": "FAT",
+          "symbol_latex": "\\mathrm{FAT}"
+        },
+        {
+          "name": "sn_slope",
+          "description": "Slope exponent m of the S-N curve above the knee point.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "reference_cycles",
+          "description": "Number of cycles at which the class is defined.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "table look-up by detail (and by attachment length for a longitudinal attachment)",
+          "latex": "\\text{FAT} = \\text{FAT}(\\text{detail},\\ l)"
+        },
+        {
+          "text": "m = 3 for normal stress, m = 5 for shear stress",
+          "latex": "m = 3 \\ \\text{(normal stress)}, \\quad m = 5 \\ \\text{(shear stress)}"
+        }
+      ],
+      "assumptions": [
+        "Structural steel, as-welded unless the detail says otherwise, welds of normal workshop quality without significant imperfections.",
+        "Nominal stress range in the member at the detail, or in the weld throat where the detail says so.",
+        "Misalignment within the amount already covered by the class of the joint type."
+      ],
+      "limitations": [
+        "A selection of common details only. Details not listed, tubular joints, cover plates, and aluminium need the catalogue of the IIW document itself.",
+        "No thickness correction, no stress ratio or post-weld improvement bonus: apply those in the fatigue check.",
+        "Choosing the detail is an engineering judgement; a wrong class is the most common error in weld fatigue checks.",
+        "All classes were entered from memory and have not been checked against the IIW document. Confirm the class against the document before relying on it."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Recommendations for Fatigue Design of Welded Joints and Components (A. F. Hobbacher, ed.), IIW document IIW-2259-15, 2nd edition: fatigue resistance of classified structural details in steel, nominal stress method",
+          "license_status": "method_cited",
+          "publisher": "International Institute of Welding / Springer",
+          "year": 2016,
+          "note": "Fatigue classes of a selection of common details, entered as data with descriptions in our own words. No figure, text or complete table of the catalogue is reproduced. All classes were entered from memory and have not been checked against the document."
+        }
+      ],
+      "related": [
+        "mechanical/W-08",
+        "mechanical/W-09",
+        "mechanical/W-32",
+        "mechanical/W-33"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/W-23.yaml"
+      },
+      "group": "welds",
+      "slug": "w-23-fat-detail-classes",
+      "guidance": "Use this to find the fatigue class (FAT) of a common welded steel detail before a nominal stress fatigue check, then pass the class to mechanical/W-08 or W-09. It covers a selection of details only, and the classes were entered from memory, so confirm the class against the IIW document before relying on it.",
+      "updated": "2026-12-15T06:28:12+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "W-23-V1"
     },
     {
       "id": "mechanical/W-24",

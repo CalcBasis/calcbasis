@@ -1,0 +1,66 @@
+calculation: mechanical/W-23
+cases:
+  - id: W-23-V1
+    title: Fillet-welded cruciform joint, toe cracking
+    kind: hand_calculation
+    source: "Entry of the table as remembered: fillet-welded cruciform joint, toe crack, FAT 63; normal stress, slope 3."
+    inputs:
+      detail: cruciform_fillet_toe
+    expect:
+      no_warnings: true
+      results:
+        fat_class: {value: 63, unit: MPa, rel_tol: 1.0e-12}
+        sn_slope: {value: 3, unit: "1", rel_tol: 1.0e-12}
+  - id: W-23-V2
+    title: Fillet-welded cruciform joint, root cracking
+    kind: hand_calculation
+    source: "Entry of the table as remembered: root crack, FAT 36 on the stress in the weld throat."
+    inputs:
+      detail: cruciform_fillet_root
+    expect:
+      warnings: [stress_in_weld_throat]
+      results:
+        fat_class: {value: 36, unit: MPa, rel_tol: 1.0e-12}
+  - id: W-23-V3
+    title: Longitudinal attachment 100 mm long
+    kind: hand_calculation
+    source: "Length classes as remembered: below 50 mm FAT 80, below 150 mm FAT 71, below 300 mm FAT 63, longer FAT 50. 100 mm gives 71."
+    inputs:
+      detail: longitudinal_attachment
+      attachment_length: {value: 100, unit: mm}
+    expect:
+      results:
+        fat_class: {value: 71, unit: MPa, rel_tol: 1.0e-12}
+  - id: W-23-V4
+    title: Longitudinal attachment exactly 150 mm falls in the next class
+    kind: boundary
+    source: "The 71 class is for lengths below 150 mm, so 150 mm gives FAT 63."
+    inputs:
+      detail: longitudinal_attachment
+      attachment_length: {value: 150, unit: mm}
+    expect:
+      results:
+        fat_class: {value: 63, unit: MPa, rel_tol: 1.0e-12}
+  - id: W-23-V5
+    title: Fillet weld in shear
+    kind: hand_calculation
+    source: "Entry as remembered: fillet weld in shear FAT 80, S-N slope 5."
+    inputs:
+      detail: shear_fillet
+    expect:
+      warnings: [shear_stress_class]
+      results:
+        fat_class: {value: 80, unit: MPa, rel_tol: 1.0e-12}
+        sn_slope: {value: 5, unit: "1", rel_tol: 1.0e-12}
+  - id: W-23-V6
+    title: Longitudinal attachment without its length is refused
+    kind: reject
+    inputs:
+      detail: longitudinal_attachment
+    expect_error: missing_input
+  - id: W-23-V7
+    title: An unknown detail is refused
+    kind: reject
+    inputs:
+      detail: tubular_k_joint
+    expect_error: invalid_value

@@ -86,6 +86,7 @@ done in the open: if a result looks wrong, report it with the `report_issue` too
 | `mechanical/W-20` | Plug and slot welds: shear strength (AISC 360) |
 | `mechanical/W-21` | Intermittent fillet weld: segment pitch |
 | `mechanical/W-22` | Welding time and cost from weld metal mass |
+| `mechanical/W-23` | Fatigue class (FAT) of common welded details, nominal stress method (IIW data) |
 | `mechanical/W-24` | Butt weld check (GB 50017) |
 | `mechanical/W-25` | Flare groove weld: effective throat and strength (AISC 360) |
 | `mechanical/W-26` | Circular-arc weld line: length, centroid, section properties |
