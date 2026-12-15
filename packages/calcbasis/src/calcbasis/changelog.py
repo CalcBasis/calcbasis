@@ -102,6 +102,7 @@ ENGINE_CHANGES: list[dict[str, Any]] = [
         "queries into known terms, and can filter by group or standard. Each result says why it matched and "
         "lists related calculations; hosted-only calculations are found too. catalog.json gives every "
         "calculation its keywords and a Chinese name (name_zh).",
+        "pr": 124,
     },
 ]
 
