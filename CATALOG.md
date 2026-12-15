@@ -930,7 +930,7 @@ Related: `mechanical/B-01`, `mechanical/B-57`, `mechanical/B-56`, `mechanical/B-
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#113](https://github.com/CalcBasis/calcbasis/pull/113))
 
 ## mechanical/B-101
 
@@ -982,7 +982,7 @@ Related: `mechanical/B-11`, `mechanical/B-17`, `mechanical/B-01`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#113](https://github.com/CalcBasis/calcbasis/pull/113))
 
 ## mechanical/B-103
 
@@ -1037,7 +1037,7 @@ Related: `mechanical/B-56`, `mechanical/B-10`, `mechanical/B-100`, `mechanical/B
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#113](https://github.com/CalcBasis/calcbasis/pull/113))
 
 ## mechanical/B-104
 
@@ -1087,7 +1087,7 @@ Related: `mechanical/B-15`, `mechanical/B-22`, `mechanical/B-56`, `mechanical/B-
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#113](https://github.com/CalcBasis/calcbasis/pull/113))
 
 ## mechanical/B-11
 
