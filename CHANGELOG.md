@@ -53,15 +53,15 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/P-105` 1.0.0 · added · First release. ([#47](https://github.com/CalcBasis/calcbasis/pull/47))
 - `mechanical/P-106` 1.0.0 · added · First release. ([#47](https://github.com/CalcBasis/calcbasis/pull/47))
 - `mechanical/P-122` 1.0.0 · added · First release. ([#47](https://github.com/CalcBasis/calcbasis/pull/47))
-- `mechanical/P-126` 1.0.0 · added · First release.
+- `mechanical/P-126` 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
 - `mechanical/P-128` 1.0.0 · added · First release. ([#52](https://github.com/CalcBasis/calcbasis/pull/52))
-- `mechanical/P-201` 1.0.0 · added · First release.
-- `mechanical/P-202` 1.0.0 · added · First release.
-- `mechanical/P-208` 1.0.0 · added · First release.
-- `mechanical/P-209` 1.0.0 · added · First release.
-- `mechanical/P-211` 1.0.0 · added · First release.
-- `mechanical/P-217` 1.0.0 · added · First release.
-- `mechanical/P-227` 1.0.0 · added · First release.
+- `mechanical/P-201` 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
+- `mechanical/P-202` 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
+- `mechanical/P-208` 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
+- `mechanical/P-209` 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
+- `mechanical/P-211` 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
+- `mechanical/P-217` 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
+- `mechanical/P-227` 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
 - `mechanical/P-301` 1.0.0 · added · First release. ([#50](https://github.com/CalcBasis/calcbasis/pull/50))
 - `mechanical/P-302` 1.0.0 · added · First release. ([#50](https://github.com/CalcBasis/calcbasis/pull/50))
 - `mechanical/P-303` 1.0.0 · added · First release. ([#50](https://github.com/CalcBasis/calcbasis/pull/50))
