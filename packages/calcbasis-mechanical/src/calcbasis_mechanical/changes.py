@@ -644,12 +644,48 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-126": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 53},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-15",
+            "kind": "correction",
+            "summary": "The weld joint strength reduction factor W now depends on a required weld material "
+            "group (carbon steel, Cr-Mo, CSEF normalized and tempered, CSEF with subcritical PWHT, austenitic "
+            "stainless or nickel, autogenous welds in those, other) and is taken from the material rows of "
+            "B31.3 Table 302.3.5.",
+            "reason": "The first release applied one rule to every material: W = 1 up to 510 °C, then linear to "
+            "0.5 at 815 °C. That is the general rule for other materials. The table starts the reduction for "
+            "Cr-Mo at 427 °C and drops CSEF with subcritical PWHT to 0.5 at 510 °C, so for those materials the "
+            "old W was too high. Carbon steel takes no reduction at all.",
+            "effect_on_results": "Cr-Mo welds between 427 and 649 °C: W was 1.0 to 0.77 and is now 1.0 to 0.64 "
+            "(at 510 °C 0.86 instead of 1.0, 14 % lower). CSEF with subcritical PWHT: 0.5 from 510 °C instead "
+            "of 1.0 to 0.77. Austenitic stainless: the tabulated values, within 0.003 of the old line. Above the "
+            "last tabulated temperature of a group the calculation now refuses. The new input is required.",
+            "erratum": "E-0007",
+            "pr": 120,
+            "reported_by": "Found in our own review against a published reproduction of B31.3 Table 302.3.5",
+        },
     ],
     "mechanical/P-201": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 53},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "maintenance",
+            "summary": "The reason given for the default W = 1 now says that the weld strength reduction starts "
+            "at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged.",
+            "pr": 120,
+        },
     ],
     "mechanical/P-202": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 53},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "maintenance",
+            "summary": "The reason given for the default W = 1 now says that the weld strength reduction starts "
+            "at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged.",
+            "pr": 120,
+        },
     ],
     "mechanical/P-208": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 53},
@@ -659,15 +695,39 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-211": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 53},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "maintenance",
+            "summary": "The reason given for the default W = 1 now says that the weld strength reduction starts "
+            "at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged.",
+            "pr": 120,
+        },
     ],
     "mechanical/P-217": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 53},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "maintenance",
+            "summary": "The reason given for the default W = 1 now says that the weld strength reduction starts "
+            "at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged.",
+            "pr": 120,
+        },
     ],
     "mechanical/P-227": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 53},
     ],
     "mechanical/P-203": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 54},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "maintenance",
+            "summary": "The reason given for the default W = 1 now says that the weld strength reduction starts "
+            "at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged.",
+            "pr": 120,
+        },
     ],
     "mechanical/P-204": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 54},
@@ -698,6 +758,13 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-430": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 56},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "verification",
+            "summary": "The C values and units were checked against a published review of API RP 14E; they agree. Results unchanged.",
+            "pr": 120,
+        },
     ],
     "mechanical/P-501": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 57},
@@ -776,9 +843,23 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-113": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 61},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "verification",
+            "summary": "All 96 ratings of Classes 150 to 2500 were checked against a second published table (Emerson, ASME B16.34 ratings for WCB); they agree. Results unchanged.",
+            "pr": 120,
+        },
     ],
     "mechanical/P-702": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 61},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "verification",
+            "summary": "The steel spans and the basis of the table were checked against a second published reproduction; they agree. Results unchanged.",
+            "pr": 120,
+        },
     ],
     "mechanical/P-308": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 63},
@@ -836,6 +917,13 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-228": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 69},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "verification",
+            "summary": "The energy formula, TNT constant, 20 m/kg^(1/3) scaled distance and 8-diameter volume were checked against a published summary of ASME PCC-2; they agree. Results unchanged.",
+            "pr": 120,
+        },
     ],
     "mechanical/P-316": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 69},
@@ -920,6 +1008,14 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-213": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 79},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "maintenance",
+            "summary": "The reason given for the default W = 1 now says that the weld strength reduction starts "
+            "at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged.",
+            "pr": 120,
+        },
     ],
     "mechanical/P-705": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 79},
@@ -938,6 +1034,14 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-214": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 81},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "maintenance",
+            "summary": "The reason given for the default W = 1 now says that the weld strength reduction starts "
+            "at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged.",
+            "pr": 120,
+        },
     ],
     "mechanical/P-609": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 81},
@@ -1025,6 +1129,13 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-104": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 93},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "verification",
+            "summary": "The series 1 outside diameters were checked against a published excerpt of GB/T 17395-1998; they agree. Results unchanged.",
+            "pr": 120,
+        },
     ],
     "mechanical/P-325": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 94},

@@ -12,10 +12,11 @@ SPACING_TABLE = Source(
     "ToolBox, 'Horizontal Pipe Hanger Supports - Spacing and Rod Size'",
     license_status="method_cited",
     note="The page names no standard. The steel values are those of the suggested support spacing table of "
-    "ASME B31.1 (para. 121.5) and of MSS SP-58 (formerly SP-69) as far as this project can tell from memory; "
-    "neither document was read. Those tables are stated to be for standard-weight pipe, insulated, without "
-    "concentrated loads, with a bending stress of about 16 MPa (2300 psi) and a sag of 2.5 mm (0.1 in); that "
-    "basis is also quoted from memory.",
+    "ASME B31.1 (para. 121.5) and of MSS SP-58 (formerly SP-69); neither document was read. On 2026-12-15 the "
+    "steel water and steam, gas or air spans for NPS 1, 2, 3, 4, 6, 8, 12, 16, 20 and 24 were checked against "
+    "a second reproduction (Wermac, 'Pipe Supports Spacing'), which agrees, and which gives the basis: "
+    "standard and heavier pipe up to 400 °C (750 °F), bending stress not above 15.86 MPa (2300 psi), a sag of "
+    "2.5 mm (0.1 in), water-filled insulated pipe for water service, and no concentrated loads.",
     url="https://www.engineeringtoolbox.com/piping-support-d_362.html",
 )
 

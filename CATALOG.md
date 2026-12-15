@@ -105,7 +105,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/P-123`](#mechanicalp-123) | Water and steam properties (IAPWS-IF97) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/P-124`](#mechanicalp-124) | Properties of air and common gases at low pressure | `open` | available | 1.0.0 | 5 |
 | [`mechanical/P-125`](#mechanicalp-125) | Viscosity and density unit conversions | `open` | available | 1.0.0 | 5 |
-| [`mechanical/P-126`](#mechanicalp-126) | ASME B31.3 factors E, W and Y | `open` | available | 1.0.0 | 5 |
+| [`mechanical/P-126`](#mechanicalp-126) | ASME B31.3 factors E, W and Y | `open` | available | 1.1.0 | 7 |
 | [`mechanical/P-127`](#mechanicalp-127) | Insulation thermal conductivity against temperature | `open` | available | 1.0.0 | 7 |
 | [`mechanical/P-128`](#mechanicalp-128) | Fitting and valve resistance data (Crane L/D, 2-K, 3-K) | `open` | available | 1.0.0 | 4 |
 | [`mechanical/P-201`](#mechanicalp-201) | ASME B31.3 straight pipe wall thickness for internal pressure | `open` | available | 1.0.0 | 6 |
@@ -4423,12 +4423,12 @@ When to use: Use this for Chinese steel pipe written as outside diameter times w
 
 **Limitations**
 
-- The outside diameter list is from memory and the wall thickness is not checked against the standard; confirm both against the pipe standard named in the project.
+- The outside diameter list was checked against a published excerpt of the 1998 edition only, and the wall thickness is not checked against the standard; confirm both against the pipe standard named in the project.
 - Series 2 and 3 diameters (32, 38, 57, 108, 133, 159, 377, 426 mm), still common in older plants, are not in the list; use mechanical/P-105 for those.
 
 **Methods and sources**
 
-- GB/T 17395, Dimensions, shapes, masses and tolerances of seamless steel tubes (welded pipe: GB/T 21835; chemical industry pipe series: HG/T 20553). Status: method_cited. None of these standards was read. The outside diameters are the series 1 values as commonly quoted in Chinese practice, stated from memory and marked as such: they are the ISO 4200 diameters rounded to whole millimetres up to 356 mm (21.3 becomes 21, 88.9 becomes 89, 323.9 becomes 325). The DN assignment is the usual one. The mass formula W = 0.0246615·(D − S)·S with steel at 7.85 kg/dm³ is the standard one. Wall thickness is not checked against the standard's table.
+- GB/T 17395, Dimensions, shapes, masses and tolerances of seamless steel tubes (welded pipe: GB/T 21835; chemical industry pipe series: HG/T 20553). Status: method_cited. None of these standards was read. The outside diameters are the series 1 values; on 2026-12-15 the list was checked against an excerpt of GB/T 17395-1998 table 1 (mechtool.cn), which agrees: they are the ISO 4200 diameters rounded to whole millimetres up to 356 mm (21.3 becomes 21, 88.9 becomes 89, 323.9 becomes 325). The DN assignment is the usual one. The mass formula W = 0.0246615·(D − S)·S with steel at 7.85 kg/dm³ is the standard one. Wall thickness is not checked against the standard's table.
 
 **Verification**: 5 cases (1 boundary, 2 hand_calculation, 2 reject), in [`validation/mechanical/P-104.yaml`](validation/mechanical/P-104.yaml).
 
@@ -4436,6 +4436,7 @@ Related: `mechanical/P-101`, `mechanical/P-103`, `mechanical/P-105`, `mechanical
 
 **History**
 
+- 2026-12-15 · 1.0.0 · verification · The series 1 outside diameters were checked against a published excerpt of GB/T 17395-1998; they agree. Results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - 2026-12-15 · 1.0.0 · added · First release. ([#93](https://github.com/CalcBasis/calcbasis/pull/93))
 
 ## mechanical/P-105
@@ -4900,7 +4901,7 @@ When to use: Use this to check a carbon steel flange class against design pressu
 
 **Methods and sources**
 
-- ASME B16.5, Pipe Flanges and Flanged Fittings: pressure-temperature ratings for material group 1.1 in bar and °C, as reproduced by The Engineering ToolBox, 'Carbon Steel Flanges - Group 1.1 Pressure and Temperature Ratings'. Status: method_cited. The numbers were read from the Engineering ToolBox page, which names ASME B16.5 without an edition; they are the metric ratings used from the 2003 edition onward as far as this project can tell from memory. The standard itself was not read. Values are stored per class in this project's own layout. Linear interpolation between tabulated temperatures is the rule the standard gives. <https://www.engineeringtoolbox.com/steel-flanges-pressure-rating-d_49.html>
+- ASME B16.5, Pipe Flanges and Flanged Fittings: pressure-temperature ratings for material group 1.1 in bar and °C, as reproduced by The Engineering ToolBox, 'Carbon Steel Flanges - Group 1.1 Pressure and Temperature Ratings'. Status: method_cited. The numbers were read from the Engineering ToolBox page, which names ASME B16.5 without an edition. On 2026-12-15 all 96 values of Classes 150, 300, 600, 900, 1500 and 2500 were checked against the ASTM A216 WCB (group 1.1) standard-class ratings in bar of Emerson's bulletin 'Pressure-Temperature Ratings per ASME B16.34', and agree; Class 400 is 4/3 of Class 300. The standard itself was not read. Values are stored per class in this project's own layout. Linear interpolation between tabulated temperatures is the rule the standard gives. <https://www.engineeringtoolbox.com/steel-flanges-pressure-rating-d_49.html>
 
 **Verification**: 5 cases (1 boundary, 1 hand_calculation, 2 published, 1 reject), in [`validation/mechanical/P-113.yaml`](validation/mechanical/P-113.yaml).
 
@@ -4908,6 +4909,7 @@ Related: `mechanical/P-201`, `mechanical/P-227`
 
 **History**
 
+- 2026-12-15 · 1.0.0 · verification · All 96 ratings of Classes 150 to 2500 were checked against a second published table (Emerson, ASME B16.34 ratings for WCB); they agree. Results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - 2026-12-15 · 1.0.0 · added · First release. ([#61](https://github.com/CalcBasis/calcbasis/pull/61))
 
 ## mechanical/P-122
@@ -5172,11 +5174,11 @@ Related: `mechanical/P-122`, `mechanical/P-301`, `mechanical/P-304`
 
 **ASME B31.3 factors E, W and Y**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 The three factors of the ASME B31.3 straight-pipe wall thickness equation: the longitudinal weld joint quality factor E for the way the pipe is made, the weld joint strength reduction factor W at the design temperature, and the coefficient Y for the material and temperature. They feed mechanical/P-201, P-202 and P-211.
 
-When to use: Use this to get the three factors that the ASME B31.3 wall thickness equations need: the quality factor E from how the pipe was made, the weld joint strength reduction factor W and the coefficient Y from the design temperature. Feed the results into P-201, P-202, P-211 and P-217. The allowable stress S itself is not included; take it from the code's stress tables.
+When to use: Use this to get the three factors that the ASME B31.3 wall thickness equations need: the quality factor E from how the pipe was made, the weld joint strength reduction factor W and the coefficient Y from the design temperature and the weld material group. Feed the results into P-201, P-202, P-211 and P-217. The allowable stress S itself is not included; take it from the code's stress tables.
 
 **Inputs**
 
@@ -5184,6 +5186,7 @@ When to use: Use this to get the three factors that the ASME B31.3 wall thicknes
 | --- | --- | --- | --- | --- |
 | `pipe_type` | — | yes | one of: `seamless`, `electric_resistance_welded`, `electric_fusion_welded_double_butt`, `electric_fusion_welded_single_butt`, `electric_fusion_welded_spot_radiographed`, `electric_fusion_welded_fully_radiographed`, `furnace_butt_welded` | How the pipe is made and examined. |
 | `material` | — | yes | one of: `ferritic_steel`, `austenitic_steel`, `other_ductile_metal`, `cast_iron` | Material class for the coefficient Y. |
+| `weld_material_group` | — | yes | one of: `carbon_steel`, `cr_mo`, `csef_normalized_tempered`, `csef_subcritical_pwht`, `austenitic_stainless_or_nickel`, `autogenous_austenitic_or_nickel`, `other` | Material group for the weld strength reduction factor W: carbon_steel (no reduction), cr_mo, csef_normalized_tempered or csef_subcritical_pwht (creep strength enhanced ferritic steels such as grade 91), austenitic_stainless_or_nickel (3xx stainless, N088xx), autogenous_austenitic_or_nickel (autogenous welds in those), or other (the general rule). No default: Cr-Mo welds lose strength from 427 °C, the general rule only from 510 °C. |
 | `design_temperature` | degC | yes | ≥ -273.15 | Design metal temperature. |
 
 **Outputs**
@@ -5197,30 +5200,33 @@ When to use: Use this to get the three factors that the ASME B31.3 wall thicknes
 **Formulas**
 
 - `E: look-up by pipe type`
-- `W = 1 (T ≤ 510 °C); W = 1 − 0.5·(T − 510)/(815 − 510) (510 °C < T ≤ 815 °C)`
+- `W: look-up by weld material group and temperature, linear between tabulated temperatures`
+- `W = 1 (T ≤ 510 °C); W = 1 − 0.5·(T − 510)/(815 − 510) (510 °C < T ≤ 815 °C) (other materials)`
 - `Y: look-up by material and temperature, linear between tabulated temperatures`
 
 **Assumptions**
 
 - Wall thinner than one sixth of the outside diameter (for thicker pipe Y is computed from the diameters, see mechanical/P-201).
-- W as for materials without a specific creep-test basis.
+- W from the material rows of the code's table; carbon steel takes no reduction, other materials the general linear rule.
 
 **Limitations**
 
-- Restated from memory of the code; confirm against the governing edition.
+- E and Y restated from memory of the code; W checked against a published reproduction of the table. Confirm against the governing edition.
 - No nickel alloys, no casting quality factor, no structural-grade or API 5L special cases.
 - W may be taken as 1 for some materials and services under the code's own conditions; not handled.
 
 **Methods and sources**
 
-- ASME B31.3, Process Piping: para. 302.3.4 and Table A-1B (quality factor E), para. 302.3.5(e) and Table 302.3.5 (weld joint strength reduction factor W), Table 304.1.1 (coefficient Y). Status: method_cited. Values restated from general knowledge of the code, not read against the current edition: E for the common pipe-making routes; W = 1.0 up to 510 °C (950 °F) and falling linearly to 0.5 at 815 °C (1500 °F); Y = 0.4 for ferritic steels up to 482 °C, 0.5 at 510 °C and 0.7 from 538 °C, and for austenitic steels 0.4 up to 566 °C, 0.5 at 593 °C and 0.7 from 621 °C. Nickel alloys and the casting quality factor are not included. Check the edition that governs the job.
+- ASME B31.3, Process Piping: para. 302.3.4 and Table A-1B (quality factor E), para. 302.3.5(e) and Table 302.3.5 (weld joint strength reduction factor W), Table 304.1.1 (coefficient Y). Status: method_cited. E and Y restated from general knowledge of the code, not read against the current edition: E for the common pipe-making routes; Y = 0.4 for ferritic steels up to 482 °C, 0.5 at 510 °C and 0.7 from 538 °C, and for austenitic steels 0.4 up to 566 °C, 0.5 at 593 °C and 0.7 from 621 °C. Nickel alloys and the casting quality factor are not included. Check the edition that governs the job.
+- ASME B31.3 Table 302.3.5, weld joint strength reduction factor W, as reproduced by Engineers Edge, 'Weld Joint Strength Reduction Factor Table', and the background note of littlepeng.com, 'ASME B31.3 Weld Joint Strength Reduction Factors' (2017). Status: method_cited. The material rows (Cr-Mo from 427 °C, CSEF normalized and tempered and CSEF with subcritical PWHT, austenitic stainless 3xx and N088xx nickel alloys, autogenous welds in those) were checked on 2026-12-15 against the Engineers Edge reproduction of the table, which names no edition. The background note states that factors are not required for carbon steel and that for other materials the earlier general rule applies, W falling linearly from 1.0 at 510 °C (950 °F) to 0.5 at 815 °C (1500 °F). Values between tabulated temperatures are interpolated linearly here. The code itself was not read. <https://www.engineersedge.com/pressure,045vessel/weld_joint_reduction_factor_13911.htm>
 
-**Verification**: 5 cases (1 boundary, 1 cross_check, 2 hand_calculation, 1 reject), in [`validation/mechanical/P-126.yaml`](validation/mechanical/P-126.yaml).
+**Verification**: 7 cases (1 boundary, 2 hand_calculation, 2 published, 2 reject), in [`validation/mechanical/P-126.yaml`](validation/mechanical/P-126.yaml).
 
 Related: `mechanical/P-201`, `mechanical/P-202`, `mechanical/P-211`
 
 **History**
 
+- 2026-12-15 · 1.1.0 · correction · The weld joint strength reduction factor W now depends on a required weld material group (carbon steel, Cr-Mo, CSEF normalized and tempered, CSEF with subcritical PWHT, austenitic stainless or nickel, autogenous welds in those, other) and is taken from the material rows of B31.3 Table 302.3.5. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - 2026-12-15 · 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
 
 ## mechanical/P-127
@@ -5397,6 +5403,7 @@ Related: `mechanical/P-202`, `mechanical/P-126`, `mechanical/P-101`, `mechanical
 
 **History**
 
+- 2026-12-15 · 1.0.0 · maintenance · The reason given for the default W = 1 now says that the weld strength reduction starts at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - 2026-12-15 · 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
 
 ## mechanical/P-202
@@ -5455,6 +5462,7 @@ Related: `mechanical/P-201`, `mechanical/P-126`, `mechanical/P-208`
 
 **History**
 
+- 2026-12-15 · 1.0.0 · maintenance · The reason given for the default W = 1 now says that the weld strength reduction starts at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - 2026-12-15 · 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
 
 ## mechanical/P-203
@@ -5515,6 +5523,7 @@ Related: `mechanical/P-201`, `mechanical/P-126`, `mechanical/P-101`
 
 **History**
 
+- 2026-12-15 · 1.0.0 · maintenance · The reason given for the default W = 1 now says that the weld strength reduction starts at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - 2026-12-15 · 1.0.0 · added · First release. ([#54](https://github.com/CalcBasis/calcbasis/pull/54))
 
 ## mechanical/P-204
@@ -5947,6 +5956,7 @@ Related: `mechanical/P-201`, `mechanical/P-126`, `mechanical/P-202`
 
 **History**
 
+- 2026-12-15 · 1.0.0 · maintenance · The reason given for the default W = 1 now says that the weld strength reduction starts at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - 2026-12-15 · 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
 
 ## mechanical/P-213
@@ -6017,6 +6027,7 @@ Related: `mechanical/P-201`, `mechanical/P-211`, `mechanical/P-607`, `mechanical
 
 **History**
 
+- 2026-12-15 · 1.0.0 · maintenance · The reason given for the default W = 1 now says that the weld strength reduction starts at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - 2026-12-15 · 1.0.0 · added · First release. ([#79](https://github.com/CalcBasis/calcbasis/pull/79))
 
 ## mechanical/P-214
@@ -6103,6 +6114,7 @@ Related: `mechanical/P-201`, `mechanical/P-607`, `mechanical/P-126`, `mechanical
 
 **History**
 
+- 2026-12-15 · 1.0.0 · maintenance · The reason given for the default W = 1 now says that the weld strength reduction starts at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - 2026-12-15 · 1.0.0 · added · First release. ([#81](https://github.com/CalcBasis/calcbasis/pull/81))
 
 ## mechanical/P-217
@@ -6159,6 +6171,7 @@ Related: `mechanical/P-201`, `mechanical/P-227`
 
 **History**
 
+- 2026-12-15 · 1.0.0 · maintenance · The reason given for the default W = 1 now says that the weld strength reduction starts at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - 2026-12-15 · 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
 
 ## mechanical/P-220
@@ -6473,7 +6486,7 @@ When to use: Use this when a line or vessel is to be tested with air or nitrogen
 
 **Methods and sources**
 
-- ASME PCC-2, Article 501 (pressure and tightness testing), appendices on stored energy and safe distance. Status: method_cited. E = (1/(k − 1))·p_at·V·(1 − (p_a/p_at)^((k − 1)/k)) with absolute pressures (2.5·p_at·V·(1 − (p_a/p_at)^0.286) for air or nitrogen); TNT equivalent = E/4,266,920 J/kg; distance R = R_scaled·TNT^(1/3) with R_scaled = 20 m/kg^(1/3) as the usual minimum, and 12 and 6 as thresholds of more severe blast effects. The 271 MJ recommended ceiling and the 8-diameter volume for piping (2022 edition) were confirmed from a public discussion quoting the standard; the formula, the TNT constant and the scaled distances are from memory and the standard itself was not consulted.
+- ASME PCC-2, Article 501 (pressure and tightness testing), appendices on stored energy and safe distance. Status: method_cited. E = (1/(k − 1))·p_at·V·(1 − (p_a/p_at)^((k − 1)/k)) with absolute pressures (2.5·p_at·V·(1 − (p_a/p_at)^0.286) for air or nitrogen); TNT equivalent = E/4,266,920 J/kg; distance R = R_scaled·TNT^(1/3) with R_scaled = 20 m/kg^(1/3) as the usual minimum, and 12 and 6 as thresholds of more severe blast effects. The 271 MJ recommended ceiling and the 8-diameter volume for piping (2022 edition) were confirmed from a public discussion quoting the standard. On 2026-12-15 the energy formula (PCC-2 eq. II-2), the TNT constant 4,266,920 J/kg (eq. II-3), R = R_scaled·TNT^(1/3) with R_scaled = 20 m/kg^(1/3) as the minimum (eq. III-1) and the 8-diameter volume were checked against a piping reference site quoting the standard (piping-world.com, 'Pneumatic Testing - Safe Distances from Stored Energy Calculations'). The thresholds 12 and 6 m/kg^(1/3) and their effects are from memory and were not confirmed; the standard itself was not consulted. <https://www.piping-world.com/pneumatic-testing-safe-distances-from-stored-energy-calculations>
 
 **Verification**: 4 cases (1 boundary, 2 hand_calculation, 1 reject), in [`validation/mechanical/P-228.yaml`](validation/mechanical/P-228.yaml).
 
@@ -6481,6 +6494,7 @@ Related: `mechanical/P-227`, `mechanical/P-231`, `mechanical/P-401`
 
 **History**
 
+- 2026-12-15 · 1.0.0 · verification · The energy formula, TNT constant, 20 m/kg^(1/3) scaled distance and 8-diameter volume were checked against a published summary of ASME PCC-2; they agree. Results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - 2026-12-15 · 1.0.0 · added · First release. ([#69](https://github.com/CalcBasis/calcbasis/pull/69))
 
 ## mechanical/P-229
@@ -10898,11 +10912,11 @@ When to use: Use this as a screening limit on velocity in gas, liquid and two-ph
 
 - An empirical screening rule, widely seen as conservative for clean service and unsafe when sand is present; sand erosion needs a particle-impact model.
 - Says nothing about noise, vibration or pressure drop, which often limit velocity first.
-- C values quoted from memory of the recommended practice.
+- C values checked against a published review quoting the recommended practice, not the document itself.
 
 **Methods and sources**
 
-- API RP 14E, Design and Installation of Offshore Production Platform Piping Systems, erosional velocity. Status: method_cited. V_e = C/√ρ_m with V_e in ft/s and ρ_m in lb/ft³. For solids-free fluids C = 100 for continuous and 125 for intermittent service; 150 to 200 (continuous) and up to 250 (intermittent) are mentioned where corrosion is not expected or is controlled. Values quoted from memory, not read against the document.
+- API RP 14E, Design and Installation of Offshore Production Platform Piping Systems, erosional velocity. Status: method_cited. V_e = C/√ρ_m with V_e in ft/s and ρ_m in lb/ft³. For solids-free fluids C = 100 for continuous and 125 for intermittent service; 150 to 200 (continuous) and up to 250 (intermittent) are mentioned where corrosion is not expected or is controlled. The recommended practice itself was not read; on 2026-12-15 these values and the units were checked against the review by Madani Sani et al. (Ohio University ICMT, 2019), which quotes them. The exact SI factor is 1.2199 (0.3048·√16.0185), rounded to 1.22 in the formula text. <https://www.icmt.ohio.edu/documents/Journals2019/Review%20of%20the%20APIRP14%20Eerosional%20velocity%20equation%20Origin,applications,misuses,%20limitations%20and%20alternatives.pdf>
 
 **Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/P-430.yaml`](validation/mechanical/P-430.yaml).
 
@@ -10910,6 +10924,7 @@ Related: `mechanical/P-302`, `mechanical/P-401`, `mechanical/P-405`
 
 **History**
 
+- 2026-12-15 · 1.0.0 · verification · The C values and units were checked against a published review of API RP 14E; they agree. Results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - 2026-12-15 · 1.0.0 · added · First release. ([#56](https://github.com/CalcBasis/calcbasis/pull/56))
 
 ## mechanical/P-431
@@ -12648,7 +12663,7 @@ When to use: Use this for a quick support spacing of ordinary steel pipe or copp
 
 **Methods and sources**
 
-- Suggested maximum spacing of hangers for straight horizontal pipe: standard-weight steel pipe in water and in steam, gas or air service, and copper tube in water service, as listed by The Engineering ToolBox, 'Horizontal Pipe Hanger Supports - Spacing and Rod Size'. Status: method_cited. The page names no standard. The steel values are those of the suggested support spacing table of ASME B31.1 (para. 121.5) and of MSS SP-58 (formerly SP-69) as far as this project can tell from memory; neither document was read. Those tables are stated to be for standard-weight pipe, insulated, without concentrated loads, with a bending stress of about 16 MPa (2300 psi) and a sag of 2.5 mm (0.1 in); that basis is also quoted from memory. <https://www.engineeringtoolbox.com/piping-support-d_362.html>
+- Suggested maximum spacing of hangers for straight horizontal pipe: standard-weight steel pipe in water and in steam, gas or air service, and copper tube in water service, as listed by The Engineering ToolBox, 'Horizontal Pipe Hanger Supports - Spacing and Rod Size'. Status: method_cited. The page names no standard. The steel values are those of the suggested support spacing table of ASME B31.1 (para. 121.5) and of MSS SP-58 (formerly SP-69); neither document was read. On 2026-12-15 the steel water and steam, gas or air spans for NPS 1, 2, 3, 4, 6, 8, 12, 16, 20 and 24 were checked against a second reproduction (Wermac, 'Pipe Supports Spacing'), which agrees, and which gives the basis: standard and heavier pipe up to 400 °C (750 °F), bending stress not above 15.86 MPa (2300 psi), a sag of 2.5 mm (0.1 in), water-filled insulated pipe for water service, and no concentrated loads. <https://www.engineeringtoolbox.com/piping-support-d_362.html>
 
 **Verification**: 4 cases (1 boundary, 2 published, 1 reject), in [`validation/mechanical/P-702.yaml`](validation/mechanical/P-702.yaml).
 
@@ -12656,6 +12671,7 @@ Related: `mechanical/P-701`, `mechanical/P-105`
 
 **History**
 
+- 2026-12-15 · 1.0.0 · verification · The steel spans and the basis of the table were checked against a second published reproduction; they agree. Results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - 2026-12-15 · 1.0.0 · added · First release. ([#61](https://github.com/CalcBasis/calcbasis/pull/61))
 
 ## mechanical/P-703

@@ -17,8 +17,13 @@ PCC2 = Source(
     "(p_a/p_at)^0.286) for air or nitrogen); TNT equivalent = E/4,266,920 J/kg; distance R = R_scaled·TNT^(1/3) "
     "with R_scaled = 20 m/kg^(1/3) as the usual minimum, and 12 and 6 as thresholds of more severe blast "
     "effects. The 271 MJ recommended ceiling and the 8-diameter volume for piping (2022 edition) were "
-    "confirmed from a public discussion quoting the standard; the formula, the TNT constant and the scaled "
-    "distances are from memory and the standard itself was not consulted.",
+    "confirmed from a public discussion quoting the standard. On 2026-12-15 the energy formula (PCC-2 eq. "
+    "II-2), the TNT constant 4,266,920 J/kg (eq. II-3), R = R_scaled·TNT^(1/3) with R_scaled = 20 m/kg^(1/3) as "
+    "the minimum (eq. III-1) and the 8-diameter volume were checked against a piping reference site quoting "
+    "the standard (piping-world.com, 'Pneumatic Testing - Safe Distances from Stored Energy Calculations'). "
+    "The thresholds 12 and 6 m/kg^(1/3) and their effects are from memory and were not confirmed; the "
+    "standard itself was not consulted.",
+    url="https://www.piping-world.com/pneumatic-testing-safe-distances-from-stored-energy-calculations",
 )
 
 

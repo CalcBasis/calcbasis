@@ -11,8 +11,10 @@ B16_5 = Source(
     "bar and °C, as reproduced by The Engineering ToolBox, 'Carbon Steel Flanges - Group 1.1 Pressure and "
     "Temperature Ratings'",
     license_status="method_cited",
-    note="The numbers were read from the Engineering ToolBox page, which names ASME B16.5 without an edition; "
-    "they are the metric ratings used from the 2003 edition onward as far as this project can tell from memory. "
+    note="The numbers were read from the Engineering ToolBox page, which names ASME B16.5 without an edition. On "
+    "2026-12-15 all 96 values of Classes 150, 300, 600, 900, 1500 and 2500 were checked against the ASTM A216 "
+    "WCB (group 1.1) standard-class ratings in bar of Emerson's bulletin 'Pressure-Temperature Ratings per "
+    "ASME B16.34', and agree; Class 400 is 4/3 of Class 300. "
     "The standard itself was not read. Values are stored per class in this project's own layout. Linear "
     "interpolation between tabulated temperatures is the rule the standard gives.",
     url="https://www.engineeringtoolbox.com/steel-flanges-pressure-rating-d_49.html",
