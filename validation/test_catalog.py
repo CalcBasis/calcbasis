@@ -344,6 +344,7 @@ def test_published_slugs_never_change():
         "mechanical/P-913": "p-913-relief-inlet-loss",
         "mechanical/P-915": "p-915-relief-reaction-force",
         "mechanical/P-617": "p-617-expansion-joint-forces",
+        "mechanical/P-712": "p-712-restrained-joint-length",
         "mechanical/P-416": "p-416-condensate-line-sizing",
         "mechanical/P-811": "p-811-steam-tracing",
         "mechanical/P-242": "p-242-handling-minimum-thickness",

@@ -4411,6 +4411,22 @@ PIPING = {
             r"b = \frac{A_b}{h}",
         ],
     },
+    "mechanical/P-712": {
+        "group": "pipe-supports",
+        "slug": "p-712-restrained-joint-length",
+        "guidance": (
+            "Use this where a buried pressure pipe relies on welded or harnessed joints instead of a thrust "
+            "block. It gives the length of restrained pipe on each side of a bend, or behind a dead end. "
+            "Use the highest pressure, usually the field test, and a friction value suited to the coating."
+        ),
+        "formulas_latex": [
+            r"A = \frac{\pi D^2}{4},\quad W_e = \gamma\,H\,D",
+            r"F = P A\,(1 - \cos\Delta) \ \text{(bend)},\quad F = P A \ \text{(dead end)}",
+            r"f = \mu\,(2 W_e + W_p + W_w)",
+            r"L = \frac{F}{f}",
+            r"T = 2\,P A\,\sin\frac{\Delta}{2}",
+        ],
+    },
     "mechanical/P-713": {
         "group": "pipe-supports",
         "slug": "p-713-buried-pipe-earth-load",
