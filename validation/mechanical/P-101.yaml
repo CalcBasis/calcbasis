@@ -1,0 +1,73 @@
+calculation: mechanical/P-101
+cases:
+  - id: P-101-P1
+    title: NPS 4 schedule 40
+    kind: published
+    source: >-
+      ASME B36.10M dimensions as reproduced in the Wikipedia article "Nominal Pipe Size" (NPS 4: outside
+      diameter 4.500 in = 114.30 mm, schedule 40 wall 0.237 in = 6.02 mm) and in pipe manufacturers' tables
+      (plain-end mass 16.07 kg/m). Inside diameter by hand: 114.30 - 2 x 6.02 = 102.26 mm.
+    inputs:
+      nominal_size: "4"
+      schedule: "40"
+    expect:
+      warnings: [nominal_wall]
+      results:
+        outside_diameter: {value: 114.3, unit: mm, rel_tol: 1.0e-9}
+        wall_thickness: {value: 6.02, unit: mm, rel_tol: 1.0e-4}
+        inside_diameter: {value: 102.26, unit: mm, rel_tol: 1.0e-4}
+        mass_per_length: {value: 16.07, unit: kg/m, rel_tol: 1.0e-3}
+        dn: {value: 100, unit: "1", rel_tol: 1.0e-12}
+  - id: P-101-P2
+    title: NPS 6 schedule 40, in inch units
+    kind: published
+    source: >-
+      Same sources: NPS 6 has outside diameter 6.625 in and schedule 40 wall 0.280 in; the usual pipe tables
+      give an inside diameter of 6.065 in and a mass of 18.97 lb/ft (28.26 kg/m).
+    inputs:
+      nominal_size: "6"
+      schedule: "40"
+    expect:
+      results:
+        outside_diameter: {value: 6.625, unit: inch, rel_tol: 1.0e-9}
+        wall_thickness: {value: 0.280, unit: inch, rel_tol: 1.0e-9}
+        inside_diameter: {value: 6.065, unit: inch, rel_tol: 1.0e-9}
+        mass_per_length: {value: 28.26, unit: kg/m, rel_tol: 1.0e-3}
+  - id: P-101-V1
+    title: DN 300 extra strong, by DN designation
+    kind: hand_calculation
+    source: >-
+      NPS 12 XS: 12.750 in = 323.85 mm outside, 0.500 in = 12.7 mm wall. Inside 323.85 - 25.4 = 298.45 mm.
+      Mass pi x (323.85 - 12.7) x 12.7 x 7850e-6 = 97.4525 kg/m.
+    inputs:
+      nominal_size: "DN300"
+      schedule: "XS"
+    expect:
+      results:
+        outside_diameter: {value: 323.85, unit: mm, rel_tol: 1.0e-9}
+        wall_thickness: {value: 12.7, unit: mm, rel_tol: 1.0e-9}
+        inside_diameter: {value: 298.45, unit: mm, rel_tol: 1.0e-9}
+        mass_per_length: {value: 97.4525, unit: kg/m, rel_tol: 1.0e-5}
+        dn: {value: 300, unit: "1", rel_tol: 1.0e-12}
+  - id: P-101-V2
+    title: Largest size and heaviest schedule in the table
+    kind: boundary
+    source: >-
+      NPS 24 schedule 160: 24 in = 609.6 mm outside, 2.344 in = 59.5376 mm wall, inside 609.6 - 119.0752 =
+      490.5248 mm, mass pi x 550.0624 x 59.5376 x 7850e-6 = 807.649 kg/m.
+    inputs:
+      nominal_size: "24"
+      schedule: "160"
+    expect:
+      results:
+        outside_diameter: {value: 609.6, unit: mm, rel_tol: 1.0e-9}
+        wall_thickness: {value: 59.5376, unit: mm, rel_tol: 1.0e-9}
+        inside_diameter: {value: 490.5248, unit: mm, rel_tol: 1.0e-9}
+        mass_per_length: {value: 807.649, unit: kg/m, rel_tol: 1.0e-5}
+  - id: P-101-V3
+    title: A schedule that the size does not have is refused
+    kind: reject
+    inputs:
+      nominal_size: "2"
+      schedule: "20"
+    expect_error: out_of_scope

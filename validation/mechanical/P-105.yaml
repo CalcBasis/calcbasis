@@ -1,0 +1,90 @@
+calculation: mechanical/P-105
+cases:
+  - id: P-105-P1
+    title: NPS 6 schedule 40 pipe, water filled, in inch units
+    kind: published
+    source: >-
+      Properties of pipe as tabulated in piping handbooks (for example Crane Technical Paper 410, appendix B,
+      and Nayyar, Piping Handbook) for NPS 6 schedule 40, 6.625 in x 0.280 in: metal area 5.581 in², moment of
+      inertia 28.14 in⁴, section modulus 8.50 in³, radius of gyration 2.245 in, pipe 18.97 lb/ft, water
+      12.51 lb/ft. Quoted from memory of those tables and confirmed by hand with the closed forms.
+    inputs:
+      outside_diameter: {value: 6.625, unit: inch}
+      wall_thickness: {value: 0.280, unit: inch}
+      fluid_density: {value: 1000, unit: kg/m**3}
+    expect:
+      results:
+        inside_diameter: {value: 6.065, unit: inch, rel_tol: 1.0e-9}
+        metal_area: {value: 5.581, unit: inch**2, rel_tol: 1.0e-3}
+        moment_of_inertia: {value: 28.14, unit: inch**4, rel_tol: 1.0e-3}
+        section_modulus: {value: 8.50, unit: inch**3, rel_tol: 1.0e-3}
+        radius_of_gyration: {value: 2.245, unit: inch, rel_tol: 1.0e-3}
+        pipe_mass_per_length: {value: 18.97, unit: lb/ft, rel_tol: 2.0e-3}
+        contents_mass_per_length: {value: 12.51, unit: lb/ft, rel_tol: 2.0e-3}
+  - id: P-105-V1
+    title: Round numbers, bare pipe
+    kind: hand_calculation
+    source: >-
+      D = 100, t = 10, d = 80 mm. A_m = pi/4 (10000 - 6400) = 900 pi = 2827.433 mm². I = pi/64 (1e8 - 4.096e7)
+      = 2,898,119 mm⁴. Z = I/50 = 57,962.4 mm³. r = sqrt(D² + d²)/4 = sqrt(16400)/4 = 32.0156 mm. Mass
+      2827.433 x 7850e-6 = 22.1954 kg/m; weight x 9.80665 = 217.662 N/m.
+    inputs:
+      outside_diameter: {value: 100, unit: mm}
+      wall_thickness: {value: 10, unit: mm}
+    expect:
+      results:
+        inside_diameter: {value: 80, unit: mm, rel_tol: 1.0e-12}
+        flow_area: {value: 5026.548, unit: mm**2, rel_tol: 1.0e-6}
+        metal_area: {value: 2827.433, unit: mm**2, rel_tol: 1.0e-6}
+        moment_of_inertia: {value: 2898119, unit: mm**4, rel_tol: 1.0e-6}
+        section_modulus: {value: 57962.4, unit: mm**3, rel_tol: 1.0e-6}
+        radius_of_gyration: {value: 32.0156, unit: mm, rel_tol: 1.0e-6}
+        total_mass_per_length: {value: 22.1954, unit: kg/m, rel_tol: 1.0e-5}
+        weight_per_length: {value: 217.662, unit: N/m, rel_tol: 1.0e-5}
+  - id: P-105-V2
+    title: Insulated, water-filled NPS 4 pipe
+    kind: hand_calculation
+    source: >-
+      D = 114.3, t = 6.02, d = 102.26 mm. Pipe pi/4 (114.3² - 102.26²) x 7850e-6 = 16.0755 kg/m. Water
+      pi/4 x 102.26² x 1e-3 = 8.2130 kg/m. Insulation 50 mm at 120 kg/m³: pi/4 (214.3² - 114.3²) x 120e-6 =
+      3.0970 kg/m. Total 27.3855 kg/m. Outside surface pi x 0.2143 = 0.67324 m²/m.
+    inputs:
+      outside_diameter: {value: 114.3, unit: mm}
+      wall_thickness: {value: 6.02, unit: mm}
+      fluid_density: {value: 1000, unit: kg/m**3}
+      insulation_thickness: {value: 50, unit: mm}
+      insulation_density: {value: 120, unit: kg/m**3}
+    expect:
+      results:
+        pipe_mass_per_length: {value: 16.0755, unit: kg/m, rel_tol: 1.0e-5}
+        contents_mass_per_length: {value: 8.2130, unit: kg/m, rel_tol: 1.0e-5}
+        insulation_mass_per_length: {value: 3.0970, unit: kg/m, rel_tol: 1.0e-5}
+        total_mass_per_length: {value: 27.3855, unit: kg/m, rel_tol: 1.0e-5}
+        outside_surface_per_length: {value: 0.67324, unit: m**2/m, rel_tol: 1.0e-5}
+  - id: P-105-V3
+    title: Very thin wall carries the warning
+    kind: boundary
+    source: "D = 1016, t = 8 mm: D/t = 127 > 100. d = 1000 mm, A_f = pi/4 x 1e6 = 785,398 mm²."
+    inputs:
+      outside_diameter: {value: 1016, unit: mm}
+      wall_thickness: {value: 8, unit: mm}
+    expect:
+      warnings: [thin_wall]
+      results:
+        inside_diameter: {value: 1000, unit: mm, rel_tol: 1.0e-12}
+        flow_area: {value: 785398, unit: mm**2, rel_tol: 1.0e-6}
+  - id: P-105-V4
+    title: A wall of half the diameter is refused
+    kind: reject
+    inputs:
+      outside_diameter: {value: 60, unit: mm}
+      wall_thickness: {value: 30, unit: mm}
+    expect_error: out_of_scope
+  - id: P-105-V5
+    title: Insulation thickness without its density is refused
+    kind: reject
+    inputs:
+      outside_diameter: {value: 114.3, unit: mm}
+      wall_thickness: {value: 6.02, unit: mm}
+      insulation_thickness: {value: 50, unit: mm}
+    expect_error: missing_input

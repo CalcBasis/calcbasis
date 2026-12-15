@@ -1,0 +1,54 @@
+calculation: mechanical/P-106
+cases:
+  - id: P-106-P1
+    title: Commercial steel in a 4 in schedule 40 pipe
+    kind: published
+    source: >-
+      Moody (1944) as reproduced in fluid mechanics textbooks and Crane TP-410: commercial steel or wrought
+      iron, 0.00015 ft, which is 0.04572 mm (usually quoted as 0.045 or 0.046 mm). With d = 102.26 mm,
+      0.04572 / 102.26 = 0.00044710.
+    inputs:
+      material: commercial_steel
+      inside_diameter: {value: 102.26, unit: mm}
+    expect:
+      warnings: [new_pipe_values]
+      results:
+        roughness: {value: 0.00015, unit: ft, rel_tol: 1.0e-9}
+        relative_roughness: {value: 0.00044710, unit: "1", rel_tol: 1.0e-4}
+  - id: P-106-P2
+    title: Cast iron
+    kind: published
+    source: "Same table: cast iron 0.00085 ft = 0.25908 mm (usually quoted as 0.26 mm)."
+    inputs:
+      material: cast_iron
+    expect:
+      results:
+        roughness: {value: 0.25908, unit: mm, rel_tol: 1.0e-9}
+  - id: P-106-V1
+    title: A material published as a range returns the upper end and says so
+    kind: hand_calculation
+    source: "Same table: concrete 0.001 to 0.01 ft = 0.3048 to 3.048 mm."
+    inputs:
+      material: concrete
+    expect:
+      warnings: [roughness_range, new_pipe_values]
+      results:
+        roughness: {value: 3.048, unit: mm, rel_tol: 1.0e-9}
+        roughness_low: {value: 0.3048, unit: mm, rel_tol: 1.0e-9}
+  - id: P-106-V2
+    title: Relative roughness beyond the Moody chart
+    kind: boundary
+    source: "Riveted steel upper end 0.03 ft = 9.144 mm in a 100 mm bore: 0.09144, above 0.05."
+    inputs:
+      material: riveted_steel
+      inside_diameter: {value: 100, unit: mm}
+    expect:
+      warnings: [roughness_range, beyond_moody_chart, new_pipe_values]
+      results:
+        relative_roughness: {value: 0.09144, unit: "1", rel_tol: 1.0e-9}
+  - id: P-106-V3
+    title: A material that is not in the table is refused
+    kind: reject
+    inputs:
+      material: steel
+    expect_error: invalid_value

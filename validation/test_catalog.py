@@ -90,7 +90,7 @@ def test_catalog_lists_closed_tier_calculations_without_details():
 def test_schema_2_fields_for_the_website():
     built = _catalog()
     assert built["schema_version"] == 2
-    assert set(built["groups"]) == {"bolted-joints", "welds"}
+    assert set(built["groups"]) == {"bolted-joints", "welds", "pipe-data"}
     entries = {e["id"]: e for e in built["calculations"]}
     slugs = [e["slug"] for e in entries.values()]
     assert len(set(slugs)) == len(slugs)
@@ -190,6 +190,11 @@ def test_published_slugs_never_change():
         "mechanical/W-37": "w-37-combined-normal-shear-fatigue",
         "mechanical/W-38": "w-38-fatigue-crack-growth-life",
         "mechanical/W-39": "w-39-weld-toe-crack-growth",
+        "mechanical/P-101": "p-101-steel-pipe-dimensions",
+        "mechanical/P-102": "p-102-stainless-pipe-dimensions",
+        "mechanical/P-105": "p-105-pipe-section-properties",
+        "mechanical/P-106": "p-106-pipe-roughness",
+        "mechanical/P-122": "p-122-water-properties",
     }
     slugs = {e["id"]: e["slug"] for e in _catalog()["calculations"]}
     for calc_id, slug in frozen.items():
