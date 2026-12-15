@@ -3770,3 +3770,51 @@ def test_p919_radiation_scales_with_flow_and_inverse_square():
     )
     assert near["flame_centre_distance"] == pytest.approx(56.0, rel=1e-12)
     assert far["radiation"] == pytest.approx(near["radiation"] * 2.0 / 4.0, rel=1e-12)
+
+
+def test_p346_submergence_tends_to_one_diameter_and_grows_with_flow():
+    low = _values(
+        api.run_calculation("mechanical/P-346", {"volumetric_flow": "100 m**3/h", "inlet_diameter": "600 mm"})
+    )
+    high = _values(
+        api.run_calculation("mechanical/P-346", {"volumetric_flow": "2000 m**3/h", "inlet_diameter": "600 mm"})
+    )
+    assert 0.6 < low["minimum_submergence"] < high["minimum_submergence"]
+    assert high["froude_number"] == pytest.approx(20.0 * low["froude_number"], rel=1e-12)
+    assert high["minimum_submergence"] == pytest.approx(0.6 * (1.0 + 2.3 * high["froude_number"]), rel=1e-12)
+
+
+def _p917_base():
+    return {
+        "volume": "50 m**3",
+        "initial_pressure": "10000 kPa",
+        "final_pressure": "5000 kPa",
+        "depressuring_time": "15 min",
+        "temperature": "40 degC",
+        "molar_mass": "20 g/mol",
+        "compressibility_factor": "0.85",
+        "heat_capacity_ratio": "1.3",
+        "discharge_coefficient": "0.85",
+        "back_pressure": "300 kPa",
+    }
+
+
+def test_p917_area_reproduces_the_pressure_decay_step_by_step():
+    out = _values(api.run_calculation("mechanical/P-917", _p917_base()))
+    a = 0.85 * 8.314462618 * 313.15 / 0.020
+    gamma = (2.0 / 2.3) ** (2.3 / 0.6)
+    area = out["orifice_area"] * 1e-6
+    mass, steps = 1.0e7 * 50.0 / a, 200000
+    dt = 900.0 / steps
+    for _ in range(steps):
+        mass -= 0.85 * area * (mass * a / 50.0) * gamma * math.sqrt(1.3 / a) * dt
+    assert mass * a / 50.0 == pytest.approx(5.0e6, rel=1e-4)
+    assert out["initial_inventory"] / (out["peak_mass_flow"] / 3600.0) == pytest.approx(out["time_constant"], rel=1e-10)
+
+
+def test_p917_area_scales_with_volume_and_inverse_time():
+    one = _values(api.run_calculation("mechanical/P-917", _p917_base()))["orifice_area"]
+    two = _values(
+        api.run_calculation("mechanical/P-917", {**_p917_base(), "volume": "100 m**3", "depressuring_time": "30 min"})
+    )["orifice_area"]
+    assert two == pytest.approx(one, rel=1e-12)
