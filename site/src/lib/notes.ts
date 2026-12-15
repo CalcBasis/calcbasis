@@ -1,0 +1,41 @@
+import { getCollection, type CollectionEntry } from 'astro:content';
+import generatedJson from '../data/generated.json';
+import { byId, num, unit } from './catalog';
+
+export type Note = CollectionEntry<'notes'>;
+export const AUTHOR = { name: 'Richard', path: '/about/' };
+
+/** Published notes, newest first. Every calculation a note names must exist. */
+export async function notes(): Promise<Note[]> {
+  const all = (await getCollection('notes')).filter((n) => !n.data.draft);
+  for (const n of all) for (const id of n.data.calcs) if (!byId(id)) throw new Error(`note ${n.id}: unknown calculation ${id}`);
+  return all.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+}
+export const noteUrl = (n: Note) => `/notes/${n.id}/`;
+export const iso = (d: Date) => d.toISOString().replace('.000Z', '+00:00');
+export const longDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+interface Quantity { value: number | string; unit?: string }
+interface Run { calculation: string; version?: string; inputs: Record<string, Quantity>; results: Record<string, Quantity>; intermediates: Record<string, Quantity> }
+const runs = (generatedJson as unknown as { notes?: Record<string, Record<string, Run>> }).notes ?? {};
+
+/**
+ * The engine results a note quotes. `n('run.output')` is the number, `q('run.output')` the number with its unit.
+ * A name that does not exist stops the build, so a note cannot show a number the engine did not compute.
+ */
+export function noteRuns(slug: string) {
+  const mine = runs[slug];
+  if (!mine) throw new Error(`note ${slug}: no runs (expected src/content/notes/${slug}.runs.json)`);
+  const find = (key: string): Quantity => {
+    const [name, field] = key.split('.');
+    const run = mine[name];
+    const v = run?.results[field] ?? run?.intermediates[field] ?? run?.inputs[field];
+    if (!v || typeof v.value !== 'number') throw new Error(`note ${slug}: no numeric value ${key}`);
+    return v;
+  };
+  const n = (key: string) => find(key).value as number;
+  /** Round to `digits` significant digits and print with a thin-space thousands separator. */
+  const f = (x: number, digits = 3) => num(Number(x.toPrecision(digits)));
+  const q = (key: string, digits = 3) => { const v = find(key); const u = unit(v.unit); return `${f(v.value as number, digits)}${u && u !== '–' ? ' ' + u : ''}`; };
+  return { n, f, q };
+}

@@ -1,0 +1,101 @@
+---
+title: One fillet weld, three design codes, three answers
+description: The same 6 mm fillet weld in mild steel checked to EN 1993-1-8, AISC 360 and GB 50017, with the numbers computed by the engine and the reasons they differ.
+pubDate: 2026-12-15T08:00:00Z
+calcs: [mechanical/W-10, mechanical/W-04, mechanical/W-11, mechanical/W-16, mechanical/W-01]
+---
+import Tex from '../../components/notes/Tex.astro';
+import Bars from '../../components/notes/Bars.astro';
+import { noteRuns } from '../../lib/notes';
+
+export const r = noteRuns('one-fillet-weld-three-design-codes');
+export const enLong = r.n('en-simplified.resistance_per_length');
+export const enTrans = 1000 / r.n('en-directional-transverse.utilization');
+export const aiscLong = r.n('aisc-lrfd-longitudinal.available_strength_per_length');
+export const aiscTrans = r.n('aisc-lrfd-transverse.available_strength_per_length');
+export const aiscAsd = r.n('aisc-asd-longitudinal.available_strength_per_length');
+export const gbLong = r.n('gb.capacity_longitudinal') / 100;
+export const gbTrans = r.n('gb.capacity_transverse') / 100;
+
+"How much load can a 6 mm fillet weld carry?" has no single answer. It depends on which design code you work to, and the three most used ones do not even start from the same material property. This note runs one weld through all three with the CalcBasis engine and shows where the differences come from.
+
+## The weld
+
+An equal-leg fillet weld with a 6 mm leg, in ordinary mild structural steel, loaded statically. The question is the design resistance per millimetre of weld length, first for a force along the weld (longitudinal), then for a force across it (transverse).
+
+Each code is used with the steel grade and filler metal a designer in that system would normally pair:
+
+| | EN 1993-1-8 | AISC 360 | GB 50017 |
+| --- | --- | --- | --- |
+| Steel | S235 | A36 | Q235 |
+| Strength the check starts from | Base metal ultimate strength, 360 MPa, with correlation factor 0.8 | Filler metal classification strength, E70, 70 ksi (483 MPa) | Tabulated design strength of the fillet weld, 160 MPa (E43 electrodes) |
+| Safety factor inside the check | Partial factor 1.25 | Resistance factor 0.75 (LRFD) | Already inside the 160 MPa |
+| Throat for a 6 mm leg | {r.q('throat.throat_thickness', 4)} | {r.q('aisc-lrfd-longitudinal.throat_thickness', 4)} | 0.7 × 6 = 4.2 mm |
+| Calculation | [W-10](/calculations/mechanical/w-10-simplified-method/), [W-04](/calculations/mechanical/w-04-directional-method/) | [W-11](/calculations/mechanical/w-11-aisc-fillet-strength/) | [W-16](/calculations/mechanical/w-16-gb50017-fillet-weld/) |
+
+## The results
+
+| Design resistance per mm of weld | Force along the weld | Force across the weld | Across ÷ along |
+| --- | --- | --- | --- |
+| EN 1993-1-8 | {r.f(enLong)} N/mm | {r.f(enTrans)} N/mm | {(enTrans / enLong).toFixed(2)} |
+| AISC 360, LRFD | {r.f(aiscLong)} N/mm | {r.f(aiscTrans)} N/mm | {(aiscTrans / aiscLong).toFixed(2)} |
+| GB 50017 | {r.f(gbLong)} N/mm | {r.f(gbTrans)} N/mm | {(gbTrans / gbLong).toFixed(2)} |
+
+<Bars title="Design resistance of a 6 mm fillet weld per millimetre of length. Dark: force along the weld. Orange: force across the weld." unit="N/mm" items={[
+  { label: 'EN 1993-1-8, along', value: enLong },
+  { label: 'AISC 360 LRFD, along', value: aiscLong },
+  { label: 'GB 50017, along', value: gbLong },
+  { label: 'EN 1993-1-8, across', value: enTrans, group: 'b' },
+  { label: 'AISC 360 LRFD, across', value: aiscTrans, group: 'b' },
+  { label: 'GB 50017, across', value: gbTrans, group: 'b' },
+]} />
+
+For a force along the weld the spread between the highest and the lowest value is {r.f((aiscLong / gbLong - 1) * 100, 2)} %. For a force across the weld it is {r.f((aiscTrans / gbTrans - 1) * 100, 2)} %. EN and AISC are within {r.f(Math.abs(aiscLong / enLong - 1) * 100, 2)} % of each other along the weld, but AISC allows {r.f((aiscTrans / enTrans - 1) * 100, 2)} % more across it.
+
+## Why the numbers differ
+
+**1. They start from different strengths.** EN 1993-1-8 takes the ultimate strength of the weaker part joined and corrects it for the steel grade:
+
+<Tex block f="f_{vw,d} = \frac{f_u}{\sqrt{3}\,\beta_w\,\gamma_{M2}} = \frac{360}{\sqrt{3}\times 0.8\times 1.25} = 207.8\ \text{MPa}" />
+
+AISC 360 ignores the base metal in this check and takes 60 % of the filler metal strength:
+
+<Tex block f="\phi R_n = 0.75 \times 0.60\,F_{EXX} \times \frac{w}{\sqrt{2}} = 0.75 \times 0.60 \times 483 \times 4.243 = 921\ \text{N/mm}" />
+
+GB 50017 gives the designer a finished design strength for the combination of steel and electrode, here 160 MPa, on a throat of 0.7 times the leg:
+
+<Tex block f="N = 0.7\,h_f\,f_f^w = 0.7 \times 6 \times 160 = 672\ \text{N/mm}" />
+
+An E70 electrode is considerably stronger than A36 plate, and the AISC weld check takes credit for that. That is why AISC gives the highest weld value here. It is also why AISC requires a separate check of the base metal next to the weld, which W-11 does not do.
+
+**2. The bonus for a transverse force is not the same.** A fillet weld is stronger when the force is across it than along it. All three codes recognise this, by different amounts. EN 1993-1-8 does it through the directional method, which for an equal-leg fillet loaded at 90° works out to a factor of √(3/2) = 1.22. GB 50017 uses the fixed factor 1.22, and only for static loads. AISC 360 allows 1 + 0.5 sin<sup>1.5</sup>θ, which is 1.50 at 90°.
+
+**3. The safety margin is split differently between load and resistance.** These are design resistances, to be compared with factored loads, and each code belongs to its own set of load factors. A higher resistance with higher load factors can mean the same weld in the end.
+
+## Bringing them to the same basis
+
+To see how much of the difference survives, divide each design resistance by the load factor of its own system. As an illustration, take a load that is half permanent and half imposed. The combined factor is then 1.425 with the EN 1990 recommended values (1.35 and 1.5), 1.40 with ASCE 7 (1.2 and 1.6), and 1.40 with GB 50068-2018 (1.3 and 1.5).
+
+| Unfactored load the weld can carry, force along the weld | Per mm of weld | Relative to EN |
+| --- | --- | --- |
+| EN 1993-1-8 | {r.f(enLong / 1.425)} N/mm | 1.00 |
+| AISC 360, LRFD | {r.f(aiscLong / 1.4)} N/mm | {(aiscLong / 1.4 / (enLong / 1.425)).toFixed(2)} |
+| AISC 360, ASD (no load factors) | {r.f(aiscAsd)} N/mm | {(aiscAsd / (enLong / 1.425)).toFixed(2)} |
+| GB 50017 | {r.f(gbLong / 1.4)} N/mm | {(gbLong / 1.4 / (enLong / 1.425)).toFixed(2)} |
+
+On this basis EN and AISC are close for a force along the weld, and GB 50017 is about {r.f((1 - gbLong / 1.4 / (enLong / 1.425)) * 100, 2)} % lower. The load split is an assumption; with a different split the AISC LRFD figure moves, because its two load factors are further apart.
+
+## What to take from this
+
+- A weld size is only meaningful together with the code it was checked to. "A 6 mm fillet is good for 900 N/mm" is true in one system and wrong by a quarter in another.
+- Do not mix systems. A resistance from one code compared with loads factored by another gives a margin nobody intended.
+- The transverse bonus is where the codes disagree most. If a design relies on it, check that the code in force allows it for the loading in question: GB 50017 withdraws it for welds that carry dynamic load directly, and AISC 360 does not allow it for every weld group.
+- The steel grade matters in EN 1993-1-8 and not in the AISC weld check. Going from S235 to S355 raises the EN weld resistance; going from A36 to A572 Grade 50 with the same E70 electrode changes nothing in the AISC weld metal check.
+
+## Limits of this comparison
+
+It covers the weld metal or throat check only, for one size and one steel. It leaves out the base metal checks, minimum and maximum weld sizes, length limits, National Annex values that replace the recommended EN factors, and fatigue. The steel grades are near equivalents, not identical materials, and the electrodes paired with them differ in strength.
+
+## Reproduce it
+
+Every number in the tables and the chart is computed by the open-source engine when this site is built, from the inputs in [one-fillet-weld-three-design-codes.runs.json](https://github.com/CalcBasis/calcbasis/blob/main/site/src/content/notes/one-fillet-weld-three-design-codes.runs.json). The EN transverse value comes from the directional check at 1 000 N/mm, where the two stress components on the throat are each 1 000 / 6 = 166.7 MPa and the utilization is {r.f(r.n('en-directional-transverse.utilization'))}. If you find an error, [report it on GitHub](https://github.com/CalcBasis/calcbasis/issues/new/choose).

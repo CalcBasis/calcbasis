@@ -1,0 +1,72 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/calc/Crumbs.astro';
+import { notes, noteUrl, longDate, iso, AUTHOR, type Note } from '../../lib/notes';
+import { byId, calcUrl, shortId, firstSentence } from '../../lib/catalog';
+import { GITHUB_REPO } from '../../i18n';
+
+export async function getStaticPaths() {
+  const all = await notes();
+  return all.map((note, i) => ({ params: { id: note.id }, props: { note, newer: all[i - 1], older: all[i + 1] } }));
+}
+interface Props { note: Note; newer?: Note; older?: Note }
+const { note, newer, older } = Astro.props;
+const { Content } = await render(note);
+const d = note.data;
+const site = Astro.site!;
+const url = new URL(noteUrl(note), site).href;
+const published = iso(d.pubDate);
+const modified = iso(d.updatedDate ?? d.pubDate);
+const calcs = d.calcs.map((id) => byId(id)!);
+const graph = [
+  {
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: d.title,
+    description: d.description,
+    url,
+    mainEntityOfPage: url,
+    datePublished: published,
+    dateModified: modified,
+    author: { '@type': 'Person', name: d.author, url: new URL(AUTHOR.path, site).href },
+    publisher: { '@id': `${site.href}#org` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Notes', item: new URL('/notes/', site).href },
+      { '@type': 'ListItem', position: 2, name: d.title, item: url },
+    ],
+  },
+];
+---
+<Base title={`${d.title} | CalcBasis`} description={d.description} path={noteUrl(note)} graph={graph} ogType="article" published={published} modified={modified}>
+  <Crumbs items={[{ name: 'Notes', href: '/notes/' }, { name: d.title }]} />
+  <article class="note">
+    <h1 class="calc-title">{d.title}</h1>
+    <p class="note-meta">By <a href={AUTHOR.path} rel="author">{d.author}</a> · <time datetime={published}>{longDate(d.pubDate)}</time>{d.updatedDate && <> · updated <time datetime={modified}>{longDate(d.updatedDate)}</time></>}</p>
+    <div class="note-body"><Content /></div>
+
+    {calcs.length > 0 && (
+      <section class="note-calcs" aria-labelledby="note-calcs">
+        <h2 id="note-calcs">Calculations used in this note</h2>
+        <ul class="related">
+          {calcs.map((c) => (
+            <li>
+              <span class="mono small">{shortId(c)}</span>
+              <span>{calcUrl(c) ? <a href={calcUrl(c)}>{c.name}</a> : c.name}<span class="small block">{firstSentence(c.summary)}</span></span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    <p class="measure soft after">Results are for reference only and must be reviewed by a qualified engineer. Found an error in this note? <a href={`${GITHUB_REPO}/issues/new/choose`}>Report it on GitHub</a>.</p>
+
+    <nav class="pager" aria-label="More notes">
+      {older ? <a href={noteUrl(older)} rel="prev"><span class="label">Older</span>{older.data.title}</a> : <span />}
+      {newer ? <a href={noteUrl(newer)} rel="next" class="next"><span class="label">Newer</span>{newer.data.title}</a> : <span />}
+      <a class="all" href="/notes/">All notes</a>
+    </nav>
+  </article>
+</Base>

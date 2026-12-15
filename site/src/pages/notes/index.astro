@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/calc/Crumbs.astro';
+import { notes, noteUrl, longDate, iso } from '../../lib/notes';
+const all = await notes();
+const description = 'Engineering notes from CalcBasis: worked comparisons, how calculations are verified, and what we find when the numbers do not agree.';
+const newest = all[0] ? iso(all[0].data.updatedDate ?? all[0].data.pubDate) : undefined;
+---
+<Base title="Engineering notes | CalcBasis" description={description} path="/notes/" graph={[]} modified={newest}>
+  <Crumbs items={[{ name: 'Notes' }]} />
+  <h1 class="calc-title">Engineering notes</h1>
+  <p class="calc-lead">Worked comparisons, how calculations are verified, and what we find when the numbers do not agree. Every figure in a note is computed by the engine when this site is built.</p>
+  <section class="list-section">
+    <ul class="note-list">
+      {all.map((n) => (
+        <li>
+          <p class="note-meta"><time datetime={iso(n.data.pubDate)}>{longDate(n.data.pubDate)}</time> · {n.data.author}</p>
+          <h2><a href={noteUrl(n)}>{n.data.title}</a></h2>
+          <p>{n.data.description}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="measure soft after">New notes are also in the <a href="/notes/rss.xml">RSS feed</a>.</p>
+  </section>
+</Base>

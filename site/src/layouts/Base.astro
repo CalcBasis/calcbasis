@@ -21,6 +21,8 @@ interface Props {
   noindex?: boolean;
   /** schema.org nodes for this page. Replaces the home page's SoftwareSourceCode node. */
   graph?: Record<string, unknown>[];
+  /** ISO 8601 time an article was first published. */
+  published?: string;
   ogType?: 'website' | 'article';
   /** ISO date of the last change to the page's content, for article pages. */
   modified?: string;
@@ -103,12 +105,14 @@ const jsonLd = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="CalcBasis: engineering calculations an AI agent can show its work for." />
     <meta property="og:locale" content="en_US" />
+    {Astro.props.published && <meta property="article:published_time" content={Astro.props.published} />}
     {Astro.props.modified && <meta property="article:modified_time" content={Astro.props.modified} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="CalcBasis engineering notes" href="/notes/rss.xml" />
     {!noindex && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
@@ -132,6 +136,8 @@ const jsonLd = {
           <a href={localePath(locale, '/calculations/')}>{s.nav.calculations}</a>
           <a href={localePath(locale, '/errata/')}>{s.nav.errata}</a>
           <a href={localePath(locale, '/changelog/')}>{s.nav.changelog}</a>
+          <a href={localePath(locale, '/notes/')}>{s.nav.notes}</a>
+          <a href={localePath(locale, '/about/')}>{s.nav.about}</a>
           <a href={GITHUB_ORG}>{s.footer.github}</a>
           <a href={`mailto:${CONTACT_EMAIL}`}>{s.footer.contact}</a>
           <a href="/llms.txt">llms.txt</a>

@@ -1,0 +1,8 @@
+---
+// A formula in a note, typeset at build time. <Tex f="a = z / \sqrt{2}" /> inline, <Tex block f="..." /> on its own line.
+import 'katex/dist/katex.min.css';
+import { tex } from '../../lib/catalog';
+interface Props { f: string; block?: boolean }
+const { f, block = false } = Astro.props;
+---
+{block ? <div class="eq-block" set:html={tex(f, true)} /> : <span set:html={tex(f)} />}
