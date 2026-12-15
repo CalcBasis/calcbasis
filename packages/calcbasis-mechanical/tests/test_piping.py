@@ -2137,3 +2137,59 @@ def test_p708_spacing_scales_with_force_and_safety_factor():
     assert c / a == pytest.approx(2.0, rel=1e-12)
     ext = {**base, "movement": "extension", "axial_spring_rate": "250 N/mm", "axial_movement": "40 mm"}
     assert _values(api.run_calculation("mechanical/P-708", ext))["axial_force"] == pytest.approx(75.5, rel=1e-12)
+
+
+def test_p908_gas_matches_p901_scaled_by_discharge_coefficient():
+    stream = {
+        "mass_flow": "24270 kg/h",
+        "relieving_pressure": "670 kPa",
+        "temperature": "348 K",
+        "molar_mass": "51 g/mol",
+        "heat_capacity_ratio": "1.11",
+        "compressibility_factor": "0.90",
+    }
+    for back in ("101.325 kPa", "532 kPa"):
+        valve = _values(api.run_calculation("mechanical/P-901", {**stream, "back_pressure": back}))
+        disk = _values(api.run_calculation("mechanical/P-908", {**stream, "service": "gas", "back_pressure": back}))
+        assert disk["required_area"] == pytest.approx(valve["required_area"] * 0.975 / 0.62, rel=1e-12)
+    liquid = api.run_calculation("mechanical/P-908", {"service": "liquid", "relieving_pressure": "670 kPa"})
+    assert liquid["status"] == "error" and liquid["error"]["code"] == "missing_input"
+
+
+def test_p910_load_scales_with_area_and_falls_as_gas_heats():
+    base = {
+        "exposed_area": "50 m**2",
+        "relieving_pressure": "1201.325 kPa",
+        "normal_pressure": "801.325 kPa",
+        "normal_temperature": "25 degC",
+        "molar_mass": "28.01 g/mol",
+    }
+    one = _values(api.run_calculation("mechanical/P-910", base))["relief_load"]
+    two = _values(api.run_calculation("mechanical/P-910", {**base, "exposed_area": "100 m**2"}))["relief_load"]
+    hot = _values(api.run_calculation("mechanical/P-910", {**base, "normal_temperature": "80 degC"}))["relief_load"]
+    assert two == pytest.approx(2.0 * one, rel=1e-12)
+    assert hot < one
+
+
+def test_p914_agrees_with_p405_run_forwards():
+    back = _values(
+        api.run_calculation(
+            "mechanical/P-914",
+            {
+                "mass_flow": "20000 kg/h",
+                "inside_diameter": "154.1 mm",
+                "length": "30 m",
+                "friction_factor": "0.015",
+                "fittings_k": "1.5",
+                "outlet_pressure": "101.325 kPa",
+                "temperature": "80 degC",
+                "molar_mass": "28.96 g/mol",
+                "heat_capacity_ratio": "1.4",
+            },
+        )
+    )
+    p1, p2 = back["valve_outlet_pressure"] * 1e3, back["exit_pressure"] * 1e3
+    flux = 20000.0 / 3600.0 / (math.pi / 4 * 0.1541**2)
+    a = 8.314462618 * 353.15 / 0.02896
+    assert p1**2 - p2**2 == pytest.approx(flux**2 * a * (0.015 * 30 / 0.1541 + 1.5 + 2 * math.log(p1 / p2)), rel=1e-9)
+    assert back["built_up_back_pressure"] == pytest.approx((p1 - 101325.0) / 1e3, rel=1e-12)

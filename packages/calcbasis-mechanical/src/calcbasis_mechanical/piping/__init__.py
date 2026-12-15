@@ -110,8 +110,11 @@ from . import (  # noqa: F401
     p902_relief_valve_steam,
     p903_relief_valve_liquid,
     p905_relief_orifice_selection,
+    p908_rupture_disk_sizing,
     p909_fire_relief_load,
+    p910_fire_relief_gas_vessel,
     p911_thermal_relief,
     p913_relief_inlet_loss,
+    p914_relief_outlet_back_pressure,
     p915_relief_reaction_force,
 )

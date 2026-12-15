@@ -1,0 +1,50 @@
+calculation: mechanical/P-910
+cases:
+  - id: P-910-V1
+    title: Nitrogen receiver, 50 m² exposed, relieving at 1201.3 kPa abs
+    kind: hand_calculation
+    source: >-
+      T1 = 298.15 x 1201.325/801.325 = 446.98 K (173.83 °C). Tw = 866.15 K. W = 0.2772 x √(28.01 x 1201.325)
+      x 50 x (866.15 - 446.98)^1.25/446.98^1.1506 = 4303.5 kg/h. The US customary form (0.1406, psia, ft², °R,
+      lb/h) gives 4302.9 kg/h for the same case; the 0.01 % gap is the rounding of the two constants.
+    inputs:
+      exposed_area: {value: 50, unit: m**2}
+      relieving_pressure: {value: 1201.325, unit: kPa}
+      normal_pressure: {value: 801.325, unit: kPa}
+      normal_temperature: {value: 25, unit: degC}
+      molar_mass: {value: 28.01, unit: g/mol}
+    expect:
+      warnings: [wall_may_fail_before_relief]
+      results:
+        relief_load: {value: 4303.481, unit: kg/h, rel_tol: 1.0e-6}
+        relieving_temperature: {value: 173.8285, unit: degC, abs_tol: 1.0e-3}
+  - id: P-910-B1
+    title: Vessel already at the relieving pressure
+    kind: boundary
+    source: >-
+      With Pn = P1 the gas relieves at its normal temperature, 298.15 K. W = 0.2772 x √(28.01 x 1201.325) x 50
+      x 568^1.25/298.15^1.1506 = 10025.4 kg/h.
+    inputs:
+      exposed_area: {value: 50, unit: m**2}
+      relieving_pressure: {value: 1201.325, unit: kPa}
+      normal_pressure: {value: 1201.325, unit: kPa}
+      normal_temperature: {value: 25, unit: degC}
+      molar_mass: {value: 28.01, unit: g/mol}
+    expect:
+      warnings: [wall_may_fail_before_relief]
+      results:
+        relief_load: {value: 10025.38, unit: kg/h, rel_tol: 1.0e-6}
+        relieving_temperature: {value: 25, unit: degC, abs_tol: 1.0e-9}
+  - id: P-910-R1
+    title: Gas would have to exceed the wall temperature to reach set pressure
+    kind: reject
+    source: >-
+      From 201.325 kPa abs at 25 °C the gas reaches 1201.325 kPa abs only at 1779 K, far above the 866 K wall
+      limit, so the wall fails before the relief device opens.
+    inputs:
+      exposed_area: {value: 50, unit: m**2}
+      relieving_pressure: {value: 1201.325, unit: kPa}
+      normal_pressure: {value: 201.325, unit: kPa}
+      normal_temperature: {value: 25, unit: degC}
+      molar_mass: {value: 28.01, unit: g/mol}
+    expect_error: out_of_scope

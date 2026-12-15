@@ -107,6 +107,7 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "Δp_b": r"\Delta p_b",
     "P/P_m": r"P/P_m",
     "R_1min": r"R_{1,\min}",
     "P_4a": r"P_{4a}",
@@ -3098,6 +3099,50 @@ PIPING = {
             r"\Delta p_{\mathrm{in}} = K\,\frac{\rho\,v^2}{2}",
             r"x = 100\,\frac{\Delta p_{\mathrm{in}}}{P_{\mathrm{set}}}",
             r"K_{\max} = K\,\frac{\Delta p_{\mathrm{allow}}}{\Delta p_{\mathrm{in}}}",
+        ],
+    },
+    "mechanical/P-908": {
+        "group": "pressure-relief",
+        "slug": "p-908-rupture-disk-sizing",
+        "guidance": (
+            "Use this for a rupture disk that vents straight to atmosphere through a short, full-size pipe. "
+            "Compare the area with the maker's minimum net flow area. For a disk in a longer line or feeding "
+            "a header, the whole line must be sized by the flow resistance method instead."
+        ),
+        "formulas_latex": [
+            r"A = \frac{W}{K_d P_1}\sqrt{\frac{Z R T}{k M}}\left(\frac{k+1}{2}\right)^{\frac{k+1}{2(k-1)}}",
+            r"A = \frac{W}{K_d F_2}\sqrt{\frac{Z R T}{2 M P_1 (P_1 - P_2)}}",
+            r"A = \frac{Q}{K_d}\sqrt{\frac{\rho}{2 (P_1 - P_2)}}",
+            r"d = \sqrt{\frac{4A}{\pi}}",
+        ],
+    },
+    "mechanical/P-910": {
+        "group": "pressure-relief",
+        "slug": "p-910-fire-relief-gas-vessel",
+        "guidance": (
+            "Use this for the fire case of a vessel with no liquid inside, such as a gas receiver or a "
+            "vapour-filled drum. Then size the valve with P-901 at the relieving temperature. Remember that "
+            "a relief valve alone does not protect a dry wall from overheating."
+        ),
+        "formulas_latex": [
+            r"T_1 = T_n\,\frac{P_1}{P_n}",
+            r"W = 0.2772\sqrt{M P_1}\;\frac{A_s (T_w - T_1)^{1.25}}{T_1^{1.1506}}",
+        ],
+    },
+    "mechanical/P-914": {
+        "group": "pressure-relief",
+        "slug": "p-914-relief-outlet-back-pressure",
+        "guidance": (
+            "Use this to check a relief valve tail pipe: it gives the back pressure the flow builds up at the "
+            "valve outlet. Enter the valve's rated capacity, not the required load. Above 10 % of set "
+            "pressure a conventional valve can chatter or lose capacity."
+        ),
+        "formulas_latex": [
+            r"G = \frac{4W}{\pi D^2}",
+            r"p_2 = \max\left(p_a,\; G\sqrt{\frac{Z R T}{M}}\right)",
+            r"p_1^2 - p_2^2 = G^2\,\frac{Z R T}{M}\left(\frac{f L}{D} + \Sigma K + 2\ln\frac{p_1}{p_2}\right)",
+            r"\Delta p_b = p_1 - p_a",
+            r"\mathrm{Ma} = \frac{G}{p}\sqrt{\frac{Z R T}{k M}}",
         ],
     },
     "mechanical/P-915": {

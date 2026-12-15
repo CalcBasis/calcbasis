@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 172,
+    "available": 175,
     "hosted": 24,
     "planned": 0
   },
@@ -13264,7 +13264,7 @@
       "group": "pressure-design",
       "slug": "p-213-miter-bend-pressure",
       "guidance": "Use this to rate a fabricated miter (segmented) bend for internal pressure under B31.3. Give the cut angle, which is half the direction change at each joint, and for a multi-cut bend the centreline radius. Miters are usually rated well below the straight pipe.",
-      "updated": "2026-12-15T11:07:31+00:00",
+      "updated": "2026-12-15T11:11:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -29415,7 +29415,7 @@
       "group": "pipe-supports",
       "slug": "p-705-spring-hanger-variability",
       "guidance": "Use this when a support point moves vertically with temperature and a rigid support would lift off or overload. It tells you whether a variable spring is acceptable or a constant support is needed, and gives the cold load to set the spring to.",
-      "updated": "2026-12-15T11:07:31+00:00",
+      "updated": "2026-12-15T11:11:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -29672,7 +29672,7 @@
       "group": "pipe-supports",
       "slug": "p-708-expansion-joint-guides",
       "guidance": "Use this to space the alignment guides on a line with an untied axial bellows, so the pipe does not buckle under the pressure thrust. Check it at the test pressure, and also keep within the ordinary weight span.",
-      "updated": "2026-12-15T11:07:31+00:00",
+      "updated": "2026-12-15T11:11:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -34958,6 +34958,282 @@
       "featured_case": "P-905-V1"
     },
     {
+      "id": "mechanical/P-908",
+      "name": "Rupture disk sizing by coefficient of discharge",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Minimum net flow area and bore of a rupture disk that vents straight to atmosphere, by the API 520 coefficient of discharge method with K_d = 0.62: the isentropic nozzle equations for gas (critical or subcritical) or the orifice equation for liquid.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "service",
+          "description": "Fluid relieved: gas (gas, vapour or steam treated as an ideal gas with Z) or liquid. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "gas",
+            "liquid"
+          ]
+        },
+        {
+          "name": "relieving_pressure",
+          "description": "Absolute pressure upstream of the disk while relieving: burst pressure plus allowable overpressure plus atmospheric pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{1}"
+        },
+        {
+          "name": "back_pressure",
+          "description": "Absolute pressure downstream of the disk.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "discharge to atmosphere at sea level, the case this method is limited to",
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{2}"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Required relieving rate. Gas service.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "temperature",
+          "description": "Relieving temperature. Gas service.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas. Gas service.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "Ratio of specific heats k = cp/cv at relieving conditions. Gas service.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.67,
+            "unit": "1",
+            "reason": "1.67 is the value of a monatomic ideal gas, the highest that occurs."
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "compressibility_factor",
+          "description": "Compressibility factor Z at relieving conditions. Gas service.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal gas; give a real Z for high pressure, hydrocarbons, carbon dioxide or steam near saturation",
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "volume_flow",
+          "description": "Required relieving rate at flowing temperature. Liquid service.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "density",
+          "description": "Liquid density at flowing temperature. Liquid service.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "discharge_coefficient",
+          "description": "Effective coefficient of discharge K_d of the disk and its nozzle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.62,
+            "reason": "the value API 520 and ASME Section VIII give for the coefficient of discharge method",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{d}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_area",
+          "description": "Minimum net flow area of the disk.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "minimum_bore_diameter",
+          "description": "Diameter of a circle with that area.",
+          "unit": "mm",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "flow_is_critical",
+          "description": "1 when the gas flow is choked, 0 when subcritical.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A = W/(K_d·P_1)·√(Z·R·T/(k·M))·((k + 1)/2)^((k + 1)/(2·(k − 1)))",
+          "latex": "A = \\frac{W}{K_d P_1}\\sqrt{\\frac{Z R T}{k M}}\\left(\\frac{k+1}{2}\\right)^{\\frac{k+1}{2(k-1)}}"
+        },
+        {
+          "text": "A = W/(K_d·F_2)·√(Z·R·T/(2·M·P_1·(P_1 − P_2)))",
+          "latex": "A = \\frac{W}{K_d F_2}\\sqrt{\\frac{Z R T}{2 M P_1 (P_1 - P_2)}}"
+        },
+        {
+          "text": "A = Q/K_d·√(ρ/(2·(P_1 − P_2)))",
+          "latex": "A = \\frac{Q}{K_d}\\sqrt{\\frac{\\rho}{2 (P_1 - P_2)}}"
+        },
+        {
+          "text": "d = √(4·A/π)",
+          "latex": "d = \\sqrt{\\frac{4A}{\\pi}}"
+        }
+      ],
+      "assumptions": [
+        "Gas: ideal gas with constant k and Z; the first equation applies when P_2/P_1 is at or below the critical ratio (2/(k + 1))^(k/(k − 1)), the second above it, with F_2 as in mechanical/P-901.",
+        "Liquid: incompressible, no flashing, no viscosity correction.",
+        "The disk opens fully and the piping meets the limits of the coefficient of discharge method."
+      ],
+      "limitations": [
+        "A disk in a longer relief line, or discharging to a header, must be sized by the flow resistance method (certified K_R of the disk plus pipe and fitting losses); that is not covered here.",
+        "Compare the required area with the maker's minimum net flow area, which is less than the nominal bore.",
+        "Two-phase and flashing relief are not covered.",
+        "A disk upstream of a relief valve is handled by the combination factor in mechanical/P-901 and mechanical/P-903."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 520 Part I: sizing of rupture disk devices, coefficient of discharge method",
+          "license_status": "method_cited",
+          "note": "A rupture disk that discharges straight to atmosphere through short piping is sized with the relief valve area equations and an effective coefficient of discharge K_d = 0.62. The method is limited to a disk installed within 8 pipe diameters of the vessel nozzle, with no more than 5 pipe diameters of discharge pipe, and inlet and outlet piping at least as large as the disk. Quoted from general knowledge of the standard and of ASME Section VIII, not read; the gas equations are those of mechanical/P-901, which were compared with the MIT-licensed 'fluids' library."
+        },
+        {
+          "title": "Isentropic nozzle flow of an ideal gas, and the incompressible orifice equation",
+          "license_status": "public_domain",
+          "note": "The same relations as mechanical/P-408 for gas and mechanical/P-335 for liquid."
+        }
+      ],
+      "related": [
+        "mechanical/P-901",
+        "mechanical/P-903",
+        "mechanical/P-408",
+        "mechanical/P-335"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-908.yaml"
+      },
+      "group": "pressure-relief",
+      "slug": "p-908-rupture-disk-sizing",
+      "guidance": "Use this for a rupture disk that vents straight to atmosphere through a short, full-size pipe. Compare the area with the maker's minimum net flow area. For a disk in a longer line or feeding a header, the whole line must be sized by the flow resistance method instead.",
+      "updated": "2026-12-15T11:16:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-908-V2"
+    },
+    {
       "id": "mechanical/P-909",
       "name": "Fire case relief load for a liquid-filled vessel",
       "version": "1.0.0",
@@ -35117,6 +35393,183 @@
         }
       ],
       "featured_case": "P-909-V1"
+    },
+    {
+      "id": "mechanical/P-910",
+      "name": "Fire relief load of a gas-filled vessel",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Relieving rate for a vessel holding only gas or vapour (no liquid to boil) exposed to fire, by the API 521 unwetted vessel equation, from the exposed area, relieving pressure, molar mass and wall temperature, with the gas temperature at relief from T_1 = T_n·P_1/P_n.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "exposed_area",
+          "description": "Surface of the vessel exposed to the fire, usually the area within 7.6 m (25 ft) of grade.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_s",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_{s}"
+        },
+        {
+          "name": "relieving_pressure",
+          "description": "Absolute pressure at the valve inlet while relieving: set pressure plus allowable overpressure plus atmospheric pressure. For example a 1000 kPa gauge set pressure with 10 % overpressure gives 1100 + 101.3 = 1201.3 kPa.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{1}"
+        },
+        {
+          "name": "normal_pressure",
+          "description": "Absolute normal operating pressure of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_n",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{n}"
+        },
+        {
+          "name": "normal_temperature",
+          "description": "Normal operating temperature of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_n",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{n}"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas (air 28.96, nitrogen 28.01, methane 16.04, steam 18.02, hydrogen 2.016, carbon dioxide 44.01 g/mol). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "wall_temperature",
+          "description": "Highest wall temperature the vessel material is allowed to reach in the fire.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_w",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 593.0,
+            "reason": "593 °C (1100 °F) is the API 521 recommendation for carbon steel plate; alloy steels may justify a higher value",
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{w}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "relief_load",
+          "description": "Required relieving rate.",
+          "unit": "kg/h",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "relieving_temperature",
+          "description": "Gas temperature at the relieving pressure.",
+          "unit": "degC",
+          "symbol": "T_1",
+          "symbol_latex": "T_{1}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "T_1 = T_n·P_1/P_n",
+          "latex": "T_1 = T_n\\,\\frac{P_1}{P_n}"
+        },
+        {
+          "text": "W = 0.2772·√(M·P_1)·A_s·(T_w − T_1)^1.25/T_1^1.1506",
+          "latex": "W = 0.2772\\sqrt{M P_1}\\;\\frac{A_s (T_w - T_1)^{1.25}}{T_1^{1.1506}}"
+        }
+      ],
+      "assumptions": [
+        "The vessel holds gas or vapour only; there is no liquid to absorb heat by boiling.",
+        "The gas behaves as an ideal gas heated at constant volume up to the relieving pressure (Z = 1).",
+        "Temperatures in the equations are absolute (K) and P_1 is in kPa absolute; the vessel is uninsulated and the relief device has K_d = 0.975 and no back pressure effect, as in the API derivation."
+      ],
+      "limitations": [
+        "The result is a peak rate at the moment the device opens; it is not a steady flow.",
+        "Vessels with liquid use the wetted area method of mechanical/P-909; supercritical fluids need a step-by-step heat-up calculation.",
+        "The equation is empirical and tied to its units; it is not valid for insulated or jacketed vessels without the environment factor treatment of API 521.",
+        "Size the device for this load with mechanical/P-901 at T_1."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 521, Pressure-relieving and Depressuring Systems: fire exposure of unwetted vessels",
+          "license_status": "method_cited",
+          "note": "Relief load W = 0.2772·√(M·P_1)·A'·(T_w − T_1)^1.25/T_1^1.1506 in kg/h with kPa abs, m² and K, and the relieving temperature T_1 = T_n·P_1/P_n. The SI constant was checked against the US customary form (0.1406 with lb/h, psia, ft² and °R) by unit conversion, which gives 0.2772. The recommended wall temperature of 593 °C (1100 °F) for carbon steel is from the same clause. Quoted from general knowledge of the standard, not read."
+        }
+      ],
+      "related": [
+        "mechanical/P-909",
+        "mechanical/P-901",
+        "mechanical/P-911"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 3,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-910.yaml"
+      },
+      "group": "pressure-relief",
+      "slug": "p-910-fire-relief-gas-vessel",
+      "guidance": "Use this for the fire case of a vessel with no liquid inside, such as a gas receiver or a vapour-filled drum. Then size the valve with P-901 at the relieving temperature. Remember that a relief valve alone does not protect a dry wall from overheating.",
+      "updated": "2026-12-15T11:16:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-910-V1"
     },
     {
       "id": "mechanical/P-911",
@@ -35508,6 +35961,307 @@
         }
       ],
       "featured_case": "P-913-V1"
+    },
+    {
+      "id": "mechanical/P-914",
+      "name": "Relief valve outlet pipe back pressure",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Built-up back pressure at a relief valve outlet for gas or vapour flow in the discharge pipe, by isothermal compressible flow worked back from the pipe exit, with the exit choking check, Mach numbers, and the ratio to set pressure against the 10 % limit for conventional valves.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass_flow",
+          "description": "Flow in the discharge pipe: the rated capacity of the valve, not the required relief load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the discharge pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "length",
+          "description": "Length of the discharge pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "friction_factor",
+          "description": "Darcy friction factor of the pipe (mechanical/P-303). Discharge pipes run fully turbulent, so the fully rough value for the relative roughness applies. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.008,
+            "soft_max": 0.06,
+            "unit": "1",
+            "reason": "Darcy friction factors of commercial pipe in turbulent flow lie in this range; a value four times smaller suggests a Fanning factor was given."
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "fittings_k",
+          "description": "Sum of resistance coefficients of bends and fittings, without the exit loss. Give 0 if none; there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ΣK",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\Sigma K"
+        },
+        {
+          "name": "outlet_pressure",
+          "description": "Absolute pressure the pipe discharges into: atmospheric pressure for a vent, or the header pressure (the superimposed back pressure) for a closed system. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_a",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{a}"
+        },
+        {
+          "name": "temperature",
+          "description": "Gas temperature at flowing conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas (air 28.96, nitrogen 28.01, methane 16.04, steam 18.02, hydrogen 2.016, carbon dioxide 44.01 g/mol). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "compressibility_factor",
+          "description": "Compressibility factor Z at flowing conditions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.2,
+            "soft_max": 1.5,
+            "unit": "1",
+            "reason": "Z of common gases lies between about 0.2 and 1.5; check the value."
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal gas; within about 2 % for air and nitrogen up to 2 MPa at ambient temperature, but natural gas, carbon dioxide and steam near saturation need a real Z",
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "Ratio of specific heats k = cp/cv (isentropic exponent) at flowing conditions: about 1.40 for air, nitrogen and hydrogen, 1.31 for methane, 1.30 for steam and carbon dioxide. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.67,
+            "unit": "1",
+            "reason": "1.67 is the value of a monatomic ideal gas, the highest that occurs."
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "set_pressure",
+          "description": "Set pressure of the valve, gauge. Optional: when given, the built-up back pressure is returned as a percentage of it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_set",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{\\mathrm{set}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "built_up_back_pressure",
+          "description": "Pressure rise at the valve outlet caused by the flow.",
+          "unit": "kPa",
+          "symbol": "Δp_b",
+          "symbol_latex": "\\Delta p_b"
+        },
+        {
+          "name": "back_pressure_ratio",
+          "description": "Built-up back pressure as a percentage of set pressure.",
+          "unit": "percent",
+          "symbol": "r_b",
+          "symbol_latex": "r_{b}"
+        },
+        {
+          "name": "valve_outlet_pressure",
+          "description": "Absolute pressure at the valve outlet flange.",
+          "unit": "kPa",
+          "symbol": "p_1",
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "exit_pressure",
+          "description": "Absolute pressure in the pipe at its exit.",
+          "unit": "kPa",
+          "symbol": "p_2",
+          "symbol_latex": "p_{2}"
+        },
+        {
+          "name": "exit_mach_number",
+          "description": "Mach number at the pipe exit.",
+          "unit": "",
+          "symbol": "Ma_2",
+          "symbol_latex": "\\mathrm{Ma}_2"
+        },
+        {
+          "name": "valve_outlet_mach_number",
+          "description": "Mach number at the valve outlet.",
+          "unit": "",
+          "symbol": "Ma_1",
+          "symbol_latex": "\\mathrm{Ma}_1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "G = 4·W/(π·D²)",
+          "latex": "G = \\frac{4W}{\\pi D^2}"
+        },
+        {
+          "text": "p_2 = max(p_a, G·√(Z·R·T/M))",
+          "latex": "p_2 = \\max\\left(p_a,\\; G\\sqrt{\\frac{Z R T}{M}}\\right)"
+        },
+        {
+          "text": "p_1² − p_2² = G²·(Z·R·T/M)·(f·L/D + ΣK + 2·ln(p_1/p_2))",
+          "latex": "p_1^2 - p_2^2 = G^2\\,\\frac{Z R T}{M}\\left(\\frac{f L}{D} + \\Sigma K + 2\\ln\\frac{p_1}{p_2}\\right)"
+        },
+        {
+          "text": "Δp_b = p_1 − p_a",
+          "latex": "\\Delta p_b = p_1 - p_a"
+        },
+        {
+          "text": "Ma = (G/p)·√(Z·R·T/(k·M))",
+          "latex": "\\mathrm{Ma} = \\frac{G}{p}\\sqrt{\\frac{Z R T}{k M}}"
+        }
+      ],
+      "assumptions": [
+        "Single-phase gas or vapour at constant temperature along the pipe, with constant Z.",
+        "The temperature given is that in the discharge pipe, downstream of the valve.",
+        "One pipe size from the valve outlet to the exit. For a pipe with size changes, run each section from the exit backwards, using the upstream pressure of one as the outlet pressure of the next."
+      ],
+      "limitations": [
+        "Isothermal flow is the usual conservative simplification; an adiabatic (Fanno) calculation, mechanical/P-406, gives slightly lower back pressure.",
+        "The exit choking pressure uses the isothermal limit G·√(Z·R·T/M), which is √k times the adiabatic sonic value, so the Mach number shown at a choked exit is 1/√k.",
+        "Two-phase and flashing discharge are not covered.",
+        "Total back pressure for a balanced valve also includes the superimposed pressure; the capacity correction K_b comes from the valve maker."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Isothermal compressible flow in a pipe, solved backwards from the pipe exit",
+          "license_status": "own_derivation",
+          "note": "p_1² − p_2² = G²·(Z·R·T/M)·(f·L/D + ΣK + 2·ln(p_1/p_2)), the relation of mechanical/P-405, solved for the upstream pressure. The exit pressure cannot fall below G·√(Z·R·T/M), where the isothermal flow chokes; if the surroundings are at a lower pressure the exit stays at that value."
+        },
+        {
+          "title": "API Standard 521 and API Standard 520 Part II: discharge piping of pressure-relief valves",
+          "license_status": "method_cited",
+          "note": "Source of the practice of sizing tail pipes by isothermal flow working back from the outlet with the rated capacity of the valve, and of the customary limit on built-up back pressure of 10 % of set pressure for conventional valves at 10 % overpressure. Quoted from general knowledge of the standards, not read."
+        }
+      ],
+      "related": [
+        "mechanical/P-405",
+        "mechanical/P-901",
+        "mechanical/P-913",
+        "mechanical/P-915"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-914.yaml"
+      },
+      "group": "pressure-relief",
+      "slug": "p-914-relief-outlet-back-pressure",
+      "guidance": "Use this to check a relief valve tail pipe: it gives the back pressure the flow builds up at the valve outlet. Enter the valve's rated capacity, not the required load. Above 10 % of set pressure a conventional valve can chatter or lose capacity.",
+      "updated": "2026-12-15T11:16:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-914-V1"
     },
     {
       "id": "mechanical/P-915",
