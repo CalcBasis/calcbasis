@@ -1,6 +1,7 @@
 ---
 import { t, GITHUB_REPO, type Locale } from '../i18n';
 import ScopeIcon from './ScopeIcon.astro';
+import { calculations, groups, inGroup, groupUrl } from '../lib/catalog';
 
 interface Props { locale: Locale }
 const s = t(Astro.props.locale);
@@ -54,9 +55,13 @@ const letters = ['A', 'B', 'C', 'D', 'E'];
   <div class="section-head"><span class="num">02</span><h2>{s.scope.title}</h2></div>
   <ul class="cards">
     {s.scope.items.map((item) => (
-      <li><ScopeIcon name={item.icon} /><h3>{item.title}</h3><p>{item.text}</p></li>
+      <li>
+        <ScopeIcon name={item.icon} /><h3>{item.title}</h3><p>{item.text}</p>
+        {'group' in item && <p class="card-link"><a href={groupUrl('mechanical', item.group)}>{s.scope.link(inGroup('mechanical', item.group).length, groups[item.group].name)}</a></p>}
+      </li>
     ))}
   </ul>
+  <p class="after-cards"><a class="btn" href="/calculations/">{s.scope.all(calculations.length)}</a></p>
 </section>
 
 <section class="section split">

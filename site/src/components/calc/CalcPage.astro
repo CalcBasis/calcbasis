@@ -7,7 +7,7 @@ import { FIGURES } from '../../lib/figures';
 import { GITHUB_REPO } from '../../i18n';
 import {
   type Calculation, type Param, DOMAINS, groups, domainOf, shortId, generatedFor, groupUrl, calcUrl, byId,
-  tex, unit, num, quantity, plainSymbol, isOpen, rangeText, KIND, LICENSE, REVIEW, date, linkIds, firstSentence,
+  tex, unit, num, quantity, plainSymbol, isOpen, inGroup, hasPage, metaTitle, metaDescription, rangeText, KIND, LICENSE, date, linkIds, firstSentence,
 } from '../../lib/catalog';
 
 interface Props { calc: Calculation }
@@ -48,6 +48,11 @@ const sources = calc.sources ?? [];
 const v = calc.verification!;
 const kinds = Object.entries(v.by_kind).map(([k, n]) => `${n} ${KIND[k].toLowerCase()}`).join(', ');
 const related = calc.related.map(byId).filter((c): c is Calculation => !!c);
+// Previous and next calculation with a page in the same group, in catalog order.
+const siblings = inGroup(domain, calc.group).filter(hasPage);
+const at = siblings.findIndex((c) => c.id === calc.id);
+const prev = at > 0 ? siblings[at - 1] : undefined;
+const next = at < siblings.length - 1 ? siblings[at + 1] : undefined;
 const sym = (p: Param) => (p.symbol_latex ? tex(p.symbol_latex) : '');
 const showDefault = (d: unknown): string => (d && typeof d === 'object' && 'value' in d ? quantity(d as any) : typeof d === 'number' ? num(d) : String(d));
 const required = (p: Param) => (p.required ? 'Yes' : p.default !== undefined && p.default !== null ? `No, default ${showDefault(p.default)}` : 'No');
@@ -84,8 +89,8 @@ const sections = [
 ];
 const n = (key: string) => String(sections.findIndex((s) => s[0] === key) + 1).padStart(2, '0');
 
-const title = `${calc.name} (${id}) | CalcBasis`;
-const description = firstSentence(calc.summary);
+const title = metaTitle(calc);
+const description = metaDescription(calc);
 const graph = [
   {
     '@type': 'TechArticle',
@@ -113,7 +118,7 @@ const graph = [
   },
 ];
 ---
-<Base title={title} description={description} path={path} graph={graph} ogType="article">
+<Base title={title} description={description} path={path} graph={graph} ogType="article" modified={calc.updated}>
   <Crumbs items={[
     { name: 'Calculations', href: '/calculations/' },
     { name: DOMAINS[domain].name, href: `/calculations/${domain}/` },
@@ -123,7 +128,7 @@ const graph = [
   <div class="calc-meta">
     {open ? <span class="badge solid">Open source</span> : <span class="badge">Cloud · closed source</span>}
     <span class="badge">v{calc.version}</span>
-    <span class="review">{REVIEW[calc.review_status ?? ''] ?? calc.review_status}</span>
+    <a class="review" href={`${GITHUB_REPO}/issues/new/choose`}>Checked in the open · report a problem</a>
   </div>
   <h1 class="calc-title">{calc.name}</h1>
   <p class="calc-lead" set:html={linkIds(calc.summary, domain)} />
@@ -368,6 +373,12 @@ const graph = [
         <h2><span class="n">{n('versions')}</span>Versions and errata</h2>
         <p class="measure">Available versions: {(calc.available_versions ?? []).join(', ')}. Confirmed errors in released calculations are listed in the <a href="/errata/">errata log</a>. Found a problem? <a href={`${GITHUB_REPO}/issues/new/choose`}>Report it on GitHub</a>.</p>
       </section>
+
+      <nav class="pager" aria-label={`More in ${group.name}`}>
+        {prev ? <a href={calcUrl(prev)} rel="prev"><span class="label">Previous · {shortId(prev)}</span>{prev.name}</a> : <span />}
+        {next ? <a href={calcUrl(next)} rel="next" class="next"><span class="label">Next · {shortId(next)}</span>{next.name}</a> : <span />}
+        <a class="all" href={groupUrl(domain, calc.group)}>All {siblings.length} calculations in {group.name}</a>
+      </nav>
     </article>
 
     <aside class="calc-side">
@@ -375,7 +386,6 @@ const graph = [
         <div><dt>ID</dt><dd>{calc.id}</dd></div>
         <div><dt>Licence</dt><dd>{open ? 'AGPL-3.0' : 'Closed source'}</dd></div>
         <div><dt>Version</dt><dd>{calc.version}</dd></div>
-        <div><dt>Review</dt><dd>{calc.review_status === 'pending_engineering_review' ? 'Pending' : calc.review_status}</dd></div>
         <div><dt>Cases</dt><dd>{v.cases}</dd></div>
         <div><dt>Updated</dt><dd><time datetime={calc.updated}>{date(calc.updated)}</time></dd></div>
       </dl>

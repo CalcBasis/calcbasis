@@ -19,7 +19,7 @@ for (const c of open) {
   const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<annotation[\s\S]*?<\/annotation>/g, '').replace(/<[^>]+>/g, ' ');
   for (const bad of ['undefined', 'NaN', '[object Object]', 'katex-error']) if (text.includes(bad) || (bad === 'katex-error' && html.includes(bad))) problems.push(`${c.id}: page contains "${bad}"`);
   if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) problems.push(`${c.id}: page must have exactly one h1`);
-  if (!html.includes('Pending engineering review') && c.review_status === 'pending_engineering_review') problems.push(`${c.id}: review status is not shown`);
+  if (!html.includes('/issues/new/choose')) problems.push(`${c.id}: no link to report a problem`);
 }
 // Closed-source calculations: a read-only page built from the exported public description.
 const closed = JSON.parse(read('src/data/closed-catalog.json')).calculations.filter((c) => catalog.calculations.some((x) => x.id === c.id));

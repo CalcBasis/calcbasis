@@ -22,6 +22,8 @@ interface Props {
   /** schema.org nodes for this page. Replaces the home page's SoftwareSourceCode node. */
   graph?: Record<string, unknown>[];
   ogType?: 'website' | 'article';
+  /** ISO date of the last change to the page's content, for article pages. */
+  modified?: string;
 }
 
 const { locale = defaultLocale, path = '/' } = Astro.props;
@@ -101,6 +103,7 @@ const jsonLd = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="CalcBasis: engineering calculations an AI agent can show its work for." />
     <meta property="og:locale" content="en_US" />
+    {Astro.props.modified && <meta property="article:modified_time" content={Astro.props.modified} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />

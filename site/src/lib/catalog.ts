@@ -63,7 +63,7 @@ export const DOMAINS: Record<string, { name: string; intro: string; scope: strin
   mechanical: {
     name: 'Mechanical',
     intro:
-      'Calculations for mechanical design and manufacturing: threads and bolted joints, and welded joints. Each one states its formulas, where it applies, what it is based on and how it is verified.',
+      'Calculations for mechanical design and manufacturing: threads, bolted joints and welded joints, each with its formulas, limits, sources and verification cases.',
     scope: [
       'ISO metric and unified inch threads, tightening torque and preload, bolt stress and strength.',
       'Fillet and butt welds, weld groups, and welding procedure quantities such as preheat and heat input.',
@@ -137,9 +137,6 @@ export const KIND: Record<string, string> = {
 export const LICENSE: Record<string, string> = {
   method_cited: 'Method cited', own_derivation: 'Own derivation', public_domain: 'Public domain',
 };
-export const REVIEW: Record<string, string> = {
-  pending_engineering_review: 'Pending engineering review', reviewed: 'Reviewed by an engineer',
-};
 export function date(iso: string) {
   return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 }
@@ -168,4 +165,54 @@ export function plainSymbol(latex?: string): string {
     .replace(/\\mathrm\{([^}]*)\}/g, '$1')
     .replace(/\\([A-Za-z]+)/g, (_, n) => GREEK[n] ?? n)
     .replace(/[{}]/g, '');
+}
+
+/**
+ * Title for the browser tab and the search result: the calculation name, then the site name once.
+ * Google sets no length limit and shortens long title links itself, so the name is never cut here.
+ */
+export function metaTitle(c: Calculation): string {
+  return `${c.name} | CalcBasis`;
+}
+/**
+ * Meta description: what the calculation is, then what it returns, in at most about 160 characters.
+ * Whole sentences of the summary are used while they fit. A first sentence that is too long is cut
+ * where its list of results starts (the colon) or at the start of a clause, never inside a list or
+ * a bracket; if no such place exists it is cut at a word and marked with an ellipsis. A short
+ * result is completed with the names of the outputs.
+ */
+export function metaDescription(c: Calculation, max = 160): string {
+  const text = c.summary.replace(/\b[a-z]+\/([A-Z]-\d+(?:-[a-z]+)?)\b/g, '$1');
+  const sentences = text.split(/(?<=[.!?])\s+(?=[A-Z])/).map((x) => x.trim());
+  let out = '';
+  for (const sentence of sentences) {
+    if ((out ? out.length + 1 : 0) + sentence.length > max) break;
+    out = out ? `${out} ${sentence}` : sentence;
+  }
+  if (!out) {
+    const first = sentences[0];
+    const balanced = (h: string) => (h.match(/\(/g)?.length ?? 0) === (h.match(/\)/g)?.length ?? 0);
+    const colon = first.indexOf(':');
+    let cut = colon >= 40 && colon < max ? colon : -1;
+    if (cut < 0) for (const m of first.matchAll(/, (?=(?:with|for|from|by|in|including|using|which|where|when|plus|to|as|so|on)\b)/g)) if (m.index! >= 60 && m.index! < max && balanced(first.slice(0, m.index!))) cut = m.index!;
+    if (cut > 0) out = `${first.slice(0, cut).replace(/,?\s+(?:and|or)$/, '')}.`;
+    else {
+      let head = first.slice(0, first.lastIndexOf(' ', max - 2));
+      while (!balanced(head)) head = head.slice(0, head.lastIndexOf('(')).trimEnd();
+      out = `${head.replace(/[,;:\s]+$/, '')}…`;
+    }
+  }
+  // Short: say what comes back, using the output names.
+  const names = (c.outputs ?? []).map((o) => o.name.replace(/_/g, ' '));
+  if (out.length < 105 && names.length && !out.endsWith('…')) {
+    let list = '';
+    for (const [i, name] of names.entries()) {
+      const next = list ? `${list}, ${name}` : name;
+      if (out.length + ' Returns '.length + next.length + 1 > max) break;
+      list = next;
+      if (i === 5) break;
+    }
+    if (list) out = `${out} Returns ${list}.`;
+  }
+  return out;
 }

@@ -28,6 +28,16 @@ const description = 'Confirmed errors in released CalcBasis calculations, with t
     )}
   </section>
   <section class="list-section">
+    <h2 class="h-small">How this log works</h2>
+    <ul class="list">
+      <li>An entry is added when an error in a released calculation is confirmed: a wrong formula, constant, unit conversion, limit or source.</li>
+      <li>Each entry names the calculation, the affected versions, the version that fixes it, what was wrong, and the size and direction of the effect on results.</li>
+      <li>Every result carries the calculation version and a result hash, so a result computed with an affected version can be identified later.</li>
+      <li>Entries are never removed or rewritten. A correction to an entry is added as a new entry.</li>
+      <li>The same log is kept in the repository as <a href={`${GITHUB_REPO}/blob/main/ERRATA.md`}>ERRATA.md</a>; this page is built from it.</li>
+    </ul>
+  </section>
+  <section class="list-section">
     <h2 class="h-small">Report a problem</h2>
     <p class="measure">If a result, a formula, a limit or a source looks wrong, <a href={`${GITHUB_REPO}/issues/new/choose`}>open an issue on GitHub</a>. Reports are checked against the verification cases, and a confirmed error is fixed and listed here.</p>
   </section>
