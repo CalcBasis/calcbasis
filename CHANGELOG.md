@@ -50,6 +50,8 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/B-59` 1.0.1 · correction · Nine values of the joint types SV 4, SV 5 and SV 6 corrected after the whole table was compared with the one published in the FVA-Workbench help. Reason: The first release was entered from memory. For l_A/h of 0.2 and above, some values of SV 4 to SV 6 differed from the published table by up to 0.04. Effect on results: SV 1 to SV 3 unchanged. SV 4 to SV 6 change only for l_A/h above 0.1: n moves by at most 0.04 (for example SV 6 at l_A/h 0.2, a_k/h 0.3: 0.11 instead of 0.07; SV 4 at l_A/h 0.2, a_k/h 0: 0.23 instead of 0.25). Erratum E-0002. ([#46](https://github.com/CalcBasis/calcbasis/pull/46))
 - `mechanical/P-101` 1.0.0 · added · First release. ([#47](https://github.com/CalcBasis/calcbasis/pull/47))
 - `mechanical/P-102` 1.0.0 · added · First release. ([#47](https://github.com/CalcBasis/calcbasis/pull/47))
+- `mechanical/P-103` 1.0.0 · added · First release.
+- `mechanical/P-104` 1.0.0 · added · First release.
 - `mechanical/P-105` 1.0.0 · added · First release. ([#47](https://github.com/CalcBasis/calcbasis/pull/47))
 - `mechanical/P-106` 1.0.0 · added · First release. ([#47](https://github.com/CalcBasis/calcbasis/pull/47))
 - `mechanical/P-107` 1.0.0 · added · First release. ([#62](https://github.com/CalcBasis/calcbasis/pull/62))

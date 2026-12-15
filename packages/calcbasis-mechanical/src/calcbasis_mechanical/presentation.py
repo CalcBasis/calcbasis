@@ -1474,6 +1474,33 @@ PIPING = {
             r"m = \pi\,(D - t)\,t\,\rho",
         ],
     },
+    "mechanical/P-103": {
+        "group": "pipe-data",
+        "slug": "p-103-en-pipe-dimensions",
+        "guidance": (
+            "Use this for European steel tube ordered by DN and wall thickness, such as DN 100 (114.3 mm) with "
+            "a 3.6 mm wall. It gives the bore and mass and tells you when the wall is not in the standard "
+            "series. For NPS and schedule use P-101; for any other diameter use P-105."
+        ),
+        "formulas_latex": [
+            r"\text{look-up of } D \text{ by DN}",
+            r"d = D - 2T",
+            r"m = \pi\,(D - T)\,T\,\rho",
+        ],
+    },
+    "mechanical/P-104": {
+        "group": "pipe-data",
+        "slug": "p-104-gb-pipe-dimensions",
+        "guidance": (
+            "Use this for Chinese steel pipe written as outside diameter times wall, such as 219 x 6. It gives "
+            "the bore, the theoretical mass and the usual DN. The wall is not checked against the standard. "
+            "For older series such as 57, 108 or 159 mm use P-105."
+        ),
+        "formulas_latex": [
+            r"d = D - 2S",
+            r"W = \pi\,(D - S)\,S\,\rho",
+        ],
+    },
     "mechanical/P-105": {
         "group": "pipe-data",
         "slug": "p-105-pipe-section-properties",

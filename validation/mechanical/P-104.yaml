@@ -1,0 +1,57 @@
+calculation: mechanical/P-104
+cases:
+  - id: P-104-V1
+    title: Pipe 219 x 6
+    kind: hand_calculation
+    source: >-
+      d = 219 - 12 = 207 mm. W = 0.0246615 x (219 - 6) x 6 = 31.52 kg/m, the theoretical mass usually quoted
+      for 219 x 6. DN 200.
+    inputs:
+      outside_diameter_series: "219"
+      wall_thickness: {value: 6, unit: mm}
+    expect:
+      warnings: [nominal_wall]
+      results:
+        inside_diameter: {value: 207, unit: mm, rel_tol: 1.0e-9}
+        mass_per_length: {value: 31.52, unit: kg/m, rel_tol: 1.0e-4}
+        dn: {value: 200, unit: "1", rel_tol: 1.0e-12}
+  - id: P-104-V2
+    title: Pipe 89 x 4.5
+    kind: hand_calculation
+    source: "d = 80 mm. W = 0.0246615 x 84.5 x 4.5 = 9.378 kg/m. DN 80."
+    inputs:
+      outside_diameter_series: "89"
+      wall_thickness: {value: 4.5, unit: mm}
+    expect:
+      warnings: [nominal_wall]
+      results:
+        inside_diameter: {value: 80, unit: mm, rel_tol: 1.0e-9}
+        mass_per_length: {value: 9.378, unit: kg/m, rel_tol: 1.0e-4}
+        dn: {value: 80, unit: "1", rel_tol: 1.0e-12}
+  - id: P-104-B1
+    title: Very thin wall on the largest size
+    kind: boundary
+    source: "610 x 5 has D/S = 122, above 100, so a note is given. W = 0.0246615 x 605 x 5 = 74.60 kg/m."
+    inputs:
+      outside_diameter_series: "610"
+      wall_thickness: {value: 5, unit: mm}
+    expect:
+      warnings: [unusual_wall, nominal_wall]
+      results:
+        mass_per_length: {value: 74.60, unit: kg/m, rel_tol: 1.0e-4}
+  - id: P-104-R1
+    title: Wall leaves no bore
+    kind: reject
+    source: "A 5 mm wall on a 10 mm tube leaves no bore."
+    inputs:
+      outside_diameter_series: "10"
+      wall_thickness: {value: 5, unit: mm}
+    expect_error: out_of_scope
+  - id: P-104-R2
+    title: Diameter outside the series
+    kind: reject
+    source: "159 mm is a series 2 diameter, not in this list."
+    inputs:
+      outside_diameter_series: "159"
+      wall_thickness: {value: 5, unit: mm}
+    expect_error: invalid_value
