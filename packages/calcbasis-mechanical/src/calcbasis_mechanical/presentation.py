@@ -2854,6 +2854,21 @@ PIPING = {
             r"P_S = \frac{P_F}{SF}",
         ],
     },
+    "mechanical/P-241": {
+        "group": "pressure-design",
+        "slug": "p-241-pressure-variation-allowance",
+        "guidance": (
+            "Use this when an upset, a relieving event or a start-up takes a process line above its allowable "
+            "pressure for a short time, to see whether ASME B31.3 accepts it without raising the design "
+            "pressure. Take the allowable pressure at the temperature of the upset, and confirm the other "
+            "conditions listed in the note."
+        ),
+        "formulas_latex": [
+            r"\text{overpressure} = 100\left(\frac{P_v}{P_a} - 1\right)",
+            r"\text{permitted} = 33\,\% \ (t_e \le 10\ \mathrm{h},\ t_y \le 100\ \mathrm{h}),\quad 20\,\% \ (t_e \le 50\ \mathrm{h},\ t_y \le 500\ \mathrm{h})",
+            r"P_{\max} = P_a\left(1 + \frac{\text{permitted}}{100}\right)",
+        ],
+    },
     "mechanical/P-239": {
         "group": "pressure-design",
         "slug": "p-239-corrosion-remaining-life",
@@ -4466,6 +4481,20 @@ PIPING = {
             r"\text{Find } s:\ |q_l(s)| = q_{l,\mathrm{allow}} \ \text{or}\ \frac{|q_l(s)|}{\pi D_o} = q_{\mathrm{allow}}, \quad D_o = D + 2s",
             r"q_l = \frac{2\pi k\,(T_p - T_s)}{\ln(D_o/D)} = \pi D_o\,h\,(T_s - T_a)",
             r"h = h_c + h_r",
+        ],
+    },
+    "mechanical/P-806": {
+        "group": "insulation",
+        "slug": "p-806-economic-insulation-thickness",
+        "guidance": (
+            "Use this to choose an insulation thickness on cost: it balances the yearly cost of the heat lost "
+            "against the yearly charge on the installed insulation. Put all prices in one currency. The "
+            "minimum is flat, so round to a commercial thickness and check surface temperature separately."
+        ),
+        "formulas_latex": [
+            r"K_E = \frac{|q(s)|\,\tau\,c_E}{1000}",
+            r"K_I = b\left(c_V\,\frac{\pi\,(D_o^2 - D^2)}{4} + c_A\,\pi\,D_o\right),\quad D_o = D + 2s",
+            r"K(s) = K_E + K_I \rightarrow \min \ \text{at } s = s_{ec}",
         ],
     },
     "mechanical/P-807": {
