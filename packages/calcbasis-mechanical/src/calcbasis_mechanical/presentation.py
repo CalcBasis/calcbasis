@@ -464,6 +464,42 @@ CALCULATIONS = {
             r"C_3 = 0.897 \ \text{for } R_s \ge 1",
         ],
     },
+    "mechanical/B-28": {
+        "group": "bolted-joints",
+        "slug": "b-28-gb50017-bolt-capacity",
+        "guidance": (
+            "Use this for one ordinary bolt, or one high-strength bolt in a bearing-type connection, to the Chinese "
+            "steel design standard GB 50017: shear, bearing on the plates, tension and the combined check. Take "
+            "the design strengths from the tables of the standard and enter them. For friction-type high-strength "
+            "bolts use mechanical/B-29."
+        ),
+        "formulas_latex": [
+            r"N_v^b = n_v\, \frac{\pi d^2}{4}\, f_v^b \quad \text{(} A_e \text{ in place of } \pi d^2/4 "
+            r"\text{ when the threads are in the shear plane)}",
+            r"N_c^b = d\, \textstyle\sum t\; f_c^b",
+            r"N_t^b = A_e\, f_t^b",
+            r"\sqrt{\left(\frac{N_v}{N_v^b}\right)^2 + \left(\frac{N_t}{N_t^b}\right)^2} \le 1, \quad "
+            r"N_v \le N_c^b \ \text{(ordinary bolt)}, \quad N_v \le \frac{N_c^b}{1.2} \ "
+            r"\text{(bearing-type high-strength bolt)}",
+        ],
+    },
+    "mechanical/B-29": {
+        "group": "bolted-joints",
+        "slug": "b-29-gb50017-friction-bolts",
+        "guidance": (
+            "Use this for high-strength bolts in a friction-type connection to the Chinese steel design standard "
+            "GB 50017: shear carried by friction, tension and the combined check, per bolt and for the group. Take "
+            "the bolt pretension and the slip coefficient from the tables of the standard and enter them. For "
+            "ordinary and bearing-type bolts use mechanical/B-28."
+        ),
+        "formulas_latex": [
+            r"N_v^b = 0.9\, k\, n_f\, \mu\, P",
+            r"k = 1.0 \ \text{(standard holes)}, \quad 0.85 \ \text{(oversized)}, \quad 0.7 \ "
+            r"\text{(slot across the force)}, \quad 0.6 \ \text{(slot along the force)}",
+            r"N_t^b = 0.8\, P",
+            r"\frac{N_v}{N_v^b} + \frac{N_t}{N_t^b} \le 1",
+        ],
+    },
     "mechanical/B-30": {
         "group": "bolted-joints",
         "slug": "b-30-prying-action",
@@ -684,6 +720,23 @@ CALCULATIONS = {
             r"\text{single V: } A = g\, t + (t - c)^2 \tan\frac{\alpha}{2}",
             r"\text{double V: } A = g\, t + \frac{(t - c)^2}{2} \tan\frac{\alpha}{2}",
             r"V = A\, L\, k_{excess}, \quad m = \rho\, V",
+        ],
+    },
+    "mechanical/W-16": {
+        "group": "welds",
+        "slug": "w-16-gb50017-fillet-weld",
+        "guidance": (
+            "Use this to check a right-angle fillet weld to the Chinese steel design standard GB 50017 when the "
+            "force acts through the centroid of the welds: it combines the stress across and along the weld and "
+            "compares it with the design strength of the fillet weld, which you take from the standard. For an "
+            "eccentric load on a weld group, get the forces from mechanical/W-03 first."
+        ),
+        "formulas_latex": [
+            r"h_e = 0.7\, h_f",
+            r"\sigma_f = \frac{N}{h_e \sum l_w} \le \beta_f\, f_f^w, \quad \tau_f = \frac{V}{h_e \sum l_w} \le f_f^w",
+            r"\sqrt{\left(\frac{\sigma_f}{\beta_f}\right)^2 + \tau_f^2} \le f_f^w",
+            r"\beta_f = 1.22 \ \text{(static or indirect dynamic load)}, \quad \beta_f = 1.0 \ "
+            r"\text{(direct dynamic load)}",
         ],
     },
     "mechanical/W-30": {

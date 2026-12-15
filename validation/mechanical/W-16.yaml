@@ -1,0 +1,91 @@
+calculation: mechanical/W-16
+cases:
+  - id: W-16-V1
+    title: Two 200 mm welds, 8 mm leg, force across and along, static
+    kind: hand_calculation
+    source: >-
+      Hand calculation with the GB 50017 formulas. h_f = 8 mm: h_e = 5.6 mm. Two welds 200 mm long:
+      Σl_w = 2 × (200 − 16) = 368 mm; area 5.6 × 368 = 2 060.8 mm². N = 150 kN: σ_f = 72.7873 MPa;
+      V = 80 kN: τ_f = 38.8199 MPa. √((72.7873/1.22)² + 38.8199²) = 71.1794 MPa; f_f^w = 160 MPa: 0.444871.
+      Capacities alone: 1.22 × 160 × 2 060.8 = 402 268 N across, 160 × 2 060.8 = 329 728 N along.
+    inputs:
+      leg_size: {value: 8, unit: mm}
+      effective_length: {value: 368, unit: mm}
+      weld_strength: {value: 160, unit: MPa}
+      loading: static
+      transverse_force: {value: 150, unit: kN}
+      longitudinal_force: {value: 80, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        throat_thickness: {value: 5.6, unit: mm, rel_tol: 1.0e-9}
+        strength_factor: {value: 1.22, rel_tol: 1.0e-12}
+        normal_stress: {value: 72.7873, unit: MPa, rel_tol: 1.0e-5}
+        shear_stress: {value: 38.8199, unit: MPa, rel_tol: 1.0e-5}
+        equivalent_stress: {value: 71.1794, unit: MPa, rel_tol: 1.0e-5}
+        utilization: {value: 0.444871, rel_tol: 1.0e-5}
+        capacity_transverse: {value: 402268, unit: N, rel_tol: 1.0e-5}
+        capacity_longitudinal: {value: 329728, unit: N, rel_tol: 1.0e-9}
+  - id: W-16-V2
+    title: The same weld under direct dynamic load
+    kind: hand_calculation
+    source: >-
+      Hand calculation. β_f = 1.0: √(72.7873² + 38.8199²) = 82.4922 MPa; 82.4922/160 = 0.515576.
+    inputs:
+      leg_size: {value: 8, unit: mm}
+      effective_length: {value: 368, unit: mm}
+      weld_strength: {value: 160, unit: MPa}
+      loading: dynamic
+      transverse_force: {value: 150, unit: kN}
+      longitudinal_force: {value: 80, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        strength_factor: {value: 1.0, rel_tol: 1.0e-12}
+        equivalent_stress: {value: 82.4922, unit: MPa, rel_tol: 1.0e-5}
+        utilization: {value: 0.515576, rel_tol: 1.0e-5}
+  - id: W-16-V3
+    title: Side welds only
+    kind: hand_calculation
+    source: >-
+      Hand calculation. h_f = 6 mm, Σl_w = 300 mm: area 0.7 × 6 × 300 = 1 260 mm². V = 200 kN:
+      τ_f = 158.730 MPa; f_f^w = 200 MPa: 0.793651. Capacity along 200 × 1 260 = 252 000 N.
+    inputs:
+      leg_size: {value: 6, unit: mm}
+      effective_length: {value: 300, unit: mm}
+      weld_strength: {value: 200, unit: MPa}
+      loading: static
+      longitudinal_force: {value: 200, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        shear_stress: {value: 158.730, unit: MPa, rel_tol: 1.0e-5}
+        normal_stress: {value: 0, unit: MPa, abs_tol: 1.0e-12}
+        utilization: {value: 0.793651, rel_tol: 1.0e-5}
+        capacity_longitudinal: {value: 252000, unit: N, rel_tol: 1.0e-9}
+  - id: W-16-V4
+    title: Weld shorter than eight leg sizes
+    kind: boundary
+    source: >-
+      h_f = 10 mm, Σl_w = 60 mm, below 8 × 10 = 80 mm: short_weld warning. Area 7 × 60 = 420 mm²;
+      N = 50 kN: σ_f = 119.048 MPa; 119.048/1.22 = 97.5800 MPa; 97.5800/160 = 0.609875.
+    inputs:
+      leg_size: {value: 10, unit: mm}
+      effective_length: {value: 60, unit: mm}
+      weld_strength: {value: 160, unit: MPa}
+      loading: static
+      transverse_force: {value: 50, unit: kN}
+    expect:
+      warnings: [short_weld]
+      results:
+        equivalent_stress: {value: 97.5800, unit: MPa, rel_tol: 1.0e-5}
+        utilization: {value: 0.609875, rel_tol: 1.0e-5}
+  - id: W-16-V5
+    title: No force given
+    kind: reject
+    inputs:
+      leg_size: {value: 8, unit: mm}
+      effective_length: {value: 368, unit: mm}
+      weld_strength: {value: 160, unit: MPa}
+      loading: static
+    expect_error: missing_input

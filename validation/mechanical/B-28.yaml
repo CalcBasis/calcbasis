@@ -1,0 +1,104 @@
+calculation: mechanical/B-28
+cases:
+  - id: B-28-V1
+    title: M20 ordinary bolt in double shear with tension
+    kind: hand_calculation
+    source: >-
+      Hand calculation with the GB 50017 formulas. Design strengths as inputs (values typical of a grade 4.6
+      bolt in Q235 plates): f_v^b = 140, f_t^b = 170, f_c^b = 305 MPa. d = 20 mm, n_v = 2, Σt = 14 mm,
+      A_e = 245 mm². N_v^b = 2 × π × 20²/4 × 140 = 87 964.6 N; N_c^b = 20 × 14 × 305 = 85 400 N;
+      N_t^b = 245 × 170 = 41 650 N. N_v = 60 kN: 0.682093 (shear), 0.702576 (bearing). N_t = 25 kN: 0.600240.
+      Combined √(0.682093² + 0.600240²) = 0.908591.
+    inputs:
+      bolt_type: ordinary
+      bolt_diameter: {value: 20, unit: mm}
+      shear_planes: 2
+      bearing_thickness: {value: 14, unit: mm}
+      shear_strength: {value: 140, unit: MPa}
+      bearing_strength: {value: 305, unit: MPa}
+      tension_strength: {value: 170, unit: MPa}
+      effective_area: {value: 245, unit: mm**2}
+      shear_force: {value: 60, unit: kN}
+      tension_force: {value: 25, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        shear_capacity: {value: 87964.6, unit: N, rel_tol: 1.0e-6}
+        bearing_capacity: {value: 85400, unit: N, rel_tol: 1.0e-9}
+        shear_design_capacity: {value: 85400, unit: N, rel_tol: 1.0e-9}
+        tension_capacity: {value: 41650, unit: N, rel_tol: 1.0e-9}
+        shear_utilization: {value: 0.682093, rel_tol: 1.0e-5}
+        bearing_utilization: {value: 0.702576, rel_tol: 1.0e-5}
+        tension_utilization: {value: 0.600240, rel_tol: 1.0e-5}
+        combined_utilization: {value: 0.908591, rel_tol: 1.0e-5}
+  - id: B-28-V2
+    title: Bearing-type high-strength bolt with threads in the shear plane
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Inputs typical of a grade 10.9 bolt in Q235 plates: f_v^b = 310, f_t^b = 500,
+      f_c^b = 470 MPa. M20, A_e = 245 mm², single shear through the threads, Σt = 10 mm.
+      N_v^b = 245 × 310 = 75 950 N; N_c^b = 20 × 10 × 470 = 94 000 N; N_t^b = 245 × 500 = 122 500 N.
+      N_v = 50 kN, N_t = 60 kN: shear 0.658328; bearing with the 1.2 factor 50 000 × 1.2/94 000 = 0.638298;
+      tension 0.489796; combined 0.820546.
+    inputs:
+      bolt_type: high_strength_bearing
+      bolt_diameter: {value: 20, unit: mm}
+      bearing_thickness: {value: 10, unit: mm}
+      shear_strength: {value: 310, unit: MPa}
+      bearing_strength: {value: 470, unit: MPa}
+      tension_strength: {value: 500, unit: MPa}
+      effective_area: {value: 245, unit: mm**2}
+      shear_plane: threads
+      shear_force: {value: 50, unit: kN}
+      tension_force: {value: 60, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        shear_capacity: {value: 75950, unit: N, rel_tol: 1.0e-9}
+        bearing_capacity: {value: 94000, unit: N, rel_tol: 1.0e-9}
+        tension_capacity: {value: 122500, unit: N, rel_tol: 1.0e-9}
+        shear_utilization: {value: 0.658328, rel_tol: 1.0e-5}
+        bearing_utilization: {value: 0.638298, rel_tol: 1.0e-5}
+        tension_utilization: {value: 0.489796, rel_tol: 1.0e-5}
+        combined_utilization: {value: 0.820546, rel_tol: 1.0e-5}
+  - id: B-28-V3
+    title: Thin plate, bearing governs and is exceeded
+    kind: boundary
+    source: >-
+      M20 ordinary bolt, single shear, Σt = 6 mm: N_v^b = π × 100 × 140 = 43 982.3 N; N_c^b = 20 × 6 × 305 =
+      36 600 N (governs). N_v = 40 kN: shear 0.909457, bearing 1.09290, capacity_exceeded warning.
+    inputs:
+      bolt_type: ordinary
+      bolt_diameter: {value: 20, unit: mm}
+      bearing_thickness: {value: 6, unit: mm}
+      shear_strength: {value: 140, unit: MPa}
+      bearing_strength: {value: 305, unit: MPa}
+      shear_force: {value: 40, unit: kN}
+    expect:
+      warnings: [capacity_exceeded]
+      results:
+        shear_capacity: {value: 43982.3, unit: N, rel_tol: 1.0e-6}
+        shear_design_capacity: {value: 36600, unit: N, rel_tol: 1.0e-9}
+        shear_utilization: {value: 0.909457, rel_tol: 1.0e-5}
+        bearing_utilization: {value: 1.09290, rel_tol: 1.0e-5}
+  - id: B-28-V4
+    title: Tension asked for without the effective area
+    kind: reject
+    inputs:
+      bolt_type: ordinary
+      bolt_diameter: {value: 20, unit: mm}
+      bearing_thickness: {value: 14, unit: mm}
+      shear_strength: {value: 140, unit: MPa}
+      bearing_strength: {value: 305, unit: MPa}
+      tension_strength: {value: 170, unit: MPa}
+      tension_force: {value: 25, unit: kN}
+    expect_error: missing_input
+  - id: B-28-V5
+    title: Bolt type must be stated
+    kind: reject
+    inputs:
+      bolt_diameter: {value: 20, unit: mm}
+      bearing_thickness: {value: 14, unit: mm}
+      shear_strength: {value: 140, unit: MPa}
+      bearing_strength: {value: 305, unit: MPa}
+    expect_error: missing_input

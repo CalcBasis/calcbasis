@@ -13,4 +13,5 @@ from . import (  # noqa: F401
     w12_fillet_rules,
     w14_heat_input_cooling,
     w15_weld_metal,
+    w16_gb50017_fillet,
 )
