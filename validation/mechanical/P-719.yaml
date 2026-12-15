@@ -1,0 +1,68 @@
+calculation: mechanical/P-719
+cases:
+  - id: P-719-V1
+    title: Empty 610 mm pipe under 1.2 m of cover
+    kind: hand_calculation
+    source: >-
+      F_b = 1000 x 9.80665 x π/4 x 0.61² = 2865.96 N/m. Soil prism 9000 x 0.61 x 1.2 = 6588 N/m. Resisting
+      1400 + 6588 = 7988 N/m. SF = 7988/2865.96 = 2.7872. For SF 1.5: H_min = (1.5 x 2865.96 − 1400)/(9000 x 0.61)
+      = 0.52804 m; no added weight needed.
+    inputs:
+      outside_diameter: {value: 610, unit: mm}
+      pipe_weight_per_length: {value: 1400, unit: N/m}
+      cover_depth: {value: 1.2, unit: m}
+      submerged_soil_unit_weight: {value: 9, unit: kN/m**3}
+      required_safety_factor: {value: 1.5, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        safety_factor: {value: 2.78720, unit: "1", rel_tol: 1.0e-5}
+        buoyant_force: {value: 2865.96, unit: N/m, rel_tol: 1.0e-5}
+        resisting_force: {value: 7988, unit: N/m, rel_tol: 1.0e-9}
+        net_downward_force: {value: 5122.04, unit: N/m, rel_tol: 1.0e-5}
+        minimum_cover: {value: 0.528040, unit: m, rel_tol: 1.0e-5}
+        added_weight_needed: {value: 0, unit: N/m, abs_tol: 1.0e-9}
+  - id: P-719-V2
+    title: Cover just short of the required factor
+    kind: hand_calculation
+    source: >-
+      Same pipe under 0.5 m: soil 2745 N/m, SF = 4145/2865.96 = 1.44629, below 1.5. Added weight needed
+      1.5 x 2865.96 − 1400 − 2745 = 153.94 N/m.
+    inputs:
+      outside_diameter: {value: 610, unit: mm}
+      pipe_weight_per_length: {value: 1400, unit: N/m}
+      cover_depth: {value: 0.5, unit: m}
+      submerged_soil_unit_weight: {value: 9, unit: kN/m**3}
+      required_safety_factor: {value: 1.5, unit: "1"}
+    expect:
+      warnings: [below_required_safety_factor]
+      results:
+        safety_factor: {value: 1.44629, unit: "1", rel_tol: 1.0e-5}
+        added_weight_needed: {value: 153.941, unit: N/m, rel_tol: 1.0e-5}
+  - id: P-719-B1
+    title: Shallow cover, the pipe floats
+    kind: boundary
+    source: >-
+      0.1 m of cover: soil 549 N/m, resisting 1949 N/m against 2865.96 N/m of uplift. SF = 0.68005, net force
+      −916.96 N/m. The warning is expected.
+    inputs:
+      outside_diameter: {value: 610, unit: mm}
+      pipe_weight_per_length: {value: 1400, unit: N/m}
+      cover_depth: {value: 0.1, unit: m}
+      submerged_soil_unit_weight: {value: 9, unit: kN/m**3}
+    expect:
+      warnings: [pipe_floats]
+      results:
+        safety_factor: {value: 0.680051, unit: "1", rel_tol: 1.0e-5}
+        net_downward_force: {value: -916.961, unit: N/m, rel_tol: 1.0e-5}
+  - id: P-719-R1
+    title: Water density outside the supported range
+    kind: reject
+    source: 500 kg/m³ is not a liquid a pipe is buried in; the density is limited to 900 to 2200 kg/m³.
+    inputs:
+      outside_diameter: {value: 610, unit: mm}
+      pipe_weight_per_length: {value: 1400, unit: N/m}
+      cover_depth: {value: 1.2, unit: m}
+      submerged_soil_unit_weight: {value: 9, unit: kN/m**3}
+      water_density: {value: 500, unit: kg/m**3}
+    expect_error: out_of_scope
