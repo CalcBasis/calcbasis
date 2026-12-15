@@ -6,6 +6,9 @@ import { GITHUB_REPO } from '../../i18n';
 import { calculations, groups, DOMAINS, domains, groupsOf, inGroup, groupUrl, isOpen } from '../../lib/catalog';
 
 const open = calculations.filter(isOpen);
+// Search filter chips: one per ID prefix (B-, W-, P-, …) present in the catalog.
+const AREA_NAMES: Record<string, string> = { B: 'Bolted joints', W: 'Welds', P: 'Piping' };
+const areas = [...new Set(calculations.map((c) => c.id.split('/')[1][0]))];
 const cases = open.reduce((a, c) => a + (c.verification?.cases ?? 0), 0);
 const description = 'Every calculation CalcBasis offers, with its formulas, limits, sources and verification cases. Open-source and cloud-only calculations are both listed.';
 ---
@@ -20,6 +23,26 @@ const description = 'Every calculation CalcBasis offers, with its formulas, limi
     <li><b>{cases}</b><span>verification cases</span></li>
   </ul>
   <p class="measure soft after">Formulas, sources and verification cases are public so that anyone can check them. If something looks wrong, <a href={`${GITHUB_REPO}/issues/new/choose`}>report it on GitHub</a>; confirmed errors are fixed and listed in the <a href="/errata/">errata log</a>. Every change to a calculation is recorded in the <a href="/changelog/">changelog</a>.</p>
+  <section class="search" data-search id="search" aria-labelledby="search-label">
+    <form role="search" action="/calculations/" method="get">
+      <label id="search-label" for="q" class="search-label">Search calculations</label>
+      <div class="search-box">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+        <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="bolt preload, B31.3 wall thickness, Colebrook, W-10, 焊缝" aria-describedby="search-help" />
+        <kbd aria-hidden="true">/</kbd>
+      </div>
+      <p id="search-help" class="small">Searches names, IDs, symbols, standards and keywords. Spelling slips and partial words are fine.</p>
+      <div class="search-filters" hidden>
+        <div class="chips" data-areas role="group" aria-label="Area">
+          {['', ...areas].map((a) => <button type="button" class="chip" data-area={a} aria-pressed={a === '' ? 'true' : 'false'}>{a ? AREA_NAMES[a] ?? a : 'All'}<span data-count></span></button>)}
+        </div>
+        <label class="check"><input type="checkbox" data-open-only /> Open source only</label>
+      </div>
+    </form>
+    <p class="search-status" data-status role="status" aria-live="polite"></p>
+    <ol class="search-results" data-results hidden></ol>
+  </section>
+  <div data-catalog>
   <section class="list-section">
     <h2 class="h-small">How to read a calculation page</h2>
     <dl class="guide">
@@ -37,4 +60,8 @@ const description = 'Every calculation CalcBasis offers, with its formulas, limi
       <CalcTable items={inGroup(domain, g)} />
     </section>
   )))}
+  </div>
 </Base>
+<script>
+  import '../../scripts/calc-search';
+</script>
