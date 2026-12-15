@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 228,
+    "available": 230,
     "hosted": 24,
     "planned": 0
   },
@@ -24564,7 +24564,7 @@
       "group": "liquid-flow",
       "slug": "p-327-slurry-deposition-velocity",
       "guidance": "Use this to set the minimum velocity of a settling slurry line (sand, tailings, dredged material) so that solids do not settle into a bed. Read the Durand coefficient for the particle size and concentration, and design some margin above the result.",
-      "updated": "2026-12-15T14:47:05+00:00",
+      "updated": "2026-12-15T14:49:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -25439,6 +25439,176 @@
         }
       ],
       "featured_case": "P-332-V1"
+    },
+    {
+      "id": "mechanical/P-334",
+      "name": "Sprinkler flow and pressure from the K-factor",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Flow from a sprinkler or spray nozzle at a given pressure, Q = K·√p, or the pressure needed for a required flow, p = (Q/K)², where the required flow can be a design density times the coverage area. The starting point of a hydraulic calculation for a fire sprinkler system.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "k_factor",
+          "description": "K-factor of the sprinkler from the manufacturer. Common nominal values: K80 (5.6 US), K115 (8.0 US), K160 (11.2 US) in L/(min·bar^½); a US K in gpm/psi^½ can be entered with that unit.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "L/min/bar**0.5",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 10.0,
+            "soft_max": 500.0,
+            "unit": "L/min/bar**0.5",
+            "reason": "Sprinklers span about K20 to K400 in metric units."
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "pressure",
+          "description": "Gauge pressure at the sprinkler inlet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "flow",
+          "description": "Required flow from the sprinkler.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/min"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "design_density",
+          "description": "Design density (discharge per unit floor area) from the hazard classification.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm/min"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "coverage_area",
+          "description": "Floor area protected by the sprinkler (spacing along the branch x spacing between branches).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_s",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_{s}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "flow",
+          "description": "Flow from the sprinkler.",
+          "unit": "L/min",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "pressure",
+          "description": "Gauge pressure at the sprinkler.",
+          "unit": "bar",
+          "symbol": "p",
+          "symbol_latex": "p"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "required_flow",
+          "description": "Density x coverage area.",
+          "unit": "L/min",
+          "symbol": "Q_d",
+          "symbol_latex": "Q_{d}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Q = K·√p",
+          "latex": "Q = K\\,\\sqrt{p}"
+        },
+        {
+          "text": "p = (Q/K)²",
+          "latex": "p = \\left(\\frac{Q}{K}\\right)^2"
+        },
+        {
+          "text": "Q_d = d·A_s",
+          "latex": "Q_d = d\\,A_s"
+        }
+      ],
+      "assumptions": [
+        "The K-factor is constant over the working pressure range (orifice behaviour).",
+        "The pressure is the gauge pressure at the sprinkler inlet; the pipe losses up to it are calculated separately (Hazen-Williams, P-307)."
+      ],
+      "limitations": [
+        "Does not choose the hazard class, design density, design area or number of sprinklers; take those from the applicable standard.",
+        "The minimum pressure check uses one commonly quoted figure; listed sprinklers and standards can require more."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Discharge of a sprinkler or nozzle from its K-factor",
+          "license_status": "method_cited",
+          "note": "A sprinkler discharges like an orifice, Q = K·√p, with the K-factor stated by the manufacturer in L/(min·bar^½) or gpm/psi^½ (1 gpm/psi^½ = 14.4163 L/(min·bar^½)). Fire sprinkler standards such as NFPA 13 and EN 12845 use this relation with a design density over a design area; the flow needed at a sprinkler is the density times its coverage area. The minimum operating pressure of 7 psi (0.48 bar) used for the warning is the commonly quoted NFPA 13 figure, from memory; the standards' text was not read."
+        }
+      ],
+      "related": [
+        "mechanical/P-307",
+        "mechanical/P-314",
+        "mechanical/P-335"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-334.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-334-sprinkler-k-factor",
+      "guidance": "Use this at the start of a fire sprinkler hydraulic calculation: the flow a sprinkler gives at a pressure, or the pressure the most remote sprinkler needs to deliver the design density over its coverage area. Take the K-factor from the sprinkler's listing.",
+      "updated": "2026-12-15T14:51:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-334-V1"
     },
     {
       "id": "mechanical/P-335",
@@ -31026,6 +31196,263 @@
       "featured_case": "P-415-V1"
     },
     {
+      "id": "mechanical/P-417",
+      "name": "Steam main warm-up and running condensate load",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Condensate formed in a steam main while the pipe metal is heated from cold, m = M·c·(T_s − T_0)/h_fg, its average rate over the warm-up time, and the running condensate rate from the heat loss per metre. These are the loads used to size drain points and steam traps.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pipe_mass_per_length",
+          "description": "Mass of the pipe per metre, empty (from the pipe tables, P-101).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_p",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m"
+          },
+          "symbol_latex": "m_{p}"
+        },
+        {
+          "name": "length",
+          "description": "Length of the main drained by the trap.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "extra_mass",
+          "description": "Mass of flanges, valves and fittings in the length, heated with the pipe.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_f",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg"
+          },
+          "symbol_latex": "M_{f}"
+        },
+        {
+          "name": "metal_specific_heat",
+          "description": "Specific heat of the pipe metal.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "kJ/kg/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.3,
+            "soft_max": 0.7,
+            "unit": "kJ/kg/K",
+            "reason": "Steels are about 0.45 to 0.55 kJ/(kg·K) in this range."
+          },
+          "default": {
+            "value": 0.49,
+            "reason": "Typical carbon steel between 20 and 200 °C (from memory); stainless steel is about 0.50.",
+            "unit": "kJ/kg/K"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "initial_temperature",
+          "description": "Starting temperature of the metal (ambient for a cold start).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 400.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{0}"
+        },
+        {
+          "name": "steam_temperature",
+          "description": "Saturation temperature of the steam in the main.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 374.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{s}"
+        },
+        {
+          "name": "latent_heat",
+          "description": "Latent heat of the steam at the main pressure (steam tables). No default: it falls from 2257 kJ/kg at 1 atm to about 2000 kJ/kg at 10 bar(g).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_fg",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 1000.0,
+            "soft_max": 2500.0,
+            "unit": "kJ/kg",
+            "reason": "Saturated steam between about 0.1 and 100 bar."
+          },
+          "symbol_latex": "h_{fg}"
+        },
+        {
+          "name": "warm_up_time",
+          "description": "Time allowed to bring the main up to temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "heat_loss_per_length",
+          "description": "Running heat loss of the main per metre at steam temperature (P-801 or P-802).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "W/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "W/m"
+          },
+          "symbol_latex": "q"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "warm_up_condensate",
+          "description": "Condensate formed in heating the metal from T₀ to T_s.",
+          "unit": "kg",
+          "symbol": "m_w",
+          "symbol_latex": "m_{w}"
+        },
+        {
+          "name": "warm_up_condensate_rate",
+          "description": "Average condensate rate over the warm-up time.",
+          "unit": "kg/h",
+          "symbol": "ṁ_w",
+          "symbol_latex": "\\dot{m}_w"
+        },
+        {
+          "name": "running_condensate_rate",
+          "description": "Condensate rate from the heat loss once warm.",
+          "unit": "kg/h",
+          "symbol": "ṁ_r",
+          "symbol_latex": "\\dot{m}_r"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "metal_mass",
+          "description": "Total metal mass heated.",
+          "unit": "kg",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "warm_up_heat",
+          "description": "Heat taken up by the metal.",
+          "unit": "MJ",
+          "symbol": "Q_w",
+          "symbol_latex": "Q_{w}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M = m_p·L + M_f",
+          "latex": "M = m_p\\,L + M_f"
+        },
+        {
+          "text": "m_w = M·c·(T_s − T_0)/h_fg",
+          "latex": "m_w = \\frac{M\\,c\\,(T_s - T_0)}{h_{fg}}"
+        },
+        {
+          "text": "ṁ_w = m_w/t",
+          "latex": "\\dot{m}_w = \\frac{m_w}{t}"
+        },
+        {
+          "text": "ṁ_r = q·L/h_fg",
+          "latex": "\\dot{m}_r = \\frac{q\\,L}{h_{fg}}"
+        }
+      ],
+      "assumptions": [
+        "All the heat to warm the metal comes from condensing steam at the saturation temperature.",
+        "The metal ends at the steam temperature; the insulation's own heat capacity is neglected (add its mass to the extra mass with a scaled specific heat if it matters).",
+        "The condensate leaves saturated; no subcooling is credited."
+      ],
+      "limitations": [
+        "The warm-up rate is an average; the actual rate peaks at the start, when the metal is coldest. Trap manufacturers apply start-up margins to cover this; none is applied here.",
+        "During warm-up the heat loss is also present but smaller than in running; it is not added to the warm-up rate.",
+        "Does not size the trap or the drain pocket; it gives the load they must pass."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat balance on the pipe metal and the running heat loss",
+          "license_status": "own_derivation",
+          "note": "Warm-up: the steam that condenses gives up its latent heat to raise the metal from its starting temperature to the steam saturation temperature, m = M·c·(T_s − T_0)/h_fg, spread over the warm-up time. Running: the condensate rate equals the heat lost through the wall and insulation divided by h_fg. The same balance is the basis of steam-trap sizing guides from trap manufacturers; their tables and margins were not used. The default specific heat of carbon steel, 0.49 kJ/(kg·K), is a typical value from memory for the range 20 to 200 °C."
+        }
+      ],
+      "related": [
+        "mechanical/P-101",
+        "mechanical/P-801",
+        "mechanical/P-802",
+        "mechanical/P-414"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-417.yaml"
+      },
+      "group": "gas-steam-flow",
+      "slug": "p-417-steam-condensate-load",
+      "guidance": "Use this to find the condensate a steam main produces while it warms up from cold and once it is running, as the load for drain points and steam traps. Take the pipe mass from the pipe tables and the running heat loss from the bare or insulated pipe heat loss calculations.",
+      "updated": "2026-12-15T14:51:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-417-V1"
+    },
+    {
       "id": "mechanical/P-419",
       "name": "Gas vessel blowdown time",
       "version": "1.0.0",
@@ -31713,7 +32140,7 @@
       "group": "gas-steam-flow",
       "slug": "p-421-joule-thomson-cooling",
       "guidance": "Use this to estimate how cold a gas gets after a pressure-reducing valve, choke or leak: for hydrate and icing checks at gas regulating stations and for the minimum design temperature downstream. Give a Joule-Thomson coefficient for the gas from property data.",
-      "updated": "2026-12-15T14:47:05+00:00",
+      "updated": "2026-12-15T14:49:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
