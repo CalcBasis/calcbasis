@@ -92,6 +92,8 @@ def test_published_slugs_never_change():
         "mechanical/B-25": "b-25-eurocode-net-section",
         "mechanical/B-26": "b-26-aisc-tension-block-shear",
         "mechanical/B-27": "b-27-thread-stripping-nut-dilation",
+        "mechanical/B-28": "b-28-gb50017-bolt-capacity",
+        "mechanical/B-29": "b-29-gb50017-friction-bolts",
         "mechanical/B-30": "b-30-prying-action",
         "mechanical/B-31": "b-31-bolt-group-instantaneous-centre",
         "mechanical/W-01": "w-01-fillet-weld-throat",
@@ -108,6 +110,7 @@ def test_published_slugs_never_change():
         "mechanical/W-12": "w-12-fillet-weld-rules",
         "mechanical/W-14": "w-14-heat-input-cooling-time",
         "mechanical/W-15": "w-15-weld-metal-quantity",
+        "mechanical/W-16": "w-16-gb50017-fillet-weld",
         "mechanical/W-30": "w-30-weld-group-instantaneous-centre",
         "mechanical/W-31": "w-31-hot-spot-fatigue",
     }

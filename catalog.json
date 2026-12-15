@@ -17,7 +17,7 @@
     }
   },
   "counts": {
-    "available": 33,
+    "available": 36,
     "hosted": 13,
     "planned": 0
   },
@@ -1048,7 +1048,7 @@
       "group": "bolted-joints",
       "slug": "b-04-joint-stiffness-load-factor",
       "guidance": "Use this to find how an external axial load is shared between the bolt and the clamped parts: it returns the bolt stiffness, the stiffness of the clamped parts and the load factor. That load factor is an input of mechanical/B-05. It is part of the hosted service.",
-      "updated": "2026-12-15T04:42:38+00:00"
+      "updated": "2026-12-15T04:44:30+00:00"
     },
     {
       "id": "mechanical/B-05",
@@ -1311,7 +1311,7 @@
       "group": "bolted-joints",
       "slug": "b-06-separation-and-slip",
       "guidance": "Use this to check that a preloaded joint stays closed under the axial load and does not slip under the transverse load, using the lowest preload that can occur. It is part of the hosted service. For the lowest preload itself see mechanical/B-03.",
-      "updated": "2026-12-15T04:42:38+00:00"
+      "updated": "2026-12-15T04:44:30+00:00"
     },
     {
       "id": "mechanical/B-07",
@@ -1664,7 +1664,7 @@
       "group": "bolted-joints",
       "slug": "b-08-bolt-fatigue",
       "guidance": "Use this when the external load on a preloaded bolt varies in service: it compares the stress amplitude in the bolt with what the thread can endure. It is part of the hosted service. It needs the load factor from mechanical/B-04.",
-      "updated": "2026-12-15T04:42:38+00:00"
+      "updated": "2026-12-15T04:44:30+00:00"
     },
     {
       "id": "mechanical/B-09",
@@ -1682,7 +1682,7 @@
       "group": "bolted-joints",
       "slug": "b-09-bolt-group-loads",
       "guidance": "Use this to find the force on each bolt of a pattern under a load that does not pass through its centre, by the elastic method. Then check the most loaded bolt with mechanical/B-12, B-18 or B-19. It is part of the hosted service.",
-      "updated": "2026-12-15T04:42:38+00:00"
+      "updated": "2026-12-15T04:44:30+00:00"
     },
     {
       "id": "mechanical/B-10",
@@ -1829,7 +1829,7 @@
       "group": "bolted-joints",
       "slug": "b-11-hex-fastener-dimensions",
       "guidance": "Use this to look up the dimensions of a standard metric hexagon bolt, nut, washer and clearance hole for M3 to M36. The bearing diameter and hole diameter it returns are inputs of mechanical/B-04, B-14 and B-17. It is part of the hosted service. For thread geometry and stress area use mechanical/B-01.",
-      "updated": "2026-12-15T04:42:38+00:00"
+      "updated": "2026-12-15T04:44:30+00:00"
     },
     {
       "id": "mechanical/B-12",
@@ -2055,7 +2055,7 @@
       "group": "bolted-joints",
       "slug": "b-13-preload-loss-in-service",
       "guidance": "Use this to estimate how much preload a joint loses after tightening through embedding of the surfaces, and how it changes when bolt and parts warm up differently. It is part of the hosted service. Subtract the loss before checking clamping and slip.",
-      "updated": "2026-12-15T04:42:38+00:00"
+      "updated": "2026-12-15T04:44:30+00:00"
     },
     {
       "id": "mechanical/B-14",
@@ -2077,7 +2077,7 @@
       "group": "bolted-joints",
       "slug": "b-14-bolted-joint-check",
       "guidance": "Use this for a complete check of one concentrically loaded preloaded bolt in a single call: tightening, stiffness, working stress, clamping, fatigue and preload loss together. It is part of the hosted service. Use the single calculations when only one of these questions is open.",
-      "updated": "2026-12-15T04:42:38+00:00"
+      "updated": "2026-12-15T04:44:30+00:00"
     },
     {
       "id": "mechanical/B-15",
@@ -4561,7 +4561,7 @@
       "group": "bolted-joints",
       "slug": "b-25-eurocode-net-section",
       "guidance": "Use this for a plate or member in tension that is weakened by bolt holes, to Eurocode 3: it compares yielding of the gross section, fracture of the net section and block tearing of the bolt group, and returns the governing resistance. You supply the areas. Use it with mechanical/B-19 and B-21, which cover the bolt and the bearing at the holes.",
-      "updated": "2026-12-15T04:42:38+00:00",
+      "updated": "2026-12-15T04:44:30+00:00",
       "featured_case": "B-25-V1"
     },
     {
@@ -4827,7 +4827,7 @@
       "group": "bolted-joints",
       "slug": "b-26-aisc-tension-block-shear",
       "guidance": "Use this for a tension member or connecting plate at bolt holes to AISC 360, in LRFD or ASD: it compares tensile yielding, tensile rupture of the effective net section and block shear, and returns the governing strength. You supply the areas and the shear lag factor. Use it with mechanical/B-22 and B-23 for the bolts and the holes.",
-      "updated": "2026-12-15T04:42:38+00:00",
+      "updated": "2026-12-15T04:44:30+00:00",
       "featured_case": "B-26-V1"
     },
     {
@@ -5064,8 +5064,514 @@
       "group": "bolted-joints",
       "slug": "b-27-thread-stripping-nut-dilation",
       "guidance": "Use this after mechanical/B-07 when a nut or tapped hole must not strip and a realistic strength is needed: it applies the corrections for the nut widening under load and for thread bending, which usually lower the strip force. Give the two shear areas from B-07, the tensile strengths and the nut's width across flats. It was calibrated on steel bolts and nuts.",
-      "updated": "2026-12-15T04:42:38+00:00",
+      "updated": "2026-12-15T04:44:30+00:00",
       "featured_case": "B-27-V1"
+    },
+    {
+      "id": "mechanical/B-28",
+      "name": "Ordinary and bearing-type high-strength bolts (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design capacity of one bolt to the Chinese steel design standard GB 50017, for ordinary bolts and for high-strength bolts in bearing-type connections: shear, bearing on the plates, tension, and the combined shear and tension check. The design strengths of the bolt and of the plate in bearing come from the tables of the standard and are inputs. Friction-type high-strength bolts are in mechanical/B-29.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "bolt_type",
+          "description": "ordinary: ordinary bolt (grades A, B, C). high_strength_bearing: high-strength bolt in a bearing-type connection. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "ordinary",
+            "high_strength_bearing"
+          ]
+        },
+        {
+          "name": "bolt_diameter",
+          "description": "Nominal bolt diameter d.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "shear_planes",
+          "description": "Number of shear planes n_v.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 6.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Single shear, the lower capacity.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{v}"
+        },
+        {
+          "name": "bearing_thickness",
+          "description": "Smaller total thickness Σt of the plates that bear in one direction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Σt",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\mathrm{Σt}"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Design shear strength of the bolt f_v^b, from the standard.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_vb",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{vb}}"
+        },
+        {
+          "name": "bearing_strength",
+          "description": "Design bearing strength f_c^b for the plate steel and bolt type, from the standard.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_cb",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{cb}}"
+        },
+        {
+          "name": "tension_strength",
+          "description": "Design tensile strength of the bolt f_t^b. Needed with tension_force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_tb",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{tb}}"
+        },
+        {
+          "name": "effective_area",
+          "description": "Effective (tensile stress) area of the thread A_e. Needed for tension, and for shear when the threads are in the shear plane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_e",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{e}"
+        },
+        {
+          "name": "shear_plane",
+          "description": "shank: the shear capacity uses the nominal diameter. threads: the shear plane of a bearing-type high-strength bolt passes through the thread, so the effective area is used.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "shank",
+            "threads"
+          ],
+          "default": {
+            "value": "shank",
+            "reason": "GB 50017 uses the nominal diameter for the shear capacity; state threads when the shear plane of a bearing-type high-strength bolt is in the thread."
+          }
+        },
+        {
+          "name": "shear_force",
+          "description": "Design shear force on the bolt N_v.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_v",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "N_{v}"
+        },
+        {
+          "name": "tension_force",
+          "description": "Design tension in the bolt N_t.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_t",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "N_{t}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shear_design_capacity",
+          "description": "Lower of the shear and the bearing capacity.",
+          "unit": "N"
+        },
+        {
+          "name": "shear_capacity",
+          "description": "N_v^b.",
+          "unit": "N",
+          "symbol": "N_vb",
+          "symbol_latex": "N_{\\mathrm{vb}}"
+        },
+        {
+          "name": "bearing_capacity",
+          "description": "N_c^b.",
+          "unit": "N",
+          "symbol": "N_cb",
+          "symbol_latex": "N_{\\mathrm{cb}}"
+        },
+        {
+          "name": "tension_capacity",
+          "description": "N_t^b (when the effective area and tensile strength are given).",
+          "unit": "N",
+          "symbol": "N_tb",
+          "symbol_latex": "N_{\\mathrm{tb}}"
+        },
+        {
+          "name": "shear_utilization",
+          "description": "N_v / N_v^b.",
+          "unit": "1"
+        },
+        {
+          "name": "bearing_utilization",
+          "description": "N_v / N_c^b; N_v / (N_c^b / 1.2) for a bearing-type high-strength bolt that also carries tension.",
+          "unit": "1"
+        },
+        {
+          "name": "tension_utilization",
+          "description": "N_t / N_t^b.",
+          "unit": "1"
+        },
+        {
+          "name": "combined_utilization",
+          "description": "√((N_v/N_v^b)² + (N_t/N_t^b)²).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "N_vb = n_v · (π · d² / 4) · f_vb   (A_e in place of π·d²/4 when the threads are in the shear plane)",
+          "latex": "N_v^b = n_v\\, \\frac{\\pi d^2}{4}\\, f_v^b \\quad \\text{(} A_e \\text{ in place of } \\pi d^2/4 \\text{ when the threads are in the shear plane)}"
+        },
+        {
+          "text": "N_cb = d · Σt · f_cb",
+          "latex": "N_c^b = d\\, \\textstyle\\sum t\\; f_c^b"
+        },
+        {
+          "text": "N_tb = A_e · f_tb",
+          "latex": "N_t^b = A_e\\, f_t^b"
+        },
+        {
+          "text": "√((N_v / N_vb)² + (N_t / N_tb)²) ≤ 1;   N_v ≤ N_cb (ordinary bolt),   N_v ≤ N_cb / 1.2 (bearing-type high-strength bolt)",
+          "latex": "\\sqrt{\\left(\\frac{N_v}{N_v^b}\\right)^2 + \\left(\\frac{N_t}{N_t^b}\\right)^2} \\le 1, \\quad N_v \\le N_c^b \\ \\text{(ordinary bolt)}, \\quad N_v \\le \\frac{N_c^b}{1.2} \\ \\text{(bearing-type high-strength bolt)}"
+        }
+      ],
+      "assumptions": [
+        "The design strengths given already belong to the bolt grade, hole class and plate steel."
+      ],
+      "limitations": [
+        "The tables of design strengths are not built in.",
+        "The reduction for long joints (bolt rows longer than 15 hole diameters) is not applied.",
+        "Hole spacing, edge distances and the net section are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准), chapter 11: connections",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the People's Republic of China",
+          "year": 2017,
+          "note": "Design formulas for bolted and welded connections. Method cited; text and the tables of design strengths are not reproduced. Design strengths are inputs."
+        }
+      ],
+      "related": [
+        "mechanical/B-29",
+        "mechanical/B-19",
+        "mechanical/B-22",
+        "mechanical/B-01"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/B-28.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-28-gb50017-bolt-capacity",
+      "guidance": "Use this for one ordinary bolt, or one high-strength bolt in a bearing-type connection, to the Chinese steel design standard GB 50017: shear, bearing on the plates, tension and the combined check. Take the design strengths from the tables of the standard and enter them. For friction-type high-strength bolts use mechanical/B-29.",
+      "updated": "2026-12-15T04:54:51+00:00",
+      "featured_case": "B-28-V1"
+    },
+    {
+      "id": "mechanical/B-29",
+      "name": "Friction-type high-strength bolts (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design capacity of high-strength bolts in a friction-type connection to the Chinese steel design standard GB 50017: shear carried by friction, tension, and the linear combined check, per bolt and for a group of bolts that share the load equally. The bolt pretension P and the slip coefficient μ of the faying surfaces come from the tables of the standard and are inputs.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "bolt_pretension",
+          "description": "Design pretension P of one bolt, for its size and grade (8.8 or 10.9).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "slip_coefficient",
+          "description": "Slip coefficient μ of the faying surfaces for the surface treatment and steel grade. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "soft_min": 0.2,
+            "soft_max": 0.5,
+            "unit": "1",
+            "reason": "The standard gives values between about 0.25 and 0.45."
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "hole_type",
+          "description": "standard: standard holes. oversized: oversized round holes. slot_across: slotted holes with the force across the slot. slot_along: slotted holes with the force along the slot. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "standard",
+            "oversized",
+            "slot_across",
+            "slot_along"
+          ]
+        },
+        {
+          "name": "friction_planes",
+          "description": "Number of friction planes n_f.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 6.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "One friction plane, the lower capacity.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{f}"
+        },
+        {
+          "name": "bolts",
+          "description": "Number of bolts that share the load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Result for a single bolt.",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "shear_force",
+          "description": "Design shear force on the bolts given, in total.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_v",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "N_{v}"
+        },
+        {
+          "name": "tension_force",
+          "description": "Design tension on the bolts given, in total.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_t",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "N_{t}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shear_capacity",
+          "description": "Shear capacity of all bolts.",
+          "unit": "N"
+        },
+        {
+          "name": "shear_capacity_per_bolt",
+          "description": "N_v^b of one bolt.",
+          "unit": "N",
+          "symbol": "N_vb",
+          "symbol_latex": "N_{\\mathrm{vb}}"
+        },
+        {
+          "name": "tension_capacity_per_bolt",
+          "description": "N_t^b = 0.8 · P.",
+          "unit": "N",
+          "symbol": "N_tb",
+          "symbol_latex": "N_{\\mathrm{tb}}"
+        },
+        {
+          "name": "shear_utilization",
+          "description": "N_v / (n · N_v^b).",
+          "unit": "1"
+        },
+        {
+          "name": "tension_utilization",
+          "description": "N_t / (n · N_t^b).",
+          "unit": "1"
+        },
+        {
+          "name": "combined_utilization",
+          "description": "N_v/N_v^b + N_t/N_t^b.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "hole_factor",
+          "description": "Hole type factor k.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "N_vb = 0.9 · k · n_f · μ · P",
+          "latex": "N_v^b = 0.9\\, k\\, n_f\\, \\mu\\, P"
+        },
+        {
+          "text": "k = 1.0 (standard holes), 0.85 (oversized), 0.7 (slot across the force), 0.6 (slot along the force)",
+          "latex": "k = 1.0 \\ \\text{(standard holes)}, \\quad 0.85 \\ \\text{(oversized)}, \\quad 0.7 \\ \\text{(slot across the force)}, \\quad 0.6 \\ \\text{(slot along the force)}"
+        },
+        {
+          "text": "N_tb = 0.8 · P",
+          "latex": "N_t^b = 0.8\\, P"
+        },
+        {
+          "text": "N_v / N_vb + N_t / N_tb ≤ 1",
+          "latex": "\\frac{N_v}{N_v^b} + \\frac{N_t}{N_t^b} \\le 1"
+        }
+      ],
+      "assumptions": [
+        "All bolts are pretensioned to P and share shear and tension equally."
+      ],
+      "limitations": [
+        "The tables of pretension and slip coefficient are not built in.",
+        "The reduction for long joints is not applied.",
+        "The net section of the plates (with the allowance for force transferred ahead of the hole) is not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准), chapter 11: connections",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the People's Republic of China",
+          "year": 2017,
+          "note": "Design formulas for bolted and welded connections. Method cited; text and the tables of design strengths are not reproduced. Design strengths are inputs."
+        }
+      ],
+      "related": [
+        "mechanical/B-28",
+        "mechanical/B-19",
+        "mechanical/B-24"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/B-29.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-29-gb50017-friction-bolts",
+      "guidance": "Use this for high-strength bolts in a friction-type connection to the Chinese steel design standard GB 50017: shear carried by friction, tension and the combined check, per bolt and for the group. Take the bolt pretension and the slip coefficient from the tables of the standard and enter them. For ordinary and bearing-type bolts use mechanical/B-28.",
+      "updated": "2026-12-15T04:54:51+00:00",
+      "featured_case": "B-29-V1"
     },
     {
       "id": "mechanical/B-30",
@@ -5084,7 +5590,7 @@
       "group": "bolted-joints",
       "slug": "b-30-prying-action",
       "guidance": "Use this when bolts are loaded in tension through a flange that can bend, such as a T-stub hanger or an angle: it gives the extra bolt force from prying and the flange thickness needed. It is part of the hosted service. For the tension strength of the bolt itself use mechanical/B-19 or B-05.",
-      "updated": "2026-12-15T04:42:38+00:00"
+      "updated": "2026-12-15T04:44:30+00:00"
     },
     {
       "id": "mechanical/B-31",
@@ -5103,7 +5609,7 @@
       "group": "bolted-joints",
       "slug": "b-31-bolt-group-instantaneous-centre",
       "guidance": "Use this for the ultimate strength of a bolt group loaded in its plane by an eccentric force, as in structural steel design: it returns the coefficient C of the instantaneous-centre method. It is part of the hosted service. For the elastic bolt forces, slip-critical joints, fatigue or out-of-plane moments use mechanical/B-09.",
-      "updated": "2026-12-15T04:42:38+00:00"
+      "updated": "2026-12-15T04:44:30+00:00"
     },
     {
       "id": "mechanical/W-01",
@@ -7038,7 +7544,7 @@
       "group": "welds",
       "slug": "w-08-weld-fatigue-fat-class",
       "guidance": "Use this for a welded detail under a repeated load of constant range: it compares the stress range with the S-N curve of the detail's FAT class. It is part of the hosted service. For a load spectrum with several stress ranges use mechanical/W-09.",
-      "updated": "2026-12-15T04:42:38+00:00"
+      "updated": "2026-12-15T04:44:30+00:00"
     },
     {
       "id": "mechanical/W-09",
@@ -7056,7 +7562,7 @@
       "group": "welds",
       "slug": "w-09-weld-fatigue-spectrum",
       "guidance": "Use this when the stress range in a welded detail varies: it adds up the fatigue damage of a load spectrum by the Miner rule. It is part of the hosted service. For a single constant stress range mechanical/W-08 is enough.",
-      "updated": "2026-12-15T04:42:38+00:00"
+      "updated": "2026-12-15T04:44:30+00:00"
     },
     {
       "id": "mechanical/W-10",
@@ -8049,6 +8555,212 @@
       "featured_case": "W-15-V1"
     },
     {
+      "id": "mechanical/W-16",
+      "name": "Fillet weld check (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks a right-angle fillet weld to the Chinese steel design standard GB 50017: stress across the weld length (σ_f), stress along it (τ_f) and their combination, on the effective throat 0.7 · h_f, against the design strength of the fillet weld f_f^w. Welds loaded across their length under static load get the 1.22 increase. The design strength comes from the table of the standard and is an input (for example 160 MPa for E43 electrodes on Q235 steel).",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "leg_size",
+          "description": "Leg size h_f of the fillet weld.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{f}"
+        },
+        {
+          "name": "effective_length",
+          "description": "Total calculated length Σl_w of the welds that share the force: for each weld the actual length minus 2 · h_f.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{w}"
+        },
+        {
+          "name": "weld_strength",
+          "description": "Design strength of the fillet weld f_f^w, from the standard.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_fw",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 100.0,
+            "soft_max": 300.0,
+            "unit": "MPa",
+            "reason": "The standard gives values between 160 and about 240 MPa."
+          },
+          "symbol_latex": "f_{\\mathrm{fw}}"
+        },
+        {
+          "name": "loading",
+          "description": "static: static load, or dynamic load that is carried indirectly (β_f = 1.22). dynamic: the weld carries dynamic load directly (β_f = 1.0). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "static",
+            "dynamic"
+          ]
+        },
+        {
+          "name": "transverse_force",
+          "description": "Design force across the weld length, through the centroid of the welds.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "longitudinal_force",
+          "description": "Design force along the weld length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "V"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "equivalent_stress / weld_strength.",
+          "unit": "1"
+        },
+        {
+          "name": "equivalent_stress",
+          "description": "√((σ_f / β_f)² + τ_f²).",
+          "unit": "MPa"
+        },
+        {
+          "name": "normal_stress",
+          "description": "σ_f, from the force across the weld.",
+          "unit": "MPa",
+          "symbol": "σ_f",
+          "symbol_latex": "\\sigma_{f}"
+        },
+        {
+          "name": "shear_stress",
+          "description": "τ_f, from the force along the weld.",
+          "unit": "MPa",
+          "symbol": "τ_f",
+          "symbol_latex": "\\tau_{f}"
+        },
+        {
+          "name": "capacity_transverse",
+          "description": "Force across the weld that it can carry alone.",
+          "unit": "N"
+        },
+        {
+          "name": "capacity_longitudinal",
+          "description": "Force along the weld that it can carry alone.",
+          "unit": "N"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "throat_thickness",
+          "description": "Effective throat h_e = 0.7 · h_f.",
+          "unit": "mm",
+          "symbol": "h_e",
+          "symbol_latex": "h_{e}"
+        },
+        {
+          "name": "strength_factor",
+          "description": "β_f.",
+          "unit": "1",
+          "symbol": "β_f",
+          "symbol_latex": "\\beta_{f}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "h_e = 0.7 · h_f",
+          "latex": "h_e = 0.7\\, h_f"
+        },
+        {
+          "text": "σ_f = N / (h_e · Σl_w) ≤ β_f · f_fw;   τ_f = V / (h_e · Σl_w) ≤ f_fw",
+          "latex": "\\sigma_f = \\frac{N}{h_e \\sum l_w} \\le \\beta_f\\, f_f^w, \\quad \\tau_f = \\frac{V}{h_e \\sum l_w} \\le f_f^w"
+        },
+        {
+          "text": "√((σ_f / β_f)² + τ_f²) ≤ f_fw",
+          "latex": "\\sqrt{\\left(\\frac{\\sigma_f}{\\beta_f}\\right)^2 + \\tau_f^2} \\le f_f^w"
+        },
+        {
+          "text": "β_f = 1.22 (static or indirect dynamic load),   β_f = 1.0 (direct dynamic load)",
+          "latex": "\\beta_f = 1.22 \\ \\text{(static or indirect dynamic load)}, \\quad \\beta_f = 1.0 \\ \\text{(direct dynamic load)}"
+        }
+      ],
+      "assumptions": [
+        "Right-angle fillet weld with no gap between the parts; the forces act through the centroid of the welds, so the stress is uniform."
+      ],
+      "limitations": [
+        "Skewed fillet welds and welds with a root gap above 1.5 mm have a smaller throat; not covered.",
+        "The reduction for lap welds longer than 60 leg sizes is not applied.",
+        "For weld groups with eccentric load get the forces per unit length from mechanical/W-03 first."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准), chapter 11: connections",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the People's Republic of China",
+          "year": 2017,
+          "note": "Design formulas for bolted and welded connections. Method cited; text and the tables of design strengths are not reproduced. Design strengths are inputs."
+        }
+      ],
+      "related": [
+        "mechanical/W-01",
+        "mechanical/W-03",
+        "mechanical/W-04",
+        "mechanical/W-11"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/W-16.yaml"
+      },
+      "group": "welds",
+      "slug": "w-16-gb50017-fillet-weld",
+      "guidance": "Use this to check a right-angle fillet weld to the Chinese steel design standard GB 50017 when the force acts through the centroid of the welds: it combines the stress across and along the weld and compares it with the design strength of the fillet weld, which you take from the standard. For an eccentric load on a weld group, get the forces from mechanical/W-03 first.",
+      "updated": "2026-12-15T04:54:51+00:00",
+      "featured_case": "W-16-V1"
+    },
+    {
       "id": "mechanical/W-30",
       "name": "Fillet weld group in eccentric shear, instantaneous-centre method",
       "tier": "cloud",
@@ -8065,7 +8777,7 @@
       "group": "welds",
       "slug": "w-30-weld-group-instantaneous-centre",
       "guidance": "Use this for the strength of a fillet weld group loaded in its plane by an eccentric force by the instantaneous-centre method of AISC 360, which gives more strength than the elastic method. It is part of the hosted service. For the elastic stress, out-of-plane bending or other design codes use mechanical/W-03.",
-      "updated": "2026-12-15T04:42:38+00:00"
+      "updated": "2026-12-15T04:44:30+00:00"
     },
     {
       "id": "mechanical/W-31",
@@ -8084,7 +8796,7 @@
       "group": "welds",
       "slug": "w-31-hot-spot-fatigue",
       "guidance": "Use this to check a weld toe for fatigue from finite element or strain gauge results when the detail has no clear nominal stress or no matching FAT class. It is part of the hosted service. When a nominal stress and a FAT class exist, mechanical/W-08 is simpler; for weld root failure use W-08 too.",
-      "updated": "2026-12-15T04:42:38+00:00"
+      "updated": "2026-12-15T04:44:30+00:00"
     }
   ]
 }
