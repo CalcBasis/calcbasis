@@ -90,7 +90,14 @@ def test_catalog_lists_closed_tier_calculations_without_details():
 def test_schema_2_fields_for_the_website():
     built = _catalog()
     assert built["schema_version"] == 2
-    assert set(built["groups"]) == {"bolted-joints", "welds", "pipe-data", "liquid-flow", "pressure-design"}
+    assert set(built["groups"]) == {
+        "bolted-joints",
+        "welds",
+        "pipe-data",
+        "liquid-flow",
+        "pressure-design",
+        "gas-steam-flow",
+    }
     entries = {e["id"]: e for e in built["calculations"]}
     slugs = [e["slug"] for e in entries.values()]
     assert len(set(slugs)) == len(slugs)
@@ -214,6 +221,11 @@ def test_published_slugs_never_change():
         "mechanical/P-337": "p-337-npsh-available",
         "mechanical/P-338": "p-338-pump-head-power",
         "mechanical/P-339": "p-339-pump-affinity-laws",
+        "mechanical/P-401": "p-401-gas-density-flow",
+        "mechanical/P-404": "p-404-speed-of-sound",
+        "mechanical/P-405": "p-405-isothermal-gas-flow",
+        "mechanical/P-408": "p-408-gas-nozzle-orifice-flow",
+        "mechanical/P-430": "p-430-erosional-velocity",
         "mechanical/P-301": "p-301-reynolds-number",
         "mechanical/P-302": "p-302-flow-velocity-diameter",
         "mechanical/P-303": "p-303-friction-factor",

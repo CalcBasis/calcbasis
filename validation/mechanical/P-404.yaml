@@ -1,0 +1,67 @@
+calculation: mechanical/P-404
+cases:
+  - id: P-404-P1
+    title: Speed of sound in air at 15 °C
+    kind: published
+    source: >-
+      The ISO 2533 / US Standard Atmosphere sea level speed of sound is 340.294 m/s at 288.15 K, with
+      k = 1.4 and M = 28.9644 g/mol. Critical pressure ratio for k = 1.4 is 0.5283 (NACA Report 1135, table of
+      isentropic flow, p/p_t at M = 1).
+    inputs:
+      temperature: {value: 15, unit: degC}
+      molar_mass: {value: 28.9644, unit: g/mol}
+      heat_capacity_ratio: 1.4
+    expect:
+      results:
+        speed_of_sound: {value: 340.294, unit: m/s, rel_tol: 1.0e-5}
+        critical_pressure_ratio: {value: 0.5283, unit: "1", rel_tol: 1.0e-4}
+  - id: P-404-V1
+    title: Methane at 20 °C
+    kind: hand_calculation
+    source: >-
+      c = sqrt(1.31 x 8.314463 x 293.15/0.016043) = sqrt(199,026) = 446.12 m/s.
+      r_c = (2/2.31)^(1.31/0.31) = 0.865801^4.22581 = 0.54393.
+    inputs:
+      temperature: {value: 20, unit: degC}
+      molar_mass: {value: 16.043, unit: g/mol}
+      heat_capacity_ratio: 1.31
+    expect:
+      results:
+        speed_of_sound: {value: 446.12, unit: m/s, rel_tol: 1.0e-4}
+        critical_pressure_ratio: {value: 0.54393, unit: "1", rel_tol: 1.0e-4}
+  - id: P-404-V2
+    title: Mach number of a fast air line
+    kind: hand_calculation
+    source: "c = sqrt(1.4 x 8.314463 x 288.15/0.0289647) = 340.30 m/s; Ma = 120/340.30 = 0.3526."
+    inputs:
+      temperature: {value: 15, unit: degC}
+      molar_mass: {value: 28.9647, unit: g/mol}
+      heat_capacity_ratio: 1.4
+      velocity: {value: 120, unit: m/s}
+    expect:
+      warnings: [compressible_flow]
+      results:
+        mach_number: {value: 0.3526, unit: "1", rel_tol: 1.0e-3}
+  - id: P-404-B1
+    title: Monatomic gas, the highest heat capacity ratio
+    kind: boundary
+    source: >-
+      Helium at 0 °C, k = 5/3: c = sqrt(1.666667 x 8.314463 x 273.15/0.0040026) = sqrt(945,680) = 972.46 m/s.
+      r_c = (2/2.666667)^2.5 = 0.75^2.5 = 0.48714.
+    inputs:
+      temperature: {value: 0, unit: degC}
+      molar_mass: {value: 4.0026, unit: g/mol}
+      heat_capacity_ratio: 1.6666667
+    expect:
+      results:
+        speed_of_sound: {value: 972.46, unit: m/s, rel_tol: 1.0e-4}
+        critical_pressure_ratio: {value: 0.48714, unit: "1", rel_tol: 1.0e-4}
+  - id: P-404-R1
+    title: Heat capacity ratio of 1 or less
+    kind: reject
+    source: "k must be greater than 1 for any gas."
+    inputs:
+      temperature: {value: 15, unit: degC}
+      molar_mass: {value: 28.9647, unit: g/mol}
+      heat_capacity_ratio: 1.0
+    expect_error: out_of_scope

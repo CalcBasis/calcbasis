@@ -1,0 +1,61 @@
+calculation: mechanical/P-430
+cases:
+  - id: P-430-V1
+    title: Definition in US customary units
+    kind: hand_calculation
+    source: "At a mixture density of 1 lb/ft³ (16.018463 kg/m³) and C = 125, V_e = 125 ft/s = 38.1 m/s."
+    inputs:
+      density: {value: 1, unit: lb/ft**3}
+      c_factor: 125
+    expect:
+      results:
+        erosional_velocity: {value: 125, unit: ft/s, rel_tol: 1.0e-9}
+  - id: P-430-V2
+    title: Gas at 50 kg/m³, continuous service
+    kind: hand_calculation
+    source: >-
+      50 kg/m³ = 3.1214 lb/ft³; V_e = 100/sqrt(3.1214) = 56.601 ft/s = 17.252 m/s.
+      SI form: 1.22 x 100/sqrt(50) = 17.253 m/s.
+    inputs:
+      density: {value: 50, unit: kg/m**3}
+    expect:
+      results:
+        erosional_velocity: {value: 17.252, unit: m/s, rel_tol: 1.0e-4}
+  - id: P-430-V3
+    title: Minimum bore and actual velocity for a flow
+    kind: hand_calculation
+    source: >-
+      500 m³/h = 0.138889 m³/s. d_min = sqrt(4 x 0.138889/(π x 17.252)) = 0.10124 m = 101.24 mm.
+      In a 100 mm bore v = 0.138889/7.85398e-3 = 17.684 m/s, ratio 1.025, above the limit.
+    inputs:
+      density: {value: 50, unit: kg/m**3}
+      volumetric_flow: {value: 500, unit: m**3/h}
+      inside_diameter: {value: 100, unit: mm}
+    expect:
+      warnings: [above_erosional_velocity]
+      results:
+        minimum_inside_diameter: {value: 101.24, unit: mm, rel_tol: 1.0e-4}
+        velocity: {value: 17.684, unit: m/s, rel_tol: 1.0e-4}
+        velocity_ratio: {value: 1.025, unit: "1", rel_tol: 1.0e-4}
+  - id: P-430-B1
+    title: Liquid density with a high C factor
+    kind: boundary
+    source: "Water, 1000 kg/m³ = 62.428 lb/ft³, C = 200: V_e = 200/7.9011 = 25.313 ft/s = 7.715 m/s."
+    inputs:
+      density: {value: 1000, unit: kg/m**3}
+      c_factor: 200
+      velocity: {value: 3, unit: m/s}
+    expect:
+      warnings: [high_c_factor]
+      results:
+        erosional_velocity: {value: 7.715, unit: m/s, rel_tol: 2.0e-4}
+        velocity_ratio: {value: 0.3888, unit: "1", rel_tol: 1.0e-3}
+  - id: P-430-R1
+    title: Velocity and flow both given
+    kind: reject
+    source: "The actual velocity comes from one source only."
+    inputs:
+      density: {value: 50, unit: kg/m**3}
+      velocity: {value: 10, unit: m/s}
+      volumetric_flow: {value: 500, unit: m**3/h}
+    expect_error: invalid_value

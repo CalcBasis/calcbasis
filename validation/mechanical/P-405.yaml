@@ -1,0 +1,111 @@
+calculation: mechanical/P-405
+cases:
+  - id: P-405-V1
+    title: Air flow through 100 m of 2 inch pipe between 800 and 700 kPa
+    kind: hand_calculation
+    source: >-
+      Z·R·T/M = 8.314463 x 293.15/0.0289647 = 84,150.6 J/kg. With f = 0.019548 (Colebrook at the resulting
+      Re = 6.29e5, ε/d = 0.046/52.5): f·L/d = 0.019548 x 100/0.0525 = 37.234; 2·ln(800/700) = 0.26706.
+      G² = (6.4e11 - 4.9e11)/(84,150.6 x 37.501) = 47,532, G = 218.02 kg/(m²·s).
+      A = π/4 x 0.0525² = 2.16475e-3 m²; flow = 0.47196 kg/s. Outlet velocity = 218.02 x 84,150.6/700,000 = 26.21 m/s.
+    inputs:
+      inside_diameter: {value: 52.5, unit: mm}
+      length: {value: 100, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      inlet_pressure: {value: 800, unit: kPa}
+      temperature: {value: 20, unit: degC}
+      molar_mass: {value: 28.9647, unit: g/mol}
+      dynamic_viscosity: {value: 0.0182, unit: mPa*s}
+      outlet_pressure: {value: 700, unit: kPa}
+    expect:
+      results:
+        mass_flow: {value: 0.47196, unit: kg/s, rel_tol: 2.0e-4}
+        outlet_velocity: {value: 26.21, unit: m/s, rel_tol: 5.0e-4}
+        friction_factor: {value: 0.019548, unit: "1", rel_tol: 1.0e-3}
+  - id: P-405-V2
+    title: The same line solved the other way round
+    kind: cross_check
+    source: "Giving the flow of P-405-V1, 0.4719576 kg/s, must return its outlet pressure of 700 kPa."
+    inputs:
+      inside_diameter: {value: 52.5, unit: mm}
+      length: {value: 100, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      inlet_pressure: {value: 800, unit: kPa}
+      temperature: {value: 20, unit: degC}
+      molar_mass: {value: 28.9647, unit: g/mol}
+      dynamic_viscosity: {value: 0.0182, unit: mPa*s}
+      mass_flow: {value: 0.4719576, unit: kg/s}
+    expect:
+      results:
+        outlet_pressure: {value: 700, unit: kPa, rel_tol: 1.0e-6}
+        pressure_drop: {value: 100, unit: kPa, rel_tol: 1.0e-5}
+  - id: P-405-V3
+    title: Small pressure drop agrees with Darcy-Weisbach
+    kind: cross_check
+    source: >-
+      At 0.05 kg/s the drop is 0.15 % of the inlet pressure. Darcy-Weisbach with the inlet density of
+      9.5068 kg/m³: v = 0.05/(9.5068 x 2.16475e-3) = 2.4296 m/s, Re = 66,627, f = 0.022777;
+      dp = 0.022777 x (100/0.0525) x 9.5068 x 2.4296²/2 = 1217.3 Pa. The isothermal result is 0.08 % higher.
+    inputs:
+      inside_diameter: {value: 52.5, unit: mm}
+      length: {value: 100, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      inlet_pressure: {value: 800, unit: kPa}
+      temperature: {value: 20, unit: degC}
+      molar_mass: {value: 28.9647, unit: g/mol}
+      dynamic_viscosity: {value: 0.0182, unit: mPa*s}
+      mass_flow: {value: 0.05, unit: kg/s}
+    expect:
+      warnings: [small_pressure_drop]
+      results:
+        pressure_drop: {value: 1.2173, unit: kPa, rel_tol: 2.0e-3}
+        incompressible_pressure_drop: {value: 1.2173, unit: kPa, rel_tol: 5.0e-4}
+  - id: P-405-B1
+    title: Frictionless limit with fittings only
+    kind: boundary
+    source: >-
+      Smooth, very short pipe (0.001 m) with ΣK = 10 between 500 and 300 kPa, air at 20 °C:
+      G² = (2.5e11 - 0.9e11)/(84,150.6 x (10 + 2·ln(5/3) + f·L/d)) with f·L/d about 0.0002 and 2·ln(5/3) = 1.02165:
+      G² = 1.6e11/(84,150.6 x 11.0219) = 172,508, G = 415.34 kg/(m²·s); flow = 415.34 x 7.85398e-3 = 3.2621 kg/s
+      on a 100 mm bore.
+    inputs:
+      inside_diameter: {value: 100, unit: mm}
+      length: {value: 0.001, unit: m}
+      roughness: {value: 0, unit: mm}
+      inlet_pressure: {value: 500, unit: kPa}
+      temperature: {value: 20, unit: degC}
+      molar_mass: {value: 28.9647, unit: g/mol}
+      dynamic_viscosity: {value: 0.0182, unit: mPa*s}
+      outlet_pressure: {value: 300, unit: kPa}
+      fittings_k: 10
+    expect:
+      results:
+        mass_flow: {value: 3.2621, unit: kg/s, rel_tol: 5.0e-4}
+  - id: P-405-R1
+    title: Flow above the choking limit
+    kind: reject
+    source: "5 kg/s through this 2 inch line from 800 kPa is more than ten times what the 700 kPa case passes; no outlet pressure satisfies the equation."
+    inputs:
+      inside_diameter: {value: 52.5, unit: mm}
+      length: {value: 100, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      inlet_pressure: {value: 800, unit: kPa}
+      temperature: {value: 20, unit: degC}
+      molar_mass: {value: 28.9647, unit: g/mol}
+      dynamic_viscosity: {value: 0.0182, unit: mPa*s}
+      mass_flow: {value: 5, unit: kg/s}
+    expect_error: out_of_scope
+  - id: P-405-R2
+    title: Outlet pressure not below inlet pressure
+    kind: reject
+    source: "Flow needs a pressure difference."
+    inputs:
+      inside_diameter: {value: 52.5, unit: mm}
+      length: {value: 100, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      inlet_pressure: {value: 800, unit: kPa}
+      temperature: {value: 20, unit: degC}
+      molar_mass: {value: 28.9647, unit: g/mol}
+      dynamic_viscosity: {value: 0.0182, unit: mPa*s}
+      outlet_pressure: {value: 800, unit: kPa}
+    expect_error: invalid_value

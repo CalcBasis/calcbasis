@@ -26,10 +26,14 @@
     "pressure-design": {
       "name": "Pressure design and testing",
       "description": "Wall thickness of pipe, bends and blanks for internal pressure, the pressure an existing wall allows, thick-wall stresses, and leak test pressures."
+    },
+    "gas-steam-flow": {
+      "name": "Gas and steam flow",
+      "description": "Gas density and flow conversion, speed of sound and choking, compressible pressure drop in pipes, flow through nozzles and orifices, and velocity limits."
     }
   },
   "counts": {
-    "available": 91,
+    "available": 96,
     "hosted": 24,
     "planned": 0
   },
@@ -15150,7 +15154,7 @@
             "hard_min_exclusive": false,
             "unit": "1"
           },
-          "symbol_latex": "\\mathrm{ΣK}"
+          "symbol_latex": "\\Sigma K"
         },
         {
           "name": "elevation_change",
@@ -15545,7 +15549,7 @@
       "group": "liquid-flow",
       "slug": "p-337-npsh-available",
       "guidance": "Use this to check that a pump will not cavitate. Give the vapour pressure of the liquid at pumping temperature, the height of the lowest liquid level above the pump (negative if the pump is above the liquid) and the friction loss of the suction line at the highest flow. Give the pump's NPSHr to get the margin. All pressures are absolute.",
-      "updated": "2026-12-15T07:33:27+00:00",
+      "updated": "2026-12-15T07:37:08+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -15755,7 +15759,7 @@
       "group": "liquid-flow",
       "slug": "p-338-pump-head-power",
       "guidance": "Use this to turn a required pressure rise into pump head (or the reverse) and to get the hydraulic power, the shaft power and the electrical power of a pump. Give the flow, the liquid density, the pump efficiency from the curve and either head or differential pressure. Efficiencies are fractions, not percentages.",
-      "updated": "2026-12-15T07:33:27+00:00",
+      "updated": "2026-12-15T07:37:08+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -15989,7 +15993,7 @@
       "group": "liquid-flow",
       "slug": "p-339-pump-affinity-laws",
       "guidance": "Use this to move a point of a pump curve to another speed (variable speed drive) or to a trimmed impeller. Give the known flow and head, and the two speeds, the two diameters or both. The result is the corresponding point on the new curve; the new operating point is where that curve crosses the system curve, which is at a different flow whenever the system has static head.",
-      "updated": "2026-12-15T07:33:27+00:00",
+      "updated": "2026-12-15T07:37:08+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -16006,6 +16010,1247 @@
         }
       ],
       "featured_case": "P-339-V1"
+    },
+    {
+      "id": "mechanical/P-401",
+      "name": "Gas density and flow at actual, standard and normal conditions",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Density of a gas from the real gas law, ρ = p·M/(Z·R·T), and conversion of a gas flow between actual volume flow at line conditions, volume flow at a stated reference condition (normal or standard cubic metres) and mass flow. The reference condition must be chosen; there is no default.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pressure",
+          "description": "Absolute pressure of the gas at flowing conditions (gauge pressure plus atmospheric pressure).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "temperature",
+          "description": "Gas temperature at flowing conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas (air 28.96, nitrogen 28.01, methane 16.04, steam 18.02, hydrogen 2.016, carbon dioxide 44.01 g/mol). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "compressibility_factor",
+          "description": "Compressibility factor Z at flowing conditions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.2,
+            "soft_max": 1.5,
+            "unit": "1",
+            "reason": "Z of common gases lies between about 0.2 and 1.5; check the value."
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal gas; within about 2 % for air and nitrogen up to 2 MPa at ambient temperature, but natural gas, carbon dioxide and steam near saturation need a real Z",
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "reference_conditions",
+          "description": "Reference temperature and absolute pressure of the standard or normal volume. Needed for standard_flow. No default: 'normal' is 0 °C in Europe, 'standard' is 15 °C, 20 °C or 60 °F depending on the industry, and the difference is up to 7 %.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "normal_0C_101.325kPa",
+            "standard_15C_101.325kPa",
+            "standard_20C_101.325kPa",
+            "standard_60F_14.696psia",
+            "standard_60F_14.73psia"
+          ]
+        },
+        {
+          "name": "actual_flow",
+          "description": "Volume flow at line pressure and temperature. Give at most one of the three flows.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "standard_flow",
+          "description": "Volume flow at the reference conditions (Nm³/h or Sm³/h).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_n",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{n}"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Mass flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ṁ",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "reference_compressibility_factor",
+          "description": "Compressibility factor at the reference conditions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z_n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.9,
+            "soft_max": 1.01,
+            "unit": "1",
+            "reason": "near atmospheric pressure Z is close to 1; check the value."
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "at atmospheric pressure Z is within 0.5 % of 1 for the common gases",
+            "unit": "1"
+          },
+          "symbol_latex": "Z_{n}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "density",
+          "description": "Gas density at line conditions.",
+          "unit": "kg/m**3",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "actual_flow",
+          "description": "Volume flow at line conditions, when a flow is given.",
+          "unit": "m**3/h",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "standard_flow",
+          "description": "Volume flow at the reference conditions, when a flow is given.",
+          "unit": "m**3/h",
+          "symbol": "Q_n",
+          "symbol_latex": "Q_{n}"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Mass flow, when a flow is given.",
+          "unit": "kg/s",
+          "symbol": "ṁ",
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "reference_density",
+          "description": "Gas density at the reference conditions.",
+          "unit": "kg/m**3",
+          "symbol": "ρ_n",
+          "symbol_latex": "\\rho_n"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "specific_gravity",
+          "description": "Molar mass relative to dry air (28.9647 g/mol).",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ρ = p·M/(Z·R·T)",
+          "latex": "\\rho = \\frac{p\\,M}{Z\\,R\\,T}"
+        },
+        {
+          "text": "ρ_n = p_n·M/(Z_n·R·T_n)",
+          "latex": "\\rho_n = \\frac{p_n\\,M}{Z_n\\,R\\,T_n}"
+        },
+        {
+          "text": "ṁ = ρ·Q = ρ_n·Q_n",
+          "latex": "\\dot{m} = \\rho\\,Q = \\rho_n\\,Q_n"
+        },
+        {
+          "text": "Q = Q_n·(p_n/p)·(T/T_n)·(Z/Z_n)",
+          "latex": "Q = Q_n\\,\\frac{p_n}{p}\\,\\frac{T}{T_n}\\,\\frac{Z}{Z_n}"
+        }
+      ],
+      "assumptions": [
+        "A single-phase gas of known molar mass; for a mixture use the mole-fraction average.",
+        "Pressures are absolute and temperatures are converted to kelvin."
+      ],
+      "limitations": [
+        "Z is an input; the calculation does not estimate it.",
+        "Wet gas: the reference volume is for the dry or wet basis the molar mass refers to."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Real gas equation of state, p·V = Z·n·R·T",
+          "license_status": "public_domain",
+          "note": "ρ = p·M/(Z·R·T) with R = 8.314462618 J/(mol·K) (exact, 2019 SI). Flow at reference conditions follows from conservation of mass. Elementary thermodynamics."
+        }
+      ],
+      "related": [
+        "mechanical/P-404",
+        "mechanical/P-405",
+        "mechanical/P-302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-401.yaml"
+      },
+      "group": "gas-steam-flow",
+      "slug": "p-401-gas-density-flow",
+      "guidance": "Use this for the density of a gas at line conditions and to convert a gas flow between actual m³/h, normal or standard m³/h and kg/s. Pressure is absolute. Choose the reference condition the standard flow was stated at; there is no default because 0 °C, 15 °C, 20 °C and 60 °F are all in use. Give a compressibility factor for natural gas, carbon dioxide or any gas at high pressure.",
+      "updated": "2026-12-15T07:40:06+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 56,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/56"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-401-V1"
+    },
+    {
+      "id": "mechanical/P-404",
+      "name": "Speed of sound, Mach number and critical pressure ratio of a gas",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Speed of sound in a gas, c = √(k·Z·R·T/M), the Mach number of a given velocity, and the critical pressure ratio (2/(k+1))^(k/(k−1)) below which flow through a nozzle, orifice or valve is choked.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "temperature",
+          "description": "Gas temperature at flowing conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas (air 28.96, nitrogen 28.01, methane 16.04, steam 18.02, hydrogen 2.016, carbon dioxide 44.01 g/mol). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "Ratio of specific heats k = cp/cv (isentropic exponent) at flowing conditions: about 1.40 for air, nitrogen and hydrogen, 1.31 for methane, 1.30 for steam and carbon dioxide. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.67,
+            "unit": "1",
+            "reason": "1.67 is the value of a monatomic ideal gas, the highest that occurs."
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "compressibility_factor",
+          "description": "Compressibility factor Z at flowing conditions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.2,
+            "soft_max": 1.5,
+            "unit": "1",
+            "reason": "Z of common gases lies between about 0.2 and 1.5; check the value."
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal gas; within about 2 % for air and nitrogen up to 2 MPa at ambient temperature, but natural gas, carbon dioxide and steam near saturation need a real Z",
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "velocity",
+          "description": "Gas velocity, to get the Mach number. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "speed_of_sound",
+          "description": "Speed of sound at the given temperature.",
+          "unit": "m/s",
+          "symbol": "c",
+          "symbol_latex": "c"
+        },
+        {
+          "name": "mach_number",
+          "description": "Velocity over speed of sound, when a velocity is given.",
+          "unit": "1",
+          "symbol": "Ma",
+          "symbol_latex": "\\mathrm{Ma}"
+        },
+        {
+          "name": "critical_pressure_ratio",
+          "description": "Throat pressure over upstream stagnation pressure at choking.",
+          "unit": "1",
+          "symbol": "r_c",
+          "symbol_latex": "r_{c}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "critical_temperature_ratio",
+          "description": "Throat temperature over upstream stagnation temperature at choking (absolute temperatures).",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "c = √(k·Z·R·T/M)",
+          "latex": "c = \\sqrt{\\frac{k\\,Z\\,R\\,T}{M}}"
+        },
+        {
+          "text": "Ma = v/c",
+          "latex": "\\mathrm{Ma} = \\frac{v}{c}"
+        },
+        {
+          "text": "r_c = (2/(k + 1))^(k/(k − 1))",
+          "latex": "r_c = \\left(\\frac{2}{k + 1}\\right)^{k/(k - 1)}"
+        }
+      ],
+      "assumptions": [
+        "Perfect gas with constant k; Z enters as a simple correction to the gas constant.",
+        "Single-phase gas; no droplets or solids."
+      ],
+      "limitations": [
+        "For real gases at high pressure the isentropic exponent differs from cp/cv; use the isentropic exponent there.",
+        "Steam near saturation and two-phase mixtures have much lower sonic velocities."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Isentropic relations of a perfect gas: speed of sound and critical (choking) pressure ratio",
+          "license_status": "public_domain",
+          "url": "https://ntrs.nasa.gov/citations/19930091059",
+          "note": "c = √(k·Z·R·T/M); p*/p_0 = (2/(k+1))^(k/(k−1)); T*/T_0 = 2/(k+1). Standard compressible flow results, for example NACA Report 1135, Equations, Tables, and Charts for Compressible Flow (1953)."
+        }
+      ],
+      "related": [
+        "mechanical/P-401",
+        "mechanical/P-408",
+        "mechanical/P-405"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-404.yaml"
+      },
+      "group": "gas-steam-flow",
+      "slug": "p-404-speed-of-sound",
+      "guidance": "Use this for the speed of sound in a gas, to see how close a line velocity is to sonic, and for the pressure ratio at which a valve, orifice or nozzle chokes. A Mach number above about 0.3 means an incompressible pressure-drop calculation is no longer good enough.",
+      "updated": "2026-12-15T07:40:06+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 56,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/56"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-404-V1"
+    },
+    {
+      "id": "mechanical/P-405",
+      "name": "Isothermal compressible gas flow in a pipe",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure drop or mass flow of a gas in a pipe at constant temperature, allowing for the expansion of the gas along the line: ṁ² = A²·(p_1² − p_2²)/((Z·R·T/M)·(f·L/d + ΣK + 2·ln(p_1/p_2))). Give the mass flow to get the outlet pressure, or the outlet pressure to get the flow. Flows above the limiting (choked) isothermal flow are refused.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "length",
+          "description": "Length of straight pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "roughness",
+          "description": "Absolute roughness of the pipe wall. No default: it depends on material and condition (mechanical/P-106; new commercial steel is 0.046 mm). Use 0 for a smooth pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "ε"
+        },
+        {
+          "name": "inlet_pressure",
+          "description": "Absolute pressure at the pipe inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "temperature",
+          "description": "Gas temperature at flowing conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas (air 28.96, nitrogen 28.01, methane 16.04, steam 18.02, hydrogen 2.016, carbon dioxide 44.01 g/mol). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "dynamic_viscosity",
+          "description": "Dynamic viscosity at flowing conditions. No default (mechanical/P-122 for water).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Mass flow of gas (mechanical/P-401 converts from standard volume flow). Give this to get the outlet pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ṁ",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "outlet_pressure",
+          "description": "Absolute pressure at the pipe outlet. Give this to get the flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{2}"
+        },
+        {
+          "name": "fittings_k",
+          "description": "Sum of the resistance coefficients K of fittings and valves, referred to this bore.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΣK",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "straight pipe without fittings",
+            "unit": "1"
+          },
+          "symbol_latex": "\\Sigma K"
+        },
+        {
+          "name": "compressibility_factor",
+          "description": "Compressibility factor Z at flowing conditions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.2,
+            "soft_max": 1.5,
+            "unit": "1",
+            "reason": "Z of common gases lies between about 0.2 and 1.5; check the value."
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal gas; within about 2 % for air and nitrogen up to 2 MPa at ambient temperature, but natural gas, carbon dioxide and steam near saturation need a real Z",
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "method",
+          "description": "Friction factor formula for turbulent flow: colebrook (implicit, solved by iteration), churchill (all regimes in one formula), swamee_jain, haaland or serghides (explicit approximations).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "colebrook",
+            "churchill",
+            "swamee_jain",
+            "haaland",
+            "serghides"
+          ],
+          "default": {
+            "value": "colebrook",
+            "reason": "the Colebrook equation is the one the Moody chart plots and the reference the explicit formulas approximate"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outlet_pressure",
+          "description": "Absolute outlet pressure, calculated or as given.",
+          "unit": "kPa",
+          "symbol": "p_2",
+          "symbol_latex": "p_{2}"
+        },
+        {
+          "name": "pressure_drop",
+          "description": "p_1 − p_2.",
+          "unit": "kPa",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Mass flow, calculated or as given.",
+          "unit": "kg/s",
+          "symbol": "ṁ",
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "outlet_velocity",
+          "description": "Velocity at the outlet, the highest in the line.",
+          "unit": "m/s",
+          "symbol": "v_2",
+          "symbol_latex": "v_{2}"
+        },
+        {
+          "name": "inlet_velocity",
+          "description": "Velocity at the inlet.",
+          "unit": "m/s",
+          "symbol": "v_1",
+          "symbol_latex": "v_{1}"
+        },
+        {
+          "name": "limiting_velocity_ratio",
+          "description": "Outlet velocity over the isothermal limiting velocity √(Z·R·T/M); 1 means choked.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "reynolds_number",
+          "description": "Reynolds number (constant along the line).",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "\\mathrm{Re}"
+        },
+        {
+          "name": "friction_factor",
+          "description": "Darcy friction factor.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "inlet_density",
+          "description": "Gas density at the inlet.",
+          "unit": "kg/m**3",
+          "symbol": "ρ_1",
+          "symbol_latex": "\\rho_1"
+        },
+        {
+          "name": "incompressible_pressure_drop",
+          "description": "Pressure drop if the gas kept its inlet density, for comparison.",
+          "unit": "kPa"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ṁ² = A²·(p_1² − p_2²)/((Z·R·T/M)·(f·L/d + ΣK + 2·ln(p_1/p_2)))",
+          "latex": "\\dot{m}^2 = \\frac{A^2\\,(p_1^2 - p_2^2)}{\\dfrac{Z\\,R\\,T}{M}\\left(f\\,\\dfrac{L}{d} + \\Sigma K + 2\\ln\\dfrac{p_1}{p_2}\\right)}"
+        },
+        {
+          "text": "Re = 4·ṁ/(π·d·μ)",
+          "latex": "Re = \\frac{4\\,\\dot{m}}{\\pi\\,d\\,\\mu}"
+        },
+        {
+          "text": "v_2 = ṁ·Z·R·T/(A·M·p_2)",
+          "latex": "v_2 = \\frac{\\dot{m}\\,Z\\,R\\,T}{A\\,M\\,p_2}"
+        },
+        {
+          "text": "v_2 ≤ √(Z·R·T/M)",
+          "latex": "v_2 \\le \\sqrt{\\frac{Z\\,R\\,T}{M}}"
+        }
+      ],
+      "assumptions": [
+        "Constant temperature, Z and viscosity along the line; horizontal pipe of constant bore.",
+        "Steady flow of a single-phase gas; the friction factor is constant because the Reynolds number is."
+      ],
+      "limitations": [
+        "Short, uninsulated or fast lines are closer to adiabatic than isothermal; the difference in pressure drop is small except near choking.",
+        "No elevation term; it is negligible for gases except in very tall risers.",
+        "Long transmission lines usually use the general flow equation with an average Z and efficiency factor."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Isothermal flow of a perfect gas in a pipe with friction (complete isothermal equation)",
+          "license_status": "method_cited",
+          "note": "ṁ² = A²·(p_1² − p_2²)/((Z·R·T/M)·(f·L/d + ΣK + 2·ln(p_1/p_2))), the integrated momentum equation at constant temperature; given in Crane Technical Paper 410 and in fluid mechanics texts. The maximum (limiting) flow is reached when the outlet velocity equals √(Z·R·T/M)."
+        },
+        {
+          "title": "Colebrook, C. F., Turbulent flow in pipes, with particular reference to the transition region between the smooth and rough pipe laws, J. Inst. Civil Engineers 11 (1939) 133–156",
+          "license_status": "method_cited",
+          "note": "The implicit equation 1/√f = −2·log10(ε/(3.7·d) + 2.51/(Re·√f))."
+        }
+      ],
+      "related": [
+        "mechanical/P-401",
+        "mechanical/P-404",
+        "mechanical/P-304",
+        "mechanical/P-303"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-405.yaml"
+      },
+      "group": "gas-steam-flow",
+      "slug": "p-405-isothermal-gas-flow",
+      "guidance": "Use this for the pressure drop of a gas line when the drop is more than about 10 % of the inlet pressure, or to find the flow a gas line passes between two pressures: compressed air, nitrogen, fuel gas, vent lines. Pressures are absolute. For smaller drops P-304 or P-320 with the gas density is enough. Flows beyond the choking limit are refused.",
+      "updated": "2026-12-15T07:40:06+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 56,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/56"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-405-V1"
+    },
+    {
+      "id": "mechanical/P-408",
+      "name": "Gas flow through a nozzle or orifice (subcritical and choked)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mass flow of a gas through a nozzle, orifice, leak or restriction from the isentropic flow equations with a discharge coefficient. The calculation finds whether the flow is subcritical or choked from the pressure ratio and uses the matching equation.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "throat_diameter",
+          "description": "Diameter of the nozzle throat or orifice bore.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{t}"
+        },
+        {
+          "name": "discharge_coefficient",
+          "description": "Discharge coefficient C_d: about 0.95 to 0.99 for a well-rounded nozzle, about 0.6 for a sharp-edged orifice at low pressure ratio, rising towards 0.85 when choked. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{d}"
+        },
+        {
+          "name": "upstream_pressure",
+          "description": "Absolute stagnation pressure upstream.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "downstream_pressure",
+          "description": "Absolute pressure downstream (back pressure).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{2}"
+        },
+        {
+          "name": "temperature",
+          "description": "Gas temperature at flowing conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas (air 28.96, nitrogen 28.01, methane 16.04, steam 18.02, hydrogen 2.016, carbon dioxide 44.01 g/mol). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "Ratio of specific heats k = cp/cv (isentropic exponent) at flowing conditions: about 1.40 for air, nitrogen and hydrogen, 1.31 for methane, 1.30 for steam and carbon dioxide. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.67,
+            "unit": "1",
+            "reason": "1.67 is the value of a monatomic ideal gas, the highest that occurs."
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "compressibility_factor",
+          "description": "Compressibility factor Z at flowing conditions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.2,
+            "soft_max": 1.5,
+            "unit": "1",
+            "reason": "Z of common gases lies between about 0.2 and 1.5; check the value."
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal gas; within about 2 % for air and nitrogen up to 2 MPa at ambient temperature, but natural gas, carbon dioxide and steam near saturation need a real Z",
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mass_flow",
+          "description": "Mass flow through the restriction.",
+          "unit": "kg/s",
+          "symbol": "ṁ",
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "choked",
+          "description": "1 if the flow is choked, 0 if subcritical.",
+          "unit": "1"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "p_2/p_1.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "critical_pressure_ratio",
+          "description": "Pressure ratio at which the flow chokes.",
+          "unit": "1",
+          "symbol": "r_c",
+          "symbol_latex": "r_{c}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "throat_pressure",
+          "description": "Absolute pressure at the throat.",
+          "unit": "kPa",
+          "symbol": "p_t",
+          "symbol_latex": "p_{t}"
+        },
+        {
+          "name": "throat_velocity",
+          "description": "Ideal velocity at the throat (sonic when choked).",
+          "unit": "m/s",
+          "symbol": "v_t",
+          "symbol_latex": "v_{t}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "r = p_2/p_1; r_c = (2/(k + 1))^(k/(k − 1))",
+          "latex": "r = \\frac{p_2}{p_1};\\quad r_c = \\left(\\frac{2}{k + 1}\\right)^{k/(k - 1)}"
+        },
+        {
+          "text": "ṁ = C_d·A·p_1·√((2·M/(Z·R·T_1))·(k/(k − 1))·(r^(2/k) − r^((k + 1)/k))) (r > r_c)",
+          "latex": "\\dot{m} = C_d\\,A\\,p_1\\sqrt{\\frac{2\\,M}{Z\\,R\\,T_1}\\,\\frac{k}{k - 1}\\left(r^{2/k} - r^{(k + 1)/k}\\right)} \\quad (r > r_c)"
+        },
+        {
+          "text": "ṁ = C_d·A·p_1·√(k·M/(Z·R·T_1))·(2/(k + 1))^((k + 1)/(2·(k − 1))) (r ≤ r_c)",
+          "latex": "\\dot{m} = C_d\\,A\\,p_1\\sqrt{\\frac{k\\,M}{Z\\,R\\,T_1}}\\left(\\frac{2}{k + 1}\\right)^{\\frac{k + 1}{2\\,(k - 1)}} \\quad (r \\le r_c)"
+        }
+      ],
+      "assumptions": [
+        "Perfect gas with constant k, isentropic up to the throat; all losses are in C_d.",
+        "The upstream velocity is negligible (throat much smaller than the pipe), so the upstream pressure and temperature are stagnation values."
+      ],
+      "limitations": [
+        "Not a flow-meter calculation: metering orifices follow ISO 5167 with its own discharge coefficient and expansibility factor.",
+        "A sharp-edged orifice does not choke cleanly; its flow keeps rising slowly below the critical ratio, which the constant C_d does not show.",
+        "Not for relief valve sizing (API 520 adds its own coefficients), flashing liquids or two-phase flow."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Isentropic mass flow of a perfect gas through a nozzle (Saint-Venant and Wantzel equation) with a discharge coefficient",
+          "license_status": "public_domain",
+          "note": "Subcritical: ṁ = C_d·A·p_1·√((2·M/(Z·R·T_1))·(k/(k−1))·(r^(2/k) − r^((k+1)/k))) with r = p_2/p_1. Choked (r at or below the critical ratio): ṁ = C_d·A·p_1·√(k·M/(Z·R·T_1))·(2/(k+1))^((k+1)/(2·(k−1))). Standard compressible flow results."
+        },
+        {
+          "title": "Isentropic relations of a perfect gas: speed of sound and critical (choking) pressure ratio",
+          "license_status": "public_domain",
+          "url": "https://ntrs.nasa.gov/citations/19930091059",
+          "note": "c = √(k·Z·R·T/M); p*/p_0 = (2/(k+1))^(k/(k−1)); T*/T_0 = 2/(k+1). Standard compressible flow results, for example NACA Report 1135, Equations, Tables, and Charts for Compressible Flow (1953)."
+        }
+      ],
+      "related": [
+        "mechanical/P-404",
+        "mechanical/P-401",
+        "mechanical/P-405"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-408.yaml"
+      },
+      "group": "gas-steam-flow",
+      "slug": "p-408-gas-nozzle-orifice-flow",
+      "guidance": "Use this for the gas flow through a nozzle, a restriction orifice, a small hole or a leak between two pressures. It decides between subcritical and choked flow itself. Pressures are absolute and the discharge coefficient must be given: near 1 for a rounded nozzle, about 0.6 for a sharp edge. It is not a flow-meter or relief-valve sizing calculation.",
+      "updated": "2026-12-15T07:40:06+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 56,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/56"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-408-V1"
+    },
+    {
+      "id": "mechanical/P-430",
+      "name": "Erosional velocity (API RP 14E)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Erosional velocity of a gas, liquid or two-phase stream by the API RP 14E relation V_e = C/√ρ_m, the velocity above which erosion of the pipe wall is expected. With a flow it also gives the smallest bore that keeps the velocity below it.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "density",
+          "description": "Density of the gas, liquid or gas-liquid mixture at flowing pressure and temperature. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_m",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_m"
+        },
+        {
+          "name": "c_factor",
+          "description": "Empirical constant C, in the US customary units of the original formula (ft/s·√(lb/ft³)).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 250.0,
+            "unit": "1",
+            "reason": "250 is the highest value the recommended practice mentions."
+          },
+          "default": {
+            "value": 100.0,
+            "reason": "100 is the API RP 14E value for continuous service with solids-free fluid; 125 for intermittent service",
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "velocity",
+          "description": "Actual velocity, to compare with the limit. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "volumetric_flow",
+          "description": "Total volume flow at flowing conditions, to get the minimum bore. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe; with volumetric_flow it gives the actual velocity. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "erosional_velocity",
+          "description": "Erosional velocity.",
+          "unit": "m/s",
+          "symbol": "V_e",
+          "symbol_latex": "V_{e}"
+        },
+        {
+          "name": "velocity_ratio",
+          "description": "Actual velocity over erosional velocity, when a velocity is known.",
+          "unit": "1"
+        },
+        {
+          "name": "minimum_inside_diameter",
+          "description": "Smallest bore that keeps the velocity at or below V_e, when a flow is given.",
+          "unit": "mm",
+          "symbol": "d_min",
+          "symbol_latex": "d_{\\min}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "velocity",
+          "description": "Actual velocity from flow and bore.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V_e = C/√ρ_m (V_e in ft/s, ρ_m in lb/ft³)",
+          "latex": "V_e = \\frac{C}{\\sqrt{\\rho_m}} \\quad (V_e\\ \\text{in ft/s},\\ \\rho_m\\ \\text{in lb/ft}^3)"
+        },
+        {
+          "text": "V_e = 1.22·C/√ρ_m (V_e in m/s, ρ_m in kg/m³)",
+          "latex": "V_e = \\frac{1.22\\,C}{\\sqrt{\\rho_m}} \\quad (V_e\\ \\text{in m/s},\\ \\rho_m\\ \\text{in kg/m}^3)"
+        },
+        {
+          "text": "d_min = √(4·Q/(π·V_e))",
+          "latex": "d_{\\min} = \\sqrt{\\frac{4\\,Q}{\\pi\\,V_e}}"
+        }
+      ],
+      "assumptions": [
+        "Solids-free fluid, or solids negligible; the C value accounts for service and material.",
+        "The mixture density of a two-phase stream is the no-slip density at flowing conditions."
+      ],
+      "limitations": [
+        "An empirical screening rule, widely seen as conservative for clean service and unsafe when sand is present; sand erosion needs a particle-impact model.",
+        "Says nothing about noise, vibration or pressure drop, which often limit velocity first.",
+        "C values quoted from memory of the recommended practice."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API RP 14E, Design and Installation of Offshore Production Platform Piping Systems, erosional velocity",
+          "license_status": "method_cited",
+          "note": "V_e = C/√ρ_m with V_e in ft/s and ρ_m in lb/ft³. For solids-free fluids C = 100 for continuous and 125 for intermittent service; 150 to 200 (continuous) and up to 250 (intermittent) are mentioned where corrosion is not expected or is controlled. Values quoted from memory, not read against the document."
+        }
+      ],
+      "related": [
+        "mechanical/P-302",
+        "mechanical/P-401",
+        "mechanical/P-405"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-430.yaml"
+      },
+      "group": "gas-steam-flow",
+      "slug": "p-430-erosional-velocity",
+      "guidance": "Use this as a screening limit on velocity in gas, liquid and two-phase production lines by the API RP 14E formula. Give the density of the stream at flowing conditions; for two-phase flow use the mixture density. It does not cover sand erosion, and for clean single-phase service noise and pressure drop usually govern before erosion does.",
+      "updated": "2026-12-15T07:40:06+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 56,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/56"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-430-V1"
     },
     {
       "id": "mechanical/W-01",

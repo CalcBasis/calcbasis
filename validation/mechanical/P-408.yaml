@@ -1,0 +1,94 @@
+calculation: mechanical/P-408
+cases:
+  - id: P-408-V1
+    title: Choked air flow through an ideal 10 mm nozzle from 700 kPa
+    kind: hand_calculation
+    source: >-
+      r = 101.325/700 = 0.1448, below r_c = 0.5283, so the flow is choked. A = 7.85398e-5 m².
+      sqrt(k·M/(R·T)) = sqrt(1.4/84,150.6) = 4.07885e-3 s/m; (2/2.4)^3 = 0.578704.
+      Flow = 7.85398e-5 x 700,000 x 4.07885e-3 x 0.578704 = 0.12977 kg/s.
+      Throat pressure = 0.5283 x 700 = 369.8 kPa; throat velocity = sqrt(1.4 x 287.06 x 244.29) = 313.3 m/s.
+    inputs:
+      throat_diameter: {value: 10, unit: mm}
+      discharge_coefficient: 1.0
+      upstream_pressure: {value: 700, unit: kPa}
+      downstream_pressure: {value: 101.325, unit: kPa}
+      temperature: {value: 20, unit: degC}
+      molar_mass: {value: 28.9647, unit: g/mol}
+      heat_capacity_ratio: 1.4
+    expect:
+      warnings: [choked_flow]
+      results:
+        mass_flow: {value: 0.12977, unit: kg/s, rel_tol: 1.0e-4}
+        choked: {value: 1, unit: "1", rel_tol: 1.0e-12}
+        throat_pressure: {value: 369.8, unit: kPa, rel_tol: 1.0e-4}
+        throat_velocity: {value: 313.3, unit: m/s, rel_tol: 1.0e-4}
+  - id: P-408-P1
+    title: Choked air flow per unit area, textbook constant
+    kind: published
+    source: >-
+      For air (k = 1.4, R = 287 J/(kg·K)) the choked mass flow is 0.0404 x A x p_0/sqrt(T_0) in SI units, a
+      constant given in compressible flow texts (for example White, Fluid Mechanics: 0.6847/sqrt(R)
+      = 0.0404). With A = 1 cm², p_0 = 1 MPa, T_0 = 300 K: 0.0404 x 1e-4 x 1e6/17.3205 = 0.23325 kg/s.
+      Constant quoted from memory.
+    inputs:
+      throat_diameter: {value: 11.283792, unit: mm}
+      discharge_coefficient: 1.0
+      upstream_pressure: {value: 1000, unit: kPa}
+      downstream_pressure: {value: 100, unit: kPa}
+      temperature: {value: 300, unit: kelvin}
+      molar_mass: {value: 28.9647, unit: g/mol}
+      heat_capacity_ratio: 1.4
+    expect:
+      warnings: [choked_flow]
+      results:
+        mass_flow: {value: 0.23325, unit: kg/s, rel_tol: 2.0e-3}
+  - id: P-408-V2
+    title: Subcritical flow from 700 to 600 kPa
+    kind: hand_calculation
+    source: >-
+      r = 0.857143. r^(2/k) = 0.802342, r^((k+1)/k) = 0.767766; difference 0.034576.
+      Flux = 700,000 x sqrt(2/84,150.6 x 3.5 x 0.034576) = 700,000 x 1.69593e-3 = 1187.1 kg/(m²·s);
+      flow = 1187.1 x 7.85398e-5 = 0.09323 kg/s.
+    inputs:
+      throat_diameter: {value: 10, unit: mm}
+      discharge_coefficient: 1.0
+      upstream_pressure: {value: 700, unit: kPa}
+      downstream_pressure: {value: 600, unit: kPa}
+      temperature: {value: 20, unit: degC}
+      molar_mass: {value: 28.9647, unit: g/mol}
+      heat_capacity_ratio: 1.4
+    expect:
+      results:
+        mass_flow: {value: 0.09323, unit: kg/s, rel_tol: 5.0e-4}
+        choked: {value: 0, unit: "1", abs_tol: 1.0e-12}
+  - id: P-408-B1
+    title: At the critical pressure ratio both equations agree
+    kind: boundary
+    source: >-
+      With p_2 = 0.5282818 x 700 = 369.797 kPa the subcritical equation gives the choked value of P-408-V1,
+      0.12977 kg/s; multiplied by C_d = 0.62 it is 0.080458 kg/s.
+    inputs:
+      throat_diameter: {value: 10, unit: mm}
+      discharge_coefficient: 0.62
+      upstream_pressure: {value: 700, unit: kPa}
+      downstream_pressure: {value: 369.8, unit: kPa}
+      temperature: {value: 20, unit: degC}
+      molar_mass: {value: 28.9647, unit: g/mol}
+      heat_capacity_ratio: 1.4
+    expect:
+      results:
+        mass_flow: {value: 0.080458, unit: kg/s, rel_tol: 1.0e-4}
+  - id: P-408-R1
+    title: Downstream pressure above upstream pressure
+    kind: reject
+    source: "No flow in the stated direction."
+    inputs:
+      throat_diameter: {value: 10, unit: mm}
+      discharge_coefficient: 1.0
+      upstream_pressure: {value: 700, unit: kPa}
+      downstream_pressure: {value: 800, unit: kPa}
+      temperature: {value: 20, unit: degC}
+      molar_mass: {value: 28.9647, unit: g/mol}
+      heat_capacity_ratio: 1.4
+    expect_error: invalid_value
