@@ -105,6 +105,9 @@ SYMBOLS = {
     "Δϖ": r"\Delta\varpi",
     "Fr_max": r"Fr_{max}",
     "p_at": r"p_{at}",
+    "Δp_choked": r"\Delta p_{\mathrm{choked}}",
+    "p_2/p_1": r"p_2/p_1",
+    "Re_D": r"Re_D",
     "N_2/N_1": r"N_2/N_1",
     "Q_BEP": r"Q_{BEP}",
     "ΔV": r"\Delta V",
@@ -1902,6 +1905,23 @@ PIPING = {
             r"Q = v\,A",
         ],
     },
+    "mechanical/P-315": {
+        "group": "liquid-flow",
+        "slug": "p-315-control-valve-liquid",
+        "guidance": (
+            "Use this to find the Kv or Cv a control valve needs at one operating point of a liquid service, "
+            "including the check for choked flow from cavitation or flashing. Give the valve and pipe sizes when "
+            "the valve is smaller than the line so the reducers are accounted for. Run it at minimum, normal "
+            "and maximum flow and choose a valve whose rated Kv comfortably exceeds the largest result."
+        ),
+        "formulas_latex": [
+            r"F_F = 0.96 - 0.28\sqrt{\frac{p_v}{p_c}}",
+            r"K_v = \frac{Q}{N_1\,F_P}\sqrt{\frac{\rho/\rho_0}{p_1 - p_2}}",
+            r"K_v = \frac{Q}{N_1\,F_{LP}}\sqrt{\frac{\rho/\rho_0}{p_1 - F_F\,p_v}}\quad\text{(choked)}",
+            r"F_P = \frac{1}{\sqrt{1 + \frac{\Sigma\zeta}{N_2}\left(\frac{K_v}{d^2}\right)^2}},\quad F_{LP} = \frac{F_L}{\sqrt{1 + \frac{F_L^2\,\zeta_1}{N_2}\left(\frac{K_v}{d^2}\right)^2}}",
+            r"\Delta p_{\mathrm{choked}} = \left(\frac{F_{LP}}{F_P}\right)^2\left(p_1 - F_F\,p_v\right)",
+        ],
+    },
     "mechanical/P-316": {
         "group": "liquid-flow",
         "slug": "p-316-restriction-orifice",
@@ -1916,6 +1936,21 @@ PIPING = {
             r"\Delta p = \frac{\rho}{2}\,(1 - \beta^4)\left(\frac{Q}{C\,A_o}\right)^2",
             r"\Delta\varpi = \Delta p\,\frac{\sqrt{1 - \beta^4\,(1 - C^2)} - C\,\beta^2}{\sqrt{1 - \beta^4\,(1 - C^2)} + C\,\beta^2}",
             r"K = \frac{\Delta\varpi}{\rho\,v^2/2}",
+        ],
+    },
+    "mechanical/P-317": {
+        "group": "liquid-flow",
+        "slug": "p-317-orifice-flow-meter",
+        "guidance": (
+            "Use this to turn the differential pressure read across a metering orifice plate into a liquid flow, "
+            "or to check the range of a plate before it is ordered. Choose the tapping arrangement that is "
+            "actually installed. For a plate used only to drop pressure, P-316 is simpler; for gases use P-413."
+        ),
+        "formulas_latex": [
+            r"q_m = \frac{C}{\sqrt{1 - \beta^4}}\,\frac{\pi}{4}\,d_o^2\,\sqrt{2\,\Delta p\,\rho}",
+            r"C = f(\beta,\ Re_D,\ \text{tappings})",
+            r"Re_D = \frac{4\,q_m}{\pi\,d\,\mu}",
+            r"\Delta\varpi = \Delta p\,\frac{\sqrt{1 - \beta^4\,(1 - C^2)} - C\,\beta^2}{\sqrt{1 - \beta^4\,(1 - C^2)} + C\,\beta^2}",
         ],
     },
     "mechanical/P-321": {
@@ -2165,6 +2200,22 @@ PIPING = {
             r"\text{Panhandle A: } C = 158.02,\ a = 1.0788,\ b = 0.8539,\ c = 0.5394,\ e = 2.6182",
             r"\text{Panhandle B: } C = 152.88,\ a = 1.02,\ b = 0.961,\ c = 0.51,\ e = 2.53",
             r"F = \frac{2}{\sqrt{f}}",
+        ],
+    },
+    "mechanical/P-413": {
+        "group": "gas-steam-flow",
+        "slug": "p-413-gas-orifice-flow",
+        "guidance": (
+            "Use this for gas, vapour or steam flow through a metering orifice plate, or through a restriction "
+            "orifice whose downstream pressure stays above about three quarters of the upstream pressure. Give "
+            "the absolute upstream pressure. For a restriction orifice at a larger drop, compare with the "
+            "critical flow from P-408."
+        ),
+        "formulas_latex": [
+            r"\rho_1 = \frac{p_1\,M}{Z\,R\,T}",
+            r"\varepsilon = 1 - \left(0.351 + 0.256\,\beta^4 + 0.93\,\beta^8\right)\left[1 - \left(\frac{p_2}{p_1}\right)^{1/k}\right]",
+            r"q_m = \frac{C}{\sqrt{1 - \beta^4}}\,\varepsilon\,\frac{\pi}{4}\,d_o^2\,\sqrt{2\,\Delta p\,\rho_1}",
+            r"\Delta\varpi = \Delta p\,\frac{\sqrt{1 - \beta^4\,(1 - C^2)} - C\,\beta^2}{\sqrt{1 - \beta^4\,(1 - C^2)} + C\,\beta^2}",
         ],
     },
     "mechanical/P-423": {

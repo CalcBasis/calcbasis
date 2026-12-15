@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 144,
+    "available": 147,
     "hosted": 24,
     "planned": 0
   },
@@ -13830,7 +13830,7 @@
       "group": "pressure-design",
       "slug": "p-228-pneumatic-test-energy",
       "guidance": "Use this when a line or vessel is to be tested with air or nitrogen instead of water: it gives the energy stored in the gas, its TNT equivalent and the distances to keep people back. Split the system into smaller test sections if the energy is high. The site procedure and the governing code decide the actual exclusion zone.",
-      "updated": "2026-12-15T09:41:35+00:00",
+      "updated": "2026-12-15T09:45:38+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -16982,6 +16982,286 @@
       "featured_case": "P-314-V1"
     },
     {
+      "id": "mechanical/P-315",
+      "name": "Control valve sizing for liquids",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Required flow coefficient Kv (and Cv) of a control valve for a liquid in turbulent flow: Kv = Q/(N1·F_P)·√((ρ/ρ₀)/Δp), limited by choked flow when the pressure drop reaches (F_LP/F_P)²·(p₁ − F_F·p_v) with F_F = 0.96 − 0.28·√(p_v/p_c). Reducers on either side of a valve smaller than the line are covered by the piping geometry factor F_P and the combined factor F_LP.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "volumetric_flow",
+          "description": "Volumetric flow rate at flowing conditions (mechanical/P-302 converts from mass flow or velocity).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "inlet_pressure",
+          "description": "Absolute pressure at the valve inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "outlet_pressure",
+          "description": "Absolute pressure at the valve outlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{2}"
+        },
+        {
+          "name": "density",
+          "description": "Liquid density at inlet temperature. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "vapour_pressure",
+          "description": "Absolute vapour pressure of the liquid at inlet temperature (mechanical/P-122 for water). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_v",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{v}"
+        },
+        {
+          "name": "critical_pressure",
+          "description": "Absolute thermodynamic critical pressure of the liquid (water 22 064 kPa). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_c",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{c}"
+        },
+        {
+          "name": "pressure_recovery_factor",
+          "description": "Liquid pressure recovery factor F_L of the valve without fittings, from the valve maker at the sizing travel. Typical full-open values: globe about 0.9, butterfly and segmented ball about 0.6. No default: it decides when the flow chokes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "soft_min": 0.3,
+            "unit": "1",
+            "reason": "published F_L values lie between about 0.3 and 0.95."
+          },
+          "symbol_latex": "F_{L}"
+        },
+        {
+          "name": "valve_size",
+          "description": "Nominal valve size (inside diameter of the valve ends). Give it with both pipe diameters when the valve is smaller than the line.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "inlet_pipe_diameter",
+          "description": "Inside diameter of the upstream pipe.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{1}"
+        },
+        {
+          "name": "outlet_pipe_diameter",
+          "description": "Inside diameter of the downstream pipe.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{2}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "kv",
+          "description": "Required Kv (m³/h of water at 1 bar drop).",
+          "unit": "1",
+          "symbol": "K_v",
+          "symbol_latex": "K_{v}"
+        },
+        {
+          "name": "cv",
+          "description": "Required Cv (US gal/min of water at 1 psi drop), Kv/0.865.",
+          "unit": "1",
+          "symbol": "C_v",
+          "symbol_latex": "C_{v}"
+        },
+        {
+          "name": "choked_pressure_drop",
+          "description": "Pressure drop at which the flow chokes.",
+          "unit": "kPa",
+          "symbol": "Δp_choked",
+          "symbol_latex": "\\Delta p_{\\mathrm{choked}}"
+        },
+        {
+          "name": "critical_pressure_ratio_factor",
+          "description": "Liquid critical pressure ratio factor.",
+          "unit": "1",
+          "symbol": "F_F",
+          "symbol_latex": "F_{F}"
+        },
+        {
+          "name": "piping_geometry_factor",
+          "description": "Piping geometry factor (1 without reducers).",
+          "unit": "1",
+          "symbol": "F_P",
+          "symbol_latex": "F_{P}"
+        },
+        {
+          "name": "combined_recovery_factor",
+          "description": "Recovery factor with fittings (F_L without reducers).",
+          "unit": "1",
+          "symbol": "F_LP",
+          "symbol_latex": "F_{\\mathrm{LP}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "relative_capacity",
+          "description": "Kv/d² with d in mm, a measure of how large the capacity is for the size.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_F = 0.96 − 0.28·√(p_v/p_c)",
+          "latex": "F_F = 0.96 - 0.28\\sqrt{\\frac{p_v}{p_c}}"
+        },
+        {
+          "text": "Kv = Q/(N1·F_P)·√((ρ/ρ₀)/(p₁ − p₂)) (not choked)",
+          "latex": "K_v = \\frac{Q}{N_1\\,F_P}\\sqrt{\\frac{\\rho/\\rho_0}{p_1 - p_2}}"
+        },
+        {
+          "text": "Kv = Q/(N1·F_LP)·√((ρ/ρ₀)/(p₁ − F_F·p_v)) (choked)",
+          "latex": "K_v = \\frac{Q}{N_1\\,F_{LP}}\\sqrt{\\frac{\\rho/\\rho_0}{p_1 - F_F\\,p_v}}\\quad\\text{(choked)}"
+        },
+        {
+          "text": "F_P = 1/√(1 + Σζ/N2·(Kv/d²)²), F_LP = F_L/√(1 + F_L²·ζ₁/N2·(Kv/d²)²)",
+          "latex": "F_P = \\frac{1}{\\sqrt{1 + \\frac{\\Sigma\\zeta}{N_2}\\left(\\frac{K_v}{d^2}\\right)^2}},\\quad F_{LP} = \\frac{F_L}{\\sqrt{1 + \\frac{F_L^2\\,\\zeta_1}{N_2}\\left(\\frac{K_v}{d^2}\\right)^2}}"
+        },
+        {
+          "text": "Δp_choked = (F_LP/F_P)²·(p₁ − F_F·p_v)",
+          "latex": "\\Delta p_{\\mathrm{choked}} = \\left(\\frac{F_{LP}}{F_P}\\right)^2\\left(p_1 - F_F\\,p_v\\right)"
+        }
+      ],
+      "assumptions": [
+        "Newtonian liquid in fully turbulent flow through the valve (valve Reynolds number above 10 000), so the Reynolds number factor is 1.",
+        "Reducers are short concentric reducers directly on the valve; their loss coefficients are 0.5·(1 − (d/D₁)²)² at the inlet and (1 − (d/D₂)²)² at the outlet, plus the velocity-head terms.",
+        "The required Kv is the larger of the non-choked and choked values, which is the same test as comparing the pressure drop with the choked drop."
+      ],
+      "limitations": [
+        "Viscous or very low flows (laminar or transitional flow in the valve) need the Reynolds number factor F_R and are not covered.",
+        "This is the required Kv at one operating point. Selecting a valve also needs the maker's Kv against travel, the rangeability and the F_L at that travel.",
+        "No noise prediction and no cavitation index: a choked-flow warning is the only cavitation signal.",
+        "Gases and vapours need the expansion factor and the pressure differential ratio factor x_T and are not covered here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Sizing equations for control valves, incompressible turbulent flow (form of IEC 60534-2-1 / ISA-75.01.01)",
+          "license_status": "method_cited",
+          "url": "https://fluids.readthedocs.io/fluids.control_valve.html",
+          "note": "Kv = Q/(N1·F_P)·√((ρ/ρ₀)/Δp), with choked flow when Δp reaches (F_LP/F_P)²·(p₁ − F_F·p_v), F_F = 0.96 − 0.28·√(p_v/p_c), and the piping factors F_P and F_LP from the reducer loss coefficients. N1 = 0.1 and N2 = 0.0016 for Kv, m³/h, kPa and mm. Written from the equations as implemented in the open-source fluids library (MIT licence), whose documentation reproduces the standard's worked examples 1 and 2; those two examples are validation cases here. The standard itself was not read."
+        }
+      ],
+      "related": [
+        "mechanical/P-314",
+        "mechanical/P-316",
+        "mechanical/P-122",
+        "mechanical/P-322"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-315.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-315-control-valve-liquid",
+      "guidance": "Use this to find the Kv or Cv a control valve needs at one operating point of a liquid service, including the check for choked flow from cavitation or flashing. Give the valve and pipe sizes when the valve is smaller than the line so the reducers are accounted for. Run it at minimum, normal and maximum flow and choose a valve whose rated Kv comfortably exceeds the largest result.",
+      "updated": "2026-12-15T09:51:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-315-V1"
+    },
+    {
       "id": "mechanical/P-316",
       "name": "Restriction orifice for liquids",
       "version": "1.0.0",
@@ -17200,7 +17480,7 @@
       "group": "liquid-flow",
       "slug": "p-316-restriction-orifice",
       "guidance": "Use this to size a restriction orifice that takes a set pressure drop at a given liquid flow, or to find the drop of an existing plate: minimum-flow bypasses, flow balancing, pressure letdown. The result is the permanent loss, not the larger differential read across the plate. Check cavitation separately when the drop is a large part of the upstream pressure.",
-      "updated": "2026-12-15T09:41:35+00:00",
+      "updated": "2026-12-15T09:45:38+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -17217,6 +17497,222 @@
         }
       ],
       "featured_case": "P-316-V1"
+    },
+    {
+      "id": "mechanical/P-317",
+      "name": "Orifice plate flow meter (liquid)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Liquid flow through a square-edged concentric orifice plate from the measured differential pressure: q_m = C/√(1 − β⁴)·(π/4)·d_o²·√(2·Δp·ρ), with the discharge coefficient C from the Reader-Harris/Gallagher equation for corner, flange or D and D/2 tappings, iterated on the pipe Reynolds number. Also gives the permanent pressure loss.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "orifice_diameter",
+          "description": "Bore of the orifice at flowing temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "differential_pressure",
+          "description": "Differential pressure measured between the tappings.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "density",
+          "description": "Fluid density at flowing conditions. No default: it must match the fluid and temperature (mechanical/P-122 for water).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 400.0,
+            "soft_max": 2000.0,
+            "unit": "kg/m**3",
+            "reason": "common liquids lie between about 400 and 2000 kg/m³; for a gas this incompressible calculation holds only while the pressure drop is a small fraction of the absolute pressure."
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "dynamic_viscosity",
+          "description": "Dynamic viscosity at flowing conditions. No default (mechanical/P-122 for water).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "tappings",
+          "description": "Position of the pressure tappings: corner, flange (25.4 mm each side of the plate) or d_and_d2 (one pipe diameter upstream, half a diameter downstream). No default: the coefficient depends on it.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "corner",
+            "flange",
+            "d_and_d2"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "volumetric_flow",
+          "description": "Volumetric flow at flowing density.",
+          "unit": "m**3/h",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Mass flow.",
+          "unit": "kg/s",
+          "symbol": "ṁ",
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "discharge_coefficient",
+          "description": "Discharge coefficient at the solved Reynolds number.",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "permanent_pressure_loss",
+          "description": "Unrecovered pressure loss across the plate.",
+          "unit": "kPa",
+          "symbol": "Δϖ",
+          "symbol_latex": "\\Delta\\varpi"
+        },
+        {
+          "name": "beta_ratio",
+          "description": "Bore over pipe inside diameter.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "reynolds_number",
+          "description": "Reynolds number on the pipe bore.",
+          "unit": "1",
+          "symbol": "Re_D",
+          "symbol_latex": "Re_D"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "flow_coefficient",
+          "description": "C·E, with the velocity of approach factor E = 1/√(1 − β⁴).",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "q_m = C/√(1 − β⁴)·(π/4)·d_o²·√(2·Δp·ρ)",
+          "latex": "q_m = \\frac{C}{\\sqrt{1 - \\beta^4}}\\,\\frac{\\pi}{4}\\,d_o^2\\,\\sqrt{2\\,\\Delta p\\,\\rho}"
+        },
+        {
+          "text": "C = f(β, Re_D, tappings) (Reader-Harris/Gallagher)",
+          "latex": "C = f(\\beta,\\ Re_D,\\ \\text{tappings})"
+        },
+        {
+          "text": "Re_D = 4·q_m/(π·d·μ)",
+          "latex": "Re_D = \\frac{4\\,q_m}{\\pi\\,d\\,\\mu}"
+        },
+        {
+          "text": "Δϖ = Δp·(√(1 − β⁴·(1 − C²)) − C·β²)/(√(1 − β⁴·(1 − C²)) + C·β²)",
+          "latex": "\\Delta\\varpi = \\Delta p\\,\\frac{\\sqrt{1 - \\beta^4\\,(1 - C^2)} - C\\,\\beta^2}{\\sqrt{1 - \\beta^4\\,(1 - C^2)} + C\\,\\beta^2}"
+        }
+      ],
+      "assumptions": [
+        "Square-edged concentric plate, pipe running full, single-phase liquid, fully developed flow (the straight lengths the standard asks for are present).",
+        "Diameters are those at flowing temperature."
+      ],
+      "limitations": [
+        "Not for gases or steam: they need the expansibility factor (mechanical/P-413).",
+        "No measurement uncertainty is calculated.",
+        "Outside the listed limits of bore, pipe size, β and Reynolds number the coefficient is extrapolated; the calculation warns and still returns a value.",
+        "Not for conical-entrance, quarter-circle, eccentric or segmental plates."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Reader-Harris/Gallagher discharge coefficient equation for orifice plates (form of ISO 5167-2:2003)",
+          "license_status": "method_cited",
+          "url": "https://fluids.readthedocs.io/fluids.flow_meter.html",
+          "note": "C = 0.5961 + 0.0261·β² − 0.216·β⁸ + 0.000521·(10⁶·β/Re_D)^0.7 + (0.0188 + 0.0063·A)·β^3.5·(10⁶/Re_D)^0.3 + (0.043 + 0.080·e^(−10·L1) − 0.123·e^(−7·L1))·(1 − 0.11·A)·β⁴/(1 − β⁴) − 0.031·(M2′ − 0.8·M2′^1.1)·β^1.3, with A = (19000·β/Re_D)^0.8 and M2′ = 2·L2′/(1 − β), plus 0.011·(0.75 − β)·(2.8 − D/25.4) when D is below 71.12 mm. Written from the equation as given in the open-source fluids library (MIT licence) and compared with it number for number; the standard itself and its limits of use were not read, and the limits quoted here are those listed in the fluids documentation."
+        }
+      ],
+      "related": [
+        "mechanical/P-316",
+        "mechanical/P-413",
+        "mechanical/P-301",
+        "mechanical/P-335"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-317.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-317-orifice-flow-meter",
+      "guidance": "Use this to turn the differential pressure read across a metering orifice plate into a liquid flow, or to check the range of a plate before it is ordered. Choose the tapping arrangement that is actually installed. For a plate used only to drop pressure, P-316 is simpler; for gases use P-413.",
+      "updated": "2026-12-15T09:51:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-317-V1"
     },
     {
       "id": "mechanical/P-320",
@@ -18360,7 +18856,7 @@
       "group": "liquid-flow",
       "slug": "p-330-self-venting-flow",
       "guidance": "Use this for lines that drain by gravity with gas above the liquid: tank overflows, vessel drains, column side draws, condensate drains. A self-venting line runs partly full and lets gas pass back up, so it does not gulp or siphon. Give the flow to get the minimum bore, or add the bore to check an existing line.",
-      "updated": "2026-12-15T09:41:35+00:00",
+      "updated": "2026-12-15T09:45:38+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -21768,6 +22264,307 @@
         }
       ],
       "featured_case": "P-409-V1"
+    },
+    {
+      "id": "mechanical/P-413",
+      "name": "Orifice plate gas flow",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Gas or vapour flow through a square-edged orifice plate from the upstream pressure and the differential: q_m = C/√(1 − β⁴)·ε·(π/4)·d_o²·√(2·Δp·ρ₁). The discharge coefficient is the Reader-Harris/Gallagher equation and the expansibility factor is ε = 1 − (0.351 + 0.256·β⁴ + 0.93·β⁸)·(1 − (p₂/p₁)^(1/k)). Covers metering plates and restriction orifices at moderate pressure drop.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "orifice_diameter",
+          "description": "Bore of the orifice at flowing temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "upstream_pressure",
+          "description": "Absolute static pressure at the upstream tapping (gauge pressure plus atmospheric pressure).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "differential_pressure",
+          "description": "Differential pressure measured between the tappings.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "temperature",
+          "description": "Gas temperature at flowing conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas (air 28.96, nitrogen 28.01, methane 16.04, steam 18.02, hydrogen 2.016, carbon dioxide 44.01 g/mol). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "compressibility_factor",
+          "description": "Compressibility factor Z at flowing conditions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.2,
+            "soft_max": 1.5,
+            "unit": "1",
+            "reason": "Z of common gases lies between about 0.2 and 1.5; check the value."
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal gas; within about 2 % for air and nitrogen up to 2 MPa at ambient temperature, but natural gas, carbon dioxide and steam near saturation need a real Z",
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "Ratio of specific heats k = cp/cv (isentropic exponent) at flowing conditions: about 1.40 for air, nitrogen and hydrogen, 1.31 for methane, 1.30 for steam and carbon dioxide. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.67,
+            "unit": "1",
+            "reason": "1.67 is the value of a monatomic ideal gas, the highest that occurs."
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "dynamic_viscosity",
+          "description": "Dynamic viscosity of the gas at upstream conditions (air at 20 °C about 0.0182 mPa·s, methane 0.011, steam at 200 °C about 0.016). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "tappings",
+          "description": "Position of the pressure tappings: corner, flange (25.4 mm each side of the plate) or d_and_d2 (one pipe diameter upstream, half a diameter downstream). No default: the coefficient depends on it.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "corner",
+            "flange",
+            "d_and_d2"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mass_flow",
+          "description": "Mass flow.",
+          "unit": "kg/s",
+          "symbol": "ṁ",
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "expansibility_factor",
+          "description": "Expansibility factor.",
+          "unit": "1",
+          "symbol": "ε",
+          "symbol_latex": "ε"
+        },
+        {
+          "name": "discharge_coefficient",
+          "description": "Discharge coefficient at the solved Reynolds number.",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "upstream_density",
+          "description": "Gas density at the upstream tapping.",
+          "unit": "kg/m**3",
+          "symbol": "ρ_1",
+          "symbol_latex": "\\rho_1"
+        },
+        {
+          "name": "permanent_pressure_loss",
+          "description": "Unrecovered pressure loss across the plate.",
+          "unit": "kPa",
+          "symbol": "Δϖ",
+          "symbol_latex": "\\Delta\\varpi"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Downstream over upstream absolute pressure at the tappings.",
+          "unit": "1",
+          "symbol": "p_2/p_1",
+          "symbol_latex": "p_2/p_1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "beta_ratio",
+          "description": "Bore over pipe inside diameter.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "reynolds_number",
+          "description": "Reynolds number on the pipe bore.",
+          "unit": "1",
+          "symbol": "Re_D",
+          "symbol_latex": "Re_D"
+        },
+        {
+          "name": "upstream_volumetric_flow",
+          "description": "Volumetric flow at upstream conditions (mechanical/P-401 converts to standard conditions).",
+          "unit": "m**3/h",
+          "symbol": "Q_1",
+          "symbol_latex": "Q_{1}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ρ₁ = p₁·M/(Z·R·T)",
+          "latex": "\\rho_1 = \\frac{p_1\\,M}{Z\\,R\\,T}"
+        },
+        {
+          "text": "ε = 1 − (0.351 + 0.256·β⁴ + 0.93·β⁸)·(1 − (p₂/p₁)^(1/k))",
+          "latex": "\\varepsilon = 1 - \\left(0.351 + 0.256\\,\\beta^4 + 0.93\\,\\beta^8\\right)\\left[1 - \\left(\\frac{p_2}{p_1}\\right)^{1/k}\\right]"
+        },
+        {
+          "text": "q_m = C/√(1 − β⁴)·ε·(π/4)·d_o²·√(2·Δp·ρ₁)",
+          "latex": "q_m = \\frac{C}{\\sqrt{1 - \\beta^4}}\\,\\varepsilon\\,\\frac{\\pi}{4}\\,d_o^2\\,\\sqrt{2\\,\\Delta p\\,\\rho_1}"
+        },
+        {
+          "text": "Δϖ = Δp·(√(1 − β⁴·(1 − C²)) − C·β²)/(√(1 − β⁴·(1 − C²)) + C·β²)",
+          "latex": "\\Delta\\varpi = \\Delta p\\,\\frac{\\sqrt{1 - \\beta^4\\,(1 - C^2)} - C\\,\\beta^2}{\\sqrt{1 - \\beta^4\\,(1 - C^2)} + C\\,\\beta^2}"
+        }
+      ],
+      "assumptions": [
+        "Square-edged concentric plate, single-phase gas, fully developed flow in a full pipe.",
+        "Density from the gas law at upstream pressure and temperature with the given Z.",
+        "k is the isentropic exponent at upstream conditions."
+      ],
+      "limitations": [
+        "The expansibility equation is stated for p₂/p₁ of 0.75 and above; below that the calculation warns. Critical (choked) flow through nozzles and thick orifices is mechanical/P-408.",
+        "The permanent-loss expression is the one for incompressible flow and is approximate for gases.",
+        "No measurement uncertainty is calculated; wet gas and two-phase flow are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Reader-Harris/Gallagher discharge coefficient equation for orifice plates (form of ISO 5167-2:2003)",
+          "license_status": "method_cited",
+          "url": "https://fluids.readthedocs.io/fluids.flow_meter.html",
+          "note": "C = 0.5961 + 0.0261·β² − 0.216·β⁸ + 0.000521·(10⁶·β/Re_D)^0.7 + (0.0188 + 0.0063·A)·β^3.5·(10⁶/Re_D)^0.3 + (0.043 + 0.080·e^(−10·L1) − 0.123·e^(−7·L1))·(1 − 0.11·A)·β⁴/(1 − β⁴) − 0.031·(M2′ − 0.8·M2′^1.1)·β^1.3, with A = (19000·β/Re_D)^0.8 and M2′ = 2·L2′/(1 − β), plus 0.011·(0.75 − β)·(2.8 − D/25.4) when D is below 71.12 mm. Written from the equation as given in the open-source fluids library (MIT licence) and compared with it number for number; the standard itself and its limits of use were not read, and the limits quoted here are those listed in the fluids documentation."
+        },
+        {
+          "title": "Expansibility factor for orifice plates (form of ISO 5167-2:2003)",
+          "license_status": "method_cited",
+          "url": "https://fluids.readthedocs.io/fluids.flow_meter.html",
+          "note": "ε = 1 − (0.351 + 0.256·β⁴ + 0.93·β⁸)·(1 − (p₂/p₁)^(1/k)), stated for p₂/p₁ of 0.75 and above. Written from the equation as given in the open-source fluids library (MIT licence) and compared with it number for number; the standard itself was not read."
+        }
+      ],
+      "related": [
+        "mechanical/P-317",
+        "mechanical/P-408",
+        "mechanical/P-401",
+        "mechanical/P-404"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-413.yaml"
+      },
+      "group": "gas-steam-flow",
+      "slug": "p-413-gas-orifice-flow",
+      "guidance": "Use this for gas, vapour or steam flow through a metering orifice plate, or through a restriction orifice whose downstream pressure stays above about three quarters of the upstream pressure. Give the absolute upstream pressure. For a restriction orifice at a larger drop, compare with the critical flow from P-408.",
+      "updated": "2026-12-15T09:51:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-413-V1"
     },
     {
       "id": "mechanical/P-423",
