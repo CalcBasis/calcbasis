@@ -7226,7 +7226,7 @@ Related: `mechanical/P-304`, `mechanical/P-303`, `mechanical/P-312`
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#105](https://github.com/CalcBasis/calcbasis/pull/105))
 
 ## mechanical/P-335
 
