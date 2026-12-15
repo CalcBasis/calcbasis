@@ -14013,7 +14013,7 @@
     {
       "id": "mechanical/W-23",
       "name": "Fatigue class (FAT) of common welded details (IIW data)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Looks up the fatigue class (FAT, the stress range in MPa at two million cycles) of a common welded steel detail for the nominal stress method of the IIW recommendations: base metal and cut edges, transverse and longitudinal butt welds, cruciform and T-joints (toe and root cracking), non-load-carrying attachments, longitudinal attachments by length, lap joints, and welds in shear. The class is the input of a fatigue check such as mechanical/W-08 or W-09.",
@@ -14021,7 +14021,7 @@
       "inputs": [
         {
           "name": "detail",
-          "description": "The welded detail. base_metal_rolled: rolled or extruded plate or section, no weld, sharp edges removed. edge_machine_gas_cut: machine gas cut or sheared edge, no drag lines, corners removed, no cracks by inspection. edge_thermally_cut: machine thermally cut edge with shallow regular drag lines, corners removed. butt_transverse_ground_flush: transverse butt weld ground flush to the plate, 100 % NDT. butt_transverse_shop_flat: transverse butt weld made in the shop in flat position, NDT, weld toe angle at most 30°. butt_transverse_general: transverse butt weld that does not meet the shop-weld conditions, NDT. butt_transverse_on_backing: transverse butt weld on a permanent backing bar. butt_transverse_one_side_ndt: transverse butt weld welded from one side without backing, full penetration, root checked by NDT. butt_transverse_one_side_no_ndt: transverse butt weld welded from one side without backing, root not inspected. butt_longitudinal_automatic: longitudinal butt or fillet seam weld made automatically without stop and start positions, stress along the weld. weld_longitudinal_manual: continuous manual longitudinal fillet or butt weld, stress along the weld. cruciform_full_penetration_toe_ground: cruciform or T-joint with full penetration K-butt welds, toes ground, no lamellar tearing; toe crack. cruciform_full_penetration: cruciform or T-joint with full penetration K-butt welds, as welded; toe crack. cruciform_fillet_toe: cruciform or T-joint with fillet welds or partial penetration welds; toe crack, stress in the loaded plate. cruciform_fillet_root: cruciform or T-joint with fillet welds or partial penetration welds; root crack, stress in the weld throat. transverse_attachment_toe_ground: transverse non-load-carrying attachment (stiffener) not thicker than the main plate, weld toes ground. transverse_attachment: transverse non-load-carrying attachment (stiffener) not thicker than the main plate, fillet welds as welded. transverse_attachment_thick: transverse non-load-carrying attachment thicker than the main plate. lap_transverse_parent: transversely loaded lap joint with fillet welds; crack in the parent plate at the weld toe. lap_transverse_weld: transversely loaded lap joint with fillet welds; crack through the weld throat, stress in the throat. lap_longitudinal_parent: longitudinally loaded lap joint with side fillet welds; crack in the parent plate at the weld end. shear_full_penetration: shear stress in a full penetration butt weld. shear_fillet: shear stress in the throat of a fillet weld or partial penetration weld. longitudinal_attachment: longitudinal fillet-welded attachment (gusset) on the plate surface, by its length.",
+          "description": "The welded detail. base_metal_rolled: rolled or extruded plate or section with machined edges, no weld, sharp edges and surface flaws removed (S-N slope 5). edge_machine_gas_cut: machine gas cut or sheared edge, afterwards machined or ground so that no visible imperfection is left, burrs removed, no repair by welding. edge_thermally_cut: machine thermally cut edge, corners removed, no cracks by inspection. butt_transverse_ground_flush: transverse butt weld welded from both sides and ground flush to the plate, 100 % NDT, misalignment below 5 % of the thickness. butt_transverse_shop_flat: transverse butt weld made in the shop in flat position from both sides, NDT, weld reinforcement below 0.1 times the thickness, misalignment below 5 % of the thickness. butt_transverse_general: transverse butt weld from both sides that does not meet the shop-weld conditions, NDT, misalignment below 10 % of the thickness. butt_transverse_on_backing: transverse butt weld on a permanent backing bar. butt_transverse_one_side_ndt: transverse butt weld welded from one side without backing, full penetration, root checked by NDT. butt_transverse_one_side_no_ndt: transverse butt weld welded from one side without backing, root not inspected. butt_longitudinal_automatic: continuous automatic longitudinal full penetration K-butt weld without stop and start positions, automatic seam weld of a hollow section without stop and start positions, or longitudinal butt weld ground flush on both sides; stress along the weld. butt_longitudinal_as_welded: longitudinal butt weld, as welded, without stop and start positions, NDT; stress along the weld. fillet_longitudinal_automatic: continuous automatic longitudinal double-sided fillet weld without stop and start positions; stress along the weld. weld_longitudinal_manual: continuous manual longitudinal fillet or butt weld, or an automatic one with stop and start positions; stress along the weld. cruciform_full_penetration_toe_ground: cruciform or T-joint with full penetration K-butt welds, toes ground, no lamellar tearing, misalignment below 15 % of the thickness; toe crack. cruciform_full_penetration: cruciform or T-joint with full penetration K-butt welds, as welded, misalignment below 15 % of the thickness; toe crack. cruciform_fillet_toe: cruciform or T-joint with fillet welds or partial penetration welds; toe crack, stress in the loaded plate. cruciform_fillet_root: cruciform or T-joint with fillet welds or partial penetration welds; root crack, stress in the weld throat; check the toe as well. transverse_attachment_toe_ground: transverse non-load-carrying attachment (stiffener) not thicker than the main plate, weld toes ground. transverse_attachment: transverse non-load-carrying attachment (stiffener) not thicker than the main plate, fillet welds as welded. transverse_attachment_thick: transverse non-load-carrying attachment thicker than the main plate. lap_transverse_parent: transversely loaded lap joint with fillet welds; crack in the parent plate at the weld toe. lap_transverse_weld: transversely loaded lap joint with fillet welds; crack through the weld throat, stress in the throat. lap_longitudinal_parent: longitudinally loaded lap joint with side fillet welds; crack in the parent plate at the weld end, with the larger stress of the two members. shear_full_penetration: shear stress in parent metal or in a full penetration butt weld. shear_fillet: shear stress in the throat of a fillet weld or partial penetration weld. longitudinal_attachment: longitudinal fillet-welded attachment (gusset) on the plate surface, by its length.",
           "kind": "choice",
           "required": true,
           "choices": [
@@ -14035,6 +14035,8 @@
             "butt_transverse_one_side_ndt",
             "butt_transverse_one_side_no_ndt",
             "butt_longitudinal_automatic",
+            "butt_longitudinal_as_welded",
+            "fillet_longitudinal_automatic",
             "weld_longitudinal_manual",
             "cruciform_full_penetration_toe_ground",
             "cruciform_full_penetration",
@@ -14095,8 +14097,8 @@
           "latex": "\\text{FAT} = \\text{FAT}(\\text{detail},\\ l)"
         },
         {
-          "text": "m = 3 for normal stress, m = 5 for shear stress",
-          "latex": "m = 3 \\ \\text{(normal stress)}, \\quad m = 5 \\ \\text{(shear stress)}"
+          "text": "m = 3 for normal stress at a weld or a cut edge, m = 5 for shear stress and for unwelded rolled material",
+          "latex": "m = 3 \\ \\text{(normal stress at a weld or cut edge)}, \\quad m = 5 \\ \\text{(shear stress, unwelded rolled material)}"
         }
       ],
       "assumptions": [
@@ -14108,16 +14110,16 @@
         "A selection of common details only. Details not listed, tubular joints, cover plates, and aluminium need the catalogue of the IIW document itself.",
         "No thickness correction, no stress ratio or post-weld improvement bonus: apply those in the fatigue check.",
         "Choosing the detail is an engineering judgement; a wrong class is the most common error in weld fatigue checks.",
-        "All classes were entered from memory and have not been checked against the IIW document. Confirm the class against the document before relying on it."
+        "The classes were compared with the 2008 IIW document, not with the 2016 edition. The classes for joints include a set amount of misalignment; a larger one needs a stress magnification factor."
       ],
       "applicability_checks": [],
       "sources": [
         {
-          "title": "Recommendations for Fatigue Design of Welded Joints and Components (A. F. Hobbacher, ed.), IIW document IIW-2259-15, 2nd edition: fatigue resistance of classified structural details in steel, nominal stress method",
+          "title": "Recommendations for Fatigue Design of Welded Joints and Components (A. F. Hobbacher, ed.), IIW document IIW-1823-07 (2008), carried on as IIW-2259-15 (2nd edition, 2016): fatigue resistance of classified structural details in steel, nominal stress method",
           "license_status": "method_cited",
-          "publisher": "International Institute of Welding / Springer",
-          "year": 2016,
-          "note": "Fatigue classes of a selection of common details, entered as data with descriptions in our own words. No figure, text or complete table of the catalogue is reproduced. All classes were entered from memory and have not been checked against the document."
+          "publisher": "International Institute of Welding",
+          "year": 2008,
+          "note": "Fatigue classes of a selection of common details, entered as data with descriptions in our own words. No figure, text or complete table of the catalogue is reproduced. Every class and slope here was compared, detail number by detail number, with a public copy of the 2008 document (IIW-1823-07). They were not compared with the printed 2016 edition."
         }
       ],
       "related": [
@@ -14127,22 +14129,32 @@
         "mechanical/W-33"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 7,
+        "cases": 9,
         "by_kind": {
           "boundary": 1,
-          "hand_calculation": 4,
+          "published": 6,
           "reject": 2
         },
         "file": "validation/mechanical/W-23.yaml"
       },
       "group": "welds",
       "slug": "w-23-fat-detail-classes",
-      "guidance": "Use this to find the fatigue class (FAT) of a common welded steel detail before a nominal stress fatigue check, then pass the class to mechanical/W-08 or W-09. It covers a selection of details only, and the classes were entered from memory, so confirm the class against the IIW document before relying on it.",
-      "updated": "2026-12-15T06:28:57+00:00",
+      "guidance": "Use this to find the fatigue class (FAT) of a common welded steel detail before a nominal stress fatigue check, then pass the class to mechanical/W-08 or W-09. It covers a selection of details only. The classes were compared with the 2008 IIW document; unwelded rolled material has an S-N slope of 5 instead of 3.",
+      "updated": "2026-12-15T06:36:12+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-15",
+          "kind": "correction",
+          "summary": "Two entries corrected after every class was compared with a public copy of IIW-1823-07 (2008): unwelded rolled material now returns S-N slope 5, and the class 125 for automatic longitudinal welds is limited to full penetration K-butt welds, hollow-section seam welds and butt welds ground flush. New details fillet_longitudinal_automatic and butt_longitudinal_as_welded (both FAT 112). Descriptions now state the misalignment and reinforcement limits that go with each class.",
+          "reason": "The first release was entered from memory. The review found that the slope of detail 111 is 5, not 3, and that an automatic longitudinal fillet weld or an as-welded longitudinal butt weld is FAT 112, not 125. The condition of the shop butt weld (FAT 90) is a reinforcement below 0.1 times the thickness, not a toe angle.",
+          "effect_on_results": "base_metal_rolled: sn_slope 5 instead of 3 (FAT unchanged), plus a new warning. A caller who chose butt_longitudinal_automatic for an automatic fillet weld got FAT 125 and should use fillet_longitudinal_automatic, FAT 112 (about 10 % lower stress range, about 28 % shorter life). All other classes are unchanged.",
+          "erratum": "E-0001",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",

@@ -183,6 +183,26 @@ CATALOG_CHANGES = {
     ],
     "mechanical/W-23": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 43},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-15",
+            "kind": "correction",
+            "summary": "Two entries corrected after every class was compared with a public copy of IIW-1823-07 "
+            "(2008): unwelded rolled material now returns S-N slope 5, and the class 125 for automatic "
+            "longitudinal welds is limited to full penetration K-butt welds, hollow-section seam welds and "
+            "butt welds ground flush. New details fillet_longitudinal_automatic and "
+            "butt_longitudinal_as_welded (both FAT 112). Descriptions now state the misalignment and "
+            "reinforcement limits that go with each class.",
+            "reason": "The first release was entered from memory. The review found that the slope of detail "
+            "111 is 5, not 3, and that an automatic longitudinal fillet weld or an as-welded longitudinal butt "
+            "weld is FAT 112, not 125. The condition of the shop butt weld (FAT 90) is a reinforcement below "
+            "0.1 times the thickness, not a toe angle.",
+            "effect_on_results": "base_metal_rolled: sn_slope 5 instead of 3 (FAT unchanged), plus a new "
+            "warning. A caller who chose butt_longitudinal_automatic for an automatic fillet weld got FAT 125 "
+            "and should use fillet_longitudinal_automatic, FAT 112 (about 10 % lower stress range, about 28 % "
+            "shorter life). All other classes are unchanged.",
+            "erratum": "E-0001",
+        },
     ],
     "mechanical/W-24": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 35},
