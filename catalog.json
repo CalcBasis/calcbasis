@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 166,
+    "available": 169,
     "hosted": 24,
     "planned": 0
   },
@@ -14594,7 +14594,7 @@
       "group": "pressure-design",
       "slug": "p-239-corrosion-remaining-life",
       "guidance": "Use this after a thickness survey to turn readings into a corrosion rate and the years left before the pipe reaches its minimum required thickness. Give the required thickness from P-201 or the owner's structural minimum. Half the remaining life is the usual basis for the next inspection date.",
-      "updated": "2026-12-15T10:52:23+00:00",
+      "updated": "2026-12-15T10:54:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -27231,6 +27231,601 @@
       "featured_case": "P-614-V1"
     },
     {
+      "id": "mechanical/P-617",
+      "name": "Expansion joint pressure thrust and spring force",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Force an untied bellows expansion joint puts on the main anchors: pressure thrust p·A_e on the bellows effective area (from the data sheet, or π·d_m²/4 on the mean convolution diameter) plus the spring force k·x from compressing or extending the bellows.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pressure",
+          "description": "Design gauge pressure in the line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "effective_area",
+          "description": "Effective (thrust) area of the bellows from the maker's data sheet. Give this or mean_diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_e",
+          "unit": "cm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**2"
+          },
+          "symbol_latex": "A_{e}"
+        },
+        {
+          "name": "mean_diameter",
+          "description": "Mean diameter of the convolutions: bellows inside diameter plus one convolution height. Used for the effective area when the data sheet value is not available.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{m}"
+        },
+        {
+          "name": "axial_spring_rate",
+          "description": "Axial spring rate of the whole bellows from the data sheet. Optional, with axial_movement.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N/mm"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "axial_movement",
+          "description": "Axial compression or extension the bellows takes up (mechanical/P-601 gives the expansion).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "test_pressure",
+          "description": "Hydrostatic or pneumatic test pressure. Optional: when given, the thrust at test is returned, which usually governs the anchor design.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_t",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{t}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "anchor_force",
+          "description": "Pressure thrust plus spring force at design pressure.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "pressure_thrust",
+          "description": "Pressure thrust at design pressure.",
+          "unit": "kN",
+          "symbol": "F_p",
+          "symbol_latex": "F_{p}"
+        },
+        {
+          "name": "spring_force",
+          "description": "Force to deflect the bellows.",
+          "unit": "kN",
+          "symbol": "F_s",
+          "symbol_latex": "F_{s}"
+        },
+        {
+          "name": "test_pressure_thrust",
+          "description": "Pressure thrust at the test pressure.",
+          "unit": "kN",
+          "symbol": "F_pt",
+          "symbol_latex": "F_{pt}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "effective_area_used",
+          "description": "Effective area used.",
+          "unit": "cm**2",
+          "symbol": "A_e",
+          "symbol_latex": "A_{e}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A_e = π·d_m²/4",
+          "latex": "A_e = \\frac{\\pi d_m^2}{4}"
+        },
+        {
+          "text": "F_p = p·A_e",
+          "latex": "F_p = p\\,A_e"
+        },
+        {
+          "text": "F_s = k·x",
+          "latex": "F_s = k\\,x"
+        },
+        {
+          "text": "F = F_p + F_s",
+          "latex": "F = F_p + F_s"
+        }
+      ],
+      "assumptions": [
+        "The joint has no tie rods, hinges or gimbals, so the pressure thrust goes to the main anchors.",
+        "The spring rate is constant over the movement.",
+        "Both forces act along the pipe axis and add at the anchor."
+      ],
+      "limitations": [
+        "Tied, hinged, gimbal and pressure-balanced joints carry the pressure thrust in their own hardware; the anchors then see only spring and friction forces.",
+        "Guide friction, the weight of the pipe and the centrifugal thrust at bends are not included.",
+        "At an anchor between two different pipe sizes or at a bend, the thrusts from each side must be combined as vectors.",
+        "Lateral and angular spring forces and bellows squirm are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Pressure thrust of an unrestrained bellows on its effective area, and the bellows spring force",
+          "license_status": "own_derivation",
+          "note": "An untied bellows cannot carry the pressure end load, so the anchors take F_p = p·A_e, with the effective area taken on the mean diameter of the convolutions, A_e = π·d_m²/4. Deflecting the bellows adds the spring force k·x. This is the treatment in the Standards of the Expansion Joint Manufacturers Association (EJMA) and in ASME B31.3 Appendix X; neither was read. The effective area and spring rate should come from the bellows maker's data sheet."
+        }
+      ],
+      "related": [
+        "mechanical/P-601",
+        "mechanical/P-603",
+        "mechanical/P-711"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-617.yaml"
+      },
+      "group": "pipe-stress",
+      "slug": "p-617-expansion-joint-forces",
+      "guidance": "Use this for the load an untied bellows expansion joint puts on the main anchors. Take the effective area and spring rate from the bellows data sheet, and give the test pressure, which usually governs. Tied, hinged and gimbal joints do not load the anchors this way.",
+      "updated": "2026-12-15T10:57:14+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-617-V1"
+    },
+    {
+      "id": "mechanical/P-619",
+      "name": "Equivalent displacement cycles and stress range factor f (B31.3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Combines displacement cycles of different stress range into the equivalent number of full cycles of ASME B31.3, N = N_E + Σ(r_i⁵·N_i), and gives the stress range factor f = 6·N^(−0.2) used in the allowable displacement stress range.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "stress_cycles",
+          "description": "Operating cycles: for each, the computed displacement stress range and the number of times it occurs over the life of the piping. The row with the largest range is the reference.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "stress_range",
+              "description": "Computed displacement stress range of this cycle (mechanical/P-605).",
+              "kind": "quantity",
+              "required": true,
+              "unit": "MPa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "MPa"
+              }
+            },
+            {
+              "name": "cycles",
+              "description": "Number of cycles of this range.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "1"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 20
+        },
+        {
+          "name": "maximum_factor",
+          "description": "Upper limit f_m on the factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.2,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "1.0 applies generally; 1.2 is allowed only for ferrous materials with tensile strength of 517 MPa or less at metal temperatures up to 371 °C",
+            "unit": "1"
+          },
+          "symbol_latex": "f_{m}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stress_range_factor",
+          "description": "Stress range factor.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "equivalent_cycles",
+          "description": "Equivalent number of full displacement cycles.",
+          "unit": "1",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "reference_stress_range",
+          "description": "Largest displacement stress range, S_E.",
+          "unit": "MPa",
+          "symbol": "S_E",
+          "symbol_latex": "S_{E}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "total_cycles",
+          "description": "Plain sum of all cycles, for comparison.",
+          "unit": "1",
+          "symbol": "ΣN_i",
+          "symbol_latex": "\\Sigma N_i"
+        },
+        {
+          "name": "unlimited_factor",
+          "description": "6·N^(−0.2) before the upper limit.",
+          "unit": "1",
+          "symbol": "f_raw",
+          "symbol_latex": "f_{\\mathrm{raw}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "r_i = S_i/S_E",
+          "latex": "r_i = \\frac{S_i}{S_E}"
+        },
+        {
+          "text": "N = N_E + Σ(r_i⁵·N_i)",
+          "latex": "N = N_E + \\sum r_i^5\\,N_i"
+        },
+        {
+          "text": "f = 6·N^(−0.2) ≤ f_m",
+          "latex": "f = 6\\,N^{-0.2} \\le f_m"
+        }
+      ],
+      "assumptions": [
+        "Each row is a complete displacement cycle from one extreme to the other and back.",
+        "The stress ranges are computed displacement stress ranges at the same point in the system."
+      ],
+      "limitations": [
+        "The equation is meant for f down to 0.15 (about 10⁸ cycles); beyond that, and for vibration, use a fatigue analysis.",
+        "Pressure cycling and thermal gradients through the wall are not displacement cycles and are not covered.",
+        "Other codes (B31.1, EN 13480) have similar but not identical rules."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME B31.3, Process Piping, para. 302.3.5 — stress range factor and equivalent cycles",
+          "license_status": "method_cited",
+          "note": "N = N_E + Σ(r_i⁵·N_i), with r_i = S_i/S_E the ratio of each smaller displacement stress range to the largest, and f = 6·N^(−0.2) limited to f_m (1.0 in general, 1.2 for certain ferrous materials). Written from memory; the current edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/P-604",
+        "mechanical/P-605"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-619.yaml"
+      },
+      "group": "pipe-stress",
+      "slug": "p-619-equivalent-cycles-factor",
+      "guidance": "Use this when a line sees several kinds of thermal cycle, such as daily swings plus occasional start-ups, to combine them into the equivalent cycle count and the factor f that B31.3 uses. Feed f or N into P-604.",
+      "updated": "2026-12-15T10:57:14+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-619-V1"
+    },
+    {
+      "id": "mechanical/P-626",
+      "name": "Wind load on a pipe",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Horizontal wind force per unit length on an exposed pipe, w = q·k·C_f·D, from the velocity pressure q = ρ·V²/2, a combined exposure and gust factor and a force coefficient, with the force on a span and its ratio to the pipe weight.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_wind_speed",
+          "description": "Wind speed for design at the height of the pipe, from the wind code for the site.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 100.0,
+            "unit": "m/s",
+            "reason": "design wind speeds lie below about 90 m/s even in hurricane regions; check the unit."
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter exposed to the wind, over insulation and cladding.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "force_coefficient",
+          "description": "Force (drag, shape) coefficient of the pipe. About 0.7 is commonly used for a smooth round pipe at design wind speeds and 1.2 for rough surfaces or small diameters at low speed; take it from the wind code. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{f}"
+        },
+        {
+          "name": "pressure_factor",
+          "description": "Product of the code factors that turn the velocity pressure at the given speed into the design pressure: exposure or height, topography, directionality and gust factors.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the given wind speed is taken to be the design gust speed at pipe height, with all code factors already in it",
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "air_density",
+          "description": "Density of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.6,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.225,
+            "reason": "standard air at sea level and 15 °C, the basis of the 0.613·V² in wind codes",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "span",
+          "description": "Length of pipe carried by one support or guide. Optional: gives the wind force on it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "weight_per_length",
+          "description": "Weight of the pipe per unit length. Optional: gives the ratio of wind load to weight.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_g",
+          "unit": "N/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/m"
+          },
+          "symbol_latex": "w_{g}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wind_load_per_length",
+          "description": "Horizontal wind force per unit length.",
+          "unit": "N/m",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "wind_load_on_span",
+          "description": "Wind force on the given span.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "velocity_pressure",
+          "description": "Velocity pressure ρ·V²/2.",
+          "unit": "Pa",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "design_pressure",
+          "description": "Velocity pressure times the combined factor.",
+          "unit": "Pa",
+          "symbol": "q_d",
+          "symbol_latex": "q_{d}"
+        },
+        {
+          "name": "wind_to_weight_ratio",
+          "description": "Wind load over pipe weight.",
+          "unit": "1",
+          "symbol": "w/w_g",
+          "symbol_latex": "w/w_g"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "q = ρ·V²/2",
+          "latex": "q = \\frac{\\rho\\,V^2}{2}"
+        },
+        {
+          "text": "q_d = k·q",
+          "latex": "q_d = k\\,q"
+        },
+        {
+          "text": "w = q_d·C_f·D",
+          "latex": "w = q_d\\,C_f\\,D"
+        },
+        {
+          "text": "F = w·L",
+          "latex": "F = w\\,L"
+        }
+      ],
+      "assumptions": [
+        "The wind blows at right angles to a single pipe, uniformly along it.",
+        "The force is static; the gust effect is in the combined factor."
+      ],
+      "limitations": [
+        "Pipes side by side on a rack shield one another; rack codes of practice give a combined width or shielding rule, which is not applied here.",
+        "Vortex shedding and wind-induced vibration of long spans are not checked; see mechanical/P-628 for the natural frequency.",
+        "Wind is an occasional load: combine it with sustained loads and compare with the code's occasional-load allowable, which is not done here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Wind force on a cylinder from the velocity pressure and a force coefficient",
+          "license_status": "public_domain",
+          "note": "q = ρ·V²/2 (0.613·V² N/m² for air of 1.225 kg/m³) and force per unit length w = q·k·C_f·D. Wind codes such as ASCE 7 and GB 50009 build the design pressure from a basic wind speed with exposure, topography, directionality and gust factors and tabulate C_f for round sections; those tables were not read and are not reproduced. The combined factor k and the force coefficient are inputs."
+        }
+      ],
+      "related": [
+        "mechanical/P-628",
+        "mechanical/P-704",
+        "mechanical/P-606"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-626.yaml"
+      },
+      "group": "pipe-stress",
+      "slug": "p-626-pipe-wind-load",
+      "guidance": "Use this for the sideways wind force on an exposed pipe, per metre and per span, for guide and support loads and the occasional-load stress check. Take the design wind speed, the code factors and the force coefficient from the wind code for the site.",
+      "updated": "2026-12-15T10:57:14+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-626-V1"
+    },
+    {
       "id": "mechanical/P-628",
       "name": "Natural frequency of a pipe span",
       "version": "1.0.0",
@@ -34142,7 +34737,7 @@
       "group": "pressure-relief",
       "slug": "p-913-relief-inlet-loss",
       "guidance": "Use this to check the line between a vessel and its relief valve against the 3 % inlet loss rule. Use the valve's rated capacity, not the required rate, and add up the entrance, pipe friction and fittings into one resistance coefficient.",
-      "updated": "2026-12-15T10:52:23+00:00",
+      "updated": "2026-12-15T10:54:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -34393,7 +34988,7 @@
       "group": "pressure-relief",
       "slug": "p-915-relief-reaction-force",
       "guidance": "Use this for the thrust on a relief valve and its supports when it discharges gas or vapour straight to atmosphere. Give the diameter at the point of discharge and the valve's rated capacity. The design force includes a dynamic load factor for the sudden opening.",
-      "updated": "2026-12-15T10:52:23+00:00",
+      "updated": "2026-12-15T10:54:28+00:00",
       "changes": [
         {
           "version": "1.0.0",

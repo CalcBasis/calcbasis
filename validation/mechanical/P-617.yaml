@@ -1,0 +1,54 @@
+calculation: mechanical/P-617
+cases:
+  - id: P-617-V1
+    title: DN 300 bellows with a 330 mm mean diameter at 1000 kPa
+    kind: hand_calculation
+    source: >-
+      A_e = π/4 x 33² = 855.299 cm². F_p = 1000 kPa x 855.299 cm² = 85.530 kN. Spring force 250 x 40 = 10000 N
+      = 10 kN. Anchor force 95.530 kN. At the 1500 kPa test pressure the thrust is 128.295 kN.
+    inputs:
+      pressure: {value: 1000, unit: kPa}
+      mean_diameter: {value: 330, unit: mm}
+      axial_spring_rate: {value: 250, unit: N/mm}
+      axial_movement: {value: 40, unit: mm}
+      test_pressure: {value: 1500, unit: kPa}
+    expect:
+      no_warnings: true
+      results:
+        pressure_thrust: {value: 85.5299, unit: kN, rel_tol: 1.0e-5}
+        spring_force: {value: 10, unit: kN, rel_tol: 1.0e-12}
+        anchor_force: {value: 95.5299, unit: kN, rel_tol: 1.0e-5}
+        test_pressure_thrust: {value: 128.295, unit: kN, rel_tol: 1.0e-5}
+  - id: P-617-V2
+    title: Effective area from the data sheet
+    kind: hand_calculation
+    source: 1000 kPa on 855 cm² = 1.0e6 Pa x 0.0855 m² = 85.5 kN.
+    inputs:
+      pressure: {value: 1000, unit: kPa}
+      effective_area: {value: 855, unit: cm**2}
+    expect:
+      no_warnings: true
+      results:
+        pressure_thrust: {value: 85.5, unit: kN, rel_tol: 1.0e-12}
+        anchor_force: {value: 85.5, unit: kN, rel_tol: 1.0e-12}
+  - id: P-617-B1
+    title: Unpressurised line, spring force only
+    kind: boundary
+    source: At zero pressure only the spring force 250 x 40 = 10 kN acts on the anchor.
+    inputs:
+      pressure: {value: 0, unit: kPa}
+      mean_diameter: {value: 330, unit: mm}
+      axial_spring_rate: {value: 250, unit: N/mm}
+      axial_movement: {value: 40, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        pressure_thrust: {value: 0, unit: kN, abs_tol: 1.0e-12}
+        anchor_force: {value: 10, unit: kN, rel_tol: 1.0e-12}
+  - id: P-617-R1
+    title: Neither effective area nor mean diameter
+    kind: reject
+    source: The thrust needs an area, so one of the two must be given.
+    inputs:
+      pressure: {value: 1000, unit: kPa}
+    expect_error: missing_input

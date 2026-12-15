@@ -1,0 +1,59 @@
+calculation: mechanical/P-626
+cases:
+  - id: P-626-V1
+    title: Insulated line 420 mm over cladding in a 45 m/s design wind
+    kind: hand_calculation
+    source: >-
+      q = 0.5 x 1.225 x 45² = 1240.31 Pa. w = 1240.31 x 0.7 x 0.42 = 364.652 N/m. On a 6 m span 2.18791 kN.
+      Against a pipe weight of 1200 N/m the ratio is 0.303877.
+    inputs:
+      design_wind_speed: {value: 45, unit: m/s}
+      outside_diameter: {value: 420, unit: mm}
+      force_coefficient: {value: 0.7, unit: "1"}
+      span: {value: 6, unit: m}
+      weight_per_length: {value: 1200, unit: N/m}
+    expect:
+      no_warnings: true
+      results:
+        velocity_pressure: {value: 1240.3125, unit: Pa, rel_tol: 1.0e-9}
+        wind_load_per_length: {value: 364.651875, unit: N/m, rel_tol: 1.0e-9}
+        wind_load_on_span: {value: 2.18791125, unit: kN, rel_tol: 1.0e-9}
+        wind_to_weight_ratio: {value: 0.3038765625, unit: "1", rel_tol: 1.0e-9}
+  - id: P-626-V2
+    title: With a combined code factor of 0.85
+    kind: hand_calculation
+    source: q_d = 0.85 x 1240.3125 = 1054.27 Pa. w = 1054.27 x 0.7 x 0.42 = 309.954 N/m.
+    inputs:
+      design_wind_speed: {value: 45, unit: m/s}
+      outside_diameter: {value: 420, unit: mm}
+      force_coefficient: {value: 0.7, unit: "1"}
+      pressure_factor: {value: 0.85, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        design_pressure: {value: 1054.265625, unit: Pa, rel_tol: 1.0e-9}
+        wind_load_per_length: {value: 309.95409375, unit: N/m, rel_tol: 1.0e-9}
+  - id: P-626-B1
+    title: Wind code constant 0.613
+    kind: boundary
+    source: >-
+      At 1 m/s the velocity pressure is 0.5 x 1.225 = 0.6125 Pa, the 0.613·V² of wind codes. On a 1 m wide
+      cylinder with C_f = 1 the load is 0.6125 N/m.
+    inputs:
+      design_wind_speed: {value: 1, unit: m/s}
+      outside_diameter: {value: 1000, unit: mm}
+      force_coefficient: {value: 1.0, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        velocity_pressure: {value: 0.6125, unit: Pa, rel_tol: 1.0e-12}
+        wind_load_per_length: {value: 0.6125, unit: N/m, rel_tol: 1.0e-12}
+  - id: P-626-R1
+    title: Force coefficient outside the range of pipe shapes
+    kind: reject
+    source: Round sections have force coefficients between about 0.5 and 1.2; 3 is not a cylinder.
+    inputs:
+      design_wind_speed: {value: 45, unit: m/s}
+      outside_diameter: {value: 420, unit: mm}
+      force_coefficient: {value: 3, unit: "1"}
+    expect_error: out_of_scope

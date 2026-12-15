@@ -107,6 +107,10 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "F_pt": r"F_{pt}",
+    "ΣN_i": r"\Sigma N_i",
+    "f_raw": r"f_{\mathrm{raw}}",
+    "w/w_g": r"w/w_g",
     "P_set": r"P_{\mathrm{set}}",
     "x_allow": r"x_{\mathrm{allow}}",
     "Δp_in": r"\Delta p_{\mathrm{in}}",
@@ -2590,6 +2594,50 @@ PIPING = {
         "formulas_latex": [
             r"H = \sqrt{\frac{3\,E\,D\,\Delta}{S_A}} \quad (\text{L-bend, Z-bend})",
             r"H = \sqrt{\frac{1.5\,E\,D\,\Delta}{S_A}};\quad W = (W/H)\,H \quad (\text{U-loop})",
+        ],
+    },
+    "mechanical/P-617": {
+        "group": "pipe-stress",
+        "slug": "p-617-expansion-joint-forces",
+        "guidance": (
+            "Use this for the load an untied bellows expansion joint puts on the main anchors. Take the "
+            "effective area and spring rate from the bellows data sheet, and give the test pressure, which "
+            "usually governs. Tied, hinged and gimbal joints do not load the anchors this way."
+        ),
+        "formulas_latex": [
+            r"A_e = \frac{\pi d_m^2}{4}",
+            r"F_p = p\,A_e",
+            r"F_s = k\,x",
+            r"F = F_p + F_s",
+        ],
+    },
+    "mechanical/P-619": {
+        "group": "pipe-stress",
+        "slug": "p-619-equivalent-cycles-factor",
+        "guidance": (
+            "Use this when a line sees several kinds of thermal cycle, such as daily swings plus occasional "
+            "start-ups, to combine them into the equivalent cycle count and the factor f that B31.3 uses. Feed "
+            "f or N into P-604."
+        ),
+        "formulas_latex": [
+            r"r_i = \frac{S_i}{S_E}",
+            r"N = N_E + \sum r_i^5\,N_i",
+            r"f = 6\,N^{-0.2} \le f_m",
+        ],
+    },
+    "mechanical/P-626": {
+        "group": "pipe-stress",
+        "slug": "p-626-pipe-wind-load",
+        "guidance": (
+            "Use this for the sideways wind force on an exposed pipe, per metre and per span, for guide and "
+            "support loads and the occasional-load stress check. Take the design wind speed, the code factors "
+            "and the force coefficient from the wind code for the site."
+        ),
+        "formulas_latex": [
+            r"q = \frac{\rho\,V^2}{2}",
+            r"q_d = k\,q",
+            r"w = q_d\,C_f\,D",
+            r"F = w\,L",
         ],
     },
     "mechanical/P-628": {
