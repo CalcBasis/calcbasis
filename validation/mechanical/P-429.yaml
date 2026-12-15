@@ -1,0 +1,104 @@
+calculation: mechanical/P-429
+cases:
+  - id: P-429-V1
+    title: Zivi model, quality 0.4, density ratio 320
+    kind: hand_calculation
+    source: >-
+      S = (800/2.5)^(1/3) = 6.83990. α = 1/(1 + (0.6/0.4) x (2.5/800) x 6.83990) = 1/1.0320620 = 0.968934.
+      ρ_m = 0.968934 x 2.5 + 0.031066 x 800 = 27.2751 kg/m³. Homogeneous: α_h = 1/(1 + 1.5 x 0.003125) =
+      0.995334. The fluids library function Zivi(0.4, 800, 2.5) returns 0.968934.
+    inputs:
+      quality: {value: 0.4, unit: "1"}
+      liquid_density: {value: 800, unit: kg/m**3}
+      gas_density: {value: 2.5, unit: kg/m**3}
+      method: zivi
+    expect:
+      no_warnings: true
+      results:
+        void_fraction: {value: 0.968934, unit: "1", rel_tol: 1.0e-6}
+        slip_ratio: {value: 6.83990, unit: "1", rel_tol: 1.0e-6}
+        liquid_holdup: {value: 0.031066, unit: "1", rel_tol: 1.0e-4}
+        mixture_density: {value: 27.2751, unit: kg/m**3, rel_tol: 1.0e-5}
+        homogeneous_void_fraction: {value: 0.995334, unit: "1", rel_tol: 1.0e-6}
+  - id: P-429-V2
+    title: Chisholm model, same flow
+    kind: hand_calculation
+    source: >-
+      S = √(1 − 0.4 x (1 − 320)) = √128.6 = 11.3402. α = 1/(1 + 1.5 x 0.003125 x 11.3402) = 0.949526;
+      ρ_m = 42.7531 kg/m³. The fluids library function Chisholm_voidage(0.4, 800, 2.5) returns 0.949526.
+    inputs:
+      quality: {value: 0.4, unit: "1"}
+      liquid_density: {value: 800, unit: kg/m**3}
+      gas_density: {value: 2.5, unit: kg/m**3}
+      method: chisholm
+    expect:
+      no_warnings: true
+      results:
+        void_fraction: {value: 0.949526, unit: "1", rel_tol: 1.0e-6}
+        slip_ratio: {value: 11.3402, unit: "1", rel_tol: 1.0e-5}
+        mixture_density: {value: 42.7531, unit: kg/m**3, rel_tol: 1.0e-5}
+  - id: P-429-C1
+    title: Smith model against the fluids library
+    kind: cross_check
+    source: >-
+      fluids.two_phase_voidage.Smith(0.4, 800, 2.5) = 0.959981 (fluids library, MIT licence), with K = 0.4.
+    inputs:
+      quality: {value: 0.4, unit: "1"}
+      liquid_density: {value: 800, unit: kg/m**3}
+      gas_density: {value: 2.5, unit: kg/m**3}
+      method: smith
+    expect:
+      no_warnings: true
+      results:
+        void_fraction: {value: 0.959981, unit: "1", rel_tol: 1.0e-6}
+        slip_ratio: {value: 8.89323, unit: "1", rel_tol: 1.0e-5}
+  - id: P-429-V3
+    title: Homogeneous model
+    kind: hand_calculation
+    source: α = 1/(1 + 1.5 x 0.003125) = 0.995334; ρ_m = 0.995334 x 2.5 + 0.004666 x 800 = 6.22084 kg/m³.
+    inputs:
+      quality: {value: 0.4, unit: "1"}
+      liquid_density: {value: 800, unit: kg/m**3}
+      gas_density: {value: 2.5, unit: kg/m**3}
+      method: homogeneous
+    expect:
+      no_warnings: true
+      results:
+        void_fraction: {value: 0.995334, unit: "1", rel_tol: 1.0e-6}
+        slip_ratio: {value: 1.0, unit: "1", rel_tol: 1.0e-12}
+        mixture_density: {value: 6.22084, unit: kg/m**3, rel_tol: 1.0e-5}
+  - id: P-429-B1
+    title: High-pressure flow with a density ratio below 10
+    kind: boundary
+    source: >-
+      ρ_l/ρ_g = 700/90 = 7.78, below the factor of 10 at which the warning is given. Smith model at x = 0.05:
+      the fluids library returns 0.253994.
+    inputs:
+      quality: {value: 0.05, unit: "1"}
+      liquid_density: {value: 700, unit: kg/m**3}
+      gas_density: {value: 90, unit: kg/m**3}
+      method: smith
+    expect:
+      warnings: [near_critical_densities]
+      results:
+        void_fraction: {value: 0.253994, unit: "1", rel_tol: 1.0e-5}
+  - id: P-429-R1
+    title: All-liquid flow is refused
+    kind: reject
+    source: At x = 0 there is no gas and the slip-ratio form divides by zero; the void fraction is simply 0.
+    inputs:
+      quality: {value: 0, unit: "1"}
+      liquid_density: {value: 700, unit: kg/m**3}
+      gas_density: {value: 90, unit: kg/m**3}
+      method: smith
+    expect_error: out_of_scope
+  - id: P-429-R2
+    title: Swapped densities are refused
+    kind: reject
+    source: A gas denser than the liquid means the inputs are swapped.
+    inputs:
+      quality: {value: 0.5, unit: "1"}
+      liquid_density: {value: 5, unit: kg/m**3}
+      gas_density: {value: 90, unit: kg/m**3}
+      method: smith
+    expect_error: invalid_value

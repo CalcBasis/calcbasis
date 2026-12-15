@@ -3254,3 +3254,40 @@ def test_p812_insulation_and_depth_reduce_heat_loss():
     far = _values(api.run_calculation("mechanical/P-812", {**base, "burial_depth": "15 m"}))
     approx = (90.0 - 8.0) * 2.0 * math.pi * 1.2 / math.log(4.0 * 15.0 / 0.273)
     assert far["heat_loss_per_length"] == pytest.approx(approx, rel=1e-3)
+
+
+def test_p429_models_are_ordered_and_bounded():
+    base = {"quality": "0.2", "liquid_density": "900 kg/m**3", "gas_density": "10 kg/m**3"}
+    alpha = {
+        m: _values(api.run_calculation("mechanical/P-429", {**base, "method": m}))
+        for m in ("homogeneous", "zivi", "chisholm", "smith")
+    }
+    for m, r in alpha.items():
+        assert 0.0 < r["void_fraction"] < 1.0
+        assert r["void_fraction"] + r["liquid_holdup"] == pytest.approx(1.0)
+        assert r["homogeneous_void_fraction"] == pytest.approx(alpha["homogeneous"]["void_fraction"])
+        if m != "homogeneous":
+            # Slip lowers the void fraction and raises the in-situ density.
+            assert r["void_fraction"] < alpha["homogeneous"]["void_fraction"]
+            assert r["mixture_density"] > r["homogeneous_density"]
+    # Slip ratio recovered from the void fraction definition.
+    z = alpha["zivi"]
+    recovered = (0.2 / 0.8) * (900.0 / 10.0) * z["liquid_holdup"] / z["void_fraction"]
+    assert recovered == pytest.approx(z["slip_ratio"], rel=1e-9)
+
+
+def test_p707_components_combine_to_the_friction_force():
+    r = _values(
+        api.run_calculation(
+            "mechanical/P-707",
+            {
+                "normal_load": "18 kN",
+                "friction_coefficient": "0.35",
+                "axial_movement": "42 mm",
+                "lateral_movement": "-17 mm",
+            },
+        )
+    )
+    assert r["friction_force"] == pytest.approx(6.3)
+    assert math.hypot(r["axial_friction_force"], r["lateral_friction_force"]) == pytest.approx(6.3)
+    assert "support_moment" not in r
