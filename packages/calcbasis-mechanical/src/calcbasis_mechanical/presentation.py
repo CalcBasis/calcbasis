@@ -2029,6 +2029,34 @@ PIPING = {
             "Use this to decide whether a crack found in a weld or a component is acceptable, by the failure assessment diagram of BS 7910 Option 1 or API 579-1 Level 2, once the stress intensity factors and reference stress of the flaw are known. It is part of the hosted service."
         ),
     },
+    "mechanical/P-323": {
+        "group": "liquid-flow",
+        "slug": "p-323-pipe-network-analysis",
+        "guidance": (
+            "Use this when pipes form loops or several sources feed one system, as in ring mains, cooling water and fire water networks: it finds the flow in every pipe and the pressure at every node. For pipes simply in series or in parallel, mechanical/P-321 is enough. It is part of the hosted service."
+        ),
+    },
+    "mechanical/P-426": {
+        "group": "gas-steam-flow",
+        "slug": "p-426-beggs-brill-two-phase",
+        "guidance": (
+            "Use this for gas-liquid flow in a flowline, riser or well at any inclination when the static head matters: it gives the liquid holdup, the horizontal flow pattern and the pressure drop by the Beggs-Brill correlation. For friction alone in a horizontal line, mechanical/P-424 is simpler. It is part of the hosted service."
+        ),
+    },
+    "mechanical/P-508": {
+        "group": "surge",
+        "slug": "p-508-water-hammer-characteristics",
+        "guidance": (
+            "Use this when the hand formulas are not enough: closure times near the pipe period, a valve that cuts the flow late in its stroke, friction, or pressures low enough for the liquid column to separate. It simulates the transient in time. For a first estimate use mechanical/P-502 or P-503. It is part of the hosted service."
+        ),
+    },
+    "mechanical/P-904": {
+        "group": "pressure-relief",
+        "slug": "p-904-relief-valve-two-phase",
+        "guidance": (
+            "Use this to size a relief valve when liquid and vapour flow together or the liquid flashes in the valve, for example a runaway reaction, a flashing liquid or a subcooled liquid near saturation. For gas alone use mechanical/P-901, for a liquid that does not flash P-903. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",
