@@ -1,0 +1,22 @@
+---
+/** Cross-section of a pipe. Slots: D (outside diameter), d (inside diameter), t (wall thickness), eps (roughness of the inner wall, shown enlarged). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="Cross-section of a pipe: a ring with its outside diameter, inside diameter and wall thickness marked.">
+  <Defs />
+  <circle cx="170" cy="130" r="100" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="170" cy="130" r="78" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#56666e" stroke-width="1" stroke-dasharray="14 4 2 4"><line x1="56" y1="130" x2="284" y2="130" /><line x1="170" y1="16" x2="170" y2="244" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.D && <><line x1="170" y1="30" x2="330" y2="30" /><line x1="170" y1="230" x2="330" y2="230" /><line x1="322" y1="32" x2="322" y2="228" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.d && <line x1="114.8" y1="74.8" x2="225.2" y2="185.2" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.t && <><line x1="40" y1="130" x2="69" y2="130" marker-end="url(#ah)" /><line x1="122" y1="130" x2="93" y2="130" marker-end="url(#ah)" /></>}
+    {l.eps && <><circle cx="380" cy="130" r="44" fill="#ffffff" /><line x1="238" y1="160" x2="340" y2="140" stroke-dasharray="3 3" /></>}
+  </g>
+  {l.eps && <g fill="none"><path d="M340 148 L350 136 L358 150 L368 132 L378 148 L388 134 L398 150 L408 136 L420 148" stroke="#14232b" stroke-width="1.5" /><line x1="344" y1="132" x2="416" y2="132" stroke="#3a4a52" stroke-width="1" stroke-dasharray="3 3" /><line x1="344" y1="150" x2="416" y2="150" stroke="#3a4a52" stroke-width="1" stroke-dasharray="3 3" /></g>}
+  <g class="sym"><Sym s={l.D} x={332} y={l.eps ? 60 : 136} /><Sym s={l.d} x={196} y={148} /><Sym s={l.t} x={36} y={120} /><Sym s={l.eps} x={372} y={120} /></g>
+  {l.eps && <g class="note"><text x="346" y="196">inner wall,</text><text x="346" y="210">enlarged</text></g>}
+</svg>

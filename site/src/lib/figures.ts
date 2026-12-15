@@ -5,7 +5,8 @@
  * a figure is added wherever it helps to see what a symbol measures, not for the sake of having one.
  */
 export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 'weld-group' | 'lap-shear' | 'hole-pattern'
-  | 'fillet-stress' | 'butt-weld' | 'intermittent-weld' | 'built-up-beam' | 'circular-weld' | 'skewed-fillet' | 'pjp-groove' | 'flare-groove' | 'plug-weld' | 'weld-arc' | 'groove-prep' | 'sn-curve' | 'toe-crack' | 'arc-travel';
+  | 'fillet-stress' | 'butt-weld' | 'intermittent-weld' | 'built-up-beam' | 'circular-weld' | 'skewed-fillet' | 'pjp-groove' | 'flare-groove' | 'plug-weld' | 'weld-arc' | 'groove-prep' | 'sn-curve' | 'toe-crack' | 'arc-travel'
+  | 'hex-fastener' | 'head-marking' | 'thread-engagement' | 'interaction' | 'block-shear' | 'bolt-group' | 't-stub' | 'bolt-circle' | 'end-plate' | 'power-screw' | 'pipe-section' | 'pipe-run' | 'pipe-transition';
 export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
 
 const SN = 'The resistance curve of a welded detail on logarithmic axes. ';
@@ -225,5 +226,240 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'toe-crack', title: 'Crack growing from a weld toe',
     labels: { a_i: 'a_i', a_f: 'a_f', B: 'B', L: 'L', stress: 'Δ σ_m' },
     caption: 'The crack starts at the weld toe, where the attachment concentrates the stress. The factor M_k raises the stress intensity while the crack is shallow and fades as it grows deeper.',
+  },
+  'mechanical/B-05': {
+    figure: 'bolted-joint', title: 'Preload and working load',
+    labels: { F: 'F_i', F_A: 'F_ext' },
+    caption: 'The bolt already carries the preload when the working load pulls the joint apart. Only a share of the working load, set by the load factor, is added to the bolt; the rest unloads the clamped parts.',
+  },
+  'mechanical/B-06': {
+    figure: 'bolted-joint', title: 'Loads that try to open or slide the joint',
+    labels: { F: 'F_i,min', F_A: 'F_A', F_Q: 'F_Q' },
+    caption: 'The axial load lowers the clamp force at the interface and the transverse load has to be carried there by friction. Both checks start from the smallest preload.',
+  },
+  'mechanical/B-08': {
+    figure: 'bolted-joint', title: 'Bolt under a varying axial load',
+    labels: { d: 'd', F: 'F_i', F_A: 'F_A,max' },
+    caption: 'The axial load swings between its minimum and maximum. The bolt sees only its share of that swing, on top of the constant preload.',
+  },
+  'mechanical/B-13': {
+    figure: 'bolted-joint', title: 'Preload after assembly',
+    labels: { F: 'F_M' },
+    caption: 'The assembly preload falls when the surfaces under the head, under the nut and between the parts settle, and changes again when bolt and parts expand by different amounts.',
+  },
+  'mechanical/B-14': {
+    figure: 'bolted-joint', title: 'Geometry, friction surfaces and loads',
+    labels: { d: 'd', P: 'P', d_w: 'd_w', d_h: 'd_h', mu_th: 'μ_G', mu_b: 'μ_K', T: 'M_A', F: 'F_M,max', F_A: 'F_A,max', F_Q: 'F_Q' },
+    caption: 'Everything the complete check uses in one view: geometry, the two friction surfaces, tightening torque, assembly preload and the axial and transverse working loads.',
+  },
+  'mechanical/B-20': {
+    figure: 'bolted-joint', title: 'Thread pitch and preload',
+    labels: { P: 'P', F: 'F' },
+    caption: 'Each turn of the nut advances it by one pitch. That advance is taken up by the bolt stretching and the clamped parts shortening, which sets the preload.',
+  },
+  'mechanical/B-50': {
+    figure: 'bolted-joint', title: 'Bolt stretched by the preload',
+    labels: { d: 'd', F: 'F' },
+    caption: 'The preload stretches the bolt between the head and the nut. Measuring that elongation gives the preload without any friction estimate.',
+  },
+  'mechanical/B-51': {
+    figure: 'bolted-joint', title: 'Geometry, friction surfaces and measured quantities',
+    labels: { d: 'd', P: 'P', d_w: 'D_o', d_h: 'd_h', mu_th: 'μ_th', mu_b: 'μ_b', T: 'T', F: 'F' },
+    caption: 'The test measures torque and clamp force together. With the thread torque measured separately, the friction in the thread and under the head can be told apart.',
+  },
+  'mechanical/B-52': {
+    figure: 'bolted-joint', title: 'Torque and resulting preload',
+    labels: { d: 'D', T: 'T', F: 'P_p,max' },
+    caption: 'The specified torque, its tolerance and the scatter of the nut factor give a largest and a smallest preload.',
+  },
+  'mechanical/B-53': {
+    figure: 'bolted-joint', title: 'Preload and applied loads',
+    labels: { F: 'P_p,max', F_A: 'P_tL', F_Q: 'P_sL' },
+    caption: "The margins compare the bolt allowables with the preload plus the bolt's share of the tensile load, and with the shear load.",
+  },
+  'mechanical/B-11': {
+    figure: 'hex-fastener', title: 'Hexagon head bolt and nut',
+    labels: { d: 'd', s: 's', k: 'k', m: 'm', d_w: 'd_w', P: 'P' },
+    caption: 'Side view of the bolt with its nut, and the head seen from above. The width across flats is the wrench size.',
+  },
+  'mechanical/B-10': {
+    figure: 'head-marking', title: 'Property class marking on the head',
+    labels: {  },
+    caption: 'The first number is one hundredth of the nominal tensile strength in MPa. The second is ten times the ratio of yield to tensile strength. A 10.9 bolt has 1000 MPa tensile and 900 MPa yield strength, nominally.',
+  },
+  'mechanical/B-56': {
+    figure: 'head-marking', title: 'Property class marking on the head',
+    labels: {  },
+    caption: 'The property class is marked on the bolt head. The table values are the minimum strengths the standard requires for that class, which for some classes differ from the nominal values the marking implies.',
+  },
+  'mechanical/B-07': {
+    figure: 'thread-engagement', title: 'Thread engagement',
+    labels: { d: 'd', L_e: 'L_e', F: 'F' },
+    caption: 'The load passes from the bolt thread to the internal thread over the engaged length. Stripping shears the threads off along a cylinder; the weaker of the two threads governs.',
+  },
+  'mechanical/B-27': {
+    figure: 'thread-engagement', title: 'Bolt thread in a nut',
+    labels: { d: 'd', F: 'F' },
+    caption: 'Under load the nut widens and the threads bend, which lowers the stripping strength below the plain shear-area value.',
+  },
+  'mechanical/B-18': {
+    figure: 'interaction', title: 'Tension and shear interaction',
+    labels: { x: 'F_v', y: 'F_t' },
+    caption: 'Each axis is a force divided by its capacity. A bolt is adequate when its point lies inside the curve of the chosen method.',
+  },
+  'mechanical/B-19': {
+    figure: 'lap-shear', title: 'Bolt in a lap joint',
+    labels: { F: 'F_v,Ed', d: 'd' },
+    caption: 'One shear plane is shown. Tension in the bolt, where present, acts along the bolt axis.',
+  },
+  'mechanical/B-22': {
+    figure: 'lap-shear', title: 'Bolt in a lap joint',
+    labels: { F: 'V', d: 'd' },
+    caption: 'One shear plane is shown. Tension in the bolt, where present, acts along the bolt axis and reduces the shear the bolt can carry.',
+  },
+  'mechanical/B-23': {
+    figure: 'lap-shear', title: 'Bolt bearing on the hole wall',
+    labels: { d: 'd', t: 't' },
+    caption: 'The bolt bears on the hole wall over the plate thickness. Tearout depends on the clear distance from the hole edge to the next hole or to the plate edge, in the direction of the force.',
+  },
+  'mechanical/B-24': {
+    figure: 'lap-shear', title: 'Slip-critical lap joint',
+    labels: { F: 'V' },
+    caption: 'The pretensioned bolt clamps the plates together and the load is carried by friction between them. The bolt shank does not bear on the hole until the joint slips.',
+  },
+  'mechanical/B-28': {
+    figure: 'lap-shear', title: 'Bolt in a lap joint',
+    labels: { F: 'N_v', d: 'd' },
+    caption: 'One shear plane is shown. The bolt is checked in shear at the plane between the plates and in bearing on the hole wall.',
+  },
+  'mechanical/B-29': {
+    figure: 'lap-shear', title: 'Friction-type lap joint',
+    labels: { F: 'N_v' },
+    caption: 'The pretensioned bolt clamps the plates and the shear is carried by friction on the faying surface.',
+  },
+  'mechanical/B-25': {
+    figure: 'block-shear', title: 'Block tearing at a bolt group',
+    labels: { Ant: 'A_nt', Anv: 'A_nv', N: 'N_Ed' },
+    caption: 'A block of plate tears out along the bolt holes: one face in tension across the force and one or two faces in shear along it. Both areas are net of the holes.',
+  },
+  'mechanical/B-26': {
+    figure: 'block-shear', title: 'Block shear at a bolt group',
+    labels: { Ant: 'A_nt', Anv: 'A_nv', N: 'P' },
+    caption: 'A block of plate tears out along the bolt holes: one face in tension across the force and one or two faces in shear along it.',
+  },
+  'mechanical/B-09': {
+    figure: 'bolt-group', title: 'Bolt group and loads',
+    labels: { Fx: 'F_x', Fy: 'F_y', Mz: 'M_z' },
+    caption: 'In-plane forces are shared equally. The moment about the centroid adds a force on each bolt that is perpendicular to its radius and proportional to it. Out-of-plane loads are not shown.',
+  },
+  'mechanical/B-31': {
+    figure: 'bolt-group', title: 'Bolt group with an eccentric load',
+    labels: { P: 'P', theta: 'θ' },
+    caption: 'The eccentric load makes the group rotate about an instantaneous centre. Each bolt force is perpendicular to its radius from that centre and depends on its deformation.',
+  },
+  'mechanical/B-30': {
+    figure: 't-stub', title: 'T-stub flange in tension',
+    labels: { T: 'T', B: 'B', q: 'q', a: 'a', b: 'b', t: 't' },
+    caption: 'As the flange bends, its tips press against the support. That prying force is added to the bolt tension.',
+  },
+  'mechanical/B-35': {
+    figure: 'bolt-circle', title: 'Bolt circle and loads',
+    labels: { D: 'D', M: 'M', T: 'T', V: 'V' },
+    caption: 'The moment puts the bolts on one side in tension, most at the bolt farthest from the bending axis. Torque and shear are carried as transverse force on the bolts.',
+  },
+  'mechanical/B-34': {
+    figure: 'end-plate', title: 'Bolt rows and compression zone',
+    labels: { M: 'M', c: 'c', Ft: 'F_t,max', b: 'b' },
+    caption: 'The plate bears on the support over a compression zone at one edge. Bolt tension grows in proportion to the distance from the neutral axis.',
+  },
+  'mechanical/B-54': {
+    figure: 'power-screw', title: 'Power screw with nut and collar',
+    labels: { dm: 'd_m', l: 'l', F: 'F', T: 'T_R', dc: 'd_c' },
+    caption: 'The torque has to overcome thread friction at the mean diameter and collar friction, and to raise the load by one lead per turn.',
+  },
+  'mechanical/B-57': {
+    figure: 'thread-profile', title: 'Basic thread profile, half section',
+    labels: { major: 'd', P: 'P' },
+    caption: 'The limits of size are measured from this basic profile. The fundamental deviation moves the tolerance zone away from it and the tolerance grade sets its width.',
+  },
+  'mechanical/P-101': {
+    figure: 'pipe-section', title: 'Pipe cross section',
+    labels: { D: 'D', t: 't', d: 'd' },
+    caption: 'Cross section of the pipe. The outside diameter is fixed by the nominal size; the schedule sets the wall thickness and with it the bore.',
+  },
+  'mechanical/P-102': {
+    figure: 'pipe-section', title: 'Pipe cross section',
+    labels: { D: 'D', t: 't', d: 'd' },
+    caption: 'Cross section of the pipe. The outside diameter is fixed by the nominal size; the schedule sets the wall thickness and with it the bore.',
+  },
+  'mechanical/P-105': {
+    figure: 'pipe-section', title: 'Pipe cross section',
+    labels: { D: 'D', t: 't', d: 'd' },
+    caption: 'Cross section of the pipe. Section properties refer to the metal ring; the flow area is the bore.',
+  },
+  'mechanical/P-106': {
+    figure: 'pipe-section', title: 'Wall roughness and bore',
+    labels: { eps: 'ε', d: 'd' },
+    caption: 'Roughness is the height of the surface texture of the pipe wall. Friction depends on its ratio to the inside diameter.',
+  },
+  'mechanical/P-301': {
+    figure: 'pipe-run', title: 'Flow in a pipe',
+    labels: { d: 'd', v: 'v' },
+    caption: 'The Reynolds number is formed with the mean velocity and the inside diameter.',
+  },
+  'mechanical/P-302': {
+    figure: 'pipe-run', title: 'Flow in a pipe',
+    labels: { d: 'd', Q: 'Q', v: 'v' },
+    caption: 'The flow rate is the mean velocity times the bore area.',
+  },
+  'mechanical/P-304': {
+    figure: 'pipe-run', title: 'Straight pipe run',
+    labels: { d: 'd', L: 'L', Q: 'Q', dp: 'Δ p' },
+    caption: 'A straight run of pipe. The pressure drop is taken between the two ends.',
+  },
+  'mechanical/P-305': {
+    figure: 'pipe-run', title: 'Straight pipe run',
+    labels: { d: 'd', L: 'L', Q: 'Q', dp: 'Δ p' },
+    caption: 'A straight run of pipe. The pressure drop is taken between the two ends.',
+  },
+  'mechanical/P-306': {
+    figure: 'pipe-run', title: 'Straight pipe run',
+    labels: { d: 'd', L: 'L', Q: 'Q', dp: 'Δ p_allow' },
+    caption: 'A straight run of pipe. The pressure drop is taken between the two ends.',
+  },
+  'mechanical/P-307': {
+    figure: 'pipe-run', title: 'Straight pipe run',
+    labels: { d: 'd', L: 'L', Q: 'Q', dp: 'Δ p' },
+    caption: 'A straight run of pipe. The pressure drop is taken between the two ends.',
+  },
+  'mechanical/P-320': {
+    figure: 'pipe-run', title: 'Line with fittings and a change in elevation',
+    labels: { d: 'd', L: 'L', Q: 'Q', dp: 'Δ p', dz: 'Δ z', K: 'ΣK' },
+    caption: 'The total pressure drop is the sum of friction along the pipe length, losses in fittings and valves, and the change in elevation between the ends.',
+  },
+  'mechanical/P-311': {
+    figure: 'pipe-transition', title: 'Change of diameter',
+    labels: { d1: 'd_1', d2: 'd_2', theta: 'θ' },
+    caption: 'A resistance coefficient belongs to a velocity: K_1 goes with the velocity in the smaller pipe and K_2 with that in the larger pipe.',
+  },
+  'mechanical/W-30': {
+    figure: 'weld-group', title: 'Weld group with an eccentric load',
+    labels: { Fy: 'P' },
+    caption: 'The load does not pass through the centroid of the weld group, so the group rotates about an instantaneous centre. Each weld element resists in the direction of its own movement, with a strength that depends on the angle between that direction and the weld axis.',
+  },
+  'mechanical/P-309': {
+    figure: 'pipe-run', title: 'A fitting in a line',
+    labels: { d: 'd', K: 'K' },
+    caption: 'A fitting or valve, drawn here with the valve symbol, adds a loss expressed as a resistance coefficient or as the length of straight pipe that would lose the same pressure.',
+  },
+  'mechanical/P-310': {
+    figure: 'pipe-run', title: 'A fitting in a line',
+    labels: { d: 'd', K: 'K' },
+    caption: 'A fitting or valve, drawn here with the valve symbol, adds a loss expressed as a resistance coefficient. The 2-K and 3-K methods let the coefficient vary with Reynolds number and fitting size.',
+  },
+  'mechanical/P-314': {
+    figure: 'pipe-run', title: 'Flow through a valve',
+    labels: { d: 'd', Q: 'Q', K: 'K', dp: 'Δ p' },
+    caption: 'The pressure drop is the loss the valve causes. The flow coefficients and the resistance coefficient describe the same loss in different units.',
   },
 };

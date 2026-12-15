@@ -1,0 +1,23 @@
+---
+/** End of a bolted plate with the block that tears out. Slots: Ant (net area in tension), Anv (net area in shear), N (load). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="Plan view of the end of a plate with two rows of bolt holes. The block of plate between the holes and the end tears out: it breaks in tension across the line through the inner holes and shears along the two hole lines.">
+  <Defs />
+  <path d="M40 30 L360 30 L360 230 L40 230" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d="M40 30 L32 80 L48 130 L32 180 L40 230" fill="none" stroke="#14232b" stroke-width="1" />
+  <rect x="170" y="80" width="190" height="100" fill="#f6dfd5" stroke="none" />
+  {[[170, 80], [250, 80], [170, 180], [250, 180]].map(([x, y]) => <circle cx={x} cy={y} r="13" fill="#f3f5f4" stroke="#14232b" stroke-width="1.5" />)}
+  <g stroke="#b93a0a" stroke-width="2.5" fill="none" stroke-dasharray="7 4"><line x1="170" y1="80" x2="170" y2="180" /><line x1="170" y1="80" x2="360" y2="80" /><line x1="170" y1="180" x2="360" y2="180" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.Ant && <line x1="166" y1="130" x2="118" y2="130" />}
+    {l.Anv && <line x1="300" y1="76" x2="316" y2="52" />}
+  </g>
+  {l.N && <line x1="362" y1="130" x2="424" y2="130" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g class="sym"><Sym s={l.Ant} x={112} y={136} anchor="end" /><Sym s={l.Anv} x={320} y={50} /></g>
+  <g class="sym load"><Sym s={l.N} x={384} y={118} /></g>
+  <g class="note"><text x="70" y="112">tension plane</text><text x="200" y="204">shear planes</text><text x="270" y="136">block</text></g>
+</svg>

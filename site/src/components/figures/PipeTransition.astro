@@ -1,0 +1,20 @@
+---
+/** Gradual change of pipe diameter. Slots: d1 (smaller diameter), d2 (larger diameter), theta (included angle of the cone). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Side view of a pipe that widens from a smaller diameter to a larger one through a cone. The included angle of the cone decides how much of the velocity energy is lost.">
+  <Defs />
+  <path d="M30 96 L150 96 L270 50 L410 50 L410 190 L270 190 L150 144 L30 144 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <line x1="14" y1="120" x2="426" y2="120" stroke="#56666e" stroke-width="1" stroke-dasharray="14 4 2 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.d1 && <line x1="70" y1="98" x2="70" y2="142" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.d2 && <line x1="370" y1="52" x2="370" y2="188" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.theta && <><line x1="150" y1="96" x2="87.4" y2="120" stroke-dasharray="3 3" /><line x1="150" y1="144" x2="87.4" y2="120" stroke-dasharray="3 3" /><path d="M222 68.4 A144 144 0 0 1 222 171.6" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  </g>
+  <line x1="36" y1="210" x2="110" y2="210" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym"><Sym s={l.d1} x={78} y={114} /><Sym s={l.d2} x={378} y={114} /><Sym s={l.theta} x={238} y={114} /></g>
+  <g class="note"><text x="120" y="214">flow direction for an enlargement</text></g>
+</svg>

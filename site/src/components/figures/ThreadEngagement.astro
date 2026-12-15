@@ -1,0 +1,26 @@
+---
+/** Bolt thread engaged in a nut or tapped part; the stripping surface is a cylinder through the threads. Slots: d, L_e (engagement length), F, P. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="Section through a bolt screwed into a nut. The bolt is pulled; the threads of the weaker part shear off along a cylinder over the length of engagement.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">
+    <rect x="110" y="110" width="220" height="110" fill="url(#hatch)" />
+    <rect x="190" y="40" width="60" height="200" fill="#ffffff" />
+    {Array.from({ length: 9 }, (_, i) => <line x1="190" y1={122 + i * 12} x2="250" y2={116 + i * 12} stroke-width="1" />)}
+  </g>
+  <line x1="220" y1="16" x2="220" y2="262" stroke="#56666e" stroke-width="1" stroke-dasharray="14 4 2 4" />
+  <g stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" fill="none"><line x1="190" y1="110" x2="190" y2="220" /><line x1="250" y1="110" x2="250" y2="220" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.L_e && <><line x1="334" y1="110" x2="372" y2="110" /><line x1="334" y1="220" x2="372" y2="220" /><line x1="364" y1="112" x2="364" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.d && <><line x1="190" y1="244" x2="190" y2="270" /><line x1="250" y1="244" x2="250" y2="270" /><line x1="190" y1="262" x2="250" y2="262" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    <line x1="252" y1="150" x2="290" y2="92" />
+  </g>
+  {l.F && <line x1="220" y1="38" x2="220" y2="4" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g class="sym"><Sym s={l.L_e} x={374} y={170} /><Sym s={l.d} x={258} y={268} /></g>
+  <g class="sym load"><Sym s={l.F} x={232} y={22} /></g>
+  <g class="note"><text x="262" y="88">stripping surface</text><text x="142" y="236" text-anchor="middle">nut or</text><text x="142" y="250" text-anchor="middle">tapped part</text></g>
+</svg>

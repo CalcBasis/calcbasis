@@ -1,0 +1,30 @@
+---
+/** A straight run of pipe with flow, seen from the side. Slots: d, L, Q (flow rate), v (velocity), dp (pressure drop or head loss between the ends), dz (rise of the outlet above the inlet), K (fittings). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const y2 = l.dz ? 96 : 150;
+---
+<svg class="fig" viewBox="0 0 452 260" role="img" aria-label="Side view of a run of pipe with liquid flowing from left to right. The pressure falls between the inlet and the outlet because of friction along the length of the pipe.">
+  <Defs />
+  {l.dz
+    ? <g stroke="#14232b" stroke-width="1.5" fill="#ffffff"><path d="M50 150 L220 150 L290 96 L390 96 L390 126 L300 126 L230 180 L50 180 Z" /></g>
+    : <rect x="50" y="150" width="340" height="30" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />}
+  {l.K && <path d="M150 143 L150 187 L180 143 L180 187 Z" fill="#f3f5f4" stroke="#14232b" stroke-width="1.5" />}
+  <g stroke="#14232b" stroke-width="1.5" fill="none">
+    {l.dp && <><line x1="70" y1="150" x2="70" y2="60" /><line x1="370" y1={y2} x2="370" y2="36" /><circle cx="70" cy="50" r="10" fill="#ffffff" /><circle cx="370" cy="26" r="10" fill="#ffffff" /></>}
+  </g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.L && <><line x1="50" y1="184" x2="50" y2="232" /><line x1="390" y1={y2 + 34} x2="390" y2="232" /><line x1="50" y1="224" x2="390" y2="224" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.d && <><line x1="110" y1="124" x2="110" y2="149" marker-end="url(#ah)" /><line x1="110" y1="206" x2="110" y2="181" marker-end="url(#ah)" /></>}
+    {l.dz && <><line x1="394" y1="111" x2="446" y2="111" /><line x1="394" y1="165" x2="446" y2="165" stroke-dasharray="3 3" /><line x1="234" y1="165" x2="390" y2="165" stroke-dasharray="3 3" /><line x1="438" y1="113" x2="438" y2="163" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  </g>
+  <g stroke="#b93a0a" stroke-width="2.5" fill="none">
+    {(l.Q || l.v) && <line x1="4" y1="165" x2="46" y2="165" marker-end="url(#af)" />}
+    {l.v && l.Q && <line x1="200" y1={l.dz ? 165 : 165} x2={l.dz ? 222 : 250} y2="165" marker-end="url(#af)" />}
+  </g>
+  <g class="sym"><Sym s={l.L} x={220} y={246} anchor="middle" /><Sym s={l.d} x={118} y={136} /><Sym s={l.dz} x={432} y={143} anchor="end" /><Sym s={l.K} x={165} y={136} anchor="middle" /></g>
+  <g class="sym load"><Sym s={l.Q || l.v} x={8} y={152} />{l.Q && <Sym s={l.v} x={l.dz ? 196 : 226} y={152} anchor="middle" />}<Sym s={l.dp} x={220} y={62} anchor="middle" /></g>
+  {l.dp && <g class="note"><text x="86" y="44">inlet pressure</text><text x="354" y="20" text-anchor="end">outlet pressure</text></g>}
+</svg>

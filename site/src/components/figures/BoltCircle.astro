@@ -1,0 +1,27 @@
+---
+/** Bolts on a circle, seen along the axis. Slots: D (bolt circle diameter), M (moment), T (torque), V (shear), F (axial force). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const bolts = Array.from({ length: 8 }, (_, i) => [190 + 90 * Math.cos((i * Math.PI) / 4 + Math.PI / 8), 135 + 90 * Math.sin((i * Math.PI) / 4 + Math.PI / 8)]);
+---
+<svg class="fig" viewBox="0 0 440 284" role="img" aria-label="Eight bolts evenly spaced on a circle, seen along the axis of the joint. A bending moment loads the bolts on one side more than the other; torque and shear load them along the circle.">
+  <Defs />
+  <circle cx="190" cy="135" r="118" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="190" cy="135" r="52" fill="#f3f5f4" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="190" cy="135" r="90" fill="none" stroke="#56666e" stroke-width="1" stroke-dasharray="14 4 2 4" />
+  {bolts.map(([x, y]) => <circle cx={x} cy={y} r="9" fill="#f3f5f4" stroke="#14232b" stroke-width="1.5" />)}
+  <line x1="52" y1="135" x2="328" y2="135" stroke="#56666e" stroke-width="1" stroke-dasharray="14 4 2 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.D && <line x1="126.4" y1="71.4" x2="253.6" y2="198.6" marker-start="url(#ah)" marker-end="url(#ah)" />}
+  </g>
+  <g stroke="#b93a0a" stroke-width="2.5" fill="none">
+    {l.M && <path d="M356 100 A40 40 0 0 1 356 170" marker-end="url(#af)" />}
+    {l.T && <path d="M166 100 A42 42 0 0 1 226 110" marker-end="url(#af)" />}
+    {l.V && <line x1="190" y1="8" x2="190" y2="48" marker-end="url(#af)" />}
+  </g>
+  <g class="sym"><Sym s={l.D} x={244} y={176} /></g>
+  <g class="sym load"><Sym s={l.M} x={388} y={140} /><Sym s={l.T} x={200} y={86} /><Sym s={l.V} x={202} y={22} /></g>
+  <g class="note"><text x="190" y="276" text-anchor="middle">dash-dot line across: axis of bending</text></g>
+</svg>

@@ -1,0 +1,26 @@
+---
+/** Plan view of a bolt group with a load away from its centroid. Slots: Fx, Fy, Mz, P (inclined load), theta (its angle). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const bolts = [[150, 70], [230, 70], [150, 140], [230, 140], [150, 210], [230, 210]];
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="Plan view of six bolts in two columns with the centroid of the group marked. The load acts at a point away from the centroid, so the bolts carry a direct share of the load and a share from the moment it causes.">
+  <Defs />
+  <rect x="110" y="34" width="160" height="212" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  {bolts.map(([x, y]) => <><circle cx={x} cy={y} r="11" fill="#f3f5f4" stroke="#14232b" stroke-width="1.5" /><line x1={x - 16} y1={y} x2={x + 16} y2={y} stroke="#56666e" stroke-width="1" /><line x1={x} y1={y - 16} x2={x} y2={y + 16} stroke="#56666e" stroke-width="1" /></>)}
+  <g stroke="#14232b" stroke-width="1.5"><line x1="182" y1="140" x2="198" y2="140" /><line x1="190" y1="132" x2="190" y2="148" /></g>
+  <line x1="190" y1="140" x2="350" y2="140" stroke="#56666e" stroke-width="1" stroke-dasharray="5 4" />
+  <circle cx="350" cy="140" r="3.5" fill="#b93a0a" />
+  <g stroke="#b93a0a" stroke-width="2.5" fill="none">
+    {l.Fy && <line x1="350" y1="80" x2="350" y2="134" marker-end="url(#af)" />}
+    {l.Fx && <line x1="356" y1="140" x2="412" y2="140" marker-end="url(#af)" />}
+    {l.P && <line x1="382" y1="74" x2="353" y2="134" marker-end="url(#af)" />}
+    {l.Mz && <path d="M212 170 A36 36 0 1 1 222 124" marker-end="url(#af)" />}
+  </g>
+  {l.theta && <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="350" y1="140" x2="350" y2="60" stroke-dasharray="3 3" /><path d="M350 96 A44 44 0 0 1 369 100" /></g>}
+  <g class="sym load"><Sym s={l.Fy} x={358} y={96} /><Sym s={l.Fx} x={392} y={126} /><Sym s={l.P} x={390} y={84} /><Sym s={l.Mz} x={222} y={104} /></g>
+  <g class="sym"><Sym s={l.theta} x={354} y={54} /></g>
+  <g class="note"><text x="150" y="264">centroid of the group at +</text><text x="318" y="164">load point</text></g>
+</svg>

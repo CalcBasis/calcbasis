@@ -1,0 +1,28 @@
+---
+/** Bolt rows of a bracket or end plate in bending, with a compression zone at the bottom. Slots: M, c (depth of the compression zone), Ft (force in the top row), b (width of the plate). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 296" role="img" aria-label="Front view of a plate with four rows of bolts and, beside it, the forces across its height under a bending moment: the bolt rows above pull, the more the higher they are, and the bottom edge of the plate presses on the support.">
+  <Defs />
+  <rect x="50" y="30" width="130" height="220" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <rect x="50" y="196" width="130" height="54" fill="#f6dfd5" stroke="none" />
+  <rect x="50" y="30" width="130" height="220" fill="none" stroke="#14232b" stroke-width="1.5" />
+  {[60, 110, 160, 215].flatMap((y) => [85, 145].map((x) => <circle cx={x} cy={y} r="9" fill="#f3f5f4" stroke="#14232b" stroke-width="1.5" />))}
+  <line x1="260" y1="30" x2="260" y2="250" stroke="#14232b" stroke-width="1.5" />
+  <line x1="200" y1="196" x2="400" y2="196" stroke="#56666e" stroke-width="1" stroke-dasharray="14 4 2 4" />
+  <g stroke="#b93a0a" stroke-width="2.5" fill="none">
+    <line x1="260" y1="60" x2="372" y2="60" marker-end="url(#af)" /><line x1="260" y1="110" x2="330" y2="110" marker-end="url(#af)" /><line x1="260" y1="160" x2="290" y2="160" marker-end="url(#af)" />
+  </g>
+  <path d="M260 196 L260 250 L214 250 Z" fill="#f6dfd5" stroke="#b93a0a" stroke-width="1.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.c && <><line x1="184" y1="250" x2="204" y2="250" /><line x1="196" y1="198" x2="196" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.b && <><line x1="50" y1="254" x2="50" y2="274" /><line x1="180" y1="254" x2="180" y2="274" /><line x1="50" y1="266" x2="180" y2="266" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  </g>
+  {l.M && <path d="M410 100 A46 46 0 0 1 410 180" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g class="sym"><Sym s={l.c} x={204} y={228} /><Sym s={l.b} x={115} y={288} anchor="middle" /></g>
+  <g class="sym load"><Sym s={l.Ft} x={300} y={44} /><Sym s={l.M} x={404} y={212} /></g>
+  <g class="note"><text x="270" y="216">neutral axis</text><text x="270" y="240">compression</text></g>
+</svg>

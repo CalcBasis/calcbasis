@@ -1,0 +1,29 @@
+---
+/** Hexagon head bolt with nut, side view, and the head seen from above. Slots: d, s (width across flats), k (head height), m (nut height), d_w (bearing face diameter), P. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Side view of a hexagon head bolt with a nut, and the hexagon head seen from above, with the head height, nut height, thread diameter and width across flats marked.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">
+    <rect x="60" y="92" width="44" height="76" fill="#ffffff" />
+    <rect x="104" y="108" width="176" height="44" fill="#ffffff" />
+    {Array.from({ length: 9 }, (_, i) => <line x1={176 + i * 12} y1="108" x2={182 + i * 12} y2="152" stroke-width="1" />)}
+    <rect x="196" y="92" width="40" height="76" fill="#f3f5f4" />
+    <path d="M356 86 L396 109 L396 155 L356 178 L316 155 L316 109 Z" fill="#ffffff" />
+    <circle cx="356" cy="132" r="22" fill="none" stroke-width="1" />
+  </g>
+  <line x1="44" y1="130" x2="296" y2="130" stroke="#56666e" stroke-width="1" stroke-dasharray="14 4 2 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.k && <><line x1="60" y1="88" x2="60" y2="60" /><line x1="104" y1="88" x2="104" y2="60" /><line x1="60" y1="68" x2="104" y2="68" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.m && <><line x1="196" y1="88" x2="196" y2="60" /><line x1="236" y1="88" x2="236" y2="60" /><line x1="196" y1="68" x2="236" y2="68" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.d && <><line x1="284" y1="108" x2="306" y2="108" /><line x1="284" y1="152" x2="306" y2="152" /><line x1="298" y1="110" x2="298" y2="150" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.d_w && <><line x1="104" y1="172" x2="104" y2="214" /><line x1="50" y1="96" x2="26" y2="96" /><line x1="50" y1="164" x2="26" y2="164" /><line x1="34" y1="98" x2="34" y2="162" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.s && <><line x1="316" y1="182" x2="316" y2="214" /><line x1="396" y1="182" x2="396" y2="214" /><line x1="316" y1="206" x2="396" y2="206" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.P && <><line x1="248" y1="156" x2="248" y2="176" /><line x1="260" y1="156" x2="260" y2="176" /></>}
+  </g>
+  <g class="sym"><Sym s={l.k} x={82} y={56} anchor="middle" /><Sym s={l.m} x={216} y={56} anchor="middle" /><Sym s={l.d} x={286} y={98} /><Sym s={l.d_w} x={22} y={88} /><Sym s={l.s} x={356} y={226} anchor="middle" /><Sym s={l.P} x={254} y={196} anchor="middle" /></g>
+  <g class="note"><text x="60" y="250">head</text><text x="200" y="250">nut</text><text x="320" y="250">head from above</text></g>
+</svg>

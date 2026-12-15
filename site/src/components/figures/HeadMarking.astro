@@ -1,0 +1,19 @@
+---
+/** Hexagon bolt head seen from above with its property class marking. No symbol slots. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A hexagon bolt head seen from above, marked with the property class 10.9. The first number is one hundredth of the nominal tensile strength in megapascals; the second is ten times the ratio of yield to tensile strength.">
+  <Defs />
+  <path d="M150 30 L228 75 L228 165 L150 210 L72 165 L72 75 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="150" cy="120" r="74" fill="none" stroke="#14232b" stroke-width="1" />
+  <text x="150" y="132" text-anchor="middle" style="font: 600 34px var(--mono); fill: var(--ink)">10.9</text>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="128" y1="100" x2="262" y2="62" /><line x1="176" y1="100" x2="262" y2="150" /></g>
+  <g class="note">
+    <text x="268" y="58">10 × 100 MPa</text><text x="268" y="74">nominal tensile strength</text>
+    <text x="268" y="146">0.9 × tensile strength</text><text x="268" y="162">nominal yield strength</text>
+  </g>
+  {l.unused && <Sym s={l.unused} x={0} y={0} />}
+</svg>
