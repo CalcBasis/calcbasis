@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 218,
+    "available": 221,
     "hosted": 24,
     "planned": 0
   },
@@ -30525,7 +30525,7 @@
       "group": "gas-steam-flow",
       "slug": "p-419-vessel-blowdown-time",
       "guidance": "Use this to estimate how long a gas-filled vessel or isolated pipe section takes to vent down through an orifice or blowdown valve, or to size the orifice for a target time. Run both the isothermal and the adiabatic case: the real time lies between them, and the adiabatic case shows how cold the gas can get.",
-      "updated": "2026-12-15T13:57:04+00:00",
+      "updated": "2026-12-15T14:02:36+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -31647,6 +31647,220 @@
         }
       ],
       "featured_case": "P-430-V1"
+    },
+    {
+      "id": "mechanical/P-431",
+      "name": "Slug flow force on a bend",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Force of a liquid slug on a pipe bend from the momentum balance, F = ρ·A·v²·√(2·(1 − cos θ)), multiplied by a dynamic load factor. Gives the resultant on the bend, the force along one leg and, with the slug length, how long the load lasts.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid phase at line conditions. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{l}"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "slug_velocity",
+          "description": "Velocity of the liquid slug. In steady slug flow it is close to the mixture velocity (gas plus liquid superficial velocity); a slug driven by a valve opening or a pig can be faster. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "bend_angle",
+          "description": "Angle through which the flow turns.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 180.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 90.0,
+            "reason": "a 90° elbow is the usual case",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "dynamic_load_factor",
+          "description": "Factor applied to the force for the dynamic response of the piping.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "DLF",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "upper bound for a suddenly applied load on an undamped elastic system; a lower value needs a dynamic analysis",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{DLF}"
+        },
+        {
+          "name": "slug_length",
+          "description": "Length of the liquid slug. Optional; gives the duration of the load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{s}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_force",
+          "description": "Resultant force on the bend times the dynamic load factor.",
+          "unit": "kN",
+          "symbol": "F_d",
+          "symbol_latex": "F_d"
+        },
+        {
+          "name": "leg_force",
+          "description": "Force along one leg (momentum flow times the dynamic load factor); the unbalanced axial load on a straight run between two bends while the slug is at one of them.",
+          "unit": "kN",
+          "symbol": "F_leg",
+          "symbol_latex": "F_{\\mathrm{leg}}"
+        },
+        {
+          "name": "slug_duration",
+          "description": "Time the slug takes to pass the bend.",
+          "unit": "s",
+          "symbol": "t_s",
+          "symbol_latex": "t_{s}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "resultant_force",
+          "description": "Static resultant on the bend.",
+          "unit": "kN",
+          "symbol": "F_r",
+          "symbol_latex": "F_{r}"
+        },
+        {
+          "name": "momentum_force",
+          "description": "Momentum flow of the slug, ρ·A·v².",
+          "unit": "kN",
+          "symbol": "F_m",
+          "symbol_latex": "F_{m}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_m = ρ_l·A·v², A = π·d²/4",
+          "latex": "F_m = \\rho_l\\,A\\,v^2,\\quad A = \\frac{\\pi\\,d^2}{4}"
+        },
+        {
+          "text": "F_r = F_m·√(2·(1 − cos θ))",
+          "latex": "F_r = F_m\\,\\sqrt{2\\,(1 - \\cos\\theta)}"
+        },
+        {
+          "text": "F_d = DLF·F_r, F_leg = DLF·F_m",
+          "latex": "F_d = DLF \\cdot F_r,\\quad F_{leg} = DLF \\cdot F_m"
+        },
+        {
+          "text": "t_s = L_s/v",
+          "latex": "t_s = \\frac{L_s}{v}"
+        }
+      ],
+      "assumptions": [
+        "The slug fills the whole bore and is all liquid; the gas between slugs has negligible momentum.",
+        "The slug keeps its velocity through the bend.",
+        "The force is applied suddenly; the dynamic load factor covers the response of the piping."
+      ],
+      "limitations": [
+        "Does not predict whether slug flow occurs, nor the slug velocity, length or frequency; use a flow-regime method or a transient simulation for those.",
+        "The pressure difference across the slug, which adds to the load on a leg when gas pressure drives the slug, is not included.",
+        "If the slug frequency is near a natural frequency of the piping (mechanical/P-628) a dynamic analysis is needed; the factor of 2 does not cover resonance.",
+        "Not for water hammer or steam condensation-induced hammer (mechanical/P-502, P-505)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Momentum balance for a liquid slug turning through a bend",
+          "license_status": "own_derivation",
+          "note": "A slug of density ρ moving at velocity v through a bore of area A carries a momentum flow ρ·A·v². Turning it through an angle θ needs a force with components ρ·A·v²·(1 − cos θ) along the inlet leg and ρ·A·v²·sin θ across it, a resultant of ρ·A·v²·√(2·(1 − cos θ)). Derived here from the steady momentum equation; gas momentum and the pressure difference across the slug are left out. The dynamic load factor of 2 is the upper bound for a suddenly applied load on an undamped elastic system."
+        }
+      ],
+      "related": [
+        "mechanical/P-505",
+        "mechanical/P-423",
+        "mechanical/P-628"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-431.yaml"
+      },
+      "group": "gas-steam-flow",
+      "slug": "p-431-slug-flow-force",
+      "guidance": "Use this to size supports and anchors on a two-phase line that can run in slug flow: it gives the force of a liquid slug on a bend and along a straight leg. Give the liquid density, the bore and the slug velocity (about the mixture velocity in steady slug flow). It does not tell you whether slugs form.",
+      "updated": "2026-12-15T14:06:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-431-V1"
     },
     {
       "id": "mechanical/P-501",
@@ -38645,6 +38859,196 @@
       "featured_case": "P-708-V1"
     },
     {
+      "id": "mechanical/P-709",
+      "name": "Riser support load",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Weight carried by the supports of a vertical pipe run: distributed weight times height plus valves and other concentrated weights, shared between the supports, and the axial stress this puts in the pipe wall when one support carries it all.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "weight_per_length",
+          "description": "Total weight per unit length: pipe metal plus contents plus insulation and cladding (mechanical/P-105 gives the pipe and water weights). Use the water-filled weight for the hydrotest case.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "N/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "height",
+          "description": "Height of the vertical run carried by these supports.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "concentrated_weight",
+          "description": "Sum of concentrated weights on the run: valves, flanges, and the share of connected horizontal pipe that hangs on the riser. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_c",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "W_{c}"
+        },
+        {
+          "name": "support_count",
+          "description": "Number of supports assumed to share the weight equally.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "one support carrying the whole riser is the safe assumption for rigid supports",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe. Optional; with wall_thickness it gives the axial stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness of the pipe, less corrosion allowance if the corroded condition is checked. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "load_per_support",
+          "description": "Weight on each support with equal sharing.",
+          "unit": "kN",
+          "symbol": "F_s",
+          "symbol_latex": "F_{s}"
+        },
+        {
+          "name": "total_weight",
+          "description": "Whole weight of the run.",
+          "unit": "kN",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "axial_stress",
+          "description": "Axial stress in the pipe wall next to a single support carrying the whole weight: compressive above a support at the bottom, tensile below one at the top.",
+          "unit": "MPa",
+          "symbol": "σ_a",
+          "symbol_latex": "\\sigma_{a}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "W = w·H + W_c",
+          "latex": "W = w\\,H + W_c"
+        },
+        {
+          "text": "F_s = W/n",
+          "latex": "F_s = \\frac{W}{n}"
+        },
+        {
+          "text": "σ_a = W/A_m, A_m = π·(D − t)·t",
+          "latex": "\\sigma_a = \\frac{W}{A_m},\\quad A_m = \\pi\\,(D - t)\\,t"
+        }
+      ],
+      "assumptions": [
+        "Static weight only; no thermal, wind, seismic or dynamic load.",
+        "Supports share the weight equally only if all remain in contact.",
+        "The axial stress is the average over the wall section."
+      ],
+      "limitations": [
+        "Local stress in the pipe wall at shear lugs, trunnions or riser clamps is not calculated.",
+        "A rigid support at more than one elevation restrains thermal growth; check the expansion (mechanical/P-601) and the restrained stress (mechanical/P-602).",
+        "Compressive buckling of a tall, slender riser supported only at its base is not checked; guides are needed.",
+        "The capacity of clamps, lugs, hanger rods and the structure is taken from their own ratings."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Static equilibrium of a vertical pipe run",
+          "license_status": "own_derivation",
+          "note": "The supports of a riser carry its whole weight: distributed weight times height plus concentrated weights. The axial stress in the wall at a support is the weight carried there divided by the metal area. Equal sharing between several rigid supports is an assumption, not a result: thermal growth between two rigid supports shifts load from one to the other, which is why the calculation also reports the case of one support carrying everything."
+        }
+      ],
+      "related": [
+        "mechanical/P-105",
+        "mechanical/P-701",
+        "mechanical/P-601",
+        "mechanical/P-606"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-709.yaml"
+      },
+      "group": "pipe-supports",
+      "slug": "p-709-riser-support-load",
+      "guidance": "Use this to find the weight a riser clamp, base support or hanger on a vertical pipe run must carry, and the axial stress that weight puts in the pipe wall. Give the weight per metre (filled), the height and any valves or connected pipe hanging on the riser.",
+      "updated": "2026-12-15T14:06:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-709-V1"
+    },
+    {
       "id": "mechanical/P-711",
       "name": "Pressure thrust and thrust block bearing area",
       "version": "1.0.0",
@@ -42908,6 +43312,269 @@
       "featured_case": "P-810-V1"
     },
     {
+      "id": "mechanical/P-812",
+      "name": "Buried pipe heat loss",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Steady heat loss (or gain) per metre of a single buried pipe, bare or insulated, from the conduction resistance of the soil, arccosh(2·H/D)/(2·π·k), in series with the insulation. Also gives the temperature at the outside of the insulation.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe (inside diameter of the insulation, if any).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "pipe_temperature",
+          "description": "Temperature of the pipe outer surface under the insulation. The pipe wall and the fluid film are taken to have no resistance, so this is the fluid temperature for liquids and condensing steam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_p",
+          "unit": "degC",
+          "range": {
+            "hard_min": -200.0,
+            "hard_min_exclusive": false,
+            "hard_max": 700.0,
+            "unit": "degC",
+            "reason": "outside the range intended for the surface model."
+          },
+          "symbol_latex": "T_{p}"
+        },
+        {
+          "name": "ground_surface_temperature",
+          "description": "Temperature of the ground surface, or of the air above it when surface_coefficient is given. For annual losses use the annual mean. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_g",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{g}"
+        },
+        {
+          "name": "burial_depth",
+          "description": "Depth from the ground surface to the pipe centreline.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 20.0,
+            "unit": "m",
+            "reason": "deeper than usual trench depths; check the unit."
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "soil_conductivity",
+          "description": "Thermal conductivity of the soil. It depends strongly on moisture: roughly 0.3 to 0.5 W/(m·K) for dry sand, 1 to 1.5 for moist soil and 2 or more for saturated soil (indicative figures from memory). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_s",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.15,
+            "soft_max": 4.0,
+            "unit": "W/(m*K)",
+            "reason": "outside the range of natural soils; check the unit."
+          },
+          "symbol_latex": "k_{s}"
+        },
+        {
+          "name": "insulation_thickness",
+          "description": "Thickness of insulation on the pipe. Optional; leave out for a bare pipe.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "insulation_conductivity",
+          "description": "Thermal conductivity of the insulation in its buried condition (wet insulation conducts far more than dry). Needed with insulation_thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "surface_coefficient",
+          "description": "Heat transfer coefficient between the ground surface and the air. Optional; if given, ground_surface_temperature is the air temperature. Leave out to fix the surface temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "length",
+          "description": "Length of buried pipe. Optional; gives the total heat loss.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat_loss_per_length",
+          "description": "Heat flow from the pipe per metre; negative for a cold pipe.",
+          "unit": "W/m",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "outer_surface_temperature",
+          "description": "Temperature at the outside of the insulation (of the bare pipe if there is none), where it meets the soil.",
+          "unit": "degC",
+          "symbol": "T_o",
+          "symbol_latex": "T_{o}"
+        },
+        {
+          "name": "total_heat_loss",
+          "description": "Heat flow over the given length.",
+          "unit": "kW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "soil_resistance",
+          "description": "Thermal resistance of the soil per metre.",
+          "unit": "m*K/W",
+          "symbol": "R_s",
+          "symbol_latex": "R_{s}"
+        },
+        {
+          "name": "insulation_resistance",
+          "description": "Thermal resistance of the insulation per metre.",
+          "unit": "m*K/W",
+          "symbol": "R_i",
+          "symbol_latex": "R_{i}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "R_s = arccosh(2·H_e/D_o)/(2·π·k_s), D_o = D + 2·s",
+          "latex": "R_s = \\frac{\\operatorname{arccosh}(2\\,H_e/D_o)}{2\\,\\pi\\,k_s},\\quad D_o = D + 2\\,s"
+        },
+        {
+          "text": "H_e = H + k_s/h (H_e = H without a surface coefficient)",
+          "latex": "H_e = H + \\frac{k_s}{h}"
+        },
+        {
+          "text": "R_i = ln(D_o/D)/(2·π·k)",
+          "latex": "R_i = \\frac{\\ln(D_o/D)}{2\\,\\pi\\,k}"
+        },
+        {
+          "text": "q = (T_p − T_g)/(R_s + R_i)",
+          "latex": "q = \\frac{T_p - T_g}{R_s + R_i}"
+        },
+        {
+          "text": "T_o = T_p − q·R_i, Q = q·L",
+          "latex": "T_o = T_p - q\\,R_i,\\quad Q = q\\,L"
+        }
+      ],
+      "assumptions": [
+        "Steady state in uniform soil of constant conductivity; flat, isothermal ground surface.",
+        "The outside of the insulation (or bare pipe) is at one temperature all round.",
+        "The pipe wall, coating and inside film have no resistance, so the pipe is at the fluid temperature.",
+        "A single pipe, with no other pipe or heat source nearby."
+      ],
+      "limitations": [
+        "Two pipes in one trench (supply and return) heat each other; this single-pipe result overstates the loss of each.",
+        "Soil takes weeks to months to reach steady state, and seasonal swings of the surface temperature reach pipe depth with a delay; use the result with a suitable mean surface temperature.",
+        "Drying of the soil around a hot pipe, groundwater flow, frost and snow cover change the effective conductivity and are not modelled.",
+        "Does not give the temperature drop of the fluid along the line; put the heat loss into mechanical/P-808."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Conduction from an isothermal cylinder buried in a semi-infinite medium",
+          "license_status": "public_domain",
+          "url": "https://github.com/CalebBell/ht",
+          "note": "The thermal resistance per unit length between a horizontal isothermal cylinder of diameter D with its axis at depth H and an isothermal plane surface is arccosh(2·H/D)/(2·π·k). This is the exact solution of the steady two-dimensional conduction problem and appears in heat transfer textbooks as a conduction shape factor; the values were compared with the ht library (MIT licence), function S_isothermal_pipe_to_plane."
+        },
+        {
+          "title": "Surface film at the ground allowed for by an added depth",
+          "license_status": "method_cited",
+          "note": "A surface coefficient h at the ground is allowed for by burying the pipe deeper by k_soil/h, a soil layer with the same resistance as the film. This is the usual approximation in district-heating practice and, as far as recalled, in ISO 12241 and EN 13941; neither standard was read, so the form is from memory. The effect is small at normal depths."
+        }
+      ],
+      "related": [
+        "mechanical/P-802",
+        "mechanical/P-808",
+        "mechanical/P-719"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-812.yaml"
+      },
+      "group": "insulation",
+      "slug": "p-812-buried-pipe-heat-loss",
+      "guidance": "Use this for the steady heat loss of a single buried line, bare or insulated: district heating and chilled water mains, buried oil or process lines. Give the depth to the centreline, the soil conductivity (it varies several-fold with moisture) and the ground surface temperature.",
+      "updated": "2026-12-15T14:06:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-812-V1"
+    },
+    {
       "id": "mechanical/P-813",
       "name": "Heat transfer coefficient inside a pipe",
       "version": "1.0.0",
@@ -43437,7 +44104,7 @@
       "group": "insulation",
       "slug": "p-815-solar-pipe-heating",
       "guidance": "Use this to estimate how hot a bare pipe gets when it stands in the sun with no flow, for the design temperature of sun-exposed lines and for deciding whether a blocked-in liquid line needs thermal relief. Give the site irradiance, the solar absorptivity and emissivity of the surface, the air temperature and the wind.",
-      "updated": "2026-12-15T13:57:04+00:00",
+      "updated": "2026-12-15T14:02:36+00:00",
       "changes": [
         {
           "version": "1.0.0",

@@ -1,0 +1,66 @@
+calculation: mechanical/P-431
+cases:
+  - id: P-431-V1
+    title: Condensate slug at 12 m/s in an NPS 8 line, 90° elbow
+    kind: hand_calculation
+    source: >-
+      A = π/4 x 0.2027² = 0.0322699 m². F_m = 800 x 0.0322699 x 12² = 3717.49 N. Resultant on a 90° elbow
+      3717.49 x √2 = 5257.33 N; with DLF = 2 the design force is 10.5147 kN and the force along one leg
+      7.43498 kN.
+    inputs:
+      liquid_density: {value: 800, unit: kg/m**3}
+      inside_diameter: {value: 202.7, unit: mm}
+      slug_velocity: {value: 12, unit: m/s}
+    expect:
+      no_warnings: true
+      results:
+        design_force: {value: 10.5147, unit: kN, rel_tol: 1.0e-5}
+        leg_force: {value: 7.43498, unit: kN, rel_tol: 1.0e-5}
+        resultant_force: {value: 5.25733, unit: kN, rel_tol: 1.0e-5}
+        momentum_force: {value: 3.71749, unit: kN, rel_tol: 1.0e-5}
+  - id: P-431-V2
+    title: Water slug through a 45° bend with a reduced load factor
+    kind: hand_calculation
+    source: >-
+      A = π/4 x 0.1² = 7.85398e-3 m². F_m = 1000 x 7.85398e-3 x 8² = 502.655 N. √(2·(1 − cos 45°)) = 0.765367,
+      resultant 384.715 N, times 1.5 = 577.073 N. Leg force 1.5 x 502.655 = 753.982 N. A 20 m slug passes in
+      20/8 = 2.5 s.
+    inputs:
+      liquid_density: {value: 1000, unit: kg/m**3}
+      inside_diameter: {value: 100, unit: mm}
+      slug_velocity: {value: 8, unit: m/s}
+      bend_angle: {value: 45, unit: deg}
+      dynamic_load_factor: {value: 1.5, unit: "1"}
+      slug_length: {value: 20, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        design_force: {value: 0.577073, unit: kN, rel_tol: 1.0e-5}
+        leg_force: {value: 0.753982, unit: kN, rel_tol: 1.0e-5}
+        slug_duration: {value: 2.5, unit: s, rel_tol: 1.0e-9}
+  - id: P-431-B1
+    title: Return bend at the 180° limit, fast slug
+    kind: boundary
+    source: >-
+      At θ = 180° the resultant is twice the momentum flow. F_m = 1000 x 7.85398e-3 x 35² = 9621.13 N, resultant
+      19242.3 N, design force 38.4845 kN. 35 m/s is above the 30 m/s at which the velocity is queried.
+    inputs:
+      liquid_density: {value: 1000, unit: kg/m**3}
+      inside_diameter: {value: 100, unit: mm}
+      slug_velocity: {value: 35, unit: m/s}
+      bend_angle: {value: 180, unit: deg}
+    expect:
+      warnings: [high_slug_velocity]
+      results:
+        design_force: {value: 38.4845, unit: kN, rel_tol: 1.0e-5}
+        leg_force: {value: 19.2423, unit: kN, rel_tol: 1.0e-5}
+  - id: P-431-R1
+    title: Bend angle beyond 180° is refused
+    kind: reject
+    source: A flow cannot turn through more than 180° in one bend.
+    inputs:
+      liquid_density: {value: 1000, unit: kg/m**3}
+      inside_diameter: {value: 100, unit: mm}
+      slug_velocity: {value: 8, unit: m/s}
+      bend_angle: {value: 200, unit: deg}
+    expect_error: out_of_scope

@@ -3207,3 +3207,50 @@ def test_p815_balance_agrees_with_p801_heat_loss():
         api.run_calculation("mechanical/P-801", {**common, "surface_temperature": f"{sun['surface_temperature']} degC"})
     )
     assert bare["heat_loss_per_length"] == pytest.approx(sun["absorbed_heat_per_length"], rel=1e-9)
+
+
+def test_p431_resultant_follows_bend_angle():
+    base = {"liquid_density": "900 kg/m**3", "inside_diameter": "150 mm", "slug_velocity": "10 m/s"}
+    r90 = _values(api.run_calculation("mechanical/P-431", base))
+    r180 = _values(api.run_calculation("mechanical/P-431", {**base, "bend_angle": "180 deg"}))
+    r60 = _values(api.run_calculation("mechanical/P-431", {**base, "bend_angle": "60 deg"}))
+    assert r90["design_force"] == pytest.approx(math.sqrt(2.0) * r90["leg_force"])
+    assert r180["design_force"] == pytest.approx(2.0 * r180["leg_force"])
+    # A 60 degree turn gives a resultant equal to the momentum flow.
+    assert r60["design_force"] == pytest.approx(r60["leg_force"])
+
+
+def test_p709_single_support_carries_everything():
+    base = {"weight_per_length": "500 N/m", "height": "20 m", "concentrated_weight": "2 kN"}
+    one = _values(api.run_calculation("mechanical/P-709", base))
+    four = _values(api.run_calculation("mechanical/P-709", {**base, "support_count": "4"}))
+    assert one["load_per_support"] == pytest.approx(12.0)
+    assert four["load_per_support"] == pytest.approx(3.0)
+    assert four["total_weight"] == pytest.approx(one["total_weight"])
+
+
+def test_p812_insulation_and_depth_reduce_heat_loss():
+    base = {
+        "outside_diameter": "273 mm",
+        "pipe_temperature": "90 degC",
+        "ground_surface_temperature": "8 degC",
+        "burial_depth": "1 m",
+        "soil_conductivity": "1.2 W/(m*K)",
+    }
+    bare = _values(api.run_calculation("mechanical/P-812", base))
+    deep = _values(api.run_calculation("mechanical/P-812", {**base, "burial_depth": "2 m"}))
+    film = _values(api.run_calculation("mechanical/P-812", {**base, "surface_coefficient": "15 W/(m**2*K)"}))
+    ins = _values(
+        api.run_calculation(
+            "mechanical/P-812",
+            {**base, "insulation_thickness": "60 mm", "insulation_conductivity": "0.035 W/(m*K)"},
+        )
+    )
+    assert deep["heat_loss_per_length"] < bare["heat_loss_per_length"]
+    assert film["heat_loss_per_length"] < bare["heat_loss_per_length"]
+    assert ins["heat_loss_per_length"] < 0.3 * bare["heat_loss_per_length"]
+    assert 8.0 < ins["outer_surface_temperature"] < 90.0
+    # Deep-burial limit: arccosh(x) tends to ln(2x).
+    far = _values(api.run_calculation("mechanical/P-812", {**base, "burial_depth": "15 m"}))
+    approx = (90.0 - 8.0) * 2.0 * math.pi * 1.2 / math.log(4.0 * 15.0 / 0.273)
+    assert far["heat_loss_per_length"] == pytest.approx(approx, rel=1e-3)
