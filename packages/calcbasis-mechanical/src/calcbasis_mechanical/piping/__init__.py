@@ -44,6 +44,8 @@ from . import (  # noqa: F401
     p309_fitting_k_crane,
     p310_fitting_2k_3k,
     p311_area_change_losses,
+    p312_bend_resistance,
+    p313_tee_resistance,
     p314_valve_cv_kv,
     p315_control_valve_liquid,
     p316_restriction_orifice,

@@ -1,0 +1,112 @@
+calculation: mechanical/P-312
+cases:
+  - id: P-312-V1
+    title: 5D bend of 90° in 4 in schedule 40 pipe
+    kind: hand_calculation
+    source: >-
+      f_T = 0.25/[log10(0.046/(3.7 x 102.3))]^2 = 0.25/(-3.91525)^2 = 0.016308. r/d = 5 lies between the
+      tabulated 4 (14 f_T) and 6 (17 f_T): 15.5 f_T. K = 15.5 x 0.016308 = 0.25278; L_e = 15.5 x 0.1023 =
+      1.5857 m.
+    inputs:
+      inside_diameter: {value: 102.3, unit: mm}
+      bend_type: smooth_bend
+      angle: {value: 90, unit: degree}
+      radius_ratio: 5
+    expect:
+      no_warnings: true
+      results:
+        resistance_coefficient: {value: 0.25278, unit: "1", rel_tol: 1.0e-4}
+        equivalent_length_ratio: {value: 15.5, unit: "1", rel_tol: 1.0e-9}
+        equivalent_length: {value: 1.5857, unit: m, rel_tol: 1.0e-4}
+        turbulent_friction_factor: {value: 0.016308, unit: "1", rel_tol: 1.0e-4}
+  - id: P-312-V2
+    title: 180° return bend with r/d = 3
+    kind: hand_calculation
+    source: >-
+      K_90 = 12 f_T. n = 2: K = (2 - 1) x (0.25 x pi x 3 f_T + 0.5 x 12 f_T) + 12 f_T = (2.35619 + 6 + 12) f_T =
+      20.3562 f_T = 20.3562 x 0.016308 = 0.33197.
+    inputs:
+      inside_diameter: {value: 102.3, unit: mm}
+      bend_type: smooth_bend
+      angle: {value: 180, unit: degree}
+      radius_ratio: 3
+    expect:
+      results:
+        equivalent_length_ratio: {value: 20.3562, unit: "1", rel_tol: 1.0e-5}
+        resistance_coefficient: {value: 0.33197, unit: "1", rel_tol: 1.0e-4}
+  - id: P-312-C1
+    title: Multiples against the fluids library
+    kind: cross_check
+    source: >-
+      fluids 1.x: bend_rounded_Crane(Di=0.1023, angle=180, bend_diameters=3)/ft_Crane(0.1023) =
+      0.332878/0.0162079 = 20.538 and bend_rounded_Crane(angle=90, bend_diameters=1.5)/ft_Crane = 14.06. fluids
+      fits a polynomial through the tabulated multiples, hence the 1 % differences from 20.356 and 14.0.
+    inputs:
+      inside_diameter: {value: 102.3, unit: mm}
+      bend_type: smooth_bend
+      angle: {value: 180, unit: degree}
+      radius_ratio: 3
+    expect:
+      results:
+        equivalent_length_ratio: {value: 20.538, unit: "1", rel_tol: 1.0e-2}
+  - id: P-312-C2
+    title: Single mitre of 50° against the fluids library
+    kind: cross_check
+    source: >-
+      fluids bend_miter(50, Di=0.1023, method='Crane')/ft_Crane(0.1023) = 0.297144/0.0162079 = 18.3333, the
+      linear interpolation between 15 at 45° and 25 at 60°. With f_T = 0.016308 here, K = 0.29898.
+    inputs:
+      inside_diameter: {value: 102.3, unit: mm}
+      bend_type: mitre
+      angle: {value: 50, unit: degree}
+    expect:
+      no_warnings: true
+      results:
+        equivalent_length_ratio: {value: 18.3333, unit: "1", rel_tol: 1.0e-5}
+        resistance_coefficient: {value: 0.29898, unit: "1", rel_tol: 1.0e-4}
+  - id: P-312-B1
+    title: Bend of 45°, below the stated range of the angle formula
+    kind: boundary
+    source: >-
+      r/d = 3, 45°: (0.5 - 1) x (0.25 x pi x 3 + 6) + 12 = 7.8219 multiples of f_T, K = 0.12756. The formula is
+      stated for 90° and more, so angle_below_90 is raised. fluids gives 0.12825/0.0162079 = 7.913.
+    inputs:
+      inside_diameter: {value: 102.3, unit: mm}
+      bend_type: smooth_bend
+      angle: {value: 45, unit: degree}
+      radius_ratio: 3
+    expect:
+      warnings: [angle_below_90]
+      results:
+        equivalent_length_ratio: {value: 7.8219, unit: "1", rel_tol: 1.0e-5}
+        resistance_coefficient: {value: 0.12756, unit: "1", rel_tol: 1.0e-4}
+  - id: P-312-B2
+    title: 90° single mitre, the end of the mitre data
+    kind: boundary
+    source: "60 f_T = 60 x 0.016308 = 0.97849, the same as the miter_90_1_weld entry of mechanical/P-128."
+    inputs:
+      inside_diameter: {value: 102.3, unit: mm}
+      bend_type: mitre
+      angle: {value: 90, unit: degree}
+    expect:
+      results:
+        resistance_coefficient: {value: 0.97849, unit: "1", rel_tol: 1.0e-4}
+  - id: P-312-R1
+    title: Bend radius below one diameter
+    kind: reject
+    source: "No data below r/d = 1."
+    inputs:
+      inside_diameter: {value: 102.3, unit: mm}
+      bend_type: smooth_bend
+      angle: {value: 90, unit: degree}
+      radius_ratio: 0.5
+    expect_error: out_of_scope
+  - id: P-312-R2
+    title: Mitre of more than 90°
+    kind: reject
+    source: "Mitre data end at 90°."
+    inputs:
+      inside_diameter: {value: 102.3, unit: mm}
+      bend_type: mitre
+      angle: {value: 120, unit: degree}
+    expect_error: out_of_scope

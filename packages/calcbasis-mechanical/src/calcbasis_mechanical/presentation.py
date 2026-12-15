@@ -107,6 +107,17 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "r/d": r"r/d",
+    "L_e/d": r"L_e/d",
+    "d_run": r"d_{run}",
+    "d_br": r"d_{br}",
+    "Q_br": r"Q_{br}",
+    "Q_run": r"Q_{run}",
+    "K_br": r"K_{br}",
+    "K_run": r"K_{run}",
+    "Δp_br": r"\Delta p_{br}",
+    "Δp_run": r"\Delta p_{run}",
+    "β²": r"\beta^2",
     "Z_Papay": r"Z_\mathrm{Papay}",
     "p_pr": r"p_{pr}",
     "T_pr": r"T_{pr}",
@@ -1748,6 +1759,45 @@ PIPING = {
             r"K_1 = 0.5\sqrt{\sin\frac{\theta}{2}}\,(1 - \beta^2) \quad (\theta > 45^\circ)",
             r"K_2 = \frac{K_1}{\beta^4}",
             r"K = 0.5,\ 0.78,\ 0.04 \ (\text{entrances});\quad K = 1 \ (\text{exit})",
+        ],
+    },
+    "mechanical/P-312": {
+        "group": "liquid-flow",
+        "slug": "p-312-pipe-bend-resistance",
+        "guidance": (
+            "Use this for the loss in a pipe bend whose radius or angle is not one of the standard fittings: "
+            "3D or 5D bends, 30° or 60° bends, return bends, coils, or a single mitre cut. For standard elbows "
+            "P-309 is quicker; for laminar flow use P-310."
+        ),
+        "formulas_latex": [
+            r"K_{90} = N(r/d)\,f_T",
+            r"K = \left(\frac{\alpha}{90^\circ} - 1\right)\left(0.25\,\pi\,f_T\,\frac{r}{d} + 0.5\,K_{90}\right) "
+            r"+ K_{90}",
+            r"K_\mathrm{mitre} = N(\alpha)\,f_T",
+            r"f_T = \frac{0.25}{\left[\log_{10}\!\left(\frac{\varepsilon}{3.7\,d}\right)\right]^2}, \qquad "
+            r"\varepsilon = 0.046\ \text{mm}",
+            r"L_e = \frac{K}{f_T}\,d",
+        ],
+    },
+    "mechanical/P-313": {
+        "group": "liquid-flow",
+        "slug": "p-313-tee-flow-split",
+        "guidance": (
+            "Use this when flow divides or combines in a tee or lateral and the split matters: headers, "
+            "manifolds, bypasses, mixing junctions. It gives separate coefficients for the branch path and the "
+            "run path, both on the velocity of the combined flow. When all the flow turns into the branch or "
+            "passes straight through, the fixed tee values in P-309 are enough."
+        ),
+        "formulas_latex": [
+            r"q = \frac{Q_{br}}{Q_{br} + Q_{run}}, \qquad \beta^2 = \left(\frac{d_{br}}{d_{run}}\right)^2",
+            r"\text{converging: } K_{br} = C\left[1 + \left(\frac{q}{\beta^2}\right)^2 - 2\,(1 - q)^2 - "
+            r"2\cos\theta\,\frac{q^2}{\beta^2}\right]",
+            r"\text{converging: } K_{run} = 1.55\,q - q^2 \ (90^\circ), \qquad K_{run} = 1 - (1 - q)^2 - "
+            r"2\cos\theta\,\frac{q^2}{\beta^2} \ \text{(wye)}",
+            r"\text{diverging: } K_{br} = G\left[1 + H\left(\frac{q}{\beta^2}\right)^2 - "
+            r"J\,\frac{q}{\beta^2}\cos\theta\right]",
+            r"\text{diverging: } K_{run} = M\,q^2",
+            r"\Delta p = K\,\frac{\rho\,v_c^2}{2}",
         ],
     },
     "mechanical/P-314": {

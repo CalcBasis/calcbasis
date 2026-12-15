@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 187,
+    "available": 189,
     "hosted": 24,
     "planned": 0
   },
@@ -18692,6 +18692,436 @@
       "featured_case": "P-311-V1"
     },
     {
+      "id": "mechanical/P-312",
+      "name": "Resistance of pipe bends and mitre bends",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Resistance coefficient K and equivalent length of a smooth pipe bend of any radius ratio from 1 to 20 and any angle, or of a single mitre bend up to 90°, as a multiple of the complete-turbulence friction factor.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "bend_type",
+          "description": "smooth_bend: a pipe bend or elbow with a bend radius. mitre: a single mitre joint (one cut). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "smooth_bend",
+            "mitre"
+          ]
+        },
+        {
+          "name": "angle",
+          "description": "Angle through which the flow turns. Smooth bends may exceed 90° (180° return bend, 360° per coil turn).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "degree",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "degree"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "radius_ratio",
+          "description": "Smooth bend: centre-line bend radius over inside diameter, 1 to 20.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r/d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "r/d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "resistance_coefficient",
+          "description": "Loss coefficient of the bend, on the pipe velocity.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "equivalent_length_ratio",
+          "description": "Equivalent length in pipe diameters, K/f_T.",
+          "unit": "1",
+          "symbol": "L_e/d",
+          "symbol_latex": "L_e/d"
+        },
+        {
+          "name": "equivalent_length",
+          "description": "Equivalent length of straight pipe.",
+          "unit": "m",
+          "symbol": "L_e",
+          "symbol_latex": "L_{e}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "turbulent_friction_factor",
+          "description": "Complete-turbulence friction factor of clean commercial steel pipe of this bore.",
+          "unit": "1",
+          "symbol": "f_T",
+          "symbol_latex": "f_{T}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "K_90 = N(r/d)·f_T",
+          "latex": "K_{90} = N(r/d)\\,f_T"
+        },
+        {
+          "text": "K = (α/90° − 1)·(0.25·π·f_T·(r/d) + 0.5·K_90) + K_90",
+          "latex": "K = \\left(\\frac{\\alpha}{90^\\circ} - 1\\right)\\left(0.25\\,\\pi\\,f_T\\,\\frac{r}{d} + 0.5\\,K_{90}\\right) + K_{90}"
+        },
+        {
+          "text": "K_mitre = N(α)·f_T",
+          "latex": "K_\\mathrm{mitre} = N(\\alpha)\\,f_T"
+        },
+        {
+          "text": "f_T = 0.25/[log10(ε/(3.7·d))]²,  ε = 0.046 mm",
+          "latex": "f_T = \\frac{0.25}{\\left[\\log_{10}\\!\\left(\\frac{\\varepsilon}{3.7\\,d}\\right)\\right]^2}, \\qquad \\varepsilon = 0.046\\ \\text{mm}"
+        },
+        {
+          "text": "L_e = (K/f_T)·d",
+          "latex": "L_e = \\frac{K}{f_T}\\,d"
+        }
+      ],
+      "assumptions": [
+        "Fully turbulent flow in clean commercial steel pipe; the bend has the same bore as the pipe.",
+        "K covers the loss due to the bend including the friction over its length.",
+        "Linear interpolation between tabulated radius ratios and mitre angles."
+      ],
+      "limitations": [
+        "Not for laminar flow, where bend losses are much larger relative to friction (use the 2-K or 3-K method, mechanical/P-310).",
+        "Single mitre joints only; multi-cut mitre bends are in mechanical/P-310.",
+        "Bends close together interact; the sum of single-bend K values is then an estimate."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Crane Co., Flow of Fluids Through Valves, Fittings, and Pipe, Technical Paper No. 410 (2009): resistance of 90° pipe bends, of bends of other angles, and of mitre bends",
+          "license_status": "method_cited",
+          "url": "https://github.com/CalebBell/fluids/blob/master/fluids/fittings.py",
+          "note": "K of a 90° bend as a multiple of the complete-turbulence friction factor f_T for r/d from 1 to 20; K_B = (n − 1)·(0.25·π·f_T·r/d + 0.5·K_90) + K_90 for a bend of n times 90°; K of a single mitre as a multiple of f_T for 0° to 90°. Crane TP-410 was not read for this entry. The multiples and the formula were taken from the fluids library (MIT licence, C. Bell), which cites the 2009 edition, and are arranged here in our own layout. Values between tabulated points are linearly interpolated here; fluids fits a polynomial through the bend multiples, so results differ by up to about 3 % between tabulated points."
+        },
+        {
+          "title": "Friction factor in the zone of complete turbulence (von Kármán rough-pipe law), f_T = 0.25/(log10(ε/(3.7·d)))²",
+          "license_status": "method_cited",
+          "note": "Crane TP-410 defines f_T as the friction factor of clean commercial steel pipe of the fitting's size in complete turbulence and tabulates it rounded by nominal size. Here it is computed from the rough-pipe law with ε = 0.046 mm, which agrees with the tabulated values to within about 0.002."
+        }
+      ],
+      "related": [
+        "mechanical/P-309",
+        "mechanical/P-310",
+        "mechanical/P-320",
+        "mechanical/P-313"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-312.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-312-pipe-bend-resistance",
+      "guidance": "Use this for the loss in a pipe bend whose radius or angle is not one of the standard fittings: 3D or 5D bends, 30° or 60° bends, return bends, coils, or a single mitre cut. For standard elbows P-309 is quicker; for laminar flow use P-310.",
+      "updated": "2026-12-15T12:05:14+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 85,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/85"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-312-V1"
+    },
+    {
+      "id": "mechanical/P-313",
+      "name": "Tee and wye losses with dividing or combining flow",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Loss coefficients of the branch path and the run path of a 90° tee or a 30° to 60° wye when the flow divides or combines, from the flow split and the branch-to-run diameter ratio. Both coefficients refer to the velocity in the leg that carries the combined flow.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flow_pattern",
+          "description": "converging: branch and run streams join into the combined leg. diverging: the combined stream splits into branch and run. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "converging",
+            "diverging"
+          ]
+        },
+        {
+          "name": "run_diameter",
+          "description": "Inside diameter of the straight-through run; the combined leg has the same bore.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_run",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{run}"
+        },
+        {
+          "name": "branch_diameter",
+          "description": "Inside diameter of the branch, not larger than the run.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_br",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{br}"
+        },
+        {
+          "name": "branch_flow",
+          "description": "Volumetric flow in the branch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_br",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{br}"
+        },
+        {
+          "name": "run_flow",
+          "description": "Volumetric flow in the straight leg that does not carry the combined flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_run",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q_{run}"
+        },
+        {
+          "name": "branch_angle",
+          "description": "Angle between the branch and the run: 90° for a tee, 30° to 60° for a wye (lateral).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "degree",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 90.0,
+            "unit": "degree"
+          },
+          "default": {
+            "value": 90.0,
+            "reason": "a tee, by far the most common junction; a wye must be stated",
+            "unit": "degree"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "density",
+          "description": "Fluid density, to get the pressure losses. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "branch_loss_coefficient",
+          "description": "Loss coefficient between the branch and the combined leg, on the combined-leg velocity.",
+          "unit": "1",
+          "symbol": "K_br",
+          "symbol_latex": "K_{br}"
+        },
+        {
+          "name": "run_loss_coefficient",
+          "description": "Loss coefficient between the run and the combined leg, on the combined-leg velocity.",
+          "unit": "1",
+          "symbol": "K_run",
+          "symbol_latex": "K_{run}"
+        },
+        {
+          "name": "branch_pressure_loss",
+          "description": "Total-pressure loss on the branch path, when a density is given.",
+          "unit": "kPa",
+          "symbol": "Δp_br",
+          "symbol_latex": "\\Delta p_{br}"
+        },
+        {
+          "name": "run_pressure_loss",
+          "description": "Total-pressure loss on the run path, when a density is given.",
+          "unit": "kPa",
+          "symbol": "Δp_run",
+          "symbol_latex": "\\Delta p_{run}"
+        },
+        {
+          "name": "combined_velocity",
+          "description": "Velocity in the leg carrying the combined flow.",
+          "unit": "m/s",
+          "symbol": "v_c",
+          "symbol_latex": "v_{c}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "branch_flow_fraction",
+          "description": "Branch flow over combined flow.",
+          "unit": "1",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "area_ratio",
+          "description": "Branch area over run area, (d_br/d_run)².",
+          "unit": "1",
+          "symbol": "β²",
+          "symbol_latex": "\\beta^2"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "q = Q_br/(Q_br + Q_run);  β² = (d_br/d_run)²",
+          "latex": "q = \\frac{Q_{br}}{Q_{br} + Q_{run}}, \\qquad \\beta^2 = \\left(\\frac{d_{br}}{d_{run}}\\right)^2"
+        },
+        {
+          "text": "converging: K_br = C·[1 + (q/β²)² − 2·(1 − q)² − 2·cos θ·q²/β²]",
+          "latex": "\\text{converging: } K_{br} = C\\left[1 + \\left(\\frac{q}{\\beta^2}\\right)^2 - 2\\,(1 - q)^2 - 2\\cos\\theta\\,\\frac{q^2}{\\beta^2}\\right]"
+        },
+        {
+          "text": "converging: K_run = 1.55·q − q² (90°);  K_run = 1 − (1 − q)² − 2·cos θ·q²/β² (wye)",
+          "latex": "\\text{converging: } K_{run} = 1.55\\,q - q^2 \\ (90^\\circ), \\qquad K_{run} = 1 - (1 - q)^2 - 2\\cos\\theta\\,\\frac{q^2}{\\beta^2} \\ \\text{(wye)}"
+        },
+        {
+          "text": "diverging: K_br = G·[1 + H·(q/β²)² − J·(q/β²)·cos θ]",
+          "latex": "\\text{diverging: } K_{br} = G\\left[1 + H\\left(\\frac{q}{\\beta^2}\\right)^2 - J\\,\\frac{q}{\\beta^2}\\cos\\theta\\right]"
+        },
+        {
+          "text": "diverging: K_run = M·q²",
+          "latex": "\\text{diverging: } K_{run} = M\\,q^2"
+        },
+        {
+          "text": "Δp = K·ρ·v_c²/2",
+          "latex": "\\Delta p = K\\,\\frac{\\rho\\,v_c^2}{2}"
+        }
+      ],
+      "assumptions": [
+        "Run and combined legs have the same bore; the branch is the same size or smaller.",
+        "Fully turbulent flow; sharp-edged junction of standard proportions.",
+        "The coefficients give the loss of total pressure (static plus velocity pressure) along each path."
+      ],
+      "limitations": [
+        "Covers 90° tees and wyes of 30° to 60° only; no data between 60° and 90°.",
+        "C: 1 for β² ≤ 0.35, else 0.9·(1 − q) for q ≤ 0.4 and 0.55 above. G, H, J and M step with β² and q in the same way, so the coefficients jump slightly at those thresholds.",
+        "Not for flow entering through both run ends or leaving through both (bullhead tees), nor for laminar flow.",
+        "When one flow is zero use the fixed fitting values of mechanical/P-309 or P-310."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Crane Co., Flow of Fluids Through Valves, Fittings, and Pipe, Technical Paper No. 410 (2009): resistance of tees and wyes with converging and diverging flow",
+          "license_status": "method_cited",
+          "url": "https://github.com/CalebBell/fluids/blob/master/fluids/fittings.py",
+          "note": "Loss coefficients of the branch and run paths as functions of the branch flow fraction, the branch-to-run area ratio and the branch angle, all referred to the velocity in the combined leg. Crane TP-410 was not read for this entry: the formulas and constants were taken from the fluids library (MIT licence, C. Bell), which cites the 2009 edition and its errata and reproduces its examples 7-35 and 7-36. Three choices differ from fluids and are ours: the angle term is 2·cos θ exactly (the tabulated factors 1.74, 1.41, 1.0, 0 are 2·cos θ rounded); angles between 60° and 90° are refused rather than switched at 75°; and for a 90° diverging branch the constant H changes at the same area ratio (β² = 2/3) as G."
+        }
+      ],
+      "related": [
+        "mechanical/P-309",
+        "mechanical/P-310",
+        "mechanical/P-312",
+        "mechanical/P-320"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-313.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-313-tee-flow-split",
+      "guidance": "Use this when flow divides or combines in a tee or lateral and the split matters: headers, manifolds, bypasses, mixing junctions. It gives separate coefficients for the branch path and the run path, both on the velocity of the combined flow. When all the flow turns into the branch or passes straight through, the fixed tee values in P-309 are enough.",
+      "updated": "2026-12-15T12:05:14+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 85,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/85"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-313-V1"
+    },
+    {
       "id": "mechanical/P-314",
       "name": "Valve Cv, Kv and K conversion and liquid flow through a valve",
       "version": "1.0.0",
@@ -22856,7 +23286,7 @@
       "group": "gas-steam-flow",
       "slug": "p-402-gas-compressibility-factor",
       "guidance": "Use this for the compressibility factor Z of natural gas or another light hydrocarbon gas, to feed density, flow and pressure-drop calculations (P-401, P-405, P-409). Give the gas gravity, or the pseudo-critical pressure and temperature when you have a composition or the gas is sour. Not for steam, hydrogen, ammonia or refrigerants.",
-      "updated": "2026-12-15T11:55:58+00:00",
+      "updated": "2026-12-15T12:00:11+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -23066,7 +23496,7 @@
       "group": "gas-steam-flow",
       "slug": "p-403-gas-viscosity",
       "guidance": "Use this for the viscosity of a gas when you need a Reynolds number or friction factor. Choose sutherland for air and other gases at low pressure, with a reference viscosity and constant from your data source; choose lee_gonzalez_eakin for natural gas at pipeline or wellhead pressure.",
-      "updated": "2026-12-15T11:55:58+00:00",
+      "updated": "2026-12-15T12:00:11+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -24262,7 +24692,7 @@
       "group": "gas-steam-flow",
       "slug": "p-407-net-expansion-factor",
       "guidance": "Use this for a quick estimate of gas flow through a short line, vent or blowdown when you have the total resistance coefficient K: it gives the net expansion factor Y, the flow, and whether the outlet is sonic. Pressures are absolute. When the friction factor should follow the Reynolds number use P-406; for a plain orifice or nozzle use P-408.",
-      "updated": "2026-12-15T11:55:58+00:00",
+      "updated": "2026-12-15T12:00:11+00:00",
       "changes": [
         {
           "version": "1.0.0",

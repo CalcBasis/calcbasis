@@ -2486,3 +2486,52 @@ def test_p407_agrees_with_fanno_and_flow_stops_rising_when_choked():
         )
     )
     assert flows[1] == pytest.approx(fanno["mass_flow"], rel=1e-6)
+
+
+def test_p312_tabulated_points_and_p128_consistency():
+    from calcbasis_mechanical.piping import p312_bend_resistance as p312
+
+    for ratio, multiple in zip(p312.RADIUS_RATIOS, p312.BEND_MULTIPLES, strict=True):
+        assert p312.bend_multiple(ratio, 90.0) == pytest.approx(multiple, rel=1e-12)
+    for angle, multiple in zip(p312.MITRE_ANGLES, p312.MITRE_MULTIPLES, strict=True):
+        assert p312.mitre_multiple(angle) == pytest.approx(multiple, rel=1e-12)
+    # a coil turn of 360° is the 90° bend plus three increments
+    one = p312.bend_multiple(4.0, 90.0)
+    assert p312.bend_multiple(4.0, 360.0) == pytest.approx(one + 3.0 * (0.25 * math.pi * 4.0 + 0.5 * one), rel=1e-12)
+    bad = api.run_calculation(
+        "mechanical/P-312",
+        {"inside_diameter": "100 mm", "bend_type": "mitre", "angle": "45 degree", "radius_ratio": "3"},
+    )
+    assert bad["error"]["code"] == "invalid_value"
+    missing = api.run_calculation(
+        "mechanical/P-312", {"inside_diameter": "100 mm", "bend_type": "smooth_bend", "angle": "90 degree"}
+    )
+    assert missing["error"]["code"] == "missing_input"
+
+
+def test_p313_limits_and_scaling():
+    from calcbasis_mechanical.piping import p313_tee_resistance as p313
+
+    # converging equal tee: nearly all flow from the branch
+    k_branch, k_run = p313.converging(0.999999, 1.0, 90.0)
+    assert k_branch == pytest.approx(0.55 * 2.0, rel=1e-5)
+    assert k_run == pytest.approx(0.55, rel=1e-5)
+    # diverging: no branch flow, no run loss
+    assert p313.diverging(1e-9, 1.0, 90.0)[1] == pytest.approx(0.0, abs=1e-15)
+    base = {
+        "flow_pattern": "diverging",
+        "run_diameter": "100 mm",
+        "branch_diameter": "80 mm",
+        "run_flow": "50 m**3/h",
+        "branch_flow": "30 m**3/h",
+        "density": "1000 kg/m**3",
+    }
+    one = _values(api.run_calculation("mechanical/P-313", base))
+    two = _values(
+        api.run_calculation("mechanical/P-313", {**base, "run_flow": "100 m**3/h", "branch_flow": "60 m**3/h"})
+    )
+    assert two["branch_loss_coefficient"] == pytest.approx(one["branch_loss_coefficient"], rel=1e-12)
+    assert two["branch_pressure_loss"] == pytest.approx(4.0 * one["branch_pressure_loss"], rel=1e-12)
+    # beta² = 0.64 ≤ 2/3 at 90°: G = 1, H = 1
+    q = 30.0 / 80.0
+    assert one["branch_loss_coefficient"] == pytest.approx(1.0 + (q / 0.64) ** 2, rel=1e-12)
