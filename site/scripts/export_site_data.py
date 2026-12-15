@@ -17,6 +17,7 @@ from pathlib import Path
 
 import calcbasis_mechanical  # noqa: F401  (registers the pack)
 from calcbasis import api, validation
+from calcbasis.registry import default_registry
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / "site"
@@ -120,9 +121,16 @@ def main() -> int:
             "featured": run_featured(featured),
         }
 
+    # Search keywords (English and Chinese) live with the calculation code, not in catalog.json.
+    keywords = {c.id: list(c.keywords) for c in [*default_registry.latest(), *default_registry.planned()] if c.keywords}
+
     (SITE / "src" / "data").mkdir(parents=True, exist_ok=True)
     (SITE / "src" / "data" / "generated.json").write_text(
-        json.dumps({"calculations": out, "errata": errata(), "notes": note_runs()}, ensure_ascii=False, indent=1)
+        json.dumps(
+            {"calculations": out, "errata": errata(), "notes": note_runs(), "keywords": keywords},
+            ensure_ascii=False,
+            indent=1,
+        )
         + "\n",
         encoding="utf-8",
     )

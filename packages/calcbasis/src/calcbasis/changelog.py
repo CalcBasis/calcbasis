@@ -94,6 +94,16 @@ ENGINE_CHANGES: list[dict[str, Any]] = [
         "generated from them, and CI refuses a calculation whose definition changed without a new version.",
         "pr": 37,
     },
+    {
+        "date": "2026-12-15",
+        "summary": "search_calculations ranks results: names, keywords and standard designations count most, rare "
+        "words more than common ones. It corrects one-letter typos, knows synonyms (water hammer = surge, "
+        "hoop = circumferential stress), treats B31.3, b31-3 and ASME B31.3 as the same standard, splits Chinese "
+        "queries into known terms, and can filter by group or standard. Each result says why it matched and "
+        "lists related calculations; hosted-only calculations are found too. catalog.json gives every "
+        "calculation its keywords and a Chinese name (name_zh).",
+        "pr": 124,
+    },
 ]
 
 

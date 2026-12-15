@@ -61,18 +61,31 @@ def create_server():
 
     @server.tool(
         description=(
-            "Find engineering calculations by keyword (English or Chinese), for example 'bolt preload torque' or "
-            "'螺纹 应力截面积'. Returns ids, names and a summary of what each calculation covers and does not cover. "
-            "Always start here, then call describe_calculation before run_calculation. An empty query lists "
-            "everything."
+            "Find engineering calculations by keywords, a standard or an id, in English or Chinese, for example "
+            "'bolt preload torque', 'ASME B31.3 wall thickness' or '螺栓预紧力'. Ranked: name, keyword and standard "
+            "matches count most; one-letter typos and common synonyms (water hammer = surge) are handled. Each "
+            "result says why it matched, its group and related calculations. Narrow a long list with group or "
+            "standard. Always start here, then call describe_calculation before run_calculation. An empty query "
+            "lists everything."
         ),
         annotations=read_only,
     )
     def search_calculations(
         query: Annotated[str, Field(description="Keywords describing the engineering problem.")] = "",
         limit: Annotated[int, Field(description="Maximum number of results.", ge=1, le=50)] = 10,
+        group: Annotated[
+            str | None,
+            Field(
+                description="Only this group, for example 'bolted-joints', 'welds', 'pressure-design', "
+                "'liquid-flow' (see matches_by_group)."
+            ),
+        ] = None,
+        standard: Annotated[
+            str | None,
+            Field(description="Only calculations based on this standard, for example 'ASME B31.3', 'VDI 2230'."),
+        ] = None,
     ) -> CallToolResult:
-        return result(api.search_calculations(query, limit=limit))
+        return result(api.search_calculations(query, limit=limit, group=group, standard=standard))
 
     @server.tool(
         description=(
