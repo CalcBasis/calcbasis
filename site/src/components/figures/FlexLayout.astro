@@ -1,0 +1,21 @@
+---
+/** A two-anchor pipe layout with one bend, for the simplified flexibility check. Slots: U (straight distance between anchors), L (developed length), y (displacement to absorb). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="A pipe runs from one anchor along a horizontal leg, turns through a bend and rises to a second anchor. The straight distance between the anchors is shorter than the length of pipe between them.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">
+    <rect x="40" y="170" width="16" height="70" fill="url(#hatch)" /><rect x="290" y="24" width="70" height="16" fill="url(#hatch)" />
+    <path d="M56 198 L318 198 L318 40 L332 40 L332 212 L56 212 Z" fill="#ffffff" />
+  </g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.U && <line x1="60" y1="194" x2="312" y2="46" stroke-dasharray="6 4" marker-start="url(#ah)" marker-end="url(#ah)" />}
+  </g>
+  {l.y && <g stroke="#b93a0a" stroke-width="2.5" fill="none"><line x1="352" y1="140" x2="352" y2="96" marker-end="url(#af)" /></g>}
+  <g class="sym"><Sym s={l.U} x={170} y={116} anchor="end" /><Sym s={l.L} x={100} y={236} /></g>
+  <g class="sym load"><Sym s={l.y} x={362} y={122} /></g>
+  <g class="note"><text x="48" y="160" text-anchor="middle">anchor</text><text x="370" y="36">anchor</text>{l.L && <text x="114" y="236">= length of pipe along both legs</text>}</g>
+</svg>

@@ -1,0 +1,25 @@
+---
+/** Suction side of a pump: a tank whose liquid level stands above the pump inlet. Slots: zs (static height), ps (pressure on the liquid surface), dp (friction loss in the suction line). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A tank feeds a pump through a suction line. The pressure at the pump inlet comes from the pressure on the liquid surface plus the height of the liquid above the pump, less the friction loss in the suction line.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">
+    <path d="M40 30 L40 150 L150 150 L150 30" fill="none" /><rect x="41" y="62" width="108" height="87" fill="#e9eeed" stroke="none" /><line x1="41" y1="62" x2="149" y2="62" />
+    <path d="M110 150 L110 198 L300 198 L300 212 L96 212 L96 150" fill="#ffffff" /><rect x="97" y="140" width="12" height="14" fill="#e9eeed" stroke="none" />
+    <circle cx="326" cy="205" r="28" fill="#ffffff" /><path d="M326 177 L380 177 L380 191 L350 191" fill="#ffffff" />
+  </g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.zs && <><line x1="154" y1="62" x2="250" y2="62" /><line x1="300" y1="205" x2="216" y2="205" stroke-dasharray="14 4 2 4" /><line x1="236" y1="64" x2="236" y2="203" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  </g>
+  <g stroke="#b93a0a" stroke-width="2.5" fill="none">
+    {l.ps && <line x1="95" y1="20" x2="95" y2="56" marker-end="url(#af)" />}
+    {l.dp && <line x1="150" y1="228" x2="210" y2="228" marker-end="url(#af)" />}
+  </g>
+  <g class="sym"><Sym s={l.zs} x={244} y={136} /></g>
+  <g class="sym load"><Sym s={l.ps} x={104} y={36} /><Sym s={l.dp} x={218} y={233} /></g>
+  <g class="note"><text x="326" y="246" text-anchor="middle">pump</text><text x="60" y="112">liquid</text></g>
+</svg>

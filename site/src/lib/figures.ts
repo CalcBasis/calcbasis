@@ -6,7 +6,10 @@
  */
 export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 'weld-group' | 'lap-shear' | 'hole-pattern'
   | 'fillet-stress' | 'butt-weld' | 'intermittent-weld' | 'built-up-beam' | 'circular-weld' | 'skewed-fillet' | 'pjp-groove' | 'flare-groove' | 'plug-weld' | 'weld-arc' | 'groove-prep' | 'sn-curve' | 'toe-crack' | 'arc-travel'
-  | 'hex-fastener' | 'head-marking' | 'thread-engagement' | 'interaction' | 'block-shear' | 'bolt-group' | 't-stub' | 'bolt-circle' | 'end-plate' | 'power-screw' | 'pipe-section' | 'pipe-run' | 'pipe-transition';
+  | 'hex-fastener' | 'head-marking' | 'thread-engagement' | 'interaction' | 'block-shear' | 'bolt-group' | 't-stub' | 'bolt-circle' | 'end-plate' | 'power-screw' | 'pipe-section' | 'pipe-run' | 'pipe-transition'
+  | 'eccentric-joint' | 'gasket-flange' | 'pipe-bend' | 'pipe-blank' | 'moody-chart'
+  | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
+  | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve';
 export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
 
 const SN = 'The resistance curve of a welded detail on logarithmic axes. ';
@@ -486,5 +489,165 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'pipe-section', title: 'Pipe cross section',
     labels: { D: 'D', t: 't' },
     caption: 'The test pressure is checked against yield using the outside diameter and the wall thickness.',
+  },
+  'mechanical/B-32': {
+    figure: 'eccentric-joint', title: 'Bolt and load off the axis of symmetry',
+    labels: { s_sym: 's_sym', a: 'a', u: 'u', v: 'v', c_T: 'c_T', F_A: 'F_A,max' },
+    caption: 'All offsets are measured from the axis of symmetry of the clamped body. With the load off that axis the joint is bent as well as pulled, the bolt takes a larger share of the load, and the interface opens first at the edge on the side of the load.',
+  },
+  'mechanical/B-33': {
+    figure: 'gasket-flange', title: 'Flange pair with a ring gasket',
+    labels: { Go: 'G_o', Gi: 'G_i', P: 'P', W: 'W' },
+    caption: 'The bolts have to do two things: seat the gasket before there is any pressure, and in operation carry the pressure force on the area inside the gasket while keeping enough stress on the gasket to seal.',
+  },
+  'mechanical/P-211': {
+    figure: 'pipe-bend', title: 'Pipe bend',
+    labels: { R: 'R_1', D: 'D' },
+    caption: 'Under internal pressure the hoop stress is higher at the intrados than in straight pipe and lower at the extrados, so the required thickness differs around the bend. The tighter the bend radius, the larger the difference.',
+  },
+  'mechanical/P-217': {
+    figure: 'pipe-blank', title: 'Blank between two flanges',
+    labels: { d_g: 'd_g', t: 't_m', P: 'P' },
+    caption: 'The blank is a flat plate loaded by pressure over the circle inside the gasket. Its thickness grows in proportion to that diameter.',
+  },
+  'mechanical/P-303': {
+    figure: 'moody-chart', title: 'Friction factor chart (Moody)',
+    labels: { Re: 'Re', f: 'f', rr: 'ε/d' },
+    caption: 'Drawn from the Colebrook equation, one curve for each relative roughness. In laminar flow roughness does not matter. At high Reynolds number each curve levels off and the friction factor depends on roughness alone. The marked point is an example.',
+  },
+  'mechanical/W-37': {
+    figure: 'interaction', title: 'Normal and shear stress range interaction',
+    labels: { x: 'Δ τ', y: 'Δ σ' },
+    caption: 'Each axis is a stress range divided by the fatigue resistance for that component at the given number of cycles. The detail is adequate when the point lies inside the limit curve of the chosen criterion; its shape and size depend on the criterion and on whether the two stresses vary in phase.',
+  },
+  'mechanical/B-58': {
+    figure: 'bolted-joint', title: 'Where a bolted joint embeds',
+    labels: {},
+    caption: 'Embedding is the flattening of surface roughness after tightening. It happens at every loaded contact: under the head, under the nut, in the thread and at each interface between the clamped parts. The guide value adds these up.',
+  },
+  'mechanical/P-203': {
+    figure: 'pipe-section', title: 'Pipe cross section',
+    labels: { D: 'D_o', t: 't_m', d: 'd' },
+    caption: 'The formula can be written with the outside or the inside diameter. The minimum thickness includes the additional thickness for corrosion, threads and mechanical strength.',
+  },
+  'mechanical/P-204': {
+    figure: 'pipe-section', title: 'Pipe cross section',
+    labels: { D: 'D', t: 't_n' },
+    caption: 'Hoop stress from internal pressure, taken with the outside diameter and the nominal wall thickness, is limited to a fraction of the specified minimum yield strength.',
+  },
+  'mechanical/P-205': {
+    figure: 'pipe-section', title: 'Pipe cross section',
+    labels: { D: 'D', t: 't' },
+    caption: 'Hoop stress from internal pressure, taken with the outside diameter and the nominal wall thickness, is limited to a fraction of the specified minimum yield strength that depends on the location class.',
+  },
+  'mechanical/P-405': {
+    figure: 'pipe-run', title: 'Gas flowing in a straight pipe',
+    labels: { d: 'd', L: 'L', dp: 'Δ p' },
+    caption: 'As the pressure falls along the pipe the gas expands and speeds up, so the pressure drop is not proportional to length as it is for a liquid.',
+  },
+  'mechanical/P-430': {
+    figure: 'pipe-run', title: 'Flow in a pipe',
+    labels: { d: 'd', v: 'v' },
+    caption: 'The mean velocity in the pipe is compared with the erosional velocity for the density of the flowing mixture.',
+  },
+  'mechanical/P-501': {
+    figure: 'pipe-section', title: 'Pipe cross section',
+    labels: { d: 'd', t: 'e' },
+    caption: 'The pressure wave travels more slowly in a pipe than in open liquid because the wall stretches under the pressure. A thin wall or a soft pipe material lowers the wave speed.',
+  },
+  'mechanical/P-502': {
+    figure: 'surge-line', title: 'Valve closure and the pressure wave',
+    labels: { L: 'L', a: 'a', dv: 'Δ v', dp: 'Δ p' },
+    caption: 'When the flow is stopped, the pressure rise travels up the pipe at the wave speed and returns after one pipe period. A valve that closes faster than that produces the full surge pressure.',
+  },
+  'mechanical/P-601': {
+    figure: 'pipe-anchors', title: 'Free expansion of a pipe run',
+    labels: { L: 'L', dL: 'Δ L' },
+    caption: 'A run that is free at one end grows in proportion to its length and to the temperature rise.',
+  },
+  'mechanical/P-602': {
+    figure: 'pipe-anchors', title: 'Pipe held between two anchors',
+    labels: { F: 'F' },
+    caption: 'A pipe that cannot grow is compressed instead. The stress does not depend on the length; the force on the anchors is the stress times the metal area.',
+  },
+  'mechanical/P-603': {
+    figure: 'pipe-section', title: 'Pipe cross section',
+    labels: { D: 'D', t: 't' },
+    caption: 'Pressure stretches the wall around the circumference (hoop stress) and, where the end is closed, along the pipe (longitudinal stress). The end thrust is the pressure times the bore area.',
+  },
+  'mechanical/P-605': {
+    figure: 'pipe-bend', title: 'Moments at a bend',
+    labels: { D: 'D', Mi: 'M_i', Mo: 'M_o', Mt: 'M_t' },
+    caption: 'The in-plane moment opens or closes the bend, the out-of-plane moment bends it out of its plane, and the torsional moment twists the pipe about its axis. Each is multiplied by its own stress intensification factor.',
+  },
+  'mechanical/P-606': {
+    figure: 'pipe-bend', title: 'Moments at a bend',
+    labels: { D: 'D', Mi: 'M_i', Mo: 'M_o', Mt: 'M_t' },
+    caption: 'Moments from weight and other sustained loads are combined with the longitudinal pressure stress. The in-plane moment opens or closes the bend; the out-of-plane moment bends it out of its plane.',
+  },
+  'mechanical/P-607': {
+    figure: 'pipe-bend', title: 'Pipe bend',
+    labels: { R: 'R_1', D: 'D' },
+    caption: 'A bend ovalizes when it is bent, which makes it more flexible than straight pipe and raises its stress. Both effects grow as the wall gets thinner and the bend radius tighter. Other components in the table have their own geometry.',
+  },
+  'mechanical/P-612': {
+    figure: 'flex-layout', title: 'Two-anchor layout',
+    labels: { U: 'U', L: 'L', y: 'y' },
+    caption: 'The more pipe there is between the anchors compared with their straight distance, the more easily the layout absorbs the displacement.',
+  },
+  'mechanical/P-613': {
+    figure: 'guided-cantilever', title: 'Guided cantilever',
+    labels: { L: 'L', delta: 'δ', F: 'F', M: 'M' },
+    caption: 'The leg absorbs the growth of the connected run by bending. Its ends stay parallel, so the largest moment occurs at both ends. A longer leg lowers the stress with the square of its length.',
+  },
+  'mechanical/P-614': {
+    figure: 'expansion-loop', title: 'U-loop between two anchors',
+    labels: { H: 'H', W: 'W', delta: 'Δ' },
+    caption: 'The U-loop is shown. An L-bend and a Z-bend absorb the growth in the same way, by bending legs that run across the direction of movement.',
+  },
+  'mechanical/P-701': {
+    figure: 'pipe-span', title: 'Pipe between two supports',
+    labels: { L: 'L', w: 'w', delta: 'δ', R: 'R' },
+    caption: 'The span is limited by the bending stress from the weight of the pipe and its contents, and by how much sag is acceptable. The smaller of the two spans governs.',
+  },
+  'mechanical/P-801': {
+    figure: 'insulated-pipe', title: 'Heat loss from a bare pipe',
+    labels: { D: 'D', Ts: 'T_s', Ta: 'T_a', q: 'q_l' },
+    caption: 'The hot surface loses heat by convection to the air and by radiation to the surroundings. Wind raises the convection part.',
+  },
+  'mechanical/P-802': {
+    figure: 'insulated-pipe', title: 'Insulated pipe',
+    labels: { D: 'D', s: 's', Do: 'D_o', Tp: 'T_p', Ts: 'T_s', Ta: 'T_a', q: 'q_l' },
+    caption: 'Heat is conducted through the insulation and leaves its surface by convection and radiation. The surface temperature settles where the two heat flows are equal.',
+  },
+  'mechanical/P-803': {
+    figure: 'insulated-pipe', title: 'Insulated pipe',
+    labels: { D: 'D', s: 's', Do: 'D_o', Tp: 'T_p', Ts: 'T_s', Ta: 'T_a' },
+    caption: 'The insulation is made thick enough that its outside surface stays at or below the temperature that is safe to touch.',
+  },
+  'mechanical/P-337': {
+    figure: 'pump-suction', title: 'Suction side of a pump',
+    labels: { zs: 'z_s', ps: 'p_s', dp: 'Δ p_f' },
+    caption: 'The pressure at the pump inlet is the pressure on the liquid surface plus the static height, less the friction loss in the suction line. What remains above the vapour pressure is the available NPSH. A liquid level below the pump makes the static height negative.',
+  },
+  'mechanical/P-408': {
+    figure: 'nozzle', title: 'Nozzle or orifice',
+    labels: { dt: 'd_t', p1: 'p_1', p2: 'p_2' },
+    caption: 'The flow grows as the downstream pressure is lowered, until the gas reaches the speed of sound in the throat. Below that critical pressure ratio the flow is choked and no longer depends on the downstream pressure.',
+  },
+  'mechanical/P-901': {
+    figure: 'relief-valve', title: 'Relief valve on a vessel',
+    labels: { P1: 'P_1', P2: 'P_2', W: 'W', A: 'A' },
+    caption: 'The required orifice area follows from the relieving flow and the relieving pressure at the inlet. Back pressure at the outlet matters only when the flow is not critical or the valve type is sensitive to it.',
+  },
+  'mechanical/P-902': {
+    figure: 'relief-valve', title: 'Relief valve on a vessel',
+    labels: { P1: 'P_1', W: 'W', A: 'A' },
+    caption: 'The required orifice area follows from the steam flow to be relieved and the relieving pressure at the inlet.',
+  },
+  'mechanical/P-903': {
+    figure: 'relief-valve', title: 'Relief valve on a vessel',
+    labels: { P1: 'P_1', P2: 'P_2', A: 'A' },
+    caption: 'For a liquid the flow depends on the difference between the relieving pressure at the inlet and the back pressure at the outlet.',
   },
 };

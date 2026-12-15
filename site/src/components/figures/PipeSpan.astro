@@ -1,0 +1,22 @@
+---
+/** A pipe carried on supports, sagging under its own weight. Slots: L (span), w (weight per length), delta (deflection), R (support load). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="A horizontal pipe resting on supports at equal spacing. Its weight, with contents and insulation, makes it sag between the supports.">
+  <Defs />
+  <path d="M30 88 L410 88 L410 112 L30 112 Z" fill="none" stroke="#9aa7ac" stroke-width="1.5" stroke-dasharray="5 4" />
+  <path d="M30 88 L90 88 Q220 108 350 88 L410 88 L410 112 L350 112 Q220 132 90 112 L30 112 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#14232b" stroke-width="1.5" fill="url(#hatch)"><path d="M90 112 L76 142 L104 142 Z" /><path d="M350 112 L336 142 L364 142 Z" /></g>
+  {l.w && <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="90" y1="50" x2="350" y2="50" />{[100, 142, 184, 226, 268, 310, 340].map((x) => <line x1={x} y1="50" x2={x} y2="80" marker-end="url(#af)" />)}</g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.L && <><line x1="90" y1="146" x2="90" y2="196" /><line x1="350" y1="146" x2="350" y2="196" /><line x1="90" y1="188" x2="350" y2="188" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.delta && <><line x1="220" y1="112" x2="246" y2="112" /><line x1="220" y1="122" x2="246" y2="122" /><line x1="238" y1="150" x2="238" y2="123" marker-end="url(#ah)" /></>}
+  </g>
+  {l.R && <g stroke="#b93a0a" stroke-width="2.5" fill="none"><line x1="90" y1="184" x2="90" y2="146" marker-end="url(#af)" /></g>}
+  <g class="sym"><Sym s={l.L} x={220} y={210} anchor="middle" /><Sym s={l.delta} x={246} y={150} /></g>
+  <g class="sym load"><Sym s={l.w} x={220} y={40} anchor="middle" /><Sym s={l.R} x={82} y={172} anchor="end" /></g>
+  <g class="note"><text x="364" y="160">support</text></g>
+</svg>

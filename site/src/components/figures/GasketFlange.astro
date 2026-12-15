@@ -1,0 +1,30 @@
+---
+/** Section through a pair of bolted pipe flanges with a ring gasket. Slots: Go, Gi (gasket contact face diameters), P (internal pressure), W (bolt load). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 268" role="img" aria-label="Section through two pipe flanges bolted together with a ring gasket between them. Internal pressure pushes the flanges apart and tries to leak past the gasket; the bolts hold the gasket compressed.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">
+    <path d="M170 30 L170 110 L90 110 L90 140 L180 140 L180 30 Z" fill="url(#hatch)" /><path d="M270 30 L270 110 L350 110 L350 140 L260 140 L260 30 Z" fill="url(#hatch)" />
+    <path d="M170 204 L170 180 L90 180 L90 150 L180 150 L180 204 Z" fill="url(#hatch)" /><path d="M270 204 L270 180 L350 180 L350 150 L260 150 L260 204 Z" fill="url(#hatch)" />
+    <rect x="130" y="140" width="46" height="10" fill="#f6dfd5" stroke="#b93a0a" /><rect x="264" y="140" width="46" height="10" fill="#f6dfd5" stroke="#b93a0a" />
+    <rect x="100" y="110" width="10" height="70" fill="#ffffff" /><rect x="94" y="98" width="22" height="12" fill="#ffffff" /><rect x="94" y="180" width="22" height="12" fill="#ffffff" />
+    <rect x="330" y="110" width="10" height="70" fill="#ffffff" /><rect x="324" y="98" width="22" height="12" fill="#ffffff" /><rect x="324" y="180" width="22" height="12" fill="#ffffff" />
+  </g>
+  <line x1="220" y1="16" x2="220" y2="262" stroke="#56666e" stroke-width="1" stroke-dasharray="14 4 2 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.Go && <><line x1="130" y1="154" x2="130" y2="234" stroke-dasharray="3 3" /><line x1="310" y1="154" x2="310" y2="234" stroke-dasharray="3 3" /><line x1="130" y1="228" x2="310" y2="228" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.Gi && <><line x1="176" y1="208" x2="176" y2="256" /><line x1="264" y1="208" x2="264" y2="256" /><line x1="176" y1="250" x2="264" y2="250" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  </g>
+  <g stroke="#b93a0a" stroke-width="2.5" fill="none">
+    {l.P && <><line x1="204" y1="88" x2="204" y2="54" marker-end="url(#af)" /><line x1="236" y1="88" x2="236" y2="54" marker-end="url(#af)" /></>}
+    {l.W && <><line x1="105" y1="58" x2="105" y2="94" marker-end="url(#af)" /><line x1="335" y1="58" x2="335" y2="94" marker-end="url(#af)" /></>}
+  </g>
+  <g class="sym"><Sym s={l.Go} x={318} y={233} /><Sym s={l.Gi} x={272} y={255} /></g>
+  <g class="sym load"><Sym s={l.P} x={220} y={112} anchor="middle" /><Sym s={l.W} x={78} y={78} /><Sym s={l.W} x={344} y={78} /></g>
+  <g class="note"><text x="360" y="149">gasket</text></g>
+  <line x1="312" y1="145" x2="356" y2="145" stroke="#56666e" stroke-width="1" />
+</svg>

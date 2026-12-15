@@ -1,0 +1,26 @@
+---
+/** Cross section of a hot pipe, bare or with insulation, losing heat to the surroundings. Slots: D, s (insulation thickness), Do (outside diameter of the insulation), Tp (pipe temperature), Ts (surface temperature), Ta (ambient), q (heat loss). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const ins = Boolean(l.s);
+const ro = ins ? 100 : 60;
+const rays = [30, 150, 210, 330].map((a) => { const r = (a * Math.PI) / 180; return [170 + (ro + 8) * Math.cos(r), 140 - (ro + 8) * Math.sin(r), 170 + (ro + 38) * Math.cos(r), 140 - (ro + 38) * Math.sin(r)]; });
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label={ins ? 'Cross section of a hot pipe with a layer of insulation around it. Heat flows outwards through the insulation and leaves its surface by convection and radiation.' : 'Cross section of a hot bare pipe. Heat leaves its surface by convection to the air and by radiation.'}>
+  <Defs />
+  {ins && <circle cx="170" cy="140" r="100" fill="#f6dfd5" stroke="#14232b" stroke-width="1.5" />}
+  <circle cx="170" cy="140" r="60" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="170" cy="140" r="50" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.D && <line x1="127.6" y1="97.6" x2="212.4" y2="182.4" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.s && <line x1="170" y1="80" x2="170" y2="40" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.Do && <><line x1="70" y1="244" x2="70" y2="268" /><line x1="270" y1="244" x2="270" y2="268" /><line x1="70" y1="260" x2="270" y2="260" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="70" y1="140" x2="70" y2="244" stroke-dasharray="3 3" /><line x1="270" y1="140" x2="270" y2="244" stroke-dasharray="3 3" /></>}
+    {l.Ts && <line x1={170 + ro * 0.94} y1={140 - ro * 0.34} x2="318" y2="92" />}
+  </g>
+  {l.q && <g stroke="#b93a0a" stroke-width="2.5" fill="none">{rays.map(([a, b, c, d]) => <line x1={a} y1={b} x2={c} y2={d} marker-end="url(#af)" />)}</g>}
+  <g class="sym"><Sym s={l.D} x={176} y={136} /><Sym s={l.s} x={178} y={64} /><Sym s={l.Do} x={278} y={266} /><Sym s={l.Tp} x={150} y={170} anchor="end" /><Sym s={l.Ts} x={322} y={96} /><Sym s={l.Ta} x={390} y={150} /></g>
+  <g class="sym load"><Sym s={l.q} x={ins ? 312 : 280} y={ins ? 58 : 84} /></g>
+  <g class="note">{l.Ta && <text x="434" y="170" text-anchor="end">surrounding air</text>}{ins && <text x="170" y="226" text-anchor="middle">insulation</text>}</g>
+</svg>

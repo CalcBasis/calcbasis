@@ -1,0 +1,27 @@
+---
+/** A relief valve on a vessel nozzle, discharging sideways. Slots: P1 (relieving pressure at the inlet), P2 (back pressure at the outlet), W (relieving flow), A (orifice area). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="A relief valve mounted on top of a vessel. When the pressure in the vessel lifts the valve disc, fluid flows up through the orifice and leaves sideways through the outlet.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">
+    <path d="M40 250 L40 220 Q40 196 80 196 L300 196 Q340 196 340 220 L340 250" fill="#e9eeed" />
+    <rect x="170" y="150" width="40" height="46" fill="#e9eeed" />
+    <path d="M150 150 L230 150 L230 120 L310 120 L310 84 L230 84 L230 40 L150 40 Z" fill="#ffffff" />
+    <path d="M176 150 L176 122 L204 122 L204 150" fill="#e9eeed" /><rect x="168" y="100" width="44" height="10" fill="#f3f5f4" />
+    <path d="M190 100 L190 56 M180 96 L200 88 L180 80 L200 72 L180 64 L200 56" fill="none" />
+  </g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.A && <line x1="176" y1="136" x2="204" y2="136" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.A && <line x1="176" y1="136" x2="120" y2="136" />}
+  </g>
+  <g stroke="#b93a0a" stroke-width="2.5" fill="none">
+    <line x1="190" y1="232" x2="190" y2="166" marker-end="url(#af)" /><line x1="320" y1="102" x2="380" y2="102" marker-end="url(#af)" />
+  </g>
+  <g class="sym"><Sym s={l.A} x={114} y={140} anchor="end" /><Sym s={l.P1} x={90} y={232} /><Sym s={l.P2} x={350} y={86} /></g>
+  <g class="sym load"><Sym s={l.W} x={200} y={226} /></g>
+  <g class="note"><text x="260" y="232">vessel</text><text x="236" y="60">spring</text><text x="114" y="122" text-anchor="end">orifice</text><text x="350" y="124">outlet</text></g>
+</svg>
