@@ -107,6 +107,7 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "f_c/f_s": r"f_c/f_s",
     "Δ_a": r"\Delta_a",
     "Δ_l": r"\Delta_l",
     "ṁ_1": r"\dot{m}_1",
@@ -1893,6 +1894,23 @@ PIPING = {
             r"\Delta p = \rho\,g\,h_f",
         ],
     },
+    "mechanical/P-318": {
+        "group": "liquid-flow",
+        "slug": "p-318-venturi-nozzle-meter",
+        "guidance": (
+            "Use this to work out the liquid flow through a venturi tube or flow nozzle from its measured "
+            "differential pressure, or to check the differential a given flow will produce. Pick the meter "
+            "type that matches the device; for a square-edged orifice plate use mechanical/P-317."
+        ),
+        "formulas_latex": [
+            r"q_m = \frac{C}{\sqrt{1 - \beta^4}}\,\frac{\pi}{4}\,d^2\sqrt{2\,\Delta p\,\rho},\quad \beta = \frac{d}{D}",
+            r"C = 0.9900 - 0.2262\,\beta^{4.1} - \left(0.00175\,\beta^2 - 0.0033\,\beta^{4.15}\right)\left(\frac{10^6}{Re_D}\right)^{1.15}",
+            r"C = 0.9965 - 0.00653\,\beta^{0.5}\left(\frac{10^6}{Re_D}\right)^{0.5}",
+            r"C = 0.9858 - 0.196\,\beta^{4.5}",
+            r"C = 0.984,\ 0.995,\ 0.985",
+            r"\Delta\varpi = \Delta p\,\frac{\sqrt{1 - \beta^4(1 - C^2)} - C\,\beta^2}{\sqrt{1 - \beta^4(1 - C^2)} + C\,\beta^2}",
+        ],
+    },
     "mechanical/P-320": {
         "group": "liquid-flow",
         "slug": "p-320-line-pressure-drop",
@@ -2700,6 +2718,23 @@ PIPING = {
             r"A_t = \frac{\pi\,D_t^2}{4},\quad a = \frac{\pi\,d^2}{4}",
         ],
     },
+    "mechanical/P-332": {
+        "group": "liquid-flow",
+        "slug": "p-332-coil-pressure-drop",
+        "guidance": (
+            "Use this for the pressure drop through a helical coil: heating and cooling coils, coiled "
+            "heat-exchanger tubes, sample coolers and coiled instrument tubing. Give the tube bore, the mean "
+            "coil diameter and the developed tube length. The coil can lose several times the pressure of a "
+            "straight tube of the same length."
+        ),
+        "formulas_latex": [
+            r"Re_c = 2300\left(1 + 8.6\left(\frac{d}{D_c}\right)^{0.45}\right)",
+            r"f_c = \frac{64}{Re}\left(1 + 0.14\left(\frac{d}{D_c}\right)^{0.97} Re^{\,1 - 0.644\,(d/D_c)^{0.312}}\right),\quad Re < Re_c",
+            r"f_c = f_s\left(1 + \frac{28800}{Re}\left(\frac{d}{D_c}\right)^{0.62}\right),\quad Re_c \le Re < 22000",
+            r"f_c = f_s\left(1 + 0.0823\left(1 + \frac{d}{D_c}\right)\left(\frac{d}{D_c}\right)^{0.53} Re^{0.25}\right),\quad Re \ge 22000",
+            r"\Delta p_f = f_c\,\frac{L}{d}\,\frac{\rho\,v^2}{2},\quad De = Re\,\sqrt{\frac{d}{D_c}}",
+        ],
+    },
     "mechanical/P-335": {
         "group": "liquid-flow",
         "slug": "p-335-liquid-orifice-leak",
@@ -3061,6 +3096,23 @@ PIPING = {
             r"r = \frac{p_2}{p_1};\quad r_c = \left(\frac{2}{k + 1}\right)^{k/(k - 1)}",
             r"\dot{m} = C_d\,A\,p_1\sqrt{\frac{2\,M}{Z\,R\,T_1}\,\frac{k}{k - 1}\left(r^{2/k} - r^{(k + 1)/k}\right)} \quad (r > r_c)",
             r"\dot{m} = C_d\,A\,p_1\sqrt{\frac{k\,M}{Z\,R\,T_1}}\left(\frac{2}{k + 1}\right)^{\frac{k + 1}{2\,(k - 1)}} \quad (r \le r_c)",
+        ],
+    },
+    "mechanical/P-425": {
+        "group": "gas-steam-flow",
+        "slug": "p-425-friedel-msh-drop",
+        "guidance": (
+            "Use this as a second opinion on the two-phase friction pressure drop beside Lockhart-Martinelli "
+            "(mechanical/P-424). friedel is widely recommended for liquids of low viscosity, such as "
+            "water-steam and refrigerants; muller_steinhagen_heck is a simple, robust interpolation that "
+            "needs no surface tension. Run more than one method and keep a margin of 30 % or more."
+        ),
+        "formulas_latex": [
+            r"\Delta p_f = \phi_{lo}^2\,\Delta p_{lo},\quad \phi_{lo}^2 = E + \frac{3.24\,F\,H}{Fr^{0.0454}\,We^{0.035}}",
+            r"E = (1 - x)^2 + x^2\,\frac{\rho_l\,f_{go}}{\rho_g\,f_{lo}},\quad F = x^{0.78}(1 - x)^{0.224}",
+            r"H = \left(\frac{\rho_l}{\rho_g}\right)^{0.91}\left(\frac{\mu_g}{\mu_l}\right)^{0.19}\left(1 - \frac{\mu_g}{\mu_l}\right)^{0.7}",
+            r"Fr = \frac{G^2}{g\,d\,\rho_h^2},\quad We = \frac{G^2\,d}{\sigma\,\rho_h},\quad \frac{1}{\rho_h} = \frac{x}{\rho_g} + \frac{1 - x}{\rho_l}",
+            r"\Delta p_f = \left[\Delta p_{lo} + 2\,(\Delta p_{go} - \Delta p_{lo})\,x\right](1 - x)^{1/3} + \Delta p_{go}\,x^3",
         ],
     },
     "mechanical/P-429": {

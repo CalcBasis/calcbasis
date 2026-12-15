@@ -3291,3 +3291,84 @@ def test_p707_components_combine_to_the_friction_force():
     assert r["friction_force"] == pytest.approx(6.3)
     assert math.hypot(r["axial_friction_force"], r["lateral_friction_force"]) == pytest.approx(6.3)
     assert "support_moment" not in r
+
+
+def test_p425_msh_approaches_single_phase_limits():
+    base = {
+        "correlation": "muller_steinhagen_heck",
+        "inside_diameter": "100 mm",
+        "length": "10 m",
+        "roughness": "0.046 mm",
+        "mass_flow": "5 kg/s",
+        "liquid_density": "950 kg/m**3",
+        "gas_density": "5 kg/m**3",
+        "liquid_viscosity": "0.3 mPa*s",
+        "gas_viscosity": "0.013 mPa*s",
+    }
+    low = _values(api.run_calculation("mechanical/P-425", {**base, "quality": "1e-9"}))
+    high = _values(api.run_calculation("mechanical/P-425", {**base, "quality": "0.999999999"}))
+    assert low["pressure_drop"] == pytest.approx(low["liquid_only_pressure_drop"], rel=1e-6)
+    # The (1 − x)^(1/3) term dies out slowly: 1e-3 of about twice the gas drop is left at x = 1 − 1e-9.
+    assert high["pressure_drop"] == pytest.approx(high["gas_only_pressure_drop"], rel=5e-3)
+    mid = _values(api.run_calculation("mechanical/P-425", {**base, "quality": "0.3"}))
+    assert low["pressure_drop"] < mid["pressure_drop"]
+
+
+def test_p425_friedel_multiplier_tends_to_one_at_low_quality():
+    r = _values(
+        api.run_calculation(
+            "mechanical/P-425",
+            {
+                "correlation": "friedel",
+                "inside_diameter": "100 mm",
+                "length": "10 m",
+                "roughness": "0.046 mm",
+                "mass_flow": "5 kg/s",
+                "quality": "1e-9",
+                "liquid_density": "950 kg/m**3",
+                "gas_density": "5 kg/m**3",
+                "liquid_viscosity": "0.3 mPa*s",
+                "gas_viscosity": "0.013 mPa*s",
+                "surface_tension": "60 mN/m",
+            },
+        )
+    )
+    assert r["multiplier"] == pytest.approx(1.0, abs=1e-4)
+
+
+def test_p332_gentle_curvature_tends_to_straight_pipe():
+    base = {
+        "inside_diameter": "25 mm",
+        "length": "20 m",
+        "volumetric_flow": "3 m**3/h",
+        "density": "1000 kg/m**3",
+        "dynamic_viscosity": "1 mPa*s",
+        "roughness": "0.0015 mm",
+    }
+    coil = _values(api.run_calculation("mechanical/P-332", {**base, "coil_diameter": "1e7 mm"}))
+    straight = _values(api.run_calculation("mechanical/P-304", base))
+    assert coil["pressure_drop"] == pytest.approx(straight["pressure_drop"], rel=2e-3)
+    tight = _values(api.run_calculation("mechanical/P-332", {**base, "coil_diameter": "300 mm"}))
+    assert tight["pressure_drop"] > coil["pressure_drop"]
+    assert tight["dean_number"] == pytest.approx(tight["reynolds_number"] * math.sqrt(25.0 / 300.0))
+
+
+def test_p318_flow_scales_with_root_of_differential():
+    base = {
+        "inside_diameter": "154 mm",
+        "throat_diameter": "80 mm",
+        "density": "1000 kg/m**3",
+        "dynamic_viscosity": "1 mPa*s",
+        "meter_type": "venturi_tube_as_cast",
+    }
+    one = _values(api.run_calculation("mechanical/P-318", {**base, "differential_pressure": "10 kPa"}))
+    four = _values(api.run_calculation("mechanical/P-318", {**base, "differential_pressure": "40 kPa"}))
+    assert four["mass_flow"] == pytest.approx(2.0 * one["mass_flow"], rel=1e-12)
+    nozzle = _values(
+        api.run_calculation(
+            "mechanical/P-318", {**base, "meter_type": "isa_1932_nozzle", "differential_pressure": "10 kPa"}
+        )
+    )
+    # A nozzle loses more of its differential than it recovers; a venturi tube recovers most of it.
+    assert 0.0 < nozzle["permanent_pressure_loss"] < 10.0
+    assert "permanent_pressure_loss" not in one

@@ -1,0 +1,110 @@
+calculation: mechanical/P-318
+cases:
+  - id: P-318-V1
+    title: Machined venturi tube on a 4-inch line
+    kind: hand_calculation
+    source: >-
+      β = 50/102.26 = 0.488950, β⁴ = 0.0571553. Throat area π/4 x 0.05² = 1.963495e-3 m².
+      (π/4)·d²·√(2·Δp·ρ/(1 − β⁴)) = 1.963495e-3 x √(2 x 25000 x 998/0.942845) = 14.28434 kg/s; with C = 0.995
+      the mass flow is 14.21292 kg/s, 51.2690 m³/h. Throat velocity 7.2531 m/s. The fluids library meter
+      solver gives the same with its expansibility made negligible.
+    inputs:
+      inside_diameter: {value: 102.26, unit: mm}
+      throat_diameter: {value: 50, unit: mm}
+      differential_pressure: {value: 25, unit: kPa}
+      density: {value: 998, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.0, unit: mPa*s}
+      meter_type: venturi_tube_machined
+    expect:
+      warnings: [pressure_loss_not_given]
+      results:
+        mass_flow: {value: 14.21292, unit: kg/s, rel_tol: 1.0e-6}
+        volumetric_flow: {value: 51.2690, unit: m**3/h, rel_tol: 1.0e-5}
+        discharge_coefficient: {value: 0.995, unit: "1", rel_tol: 1.0e-12}
+        beta_ratio: {value: 0.488950, unit: "1", rel_tol: 1.0e-6}
+  - id: P-318-C1
+    title: ISA 1932 nozzle, same line and differential
+    kind: cross_check
+    source: >-
+      fluids.flow_meter.differential_pressure_meter_solver(D=0.10226, D2=0.05, P1=1e12, P2=1e12 − 25000,
+      rho=998, mu=0.001, k=1.33, meter_type='ISA 1932 nozzle') = 13.942932 kg/s with C = 0.976099 (the very
+      high P1 makes the expansibility 1). dP_orifice with that C gives a permanent loss of about 15.53 kPa.
+    inputs:
+      inside_diameter: {value: 102.26, unit: mm}
+      throat_diameter: {value: 50, unit: mm}
+      differential_pressure: {value: 25, unit: kPa}
+      density: {value: 998, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.0, unit: mPa*s}
+      meter_type: isa_1932_nozzle
+    expect:
+      no_warnings: true
+      results:
+        mass_flow: {value: 13.942932, unit: kg/s, rel_tol: 1.0e-6}
+        discharge_coefficient: {value: 0.976099, unit: "1", rel_tol: 1.0e-6}
+        permanent_pressure_loss: {value: 15.5294, unit: kPa, rel_tol: 1.0e-4}
+  - id: P-318-C2
+    title: Long radius nozzle, same line and differential
+    kind: cross_check
+    source: >-
+      fluids differential_pressure_meter_solver with meter_type='long radius nozzle' and the same arguments
+      gives 14.078557 kg/s with C = 0.985594.
+    inputs:
+      inside_diameter: {value: 102.26, unit: mm}
+      throat_diameter: {value: 50, unit: mm}
+      differential_pressure: {value: 25, unit: kPa}
+      density: {value: 998, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.0, unit: mPa*s}
+      meter_type: long_radius_nozzle
+    expect:
+      no_warnings: true
+      results:
+        mass_flow: {value: 14.078557, unit: kg/s, rel_tol: 1.0e-6}
+        discharge_coefficient: {value: 0.985594, unit: "1", rel_tol: 1.0e-6}
+  - id: P-318-C3
+    title: Venturi nozzle
+    kind: cross_check
+    source: >-
+      C = 0.9858 − 0.196 x 0.488950^4.5 = 0.977967, independent of Re. fluids gives 13.969606 kg/s.
+    inputs:
+      inside_diameter: {value: 102.26, unit: mm}
+      throat_diameter: {value: 50, unit: mm}
+      differential_pressure: {value: 25, unit: kPa}
+      density: {value: 998, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.0, unit: mPa*s}
+      meter_type: venturi_nozzle
+    expect:
+      warnings: [pressure_loss_not_given]
+      results:
+        mass_flow: {value: 13.969606, unit: kg/s, rel_tol: 1.0e-6}
+        discharge_coefficient: {value: 0.977967, unit: "1", rel_tol: 1.0e-6}
+  - id: P-318-B1
+    title: Viscous liquid at very low Reynolds number in a long radius nozzle
+    kind: boundary
+    source: >-
+      With 200 mPa·s and a 2 kPa differential Re_D falls to about 160, far below any meter's range, and the
+      long radius formula drops to C = 0.6353. The value agrees with fluids (2.566666 kg/s) but is an
+      extrapolation of the correlation; the standards' limits are not checked by this calculation.
+    inputs:
+      inside_diameter: {value: 102.26, unit: mm}
+      throat_diameter: {value: 50, unit: mm}
+      differential_pressure: {value: 2, unit: kPa}
+      density: {value: 998, unit: kg/m**3}
+      dynamic_viscosity: {value: 200, unit: mPa*s}
+      meter_type: long_radius_nozzle
+    expect:
+      no_warnings: true
+      results:
+        mass_flow: {value: 2.566666, unit: kg/s, rel_tol: 1.0e-5}
+        discharge_coefficient: {value: 0.635279, unit: "1", rel_tol: 1.0e-5}
+  - id: P-318-R1
+    title: Throat larger than the pipe is refused
+    kind: reject
+    source: The throat must be smaller than the pipe bore.
+    inputs:
+      inside_diameter: {value: 102.26, unit: mm}
+      throat_diameter: {value: 110, unit: mm}
+      differential_pressure: {value: 25, unit: kPa}
+      density: {value: 998, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.0, unit: mPa*s}
+      meter_type: isa_1932_nozzle
+    expect_error: invalid_value

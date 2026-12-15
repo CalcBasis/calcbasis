@@ -1,0 +1,147 @@
+calculation: mechanical/P-425
+cases:
+  - id: P-425-P1
+    title: Friedel example of the fluids library documentation
+    kind: published
+    source: >-
+      fluids library documentation (MIT licence), fluids.two_phase.Friedel example:
+      Friedel(m=0.6, x=0.1, rhol=915., rhog=2.67, mul=180E-6, mug=14E-6, sigma=0.0487, D=0.05, roughness=0.0, L=1)
+      returns 738.65 Pa.
+    inputs:
+      correlation: friedel
+      inside_diameter: {value: 50, unit: mm}
+      length: {value: 1, unit: m}
+      roughness: {value: 0, unit: mm}
+      mass_flow: {value: 0.6, unit: kg/s}
+      quality: {value: 0.1, unit: "1"}
+      liquid_density: {value: 915, unit: kg/m**3}
+      gas_density: {value: 2.67, unit: kg/m**3}
+      liquid_viscosity: {value: 0.18, unit: mPa*s}
+      gas_viscosity: {value: 0.014, unit: mPa*s}
+      surface_tension: {value: 48.7, unit: mN/m}
+    expect:
+      no_warnings: true
+      results:
+        pressure_drop: {value: 0.7386501, unit: kPa, rel_tol: 1.0e-6}
+        pressure_gradient: {value: 738.6501, unit: Pa/m, rel_tol: 1.0e-6}
+  - id: P-425-P2
+    title: Müller-Steinhagen-Heck example of the fluids library documentation
+    kind: published
+    source: >-
+      fluids library documentation (MIT licence), fluids.two_phase.Muller_Steinhagen_Heck example:
+      Muller_Steinhagen_Heck(m=0.6, x=0.1, rhol=915., rhog=2.67, mul=180E-6, mug=14E-6, D=0.05, roughness=0.0, L=1)
+      returns 793.45 Pa.
+    inputs:
+      correlation: muller_steinhagen_heck
+      inside_diameter: {value: 50, unit: mm}
+      length: {value: 1, unit: m}
+      roughness: {value: 0, unit: mm}
+      mass_flow: {value: 0.6, unit: kg/s}
+      quality: {value: 0.1, unit: "1"}
+      liquid_density: {value: 915, unit: kg/m**3}
+      gas_density: {value: 2.67, unit: kg/m**3}
+      liquid_viscosity: {value: 0.18, unit: mPa*s}
+      gas_viscosity: {value: 0.014, unit: mPa*s}
+    expect:
+      no_warnings: true
+      results:
+        pressure_drop: {value: 0.7934465, unit: kPa, rel_tol: 1.0e-6}
+        multiplier: {value: 41.7543, unit: "1", rel_tol: 1.0e-5}
+  - id: P-425-C1
+    title: Rough 80 mm pipe at quality 0.35, Friedel
+    kind: cross_check
+    source: >-
+      fluids.two_phase.Friedel(m=3, x=0.35, rhol=915, rhog=2.67, mul=180E-6, mug=14E-6, sigma=0.03, D=0.08,
+      roughness=4.6e-5, L=25) = 121,909.3 Pa (fluids library, run for this case).
+    inputs:
+      correlation: friedel
+      inside_diameter: {value: 80, unit: mm}
+      length: {value: 25, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      mass_flow: {value: 3, unit: kg/s}
+      quality: {value: 0.35, unit: "1"}
+      liquid_density: {value: 915, unit: kg/m**3}
+      gas_density: {value: 2.67, unit: kg/m**3}
+      liquid_viscosity: {value: 0.18, unit: mPa*s}
+      gas_viscosity: {value: 0.014, unit: mPa*s}
+      surface_tension: {value: 30, unit: mN/m}
+    expect:
+      no_warnings: true
+      results:
+        pressure_drop: {value: 121.9093, unit: kPa, rel_tol: 1.0e-5}
+  - id: P-425-C2
+    title: The same flow by Müller-Steinhagen-Heck; a given surface tension is ignored
+    kind: cross_check
+    source: >-
+      fluids.two_phase.Muller_Steinhagen_Heck with the same arguments = 235,447.3 Pa (fluids library, run for
+      this case). The two correlations differ by nearly a factor of two here, which is why no default is set.
+    inputs:
+      correlation: muller_steinhagen_heck
+      inside_diameter: {value: 80, unit: mm}
+      length: {value: 25, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      mass_flow: {value: 3, unit: kg/s}
+      quality: {value: 0.35, unit: "1"}
+      liquid_density: {value: 915, unit: kg/m**3}
+      gas_density: {value: 2.67, unit: kg/m**3}
+      liquid_viscosity: {value: 0.18, unit: mPa*s}
+      gas_viscosity: {value: 0.014, unit: mPa*s}
+      surface_tension: {value: 30, unit: mN/m}
+    expect:
+      warnings: [surface_tension_ignored]
+      results:
+        pressure_drop: {value: 235.4473, unit: kPa, rel_tol: 1.0e-5}
+  - id: P-425-B1
+    title: Viscous liquid beyond the Friedel viscosity-ratio range
+    kind: boundary
+    source: >-
+      μ_l/μ_g = 50/0.014 = 3571, above the limit of 1000 usually quoted, so a warning is given. The all-liquid
+      flow is laminar (Re = 306). fluids.two_phase.Friedel returns 2957.56 Pa for these arguments.
+    inputs:
+      correlation: friedel
+      inside_diameter: {value: 50, unit: mm}
+      length: {value: 1, unit: m}
+      roughness: {value: 0, unit: mm}
+      mass_flow: {value: 0.6, unit: kg/s}
+      quality: {value: 0.1, unit: "1"}
+      liquid_density: {value: 915, unit: kg/m**3}
+      gas_density: {value: 2.67, unit: kg/m**3}
+      liquid_viscosity: {value: 50, unit: mPa*s}
+      gas_viscosity: {value: 0.014, unit: mPa*s}
+      surface_tension: {value: 30, unit: mN/m}
+    expect:
+      warnings: [viscosity_ratio_above_range]
+      results:
+        pressure_drop: {value: 2.957560, unit: kPa, rel_tol: 1.0e-5}
+  - id: P-425-R1
+    title: Friedel without surface tension is refused
+    kind: reject
+    source: The Weber number needs the surface tension.
+    inputs:
+      correlation: friedel
+      inside_diameter: {value: 50, unit: mm}
+      length: {value: 1, unit: m}
+      roughness: {value: 0, unit: mm}
+      mass_flow: {value: 0.6, unit: kg/s}
+      quality: {value: 0.1, unit: "1"}
+      liquid_density: {value: 915, unit: kg/m**3}
+      gas_density: {value: 2.67, unit: kg/m**3}
+      liquid_viscosity: {value: 0.18, unit: mPa*s}
+      gas_viscosity: {value: 0.014, unit: mPa*s}
+    expect_error: missing_input
+  - id: P-425-R2
+    title: Single-phase flow is refused
+    kind: reject
+    source: At quality 1 there is no liquid; the two-phase correlations do not apply.
+    inputs:
+      correlation: muller_steinhagen_heck
+      inside_diameter: {value: 50, unit: mm}
+      length: {value: 1, unit: m}
+      roughness: {value: 0, unit: mm}
+      mass_flow: {value: 0.6, unit: kg/s}
+      quality: {value: 1, unit: "1"}
+      liquid_density: {value: 915, unit: kg/m**3}
+      gas_density: {value: 2.67, unit: kg/m**3}
+      liquid_viscosity: {value: 0.18, unit: mPa*s}
+      gas_viscosity: {value: 0.014, unit: mPa*s}
+    expect_error: out_of_scope

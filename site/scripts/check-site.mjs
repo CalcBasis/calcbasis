@@ -35,13 +35,23 @@ for (const c of closed) {
   for (const bad of ['undefined', 'NaN', '[object Object]']) if (text.includes(bad)) problems.push(`${c.id}: page contains "${bad}"`);
   if (!html.includes('closed source')) problems.push(`${c.id}: page does not say it is closed source`);
   if (html.includes('AGPL-3.0</dd>')) problems.push(`${c.id}: closed page claims the AGPL licence`);
+  // The export is a copy. When the public catalog records a newer version of a hosted calculation, the copy is stale.
+  const semver = (v) => String(v).split('.').map(Number);
+  const newer = (x, y) => { const [p, q] = [semver(x), semver(y)]; for (let i = 0; i < 3; i++) if ((p[i] ?? 0) !== (q[i] ?? 0)) return (p[i] ?? 0) > (q[i] ?? 0); return false; };
+  const latest = (catalog.calculations.find((x) => x.id === c.id).changes ?? []).map((h) => h.version).filter(Boolean).reduce((m, v) => (m && !newer(v, m) ? m : v), '');
+  if (latest && c.version !== latest) problems.push(`${c.id}: closed-catalog.json has version ${c.version}, the public catalog records ${latest}; copy the current export to site/src/data/closed-catalog.json`);
 }
 const sitemap = read('dist/sitemap-0.xml');
 for (const c of open) if (!sitemap.includes(`/${c.slug}/</loc><lastmod>`)) problems.push(`${c.id}: not in the sitemap with a lastmod`);
 
 // Change history: every recorded change must be on the calculation's page and in the changelog, with its references.
-const changelog = existsSync(new URL('dist/changelog/index.html', root)) ? read('dist/changelog/index.html') : '';
-if (!changelog) problems.push('no page at dist/changelog/index.html');
+// The newest days are on /changelog/, every day is on its month page; together they must hold every reference.
+if (!existsSync(new URL('dist/changelog/index.html', root))) problems.push('no page at dist/changelog/index.html');
+const changelogMonths = readdirSync(new URL('dist/changelog/', root)).filter((d) => /^\d{4}-\d{2}$/.test(d));
+const changelog = changelogMonths.map((m) => read(`dist/changelog/${m}/index.html`)).join('\n');
+for (const c of catalog.calculations) for (const ch of c.changes ?? []) {
+  if (!changelogMonths.includes(ch.date.slice(0, 7))) problems.push(`${c.id}: no changelog page for ${ch.date.slice(0, 7)}`);
+}
 for (const c of catalog.calculations) {
   const file = `dist/calculations/${c.id.split('/')[0]}/${c.slug}/index.html`;
   const html = existsSync(new URL(file, root)) ? read(file) : '';

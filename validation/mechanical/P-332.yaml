@@ -1,0 +1,96 @@
+calculation: mechanical/P-332
+cases:
+  - id: P-332-P1
+    title: Coil example of the fluids library documentation (turbulent, smooth)
+    kind: published
+    source: >-
+      fluids library documentation (MIT licence), fluids.friction.friction_factor_curved example:
+      friction_factor_curved(Re=1E5, Di=0.02, Dc=0.5) = 0.022962 with the default Schmidt methods. Here water
+      (998 kg/m³, 1 mPa·s) at 5.654867 m³/h in a 20 mm bore gives Re = 99800, for which the library returns
+      0.0229691 and a drop over 30 m of 429.809 kPa.
+    inputs:
+      inside_diameter: {value: 20, unit: mm}
+      coil_diameter: {value: 500, unit: mm}
+      length: {value: 30, unit: m}
+      volumetric_flow: {value: 5.654867, unit: m**3/h}
+      density: {value: 998, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.0, unit: mPa*s}
+      roughness: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        friction_factor: {value: 0.0229691, unit: "1", rel_tol: 1.0e-5}
+        pressure_drop: {value: 429.809, unit: kPa, rel_tol: 1.0e-5}
+        critical_reynolds_number: {value: 6946.79, unit: "1", rel_tol: 1.0e-6}
+  - id: P-332-V1
+    title: Laminar flow in the same coil
+    kind: hand_calculation
+    source: >-
+      v = 0.05/3600/(π/4 x 0.02²) = 0.0442097 m/s, Re = 998 x 0.0442097 x 0.02/0.001 = 882.43. d/D_c = 0.04;
+      exponent 1 − 0.644 x 0.04^0.312 = 0.76410; f = (64/882.43) x (1 + 0.14 x 0.04^0.97 x 882.43^0.76410)
+      = 0.072527 x 2.09880 = 0.152220. Δp = 0.15222 x 1500 x 998 x 0.0442097²/2 = 222.69 Pa. The fluids
+      library returns the same friction factor.
+    inputs:
+      inside_diameter: {value: 20, unit: mm}
+      coil_diameter: {value: 500, unit: mm}
+      length: {value: 30, unit: m}
+      volumetric_flow: {value: 0.05, unit: m**3/h}
+      density: {value: 998, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.0, unit: mPa*s}
+      roughness: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        friction_factor: {value: 0.152220, unit: "1", rel_tol: 1.0e-5}
+        curvature_factor: {value: 2.09880, unit: "1", rel_tol: 1.0e-5}
+        pressure_drop: {value: 0.222689, unit: kPa, rel_tol: 1.0e-5}
+  - id: P-332-C1
+    title: Low-Reynolds turbulent branch with a little roughness
+    kind: cross_check
+    source: >-
+      Re = 14119 lies between Re_c = 6947 and 22000, so f = f_s·(1 + 28800/Re·0.04^0.62). fluids
+      friction_factor_curved(14118.81, 0.02, 0.5, 1.5e-6) = 0.0362405; Δp over 30 m 13.5725 kPa.
+    inputs:
+      inside_diameter: {value: 20, unit: mm}
+      coil_diameter: {value: 500, unit: mm}
+      length: {value: 30, unit: m}
+      volumetric_flow: {value: 0.8, unit: m**3/h}
+      density: {value: 998, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.0, unit: mPa*s}
+      roughness: {value: 0.0015, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        friction_factor: {value: 0.0362405, unit: "1", rel_tol: 1.0e-5}
+        pressure_drop: {value: 13.5725, unit: kPa, rel_tol: 1.0e-5}
+  - id: P-332-B1
+    title: Tight coil at very low Reynolds number
+    kind: boundary
+    source: >-
+      d/D_c = 0.2 is above 0.14 and Re = 35.3 is below 100, so both warnings are given; the result is an
+      extrapolation. fluids friction_factor_curved returns 2.28205.
+    inputs:
+      inside_diameter: {value: 20, unit: mm}
+      coil_diameter: {value: 100, unit: mm}
+      length: {value: 30, unit: m}
+      volumetric_flow: {value: 0.002, unit: m**3/h}
+      density: {value: 998, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.0, unit: mPa*s}
+      roughness: {value: 0, unit: mm}
+    expect:
+      warnings: [outside_correlation_range, tight_coil]
+      results:
+        friction_factor: {value: 2.28205, unit: "1", rel_tol: 1.0e-5}
+  - id: P-332-R1
+    title: Coil diameter smaller than the bore is refused
+    kind: reject
+    source: A helix whose centreline diameter is less than the tube bore cannot exist.
+    inputs:
+      inside_diameter: {value: 20, unit: mm}
+      coil_diameter: {value: 15, unit: mm}
+      length: {value: 30, unit: m}
+      volumetric_flow: {value: 1, unit: m**3/h}
+      density: {value: 998, unit: kg/m**3}
+      dynamic_viscosity: {value: 1.0, unit: mPa*s}
+      roughness: {value: 0, unit: mm}
+    expect_error: invalid_value

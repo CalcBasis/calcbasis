@@ -1,0 +1,88 @@
+---
+// One block per day: new calculations grouped in one line per group, every other change in a table row.
+import ChangeRefs from './ChangeRefs.astro';
+import { calcUrl, shortId, domainOf, date, linkIds, CHANGE_KIND } from '../../lib/catalog';
+import type { Day } from '../../lib/changelog';
+interface Props { days: Day[] }
+const { days } = Astro.props;
+// Verification cases and code maintenance do not change results, so they are folded away; the rest stays open.
+const quiet = (k?: string) => k === 'verification' || k === 'maintenance';
+const major = (d: Day) => d.rows.filter((r) => !quiet(r.change.kind));
+const minor = (d: Day) => d.rows.filter((r) => quiet(r.change.kind));
+---
+{days.map((d) => (
+  <section class="change-day" id={d.date}>
+    <h3 class="day"><a href={`#${d.date}`}>{date(d.date)}</a> <span class="day-count">{d.count} {d.count === 1 ? 'entry' : 'entries'}</span></h3>
+    {d.added.length > 0 && (
+      <ul class="added-groups">
+        {d.added.map((g) => (
+          <li>
+            <span class="kind added">Added</span>
+            <span class="added-line"><b>{g.calcs.length} {g.calcs.length === 1 ? 'calculation' : 'calculations'}</b> in {g.name}, first release. <span class="small"><ChangeRefs refs={g.refs} /></span></span>
+            <details>
+              <summary>Show {g.calcs.length === 1 ? 'it' : `all ${g.calcs.length}`}</summary>
+              <ul class="added-calcs">
+                {g.calcs.map((c) => (
+                  <li><span class="mono small ink">{shortId(c)}</span> {calcUrl(c) ? <a href={calcUrl(c)}>{c.name}</a> : c.name}</li>
+                ))}
+              </ul>
+            </details>
+          </li>
+        ))}
+      </ul>
+    )}
+    {major(d).length > 0 && (
+      <div class="scroll">
+        <table class="t changes">
+          <thead><tr><th scope="col">Calculation</th><th scope="col">Version</th><th scope="col">Type</th><th scope="col">What changed</th><th scope="col">Reference</th></tr></thead>
+          <tbody>
+            {major(d).map(({ calc, change: ch }) => (
+              <tr>
+                <td>{calc
+                  ? <><span class="mono small ink">{shortId(calc)}</span><span class="block">{calcUrl(calc) ? <a href={calcUrl(calc)}>{calc.name}</a> : calc.name}</span></>
+                  : <span class="block">Engine and service</span>}</td>
+                <td class="mono">{ch.version ?? '–'}</td>
+                <td><span class:list={['kind', ch.kind ?? 'change']}>{CHANGE_KIND[ch.kind ?? ''] ?? 'Change'}</span>{ch.erratum && <span class="small block mono">{ch.erratum}</span>}</td>
+                <td>
+                  <span set:html={linkIds(ch.summary, calc ? domainOf(calc) : 'mechanical')} />
+                  {ch.reason && <span class="small block">Why: <Fragment set:html={linkIds(ch.reason, calc ? domainOf(calc) : 'mechanical')} /></span>}
+                  {ch.effect_on_results && <span class="small block">Effect on results: {ch.effect_on_results}</span>}
+                  {ch.reported_by && <span class="small block">Reported by {ch.reported_by}</span>}
+                </td>
+                <td class="nowrap"><ChangeRefs refs={ch.references} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+    {minor(d).length > 0 && (
+      <details class="minor-changes">
+        <summary>{minor(d).length} verification and maintenance {minor(d).length === 1 ? 'entry' : 'entries'} (results unchanged)</summary>
+        <div class="scroll">
+        <table class="t changes">
+          <thead><tr><th scope="col">Calculation</th><th scope="col">Version</th><th scope="col">Type</th><th scope="col">What changed</th><th scope="col">Reference</th></tr></thead>
+          <tbody>
+            {minor(d).map(({ calc, change: ch }) => (
+              <tr>
+                <td>{calc
+                  ? <><span class="mono small ink">{shortId(calc)}</span><span class="block">{calcUrl(calc) ? <a href={calcUrl(calc)}>{calc.name}</a> : calc.name}</span></>
+                  : <span class="block">Engine and service</span>}</td>
+                <td class="mono">{ch.version ?? '–'}</td>
+                <td><span class:list={['kind', ch.kind ?? 'change']}>{CHANGE_KIND[ch.kind ?? ''] ?? 'Change'}</span>{ch.erratum && <span class="small block mono">{ch.erratum}</span>}</td>
+                <td>
+                  <span set:html={linkIds(ch.summary, calc ? domainOf(calc) : 'mechanical')} />
+                  {ch.reason && <span class="small block">Why: <Fragment set:html={linkIds(ch.reason, calc ? domainOf(calc) : 'mechanical')} /></span>}
+                  {ch.effect_on_results && <span class="small block">Effect on results: {ch.effect_on_results}</span>}
+                  {ch.reported_by && <span class="small block">Reported by {ch.reported_by}</span>}
+                </td>
+                <td class="nowrap"><ChangeRefs refs={ch.references} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      </details>
+    )}
+  </section>
+))}
