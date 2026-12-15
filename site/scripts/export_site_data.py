@@ -126,7 +126,11 @@ def main() -> int:
 
     (SITE / "src" / "data").mkdir(parents=True, exist_ok=True)
     (SITE / "src" / "data" / "generated.json").write_text(
-        json.dumps({"calculations": out, "errata": errata(), "notes": note_runs(), "keywords": keywords}, ensure_ascii=False, indent=1)
+        json.dumps(
+            {"calculations": out, "errata": errata(), "notes": note_runs(), "keywords": keywords},
+            ensure_ascii=False,
+            indent=1,
+        )
         + "\n",
         encoding="utf-8",
     )
