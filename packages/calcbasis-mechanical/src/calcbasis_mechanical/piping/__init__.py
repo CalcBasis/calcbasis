@@ -62,6 +62,7 @@ from . import (  # noqa: F401
     p315_control_valve_liquid,
     p316_restriction_orifice,
     p317_orifice_flow_meter,
+    p318_venturi_nozzle_meter,
     p320_system_pressure_drop,
     p321_series_parallel_pipes,
     p322_system_curve,

@@ -302,6 +302,7 @@ def test_published_slugs_never_change():
         "mechanical/P-913": "p-913-relief-inlet-loss",
         "mechanical/P-915": "p-915-relief-reaction-force",
         "mechanical/P-617": "p-617-expansion-joint-forces",
+        "mechanical/P-318": "p-318-venturi-nozzle-meter",
         "mechanical/P-332": "p-332-coil-pressure-drop",
         "mechanical/P-425": "p-425-friedel-msh-drop",
         "mechanical/P-429": "p-429-void-fraction-slip",

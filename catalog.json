@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 225,
+    "available": 226,
     "hosted": 24,
     "planned": 0
   },
@@ -22637,6 +22637,240 @@
       "featured_case": "P-317-V1"
     },
     {
+      "id": "mechanical/P-318",
+      "name": "Venturi tube and flow nozzle meter (liquid)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Liquid flow through a classical venturi tube or a flow nozzle (ISA 1932, long radius or venturi nozzle) from the measured differential pressure: q_m = C/√(1 − β⁴)·(π/4)·d²·√(2·Δp·ρ), with the discharge coefficient of the meter type, iterated on the pipe Reynolds number where it depends on it. Gives the permanent pressure loss for the ISA 1932 and long radius nozzles.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "throat_diameter",
+          "description": "Diameter of the venturi throat or nozzle bore at flowing temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "differential_pressure",
+          "description": "Differential pressure measured between the tappings.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "density",
+          "description": "Fluid density at flowing conditions. No default: it must match the fluid and temperature (mechanical/P-122 for water).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 400.0,
+            "soft_max": 2000.0,
+            "unit": "kg/m**3",
+            "reason": "common liquids lie between about 400 and 2000 kg/m³; for a gas this incompressible calculation holds only while the pressure drop is a small fraction of the absolute pressure."
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "dynamic_viscosity",
+          "description": "Dynamic viscosity at flowing conditions. No default (mechanical/P-122 for water).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "meter_type",
+          "description": "isa_1932_nozzle, long_radius_nozzle, venturi_nozzle, or a classical venturi tube with an as-cast, machined or rough-welded convergent section. No default: the coefficient depends on it.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "isa_1932_nozzle",
+            "long_radius_nozzle",
+            "venturi_nozzle",
+            "venturi_tube_as_cast",
+            "venturi_tube_machined",
+            "venturi_tube_rough_welded"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "volumetric_flow",
+          "description": "Volumetric flow at flowing density.",
+          "unit": "m**3/h",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Mass flow.",
+          "unit": "kg/s",
+          "symbol": "ṁ",
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "discharge_coefficient",
+          "description": "Discharge coefficient used.",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "permanent_pressure_loss",
+          "description": "Unrecovered pressure loss; ISA 1932 and long radius nozzles only.",
+          "unit": "kPa",
+          "symbol": "Δϖ",
+          "symbol_latex": "\\Delta\\varpi"
+        },
+        {
+          "name": "beta_ratio",
+          "description": "Throat over pipe inside diameter.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "reynolds_number",
+          "description": "Reynolds number on the pipe bore.",
+          "unit": "1",
+          "symbol": "Re_D",
+          "symbol_latex": "Re_D"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "throat_velocity",
+          "description": "Mean velocity in the throat.",
+          "unit": "m/s",
+          "symbol": "v_t",
+          "symbol_latex": "v_{t}"
+        },
+        {
+          "name": "flow_coefficient",
+          "description": "C/√(1 − β⁴).",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "q_m = C/√(1 − β⁴)·(π/4)·d²·√(2·Δp·ρ), β = d/D",
+          "latex": "q_m = \\frac{C}{\\sqrt{1 - \\beta^4}}\\,\\frac{\\pi}{4}\\,d^2\\sqrt{2\\,\\Delta p\\,\\rho},\\quad \\beta = \\frac{d}{D}"
+        },
+        {
+          "text": "C = 0.9900 − 0.2262·β^4.1 − (0.00175·β² − 0.0033·β^4.15)·(10⁶/Re_D)^1.15 (ISA 1932 nozzle)",
+          "latex": "C = 0.9900 - 0.2262\\,\\beta^{4.1} - \\left(0.00175\\,\\beta^2 - 0.0033\\,\\beta^{4.15}\\right)\\left(\\frac{10^6}{Re_D}\\right)^{1.15}"
+        },
+        {
+          "text": "C = 0.9965 − 0.00653·β^0.5·(10⁶/Re_D)^0.5 (long radius nozzle)",
+          "latex": "C = 0.9965 - 0.00653\\,\\beta^{0.5}\\left(\\frac{10^6}{Re_D}\\right)^{0.5}"
+        },
+        {
+          "text": "C = 0.9858 − 0.196·β^4.5 (venturi nozzle)",
+          "latex": "C = 0.9858 - 0.196\\,\\beta^{4.5}"
+        },
+        {
+          "text": "C = 0.984, 0.995, 0.985 (venturi tube: as-cast, machined, rough-welded)",
+          "latex": "C = 0.984,\\ 0.995,\\ 0.985"
+        },
+        {
+          "text": "Δϖ = Δp·(√(1 − β⁴·(1 − C²)) − C·β²)/(√(1 − β⁴·(1 − C²)) + C·β²) (nozzles)",
+          "latex": "\\Delta\\varpi = \\Delta p\\,\\frac{\\sqrt{1 - \\beta^4(1 - C^2)} - C\\,\\beta^2}{\\sqrt{1 - \\beta^4(1 - C^2)} + C\\,\\beta^2}"
+        }
+      ],
+      "assumptions": [
+        "Pipe running full of single-phase liquid with fully developed flow; the straight lengths the standard requires are present.",
+        "Diameters are those at flowing temperature.",
+        "For the nozzles, the downstream tapping is at the plane where an orifice's would be, so the orifice formula for the unrecovered loss applies."
+      ],
+      "limitations": [
+        "The limits of use of ISO 5167-3 and -4 (pipe size, β, Reynolds number, roughness) are not checked, because the standards were not read; check them before relying on the coefficient.",
+        "The venturi tube coefficients are constants without Reynolds-number correction.",
+        "Not for gases or steam, which need the expansibility factor.",
+        "No measurement uncertainty is calculated."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Discharge coefficients of flow nozzles and classical venturi tubes (forms of ISO 5167-3 and -4)",
+          "license_status": "method_cited",
+          "url": "https://fluids.readthedocs.io/fluids.flow_meter.html",
+          "note": "ISA 1932 nozzle: C = 0.9900 − 0.2262·β^4.1 − (0.00175·β² − 0.0033·β^4.15)·(10⁶/Re_D)^1.15. Long radius nozzle: C = 0.9965 − 0.00653·β^0.5·(10⁶/Re_D)^0.5. Venturi nozzle: C = 0.9858 − 0.196·β^4.5. Classical venturi tube: C = 0.984 (as-cast convergent), 0.995 (machined convergent), 0.985 (rough-welded sheet-iron convergent). Written from the expressions and constants in the open-source fluids library (MIT licence), functions C_ISA_1932_nozzle, C_long_radius_nozzle, C_venturi_nozzle and the venturi tube constants, and compared with it. The standards were not read: their limits of use (pipe size, β, Reynolds number, roughness) are not checked here, and the venturi tube values are the constants the standard gives for the middle of its range, without its Reynolds-number dependence."
+        }
+      ],
+      "related": [
+        "mechanical/P-317",
+        "mechanical/P-413",
+        "mechanical/P-301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-318.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-318-venturi-nozzle-meter",
+      "guidance": "Use this to work out the liquid flow through a venturi tube or flow nozzle from its measured differential pressure, or to check the differential a given flow will produce. Pick the meter type that matches the device; for a square-edged orifice plate use mechanical/P-317.",
+      "updated": "2026-12-15T14:37:56+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-318-V1"
+    },
+    {
       "id": "mechanical/P-320",
       "name": "Total pressure drop of a line (friction, fittings, elevation)",
       "version": "1.0.0",
@@ -24969,7 +25203,7 @@
       "group": "liquid-flow",
       "slug": "p-332-coil-pressure-drop",
       "guidance": "Use this for the pressure drop through a helical coil: heating and cooling coils, coiled heat-exchanger tubes, sample coolers and coiled instrument tubing. Give the tube bore, the mean coil diameter and the developed tube length. The coil can lose several times the pressure of a straight tube of the same length.",
-      "updated": "2026-12-15T14:32:07+00:00",
+      "updated": "2026-12-15T14:35:53+00:00",
       "changes": [
         {
           "version": "1.0.0",
