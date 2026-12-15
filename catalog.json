@@ -17,7 +17,7 @@
     }
   },
   "counts": {
-    "available": 27,
+    "available": 30,
     "hosted": 8,
     "planned": 0
   },
@@ -3632,6 +3632,655 @@
       "guidance": "Use this for the plate side of a bolted joint to Eurocode 3: it checks end distance, edge distance, pitch and gauge against the minimum values and returns the bearing resistance, which depends on those distances. Use it together with mechanical/B-19 for the bolt itself. Block tearing and the net section are not included.",
       "updated": "2026-12-14T22:36:08+00:00",
       "featured_case": "B-21-V1"
+    },
+    {
+      "id": "mechanical/B-22",
+      "name": "Bolt tensile and shear strength (AISC 360)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Available strength of one bolt in a bearing-type connection to AISC 360: tension and shear from the bolt's tensile strength and its nominal (unthreaded body) area, in LRFD or ASD, with threads included in or excluded from the shear plane. With both forces it applies the combined tension and shear rule. The tensile strength is an input: 120 ksi (830 MPa) for Group 120 bolts such as ASTM F3125 Grade A325, 150 ksi (1040 MPa) for Group 150 such as Grade A490.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "bolt_diameter",
+          "description": "Nominal bolt diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "bolt_tensile_strength",
+          "description": "Specified minimum tensile strength of the bolt material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 400.0,
+            "soft_max": 1250.0,
+            "unit": "MPa",
+            "reason": "Structural bolts lie between about 60 ksi and 180 ksi."
+          },
+          "symbol_latex": "F_{u}"
+        },
+        {
+          "name": "threads",
+          "description": "included: threads are not excluded from the shear plane (condition N). excluded: the shear plane passes through the unthreaded shank (condition X). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "included",
+            "excluded"
+          ]
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD (available strength φ·R_n, compared with factored loads) or ASD (R_n / Ω, compared with service loads). No default: it must match the load combinations used.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "shear_planes",
+          "description": "Number of shear planes through the bolt.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 6.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Single shear, the lower strength.",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "shear_force",
+          "description": "Required shear strength: shear force on the bolt, all shear planes together.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "tension_force",
+          "description": "Required tensile strength: tension in the bolt, including prying.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "T"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_tensile_strength",
+          "description": "φ·R_n (LRFD) or R_n/Ω (ASD) in tension.",
+          "unit": "N"
+        },
+        {
+          "name": "available_shear_strength",
+          "description": "φ·R_n or R_n/Ω in shear, all shear planes.",
+          "unit": "N"
+        },
+        {
+          "name": "shear_utilization",
+          "description": "shear_force / available_shear_strength.",
+          "unit": "1"
+        },
+        {
+          "name": "tension_utilization",
+          "description": "tension_force / available_tensile_strength.",
+          "unit": "1"
+        },
+        {
+          "name": "reduced_tensile_strength",
+          "description": "Available tensile strength in the presence of the shear given.",
+          "unit": "N"
+        },
+        {
+          "name": "combined_utilization",
+          "description": "tension_force / reduced_tensile_strength.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "nominal_tensile_stress",
+          "description": "F_nt = 0.75 · F_u.",
+          "unit": "MPa",
+          "symbol": "F_nt",
+          "symbol_latex": "F_{\\mathrm{nt}}"
+        },
+        {
+          "name": "nominal_shear_stress",
+          "description": "F_nv = 0.450 · F_u (threads included) or 0.563 · F_u (excluded).",
+          "unit": "MPa",
+          "symbol": "F_nv",
+          "symbol_latex": "F_{\\mathrm{nv}}"
+        },
+        {
+          "name": "bolt_area",
+          "description": "Nominal unthreaded body area π·d²/4.",
+          "unit": "mm**2",
+          "symbol": "A_b",
+          "symbol_latex": "A_{b}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "R_n = F_n · A_b,   A_b = π · d² / 4,   φ = 0.75 (LRFD),   Ω = 2.00 (ASD)",
+          "latex": "R_n = F_n\\, A_b, \\quad A_b = \\frac{\\pi d^2}{4}, \\quad \\phi = 0.75 \\ \\text{(LRFD)}, \\quad \\Omega = 2.00 \\ \\text{(ASD)}"
+        },
+        {
+          "text": "F_nt = 0.75 · F_u;   F_nv = 0.450 · F_u (threads included) or 0.563 · F_u (threads excluded)",
+          "latex": "F_{nt} = 0.75\\, F_u, \\quad F_{nv} = 0.450\\, F_u \\ \\text{(threads included)} \\quad \\text{or} \\quad 0.563\\, F_u \\ \\text{(threads excluded)}"
+        },
+        {
+          "text": "LRFD: F'_nt = 1.3 · F_nt − F_nt / (φ · F_nv) · f_rv ≤ F_nt;   ASD: F'_nt = 1.3 · F_nt − Ω · F_nt / F_nv · f_rv ≤ F_nt",
+          "latex": "F'_{nt} = 1.3\\, F_{nt} - \\frac{F_{nt}}{\\phi\\, F_{nv}}\\, f_{rv} \\le F_{nt} \\ \\text{(LRFD)}, \\quad F'_{nt} = 1.3\\, F_{nt} - \\frac{\\Omega\\, F_{nt}}{F_{nv}}\\, f_{rv} \\le F_{nt} \\ \\text{(ASD)}"
+        },
+        {
+          "text": "f_rv = V / (n · A_b)",
+          "latex": "f_{rv} = \\frac{V}{n\\, A_b}"
+        }
+      ],
+      "assumptions": [
+        "The strengths use the nominal body area, as AISC does; the reduction for the threads is inside the factors 0.75, 0.450 and 0.563.",
+        "Snug-tight or pretensioned bearing-type connection."
+      ],
+      "limitations": [
+        "Bearing and tearout at the holes are in mechanical/B-23; slip-critical connections in mechanical/B-24.",
+        "The reduction of the shear strength for long connections (end-loaded, longer than 38 in) is not applied.",
+        "Prying forces must already be in tension_force."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, section J3 (bolts)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "note": "Nominal strengths and resistance and safety factors for bolts and bolt holes. Method cited; text and tables not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/B-19",
+        "mechanical/B-23",
+        "mechanical/B-24"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/B-22.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-22-aisc-bolt-strength",
+      "guidance": "Use this for the strength of one structural bolt to the US steel specification AISC 360, in LRFD or ASD: tension, shear and the two together in a bearing-type connection. Give the bolt's tensile strength (120 ksi for A325, 150 ksi for A490) and say whether the threads are in the shear plane. Check the plate at the holes with mechanical/B-23, and use mechanical/B-24 when the joint must not slip.",
+      "updated": "2026-12-15T04:36:28+00:00",
+      "featured_case": "B-22-V1"
+    },
+    {
+      "id": "mechanical/B-23",
+      "name": "Bearing and tearout strength at bolt holes (AISC 360)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Available strength of the connected material at one bolt hole to AISC 360, for standard, oversized and short-slotted holes: bearing on the hole wall and tearout of the material between the hole and the next hole or the edge, whichever is lower, in LRFD or ASD. The clear distance is measured in the direction of the force from the edge of the hole. Do this for each bolt and add the results; the bolt itself is checked in mechanical/B-22.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "bolt_diameter",
+          "description": "Nominal bolt diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the connected material being checked.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "plate_tensile_strength",
+          "description": "Specified minimum tensile strength of the connected material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 300.0,
+            "soft_max": 800.0,
+            "unit": "MPa",
+            "reason": "Structural steels lie in this range."
+          },
+          "symbol_latex": "F_{u}"
+        },
+        {
+          "name": "clear_distance",
+          "description": "Clear distance in the direction of the force, from the edge of the hole to the edge of the next hole or to the edge of the material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{c}"
+        },
+        {
+          "name": "deformation",
+          "description": "limited: deformation at the bolt hole at service load is a design consideration (the usual case; factors 2.4 and 1.2). not_limited: it is not (factors 3.0 and 1.5). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "limited",
+            "not_limited"
+          ]
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD (available strength φ·R_n, compared with factored loads) or ASD (R_n / Ω, compared with service loads). No default: it must match the load combinations used.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "bolt_force",
+          "description": "Required strength: force from the bolt on the material.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "Lower of bearing and tearout, φ·R_n or R_n/Ω.",
+          "unit": "N"
+        },
+        {
+          "name": "utilization",
+          "description": "bolt_force / available_strength (when the force is given).",
+          "unit": "1"
+        },
+        {
+          "name": "bearing_strength",
+          "description": "Available bearing strength.",
+          "unit": "N"
+        },
+        {
+          "name": "tearout_strength",
+          "description": "Available tearout strength.",
+          "unit": "N"
+        },
+        {
+          "name": "full_bearing_clear_distance",
+          "description": "Clear distance above which bearing governs, 2 · d.",
+          "unit": "mm"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "bearing: R_n = 2.4 · d · t · F_u (deformation limited) or 3.0 · d · t · F_u",
+          "latex": "R_n = 2.4\\, d\\, t\\, F_u \\ \\text{(bearing, deformation limited)} \\quad \\text{or} \\quad 3.0\\, d\\, t\\, F_u"
+        },
+        {
+          "text": "tearout: R_n = 1.2 · l_c · t · F_u (deformation limited) or 1.5 · l_c · t · F_u",
+          "latex": "R_n = 1.2\\, l_c\\, t\\, F_u \\ \\text{(tearout, deformation limited)} \\quad \\text{or} \\quad 1.5\\, l_c\\, t\\, F_u"
+        },
+        {
+          "text": "φ = 0.75 (LRFD),   Ω = 2.00 (ASD)",
+          "latex": "\\phi = 0.75 \\ \\text{(LRFD)}, \\quad \\Omega = 2.00 \\ \\text{(ASD)}"
+        }
+      ],
+      "assumptions": [
+        "Standard, oversized or short-slotted hole, or a long slot parallel to the force.",
+        "The clear distance is entered directly: hole spacing minus the hole diameter, or edge distance minus half the hole diameter."
+      ],
+      "limitations": [
+        "Long-slotted holes with the slot across the force have lower factors and are not covered.",
+        "Minimum spacing and edge distance, block shear and the net section are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, section J3 (bolts)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "note": "Nominal strengths and resistance and safety factors for bolts and bolt holes. Method cited; text and tables not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/B-21",
+        "mechanical/B-22"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/B-23.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-23-aisc-bearing-tearout",
+      "guidance": "Use this for the plate at one bolt hole to AISC 360, in LRFD or ASD: it returns the lower of bearing on the hole wall and tearout of the material towards the next hole or the edge. Enter the clear distance in the direction of the force. Run it for each bolt and add the results; the bolt itself is in mechanical/B-22. Block shear and the net section are not included.",
+      "updated": "2026-12-15T04:36:28+00:00",
+      "featured_case": "B-23-V1"
+    },
+    {
+      "id": "mechanical/B-24",
+      "name": "Slip resistance of a slip-critical connection (AISC 360)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Available slip resistance of pretensioned high-strength bolts in a slip-critical connection to AISC 360, in LRFD or ASD: per bolt and for the group, with the factors for the hole type and for fillers, and the reduction when tension acts on the connection. The minimum bolt pretension is an input (it is tabulated in the specification and is about 0.70 of the bolt's tensile strength); the slip coefficient is 0.30 for Class A and 0.50 for Class B surfaces. A slip-critical connection must also be checked in bearing (mechanical/B-22 and B-23).",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "bolt_pretension",
+          "description": "Minimum bolt pretension T_b for the bolt size and grade.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_b",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "T_{b}"
+        },
+        {
+          "name": "slip_coefficient",
+          "description": "Mean slip coefficient μ of the faying surfaces: 0.30 for Class A, 0.50 for Class B, or a value from tests. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "soft_min": 0.2,
+            "soft_max": 0.5,
+            "unit": "1",
+            "reason": "Classified surfaces give 0.30 or 0.50."
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "hole_type",
+          "description": "standard: standard holes, or short slots across the load. oversized: oversized holes, or short slots along the load. long_slot: long-slotted holes. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "standard",
+            "oversized",
+            "long_slot"
+          ]
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD (available strength φ·R_n, compared with factored loads) or ASD (R_n / Ω, compared with service loads). No default: it must match the load combinations used.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "slip_planes",
+          "description": "Number of slip planes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 6.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "One slip plane, the lower resistance.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{s}"
+        },
+        {
+          "name": "bolts",
+          "description": "Number of bolts that share the load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Result for a single bolt.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{b}"
+        },
+        {
+          "name": "filler_factor",
+          "description": "Factor for fillers h_f: 1.0 with no filler, one filler, or fillers bolted to develop them; 0.85 for two or more fillers between the connected parts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.85,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "No fillers.",
+            "unit": "1"
+          },
+          "symbol_latex": "h_{f}"
+        },
+        {
+          "name": "tension_force",
+          "description": "Required tension on the connection, total on all bolts given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "shear_force",
+          "description": "Required shear on the connection, total on all bolts given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "V"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_slip_resistance",
+          "description": "φ·R_n or R_n/Ω for all bolts.",
+          "unit": "N"
+        },
+        {
+          "name": "available_slip_resistance_per_bolt",
+          "description": "φ·R_n or R_n/Ω for one bolt.",
+          "unit": "N"
+        },
+        {
+          "name": "utilization",
+          "description": "shear_force / available_slip_resistance (when the shear is given).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "nominal_slip_resistance",
+          "description": "R_n for one bolt, before the tension factor.",
+          "unit": "N",
+          "symbol": "R_n",
+          "symbol_latex": "R_{n}"
+        },
+        {
+          "name": "tension_factor",
+          "description": "Reduction k_sc for applied tension; 1 without tension.",
+          "unit": "1",
+          "symbol": "k_sc",
+          "symbol_latex": "k_{\\mathrm{sc}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "R_n = μ · D_u · h_f · T_b · n_s,   D_u = 1.13",
+          "latex": "R_n = \\mu\\, D_u\\, h_f\\, T_b\\, n_s, \\quad D_u = 1.13"
+        },
+        {
+          "text": "φ = 1.00, Ω = 1.50 (standard holes);   φ = 0.85, Ω = 1.76 (oversized);   φ = 0.70, Ω = 2.14 (long slots)",
+          "latex": "\\phi = 1.00,\\ \\Omega = 1.50 \\ \\text{(standard holes)}; \\quad \\phi = 0.85,\\ \\Omega = 1.76 \\ \\text{(oversized)}; \\quad \\phi = 0.70,\\ \\Omega = 2.14 \\ \\text{(long slots)}"
+        },
+        {
+          "text": "k_sc = 1 − T / (D_u · T_b · n_b) (LRFD);   k_sc = 1 − 1.5 · T / (D_u · T_b · n_b) (ASD)",
+          "latex": "k_{sc} = 1 - \\frac{T}{D_u\\, T_b\\, n_b} \\ \\text{(LRFD)}, \\quad k_{sc} = 1 - \\frac{1.5\\, T}{D_u\\, T_b\\, n_b} \\ \\text{(ASD)}"
+        }
+      ],
+      "assumptions": [
+        "All bolts are pretensioned to at least T_b and share the load equally.",
+        "D_u = 1.13, the ratio of mean installed pretension to the specified minimum."
+      ],
+      "limitations": [
+        "The surface class and the pretension table are not built in; give μ and T_b.",
+        "Bearing-type checks of the same connection are separate (mechanical/B-22, B-23)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, section J3 (bolts)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "note": "Nominal strengths and resistance and safety factors for bolts and bolt holes. Method cited; text and tables not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/B-19",
+        "mechanical/B-22",
+        "mechanical/B-23"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/B-24.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-24-aisc-slip-critical",
+      "guidance": "Use this when a bolted connection to AISC 360 must not slip: it returns the slip resistance of pretensioned bolts, per bolt and for the group, in LRFD or ASD, with the factors for hole type, fillers and applied tension. Give the minimum bolt pretension and the slip coefficient of the surfaces. The same connection still needs the bearing checks in mechanical/B-22 and B-23.",
+      "updated": "2026-12-15T04:36:28+00:00",
+      "featured_case": "B-24-V1"
     },
     {
       "id": "mechanical/W-01",

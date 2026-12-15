@@ -1,0 +1,121 @@
+calculation: mechanical/B-24
+cases:
+  - id: B-24-P1
+    title: 3/4 in Group 120 bolt, Class A surface, standard holes, LRFD (AISC Manual table value)
+    kind: published
+    source: >-
+      AISC Steel Construction Manual, 15th edition, Table 7-3 (slip-critical connections, Class A faying
+      surfaces): 3/4 in Group A bolt, minimum pretension 28 kips, standard holes, one slip plane,
+      φr_n = 9.49 kips. Check: 0.30 × 1.13 × 1.0 × 28 × 1 = 9.492 kips, φ = 1.00. Quoted from memory of the
+      table; confirm at engineering review.
+    inputs:
+      bolt_pretension: {value: 28, unit: kip}
+      slip_coefficient: 0.30
+      hole_type: standard
+      design_basis: LRFD
+    expect:
+      no_warnings: true
+      results:
+        available_slip_resistance_per_bolt: {value: 9.49, unit: kip, rel_tol: 1.0e-3}
+        available_slip_resistance: {value: 9.49, unit: kip, rel_tol: 1.0e-3}
+  - id: B-24-P2
+    title: The same bolt in ASD (AISC Manual table value)
+    kind: published
+    source: >-
+      AISC Steel Construction Manual, 15th edition, Table 7-3: r_n/Ω = 6.33 kips. Check: 9.492/1.50 = 6.328.
+      Quoted from memory of the table; confirm at engineering review.
+    inputs:
+      bolt_pretension: {value: 28, unit: kip}
+      slip_coefficient: 0.30
+      hole_type: standard
+      design_basis: ASD
+    expect:
+      no_warnings: true
+      results:
+        available_slip_resistance_per_bolt: {value: 6.33, unit: kip, rel_tol: 1.0e-3}
+  - id: B-24-V1
+    title: Six M20 bolts, Class B, oversized holes, two slip planes, LRFD
+    kind: hand_calculation
+    source: >-
+      Hand calculation. T_b = 142 kN, μ = 0.50, n_s = 2: R_n = 0.50 × 1.13 × 142 000 × 2 = 160 460 N.
+      Oversized holes: φ = 0.85, 136 391 N per bolt; six bolts 818 346 N. Shear 600 kN: 0.733186.
+    inputs:
+      bolt_pretension: {value: 142, unit: kN}
+      slip_coefficient: 0.50
+      hole_type: oversized
+      design_basis: LRFD
+      slip_planes: 2
+      bolts: 6
+      shear_force: {value: 600, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        nominal_slip_resistance: {value: 160460, unit: N, rel_tol: 1.0e-9}
+        available_slip_resistance_per_bolt: {value: 136391, unit: N, rel_tol: 1.0e-9}
+        available_slip_resistance: {value: 818346, unit: N, rel_tol: 1.0e-9}
+        tension_factor: {value: 1.0, rel_tol: 1.0e-12}
+        utilization: {value: 0.733186, rel_tol: 1.0e-5}
+  - id: B-24-V2
+    title: Four bolts with tension on the connection, ASD
+    kind: hand_calculation
+    source: >-
+      Hand calculation. T_b = 142 kN, μ = 0.30, standard holes: R_n = 0.30 × 1.13 × 142 000 = 48 138 N.
+      T = 100 kN on 4 bolts: k_sc = 1 − 1.5 × 100 000/(1.13 × 142 000 × 4) = 0.766297. Per bolt 48 138 ×
+      0.766297/1.50 = 24 592.0 N; four bolts 98 368.0 N. Shear 80 kN: 0.813273.
+    inputs:
+      bolt_pretension: {value: 142, unit: kN}
+      slip_coefficient: 0.30
+      hole_type: standard
+      design_basis: ASD
+      bolts: 4
+      tension_force: {value: 100, unit: kN}
+      shear_force: {value: 80, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        nominal_slip_resistance: {value: 48138, unit: N, rel_tol: 1.0e-9}
+        tension_factor: {value: 0.766297, rel_tol: 1.0e-5}
+        available_slip_resistance_per_bolt: {value: 24592.0, unit: N, rel_tol: 1.0e-6}
+        available_slip_resistance: {value: 98368.0, unit: N, rel_tol: 1.0e-6}
+        utilization: {value: 0.813273, rel_tol: 1.0e-5}
+  - id: B-24-V3
+    title: Long slots with fillers, shear above the slip resistance
+    kind: boundary
+    source: >-
+      T_b = 142 kN, μ = 0.30, h_f = 0.85 (lowest allowed), long slots (φ = 0.70): R_n = 0.30 × 1.13 × 0.85 ×
+      142 000 = 40 917.3 N; φR_n = 28 642.1 N. Shear 30 kN: 1.04741, slip_resistance_exceeded warning.
+    inputs:
+      bolt_pretension: {value: 142, unit: kN}
+      slip_coefficient: 0.30
+      hole_type: long_slot
+      design_basis: LRFD
+      filler_factor: 0.85
+      shear_force: {value: 30, unit: kN}
+    expect:
+      warnings: [slip_resistance_exceeded]
+      results:
+        nominal_slip_resistance: {value: 40917.3, unit: N, rel_tol: 1.0e-6}
+        available_slip_resistance: {value: 28642.1, unit: N, rel_tol: 1.0e-6}
+        utilization: {value: 1.04741, rel_tol: 1.0e-5}
+  - id: B-24-V4
+    title: Tension that removes the whole clamping force
+    kind: reject
+    source: >-
+      Two bolts, T_b = 142 kN, LRFD: the clamping force is gone at T = 1.13 × 142 000 × 2 = 320 920 N. With
+      T = 330 kN no result is returned.
+    inputs:
+      bolt_pretension: {value: 142, unit: kN}
+      slip_coefficient: 0.30
+      hole_type: standard
+      design_basis: LRFD
+      bolts: 2
+      tension_force: {value: 330, unit: kN}
+    expect_error: out_of_scope
+  - id: B-24-V5
+    title: Hole type must be stated
+    kind: reject
+    inputs:
+      bolt_pretension: {value: 142, unit: kN}
+      slip_coefficient: 0.30
+      design_basis: LRFD
+    expect_error: missing_input

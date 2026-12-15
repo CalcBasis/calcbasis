@@ -1,0 +1,112 @@
+calculation: mechanical/B-23
+cases:
+  - id: B-23-P1
+    title: Bearing at a 3/4 in bolt in F_u = 58 ksi material, per inch of thickness (AISC Manual table values)
+    kind: published
+    source: >-
+      AISC Steel Construction Manual, 15th edition, Table 7-4 (bearing strength at bolt holes per inch of
+      thickness; also used in the AISC Design Examples v15.1): 3/4 in bolt, F_u = 58 ksi, φr_n = 78.3 kip/in
+      (LRFD). Check: 0.75 × 2.4 × 0.75 × 58 = 78.3. A 1 in plate with a 2 in clear distance, so that tearout
+      (0.75 × 1.2 × 2 × 58 = 104.4 kips) does not govern. Quoted from memory of the table; confirm at
+      engineering review.
+    inputs:
+      bolt_diameter: {value: 0.75, unit: inch}
+      plate_thickness: {value: 1, unit: inch}
+      plate_tensile_strength: {value: 58, unit: ksi}
+      clear_distance: {value: 2, unit: inch}
+      deformation: limited
+      design_basis: LRFD
+    expect:
+      no_warnings: true
+      results:
+        available_strength: {value: 78.3, unit: kip, rel_tol: 1.0e-3}
+        bearing_strength: {value: 78.3, unit: kip, rel_tol: 1.0e-3}
+        tearout_strength: {value: 104.4, unit: kip, rel_tol: 1.0e-3}
+  - id: B-23-P2
+    title: The same hole in ASD (AISC Manual table value)
+    kind: published
+    source: >-
+      AISC Steel Construction Manual, 15th edition, Table 7-4: 3/4 in bolt, F_u = 58 ksi, r_n/Ω = 52.2 kip/in.
+      Check: 2.4 × 0.75 × 58/2 = 52.2. Quoted from memory of the table; confirm at engineering review.
+    inputs:
+      bolt_diameter: {value: 0.75, unit: inch}
+      plate_thickness: {value: 1, unit: inch}
+      plate_tensile_strength: {value: 58, unit: ksi}
+      clear_distance: {value: 2, unit: inch}
+      deformation: limited
+      design_basis: ASD
+    expect:
+      no_warnings: true
+      results:
+        available_strength: {value: 52.2, unit: kip, rel_tol: 1.0e-3}
+  - id: B-23-V1
+    title: Edge bolt where tearout governs, LRFD
+    kind: hand_calculation
+    source: >-
+      Hand calculation. d = 20 mm, t = 12 mm, F_u = 400 MPa, l_c = 30 mm, deformation limited. Bearing
+      0.75 × 2.4 × 20 × 12 × 400 = 172 800 N; tearout 0.75 × 1.2 × 30 × 12 × 400 = 129 600 N, which governs
+      (30 mm < 2d = 40 mm). Force 100 kN: 0.771605.
+    inputs:
+      bolt_diameter: {value: 20, unit: mm}
+      plate_thickness: {value: 12, unit: mm}
+      plate_tensile_strength: {value: 400, unit: MPa}
+      clear_distance: {value: 30, unit: mm}
+      deformation: limited
+      design_basis: LRFD
+      bolt_force: {value: 100, unit: kN}
+    expect:
+      warnings: [tearout_governs]
+      results:
+        bearing_strength: {value: 172800, unit: N, rel_tol: 1.0e-9}
+        tearout_strength: {value: 129600, unit: N, rel_tol: 1.0e-9}
+        available_strength: {value: 129600, unit: N, rel_tol: 1.0e-9}
+        full_bearing_clear_distance: {value: 40, unit: mm, rel_tol: 1.0e-9}
+        utilization: {value: 0.771605, rel_tol: 1.0e-5}
+  - id: B-23-V2
+    title: Deformation not a consideration, ASD
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Same plate, l_c = 50 mm, deformation not limited, ASD. Bearing 3.0 × 20 × 12 × 400/2 =
+      144 000 N; tearout 1.5 × 50 × 12 × 400/2 = 180 000 N. Bearing governs.
+    inputs:
+      bolt_diameter: {value: 20, unit: mm}
+      plate_thickness: {value: 12, unit: mm}
+      plate_tensile_strength: {value: 400, unit: MPa}
+      clear_distance: {value: 50, unit: mm}
+      deformation: not_limited
+      design_basis: ASD
+    expect:
+      no_warnings: true
+      results:
+        bearing_strength: {value: 144000, unit: N, rel_tol: 1.0e-9}
+        tearout_strength: {value: 180000, unit: N, rel_tol: 1.0e-9}
+        available_strength: {value: 144000, unit: N, rel_tol: 1.0e-9}
+  - id: B-23-V3
+    title: Clear distance of exactly two diameters gives equal bearing and tearout
+    kind: boundary
+    source: >-
+      l_c = 2d = 40 mm: tearout 0.75 × 1.2 × 40 × 12 × 400 = 172 800 N equals bearing 172 800 N. No
+      tearout_governs warning, because tearout is not lower.
+    inputs:
+      bolt_diameter: {value: 20, unit: mm}
+      plate_thickness: {value: 12, unit: mm}
+      plate_tensile_strength: {value: 400, unit: MPa}
+      clear_distance: {value: 40, unit: mm}
+      deformation: limited
+      design_basis: LRFD
+    expect:
+      no_warnings: true
+      results:
+        available_strength: {value: 172800, unit: N, rel_tol: 1.0e-9}
+        tearout_strength: {value: 172800, unit: N, rel_tol: 1.0e-9}
+  - id: B-23-V4
+    title: Clear distance must be positive
+    kind: reject
+    inputs:
+      bolt_diameter: {value: 20, unit: mm}
+      plate_thickness: {value: 12, unit: mm}
+      plate_tensile_strength: {value: 400, unit: MPa}
+      clear_distance: {value: 0, unit: mm}
+      deformation: limited
+      design_basis: LRFD
+    expect_error: out_of_scope

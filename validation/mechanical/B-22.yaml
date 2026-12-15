@@ -1,0 +1,145 @@
+calculation: mechanical/B-22
+cases:
+  - id: B-22-P1
+    title: 3/4 in Group 120 bolt, threads included, LRFD (AISC Manual table values)
+    kind: published
+    source: >-
+      AISC Steel Construction Manual, 15th edition, Tables 7-1 and 7-2 (also used throughout the AISC Design
+      Examples v15.1): a 3/4 in A325-N bolt in single shear has φr_n = 17.9 kips, and φr_n = 29.8 kips in
+      tension. Check: A_b = π × 0.75²/4 = 0.4418 in²; 0.75 × 54 × 0.4418 = 17.89 kips; 0.75 × 90 × 0.4418 =
+      29.82 kips. Table values are rounded to three figures and were quoted from memory of the tables; confirm
+      against the Manual at engineering review.
+    inputs:
+      bolt_diameter: {value: 0.75, unit: inch}
+      bolt_tensile_strength: {value: 120, unit: ksi}
+      threads: included
+      design_basis: LRFD
+    expect:
+      no_warnings: true
+      results:
+        available_shear_strength: {value: 17.9, unit: kip, rel_tol: 3.0e-3}
+        available_tensile_strength: {value: 29.8, unit: kip, rel_tol: 3.0e-3}
+  - id: B-22-P2
+    title: The same bolt in ASD (AISC Manual table values)
+    kind: published
+    source: >-
+      AISC Steel Construction Manual, 15th edition, Tables 7-1 and 7-2: 3/4 in A325-N, r_n/Ω = 11.9 kips in
+      single shear and 19.9 kips in tension. Check: 54 × 0.4418/2 = 11.93 kips; 90 × 0.4418/2 = 19.88 kips.
+      Quoted from memory of the tables; confirm at engineering review.
+    inputs:
+      bolt_diameter: {value: 0.75, unit: inch}
+      bolt_tensile_strength: {value: 120, unit: ksi}
+      threads: included
+      design_basis: ASD
+    expect:
+      no_warnings: true
+      results:
+        available_shear_strength: {value: 11.9, unit: kip, rel_tol: 3.0e-3}
+        available_tensile_strength: {value: 19.9, unit: kip, rel_tol: 3.0e-3}
+  - id: B-22-V1
+    title: 20 mm bolt in double shear with tension, LRFD
+    kind: hand_calculation
+    source: >-
+      Hand calculation. d = 20 mm: A_b = 314.159 mm². F_u = 830 MPa: F_nt = 622.5 MPa, F_nv = 0.450 × 830 =
+      373.5 MPa. φR_n tension = 0.75 × 622.5 × 314.159 = 146 673 N; shear, two planes = 0.75 × 2 × 373.5 ×
+      314.159 = 176 008 N. V = 120 kN: 0.681788; T = 60 kN: 0.409073. f_rv = 120 000/(2 × 314.159) = 190.986
+      MPa; F'_nt = 1.3 × 622.5 − 622.5/(0.75 × 373.5) × 190.986 = 384.837 MPa; reduced strength 0.75 ×
+      384.837 × 314.159 = 90 675.0 N; combined 60 000/90 675.0 = 0.661704.
+    inputs:
+      bolt_diameter: {value: 20, unit: mm}
+      bolt_tensile_strength: {value: 830, unit: MPa}
+      threads: included
+      design_basis: LRFD
+      shear_planes: 2
+      shear_force: {value: 120, unit: kN}
+      tension_force: {value: 60, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        bolt_area: {value: 314.159, unit: mm**2, rel_tol: 1.0e-5}
+        nominal_tensile_stress: {value: 622.5, unit: MPa, rel_tol: 1.0e-9}
+        nominal_shear_stress: {value: 373.5, unit: MPa, rel_tol: 1.0e-9}
+        available_tensile_strength: {value: 146673, unit: N, rel_tol: 1.0e-5}
+        available_shear_strength: {value: 176008, unit: N, rel_tol: 1.0e-5}
+        shear_utilization: {value: 0.681788, rel_tol: 1.0e-5}
+        tension_utilization: {value: 0.409073, rel_tol: 1.0e-5}
+        reduced_tensile_strength: {value: 90675.0, unit: N, rel_tol: 1.0e-5}
+        combined_utilization: {value: 0.661704, rel_tol: 1.0e-5}
+  - id: B-22-V2
+    title: 24 mm Group 150 bolt, threads excluded, ASD
+    kind: hand_calculation
+    source: >-
+      Hand calculation. A_b = π × 24²/4 = 452.389 mm². F_u = 1 040 MPa: F_nt = 780 MPa, F_nv = 0.563 × 1 040 =
+      585.52 MPa. R_n/Ω tension = 780 × 452.389/2 = 176 432 N; shear = 585.52 × 452.389/2 = 132 442 N.
+      V = 60 kN: 0.453030; T = 80 kN: 0.453433. f_rv = 60 000/452.389 = 132.629 MPa; F'_nt = 1.3 × 780 −
+      2 × 780/585.52 × 132.629 = 660.636 MPa; reduced strength 660.636 × 452.389/2 = 149 432 N; combined
+      80 000/149 432 = 0.535359.
+    inputs:
+      bolt_diameter: {value: 24, unit: mm}
+      bolt_tensile_strength: {value: 1040, unit: MPa}
+      threads: excluded
+      design_basis: ASD
+      shear_force: {value: 60, unit: kN}
+      tension_force: {value: 80, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        available_tensile_strength: {value: 176432, unit: N, rel_tol: 1.0e-5}
+        available_shear_strength: {value: 132442, unit: N, rel_tol: 1.0e-5}
+        shear_utilization: {value: 0.453030, rel_tol: 1.0e-5}
+        tension_utilization: {value: 0.453433, rel_tol: 1.0e-5}
+        reduced_tensile_strength: {value: 149432, unit: N, rel_tol: 1.0e-5}
+        combined_utilization: {value: 0.535359, rel_tol: 1.0e-5}
+  - id: B-22-V3
+    title: Small shear leaves the full tensile strength
+    kind: boundary
+    source: >-
+      d = 20 mm, F_u = 830 MPa, threads included, LRFD. V = 20 kN: f_rv = 63.662 MPa; 1.3 × 622.5 −
+      622.5/(0.75 × 373.5) × 63.662 = 667.78 MPa, above F_nt = 622.5 MPa, so F'_nt is capped: reduced strength
+      = 146 673 N and the combined utilization equals the tension utilization 100 000/146 673 = 0.681788.
+      Shear utilization 20 000/88 003.9 = 0.227263.
+    inputs:
+      bolt_diameter: {value: 20, unit: mm}
+      bolt_tensile_strength: {value: 830, unit: MPa}
+      threads: included
+      design_basis: LRFD
+      shear_force: {value: 20, unit: kN}
+      tension_force: {value: 100, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        reduced_tensile_strength: {value: 146673, unit: N, rel_tol: 1.0e-5}
+        combined_utilization: {value: 0.681788, rel_tol: 1.0e-5}
+        shear_utilization: {value: 0.227263, rel_tol: 1.0e-5}
+  - id: B-22-V4
+    title: Shear above the strength is reported
+    kind: boundary
+    source: >-
+      Same bolt, V = 200 kN in single shear: 200 000/88 003.9 = 2.27263, strength_exceeded warning.
+    inputs:
+      bolt_diameter: {value: 20, unit: mm}
+      bolt_tensile_strength: {value: 830, unit: MPa}
+      threads: included
+      design_basis: LRFD
+      shear_force: {value: 200, unit: kN}
+    expect:
+      warnings: [strength_exceeded]
+      results:
+        shear_utilization: {value: 2.27263, rel_tol: 1.0e-5}
+  - id: B-22-V5
+    title: Design basis must be stated
+    kind: reject
+    inputs:
+      bolt_diameter: {value: 20, unit: mm}
+      bolt_tensile_strength: {value: 830, unit: MPa}
+      threads: included
+    expect_error: missing_input
+  - id: B-22-V6
+    title: Unknown thread condition
+    kind: reject
+    inputs:
+      bolt_diameter: {value: 20, unit: mm}
+      bolt_tensile_strength: {value: 830, unit: MPa}
+      threads: maybe
+      design_basis: LRFD
+    expect_error: invalid_value

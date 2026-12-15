@@ -15,4 +15,7 @@ from . import (  # noqa: F401
     b19_en1993_bolt_resistance,
     b20_angle_tightening,
     b21_hole_spacing_bearing,
+    b22_aisc_bolt_strength,
+    b23_aisc_bearing_tearout,
+    b24_aisc_slip_critical,
 )

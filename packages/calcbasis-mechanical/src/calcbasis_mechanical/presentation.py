@@ -351,6 +351,58 @@ CALCULATIONS = {
             r"e_1, e_2 \ge 1.2\, d_0, \quad p_1 \ge 2.2\, d_0, \quad p_2 \ge 2.4\, d_0",
         ],
     },
+    "mechanical/B-22": {
+        "group": "bolted-joints",
+        "slug": "b-22-aisc-bolt-strength",
+        "guidance": (
+            "Use this for the strength of one structural bolt to the US steel specification AISC 360, in LRFD or "
+            "ASD: tension, shear and the two together in a bearing-type connection. Give the bolt's tensile "
+            "strength (120 ksi for A325, 150 ksi for A490) and say whether the threads are in the shear plane. "
+            "Check the plate at the holes with mechanical/B-23, and use mechanical/B-24 when the joint must not slip."
+        ),
+        "formulas_latex": [
+            r"R_n = F_n\, A_b, \quad A_b = \frac{\pi d^2}{4}, \quad \phi = 0.75 \ \text{(LRFD)}, \quad "
+            r"\Omega = 2.00 \ \text{(ASD)}",
+            r"F_{nt} = 0.75\, F_u, \quad F_{nv} = 0.450\, F_u \ \text{(threads included)} \quad \text{or} \quad "
+            r"0.563\, F_u \ \text{(threads excluded)}",
+            r"F'_{nt} = 1.3\, F_{nt} - \frac{F_{nt}}{\phi\, F_{nv}}\, f_{rv} \le F_{nt} \ \text{(LRFD)}, \quad "
+            r"F'_{nt} = 1.3\, F_{nt} - \frac{\Omega\, F_{nt}}{F_{nv}}\, f_{rv} \le F_{nt} \ \text{(ASD)}",
+            r"f_{rv} = \frac{V}{n\, A_b}",
+        ],
+    },
+    "mechanical/B-23": {
+        "group": "bolted-joints",
+        "slug": "b-23-aisc-bearing-tearout",
+        "guidance": (
+            "Use this for the plate at one bolt hole to AISC 360, in LRFD or ASD: it returns the lower of bearing "
+            "on the hole wall and tearout of the material towards the next hole or the edge. Enter the clear "
+            "distance in the direction of the force. Run it for each bolt and add the results; the bolt itself is "
+            "in mechanical/B-22. Block shear and the net section are not included."
+        ),
+        "formulas_latex": [
+            r"R_n = 2.4\, d\, t\, F_u \ \text{(bearing, deformation limited)} \quad \text{or} \quad 3.0\, d\, t\, F_u",
+            r"R_n = 1.2\, l_c\, t\, F_u \ \text{(tearout, deformation limited)} \quad \text{or} \quad "
+            r"1.5\, l_c\, t\, F_u",
+            r"\phi = 0.75 \ \text{(LRFD)}, \quad \Omega = 2.00 \ \text{(ASD)}",
+        ],
+    },
+    "mechanical/B-24": {
+        "group": "bolted-joints",
+        "slug": "b-24-aisc-slip-critical",
+        "guidance": (
+            "Use this when a bolted connection to AISC 360 must not slip: it returns the slip resistance of "
+            "pretensioned bolts, per bolt and for the group, in LRFD or ASD, with the factors for hole type, "
+            "fillers and applied tension. Give the minimum bolt pretension and the slip coefficient of the "
+            "surfaces. The same connection still needs the bearing checks in mechanical/B-22 and B-23."
+        ),
+        "formulas_latex": [
+            r"R_n = \mu\, D_u\, h_f\, T_b\, n_s, \quad D_u = 1.13",
+            r"\phi = 1.00,\ \Omega = 1.50 \ \text{(standard holes)}; \quad \phi = 0.85,\ \Omega = 1.76 \ "
+            r"\text{(oversized)}; \quad \phi = 0.70,\ \Omega = 2.14 \ \text{(long slots)}",
+            r"k_{sc} = 1 - \frac{T}{D_u\, T_b\, n_b} \ \text{(LRFD)}, \quad "
+            r"k_{sc} = 1 - \frac{1.5\, T}{D_u\, T_b\, n_b} \ \text{(ASD)}",
+        ],
+    },
     "mechanical/W-01": {
         "group": "welds",
         "slug": "w-01-fillet-weld-throat",

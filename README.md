@@ -47,6 +47,9 @@ cases, but have not yet been reviewed by an independent engineer.
 | `mechanical/B-19` | Bolt design resistances in shear and tension (EN 1993-1-8) |
 | `mechanical/B-20` | Preload from the turn angle of the nut (elastic) |
 | `mechanical/B-21` | Hole spacing, edge distances and bearing resistance (EN 1993-1-8) |
+| `mechanical/B-22` | Bolt tensile and shear strength, combined check (AISC 360, LRFD/ASD) |
+| `mechanical/B-23` | Bearing and tearout strength at bolt holes (AISC 360) |
+| `mechanical/B-24` | Slip resistance of slip-critical connections (AISC 360) |
 | `mechanical/W-01` | Fillet weld throat thickness and effective area |
 | `mechanical/W-02` | Weld group properties (welds treated as lines) |
 | `mechanical/W-03` | Combined stress in a fillet weld group |
