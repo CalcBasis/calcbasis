@@ -1,0 +1,78 @@
+calculation: mechanical/P-319
+cases:
+  - id: P-319-V1
+    title: 820 to 120 kPa abs with 20 kPa vapour pressure and an allowable index of 2
+    kind: hand_calculation
+    source: >-
+      Margins above vapour pressure are 800 and 100 kPa. One stage has σ₁ = 800/700 = 1.1429. With σ₁ ≥ 2 each
+      stage may halve the margin, so n = ln(100/800)/ln(0.5) = 3 exactly. r = 0.5 and the drops are 400, 200
+      and 100 kPa.
+    inputs:
+      inlet_pressure: {value: 820, unit: kPa}
+      outlet_pressure: {value: 120, unit: kPa}
+      vapor_pressure: {value: 20, unit: kPa}
+      sigma_reference: upstream
+      allowable_sigma: {value: 2}
+    expect:
+      warnings: [stage_schedule]
+      results:
+        single_stage_sigma: {value: 1.1428571, rel_tol: 1.0e-6}
+        required_stages: {value: 3, rel_tol: 1.0e-12}
+        stage_sigma: {value: 2.0, rel_tol: 1.0e-9}
+        stage_pressure_ratio: {value: 0.5, rel_tol: 1.0e-9}
+        first_stage_drop: {value: 400, unit: kPa, rel_tol: 1.0e-9}
+        last_stage_drop: {value: 100, unit: kPa, rel_tol: 1.0e-9}
+  - id: P-319-V2
+    title: 10 000 to 500 kPa abs with the index referred to the downstream pressure
+    kind: hand_calculation
+    source: >-
+      Margins 9980 and 480 kPa. A downstream index of 1 is an upstream index of 2. n =
+      ln(480/9980)/ln(0.5) = 4.378, so 5 stages. r = (480/9980)^(1/5) = 0.54503, σ₁ = 1/(1 - r) = 2.19796,
+      σ₂ = 1.19796. First drop 9980 x (1 - r) = 4540.6 kPa, last 9980 x r⁴ x (1 - r) = 400.68 kPa. One stage
+      alone would have σ₂ = 480/9500 = 0.050526.
+    inputs:
+      inlet_pressure: {value: 10000, unit: kPa}
+      outlet_pressure: {value: 500, unit: kPa}
+      vapor_pressure: {value: 20, unit: kPa}
+      sigma_reference: downstream
+      allowable_sigma: {value: 1}
+    expect:
+      warnings: [stage_schedule]
+      results:
+        single_stage_sigma: {value: 0.050526316, rel_tol: 1.0e-6}
+        required_stages: {value: 5, rel_tol: 1.0e-12}
+        stages_used: {value: 5, rel_tol: 1.0e-12}
+        stage_sigma: {value: 1.1979576, rel_tol: 1.0e-6}
+        first_stage_drop: {value: 4540.5789, unit: kPa, rel_tol: 1.0e-6}
+        last_stage_drop: {value: 400.68196, unit: kPa, rel_tol: 1.0e-6}
+  - id: P-319-B1
+    title: One stage is enough
+    kind: boundary
+    source: >-
+      1000 to 600 kPa abs with 20 kPa vapour pressure gives σ₁ = 980/400 = 2.45, above the allowable 2, so a
+      single plate takes the whole 400 kPa.
+    inputs:
+      inlet_pressure: {value: 1000, unit: kPa}
+      outlet_pressure: {value: 600, unit: kPa}
+      vapor_pressure: {value: 20, unit: kPa}
+      sigma_reference: upstream
+      allowable_sigma: {value: 2}
+    expect:
+      no_warnings: true
+      results:
+        single_stage_sigma: {value: 2.45, rel_tol: 1.0e-9}
+        required_stages: {value: 1, rel_tol: 1.0e-12}
+        stage_sigma: {value: 2.45, rel_tol: 1.0e-9}
+        first_stage_drop: {value: 400, unit: kPa, rel_tol: 1.0e-9}
+        last_stage_drop: {value: 400, unit: kPa, rel_tol: 1.0e-9}
+  - id: P-319-R1
+    title: Outlet below the vapour pressure
+    kind: reject
+    source: The liquid flashes at the outlet, which no number of stages prevents.
+    inputs:
+      inlet_pressure: {value: 820, unit: kPa}
+      outlet_pressure: {value: 10, unit: kPa}
+      vapor_pressure: {value: 20, unit: kPa}
+      sigma_reference: upstream
+      allowable_sigma: {value: 2}
+    expect_error: out_of_scope

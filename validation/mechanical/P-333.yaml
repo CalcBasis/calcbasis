@@ -1,0 +1,83 @@
+calculation: mechanical/P-333
+cases:
+  - id: P-333-V1
+    title: Thin perforated plate with half the area open, water at 2 m/s
+    kind: hand_calculation
+    source: >-
+      0.5^0.375 = 0.771105; 0.707 x 0.771105 + 0.5 = 1.045171; squared 1.092383; divided by 0.25 gives ζ =
+      4.36953. Δp = 4.36953 x 1000 x 2²/2 = 8739.1 Pa, h = 8739.1/(1000 x 9.80665) = 0.89114 m. The velocity
+      in the holes is 4 m/s.
+    inputs:
+      element: thin_perforated_plate
+      free_area_ratio: {value: 0.5}
+      approach_velocity: {value: 2, unit: m/s}
+      density: {value: 1000, unit: kg/m**3}
+    expect:
+      no_warnings: true
+      results:
+        loss_coefficient: {value: 4.3695341, rel_tol: 1.0e-6}
+        pressure_drop: {value: 8.7390682, unit: kPa, rel_tol: 1.0e-6}
+        head_loss: {value: 0.89113695, unit: m, rel_tol: 1.0e-6}
+        hole_velocity: {value: 4.0, unit: m/s, rel_tol: 1.0e-9}
+  - id: P-333-V2
+    title: Wire screen of 0.6 free area, half blocked
+    kind: published
+    source: >-
+      Engineers Edge, head loss across a screen, quoting Idelchik and Fried (1989), k = 1.3 (1 - FAR) +
+      (1/FAR - 1)². With FAR = 0.6 x (1 - 0.5) = 0.3 this is 1.3 x 0.7 + 2.33333² = 0.91 + 5.44444 = 6.35444.
+      Δp = 6.35444 x 998 x 0.5²/2 = 792.72 Pa.
+    inputs:
+      element: wire_screen
+      free_area_ratio: {value: 0.6}
+      blockage: {value: 0.5}
+      approach_velocity: {value: 0.5, unit: m/s}
+      density: {value: 998, unit: kg/m**3}
+    expect:
+      no_warnings: true
+      results:
+        effective_free_area_ratio: {value: 0.3, rel_tol: 1.0e-9}
+        loss_coefficient: {value: 6.3544444, rel_tol: 1.0e-6}
+        pressure_drop: {value: 0.79271694, unit: kPa, rel_tol: 1.0e-6}
+  - id: P-333-V3
+    title: Thick perforated plate with half the area open
+    kind: hand_calculation
+    source: >-
+      0.5^0.75 = 0.594604; (0.5 x 0.594604 + 0.5²)/0.5² = 0.547302/0.25 = 2.18921. Δp = 2.18921 x 1000 x
+      2²/2 = 4378.4 Pa, half that of the thin plate because the jet re-attaches inside the hole.
+    inputs:
+      element: thick_perforated_plate
+      free_area_ratio: {value: 0.5}
+      approach_velocity: {value: 2, unit: m/s}
+      density: {value: 1000, unit: kg/m**3}
+    expect:
+      no_warnings: true
+      results:
+        loss_coefficient: {value: 2.1892071, rel_tol: 1.0e-6}
+        pressure_drop: {value: 4.3784142, unit: kPa, rel_tol: 1.0e-6}
+  - id: P-333-B1
+    title: Plate 90 % blocked
+    kind: boundary
+    source: >-
+      f = 0.5 x 0.1 = 0.05. 0.95^0.375 = 0.980950; 0.707 x 0.980950 + 0.95 = 1.643532; squared 2.701194;
+      divided by 0.0025 gives ζ = 1080.48, with a warning that the result is sensitive at so small an opening.
+    inputs:
+      element: thin_perforated_plate
+      free_area_ratio: {value: 0.5}
+      blockage: {value: 0.9}
+      approach_velocity: {value: 0.2, unit: m/s}
+      density: {value: 1000, unit: kg/m**3}
+    expect:
+      warnings: [low_free_area]
+      results:
+        loss_coefficient: {value: 1080.4774, rel_tol: 1.0e-6}
+        pressure_drop: {value: 21.609548, unit: kPa, rel_tol: 1.0e-6}
+  - id: P-333-R1
+    title: Free area ratio of 1
+    kind: reject
+    source: A fully open section is not a screen; the ratio must be below 1.
+    inputs:
+      element: wire_screen
+      free_area_ratio: {value: 1}
+      approach_velocity: {value: 2, unit: m/s}
+      density: {value: 1000, unit: kg/m**3}
+    expect_error: invalid_value

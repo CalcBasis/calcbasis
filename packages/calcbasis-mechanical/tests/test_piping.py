@@ -3934,3 +3934,52 @@ def test_p712_length_scales_with_pressure_and_inverse_friction():
     assert two["restrained_length"] == pytest.approx(one["restrained_length"], rel=1e-12)
     assert small["restrained_length"] < one["restrained_length"]
     assert one["thrust_along_leg"] == pytest.approx(one["resultant_thrust"] * math.sin(math.radians(22.5)), rel=1e-12)
+
+
+def test_p319_stage_drops_sum_to_the_total_and_references_agree():
+    base = {"inlet_pressure": "10000 kPa", "outlet_pressure": "500 kPa", "vapor_pressure": "20 kPa"}
+    up = api.run_calculation("mechanical/P-319", {**base, "sigma_reference": "upstream", "allowable_sigma": "2"})
+    down = _values(
+        api.run_calculation("mechanical/P-319", {**base, "sigma_reference": "downstream", "allowable_sigma": "1"})
+    )
+    one = _values(up)
+    n, r = int(one["stages_used"]), one["stage_pressure_ratio"]
+    total = sum(9980.0 * r**i * (1.0 - r) for i in range(n))
+    assert total == pytest.approx(9500.0, rel=1e-12)
+    assert one["stage_sigma"] >= 2.0
+    assert down["required_stages"] == one["required_stages"]
+    assert down["stage_sigma"] == pytest.approx(one["stage_sigma"] - 1.0, rel=1e-12)
+    fewer = api.run_calculation(
+        "mechanical/P-319", {**base, "sigma_reference": "upstream", "allowable_sigma": "2", "stages": "3"}
+    )
+    assert "stages_below_required" in [w["code"] for w in fewer["warnings"]]
+    assert _values(fewer)["stage_sigma"] < 2.0
+
+
+def test_p333_thick_plate_is_below_thin_plate_and_blockage_raises_the_drop():
+    base = {"free_area_ratio": "0.4", "approach_velocity": "1 m/s", "density": "1000 kg/m**3"}
+    thin = _values(api.run_calculation("mechanical/P-333", {**base, "element": "thin_perforated_plate"}))
+    thick = _values(api.run_calculation("mechanical/P-333", {**base, "element": "thick_perforated_plate"}))
+    screen = _values(api.run_calculation("mechanical/P-333", {**base, "element": "wire_screen"}))
+    clogged = _values(
+        api.run_calculation("mechanical/P-333", {**base, "element": "thin_perforated_plate", "blockage": "0.5"})
+    )
+    assert screen["loss_coefficient"] < thick["loss_coefficient"] < thin["loss_coefficient"]
+    assert clogged["pressure_drop"] > 4.0 * thin["pressure_drop"]
+    assert thin["pressure_drop"] == pytest.approx(thin["loss_coefficient"] * 0.5, rel=1e-12)
+
+
+def test_p627_force_is_linear_in_sds_and_weight():
+    base = {
+        "sds": "0.8",
+        "amplification_factor": "2.5",
+        "response_factor": "6",
+        "importance_factor": "1.5",
+        "height_ratio": "0.5",
+        "weight": "10 kN",
+    }
+    one = _values(api.run_calculation("mechanical/P-627", base))
+    two = _values(api.run_calculation("mechanical/P-627", {**base, "sds": "1.6", "weight": "20 kN"}))
+    assert one["horizontal_coefficient"] == pytest.approx(0.4 * 2.5 * 0.8 * 2.0 / 4.0, rel=1e-12)
+    assert two["horizontal_force"] == pytest.approx(4.0 * one["horizontal_force"], rel=1e-12)
+    assert two["vertical_force"] == pytest.approx(0.2 * 1.6 * 20.0, rel=1e-12)
