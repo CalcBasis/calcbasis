@@ -1626,3 +1626,82 @@ def test_p813_gnielinski_is_continuous_in_reynolds_above_transition():
         for q in (0.5, 1, 2, 5, 10, 20)
     ]
     assert values == sorted(values)
+
+
+_MAIN = {"outside_diameter": "630 mm", "pressure": "1500 kPa", "allowable_bearing_pressure": "100 kPa"}
+
+
+def test_p711_bend_thrust_is_the_vector_sum_of_two_end_thrusts():
+    end = _values(api.run_calculation("mechanical/P-711", {**_MAIN, "fitting": "tee_or_dead_end"}))["thrust_force"]
+    for angle in (11.25, 22.5, 45.0, 90.0):
+        bend = _values(
+            api.run_calculation("mechanical/P-711", {**_MAIN, "fitting": "bend", "bend_angle": f"{angle} deg"})
+        )["thrust_force"]
+        a = math.radians(angle)
+        resultant = math.hypot(end - end * math.cos(a), end * math.sin(a))
+        assert bend == pytest.approx(resultant, rel=1e-12)
+
+
+def test_p711_area_scales_with_safety_factor_and_bearing_pressure():
+    base = _values(api.run_calculation("mechanical/P-711", {**_MAIN, "fitting": "tee_or_dead_end"}))
+    other = _values(
+        api.run_calculation(
+            "mechanical/P-711",
+            {**_MAIN, "fitting": "tee_or_dead_end", "safety_factor": "3", "allowable_bearing_pressure": "200 kPa"},
+        )
+    )
+    assert other["bearing_area"] == pytest.approx(base["bearing_area"], rel=1e-12)
+
+
+_FILL = {"outside_diameter": "610 mm", "cover_depth": "2.4 m", "soil_unit_weight": "19 kN/m**3"}
+
+
+def test_p713_shallow_trench_load_tends_to_the_fill_weight():
+    out = _values(
+        api.run_calculation(
+            "mechanical/P-713", {**_FILL, "cover_depth": "0.01 m", "trench_width": "1.2 m", "friction_product": "0.15"}
+        )
+    )
+    assert out["trench_load_rigid"] == pytest.approx(19 * 0.01 * 1.2, rel=2e-3)
+    assert out["trench_load_flexible"] == pytest.approx(out["prism_load"], rel=2e-3)
+
+
+def test_p713_less_wall_friction_gives_more_load():
+    loads = [
+        _values(
+            api.run_calculation("mechanical/P-713", {**_FILL, "trench_width": "1.2 m", "friction_product": str(k)})
+        )["trench_load_rigid"]
+        for k in (0.1924, 0.165, 0.15, 0.13, 0.11)
+    ]
+    assert loads == sorted(loads)
+
+
+_RING = {
+    "outside_diameter": "1016 mm",
+    "wall_thickness": "8 mm",
+    "elastic_modulus": "207 GPa",
+    "soil_pressure": "45.6 kPa",
+    "soil_reaction_modulus": "7 MPa",
+    "deflection_lag_factor": "1.0",
+}
+
+
+def test_p715_deflection_is_linear_in_load_and_lag_applies_to_soil_only():
+    base = _values(api.run_calculation("mechanical/P-715", _RING))["deflection"]
+    lag = _values(api.run_calculation("mechanical/P-715", {**_RING, "deflection_lag_factor": "1.5"}))["deflection"]
+    live = _values(api.run_calculation("mechanical/P-715", {**_RING, "live_load_pressure": "45.6 kPa"}))["deflection"]
+    assert lag == pytest.approx(1.5 * base, rel=1e-12)
+    assert live == pytest.approx(2.0 * base, rel=1e-12)
+
+
+def test_p715_stiffer_soil_or_wall_reduces_deflection():
+    base = _values(api.run_calculation("mechanical/P-715", _RING))["deflection"]
+    soil = _values(api.run_calculation("mechanical/P-715", {**_RING, "soil_reaction_modulus": "14 MPa"}))
+    wall = _values(api.run_calculation("mechanical/P-715", {**_RING, "wall_thickness": "12 mm"}))
+    assert soil["deflection"] < base and wall["deflection"] < base
+    assert soil["deflection"] > base / 2.0
+
+
+def test_p715_thick_pipe_is_flagged():
+    result = api.run_calculation("mechanical/P-715", {**_RING, "wall_thickness": "60 mm"})
+    assert "thick_wall_pipe" in {w["code"] for w in result["warnings"]}

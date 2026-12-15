@@ -1,0 +1,80 @@
+calculation: mechanical/P-711
+cases:
+  - id: P-711-V1
+    title: 90 degree bend on a 630 mm main at 1500 kPa test pressure
+    kind: hand_calculation
+    source: >-
+      A = π/4 x 0.63² = 0.311725 m². T = 2 x 1500 x 0.311725 x sin 45° = 661.268 kN. Bearing area
+      1.5 x 661.268/100 = 9.91901 m²; with a 1.2 m high face the width is 8.26584 m. Depth to the base is 2.7 m,
+      so the height is below half of it and no warning is raised.
+    inputs:
+      fitting: bend
+      outside_diameter: {value: 630, unit: mm}
+      pressure: {value: 1500, unit: kPa}
+      bend_angle: {value: 90, unit: deg}
+      allowable_bearing_pressure: {value: 100, unit: kPa}
+      block_height: {value: 1.2, unit: m}
+      cover_to_block_top: {value: 1.5, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        thrust_force: {value: 661.268, unit: kN, rel_tol: 1.0e-5}
+        bearing_area: {value: 9.91901, unit: m**2, rel_tol: 1.0e-5}
+        block_width: {value: 8.26584, unit: m, rel_tol: 1.0e-5}
+  - id: P-711-V2
+    title: Dead end on the same main
+    kind: hand_calculation
+    source: T = 1500 x 0.311725 = 467.587 kN. Bearing area 1.5 x 467.587/100 = 7.01380 m².
+    inputs:
+      fitting: tee_or_dead_end
+      outside_diameter: {value: 630, unit: mm}
+      pressure: {value: 1500, unit: kPa}
+      allowable_bearing_pressure: {value: 100, unit: kPa}
+    expect:
+      no_warnings: true
+      results:
+        thrust_force: {value: 467.587, unit: kN, rel_tol: 1.0e-5}
+        bearing_area: {value: 7.01380, unit: m**2, rel_tol: 1.0e-5}
+  - id: P-711-V3
+    title: 45 degree bend with a block too tall for its depth
+    kind: hand_calculation
+    source: >-
+      T = 2 x 1500 x 0.311725 x sin 22.5° = 357.875 kN; area 5.36813 m²; width at 2 m height 2.68407 m.
+      The 2 m face is more than half of the 3 m depth to the base, so the warning is expected.
+    inputs:
+      fitting: bend
+      outside_diameter: {value: 630, unit: mm}
+      pressure: {value: 1500, unit: kPa}
+      bend_angle: {value: 45, unit: deg}
+      allowable_bearing_pressure: {value: 100, unit: kPa}
+      block_height: {value: 2, unit: m}
+      cover_to_block_top: {value: 1, unit: m}
+    expect:
+      warnings: [block_tall_for_depth]
+      results:
+        thrust_force: {value: 357.875, unit: kN, rel_tol: 1.0e-5}
+        block_width: {value: 2.68407, unit: m, rel_tol: 1.0e-5}
+  - id: P-711-B1
+    title: 180 degree return, the largest thrust a bend can give
+    kind: boundary
+    source: At θ = 180° the thrust is 2·p·A = 935.174 kN, twice the dead-end value. Area 14.0276 m².
+    inputs:
+      fitting: bend
+      outside_diameter: {value: 630, unit: mm}
+      pressure: {value: 1500, unit: kPa}
+      bend_angle: {value: 180, unit: deg}
+      allowable_bearing_pressure: {value: 100, unit: kPa}
+    expect:
+      results:
+        thrust_force: {value: 935.174, unit: kN, rel_tol: 1.0e-5}
+        bearing_area: {value: 14.0276, unit: m**2, rel_tol: 1.0e-5}
+  - id: P-711-R1
+    title: Bend without an angle
+    kind: reject
+    source: The thrust of a bend depends on its angle, so the angle is required.
+    inputs:
+      fitting: bend
+      outside_diameter: {value: 630, unit: mm}
+      pressure: {value: 1500, unit: kPa}
+      allowable_bearing_pressure: {value: 100, unit: kPa}
+    expect_error: missing_input

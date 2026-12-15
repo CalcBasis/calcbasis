@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 154,
+    "available": 157,
     "hosted": 24,
     "planned": 0
   },
@@ -27887,6 +27887,722 @@
       "featured_case": "P-703-V1"
     },
     {
+      "id": "mechanical/P-711",
+      "name": "Pressure thrust and thrust block bearing area",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Thrust from internal pressure on a buried bend (2·p·A·sin(θ/2)) or on a tee branch, dead end or closed valve (p·A), and the bearing area a concrete thrust block needs against the soil, A_b = SF·T/q_a. For unrestrained (gasketed) joints.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "fitting",
+          "description": "'bend' for an elbow or deflection, 'tee_or_dead_end' for the branch of a tee, a dead end, a blank or a closed valve.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "bend",
+            "tee_or_dead_end"
+          ]
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe at the joint. With gasketed joints the pressure acts on the area inside the joint seal, which is the pipe outside diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "pressure",
+          "description": "Highest internal gauge pressure the fitting sees: usually the field test pressure, or working pressure plus surge if that is higher.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "bend_angle",
+          "description": "Angle the pipe turns through at a bend (90° for a quarter bend). Required for 'bend'.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 180.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "allowable_bearing_pressure",
+          "description": "Allowable horizontal bearing pressure of the undisturbed soil behind the block. Take it from the geotechnical report; it ranges from near zero for muck to several hundred kPa for dense gravel or shale. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_a",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 20.0,
+            "soft_max": 500.0,
+            "unit": "kPa",
+            "reason": "below about 20 kPa the soil cannot be relied on for a bearing block and restrained joints or piles are used; above about 500 kPa the value is rock, not soil."
+          },
+          "symbol_latex": "q_{a}"
+        },
+        {
+          "name": "safety_factor",
+          "description": "Factor applied to the thrust when sizing the bearing area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "SF",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.5,
+            "reason": "1.5 is the factor usually used for thrust block bearing area; the owner's specification governs",
+            "unit": "1"
+          },
+          "symbol_latex": "SF"
+        },
+        {
+          "name": "block_height",
+          "description": "Height of the bearing face of the block. Optional: when given, the width of the face is returned.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "cover_to_block_top",
+          "description": "Depth from the ground surface to the top of the block. Optional: used only to check the block height against half the depth to its base.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_t",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "H_{t}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "thrust_force",
+          "description": "Resultant pressure thrust on the fitting.",
+          "unit": "kN",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "bearing_area",
+          "description": "Required bearing area of the block against the soil.",
+          "unit": "m**2",
+          "symbol": "A_b",
+          "symbol_latex": "A_{b}"
+        },
+        {
+          "name": "block_width",
+          "description": "Width of the bearing face for the given height.",
+          "unit": "m",
+          "symbol": "b",
+          "symbol_latex": "b"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "pressure_area",
+          "description": "Area the pressure acts on.",
+          "unit": "m**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = π·D²/4",
+          "latex": "A = \\frac{\\pi D^2}{4}"
+        },
+        {
+          "text": "T = 2·p·A·sin(θ/2)   (bend)",
+          "latex": "T = 2\\,p\\,A\\,\\sin\\frac{\\theta}{2} \\quad \\text{(bend)}"
+        },
+        {
+          "text": "T = p·A   (tee branch, dead end, closed valve)",
+          "latex": "T = p\\,A \\quad \\text{(tee branch, dead end, closed valve)}"
+        },
+        {
+          "text": "A_b = SF·T/q_a",
+          "latex": "A_b = \\frac{SF\\cdot T}{q_a}"
+        },
+        {
+          "text": "b = A_b/h",
+          "latex": "b = \\frac{A_b}{h}"
+        }
+      ],
+      "assumptions": [
+        "The joints carry no axial force (push-on or mechanical gasketed joints), so the whole thrust goes into the block.",
+        "The thrust is horizontal and the block bears on undisturbed soil at right angles to the thrust.",
+        "The bearing pressure is uniform over the face of the block."
+      ],
+      "limitations": [
+        "The momentum term ρ·A·v² is left out; at waterworks velocities it is a few percent of the pressure thrust at most.",
+        "Reducers (thrust p·(A₁ − A₂)), wyes and vertical bends are not covered. A downward-pointing vertical bend needs a gravity block or restrained joints, not a bearing block.",
+        "Does not design the concrete, or restrained joint lengths as an alternative to blocks.",
+        "Welded, flanged or fused pipe carries the thrust in the pipe wall and needs no block; see mechanical/P-603 for the end thrust."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Static pressure thrust on an unrestrained fitting, and a bearing-type thrust block sized on the allowable horizontal bearing pressure of the soil",
+          "license_status": "own_derivation",
+          "note": "A bend that turns the pipe through θ is pushed outward along the bisector by 2·p·A·sin(θ/2); the branch of a tee, a dead end, a blank or a closed valve carries p·A. The block needs a bearing area of SF·T/q_a against undisturbed soil. The same expressions are used in AWWA M11 (thrust restraint chapter) and in the DIPRA thrust restraint guide; neither was consulted, and their tables of soil bearing strength are not reproduced here."
+        }
+      ],
+      "related": [
+        "mechanical/P-603",
+        "mechanical/P-227",
+        "mechanical/P-502"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-711.yaml"
+      },
+      "group": "pipe-supports",
+      "slug": "p-711-thrust-block-sizing",
+      "guidance": "Use this for buried pipe with push-on or mechanical gasketed joints, to find the thrust at a bend, tee or dead end and the bearing area of the concrete block that carries it into the soil. Use the test pressure and the allowable bearing pressure from the geotechnical report.",
+      "updated": "2026-12-15T10:25:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 74,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/74"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-711-V1"
+    },
+    {
+      "id": "mechanical/P-713",
+      "name": "Earth load on a buried pipe",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Dead load of the soil on a buried pipe: the soil prism load γ·H·D, and for a pipe in a trench the Marston load C_d·γ·B_d² for rigid pipe and C_d·γ·B_d·D for flexible pipe, with the load coefficient C_d from the trench friction.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "cover_depth",
+          "description": "Depth of fill from the ground surface to the top of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "soil_unit_weight",
+          "description": "Unit weight of the backfill as placed (moist, or saturated if it can become so). Often 17 to 21 kN/m³; take it from the geotechnical report. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ",
+          "unit": "kN/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 14.0,
+            "soft_max": 23.0,
+            "unit": "kN/m**3",
+            "reason": "compacted mineral backfill lies between about 16 and 22 kN/m³."
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "trench_width",
+          "description": "Width of the trench at the top of the pipe. Optional: when given, the Marston trench loads are returned as well as the prism load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B_d",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "B_{d}"
+        },
+        {
+          "name": "friction_product",
+          "description": "Kμ′: the lateral pressure ratio of the backfill times its friction coefficient against the trench wall. Required with trench_width. Usual values: 0.165 gravel, 0.150 sand, 0.130 silts and clays of low plasticity, 0.110 plastic clay. A lower value gives a higher load. No default.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Kμ′",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 0.1924,
+            "unit": "1"
+          },
+          "symbol_latex": "K\\mu'"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prism_load",
+          "description": "Soil prism load per unit length of pipe.",
+          "unit": "kN/m",
+          "symbol": "W_p",
+          "symbol_latex": "W_{p}"
+        },
+        {
+          "name": "prism_pressure",
+          "description": "Vertical soil pressure at the top of the pipe.",
+          "unit": "kPa",
+          "symbol": "p_s",
+          "symbol_latex": "p_{s}"
+        },
+        {
+          "name": "trench_load_rigid",
+          "description": "Marston trench load on a rigid pipe.",
+          "unit": "kN/m",
+          "symbol": "W_d",
+          "symbol_latex": "W_{d}"
+        },
+        {
+          "name": "trench_load_flexible",
+          "description": "Trench load on a flexible pipe with compacted sidefill.",
+          "unit": "kN/m",
+          "symbol": "W_c",
+          "symbol_latex": "W_{c}"
+        },
+        {
+          "name": "load_coefficient",
+          "description": "Marston trench load coefficient.",
+          "unit": "1",
+          "symbol": "C_d",
+          "symbol_latex": "C_{d}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "arching_ratio",
+          "description": "Flexible-pipe trench load over the prism load (below 1: the trench walls carry part of the fill).",
+          "unit": "1",
+          "symbol": "W_c/W_p",
+          "symbol_latex": "W_c/W_p"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "p_s = γ·H",
+          "latex": "p_s = \\gamma\\,H"
+        },
+        {
+          "text": "W_p = γ·H·D",
+          "latex": "W_p = \\gamma\\,H\\,D"
+        },
+        {
+          "text": "C_d = (1 − e^(−2·Kμ′·H/B_d))/(2·Kμ′)",
+          "latex": "C_d = \\frac{1 - e^{-2 K\\mu' H/B_d}}{2 K\\mu'}"
+        },
+        {
+          "text": "W_d = C_d·γ·B_d²",
+          "latex": "W_d = C_d\\,\\gamma\\,B_d^2"
+        },
+        {
+          "text": "W_c = C_d·γ·B_d·D",
+          "latex": "W_c = C_d\\,\\gamma\\,B_d\\,D"
+        }
+      ],
+      "assumptions": [
+        "The fill is uniform and level, with no surcharge; live loads are added separately.",
+        "The Marston load assumes a trench with near-vertical walls in undisturbed ground, narrow enough that the backfill settles relative to the walls and hangs on them.",
+        "The flexible-pipe trench load assumes the sidefill is compacted to about the stiffness of the pipe."
+      ],
+      "limitations": [
+        "Marston's trench load only applies below the transition width. In a wide trench or under an embankment a rigid pipe attracts more than the prism load (positive projection), which is not calculated here.",
+        "Long-term loads in a trench tend toward the prism load as the wall friction relaxes; using the prism load for flexible pipe is the cautious choice.",
+        "No live load, groundwater, frost or pipe-strength check; see mechanical/P-715 for the deflection of flexible pipe."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Marston, A. and Anderson, A. O., 'The Theory of Loads on Pipes in Ditches', Iowa Engineering Experiment Station Bulletin 31 (1913); Spangler's adaptation for flexible pipe",
+          "license_status": "method_cited",
+          "url": "https://ncpi.org/wp-content/uploads/2023/04/Chapter-4-Structural-Analysis-of-Rigid-Conduits-2017.pdf",
+          "note": "Trench load W = C_d·γ·B_d² with C_d = (1 − e^(−2Kμ′H/B_d))/(2Kμ′); for a flexible pipe with well compacted sidefill the load is taken as C_d·γ·B_d·D. The bulletin was not read. The form of C_d and the Kμ′ values 0.165 (gravel), 0.150 (sand), 0.130 and 0.110 (silts and clays with liquid limit below and above 50) were checked against the National Clay Pipe Institute engineering manual, chapter 4 (2017); the upper value 0.1924 for cohesionless granular material is quoted from memory."
+        },
+        {
+          "title": "Soil prism load: the weight of the column of soil directly above the pipe",
+          "license_status": "own_derivation",
+          "note": "W = γ·H·D, with no arching either way. It is the load commonly used for flexible pipe and is the input to the Iowa deflection formula (mechanical/P-715)."
+        }
+      ],
+      "related": [
+        "mechanical/P-715",
+        "mechanical/P-719"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-713.yaml"
+      },
+      "group": "pipe-supports",
+      "slug": "p-713-buried-pipe-earth-load",
+      "guidance": "Use this for the weight of soil a buried pipe carries. The prism load is the usual choice for flexible pipe; give the trench width and the friction product to also get the Marston trench loads for rigid and flexible pipe. Add live loads separately.",
+      "updated": "2026-12-15T10:25:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 74,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/74"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-713-V1"
+    },
+    {
+      "id": "mechanical/P-715",
+      "name": "Buried flexible pipe deflection (modified Iowa formula)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Horizontal ring deflection of a buried flexible pipe under soil and live load by the modified Iowa formula, Δx = (D_l·W_s + W_L)·K·r³/(E·I + 0.061·E′·r³), as a length and as a percentage of the diameter, with the share of the resistance that comes from the soil.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the bare pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of the pipe material: about 207 GPa for steel. For plastics use the long-term (creep) modulus if the lag factor is taken as 1. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "soil_pressure",
+          "description": "Vertical soil pressure at the top of the pipe, normally the prism pressure γ·H from mechanical/P-713.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_s",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{s}"
+        },
+        {
+          "name": "live_load_pressure",
+          "description": "Vertical pressure at the top of the pipe from wheel or other live loads.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_L",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no traffic or surface load; under roads and railways give the live load pressure at pipe depth",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{L}"
+        },
+        {
+          "name": "soil_reaction_modulus",
+          "description": "Modulus of soil reaction E′ of the embedment at the sides of the pipe. It depends on soil type and compaction, from under 1 MPa for dumped fine soil to 20 MPa for compacted crushed rock; take it from the project specification. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E′",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 21.0,
+            "unit": "MPa",
+            "reason": "published design values of E′ stop at about 20 MPa (3000 psi) for compacted crushed rock."
+          },
+          "symbol_latex": "E'"
+        },
+        {
+          "name": "deflection_lag_factor",
+          "description": "Factor for the growth of deflection with time as the sidefill consolidates. Values from 1.0 to 1.5 are used; 1.0 is used when the prism load is taken as the soil load. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_l",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.5,
+            "unit": "1"
+          },
+          "symbol_latex": "D_{l}"
+        },
+        {
+          "name": "bedding_constant",
+          "description": "Bedding constant K, from 0.083 for full support over the bottom half to 0.110 for a pipe on a flat bottom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.083,
+            "hard_min_exclusive": false,
+            "hard_max": 0.11,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.1,
+            "reason": "0.1 is the value generally used for design when the bedding angle is not known",
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "allowable_deflection",
+          "description": "Allowable deflection as a percentage of the diameter. Optional: when given, a warning is raised if it is exceeded. Limits depend on lining and coating (often 2 to 5 %).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_allow",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "percent"
+          },
+          "symbol_latex": "\\delta_{\\mathrm{allow}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "deflection",
+          "description": "Horizontal increase (vertical decrease) of the diameter.",
+          "unit": "mm",
+          "symbol": "Δx",
+          "symbol_latex": "\\Delta x"
+        },
+        {
+          "name": "deflection_ratio",
+          "description": "Deflection as a percentage of the outside diameter.",
+          "unit": "percent",
+          "symbol": "Δx/D",
+          "symbol_latex": "\\Delta x/D"
+        },
+        {
+          "name": "ring_stiffness",
+          "description": "Wall stiffness term E·I/r³.",
+          "unit": "kPa",
+          "symbol": "EI/r³",
+          "symbol_latex": "EI/r^3"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "soil_stiffness",
+          "description": "Soil stiffness term 0.061·E′.",
+          "unit": "kPa",
+          "symbol": "0.061E′",
+          "symbol_latex": "0.061\\,E'"
+        },
+        {
+          "name": "soil_share",
+          "description": "Share of the total resistance provided by the soil.",
+          "unit": "1",
+          "symbol": "f_soil",
+          "symbol_latex": "f_{\\mathrm{soil}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "I = t³/12,   r = (D − t)/2",
+          "latex": "I = \\frac{t^3}{12}, \\quad r = \\frac{D - t}{2}"
+        },
+        {
+          "text": "W_s = p_s·D,   W_L = p_L·D",
+          "latex": "W_s = p_s\\,D, \\quad W_L = p_L\\,D"
+        },
+        {
+          "text": "Δx = (D_l·W_s + W_L)·K·r³/(E·I + 0.061·E′·r³)",
+          "latex": "\\Delta x = \\frac{(D_l\\,W_s + W_L)\\,K\\,r^3}{E\\,I + 0.061\\,E'\\,r^3}"
+        },
+        {
+          "text": "Δx/D in percent",
+          "latex": "\\frac{\\Delta x}{D} \\times 100\\,\\%"
+        }
+      ],
+      "assumptions": [
+        "The pipe is a thin elastic ring of plain wall; lining and coating add no stiffness.",
+        "The horizontal and vertical deflections are equal and small.",
+        "The embedment is uniform along and around the pipe, with the E′ given."
+      ],
+      "limitations": [
+        "The result is only as good as E′, which is an empirical value and varies with depth and workmanship; the scatter of measured deflections about the prediction is large.",
+        "Mortar-lined or coated steel pipe has extra ring stiffness, which design manuals add to E·I; profile-wall and corrugated pipe need their own I. Neither is handled.",
+        "Does not check wall buckling, wall crushing or handling stiffness, and does not include the re-rounding effect of internal pressure."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Spangler, M. G., 'The Structural Design of Flexible Pipe Culverts', Iowa Engineering Experiment Station Bulletin 153 (1941); modified by Watkins and Spangler (1958) to use the modulus of soil reaction E′",
+          "license_status": "method_cited",
+          "note": "Δx = (D_l·W_s + W_L)·K·r³/(E·I + 0.061·E′·r³), with loads per unit length of pipe and the wall stiffness E·I per unit length. Written from memory; neither the bulletins nor AWWA M11 or M45, which use this formula, were consulted. AWWA M11 applies the lag factor to the whole load; here, as in AWWA M45, it is applied to the soil load only. With no live load the two are the same."
+        }
+      ],
+      "related": [
+        "mechanical/P-713",
+        "mechanical/P-220",
+        "mechanical/P-719"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-715.yaml"
+      },
+      "group": "pipe-supports",
+      "slug": "p-715-flexible-pipe-deflection",
+      "guidance": "Use this to predict how much a buried steel, ductile iron or plastic pipe ovalises under the soil and traffic above it. The answer depends mostly on the modulus of soil reaction of the embedment, so take that from the project specification. Get the soil pressure from P-713.",
+      "updated": "2026-12-15T10:25:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 74,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/74"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-715-V1"
+    },
+    {
       "id": "mechanical/P-719",
       "name": "Buried pipe buoyancy check",
       "version": "1.0.0",
@@ -29370,7 +30086,7 @@
       "group": "insulation",
       "slug": "p-804-condensation-control-thickness",
       "guidance": "Use this for chilled water, refrigerant and other cold lines that must not sweat. Give the humid design condition of the space (air temperature and relative humidity), the pipe temperature and the insulation conductivity. It returns the dew point and the thickness that keeps the outer surface above it; round up to a commercial thickness and keep the vapour barrier sealed.",
-      "updated": "2026-12-15T10:17:51+00:00",
+      "updated": "2026-12-15T10:20:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -29706,7 +30422,7 @@
       "group": "insulation",
       "slug": "p-808-fluid-temperature-drop",
       "guidance": "Use this to find how much a liquid or gas cools (or a cold fluid warms) along an insulated line: arrival temperature at the end of a transfer line, or the insulation needed to hold a temperature. Give the mass flow and specific heat. Not for saturated steam, which condenses instead of cooling.",
-      "updated": "2026-12-15T10:17:51+00:00",
+      "updated": "2026-12-15T10:20:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -29976,7 +30692,7 @@
       "group": "insulation",
       "slug": "p-813-internal-convection-coefficient",
       "guidance": "Use this when the film inside the pipe matters to a heat transfer calculation: gases, viscous liquids, heat tracing, or heat exchange through the pipe wall. Give the fluid properties at the bulk temperature. For water and other thin liquids in insulated lines the inside film is usually negligible next to the insulation.",
-      "updated": "2026-12-15T10:17:51+00:00",
+      "updated": "2026-12-15T10:20:02+00:00",
       "changes": [
         {
           "version": "1.0.0",

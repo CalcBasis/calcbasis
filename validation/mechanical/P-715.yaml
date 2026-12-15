@@ -1,0 +1,71 @@
+calculation: mechanical/P-715
+cases:
+  - id: P-715-V1
+    title: 1016 x 8 mm steel pipe under 45.6 kPa of soil, E′ 7 MPa
+    kind: hand_calculation
+    source: >-
+      r = 0.504 m, r³ = 0.128024 m³. EI = 207e9 x 0.008³/12 = 8832 N·m, EI/r³ = 68.987 kPa. Soil term
+      0.061 x 7000 = 427 kPa. Load 45.6 x 1.016 = 46.3296 kN/m. Δx = 46.3296 x 0.1/(68.987 + 427) = 0.0093409 m
+      = 9.3409 mm, 0.91938 % of the diameter.
+    inputs:
+      outside_diameter: {value: 1016, unit: mm}
+      wall_thickness: {value: 8, unit: mm}
+      elastic_modulus: {value: 207, unit: GPa}
+      soil_pressure: {value: 45.6, unit: kPa}
+      soil_reaction_modulus: {value: 7, unit: MPa}
+      deflection_lag_factor: {value: 1.0, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        deflection: {value: 9.34089, unit: mm, rel_tol: 1.0e-5}
+        deflection_ratio: {value: 0.919379, unit: percent, rel_tol: 1.0e-5}
+        ring_stiffness: {value: 68.9870, unit: kPa, rel_tol: 1.0e-5}
+  - id: P-715-V2
+    title: Poor embedment with traffic load and lag factor 1.5
+    kind: hand_calculation
+    source: >-
+      Load (1.5 x 45.6 + 10) x 1.016 = 79.6544 kN/m. Δx = 79.6544 x 0.1/(68.987 + 61) = 0.061279 m,
+      6.0314 % of the diameter, above the 3 % allowed.
+    inputs:
+      outside_diameter: {value: 1016, unit: mm}
+      wall_thickness: {value: 8, unit: mm}
+      elastic_modulus: {value: 207, unit: GPa}
+      soil_pressure: {value: 45.6, unit: kPa}
+      live_load_pressure: {value: 10, unit: kPa}
+      soil_reaction_modulus: {value: 1, unit: MPa}
+      deflection_lag_factor: {value: 1.5, unit: "1"}
+      allowable_deflection: {value: 3, unit: percent}
+    expect:
+      warnings: [deflection_above_limit]
+      results:
+        deflection: {value: 61.2787, unit: mm, rel_tol: 1.0e-5}
+        deflection_ratio: {value: 6.03137, unit: percent, rel_tol: 1.0e-5}
+  - id: P-715-B1
+    title: No side support, the ring alone carries the load
+    kind: boundary
+    source: >-
+      With E′ = 0 the formula reduces to the ring under the bedding load case, Δx = K·W·r³/(EI)
+      = 46.3296 x 0.1/68.987 = 0.067157 m, 6.6099 %.
+    inputs:
+      outside_diameter: {value: 1016, unit: mm}
+      wall_thickness: {value: 8, unit: mm}
+      elastic_modulus: {value: 207, unit: GPa}
+      soil_pressure: {value: 45.6, unit: kPa}
+      soil_reaction_modulus: {value: 0, unit: MPa}
+      deflection_lag_factor: {value: 1.0, unit: "1"}
+    expect:
+      results:
+        deflection: {value: 67.1570, unit: mm, rel_tol: 1.0e-5}
+        deflection_ratio: {value: 6.60994, unit: percent, rel_tol: 1.0e-5}
+  - id: P-715-R1
+    title: Wall thicker than the radius
+    kind: reject
+    source: A 600 mm wall does not fit in a 1016 mm pipe.
+    inputs:
+      outside_diameter: {value: 1016, unit: mm}
+      wall_thickness: {value: 600, unit: mm}
+      elastic_modulus: {value: 207, unit: GPa}
+      soil_pressure: {value: 45.6, unit: kPa}
+      soil_reaction_modulus: {value: 7, unit: MPa}
+      deflection_lag_factor: {value: 1.0, unit: "1"}
+    expect_error: invalid_value

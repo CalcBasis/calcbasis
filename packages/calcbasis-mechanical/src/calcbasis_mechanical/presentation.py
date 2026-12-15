@@ -107,6 +107,14 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "Kμ′": r"K\mu'",
+    "E′": r"E'",
+    "Δx": r"\Delta x",
+    "Δx/D": r"\Delta x/D",
+    "EI/r³": r"EI/r^3",
+    "0.061E′": r"0.061\,E'",
+    "W_c/W_p": r"W_c/W_p",
+    "f_soil": r"f_{\mathrm{soil}}",
     "ΔT_m": r"\Delta T_m",
     "T_in": r"T_{in}",
     "T_out": r"T_{out}",
@@ -2602,6 +2610,53 @@ PIPING = {
             r"\sigma_b = c_M\,\frac{w\,L^2}{Z}",
             r"i_{\min} = c_i\,\frac{\delta}{L},\quad \Delta h_{\min} = i_{\min}\,L",
             r"c_M,\ c_\delta,\ c_i = \tfrac{1}{8},\ \tfrac{5}{384},\ 3.2\ \text{(simple)};\quad \tfrac{1}{10},\ \tfrac{3}{384},\ 3.2\ \text{(continuous)};\quad \tfrac{1}{12},\ \tfrac{1}{384},\ 3.08\ \text{(fixed)}",
+        ],
+    },
+    "mechanical/P-711": {
+        "group": "pipe-supports",
+        "slug": "p-711-thrust-block-sizing",
+        "guidance": (
+            "Use this for buried pipe with push-on or mechanical gasketed joints, to find the thrust at a bend, "
+            "tee or dead end and the bearing area of the concrete block that carries it into the soil. Use the "
+            "test pressure and the allowable bearing pressure from the geotechnical report."
+        ),
+        "formulas_latex": [
+            r"A = \frac{\pi D^2}{4}",
+            r"T = 2\,p\,A\,\sin\frac{\theta}{2} \quad \text{(bend)}",
+            r"T = p\,A \quad \text{(tee branch, dead end, closed valve)}",
+            r"A_b = \frac{SF\cdot T}{q_a}",
+            r"b = \frac{A_b}{h}",
+        ],
+    },
+    "mechanical/P-713": {
+        "group": "pipe-supports",
+        "slug": "p-713-buried-pipe-earth-load",
+        "guidance": (
+            "Use this for the weight of soil a buried pipe carries. The prism load is the usual choice for "
+            "flexible pipe; give the trench width and the friction product to also get the Marston trench "
+            "loads for rigid and flexible pipe. Add live loads separately."
+        ),
+        "formulas_latex": [
+            r"p_s = \gamma\,H",
+            r"W_p = \gamma\,H\,D",
+            r"C_d = \frac{1 - e^{-2 K\mu' H/B_d}}{2 K\mu'}",
+            r"W_d = C_d\,\gamma\,B_d^2",
+            r"W_c = C_d\,\gamma\,B_d\,D",
+        ],
+    },
+    "mechanical/P-715": {
+        "group": "pipe-supports",
+        "slug": "p-715-flexible-pipe-deflection",
+        "guidance": (
+            "Use this to predict how much a buried steel, ductile iron or plastic pipe ovalises under the soil "
+            "and traffic above it. The answer depends mostly on the modulus of soil reaction of the embedment, "
+            "so take that from the project specification. Get the soil pressure from P-713."
+        ),
+        "formulas_latex": [
+            r"I = \frac{t^3}{12}, \quad r = \frac{D - t}{2}",
+            r"W_s = p_s\,D, \quad W_L = p_L\,D",
+            r"\Delta x = \frac{(D_l\,W_s + W_L)\,K\,r^3}{E\,I + 0.061\,E'\,r^3}",
+            r"\frac{\Delta x}{D} \times 100\,\%",
         ],
     },
     "mechanical/P-719": {

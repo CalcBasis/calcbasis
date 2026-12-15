@@ -1,0 +1,76 @@
+calculation: mechanical/P-713
+cases:
+  - id: P-713-V1
+    title: Prism load on a 610 mm pipe under 2.4 m of cover
+    kind: hand_calculation
+    source: p_s = 19 x 2.4 = 45.6 kPa. W_p = 45.6 x 0.61 = 27.816 kN/m.
+    inputs:
+      outside_diameter: {value: 610, unit: mm}
+      cover_depth: {value: 2.4, unit: m}
+      soil_unit_weight: {value: 19, unit: kN/m**3}
+    expect:
+      no_warnings: true
+      results:
+        prism_pressure: {value: 45.6, unit: kPa, rel_tol: 1.0e-9}
+        prism_load: {value: 27.816, unit: kN/m, rel_tol: 1.0e-9}
+  - id: P-713-V2
+    title: Same pipe in a 1.2 m wide trench with sand backfill
+    kind: hand_calculation
+    source: >-
+      2Kμ′H/B_d = 2 x 0.150 x 2.4/1.2 = 0.6. C_d = (1 − e^−0.6)/0.3 = 1.503961. Rigid pipe
+      W_d = 1.503961 x 19 x 1.2² = 41.1484 kN/m. Flexible pipe W_c = 1.503961 x 19 x 1.2 x 0.61 = 20.9171 kN/m,
+      75 % of the prism load.
+    inputs:
+      outside_diameter: {value: 610, unit: mm}
+      cover_depth: {value: 2.4, unit: m}
+      soil_unit_weight: {value: 19, unit: kN/m**3}
+      trench_width: {value: 1.2, unit: m}
+      friction_product: {value: 0.150, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        load_coefficient: {value: 1.503961, unit: "1", rel_tol: 1.0e-6}
+        trench_load_rigid: {value: 41.1484, unit: kN/m, rel_tol: 1.0e-5}
+        trench_load_flexible: {value: 20.9171, unit: kN/m, rel_tol: 1.0e-5}
+        prism_load: {value: 27.816, unit: kN/m, rel_tol: 1.0e-9}
+  - id: P-713-B1
+    title: Deep narrow trench, load coefficient near its limit
+    kind: boundary
+    source: >-
+      20 m of cover in a 0.8 m trench with Kμ′ = 0.165: exponent 8.25, C_d = (1 − e^−8.25)/0.33 = 3.029511,
+      against the limit 1/(2Kμ′) = 3.0303. W_d = 3.029511 x 18 x 0.64 = 34.9000 kN/m, far below the prism load
+      on the 500 mm pipe, 18 x 20 x 0.5 = 180 kN/m.
+    inputs:
+      outside_diameter: {value: 500, unit: mm}
+      cover_depth: {value: 20, unit: m}
+      soil_unit_weight: {value: 18, unit: kN/m**3}
+      trench_width: {value: 0.8, unit: m}
+      friction_product: {value: 0.165, unit: "1"}
+    expect:
+      results:
+        load_coefficient: {value: 3.029511, unit: "1", rel_tol: 1.0e-6}
+        trench_load_rigid: {value: 34.9000, unit: kN/m, rel_tol: 1.0e-5}
+        trench_load_flexible: {value: 21.8125, unit: kN/m, rel_tol: 1.0e-5}
+        prism_load: {value: 180, unit: kN/m, rel_tol: 1.0e-9}
+  - id: P-713-R1
+    title: Trench narrower than the pipe
+    kind: reject
+    source: A 0.5 m trench cannot hold a 610 mm pipe.
+    inputs:
+      outside_diameter: {value: 610, unit: mm}
+      cover_depth: {value: 2.4, unit: m}
+      soil_unit_weight: {value: 19, unit: kN/m**3}
+      trench_width: {value: 0.5, unit: m}
+      friction_product: {value: 0.150, unit: "1"}
+    expect_error: invalid_value
+  - id: P-713-R2
+    title: Friction product above the cohesionless maximum
+    kind: reject
+    source: Kμ′ cannot exceed 0.1924, the value for cohesionless granular material.
+    inputs:
+      outside_diameter: {value: 610, unit: mm}
+      cover_depth: {value: 2.4, unit: m}
+      soil_unit_weight: {value: 19, unit: kN/m**3}
+      trench_width: {value: 1.2, unit: m}
+      friction_product: {value: 0.25, unit: "1"}
+    expect_error: out_of_scope
