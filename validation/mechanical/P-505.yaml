@@ -1,0 +1,56 @@
+calculation: mechanical/P-505
+cases:
+  - id: P-505-V1
+    title: 2000 kPa step in a 200 mm bore, sharp wave front
+    kind: hand_calculation
+    source: "A = pi/4 x 0.2² = 0.031416 m²; F = 2.0e6 x 0.031416 = 62.83 kN; with DLF 2: 125.66 kN."
+    inputs:
+      surge_pressure: 2000 kPa
+      inside_diameter: 200 mm
+    expect:
+      results:
+        unbalanced_force: {value: 62.832, unit: kN, rel_tol: 1.0e-4}
+        design_force: {value: 125.664, unit: kN, rel_tol: 1.0e-4}
+      warnings: [full_force_applies]
+  - id: P-505-V2
+    title: Wave front longer than the leg
+    kind: hand_calculation
+    source: >-
+      Front length 1000 x 0.2 = 200 m against a 50 m leg: fraction 0.25. F = 0.25 x 62.832 = 15.708 kN;
+      design force 31.416 kN.
+    inputs:
+      surge_pressure: 2000 kPa
+      inside_diameter: 200 mm
+      leg_length: 50 m
+      wave_speed: 1000 m/s
+      rise_time: 0.2 s
+    expect:
+      results:
+        force_fraction: {value: 0.25, unit: "1", rel_tol: 1.0e-9}
+        unbalanced_force: {value: 15.708, unit: kN, rel_tol: 1.0e-4}
+        design_force: {value: 31.416, unit: kN, rel_tol: 1.0e-4}
+  - id: P-505-B1
+    title: Leg longer than the wave front takes the full force
+    kind: boundary
+    source: "Front 1000 x 0.02 = 20 m, shorter than the 50 m leg: fraction 1, F = 62.83 kN; DLF 1.5 gives 94.25 kN."
+    inputs:
+      surge_pressure: 2000 kPa
+      inside_diameter: 200 mm
+      leg_length: 50 m
+      wave_speed: 1000 m/s
+      rise_time: 0.02 s
+      dynamic_load_factor: "1.5"
+    expect:
+      results:
+        force_fraction: {value: 1.0, unit: "1", rel_tol: 1.0e-9}
+        design_force: {value: 94.248, unit: kN, rel_tol: 1.0e-4}
+      warnings: [full_force_applies]
+  - id: P-505-R1
+    title: Leg length without wave data
+    kind: reject
+    source: "The reduction needs the leg length, the wave speed and the rise time together."
+    inputs:
+      surge_pressure: 2000 kPa
+      inside_diameter: 200 mm
+      leg_length: 50 m
+    expect_error: missing_input
