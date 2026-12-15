@@ -2955,6 +2955,23 @@ PIPING = {
             r"\dot{m} = C_d\,A\,p_1\sqrt{\frac{k\,M}{Z\,R\,T_1}}\left(\frac{2}{k + 1}\right)^{\frac{k + 1}{2\,(k - 1)}} \quad (r \le r_c)",
         ],
     },
+    "mechanical/P-425": {
+        "group": "gas-steam-flow",
+        "slug": "p-425-friedel-msh-drop",
+        "guidance": (
+            "Use this as a second opinion on the two-phase friction pressure drop beside Lockhart-Martinelli "
+            "(mechanical/P-424). friedel is widely recommended for liquids of low viscosity, such as "
+            "water-steam and refrigerants; muller_steinhagen_heck is a simple, robust interpolation that "
+            "needs no surface tension. Run more than one method and keep a margin of 30 % or more."
+        ),
+        "formulas_latex": [
+            r"\Delta p_f = \phi_{lo}^2\,\Delta p_{lo},\quad \phi_{lo}^2 = E + \frac{3.24\,F\,H}{Fr^{0.0454}\,We^{0.035}}",
+            r"E = (1 - x)^2 + x^2\,\frac{\rho_l\,f_{go}}{\rho_g\,f_{lo}},\quad F = x^{0.78}(1 - x)^{0.224}",
+            r"H = \left(\frac{\rho_l}{\rho_g}\right)^{0.91}\left(\frac{\mu_g}{\mu_l}\right)^{0.19}\left(1 - \frac{\mu_g}{\mu_l}\right)^{0.7}",
+            r"Fr = \frac{G^2}{g\,d\,\rho_h^2},\quad We = \frac{G^2\,d}{\sigma\,\rho_h},\quad \frac{1}{\rho_h} = \frac{x}{\rho_g} + \frac{1 - x}{\rho_l}",
+            r"\Delta p_f = \left[\Delta p_{lo} + 2\,(\Delta p_{go} - \Delta p_{lo})\,x\right](1 - x)^{1/3} + \Delta p_{go}\,x^3",
+        ],
+    },
     "mechanical/P-429": {
         "group": "gas-steam-flow",
         "slug": "p-429-void-fraction-slip",
