@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 198,
+    "available": 201,
     "hosted": 24,
     "planned": 0
   },
@@ -10816,7 +10816,7 @@
       "group": "pipe-data",
       "slug": "p-112-line-pipe-grades",
       "guidance": "Use this to look up the specified minimum yield and tensile strength of an API 5L or ISO 3183 line pipe grade before a pipeline wall thickness (P-204, P-205) or test pressure (P-229) calculation. Say whether the pipe is PSL 1 or PSL 2. The ISO grade name is given in the note.",
-      "updated": "2026-12-15T12:34:55+00:00",
+      "updated": "2026-12-15T12:37:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -11958,6 +11958,153 @@
         }
       ],
       "featured_case": "P-126-V1"
+    },
+    {
+      "id": "mechanical/P-127",
+      "name": "Insulation thermal conductivity against temperature",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Thermal conductivity of common pipe insulation materials at the mean insulation temperature: calcium silicate, expanded perlite, mineral fibre, cellular glass, polyisocyanurate, elastomeric foam and aerogel. Specification-level values for heat loss and thickness calculations.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "material",
+          "description": "Insulation material. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "calcium_silicate",
+            "expanded_perlite",
+            "mineral_fiber_pipe",
+            "cellular_glass_pipe",
+            "polyisocyanurate",
+            "elastomeric_foam",
+            "aerogel_pipe"
+          ]
+        },
+        {
+          "name": "mean_temperature",
+          "description": "Mean temperature of the insulation layer. Give this, or the two surface temperatures.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_m",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{m}"
+        },
+        {
+          "name": "hot_temperature",
+          "description": "Temperature of the insulation surface on the pipe (for cold service, the warm outer surface).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{1}"
+        },
+        {
+          "name": "cold_temperature",
+          "description": "Temperature of the other insulation surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{2}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "thermal_conductivity",
+          "description": "Thermal conductivity at the mean temperature.",
+          "unit": "W/(m*K)",
+          "symbol": "λ",
+          "symbol_latex": "λ"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "mean_temperature_used",
+          "description": "Mean temperature used.",
+          "unit": "degC",
+          "symbol": "T_m",
+          "symbol_latex": "T_{m}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "T_m = (T_1 + T_2)/2",
+          "latex": "T_m = \\frac{T_1 + T_2}{2}"
+        },
+        {
+          "text": "λ = λ_i + (λ_(i+1) − λ_i)·(T_m − T_i)/(T_(i+1) − T_i)",
+          "latex": "\\lambda = \\lambda_i + (\\lambda_{i+1} - \\lambda_i)\\,\\frac{T_m - T_i}{T_{i+1} - T_i}"
+        }
+      ],
+      "assumptions": [
+        "Straight-line interpolation between the listed mean temperatures; no extrapolation.",
+        "Dry, new material installed without gaps or compression."
+      ],
+      "limitations": [
+        "Specification-level values, not a product's tested curve; products are usually somewhat better. Use the maker's data for a final design.",
+        "Moisture, ageing of foam blowing agents, joints and supports raise the effective conductivity in service; none of that is included.",
+        "The listed points stop at 316 °C mean temperature (204 °C for cellular glass) even where the material can be used hotter."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "National Insulation Association, Insulation Materials Specification Chart (NIA TIC 101, September 2025): thermal conductivity at mean temperatures and use temperature range for materials to ASTM C533, C534, C547, C552, C591, C610 and C1728",
+          "license_status": "method_cited",
+          "url": "https://insulation.org/wp-content/uploads/2025/10/NIA-Spec-Chart-NIA-TIC-101-0925.pdf",
+          "note": "Read 2026-12-15. The values are held here as our own list, converted to W/(m·K) and °C (1 Btu·in/(h·ft²·°F) = 0.144228 W/(m·K)). The chart calls its values typical and tells the reader to confirm with the maker; to our recollection they are the upper limits of the ASTM material specifications, which were not read. Where the chart gives a range across types (polyisocyanurate) the higher value is used."
+        }
+      ],
+      "related": [
+        "mechanical/P-802",
+        "mechanical/P-803",
+        "mechanical/P-804",
+        "mechanical/P-805"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-127.yaml"
+      },
+      "group": "pipe-data",
+      "slug": "p-127-insulation-thermal-conductivity",
+      "guidance": "Use this to get the thermal conductivity of an insulation material at its mean temperature before a heat loss or thickness calculation (P-802 to P-805). Give the mean temperature, or the two surface temperatures. The values are specification-level; use the maker's curve for a final design.",
+      "updated": "2026-12-15T12:43:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-127-V1"
     },
     {
       "id": "mechanical/P-128",
@@ -16090,7 +16237,7 @@
       "group": "pressure-design",
       "slug": "p-225-flange-bolt-torque",
       "guidance": "Use this for the assembly torque of flange bolts once the target bolt stress is chosen. Give the nut factor of the lubricant actually used; it has no default. Add the bolt count and gasket area to see the gasket stress. It does not check the flange or choose the bolt stress. For general bolted joints use B-02.",
-      "updated": "2026-12-15T12:34:55+00:00",
+      "updated": "2026-12-15T12:37:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -22787,6 +22934,188 @@
         }
       ],
       "featured_case": "P-324-V1"
+    },
+    {
+      "id": "mechanical/P-328",
+      "name": "Recommended pipe velocity and first-pass diameter",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Commonly recommended velocity range for a pipe service (water, boiler feed, condensate, steam, air, gas) and, with a flow rate, the inside diameters that keep the velocity in that range. With a chosen diameter it returns the velocity and says whether it is inside the range.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "service",
+          "description": "Pipe service. Water services, lubricating oil and liquid ammonia are liquids; the steam and gas services are for moderate pressure. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "water_general",
+            "water_pump_suction",
+            "water_pump_discharge",
+            "cooling_water",
+            "process_water",
+            "boiler_feed_suction",
+            "boiler_feed_discharge",
+            "condensate",
+            "heating_circulation",
+            "tap_water_low_noise",
+            "lubricating_oil",
+            "liquid_ammonia",
+            "saturated_steam_high_pressure",
+            "saturated_steam_low_pressure",
+            "superheated_steam",
+            "wet_steam",
+            "compressed_air_low_pressure",
+            "natural_gas",
+            "hydrogen",
+            "oxygen"
+          ]
+        },
+        {
+          "name": "volume_flow",
+          "description": "Volume flow at flowing pressure and temperature (for gas and steam: actual, not normal, volume). Optional, for the diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of a pipe to check. Optional, with volume_flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "velocity_low",
+          "description": "Lower end of the recommended velocity range.",
+          "unit": "m/s",
+          "symbol": "v_low",
+          "symbol_latex": "v_{\\mathrm{low}}"
+        },
+        {
+          "name": "velocity_high",
+          "description": "Upper end of the recommended velocity range.",
+          "unit": "m/s",
+          "symbol": "v_high",
+          "symbol_latex": "v_{\\mathrm{high}}"
+        },
+        {
+          "name": "diameter_min",
+          "description": "Inside diameter at the upper velocity: the smallest usual pipe.",
+          "unit": "mm",
+          "symbol": "d_min",
+          "symbol_latex": "d_{\\min}"
+        },
+        {
+          "name": "diameter_max",
+          "description": "Inside diameter at the lower velocity: the largest usual pipe.",
+          "unit": "mm",
+          "symbol": "d_max",
+          "symbol_latex": "d_{\\max}"
+        },
+        {
+          "name": "velocity",
+          "description": "Velocity in the pipe given.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "d_min = √(4·Q/(π·v_high))",
+          "latex": "d_{\\min} = \\sqrt{\\frac{4\\,Q}{\\pi\\,v_{\\mathrm{high}}}}"
+        },
+        {
+          "text": "d_max = √(4·Q/(π·v_low))",
+          "latex": "d_{\\max} = \\sqrt{\\frac{4\\,Q}{\\pi\\,v_{\\mathrm{low}}}}"
+        },
+        {
+          "text": "v = 4·Q/(π·d²)",
+          "latex": "v = \\frac{4\\,Q}{\\pi\\,d^2}"
+        }
+      ],
+      "assumptions": [
+        "The ranges are rules of thumb for ordinary carbon steel pipe at moderate pressure and temperature.",
+        "The pipe runs full, with the volume flow at flowing conditions."
+      ],
+      "limitations": [
+        "A first estimate only. The final size follows from the allowable pressure drop (P-306, P-320), the available NPSH on pump suction (P-337), noise, erosion (P-430) and cost.",
+        "Not for slurries, two-phase flow, flashing condensate, corrosive or erosive fluids, plastic or lined pipe, which have their own limits.",
+        "Project and company standards take precedence; national codes such as GB 50316 give their own tables, not reproduced here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "The Engineering ToolBox: 'Water Systems - Maximum Flow Velocities'",
+          "license_status": "method_cited",
+          "url": "https://www.engineeringtoolbox.com/flow-velocity-water-pipes-d_385.html",
+          "note": "Read 2026-12-15. Velocity ranges by water service, held here as our own list in m/s."
+        },
+        {
+          "title": "The Engineering ToolBox: 'Recommended Velocities in Steam Systems'",
+          "license_status": "method_cited",
+          "url": "https://www.engineeringtoolbox.com/flow-velocity-steam-pipes-d_386.html",
+          "note": "Read 2026-12-15. Saturated, wet and superheated steam velocities."
+        },
+        {
+          "title": "The Engineering ToolBox: 'Fluid Velocities in Pipes' (typical velocities at low pressure, up to about 3.5 bar and 10 to 38 °C)",
+          "license_status": "method_cited",
+          "url": "https://www.engineeringtoolbox.com/fluid-velocities-pipes-d_1885.html",
+          "note": "Read 2026-12-15 for air, natural gas, hydrogen, oxygen, lubricating oil and liquid ammonia. These are rules of thumb collected from practice, not code limits. GB 50316 clause 7.1 and company standards give their own tables, which were not read."
+        }
+      ],
+      "related": [
+        "mechanical/P-302",
+        "mechanical/P-306",
+        "mechanical/P-320",
+        "mechanical/P-430"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-328.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-328-recommended-pipe-velocity",
+      "guidance": "Use this at the start of line sizing: pick the service to get the usual velocity range, add the flow at flowing conditions to get the range of inside diameters, then pick a standard pipe (P-101) and check the pressure drop (P-320). Rules of thumb only; project standards come first.",
+      "updated": "2026-12-15T12:43:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-328-V1"
     },
     {
       "id": "mechanical/P-330",
@@ -40791,7 +41120,7 @@
       "group": "pressure-relief",
       "slug": "p-906-iso4126-safety-valve",
       "guidance": "Use this to size a safety valve the ISO 4126 way, with the maker's certified derated coefficient K_dr and the actual flow area. Pressures are absolute. Choose gas, vapour by specific volume (steam) or liquid. For API 520 effective areas and orifice letters use P-901 to P-905 instead; do not mix the two systems.",
-      "updated": "2026-12-15T12:34:55+00:00",
+      "updated": "2026-12-15T12:37:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -40808,6 +41137,316 @@
         }
       ],
       "featured_case": "P-906-V1"
+    },
+    {
+      "id": "mechanical/P-907",
+      "name": "Safety valve sizing to GB/T 150.1 Annex B",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Required discharge area of a safety valve or bursting disc in the form of GB/T 150.1 Annex B: gas in critical or subcritical flow, saturated steam up to 22 MPa and liquid, with the rated discharge coefficient K.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "medium",
+          "description": "gas: needs heat_capacity_ratio, molar_mass, temperature (and compressibility_factor). saturated_steam: dry steam (at least 98 %) with at most 11 °C superheat, needs nothing more. liquid: needs density. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "gas",
+            "saturated_steam",
+            "liquid"
+          ]
+        },
+        {
+          "name": "mass_flow",
+          "description": "Required relieving rate, from the governing relief scenario.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "relieving_pressure",
+          "description": "Absolute pressure at the valve inlet while relieving: set pressure plus allowable overpressure plus atmospheric pressure. For example a 1000 kPa gauge set pressure with 10 % overpressure gives 1100 + 101.3 = 1201.3 kPa.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{1}"
+        },
+        {
+          "name": "discharge_coefficient",
+          "description": "Discharge coefficient K: the rated value of the valve from its maker. For a bursting disc 0.62 unless the inlet shape qualifies for 0.68, 0.73 or 0.80. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "back_pressure",
+          "description": "Absolute pressure at the outlet side while relieving.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_o",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "discharge to atmosphere at sea level",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{o}"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "Adiabatic exponent k of the gas (gas only): 1.40 for air, 1.30 for carbon dioxide.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.67,
+            "unit": "1",
+            "reason": "1.67 is the value of a monatomic ideal gas, the highest that occurs."
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass (gas only).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "temperature",
+          "description": "Relieving temperature (gas only).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_f",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{f}"
+        },
+        {
+          "name": "compressibility_factor",
+          "description": "Compressibility factor Z (gas only). Taken as 1 when not given, as the standard does for air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "density",
+          "description": "Liquid density at relieving conditions (liquid only).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "viscosity_correction",
+          "description": "Viscosity correction ζ from figure B.2 of the standard (liquid only). Taken as 1 when not given, which is right for liquids no more viscous than water at 20 °C.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ζ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "ζ"
+        },
+        {
+          "name": "viscosity",
+          "description": "Dynamic viscosity (liquid only). Optional, for the Reynolds number used to read ζ.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_area",
+          "description": "Minimum discharge area.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "gas_characteristic",
+          "description": "Gas characteristic coefficient C (gas).",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "steam_pressure_factor",
+          "description": "Capacity factor for steam above 10 MPa (1 below).",
+          "unit": "1",
+          "symbol": "K_p",
+          "symbol_latex": "K_{p}"
+        },
+        {
+          "name": "reynolds_number",
+          "description": "Reynolds number at the required area (liquid with viscosity).",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "\\mathrm{Re}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "critical_pressure_ratio",
+          "description": "Back pressure ratio below which gas flow is critical.",
+          "unit": "1",
+          "symbol": "r_c",
+          "symbol_latex": "r_{c}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = 13.16·W·√(Z·T_f/M) / (C·K·p_f)",
+          "latex": "A = \\frac{13.16\\,W}{C\\,K\\,p_f}\\sqrt{\\frac{Z\\,T_f}{M}}"
+        },
+        {
+          "text": "C = 520·√(k·(2/(k+1))^((k+1)/(k−1)))",
+          "latex": "C = 520\\sqrt{k\\left(\\frac{2}{k+1}\\right)^{\\frac{k+1}{k-1}}}"
+        },
+        {
+          "text": "A = 1.79×10⁻²·W·√(Z·T_f/M) / (K·p_f·√(k/(k−1)·((p_o/p_f)^(2/k) − (p_o/p_f)^((k+1)/k))))",
+          "latex": "A = \\frac{1.79\\times10^{-2}\\,W}{K\\,p_f\\sqrt{\\frac{k}{k-1}\\left[\\left(\\frac{p_o}{p_f}\\right)^{2/k} - \\left(\\frac{p_o}{p_f}\\right)^{(k+1)/k}\\right]}}\\sqrt{\\frac{Z\\,T_f}{M}}"
+        },
+        {
+          "text": "r_c = (2/(k+1))^(k/(k−1))",
+          "latex": "r_c = \\left(\\frac{2}{k+1}\\right)^{\\frac{k}{k-1}}"
+        },
+        {
+          "text": "A = W / (5.25·K·p_f·K_p)",
+          "latex": "A = \\frac{W}{5.25\\,K\\,p_f\\,K_p}"
+        },
+        {
+          "text": "K_p = (27.6·p_f − 1000)/(33.2·p_f − 1061)",
+          "latex": "K_p = \\frac{27.6\\,p_f - 1000}{33.2\\,p_f - 1061}"
+        },
+        {
+          "text": "A = 0.196·W / (ζ·K·√(ρ·(p_f − p_o)))",
+          "latex": "A = \\frac{0.196\\,W}{\\zeta\\,K\\sqrt{\\rho\\,(p_f - p_o)}}"
+        },
+        {
+          "text": "Re = 0.3134·W / (μ·√A)",
+          "latex": "Re = \\frac{0.3134\\,W}{\\mu\\sqrt{A}}"
+        }
+      ],
+      "assumptions": [
+        "Units inside the formulas are those of the standard: W in kg/h, pressures in MPa absolute, T_f in K, M in kg/kmol, ρ in kg/m³, μ in Pa·s, A in mm².",
+        "K_p applies between 10 MPa and 22 MPa and is 1 at or below 10 MPa.",
+        "Gas behaves as an ideal gas with constant k, corrected by Z."
+      ],
+      "limitations": [
+        "The required relieving rate itself (fire, blocked outlet, heat input) is not calculated here; see P-909 and P-911 for API-based rates.",
+        "Superheated steam beyond 11 °C superheat, wet steam and two-phase flow are not covered; size superheated steam as a gas.",
+        "ζ is not computed, because its figure was not available."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.1-2011, Pressure vessels, Part 1: General requirements, Annex B (overpressure relief devices), B.8.3 discharge area; GB/T 12241 gives the same relations for safety valves",
+          "license_status": "method_cited",
+          "url": "https://law.resource.org/pub/cn/ibr/gb.150.1.c.2011.pdf",
+          "note": "Read 2026-12-15 from the copy published by Public.Resource.Org. Its text extraction loses some roots and exponents, so each equation was rebuilt from the nozzle relations and matched to the constants that are legible: 13.16 (critical gas), 1.79×10⁻² (subcritical gas, read as 1.79 with a damaged exponent), 5.25 (saturated steam, printed as its reciprocal 0.19), 27.6, 33.2, 1000 and 1061 (steam above 10 MPa), 0.196 (liquid), 0.3134 (Reynolds number) and C = 520·√(k·(2/(k+1))^((k+1)/(k−1))) with C = 356 at k = 1.40. The constants are used as printed, so results differ from the exact SI form of P-906 by up to 0.2 %. The viscosity factor ζ comes from a figure and is an input. GB/T 12241 was not read."
+        }
+      ],
+      "related": [
+        "mechanical/P-906",
+        "mechanical/P-901",
+        "mechanical/P-902",
+        "mechanical/P-903"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-907.yaml"
+      },
+      "group": "pressure-relief",
+      "slug": "p-907-gb-safety-valve",
+      "guidance": "Use this to size a safety valve or bursting disc on a pressure vessel designed to Chinese standards, with the equations and constants of GB/T 150.1 Annex B. Pressures are absolute. For ISO 4126 use P-906, for API 520 use P-901 to P-905.",
+      "updated": "2026-12-15T12:43:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-907-V1"
     },
     {
       "id": "mechanical/P-908",

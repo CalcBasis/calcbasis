@@ -1,0 +1,87 @@
+calculation: mechanical/P-328
+cases:
+  - id: P-328-P1
+    title: Pump discharge range for water
+    kind: published
+    source: "The Engineering ToolBox, 'Water Systems - Maximum Flow Velocities', row pump discharge - 1.5 to 3 m/s (5 to 10 ft/s)."
+    inputs:
+      service: water_pump_discharge
+    expect:
+      no_warnings: true
+      results:
+        velocity_low: {value: 1.5, unit: m/s, rel_tol: 1.0e-12}
+        velocity_high: {value: 3.0, unit: m/s, rel_tol: 1.0e-12}
+  - id: P-328-P2
+    title: Superheated steam range
+    kind: published
+    source: "The Engineering ToolBox, 'Recommended Velocities in Steam Systems' - superheated steam 35 to 100 m/s."
+    inputs:
+      service: superheated_steam
+    expect:
+      no_warnings: true
+      results:
+        velocity_low: {value: 35, unit: m/s, rel_tol: 1.0e-12}
+        velocity_high: {value: 100, unit: m/s, rel_tol: 1.0e-12}
+  - id: P-328-V1
+    title: Diameter range for 100 m³/h on pump discharge
+    kind: hand_calculation
+    source: >-
+      Q = 100/3600 = 0.027778 m³/s. At 3 m/s d = √(4 x 0.027778/(π x 3)) = 108.58 mm; at 1.5 m/s
+      d = 153.55 mm.
+    inputs:
+      service: water_pump_discharge
+      volume_flow: {value: 100, unit: "m**3/h"}
+    expect:
+      no_warnings: true
+      results:
+        diameter_min: {value: 108.58, unit: mm, rel_tol: 1.0e-4}
+        diameter_max: {value: 153.55, unit: mm, rel_tol: 1.0e-4}
+  - id: P-328-V2
+    title: DN 100 pipe on pump suction is too small
+    kind: hand_calculation
+    source: >-
+      100 m³/h in a 102.3 mm bore - v = 4 x 0.027778/(π x 0.1023²) = 3.380 m/s, above the 2.4 m/s upper value
+      for pump suction, so the warning is raised.
+    inputs:
+      service: water_pump_suction
+      volume_flow: {value: 100, unit: "m**3/h"}
+      inside_diameter: {value: 102.3, unit: mm}
+    expect:
+      warnings: [above_recommended_velocity]
+      results:
+        velocity: {value: 3.380, unit: m/s, rel_tol: 1.0e-3}
+  - id: P-328-B1
+    title: Service with a single typical value
+    kind: boundary
+    source: >-
+      Natural gas is listed with one value, 30 m/s. 3000 m³/h (actual) needs at least √(4 x 0.83333/(π x 30)) =
+      188.06 mm; a 202.7 mm bore runs at 25.82 m/s. No lower velocity or largest diameter is returned.
+    inputs:
+      service: natural_gas
+      volume_flow: {value: 3000, unit: "m**3/h"}
+      inside_diameter: {value: 202.7, unit: mm}
+    expect:
+      warnings: [single_value]
+      results:
+        velocity_high: {value: 30, unit: m/s, rel_tol: 1.0e-12}
+        diameter_min: {value: 188.06, unit: mm, rel_tol: 1.0e-4}
+        velocity: {value: 25.82, unit: m/s, rel_tol: 1.0e-3}
+  - id: P-328-B2
+    title: Oversized condensate line
+    kind: boundary
+    source: "10 m³/h in an 80 mm bore - v = 0.5526 m/s, below the 1.0 m/s lower value for condensate."
+    inputs:
+      service: condensate
+      volume_flow: {value: 10, unit: "m**3/h"}
+      inside_diameter: {value: 80, unit: mm}
+    expect:
+      warnings: [below_recommended_velocity]
+      results:
+        velocity: {value: 0.5526, unit: m/s, rel_tol: 1.0e-3}
+  - id: P-328-R1
+    title: Unknown service
+    kind: reject
+    source: "Slurry is not in the list."
+    inputs:
+      service: slurry
+    expect_error: invalid_value
