@@ -22,6 +22,11 @@ GROUPS = {
         "description": "Weld geometry, static strength of fillet and butt welds, weld groups, fatigue, and "
         "welding procedure quantities.",
     },
+    "pipe-data": {
+        "name": "Pipe data and fluid properties",
+        "description": "Pipe dimensions by size and schedule, section properties and weights, wall roughness, "
+        "and the fluid properties that piping calculations start from.",
+    },
 }
 
 # Symbols whose plain-text form does not follow the base_subscript pattern.
@@ -1177,6 +1182,89 @@ CALCULATIONS = {
         ),
     },
 }
+
+PIPING = {
+    "mechanical/P-101": {
+        "group": "pipe-data",
+        "slug": "p-101-steel-pipe-dimensions",
+        "guidance": (
+            "Use this to turn a nominal size and schedule (NPS 4 schedule 40, DN 300 XS) into the outside "
+            "diameter, wall thickness, bore and mass of carbon or alloy steel pipe. For stainless schedules "
+            "5S to 80S use mechanical/P-102. The wall is nominal: subtract the mill under-tolerance and "
+            "corrosion allowance before a pressure or stress check."
+        ),
+        "formulas_latex": [
+            r"\text{look-up of } D,\ t \text{ by nominal size and schedule}",
+            r"d = D - 2t",
+            r"m = \pi\,(D - t)\,t\,\rho",
+        ],
+    },
+    "mechanical/P-102": {
+        "group": "pipe-data",
+        "slug": "p-102-stainless-pipe-dimensions",
+        "guidance": (
+            "Use this for stainless steel pipe ordered by schedule 5S, 10S, 40S or 80S. It returns the same "
+            "quantities as mechanical/P-101; the mass uses the density you give, by default that of austenitic "
+            "grades. Schedules without the S suffix are in mechanical/P-101."
+        ),
+        "formulas_latex": [
+            r"\text{look-up of } D,\ t \text{ by nominal size and schedule}",
+            r"d = D - 2t",
+            r"m = \pi\,(D - t)\,t\,\rho",
+        ],
+    },
+    "mechanical/P-105": {
+        "group": "pipe-data",
+        "slug": "p-105-pipe-section-properties",
+        "guidance": (
+            "Use this when a span, support load or stress check needs the section modulus, moment of inertia "
+            "or weight per metre of a pipe. Give the fluid density to include the contents and the insulation "
+            "thickness and density to include insulation. Take the diameter and wall from mechanical/P-101 or "
+            "P-102 when you only know the nominal size."
+        ),
+        "formulas_latex": [
+            r"d = D - 2t",
+            r"A_f = \frac{\pi d^2}{4}",
+            r"A_m = \frac{\pi\,(D^2 - d^2)}{4}",
+            r"I = \frac{\pi\,(D^4 - d^4)}{64}",
+            r"Z = \frac{2I}{D}",
+            r"r = \sqrt{I / A_m}",
+            r"m = \rho_p A_m + \rho_f A_f + \rho_i\,\frac{\pi}{4}\left[(D + 2t_i)^2 - D^2\right]",
+            r"w = m\,g",
+        ],
+    },
+    "mechanical/P-106": {
+        "group": "pipe-data",
+        "slug": "p-106-pipe-roughness",
+        "guidance": (
+            "Use this to pick the absolute roughness for a friction factor calculation. Name the material; "
+            "there is no default. The values are for new pipe, so raise them for old or corroded lines. For a "
+            "material published as a range the upper end is returned, with the lower end as an intermediate."
+        ),
+        "formulas_latex": [
+            r"\text{look-up of } \varepsilon \text{ by material}",
+            r"\varepsilon/d = \frac{\varepsilon}{d}",
+        ],
+    },
+    "mechanical/P-122": {
+        "group": "pipe-data",
+        "slug": "p-122-water-properties",
+        "guidance": (
+            "Use this to get the density and viscosity of water for a pressure-drop calculation, or its vapour "
+            "pressure for an NPSH check, at a temperature from 0 to 150 °C. It is for liquid water near "
+            "atmospheric or saturation pressure; it does not cover steam, sea water or glycol mixtures."
+        ),
+        "formulas_latex": [
+            r"\rho = \frac{a_0 + a_1 t + a_2 t^2 + a_3 t^3 + a_4 t^4 + a_5 t^5}{1 + b\,t}",
+            r"\log_{10}\frac{\mu}{\mu_{20}} = \frac{20 - t}{t + 96}\left[1.2378 - 1.303\times10^{-3}(20 - t) + "
+            r"3.06\times10^{-6}(20 - t)^2 + 2.55\times10^{-8}(20 - t)^3\right]",
+            r"\nu = \frac{\mu}{\rho}",
+            r"p_v = \left[\frac{2C}{-B + \sqrt{B^2 - 4AC}}\right]^4\ \text{MPa}",
+        ],
+    },
+}
+
+CALCULATIONS.update(PIPING)
 
 for _entry in CALCULATIONS.values():
     _entry["symbols_latex"] = SYMBOLS

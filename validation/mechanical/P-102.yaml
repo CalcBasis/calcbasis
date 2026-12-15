@@ -1,0 +1,54 @@
+calculation: mechanical/P-102
+cases:
+  - id: P-102-P1
+    title: DN 50 schedule 10S
+    kind: published
+    source: >-
+      ASME B36.19M dimensions as reproduced in the Wikipedia article "Nominal Pipe Size": NPS 2 has outside
+      diameter 2.375 in (60.33 mm) and schedule 10S wall 0.109 in (2.77 mm). Inside diameter by hand:
+      2.375 - 0.218 = 2.157 in.
+    inputs:
+      nominal_size: "DN50"
+      schedule: "10S"
+    expect:
+      warnings: [nominal_wall, thin_wall_no_threads]
+      results:
+        outside_diameter: {value: 2.375, unit: inch, rel_tol: 1.0e-9}
+        wall_thickness: {value: 0.109, unit: inch, rel_tol: 1.0e-9}
+        inside_diameter: {value: 2.157, unit: inch, rel_tol: 1.0e-9}
+        dn: {value: 50, unit: "1", rel_tol: 1.0e-12}
+  - id: P-102-V1
+    title: NPS 8 schedule 10S, mass with the default density
+    kind: hand_calculation
+    source: >-
+      8.625 in = 219.075 mm outside, 0.148 in = 3.7592 mm wall, inside 211.5566 mm. Mass
+      pi x (219.075 - 3.7592) x 3.7592 x 8000e-6 = 20.3428 kg/m.
+    inputs:
+      nominal_size: "8"
+      schedule: "10S"
+    expect:
+      results:
+        outside_diameter: {value: 219.075, unit: mm, rel_tol: 1.0e-9}
+        wall_thickness: {value: 3.7592, unit: mm, rel_tol: 1.0e-9}
+        inside_diameter: {value: 211.5566, unit: mm, rel_tol: 1.0e-9}
+        mass_per_length: {value: 20.3428, unit: kg/m, rel_tol: 1.0e-5}
+  - id: P-102-V2
+    title: Largest size that has schedule 80S in the table
+    kind: boundary
+    source: "NPS 12 schedule 80S: 323.85 mm outside, 0.500 in = 12.7 mm wall, inside 298.45 mm."
+    inputs:
+      nominal_size: "12"
+      schedule: "80S"
+      density: {value: 7800, unit: kg/m**3}
+    expect:
+      results:
+        outside_diameter: {value: 323.85, unit: mm, rel_tol: 1.0e-9}
+        wall_thickness: {value: 12.7, unit: mm, rel_tol: 1.0e-9}
+        inside_diameter: {value: 298.45, unit: mm, rel_tol: 1.0e-9}
+  - id: P-102-V3
+    title: Schedule 40S above NPS 12 is refused
+    kind: reject
+    inputs:
+      nominal_size: "14"
+      schedule: "40S"
+    expect_error: out_of_scope

@@ -1,0 +1,83 @@
+calculation: mechanical/P-122
+cases:
+  - id: P-122-P1
+    title: Vapour pressure at 300 K, the verification value of IAPWS-IF97
+    kind: published
+    source: >-
+      IAPWS-IF97 release, computer-program verification table for the saturation-pressure equation:
+      p_s(300 K) = 0.353658941e-2 MPa. 300 K is 26.85 °C.
+    inputs:
+      temperature: {value: 26.85, unit: degC}
+    expect:
+      results:
+        vapour_pressure: {value: 3.53658941, unit: kPa, rel_tol: 1.0e-8}
+  - id: P-122-P2
+    title: Water at 20 °C
+    kind: published
+    source: >-
+      Reference values for water at 20 °C and 1 atm: density 998.204 kg/m³ (Kell 1975, IPTS-68 scale; 998.207
+      on ITS-90), viscosity 1.002 mPa·s (the reference value at 20 °C), vapour pressure 2.339 kPa
+      (IAPWS-IF97 steam tables). Kinematic viscosity by hand: 1.002 / 998.204 x 1000 = 1.00380 mm²/s.
+    inputs:
+      temperature: {value: 20, unit: degC}
+    expect:
+      results:
+        density: {value: 998.204, unit: kg/m**3, rel_tol: 5.0e-6}
+        dynamic_viscosity: {value: 1.002, unit: mPa*s, rel_tol: 1.0e-9}
+        kinematic_viscosity: {value: 1.00380, unit: mm**2/s, rel_tol: 1.0e-5}
+        vapour_pressure: {value: 2.339, unit: kPa, rel_tol: 2.0e-4}
+  - id: P-122-P3
+    title: Water at 100 °C
+    kind: published
+    source: >-
+      Steam-table values at 100 °C: saturation pressure 101.42 kPa, liquid density 958.35 kg/m³ at saturation
+      (958.37 at 1 atm by Kell), viscosity 0.2818 mPa·s (IAPWS). The correlations here are within 0.02 % for
+      density and 0.15 % for viscosity of those values.
+    inputs:
+      temperature: {value: 100, unit: degC}
+    expect:
+      warnings: [above_boiling_point]
+      results:
+        density: {value: 958.35, unit: kg/m**3, rel_tol: 5.0e-5}
+        dynamic_viscosity: {value: 0.2818, unit: mPa*s, rel_tol: 2.0e-3}
+        vapour_pressure: {value: 101.42, unit: kPa, rel_tol: 1.0e-4}
+  - id: P-122-V1
+    title: Lower end of the range, 0 °C
+    kind: boundary
+    source: >-
+      Reference values at 0 °C: density 999.84 kg/m³, viscosity 1.792 mPa·s, vapour pressure 0.6112 kPa
+      (steam tables at the ice point).
+    inputs:
+      temperature: {value: 0, unit: degC}
+    expect:
+      results:
+        density: {value: 999.84, unit: kg/m**3, rel_tol: 1.0e-5}
+        dynamic_viscosity: {value: 1.792, unit: mPa*s, rel_tol: 1.0e-3}
+        vapour_pressure: {value: 0.6112, unit: kPa, rel_tol: 3.0e-4}
+  - id: P-122-V2
+    title: Upper end of the range, 150 °C
+    kind: boundary
+    source: >-
+      Steam-table values at 150 °C: saturation pressure 476.1 kPa, saturated liquid density 917.0 kg/m³,
+      viscosity 0.1825 mPa·s. The 1 atm density correlation is 0.02 % below the saturated value here and the
+      viscosity correlation 0.4 % below.
+    inputs:
+      temperature: {value: 150, unit: degC}
+    expect:
+      warnings: [above_boiling_point]
+      results:
+        density: {value: 917.0, unit: kg/m**3, rel_tol: 3.0e-4}
+        dynamic_viscosity: {value: 0.1825, unit: mPa*s, rel_tol: 5.0e-3}
+        vapour_pressure: {value: 476.1, unit: kPa, rel_tol: 1.0e-4}
+  - id: P-122-V3
+    title: Temperature above the range is refused
+    kind: reject
+    inputs:
+      temperature: {value: 200, unit: degC}
+    expect_error: out_of_scope
+  - id: P-122-V4
+    title: A temperature without a unit is refused
+    kind: reject
+    inputs:
+      temperature: 20
+    expect_error: missing_unit
