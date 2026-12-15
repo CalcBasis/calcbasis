@@ -107,6 +107,11 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "Z_Papay": r"Z_\mathrm{Papay}",
+    "p_pr": r"p_{pr}",
+    "T_pr": r"T_{pr}",
+    "p_pc": r"p_{pc}",
+    "T_pc": r"T_{pc}",
     "ΔT_sh": r"\Delta T_{sh}",
     "ṁ_s": r"\dot{m}_s",
     "ṁ_c": r"\dot{m}_c",
@@ -2306,6 +2311,45 @@ PIPING = {
             r"Q = Q_n\,\frac{p_n}{p}\,\frac{T}{T_n}\,\frac{Z}{Z_n}",
         ],
     },
+    "mechanical/P-402": {
+        "group": "gas-steam-flow",
+        "slug": "p-402-gas-compressibility-factor",
+        "guidance": (
+            "Use this for the compressibility factor Z of natural gas or another light hydrocarbon gas, to feed "
+            "density, flow and pressure-drop calculations (P-401, P-405, P-409). Give the gas gravity, or the "
+            "pseudo-critical pressure and temperature when you have a composition or the gas is sour. Not for "
+            "steam, hydrogen, ammonia or refrigerants."
+        ),
+        "formulas_latex": [
+            r"p_{pr} = \frac{p}{p_{pc}}, \qquad T_{pr} = \frac{T}{T_{pc}}",
+            r"p_{pc} = 756.8 - 131.0\,\gamma_g - 3.6\,\gamma_g^2 \ \text{(psia)}, \qquad "
+            r"T_{pc} = 169.2 + 349.5\,\gamma_g - 74.0\,\gamma_g^2 \ (^\circ\mathrm{R})",
+            r"Z = 1 + \left(A_1 + \frac{A_2}{T_{pr}} + \frac{A_3}{T_{pr}^3} + \frac{A_4}{T_{pr}^4} + "
+            r"\frac{A_5}{T_{pr}^5}\right)\rho_r + \left(A_6 + \frac{A_7}{T_{pr}} + \frac{A_8}{T_{pr}^2}\right)"
+            r"\rho_r^2 - A_9\left(\frac{A_7}{T_{pr}} + \frac{A_8}{T_{pr}^2}\right)\rho_r^5 + A_{10}\left(1 + "
+            r"A_{11}\rho_r^2\right)\frac{\rho_r^2}{T_{pr}^3}\,e^{-A_{11}\rho_r^2}",
+            r"\rho_r = \frac{0.27\,p_{pr}}{Z\,T_{pr}}",
+            r"Z_\mathrm{Papay} = 1 - \frac{3.52\,p_{pr}}{10^{0.9813\,T_{pr}}} + "
+            r"\frac{0.274\,p_{pr}^2}{10^{0.8157\,T_{pr}}}",
+        ],
+    },
+    "mechanical/P-403": {
+        "group": "gas-steam-flow",
+        "slug": "p-403-gas-viscosity",
+        "guidance": (
+            "Use this for the viscosity of a gas when you need a Reynolds number or friction factor. Choose "
+            "sutherland for air and other gases at low pressure, with a reference viscosity and constant from "
+            "your data source; choose lee_gonzalez_eakin for natural gas at pipeline or wellhead pressure."
+        ),
+        "formulas_latex": [
+            r"\mu = \mu_0\left(\frac{T}{T_0}\right)^{1.5}\frac{T_0 + S}{T + S}",
+            r"\mu = 10^{-4}\,K\,\exp\!\left(X\,\rho^{\,Y}\right) \quad (\text{mPa·s};\ T\ \text{in}\ "
+            r"^\circ\mathrm{R},\ \rho\ \text{in g/cm}^3)",
+            r"K = \frac{(9.379 + 0.01607\,M)\,T^{1.5}}{209.2 + 19.26\,M + T}",
+            r"X = 3.448 + \frac{986.4}{T} + 0.01009\,M, \qquad Y = 2.447 - 0.2224\,X",
+            r"\nu = \frac{\mu}{\rho}",
+        ],
+    },
     "mechanical/P-404": {
         "group": "gas-steam-flow",
         "slug": "p-404-speed-of-sound",
@@ -2467,6 +2511,27 @@ PIPING = {
             r"\Gamma^2 = \frac{\Delta p_{go}}{\Delta p_{lo}}",
             r"\phi_{lo}^2 = 1 + (\Gamma^2 - 1)\left(B\,x^{0.875}(1 - x)^{0.875} + x^{1.75}\right)",
             r"\Delta p_f = \phi_{lo}^2\,\Delta p_{lo}",
+        ],
+    },
+    "mechanical/P-407": {
+        "group": "gas-steam-flow",
+        "slug": "p-407-net-expansion-factor",
+        "guidance": (
+            "Use this for a quick estimate of gas flow through a short line, vent or blowdown when you have "
+            "the total resistance coefficient K: it gives the net expansion factor Y, the flow, and whether "
+            "the outlet is sonic. Pressures are absolute. When the friction factor should follow the Reynolds "
+            "number use P-406; for a plain orifice or nozzle use P-408."
+        ),
+        "formulas_latex": [
+            r"\dot{m} = Y\,A\,\sqrt{\frac{2\,\rho_1\,\Delta p}{K}}",
+            r"K = \frac{1 - \mathrm{Ma}_1^2}{k\,\mathrm{Ma}_1^2} - \frac{1 - \mathrm{Ma}_2^2}{k\,\mathrm{Ma}_2^2} "
+            r"+ \frac{k + 1}{2k}\ln\frac{\mathrm{Ma}_1^2\left(2 + (k - 1)\mathrm{Ma}_2^2\right)}"
+            r"{\mathrm{Ma}_2^2\left(2 + (k - 1)\mathrm{Ma}_1^2\right)}",
+            r"\frac{p_2}{p_1} = \frac{\mathrm{Ma}_1}{\mathrm{Ma}_2}\sqrt{\frac{2 + (k - 1)\mathrm{Ma}_1^2}"
+            r"{2 + (k - 1)\mathrm{Ma}_2^2}}",
+            r"Y = \mathrm{Ma}_1\sqrt{\frac{k\,K\,p_1}{2\,\Delta p}}",
+            r"x_s = 1 - \mathrm{Ma}_{1s}\sqrt{\frac{2 + (k - 1)\mathrm{Ma}_{1s}^2}{k + 1}} \quad "
+            r"(\mathrm{Ma}_2 = 1)",
         ],
     },
     "mechanical/P-408": {

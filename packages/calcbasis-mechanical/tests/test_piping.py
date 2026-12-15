@@ -2371,3 +2371,118 @@ def test_p414_friction_override_and_large_drop_warning():
     assert "large_pressure_drop" in {w["code"] for w in long["warnings"]}
     steam = _values(api.run_calculation("mechanical/P-123", {"pressure": "1101.325 kPa"}))
     assert rough["density"] == pytest.approx(1.0 / steam["vapour_specific_volume"], rel=1e-12)
+
+
+def test_p402_tends_to_ideal_gas_and_matches_gravity_route():
+    low = _values(
+        api.run_calculation(
+            "mechanical/P-402",
+            {
+                "pressure": "1 kPa",
+                "temperature": "20 degC",
+                "pseudo_critical_pressure": "4599.2 kPa",
+                "pseudo_critical_temperature": "190.564 K",
+            },
+        )
+    )
+    assert low["compressibility_factor"] == pytest.approx(1.0, abs=1e-4)
+    by_gravity = _values(
+        api.run_calculation(
+            "mechanical/P-402", {"pressure": "8000 kPa", "temperature": "40 degC", "specific_gravity": "0.7"}
+        )
+    )
+    direct = _values(
+        api.run_calculation(
+            "mechanical/P-402",
+            {
+                "pressure": "8000 kPa",
+                "temperature": "40 degC",
+                "pseudo_critical_pressure": f"{by_gravity['pseudo_critical_pressure_used']!r} kPa",
+                "pseudo_critical_temperature": f"{by_gravity['pseudo_critical_temperature_used']!r} K",
+            },
+        )
+    )
+    assert direct["compressibility_factor"] == pytest.approx(by_gravity["compressibility_factor"], rel=1e-12)
+    both = api.run_calculation(
+        "mechanical/P-402",
+        {
+            "pressure": "8000 kPa",
+            "temperature": "40 degC",
+            "specific_gravity": "0.7",
+            "pseudo_critical_pressure": "4600 kPa",
+        },
+    )
+    assert both["error"]["code"] == "invalid_value"
+
+
+def test_p402_dak_satisfies_its_own_equation():
+    from calcbasis_mechanical.piping.p402_gas_compressibility_factor import DAK, dak_z
+
+    a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11 = DAK
+    for t_pr in (1.0, 1.05, 1.3, 2.0, 3.0):
+        for p_pr in (0.2, 1.0, 3.0, 10.0, 30.0):
+            z = dak_z(p_pr, t_pr)
+            rho = 0.27 * p_pr / (z * t_pr)
+            rhs = (
+                1.0
+                + (a1 + a2 / t_pr + a3 / t_pr**3 + a4 / t_pr**4 + a5 / t_pr**5) * rho
+                + (a6 + a7 / t_pr + a8 / t_pr**2) * rho**2
+                - a9 * (a7 / t_pr + a8 / t_pr**2) * rho**5
+                + a10 * (1.0 + a11 * rho**2) * rho**2 / t_pr**3 * math.exp(-a11 * rho**2)
+            )
+            assert z == pytest.approx(rhs, rel=1e-9)
+
+
+def test_p403_sutherland_reference_point_and_kinematic():
+    base = {
+        "method": "sutherland",
+        "reference_viscosity": "0.017894 mPa*s",
+        "reference_temperature": "15 degC",
+        "sutherland_constant": "110.4 K",
+    }
+    at_ref = _values(
+        api.run_calculation("mechanical/P-403", {**base, "temperature": "15 degC", "density": "1.225 kg/m**3"})
+    )
+    assert at_ref["dynamic_viscosity"] == pytest.approx(0.017894, rel=1e-12)
+    assert at_ref["kinematic_viscosity"] == pytest.approx(14.607, rel=1e-4)
+    hot = api.run_calculation("mechanical/P-403", {**base, "temperature": "700 degC"})
+    assert "far_from_reference" in {w["code"] for w in hot["warnings"]}
+    missing = api.run_calculation("mechanical/P-403", {"method": "lee_gonzalez_eakin", "temperature": "60 degC"})
+    assert missing["error"]["code"] == "missing_input"
+
+
+def test_p407_agrees_with_fanno_and_flow_stops_rising_when_choked():
+    base = {
+        "inlet_pressure": "1000 kPa",
+        "resistance_coefficient": "10",
+        "inside_diameter": "52.5 mm",
+        "temperature": "20 degC",
+        "molar_mass": "28.9647 g/mol",
+        "heat_capacity_ratio": "1.4",
+    }
+    flows = [
+        _values(api.run_calculation("mechanical/P-407", {**base, "outlet_pressure": f"{p} kPa"}))["mass_flow"]
+        for p in (900, 700, 500, 300, 214.6, 100, 0)
+    ]
+    assert all(b >= a for a, b in zip(flows, flows[1:], strict=False))
+    assert flows[-1] == pytest.approx(flows[-2], rel=1e-12)
+    assert flows[-3] == pytest.approx(flows[-1], rel=1e-3)
+    # the same line in P-406 with a fixed resistance: K as fittings, a negligible length of smooth pipe
+    fanno = _values(
+        api.run_calculation(
+            "mechanical/P-406",
+            {
+                "inside_diameter": "52.5 mm",
+                "length": "0.000001 m",
+                "roughness": "0 mm",
+                "fittings_k": "10",
+                "inlet_pressure": "1000 kPa",
+                "outlet_pressure": "700 kPa",
+                "temperature": "20 degC",
+                "molar_mass": "28.9647 g/mol",
+                "heat_capacity_ratio": "1.4",
+                "dynamic_viscosity": "0.0182 mPa*s",
+            },
+        )
+    )
+    assert flows[1] == pytest.approx(fanno["mass_flow"], rel=1e-6)

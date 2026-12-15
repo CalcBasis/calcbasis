@@ -1,0 +1,89 @@
+calculation: mechanical/P-403
+cases:
+  - id: P-403-P1
+    title: Air at the tropopause from the sea-level value
+    kind: published
+    source: >-
+      U.S. Standard Atmosphere 1976: dynamic viscosity 1.7894e-5 Pa·s at 288.15 K (sea level) and 1.4216e-5 Pa·s
+      at 216.65 K (11 km), both from Sutherland's law with S = 110.4 K.
+    inputs:
+      temperature: {value: -56.5, unit: degC}
+      method: sutherland
+      reference_viscosity: {value: 0.017894, unit: mPa*s}
+      reference_temperature: {value: 15, unit: degC}
+      sutherland_constant: {value: 110.4, unit: K}
+    expect:
+      no_warnings: true
+      results:
+        dynamic_viscosity: {value: 0.014216, unit: mPa*s, rel_tol: 1.0e-4}
+  - id: P-403-V1
+    title: Air at 100 °C by hand
+    kind: hand_calculation
+    source: >-
+      mu = 0.017894 x (373.15/288.15)^1.5 x (288.15 + 110.4)/(373.15 + 110.4) = 0.017894 x 1.47367 x 0.824217 =
+      0.021734 mPa·s. The standard atmosphere form 1.458e-6 x 373.15^1.5/483.55 gives 2.1734e-5 Pa·s.
+    inputs:
+      temperature: {value: 100, unit: degC}
+      method: sutherland
+      reference_viscosity: {value: 0.017894, unit: mPa*s}
+      reference_temperature: {value: 15, unit: degC}
+      sutherland_constant: {value: 110.4, unit: K}
+    expect:
+      results:
+        dynamic_viscosity: {value: 0.021734, unit: mPa*s, rel_tol: 1.0e-4}
+  - id: P-403-V2
+    title: Methane at 100 °F and 50 kg/m³ with Lee-Gonzalez-Eakin
+    kind: hand_calculation
+    source: >-
+      T = 559.67 °R, M = 16.043. K = (9.379 + 0.25781) x 559.67^1.5/(209.2 + 308.99 + 559.67) = 118.378.
+      X = 3.448 + 986.4/559.67 + 0.16188 = 5.37233. Y = 2.447 - 0.2224 x 5.37233 = 1.25219.
+      mu = 1e-4 x 118.378 x exp(5.37233 x 0.05^1.25219) = 0.011838 x 1.13448 = 0.013430 mPa·s.
+      nu = 0.013430e-3/50 = 2.686e-7 m²/s = 0.2686 mm²/s.
+    inputs:
+      temperature: {value: 100, unit: degF}
+      method: lee_gonzalez_eakin
+      molar_mass: {value: 16.043, unit: g/mol}
+      density: {value: 50, unit: kg/m**3}
+    expect:
+      no_warnings: true
+      results:
+        dynamic_viscosity: {value: 0.013430, unit: mPa*s, rel_tol: 1.0e-4}
+        kinematic_viscosity: {value: 0.2686, unit: mm**2/s, rel_tol: 1.0e-4}
+  - id: P-403-C1
+    title: Natural gas of gravity 0.65 at 2015 psia and 160 °F
+    kind: cross_check
+    source: >-
+      M = 18.83 g/mol, 344.26 K, density 105.6 kg/m³ (6.59 lbm/ft³). An independent script gives K = 125.337,
+      X = 5.22981, Y = 1.28389 and mu = 0.016779 mPa·s.
+    inputs:
+      temperature: {value: 71.11, unit: degC}
+      method: lee_gonzalez_eakin
+      molar_mass: {value: 18.83, unit: g/mol}
+      density: {value: 105.6, unit: kg/m**3}
+    expect:
+      results:
+        dynamic_viscosity: {value: 0.016779, unit: mPa*s, rel_tol: 1.0e-4}
+  - id: P-403-B1
+    title: Lee-Gonzalez-Eakin at vanishing density, below its temperature range
+    kind: boundary
+    source: >-
+      At very low density the exponential tends to 1 and mu = 1e-4 x K. For M = 20 at 20 °C (527.67 °R),
+      K = (9.379 + 0.3214) x 527.67^1.5/(209.2 + 385.2 + 527.67) = 104.788, so mu = 0.010479 mPa·s. 20 °C is
+      below the 38 °C lower end of the data, so outside_data_range is raised.
+    inputs:
+      temperature: {value: 20, unit: degC}
+      method: lee_gonzalez_eakin
+      molar_mass: {value: 20, unit: g/mol}
+      density: {value: 1.0e-6, unit: kg/m**3}
+    expect:
+      warnings: [outside_data_range]
+      results:
+        dynamic_viscosity: {value: 0.010479, unit: mPa*s, rel_tol: 1.0e-4}
+  - id: P-403-R1
+    title: Sutherland without a reference point
+    kind: reject
+    source: "No table of Sutherland constants is built in; the reference viscosity, temperature and constant are required."
+    inputs:
+      temperature: {value: 100, unit: degC}
+      method: sutherland
+    expect_error: missing_input

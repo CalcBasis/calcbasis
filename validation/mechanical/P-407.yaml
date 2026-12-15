@@ -1,0 +1,104 @@
+calculation: mechanical/P-407
+cases:
+  - id: P-407-V1
+    title: Air from 1000 kPa through K = 10 to 700 kPa
+    kind: hand_calculation
+    source: >-
+      k = 1.4, K = 10, p_2/p_1 = 0.7. Solving the two Fanno relations gives Ma_1 = 0.184765 and Ma_2 = 0.263036
+      (check: Fanno parameter 18.6436 at Ma_1 minus 8.6436 at Ma_2 = 10; p_2/p_1 = (0.184765/0.263036) x
+      sqrt(2.013655/2.027675) = 0.7000). Y = 0.184765 x sqrt(1.4 x 10 x 1000/(2 x 300)) = 0.184765 x 4.83046 =
+      0.89250. rho_1 = 1,000,000 x 0.0289647/(8.314463 x 293.15) = 11.8835 kg/m³. A = 0.00216475 m².
+      m = 0.89250 x 0.00216475 x sqrt(2 x 11.8835 x 300,000/10) = 0.0019320 x 844.40 = 1.6314 kg/s. The same
+      numbers come from an independent script using a library root finder.
+    inputs:
+      inlet_pressure: {value: 1000, unit: kPa}
+      outlet_pressure: {value: 700, unit: kPa}
+      resistance_coefficient: 10
+      inside_diameter: {value: 52.5, unit: mm}
+      temperature: {value: 20, unit: degC}
+      molar_mass: {value: 28.9647, unit: g/mol}
+      heat_capacity_ratio: 1.4
+    expect:
+      no_warnings: true
+      results:
+        expansion_factor: {value: 0.89250, unit: "1", rel_tol: 1.0e-5}
+        mass_flow: {value: 1.63142, unit: kg/s, rel_tol: 1.0e-5}
+        inlet_density: {value: 11.8835, unit: kg/m**3, rel_tol: 1.0e-5}
+        inlet_mach: {value: 0.184765, unit: "1", rel_tol: 1.0e-5}
+        flow_is_choked: {value: 0, unit: "1", abs_tol: 1.0e-12}
+  - id: P-407-C1
+    title: Sonic limit for K = 10 and k = 1.4 against the usual tabulated values
+    kind: cross_check
+    source: >-
+      Discharge to atmosphere from 1000 kPa through K = 10. The Fanno solution gives a limiting Δp/p_1 of
+      0.78533 and Y = 0.69826, so the flow is choked and uses a drop of 785.33 kPa: m = 0.69826 x 0.00216475 x
+      sqrt(2 x 11.8835 x 785,331/10) = 2.0651 kg/s. The limiting factors tabulated in Crane TP-410 for k = 1.4
+      and K = 10 are, as remembered and not checked against the publication, 0.784 and 0.695; the tolerance on
+      those two outputs is set to cover that comparison.
+    inputs:
+      inlet_pressure: {value: 1000, unit: kPa}
+      outlet_pressure: {value: 101.325, unit: kPa}
+      resistance_coefficient: 10
+      inside_diameter: {value: 52.5, unit: mm}
+      temperature: {value: 20, unit: degC}
+      molar_mass: {value: 28.9647, unit: g/mol}
+      heat_capacity_ratio: 1.4
+    expect:
+      warnings: [choked_flow]
+      results:
+        sonic_pressure_drop_ratio: {value: 0.784, unit: "1", rel_tol: 5.0e-3}
+        sonic_expansion_factor: {value: 0.695, unit: "1", rel_tol: 1.0e-2}
+        mass_flow: {value: 2.06510, unit: kg/s, rel_tol: 1.0e-5}
+        pressure_drop_used: {value: 785.332, unit: kPa, rel_tol: 1.0e-5}
+        flow_is_choked: {value: 1, unit: "1", abs_tol: 1.0e-12}
+  - id: P-407-B1
+    title: Small pressure drop, Y close to 1
+    kind: boundary
+    source: >-
+      With a drop of 1 % of the inlet pressure the gas barely expands: Ma_1 = 0.0376641, Y = 0.0376641 x
+      sqrt(1.4 x 10 x 1000/(2 x 10)) = 0.99650, and m = 0.99650 x 0.00216475 x sqrt(2 x 11.8835 x 10,000/10) =
+      0.33256 kg/s. The incompressible formula (Y = 1) gives 0.33373 kg/s.
+    inputs:
+      inlet_pressure: {value: 1000, unit: kPa}
+      outlet_pressure: {value: 990, unit: kPa}
+      resistance_coefficient: 10
+      inside_diameter: {value: 52.5, unit: mm}
+      temperature: {value: 20, unit: degC}
+      molar_mass: {value: 28.9647, unit: g/mol}
+      heat_capacity_ratio: 1.4
+    expect:
+      results:
+        expansion_factor: {value: 0.99650, unit: "1", rel_tol: 1.0e-5}
+        mass_flow: {value: 0.332562, unit: kg/s, rel_tol: 1.0e-5}
+  - id: P-407-B2
+    title: Discharge to vacuum through the smallest tabulated resistance
+    kind: boundary
+    source: >-
+      K = 1.2, k = 1.4, outlet at zero absolute pressure: the flow is choked at Δp/p_1 = 0.54710 with
+      Y = 0.60079 (independent script). The Crane values for K = 1.2, as remembered, are 0.552 and 0.588.
+    inputs:
+      inlet_pressure: {value: 1000, unit: kPa}
+      outlet_pressure: {value: 0, unit: kPa}
+      resistance_coefficient: 1.2
+      inside_diameter: {value: 52.5, unit: mm}
+      temperature: {value: 20, unit: degC}
+      molar_mass: {value: 28.9647, unit: g/mol}
+      heat_capacity_ratio: 1.4
+    expect:
+      warnings: [choked_flow]
+      results:
+        sonic_pressure_drop_ratio: {value: 0.547099, unit: "1", rel_tol: 1.0e-5}
+        sonic_expansion_factor: {value: 0.600791, unit: "1", rel_tol: 1.0e-5}
+  - id: P-407-R1
+    title: Outlet pressure above the inlet pressure
+    kind: reject
+    source: "There is no flow in the stated direction."
+    inputs:
+      inlet_pressure: {value: 500, unit: kPa}
+      outlet_pressure: {value: 600, unit: kPa}
+      resistance_coefficient: 10
+      inside_diameter: {value: 52.5, unit: mm}
+      temperature: {value: 20, unit: degC}
+      molar_mass: {value: 28.9647, unit: g/mol}
+      heat_capacity_ratio: 1.4
+    expect_error: invalid_value
