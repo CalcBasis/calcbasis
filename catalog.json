@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 273,
+    "available": 274,
     "hosted": 35,
     "planned": 0
   },
@@ -56716,7 +56716,7 @@
       "group": "pressure-relief",
       "slug": "p-914-relief-outlet-back-pressure",
       "guidance": "Use this to check a relief valve tail pipe: it gives the back pressure the flow builds up at the valve outlet. Enter the valve's rated capacity, not the required load. Above 10 % of set pressure a conventional valve can chatter or lose capacity.",
-      "updated": "2026-12-15T20:48:02+00:00",
+      "updated": "2026-12-15T21:01:19+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -57664,7 +57664,7 @@
       "group": "pressure-relief",
       "slug": "p-918-flare-header-back-pressure",
       "guidance": "Use this to size a flare or vent header for one relief scenario: list the sections from the flare end back to the device, each with the flow it carries. The result is the pressure the device's tail pipe discharges into, and where the Mach number is highest.",
-      "updated": "2026-12-15T20:48:02+00:00",
+      "updated": "2026-12-15T21:01:19+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -57681,6 +57681,292 @@
         }
       ],
       "featured_case": "P-918-V1"
+    },
+    {
+      "id": "mechanical/P-919",
+      "name": "Flare radiation and stack height (point source)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Thermal radiation from an elevated flare at a point on the ground or on a platform by the simple point-source method of API 521, or the stack height needed to keep it at an allowable level, with the flame centre displaced from the tip by the flame length and the wind.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass_flow",
+          "description": "Flow of gas burned in the governing relief scenario.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "lower_heating_value",
+          "description": "Lower (net) heating value of the gas, per unit mass.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "LHV",
+          "unit": "MJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 5.0,
+            "soft_max": 125.0,
+            "unit": "MJ/kg",
+            "reason": "Hydrocarbons lie near 45 to 50 MJ/kg, hydrogen at 120 MJ/kg; much lower values mean a stream diluted with inerts, which may not sustain a flame."
+          },
+          "symbol_latex": "\\mathrm{LHV}"
+        },
+        {
+          "name": "radiant_fraction",
+          "description": "Fraction of the heat release that leaves the flame as radiation. Depends on the gas, the tip and the exit velocity; take it from the flare maker or the project basis. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "soft_min": 0.1,
+            "soft_max": 0.4,
+            "unit": "1",
+            "reason": "Published values run from about 0.15 for hydrogen and methane to 0.3 or more for heavier hydrocarbons."
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "transmissivity",
+          "description": "Fraction of the radiation that passes through the atmosphere to the receiver. 1 neglects absorption and is conservative; lower values come from the humidity relation of the standard. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "soft_min": 0.6,
+            "unit": "1",
+            "reason": "Absorption by humid air over flare distances rarely removes more than a third."
+          },
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "flame_centre_horizontal_offset",
+          "description": "Horizontal distance from the flare tip to the flame centre, towards the receiver (downwind). Half the horizontal wind deflection of the flame; 0 in still air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_c",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "x_{c}"
+        },
+        {
+          "name": "flame_centre_vertical_offset",
+          "description": "Height of the flame centre above the flare tip. Half the vertical extent of the flame: half the flame length in still air, less in wind.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_c",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "y_{c}"
+        },
+        {
+          "name": "distance",
+          "description": "Horizontal distance from the stack axis to the receiver.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "receiver_elevation",
+          "description": "Height of the receiver above the stack base.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_r",
+          "unit": "m",
+          "default": {
+            "value": 0.0,
+            "reason": "a person or equipment at grade, level with the stack base; give the height for a platform or a neighbouring structure",
+            "unit": "m"
+          },
+          "symbol_latex": "h_{r}"
+        },
+        {
+          "name": "allowable_radiation",
+          "description": "Radiation level permitted at the receiver, from the flare alone unless solar radiation has been deducted. Give this to get the stack height.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "kW/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 1.0,
+            "soft_max": 16.0,
+            "unit": "kW/m**2",
+            "reason": "Design levels for personnel and equipment exposure lie within this range."
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "stack_height",
+          "description": "Height of the flare tip above the stack base. Give this to get the radiation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stack_height",
+          "description": "Smallest tip height that keeps the receiver at the allowable level.",
+          "unit": "m",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "radiation",
+          "description": "Radiation at the receiver.",
+          "unit": "kW/m**2",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "radiation_below_flame",
+          "description": "Radiation at receiver elevation directly below the flame centre, the highest at that level.",
+          "unit": "kW/m**2",
+          "symbol": "K_max",
+          "symbol_latex": "K_{\\max}"
+        },
+        {
+          "name": "flame_centre_distance",
+          "description": "Distance from the flame centre to the receiver.",
+          "unit": "m",
+          "symbol": "D",
+          "symbol_latex": "D"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "heat_release",
+          "description": "Heat released by the flame.",
+          "unit": "MW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Q = W·LHV",
+          "latex": "Q = W\\cdot LHV"
+        },
+        {
+          "text": "D = √(τ·F·Q/(4·π·K))",
+          "latex": "D = \\sqrt{\\frac{\\tau F Q}{4\\pi K}}"
+        },
+        {
+          "text": "D² = (R − x_c)² + (H + y_c − h_r)²",
+          "latex": "D^2 = (R - x_c)^2 + (H + y_c - h_r)^2"
+        },
+        {
+          "text": "K = τ·F·Q/(4·π·D²)",
+          "latex": "K = \\frac{\\tau F Q}{4\\pi D^2}"
+        },
+        {
+          "text": "K_max = τ·F·Q/(4·π·(H + y_c − h_r)²)",
+          "latex": "K_{\\max} = \\frac{\\tau F Q}{4\\pi\\,(H + y_c - h_r)^2}"
+        }
+      ],
+      "assumptions": [
+        "All radiation leaves one point at the flame centre and spreads equally in all directions.",
+        "The receiver faces the flame squarely, and lies in the vertical plane through the stack and the wind direction, on the downwind side.",
+        "The flame length and its deflection by the wind have been found beforehand."
+      ],
+      "limitations": [
+        "A point source overstates radiation close to the flame, within about one flame length; flare makers use multi-point or proprietary models there.",
+        "Solar radiation is not added; whether the allowable level includes it is a project decision.",
+        "Stack height is often governed by dispersion of unburned gas or by flame-out, not by radiation.",
+        "Ground flares, enclosed flares and multi-tip staged flares are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 521 (and API RP 521 since 1969): flare radiation by the simple point-source method",
+          "license_status": "method_cited",
+          "note": "D = √(τ·F·Q/(4·π·K)), with all radiation taken to leave one point at the flame centre. The standard itself was not read. The equation and the 1969 radiant fractions (0.16 to 0.20 for methane, 0.30 for heavier gases) were checked against the review 'Heat Radiation from Flares' published by Alberta Environment (open.alberta.ca), which reproduces them. The flame length and the wind deflection come from figures of the standard and are inputs here, as are the radiant fraction and the transmissivity."
+        },
+        {
+          "title": "Geometry of the flame centre, the stack and a receiver on the downwind side",
+          "license_status": "own_derivation",
+          "note": "D² = (R − x_c)² + (H + y_c − h_r)², with x_c and y_c the horizontal and vertical offsets of the flame centre from the flare tip. The standard places the centre at half the wind deflections of the flame, x_c = ½·ΣΔx and y_c = ½·ΣΔy; in still air x_c = 0 and y_c is half the flame length."
+        }
+      ],
+      "related": [
+        "mechanical/P-918",
+        "mechanical/P-909",
+        "mechanical/P-901"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-919.yaml"
+      },
+      "group": "pressure-relief",
+      "slug": "p-919-flare-radiation-stack-height",
+      "guidance": "Use this for a first estimate of flare stack height or of the radiation at a given spot. Take the flame length and wind deflection from the standard's figures or the flare maker first. Near the flame the point-source method is too severe; ask the maker for a detailed model.",
+      "updated": "2026-12-15T21:03:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 131,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/131"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-919-V1"
     },
     {
       "id": "mechanical/W-01",

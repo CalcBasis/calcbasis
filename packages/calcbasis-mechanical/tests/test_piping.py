@@ -3730,3 +3730,43 @@ def test_p918_larger_header_lowers_the_back_pressure():
         api.run_calculation("mechanical/P-918", {**gas, "outlet_pressure": "130 kPa", "sections": large})
     )["upstream_pressure"]
     assert p_large < p_small
+
+
+def _p919_base():
+    return {
+        "mass_flow": "45360 kg/h",
+        "lower_heating_value": "50 MJ/kg",
+        "radiant_fraction": "0.3",
+        "transmissivity": "0.85",
+        "flame_centre_horizontal_offset": "10 m",
+        "flame_centre_vertical_offset": "20 m",
+        "distance": "40 m",
+        "receiver_elevation": "2 m",
+    }
+
+
+def test_p919_stack_height_and_radiation_are_inverse():
+    height = _values(api.run_calculation("mechanical/P-919", {**_p919_base(), "allowable_radiation": "4.73 kW/m**2"}))[
+        "stack_height"
+    ]
+    back = _values(api.run_calculation("mechanical/P-919", {**_p919_base(), "stack_height": f"{height!r} m"}))
+    assert back["radiation"] == pytest.approx(4.73, rel=1e-10)
+    assert back["radiation_below_flame"] > back["radiation"]
+
+
+def test_p919_needs_exactly_one_of_radiation_and_height():
+    neither = api.run_calculation("mechanical/P-919", _p919_base())
+    assert neither["status"] == "error" and neither["error"]["code"] == "missing_input"
+
+
+def test_p919_radiation_scales_with_flow_and_inverse_square():
+    near = _values(
+        api.run_calculation("mechanical/P-919", {**_p919_base(), "distance": "10 m", "stack_height": "38 m"})
+    )
+    far = _values(
+        api.run_calculation(
+            "mechanical/P-919", {**_p919_base(), "distance": "10 m", "stack_height": "94 m", "mass_flow": "90720 kg/h"}
+        )
+    )
+    assert near["flame_centre_distance"] == pytest.approx(56.0, rel=1e-12)
+    assert far["radiation"] == pytest.approx(near["radiation"] * 2.0 / 4.0, rel=1e-12)

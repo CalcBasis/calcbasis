@@ -4852,6 +4852,22 @@ PIPING = {
             r"F_d = DLF\cdot F",
         ],
     },
+    "mechanical/P-919": {
+        "group": "pressure-relief",
+        "slug": "p-919-flare-radiation-stack-height",
+        "guidance": (
+            "Use this for a first estimate of flare stack height or of the radiation at a given spot. Take "
+            "the flame length and wind deflection from the standard's figures or the flare maker first. Near "
+            "the flame the point-source method is too severe; ask the maker for a detailed model."
+        ),
+        "formulas_latex": [
+            r"Q = W\cdot LHV",
+            r"D = \sqrt{\frac{\tau F Q}{4\pi K}}",
+            r"D^2 = (R - x_c)^2 + (H + y_c - h_r)^2",
+            r"K = \frac{\tau F Q}{4\pi D^2}",
+            r"K_{\max} = \frac{\tau F Q}{4\pi\,(H + y_c - h_r)^2}",
+        ],
+    },
     "mechanical/P-918": {
         "group": "pressure-relief",
         "slug": "p-918-flare-header-back-pressure",
