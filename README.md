@@ -14,8 +14,8 @@ just hand an agent a formula. Every calculation
 > Results are for reference only and must be reviewed by a qualified engineer.
 > CalcBasis provides no engineering certification or sign-off.
 
-Status: early development (milestones M0–M1). Calculations are implemented and verified against
-cases, but have not yet been reviewed by an independent engineer.
+Status: early development. Calculations are implemented and verified against reproducible cases. Checking is
+done in the open: if a result looks wrong, report it with the `report_issue` tool or a GitHub issue.
 
 ## What is in this repository
 

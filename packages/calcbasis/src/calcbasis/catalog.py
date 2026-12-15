@@ -350,7 +350,11 @@ def render_markdown(catalog: dict) -> str:
             if entry["related"]:
                 lines += ["", "Related: " + ", ".join(f"`{r}`" for r in entry["related"])]
             continue
-        review = "reviewed by an engineer" if entry["review_status"] == "reviewed" else "engineering review pending"
+        review = (
+            "independently reviewed"
+            if entry["review_status"] == "reviewed"
+            else "verified by test cases, open to community checking"
+        )
         lines += [
             f"Tier `{entry['tier']}` · version {entry['version']} · {review}",
             "",
