@@ -1,0 +1,89 @@
+calculation: mechanical/P-226
+cases:
+  - id: P-226-V1
+    title: Flat gasket 330/290 mm, b_0 = 10 mm, m = 3, y = 69 MPa at 2 MPa
+    kind: hand_calculation
+    source: >-
+      b_0 exceeds 6.35 mm, so b = 12.7 x √(10/25.4) = 7.9687 mm and G = 330 - 2 x 7.9687 = 314.063 mm.
+      H = π/4 x 314.063² x 2 = 154 936 N; H_p = 2 x 7.9687 x π x 314.063 x 3 x 2 = 94 348 N; W_m1 = 249.28 kN.
+      W_m2 = π x 7.9687 x 314.063 x 69 = 542.50 kN. With 172 MPa in both conditions the bolt areas are 1449.3
+      and 3154.1 mm²; seating governs.
+    inputs:
+      gasket_contact_outside_diameter: {value: 330, unit: mm}
+      gasket_contact_inside_diameter: {value: 290, unit: mm}
+      basic_seating_width: {value: 10, unit: mm}
+      gasket_factor: {value: 3}
+      seating_stress: {value: 69, unit: MPa}
+      design_pressure: {value: 2, unit: MPa}
+      bolt_stress_operating: {value: 172, unit: MPa}
+      bolt_stress_ambient: {value: 172, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        effective_width: {value: 7.9686887, unit: mm, rel_tol: 1.0e-6}
+        reaction_diameter: {value: 314.06262, unit: mm, rel_tol: 1.0e-6}
+        hydrostatic_end_force: {value: 154.93602, unit: kN, rel_tol: 1.0e-6}
+        gasket_compression_load: {value: 94.348334, unit: kN, rel_tol: 1.0e-6}
+        operating_bolt_load: {value: 249.28435, unit: kN, rel_tol: 1.0e-6}
+        seating_bolt_load: {value: 542.50292, unit: kN, rel_tol: 1.0e-6}
+        required_bolt_area: {value: 3154.0867, unit: mm**2, rel_tol: 1.0e-6}
+        bolt_area_operating: {value: 1449.3276, unit: mm**2, rel_tol: 1.0e-6}
+  - id: P-226-V2
+    title: Narrow gasket 330/320 mm, b_0 = 2.5 mm
+    kind: hand_calculation
+    source: >-
+      b_0 is below 6.35 mm, so b = 2.5 mm and G is the mean diameter 325 mm. H = π/4 x 325² x 2 = 165 915 N;
+      H_p = 2 x 2.5 x π x 325 x 3 x 2 = 30 631 N; W_m1 = 196.55 kN. W_m2 = π x 2.5 x 325 x 69 = 176.13 kN.
+      The operating condition governs: 196 546/172 = 1142.7 mm².
+    inputs:
+      gasket_contact_outside_diameter: {value: 330, unit: mm}
+      gasket_contact_inside_diameter: {value: 320, unit: mm}
+      basic_seating_width: {value: 2.5, unit: mm}
+      gasket_factor: {value: 3}
+      seating_stress: {value: 69, unit: MPa}
+      design_pressure: {value: 2, unit: MPa}
+      bolt_stress_operating: {value: 172, unit: MPa}
+      bolt_stress_ambient: {value: 172, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        effective_width: {value: 2.5, unit: mm, rel_tol: 1.0e-9}
+        reaction_diameter: {value: 325, unit: mm, rel_tol: 1.0e-9}
+        operating_bolt_load: {value: 196.54589, unit: kN, rel_tol: 1.0e-6}
+        seating_bolt_load: {value: 176.12554, unit: kN, rel_tol: 1.0e-6}
+        required_bolt_area: {value: 1142.7087, unit: mm**2, rel_tol: 1.0e-6}
+  - id: P-226-B1
+    title: Seating width exactly at the 6.35 mm limit
+    kind: boundary
+    source: >-
+      At b_0 = 6.35 mm both rules give b = 6.35 mm (12.7 x √0.25 = 6.35); the mean diameter rule applies, G =
+      (330 + 304.6)/2 = 317.3 mm. W_m2 = π x 6.35 x 317.3 x 69 = 436.76 kN.
+    inputs:
+      gasket_contact_outside_diameter: {value: 330, unit: mm}
+      gasket_contact_inside_diameter: {value: 304.6, unit: mm}
+      basic_seating_width: {value: 6.35, unit: mm}
+      gasket_factor: {value: 3}
+      seating_stress: {value: 69, unit: MPa}
+      design_pressure: {value: 2, unit: MPa}
+      bolt_stress_operating: {value: 172, unit: MPa}
+      bolt_stress_ambient: {value: 172, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        effective_width: {value: 6.35, unit: mm, rel_tol: 1.0e-9}
+        reaction_diameter: {value: 317.3, unit: mm, rel_tol: 1.0e-9}
+        seating_bolt_load: {value: 436.7604, unit: kN, rel_tol: 1.0e-5}
+  - id: P-226-R1
+    title: Inside diameter larger than the outside diameter
+    kind: reject
+    source: The contact face must have a positive width.
+    inputs:
+      gasket_contact_outside_diameter: {value: 330, unit: mm}
+      gasket_contact_inside_diameter: {value: 340, unit: mm}
+      basic_seating_width: {value: 10, unit: mm}
+      gasket_factor: {value: 3}
+      seating_stress: {value: 69, unit: MPa}
+      design_pressure: {value: 2, unit: MPa}
+      bolt_stress_operating: {value: 172, unit: MPa}
+      bolt_stress_ambient: {value: 172, unit: MPa}
+    expect_error: invalid_value
