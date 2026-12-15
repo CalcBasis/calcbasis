@@ -64,7 +64,7 @@
     }
   },
   "counts": {
-    "available": 289,
+    "available": 290,
     "hosted": 35,
     "planned": 0
   },
@@ -24170,7 +24170,7 @@
       "group": "pressure-design",
       "slug": "p-226-gasket-seating-loads",
       "guidance": "Use this to find the bolt load a gasketed flange needs by the code rules: one load to hold the joint at design pressure and one to seat the gasket. Enter m, y and the basic seating width for your gasket and facing. For the assembly torque use P-225.",
-      "updated": "2026-12-15T22:58:15+00:00",
+      "updated": "2026-12-15T23:07:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -46258,7 +46258,7 @@
       "group": "surge",
       "slug": "p-507-valve-dynamic-load-factor",
       "guidance": "Use this when a force comes on quickly as a valve opens or closes, such as a safety valve reaction. It gives the factor by which the piping response exceeds the static one, from the rise time and the natural period. Use the envelope value unless both times are well known.",
-      "updated": "2026-12-15T22:58:15+00:00",
+      "updated": "2026-12-15T23:07:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -51072,6 +51072,276 @@
         }
       ],
       "featured_case": "P-629-V1"
+    },
+    {
+      "id": "mechanical/P-630",
+      "name": "Acoustic induced vibration screening (sound power level)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Sound power level generated in the pipe downstream of a gas pressure-reducing valve, relief valve or restriction orifice by the Carucci-Mueller expression, with the level remaining at a distance along the pipe and the margin to an allowable level.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "upstream_pressure",
+          "description": "Absolute pressure upstream of the letdown device.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "downstream_pressure",
+          "description": "Absolute pressure downstream of the device.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{2}"
+        },
+        {
+          "name": "mass_flow",
+          "description": "Gas mass flow through the device.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "upstream_temperature",
+          "description": "Gas temperature upstream of the device.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{1}"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "flow_regime",
+          "description": "sonic where the flow chokes at the device (the usual case for relief valves and for pressure ratios above about 2), otherwise subsonic. Sonic flow adds 6 dB. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "subsonic",
+            "sonic"
+          ]
+        },
+        {
+          "name": "distance",
+          "description": "Distance along the pipe from the device to the branch, attachment or other discontinuity being assessed. Leave out to get the level at the source only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "pipe_inside_diameter",
+          "description": "Inside diameter of the downstream pipe. Needed with a distance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "decay_per_50_diameters",
+          "description": "Decay of the sound power level per 50 inside diameters of pipe. 3 dB is the usual figure (quoted from memory of the Energy Institute guideline, not checked). Needed with a distance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "dB",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 3.0,
+            "unit": "dB",
+            "reason": "A faster decay than 3 dB per 50 diameters is not normally credited."
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "allowable_power_level",
+          "description": "Allowable sound power level for the pipe at the point assessed, from the guideline or the company standard in use. 155 dB is a common first screening level; limits by diameter to thickness ratio are higher for small, thick pipe.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "PWL_allow",
+          "unit": "dB",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "dB"
+          },
+          "symbol_latex": "\\mathrm{PWL}_{\\mathrm{allow}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "source_power_level",
+          "description": "Sound power level at the device, re 10⁻¹² W.",
+          "unit": "dB",
+          "symbol": "PWL",
+          "symbol_latex": "\\mathrm{PWL}"
+        },
+        {
+          "name": "power_level_at_distance",
+          "description": "Level remaining at the given distance.",
+          "unit": "dB",
+          "symbol": "PWL_L",
+          "symbol_latex": "\\mathrm{PWL}_{L}"
+        },
+        {
+          "name": "margin",
+          "description": "Allowable level less the level at the point assessed.",
+          "unit": "dB"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "sonic_correction",
+          "description": "Addition for sonic flow.",
+          "unit": "dB"
+        },
+        {
+          "name": "pressure_drop_ratio",
+          "description": "(p_1 − p_2)/p_1.",
+          "unit": "1"
+        },
+        {
+          "name": "diameters_from_source",
+          "description": "L/D.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "PWL = 10·log10[((p_1 − p_2)/p_1)^3.6·W²·(T_1/M)^1.2] + 126.1 (+ 6 for sonic flow), W in kg/s, T_1 in K",
+          "latex": "PWL = 10 \\log_{10}\\left[\\left(\\frac{p_1 - p_2}{p_1}\\right)^{3.6} W^2 \\left(\\frac{T_1}{M}\\right)^{1.2}\\right] + 126.1 \\ (+6 \\ \\text{sonic})"
+        },
+        {
+          "text": "PWL_L = PWL − a·L/(50·D)",
+          "latex": "PWL_L = PWL - a\\,\\frac{L}{50\\,D}"
+        },
+        {
+          "text": "margin = PWL_allow − PWL_L",
+          "latex": "\\text{margin} = PWL_{allow} - PWL_L"
+        }
+      ],
+      "assumptions": [
+        "One source. Where several devices discharge into one header, the levels are combined as 10·log10(Σ10^(PWL/10)) at the point assessed.",
+        "The sound travels downstream inside the pipe and decays only with distance."
+      ],
+      "limitations": [
+        "This is a screening value. Whether a given pipe is acceptable depends on its diameter, wall thickness, material and the type of branch or attachment, by the method of the guideline in use; those limit curves are not reproduced.",
+        "Gas and vapour service only. Low-noise trims lower the source level by an amount the valve maker states, which is not included.",
+        "Flow induced turbulence and pulsation are separate mechanisms with their own screening."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "V. A. Carucci and R. T. Mueller, Acoustically induced piping vibration in high capacity pressure reducing systems, ASME 82-WA/PVP-8 (1982); F. L. Eisinger, J. Pressure Vessel Technology 119 (1997)",
+          "license_status": "method_cited",
+          "url": "https://webwormcpt.blogspot.com/2009/04/prediction-of-sound-power-level-pwl.html",
+          "note": "PWL = 10·log10[((p_1 − p_2)/p_1)^3.6·W²·(T_1/M)^1.2] + 126.1 dB (re 10⁻¹² W), with W in kg/s, T_1 in K and M in kg/kmol, plus 6 dB where the flow at the restriction is sonic. The constants were checked against a published worked example of this formula and against an article that states the 6 dB sonic term; the papers and the Energy Institute guideline that uses them were not consulted. The decay of 3 dB per 50 pipe diameters and the screening level of 155 dB mentioned with the inputs are quoted from memory of that guideline, so both are inputs."
+        }
+      ],
+      "related": [
+        "mechanical/P-901",
+        "mechanical/P-412",
+        "mechanical/P-629",
+        "mechanical/P-914"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-630.yaml"
+      },
+      "name_zh": "声致振动筛查（声功率级）",
+      "keywords": [
+        "acoustic induced vibration",
+        "AIV screening",
+        "sound power level PWL",
+        "Carucci Mueller",
+        "relief valve downstream piping fatigue",
+        "声致振动",
+        "声功率级",
+        "高频声疲劳",
+        "减压阀下游振动"
+      ],
+      "group": "pipe-stress",
+      "slug": "p-630-acoustic-induced-vibration",
+      "guidance": "Use this for gas lines downstream of relief valves, blowdown valves and other large pressure letdowns. It gives the sound power level that drives high-frequency fatigue at branches and welded attachments. Compare it with the allowable level of the guideline your project uses.",
+      "updated": "2026-12-15T23:10:12+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 140,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/140"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-630-V2"
     },
     {
       "id": "mechanical/P-701",
@@ -62522,7 +62792,7 @@
       "group": "pressure-relief",
       "slug": "p-912-tube-rupture-relief-load",
       "guidance": "Use this for the tube rupture case of a shell and tube heat exchanger. It gives the flow from the high-pressure side into the low-pressure side through one broken tube, for a liquid that does not flash or for a gas. Size the relief device for that load with P-901 or P-903.",
-      "updated": "2026-12-15T22:58:15+00:00",
+      "updated": "2026-12-15T23:07:22+00:00",
       "changes": [
         {
           "version": "1.0.0",

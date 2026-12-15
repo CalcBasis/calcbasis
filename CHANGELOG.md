@@ -246,6 +246,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/P-627` 1.0.0 · added · First release. ([#137](https://github.com/CalcBasis/calcbasis/pull/137))
 - `mechanical/P-628` 1.0.0 · added · First release. ([#72](https://github.com/CalcBasis/calcbasis/pull/72))
 - `mechanical/P-629` 1.0.0 · added · First release. ([#96](https://github.com/CalcBasis/calcbasis/pull/96))
+- `mechanical/P-630` 1.0.0 · added · First release. ([#140](https://github.com/CalcBasis/calcbasis/pull/140))
 - `mechanical/P-701` 1.0.0 · added · First release. ([#59](https://github.com/CalcBasis/calcbasis/pull/59))
 - `mechanical/P-702` 1.0.0 · added · First release. ([#61](https://github.com/CalcBasis/calcbasis/pull/61))
 - `mechanical/P-702` 1.0.0 · verification · The steel spans and the basis of the table were checked against a second published reproduction; they agree. Results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))

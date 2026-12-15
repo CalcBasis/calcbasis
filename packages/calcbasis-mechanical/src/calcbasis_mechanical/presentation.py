@@ -4417,6 +4417,20 @@ PIPING = {
             r"0.8 \le \frac{f_s}{f_n} \le 1.2 \;\Rightarrow\; \text{lock-in possible}",
         ],
     },
+    "mechanical/P-630": {
+        "group": "pipe-stress",
+        "slug": "p-630-acoustic-induced-vibration",
+        "guidance": (
+            "Use this for gas lines downstream of relief valves, blowdown valves and other large pressure "
+            "letdowns. It gives the sound power level that drives high-frequency fatigue at branches and "
+            "welded attachments. Compare it with the allowable level of the guideline your project uses."
+        ),
+        "formulas_latex": [
+            r"PWL = 10 \log_{10}\left[\left(\frac{p_1 - p_2}{p_1}\right)^{3.6} W^2 \left(\frac{T_1}{M}\right)^{1.2}\right] + 126.1 \ (+6 \ \text{sonic})",
+            r"PWL_L = PWL - a\,\frac{L}{50\,D}",
+            r"\text{margin} = PWL_{allow} - PWL_L",
+        ],
+    },
     "mechanical/P-701": {
         "group": "pipe-supports",
         "slug": "p-701-allowable-pipe-span",
