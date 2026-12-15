@@ -3632,3 +3632,47 @@ def test_p806_minimum_and_price_trends():
     dear_energy = _values(api.run_calculation("mechanical/P-806", {**base, "energy_price": "0.10 1/(kW*h)"}))
     dear_insulation = _values(api.run_calculation("mechanical/P-806", {**base, "insulation_price": "700 1/m**3"}))
     assert dear_energy["economic_thickness"] > s > dear_insulation["economic_thickness"]
+
+
+def test_p329_matches_closed_form_for_smooth_blasius_like_case():
+    # With a fixed friction factor f the optimum is d = (5·A/(n·B))^(1/(5+n)); check with the returned f.
+    inputs = {
+        "volumetric_flow": "250 m**3/h",
+        "density": "850 kg/m**3",
+        "dynamic_viscosity": "3 mPa*s",
+        "roughness": "0.05 mm",
+        "operating_hours": "7000 h",
+        "energy_price": "0.08 1/(kW*h)",
+        "pump_efficiency": 0.65,
+        "reference_diameter": "150 mm",
+        "reference_pipe_cost": "220 1/m",
+        "cost_exponent": 1.2,
+        "annual_charge_rate": 0.14,
+    }
+    out = _values(api.run_calculation("mechanical/P-329", inputs))
+    q = 250 / 3600
+    a = out["friction_factor"] * 8 * 850 * q**3 / math.pi**2 * 7000 * 0.08 / 1000 / 0.65
+    b = 0.14 * 220 / 0.15**1.2
+    closed = (5 * a / (1.2 * b)) ** (1 / 6.2)
+    # f still falls slightly with d, so the true optimum sits a little above the constant-f one.
+    assert out["economic_diameter"] / 1e3 == pytest.approx(closed, rel=0.02)
+    assert out["annual_pumping_cost"] == pytest.approx(a * (out["economic_diameter"] / 1e3) ** -5, rel=1e-9)
+    assert out["annual_pipe_cost"] == pytest.approx(b * (out["economic_diameter"] / 1e3) ** 1.2, rel=1e-9)
+    # At the optimum the two cost slopes balance: 5·K_E ≈ n·K_P.
+    assert 5 * out["annual_pumping_cost"] == pytest.approx(1.2 * out["annual_pipe_cost"], rel=0.05)
+
+
+def test_p706_root_areas_match_published_tables():
+    from calcbasis_mechanical.piping.p706_hanger_rod_capacity import root_area
+
+    # Engineering ToolBox root areas (in²), two significant figures.
+    listed = {"3/8": 0.07, "1/2": 0.13, "5/8": 0.20, "3/4": 0.30, "7/8": 0.42, "1": 0.55, "1 1/8": 0.69}
+    listed |= {"1 1/4": 0.89, "1 1/2": 1.29, "1 3/4": 1.74, "2": 2.30, "2 1/4": 3.02, "2 1/2": 3.72}
+    for size, area in listed.items():
+        assert root_area(size) / 25.4**2 == pytest.approx(area, abs=0.006), size
+    # Manufacturer's 650 °F loads (lb) are 10.7 ksi on the root area; 1 1/8 in is left out because the
+    # listed 6230 lb does not follow the pattern of the other sizes.
+    loads = {"3/8": 730, "1/2": 1350, "5/8": 2160, "3/4": 3230, "7/8": 4480, "1": 5900, "1 1/4": 9500}
+    loads |= {"1 1/2": 13800, "1 3/4": 18600, "2": 24600, "2 1/4": 32300, "2 1/2": 39800}
+    for size, load in loads.items():
+        assert root_area(size) / 25.4**2 * 10700 == pytest.approx(load, rel=0.01), size
