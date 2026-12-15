@@ -86,7 +86,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/P-102` 1.0.0 · added · First release. ([#47](https://github.com/CalcBasis/calcbasis/pull/47))
 - `mechanical/P-103` 1.0.0 · added · First release. ([#93](https://github.com/CalcBasis/calcbasis/pull/93))
 - `mechanical/P-104` 1.0.0 · added · First release. ([#93](https://github.com/CalcBasis/calcbasis/pull/93))
-- `mechanical/P-104` 1.0.0 · verification · The series 1 outside diameters were checked against a published excerpt of GB/T 17395-1998; they agree. Results unchanged.
+- `mechanical/P-104` 1.0.0 · verification · The series 1 outside diameters were checked against a published excerpt of GB/T 17395-1998; they agree. Results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - `mechanical/P-105` 1.0.0 · added · First release. ([#47](https://github.com/CalcBasis/calcbasis/pull/47))
 - `mechanical/P-106` 1.0.0 · added · First release. ([#47](https://github.com/CalcBasis/calcbasis/pull/47))
 - `mechanical/P-107` 1.0.0 · added · First release. ([#62](https://github.com/CalcBasis/calcbasis/pull/62))
@@ -95,21 +95,21 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/P-111` 1.0.0 · added · First release. ([#61](https://github.com/CalcBasis/calcbasis/pull/61))
 - `mechanical/P-112` 1.0.0 · added · First release. ([#90](https://github.com/CalcBasis/calcbasis/pull/90))
 - `mechanical/P-113` 1.0.0 · added · First release. ([#61](https://github.com/CalcBasis/calcbasis/pull/61))
-- `mechanical/P-113` 1.0.0 · verification · All 96 ratings of Classes 150 to 2500 were checked against a second published table (Emerson, ASME B16.34 ratings for WCB); they agree. Results unchanged.
+- `mechanical/P-113` 1.0.0 · verification · All 96 ratings of Classes 150 to 2500 were checked against a second published table (Emerson, ASME B16.34 ratings for WCB); they agree. Results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - `mechanical/P-122` 1.0.0 · added · First release. ([#47](https://github.com/CalcBasis/calcbasis/pull/47))
 - `mechanical/P-123` 1.0.0 · added · First release. ([#83](https://github.com/CalcBasis/calcbasis/pull/83))
 - `mechanical/P-124` 1.0.0 · added · First release. ([#89](https://github.com/CalcBasis/calcbasis/pull/89))
 - `mechanical/P-125` 1.0.0 · added · First release. ([#82](https://github.com/CalcBasis/calcbasis/pull/82))
 - `mechanical/P-126` 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
-- `mechanical/P-126` 1.1.0 · correction · The weld joint strength reduction factor W now depends on a required weld material group (carbon steel, Cr-Mo, CSEF normalized and tempered, CSEF with subcritical PWHT, austenitic stainless or nickel, autogenous welds in those, other) and is taken from the material rows of B31.3 Table 302.3.5. Reason: The first release applied one rule to every material: W = 1 up to 510 °C, then linear to 0.5 at 815 °C. That is the general rule for other materials. The table starts the reduction for Cr-Mo at 427 °C and drops CSEF with subcritical PWHT to 0.5 at 510 °C, so for those materials the old W was too high. Carbon steel takes no reduction at all. Effect on results: Cr-Mo welds between 427 and 649 °C: W was 1.0 to 0.77 and is now 1.0 to 0.64 (at 510 °C 0.86 instead of 1.0, 14 % lower). CSEF with subcritical PWHT: 0.5 from 510 °C instead of 1.0 to 0.77. Austenitic stainless: the tabulated values, within 0.003 of the old line. Above the last tabulated temperature of a group the calculation now refuses. The new input is required. Erratum E-0007. Reported by Found in our own review against a published reproduction of B31.3 Table 302.3.5.
+- `mechanical/P-126` 1.1.0 · correction · The weld joint strength reduction factor W now depends on a required weld material group (carbon steel, Cr-Mo, CSEF normalized and tempered, CSEF with subcritical PWHT, austenitic stainless or nickel, autogenous welds in those, other) and is taken from the material rows of B31.3 Table 302.3.5. Reason: The first release applied one rule to every material: W = 1 up to 510 °C, then linear to 0.5 at 815 °C. That is the general rule for other materials. The table starts the reduction for Cr-Mo at 427 °C and drops CSEF with subcritical PWHT to 0.5 at 510 °C, so for those materials the old W was too high. Carbon steel takes no reduction at all. Effect on results: Cr-Mo welds between 427 and 649 °C: W was 1.0 to 0.77 and is now 1.0 to 0.64 (at 510 °C 0.86 instead of 1.0, 14 % lower). CSEF with subcritical PWHT: 0.5 from 510 °C instead of 1.0 to 0.77. Austenitic stainless: the tabulated values, within 0.003 of the old line. Above the last tabulated temperature of a group the calculation now refuses. The new input is required. Erratum E-0007. Reported by Found in our own review against a published reproduction of B31.3 Table 302.3.5. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - `mechanical/P-127` 1.0.0 · added · First release. ([#91](https://github.com/CalcBasis/calcbasis/pull/91))
 - `mechanical/P-128` 1.0.0 · added · First release. ([#52](https://github.com/CalcBasis/calcbasis/pull/52))
 - `mechanical/P-201` 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
-- `mechanical/P-201` 1.0.0 · maintenance · The reason given for the default W = 1 now says that the weld strength reduction starts at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged.
+- `mechanical/P-201` 1.0.0 · maintenance · The reason given for the default W = 1 now says that the weld strength reduction starts at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - `mechanical/P-202` 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
-- `mechanical/P-202` 1.0.0 · maintenance · The reason given for the default W = 1 now says that the weld strength reduction starts at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged.
+- `mechanical/P-202` 1.0.0 · maintenance · The reason given for the default W = 1 now says that the weld strength reduction starts at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - `mechanical/P-203` 1.0.0 · added · First release. ([#54](https://github.com/CalcBasis/calcbasis/pull/54))
-- `mechanical/P-203` 1.0.0 · maintenance · The reason given for the default W = 1 now says that the weld strength reduction starts at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged.
+- `mechanical/P-203` 1.0.0 · maintenance · The reason given for the default W = 1 now says that the weld strength reduction starts at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - `mechanical/P-204` 1.0.0 · added · First release. ([#54](https://github.com/CalcBasis/calcbasis/pull/54))
 - `mechanical/P-205` 1.0.0 · added · First release. ([#54](https://github.com/CalcBasis/calcbasis/pull/54))
 - `mechanical/P-206` 1.0.0 · added · First release. ([#87](https://github.com/CalcBasis/calcbasis/pull/87))
@@ -117,19 +117,19 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/P-208` 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
 - `mechanical/P-209` 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
 - `mechanical/P-211` 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
-- `mechanical/P-211` 1.0.0 · maintenance · The reason given for the default W = 1 now says that the weld strength reduction starts at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged.
+- `mechanical/P-211` 1.0.0 · maintenance · The reason given for the default W = 1 now says that the weld strength reduction starts at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - `mechanical/P-213` 1.0.0 · added · First release. ([#79](https://github.com/CalcBasis/calcbasis/pull/79))
-- `mechanical/P-213` 1.0.0 · maintenance · The reason given for the default W = 1 now says that the weld strength reduction starts at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged.
+- `mechanical/P-213` 1.0.0 · maintenance · The reason given for the default W = 1 now says that the weld strength reduction starts at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - `mechanical/P-214` 1.0.0 · added · First release. ([#81](https://github.com/CalcBasis/calcbasis/pull/81))
-- `mechanical/P-214` 1.0.0 · maintenance · The reason given for the default W = 1 now says that the weld strength reduction starts at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged.
+- `mechanical/P-214` 1.0.0 · maintenance · The reason given for the default W = 1 now says that the weld strength reduction starts at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - `mechanical/P-217` 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
-- `mechanical/P-217` 1.0.0 · maintenance · The reason given for the default W = 1 now says that the weld strength reduction starts at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged.
+- `mechanical/P-217` 1.0.0 · maintenance · The reason given for the default W = 1 now says that the weld strength reduction starts at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - `mechanical/P-220` 1.0.0 · added · First release. ([#67](https://github.com/CalcBasis/calcbasis/pull/67))
 - `mechanical/P-222` 1.0.0 · added · First release. ([#82](https://github.com/CalcBasis/calcbasis/pull/82))
 - `mechanical/P-225` 1.0.0 · added · First release. ([#90](https://github.com/CalcBasis/calcbasis/pull/90))
 - `mechanical/P-227` 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
 - `mechanical/P-228` 1.0.0 · added · First release. ([#69](https://github.com/CalcBasis/calcbasis/pull/69))
-- `mechanical/P-228` 1.0.0 · verification · The energy formula, TNT constant, 20 m/kg^(1/3) scaled distance and 8-diameter volume were checked against a published summary of ASME PCC-2; they agree. Results unchanged.
+- `mechanical/P-228` 1.0.0 · verification · The energy formula, TNT constant, 20 m/kg^(1/3) scaled distance and 8-diameter volume were checked against a published summary of ASME PCC-2; they agree. Results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - `mechanical/P-229` 1.0.0 · added · First release. ([#89](https://github.com/CalcBasis/calcbasis/pull/89))
 - `mechanical/P-230` 1.0.0 · added · First release. ([#98](https://github.com/CalcBasis/calcbasis/pull/98))
 - `mechanical/P-231` 1.0.0 · added · First release. ([#67](https://github.com/CalcBasis/calcbasis/pull/67))
@@ -198,7 +198,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/P-425` 1.0.0 · added · First release. ([#104](https://github.com/CalcBasis/calcbasis/pull/104))
 - `mechanical/P-429` 1.0.0 · added · First release. ([#102](https://github.com/CalcBasis/calcbasis/pull/102))
 - `mechanical/P-430` 1.0.0 · added · First release. ([#56](https://github.com/CalcBasis/calcbasis/pull/56))
-- `mechanical/P-430` 1.0.0 · verification · The C values and units were checked against a published review of API RP 14E; they agree. Results unchanged.
+- `mechanical/P-430` 1.0.0 · verification · The C values and units were checked against a published review of API RP 14E; they agree. Results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - `mechanical/P-431` 1.0.0 · added · First release. ([#100](https://github.com/CalcBasis/calcbasis/pull/100))
 - `mechanical/P-501` 1.0.0 · added · First release. ([#57](https://github.com/CalcBasis/calcbasis/pull/57))
 - `mechanical/P-502` 1.0.0 · added · First release. ([#57](https://github.com/CalcBasis/calcbasis/pull/57))
@@ -227,7 +227,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/P-629` 1.0.0 · added · First release. ([#96](https://github.com/CalcBasis/calcbasis/pull/96))
 - `mechanical/P-701` 1.0.0 · added · First release. ([#59](https://github.com/CalcBasis/calcbasis/pull/59))
 - `mechanical/P-702` 1.0.0 · added · First release. ([#61](https://github.com/CalcBasis/calcbasis/pull/61))
-- `mechanical/P-702` 1.0.0 · verification · The steel spans and the basis of the table were checked against a second published reproduction; they agree. Results unchanged.
+- `mechanical/P-702` 1.0.0 · verification · The steel spans and the basis of the table were checked against a second published reproduction; they agree. Results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - `mechanical/P-703` 1.0.0 · added · First release. ([#72](https://github.com/CalcBasis/calcbasis/pull/72))
 - `mechanical/P-704` 1.0.0 · added · First release. ([#75](https://github.com/CalcBasis/calcbasis/pull/75))
 - `mechanical/P-705` 1.0.0 · added · First release. ([#79](https://github.com/CalcBasis/calcbasis/pull/79))
