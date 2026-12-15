@@ -66,6 +66,10 @@ done in the open: if a result looks wrong, report it with the `report_issue` too
 | `mechanical/B-57` | ISO metric thread tolerances and limits of size (ISO 965-1 formulas) |
 | `mechanical/B-58` | Embedding guide values of a bolted joint (VDI 2230 data) |
 | `mechanical/B-59` | Load introduction factor n by joint type SV 1 to SV 6 (VDI 2230 data) |
+| `mechanical/B-100` | ISO 262 fine pitch metric threads: pitch, diameters, stress area |
+| `mechanical/B-101` | ISO 4762 socket head cap screw dimensions |
+| `mechanical/B-103` | ISO 3506-1 stainless steel bolt property classes |
+| `mechanical/B-104` | Inch bolt grades (SAE J429, A307, F3125, A193 B7): proof, yield, tensile |
 | `mechanical/B-700` | Bolt group properties: centroid, Σx², Σy², Σxy, Σr² and moduli |
 | `mechanical/B-701` | Bolt group in eccentric shear, elastic vector method |
 | `mechanical/B-702` | Bolt group in tension and bending (rigid plate, no compression zone) |

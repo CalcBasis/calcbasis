@@ -1,0 +1,64 @@
+calculation: mechanical/B-104
+cases:
+  - id: B-104-V1
+    title: SAE grade 8, 1/2 inch
+    kind: published
+    source: "Fastenal, Mechanical Properties of Inch Fasteners: SAE J429 grade 8, 1/4 to 1-1/2 in: proof 120 ksi, yield 130 ksi, tensile 150 ksi."
+    inputs:
+      grade: SAE_J429_grade_8
+      diameter: {value: 0.5, unit: inch}
+    expect:
+      no_warnings: true
+      results:
+        proof_stress: {value: 120, unit: ksi, rel_tol: 1.0e-12}
+        yield_strength: {value: 130, unit: ksi, rel_tol: 1.0e-12}
+        tensile_strength: {value: 150, unit: ksi, rel_tol: 1.0e-12}
+  - id: B-104-V2
+    title: A325 in MPa
+    kind: cross_check
+    source: "F3125 A325: tensile 120 ksi = 827.37 MPa."
+    inputs:
+      grade: ASTM_F3125_A325
+      diameter: {value: 0.75, unit: inch}
+    expect:
+      results:
+        tensile_strength: {value: 827.3709, unit: MPa, rel_tol: 1.0e-6}
+  - id: B-104-V3
+    title: A193 B7 above 2.5 inch
+    kind: published
+    source: "Fastenal: A193 B7 over 2-1/2 to 4 in: tensile 115 ksi, yield 95 ksi."
+    inputs:
+      grade: ASTM_A193_B7
+      diameter: {value: 3, unit: inch}
+    expect:
+      results:
+        tensile_strength: {value: 115, unit: ksi, rel_tol: 1.0e-12}
+        yield_strength: {value: 95, unit: ksi, rel_tol: 1.0e-12}
+  - id: B-104-V4
+    title: Grade 5 at exactly 1 inch stays in the first range
+    kind: boundary
+    source: "Grade 5 1/4 to 1 in: 85/92/120 ksi."
+    inputs:
+      grade: SAE_J429_grade_5
+      diameter: {value: 1, unit: inch}
+    expect:
+      results:
+        proof_stress: {value: 85, unit: ksi, rel_tol: 1.0e-12}
+  - id: B-104-V5
+    title: Grade 5 above 1 inch, not compared
+    kind: boundary
+    source: "Grade 5 over 1 to 1-1/2 in: 74/81/105 ksi (not compared with a public source)."
+    inputs:
+      grade: SAE_J429_grade_5
+      diameter: {value: 1.25, unit: inch}
+    expect:
+      warnings: [not_compared_with_source]
+      results:
+        tensile_strength: {value: 105, unit: ksi, rel_tol: 1.0e-12}
+  - id: B-104-V6
+    title: A490 larger than 1-1/2 inch is refused
+    kind: reject
+    inputs:
+      grade: ASTM_F3125_A490
+      diameter: {value: 2, unit: inch}
+    expect_error: out_of_scope

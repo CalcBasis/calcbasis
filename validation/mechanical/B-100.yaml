@@ -1,0 +1,60 @@
+calculation: mechanical/B-100
+cases:
+  - id: B-100-V1
+    title: M10 first fine pitch
+    kind: published
+    source: "ISO 262 selected sizes (as listed in the Wikipedia article ISO metric screw thread): M10 coarse 1.5, fine 1.25 or 1. Stress area of M10x1.25 = 61.2 mm² (ISO 898-1 rounding of π/4·((d2+d3)/2)²)."
+    inputs:
+      nominal_diameter: {value: 10, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        pitch: {value: 1.25, unit: mm, rel_tol: 1.0e-12}
+        coarse_pitch: {value: 1.5, unit: mm, rel_tol: 1.0e-12}
+        stress_area: {value: 61.2, unit: mm**2, rel_tol: 1.0e-3}
+  - id: B-100-V2
+    title: M10 second fine pitch
+    kind: hand_calculation
+    source: "P = 1: d2 = 10 - 0.649519 = 9.350481, d3 = 10 - 1.226869 = 8.773131, A_s = π/4 · 9.061806² = 64.494 mm²."
+    inputs:
+      nominal_diameter: {value: 10, unit: mm}
+      fine_pitch: second
+    expect:
+      results:
+        pitch: {value: 1.0, unit: mm, rel_tol: 1.0e-12}
+        pitch_diameter: {value: 9.350481, unit: mm, rel_tol: 1.0e-6}
+        minor_diameter: {value: 8.773131, unit: mm, rel_tol: 1.0e-6}
+        stress_area: {value: 64.494, unit: mm**2, rel_tol: 1.0e-5}
+  - id: B-100-V3
+    title: M12x1.5 gains about 4 % over M12 coarse
+    kind: hand_calculation
+    source: "A_s(M12x1.5) = 88.126 mm², A_s(M12x1.75) = 84.267 mm²; ratio 1.0458."
+    inputs:
+      nominal_diameter: {value: 12, unit: mm}
+    expect:
+      results:
+        stress_area: {value: 88.126, unit: mm**2, rel_tol: 1.0e-5}
+        area_ratio: {value: 1.0458, unit: "1", rel_tol: 2.0e-4}
+  - id: B-100-V4
+    title: Largest size M64
+    kind: boundary
+    source: "ISO 262: M64 coarse 6, fine 4."
+    inputs:
+      nominal_diameter: {value: 64, unit: mm}
+    expect:
+      results:
+        pitch: {value: 4, unit: mm, rel_tol: 1.0e-12}
+        coarse_pitch: {value: 6, unit: mm, rel_tol: 1.0e-12}
+  - id: B-100-V5
+    title: Second fine pitch where ISO 262 lists one
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 16, unit: mm}
+      fine_pitch: second
+    expect_error: out_of_scope
+  - id: B-100-V6
+    title: Size that is not an ISO 262 selected size
+    kind: reject
+    inputs:
+      nominal_diameter: {value: 15, unit: mm}
+    expect_error: out_of_scope
