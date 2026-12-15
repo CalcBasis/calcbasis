@@ -202,6 +202,7 @@ CATALOG_CHANGES = {
             "and should use fillet_longitudinal_automatic, FAT 112 (about 10 % lower stress range, about 28 % "
             "shorter life). All other classes are unchanged.",
             "erratum": "E-0001",
+            "pr": 44,
         },
     ],
     "mechanical/W-24": [

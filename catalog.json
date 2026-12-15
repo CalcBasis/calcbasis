@@ -14143,7 +14143,7 @@
       "group": "welds",
       "slug": "w-23-fat-detail-classes",
       "guidance": "Use this to find the fatigue class (FAT) of a common welded steel detail before a nominal stress fatigue check, then pass the class to mechanical/W-08 or W-09. It covers a selection of details only. The classes were compared with the 2008 IIW document; unwelded rolled material has an S-N slope of 5 instead of 3.",
-      "updated": "2026-12-15T06:36:12+00:00",
+      "updated": "2026-12-15T06:36:48+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -14153,7 +14153,13 @@
           "reason": "The first release was entered from memory. The review found that the slope of detail 111 is 5, not 3, and that an automatic longitudinal fillet weld or an as-welded longitudinal butt weld is FAT 112, not 125. The condition of the shop butt weld (FAT 90) is a reinforcement below 0.1 times the thickness, not a toe angle.",
           "effect_on_results": "base_metal_rolled: sn_slope 5 instead of 3 (FAT unchanged), plus a new warning. A caller who chose butt_longitudinal_automatic for an automatic fillet weld got FAT 125 and should use fillet_longitudinal_automatic, FAT 112 (about 10 % lower stress range, about 28 % shorter life). All other classes are unchanged.",
           "erratum": "E-0001",
-          "references": []
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 44,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/44"
+            }
+          ]
         },
         {
           "version": "1.0.0",

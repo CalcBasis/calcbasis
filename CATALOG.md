@@ -3967,7 +3967,7 @@ Related: `mechanical/W-08`, `mechanical/W-09`, `mechanical/W-32`, `mechanical/W-
 
 **History**
 
-- 2026-12-15 · 1.1.0 · correction · Two entries corrected after every class was compared with a public copy of IIW-1823-07 (2008): unwelded rolled material now returns S-N slope 5, and the class 125 for automatic longitudinal welds is limited to full penetration K-butt welds, hollow-section seam welds and butt welds ground flush. New details fillet_longitudinal_automatic and butt_longitudinal_as_welded (both FAT 112). Descriptions now state the misalignment and reinforcement limits that go with each class.
+- 2026-12-15 · 1.1.0 · correction · Two entries corrected after every class was compared with a public copy of IIW-1823-07 (2008): unwelded rolled material now returns S-N slope 5, and the class 125 for automatic longitudinal welds is limited to full penetration K-butt welds, hollow-section seam welds and butt welds ground flush. New details fillet_longitudinal_automatic and butt_longitudinal_as_welded (both FAT 112). Descriptions now state the misalignment and reinforcement limits that go with each class. ([#44](https://github.com/CalcBasis/calcbasis/pull/44))
 - 2026-12-15 · 1.0.0 · added · First release. ([#43](https://github.com/CalcBasis/calcbasis/pull/43))
 
 ## mechanical/W-24
