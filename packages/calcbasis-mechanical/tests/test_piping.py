@@ -2262,3 +2262,52 @@ def test_p610_restrained_matches_p602_thermal_stress_and_overrides_limit():
     assert out["longitudinal_stress"] == pytest.approx(-207e3 * 11.7e-6 * 50, rel=1e-12)
     half = _values(api.run_calculation("mechanical/P-610", {**base, "longitudinal_limit_factor": "0.45"}))
     assert half["longitudinal_ratio"] == pytest.approx(2.0 * out["longitudinal_ratio"], rel=1e-12)
+
+
+def test_p125_round_trips_between_forms():
+    first = _values(
+        api.run_calculation("mechanical/P-125", {"dynamic_viscosity": "46 mPa*s", "specific_gravity": "0.88"})
+    )
+    back = _values(
+        api.run_calculation(
+            "mechanical/P-125",
+            {
+                "saybolt_universal_seconds": f"{first['saybolt_universal_seconds']} s",
+                "api_gravity": str(first["api_gravity"]),
+            },
+        )
+    )
+    assert back["dynamic_viscosity"] == pytest.approx(46.0, rel=1e-9)
+    assert back["specific_gravity"] == pytest.approx(0.88, rel=1e-12)
+    short = api.run_calculation("mechanical/P-125", {"saybolt_universal_seconds": "20 s", "density": "850 kg/m**3"})
+    assert short["status"] == "error" and short["error"]["code"] == "out_of_scope"
+    none = api.run_calculation("mechanical/P-125", {"kinematic_viscosity": "32 mm**2/s"})
+    assert none["status"] == "error" and none["error"]["code"] == "missing_input"
+
+
+def test_p222_scales_with_gasket_diameter():
+    base = {"design_pressure": "0 MPa", "bending_moment": "20000 N*m", "axial_force": "50000 N"}
+    a = _values(api.run_calculation("mechanical/P-222", {**base, "gasket_diameter": "220 mm"}))
+    b = _values(api.run_calculation("mechanical/P-222", {**base, "gasket_diameter": "440 mm"}))
+    assert a["moment_pressure"] / b["moment_pressure"] == pytest.approx(8.0, rel=1e-12)
+    assert a["force_pressure"] / b["force_pressure"] == pytest.approx(4.0, rel=1e-12)
+
+
+def test_p236_short_defect_approaches_flow_stress_and_warnings():
+    base = {
+        "outside_diameter": "610 mm",
+        "wall_thickness": "9.53 mm",
+        "defect_depth": "3.8 mm",
+        "specified_minimum_yield": "359 MPa",
+    }
+    for method, flow in (("original", 1.1 * 359.0), ("modified", 359.0 + 69.0)):
+        tiny = _values(api.run_calculation("mechanical/P-236", {**base, "defect_length": "0.01 mm", "method": method}))
+        assert tiny["failure_stress"] == pytest.approx(flow, rel=1e-6)
+    over = api.run_calculation(
+        "mechanical/P-236", {**base, "defect_length": "200 mm", "method": "original", "operating_pressure": "9 MPa"}
+    )
+    assert "operating_pressure_above_safe_pressure" in {w["code"] for w in over["warnings"]}
+    shallow = api.run_calculation(
+        "mechanical/P-236", {**base, "defect_depth": "0.5 mm", "defect_length": "200 mm", "method": "modified"}
+    )
+    assert "shallow_defect" in {w["code"] for w in shallow["warnings"]}

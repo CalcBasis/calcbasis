@@ -57,6 +57,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/P-111` 1.0.0 · added · First release. ([#61](https://github.com/CalcBasis/calcbasis/pull/61))
 - `mechanical/P-113` 1.0.0 · added · First release. ([#61](https://github.com/CalcBasis/calcbasis/pull/61))
 - `mechanical/P-122` 1.0.0 · added · First release. ([#47](https://github.com/CalcBasis/calcbasis/pull/47))
+- `mechanical/P-125` 1.0.0 · added · First release.
 - `mechanical/P-126` 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
 - `mechanical/P-128` 1.0.0 · added · First release. ([#52](https://github.com/CalcBasis/calcbasis/pull/52))
 - `mechanical/P-201` 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
@@ -71,10 +72,12 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/P-214` 1.0.0 · added · First release. ([#81](https://github.com/CalcBasis/calcbasis/pull/81))
 - `mechanical/P-217` 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
 - `mechanical/P-220` 1.0.0 · added · First release. ([#67](https://github.com/CalcBasis/calcbasis/pull/67))
+- `mechanical/P-222` 1.0.0 · added · First release.
 - `mechanical/P-227` 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
 - `mechanical/P-228` 1.0.0 · added · First release. ([#69](https://github.com/CalcBasis/calcbasis/pull/69))
 - `mechanical/P-231` 1.0.0 · added · First release. ([#67](https://github.com/CalcBasis/calcbasis/pull/67))
 - `mechanical/P-232` 1.0.0 · added · First release. ([#67](https://github.com/CalcBasis/calcbasis/pull/67))
+- `mechanical/P-236` 1.0.0 · added · First release.
 - `mechanical/P-239` 1.0.0 · added · First release. ([#77](https://github.com/CalcBasis/calcbasis/pull/77))
 - `mechanical/P-301` 1.0.0 · added · First release. ([#50](https://github.com/CalcBasis/calcbasis/pull/50))
 - `mechanical/P-302` 1.0.0 · added · First release. ([#50](https://github.com/CalcBasis/calcbasis/pull/50))
