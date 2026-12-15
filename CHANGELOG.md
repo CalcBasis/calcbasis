@@ -91,6 +91,8 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/P-309` 1.0.0 · added · First release. ([#52](https://github.com/CalcBasis/calcbasis/pull/52))
 - `mechanical/P-310` 1.0.0 · added · First release. ([#52](https://github.com/CalcBasis/calcbasis/pull/52))
 - `mechanical/P-311` 1.0.0 · added · First release. ([#52](https://github.com/CalcBasis/calcbasis/pull/52))
+- `mechanical/P-312` 1.0.0 · added · First release.
+- `mechanical/P-313` 1.0.0 · added · First release.
 - `mechanical/P-314` 1.0.0 · added · First release. ([#52](https://github.com/CalcBasis/calcbasis/pull/52))
 - `mechanical/P-315` 1.0.0 · added · First release. ([#70](https://github.com/CalcBasis/calcbasis/pull/70))
 - `mechanical/P-316` 1.0.0 · added · First release. ([#69](https://github.com/CalcBasis/calcbasis/pull/69))

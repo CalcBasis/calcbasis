@@ -1,0 +1,121 @@
+calculation: mechanical/P-313
+cases:
+  - id: P-313-P1
+    title: Converging flow in a DN100 tee (Crane example 7-35)
+    kind: published
+    source: >-
+      Crane TP-410 (2009) example 7-35, as quoted in the documentation of the fluids library: a DN100 schedule 40
+      tee (102.3 mm) with 1135 L/min through the straight leg and 380 L/min joining through the 90° branch;
+      K of the branch -0.04026 and K of the run 0.3258 (fluids prints 0.03258 for the latter in its text, with
+      0.32576 as its own result). 1135 L/min = 68.1 m³/h, 380 L/min = 22.8 m³/h.
+    inputs:
+      flow_pattern: converging
+      run_diameter: {value: 102.3, unit: mm}
+      branch_diameter: {value: 102.3, unit: mm}
+      run_flow: {value: 68.1, unit: m**3/h}
+      branch_flow: {value: 22.8, unit: m**3/h}
+    expect:
+      warnings: [negative_coefficient]
+      results:
+        branch_loss_coefficient: {value: -0.04026, unit: "1", abs_tol: 3.0e-4}
+        run_loss_coefficient: {value: 0.3258, unit: "1", abs_tol: 3.0e-4}
+  - id: P-313-P2
+    title: Diverging flow in a DN150 45° wye (Crane example 7-36)
+    kind: published
+    source: >-
+      Crane TP-410 (2009) example 7-36, as quoted in the documentation of the fluids library: a DN150 schedule 80
+      wye (146 mm) with 1515 L/min leaving through the straight leg and 950 L/min through the 45° branch; K of
+      the branch 0.4640 and K of the run -0.06809. 1515 L/min = 90.9 m³/h, 950 L/min = 57.0 m³/h.
+    inputs:
+      flow_pattern: diverging
+      run_diameter: {value: 146, unit: mm}
+      branch_diameter: {value: 146, unit: mm}
+      run_flow: {value: 90.9, unit: m**3/h}
+      branch_flow: {value: 57.0, unit: m**3/h}
+      branch_angle: {value: 45, unit: degree}
+    expect:
+      warnings: [negative_coefficient]
+      results:
+        branch_loss_coefficient: {value: 0.4640, unit: "1", abs_tol: 3.0e-4}
+        run_loss_coefficient: {value: -0.06809, unit: "1", abs_tol: 3.0e-4}
+  - id: P-313-V1
+    title: Diverging reducing tee, one third to a half-size branch
+    kind: hand_calculation
+    source: >-
+      q = 36/108 = 1/3, beta² = 0.25. 90° and beta² ≤ 2/3: G = 1, H = 1, so K_br = 1 + (0.33333/0.25)² =
+      1 + 1.77778 = 2.77778. beta² ≤ 0.4: M = 0.4, K_run = 0.4 x 0.11111 = 0.04444. v_c = (108/3600)/(pi/4 x
+      0.1²) = 3.81972 m/s; with 1000 kg/m³ the velocity pressure is 7.29513 kPa, so the losses are 20.264 kPa
+      and 0.32423 kPa. fluids K_branch_diverging_Crane and K_run_diverging_Crane give the same coefficients.
+    inputs:
+      flow_pattern: diverging
+      run_diameter: {value: 100, unit: mm}
+      branch_diameter: {value: 50, unit: mm}
+      run_flow: {value: 72, unit: m**3/h}
+      branch_flow: {value: 36, unit: m**3/h}
+      density: {value: 1000, unit: kg/m**3}
+    expect:
+      no_warnings: true
+      results:
+        branch_loss_coefficient: {value: 2.77778, unit: "1", rel_tol: 1.0e-5}
+        run_loss_coefficient: {value: 0.044444, unit: "1", rel_tol: 1.0e-4}
+        combined_velocity: {value: 3.81972, unit: m/s, rel_tol: 1.0e-5}
+        branch_pressure_loss: {value: 20.264, unit: kPa, rel_tol: 1.0e-4}
+        run_pressure_loss: {value: 0.32423, unit: kPa, rel_tol: 1.0e-4}
+  - id: P-313-C1
+    title: Converging 45° reducing wye against the fluids library
+    kind: cross_check
+    source: >-
+      q = 1/3, beta² = 0.25, 45°. fluids K_branch_converging_Crane = 1.26222 and K_run_converging_Crane =
+      -0.07111 with the rounded angle factor 1.41; with 2 cos 45° = 1.41421 this calculation gives 1.26035 and
+      -0.07298. The tolerances cover that difference.
+    inputs:
+      flow_pattern: converging
+      run_diameter: {value: 100, unit: mm}
+      branch_diameter: {value: 50, unit: mm}
+      run_flow: {value: 72, unit: m**3/h}
+      branch_flow: {value: 36, unit: m**3/h}
+      branch_angle: {value: 45, unit: degree}
+    expect:
+      results:
+        branch_loss_coefficient: {value: 1.26222, unit: "1", abs_tol: 2.0e-3}
+        run_loss_coefficient: {value: -0.07111, unit: "1", abs_tol: 2.0e-3}
+  - id: P-313-B1
+    title: Equal diverging tee, where G and H change
+    kind: boundary
+    source: >-
+      beta² = 1 > 2/3 at 90°: G = 1 + 0.3 x (1/3)² = 1.03333, H = 0.3. K_br = 1.03333 x (1 + 0.3 x 0.11111) =
+      1.06778. beta² > 0.4 and q ≤ 0.5: M = 2 x (2/3 - 1) = -0.66667, K_run = -0.66667 x 0.11111 = -0.07407.
+    inputs:
+      flow_pattern: diverging
+      run_diameter: {value: 100, unit: mm}
+      branch_diameter: {value: 100, unit: mm}
+      run_flow: {value: 72, unit: m**3/h}
+      branch_flow: {value: 36, unit: m**3/h}
+    expect:
+      warnings: [negative_coefficient]
+      results:
+        branch_loss_coefficient: {value: 1.06778, unit: "1", rel_tol: 1.0e-5}
+        run_loss_coefficient: {value: -0.074074, unit: "1", rel_tol: 1.0e-4}
+  - id: P-313-R1
+    title: Branch angle of 75°
+    kind: reject
+    source: "The method gives data for 30° to 60° wyes and 90° tees only."
+    inputs:
+      flow_pattern: diverging
+      run_diameter: {value: 100, unit: mm}
+      branch_diameter: {value: 100, unit: mm}
+      run_flow: {value: 72, unit: m**3/h}
+      branch_flow: {value: 36, unit: m**3/h}
+      branch_angle: {value: 75, unit: degree}
+    expect_error: out_of_scope
+  - id: P-313-R2
+    title: Branch larger than the run
+    kind: reject
+    source: "The formulas assume the branch is the same size as the run or smaller."
+    inputs:
+      flow_pattern: converging
+      run_diameter: {value: 50, unit: mm}
+      branch_diameter: {value: 100, unit: mm}
+      run_flow: {value: 72, unit: m**3/h}
+      branch_flow: {value: 36, unit: m**3/h}
+    expect_error: out_of_scope

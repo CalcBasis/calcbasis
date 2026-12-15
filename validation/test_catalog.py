@@ -302,6 +302,8 @@ def test_published_slugs_never_change():
         "mechanical/P-913": "p-913-relief-inlet-loss",
         "mechanical/P-915": "p-915-relief-reaction-force",
         "mechanical/P-617": "p-617-expansion-joint-forces",
+        "mechanical/P-312": "p-312-pipe-bend-resistance",
+        "mechanical/P-313": "p-313-tee-flow-split",
         "mechanical/P-402": "p-402-gas-compressibility-factor",
         "mechanical/P-403": "p-403-gas-viscosity",
         "mechanical/P-407": "p-407-net-expansion-factor",
