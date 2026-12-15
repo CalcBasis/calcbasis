@@ -141,3 +141,40 @@ def test_line_pressure_drop_adds_up_and_needs_roughness():
     del inputs["roughness"]
     result = api.run_calculation("mechanical/P-320", inputs)
     assert result["status"] == "error" and result["error"]["code"] == "missing_input"
+
+
+def test_fitting_table_is_complete_and_ordered_sensibly():
+    from calcbasis_mechanical.piping import p128_fitting_resistance_data as data
+
+    for name, (crane, hooper, darby) in data.FITTINGS.items():
+        assert crane is not None or hooper is not None or darby is not None, name
+        if hooper is not None and darby is not None:
+            assert hooper[0] == darby[0], name  # both methods share K1
+    table = data.FITTINGS
+    assert table["globe_valve"][0] > table["angle_valve"][0] > table["gate_valve"][0] > table["ball_valve"][0]
+    assert table["elbow_90_threaded"][0] > table["elbow_90_welded_r1d"][0] > table["elbow_90_long_radius_r1_5d"][0]
+
+
+def test_two_k_and_three_k_agree_roughly_with_crane_in_turbulent_flow():
+    for fitting, bore, nps in (("elbow_90_welded_r1d", 102.26, 4), ("gate_valve", 154.05, 6), ("globe_valve", 52.5, 2)):
+        crane = _values(api.run_calculation("mechanical/P-309", {"inside_diameter": f"{bore} mm", "fitting": fitting}))
+        common = {"reynolds_number": 5.0e5, "fitting": fitting}
+        two = _values(
+            api.run_calculation("mechanical/P-310", {**common, "method": "hooper_2k", "inside_diameter": f"{bore} mm"})
+        )
+        three = _values(api.run_calculation("mechanical/P-310", {**common, "method": "darby_3k", "nominal_size": nps}))
+        assert 0.4 < two["k"] / crane["k"] < 2.5, fitting
+        assert 0.4 < three["k"] / crane["k"] < 2.5, fitting
+
+
+def test_valve_coefficient_round_trip_and_k_consistency():
+    first = _values(api.run_calculation("mechanical/P-314", {"cv": 250, "inside_diameter": "154.05 mm"}))
+    back = _values(api.run_calculation("mechanical/P-314", {"k": first["k"], "inside_diameter": "154.05 mm"}))
+    assert back["cv"] == pytest.approx(250, rel=1e-12)
+    flow = _values(
+        api.run_calculation(
+            "mechanical/P-314", {"kv": first["kv"], "volumetric_flow": "180 m**3/h", "density": "870 kg/m**3"}
+        )
+    )
+    velocity = 180 / 3600 / (math.pi / 4 * 0.15405**2)
+    assert flow["pressure_drop"] * 1e3 == pytest.approx(first["k"] * 870 * velocity**2 / 2, rel=1e-9)

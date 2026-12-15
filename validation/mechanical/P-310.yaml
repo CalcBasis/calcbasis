@@ -1,0 +1,106 @@
+calculation: mechanical/P-310
+cases:
+  - id: P-310-P1
+    title: 2-K, long-radius 90° elbow in DN 100 at Re = 306,900
+    kind: published
+    source: >-
+      Worked example in the Neutrium article 'Pressure Loss from Fittings - 2K Method' (read 2026-12-15):
+      K = 800/306,900 + 0.2 x (1 + 1/(102.3/25.4)) = 0.252.
+    inputs:
+      method: hooper_2k
+      reynolds_number: 306900
+      fitting: elbow_90_long_radius_r1_5d
+      inside_diameter: {value: 102.3, unit: mm}
+    expect:
+      results:
+        k: {value: 0.252, unit: "1", rel_tol: 2.0e-3}
+  - id: P-310-P2
+    title: 3-K, flanged 90° bend of r/d = 2 in NPS 4 at Re = 306,900
+    kind: published
+    source: >-
+      Worked example in the Neutrium article 'Pressure Loss from Fittings - 3K Method' (read 2026-12-15):
+      K = 800/306,900 + 0.056 x (1 + 3.9/4^0.3) = 0.203.
+    inputs:
+      method: darby_3k
+      reynolds_number: 306900
+      fitting: bend_90_r2d
+      nominal_size: 4
+    expect:
+      results:
+        k: {value: 0.203, unit: "1", rel_tol: 2.0e-3}
+  - id: P-310-P3
+    title: 2-K, globe valve in a 2 inch bore at Re = 10,000
+    kind: published
+    source: >-
+      Example in the documentation of the open-source fluids library (Hooper2K, Di = 2 in, Re = 10,000,
+      standard globe valve): 6.15. By hand: 1500/10000 + 4 x (1 + 1/2) = 0.15 + 6 = 6.15.
+    inputs:
+      method: hooper_2k
+      reynolds_number: 10000
+      fitting: globe_valve
+      inside_diameter: {value: 2, unit: inch}
+    expect:
+      results:
+        k: {value: 6.15, unit: "1", rel_tol: 1.0e-9}
+  - id: P-310-V1
+    title: 3-K, three gate valves in laminar flow, where the Reynolds term dominates
+    kind: hand_calculation
+    source: >-
+      Per valve: 300/100 + 0.037 x (1 + 3.9/2^0.3) = 3 + 0.037 x (1 + 3.9/1.23114) = 3 + 0.037 x 4.16779 =
+      3.15421. Three valves: 9.4626. A constant-K method would give about 0.15 each.
+    inputs:
+      method: darby_3k
+      reynolds_number: 100
+      fitting: gate_valve
+      nominal_size: 2
+      quantity: 3
+    expect:
+      results:
+        k: {value: 9.4626, unit: "1", rel_tol: 1.0e-5}
+        reynolds_term: {value: 3, unit: "1", rel_tol: 1.0e-12}
+  - id: P-310-V2
+    title: Own 2-K coefficients
+    kind: hand_calculation
+    source: "900/10000 + 4 x (1 + 1/2) = 0.09 + 6 = 6.09."
+    inputs:
+      method: hooper_2k
+      reynolds_number: 10000
+      k1: 900
+      k_inf: 4
+      inside_diameter: {value: 2, unit: inch}
+    expect:
+      results:
+        k: {value: 6.09, unit: "1", rel_tol: 1.0e-9}
+  - id: P-310-V3
+    title: Nominal size beyond the range of the 3-K data
+    kind: boundary
+    source: >-
+      NPS 60 is above the range the coefficients were fitted to; a range warning is given. Welded elbow:
+      800/1e6 + 0.091 x (1 + 4/60^0.3) = 0.0008 + 0.091 x (1 + 4/3.41554) = 0.0008 + 0.19757 = 0.19837.
+    inputs:
+      method: darby_3k
+      reynolds_number: 1.0e6
+      fitting: elbow_90_welded_r1d
+      nominal_size: 60
+    expect:
+      warnings: [outside_recommended_range]
+      results:
+        k: {value: 0.19837, unit: "1", rel_tol: 1.0e-4}
+  - id: P-310-V4
+    title: Fitting with no 2-K entry
+    kind: reject
+    inputs:
+      method: hooper_2k
+      reynolds_number: 1.0e5
+      fitting: bend_90_r2d
+      inside_diameter: {value: 2, unit: inch}
+    expect_error: out_of_scope
+  - id: P-310-V5
+    title: 3-K without the nominal size
+    kind: reject
+    inputs:
+      method: darby_3k
+      reynolds_number: 1.0e5
+      fitting: gate_valve
+      inside_diameter: {value: 2, unit: inch}
+    expect_error: missing_input

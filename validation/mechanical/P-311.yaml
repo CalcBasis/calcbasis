@@ -1,0 +1,90 @@
+calculation: mechanical/P-311
+cases:
+  - id: P-311-V1
+    title: Sudden enlargement, 50 to 100 mm
+    kind: hand_calculation
+    source: "beta = 0.5. Borda-Carnot: K1 = (1 - 0.25)² = 0.5625 on the 50 mm velocity; K2 = 0.5625/0.5⁴ = 9 on the 100 mm velocity."
+    inputs:
+      kind: sudden_enlargement
+      small_diameter: {value: 50, unit: mm}
+      large_diameter: {value: 100, unit: mm}
+    expect:
+      results:
+        k_small: {value: 0.5625, unit: "1", rel_tol: 1.0e-12}
+        k_large: {value: 9, unit: "1", rel_tol: 1.0e-12}
+  - id: P-311-V2
+    title: Sudden contraction, 100 to 50 mm
+    kind: hand_calculation
+    source: "K1 = 0.5 x (1 - 0.25) = 0.375 on the 50 mm velocity; K2 = 0.375 x 16 = 6."
+    inputs:
+      kind: sudden_contraction
+      small_diameter: {value: 50, unit: mm}
+      large_diameter: {value: 100, unit: mm}
+    expect:
+      results:
+        k_small: {value: 0.375, unit: "1", rel_tol: 1.0e-12}
+        k_large: {value: 6, unit: "1", rel_tol: 1.0e-12}
+  - id: P-311-V3
+    title: Gradual enlargement, 30° included angle
+    kind: hand_calculation
+    source: "K1 = 2.6 x sin(15°) x (1 - 0.25)² = 2.6 x 0.258819 x 0.5625 = 0.378523."
+    inputs:
+      kind: gradual_enlargement
+      small_diameter: {value: 50, unit: mm}
+      large_diameter: {value: 100, unit: mm}
+      included_angle: {value: 30, unit: deg}
+    expect:
+      results:
+        k_small: {value: 0.378523, unit: "1", rel_tol: 1.0e-5}
+  - id: P-311-V4
+    title: Gradual contraction, 60° included angle
+    kind: hand_calculation
+    source: "Above 45°: K1 = 0.5 x sqrt(sin 30°) x (1 - 0.25) = 0.5 x 0.707107 x 0.75 = 0.265165."
+    inputs:
+      kind: gradual_contraction
+      small_diameter: {value: 50, unit: mm}
+      large_diameter: {value: 100, unit: mm}
+      included_angle: {value: 60, unit: deg}
+    expect:
+      results:
+        k_small: {value: 0.265165, unit: "1", rel_tol: 1.0e-5}
+  - id: P-311-V5
+    title: A 180° gradual change equals the sudden one
+    kind: boundary
+    source: >-
+      At an included angle of 180° the gradual formulas must reduce to the sudden ones: contraction
+      0.5 x sqrt(sin 90°) x (1 - beta²) = 0.375; the formula is continuous at 45° as well
+      (0.8 sin 22.5° = 0.30615 against 0.5 sqrt(sin 22.5°) = 0.30930, a 1 % step).
+    inputs:
+      kind: gradual_contraction
+      small_diameter: {value: 50, unit: mm}
+      large_diameter: {value: 100, unit: mm}
+      included_angle: {value: 180, unit: deg}
+    expect:
+      results:
+        k_small: {value: 0.375, unit: "1", rel_tol: 1.0e-9}
+  - id: P-311-V6
+    title: Exit into a vessel
+    kind: hand_calculation
+    source: "All the velocity head is lost: K = 1. This is the Borda-Carnot result for beta = 0."
+    inputs:
+      kind: exit
+    expect:
+      results:
+        k_small: {value: 1, unit: "1", rel_tol: 1.0e-12}
+  - id: P-311-V7
+    title: Diameters given the wrong way round
+    kind: reject
+    inputs:
+      kind: sudden_enlargement
+      small_diameter: {value: 100, unit: mm}
+      large_diameter: {value: 50, unit: mm}
+    expect_error: out_of_scope
+  - id: P-311-V8
+    title: Gradual change without its angle
+    kind: reject
+    inputs:
+      kind: gradual_enlargement
+      small_diameter: {value: 50, unit: mm}
+      large_diameter: {value: 100, unit: mm}
+    expect_error: missing_input

@@ -6,6 +6,7 @@ from . import (  # noqa: F401
     p105_pipe_section_properties,
     p106_pipe_roughness,
     p122_water_properties,
+    p128_fitting_resistance_data,
     p301_reynolds_number,
     p302_flow_velocity_diameter,
     p303_friction_factor,
@@ -13,5 +14,9 @@ from . import (  # noqa: F401
     p305_flow_from_pressure_drop,
     p306_diameter_for_pressure_drop,
     p307_hazen_williams,
+    p309_fitting_k_crane,
+    p310_fitting_2k_3k,
+    p311_area_change_losses,
+    p314_valve_cv_kv,
     p320_system_pressure_drop,
 )
