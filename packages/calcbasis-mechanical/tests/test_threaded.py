@@ -55,6 +55,8 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/B-59",
         "mechanical/P-101",
         "mechanical/P-102",
+        "mechanical/P-103",
+        "mechanical/P-104",
         "mechanical/P-105",
         "mechanical/P-106",
         "mechanical/P-107",

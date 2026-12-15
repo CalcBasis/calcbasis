@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 203,
+    "available": 205,
     "hosted": 24,
     "planned": 0
   },
@@ -9546,6 +9546,350 @@
         }
       ],
       "featured_case": "P-102-V1"
+    },
+    {
+      "id": "mechanical/P-103",
+      "name": "European steel tube dimensions by DN (EN 10220 data)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Outside diameter, inside diameter, flow area and mass per metre of European steel tube from its DN (DN 6 to DN 1200) and wall thickness, with a check that the wall is one the standard series offers for that diameter.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "nominal_size",
+          "description": "Nominal size as text, \"DN15\" to \"DN1200\". It selects the outside diameter (DN100 is 114.3 mm).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "DN6",
+            "DN8",
+            "DN10",
+            "DN15",
+            "DN20",
+            "DN25",
+            "DN32",
+            "DN40",
+            "DN50",
+            "DN65",
+            "DN80",
+            "DN100",
+            "DN125",
+            "DN150",
+            "DN200",
+            "DN250",
+            "DN300",
+            "DN350",
+            "DN400",
+            "DN450",
+            "DN500",
+            "DN600",
+            "DN700",
+            "DN800",
+            "DN900",
+            "DN1000",
+            "DN1200"
+          ]
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Nominal wall thickness. European tube is ordered by outside diameter and wall, for example 114.3 x 3.6; there are no schedule numbers.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "T"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter.",
+          "unit": "mm",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter D − 2T with the nominal wall.",
+          "unit": "mm",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "mass_per_length",
+          "description": "Mass of plain-end tube per unit length.",
+          "unit": "kg/m",
+          "symbol": "m",
+          "symbol_latex": "m"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "wall_thickness",
+          "description": "Nominal wall thickness.",
+          "unit": "mm",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "flow_area",
+          "description": "Cross-sectional area of the bore.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "diameter_to_thickness_ratio",
+          "description": "D / T.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "look-up of D by DN",
+          "latex": "\\text{look-up of } D \\text{ by DN}"
+        },
+        {
+          "text": "d = D − 2·T",
+          "latex": "d = D - 2T"
+        },
+        {
+          "text": "m = π·(D − T)·T·ρ",
+          "latex": "m = \\pi\\,(D - T)\\,T\\,\\rho"
+        }
+      ],
+      "assumptions": [
+        "Steel density 7850 kg/m³, the basis of the tabulated masses; austenitic stainless tube is about 1.5 % heavier.",
+        "Only the preferred outside diameters (series 1) are listed."
+      ],
+      "limitations": [
+        "Series 2 and 3 outside diameters (for example 30, 38, 57, 108, 133, 159 mm) are not included; use mechanical/P-105 for those.",
+        "Whether a diameter and wall combination is actually stocked depends on the tube standard and mill.",
+        "Stainless tube to EN ISO 1127 has its own thickness series, not covered here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 10220, Seamless and welded steel tubes - Dimensions and masses per unit length (outside diameters as in ISO 4200)",
+          "license_status": "method_cited",
+          "url": "https://blog.projectmaterials.com/pipes/pipe-tube-sizes/en-10220-1127-eu-pipe-sizes-charts",
+          "note": "The standard was not read. The outside diameters, the list of wall thicknesses and the thinnest and thickest wall offered for each diameter are held here as our own list, read 2026-12-15 from the size charts of a piping reference site (Projectmaterials, 'EU pipe sizes: EN 10220 and EN ISO 1127'). The assignment of DN to outside diameter (DN 15 = 21.3 mm ... DN 1200 = 1219 mm) is the usual one of EN flange and fitting standards, stated from memory. Mass uses the steel density 7850 kg/m³, the basis of the standard's formula M = 0.0246615·(D − T)·T."
+        }
+      ],
+      "related": [
+        "mechanical/P-101",
+        "mechanical/P-104",
+        "mechanical/P-105",
+        "mechanical/P-206"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-103.yaml"
+      },
+      "group": "pipe-data",
+      "slug": "p-103-en-pipe-dimensions",
+      "guidance": "Use this for European steel tube ordered by DN and wall thickness, such as DN 100 (114.3 mm) with a 3.6 mm wall. It gives the bore and mass and tells you when the wall is not in the standard series. For NPS and schedule use P-101; for any other diameter use P-105.",
+      "updated": "2026-12-15T13:06:20+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 93,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/93"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-103-V1"
+    },
+    {
+      "id": "mechanical/P-104",
+      "name": "Chinese steel pipe dimensions by outside diameter (GB/T 17395 series)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Inside diameter, flow area, mass per metre and the usual DN of Chinese steel pipe from its outside diameter in the common series (10 to 610 mm, written as in φ219 x 6) and wall thickness.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter_series",
+          "description": "Outside diameter in millimetres as text, from the common series: \"89\", \"219\", \"325\" and so on.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "10",
+            "13.5",
+            "17",
+            "21",
+            "27",
+            "34",
+            "42",
+            "48",
+            "60",
+            "76",
+            "89",
+            "114",
+            "140",
+            "168",
+            "219",
+            "273",
+            "325",
+            "356",
+            "406",
+            "457",
+            "508",
+            "610"
+          ]
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Nominal wall thickness, the second number in φ219 x 6.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "S"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter D − 2S with the nominal wall.",
+          "unit": "mm",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "mass_per_length",
+          "description": "Theoretical mass per unit length.",
+          "unit": "kg/m",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "dn",
+          "description": "Usual DN designation for this outside diameter.",
+          "unit": "1",
+          "symbol": "DN",
+          "symbol_latex": "\\mathrm{DN}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter.",
+          "unit": "mm",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Nominal wall thickness.",
+          "unit": "mm",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "flow_area",
+          "description": "Cross-sectional area of the bore.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "diameter_to_thickness_ratio",
+          "description": "D / S.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "d = D − 2·S",
+          "latex": "d = D - 2S"
+        },
+        {
+          "text": "W = π·(D − S)·S·ρ",
+          "latex": "W = \\pi\\,(D - S)\\,S\\,\\rho"
+        }
+      ],
+      "assumptions": [
+        "Steel density 7850 kg/m³, which makes the mass formula W = 0.0246615·(D − S)·S in kg/m and mm.",
+        "The outside diameters are the whole-millimetre values used on Chinese drawings; pipe made to the exact ISO diameters (88.9, 323.9) differs by up to 1.1 mm."
+      ],
+      "limitations": [
+        "The outside diameter list is from memory and the wall thickness is not checked against the standard; confirm both against the pipe standard named in the project.",
+        "Series 2 and 3 diameters (32, 38, 57, 108, 133, 159, 377, 426 mm), still common in older plants, are not in the list; use mechanical/P-105 for those."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 17395, Dimensions, shapes, masses and tolerances of seamless steel tubes (welded pipe: GB/T 21835; chemical industry pipe series: HG/T 20553)",
+          "license_status": "method_cited",
+          "note": "None of these standards was read. The outside diameters are the series 1 values as commonly quoted in Chinese practice, stated from memory and marked as such: they are the ISO 4200 diameters rounded to whole millimetres up to 356 mm (21.3 becomes 21, 88.9 becomes 89, 323.9 becomes 325). The DN assignment is the usual one. The mass formula W = 0.0246615·(D − S)·S with steel at 7.85 kg/dm³ is the standard one. Wall thickness is not checked against the standard's table."
+        }
+      ],
+      "related": [
+        "mechanical/P-101",
+        "mechanical/P-103",
+        "mechanical/P-105",
+        "mechanical/P-207"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-104.yaml"
+      },
+      "group": "pipe-data",
+      "slug": "p-104-gb-pipe-dimensions",
+      "guidance": "Use this for Chinese steel pipe written as outside diameter times wall, such as 219 x 6. It gives the bore, the theoretical mass and the usual DN. The wall is not checked against the standard. For older series such as 57, 108 or 159 mm use P-105.",
+      "updated": "2026-12-15T13:06:20+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 93,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/93"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-104-V1"
     },
     {
       "id": "mechanical/P-105",
@@ -33946,7 +34290,7 @@
       "group": "pipe-stress",
       "slug": "p-622-nozzle-load-check",
       "guidance": "Use this after a pipe stress analysis to check the loads on a steam turbine nozzle (NEMA SM 23) or a compressor nozzle (API 617, 1.85 times NEMA). Give the resultant force and moment at the flange. It also returns how much moment is still allowed with that force. Not for API 610 pumps.",
-      "updated": "2026-12-15T12:57:18+00:00",
+      "updated": "2026-12-15T12:59:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -43630,7 +43974,7 @@
       "group": "pressure-relief",
       "slug": "p-916-storage-tank-venting",
       "guidance": "Use this for the breathing of an atmospheric storage tank: how much air must flow out when it is filled or warms up, and in when it is emptied or cools down. Results are normal cubic metres of air per hour. Add the wetted area to get the emergency venting for fire. Size the breather valve from the maker's curves.",
-      "updated": "2026-12-15T12:57:18+00:00",
+      "updated": "2026-12-15T12:59:43+00:00",
       "changes": [
         {
           "version": "1.0.0",

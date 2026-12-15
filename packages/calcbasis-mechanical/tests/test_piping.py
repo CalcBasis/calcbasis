@@ -2920,3 +2920,33 @@ def test_p622_equivalent_diameter_and_linearity():
         )
     )
     assert at_limit["utilisation"] == pytest.approx(1.0, rel=1e-9)
+
+
+def test_p103_p104_size_lists():
+    from calcbasis_mechanical.piping import p101_steel_pipe_dimensions as asme
+    from calcbasis_mechanical.piping import p103_en_pipe_dimensions as en
+    from calcbasis_mechanical.piping import p104_gb_pipe_dimensions as gb
+
+    assert list(en.WALLS) == sorted(set(en.WALLS))
+    previous = 0.0
+    for name, (od, thinnest, thickest) in en.SIZES.items():
+        assert od > previous and thinnest < thickest < od / 2, name
+        assert thinnest in en.WALLS and thickest in en.WALLS, name
+        previous = od
+    # the EN diameters are the ASME B36.10 diameters to within 0.3 mm where both exist, except DN 65 and DN 125
+    for dn_name, nps in asme.DN_TO_NPS.items():
+        if dn_name in en.NPS_DIFFERENCE:
+            assert en.NPS_DIFFERENCE[dn_name] == pytest.approx(asme.SIZES[nps][1] * 25.4, abs=0.05), dn_name
+            assert abs(en.SIZES[dn_name][0] - en.NPS_DIFFERENCE[dn_name]) > 1.0
+        elif dn_name in en.SIZES:
+            assert en.SIZES[dn_name][0] == pytest.approx(asme.SIZES[nps][1] * 25.4, abs=0.5), dn_name
+    odd = api.run_calculation("mechanical/P-103", {"nominal_size": "DN65", "wall_thickness": "2.9 mm"})
+    assert "differs_from_nps_pipe" in [w["code"] for w in odd["warnings"]]
+    # the GB whole-millimetre diameters follow the EN ones to within 1.2 mm, with the same DN
+    by_dn = {int(name[2:]): od for name, (od, _, _) in en.SIZES.items()}
+    for text, dn in gb.SIZES.items():
+        assert float(text) == pytest.approx(by_dn[dn], abs=1.2), text
+    mass = _values(
+        api.run_calculation("mechanical/P-104", {"outside_diameter_series": "325", "wall_thickness": "8 mm"})
+    )
+    assert mass["mass_per_length"] == pytest.approx(0.0246615 * (325 - 8) * 8, rel=1e-5)

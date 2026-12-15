@@ -1,0 +1,86 @@
+calculation: mechanical/P-103
+cases:
+  - id: P-103-V1
+    title: DN 100 with 3.6 mm wall
+    kind: hand_calculation
+    source: >-
+      D = 114.3 mm, d = 114.3 - 7.2 = 107.1 mm. Mass by the formula of the standard, 0.0246615 x (114.3 - 3.6)
+      x 3.6 = 9.828 kg/m (the tabulated mass commonly quoted for 114.3 x 3.6 is 9.83 kg/m).
+    inputs:
+      nominal_size: DN100
+      wall_thickness: {value: 3.6, unit: mm}
+    expect:
+      warnings: [nominal_wall]
+      results:
+        outside_diameter: {value: 114.3, unit: mm, rel_tol: 1.0e-12}
+        inside_diameter: {value: 107.1, unit: mm, rel_tol: 1.0e-9}
+        mass_per_length: {value: 9.828, unit: kg/m, rel_tol: 1.0e-4}
+  - id: P-103-V2
+    title: DN 80 with 3.2 mm wall
+    kind: hand_calculation
+    source: "D = 88.9 mm, d = 82.5 mm, mass 0.0246615 x 85.7 x 3.2 = 6.763 kg/m."
+    inputs:
+      nominal_size: DN80
+      wall_thickness: {value: 3.2, unit: mm}
+    expect:
+      warnings: [nominal_wall]
+      results:
+        inside_diameter: {value: 82.5, unit: mm, rel_tol: 1.0e-9}
+        mass_per_length: {value: 6.763, unit: kg/m, rel_tol: 1.0e-4}
+  - id: P-103-V3
+    title: A wall that is not in the series
+    kind: hand_calculation
+    source: >-
+      DN 200 is 219.1 mm. A 6 mm wall lies between the series values 5.6 and 6.3 mm, so a note is given; the
+      mass is still calculated, 0.0246615 x 213.1 x 6 = 31.53 kg/m.
+    inputs:
+      nominal_size: DN200
+      wall_thickness: {value: 6, unit: mm}
+    expect:
+      warnings: [not_a_listed_thickness, nominal_wall]
+      results:
+        inside_diameter: {value: 207.1, unit: mm, rel_tol: 1.0e-9}
+        mass_per_length: {value: 31.53, unit: kg/m, rel_tol: 1.0e-4}
+  - id: P-103-B1
+    title: Largest size with the thickest wall
+    kind: boundary
+    source: "DN 1200 is 1219 mm and is listed up to 65 mm wall - d = 1089 mm, mass 0.0246615 x 1154 x 65 = 1849.9 kg/m."
+    inputs:
+      nominal_size: DN1200
+      wall_thickness: {value: 65, unit: mm}
+    expect:
+      warnings: [nominal_wall]
+      results:
+        inside_diameter: {value: 1089, unit: mm, rel_tol: 1.0e-9}
+        mass_per_length: {value: 1849.9, unit: kg/m, rel_tol: 1.0e-4}
+  - id: P-103-B2
+    title: DN 65, where European tube and NPS pipe differ
+    kind: boundary
+    source: >-
+      DN 65 tube is 76.1 mm; NPS 2-1/2 pipe is 73.0 mm, so a note is given. With a 2.9 mm wall d = 70.3 mm and
+      the mass is 0.0246615 x 73.2 x 2.9 = 5.235 kg/m.
+    inputs:
+      nominal_size: DN65
+      wall_thickness: {value: 2.9, unit: mm}
+    expect:
+      warnings: [differs_from_nps_pipe, nominal_wall]
+      results:
+        outside_diameter: {value: 76.1, unit: mm, rel_tol: 1.0e-12}
+        inside_diameter: {value: 70.3, unit: mm, rel_tol: 1.0e-9}
+        mass_per_length: {value: 5.235, unit: kg/m, rel_tol: 1.0e-4}
+  - id: P-103-R1
+    title: Wall thicker than listed for DN 15
+    kind: reject
+    source: "21.3 mm tube is listed up to 5.4 mm wall; 6.3 mm is refused."
+    inputs:
+      nominal_size: DN15
+      wall_thickness: {value: 6.3, unit: mm}
+    expect_error: out_of_scope
+  - id: P-103-R2
+    title: Size that is not in the list
+    kind: reject
+    source: "DN 175 is not a preferred size."
+    inputs:
+      nominal_size: DN175
+      wall_thickness: {value: 5, unit: mm}
+    expect_error: invalid_value
