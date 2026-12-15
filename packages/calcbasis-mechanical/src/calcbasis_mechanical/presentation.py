@@ -47,6 +47,11 @@ GROUPS = {
         "description": "Pressure wave speed in liquid-filled pipes and first estimates of the pressure rise "
         "from valve closure and pump trip.",
     },
+    "pipe-stress": {
+        "name": "Thermal expansion, flexibility and pipe stress",
+        "description": "Thermal growth, restrained thermal loads, pressure stresses, the ASME B31.3 sustained and "
+        "displacement stress checks with their factors, and hand methods for expansion legs and loops.",
+    },
 }
 
 # Symbols whose plain-text form does not follow the base_subscript pattern.
@@ -82,6 +87,14 @@ SYMBOLS = {
     "P_Tp": r"P_{T,p}",
     "T_min": r"T_{\min}",
     "SE": r"SE",
+    "ΔL": r"\Delta L",
+    "ΔT": r"\Delta T",
+    "Δ": r"\Delta",
+    "S_A,lib": r"S_{A,\mathrm{lib}}",
+    "W/H": r"W/H",
+    "L_req": r"L_{\mathrm{req}}",
+    "T_op": r"T_{\mathrm{op}}",
+    "T_inst": r"T_{\mathrm{inst}}",
     "ΔH": r"\Delta H",
     "Δv": r"\Delta v",
     "p_max": r"p_{\max}",
@@ -1866,6 +1879,154 @@ PIPING = {
             r"\Delta H = \frac{a\,\Delta v}{g}",
             r"T_r = \frac{2\,L}{a}",
             r"\Delta p_{\text{slow}} \approx \Delta p\,\frac{T_r}{t_c} \quad (t_c > T_r)",
+        ],
+    },
+    "mechanical/P-601": {
+        "group": "pipe-stress",
+        "slug": "p-601-pipe-thermal-expansion",
+        "guidance": (
+            "Use this for how much a pipe run grows or shrinks between installation and operating temperature. "
+            "Give the mean expansion coefficient of the material over that temperature range. The result feeds "
+            "the leg and loop sizing in P-613 and P-614 and the screening rule in P-612."
+        ),
+        "formulas_latex": [
+            r"\Delta T = T_{\mathrm{op}} - T_{\mathrm{inst}}",
+            r"\Delta L = \alpha\,L\,\Delta T",
+        ],
+    },
+    "mechanical/P-602": {
+        "group": "pipe-stress",
+        "slug": "p-602-restrained-thermal-stress",
+        "guidance": (
+            "Use this to see the stress and anchor force when a straight pipe is held so it cannot expand: "
+            "between two anchors, buried, or cast into a wall. Give the pipe size as well to get the force. The "
+            "numbers are usually large enough to show that the line needs flexibility."
+        ),
+        "formulas_latex": [
+            r"\sigma_T = E\,\alpha\,\Delta T",
+            r"F = \sigma_T\,A",
+        ],
+    },
+    "mechanical/P-603": {
+        "group": "pipe-stress",
+        "slug": "p-603-pressure-stress-end-thrust",
+        "guidance": (
+            "Use this for the hoop and longitudinal stress that internal pressure puts in a pipe wall, and for "
+            "the pressure end force that an anchor, a blind flange or the tie rods of an expansion joint must "
+            "carry. For a code wall thickness use P-201; for thick walls use P-209."
+        ),
+        "formulas_latex": [
+            r"\sigma_h = \frac{P\,(D - t)}{2\,t}",
+            r"\sigma_L = \frac{P\,d^2}{D^2 - d^2}",
+            r"F_p = P\,\frac{\pi\,d^2}{4}",
+        ],
+    },
+    "mechanical/P-604": {
+        "group": "pipe-stress",
+        "slug": "p-604-b313-allowable-stress-range",
+        "guidance": (
+            "Use this for the allowable displacement stress range S_A that the expansion stress of an ASME B31.3 "
+            "line is compared with. Give the basic allowable stress cold and hot and the number of temperature "
+            "cycles over the plant life. Give the sustained stress as well to get the higher liberal allowable."
+        ),
+        "formulas_latex": [
+            r"f = 6\,N^{-0.2} \le f_m",
+            r"S_A = f\,(1.25\,S_c + 0.25\,S_h)",
+            r"S_A = f\,\left(1.25\,(S_c + S_h) - S_L\right)",
+        ],
+    },
+    "mechanical/P-605": {
+        "group": "pipe-stress",
+        "slug": "p-605-b313-displacement-stress-range",
+        "guidance": (
+            "Use this to turn the moment ranges from a flexibility analysis at one point (an elbow, a tee, an "
+            "anchor) into the ASME B31.3 displacement stress range S_E. Take the stress intensification factors "
+            "from P-607 and compare the result with S_A from P-604."
+        ),
+        "formulas_latex": [
+            r"S_b = \frac{\sqrt{(i_i\,M_i)^2 + (i_o\,M_o)^2}}{Z}",
+            r"S_t = \frac{i_t\,M_t}{2\,Z}",
+            r"S_a = \frac{i_a\,F_a}{A}",
+            r"S_E = \sqrt{(|S_a| + S_b)^2 + 4\,S_t^2}",
+        ],
+    },
+    "mechanical/P-606": {
+        "group": "pipe-stress",
+        "slug": "p-606-b313-sustained-stress",
+        "guidance": (
+            "Use this for the ASME B31.3 sustained stress check at one point: pressure plus the bending moments "
+            "from weight, compared with S_h. For wind, earthquake or relief loads choose the occasional case and "
+            "give the combined moments; the limit is then 1.33 S_h. Take the stress intensification factors from "
+            "P-607."
+        ),
+        "formulas_latex": [
+            r"I_i = \max(0.75\,i_i,\ 1);\quad I_o = \max(0.75\,i_o,\ 1)",
+            r"S_b = \frac{\sqrt{(I_i\,M_i)^2 + (I_o\,M_o)^2}}{Z}",
+            r"S_t = \frac{M_t}{2\,Z}",
+            r"S_a = \left|\frac{P\,A_i}{A_m} + \frac{F_a}{A_m}\right|",
+            r"S_L = \sqrt{(S_a + S_b)^2 + (2\,S_t)^2}",
+        ],
+    },
+    "mechanical/P-607": {
+        "group": "pipe-stress",
+        "slug": "p-607-flexibility-sif-factors",
+        "guidance": (
+            "Use this to get the stress intensification factors and the flexibility factor of an elbow, bend, "
+            "mitre bend or tee for the stress checks in P-605 and P-606. Give the outside diameter and wall of "
+            "the matching pipe and the dimension the component needs. The formulas are those of B31.3 Appendix D "
+            "before the code referred to ASME B31J."
+        ),
+        "formulas_latex": [
+            r"r_2 = \frac{D - T}{2}",
+            r"h = \frac{T\,R_1}{r_2^2};\quad k = \frac{1.65}{h};\quad i_o = \frac{0.75}{h^{2/3}};\quad i_i = \frac{0.9}{h^{2/3}}",
+            r"h = \frac{\cot\theta\,T\,s}{2\,r_2^2} \ \text{or}\ \frac{(1 + \cot\theta)\,T}{2\,r_2};\quad k = \frac{1.52}{h^{5/6}};\quad i = \frac{0.9}{h^{2/3}}",
+            r"h = \frac{3.1\,T}{r_2},\ \frac{(T + T_r/2)^{2.5}}{T^{1.5}\,r_2},\ \frac{T}{r_2},\ \left(1 + \frac{r_x}{r_2}\right)\frac{T}{r_2},\ \frac{3.3\,T}{r_2}",
+            r"k = 1;\quad i_o = \frac{0.9}{h^{2/3}};\quad i_i = 0.75\,i_o + 0.25",
+            r"k,\ i \times h^{1/6} \ (\text{one end flanged}),\ h^{1/3} \ (\text{both});\quad k,\ i \ge 1",
+        ],
+    },
+    "mechanical/P-612": {
+        "group": "pipe-stress",
+        "slug": "p-612-b313-flexibility-screening",
+        "guidance": (
+            "Use this quick ASME B31.3 rule to see whether a simple line between two anchors, of one size and "
+            "with no supports that restrain it, needs a formal flexibility analysis. Give the displacement to "
+            "absorb, the developed pipe length and the straight distance between the anchors. It says nothing "
+            "about anchor or nozzle loads."
+        ),
+        "formulas_latex": [
+            r"K_1 = 208\,000\,\frac{S_A}{E_a}",
+            r"\frac{D\,y}{(L - U)^2} \le K_1",
+        ],
+    },
+    "mechanical/P-613": {
+        "group": "pipe-stress",
+        "slug": "p-613-guided-cantilever-method",
+        "guidance": (
+            "Use this at layout stage for the length of pipe leg needed to take up a sideways movement by "
+            "bending, for example the leg at right angles to a run that expands. Give the expansion from P-601 "
+            "and the allowable stress range from P-604. With a leg length it returns the stress in that leg "
+            "instead."
+        ),
+        "formulas_latex": [
+            r"L_{\mathrm{req}} = \sqrt{\frac{3\,E\,D\,\delta}{S_A}}",
+            r"S = \frac{3\,E\,D\,\delta}{L^2}",
+            r"F = \frac{12\,E\,I\,\delta}{L^3}",
+            r"M = \frac{6\,E\,I\,\delta}{L^2}",
+        ],
+    },
+    "mechanical/P-614": {
+        "group": "pipe-stress",
+        "slug": "p-614-expansion-loop-sizing",
+        "guidance": (
+            "Use this for a first size of an L-bend, Z-bend or U-loop that absorbs a known thermal expansion. "
+            "Give the total expansion from P-601 and the allowable stress range from P-604. The result is a "
+            "layout estimate on the safe side; confirm the final layout and the anchor loads with a flexibility "
+            "analysis."
+        ),
+        "formulas_latex": [
+            r"H = \sqrt{\frac{3\,E\,D\,\Delta}{S_A}} \quad (\text{L-bend, Z-bend})",
+            r"H = \sqrt{\frac{1.5\,E\,D\,\Delta}{S_A}};\quad W = (W/H)\,H \quad (\text{U-loop})",
         ],
     },
 }

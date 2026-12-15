@@ -1,0 +1,119 @@
+calculation: mechanical/P-607
+cases:
+  - id: P-607-V1
+    title: NPS 6 schedule 40 long radius elbow
+    kind: hand_calculation
+    source: >-
+      r_2 = (168.3 - 7.11)/2 = 80.595 mm. h = 7.11 x 228.6/80.595² = 1625.35/6495.55 = 0.25022.
+      k = 1.65/0.25022 = 6.594. h^(2/3) = 0.39709: i_i = 0.9/0.39709 = 2.2665, i_o = 0.75/0.39709 = 1.8888.
+      These are the familiar values (k = 6.6, i = 2.27 and 1.89) for this elbow in stress analysis listings.
+    inputs:
+      component: elbow_or_bend
+      outside_diameter: {value: 168.3, unit: mm}
+      nominal_thickness: {value: 7.11, unit: mm}
+      bend_radius: {value: 228.6, unit: mm}
+    expect:
+      results:
+        flexibility_characteristic: {value: 0.25022, unit: "1", rel_tol: 1.0e-4}
+        flexibility_factor: {value: 6.594, unit: "1", rel_tol: 1.0e-4}
+        in_plane_sif: {value: 2.2665, unit: "1", rel_tol: 1.0e-4}
+        out_plane_sif: {value: 1.8888, unit: "1", rel_tol: 1.0e-4}
+  - id: P-607-V2
+    title: Unreinforced fabricated tee, NPS 6 schedule 40
+    kind: hand_calculation
+    source: >-
+      h = 7.11/80.595 = 0.088219; h^(2/3) = 0.19817. i_o = 0.9/0.19817 = 4.5415; i_i = 0.75 x 4.5415 + 0.25 = 3.6561.
+    inputs:
+      component: unreinforced_fabricated_tee
+      outside_diameter: {value: 168.3, unit: mm}
+      nominal_thickness: {value: 7.11, unit: mm}
+    expect:
+      results:
+        out_plane_sif: {value: 4.5415, unit: "1", rel_tol: 1.0e-4}
+        in_plane_sif: {value: 3.6561, unit: "1", rel_tol: 1.0e-4}
+        flexibility_factor: {value: 1.0, unit: "1", rel_tol: 1.0e-12}
+  - id: P-607-V3
+    title: Tee with a reinforcing pad as thick as the pipe
+    kind: hand_calculation
+    source: >-
+      h = (7.11 + 3.555)^2.5/(7.11^1.5 x 80.595) = 371.46/(18.958 x 80.595) = 0.24310. h^(2/3) = 0.38952.
+      i_o = 2.3106; i_i = 1.9829. The pad roughly halves the factors of the unreinforced tee.
+    inputs:
+      component: reinforced_fabricated_tee
+      outside_diameter: {value: 168.3, unit: mm}
+      nominal_thickness: {value: 7.11, unit: mm}
+      pad_thickness: {value: 7.11, unit: mm}
+    expect:
+      results:
+        flexibility_characteristic: {value: 0.24310, unit: "1", rel_tol: 2.0e-4}
+        out_plane_sif: {value: 2.3106, unit: "1", rel_tol: 2.0e-4}
+        in_plane_sif: {value: 1.9829, unit: "1", rel_tol: 2.0e-4}
+  - id: P-607-V4
+    title: Widely spaced mitre bend, 20 inch, 22.5° half angle
+    kind: hand_calculation
+    source: >-
+      r_2 = (508 - 9.53)/2 = 249.235 mm; cot 22.5° = 2.41421. h = (3.41421/2) x 9.53/249.235 = 0.065275.
+      k = 1.52/0.065275^(5/6) = 1.52/0.10287 = 14.776. i = 0.9/0.065275^(2/3) = 0.9/0.16212 = 5.5515.
+    inputs:
+      component: mitre_bend_widely_spaced
+      outside_diameter: {value: 508, unit: mm}
+      nominal_thickness: {value: 9.53, unit: mm}
+      mitre_half_angle: {value: 22.5, unit: degree}
+    expect:
+      results:
+        flexibility_characteristic: {value: 0.065275, unit: "1", rel_tol: 1.0e-4}
+        flexibility_factor: {value: 14.776, unit: "1", rel_tol: 2.0e-4}
+        in_plane_sif: {value: 5.5515, unit: "1", rel_tol: 2.0e-4}
+  - id: P-607-B1
+    title: Elbow flanged at both ends
+    kind: boundary
+    source: >-
+      The NPS 6 elbow of P-607-V1 with both ends flanged: correction h^(1/3) = 0.25022^(1/3) = 0.63015.
+      k = 6.594 x 0.63015 = 4.1553; i_i = 2.2665 x 0.63015 = 1.4282; i_o = 1.8888 x 0.63015 = 1.1902.
+    inputs:
+      component: elbow_or_bend
+      outside_diameter: {value: 168.3, unit: mm}
+      nominal_thickness: {value: 7.11, unit: mm}
+      bend_radius: {value: 228.6, unit: mm}
+      flanged_ends: both
+    expect:
+      results:
+        flexibility_factor: {value: 4.1553, unit: "1", rel_tol: 2.0e-4}
+        in_plane_sif: {value: 1.4282, unit: "1", rel_tol: 2.0e-4}
+        out_plane_sif: {value: 1.1902, unit: "1", rel_tol: 2.0e-4}
+  - id: P-607-B2
+    title: Heavy-wall elbow where the factors reach their floor of 1
+    kind: boundary
+    source: >-
+      D = 60.3 mm, T = 11.07 mm, R_1 = 76.2 mm: r_2 = 24.615 mm, h = 11.07 x 76.2/605.90 = 1.3922.
+      k = 1.65/1.3922 = 1.185; i_i = 0.9/1.2468 = 0.722 and i_o = 0.602 are both raised to 1.
+    inputs:
+      component: elbow_or_bend
+      outside_diameter: {value: 60.3, unit: mm}
+      nominal_thickness: {value: 11.07, unit: mm}
+      bend_radius: {value: 76.2, unit: mm}
+    expect:
+      results:
+        flexibility_factor: {value: 1.185, unit: "1", rel_tol: 1.0e-3}
+        in_plane_sif: {value: 1.0, unit: "1", rel_tol: 1.0e-12}
+        out_plane_sif: {value: 1.0, unit: "1", rel_tol: 1.0e-12}
+  - id: P-607-R1
+    title: Elbow without a bend radius
+    kind: reject
+    source: "The flexibility characteristic of a bend needs its radius."
+    inputs:
+      component: elbow_or_bend
+      outside_diameter: {value: 168.3, unit: mm}
+      nominal_thickness: {value: 7.11, unit: mm}
+    expect_error: missing_input
+  - id: P-607-R2
+    title: Mitre spacing too large for the closely spaced formula
+    kind: reject
+    source: "With θ = 11.25°, r_2·(1 + tan θ) = 249.235 x 1.19891 = 298.8 mm; a spacing of 400 mm is widely spaced."
+    inputs:
+      component: mitre_bend_closely_spaced
+      outside_diameter: {value: 508, unit: mm}
+      nominal_thickness: {value: 9.53, unit: mm}
+      mitre_half_angle: {value: 11.25, unit: degree}
+      mitre_spacing: {value: 400, unit: mm}
+    expect_error: out_of_scope

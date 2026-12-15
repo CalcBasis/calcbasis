@@ -1,0 +1,59 @@
+calculation: mechanical/P-613
+cases:
+  - id: P-613-V1
+    title: Leg to absorb 50 mm on NPS 6
+    kind: hand_calculation
+    source: >-
+      L = sqrt(3 x 200,000 x 168.3 x 50/200) = sqrt(25,245,000) = 5024.4 mm.
+      I = 139.23e3 x 84.15 = 11.716e6 mm⁴. F = 12 x 200,000 x 11.716e6 x 50/5024.4³ = 11,084 N.
+      M = F·L/2 = 27.85 kN·m.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      displacement: {value: 50, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      allowable_stress_range: {value: 200, unit: MPa}
+      wall_thickness: {value: 7.11, unit: mm}
+    expect:
+      results:
+        required_leg_length: {value: 5.0244, unit: m, rel_tol: 1.0e-4}
+        end_force: {value: 11.084, unit: kN, rel_tol: 5.0e-4}
+        end_moment: {value: 27.85, unit: kN*m, rel_tol: 5.0e-4}
+  - id: P-613-V2
+    title: The classic imperial form, L = sqrt(3·E·D·δ/(144·S_A)) in feet
+    kind: cross_check
+    source: >-
+      6.625 in pipe, δ = 2 in, E = 29e6 psi, S_A = 30,000 psi: L = sqrt(3 x 29e6 x 6.625 x 2/30,000)
+      = sqrt(38,425) = 196.02 in = 16.34 ft.
+    inputs:
+      outside_diameter: {value: 6.625, unit: inch}
+      displacement: {value: 2, unit: inch}
+      elastic_modulus: {value: 29.0e+6, unit: psi}
+      allowable_stress_range: {value: 30000, unit: psi}
+    expect:
+      results:
+        required_leg_length: {value: 16.34, unit: ft, rel_tol: 1.0e-3}
+  - id: P-613-B1
+    title: A given leg that is too short
+    kind: boundary
+    source: "A 4 m leg: S = 3 x 200,000 x 168.3 x 50/4000² = 315.56 MPa, 1.578 times S_A."
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      displacement: {value: 50, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      allowable_stress_range: {value: 200, unit: MPa}
+      leg_length: {value: 4, unit: m}
+    expect:
+      warnings: [leg_too_short]
+      results:
+        bending_stress: {value: 315.56, unit: MPa, rel_tol: 1.0e-4}
+        stress_ratio: {value: 1.5778, unit: "1", rel_tol: 1.0e-4}
+  - id: P-613-R1
+    title: Zero displacement
+    kind: reject
+    source: "With nothing to absorb there is no leg to size."
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      displacement: {value: 0, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      allowable_stress_range: {value: 200, unit: MPa}
+    expect_error: out_of_scope

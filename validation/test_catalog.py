@@ -98,6 +98,7 @@ def test_schema_2_fields_for_the_website():
         "pressure-design",
         "gas-steam-flow",
         "surge",
+        "pipe-stress",
     }
     entries = {e["id"]: e for e in built["calculations"]}
     slugs = [e["slug"] for e in entries.values()]
@@ -229,6 +230,16 @@ def test_published_slugs_never_change():
         "mechanical/P-430": "p-430-erosional-velocity",
         "mechanical/P-501": "p-501-pressure-wave-speed",
         "mechanical/P-502": "p-502-joukowsky-surge-pressure",
+        "mechanical/P-601": "p-601-pipe-thermal-expansion",
+        "mechanical/P-602": "p-602-restrained-thermal-stress",
+        "mechanical/P-603": "p-603-pressure-stress-end-thrust",
+        "mechanical/P-604": "p-604-b313-allowable-stress-range",
+        "mechanical/P-605": "p-605-b313-displacement-stress-range",
+        "mechanical/P-606": "p-606-b313-sustained-stress",
+        "mechanical/P-607": "p-607-flexibility-sif-factors",
+        "mechanical/P-612": "p-612-b313-flexibility-screening",
+        "mechanical/P-613": "p-613-guided-cantilever-method",
+        "mechanical/P-614": "p-614-expansion-loop-sizing",
         "mechanical/P-301": "p-301-reynolds-number",
         "mechanical/P-302": "p-302-flow-velocity-diameter",
         "mechanical/P-303": "p-303-friction-factor",
