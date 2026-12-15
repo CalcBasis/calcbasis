@@ -1,0 +1,46 @@
+calculation: mechanical/P-222
+cases:
+  - id: P-222-V1
+    title: DN 200 Class 300 joint with 20 kN·m and 50 kN at 2 MPa
+    kind: hand_calculation
+    source: >-
+      Moment term 16 x 20e6/(π x 220³) = 9.5660 MPa. Force term 4 x 50000/(π x 220²) = 1.3153 MPa. Equivalent
+      pressure 10.8814 MPa, total 12.8814 MPa, which is 2.526 times a 5.1 MPa rating.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      bending_moment: {value: 20000, unit: N*m}
+      axial_force: {value: 50000, unit: N}
+      gasket_diameter: {value: 220, unit: mm}
+      flange_rating: {value: 5.1, unit: MPa}
+    expect:
+      warnings: [exceeds_flange_rating]
+      results:
+        moment_pressure: {value: 9.566037, unit: MPa, rel_tol: 1.0e-6}
+        force_pressure: {value: 1.315330, unit: MPa, rel_tol: 1.0e-6}
+        total_equivalent_pressure: {value: 12.88137, unit: MPa, rel_tol: 1.0e-6}
+        rating_ratio: {value: 2.525758, rel_tol: 1.0e-6}
+  - id: P-222-B1
+    title: No external loads
+    kind: boundary
+    source: Without moment or force the total equals the design pressure, 2 MPa, 0.3922 of the rating.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      bending_moment: {value: 0, unit: N*m}
+      axial_force: {value: 0, unit: N}
+      gasket_diameter: {value: 220, unit: mm}
+      flange_rating: {value: 5.1, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        total_equivalent_pressure: {value: 2, unit: MPa, rel_tol: 1.0e-12}
+        rating_ratio: {value: 0.3921569, rel_tol: 1.0e-6}
+  - id: P-222-R1
+    title: Zero gasket diameter
+    kind: reject
+    source: The gasket diameter must be positive.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      bending_moment: {value: 20000, unit: N*m}
+      axial_force: {value: 0, unit: N}
+      gasket_diameter: {value: 0, unit: mm}
+    expect_error: out_of_scope

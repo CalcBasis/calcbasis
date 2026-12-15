@@ -107,6 +107,11 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "d/t": r"d/t",
+    "S_flow": r"S_{\mathrm{flow}}",
+    "SUS": r"\mathrm{SUS}",
+    "API": r"{}^{\circ}\mathrm{API}",
+    "SG": r"\mathrm{SG}",
     "A_avail": r"A_{\mathrm{avail}}",
     "S_Oa": r"S_{O,\mathrm{allow}}",
     "S_Ea": r"S_{E,\mathrm{allow}}",
@@ -1648,6 +1653,23 @@ PIPING = {
             r"H = \frac{\Delta p}{\rho g}",
         ],
     },
+    "mechanical/P-125": {
+        "group": "pipe-data",
+        "slug": "p-125-viscosity-density-conversion",
+        "guidance": (
+            "Use this to turn the viscosity and density figures on a data sheet into the units a pressure "
+            "drop calculation needs: centipoise, centistokes, Saybolt seconds, specific gravity or API "
+            "gravity. Give one viscosity form and one density form."
+        ),
+        "formulas_latex": [
+            r"\nu = \frac{\mu}{\rho}",
+            r"\mathrm{SG} = \frac{\rho}{\rho_w}",
+            r"{}^{\circ}\mathrm{API} = \frac{141.5}{\mathrm{SG}} - 131.5",
+            r"\mathrm{SUS}_{100} = 4.6324\,\nu + \frac{1 + 0.03264\,\nu}"
+            r"{(3930.2 + 262.7\,\nu + 23.97\,\nu^2 + 1.646\,\nu^3)\times 10^{-5}}",
+            r"\mathrm{SUS}_t = \left(1 + 0.000061\,(t - 100)\right)\mathrm{SUS}_{100}",
+        ],
+    },
     "mechanical/P-128": {
         "group": "pipe-data",
         "slug": "p-128-fitting-resistance-data",
@@ -1898,6 +1920,38 @@ PIPING = {
             r"k_\alpha = 3 \ \text{(pipe free to grow)};\quad 2\,(1 + \nu) \ \text{(axially restrained)}",
             r"c = \tfrac{5}{4} - \nu \ \text{(free, closed ends)};\quad 1 - \nu^2 \ \text{(axially restrained)};\quad 1 \ \text{(hoop strain only)}",
             r"\frac{\Delta V}{V} = (\beta - k_\alpha\,\alpha)\,\Delta T",
+        ],
+    },
+    "mechanical/P-222": {
+        "group": "pressure-design",
+        "slug": "p-222-flange-equivalent-pressure",
+        "guidance": (
+            "Use this as a quick screen of whether pipe loads from a stress analysis could make a flanged "
+            "joint leak. It is conservative: passing means the joint is fine, failing means look closer "
+            "before changing the flange class."
+        ),
+        "formulas_latex": [
+            r"P_{eq} = \frac{16 M}{\pi G^3} + \frac{4 F}{\pi G^2}",
+            r"P_{\mathrm{tot}} = P + P_{eq}",
+            r"U = \frac{P_{\mathrm{tot}}}{P_r}",
+        ],
+    },
+    "mechanical/P-236": {
+        "group": "pressure-design",
+        "slug": "p-236-corroded-pipe-strength",
+        "guidance": (
+            "Use this when an inspection finds a corrosion pit or patch in a pipeline and you need to know "
+            "whether the line can stay at its operating pressure. Enter the deepest point and the axial "
+            "length. The modified method is less conservative for long, shallow defects."
+        ),
+        "formulas_latex": [
+            r"z = \frac{L^2}{D\,t}",
+            r"M = \sqrt{1 + 0.8\,z}",
+            r"S_F = 1.1\,\mathrm{SMYS}\;\frac{1 - \tfrac{2}{3}\,\tfrac{d}{t}}{1 - \tfrac{2}{3}\,\tfrac{d}{t}\,\tfrac{1}{M}}",
+            r"M = \sqrt{1 + 0.6275\,z - 0.003375\,z^2}",
+            r"S_F = (\mathrm{SMYS} + 69\ \mathrm{MPa})\;\frac{1 - 0.85\,\tfrac{d}{t}}{1 - 0.85\,\tfrac{d}{t}\,\tfrac{1}{M}}",
+            r"P_F = \frac{2\,S_F\,t}{D}",
+            r"P_S = \frac{P_F}{SF}",
         ],
     },
     "mechanical/P-239": {

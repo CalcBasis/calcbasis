@@ -1,0 +1,67 @@
+calculation: mechanical/P-125
+cases:
+  - id: P-125-V1
+    title: Oil of 32 cSt and 870 kg/m³ at 100 °F
+    kind: hand_calculation
+    source: >-
+      μ = 32 x 0.870 = 27.84 mPa·s. SG = 870/999.016 = 0.870857, API = 141.5/0.870857 - 131.5 = 30.984.
+      SUS = 4.6324 x 32 + (1 + 0.03264 x 32)/((3930.2 + 262.7 x 32 + 23.97 x 32² + 1.646 x 32³) x 1e-5) =
+      148.237 + 2.251 = 150.488 s, the same value chemicals.viscosity.Saybolt_universal_eq(32) returns.
+    inputs:
+      kinematic_viscosity: {value: 32, unit: mm**2/s}
+      density: {value: 870, unit: kg/m**3}
+    expect:
+      no_warnings: true
+      results:
+        dynamic_viscosity: {value: 27.84, unit: mPa*s, rel_tol: 1.0e-12}
+        specific_gravity: {value: 0.8708569, rel_tol: 1.0e-6}
+        api_gravity: {value: 30.98364, rel_tol: 1.0e-6}
+        saybolt_universal_seconds: {value: 150.4880, unit: s, rel_tol: 1.0e-6}
+  - id: P-125-V2
+    title: 150 SSU oil of 30 °API
+    kind: hand_calculation
+    source: >-
+      SG = 141.5/161.5 = 0.876161, density 0.876161 x 999.016 = 875.299 kg/m³. Inverting the Saybolt equation
+      for 150 s by bisection in an independent script gives 31.8915 cSt, so μ = 31.8915 x 0.875299 = 27.9146
+      mPa·s.
+    inputs:
+      saybolt_universal_seconds: {value: 150, unit: s}
+      api_gravity: {value: 30}
+    expect:
+      no_warnings: true
+      results:
+        kinematic_viscosity: {value: 31.89151, unit: mm**2/s, rel_tol: 1.0e-6}
+        density: {value: 875.2988, unit: kg/m**3, rel_tol: 1.0e-6}
+        dynamic_viscosity: {value: 27.91460, unit: mPa*s, rel_tol: 1.0e-6}
+  - id: P-125-V3
+    title: Saybolt value at 210 °F
+    kind: hand_calculation
+    source: At 210 °F the 100 °F value is multiplied by 1 + 0.000061 x 110 = 1.00671, giving 151.498 s for 32 cSt.
+    inputs:
+      kinematic_viscosity: {value: 32, unit: mm**2/s}
+      density: {value: 870, unit: kg/m**3}
+      temperature: {value: 210, unit: degF}
+    expect:
+      no_warnings: true
+      results:
+        saybolt_universal_seconds: {value: 151.4978, unit: s, rel_tol: 1.0e-6}
+  - id: P-125-B1
+    title: Water-like liquid below the Saybolt scale
+    kind: boundary
+    source: 1 cSt is below the 1.81 cSt lower end of the scale, so no SSU value is returned. μ = 1 x 0.998 = 0.998 mPa·s.
+    inputs:
+      kinematic_viscosity: {value: 1.0, unit: mm**2/s}
+      density: {value: 998, unit: kg/m**3}
+    expect:
+      warnings: [below_saybolt_scale]
+      results:
+        dynamic_viscosity: {value: 0.998, unit: mPa*s, rel_tol: 1.0e-12}
+  - id: P-125-R1
+    title: Two viscosity forms at once
+    kind: reject
+    source: Only one viscosity form may be given.
+    inputs:
+      kinematic_viscosity: {value: 32, unit: mm**2/s}
+      dynamic_viscosity: {value: 27.84, unit: mPa*s}
+      density: {value: 870, unit: kg/m**3}
+    expect_error: invalid_value

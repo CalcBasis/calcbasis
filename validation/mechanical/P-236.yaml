@@ -1,0 +1,92 @@
+calculation: mechanical/P-236
+cases:
+  - id: P-236-V1
+    title: DN 600 X52 pipe, 3.8 mm deep and 200 mm long defect, original B31G
+    kind: hand_calculation
+    source: >-
+      z = 200²/(610 x 9.53) = 6.8808, d/t = 0.39874. M = √(1 + 0.8 x 6.8808) = 2.5504. S_F = 1.1 x 359 x
+      (1 - 0.26583)/(1 - 0.26583/2.5504) = 323.660 MPa. P_F = 2 x 323.660 x 9.53/610 = 10.1130 MPa; with SF
+      1.25 the safe pressure is 8.0904 MPa.
+    inputs:
+      outside_diameter: {value: 610, unit: mm}
+      wall_thickness: {value: 9.53, unit: mm}
+      defect_depth: {value: 3.8, unit: mm}
+      defect_length: {value: 200, unit: mm}
+      specified_minimum_yield: {value: 359, unit: MPa}
+      method: original
+    expect:
+      no_warnings: true
+      results:
+        length_parameter: {value: 6.880773, rel_tol: 1.0e-6}
+        folias_factor: {value: 2.550415, rel_tol: 1.0e-6}
+        failure_stress: {value: 323.6595, unit: MPa, rel_tol: 1.0e-6}
+        failure_pressure: {value: 10.11303, unit: MPa, rel_tol: 1.0e-6}
+        safe_pressure: {value: 8.090427, unit: MPa, rel_tol: 1.0e-6}
+  - id: P-236-V2
+    title: Same defect by modified B31G
+    kind: hand_calculation
+    source: >-
+      M = √(1 + 0.6275 x 6.8808 - 0.003375 x 6.8808²) = 2.2711. S_F = (359 + 69) x (1 - 0.85 x 0.39874)/(1 -
+      0.85 x 0.39874/2.2711) = 332.569 MPa. P_F = 10.3914 MPa, safe pressure 8.3131 MPa.
+    inputs:
+      outside_diameter: {value: 610, unit: mm}
+      wall_thickness: {value: 9.53, unit: mm}
+      defect_depth: {value: 3.8, unit: mm}
+      defect_length: {value: 200, unit: mm}
+      specified_minimum_yield: {value: 359, unit: MPa}
+      method: modified
+    expect:
+      no_warnings: true
+      results:
+        folias_factor: {value: 2.271100, rel_tol: 1.0e-6}
+        failure_stress: {value: 332.5694, unit: MPa, rel_tol: 1.0e-6}
+        failure_pressure: {value: 10.39143, unit: MPa, rel_tol: 1.0e-6}
+        safe_pressure: {value: 8.313144, unit: MPa, rel_tol: 1.0e-6}
+  - id: P-236-B1
+    title: Long defect, original B31G above z = 20
+    kind: boundary
+    source: >-
+      A 500 mm long defect has z = 43.005, above 20, so S_F = 1.1 x 359 x (1 - 0.39874) = 237.437 MPa and
+      P_F = 7.4189 MPa.
+    inputs:
+      outside_diameter: {value: 610, unit: mm}
+      wall_thickness: {value: 9.53, unit: mm}
+      defect_depth: {value: 3.8, unit: mm}
+      defect_length: {value: 500, unit: mm}
+      specified_minimum_yield: {value: 359, unit: MPa}
+      method: original
+    expect:
+      no_warnings: true
+      results:
+        failure_stress: {value: 237.4373, unit: MPa, rel_tol: 1.0e-6}
+        failure_pressure: {value: 7.418941, unit: MPa, rel_tol: 1.0e-6}
+  - id: P-236-B2
+    title: Modified B31G above z = 50
+    kind: boundary
+    source: >-
+      A 600 mm long defect has z = 61.927, above 50, so M = 0.032 x 61.927 + 3.3 = 5.2817. S_F = 428 x
+      (1 - 0.33893)/(1 - 0.33893/5.2817) = 302.340 MPa, P_F = 9.4469 MPa.
+    inputs:
+      outside_diameter: {value: 610, unit: mm}
+      wall_thickness: {value: 9.53, unit: mm}
+      defect_depth: {value: 3.8, unit: mm}
+      defect_length: {value: 600, unit: mm}
+      specified_minimum_yield: {value: 359, unit: MPa}
+      method: modified
+    expect:
+      no_warnings: true
+      results:
+        folias_factor: {value: 5.281663, rel_tol: 1.0e-6}
+        failure_pressure: {value: 9.446871, unit: MPa, rel_tol: 1.0e-6}
+  - id: P-236-R1
+    title: Defect deeper than 80 % of the wall
+    kind: reject
+    source: 8 mm in a 9.53 mm wall is 84 %, outside the method.
+    inputs:
+      outside_diameter: {value: 610, unit: mm}
+      wall_thickness: {value: 9.53, unit: mm}
+      defect_depth: {value: 8, unit: mm}
+      defect_length: {value: 200, unit: mm}
+      specified_minimum_yield: {value: 359, unit: MPa}
+      method: modified
+    expect_error: out_of_scope
