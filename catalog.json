@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 195,
+    "available": 198,
     "hosted": 24,
     "planned": 0
   },
@@ -10349,7 +10349,7 @@
       "group": "pipe-data",
       "slug": "p-108-en13480-design-stress",
       "guidance": "Use this to get the EN 13480-3 design stress f of a material from the minimum proof and tensile strengths in its material standard, for use in P-206. It covers temperatures below the creep range; in the creep range the creep-rupture limit must be checked as well.",
-      "updated": "2026-12-15T12:23:58+00:00",
+      "updated": "2026-12-15T12:26:29+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -10681,6 +10681,152 @@
         }
       ],
       "featured_case": "P-111-V1"
+    },
+    {
+      "id": "mechanical/P-112",
+      "name": "Line pipe grade strength (API 5L, ISO 3183)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Specified minimum yield strength (SMYS) and tensile strength (SMTS) of line pipe grades A25 to X120, with the PSL 2 upper limits on yield strength, tensile strength and yield to tensile ratio. The values feed the pipeline wall thickness and test pressure calculations.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "grade",
+          "description": "Steel grade in the API designation: A25, A, B, X42 to X120. The ISO 3183 name (L245, L360 ...) is given in the note. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A25",
+            "A",
+            "B",
+            "X42",
+            "X46",
+            "X52",
+            "X56",
+            "X60",
+            "X65",
+            "X70",
+            "X80",
+            "X90",
+            "X100",
+            "X120"
+          ]
+        },
+        {
+          "name": "product_level",
+          "description": "Product specification level: psl1 (minimum strengths only) or psl2 (also maximum strengths and mandatory toughness). No default, because the purchase order fixes it.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "psl1",
+            "psl2"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_yield_strength",
+          "description": "Specified minimum yield strength of the pipe body.",
+          "unit": "MPa",
+          "symbol": "SMYS",
+          "symbol_latex": "\\mathrm{SMYS}"
+        },
+        {
+          "name": "minimum_tensile_strength",
+          "description": "Specified minimum tensile strength of the pipe body.",
+          "unit": "MPa",
+          "symbol": "SMTS",
+          "symbol_latex": "\\mathrm{SMTS}"
+        },
+        {
+          "name": "maximum_yield_strength",
+          "description": "Maximum yield strength (PSL 2 only).",
+          "unit": "MPa",
+          "symbol": "R_t,max",
+          "symbol_latex": "R_{t,\\max}"
+        },
+        {
+          "name": "maximum_tensile_strength",
+          "description": "Maximum tensile strength (PSL 2 only).",
+          "unit": "MPa",
+          "symbol": "R_m,max",
+          "symbol_latex": "R_{m,\\max}"
+        },
+        {
+          "name": "maximum_yield_ratio",
+          "description": "Maximum permitted yield to tensile ratio (PSL 2 only).",
+          "unit": "1",
+          "symbol": "Y/T_max",
+          "symbol_latex": "(Y/T)_{\\max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "specified_yield_ratio",
+          "description": "Ratio of the two specified minimums, SMYS/SMTS.",
+          "unit": "1",
+          "symbol": "SMYS/SMTS",
+          "symbol_latex": "\\mathrm{SMYS}/\\mathrm{SMTS}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "SMYS/SMTS = SMYS / SMTS",
+          "latex": "\\mathrm{SMYS}/\\mathrm{SMTS} = \\frac{\\mathrm{SMYS}}{\\mathrm{SMTS}}"
+        }
+      ],
+      "assumptions": [
+        "Values are for the pipe body of seamless and welded pipe at room temperature.",
+        "The suffix for delivery condition (N, Q, M, R) and sour or offshore service does not change the strength values returned here."
+      ],
+      "limitations": [
+        "Weld seam tensile strength, elongation, toughness and chemistry requirements are not included.",
+        "The values were read from a supplier datasheet, not from the standard, and older editions differ by a few MPa; check the edition named in the purchase order for a final design.",
+        "No temperature derating: pipeline codes apply their own factor above about 120 °C."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Specification 5L, Line Pipe (harmonised with ISO 3183; GB/T 9711 uses the same grades): tensile requirements for the pipe body, PSL 1 and PSL 2",
+          "license_status": "method_cited",
+          "url": "https://www.octalsteel.com/pdf/api-5l-pipe-specification-datasheet.pdf",
+          "note": "The values are held here as our own list, in SI units. They were read from a pipe supplier's public datasheet that tabulates the requirements (Octal Steel, 'API 5L pipe specification datasheet', read 2026-12-15), which does not name the edition; the layout matches the editions from the 44th onward, where the grade number after L is the specified minimum yield strength in MPa. The standard itself was not read. Older editions defined the grades in psi (X52 = 52 000 psi = 359 MPa), a few MPa lower than the values here, and some editions give 760 MPa as the maximum tensile strength of the PSL 2 grades up to X46 where this list has 655 MPa."
+        }
+      ],
+      "related": [
+        "mechanical/P-204",
+        "mechanical/P-205",
+        "mechanical/P-229",
+        "mechanical/P-107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-112.yaml"
+      },
+      "group": "pipe-data",
+      "slug": "p-112-line-pipe-grades",
+      "guidance": "Use this to look up the specified minimum yield and tensile strength of an API 5L or ISO 3183 line pipe grade before a pipeline wall thickness (P-204, P-205) or test pressure (P-229) calculation. Say whether the pipe is PSL 1 or PSL 2. The ISO grade name is given in the note.",
+      "updated": "2026-12-15T12:33:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-112-V1"
     },
     {
       "id": "mechanical/P-113",
@@ -11402,7 +11548,7 @@
       "group": "pipe-data",
       "slug": "p-124-common-gas-properties",
       "guidance": "Use this for quick properties of air, nitrogen, oxygen, argon, carbon dioxide, carbon monoxide or hydrogen at low pressure, to feed Reynolds number, pressure drop and sonic velocity calculations. Pressure is absolute. For natural gas use P-401 to P-403, for steam P-123.",
-      "updated": "2026-12-15T12:23:58+00:00",
+      "updated": "2026-12-15T12:26:29+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -15682,6 +15828,275 @@
       "featured_case": "P-222-V1"
     },
     {
+      "id": "mechanical/P-225",
+      "name": "Flange bolt target load and torque",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bolt load and assembly torque for a flange joint from a target bolt stress and a nut factor, the method of ASME PCC-1. Optionally the total bolt load, the resulting gasket stress and the share of bolt yield strength used.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bolt_diameter",
+          "description": "Nominal bolt diameter, for example 25.4 mm (1 in) or 24 mm.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 10.0,
+            "soft_max": 110.0,
+            "unit": "mm",
+            "reason": "flange bolting usually lies between 1/2 in and 4 in; check the unit."
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "thread_pitch",
+          "description": "Distance between threads. Inch flange bolts above 1 in use 8 threads per inch (3.175 mm); 1 in and below use the coarse series. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "thread_form",
+          "description": "unified for inch threads (UNC, 8UN), metric for ISO M threads. It sets the area formula. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "unified",
+            "metric"
+          ]
+        },
+        {
+          "name": "target_bolt_stress",
+          "description": "Bolt stress to reach at assembly, on the area chosen in area_basis. No default: it follows from the gasket, flange and bolt limits of the joint (345 MPa, 50 ksi, is a common starting value for B7 studs).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{b}"
+        },
+        {
+          "name": "nut_factor",
+          "description": "Nut factor K for the lubricant and coating actually used, from test or the lubricant maker. No default, because it changes the bolt load in direct proportion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.08,
+            "soft_max": 0.3,
+            "unit": "1",
+            "reason": "measured nut factors lie between about 0.08 (PTFE coated) and 0.30 (dry, plated)."
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "area_basis",
+          "description": "Area the bolt stress refers to: root (thread root area) or tensile_stress (tensile stress area).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "root",
+            "tensile_stress"
+          ],
+          "default": {
+            "value": "root",
+            "reason": "flange bolting practice quotes bolt stress on the root area; the tensile stress area is 6 % to 10 % larger and gives a higher load for the same stress"
+          }
+        },
+        {
+          "name": "bolt_count",
+          "description": "Number of bolts in the flange. Optional, for the total load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "gasket_area",
+          "description": "Gasket contact area under compression. Optional, with bolt_count, for the gasket stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_g",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{g}"
+        },
+        {
+          "name": "bolt_yield_strength",
+          "description": "Yield strength of the bolt material at assembly temperature (724 MPa for B7 up to 2.5 in). Optional, for the utilisation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{y}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "target_torque",
+          "description": "Assembly torque per bolt.",
+          "unit": "N*m",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "bolt_load",
+          "description": "Target load per bolt.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "total_bolt_load",
+          "description": "Load of all bolts (when bolt_count is given).",
+          "unit": "kN",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "gasket_stress",
+          "description": "Total bolt load over the gasket area, without pressure.",
+          "unit": "MPa",
+          "symbol": "S_g",
+          "symbol_latex": "S_{g}"
+        },
+        {
+          "name": "yield_utilisation",
+          "description": "Target bolt stress over bolt yield strength.",
+          "unit": "1",
+          "symbol": "S_b/S_y",
+          "symbol_latex": "S_b/S_y"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "bolt_area",
+          "description": "Thread area used.",
+          "unit": "mm**2",
+          "symbol": "A_b",
+          "symbol_latex": "A_{b}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A_b = π/4·(D − c·P)²",
+          "latex": "A_b = \\frac{\\pi}{4}\\left(D - c\\,P\\right)^2"
+        },
+        {
+          "text": "F = S_b·A_b",
+          "latex": "F = S_b\\,A_b"
+        },
+        {
+          "text": "T = K·D·F",
+          "latex": "T = K\\,D\\,F"
+        },
+        {
+          "text": "W = n·F",
+          "latex": "W = n\\,F"
+        },
+        {
+          "text": "S_g = W/A_g",
+          "latex": "S_g = \\frac{W}{A_g}"
+        }
+      ],
+      "assumptions": [
+        "c is 1.3 (unified) or 1.2269 (metric) for the root area, 0.9743 or 0.9382 for the tensile stress area.",
+        "All bolts reach the same load: tightening in a cross pattern with several passes, as assembly guidelines require.",
+        "The gasket stress is the assembly value; internal pressure unloads the gasket in service."
+      ],
+      "limitations": [
+        "Torque controls bolt load only within about ±30 %, because the nut factor scatters; use tensioning or elongation measurement where the load matters.",
+        "It does not choose the target bolt stress. Gasket seating and crushing limits, flange rotation and flange strength must be checked separately.",
+        "Not a code calculation of flange strength (ASME VIII Appendix 2, EN 1591)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME PCC-1, Guidelines for Pressure Boundary Bolted Flange Joint Assembly: target torque from a target bolt stress and a nut factor, and the joint component approach for choosing the bolt stress",
+          "license_status": "method_cited",
+          "note": "T = K·D·F with F = S_b·A_b. PCC-1 was not read. Stated from memory and marked as such: its torque tables are built on the thread root area, and its joint component approach usually ends with an assembly bolt stress between 40 % and 70 % of the bolt yield strength. The 70 % warning here follows that recollection; it is not a code limit."
+        },
+        {
+          "title": "Brown, Morrow, Durbin, Baca: Guideline for Bolted Joint Design and Analysis, Version 1.0, Sandia report SAND2008-0371 (2008)",
+          "license_status": "public_domain",
+          "url": "https://www.osti.gov/servlets/purl/929124",
+          "note": "Read 2026-12-15 for T = K·d·F_p, the thread stress area formulas (d − 0.9743/n for unified, d − 0.9382·P for metric) and its table of measured nut factors: about 0.20 for as-received steel (0.16 to 0.27), 0.14 for molybdenum disulphide grease (0.10 to 0.16), 0.09 to 0.11 for baked-on PTFE. Its appendix repeats a textbook example used as a check case here."
+        },
+        {
+          "title": "Basic profile of 60° unified (ASME B1.1) and ISO metric (ISO 68-1) threads",
+          "license_status": "method_cited",
+          "note": "Root diameter of the external thread: d − 1.3·P for unified threads (the convention behind the root areas quoted for flange bolting, the same as mechanical/B-15) and d_3 = d − 1.22687·P for metric threads (the same as mechanical/B-01)."
+        }
+      ],
+      "related": [
+        "mechanical/B-02",
+        "mechanical/B-15",
+        "mechanical/B-01",
+        "mechanical/P-113"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-225.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-225-flange-bolt-torque",
+      "guidance": "Use this for the assembly torque of flange bolts once the target bolt stress is chosen. Give the nut factor of the lubricant actually used; it has no default. Add the bolt count and gasket area to see the gasket stress. It does not check the flange or choose the bolt stress. For general bolted joints use B-02.",
+      "updated": "2026-12-15T12:33:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-225-V1"
+    },
+    {
       "id": "mechanical/P-227",
       "name": "ASME B31.3 hydrostatic test pressure",
       "version": "1.0.0",
@@ -16316,7 +16731,7 @@
       "group": "pressure-design",
       "slug": "p-229-code-test-pressure",
       "guidance": "Use this for the hydrostatic test pressure of piping to EN 13480, ASME B31.1, ASME B31.4 or GB/T 20801, or with a test factor from your own specification, and to check that the test does not overstress the pipe wall. For ASME B31.3 use P-227.",
-      "updated": "2026-12-15T12:23:58+00:00",
+      "updated": "2026-12-15T12:26:29+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -40029,6 +40444,352 @@
         }
       ],
       "featured_case": "P-905-V1"
+    },
+    {
+      "id": "mechanical/P-906",
+      "name": "Safety valve sizing to ISO 4126",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Required flow area of a safety valve in the form of ISO 4126-1 and ISO 4126-7, with the certified derated coefficient of discharge K_dr: gas from molar mass and temperature, steam or vapour from its specific volume, in critical or subcritical flow, and non-flashing liquid.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "medium",
+          "description": "gas: needs molar_mass, temperature, heat_capacity_ratio (and compressibility_factor). vapour_by_specific_volume: for steam and vapours, needs specific_volume and heat_capacity_ratio. liquid: needs density. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "gas",
+            "vapour_by_specific_volume",
+            "liquid"
+          ]
+        },
+        {
+          "name": "mass_flow",
+          "description": "Required relieving rate, from the governing relief scenario.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "relieving_pressure",
+          "description": "Absolute pressure at the valve inlet while relieving: set pressure plus allowable overpressure plus atmospheric pressure. For example a 1000 kPa gauge set pressure with 10 % overpressure gives 1100 + 101.3 = 1201.3 kPa.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{1}"
+        },
+        {
+          "name": "derated_discharge_coefficient",
+          "description": "Certified derated coefficient of discharge K_dr of the valve type for this medium, 0.9 times the tested coefficient K_d. From the valve maker. No default: it ranges from about 0.25 to 0.9 between valve designs and between gas and liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_dr",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.9,
+            "unit": "1"
+          },
+          "symbol_latex": "K_{\\mathrm{dr}}"
+        },
+        {
+          "name": "back_pressure",
+          "description": "Absolute back pressure at the valve outlet while relieving.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_b",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "discharge to atmosphere at sea level with a short outlet",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{b}"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "Isentropic exponent k at relieving conditions (gas and vapour): about 1.40 for air and nitrogen, 1.30 for superheated steam, 1.135 for saturated steam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.67,
+            "unit": "1",
+            "reason": "1.67 is the value of a monatomic ideal gas, the highest that occurs."
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass (gas only).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "temperature",
+          "description": "Relieving temperature (gas only).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{0}"
+        },
+        {
+          "name": "compressibility_factor",
+          "description": "Compressibility factor Z at relieving conditions (gas only). Taken as 1 when not given, which is the ideal gas and gives a slightly larger area when the real Z is below 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "specific_volume",
+          "description": "Specific volume at relieving pressure and temperature (vapour only), from steam tables or P-123.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "m**3/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/kg"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "density",
+          "description": "Liquid density at relieving temperature (liquid only).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "viscosity_correction",
+          "description": "Viscosity correction K_v from the graph in ISO 4126-7 (liquid only). Taken as 1 when not given, which is right for water-like liquids.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "K_{v}"
+        },
+        {
+          "name": "viscosity",
+          "description": "Dynamic viscosity (liquid only). Optional, for the Reynolds number.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "selected_area",
+          "description": "Flow area of the valve selected (liquid only, with viscosity). The Reynolds number is then taken at this area and the smallest acceptable K_v is returned.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A'",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A'"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_area",
+          "description": "Required flow area (ISO: actual flow area, not curtain area).",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "flow_coefficient",
+          "description": "ISO function of the isentropic exponent C (gas and vapour).",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "subcritical_factor",
+          "description": "Capacity correction for subcritical flow K_b (1 when critical).",
+          "unit": "1",
+          "symbol": "K_b",
+          "symbol_latex": "K_{b}"
+        },
+        {
+          "name": "reynolds_number",
+          "description": "Reynolds number at the orifice (liquid with viscosity).",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "\\mathrm{Re}"
+        },
+        {
+          "name": "minimum_viscosity_correction",
+          "description": "Area without viscosity correction over the selected area: the K_v read from the graph at Re must not be below this.",
+          "unit": "1",
+          "symbol": "K_v,min",
+          "symbol_latex": "K_{v,\\min}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "critical_pressure_ratio",
+          "description": "Back pressure ratio below which the flow is critical.",
+          "unit": "1",
+          "symbol": "r_c",
+          "symbol_latex": "r_{c}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = Q_m·√(p_0·v) / (p_0·K_dr·K_b·√(k·(2/(k+1))^((k+1)/(k−1))))",
+          "latex": "A = \\frac{Q_m\\,\\sqrt{p_0\\,v}}{p_0\\,K_{dr}\\,K_b\\,\\sqrt{k\\left(\\frac{2}{k+1}\\right)^{\\frac{k+1}{k-1}}}}"
+        },
+        {
+          "text": "p_0·v = Z·R·T_0/M",
+          "latex": "p_0\\,v = \\frac{Z\\,R\\,T_0}{M}"
+        },
+        {
+          "text": "C = 3.948·√(k·(2/(k+1))^((k+1)/(k−1)))",
+          "latex": "C = 3.948\\sqrt{k\\left(\\frac{2}{k+1}\\right)^{\\frac{k+1}{k-1}}}"
+        },
+        {
+          "text": "K_b = √(2·k/(k−1)·((p_b/p_0)^(2/k) − (p_b/p_0)^((k+1)/k))) / √(k·(2/(k+1))^((k+1)/(k−1)))",
+          "latex": "K_b = \\sqrt{\\frac{\\frac{2k}{k-1}\\left[\\left(\\frac{p_b}{p_0}\\right)^{2/k} - \\left(\\frac{p_b}{p_0}\\right)^{(k+1)/k}\\right]}{k\\left(\\frac{2}{k+1}\\right)^{\\frac{k+1}{k-1}}}}"
+        },
+        {
+          "text": "r_c = (2/(k+1))^(k/(k−1))",
+          "latex": "r_c = \\left(\\frac{2}{k+1}\\right)^{\\frac{k}{k-1}}"
+        },
+        {
+          "text": "A = Q_m / (K_dr·K_v·√(2·ρ·(p_0 − p_b)))",
+          "latex": "A = \\frac{Q_m}{K_{dr}\\,K_v\\,\\sqrt{2\\,\\rho\\,(p_0 - p_b)}}"
+        },
+        {
+          "text": "Re = 4·Q_m / (π·μ·√(4·A'/π))",
+          "latex": "Re = \\frac{4\\,Q_m}{\\pi\\,\\mu\\,\\sqrt{4A'/\\pi}}"
+        }
+      ],
+      "assumptions": [
+        "Gas and vapour expand as an ideal gas with constant k from the relieving state; steam must be dry (dryness at least 98 %).",
+        "K_dr already contains the 10 % derating, so no further capacity margin is applied.",
+        "The area is the valve's actual flow area, to be compared with the maker's certified flow area. It is not the API effective area of P-901 to P-905."
+      ],
+      "limitations": [
+        "Wet steam below 98 % dryness, two-phase and flashing flow (ISO 4126-10) are not covered.",
+        "K_v is not computed: its graph was not available. The API 520 correlation of P-903 is a different curve.",
+        "Back pressure effects on valve lift are not included; they are the maker's K_dr limits."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ISO 4126-1:2004, Safety devices for protection against excessive pressure, Part 1: Safety valves (clauses 7.5, 8 and 9, Annex A); the same equations are in ISO 4126-7",
+          "license_status": "method_cited",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/inc/iso/iso.4126-1.2004.pdf",
+          "note": "Read 2026-12-15 from the copy published by Public.Resource.Org as a document incorporated by reference into US regulations. The text extraction of that copy is damaged, so the equations were rebuilt from the nozzle relations and then checked against the Annex A examples, which they reproduce: nitrogen in critical flow 397 mm², subcritical 437 mm² with K_b = 0.988, oil 257 mm² with Re = 1447 at a 380 mm² orifice. With kg/h, bar, K and mm² the SI form used here reduces to the ISO constants 3.948 (in C), 0.2883 and 1.61. K_dr = 0.9·K_d and the 80 000 Reynolds number limit for liquids are from the same text. The K_v graph is in Part 7, which was not read, so K_v is an input. ISO 4126-7 itself was not read."
+        },
+        {
+          "title": "Isentropic flow of an ideal gas through a nozzle, choked and unchoked; incompressible orifice flow",
+          "license_status": "public_domain",
+          "note": "Standard results; the same relations as P-408 and P-901."
+        }
+      ],
+      "related": [
+        "mechanical/P-901",
+        "mechanical/P-902",
+        "mechanical/P-903",
+        "mechanical/P-123"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/P-906.yaml"
+      },
+      "group": "pressure-relief",
+      "slug": "p-906-iso4126-safety-valve",
+      "guidance": "Use this to size a safety valve the ISO 4126 way, with the maker's certified derated coefficient K_dr and the actual flow area. Pressures are absolute. Choose gas, vapour by specific volume (steam) or liquid. For API 520 effective areas and orifice letters use P-901 to P-905 instead; do not mix the two systems.",
+      "updated": "2026-12-15T12:33:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-906-V1"
     },
     {
       "id": "mechanical/P-908",

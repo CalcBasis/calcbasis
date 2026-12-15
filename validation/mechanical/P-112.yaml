@@ -1,0 +1,89 @@
+calculation: mechanical/P-112
+cases:
+  - id: P-112-P1
+    title: Grade X52 at PSL 2
+    kind: published
+    source: >-
+      Octal Steel public datasheet of the API 5L tensile requirements, read 2026-12-15, row L360 or X52 of the
+      PSL 2 table - yield 360 to 530 MPa, tensile 460 to 760 MPa, ratio at most 0.93.
+    inputs:
+      grade: X52
+      product_level: psl2
+    expect:
+      warnings: [iso_designation]
+      results:
+        minimum_yield_strength: {value: 360, unit: MPa, rel_tol: 1.0e-12}
+        minimum_tensile_strength: {value: 460, unit: MPa, rel_tol: 1.0e-12}
+        maximum_yield_strength: {value: 530, unit: MPa, rel_tol: 1.0e-12}
+        maximum_tensile_strength: {value: 760, unit: MPa, rel_tol: 1.0e-12}
+        maximum_yield_ratio: {value: 0.93, unit: "1", rel_tol: 1.0e-12}
+  - id: P-112-P2
+    title: Grade B at PSL 1 in psi
+    kind: published
+    source: >-
+      Same datasheet, PSL 1 row L245 or B - 245 MPa (35 500 psi) and 415 MPa (60 200 psi). The psi values in
+      the datasheet are rounded to 100 psi.
+    inputs:
+      grade: B
+      product_level: psl1
+    expect:
+      warnings: [iso_designation]
+      results:
+        minimum_yield_strength: {value: 35500, unit: psi, rel_tol: 2.0e-3}
+        minimum_tensile_strength: {value: 60200, unit: psi, rel_tol: 2.0e-3}
+  - id: P-112-V1
+    title: Yield ratio of X70
+    kind: hand_calculation
+    source: "485/570 = 0.85088."
+    inputs:
+      grade: X70
+      product_level: psl2
+    expect:
+      warnings: [iso_designation]
+      results:
+        minimum_yield_strength: {value: 485, unit: MPa, rel_tol: 1.0e-12}
+        specified_yield_ratio: {value: 0.85088, unit: "1", rel_tol: 1.0e-4}
+        maximum_yield_strength: {value: 635, unit: MPa, rel_tol: 1.0e-12}
+  - id: P-112-B1
+    title: Highest grade, X120
+    kind: boundary
+    source: >-
+      Last row of the PSL 2 table - 830 to 1050 MPa yield, 915 to 1145 MPa tensile, ratio at most 0.99, yield
+      defined as 0.2 % proof strength.
+    inputs:
+      grade: X120
+      product_level: psl2
+    expect:
+      warnings: [iso_designation, proof_strength_basis]
+      results:
+        minimum_yield_strength: {value: 830, unit: MPa, rel_tol: 1.0e-12}
+        minimum_tensile_strength: {value: 915, unit: MPa, rel_tol: 1.0e-12}
+        maximum_yield_ratio: {value: 0.99, unit: "1", rel_tol: 1.0e-12}
+  - id: P-112-B2
+    title: X90, ratio depends on delivery condition
+    kind: boundary
+    source: "PSL 2 row L625 or X90 - 625 to 775 MPa yield, 695 to 915 MPa tensile; no single ratio."
+    inputs:
+      grade: X90
+      product_level: psl2
+    expect:
+      warnings: [iso_designation, yield_ratio_by_delivery_condition, proof_strength_basis]
+      results:
+        minimum_yield_strength: {value: 625, unit: MPa, rel_tol: 1.0e-12}
+        maximum_tensile_strength: {value: 915, unit: MPa, rel_tol: 1.0e-12}
+  - id: P-112-R1
+    title: X80 does not exist at PSL 1
+    kind: reject
+    source: "The PSL 1 table ends at X70."
+    inputs:
+      grade: X80
+      product_level: psl1
+    expect_error: out_of_scope
+  - id: P-112-R2
+    title: Grade A does not exist at PSL 2
+    kind: reject
+    source: "The PSL 2 table starts at grade B."
+    inputs:
+      grade: A
+      product_level: psl2
+    expect_error: out_of_scope
