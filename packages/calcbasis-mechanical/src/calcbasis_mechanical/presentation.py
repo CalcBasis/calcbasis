@@ -107,6 +107,9 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "γ̇_w": r"\dot{\gamma}_w",
+    "μ_a": r"\mu_a",
+    "q_max/q_0": r"q_{max}/q_0",
     "V_tk": r"V_{tk}",
     "V_pf": r"V_{pf}",
     "V_pe": r"V_{pe}",
@@ -2450,6 +2453,24 @@ PIPING = {
             r"v = \frac{Q}{A}",
         ],
     },
+    "mechanical/P-325": {
+        "group": "liquid-flow",
+        "slug": "p-325-power-law-drop",
+        "guidance": (
+            "Use this for liquids whose viscosity changes with shear rate and that have no yield stress: polymer "
+            "solutions, many food products, fine suspensions. You need the power-law constants K and n from "
+            "viscometer data. For ordinary liquids use P-304; for pastes with a yield stress this is not the "
+            "right model."
+        ),
+        "formulas_latex": [
+            r"Re_{MR} = \frac{\rho\,v^{2-n}\,d^{\,n}}{K\,8^{\,n-1}\left(\frac{3n+1}{4n}\right)^{n}}",
+            r"Re_c = \frac{6464\,n}{(1+3n)^2\left(\frac{1}{2+n}\right)^{\frac{2+n}{1+n}}}",
+            r"f = \frac{64}{Re_{MR}}\quad (Re_{MR} \le Re_c)",
+            r"\frac{1}{\sqrt{f/4}} = \frac{4}{n^{0.75}}\log_{10}\!\left(Re_{MR}\,(f/4)^{1-n/2}\right) - \frac{0.4}{n^{1.2}}\quad (Re_{MR} > Re_c)",
+            r"\Delta p_f = f\,\frac{L}{d}\,\frac{\rho\,v^2}{2}",
+            r"\dot{\gamma}_w = \frac{8\,v}{d}\,\frac{3n+1}{4n},\quad \mu_a = K\,\dot{\gamma}_w^{\,n-1}",
+        ],
+    },
     "mechanical/P-328": {
         "group": "liquid-flow",
         "slug": "p-328-recommended-pipe-velocity",
@@ -2478,6 +2499,21 @@ PIPING = {
             r"Fr < Fr_{max}",
             r"d_{min} = \left(\frac{4\,Q}{\pi\,Fr_{max}\,\sqrt{g}}\right)^{0.4}",
             r"Q_{max} = Fr_{max}\,\sqrt{g\,d}\;\frac{\pi}{4}\,d^2",
+        ],
+    },
+    "mechanical/P-331": {
+        "group": "liquid-flow",
+        "slug": "p-331-tank-drain-time",
+        "guidance": (
+            "Use this to estimate how long a vented vertical tank takes to drain by gravity through its outlet "
+            "line. Give the tank diameter, the outlet bore, the start and end levels above the nozzle and the "
+            "total loss coefficient of the drain line. Add the outlet drop when the pipe ends below the tank."
+        ),
+        "formulas_latex": [
+            r"H = h + z",
+            r"v = \sqrt{\frac{2\,g\,H}{1 + K}}",
+            r"t = \frac{2\,A_t}{a}\sqrt{\frac{1 + K}{2\,g}}\left(\sqrt{H_1} - \sqrt{H_2}\right)",
+            r"A_t = \frac{\pi\,D_t^2}{4},\quad a = \frac{\pi\,d^2}{4}",
         ],
     },
     "mechanical/P-335": {
@@ -3447,6 +3483,22 @@ PIPING = {
             r"\text{Find } s:\ |q_l(s)| = q_{l,\mathrm{allow}} \ \text{or}\ \frac{|q_l(s)|}{\pi D_o} = q_{\mathrm{allow}}, \quad D_o = D + 2s",
             r"q_l = \frac{2\pi k\,(T_p - T_s)}{\ln(D_o/D)} = \pi D_o\,h\,(T_s - T_a)",
             r"h = h_c + h_r",
+        ],
+    },
+    "mechanical/P-807": {
+        "group": "insulation",
+        "slug": "p-807-critical-insulation-radius",
+        "guidance": (
+            "Use this when insulating small tubing, tracing tube or wire, to see whether a thin layer would "
+            "raise the heat loss instead of lowering it. Give the conductivity of the covering and the outside "
+            "surface coefficient; add the tube diameter to get the thickness beyond which insulation starts "
+            "to save heat."
+        ),
+        "formulas_latex": [
+            r"r_c = \frac{k}{h},\quad D_c = \frac{2\,k}{h}",
+            r"R(r) = \frac{\ln(r/r_0)}{2\,\pi\,k} + \frac{1}{2\,\pi\,r\,h}",
+            r"\frac{q_{max}}{q_0} = \frac{R(r_0)}{R(r_c)}",
+            r"R(r_0 + s_e) = R(r_0),\quad r_0 + s_e > r_c",
         ],
     },
     "mechanical/P-808": {

@@ -2950,3 +2950,68 @@ def test_p103_p104_size_lists():
         api.run_calculation("mechanical/P-104", {"outside_diameter_series": "325", "wall_thickness": "8 mm"})
     )
     assert mass["mass_per_length"] == pytest.approx(0.0246615 * (325 - 8) * 8, rel=1e-5)
+
+
+def test_p325_newtonian_laminar_matches_hagen_poiseuille():
+    out = _values(
+        api.run_calculation(
+            "mechanical/P-325",
+            {
+                "volumetric_flow": "1 m**3/h",
+                "inside_diameter": "52.5 mm",
+                "length": "100 m",
+                "density": "900 kg/m**3",
+                "consistency_index": "0.1 Pa*s",
+                "flow_behaviour_index": "1",
+            },
+        )
+    )
+    d = 0.0525
+    q = 1 / 3600
+    assert out["pressure_drop"] == pytest.approx(128 * 0.1 * 100 * q / (math.pi * d**4) / 1e3, rel=1e-9)
+    assert out["apparent_viscosity"] == pytest.approx(100.0, rel=1e-9)
+
+
+def test_p325_transitional_flow_warns():
+    result = api.run_calculation(
+        "mechanical/P-325",
+        {
+            "volumetric_flow": "6 m**3/h",
+            "inside_diameter": "52.5 mm",
+            "length": "100 m",
+            "density": "1000 kg/m**3",
+            "consistency_index": "0.05 Pa*s",
+            "flow_behaviour_index": "0.7",
+        },
+    )
+    codes = {w["code"] for w in result["warnings"]}
+    assert {"transitional_flow", "smooth_pipe_only"} <= codes
+    out = _values(result)
+    assert out["critical_reynolds_number"] < out["generalized_reynolds_number"] < 4000
+
+
+def test_p331_time_is_additive_over_level_steps():
+    base = {"tank_diameter": "3 m", "inside_diameter": "52.5 mm", "resistance_coefficient": "3.5", "outlet_drop": "1 m"}
+
+    def time(h1, h2):
+        return _values(
+            api.run_calculation("mechanical/P-331", {**base, "initial_level": f"{h1} m", "final_level": f"{h2} m"})
+        )["drain_time"]
+
+    assert time(4, 2) + time(2, 0.5) == pytest.approx(time(4, 0.5), rel=1e-12)
+
+
+def test_p807_break_even_radius_restores_bare_resistance():
+    out = _values(
+        api.run_calculation(
+            "mechanical/P-807",
+            {
+                "insulation_conductivity": "0.04 W/(m*K)",
+                "surface_coefficient": "8 W/(m**2*K)",
+                "outside_diameter": "6 mm",
+            },
+        )
+    )
+    r0, k, h = 0.003, 0.04, 8.0
+    r = r0 + out["break_even_thickness"] / 1e3
+    assert math.log(r / r0) / k + 1 / (r * h) == pytest.approx(1 / (r0 * h), rel=1e-9)
