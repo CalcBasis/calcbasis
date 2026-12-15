@@ -107,6 +107,13 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "A_avail": r"A_{\mathrm{avail}}",
+    "S_Oa": r"S_{O,\mathrm{allow}}",
+    "S_Ea": r"S_{E,\mathrm{allow}}",
+    "S_lp": r"S_{lp}",
+    "SMYS": r"\mathrm{SMYS}",
+    "σ_eq": r"\sigma_{eq}",
+    "σ_vM": r"\sigma_{vM}",
     "Δp_b": r"\Delta p_b",
     "P/P_m": r"P/P_m",
     "R_1min": r"R_{1,\min}",
@@ -2663,6 +2670,57 @@ PIPING = {
             r"F = p\,A_e \pm k\,x",
             r"L_{\max} = \pi\sqrt{\frac{E I}{n F}}",
             r"L_1 = 4D,\quad L_2 = 14D",
+        ],
+    },
+    "mechanical/P-214": {
+        "group": "pressure-design",
+        "slug": "p-214-branch-reinforcement-area",
+        "guidance": (
+            "Use this when a branch pipe is welded straight into a header without a tee or a reinforced "
+            "outlet fitting. It tells you whether the opening needs a reinforcing pad and whether a given "
+            "pad is enough. A ratio of 1 or more passes."
+        ),
+        "formulas_latex": [
+            r"t = \frac{P D}{2 (S E W + P Y)}",
+            r"d_1 = \frac{D_b - 2 (T_b - c)}{\sin\beta}",
+            r"d_2 = \max\left(d_1,\; (T_b - c) + (T_h - c) + \frac{d_1}{2}\right) \le D_h",
+            r"L_4 = \min\left(2.5 (T_h - c),\; 2.5 (T_b - c) + T_r\right)",
+            r"A_1 = t_h\,d_1\,(2 - \sin\beta)",
+            r"A_2 = (2 d_2 - d_1)(T_h - t_h - c)",
+            r"A_3 = \frac{2 L_4 (T_b - t_b - c)}{\sin\beta}",
+            r"A_4 = \left(D_r - \frac{D_b}{\sin\beta}\right) T_r\,\frac{S_r}{S_h} + A_w",
+            r"A_2 + A_3 + A_4 \ge A_1",
+        ],
+    },
+    "mechanical/P-609": {
+        "group": "pipe-stress",
+        "slug": "p-609-b311-stress-equations",
+        "guidance": (
+            "Use this to check one point of a power piping system (boiler and steam lines under B31.1) once "
+            "you have the moments from a stress analysis. It covers the sustained, occasional and thermal "
+            "displacement checks in one go. For process piping under B31.3 use P-606 and P-605."
+        ),
+        "formulas_latex": [
+            r"S_L = \frac{P D_o}{4 t_n} + \frac{0.75\,i\,M_A}{Z} \le S_h",
+            r"S_O = S_L + \frac{0.75\,i\,M_B}{Z} \le k\,S_h",
+            r"S_E = \frac{i\,M_C}{Z} \le S_A + f (S_h - S_L)",
+            r"Z = \frac{\pi (D_o^4 - d^4)}{32 D_o}",
+        ],
+    },
+    "mechanical/P-610": {
+        "group": "pipe-stress",
+        "slug": "p-610-pipeline-stresses",
+        "guidance": (
+            "Use this for cross-country oil and gas pipelines. Choose restrained for buried pipe, where "
+            "temperature rise puts the pipe in compression, and unrestrained for above-ground runs free to "
+            "expand. Each stress is compared with a fraction of the pipe's yield strength."
+        ),
+        "formulas_latex": [
+            r"\sigma_h = \frac{P D}{2 t}",
+            r"\sigma_L = \nu\,\sigma_h - E\,\alpha\,(T_2 - T_1) + \frac{F_a}{A} \pm \frac{i M}{Z}",
+            r"\sigma_L = \frac{P D}{4 t} + \frac{F_a}{A} \pm \frac{i M}{Z}",
+            r"\sigma_{eq} = \max\left(|\sigma_h - \sigma_L|,\; |\sigma_h|,\; |\sigma_L|\right)",
+            r"\sigma_{vM} = \sqrt{\sigma_h^2 - \sigma_h \sigma_L + \sigma_L^2}",
         ],
     },
     "mechanical/P-619": {

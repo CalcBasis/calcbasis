@@ -1,0 +1,93 @@
+calculation: mechanical/P-610
+cases:
+  - id: P-610-V1
+    title: Buried DN 600 X65 gas line at 7 MPa, 50 K above installation temperature
+    kind: hand_calculation
+    source: >-
+      σ_h = 7 x 610/(2 x 12.7) = 168.110 MPa, 0.5212 of 0.72 x 448. Poisson term 0.3 x 168.110 = 50.433 MPa.
+      Thermal term -207000 x 11.7e-6 x 50 = -121.095 MPa. σ_L = -70.662 MPa (compression), 0.1753 of 0.9 x
+      448. Tresca |168.110 + 70.662| = 238.772 MPa, 0.5922 of 403.2 MPa. Von Mises √(168.110² + 168.110 x
+      70.662 + 70.662²) = 212.446 MPa.
+    inputs:
+      pressure: {value: 7, unit: MPa}
+      outside_diameter: {value: 610, unit: mm}
+      wall_thickness: {value: 12.7, unit: mm}
+      restraint: restrained
+      specified_minimum_yield: {value: 448, unit: MPa}
+      hoop_design_factor: {value: 0.72}
+      elastic_modulus: {value: 207, unit: GPa}
+      mean_expansion_coefficient: {value: 11.7e-6, unit: 1/K}
+      operating_temperature: {value: 60, unit: degC}
+      installation_temperature: {value: 10, unit: degC}
+    expect:
+      warnings: [net_compression]
+      results:
+        hoop_stress: {value: 168.1102, unit: MPa, rel_tol: 1.0e-6}
+        hoop_ratio: {value: 0.5211751, rel_tol: 1.0e-6}
+        longitudinal_stress: {value: -70.66193, unit: MPa, rel_tol: 1.0e-6}
+        longitudinal_ratio: {value: 0.1752528, rel_tol: 1.0e-6}
+        combined_stress_tresca: {value: 238.7722, unit: MPa, rel_tol: 1.0e-6}
+        combined_stress_von_mises: {value: 212.4456, unit: MPa, rel_tol: 1.0e-6}
+        combined_ratio: {value: 0.5921929, rel_tol: 1.0e-6}
+  - id: P-610-V2
+    title: Same pipe above ground and free to expand, with a 200 kN·m bending moment
+    kind: hand_calculation
+    source: >-
+      σ_L from pressure 7 x 610/(4 x 12.7) = 84.055 MPa. Z = π x (610⁴ - 584.6⁴)/(32 x 610) = 3486.08 cm³, so
+      bending 200e6/3486080 = 57.371 MPa. σ_L = 141.426 MPa, 0.4209 of 0.75 x 448. Tresca is the hoop stress,
+      168.110 MPa; von Mises is largest on the compression side of the bend, √(168.110² - 168.110 x 26.684
+      + 26.684²) = 156.484 MPa.
+    inputs:
+      pressure: {value: 7, unit: MPa}
+      outside_diameter: {value: 610, unit: mm}
+      wall_thickness: {value: 12.7, unit: mm}
+      restraint: unrestrained
+      specified_minimum_yield: {value: 448, unit: MPa}
+      hoop_design_factor: {value: 0.72}
+      elastic_modulus: {value: 207, unit: GPa}
+      mean_expansion_coefficient: {value: 11.7e-6, unit: 1/K}
+      operating_temperature: {value: 60, unit: degC}
+      bending_moment: {value: 200000, unit: N*m}
+    expect:
+      no_warnings: true
+      results:
+        longitudinal_stress: {value: 141.4261, unit: MPa, rel_tol: 1.0e-6}
+        longitudinal_ratio: {value: 0.4209111, rel_tol: 1.0e-6}
+        bending_stress: {value: 57.37100, unit: MPa, rel_tol: 1.0e-6}
+        combined_stress_tresca: {value: 168.1102, unit: MPa, rel_tol: 1.0e-6}
+        combined_stress_von_mises: {value: 156.4839, unit: MPa, rel_tol: 1.0e-6}
+  - id: P-610-B1
+    title: Restrained pipe with no temperature change
+    kind: boundary
+    source: With T2 = T1 only the Poisson term remains, σ_L = 0.3 x 168.110 = 50.433 MPa in tension.
+    inputs:
+      pressure: {value: 7, unit: MPa}
+      outside_diameter: {value: 610, unit: mm}
+      wall_thickness: {value: 12.7, unit: mm}
+      restraint: restrained
+      specified_minimum_yield: {value: 448, unit: MPa}
+      hoop_design_factor: {value: 0.72}
+      elastic_modulus: {value: 207, unit: GPa}
+      mean_expansion_coefficient: {value: 11.7e-6, unit: 1/K}
+      operating_temperature: {value: 10, unit: degC}
+      installation_temperature: {value: 10, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        longitudinal_stress: {value: 50.43307, unit: MPa, rel_tol: 1.0e-6}
+        combined_stress_tresca: {value: 168.1102, unit: MPa, rel_tol: 1.0e-6}
+  - id: P-610-R1
+    title: Wall thicker than the pipe radius
+    kind: reject
+    source: Twice the wall must be less than the outside diameter.
+    inputs:
+      pressure: {value: 7, unit: MPa}
+      outside_diameter: {value: 610, unit: mm}
+      wall_thickness: {value: 305, unit: mm}
+      restraint: restrained
+      specified_minimum_yield: {value: 448, unit: MPa}
+      hoop_design_factor: {value: 0.72}
+      elastic_modulus: {value: 207, unit: GPa}
+      mean_expansion_coefficient: {value: 11.7e-6, unit: 1/K}
+      operating_temperature: {value: 60, unit: degC}
+    expect_error: out_of_scope

@@ -2193,3 +2193,72 @@ def test_p914_agrees_with_p405_run_forwards():
     a = 8.314462618 * 353.15 / 0.02896
     assert p1**2 - p2**2 == pytest.approx(flux**2 * a * (0.015 * 30 / 0.1541 + 1.5 + 2 * math.log(p1 / p2)), rel=1e-9)
     assert back["built_up_back_pressure"] == pytest.approx((p1 - 101325.0) / 1e3, rel=1e-12)
+
+
+def test_p214_design_thickness_matches_p201_and_weaker_pad_counts_less():
+    base = {
+        "design_pressure": "6 MPa",
+        "header_outside_diameter": "323.9 mm",
+        "header_thickness": "9.53 mm",
+        "branch_outside_diameter": "168.3 mm",
+        "branch_thickness": "7.11 mm",
+        "allowable_stress": "138 MPa",
+        "header_quality_factor": "1.0",
+        "branch_quality_factor": "1.0",
+        "allowances": "1.5 mm",
+        "pad_thickness": "9.53 mm",
+        "pad_outside_diameter": "300 mm",
+    }
+    out = _values(api.run_calculation("mechanical/P-214", base))
+    p201 = _values(
+        api.run_calculation(
+            "mechanical/P-201",
+            {
+                "design_pressure": "6 MPa",
+                "outside_diameter": "323.9 mm",
+                "allowable_stress": "138 MPa",
+                "quality_factor": "1.0",
+                "allowances": "1.5 mm",
+            },
+        )
+    )
+    assert out["header_design_thickness"] == pytest.approx(p201["pressure_design_thickness"], rel=1e-12)
+    weak = _values(api.run_calculation("mechanical/P-214", {**base, "pad_allowable_stress": "69 MPa"}))
+    assert weak["pad_weld_area"] == pytest.approx(out["pad_weld_area"] / 2.0, rel=1e-12)
+    wide = api.run_calculation("mechanical/P-214", {**base, "pad_outside_diameter": "400 mm"})
+    assert "pad_wider_than_zone" in {w["code"] for w in wide["warnings"]}
+    assert _values(wide)["pad_weld_area"] == pytest.approx((2 * out["zone_half_width"] - 168.3) * 9.53, rel=1e-12)
+
+
+def test_p609_index_floor_and_overstress_warning():
+    base = {
+        "pressure": "4 MPa",
+        "outside_diameter": "273.1 mm",
+        "nominal_thickness": "9.27 mm",
+        "allowable_stress_hot": "120 MPa",
+        "sustained_moment": "8000 N*m",
+    }
+    straight = _values(api.run_calculation("mechanical/P-609", base))
+    low_sif = _values(api.run_calculation("mechanical/P-609", {**base, "stress_intensification_factor": "1.2"}))
+    assert straight["sustained_stress"] == pytest.approx(low_sif["sustained_stress"], rel=1e-12)
+    heavy = api.run_calculation("mechanical/P-609", {**base, "sustained_moment": "60000 N*m"})
+    assert "sustained_exceeds_allowable" in {w["code"] for w in heavy["warnings"]}
+
+
+def test_p610_restrained_matches_p602_thermal_stress_and_overrides_limit():
+    base = {
+        "pressure": "0 MPa",
+        "outside_diameter": "610 mm",
+        "wall_thickness": "12.7 mm",
+        "restraint": "restrained",
+        "specified_minimum_yield": "448 MPa",
+        "hoop_design_factor": "0.72",
+        "elastic_modulus": "207 GPa",
+        "mean_expansion_coefficient": "11.7e-6 1/K",
+        "operating_temperature": "60 degC",
+        "installation_temperature": "10 degC",
+    }
+    out = _values(api.run_calculation("mechanical/P-610", base))
+    assert out["longitudinal_stress"] == pytest.approx(-207e3 * 11.7e-6 * 50, rel=1e-12)
+    half = _values(api.run_calculation("mechanical/P-610", {**base, "longitudinal_limit_factor": "0.45"}))
+    assert half["longitudinal_ratio"] == pytest.approx(2.0 * out["longitudinal_ratio"], rel=1e-12)

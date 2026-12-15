@@ -1,0 +1,55 @@
+calculation: mechanical/P-609
+cases:
+  - id: P-609-V1
+    title: DN 250 elbow with i = 2, all three checks
+    kind: hand_calculation
+    source: >-
+      Z = π x (273.1⁴ - 254.56⁴)/(32 x 273.1) = 490.181 cm³. Pressure term 4 x 273.1/(4 x 9.27) = 29.461 MPa.
+      0.75 i = 1.5. S_L = 29.461 + 1.5 x 8000e3/490181 = 53.941 MPa, ratio 0.4495 of 120 MPa. Occasional
+      53.941 + 1.5 x 5000e3/490181 = 69.242 MPa against 1.15 x 120 = 138 MPa. S_E = 2 x 30000e3/490181 =
+      122.404 MPa against 180 + (120 - 53.941) = 246.059 MPa, ratio 0.4975.
+    inputs:
+      pressure: {value: 4, unit: MPa}
+      outside_diameter: {value: 273.1, unit: mm}
+      nominal_thickness: {value: 9.27, unit: mm}
+      stress_intensification_factor: {value: 2}
+      allowable_stress_hot: {value: 120, unit: MPa}
+      sustained_moment: {value: 8000, unit: N*m}
+      occasional_moment: {value: 5000, unit: N*m}
+      displacement_moment: {value: 30000, unit: N*m}
+      allowable_stress_range: {value: 180, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        section_modulus: {value: 490.1808, unit: cm**3, rel_tol: 1.0e-6}
+        sustained_stress: {value: 53.94139, unit: MPa, rel_tol: 1.0e-6}
+        sustained_ratio: {value: 0.4495116, rel_tol: 1.0e-6}
+        occasional_stress: {value: 69.24187, unit: MPa, rel_tol: 1.0e-6}
+        occasional_allowable: {value: 138, unit: MPa, rel_tol: 1.0e-12}
+        displacement_stress: {value: 122.4038, unit: MPa, rel_tol: 1.0e-6}
+        displacement_allowable: {value: 246.0586, unit: MPa, rel_tol: 1.0e-6}
+        displacement_ratio: {value: 0.4974580, rel_tol: 1.0e-6}
+  - id: P-609-B1
+    title: Pressure only, straight pipe
+    kind: boundary
+    source: With no moments S_L is the pressure term alone, 4 x 273.1/(4 x 9.27) = 29.461 MPa.
+    inputs:
+      pressure: {value: 4, unit: MPa}
+      outside_diameter: {value: 273.1, unit: mm}
+      nominal_thickness: {value: 9.27, unit: mm}
+      allowable_stress_hot: {value: 120, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        sustained_stress: {value: 29.46063, unit: MPa, rel_tol: 1.0e-6}
+  - id: P-609-R1
+    title: Displacement moment without an allowable range
+    kind: reject
+    source: The displacement check needs both the moment range and S_A.
+    inputs:
+      pressure: {value: 4, unit: MPa}
+      outside_diameter: {value: 273.1, unit: mm}
+      nominal_thickness: {value: 9.27, unit: mm}
+      allowable_stress_hot: {value: 120, unit: MPa}
+      displacement_moment: {value: 30000, unit: N*m}
+    expect_error: missing_input
