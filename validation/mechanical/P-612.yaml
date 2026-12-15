@@ -1,0 +1,66 @@
+calculation: mechanical/P-612
+cases:
+  - id: P-612-V1
+    title: NPS 6 line with 8 m of offset
+    kind: hand_calculation
+    source: >-
+      D·y/(L - U)² = 168.3 x 60/(30 - 22)² = 10,098/64 = 157.78. K_1 = 208,000 x 205/203,000 = 210.05.
+      Ratio 0.7512: the criterion is met.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      resultant_displacement: {value: 60, unit: mm}
+      developed_length: {value: 30, unit: m}
+      anchor_distance: {value: 22, unit: m}
+      allowable_stress_range: {value: 205, unit: MPa}
+      elastic_modulus: {value: 203, unit: GPa}
+    expect:
+      results:
+        criterion_value: {value: 157.78, unit: "1", rel_tol: 1.0e-4}
+        criterion_limit: {value: 210.05, unit: "1", rel_tol: 1.0e-4}
+        exempt: {value: 1, unit: "1", rel_tol: 1.0e-12}
+  - id: P-612-V2
+    title: The same rule in US customary units
+    kind: cross_check
+    source: >-
+      6.625 in, y = 2.4 in, L = 100 ft, U = 75 ft, S_A = 30,000 psi, E_a = 29.5e6 psi:
+      6.625 x 2.4/25² = 0.02544 (in/ft)²; K_1 = 30 x 30,000/29.5e6 = 0.030508, ratio 0.8339 by hand. The calculation works in SI
+      with K_1 = 208,000 (the rounded form of 30 (in/ft)² = 208,333 (mm/m)²), which gives 0.8352.
+    inputs:
+      outside_diameter: {value: 6.625, unit: inch}
+      resultant_displacement: {value: 2.4, unit: inch}
+      developed_length: {value: 100, unit: ft}
+      anchor_distance: {value: 75, unit: ft}
+      allowable_stress_range: {value: 30000, unit: psi}
+      elastic_modulus: {value: 29.5e+6, unit: psi}
+    expect:
+      results:
+        criterion_ratio: {value: 0.8352, unit: "1", rel_tol: 1.0e-3}
+        exempt: {value: 1, unit: "1", rel_tol: 1.0e-12}
+  - id: P-612-B1
+    title: Too little offset
+    kind: boundary
+    source: "With only 2 m of offset: 10,098/4 = 2524.5, twelve times K_1."
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      resultant_displacement: {value: 60, unit: mm}
+      developed_length: {value: 24, unit: m}
+      anchor_distance: {value: 22, unit: m}
+      allowable_stress_range: {value: 205, unit: MPa}
+      elastic_modulus: {value: 203, unit: GPa}
+    expect:
+      warnings: [analysis_required]
+      results:
+        criterion_value: {value: 2524.5, unit: "1", rel_tol: 1.0e-9}
+        exempt: {value: 0, unit: "1", abs_tol: 1.0e-12}
+  - id: P-612-R1
+    title: Straight line between anchors
+    kind: reject
+    source: "With L = U there is no offset and the expression is undefined."
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      resultant_displacement: {value: 60, unit: mm}
+      developed_length: {value: 22, unit: m}
+      anchor_distance: {value: 22, unit: m}
+      allowable_stress_range: {value: 205, unit: MPa}
+      elastic_modulus: {value: 203, unit: GPa}
+    expect_error: out_of_scope

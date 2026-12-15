@@ -498,3 +498,74 @@ def test_joukowsky_is_linear_and_slow_closure_estimate_is_continuous_at_the_pipe
         api.run_calculation("mechanical/P-502", {**base, "velocity_change": "1 m/s", "closure_time": "4.0001 s"})
     )
     assert just_slow["slow_closure_surge_pressure"] == pytest.approx(one["surge_pressure"], rel=1e-4)
+
+
+def test_thermal_expansion_is_linear_in_length_and_reverses_sign_when_cooling():
+    base = {"mean_expansion_coefficient": "12e-6 1/K", "installation_temperature": "20 degC"}
+    hot = _values(
+        api.run_calculation("mechanical/P-601", {**base, "length": "50 m", "operating_temperature": "200 degC"})
+    )
+    double = _values(
+        api.run_calculation("mechanical/P-601", {**base, "length": "100 m", "operating_temperature": "200 degC"})
+    )
+    cold = _values(
+        api.run_calculation("mechanical/P-601", {**base, "length": "50 m", "operating_temperature": "-160 degC"})
+    )
+    assert double["expansion"] == pytest.approx(2 * hot["expansion"])
+    assert double["unit_expansion"] == pytest.approx(hot["unit_expansion"])
+    assert cold["expansion"] == pytest.approx(-hot["expansion"])
+
+
+def test_restrained_thermal_stress_does_not_depend_on_the_pipe_size():
+    base = {
+        "elastic_modulus": "200 GPa",
+        "mean_expansion_coefficient": "12e-6 1/K",
+        "operating_temperature": "120 degC",
+        "installation_temperature": "20 degC",
+    }
+    small = _values(
+        api.run_calculation("mechanical/P-602", {**base, "outside_diameter": "60.3 mm", "wall_thickness": "3.91 mm"})
+    )
+    large = _values(
+        api.run_calculation("mechanical/P-602", {**base, "outside_diameter": "168.3 mm", "wall_thickness": "7.11 mm"})
+    )
+    assert abs(small["thermal_stress"]) == pytest.approx(240.0, rel=1e-9)
+    assert small["thermal_stress"] == pytest.approx(large["thermal_stress"])
+    assert abs(large["anchor_force"]) > abs(small["anchor_force"])
+
+
+def test_stress_range_factor_never_rises_with_the_number_of_cycles():
+    base = {"allowable_stress_cold": "138 MPa", "allowable_stress_hot": "130 MPa"}
+    previous = None
+    for cycles in (1000, 7000, 20000, 100000, 1000000):
+        out = _values(api.run_calculation("mechanical/P-604", {**base, "equivalent_cycles": cycles}))
+        if previous is not None:
+            assert out["stress_range_factor"] <= previous["stress_range_factor"] + 1e-12
+            assert out["allowable_displacement_stress_range"] <= previous["allowable_displacement_stress_range"] + 1e-9
+        previous = out
+
+
+def test_guided_cantilever_leg_reproduces_its_own_allowable_stress():
+    base = {
+        "outside_diameter": "168.3 mm",
+        "displacement": "50 mm",
+        "elastic_modulus": "200 GPa",
+        "allowable_stress_range": "200 MPa",
+        "wall_thickness": "7.11 mm",
+    }
+    sized = _values(api.run_calculation("mechanical/P-613", base))
+    checked = _values(
+        api.run_calculation("mechanical/P-613", {**base, "leg_length": f"{sized['required_leg_length']} m"})
+    )
+    assert checked["bending_stress"] == pytest.approx(200.0, rel=1e-6)
+    assert checked["stress_ratio"] == pytest.approx(1.0, rel=1e-6)
+
+
+def test_elbow_flexibility_factor_and_sif_grow_as_the_wall_gets_thinner():
+    base = {"component": "elbow_or_bend", "outside_diameter": "168.3 mm", "bend_radius": "228.6 mm"}
+    thick = _values(api.run_calculation("mechanical/P-607", {**base, "nominal_thickness": "10.97 mm"}))
+    thin = _values(api.run_calculation("mechanical/P-607", {**base, "nominal_thickness": "3.4 mm"}))
+    assert thin["flexibility_characteristic"] < thick["flexibility_characteristic"]
+    assert thin["flexibility_factor"] > thick["flexibility_factor"]
+    assert thin["in_plane_sif"] > thick["in_plane_sif"] >= 1.0
+    assert thin["in_plane_sif"] >= thin["out_plane_sif"]

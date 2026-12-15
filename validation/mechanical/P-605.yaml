@@ -1,0 +1,77 @@
+calculation: mechanical/P-605
+cases:
+  - id: P-605-V1
+    title: Long radius elbow on NPS 6 schedule 40
+    kind: hand_calculation
+    source: >-
+      Z = π x (168.3⁴ - 154.08⁴)/(32 x 168.3) = 139.23 cm³.
+      S_b = sqrt((2.27 x 8000)² + (1.89 x 3000)²)/Z = sqrt(18,160² + 5670²)/139.23e-6 = 19,024.6/139.23e-6
+      = 136.64 MPa. S_t = 4000/(2 x 139.23e-6) = 14.365 MPa. S_E = sqrt(136.64² + 4 x 14.365²) = 139.63 MPa.
+      Ratio to S_A = 205 MPa: 0.681.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      nominal_thickness: {value: 7.11, unit: mm}
+      in_plane_moment: {value: 8000, unit: N*m}
+      out_plane_moment: {value: 3000, unit: N*m}
+      torsional_moment: {value: 4000, unit: N*m}
+      in_plane_sif: 2.27
+      out_plane_sif: 1.89
+      allowable_stress_range: {value: 205, unit: MPa}
+    expect:
+      results:
+        section_modulus: {value: 139.23, unit: cm**3, rel_tol: 1.0e-4}
+        bending_stress: {value: 136.64, unit: MPa, rel_tol: 1.0e-4}
+        torsional_stress: {value: 14.365, unit: MPa, rel_tol: 1.0e-4}
+        displacement_stress_range: {value: 139.63, unit: MPa, rel_tol: 1.0e-4}
+        stress_ratio: {value: 0.681, unit: "1", rel_tol: 1.0e-3}
+  - id: P-605-V2
+    title: Pure torsion gives twice the shear stress
+    kind: cross_check
+    source: >-
+      With torsion only, S_E = 2·S_t = M_t/Z, the Tresca equivalent of the shear stress M_t/(2Z):
+      5000/139.23e-6 = 35.912 MPa.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      nominal_thickness: {value: 7.11, unit: mm}
+      torsional_moment: {value: 5000, unit: N*m}
+    expect:
+      results:
+        displacement_stress_range: {value: 35.912, unit: MPa, rel_tol: 1.0e-4}
+  - id: P-605-V3
+    title: Axial term added to bending, US customary units
+    kind: hand_calculation
+    source: >-
+      NPS 4 schedule 40 (4.5 in x 0.237 in): A = 3.174 in², Z = 3.214 in³. M_i = 30,000 lbf·in, straight pipe:
+      S_b = 30,000/3.214 = 9334 psi. F_a = 5000 lbf: S_a = 5000/3.174 = 1575 psi. S_E = 10,909 psi.
+    inputs:
+      outside_diameter: {value: 4.5, unit: inch}
+      nominal_thickness: {value: 0.237, unit: inch}
+      in_plane_moment: {value: 30000, unit: lbf*inch}
+      axial_force: {value: 5000, unit: lbf}
+    expect:
+      results:
+        displacement_stress_range: {value: 10909, unit: psi, rel_tol: 1.0e-3}
+  - id: P-605-B1
+    title: Stress above the allowable
+    kind: boundary
+    source: "Unreinforced tee with i_o = 4.54 under 6000 N·m out of plane: 4.54 x 6000/139.23e-6 = 195.65 MPa, above S_A = 180 MPa."
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      nominal_thickness: {value: 7.11, unit: mm}
+      out_plane_moment: {value: 6000, unit: N*m}
+      out_plane_sif: 4.54
+      allowable_stress_range: {value: 180, unit: MPa}
+    expect:
+      warnings: [exceeds_allowable]
+      results:
+        displacement_stress_range: {value: 195.65, unit: MPa, rel_tol: 1.0e-4}
+  - id: P-605-R1
+    title: Stress intensification factor below 1
+    kind: reject
+    source: "A stress intensification factor is never less than 1."
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      nominal_thickness: {value: 7.11, unit: mm}
+      in_plane_moment: {value: 8000, unit: N*m}
+      in_plane_sif: 0.5
+    expect_error: out_of_scope

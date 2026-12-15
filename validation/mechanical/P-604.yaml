@@ -1,0 +1,64 @@
+calculation: mechanical/P-604
+cases:
+  - id: P-604-V1
+    title: Carbon steel, 7000 cycles or fewer
+    kind: hand_calculation
+    source: "f = 6 x 7000^-0.2 = 1.021, limited to 1.0. S_A = 1.25 x 138 + 0.25 x 130 = 172.5 + 32.5 = 205 MPa."
+    inputs:
+      allowable_stress_cold: {value: 138, unit: MPa}
+      allowable_stress_hot: {value: 130, unit: MPa}
+    expect:
+      results:
+        stress_range_factor: {value: 1.0, unit: "1", rel_tol: 1.0e-12}
+        allowable_displacement_stress_range: {value: 205, unit: MPa, rel_tol: 1.0e-12}
+  - id: P-604-V2
+    title: 50,000 cycles with the liberal allowable
+    kind: hand_calculation
+    source: >-
+      f = 6 x 50,000^-0.2 = 6 x 0.114870 = 0.68922. S_A = 0.68922 x 205 = 141.29 MPa.
+      Liberal: 0.68922 x (1.25 x 268 - 40) = 0.68922 x 295 = 203.32 MPa.
+    inputs:
+      allowable_stress_cold: {value: 138, unit: MPa}
+      allowable_stress_hot: {value: 130, unit: MPa}
+      equivalent_cycles: 50000
+      sustained_stress: {value: 40, unit: MPa}
+    expect:
+      results:
+        stress_range_factor: {value: 0.68922, unit: "1", rel_tol: 1.0e-4}
+        allowable_displacement_stress_range: {value: 141.29, unit: MPa, rel_tol: 1.0e-4}
+        liberal_allowable_stress_range: {value: 203.32, unit: MPa, rel_tol: 1.0e-4}
+  - id: P-604-V3
+    title: US customary units, the classic 20 ksi material
+    kind: hand_calculation
+    source: "S_c = S_h = 20,000 psi: S_A = 1.5 x 20,000 = 30,000 psi."
+    inputs:
+      allowable_stress_cold: {value: 20000, unit: psi}
+      allowable_stress_hot: {value: 20000, unit: psi}
+    expect:
+      results:
+        allowable_displacement_stress_range: {value: 30000, unit: psi, rel_tol: 1.0e-9}
+  - id: P-604-B1
+    title: Few cycles with f allowed up to 1.2
+    kind: boundary
+    source: >-
+      N = 1000: 6 x 1000^-0.2 = 1.507, limited to 1.2. With f above 1, S_c = 150 MPa is capped at 138 MPa:
+      S_A = 1.2 x (172.5 + 32.5) = 246 MPa.
+    inputs:
+      allowable_stress_cold: {value: 150, unit: MPa}
+      allowable_stress_hot: {value: 130, unit: MPa}
+      equivalent_cycles: 1000
+      maximum_factor: 1.2
+    expect:
+      warnings: [stress_capped]
+      results:
+        stress_range_factor: {value: 1.2, unit: "1", rel_tol: 1.0e-12}
+        allowable_displacement_stress_range: {value: 246, unit: MPa, rel_tol: 1.0e-9}
+  - id: P-604-R1
+    title: Maximum factor above 1.2
+    kind: reject
+    source: "The code does not allow f above 1.2."
+    inputs:
+      allowable_stress_cold: {value: 138, unit: MPa}
+      allowable_stress_hot: {value: 130, unit: MPa}
+      maximum_factor: 1.5
+    expect_error: out_of_scope

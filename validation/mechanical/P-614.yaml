@@ -1,0 +1,58 @@
+calculation: mechanical/P-614
+cases:
+  - id: P-614-V1
+    title: U-loop for 100 mm of expansion on NPS 6
+    kind: hand_calculation
+    source: >-
+      Each leg takes 50 mm: H = sqrt(1.5 x 200,000 x 168.3 x 100/200) = sqrt(25,245,000) = 5024.4 mm.
+      Width = 0.5 x H = 2.512 m; extra pipe = 2·H = 10.049 m.
+    inputs:
+      shape: u_loop
+      outside_diameter: {value: 168.3, unit: mm}
+      expansion: {value: 100, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      allowable_stress_range: {value: 200, unit: MPa}
+    expect:
+      results:
+        leg_length: {value: 5.0244, unit: m, rel_tol: 1.0e-4}
+        loop_width: {value: 2.5122, unit: m, rel_tol: 1.0e-4}
+        extra_pipe_length: {value: 10.049, unit: m, rel_tol: 1.0e-4}
+  - id: P-614-V2
+    title: Z-bend offset for 50 mm
+    kind: cross_check
+    source: "The offset leg of a Z-bend absorbing 50 mm is the guided cantilever of mechanical/P-613: 5.0244 m."
+    inputs:
+      shape: z_bend
+      outside_diameter: {value: 168.3, unit: mm}
+      expansion: {value: 50, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      allowable_stress_range: {value: 200, unit: MPa}
+    expect:
+      results:
+        leg_length: {value: 5.0244, unit: m, rel_tol: 1.0e-4}
+  - id: P-614-B1
+    title: Small bore L-bend, US customary units
+    kind: boundary
+    source: >-
+      1.315 in pipe, 1 in of expansion, E = 29e6 psi, S_A = 30,000 psi: sqrt(3 x 29e6 x 1.315 x 1/30,000)
+      = sqrt(3813.5) = 61.75 in = 5.146 ft.
+    inputs:
+      shape: l_bend
+      outside_diameter: {value: 1.315, unit: inch}
+      expansion: {value: 1, unit: inch}
+      elastic_modulus: {value: 29.0e+6, unit: psi}
+      allowable_stress_range: {value: 30000, unit: psi}
+    expect:
+      results:
+        leg_length: {value: 5.146, unit: ft, rel_tol: 1.0e-3}
+  - id: P-614-R1
+    title: Unknown shape
+    kind: reject
+    source: "Only l_bend, z_bend and u_loop are covered."
+    inputs:
+      shape: omega_loop
+      outside_diameter: {value: 168.3, unit: mm}
+      expansion: {value: 100, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      allowable_stress_range: {value: 200, unit: MPa}
+    expect_error: invalid_value
