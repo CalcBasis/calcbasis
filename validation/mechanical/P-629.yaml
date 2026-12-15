@@ -1,0 +1,70 @@
+calculation: mechanical/P-629
+cases:
+  - id: P-629-V1
+    title: 8 inch pipe span in a 15 m/s wind, natural frequency 12 Hz
+    kind: hand_calculation
+    source: >-
+      f_s = St·v/D = 0.2 x 15/0.2191 = 13.6924 Hz. Ratio to 12 Hz: 1.14103, inside 0.8 to 1.2, so lock-in is
+      possible. Critical velocity v_c = 12 x 0.2191/0.2 = 13.146 m/s; reduced velocity 15/(12 x 0.2191) = 5.70516.
+    inputs:
+      outside_diameter: {value: 219.1, unit: mm}
+      velocity: {value: 15, unit: m/s}
+      natural_frequency: {value: 12, unit: Hz}
+    expect:
+      warnings: [lock_in_possible]
+      results:
+        shedding_frequency: {value: 13.6924, unit: Hz, rel_tol: 1.0e-5}
+        frequency_ratio: {value: 1.14103, unit: "1", rel_tol: 1.0e-5}
+        critical_velocity: {value: 13.146, unit: m/s, rel_tol: 1.0e-9}
+        reduced_velocity: {value: 5.70516, unit: "1", rel_tol: 1.0e-5}
+  - id: P-629-V2
+    title: Stiff, slow case well below resonance
+    kind: hand_calculation
+    source: >-
+      12 inch pipe (323.9 mm) in a 2 m/s current with f_n = 5 Hz: f_s = 0.2 x 2/0.3239 = 1.23495 Hz, ratio 0.246990,
+      far below the band; no warning.
+    inputs:
+      outside_diameter: {value: 323.9, unit: mm}
+      velocity: {value: 2, unit: m/s}
+      natural_frequency: {value: 5, unit: Hz}
+    expect:
+      no_warnings: true
+      results:
+        shedding_frequency: {value: 1.23495, unit: Hz, rel_tol: 1.0e-5}
+        frequency_ratio: {value: 0.246990, unit: "1", rel_tol: 1.0e-5}
+  - id: P-629-V3
+    title: Shedding frequency only
+    kind: hand_calculation
+    source: f_s = 0.2 x 15/0.2191 = 13.6924 Hz; no natural frequency given, so nothing else is returned.
+    inputs:
+      outside_diameter: {value: 219.1, unit: mm}
+      velocity: {value: 15, unit: m/s}
+    expect:
+      no_warnings: true
+      results:
+        shedding_frequency: {value: 13.6924, unit: Hz, rel_tol: 1.0e-5}
+  - id: P-629-B1
+    title: Shedding well above the first natural frequency
+    kind: boundary
+    source: >-
+      4 inch pipe (114.3 mm) at 8 m/s with f_n = 4 Hz: f_s = 0.2 x 8/0.1143 = 13.9983 Hz, 3.49956 times the
+      natural frequency. Outside the band, but higher modes may be excited; v_c = 4 x 0.1143/0.2 = 2.286 m/s.
+    inputs:
+      outside_diameter: {value: 114.3, unit: mm}
+      velocity: {value: 8, unit: m/s}
+      natural_frequency: {value: 4, unit: Hz}
+    expect:
+      warnings: [above_first_mode]
+      results:
+        shedding_frequency: {value: 13.9983, unit: Hz, rel_tol: 1.0e-5}
+        frequency_ratio: {value: 3.49956, unit: "1", rel_tol: 1.0e-5}
+        critical_velocity: {value: 2.286, unit: m/s, rel_tol: 1.0e-9}
+  - id: P-629-R1
+    title: Strouhal number outside the supported range
+    kind: reject
+    source: St = 0.6 is above the 0.5 accepted; circular sections lie between about 0.2 and 0.3.
+    inputs:
+      outside_diameter: {value: 219.1, unit: mm}
+      velocity: {value: 15, unit: m/s}
+      strouhal_number: {value: 0.6, unit: "1"}
+    expect_error: out_of_scope

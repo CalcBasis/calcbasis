@@ -1,0 +1,90 @@
+calculation: mechanical/P-616
+cases:
+  - id: P-616-V1
+    title: 50 % cold spring on a carbon steel system
+    kind: hand_calculation
+    source: >-
+      R = 20 kN, C = 0.5, E_a = 203 GPa, E_m = 180 GPa, S_h = 120 MPa, S_E = 200 MPa.
+      R_m = 20 x (1 − 2 x 0.5/3) x 180/203 = 20 x 0.666667 x 0.886700 = 11.8227 kN.
+      C₁ = 1 − 120 x 203/(200 x 180) = 0.323333, less than C, so R_a = 0.5 x 20 = 10 kN.
+    inputs:
+      reaction_range: {value: 20, unit: kN}
+      cold_spring_factor: {value: 0.5, unit: "1"}
+      modulus_installation: {value: 203, unit: GPa}
+      modulus_operating: {value: 180, unit: GPa}
+      hot_allowable_stress: {value: 120, unit: MPa}
+      displacement_stress_range: {value: 200, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        operating_reaction: {value: 11.8227, unit: kN, rel_tol: 1.0e-5}
+        installation_reaction: {value: 10.0, unit: kN, rel_tol: 1.0e-9}
+        self_spring_factor: {value: 0.323333, unit: "1", rel_tol: 1.0e-5}
+  - id: P-616-V2
+    title: Small cold spring where self-springing governs the installation reaction
+    kind: hand_calculation
+    source: >-
+      As V1 with C = 0.2: R_m = 20 x (1 − 0.133333) x 180/203 = 15.3695 kN. C₁ = 0.323333 exceeds C, so
+      R_a = 0.323333 x 20 = 6.46667 kN.
+    inputs:
+      reaction_range: {value: 20, unit: kN}
+      cold_spring_factor: {value: 0.2, unit: "1"}
+      modulus_installation: {value: 203, unit: GPa}
+      modulus_operating: {value: 180, unit: GPa}
+      hot_allowable_stress: {value: 120, unit: MPa}
+      displacement_stress_range: {value: 200, unit: MPa}
+    expect:
+      warnings: [self_spring_governs]
+      results:
+        operating_reaction: {value: 15.3695, unit: kN, rel_tol: 1.0e-5}
+        installation_reaction: {value: 6.46667, unit: kN, rel_tol: 1.0e-5}
+  - id: P-616-V3
+    title: No cold spring
+    kind: hand_calculation
+    source: >-
+      C = 0, S_h = 100 MPa, S_E = 250 MPa: R_m = 20 x 180/203 = 17.7340 kN. C₁ = 1 − 100 x 203/(250 x 180)
+      = 0.548889, so the system springs itself and R_a = 0.548889 x 20 = 10.9778 kN.
+    inputs:
+      reaction_range: {value: 20, unit: kN}
+      cold_spring_factor: {value: 0, unit: "1"}
+      modulus_installation: {value: 203, unit: GPa}
+      modulus_operating: {value: 180, unit: GPa}
+      hot_allowable_stress: {value: 100, unit: MPa}
+      displacement_stress_range: {value: 250, unit: MPa}
+    expect:
+      warnings: [self_spring_governs]
+      results:
+        operating_reaction: {value: 17.7340, unit: kN, rel_tol: 1.0e-5}
+        installation_reaction: {value: 10.9778, unit: kN, rel_tol: 1.0e-5}
+        self_spring_factor: {value: 0.548889, unit: "1", rel_tol: 1.0e-5}
+  - id: P-616-B1
+    title: Low stress range gives a negative C₁, taken as zero
+    kind: boundary
+    source: >-
+      Full cold spring, C = 1, with S_h = 138 MPa, S_E = 100 MPa, E_a = 203, E_m = 190 GPa:
+      1 − 138 x 203/(100 x 190) = −0.474, taken as 0. R_m = 12 x (1/3) x 190/203 = 3.74384 kN; R_a = 1 x 12 = 12 kN.
+    inputs:
+      reaction_range: {value: 12, unit: kN}
+      cold_spring_factor: {value: 1, unit: "1"}
+      modulus_installation: {value: 203, unit: GPa}
+      modulus_operating: {value: 190, unit: GPa}
+      hot_allowable_stress: {value: 138, unit: MPa}
+      displacement_stress_range: {value: 100, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        operating_reaction: {value: 3.74384, unit: kN, rel_tol: 1.0e-5}
+        installation_reaction: {value: 12.0, unit: kN, rel_tol: 1.0e-9}
+        self_spring_factor: {value: 0, unit: "1", abs_tol: 1.0e-12}
+  - id: P-616-R1
+    title: Cold spring factor above 1
+    kind: reject
+    source: More than 100 % cold spring is outside the Code formula.
+    inputs:
+      reaction_range: {value: 20, unit: kN}
+      cold_spring_factor: {value: 1.2, unit: "1"}
+      modulus_installation: {value: 203, unit: GPa}
+      modulus_operating: {value: 180, unit: GPa}
+      hot_allowable_stress: {value: 120, unit: MPa}
+      displacement_stress_range: {value: 200, unit: MPa}
+    expect_error: out_of_scope

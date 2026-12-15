@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 211,
+    "available": 214,
     "hosted": 24,
     "planned": 0
   },
@@ -25830,7 +25830,7 @@
       "group": "liquid-flow",
       "slug": "p-344-pump-minimum-flow",
       "guidance": "Use this to see how much a centrifugal pump heats the liquid at a given operating point, and to size a minimum-flow bypass on thermal grounds. Read head, efficiency and low-flow power from the pump curve. The maker's minimum stable flow is a separate, usually higher, limit.",
-      "updated": "2026-12-15T13:23:35+00:00",
+      "updated": "2026-12-15T13:28:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -26025,7 +26025,7 @@
       "group": "liquid-flow",
       "slug": "p-345-pump-acceleration-head",
       "guidance": "Use this when checking NPSH for a plunger, piston or diaphragm pump. Each stroke has to speed up the liquid in the suction line, and that costs head on top of friction. Give the suction line length and velocity, the crank speed and the pump type; subtract the result from NPSH available.",
-      "updated": "2026-12-15T13:23:35+00:00",
+      "updated": "2026-12-15T13:28:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -29686,6 +29686,241 @@
       "featured_case": "P-415-V1"
     },
     {
+      "id": "mechanical/P-420",
+      "name": "Pipeline line pack",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Quantity of gas held in a pipeline section: the geometric volume, the average pressure of a flowing line, and the contained gas as a volume at stated reference conditions, V_n = V·(p_avg/p_n)·(T_n/T)/Z, and as a mass.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "length",
+          "description": "Length of the pipeline section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "km",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "km"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "inlet_pressure",
+          "description": "Absolute pressure at the upstream end; for a shut-in section, the settled pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "outlet_pressure",
+          "description": "Absolute pressure at the downstream end of a flowing line. Leave out for a shut-in section at uniform pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{2}"
+        },
+        {
+          "name": "temperature",
+          "description": "Gas temperature at flowing conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "compressibility_factor",
+          "description": "Compressibility factor Z of the gas at the average pressure and the gas temperature. No default: at pipeline pressures natural gas is typically 0.85 to 0.95, and taking 1 understates the inventory by the same proportion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.2,
+            "soft_max": 1.5,
+            "unit": "1",
+            "reason": "Z of common gases lies between about 0.2 and 1.5; check the value."
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "reference_conditions",
+          "description": "Base temperature and absolute pressure the volume is stated at. No default: 0 °C, 15 °C, 20 °C and 60 °F are all in use.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "normal_0C_101.325kPa",
+            "standard_15C_101.325kPa",
+            "standard_20C_101.325kPa",
+            "standard_60F_14.696psia",
+            "standard_60F_14.73psia"
+          ]
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas, to get the mass (pipeline natural gas is about 16 to 20 g/mol). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "standard_volume",
+          "description": "Gas content as a volume at the reference conditions.",
+          "unit": "m**3",
+          "symbol": "V_n",
+          "symbol_latex": "V_{n}"
+        },
+        {
+          "name": "gas_mass",
+          "description": "Mass of gas in the section.",
+          "unit": "kg",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "average_pressure",
+          "description": "Average absolute pressure in the section.",
+          "unit": "kPa",
+          "symbol": "p_avg",
+          "symbol_latex": "p_{\\mathrm{avg}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "geometric_volume",
+          "description": "Internal volume of the section.",
+          "unit": "m**3",
+          "symbol": "V",
+          "symbol_latex": "V"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V = (π/4)·d²·L",
+          "latex": "V = \\frac{\\pi}{4}\\,d^2\\,L"
+        },
+        {
+          "text": "p_avg = (2/3)·(p₁ + p₂ − p₁·p₂/(p₁ + p₂))",
+          "latex": "p_{avg} = \\frac{2}{3}\\left(p_1 + p_2 - \\frac{p_1\\,p_2}{p_1 + p_2}\\right)"
+        },
+        {
+          "text": "V_n = V·(p_avg/p_n)·(T_n/T)/Z",
+          "latex": "V_n = V\\,\\frac{p_{avg}}{p_n}\\,\\frac{T_n}{T}\\,\\frac{1}{Z}"
+        },
+        {
+          "text": "m = p_avg·V·M/(Z·R·T)",
+          "latex": "m = \\frac{p_{avg}\\,V\\,M}{Z\\,R\\,T}"
+        }
+      ],
+      "assumptions": [
+        "One temperature and one compressibility factor for the whole section, taken at the average pressure.",
+        "The gas behaves ideally at the reference conditions (Z_n = 1).",
+        "Steady flow for the average pressure; a shut-in section is at uniform pressure."
+      ],
+      "limitations": [
+        "Long lines with a large pressure drop or temperature change should be split into sections, each with its own Z and temperature.",
+        "Usable line pack is the difference between two such inventories, at the highest and lowest operating pressure profiles; run the calculation twice.",
+        "Liquids in the line are not accounted for."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Real gas equation of state, p·V = Z·n·R·T",
+          "license_status": "public_domain",
+          "note": "ρ = p·M/(Z·R·T) with R = 8.314462618 J/(mol·K) (exact, 2019 SI). Flow at reference conditions follows from conservation of mass. Elementary thermodynamics."
+        },
+        {
+          "title": "Average pressure in a flowing gas line, p_avg = (2/3)·(p₁ + p₂ − p₁·p₂/(p₁ + p₂))",
+          "license_status": "own_derivation",
+          "note": "In steady isothermal flow p² falls linearly along the line, p(x)² = p₁² − (p₁² − p₂²)·x/L. Averaging p(x) over the length gives (2/3)·(p₁³ − p₂³)/(p₁² − p₂²), which is the expression above. The same formula is given in gas pipeline texts, which were not consulted; the derivation is checked numerically in the validation cases."
+        }
+      ],
+      "related": [
+        "mechanical/P-401",
+        "mechanical/P-409",
+        "mechanical/P-405"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-420.yaml"
+      },
+      "group": "gas-steam-flow",
+      "slug": "p-420-pipeline-line-pack",
+      "guidance": "Use this to find how much gas a pipeline section holds, for inventory, blowdown or purge planning. Give the bore, length, end pressures, gas temperature and Z, and say which reference conditions the volume should be stated at. Run it at two pressure profiles to get usable line pack.",
+      "updated": "2026-12-15T13:33:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 96,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/96"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-420-V1"
+    },
+    {
       "id": "mechanical/P-423",
       "name": "Two-phase pressure drop: homogeneous model",
       "version": "1.0.0",
@@ -31837,7 +32072,7 @@
       "group": "surge",
       "slug": "p-506-liquid-column-acceleration",
       "guidance": "Use this for slow changes of flow, where the liquid in the line moves as one mass: how long a gravity line takes to come up to speed after a valve opens, or how much head it takes to speed up or slow down the column over a given time. For fast valve closure use P-502 or P-503.",
-      "updated": "2026-12-15T13:23:35+00:00",
+      "updated": "2026-12-15T13:28:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -34773,6 +35008,202 @@
       "featured_case": "P-614-V1"
     },
     {
+      "id": "mechanical/P-616",
+      "name": "Cold spring anchor reactions",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Anchor and equipment reactions of a cold-sprung two-anchor piping system by ASME B31.3 para. 319.5.1: the reaction at operating temperature, R_m = R·(1 − 2C/3)·E_m/E_a, and at installation temperature, the greater of C·R and C₁·R with C₁ = 1 − S_h·E_a/(S_E·E_m).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "reaction_range",
+          "description": "Reaction range R for the full displacement range with no cold spring, calculated with the modulus at installation temperature. A force or a moment; the results are in the same unit (read kN as kN·m for a moment).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "cold_spring_factor",
+          "description": "Cold spring factor C: 0 for none, 1 for 100 % of the expansion taken up at installation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "modulus_installation",
+          "description": "Modulus of elasticity at installation temperature (mechanical/P-110).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_a",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "E_{a}"
+        },
+        {
+          "name": "modulus_operating",
+          "description": "Modulus of elasticity at the maximum or minimum metal temperature (mechanical/P-110).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_m",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "E_{m}"
+        },
+        {
+          "name": "hot_allowable_stress",
+          "description": "Basic allowable stress S_h at the maximum metal temperature (mechanical/P-107).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_h",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{h}"
+        },
+        {
+          "name": "displacement_stress_range",
+          "description": "Computed displacement stress range S_E of the system (mechanical/P-605).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{E}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "operating_reaction",
+          "description": "Reaction at the maximum or minimum metal temperature.",
+          "unit": "kN",
+          "symbol": "R_m",
+          "symbol_latex": "R_{m}"
+        },
+        {
+          "name": "installation_reaction",
+          "description": "Reaction at installation temperature.",
+          "unit": "kN",
+          "symbol": "R_a",
+          "symbol_latex": "R_{a}"
+        },
+        {
+          "name": "self_spring_factor",
+          "description": "Factor C₁, taken as 0 when the expression is negative.",
+          "unit": "1",
+          "symbol": "C_1",
+          "symbol_latex": "C_{1}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "operating_reaction_ratio",
+          "description": "R_m/R.",
+          "unit": "1",
+          "symbol": "R_m/R",
+          "symbol_latex": "R_m/R"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "R_m = R·(1 − 2·C/3)·E_m/E_a",
+          "latex": "R_m = R\\left(1 - \\frac{2\\,C}{3}\\right)\\frac{E_m}{E_a}"
+        },
+        {
+          "text": "C₁ = 1 − S_h·E_a/(S_E·E_m), not less than 0",
+          "latex": "C_1 = 1 - \\frac{S_h\\,E_a}{S_E\\,E_m} \\ge 0"
+        },
+        {
+          "text": "R_a = max(C, C₁)·R",
+          "latex": "R_a = \\max(C,\\,C_1)\\,R"
+        }
+      ],
+      "assumptions": [
+        "Two anchors and no intermediate restraints.",
+        "Only two-thirds of the design cold spring is credited at operating temperature."
+      ],
+      "limitations": [
+        "Systems with intermediate restraints, or with more than two anchors, need each reaction worked out from a full analysis for the hot, cold and cold-sprung conditions.",
+        "Cold spring changes reactions only. It gives no credit in the displacement stress range check (mechanical/P-605 against P-604).",
+        "Written from memory of the Code paragraph; check against the edition that governs the job."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME B31.3, Process Piping, para. 319.5.1, maximum reactions for simple systems",
+          "license_status": "method_cited",
+          "note": "For a two-anchor system without intermediate restraints: at the maximum or minimum metal temperature R_m = R·(1 − 2C/3)·E_m/E_a; at installation temperature R_a = C·R or C₁·R, whichever is greater, with C₁ = 1 − S_h·E_a/(S_E·E_m). The 2/3 allows for cold spring that cannot be fully assured. Written from memory of the paragraph; the current edition was not read. Only the two-thirds credit was confirmed, from public articles on cold spring; the expressions for R_a and C₁ were not found in a readable public source. The same rule appears in ASME B31.1 para. 119.10.1."
+        }
+      ],
+      "related": [
+        "mechanical/P-605",
+        "mechanical/P-604",
+        "mechanical/P-602"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-616.yaml"
+      },
+      "group": "pipe-stress",
+      "slug": "p-616-cold-spring-reactions",
+      "guidance": "Use this to see how much cold spring reduces the load on anchors or equipment nozzles in a simple two-anchor system. You need the reaction range from a flexibility analysis without cold spring. Cold spring does not reduce the displacement stress range.",
+      "updated": "2026-12-15T13:33:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 96,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/96"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-616-V1"
+    },
+    {
       "id": "mechanical/P-617",
       "name": "Expansion joint pressure thrust and spring force",
       "version": "1.0.0",
@@ -35839,6 +36270,189 @@
         }
       ],
       "featured_case": "P-628-V1"
+    },
+    {
+      "id": "mechanical/P-629",
+      "name": "Vortex shedding check for a pipe in cross flow",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Vortex shedding frequency of a pipe exposed to wind or current across its axis, f_s = St·v/D, the flow velocity at which shedding coincides with a natural frequency, v_c = f_n·D/St, and a screening check for lock-in when the two frequencies are within 20 % of each other.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter exposed to the flow, including insulation and cladding.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "velocity",
+          "description": "Velocity of the wind or current normal to the pipe axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "strouhal_number",
+          "description": "Strouhal number of the cross-section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "St",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.2,
+            "reason": "circular cylinder at Reynolds numbers from about 300 to 2 x 10⁵; above that use about 0.25 to 0.3 and treat the result as approximate",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{St}"
+        },
+        {
+          "name": "natural_frequency",
+          "description": "Natural frequency of the span in the direction across the flow (mechanical/P-628). Leave out to get only the shedding frequency.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_n",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "f_{n}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shedding_frequency",
+          "description": "Vortex shedding frequency.",
+          "unit": "Hz",
+          "symbol": "f_s",
+          "symbol_latex": "f_{s}"
+        },
+        {
+          "name": "frequency_ratio",
+          "description": "Shedding frequency over natural frequency.",
+          "unit": "1",
+          "symbol": "f_s/f_n",
+          "symbol_latex": "f_s/f_n"
+        },
+        {
+          "name": "critical_velocity",
+          "description": "Velocity at which shedding equals the natural frequency.",
+          "unit": "m/s",
+          "symbol": "v_c",
+          "symbol_latex": "v_{c}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "reduced_velocity",
+          "description": "v/(f_n·D).",
+          "unit": "1",
+          "symbol": "V_r",
+          "symbol_latex": "V_{r}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_s = St·v/D",
+          "latex": "f_s = \\frac{St\\,v}{D}"
+        },
+        {
+          "text": "v_c = f_n·D/St",
+          "latex": "v_c = \\frac{f_n\\,D}{St}"
+        },
+        {
+          "text": "V_r = v/(f_n·D)",
+          "latex": "V_r = \\frac{v}{f_n\\,D}"
+        },
+        {
+          "text": "lock-in possible when 0.8 ≤ f_s/f_n ≤ 1.2",
+          "latex": "0.8 \\le \\frac{f_s}{f_n} \\le 1.2 \\;\\Rightarrow\\; \\text{lock-in possible}"
+        }
+      ],
+      "assumptions": [
+        "A single circular cylinder in steady, uniform cross flow.",
+        "Cross-flow (lift direction) excitation at the shedding frequency."
+      ],
+      "limitations": [
+        "A frequency screening only: it gives no amplitude, stress or fatigue life. In-line excitation occurs at about half the critical velocity and is not checked.",
+        "Pipes in a bank or near a wall or another pipe shed differently.",
+        "Flow inside the pipe is a different mechanism and is not covered.",
+        "Heavily damped or very heavy spans may not respond even inside the band; lightly damped spans in water can lock in over a wider band."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Vortex shedding from a circular cylinder, f_s = St·v/D",
+          "license_status": "public_domain",
+          "note": "Strouhal's relation. For a smooth circular cylinder St is close to 0.2 over Reynolds numbers from about 300 to 2 x 10⁵, rises and becomes irregular in the critical range up to about 3.5 x 10⁶, and settles near 0.25 to 0.3 above that. Standard fluid mechanics (for example Blevins, Flow-Induced Vibration); the values are quoted from memory and the texts were not consulted."
+        },
+        {
+          "title": "Screening band for lock-in: shedding frequency within 20 % of a natural frequency",
+          "license_status": "own_derivation",
+          "note": "A common screening rule in piping, thermowell and heat exchanger practice is to keep the shedding frequency at least 20 % away from the natural frequency. The band used here (0.8 to 1.2) is that rule applied on both sides; it is a screening choice made here, not a limit taken from a particular standard."
+        }
+      ],
+      "related": [
+        "mechanical/P-628",
+        "mechanical/P-626",
+        "mechanical/P-701"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-629.yaml"
+      },
+      "group": "pipe-stress",
+      "slug": "p-629-vortex-shedding-check",
+      "guidance": "Use this for exposed pipe spans, stacks and risers in wind or current, to see whether vortex shedding could match a natural frequency of the span. Get the natural frequency from P-628. It is a frequency screening only and gives no vibration amplitude.",
+      "updated": "2026-12-15T13:33:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 96,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/96"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-629-V1"
     },
     {
       "id": "mechanical/P-701",

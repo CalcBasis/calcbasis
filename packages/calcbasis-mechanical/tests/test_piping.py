@@ -3049,3 +3049,54 @@ def test_p506_inertia_head_without_wave_speed_warns():
         "mechanical/P-506", {"length": "400 m", "velocity_change": "1 m/s", "change_time": "20 s"}
     )
     assert {w["code"] for w in result["warnings"]} == {"check_wave_time"}
+
+
+def test_p420_average_pressure_matches_numerical_average():
+    from calcbasis_mechanical.piping.p420_line_pack import average_pressure
+
+    p1, p2, n = 9000.0, 3000.0, 20000
+    numeric = sum(math.sqrt(p1**2 - (p1**2 - p2**2) * (i + 0.5) / n) for i in range(n)) / n
+    assert average_pressure(p1, p2) == pytest.approx(numeric, rel=1e-7)
+
+
+def test_p420_mass_agrees_with_p401_density():
+    common = {"temperature": "15 degC", "compressibility_factor": "0.9", "molar_mass": "17.5 g/mol"}
+    pack = _values(
+        api.run_calculation(
+            "mechanical/P-420",
+            {
+                **common,
+                "inside_diameter": "500 mm",
+                "length": "10 km",
+                "inlet_pressure": "6000 kPa",
+                "reference_conditions": "standard_15C_101.325kPa",
+            },
+        )
+    )
+    density = _values(api.run_calculation("mechanical/P-401", {**common, "pressure": "6000 kPa"}))["density"]
+    assert pack["gas_mass"] == pytest.approx(density * pack["geometric_volume"], rel=1e-9)
+
+
+def test_p616_full_cold_spring_leaves_one_third_hot():
+    out = _values(
+        api.run_calculation(
+            "mechanical/P-616",
+            {
+                "reaction_range": "30 kN",
+                "cold_spring_factor": "1",
+                "modulus_installation": "200 GPa",
+                "modulus_operating": "200 GPa",
+                "hot_allowable_stress": "100 MPa",
+                "displacement_stress_range": "150 MPa",
+            },
+        )
+    )
+    assert out["operating_reaction"] == pytest.approx(10.0, rel=1e-12)
+    assert out["installation_reaction"] == pytest.approx(30.0, rel=1e-12)
+
+
+def test_p629_critical_velocity_gives_unit_frequency_ratio():
+    base = {"outside_diameter": "168.3 mm", "natural_frequency": "7.5 Hz", "strouhal_number": "0.22"}
+    v_c = _values(api.run_calculation("mechanical/P-629", {**base, "velocity": "1 m/s"}))["critical_velocity"]
+    out = _values(api.run_calculation("mechanical/P-629", {**base, "velocity": f"{v_c} m/s"}))
+    assert out["frequency_ratio"] == pytest.approx(1.0, rel=1e-12)

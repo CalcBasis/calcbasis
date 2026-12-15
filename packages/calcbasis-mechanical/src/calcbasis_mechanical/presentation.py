@@ -107,6 +107,8 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "R_m/R": r"R_m/R",
+    "f_s/f_n": r"f_s/f_n",
     "ΔT_allow": r"\Delta T_{allow}",
     "Δp_a": r"\Delta p_a",
     "Δt": r"\Delta t",
@@ -2804,6 +2806,21 @@ PIPING = {
             r"Q_s = \dot{m}_s\,v_{g2}",
         ],
     },
+    "mechanical/P-420": {
+        "group": "gas-steam-flow",
+        "slug": "p-420-pipeline-line-pack",
+        "guidance": (
+            "Use this to find how much gas a pipeline section holds, for inventory, blowdown or purge "
+            "planning. Give the bore, length, end pressures, gas temperature and Z, and say which reference "
+            "conditions the volume should be stated at. Run it at two pressure profiles to get usable line pack."
+        ),
+        "formulas_latex": [
+            r"V = \frac{\pi}{4}\,d^2\,L",
+            r"p_{avg} = \frac{2}{3}\left(p_1 + p_2 - \frac{p_1\,p_2}{p_1 + p_2}\right)",
+            r"V_n = V\,\frac{p_{avg}}{p_n}\,\frac{T_n}{T}\,\frac{1}{Z}",
+            r"m = \frac{p_{avg}\,V\,M}{Z\,R\,T}",
+        ],
+    },
     "mechanical/P-423": {
         "group": "gas-steam-flow",
         "slug": "p-423-homogeneous-two-phase",
@@ -3129,6 +3146,20 @@ PIPING = {
             r"H = \sqrt{\frac{1.5\,E\,D\,\Delta}{S_A}};\quad W = (W/H)\,H \quad (\text{U-loop})",
         ],
     },
+    "mechanical/P-616": {
+        "group": "pipe-stress",
+        "slug": "p-616-cold-spring-reactions",
+        "guidance": (
+            "Use this to see how much cold spring reduces the load on anchors or equipment nozzles in a "
+            "simple two-anchor system. You need the reaction range from a flexibility analysis without cold "
+            "spring. Cold spring does not reduce the displacement stress range."
+        ),
+        "formulas_latex": [
+            r"R_m = R\left(1 - \frac{2\,C}{3}\right)\frac{E_m}{E_a}",
+            r"C_1 = 1 - \frac{S_h\,E_a}{S_E\,E_m} \ge 0",
+            r"R_a = \max(C,\,C_1)\,R",
+        ],
+    },
     "mechanical/P-617": {
         "group": "pipe-stress",
         "slug": "p-617-expansion-joint-forces",
@@ -3298,6 +3329,21 @@ PIPING = {
             r"m = \frac{w}{g}",
             r"f_n = \frac{\lambda^2}{2\pi L^2}\sqrt{\frac{E\,I}{m}}",
             r"\lambda^2 = 9.8696\ \text{(simple)},\ 15.418\ \text{(fixed-pinned)},\ 22.373\ \text{(fixed)},\ 3.5160\ \text{(cantilever)}",
+        ],
+    },
+    "mechanical/P-629": {
+        "group": "pipe-stress",
+        "slug": "p-629-vortex-shedding-check",
+        "guidance": (
+            "Use this for exposed pipe spans, stacks and risers in wind or current, to see whether vortex "
+            "shedding could match a natural frequency of the span. Get the natural frequency from P-628. "
+            "It is a frequency screening only and gives no vibration amplitude."
+        ),
+        "formulas_latex": [
+            r"f_s = \frac{St\,v}{D}",
+            r"v_c = \frac{f_n\,D}{St}",
+            r"V_r = \frac{v}{f_n\,D}",
+            r"0.8 \le \frac{f_s}{f_n} \le 1.2 \;\Rightarrow\; \text{lock-in possible}",
         ],
     },
     "mechanical/P-701": {
