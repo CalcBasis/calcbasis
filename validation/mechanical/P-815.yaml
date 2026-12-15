@@ -1,0 +1,84 @@
+calculation: mechanical/P-815
+cases:
+  - id: P-815-V1
+    title: Rusted 6 inch pipe in still air at 35 °C under 1000 W/m²
+    kind: hand_calculation
+    source: >-
+      Absorbed heat α_s·G·D = 0.9 x 1000 x 0.1683 = 151.47 W/m. The balance closes at T_s = 60.597 °C, where the
+      surface coefficient of mechanical/P-801 (still air, ε = 0.9) is 11.1918 W/(m²·K):
+      T_s − T_a = α_s·G/(π·h) = 900/(π x 11.1918) = 25.597 K. A unit test confirms that P-801 at this surface
+      temperature loses exactly the absorbed 151.47 W/m.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      solar_irradiance: {value: 1000, unit: W/m**2}
+      solar_absorptivity: {value: 0.9, unit: "1"}
+      emissivity: {value: 0.9, unit: "1"}
+      ambient_temperature: {value: 35, unit: degC}
+    expect:
+      warnings: [hot_surface, check_blocked_in_liquid]
+      results:
+        surface_temperature: {value: 60.5973, unit: degC, abs_tol: 1.0e-3}
+        temperature_rise: {value: 25.5973, unit: delta_degC, rel_tol: 1.0e-4}
+        absorbed_heat_per_length: {value: 151.47, unit: W/m, rel_tol: 1.0e-9}
+        surface_coefficient: {value: 11.1918, unit: W/(m**2*K), rel_tol: 1.0e-4}
+  - id: P-815-V2
+    title: Same pipe painted white
+    kind: hand_calculation
+    source: >-
+      α_s = 0.25 with ε = 0.9: absorbed 42.075 W/m. The balance closes at 43.406 °C with h = 9.46692 W/(m²·K):
+      250/(π x 9.46692) = 8.4058 K.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      solar_irradiance: {value: 1000, unit: W/m**2}
+      solar_absorptivity: {value: 0.25, unit: "1"}
+      emissivity: {value: 0.9, unit: "1"}
+      ambient_temperature: {value: 35, unit: degC}
+    expect:
+      warnings: [check_blocked_in_liquid]
+      results:
+        surface_temperature: {value: 43.4058, unit: degC, abs_tol: 1.0e-3}
+        surface_coefficient: {value: 9.46692, unit: W/(m**2*K), rel_tol: 1.0e-4}
+  - id: P-815-V3
+    title: Rusted pipe with a 3 m/s wind
+    kind: hand_calculation
+    source: >-
+      As V1 with wind: h rises to 22.5370 W/(m²·K) and the rise falls to 900/(π x 22.5370) = 12.7115 K,
+      T_s = 47.712 °C.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      solar_irradiance: {value: 1000, unit: W/m**2}
+      solar_absorptivity: {value: 0.9, unit: "1"}
+      emissivity: {value: 0.9, unit: "1"}
+      ambient_temperature: {value: 35, unit: degC}
+      wind_speed: {value: 3, unit: m/s}
+    expect:
+      warnings: [check_blocked_in_liquid]
+      results:
+        surface_temperature: {value: 47.7115, unit: degC, abs_tol: 1.0e-3}
+        surface_coefficient: {value: 22.5370, unit: W/(m**2*K), rel_tol: 1.0e-4}
+  - id: P-815-B1
+    title: No sunlight absorbed
+    kind: boundary
+    source: With α_s = 0 nothing is absorbed and the pipe stays at the air temperature, 35 °C.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      solar_irradiance: {value: 1000, unit: W/m**2}
+      solar_absorptivity: {value: 0, unit: "1"}
+      emissivity: {value: 0.9, unit: "1"}
+      ambient_temperature: {value: 35, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        surface_temperature: {value: 35.0, unit: degC, abs_tol: 1.0e-9}
+        temperature_rise: {value: 0, unit: delta_degC, abs_tol: 1.0e-9}
+  - id: P-815-R1
+    title: Irradiance above the solar constant
+    kind: reject
+    source: 2000 W/m² is more than the 1361 W/m² available outside the atmosphere.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      solar_irradiance: {value: 2000, unit: W/m**2}
+      solar_absorptivity: {value: 0.9, unit: "1"}
+      emissivity: {value: 0.9, unit: "1"}
+      ambient_temperature: {value: 35, unit: degC}
+    expect_error: out_of_scope

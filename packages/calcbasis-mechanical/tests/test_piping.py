@@ -3152,3 +3152,58 @@ def test_p230_rate_matches_p232_for_warming():
     trapped = _values(api.run_calculation("mechanical/P-232", {**common, "temperature_rise": "3 K"}))
     assert test["pressure_change_per_kelvin"] == pytest.approx(trapped["pressure_rise_per_kelvin"], rel=1e-12)
     assert test["expected_pressure_change"] == pytest.approx(trapped["pressure_rise"] * 1e3, rel=1e-12)
+
+
+def test_p419_subcritical_quadrature_matches_stepwise_integration():
+    from calcbasis_mechanical.piping.p419_vessel_blowdown_time import flow_function
+
+    inputs = {
+        "vessel_volume": "2 m**3",
+        "orifice_diameter": "10 mm",
+        "discharge_coefficient": "0.62",
+        "initial_pressure": "180 kPa",
+        "final_pressure": "110 kPa",
+        "temperature": "25 degC",
+        "molar_mass": "28.96 g/mol",
+        "heat_capacity_ratio": "1.4",
+        "process": "isothermal",
+    }
+    out = _values(api.run_calculation("mechanical/P-419", inputs))
+    c = math.sqrt(8.314462618 * 298.15 / 0.02896)
+    rate = 0.62 * math.pi / 4 * 0.010**2 * c / 2.0
+    p, t, dt = 180.0, 0.0, 0.001
+    while p > 110.0:
+        p -= rate * p * flow_function(1.4, 101.325 / p) * dt
+        t += dt
+    assert out["blowdown_time"] == pytest.approx(t, rel=1e-4)
+
+
+def test_p419_isothermal_takes_longer_than_adiabatic():
+    base = {
+        "vessel_volume": "5 m**3",
+        "orifice_diameter": "15 mm",
+        "discharge_coefficient": "0.8",
+        "initial_pressure": "3000 kPa",
+        "final_pressure": "500 kPa",
+        "temperature": "20 degC",
+        "molar_mass": "28.01 g/mol",
+        "heat_capacity_ratio": "1.4",
+    }
+    iso = _values(api.run_calculation("mechanical/P-419", {**base, "process": "isothermal"}))
+    adi = _values(api.run_calculation("mechanical/P-419", {**base, "process": "adiabatic"}))
+    assert iso["blowdown_time"] > adi["blowdown_time"]
+    assert iso["final_temperature"] == pytest.approx(20.0)
+    assert adi["final_temperature"] < 20.0
+
+
+def test_p815_balance_agrees_with_p801_heat_loss():
+    common = {"outside_diameter": "168.3 mm", "emissivity": "0.9", "ambient_temperature": "35 degC"}
+    sun = _values(
+        api.run_calculation(
+            "mechanical/P-815", {**common, "solar_irradiance": "1000 W/m**2", "solar_absorptivity": "0.9"}
+        )
+    )
+    bare = _values(
+        api.run_calculation("mechanical/P-801", {**common, "surface_temperature": f"{sun['surface_temperature']} degC"})
+    )
+    assert bare["heat_loss_per_length"] == pytest.approx(sun["absorbed_heat_per_length"], rel=1e-9)
