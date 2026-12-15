@@ -189,6 +189,27 @@ CATALOG_CHANGES = {
             "pr": 46,
         },
     ],
+    "mechanical/B-700": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/B-701": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/B-702": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/B-703": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/B-704": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/B-705": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/B-706": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/W-01": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 6},
         {"version": "1.0.0", "date": "2026-12-14", "kind": "verification", "summary": "Added a verification case from a published source.", "pr": 19},

@@ -1,0 +1,85 @@
+calculation: mechanical/B-700
+cases:
+  - id: B-700-V1
+    title: Six bolts in two columns 100 mm apart and three rows 80 mm apart
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Centroid (50, 80). Σy² = 4 × 80² = 25 600 mm², Σx² = 6 × 50² = 15 000 mm², Σxy = 0 by symmetry,
+      Σr² = 40 600 mm². c_x = 50, c_y = 80, r_max = √(50² + 80²) = 94.3398 mm. Z_x = 25 600/80 = 320 mm,
+      Z_y = 15 000/50 = 300 mm, Z_p = 40 600/94.3398 = 430.359 mm.
+    inputs:
+      bolts:
+        - {x: "0 mm", y: "0 mm"}
+        - {x: "0 mm", y: "80 mm"}
+        - {x: "0 mm", y: "160 mm"}
+        - {x: "100 mm", y: "0 mm"}
+        - {x: "100 mm", y: "80 mm"}
+        - {x: "100 mm", y: "160 mm"}
+    expect:
+      no_warnings: true
+      results:
+        bolt_count: {value: 6, unit: "1", rel_tol: 1.0e-12}
+        centroid_x: {value: 50, unit: mm, rel_tol: 1.0e-12}
+        centroid_y: {value: 80, unit: mm, rel_tol: 1.0e-12}
+        sum_y_squared: {value: 25600, unit: mm**2, rel_tol: 1.0e-12}
+        sum_x_squared: {value: 15000, unit: mm**2, rel_tol: 1.0e-12}
+        sum_xy: {value: 0, unit: mm**2, abs_tol: 1.0e-9}
+        polar_sum: {value: 40600, unit: mm**2, rel_tol: 1.0e-12}
+        extreme_radius: {value: 94.3398, unit: mm, rel_tol: 1.0e-6}
+        modulus_x: {value: 320, unit: mm, rel_tol: 1.0e-12}
+        modulus_y: {value: 300, unit: mm, rel_tol: 1.0e-12}
+        polar_modulus: {value: 430.359, unit: mm, rel_tol: 1.0e-6}
+  - id: B-700-V2
+    title: Three bolts in an L (unsymmetric, non-zero Σxy), given in centimetres
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Bolts at (0, 0), (100, 0), (0, 50) mm. Centroid (33.333, 16.667).
+      Σx² = 2 × 33.333² + 66.667² = 6 666.67 mm²; Σy² = 2 × 16.667² + 33.333² = 1 666.67 mm²;
+      Σxy = (−33.333)(−16.667) + (66.667)(−16.667) + (−33.333)(33.333) = −1 666.67 mm².
+      r_max = √(66.667² + 16.667²) = 68.7184 mm.
+    inputs:
+      bolts:
+        - {x: "0 cm", y: "0 cm"}
+        - {x: "10 cm", y: "0 cm"}
+        - {x: "0 cm", y: "5 cm"}
+    expect:
+      no_warnings: true
+      results:
+        centroid_x: {value: 33.33333, unit: mm, rel_tol: 1.0e-6}
+        centroid_y: {value: 16.66667, unit: mm, rel_tol: 1.0e-6}
+        sum_x_squared: {value: 6666.667, unit: mm**2, rel_tol: 1.0e-6}
+        sum_y_squared: {value: 1666.667, unit: mm**2, rel_tol: 1.0e-6}
+        sum_xy: {value: -1666.667, unit: mm**2, rel_tol: 1.0e-6}
+        polar_sum: {value: 8333.333, unit: mm**2, rel_tol: 1.0e-6}
+        extreme_radius: {value: 68.7184, unit: mm, rel_tol: 1.0e-5}
+  - id: B-700-V3
+    title: Two bolts on one line (collinear group, modulus about that line omitted)
+    kind: boundary
+    source: "Bolts at (0, 0) and (100, 0) mm: centroid (50, 0); Σx² = 2 × 50² = 5 000 mm²; Σy² = 0."
+    inputs:
+      bolts:
+        - {x: "0 mm", y: "0 mm"}
+        - {x: "100 mm", y: "0 mm"}
+    expect:
+      warnings: [collinear_group]
+      results:
+        sum_x_squared: {value: 5000, unit: mm**2, rel_tol: 1.0e-12}
+        sum_y_squared: {value: 0, unit: mm**2, abs_tol: 1.0e-12}
+        modulus_y: {value: 100, unit: mm, rel_tol: 1.0e-12}
+        polar_modulus: {value: 100, unit: mm, rel_tol: 1.0e-12}
+  - id: B-700-V4
+    title: Two bolts at the same position are refused
+    kind: reject
+    inputs:
+      bolts:
+        - {x: "0 mm", y: "0 mm"}
+        - {x: "0 mm", y: "0 mm"}
+    expect_error: out_of_scope
+  - id: B-700-V5
+    title: A coordinate without a unit is refused
+    kind: reject
+    inputs:
+      bolts:
+        - {x: 0, y: 0}
+        - {x: 100, y: 0}
+    expect_error: missing_unit

@@ -1,0 +1,88 @@
+calculation: mechanical/B-705
+cases:
+  - id: B-705-V1
+    title: Lug 80 mm wide, 20 mm thick, 32 mm hole, 30 mm pin, 50 kN
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Net section (80 − 32) × 20 = 960 mm², 50 000/960 = 52.083 MPa. Shear-out
+      2 × (50 − 16) × 20 = 1 360 mm², 36.765 MPa. Bearing 30 × 20 = 600 mm², 83.333 MPa. Utilizations against
+      100, 60 and 120 MPa: 0.52083, 0.61275, 0.69444.
+    inputs:
+      force: {value: 50, unit: kN}
+      lug_width: {value: 80, unit: mm}
+      hole_diameter: {value: 32, unit: mm}
+      pin_diameter: {value: 30, unit: mm}
+      thickness: {value: 20, unit: mm}
+      edge_distance: {value: 50, unit: mm}
+      allowable_tensile_stress: {value: 100, unit: MPa}
+      allowable_shear_stress: {value: 60, unit: MPa}
+      allowable_bearing_stress: {value: 120, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        net_section_stress: {value: 52.08333, unit: MPa, rel_tol: 1.0e-6}
+        shear_out_stress: {value: 36.76471, unit: MPa, rel_tol: 1.0e-6}
+        bearing_stress: {value: 83.33333, unit: MPa, rel_tol: 1.0e-6}
+        net_area: {value: 960, unit: mm**2, rel_tol: 1.0e-12}
+        net_section_utilization: {value: 0.5208333, unit: "1", rel_tol: 1.0e-6}
+        shear_out_utilization: {value: 0.6127451, unit: "1", rel_tol: 1.0e-6}
+        bearing_utilization: {value: 0.6944444, unit: "1", rel_tol: 1.0e-6}
+  - id: B-705-V2
+    title: Slender lug, pin diameter defaulted to the hole
+    kind: hand_calculation
+    source: >-
+      w = 40, D = d = 30, t = 10, e = 25 mm, P = 10 kN. Net 10 × 10 = 100 mm² → 100 MPa; shear-out
+      2 × 10 × 10 = 200 mm² → 50 MPa; bearing 300 mm² → 33.333 MPa. Ligaments 5 and 10 mm are below the hole
+      radius 15 mm, so the slender-lug warning is given.
+    inputs:
+      force: {value: 10, unit: kN}
+      lug_width: {value: 40, unit: mm}
+      hole_diameter: {value: 30, unit: mm}
+      thickness: {value: 10, unit: mm}
+      edge_distance: {value: 25, unit: mm}
+    expect:
+      warnings: [slender_lug]
+      results:
+        net_section_stress: {value: 100, unit: MPa, rel_tol: 1.0e-12}
+        shear_out_stress: {value: 50, unit: MPa, rel_tol: 1.0e-12}
+        bearing_stress: {value: 33.33333, unit: MPa, rel_tol: 1.0e-6}
+  - id: B-705-V3
+    title: Pin 15 % smaller than the hole (loose pin warning)
+    kind: boundary
+    source: >-
+      w = 60, D = 20, d = 17, t = 10, e = 40 mm, P = 1 kN. Net 400 mm² → 2.5 MPa; shear-out 600 mm² → 1.66667 MPa;
+      bearing 170 mm² → 5.88235 MPa.
+    inputs:
+      force: {value: 1, unit: kN}
+      lug_width: {value: 60, unit: mm}
+      hole_diameter: {value: 20, unit: mm}
+      pin_diameter: {value: 17, unit: mm}
+      thickness: {value: 10, unit: mm}
+      edge_distance: {value: 40, unit: mm}
+    expect:
+      warnings: [loose_pin]
+      results:
+        net_section_stress: {value: 2.5, unit: MPa, rel_tol: 1.0e-12}
+        shear_out_stress: {value: 1.666667, unit: MPa, rel_tol: 1.0e-6}
+        bearing_stress: {value: 5.882353, unit: MPa, rel_tol: 1.0e-6}
+  - id: B-705-V4
+    title: Edge distance not larger than the hole radius is refused
+    kind: reject
+    inputs:
+      force: {value: 10, unit: kN}
+      lug_width: {value: 60, unit: mm}
+      hole_diameter: {value: 30, unit: mm}
+      thickness: {value: 10, unit: mm}
+      edge_distance: {value: 15, unit: mm}
+    expect_error: out_of_scope
+  - id: B-705-V5
+    title: A pin larger than the hole is refused
+    kind: reject
+    inputs:
+      force: {value: 10, unit: kN}
+      lug_width: {value: 60, unit: mm}
+      hole_diameter: {value: 20, unit: mm}
+      pin_diameter: {value: 22, unit: mm}
+      thickness: {value: 10, unit: mm}
+      edge_distance: {value: 40, unit: mm}
+    expect_error: out_of_scope

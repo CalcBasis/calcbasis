@@ -1,0 +1,86 @@
+calculation: mechanical/B-702
+cases:
+  - id: B-702-V1
+    title: Six bolts under tension 60 kN and moment 2.56 kN·m about x
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Bolts at x = 0, 100 and y = 0, 80, 160 mm; Σy² = 25 600 mm², Σxy = 0.
+      F_i = 60 000 / 6 + 2 560 000 × (y_i − 80) / 25 600 = 10 000 ± 8 000 N: largest 18 000 N on the row y = 160
+      (first in the table: row 2), lowest 2 000 N on the row y = 0.
+    inputs:
+      bolts:
+        - {x: "0 mm", y: "0 mm"}
+        - {x: "0 mm", y: "80 mm"}
+        - {x: "0 mm", y: "160 mm"}
+        - {x: "100 mm", y: "0 mm"}
+        - {x: "100 mm", y: "80 mm"}
+        - {x: "100 mm", y: "160 mm"}
+      force_z: {value: 60, unit: kN}
+      moment_x: {value: 2.56, unit: kN*m}
+      bolt_tension_capacity: {value: 24, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        max_bolt_tension: {value: 18000, unit: N, rel_tol: 1.0e-12}
+        max_bolt_index: {value: 2, unit: "1", rel_tol: 1.0e-12}
+        min_bolt_force: {value: 2000, unit: N, rel_tol: 1.0e-12}
+        direct_tension_per_bolt: {value: 10000, unit: N, rel_tol: 1.0e-12}
+        utilization: {value: 0.75, unit: "1", rel_tol: 1.0e-12}
+  - id: B-702-V2
+    title: Three bolts in an L under a moment about x (unsymmetric group)
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Bolts (0, 0), (100, 0), (0, 50) mm: I_x,u = 1 666.67, I_y,u = 6 666.67,
+      I_xy,u = −1 666.67 mm², det = 8 333 333 mm⁴. For M_x = 1 000 000 N·mm: gradient in x = −M_x·I_xy/det = 200 N/mm,
+      in y = M_x·I_y/det = 800 N/mm. Bolt forces −20 000, 0 and +20 000 N. Check by statics: Σ F·(y − ȳ) =
+      (−20 000)(−16.667) + 20 000 × 33.333 = 1 000 000 N·mm = M_x, and Σ F·(x − x̄) = 0, as required.
+      The negative bolt force gives the compression warning.
+    inputs:
+      bolts:
+        - {x: "0 mm", y: "0 mm"}
+        - {x: "100 mm", y: "0 mm"}
+        - {x: "0 mm", y: "50 mm"}
+      moment_x: {value: 1, unit: kN*m}
+    expect:
+      warnings: [bolts_in_compression]
+      results:
+        max_bolt_tension: {value: 20000, unit: N, rel_tol: 1.0e-9}
+        max_bolt_index: {value: 2, unit: "1", rel_tol: 1.0e-12}
+        min_bolt_force: {value: -20000, unit: N, rel_tol: 1.0e-9}
+        sum_xy: {value: -1666.667, unit: mm**2, rel_tol: 1.0e-6}
+  - id: B-702-V3
+    title: Three bolts on one line, moment about the perpendicular axis plus tension
+    kind: boundary
+    source: >-
+      Bolts at x = 0, 100, 200 mm on y = 0 (collinear). Σx² = 20 000 mm². M_y = 1 kN·m:
+      F_i = 15 000/3 − 1 000 000 × (x_i − 100)/20 000 = 5 000 + 5 000, 5 000, 5 000 − 5 000 N.
+    inputs:
+      bolts:
+        - {x: "0 mm", y: "0 mm"}
+        - {x: "100 mm", y: "0 mm"}
+        - {x: "200 mm", y: "0 mm"}
+      force_z: {value: 15, unit: kN}
+      moment_y: {value: 1, unit: kN*m}
+    expect:
+      no_warnings: true
+      results:
+        max_bolt_tension: {value: 10000, unit: N, rel_tol: 1.0e-12}
+        max_bolt_index: {value: 0, unit: "1", abs_tol: 1.0e-12}
+        min_bolt_force: {value: 0, unit: N, abs_tol: 1.0e-9}
+  - id: B-702-V4
+    title: Collinear bolts with a moment about their own line are refused
+    kind: reject
+    inputs:
+      bolts:
+        - {x: "0 mm", y: "0 mm"}
+        - {x: "100 mm", y: "0 mm"}
+      moment_x: {value: 1, unit: kN*m}
+    expect_error: out_of_scope
+  - id: B-702-V5
+    title: No load at all is refused
+    kind: reject
+    inputs:
+      bolts:
+        - {x: "0 mm", y: "0 mm"}
+        - {x: "0 mm", y: "100 mm"}
+    expect_error: out_of_scope
