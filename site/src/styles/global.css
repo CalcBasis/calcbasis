@@ -80,7 +80,7 @@ a:hover { color: var(--accent); }
 .sheet-row { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px dotted var(--rule); padding: 4px 0; }
 .sheet dd { margin: 0; text-align: right; }
 .sheet-result { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-block: 2px solid var(--ink); padding: 10px 0; }
-.sheet-result span:last-child { font-size: 22px; font-weight: 600; white-space: nowrap; }
+.sheet-result > span:last-child { font-size: 22px; font-weight: 600; white-space: nowrap; }
 .sheet-note { display: flex; gap: 10px; }
 .sheet-note strong { flex: 0 0 auto; }
 .sheet-note .warn, .sheet-note .ok { color: var(--accent); }
@@ -349,3 +349,37 @@ pre.code { margin: 16px 0 0; padding: 20px 24px; background: var(--ink); color: 
 .note-calcs { margin-top: 56px; }
 .note-calcs h2 { font-size: 22px; font-weight: 600; padding-top: 16px; border-top: 1px solid var(--ink); margin-bottom: 8px; }
 .note .pager { margin-top: 40px; }
+
+/* Home: example sheet with tabs (radio buttons, no script) */
+.hs-tabs { display: grid; grid-template-columns: repeat(3, 1fr); }
+.hs-tabs > input { position: absolute; opacity: 0; pointer-events: none; }
+.hs-tabs > label { grid-row: 1; padding: 10px 14px; text-align: center; font: 500 13px/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); border-bottom: 2px solid var(--ink); cursor: pointer; background: var(--paper, transparent); }
+.hs-tabs > label + input + label, .hs-tabs > input + label ~ label { border-left: 1px solid var(--ink); }
+.hs-tabs > input:checked + label { color: #fff; background: var(--ink); }
+.hs-tabs > input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: -4px; }
+.hs-panel { grid-column: 1 / -1; grid-row: 2; visibility: hidden; display: flex; flex-direction: column; }
+.hs-panel > figcaption { margin-top: auto; }
+.hs-panel sub { font-size: 0.75em; }
+.hs-tabs > input:nth-of-type(1):checked ~ .hs-panel:nth-of-type(1),
+.hs-tabs > input:nth-of-type(2):checked ~ .hs-panel:nth-of-type(2),
+.hs-tabs > input:nth-of-type(3):checked ~ .hs-panel:nth-of-type(3) { visibility: visible; }
+.hs-fig { border-bottom: 1px solid var(--ink); padding: 10px 14px 4px; background: var(--paper, #f3f5f4); }
+.hs-fig svg { display: block; width: 100%; height: auto; max-height: 225px; }
+.hs-eq .katex { font-size: 1.15em; }
+.hero-sheet figcaption a { color: var(--accent); }
+
+.hero-stats { margin: 8px 0 0; grid-template-columns: repeat(3, 1fr); }
+.hero-stats li { padding: 10px 14px; }
+.hero-stats b { font-size: 24px; }
+.hero-stats span { font-size: 11px; }
+.hero-call { border: 1px solid var(--ink); background: var(--ink); color: #e9eeed; }
+.hero-call .label { display: block; padding: 8px 14px; border-bottom: 1px solid #3a4a52; color: #9fb0b5; }
+.hero-call pre { margin: 0; padding: 10px 14px 12px; font: 400 12.5px/1.55 var(--mono); overflow-x: auto; color: #e9eeed; background: none; border: 0; }
+.hero-call .c { color: var(--accent-on-ink, #e8622c); font-weight: 600; }
+@media (max-width: 520px) { .hero-stats b { font-size: 20px; } .hero-stats li { padding: 8px 10px; } .hero-stats span { font-size: 10px; letter-spacing: 0.02em; } .hero-call { display: none; } }
+.hero-call code { color: #e9eeed; background: none; padding: 0; font: inherit; }
+.hero:has(.hero-sheet) { align-items: stretch; }
+.hero-sheet { display: flex; flex-direction: column; }
+.hero-sheet .hs-tabs { flex: 1; grid-template-rows: auto 1fr; }
+.hs-fig { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; }
+.hs-fig svg { max-width: 100%; }
