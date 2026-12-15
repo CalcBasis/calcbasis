@@ -107,6 +107,12 @@ SYMBOLS = {
     "p_at": r"p_{at}",
     "Δp_choked": r"\Delta p_{\mathrm{choked}}",
     "p_2/p_1": r"p_2/p_1",
+    "Δp_0": r"\Delta p_0",
+    "Δp_obs": r"\Delta p_{obs}",
+    "Δp_T": r"\Delta p_T",
+    "Δp_x": r"\Delta p_x",
+    "ΔV_x": r"\Delta V_x",
+    "dp/dT": r"dp/dT",
     "R_m/R": r"R_m/R",
     "f_s/f_n": r"f_s/f_n",
     "ΔT_allow": r"\Delta T_{allow}",
@@ -2143,6 +2149,22 @@ PIPING = {
             r"V = \frac{\pi}{4}\,d^2\cdot 8\,d \quad \text{(piping, single failure)}",
         ],
     },
+    "mechanical/P-230": {
+        "group": "pressure-design",
+        "slug": "p-230-test-pressure-temperature",
+        "guidance": (
+            "Use this during the hold period of a hydrostatic test, to tell a pressure change caused by "
+            "temperature from one that points to a leak. Give the pipe size, the test liquid properties and "
+            "the temperature change; add the pressure change you measured and the section volume to see "
+            "what volume of liquid the unexplained part corresponds to."
+        ),
+        "formulas_latex": [
+            r"\Delta p_T = \frac{(\beta - k_\alpha\,\alpha)\,\Delta T}{\frac{1}{K} + \frac{c\,d}{E\,e}}",
+            r"\Delta p_x = \Delta p_{obs} - \Delta p_T",
+            r"\Delta V_x = -V\,\Delta p_x\left(\frac{1}{K} + \frac{c\,d}{E\,e}\right)",
+            r"u_p = \left|\frac{dp}{dT}\right| u_T",
+        ],
+    },
     "mechanical/P-231": {
         "group": "pressure-design",
         "slug": "p-231-fill-pressurizing-volume",
@@ -2501,6 +2523,23 @@ PIPING = {
             r"\frac{1}{\sqrt{f/4}} = \frac{4}{n^{0.75}}\log_{10}\!\left(Re_{MR}\,(f/4)^{1-n/2}\right) - \frac{0.4}{n^{1.2}}\quad (Re_{MR} > Re_c)",
             r"\Delta p_f = f\,\frac{L}{d}\,\frac{\rho\,v^2}{2}",
             r"\dot{\gamma}_w = \frac{8\,v}{d}\,\frac{3n+1}{4n},\quad \mu_a = K\,\dot{\gamma}_w^{\,n-1}",
+        ],
+    },
+    "mechanical/P-326": {
+        "group": "liquid-flow",
+        "slug": "p-326-bingham-plastic-drop",
+        "guidance": (
+            "Use this for liquids and fine, non-settling slurries that do not flow until a yield stress is "
+            "exceeded: drilling mud, mineral and sewage sludges, pastes. You need the yield stress and plastic "
+            "viscosity from viscometer data. It also gives the pressure needed to restart a stopped line."
+        ),
+        "formulas_latex": [
+            r"Re = \frac{\rho\,v\,d}{\mu_p},\quad He = \frac{\rho\,d^2\,\tau_0}{\mu_p^2}",
+            r"\frac{8\,v}{d} = \frac{\tau_w}{\mu_p}\left(1 - \frac{4\,\xi}{3} + \frac{\xi^4}{3}\right),\quad \xi = \frac{\tau_0}{\tau_w},\quad f_L = \frac{8\,\tau_w}{\rho\,v^2}",
+            r"f_T = 4\cdot 10^{a}\,Re^{-0.193},\quad a = -1.47\left[1 + 0.146\,e^{-2.9\times10^{-5}\,He}\right]",
+            r"f = \left(f_L^{\,m} + f_T^{\,m}\right)^{1/m},\quad m = 1.7 + \frac{40000}{Re}",
+            r"\Delta p_f = f\,\frac{L}{d}\,\frac{\rho\,v^2}{2}",
+            r"\Delta p_0 = \frac{4\,\tau_0\,L}{d}",
         ],
     },
     "mechanical/P-328": {

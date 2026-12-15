@@ -3100,3 +3100,55 @@ def test_p629_critical_velocity_gives_unit_frequency_ratio():
     v_c = _values(api.run_calculation("mechanical/P-629", {**base, "velocity": "1 m/s"}))["critical_velocity"]
     out = _values(api.run_calculation("mechanical/P-629", {**base, "velocity": f"{v_c} m/s"}))
     assert out["frequency_ratio"] == pytest.approx(1.0, rel=1e-12)
+
+
+def test_p326_laminar_factor_satisfies_published_implicit_form():
+    out = _values(
+        api.run_calculation(
+            "mechanical/P-326",
+            {
+                "volumetric_flow": "150 m**3/h",
+                "inside_diameter": "154.1 mm",
+                "length": "500 m",
+                "density": "1250 kg/m**3",
+                "plastic_viscosity": "15 mPa*s",
+                "yield_stress": "5 Pa",
+            },
+        )
+    )
+    re, he, f = out["reynolds_number"], out["hedstrom_number"], out["laminar_friction_factor"]
+    assert f == pytest.approx(64 / re * (1 + he / (6 * re) - 64 / 3 * he**4 / (f**3 * re**7)), rel=1e-9)
+
+
+def test_p326_pressure_drop_exceeds_start_up_pressure():
+    for flow in ("0.01", "1", "50"):
+        out = _values(
+            api.run_calculation(
+                "mechanical/P-326",
+                {
+                    "volumetric_flow": f"{flow} m**3/h",
+                    "inside_diameter": "77.9 mm",
+                    "length": "200 m",
+                    "density": "1350 kg/m**3",
+                    "plastic_viscosity": "25 mPa*s",
+                    "yield_stress": "15 Pa",
+                },
+            )
+        )
+        assert out["pressure_drop"] > out["start_up_pressure"]
+
+
+def test_p230_rate_matches_p232_for_warming():
+    common = {
+        "inside_diameter": "303.2 mm",
+        "wall_thickness": "10.3 mm",
+        "liquid_expansion_coefficient": "2.1e-4 1/K",
+        "pipe_expansion_coefficient": "1.2e-5 1/K",
+        "bulk_modulus": "2.2 GPa",
+        "elastic_modulus": "200 GPa",
+        "restraint": "hoop_only",
+    }
+    test = _values(api.run_calculation("mechanical/P-230", {**common, "temperature_change": "3 K"}))
+    trapped = _values(api.run_calculation("mechanical/P-232", {**common, "temperature_rise": "3 K"}))
+    assert test["pressure_change_per_kelvin"] == pytest.approx(trapped["pressure_rise_per_kelvin"], rel=1e-12)
+    assert test["expected_pressure_change"] == pytest.approx(trapped["pressure_rise"] * 1e3, rel=1e-12)
