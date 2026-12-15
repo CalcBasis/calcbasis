@@ -70,15 +70,28 @@ function createServer(env: GatewayEnv, request: Request) {
 		"search_calculations",
 		{
 			description:
-				"Find engineering calculations by keyword (English or Chinese), for example 'bolt preload torque' or " +
-				"'螺纹 应力截面积'. Returns ids, names and a summary of what each calculation covers and does not cover. " +
+				"Find engineering calculations by keywords, a standard or an id, in English or Chinese, for example " +
+				"'bolt preload torque', 'ASME B31.3 wall thickness' or '螺栓预紧力'. Ranked: name, keyword and standard " +
+				"matches count most; one-letter typos and common synonyms (water hammer = surge) are handled. Each result " +
+				"says why it matched, its group and related calculations. Narrow a long list with group or standard. " +
 				"Always start here, then call describe_calculation before run_calculation. An empty query lists everything.",
 			inputSchema: {
 				query: z.string().default("").describe("Keywords describing the engineering problem."),
 				limit: z.number().int().min(1).max(50).default(10).describe("Maximum number of results."),
+				group: z
+					.string()
+					.optional()
+					.describe(
+						"Only this group, for example 'bolted-joints', 'welds', 'pressure-design', 'liquid-flow' (see matches_by_group).",
+					),
+				standard: z
+					.string()
+					.optional()
+					.describe("Only calculations based on this standard, for example 'ASME B31.3', 'EN 1993-1-8', 'VDI 2230'."),
 			},
 		},
-		async ({ query, limit }) => toolResult(await callEngine(env, "search_calculations", { query, limit })),
+		async ({ query, limit, group, standard }) =>
+			toolResult(await callEngine(env, "search_calculations", compact({ query, limit, group, standard }))),
 	);
 
 	server.registerTool(

@@ -74,6 +74,13 @@ if (!mock) {
 	const search = await tool("search_calculations", { query: "thread stress area" });
 	check(search.data.calculations?.[0]?.id === "mechanical/B-01", "search finds mechanical/B-01", search.data);
 
+	const filtered = await tool("search_calculations", { query: "wall thicknes", standard: "b31-3", limit: 3 });
+	check(
+		filtered.data.calculations?.[0]?.id === "mechanical/P-201" && filtered.data.spelling_corrections?.length === 1,
+		"search corrects a typo and filters by a standard (B31.3 wall thickness)",
+		filtered.data,
+	);
+
 	const describe = await tool("describe_calculation", { calculation_id: "mechanical/B-02-long" });
 	check(describe.data.sources?.length > 0 && describe.data.inputs?.length > 0, "describe returns inputs and sources");
 

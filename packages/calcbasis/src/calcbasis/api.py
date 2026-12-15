@@ -37,7 +37,7 @@ def _safe(fn: Callable[[], dict[str, Any]]) -> dict[str, Any]:
 
 # Bump when the behaviour of the API changes without any calculation id or version changing, so that
 # the fingerprint below still tells a new build from the one it replaces.
-API_REVISION = 4
+API_REVISION = 5
 
 
 def catalog_fingerprint(registry: Registry | None = None) -> str:
@@ -64,18 +64,44 @@ def ping(registry: Registry | None = None) -> dict[str, Any]:
 
 
 def search_calculations(
-    query: str = "", limit: int = 10, pack: str | None = None, registry: Registry | None = None
+    query: str = "",
+    limit: int = 10,
+    pack: str | None = None,
+    group: str | None = None,
+    standard: str | None = None,
+    registry: Registry | None = None,
 ) -> dict[str, Any]:
     reg = registry or default_registry
-    return _safe(
-        lambda: {
+
+    def _do() -> dict[str, Any]:
+        groups = reg.index().groups
+        if group and reg.index().group_key(group) not in groups:
+            raise CalcError(
+                errors.INVALID_VALUE,
+                f'There is no group "{group}".',
+                hint="Leave group out, or use one of the group keys in details.",
+                details={"groups": {key: info.get("name", key) for key, info in groups.items()}},
+            )
+        found = reg.search_full(query or "", limit=limit, pack=pack, group=group, standard=standard)
+        return {
             "status": "ok",
             "query": query,
-            "calculations": reg.search(query or "", limit=limit, pack=pack),
+            **({"group": group} if group else {}),
+            **({"standard": standard} if standard else {}),
+            "calculations": found["calculations"],
+            "total_matches": found["total_matches"],
+            "matches_by_group": found["matches_by_group"],
+            **({"spelling_corrections": found["spelling_corrections"]} if found["spelling_corrections"] else {}),
             "total_available": len(reg.ids()),
-            "next_step": "Call describe_calculation with an id before run_calculation.",
+            "next_step": "Call describe_calculation with an id before run_calculation."
+            + (
+                " Narrow the search with group (see matches_by_group) or standard if the list is long."
+                if found["total_matches"] > limit
+                else ""
+            ),
         }
-    )
+
+    return _safe(_do)
 
 
 def describe_calculation(

@@ -1,7 +1,19 @@
 """CalcBasis mechanical domain pack. Importing this module registers its calculations."""
 
+from calcbasis.registry import default_registry as _registry
+
 from . import piping, planned, threaded, welds  # noqa: F401  (import registers the calculations)
 from .changes import CATALOG_CHANGES  # noqa: F401  (read by calcbasis.catalog)
+from .names_zh import NAMES_ZH
 from .presentation import CATALOG_PRESENTATION  # noqa: F401  (read by calcbasis.catalog)
+from .search_terms import EXTRA_KEYWORDS, SYNONYMS
+
+_registry.add_search_terms(
+    groups=CATALOG_PRESENTATION["groups"],
+    calc_groups={calc_id: entry["group"] for calc_id, entry in CATALOG_PRESENTATION["calculations"].items()},
+    keywords=EXTRA_KEYWORDS,
+    synonyms=SYNONYMS,
+    names_zh=NAMES_ZH,
+)
 
 __version__ = "0.1.0.dev0"

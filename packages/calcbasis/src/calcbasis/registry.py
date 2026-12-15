@@ -8,6 +8,7 @@ from typing import Any
 from . import errors
 from .errors import CalcError
 from .model import Calculation, PlannedCalculation
+from .search import SearchIndex, build_index
 
 
 def _version_key(version: str) -> tuple[int, ...]:
@@ -18,6 +19,62 @@ class Registry:
     def __init__(self) -> None:
         self._calcs: dict[str, dict[str, Calculation]] = {}
         self._planned: dict[str, PlannedCalculation] = {}
+        self._groups: dict[str, dict[str, str]] = {}
+        self._calc_groups: dict[str, str] = {}
+        self._extra_keywords: dict[str, tuple[str, ...]] = {}
+        self._synonyms: list[tuple[str, ...]] = []
+        self._names_zh: dict[str, str] = {}
+        self._index: SearchIndex | None = None
+
+    def add_search_terms(
+        self,
+        groups: dict[str, dict[str, str]] | None = None,
+        calc_groups: dict[str, str] | None = None,
+        keywords: dict[str, tuple[str, ...]] | None = None,
+        synonyms: list[tuple[str, ...]] | tuple[tuple[str, ...], ...] | None = None,
+        names_zh: dict[str, str] | None = None,
+    ) -> None:
+        """Let a pack tell search about its groups, extra keywords per id and synonym groups.
+
+        Ids may belong to calculations that another pack registers (closed-tier ones, for example).
+        """
+        for key, info in (groups or {}).items():
+            self._groups.setdefault(key, {}).update(info)
+        self._calc_groups.update(calc_groups or {})
+        for calc_id, words in (keywords or {}).items():
+            self._extra_keywords[calc_id] = self._extra_keywords.get(calc_id, ()) + tuple(words)
+        self._synonyms.extend(tuple(group) for group in (synonyms or ()))
+        self._names_zh.update(names_zh or {})
+        self._index = None
+
+    def name_zh(self, calc_id: str) -> str | None:
+        """Chinese name of a calculation, if a pack gave one (for search and the catalog)."""
+        return self._names_zh.get(calc_id)
+
+    def group_of(self, calc_id: str) -> str | None:
+        return self._calc_groups.get(calc_id)
+
+    def search_keywords(self, calc_id: str) -> tuple[str, ...]:
+        """Keywords that search uses for an id: the calculation's own plus those a pack added."""
+        entry = self._planned.get(calc_id)
+        own = entry.keywords if entry else (self.get(calc_id).keywords if calc_id in self._calcs else ())
+        extra = tuple(k for k in self._extra_keywords.get(calc_id, ()) if k not in own)
+        return tuple(own) + extra
+
+    def index(self) -> SearchIndex:
+        """Search index over runnable calculations and hosted-only catalog entries (built once)."""
+        if self._index is None:
+            entries: list[Calculation | PlannedCalculation] = list(self.latest())
+            entries += [p for p in self.planned() if p.availability == "hosted"]
+            self._index = build_index(
+                entries,
+                groups=self._groups,
+                calc_groups=self._calc_groups,
+                extra_keywords=self._extra_keywords,
+                synonyms=self._synonyms,
+                names_zh=self._names_zh,
+            )
+        return self._index
 
     def register_planned(self, entry: PlannedCalculation) -> PlannedCalculation:
         """Add a catalog-only entry. Ignored when a real calculation with that id is registered."""
@@ -25,6 +82,7 @@ class Registry:
             raise ValueError(f"{entry.id} is already registered as planned.")
         if entry.id not in self._calcs:
             self._planned[entry.id] = entry
+        self._index = None
         return entry
 
     def planned(self) -> list[PlannedCalculation]:
@@ -45,6 +103,7 @@ class Registry:
         if calc.version in versions:
             raise ValueError(f"{calc.id} version {calc.version} is already registered.")
         versions[calc.version] = calc
+        self._index = None
         return calc
 
     def versions(self, calc_id: str) -> list[str]:
@@ -79,35 +138,31 @@ class Registry:
     def latest(self) -> list[Calculation]:
         return [self.get(calc_id) for calc_id in self.ids()]
 
-    def search(self, query: str, limit: int = 10, pack: str | None = None) -> list[dict[str, Any]]:
-        """Keyword search over id, name, summary and keywords. Empty query lists everything.
+    def search(
+        self,
+        query: str,
+        limit: int = 10,
+        pack: str | None = None,
+        group: str | None = None,
+        standard: str | None = None,
+    ) -> list[dict[str, Any]]:
+        """Ranked search; see :mod:`calcbasis.search`. Empty query lists everything.
 
-        Only calculations that can be run are returned. Planned entries appear in the generated
-        catalog files, not here.
+        Runnable calculations and hosted-only entries are returned. Planned entries appear in the
+        generated catalog files, not here.
         """
-        tokens = [t for t in re.split(r"[^0-9a-zA-Z一-鿿]+", query.lower()) if t]
-        scored: list[tuple[float, str, Calculation]] = []
-        for calc in self.latest():
-            if pack and calc.pack != pack:
-                continue
-            if not tokens:
-                scored.append((0.0, calc.id, calc))
-                continue
-            fields = (
-                (calc.id.lower(), 4.0),
-                (calc.name.lower(), 3.0),
-                (" ".join(calc.keywords).lower(), 3.0),
-                (calc.summary.lower(), 1.0),
-            )
-            score = 0.0
-            for token in tokens:
-                for text, weight in fields:
-                    if token in text:
-                        score += weight
-            if score > 0:
-                scored.append((-score, calc.id, calc))
-        scored.sort(key=lambda item: item[:2])
-        return [calc.summary_dict() for *_, calc in scored[: max(1, limit)]]
+        return self.search_full(query, limit=limit, pack=pack, group=group, standard=standard)["calculations"]
+
+    def search_full(
+        self,
+        query: str,
+        limit: int = 10,
+        pack: str | None = None,
+        group: str | None = None,
+        standard: str | None = None,
+    ) -> dict[str, Any]:
+        """Like :meth:`search`, with totals, matches per group and spelling corrections."""
+        return self.index().search(query, limit=limit, pack=pack, group=group, standard=standard)
 
 
 default_registry = Registry()

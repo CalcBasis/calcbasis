@@ -1,0 +1,87 @@
+# Queries an agent or a person might type, and the calculations that must come back near the top.
+# Each case: query, expect (ids without the "mechanical/" prefix), top (default 3: every expected id must be
+# within the first `top` results), and optionally group / standard filters and absent (ids that must not
+# be in the first `top` results). Run by test_search.py in CI.
+
+# Spelling mistakes
+- {query: torqe, expect: [B-02-short, B-02-long], top: 5}
+- {query: bolt preload torqe, expect: [B-02-long, B-02-short], top: 5}
+- {query: fatige weld, expect: [W-08], top: 5}
+- {query: presure drop, expect: [P-304], top: 3}
+- {query: insulaton thickness, expect: [P-805], top: 5}
+
+# Field weights and ranking
+- {query: bolt preload torque, expect: [B-02-long, B-02-short], top: 5}
+- {query: weld fatigue, expect: [W-08, W-09], top: 5}
+- {query: fillet weld throat, expect: [W-01], top: 3}
+- {query: thread stripping, expect: [B-07], top: 3}
+- {query: tensile stress area, expect: [B-01], top: 3}
+- {query: bolt group eccentric shear, expect: [B-701, B-31], top: 5}
+- {query: weld group properties, expect: [W-02], top: 3}
+- {query: carbon equivalent preheat, expect: [W-07], top: 3}
+- {query: Reynolds number, expect: [P-301], top: 3}
+- {query: Darcy friction factor, expect: [P-303], top: 3}
+- {query: NPSH available, expect: [P-337], top: 3}
+- {query: relief valve sizing gas, expect: [P-901], top: 3}
+- {query: allowable pipe span, expect: [P-701], top: 3}
+- {query: expansion loop, expect: [P-614], top: 3}
+- {query: heat loss insulated pipe, expect: [P-802], top: 3}
+- {query: speed of sound gas, expect: [P-404], top: 3}
+- {query: pump affinity laws, expect: [P-339], top: 3}
+
+# Synonyms
+- {query: water hammer, expect: [P-502], top: 5}
+- {query: water hammer pressure rise valve closure, expect: [P-502, P-503], top: 5}
+- {query: circumferential stress pipe, expect: [P-208, P-610], top: 5}
+- {query: hoop stress, expect: [P-208], top: 3}
+- {query: tightening torque, expect: [B-02-long, B-202], top: 5}
+- {query: clamp force from torque, expect: [B-02-short, B-02-long], top: 5}
+- {query: safety valve, expect: [P-906], top: 5}
+- {query: support spacing, expect: [P-702], top: 3}
+- {query: anchor rod tension base plate, expect: [B-950], top: 3}
+
+# Standard designations
+- {query: B31.3 wall thickness, expect: [P-201], top: 1}
+- {query: ASME B31.3 wall thickness, expect: [P-201], top: 1}
+- {query: b31-3 wall thickness, expect: [P-201], top: 1}
+- {query: B 31.3 wall thickness, expect: [P-201], top: 1}
+- {query: B31.1 wall thickness, expect: [P-203], top: 1}
+- {query: EN 1993-1-8 fillet weld, expect: [W-04, W-10], top: 5}
+- {query: 1993-1-8 bolt shear, expect: [B-19], top: 3}
+- {query: VDI 2230 tightening factor, expect: [B-200], top: 3}
+- {query: NASA-STD-5020 margin, expect: [B-53], top: 3}
+- {query: API RP 14E, expect: [P-430], top: 3}
+- {query: GB 50017 fillet weld, expect: [W-16], top: 3}
+- {query: AISC 360 slip critical, expect: [B-24], top: 3}
+
+# Ids
+- {query: B-02-long, expect: [B-02-long], top: 1}
+- {query: mechanical/W-07, expect: [W-07], top: 1}
+- {query: p-201, expect: [P-201], top: 1}
+
+# Chinese
+- {query: 螺栓预紧力, expect: [B-02-long], top: 5}
+- {query: 拧紧力矩, expect: [B-02-long, B-02-short], top: 5}
+- {query: 焊缝疲劳, expect: [W-08], top: 3}
+- {query: 角焊缝强度, expect: [W-04], top: 5}
+- {query: 水锤, expect: [P-502], top: 5}
+- {query: 管道壁厚 B31.3, expect: [P-201], top: 1}
+- {query: 安全阀, expect: [P-901], top: 5}
+- {query: 保温厚度, expect: [P-805], top: 5}
+- {query: 碳当量, expect: [W-07], top: 3}
+- {query: 螺纹 应力截面积, expect: [B-01], top: 3}
+- {query: 雷诺数, expect: [P-301], top: 3}
+- {query: 管道支架间距, expect: [P-702], top: 5}
+- {query: 热膨胀, expect: [P-601], top: 5}
+
+# Hosted (closed-source) calculations are found too
+- {query: bolt fatigue, expect: [B-08], top: 3}
+- {query: joint separation slip, expect: [B-06], top: 3}
+- {query: prying action, expect: [B-30, B-400], top: 5}
+- {query: 失效评定图, expect: [W-660], top: 3}
+- {query: hot spot stress, expect: [W-31], top: 3}
+
+# Filters
+- {query: fatigue, group: welds, expect: [W-08], top: 10}
+- {query: thickness, standard: B31.3, expect: [P-201], top: 5, absent: [P-203, P-206]}
+- {query: fillet weld, standard: AISC 360, expect: [W-11], top: 5, absent: [W-04, W-16]}
