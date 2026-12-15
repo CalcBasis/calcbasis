@@ -4117,3 +4117,66 @@ def test_p920_curve_is_continuous_and_distance_follows_inverse_square():
         api.run_calculation("mechanical/P-920", {**base, "upstream_pressure": "400 kPa", "mass_flow": "20 kg/s"})
     )
     assert double["sound_pressure_level"] - near["sound_pressure_level"] == pytest.approx(10.0 * math.log10(2.0))
+
+
+def test_copper_tube_table_is_consistent_and_monotonic():
+    from calcbasis_mechanical.piping import p120_copper_tube_gauges as p120
+
+    for size, od in p120.OUTSIDE_IN.items():
+        k, lgt, m = (p120.WALL_IN[s][p120.SIZES.index(size)] for s in ("type_k", "type_l", "type_m"))
+        assert k > lgt and (m is None or lgt > m), size
+        assert od > 2.0 * k
+    for system, values in p120.GAUGE_IN.items():
+        assert len(values) == 36, system
+        assert all(a > b for a, b in zip(values, values[1:], strict=False)), system
+    out = _values(api.run_calculation("mechanical/P-120", {"series": "type_m", "nominal_size": "1"}))
+    assert out["inside_diameter"] == pytest.approx(1.055 * 25.4)
+
+
+def test_copper_tube_rating_follows_the_allowable_stress_table():
+    base = {
+        "outside_diameter": "2.125 inch",
+        "wall_thickness": "0.083 inch",
+        "wall_tolerance": "0.008 inch",
+        "diameter_tolerance": "0.002 inch",
+        "joint": "soldered_or_mechanical",
+    }
+    cold = _values(api.run_calculation("mechanical/P-235", {**base, "temper": "drawn", "temperature": "20 degC"}))
+    at_100f = _values(api.run_calculation("mechanical/P-235", {**base, "temper": "drawn", "temperature": "100 degF"}))
+    assert cold["rated_pressure"] == pytest.approx(at_100f["rated_pressure"])
+    assert at_100f["rated_pressure"] / 0.006894757293168361 == pytest.approx(747, rel=1e-3)  # CDA Table 14.3a
+    annealed = _values(
+        api.run_calculation("mechanical/P-235", {**base, "temper": "annealed", "temperature": "100 degF"})
+    )
+    assert annealed["rated_pressure"] / cold["rated_pressure"] == pytest.approx(6000 / 10300)
+    own = _values(
+        api.run_calculation(
+            "mechanical/P-235", {**base, "temper": "drawn", "temperature": "300 degC", "allowable_stress": "30 MPa"}
+        )
+    )
+    assert own["allowable_stress_used"] == pytest.approx(30.0)
+
+
+def test_pe_pipe_rating_derates_with_temperature_and_fluid():
+    base = {"outside_diameter": "110 mm", "wall_thickness": "10 mm", "material": "pe4710", "environment_factor": 1.0}
+    cold = _values(api.run_calculation("mechanical/P-234", {**base, "temperature": "10 degC"}))
+    warm = _values(api.run_calculation("mechanical/P-234", {**base, "temperature": "100 degF"}))
+    assert warm["pressure_rating"] / cold["pressure_rating"] == pytest.approx(0.78)
+    oil = _values(
+        api.run_calculation("mechanical/P-234", {**base, "temperature": "10 degC", "environment_factor": 0.5})
+    )
+    assert oil["pressure_rating"] == pytest.approx(cold["pressure_rating"] / 2.0)
+    m55 = _values(api.run_calculation("mechanical/P-234", {**base, "temperature_factor": 0.8}))
+    assert m55["pressure_rating"] == pytest.approx(0.8 * cold["pressure_rating"])
+    same = _values(
+        api.run_calculation(
+            "mechanical/P-233",
+            {
+                "strength_basis": "hdb",
+                "sdr": 11,
+                "hydrostatic_design_basis": "1600 psi",
+                "design_factor": 0.625,
+            },
+        )
+    )
+    assert "pressure_rating" in same

@@ -64,7 +64,7 @@
     }
   },
   "counts": {
-    "available": 291,
+    "available": 294,
     "hosted": 35,
     "planned": 0
   },
@@ -17235,6 +17235,209 @@
       "featured_case": "P-113-V1"
     },
     {
+      "id": "mechanical/P-120",
+      "name": "Copper water tube and tube wall gauges (ASTM B88 Types K, L, M; BWG; SWG)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Looks up the outside diameter and nominal wall of ASTM B88 copper water tube Types K, L and M in nominal sizes 1/4 to 12, or the wall thickness of a Birmingham Wire Gauge (BWG) or Imperial Standard Wire Gauge (SWG) number 1 to 36 as used for instrument and heat exchanger tubing, and gives the inside diameter and bore area.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "series",
+          "description": "type_k, type_l or type_m (ASTM B88 copper water tube; K is the heaviest wall), or bwg or swg (wall thickness by gauge number).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "type_k",
+            "type_l",
+            "type_m",
+            "bwg",
+            "swg"
+          ]
+        },
+        {
+          "name": "nominal_size",
+          "description": "Nominal size of copper tube as text, for example \"1/2\", \"1-1/4\", \"4\". The outside diameter is 1/8 in larger than the nominal size. Needed for Types K, L and M.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "1/4",
+            "3/8",
+            "1/2",
+            "5/8",
+            "3/4",
+            "1",
+            "1-1/4",
+            "1-1/2",
+            "2",
+            "2-1/2",
+            "3",
+            "3-1/2",
+            "4",
+            "5",
+            "6",
+            "8",
+            "10",
+            "12"
+          ]
+        },
+        {
+          "name": "gauge",
+          "description": "Gauge number 1 to 36. Needed for bwg and swg.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 36.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of a gauge tube, to get its inside diameter. Optional; not used for copper tube Types K, L and M.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wall_thickness",
+          "description": "Nominal wall thickness.",
+          "unit": "mm",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter (as given, for gauge tubes).",
+          "unit": "mm",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter D − 2t with the nominal wall.",
+          "unit": "mm",
+          "symbol": "d",
+          "symbol_latex": "d"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "flow_area",
+          "description": "Cross-sectional area of the bore.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "wall_thickness_inch",
+          "description": "Wall thickness in inches, as tabulated.",
+          "unit": "inch"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "d = D − 2·t",
+          "latex": "d = D - 2 t"
+        },
+        {
+          "text": "A = π·d²/4",
+          "latex": "A = \\frac{\\pi d^2}{4}"
+        }
+      ],
+      "assumptions": [
+        "Nominal dimensions; the tabulated inch values are converted at 25.4 mm per inch.",
+        "Copper tube sizes: outside diameter = nominal size + 1/8 in."
+      ],
+      "limitations": [
+        "Tolerances on diameter and wall are not included; pressure ratings use the minimum wall (mechanical/P-235).",
+        "ASTM B88M metric tube, ACR tube (ASTM B280), DWV tube and EN 1057 tube have other dimensions and are not tabulated.",
+        "Gauge numbers above 36 and the 'aught' sizes (0, 00, ...) are not tabulated."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASTM B88, Seamless Copper Water Tube: nominal dimensions of Types K, L and M, as reproduced by Engineers Edge, 'Copper Tubing Size Chart ASTM B88', and The Engineering ToolBox, 'ASTM B88 - Seamless Copper Water Tubes - Dimensions'",
+          "license_status": "method_cited",
+          "url": "https://www.engineersedge.com/fluid_flow/copper_tubing_size_chart_astm_b88_13181.htm",
+          "note": "Outside diameter and nominal wall of every size were read from the Engineers Edge chart on 2026-12-15 and compared with the Engineering ToolBox table (sizes 1/4 to 6): all agree except the 4 in Type L wall, 0.110 in on Engineers Edge and 0.114 in on the Engineering ToolBox. 0.110 in is used: it matches the inside diameter 3.905 in of the same chart and reproduces the rated pressures of the Copper Development Association's tables (mechanical/P-235). The standard itself was not read. Tolerances are not tabulated here."
+        },
+        {
+          "title": "Birmingham Wire Gauge (BWG) and Imperial Standard Wire Gauge (SWG) thicknesses, as tabulated in the open-source fluids library (fluids.piping, MIT licence) and by The Engineering ToolBox ('BWG - Birmingham Wire Gauge', 'SWG - Standard Wire Gauge')",
+          "license_status": "public_domain",
+          "url": "https://www.engineeringtoolbox.com/BWG-wire-gage-d_508.html",
+          "note": "Gauges 1 to 36 of both systems were compared between the two tabulations on 2026-12-15. BWG agrees throughout. SWG agrees except gauge 28 (0.0149 in in fluids, 0.0148 in on the Engineering ToolBox); 0.0148 in, the value of the British legal definition, is used."
+        }
+      ],
+      "related": [
+        "mechanical/P-235",
+        "mechanical/P-101",
+        "mechanical/P-105"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/P-120.yaml"
+      },
+      "name_zh": "铜水管（ASTM B88 K、L、M 型）与管壁线规（BWG、SWG）",
+      "keywords": [
+        "copper tube dimensions",
+        "ASTM B88",
+        "Type K L M copper",
+        "BWG",
+        "Birmingham wire gauge",
+        "SWG",
+        "tube wall gauge",
+        "instrument tubing wall",
+        "铜管尺寸",
+        "铜管壁厚",
+        "线规",
+        "仪表管壁厚"
+      ],
+      "group": "pipe-data",
+      "slug": "p-120-copper-tube-gauges",
+      "guidance": "Use this to look up the diameter and wall of copper water tube Types K, L and M, or the wall thickness behind a BWG or SWG gauge number on an instrument or heat exchanger tube. The result feeds flow and pressure calculations.",
+      "updated": "2026-12-15T23:44:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 142,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/142"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-120-V3"
+    },
+    {
       "id": "mechanical/P-121",
       "name": "Plastic pipe SDR, pipe series and pressure rating",
       "version": "1.0.0",
@@ -26015,6 +26218,482 @@
         }
       ],
       "featured_case": "P-233-V1"
+    },
+    {
+      "id": "mechanical/P-234",
+      "name": "Pressure rating of polyethylene pipe with temperature and fluid derating (PPI)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Static pressure rating of outside-diameter controlled plastic pipe in the North American system: PR = 2·HDS·F_T·A_F/(DR − 1), with the hydrostatic design stress HDS of PE 2708, PE 3608 or PE 4710, the temperature design factor F_T looked up for the service temperature (up to 60 °C) and the environmental application factor A_F for the fluid.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Minimum wall thickness of the pipe; DR = D/t.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "material",
+          "description": "Pipe compound: pe2708, pe3608 or pe4710 (HDS 800, 800 and 1000 psi at 73 °F).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "pe2708",
+            "pe3608",
+            "pe4710"
+          ]
+        },
+        {
+          "name": "temperature",
+          "description": "Service temperature, for the polyethylene temperature factor (1.0 up to 27 °C, 0.5 at 60 °C, the maximum). Not needed when temperature_factor is given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "degC",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "environment_factor",
+          "description": "Environmental application factor A_F: 1.0 for water, aqueous solutions, sewage and non-reactive gases; 0.5 for liquid hydrocarbons, wet gas and multiphase oilfield fluids. No default; regulated gas distribution has its own design factors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_F",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "A_{F}"
+        },
+        {
+          "name": "hydrostatic_design_stress",
+          "description": "HDS at 23 °C (73 °F) to use instead of the built-in value of the compound. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "HDS",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\mathrm{HDS}"
+        },
+        {
+          "name": "temperature_factor",
+          "description": "Temperature design factor F_T to use instead of the built-in table (for example the AWWA M55 values). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_T",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "F_{T}"
+        },
+        {
+          "name": "design_pressure",
+          "description": "Design gauge pressure to compare with the rating. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "bar"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure_rating",
+          "description": "Pressure rating for continuous static pressure.",
+          "unit": "bar",
+          "symbol": "PR",
+          "symbol_latex": "\\mathrm{PR}"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Design pressure over rating; only with a design pressure.",
+          "unit": "1"
+        },
+        {
+          "name": "dimension_ratio",
+          "description": "DR = D/t.",
+          "unit": "1",
+          "symbol": "DR",
+          "symbol_latex": "\\mathrm{DR}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "design_stress",
+          "description": "Hydrostatic design stress at 23 °C.",
+          "unit": "MPa",
+          "symbol": "HDS",
+          "symbol_latex": "\\mathrm{HDS}"
+        },
+        {
+          "name": "temperature_factor_used",
+          "description": "Temperature design factor.",
+          "unit": "1",
+          "symbol": "F_T",
+          "symbol_latex": "F_{T}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "DR = D/t",
+          "latex": "DR = \\frac{D}{t}"
+        },
+        {
+          "text": "PR = 2·HDS·F_T·A_F/(DR − 1)",
+          "latex": "PR = \\frac{2\\, HDS\\, F_T\\, A_F}{DR - 1}"
+        }
+      ],
+      "assumptions": [
+        "Thin-wall hoop stress on the mean diameter, which is what 2/(DR − 1) expresses; identical to P = 2·S·t/(D − t).",
+        "Polyethylene temperature factors: 1.00 up to 80 °F, 0.90 at 90, 0.78 at 100, 0.75 at 110, 0.63 at 120, 0.60 at 130, 0.50 at 140 °F, interpolated linearly."
+      ],
+      "limitations": [
+        "Continuous static pressure only. Surge allowances (recurring and occasional), vacuum and external load are separate checks.",
+        "Fittings, flanges and valves may have lower ratings than the pipe.",
+        "Other thermoplastics and reinforced thermosetting resin (fibreglass) pipe: use mechanical/P-233 with the hydrostatic design basis, design factor and temperature factor of the product. The allowable stress tables of ASME B31.3 Appendix B are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Plastics Pipe Institute, Handbook of Polyethylene Pipe, 2nd edition, chapter 6 'Design of PE Piping Systems', equations 1-1 and 1-2 and Tables 1-1 and 1-2",
+          "license_status": "method_cited",
+          "url": "https://conduitcalc.plasticpipe.org/pdf/chapter06.pdf",
+          "note": "PR = 2·HDS·F_T·A_F/(DR − 1) for outside-diameter controlled pipe; HDS at 73 °F of 800 psi for PE 2708, PE 3608, PE 3708 and PE 4608 and 1000 psi for PE 3710 and PE 4710; maximum temperature for pressure service 140 °F; environmental application factor 1.0 for water, aqueous solutions and non-reactive gases and 0.5 for solvating or permeating hydrocarbons at 2 % or more. Read on 2026-12-15 and restated in our own words."
+        },
+        {
+          "title": "Chevron Phillips Chemical (Performance Pipe), Technical Note PP 816-TN, 'PE3608 & PE4710 Materials Designation Codes and Pipe Pressure Ratings'",
+          "license_status": "method_cited",
+          "url": "https://www.cpchem.com/sites/default/files/2020-04/PP816-TN%20PE3608%20PE4710%20Designation%20Code%20and%20Pressure%20Rating.pdf",
+          "note": "Gives the same equation (after ASTM F714 Appendix X5), the temperature design factors used here (1.00 up to 80 °F, 0.90 at 90, 0.78 at 100, 0.75 at 110, 0.63 at 120, 0.60 at 130, 0.50 at 140 °F, straight-line interpolation between them) and ratings for water at 80 °F, for example DR 11: 160 psi for PE3608 and 200 psi for PE4710, DR 17: 100 and 125 psi. Read on 2026-12-15; the calculation reproduces the table. The note mentions that AWWA M55 uses slightly different factors (0.9 up to 90 °F, 0.8 up to 100 °F)."
+        }
+      ],
+      "related": [
+        "mechanical/P-233",
+        "mechanical/P-121"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-234.yaml"
+      },
+      "name_zh": "聚乙烯管压力等级（含温度与介质折减，PPI 方法）",
+      "keywords": [
+        "HDPE pressure rating",
+        "PE4710 pressure class",
+        "hydrostatic design stress",
+        "HDS",
+        "dimension ratio DR",
+        "plastic pipe pressure rating",
+        "temperature derating polyethylene",
+        "塑料管许用压力",
+        "聚乙烯管压力等级",
+        "聚乙烯管温度折减",
+        "非金属管道"
+      ],
+      "group": "pressure-design",
+      "slug": "p-234-pe-pipe-pressure-rating",
+      "guidance": "Use this to rate polyethylene pressure pipe (PE 2708, PE 3608, PE 4710) at its service temperature and for its fluid, in the North American DR and HDS system. For other plastics, or the ISO system with MRS, use mechanical/P-233.",
+      "updated": "2026-12-15T23:44:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 142,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/142"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-234-V3"
+    },
+    {
+      "id": "mechanical/P-235",
+      "name": "Rated internal working pressure of copper tube",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Rated internal pressure of copper tube by the formula the Copper Development Association uses for its tables, P = 2·S·t_min/(D_max − 0.8·t_min), with the allowable stress of annealed or drawn copper at the service temperature (37.8 to 204 °C) and the minimum wall and maximum diameter from the tolerances.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Nominal wall thickness (mechanical/P-120 gives it for Types K, L and M).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "wall_tolerance",
+          "description": "Minus tolerance on the wall, from the tube standard; t_min = t − tolerance. No default. ASTM B88 allows about a tenth of the wall (0.005 in on 0.049 in, 0.008 in on 0.083 in). Give 0 only if the thickness entered is already the minimum.",
+          "kind": "quantity",
+          "required": true,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "diameter_tolerance",
+          "description": "Plus tolerance on the outside diameter; D_max = D + tolerance.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "the diameter tolerance of tube is a few hundredths of a millimetre and changes the rating by well under 1 %",
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "temper",
+          "description": "annealed (soft, coils) or drawn (hard, straight lengths).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "annealed",
+            "drawn"
+          ]
+        },
+        {
+          "name": "joint",
+          "description": "soldered_or_mechanical, or brazed_or_welded. Brazing and welding anneal drawn tube at the joint, which then takes the annealed rating. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "soldered_or_mechanical",
+            "brazed_or_welded"
+          ]
+        },
+        {
+          "name": "temperature",
+          "description": "Service temperature. Up to 37.8 °C (100 °F) the 100 °F stress applies; the table ends at 204 °C (400 °F).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress to use instead of the tabulated value, for another alloy or code. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "design_pressure",
+          "description": "Design gauge pressure to compare with the rating. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rated_pressure",
+          "description": "Rated internal working gauge pressure of the tube.",
+          "unit": "MPa",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Design pressure over rated pressure; only with a design pressure.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "allowable_stress_used",
+          "description": "Allowable stress at the service temperature.",
+          "unit": "MPa",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "minimum_wall",
+          "description": "t_min = t − wall tolerance.",
+          "unit": "mm",
+          "symbol": "t_min",
+          "symbol_latex": "t_{\\min}"
+        },
+        {
+          "name": "maximum_diameter",
+          "description": "D_max = D + diameter tolerance.",
+          "unit": "mm",
+          "symbol": "D_max",
+          "symbol_latex": "D_{\\max}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P = 2·S·t_min/(D_max − 0.8·t_min)",
+          "latex": "P = \\frac{2 S\\, t_{min}}{D_{max} - 0.8\\, t_{min}}"
+        },
+        {
+          "text": "t_min = t − tolerance, D_max = D + tolerance",
+          "latex": "t_{min} = t - \\text{tolerance}, \\quad D_{max} = D + \\text{tolerance}"
+        }
+      ],
+      "assumptions": [
+        "Allowable stress in psi at 100, 150, 200, 250, 300, 350, 400 °F: annealed 6000, 5100, 4900, 4800, 4700, 4000, 3000; drawn 10300, 10300, 10300, 10300, 10000, 9700, 9400. Linear interpolation between them; the 100 °F value below 100 °F.",
+        "No corrosion, threading or grooving allowance (C = 0 in the ASME B31 formula).",
+        "Drawn tube with brazed or welded joints takes the annealed stress."
+      ],
+      "limitations": [
+        "Rating of the tube only: solder joints (which depend on the solder alloy and temperature), fittings and valves have their own, often lower, ratings.",
+        "The tabulated stresses are for copper water tube (UNS C12200); other copper alloys need their own allowable stress.",
+        "Internal pressure only; no external pressure, bending or fatigue check."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Copper Development Association, The Copper Tube Handbook: 'Pressure Ratings and Burst Strength' and Tables 14.3a to 14.3c, rated internal working pressures of Types K, L and M tube",
+          "license_status": "method_cited",
+          "url": "https://copper.org/applications/plumbing/cth/technical-data/tables/cth_table3a.php",
+          "note": "The formula P = 2·S·t_min/(D_max − 0.8·t_min) (the ASME B31 formula with no allowance) and the allowable stresses printed in the heading of Table 14.3a were read on 2026-12-15: annealed 6000, 5100, 4900, 4800, 4700, 4000, 3000 psi and drawn 10300, 10300, 10300, 10300, 10000, 9700, 9400 psi at 100, 150, 200, 250, 300, 350, 400 °F. With the ASTM B88 tolerances given by the Engineering ToolBox the calculation reproduces the table: 1/2 in Type K 891 psi annealed and 1534 psi drawn at 100 °F, 2 in Type K 435 psi annealed at 100 °F and 726 psi drawn at 300 °F. The handbook says drawn tube joined by brazing or welding takes the annealed rating. ASTM B88 and ASME B31 were not read."
+        }
+      ],
+      "related": [
+        "mechanical/P-120",
+        "mechanical/P-201",
+        "mechanical/P-208"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/P-235.yaml"
+      },
+      "name_zh": "铜管额定内压",
+      "keywords": [
+        "copper tube pressure rating",
+        "copper pipe working pressure",
+        "Type K L M pressure",
+        "Copper Tube Handbook",
+        "annealed drawn copper allowable stress",
+        "ASTM B88 pressure",
+        "铜管许用压力",
+        "铜管工作压力",
+        "铜管耐压"
+      ],
+      "group": "pressure-design",
+      "slug": "p-235-copper-tube-pressure",
+      "guidance": "Use this for the pressure a copper tube can carry at its service temperature, for annealed or drawn temper and with the wall tolerance taken off. Check the joints and fittings separately; they often govern.",
+      "updated": "2026-12-15T23:44:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 142,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/142"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-235-V5"
     },
     {
       "id": "mechanical/P-236",
@@ -65138,7 +65817,7 @@
       "group": "pressure-relief",
       "slug": "p-920-vent-noise",
       "guidance": "Use this to estimate how loud a relief vent or flare tip is at a given distance while it discharges. Enter the relieving flow, the pressure upstream of the device and the speed of sound in the gas. Compare the result with the noise limit for the area.",
-      "updated": "2026-12-15T23:21:58+00:00",
+      "updated": "2026-12-15T23:29:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
