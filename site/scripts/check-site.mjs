@@ -45,8 +45,13 @@ const sitemap = read('dist/sitemap-0.xml');
 for (const c of open) if (!sitemap.includes(`/${c.slug}/</loc><lastmod>`)) problems.push(`${c.id}: not in the sitemap with a lastmod`);
 
 // Change history: every recorded change must be on the calculation's page and in the changelog, with its references.
-const changelog = existsSync(new URL('dist/changelog/index.html', root)) ? read('dist/changelog/index.html') : '';
-if (!changelog) problems.push('no page at dist/changelog/index.html');
+// The newest days are on /changelog/, every day is on its month page; together they must hold every reference.
+if (!existsSync(new URL('dist/changelog/index.html', root))) problems.push('no page at dist/changelog/index.html');
+const changelogMonths = readdirSync(new URL('dist/changelog/', root)).filter((d) => /^\d{4}-\d{2}$/.test(d));
+const changelog = changelogMonths.map((m) => read(`dist/changelog/${m}/index.html`)).join('\n');
+for (const c of catalog.calculations) for (const ch of c.changes ?? []) {
+  if (!changelogMonths.includes(ch.date.slice(0, 7))) problems.push(`${c.id}: no changelog page for ${ch.date.slice(0, 7)}`);
+}
 for (const c of catalog.calculations) {
   const file = `dist/calculations/${c.id.split('/')[0]}/${c.slug}/index.html`;
   const html = existsSync(new URL(file, root)) ? read(file) : '';
