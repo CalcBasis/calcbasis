@@ -71,6 +71,21 @@ GROUPS = {
 
 # Symbols whose plain-text form does not follow the base_subscript pattern.
 SYMBOLS = {
+    "log C_0": r"\log C_0",
+    "s_{log N}": r"s_{\log N}",
+    "log C_d": r"\log C_d",
+    "S_{2e6}": r"S_{2\cdot 10^6}",
+    "S_{1e7}": r"S_{10^7}",
+    "S_k": r"S_k",
+    "N_k": r"N_k",
+    "log a_1": r"\log a_1",
+    "log a_2": r"\log a_2",
+    "[Δσ]_{2e6}": r"[\Delta\sigma]_{2\times 10^6}",
+    "[Δσ]_{5e6}": r"[\Delta\sigma]_{5\times 10^6}",
+    "[Δσ_L]_{1e8}": r"[\Delta\sigma_L]_{1\times 10^8}",
+    "[Δσ]": r"[\Delta\sigma]",
+    "γ_t[Δσ]": r"\gamma_t [\Delta\sigma]",
+    "γ_t": r"\gamma_t",
     "As": r"A_s",
     "ds": r"d_s",
     "Le": r"L_e",
@@ -1675,6 +1690,50 @@ PIPING = {
             r"R_{nwl} = 0.60\, F_{EXX}\, A_{wel}, \quad R_{nwt} = 0.60\, F_{EXX}\, A_{wet}",
             r"R_n = \max\left(R_{nwl} + R_{nwt},\ 0.85\, R_{nwl} + 1.5\, R_{nwt}\right)",
             r"\text{LRFD: } \phi R_n,\ \phi = 0.75; \quad \text{ASD: } R_n / \Omega,\ \Omega = 2.00",
+        ],
+    },
+    "mechanical/W-604": {
+        "group": "welds",
+        "slug": "w-604-bs7608-sn-curves",
+        "guidance": (
+            "Use this to get the S-N curve of a BS 7608 weld class and the design stress range at a number of "
+            "cycles before a BS 7608 fatigue check (mechanical/W-600). Classes C, D and E were compared with "
+            "public sources; the calculation warns for the others."
+        ),
+        "formulas_latex": [
+            r"\log C_d = \log C_0 - d\, s_{\log N}",
+            r"N \le 10^7: \quad S = \left(\frac{C_d}{N}\right)^{1/m}",
+            r"N > 10^7: \quad S = S_{10^7} \left(\frac{10^7}{N}\right)^{1/(m+2)}",
+        ],
+    },
+    "mechanical/W-605": {
+        "group": "welds",
+        "slug": "w-605-dnv-sn-curves",
+        "guidance": (
+            "Use this to get the constants of a DNV-RP-C203 S-N curve for an offshore fatigue check "
+            "(mechanical/W-601): in air, in seawater with cathodic protection, or for free corrosion. B1, C1, D "
+            "and W3 were compared with public sources; the calculation warns for the others."
+        ),
+        "formulas_latex": [
+            r"N \le N_k: \quad \log N = \log a_1 - m_1 \log S",
+            r"N > N_k: \quad \log N = \log a_2 - m_2 \log S, \quad m_2 = 5",
+            r"\text{free corrosion: } \log N = \log a - 3 \log S",
+            r"f_t = \left(\frac{t}{25}\right)^{k}, \quad t > 25\ \mathrm{mm}",
+        ],
+    },
+    "mechanical/W-606": {
+        "group": "welds",
+        "slug": "w-606-gb50017-fatigue-parameters",
+        "guidance": (
+            "Use this to get the fatigue parameters of a GB 50017 detail category (Z1 to Z14, J1 to J3) and the "
+            "allowable stress range at a number of cycles, with the thickness factor. All values were compared "
+            "with a public scan of the standard. The full fatigue check is mechanical/W-602."
+        ),
+        "formulas_latex": [
+            r"[\Delta\sigma] = \left(\frac{C}{n}\right)^{1/\beta}, \quad n \le 5\times 10^6",
+            r"[\Delta\sigma] = \left(\frac{[\Delta\sigma]_{5\times 10^6}^2\, C}{n}\right)^{1/(\beta+2)}, \quad 5\times 10^6 < n \le 10^8",
+            r"[\Delta\sigma] = [\Delta\sigma_L]_{1\times 10^8}, \quad n > 10^8",
+            r"\gamma_t = \left(\frac{25}{t}\right)^{0.25} \ \text{or} \ \left(\frac{30}{d}\right)^{0.25}",
         ],
     },
     "mechanical/W-700": {

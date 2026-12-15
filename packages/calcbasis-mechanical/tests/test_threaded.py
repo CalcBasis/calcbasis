@@ -260,6 +260,9 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/W-26",
         "mechanical/W-27",
         "mechanical/W-400",
+        "mechanical/W-604",
+        "mechanical/W-605",
+        "mechanical/W-606",
         "mechanical/W-700",
         "mechanical/W-800",
     ]

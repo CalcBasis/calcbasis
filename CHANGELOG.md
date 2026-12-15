@@ -275,6 +275,9 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/W-601` 1.0.0 · added · First release.
 - `mechanical/W-602` 1.0.0 · added · First release.
 - `mechanical/W-603` 1.0.0 · added · First release.
+- `mechanical/W-604` 1.0.0 · added · First release.
+- `mechanical/W-605` 1.0.0 · added · First release.
+- `mechanical/W-606` 1.0.0 · added · First release.
 - `mechanical/W-660` 1.0.0 · added · First release.
 - `mechanical/W-700` 1.0.0 · added · First release. ([#111](https://github.com/CalcBasis/calcbasis/pull/111))
 - `mechanical/W-800` 1.0.0 · added · First release. ([#111](https://github.com/CalcBasis/calcbasis/pull/111))
