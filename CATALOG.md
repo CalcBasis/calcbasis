@@ -16541,7 +16541,7 @@ Related: `mechanical/W-600`, `mechanical/W-23`, `mechanical/W-605`, `mechanical/
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#112](https://github.com/CalcBasis/calcbasis/pull/112))
 
 ## mechanical/W-605
 
@@ -16606,7 +16606,7 @@ Related: `mechanical/W-601`, `mechanical/W-23`, `mechanical/W-604`, `mechanical/
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#112](https://github.com/CalcBasis/calcbasis/pull/112))
 
 ## mechanical/W-606
 
@@ -16667,7 +16667,7 @@ Related: `mechanical/W-602`, `mechanical/W-16`, `mechanical/W-24`, `mechanical/W
 
 **History**
 
-- 2026-12-15 · 1.0.0 · added · First release.
+- 2026-12-15 · 1.0.0 · added · First release. ([#112](https://github.com/CalcBasis/calcbasis/pull/112))
 
 ## mechanical/W-660
 
