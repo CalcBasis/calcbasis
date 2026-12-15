@@ -584,6 +584,23 @@ CALCULATIONS = {
             r"P_{tb} = P_{p,max} + n \phi P_{tL}",
         ],
     },
+    "mechanical/B-54": {
+        "group": "bolted-joints",
+        "slug": "b-54-power-screw-torque",
+        "guidance": (
+            "Use this for a screw that moves a load rather than clamps a joint: a lead screw, screw jack, press or "
+            "clamp spindle with square, Acme or trapezoidal thread. It gives the torque to raise and to lower "
+            "the load, the efficiency, and whether the screw holds the load by itself. For tightening a "
+            "fastener to a preload use mechanical/B-02-long."
+        ),
+        "formulas_latex": [
+            r"T_R = \frac{F d_m}{2} \cdot \frac{l + \pi \mu d_m \sec\alpha}{\pi d_m - \mu l \sec\alpha} + T_c",
+            r"T_L = \frac{F d_m}{2} \cdot \frac{\pi \mu d_m \sec\alpha - l}{\pi d_m + \mu l \sec\alpha} + T_c",
+            r"T_c = \frac{F \mu_c d_c}{2}",
+            r"e = \frac{F\, l}{2 \pi T_R}",
+            r"\text{self-locking: } \pi \mu d_m \sec\alpha > l",
+        ],
+    },
     "mechanical/W-01": {
         "group": "welds",
         "slug": "w-01-fillet-weld-throat",
@@ -898,6 +915,22 @@ CALCULATIONS = {
             r"\text{required fraction} = \frac{q}{n\, r}",
             r"p_{max} = \frac{l\, n\, r}{q}",
             r"\text{utilization} = \frac{q\, p}{n\, r\, l}",
+        ],
+    },
+    "mechanical/W-22": {
+        "group": "welds",
+        "slug": "w-22-welding-time-cost",
+        "guidance": (
+            "Use this to estimate how long a weld takes and what it costs: give the weld metal mass from "
+            "mechanical/W-15, the deposition rate and operating factor of the process, and the prices of labour, "
+            "filler and gas. Use it to compare weld sizes, joint preparations or processes. The rates are yours "
+            "to supply; typical values vary widely between shops."
+        ),
+        "formulas_latex": [
+            r"t_{arc} = \frac{m}{D}, \quad t_{total} = \frac{t_{arc}}{OF}",
+            r"m_{filler} = \frac{m}{\eta}",
+            r"\text{cost} = t_{total} \cdot \text{labour rate} + m_{filler} \cdot \text{filler price} + "
+            r"\text{gas flow} \cdot t_{arc} \cdot \text{gas price}",
         ],
     },
     "mechanical/W-30": {

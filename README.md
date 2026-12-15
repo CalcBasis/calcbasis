@@ -59,6 +59,7 @@ cases, but have not yet been reviewed by an independent engineer.
 | `mechanical/B-51` | Friction coefficients and nut factor from a torque/clamp-force test |
 | `mechanical/B-52` | Maximum and minimum preload from a torque specification (NASA-STD-5020) |
 | `mechanical/B-53` | Bolt margins of safety: tension, yield, separation, shear, interaction (NASA-STD-5020) |
+| `mechanical/B-54` | Power screw: torque to raise and lower, efficiency, self-locking |
 | `mechanical/W-01` | Fillet weld throat thickness and effective area |
 | `mechanical/W-02` | Weld group properties (welds treated as lines) |
 | `mechanical/W-03` | Combined stress in a fillet weld group |
@@ -78,6 +79,7 @@ cases, but have not yet been reviewed by an independent engineer.
 | `mechanical/W-19` | Fillet weld in a skewed T-joint: throat from leg and dihedral angle |
 | `mechanical/W-20` | Plug and slot welds: shear strength (AISC 360) |
 | `mechanical/W-21` | Intermittent fillet weld: segment pitch |
+| `mechanical/W-22` | Welding time and cost from weld metal mass |
 
 Inputs, outputs, limits, sources and verification cases of every calculation are in the
 [capability catalog](CATALOG.md) ([`catalog.json`](catalog.json) for programs). The catalog also lists the

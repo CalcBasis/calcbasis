@@ -17,7 +17,7 @@
     }
   },
   "counts": {
-    "available": 46,
+    "available": 48,
     "hosted": 13,
     "planned": 0
   },
@@ -6823,6 +6823,240 @@
       "featured_case": "B-53-V1"
     },
     {
+      "id": "mechanical/B-54",
+      "name": "Power screw: torque, efficiency and self-locking",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Torque to raise and to lower a load with a power screw (lead screw, screw jack, clamp spindle) with square, Acme or trapezoidal thread, including collar friction, and the efficiency. Tells whether the screw is self-locking, that is whether the load stays up without a brake. Uses the inclined-plane model of the thread at its mean diameter.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "load",
+          "description": "Axial load on the screw.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "mean_diameter",
+          "description": "Mean (pitch) diameter of the thread: major diameter minus half the pitch for square, Acme and trapezoidal threads.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{m}"
+        },
+        {
+          "name": "lead",
+          "description": "Axial advance per turn: the pitch times the number of thread starts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "flank_angle",
+          "description": "Half of the thread angle, measured in the axial plane: 0° for a square thread, 14.5° for Acme, 15° for ISO trapezoidal. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "thread_friction",
+          "description": "Friction coefficient between screw and nut. No default: it depends on materials and lubrication (about 0.08 to 0.20 for lubricated steel on bronze or steel).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 0.5,
+            "unit": "1",
+            "reason": "Sliding friction of lubricated or dry metal pairs."
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "collar_friction",
+          "description": "Friction coefficient at the thrust collar.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Rolling thrust bearing, whose friction is negligible.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_{c}"
+        },
+        {
+          "name": "collar_diameter",
+          "description": "Mean diameter of the thrust collar.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No collar friction.",
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{c}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "torque_raise",
+          "description": "Torque to move the load against the force.",
+          "unit": "N*m",
+          "symbol": "T_R",
+          "symbol_latex": "T_{R}"
+        },
+        {
+          "name": "torque_lower",
+          "description": "Torque to move the load with the force; negative if it lowers itself.",
+          "unit": "N*m",
+          "symbol": "T_L",
+          "symbol_latex": "T_{L}"
+        },
+        {
+          "name": "efficiency",
+          "description": "Work on the load over work put in, when raising.",
+          "unit": "1",
+          "symbol": "e",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "self_locking_ratio",
+          "description": "μ · π · d_m / (l · cos α): above 1 the thread holds the load without collar friction.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "lead_angle",
+          "description": "Lead angle at the mean diameter.",
+          "unit": "deg",
+          "symbol": "λ",
+          "symbol_latex": "λ"
+        },
+        {
+          "name": "thread_torque_raise",
+          "description": "Thread part of the raising torque.",
+          "unit": "N*m"
+        },
+        {
+          "name": "collar_torque",
+          "description": "Collar friction torque.",
+          "unit": "N*m",
+          "symbol": "T_c",
+          "symbol_latex": "T_{c}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "T_R = (F · d_m / 2) · (l + π · μ · d_m · sec α) / (π · d_m − μ · l · sec α) + T_c",
+          "latex": "T_R = \\frac{F d_m}{2} \\cdot \\frac{l + \\pi \\mu d_m \\sec\\alpha}{\\pi d_m - \\mu l \\sec\\alpha} + T_c"
+        },
+        {
+          "text": "T_L = (F · d_m / 2) · (π · μ · d_m · sec α − l) / (π · d_m + μ · l · sec α) + T_c",
+          "latex": "T_L = \\frac{F d_m}{2} \\cdot \\frac{\\pi \\mu d_m \\sec\\alpha - l}{\\pi d_m + \\mu l \\sec\\alpha} + T_c"
+        },
+        {
+          "text": "T_c = F · μ_c · d_c / 2",
+          "latex": "T_c = \\frac{F \\mu_c d_c}{2}"
+        },
+        {
+          "text": "e = F · l / (2π · T_R)",
+          "latex": "e = \\frac{F\\, l}{2 \\pi T_R}"
+        },
+        {
+          "text": "self-locking: π · μ · d_m · sec α > l",
+          "latex": "\\text{self-locking: } \\pi \\mu d_m \\sec\\alpha > l"
+        }
+      ],
+      "assumptions": [
+        "The thread is an inclined plane wrapped around the mean diameter; the load is spread evenly over the engaged threads.",
+        "The lead angle is small, so the flank angle in the axial plane is used for the normal force.",
+        "Static or slow motion: one friction coefficient for raising and lowering."
+      ],
+      "limitations": [
+        "Stresses in the screw and nut threads, buckling of the screw and wear (bearing pressure) are not checked.",
+        "Not for ball screws, whose friction is rolling.",
+        "For fastener threads tightened to a preload use mechanical/B-02-long."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Standard machine-design theory of preloaded bolted joints (for example Shigley's Mechanical Engineering Design, chapter on screws and fasteners)",
+          "license_status": "method_cited",
+          "note": "Textbook method, restated in our own words."
+        }
+      ],
+      "related": [
+        "mechanical/B-02-long",
+        "mechanical/B-51",
+        "mechanical/B-07"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/B-54.yaml"
+      },
+      "group": "bolted-joints",
+      "slug": "b-54-power-screw-torque",
+      "guidance": "Use this for a screw that moves a load rather than clamps a joint: a lead screw, screw jack, press or clamp spindle with square, Acme or trapezoidal thread. It gives the torque to raise and to lower the load, the efficiency, and whether the screw holds the load by itself. For tightening a fastener to a preload use mechanical/B-02-long.",
+      "updated": "2026-12-15T05:21:37+00:00",
+      "featured_case": "B-54-V1"
+    },
+    {
       "id": "mechanical/W-01",
       "name": "Fillet weld throat thickness and effective area",
       "version": "1.0.0",
@@ -10792,7 +11026,7 @@
       "group": "welds",
       "slug": "w-19-skewed-fillet-throat",
       "guidance": "Use this when the two plates of a T-joint do not meet at 90°: it gives the effective throat of the fillet weld on the obtuse or the acute side from its leg size, or the leg needed for a required throat. Put the throat into a strength check such as mechanical/W-04 or W-11. For a square joint use mechanical/W-01.",
-      "updated": "2026-12-15T05:17:25+00:00",
+      "updated": "2026-12-15T05:19:15+00:00",
       "featured_case": "W-19-V2"
     },
     {
@@ -10995,7 +11229,7 @@
       "group": "welds",
       "slug": "w-20-plug-slot-weld",
       "guidance": "Use this for the shear strength of plug welds or slot welds in a lap joint under AISC 360, in LRFD or ASD. It takes the hole diameter or the slot size and the filler metal strength. These welds carry shear only, and the size and spacing rules of the specification still have to be checked by hand.",
-      "updated": "2026-12-15T05:17:25+00:00",
+      "updated": "2026-12-15T05:19:15+00:00",
       "featured_case": "W-20-V1"
     },
     {
@@ -11192,8 +11426,231 @@
       "group": "welds",
       "slug": "w-21-intermittent-fillet-pitch",
       "guidance": "Use this to lay out intermittent (stitch) fillet welds: it gives the largest spacing of the segments that still carries the force per unit length, or the utilization of a spacing you chose. Take the force from mechanical/W-18 or the joint loads and the strength per unit length from W-10, W-11 or W-16. Avoid intermittent welds under fatigue loading.",
-      "updated": "2026-12-15T05:17:25+00:00",
+      "updated": "2026-12-15T05:19:15+00:00",
       "featured_case": "W-21-V1"
+    },
+    {
+      "id": "mechanical/W-22",
+      "name": "Welding time and cost",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Arc time, total working time, filler consumption and cost of a weld from the mass of weld metal to deposit (mechanical/W-15), the deposition rate of the process, the operating factor (share of the time the arc burns), and the prices of labour, filler and shielding gas. Shows why labour usually dominates and why over-welding is expensive: doubling a fillet leg quadruples the weld metal.",
+      "review_status": "pending_engineering_review",
+      "inputs": [
+        {
+          "name": "deposited_mass",
+          "description": "Mass of weld metal in the joint, from mechanical/W-15.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "deposition_rate",
+          "description": "Weld metal deposited per hour of arc time. No default: it depends on process, wire or electrode size and current (about 1 to 2 kg/h for manual stick welding, several kg/h for wire processes).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "operating_factor",
+          "description": "Share of the working time during which the arc burns. No default: roughly 0.2 to 0.3 for manual welding, 0.3 to 0.5 for semi-automatic and more for mechanised welding.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "OF",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{OF}"
+        },
+        {
+          "name": "deposition_efficiency",
+          "description": "Share of the filler that ends up in the weld. No default: roughly 0.6 for stick electrodes, 0.85 for flux-cored wire and 0.95 for solid wire.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "η"
+        },
+        {
+          "name": "labor_rate",
+          "description": "Cost of one hour of welder time including overhead, in any currency.",
+          "kind": "quantity",
+          "required": true,
+          "unit": "1/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/h"
+          }
+        },
+        {
+          "name": "filler_price",
+          "description": "Price of the filler per kilogram, in the same currency.",
+          "kind": "quantity",
+          "required": true,
+          "unit": "1/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/kg"
+          }
+        },
+        {
+          "name": "gas_flow",
+          "description": "Shielding gas flow while the arc burns. Optional, with gas_price.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "l/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "l/min"
+          }
+        },
+        {
+          "name": "gas_price",
+          "description": "Price of the shielding gas per cubic metre. Optional, with gas_flow.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "1/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/m**3"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "total_cost",
+          "description": "Labour, filler and gas together, in the currency of the prices.",
+          "unit": "1"
+        },
+        {
+          "name": "total_time",
+          "description": "Working time including everything between arcs.",
+          "unit": "h"
+        },
+        {
+          "name": "arc_time",
+          "description": "Time the arc burns.",
+          "unit": "h"
+        },
+        {
+          "name": "filler_mass",
+          "description": "Filler to buy.",
+          "unit": "kg"
+        },
+        {
+          "name": "labor_cost",
+          "description": "Labour and overhead.",
+          "unit": "1"
+        },
+        {
+          "name": "filler_cost",
+          "description": "Filler metal.",
+          "unit": "1"
+        },
+        {
+          "name": "gas_cost",
+          "description": "Shielding gas (when given).",
+          "unit": "1"
+        },
+        {
+          "name": "cost_per_deposited_mass",
+          "description": "total_cost / deposited_mass.",
+          "unit": "1/kg"
+        },
+        {
+          "name": "labor_share",
+          "description": "labor_cost / total_cost.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "gas_volume",
+          "description": "Shielding gas used (when given).",
+          "unit": "m**3"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "arc time = m / D,   total time = arc time / OF",
+          "latex": "t_{arc} = \\frac{m}{D}, \\quad t_{total} = \\frac{t_{arc}}{OF}"
+        },
+        {
+          "text": "filler = m / η",
+          "latex": "m_{filler} = \\frac{m}{\\eta}"
+        },
+        {
+          "text": "cost = total time · labour rate + filler · filler price + gas flow · arc time · gas price",
+          "latex": "\\text{cost} = t_{total} \\cdot \\text{labour rate} + m_{filler} \\cdot \\text{filler price} + \\text{gas flow} \\cdot t_{arc} \\cdot \\text{gas price}"
+        }
+      ],
+      "assumptions": [
+        "One process with one deposition rate for the whole weld.",
+        "The operating factor covers fit-up, slag removal, repositioning and breaks."
+      ],
+      "limitations": [
+        "Electric power, flux, backing, preheating, inspection and repair are not included.",
+        "The rates are inputs; typical values vary widely between shops."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Standard welding cost estimation from deposition rate, operating factor and deposition efficiency (for example The Procedure Handbook of Arc Welding, Lincoln Electric, section on welding costs)",
+          "license_status": "method_cited",
+          "note": "Textbook method, restated in our own words. No rate or efficiency tables are reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/W-15",
+        "mechanical/W-14",
+        "mechanical/W-21"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/W-22.yaml"
+      },
+      "group": "welds",
+      "slug": "w-22-welding-time-cost",
+      "guidance": "Use this to estimate how long a weld takes and what it costs: give the weld metal mass from mechanical/W-15, the deposition rate and operating factor of the process, and the prices of labour, filler and gas. Use it to compare weld sizes, joint preparations or processes. The rates are yours to supply; typical values vary widely between shops.",
+      "updated": "2026-12-15T05:21:37+00:00",
+      "featured_case": "W-22-V1"
     },
     {
       "id": "mechanical/W-30",
