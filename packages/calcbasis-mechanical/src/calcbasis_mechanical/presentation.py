@@ -514,6 +514,38 @@ CALCULATIONS = {
             "Use this for the ultimate strength of a bolt group loaded in its plane by an eccentric force, as in structural steel design: it returns the coefficient C of the instantaneous-centre method. It is part of the hosted service. For the elastic bolt forces, slip-critical joints, fatigue or out-of-plane moments use mechanical/B-09."
         ),
     },
+    "mechanical/B-50": {
+        "group": "bolted-joints",
+        "slug": "b-50-preload-from-elongation",
+        "guidance": (
+            "Use this when preload is controlled or checked by measuring how much the bolt stretches: it turns a "
+            "measured elongation into preload, or a target preload into the elongation to tighten to. Friction "
+            "does not enter, so it is far more accurate than torque. It needs the shank and thread lengths inside "
+            "the grip and holds only while the bolt is elastic."
+        ),
+        "formulas_latex": [
+            r"\delta = \frac{F}{E} \left( \frac{l_s}{A} + \frac{l_t}{A_s} + \frac{l_e}{A} \right), \quad "
+            r"A = \frac{\pi d^2}{4}",
+            r"k_b = \frac{F}{\delta}",
+            r"\sigma = \frac{F}{A_s}",
+        ],
+    },
+    "mechanical/B-51": {
+        "group": "bolted-joints",
+        "slug": "b-51-friction-from-test",
+        "guidance": (
+            "Use this to evaluate a tightening test where torque and clamp force were measured together: it "
+            "returns the nut factor and the friction coefficients, which you can then put into "
+            "mechanical/B-02-short or B-02-long instead of assumed values. With the thread torque it separates "
+            "thread friction from friction under the head. Evaluate several specimens, because friction scatters."
+        ),
+        "formulas_latex": [
+            r"K = \frac{T}{F\, d}",
+            r"\mu_{tot} = \frac{T/F - P/(2\pi)}{\dfrac{d_2}{2 \cos 30^\circ} + \dfrac{D_b}{2}}",
+            r"\mu_{th} = \frac{T_{th}/F - P/(2\pi)}{d_2 / (2 \cos 30^\circ)}",
+            r"\mu_b = \frac{T - T_{th}}{F\, D_b / 2}, \quad D_b = \frac{D_o + d_h}{2}",
+        ],
+    },
     "mechanical/W-01": {
         "group": "welds",
         "slug": "w-01-fillet-weld-throat",

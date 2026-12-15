@@ -1,0 +1,96 @@
+calculation: mechanical/B-50
+cases:
+  - id: B-50-V1
+    title: M12 bolt, preload from 0.1 mm of elongation
+    kind: hand_calculation
+    source: >-
+      Hand calculation. d = 12 mm: A = 113.097 mm². l_s = 40 mm, l_t = 20 mm, A_s = 84.3 mm², allowance
+      2 × 0.4 × 12 = 9.6 mm, E = 205 000 MPa. Compliance (40/113.097 + 20/84.3 + 9.6/113.097)/205 000 =
+      3.29663 × 10⁻⁶ mm/N; stiffness 303 340 N/mm. δ = 0.1 mm: F = 30 334.0 N; σ = 359.835 MPa;
+      yield 640 MPa: 0.562241.
+    inputs:
+      elongation: {value: 0.1, unit: mm}
+      shank_diameter: {value: 12, unit: mm}
+      shank_length: {value: 40, unit: mm}
+      threaded_length: {value: 20, unit: mm}
+      stress_area: {value: 84.3, unit: mm**2}
+      end_allowance_length: {value: 9.6, unit: mm}
+      elastic_modulus: {value: 205000, unit: MPa}
+      yield_strength: {value: 640, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        bolt_stiffness: {value: 303340, unit: N/mm, rel_tol: 1.0e-5}
+        preload: {value: 30334.0, unit: N, rel_tol: 1.0e-5}
+        tensile_stress: {value: 359.835, unit: MPa, rel_tol: 1.0e-5}
+        yield_utilization: {value: 0.562241, rel_tol: 1.0e-5}
+  - id: B-50-V2
+    title: Elongation to tighten to for 40 kN
+    kind: hand_calculation
+    source: >-
+      Hand calculation, same bolt. F = 40 kN: δ = 40 000 × 3.29663 × 10⁻⁶ = 0.131865 mm; σ = 474.496 MPa.
+    inputs:
+      preload: {value: 40, unit: kN}
+      shank_diameter: {value: 12, unit: mm}
+      shank_length: {value: 40, unit: mm}
+      threaded_length: {value: 20, unit: mm}
+      stress_area: {value: 84.3, unit: mm**2}
+      end_allowance_length: {value: 9.6, unit: mm}
+      elastic_modulus: {value: 205000, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        elongation: {value: 0.131865, unit: mm, rel_tol: 1.0e-5}
+        tensile_stress: {value: 474.496, unit: MPa, rel_tol: 1.0e-5}
+  - id: B-50-V3
+    title: Fully threaded bolt reduces to F·L/(E·A)
+    kind: cross_check
+    source: >-
+      A uniform bar: δ = F · L / (E · A). Fully threaded M10, l_t = 50 mm, A_s = 58 mm², no shank and no
+      allowance, F = 20 kN: δ = 20 000 × 50/(205 000 × 58) = 0.0841043 mm; k = 58 × 205 000/50 = 237 800 N/mm.
+    inputs:
+      preload: {value: 20, unit: kN}
+      shank_diameter: {value: 10, unit: mm}
+      shank_length: {value: 0, unit: mm}
+      threaded_length: {value: 50, unit: mm}
+      stress_area: {value: 58, unit: mm**2}
+      end_allowance_length: {value: 0, unit: mm}
+      elastic_modulus: {value: 205000, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        elongation: {value: 0.0841043, unit: mm, rel_tol: 1.0e-5}
+        bolt_stiffness: {value: 237800, unit: N/mm, rel_tol: 1.0e-9}
+  - id: B-50-V4
+    title: Elongation that would put the thread beyond yield
+    kind: boundary
+    source: >-
+      Bolt of B-50-V1 with δ = 0.25 mm: F = 75 835.1 N, σ = 899.586 MPa, 1.40560 times a yield strength of
+      640 MPa: beyond_yield warning.
+    inputs:
+      elongation: {value: 0.25, unit: mm}
+      shank_diameter: {value: 12, unit: mm}
+      shank_length: {value: 40, unit: mm}
+      threaded_length: {value: 20, unit: mm}
+      stress_area: {value: 84.3, unit: mm**2}
+      end_allowance_length: {value: 9.6, unit: mm}
+      elastic_modulus: {value: 205000, unit: MPa}
+      yield_strength: {value: 640, unit: MPa}
+    expect:
+      warnings: [beyond_yield]
+      results:
+        preload: {value: 75835.1, unit: N, rel_tol: 1.0e-5}
+        yield_utilization: {value: 1.40560, rel_tol: 1.0e-5}
+  - id: B-50-V5
+    title: Both elongation and preload given
+    kind: reject
+    inputs:
+      elongation: {value: 0.1, unit: mm}
+      preload: {value: 30, unit: kN}
+      shank_diameter: {value: 12, unit: mm}
+      shank_length: {value: 40, unit: mm}
+      threaded_length: {value: 20, unit: mm}
+      stress_area: {value: 84.3, unit: mm**2}
+      end_allowance_length: {value: 9.6, unit: mm}
+      elastic_modulus: {value: 205000, unit: MPa}
+    expect_error: out_of_scope

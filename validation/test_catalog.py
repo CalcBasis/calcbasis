@@ -96,6 +96,8 @@ def test_published_slugs_never_change():
         "mechanical/B-29": "b-29-gb50017-friction-bolts",
         "mechanical/B-30": "b-30-prying-action",
         "mechanical/B-31": "b-31-bolt-group-instantaneous-centre",
+        "mechanical/B-50": "b-50-preload-from-elongation",
+        "mechanical/B-51": "b-51-friction-from-test",
         "mechanical/W-01": "w-01-fillet-weld-throat",
         "mechanical/W-02": "w-02-weld-group-properties",
         "mechanical/W-03": "w-03-weld-group-stress",

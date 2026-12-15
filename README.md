@@ -55,6 +55,8 @@ cases, but have not yet been reviewed by an independent engineer.
 | `mechanical/B-27` | Thread stripping with nut dilation and thread bending (Alexander model) |
 | `mechanical/B-28` | Ordinary and bearing-type high-strength bolts (GB 50017) |
 | `mechanical/B-29` | Friction-type high-strength bolts (GB 50017) |
+| `mechanical/B-50` | Preload from bolt elongation |
+| `mechanical/B-51` | Friction coefficients and nut factor from a torque/clamp-force test |
 | `mechanical/W-01` | Fillet weld throat thickness and effective area |
 | `mechanical/W-02` | Weld group properties (welds treated as lines) |
 | `mechanical/W-03` | Combined stress in a fillet weld group |
