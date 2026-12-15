@@ -3351,3 +3351,24 @@ def test_p332_gentle_curvature_tends_to_straight_pipe():
     tight = _values(api.run_calculation("mechanical/P-332", {**base, "coil_diameter": "300 mm"}))
     assert tight["pressure_drop"] > coil["pressure_drop"]
     assert tight["dean_number"] == pytest.approx(tight["reynolds_number"] * math.sqrt(25.0 / 300.0))
+
+
+def test_p318_flow_scales_with_root_of_differential():
+    base = {
+        "inside_diameter": "154 mm",
+        "throat_diameter": "80 mm",
+        "density": "1000 kg/m**3",
+        "dynamic_viscosity": "1 mPa*s",
+        "meter_type": "venturi_tube_as_cast",
+    }
+    one = _values(api.run_calculation("mechanical/P-318", {**base, "differential_pressure": "10 kPa"}))
+    four = _values(api.run_calculation("mechanical/P-318", {**base, "differential_pressure": "40 kPa"}))
+    assert four["mass_flow"] == pytest.approx(2.0 * one["mass_flow"], rel=1e-12)
+    nozzle = _values(
+        api.run_calculation(
+            "mechanical/P-318", {**base, "meter_type": "isa_1932_nozzle", "differential_pressure": "10 kPa"}
+        )
+    )
+    # A nozzle loses more of its differential than it recovers; a venturi tube recovers most of it.
+    assert 0.0 < nozzle["permanent_pressure_loss"] < 10.0
+    assert "permanent_pressure_loss" not in one

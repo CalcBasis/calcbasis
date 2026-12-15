@@ -1786,6 +1786,23 @@ PIPING = {
             r"\Delta p = \rho\,g\,h_f",
         ],
     },
+    "mechanical/P-318": {
+        "group": "liquid-flow",
+        "slug": "p-318-venturi-nozzle-meter",
+        "guidance": (
+            "Use this to work out the liquid flow through a venturi tube or flow nozzle from its measured "
+            "differential pressure, or to check the differential a given flow will produce. Pick the meter "
+            "type that matches the device; for a square-edged orifice plate use mechanical/P-317."
+        ),
+        "formulas_latex": [
+            r"q_m = \frac{C}{\sqrt{1 - \beta^4}}\,\frac{\pi}{4}\,d^2\sqrt{2\,\Delta p\,\rho},\quad \beta = \frac{d}{D}",
+            r"C = 0.9900 - 0.2262\,\beta^{4.1} - \left(0.00175\,\beta^2 - 0.0033\,\beta^{4.15}\right)\left(\frac{10^6}{Re_D}\right)^{1.15}",
+            r"C = 0.9965 - 0.00653\,\beta^{0.5}\left(\frac{10^6}{Re_D}\right)^{0.5}",
+            r"C = 0.9858 - 0.196\,\beta^{4.5}",
+            r"C = 0.984,\ 0.995,\ 0.985",
+            r"\Delta\varpi = \Delta p\,\frac{\sqrt{1 - \beta^4(1 - C^2)} - C\,\beta^2}{\sqrt{1 - \beta^4(1 - C^2)} + C\,\beta^2}",
+        ],
+    },
     "mechanical/P-320": {
         "group": "liquid-flow",
         "slug": "p-320-line-pressure-drop",
