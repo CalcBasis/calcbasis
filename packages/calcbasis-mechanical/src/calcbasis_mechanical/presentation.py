@@ -4852,6 +4852,22 @@ PIPING = {
             r"F_d = DLF\cdot F",
         ],
     },
+    "mechanical/P-918": {
+        "group": "pressure-relief",
+        "slug": "p-918-flare-header-back-pressure",
+        "guidance": (
+            "Use this to size a flare or vent header for one relief scenario: list the sections from the "
+            "flare end back to the device, each with the flow it carries. The result is the pressure the "
+            "device's tail pipe discharges into, and where the Mach number is highest."
+        ),
+        "formulas_latex": [
+            r"G_i = \frac{4 W_i}{\pi D_i^2}",
+            r"p_{\mathrm{out},i} = \max\left(p_{\mathrm{in},i-1},\; G_i\sqrt{\frac{Z R T}{M}}\right),\quad p_{\mathrm{in},0} = p_0",
+            r"p_{\mathrm{in},i}^2 - p_{\mathrm{out},i}^2 = G_i^2\,\frac{Z R T}{M}\left(\frac{f_i L_i}{D_i} + \Sigma K_i + 2\ln\frac{p_{\mathrm{in},i}}{p_{\mathrm{out},i}}\right)",
+            r"\mathrm{Ma} = \frac{G_i}{p}\sqrt{\frac{Z R T}{k M}}",
+            r"\Delta p = p_{\mathrm{in},N} - p_0",
+        ],
+    },
 }
 
 CALCULATIONS.update(PIPING)

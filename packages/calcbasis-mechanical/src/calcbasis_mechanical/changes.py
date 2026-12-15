@@ -1031,6 +1031,13 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-914": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 80},
+        {
+            "version": "1.0.0",
+            "date": "2026-12-15",
+            "kind": "maintenance",
+            "summary": "Points to mechanical/P-918 for pipes with size changes and for headers; results unchanged.",
+            "pr": 130,
+        },
     ],
     "mechanical/P-214": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 81},
@@ -1258,5 +1265,8 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-706": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 129},
+    ],
+    "mechanical/P-918": [
+        {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 130},
     ],
 }  # fmt: skip

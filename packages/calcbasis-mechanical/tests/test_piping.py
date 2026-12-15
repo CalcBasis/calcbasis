@@ -3676,3 +3676,57 @@ def test_p706_root_areas_match_published_tables():
     loads |= {"1 1/2": 13800, "1 3/4": 18600, "2": 24600, "2 1/4": 32300, "2 1/2": 39800}
     for size, load in loads.items():
         assert root_area(size) / 25.4**2 * 10700 == pytest.approx(load, rel=0.01), size
+
+
+def _p918_sections():
+    return [
+        {
+            "inside_diameter": "590.6 mm",
+            "length": "200 m",
+            "mass_flow": "150000 kg/h",
+            "friction_factor": "0.012",
+            "fittings_k": "1.5",
+        },
+        {
+            "inside_diameter": "387.4 mm",
+            "length": "120 m",
+            "mass_flow": "90000 kg/h",
+            "friction_factor": "0.013",
+            "fittings_k": "1.0",
+        },
+    ]
+
+
+def test_p918_chains_p914_section_by_section():
+    gas = {"temperature": "120 degC", "molar_mass": "44 g/mol", "heat_capacity_ratio": "1.2"}
+    header = _values(
+        api.run_calculation("mechanical/P-918", {**gas, "outlet_pressure": "130 kPa", "sections": _p918_sections()})
+    )
+    pressure = 130.0
+    for row in _p918_sections():
+        pressure = _values(
+            api.run_calculation("mechanical/P-914", {**gas, **row, "outlet_pressure": f"{pressure!r} kPa"})
+        )["valve_outlet_pressure"]
+    assert header["upstream_pressure"] == pytest.approx(pressure, rel=1e-10)
+
+
+def test_p918_mach_number_matches_the_api_521_form():
+    gas = {"temperature": "120 degC", "molar_mass": "44 g/mol", "heat_capacity_ratio": "1.2"}
+    header = _values(
+        api.run_calculation("mechanical/P-918", {**gas, "outlet_pressure": "130 kPa", "sections": _p918_sections()[:1]})
+    )
+    api_form = 3.23e-5 * 150000.0 / (130.0 * 0.5906**2) * math.sqrt(393.15 / (1.2 * 44.0))
+    assert header["max_mach_number"] == pytest.approx(api_form, rel=2e-3)
+
+
+def test_p918_larger_header_lowers_the_back_pressure():
+    gas = {"temperature": "120 degC", "molar_mass": "44 g/mol", "heat_capacity_ratio": "1.2"}
+    small = _p918_sections()
+    large = [{**row, "inside_diameter": "700 mm"} for row in small]
+    p_small = _values(
+        api.run_calculation("mechanical/P-918", {**gas, "outlet_pressure": "130 kPa", "sections": small})
+    )["upstream_pressure"]
+    p_large = _values(
+        api.run_calculation("mechanical/P-918", {**gas, "outlet_pressure": "130 kPa", "sections": large})
+    )["upstream_pressure"]
+    assert p_large < p_small

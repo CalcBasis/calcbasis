@@ -183,4 +183,5 @@ from . import (  # noqa: F401
     p914_relief_outlet_back_pressure,
     p915_relief_reaction_force,
     p916_tank_venting,
+    p918_flare_header_back_pressure,
 )
