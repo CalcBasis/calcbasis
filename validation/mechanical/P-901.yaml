@@ -1,0 +1,87 @@
+calculation: mechanical/P-901
+cases:
+  - id: P-901-P1
+    title: API 520 Part I example 1, hydrocarbon vapour in critical flow
+    kind: published
+    source: >-
+      API Standard 520 Part I, example 1 (critical flow), as reproduced in the documentation of the MIT-licensed
+      'fluids' library (fluids.safety_valve.API520_A_g), which states that its result of 3699 mm² matches the
+      standard: 24,270 kg/h, 670 kPa abs, 348 K, M = 51, k = 1.11, Z = 0.90, K_d = 0.975, K_b = K_c = 1. The
+      standard itself was not read.
+    inputs:
+      mass_flow: {value: 24270, unit: kg/h}
+      relieving_pressure: {value: 670, unit: kPa}
+      temperature: {value: 348, unit: K}
+      molar_mass: {value: 51, unit: g/mol}
+      heat_capacity_ratio: {value: 1.11, unit: "1"}
+      compressibility_factor: {value: 0.90, unit: "1"}
+    expect:
+      results:
+        required_area: {value: 3699, unit: mm**2, rel_tol: 1.0e-3}
+        flow_is_critical: {value: 1, unit: "1", abs_tol: 1.0e-12}
+  - id: P-901-P2
+    title: API 520 Part I example 2, the same relief in subcritical flow
+    kind: published
+    source: >-
+      API Standard 520 Part I, example 2 (subcritical flow, back pressure 532 kPa abs), as reproduced in the
+      documentation of the 'fluids' library, which reports 4248 mm² and F_2 = 0.855 and states that it matches
+      the standard. The standard itself was not read.
+    inputs:
+      mass_flow: {value: 24270, unit: kg/h}
+      relieving_pressure: {value: 670, unit: kPa}
+      back_pressure: {value: 532, unit: kPa}
+      temperature: {value: 348, unit: K}
+      molar_mass: {value: 51, unit: g/mol}
+      heat_capacity_ratio: {value: 1.11, unit: "1"}
+      compressibility_factor: {value: 0.90, unit: "1"}
+    expect:
+      warnings: [subcritical_flow]
+      results:
+        required_area: {value: 4248, unit: mm**2, rel_tol: 2.0e-3}
+        subcritical_coefficient: {value: 0.8548, unit: "1", rel_tol: 1.0e-3}
+        flow_is_critical: {value: 0, unit: "1", abs_tol: 1.0e-12}
+  - id: P-901-V1
+    title: Air at 50 °C, 1000 kPa gauge set pressure with 10 % overpressure
+    kind: hand_calculation
+    source: >-
+      P_1 = 1100 + 101.3 = 1201.3 kPa; Z·R·T/M = 8.3145 x 323.15/0.02896 = 92,777 J/kg. Mass flux = 1,201,300 x
+      √(1.4/92,777) x (2/2.4)³ = 1,201,300 x 0.0038846 x 0.57870 = 2700.5 kg/(m²·s). A = (5000/3600)/(0.975 x
+      2700.5) = 5.2749e-4 m² = 527.5 mm². Critical flow pressure 0.5283 x 1201.3 = 634.6 kPa. The relieving
+      rate per unit of required area is 0.975 x 2700.5 = 2633.0 kg/(m²·s).
+    inputs:
+      mass_flow: {value: 5000, unit: kg/h}
+      relieving_pressure: {value: 1201.3, unit: kPa}
+      temperature: {value: 50, unit: degC}
+      molar_mass: {value: 28.96, unit: g/mol}
+      heat_capacity_ratio: {value: 1.4, unit: "1"}
+    expect:
+      results:
+        required_area: {value: 527.49, unit: mm**2, rel_tol: 1.0e-4}
+        critical_flow_pressure: {value: 634.62, unit: kPa, rel_tol: 1.0e-4}
+        mass_flux: {value: 2633.0, unit: kg/(m**2*s), rel_tol: 1.0e-4}
+  - id: P-901-B1
+    title: Rupture disk upstream enlarges the area by 1/0.9
+    kind: boundary
+    source: "V1 with K_c = 0.9: 527.49/0.9 = 586.10 mm²."
+    inputs:
+      mass_flow: {value: 5000, unit: kg/h}
+      relieving_pressure: {value: 1201.3, unit: kPa}
+      temperature: {value: 50, unit: degC}
+      molar_mass: {value: 28.96, unit: g/mol}
+      heat_capacity_ratio: {value: 1.4, unit: "1"}
+      combination_factor: {value: 0.9, unit: "1"}
+    expect:
+      results:
+        required_area: {value: 586.10, unit: mm**2, rel_tol: 1.0e-4}
+  - id: P-901-R1
+    title: Back pressure not below the relieving pressure
+    kind: reject
+    source: "No flow is possible when the outlet pressure equals the inlet pressure."
+    inputs:
+      mass_flow: {value: 5000, unit: kg/h}
+      relieving_pressure: {value: 500, unit: kPa}
+      back_pressure: {value: 500, unit: kPa}
+      temperature: {value: 50, unit: degC}
+      molar_mass: {value: 28.96, unit: g/mol}
+      heat_capacity_ratio: {value: 1.4, unit: "1"}
+    expect_error: out_of_scope

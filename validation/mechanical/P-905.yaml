@@ -1,0 +1,55 @@
+calculation: mechanical/P-905
+cases:
+  - id: P-905-V1
+    title: 3180 mm² needs a P orifice
+    kind: hand_calculation
+    source: >-
+      N is 4.34 in² = 2800.0 mm², too small; P is 6.38 in² x 645.16 = 4116.1 mm². Ratio 4116.1/3180 = 1.2944.
+    inputs:
+      required_area: {value: 3180, unit: mm**2}
+    expect:
+      warnings: [selected_orifice]
+      results:
+        orifice_area: {value: 4116.12, unit: mm**2, rel_tol: 1.0e-6}
+        area_ratio: {value: 1.29438, unit: "1", rel_tol: 1.0e-5}
+        next_smaller_area: {value: 2799.99, unit: mm**2, rel_tol: 1.0e-5}
+  - id: P-905-V2
+    title: Area given in square inches, exactly a J orifice
+    kind: hand_calculation
+    source: "1.287 in² is the J orifice; an exact match is accepted."
+    inputs:
+      required_area: {value: 1.287, unit: inch**2}
+    expect:
+      warnings: [selected_orifice]
+      results:
+        orifice_area: {value: 1.287, unit: inch**2, rel_tol: 1.0e-9}
+        area_ratio: {value: 1, unit: "1", rel_tol: 1.0e-9}
+  - id: P-905-B1
+    title: Two valves for 30,000 mm²
+    kind: boundary
+    source: "15,000 mm² each: R is 16 in² = 10,322.6 mm², too small; T is 26 in² = 16,774.2 mm². Total 33,548.3 mm²."
+    inputs:
+      required_area: {value: 30000, unit: mm**2}
+      number_of_valves: {value: 2, unit: "1"}
+    expect:
+      warnings: [selected_orifice]
+      results:
+        orifice_area: {value: 16774.16, unit: mm**2, rel_tol: 1.0e-6}
+        total_area: {value: 33548.32, unit: mm**2, rel_tol: 1.0e-6}
+  - id: P-905-B2
+    title: Small area takes the smallest orifice, with an oversize note only above D
+    kind: boundary
+    source: "10 mm² is far below D (0.110 in² = 70.97 mm²); D is the smallest letter, so no oversize warning."
+    inputs:
+      required_area: {value: 10, unit: mm**2}
+    expect:
+      warnings: [selected_orifice]
+      results:
+        orifice_area: {value: 70.9676, unit: mm**2, rel_tol: 1.0e-6}
+  - id: P-905-R1
+    title: Larger than a T orifice
+    kind: reject
+    source: "20,000 mm² in one valve exceeds T (16,774 mm²)."
+    inputs:
+      required_area: {value: 20000, unit: mm**2}
+    expect_error: out_of_scope

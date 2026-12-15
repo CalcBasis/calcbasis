@@ -46,10 +46,14 @@
     "insulation": {
       "name": "Pipe insulation and heat loss",
       "description": "Heat loss from bare and insulated pipes, surface temperatures, and insulation thickness for personnel protection."
+    },
+    "pressure-relief": {
+      "name": "Pressure relief",
+      "description": "Relief valve sizing for gas, steam and liquid in the form of API 520, standard orifice selection, and relief loads for the fire case and thermal expansion."
     }
   },
   "counts": {
-    "available": 112,
+    "available": 118,
     "hosted": 24,
     "planned": 0
   },
@@ -20090,7 +20094,7 @@
       "group": "pipe-supports",
       "slug": "p-701-allowable-pipe-span",
       "guidance": "Use this to space the supports of a straight horizontal pipe run. Give the total weight per metre (pipe, contents and insulation), the bending stress you allow for weight and the sag you accept. It returns the span by each limit and the smaller one. Put extra supports next to valves and other heavy items, which this does not include.",
-      "updated": "2026-12-15T08:06:54+00:00",
+      "updated": "2026-12-15T08:09:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -20388,7 +20392,7 @@
       "group": "insulation",
       "slug": "p-801-bare-pipe-heat-loss",
       "guidance": "Use this for the heat lost by an uninsulated horizontal pipe whose surface temperature you know, indoors or in wind. The emissivity of the surface must be given because radiation is often half the loss. For an insulated pipe use P-802.",
-      "updated": "2026-12-15T08:06:54+00:00",
+      "updated": "2026-12-15T08:09:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -20747,7 +20751,7 @@
       "group": "insulation",
       "slug": "p-802-insulated-pipe-heat-loss",
       "guidance": "Use this for the heat loss per metre and the outer surface temperature of an insulated pipe, hot or cold, with one or two insulation layers. Give the conductivity at the mean insulation temperature and the emissivity of the outer finish. Fittings, supports and wet insulation lose extra heat that is not included.",
-      "updated": "2026-12-15T08:06:54+00:00",
+      "updated": "2026-12-15T08:09:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -21031,7 +21035,7 @@
       "group": "insulation",
       "slug": "p-803-personnel-protection-insulation",
       "guidance": "Use this for the insulation thickness that keeps the outside of a hot pipe cool enough to touch, 60 °C unless you give another limit. Use the highest air temperature and still air. Bright metal cladding needs noticeably more thickness than a painted finish. Round the result up to a commercial thickness.",
-      "updated": "2026-12-15T08:06:54+00:00",
+      "updated": "2026-12-15T08:09:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -21048,6 +21052,1197 @@
         }
       ],
       "featured_case": "P-803-V1"
+    },
+    {
+      "id": "mechanical/P-901",
+      "name": "Relief valve sizing for gas or vapour",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Required effective discharge area of a pressure relief valve for a given gas or vapour relieving rate, in the form of API 520 Part I. Detects whether the flow is critical (choked) and uses the subcritical equation when the back pressure is above the critical flow pressure.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass_flow",
+          "description": "Required relieving rate, from the governing relief scenario.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "relieving_pressure",
+          "description": "Absolute pressure at the valve inlet while relieving: set pressure plus allowable overpressure plus atmospheric pressure. For example a 1000 kPa gauge set pressure with 10 % overpressure gives 1100 + 101.3 = 1201.3 kPa.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{1}"
+        },
+        {
+          "name": "temperature",
+          "description": "Gas temperature at the valve inlet while relieving.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas (air 28.96, nitrogen 28.01, methane 16.04, steam 18.02, hydrogen 2.016, carbon dioxide 44.01 g/mol). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "Ratio of specific heats k = cp/cv (isentropic exponent) at flowing conditions: about 1.40 for air, nitrogen and hydrogen, 1.31 for methane, 1.30 for steam and carbon dioxide. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "soft_max": 1.67,
+            "unit": "1",
+            "reason": "1.67 is the value of a monatomic ideal gas, the highest that occurs."
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "compressibility_factor",
+          "description": "Compressibility factor Z at flowing conditions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.2,
+            "soft_max": 1.5,
+            "unit": "1",
+            "reason": "Z of common gases lies between about 0.2 and 1.5; check the value."
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "ideal gas; within about 2 % for air and nitrogen up to 2 MPa at ambient temperature, but natural gas, carbon dioxide and steam near saturation need a real Z",
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "back_pressure",
+          "description": "Absolute pressure at the valve outlet while relieving (superimposed plus built-up back pressure).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "discharge to atmosphere through a short tail pipe; give the real value for a flare header or a long discharge line",
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{2}"
+        },
+        {
+          "name": "discharge_coefficient",
+          "description": "Effective coefficient of discharge K_d.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.975,
+            "reason": "the API 520 value for preliminary sizing of a relief valve on gas, vapour or steam; use 0.62 for a rupture disk sized this way, or the maker's certified value with the actual orifice area",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{d}"
+        },
+        {
+          "name": "back_pressure_factor",
+          "description": "Capacity correction for back pressure K_b. It applies to balanced bellows valves and comes from the maker's curve.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "conventional and pilot-operated valves in critical flow need no correction; a balanced bellows valve with back pressure above about 30 % of set pressure does",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{b}"
+        },
+        {
+          "name": "combination_factor",
+          "description": "Combination correction K_c for a rupture disk installed upstream of the valve.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no rupture disk upstream; use 0.9 with a disk when no certified combination value exists",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{c}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_area",
+          "description": "Required effective discharge area.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "flow_is_critical",
+          "description": "1 if the flow is critical (choked), 0 if subcritical.",
+          "unit": "1"
+        },
+        {
+          "name": "critical_flow_pressure",
+          "description": "Outlet pressure below which the flow is choked.",
+          "unit": "kPa",
+          "symbol": "P_cf",
+          "symbol_latex": "P_{cf}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "subcritical_coefficient",
+          "description": "Coefficient F_2 (subcritical flow only).",
+          "unit": "1",
+          "symbol": "F_2",
+          "symbol_latex": "F_{2}"
+        },
+        {
+          "name": "mass_flux",
+          "description": "Relieving rate per unit of required area.",
+          "unit": "kg/(m**2*s)",
+          "symbol": "G",
+          "symbol_latex": "G"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P_cf = P_1·(2/(k + 1))^(k/(k − 1))",
+          "latex": "P_{cf} = P_1\\left(\\frac{2}{k+1}\\right)^{k/(k-1)}"
+        },
+        {
+          "text": "A = W/(K_d·K_b·K_c·P_1)·√(Z·R·T/(k·M))·((k + 1)/2)^((k + 1)/(2·(k − 1)))   (P_2 ≤ P_cf)",
+          "latex": "A = \\frac{W}{K_d\\,K_b\\,K_c\\,P_1}\\sqrt{\\frac{Z\\,R\\,T}{k\\,M}}\\left(\\frac{k+1}{2}\\right)^{\\frac{k+1}{2(k-1)}}\\quad (P_2 \\le P_{cf})"
+        },
+        {
+          "text": "A = W/(F_2·K_d·K_c)·√(Z·R·T/(2·M·P_1·(P_1 − P_2)))   (P_2 > P_cf)",
+          "latex": "A = \\frac{W}{F_2\\,K_d\\,K_c}\\sqrt{\\frac{Z\\,R\\,T}{2\\,M\\,P_1\\,(P_1 - P_2)}}\\quad (P_2 > P_{cf})"
+        },
+        {
+          "text": "F_2 = √((k/(k − 1))·r^(2/k)·(1 − r^((k − 1)/k))/(1 − r));  r = P_2/P_1",
+          "latex": "F_2 = \\sqrt{\\frac{k}{k-1}\\,r^{2/k}\\,\\frac{1 - r^{(k-1)/k}}{1 - r}};\\quad r = \\frac{P_2}{P_1}"
+        }
+      ],
+      "assumptions": [
+        "Single-phase gas or vapour that behaves as an ideal gas with constant k, corrected by Z at the inlet.",
+        "The area is the API effective area, to be used with the API effective coefficient of discharge and the lettered orifice sizes (P-905)."
+      ],
+      "limitations": [
+        "Does not find the relieving rate: that comes from the scenario analysis (fire, blocked outlet, control valve failure and so on).",
+        "Not for two-phase or flashing flow, nor for gases close to the critical point where k and Z change strongly through the nozzle.",
+        "Steam is sized with P-902. Inlet pressure loss, built-up back pressure and reaction force need their own checks.",
+        "Final selection uses the maker's certified capacity and actual area."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 520 Part I, Sizing, Selection and Installation of Pressure-relieving Devices: sizing for gas or vapour relief, critical and subcritical flow",
+          "license_status": "method_cited",
+          "note": "The equations are the isentropic nozzle relations for an ideal gas with the coefficients K_d, K_b and K_c of API 520. Written in SI base form here; with kg/h, kPa, K and mm² they reduce to the API constants 0.03948 (coefficient C) and 17.9 (subcritical flow). The constants and the F_2 expression were compared with the MIT-licensed 'fluids' library (fluids.safety_valve), which cites API 520; the standard itself was not read, and the default K_d is quoted from that library."
+        },
+        {
+          "title": "Isentropic flow of an ideal gas through a nozzle, choked and unchoked",
+          "license_status": "public_domain",
+          "note": "Standard compressible flow result; the same relations as P-408."
+        }
+      ],
+      "related": [
+        "mechanical/P-902",
+        "mechanical/P-905",
+        "mechanical/P-909",
+        "mechanical/P-408"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-901.yaml"
+      },
+      "group": "pressure-relief",
+      "slug": "p-901-relief-valve-gas",
+      "guidance": "Use this for the orifice area a relief valve needs to pass a known gas or vapour relieving rate. Give the absolute relieving pressure (set pressure plus overpressure plus atmospheric) and the gas properties at the inlet. It decides between critical and subcritical flow from the back pressure. Take the result to P-905 for the standard orifice. Use P-902 for steam.",
+      "updated": "2026-12-15T08:14:52+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-901-V1"
+    },
+    {
+      "id": "mechanical/P-902",
+      "name": "Relief valve sizing for steam",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Required effective discharge area of a pressure relief valve for steam in critical flow, with the Napier equation as used in API 520 Part I. The high-pressure correction K_N is computed; the superheat correction is an input.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass_flow",
+          "description": "Required relieving rate, from the governing relief scenario.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "relieving_pressure",
+          "description": "Absolute pressure at the valve inlet while relieving: set pressure plus allowable overpressure plus atmospheric pressure. For example a 1000 kPa gauge set pressure with 10 % overpressure gives 1100 + 101.3 = 1201.3 kPa.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{1}"
+        },
+        {
+          "name": "superheat_correction",
+          "description": "Superheat correction K_SH from the table in API 520 or the valve maker, below 1 for superheated steam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_SH",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "saturated steam at any pressure; superheated steam needs the tabulated value, which makes the area larger",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{SH}"
+        },
+        {
+          "name": "discharge_coefficient",
+          "description": "Effective coefficient of discharge K_d.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.975,
+            "reason": "the API 520 value for preliminary sizing of a relief valve on gas, vapour or steam; use 0.62 for a rupture disk sized this way, or the maker's certified value with the actual orifice area",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{d}"
+        },
+        {
+          "name": "back_pressure_factor",
+          "description": "Capacity correction for back pressure K_b. It applies to balanced bellows valves and comes from the maker's curve.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "conventional and pilot-operated valves in critical flow need no correction; a balanced bellows valve with back pressure above about 30 % of set pressure does",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{b}"
+        },
+        {
+          "name": "combination_factor",
+          "description": "Combination correction K_c for a rupture disk installed upstream of the valve.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no rupture disk upstream; use 0.9 with a disk when no certified combination value exists",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{c}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_area",
+          "description": "Required effective discharge area.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "napier_correction",
+          "description": "High-pressure correction K_N.",
+          "unit": "1",
+          "symbol": "K_N",
+          "symbol_latex": "K_{N}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = 190.5·W/(P_1·K_d·K_b·K_c·K_N·K_SH)   (W in kg/h, P_1 in kPa abs, A in mm²)",
+          "latex": "A = \\frac{190.5\\,W}{P_1\\,K_d\\,K_b\\,K_c\\,K_N\\,K_{SH}}"
+        },
+        {
+          "text": "K_N = 1 for P_1 ≤ 10,339 kPa;  K_N = (0.02764·P_1 − 1000)/(0.03324·P_1 − 1061) up to 22,057 kPa",
+          "latex": "K_N = 1\\ (P_1 \\le 10339\\ \\mathrm{kPa});\\quad K_N = \\frac{0.02764\\,P_1 - 1000}{0.03324\\,P_1 - 1061}\\ (P_1 \\le 22057\\ \\mathrm{kPa})"
+        }
+      ],
+      "assumptions": [
+        "Dry saturated or superheated steam in critical flow, which holds when the back pressure is below about half the relieving pressure.",
+        "The area is the API effective area, for use with the lettered orifice sizes (P-905)."
+      ],
+      "limitations": [
+        "Wet steam and flashing condensate are not covered.",
+        "The K_N expression gives 0.9957, not 1, just above 10,339 kPa, so the area steps up by 0.4 % there; this is a property of the published correction.",
+        "Boiler safety valves under ASME Section I follow that code's capacity rules, not this sizing.",
+        "The superheat correction must be looked up; leaving it at 1 for superheated steam undersizes the valve.",
+        "Final selection uses the maker's certified capacity and actual area."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 520 Part I: sizing for steam relief (Napier equation with corrections K_N and K_SH)",
+          "license_status": "method_cited",
+          "note": "A = 190.5·W/(P_1·K_d·K_b·K_c·K_N·K_SH) with W in kg/h, P_1 in kPa absolute and A in mm². K_N = 1 up to 10,339 kPa and (0.02764·P_1 − 1000)/(0.03324·P_1 − 1061) above it, up to 22,057 kPa. The constant, the K_N expression and its limits were compared with the MIT-licensed 'fluids' library (fluids.safety_valve), which cites API 520; the standard itself was not read. The superheat table of the standard is not reproduced: K_SH is an input."
+        }
+      ],
+      "related": [
+        "mechanical/P-901",
+        "mechanical/P-905"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-902.yaml"
+      },
+      "group": "pressure-relief",
+      "slug": "p-902-relief-valve-steam",
+      "guidance": "Use this for the orifice area of a relief valve on steam. Give the absolute relieving pressure. For superheated steam look up the superheat correction and enter it, otherwise the valve comes out too small. Take the result to P-905 for the standard orifice.",
+      "updated": "2026-12-15T08:14:52+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-902-V1"
+    },
+    {
+      "id": "mechanical/P-903",
+      "name": "Relief valve sizing for liquid",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Required effective discharge area of a pressure relief valve for a liquid that does not flash, in the form of API 520 Part I for valves with certified liquid capacity. With a viscosity it applies the viscosity correction, solved together with the area.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "volume_flow",
+          "description": "Required relieving rate at flowing temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "density",
+          "description": "Liquid density at flowing temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 300.0,
+            "soft_max": 2000.0,
+            "unit": "kg/m**3",
+            "reason": "most liquids lie between 300 and 2000 kg/m³; check the unit."
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "relieving_pressure",
+          "description": "Pressure at the valve inlet while relieving: set pressure plus allowable overpressure. Gauge or absolute, on the same basis as the back pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_1",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{1}"
+        },
+        {
+          "name": "back_pressure",
+          "description": "Total back pressure at the valve outlet while relieving, on the same basis as the relieving pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_2",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "gauge pressures with discharge to atmosphere; if the relieving pressure is given as absolute, give the back pressure as absolute too",
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{2}"
+        },
+        {
+          "name": "viscosity",
+          "description": "Dynamic viscosity of the liquid at flowing temperature. Optional: without it no viscosity correction is made, which is adequate for water-like liquids.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "discharge_coefficient",
+          "description": "Effective coefficient of discharge K_d.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.65,
+            "reason": "the API 520 value for preliminary sizing of a relief valve with certified liquid capacity; use 0.62 for a rupture disk sized this way, or the maker's certified value with the actual orifice area",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{d}"
+        },
+        {
+          "name": "back_pressure_factor",
+          "description": "Capacity correction for back pressure K_w, for balanced bellows valves, from the maker's curve.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "conventional and pilot-operated valves need no correction, and neither does a balanced bellows valve discharging to atmosphere",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{w}"
+        },
+        {
+          "name": "combination_factor",
+          "description": "Combination correction K_c for a rupture disk installed upstream of the valve.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no rupture disk upstream; use 0.9 with a disk when no certified combination value exists",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{c}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_area",
+          "description": "Required effective discharge area.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "viscosity_correction",
+          "description": "Viscosity correction K_v (1 when no viscosity is given).",
+          "unit": "1",
+          "symbol": "K_v",
+          "symbol_latex": "K_{v}"
+        },
+        {
+          "name": "reynolds_number",
+          "description": "Reynolds number at the required area (when a viscosity is given).",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "\\mathrm{Re}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "pressure_difference",
+          "description": "Relieving pressure minus back pressure.",
+          "unit": "kPa",
+          "symbol": "ΔP",
+          "symbol_latex": "\\Delta P"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = Q/(K_d·K_w·K_c·K_v)·√(ρ/(2·(P_1 − P_2)))",
+          "latex": "A = \\frac{Q}{K_d\\,K_w\\,K_c\\,K_v}\\sqrt{\\frac{\\rho}{2\\,(P_1 - P_2)}}"
+        },
+        {
+          "text": "Re = 2·ρ·Q/(μ·√(π·A))",
+          "latex": "Re = \\frac{2\\,\\rho\\,Q}{\\mu\\,\\sqrt{\\pi A}}"
+        },
+        {
+          "text": "K_v = (1 + 170/Re)^(−1/2)",
+          "latex": "K_v = \\left(1 + \\frac{170}{Re}\\right)^{-1/2}"
+        }
+      ],
+      "assumptions": [
+        "Single-phase liquid that stays liquid through the valve.",
+        "The viscosity correction uses the Reynolds number at the required area itself. API 520 evaluates it at the area of the selected standard orifice, which is larger, so this is slightly conservative.",
+        "The area is the API effective area, for use with the lettered orifice sizes (P-905)."
+      ],
+      "limitations": [
+        "Not for flashing liquids or two-phase relief.",
+        "Valves without certified liquid capacity (older designs sized at 25 % overpressure) use a different equation with K_d = 0.62 and an overpressure correction, not included here.",
+        "API 520 suggests no viscosity correction is needed below about 100 mPa·s; this calculation applies it whenever a viscosity is given, which makes the area slightly larger.",
+        "Final selection uses the maker's certified capacity and actual area."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 520 Part I: sizing for liquid relief, valves requiring capacity certification",
+          "license_status": "method_cited",
+          "note": "A = Q/(K_d·K_w·K_c·K_v)·√(ρ/(2·ΔP)) is the incompressible orifice equation with the API coefficients; with L/min, kPa and mm² it is the API form with the constant 11.78 and relative density to water at 1000 kg/m³. The viscosity correction K_v = (1 + 170/Re)^(−1/2) is the form given from the 10th edition (earlier editions used K_v = (0.9935 + 2.878/Re^0.5 + 342.75/Re^1.5)^(−1)). The constant, both K_v forms and the default K_d of 0.65 were compared with the MIT-licensed 'fluids' library (fluids.safety_valve), which cites API 520; the standard itself was not read."
+        }
+      ],
+      "related": [
+        "mechanical/P-905",
+        "mechanical/P-911",
+        "mechanical/P-901"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-903.yaml"
+      },
+      "group": "pressure-relief",
+      "slug": "p-903-relief-valve-liquid",
+      "guidance": "Use this for the orifice area of a relief valve on a liquid that does not flash. Give the relieving pressure and back pressure on the same basis. Add the viscosity for thick liquids to get the viscosity correction. Take the result to P-905 for the standard orifice. For blocked-in liquid heated from outside, get the rate from P-911 first.",
+      "updated": "2026-12-15T08:14:52+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-903-V1"
+    },
+    {
+      "id": "mechanical/P-905",
+      "name": "Relief valve orifice selection",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Picks the smallest standard relief valve orifice (letters D to T) whose effective area is at least the required area from P-901, P-902 or P-903, for one valve or several equal valves. The letter is returned in a note together with its area.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "required_area",
+          "description": "Required effective discharge area in total, from the sizing calculation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "number_of_valves",
+          "description": "Number of equal valves sharing the relieving rate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "soft_max": 6.0,
+            "unit": "1",
+            "reason": "more than a few valves in parallel is unusual; check the required area."
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "a single relief valve",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "orifice_area",
+          "description": "Effective area of the selected standard orifice.",
+          "unit": "mm**2",
+          "symbol": "A_o",
+          "symbol_latex": "A_{o}"
+        },
+        {
+          "name": "total_area",
+          "description": "Selected area times the number of valves.",
+          "unit": "mm**2"
+        },
+        {
+          "name": "area_ratio",
+          "description": "Total selected area over the required area.",
+          "unit": "1"
+        },
+        {
+          "name": "required_area_per_valve",
+          "description": "Required area divided by the number of valves.",
+          "unit": "mm**2"
+        },
+        {
+          "name": "next_smaller_area",
+          "description": "Effective area of the next smaller standard orifice.",
+          "unit": "mm**2"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A_o = smallest standard effective area ≥ A/n",
+          "latex": "A_o = \\min\\{A_{\\mathrm{std}} : A_{\\mathrm{std}} \\ge A/n\\}"
+        }
+      ],
+      "assumptions": [
+        "The required area is an API effective area, calculated with the API effective coefficient of discharge.",
+        "All valves are the same size and open together; staggered set pressures are not considered."
+      ],
+      "limitations": [
+        "Effective areas are for sizing only. The actual area and certified coefficient of the purchased valve differ, and the maker's certified capacity must cover the relieving rate.",
+        "Does not give the inlet and outlet flange sizes or pressure classes that go with each letter.",
+        "Small threaded valves and thermal relief valves often use orifices below D that are not in this list."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 526, Flanged Steel Pressure-relief Valves: standard effective orifice areas and letter designations D to T",
+          "license_status": "method_cited",
+          "note": "The fourteen effective areas in square inches were compared with the list in the MIT-licensed 'fluids' library (fluids.safety_valve.API526_A_sq_inch), which cites API 526; the standard itself was not read. The values are recorded here in this project's own layout."
+        }
+      ],
+      "related": [
+        "mechanical/P-901",
+        "mechanical/P-902",
+        "mechanical/P-903"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-905.yaml"
+      },
+      "group": "pressure-relief",
+      "slug": "p-905-relief-orifice-selection",
+      "guidance": "Use this after P-901, P-902 or P-903 to turn a required area into a standard relief valve orifice letter (D to T). The letter is given in the note. If one valve is not enough, raise the number of valves. The purchased valve must still be checked against the maker's certified capacity.",
+      "updated": "2026-12-15T08:14:52+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-905-V1"
+    },
+    {
+      "id": "mechanical/P-909",
+      "name": "Fire case relief load for a liquid-filled vessel",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat absorbed from an open pool fire by the wetted surface of a vessel, with the API 521 expression Q = C·F·A_w^0.82, and the vapour relief rate that follows from the latent heat of the liquid at relieving conditions.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "wetted_area",
+          "description": "Surface of the vessel wetted by liquid inside and exposed to the fire. By the usual rule only the surface up to 7.6 m (25 ft) above grade, or above any surface that can hold a pool fire, counts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_w",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_{w}"
+        },
+        {
+          "name": "drainage_and_firefighting",
+          "description": "'adequate' when drainage carries spilled liquid away from the vessel and firefighting is prompt; 'inadequate' otherwise. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "adequate",
+            "inadequate"
+          ]
+        },
+        {
+          "name": "environment_factor",
+          "description": "Environment factor F: 1 for a bare vessel, lower for fireproof insulation that stays in place in a fire, earth cover or underground installation. Take credit only as the standard and the project rules allow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "bare vessel; water sprays and ordinary insulation get no credit",
+            "unit": "1"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "latent_heat",
+          "description": "Latent heat of vaporisation of the liquid at relieving pressure. Optional: with it the vapour relief rate is returned.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 50.0,
+            "unit": "kJ/kg",
+            "reason": "a latent heat below about 115 kJ/kg (50 Btu/lb) means the fluid is near its critical point, where this method is not reliable."
+          },
+          "symbol_latex": "λ"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat_input",
+          "description": "Heat absorbed by the wetted surface.",
+          "unit": "kW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "relief_rate",
+          "description": "Vapour generated, the relieving rate for the fire case.",
+          "unit": "kg/h",
+          "symbol": "W",
+          "symbol_latex": "W"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "heat_flux",
+          "description": "Average heat flux on the wetted surface.",
+          "unit": "kW/m**2",
+          "symbol": "q",
+          "symbol_latex": "q"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Q = C·F·A_w^0.82;  C = 43,200 (adequate drainage and firefighting) or 70,900 W/m^1.64",
+          "latex": "Q = C\\,F\\,A_w^{0.82};\\quad C = 43200\\ \\text{or}\\ 70900\\ \\mathrm{W/m^{1.64}}"
+        },
+        {
+          "text": "W = Q/λ",
+          "latex": "W = \\frac{Q}{\\lambda}"
+        }
+      ],
+      "assumptions": [
+        "Open pool fire under a vessel that contains liquid; all absorbed heat boils liquid at the relieving pressure.",
+        "The latent heat is that of the liquid at relieving conditions, which is lower than at atmospheric pressure."
+      ],
+      "limitations": [
+        "Does not calculate the wetted area from the vessel geometry and level.",
+        "Not for vessels holding only gas (unwetted wall), for jet fires, or for fluids near the critical point; those need the other methods of the standard.",
+        "A relief valve does not protect a wall that overheats above the liquid level; depressuring and fireproofing address that.",
+        "The relief rate feeds P-901; multicomponent liquids need the latent heat along the boiling path."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 521, Pressure-relieving and Depressuring Systems: heat absorbed by wetted surface in an open pool fire",
+          "license_status": "method_cited",
+          "url": "https://www.icheme.org/media/10037/xvii-paper-22.pdf",
+          "note": "Q = C·F·A_w^0.82 with Q in W and A_w in m²: C = 43,200 with adequate drainage and prompt firefighting, 70,900 without. These are the SI forms of 21,000 and 34,500 in Btu/h and ft². The exponent, the 43.2 kW constant and the 7.6 m height rule were checked against a public IChemE symposium paper that quotes API 521 (it rounds the second constant to 71.0 kW); the standard itself was not read, and the US constants are from memory, consistent with the SI ones by unit conversion."
+        }
+      ],
+      "related": [
+        "mechanical/P-901",
+        "mechanical/P-905"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-909.yaml"
+      },
+      "group": "pressure-relief",
+      "slug": "p-909-fire-relief-load",
+      "guidance": "Use this for the fire case of a vessel that holds liquid: the heat a pool fire puts into the wetted surface and the vapour rate the relief valve must pass. Give the wetted area up to 7.6 m above grade and say whether drainage and firefighting are adequate. Size the valve with P-901 using the relief rate.",
+      "updated": "2026-12-15T08:14:52+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-909-V1"
+    },
+    {
+      "id": "mechanical/P-911",
+      "name": "Thermal relief rate of a blocked-in liquid",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Volume rate at which a liquid-full, blocked-in pipe or vessel must be relieved when it is heated, for example by the sun, heat tracing or the hot side of an exchanger: q = α_v·Φ/(ρ·c_p). The result is the relieving rate for a thermal relief valve.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "cubic_expansion_coefficient",
+          "description": "Cubic (volumetric) expansion coefficient of the liquid at its temperature: about 0.0002 1/K for water at 20 °C and 0.0007 at 100 °C, 0.0009 to 0.0014 for light hydrocarbons. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α_v",
+          "unit": "1/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 0.01,
+            "unit": "1/K",
+            "reason": "liquids lie below about 0.003 1/K except near the critical point; check the unit."
+          },
+          "symbol_latex": "\\alpha_{v}"
+        },
+        {
+          "name": "heat_input",
+          "description": "Heat flowing into the trapped liquid: the maximum exchanger duty, the tracing output, or solar flux times exposed area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Φ",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "\\Phi"
+        },
+        {
+          "name": "density",
+          "description": "Liquid density.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 300.0,
+            "soft_max": 2000.0,
+            "unit": "kg/m**3",
+            "reason": "most liquids lie between 300 and 2000 kg/m³; check the unit."
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat capacity of the liquid: 4.18 kJ/(kg·K) for water, about 2 for hydrocarbons.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_p",
+          "unit": "kJ/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 6.0,
+            "unit": "kJ/(kg*K)",
+            "reason": "liquids lie below about 5 kJ/(kg·K); check the unit."
+          },
+          "symbol_latex": "c_{p}"
+        },
+        {
+          "name": "liquid_volume",
+          "description": "Trapped liquid volume. Optional: with it the rate of temperature rise is returned.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "relief_rate",
+          "description": "Volume rate to be relieved.",
+          "unit": "l/h",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "temperature_rise_rate",
+          "description": "Rate of temperature rise of the trapped liquid.",
+          "unit": "K/h"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "heating_rate_per_volume",
+          "description": "Temperature rise rate times volume, Φ/(ρ·c_p).",
+          "unit": "m**3*K/h"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "q = α_v·Φ/(ρ·c_p)",
+          "latex": "q = \\frac{\\alpha_v\\,\\Phi}{\\rho\\,c_p}"
+        },
+        {
+          "text": "dT/dt = Φ/(ρ·c_p·V)",
+          "latex": "\\frac{dT}{dt} = \\frac{\\Phi}{\\rho\\,c_p\\,V}"
+        }
+      ],
+      "assumptions": [
+        "The system is completely full of liquid with no vapour space, and all the heat goes into the liquid.",
+        "The expansion of the pipe or vessel itself and the compressibility of the liquid are neglected, which is conservative."
+      ],
+      "limitations": [
+        "The relief rate is usually very small, so thermal relief valves are normally a standard small size; calculate only for long lines, large volumes or high heat input.",
+        "Does not cover liquids that would boil at the relieving pressure.",
+        "Use the property values at the temperature that gives the largest α_v/(ρ·c_p)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Volume expansion rate of a liquid heated at constant pressure, q = α_v·Φ/(ρ·c_p)",
+          "license_status": "public_domain",
+          "note": "Energy balance on the trapped liquid: dT/dt = Φ/(m·c_p) and dV/dt = α_v·V·dT/dt. API 521 gives the same relation for hydraulic expansion in US units, gpm = α_v·H/(500·G·c) with H in Btu/h; the factor 500 is the mass of a US gallon of water times 60 min/h. The API form is quoted from memory and the standard was not read."
+        }
+      ],
+      "related": [
+        "mechanical/P-903",
+        "mechanical/P-905"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-911.yaml"
+      },
+      "group": "pressure-relief",
+      "slug": "p-911-thermal-relief-rate",
+      "guidance": "Use this for a pipe or vessel that can be blocked in full of liquid and then warmed by the sun, heat tracing or a hot stream. It gives the small volume rate that must be relieved to stop the pressure rising. Size the valve with P-903.",
+      "updated": "2026-12-15T08:14:52+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-911-V1"
     },
     {
       "id": "mechanical/W-01",

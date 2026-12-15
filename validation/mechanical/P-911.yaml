@@ -1,0 +1,55 @@
+calculation: mechanical/P-911
+cases:
+  - id: P-911-V1
+    title: Hydrocarbon line heated with 100 kW
+    kind: hand_calculation
+    source: >-
+      q = 0.001 x 100,000/(800 x 2100) = 5.952e-5 m³/s = 214.29 L/h. With 5 m³ trapped the temperature rises at
+      100,000/(800 x 2100 x 5) = 0.011905 K/s = 42.86 K/h.
+    inputs:
+      cubic_expansion_coefficient: {value: 0.001, unit: 1/K}
+      heat_input: {value: 100, unit: kW}
+      density: {value: 800, unit: kg/m**3}
+      specific_heat: {value: 2.1, unit: kJ/(kg*K)}
+      liquid_volume: {value: 5, unit: m**3}
+    expect:
+      results:
+        relief_rate: {value: 214.286, unit: l/h, rel_tol: 1.0e-5}
+        temperature_rise_rate: {value: 42.8571, unit: K/h, rel_tol: 1.0e-5}
+  - id: P-911-V2
+    title: The same case through the US customary form
+    kind: cross_check
+    source: >-
+      gpm = α_v·H/(500·G·c) with α_v = 0.001/1.8 per °F, H = 100 kW = 341,214 Btu/h, G = 0.8, c = 2.1/4.1868 =
+      0.5016 Btu/(lb·°F): 0.0005556 x 341,214/(500 x 0.8 x 0.5016) = 0.9448 gpm. The SI result 5.952e-5 m³/s is
+      0.9435 gpm; the 0.15 % difference is the rounding of 500 (water at 8.33 lb/gal gives 499.8).
+    inputs:
+      cubic_expansion_coefficient: {value: 0.001, unit: 1/K}
+      heat_input: {value: 100, unit: kW}
+      density: {value: 800, unit: kg/m**3}
+      specific_heat: {value: 2.1, unit: kJ/(kg*K)}
+    expect:
+      results:
+        relief_rate: {value: 0.9448, unit: gallon/min, rel_tol: 2.0e-3}
+  - id: P-911-B1
+    title: Water in a small exchanger shell, 20 kW
+    kind: boundary
+    source: "q = 0.0002 x 20,000/(998 x 4180) = 9.588e-7 m³/s = 3.452 L/h, a very small rate."
+    inputs:
+      cubic_expansion_coefficient: {value: 0.0002, unit: 1/K}
+      heat_input: {value: 20, unit: kW}
+      density: {value: 998, unit: kg/m**3}
+      specific_heat: {value: 4.18, unit: kJ/(kg*K)}
+    expect:
+      results:
+        relief_rate: {value: 3.4518, unit: l/h, rel_tol: 1.0e-4}
+  - id: P-911-R1
+    title: No heat input
+    kind: reject
+    source: "A heat input of zero gives nothing to relieve and is refused."
+    inputs:
+      cubic_expansion_coefficient: {value: 0.0002, unit: 1/K}
+      heat_input: {value: 0, unit: kW}
+      density: {value: 998, unit: kg/m**3}
+      specific_heat: {value: 4.18, unit: kJ/(kg*K)}
+    expect_error: out_of_scope
