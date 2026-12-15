@@ -175,7 +175,7 @@ _PLANNED = (
         ),
         methods=("Nominal-stress FAT class method of the IIW fatigue recommendations.",),
         keywords=("weld fatigue", "FAT class", "stress range", "S-N curve", "焊缝疲劳", "应力幅"),
-        related=("mechanical/W-03", "mechanical/W-05"),
+        related=("mechanical/W-23", "mechanical/W-03", "mechanical/W-05"),
     ),
     PlannedCalculation(
         id="mechanical/W-09",
@@ -189,7 +189,7 @@ _PLANNED = (
         methods=("Linear damage accumulation (Palmgren-Miner) with the S-N curves of the IIW fatigue "
                  "recommendations.",),
         keywords=("weld fatigue", "load spectrum", "Miner", "cumulative damage", "累积损伤", "载荷谱"),
-        related=("mechanical/W-08",),
+        related=("mechanical/W-08", "mechanical/W-23"),
     ),
     PlannedCalculation(
         id="mechanical/W-30",

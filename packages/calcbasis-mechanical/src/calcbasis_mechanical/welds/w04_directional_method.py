@@ -177,7 +177,7 @@ register(
             "Only for steels and welds within the scope of EN 1993-1-8; not for aluminium or stainless steel.",
         ),
         sources=(EN_1993_1_8_DIRECTIONAL,),
-        related=("mechanical/W-01", "mechanical/W-03", "mechanical/W-06"),
+        related=("mechanical/W-01", "mechanical/W-03", "mechanical/W-06", "mechanical/W-10", "mechanical/W-12"),
         formula=_formula,
     )
 )

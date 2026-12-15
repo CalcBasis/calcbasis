@@ -961,7 +961,7 @@ CALCULATIONS = {
         "formulas_latex": [
             r"f_F = \frac{F}{\pi d}, \quad f_V = \frac{V}{\pi d}",
             r"f_M = \frac{M}{Z_w} = \frac{4 M}{\pi d^2}, \quad f_T = \frac{T\, d/2}{J_w} = \frac{2 T}{\pi d^2}",
-            r"f = \sqrt{(f_F + f_M)^2 + f_V^2 + f_T^2}",
+            r"f = \sqrt{(f_F + f_M)^2 + (f_V + f_T)^2}",
             r"\tau = \frac{f}{a}, \quad a_{required} = \frac{f}{\tau_{allowable}}",
         ],
     },

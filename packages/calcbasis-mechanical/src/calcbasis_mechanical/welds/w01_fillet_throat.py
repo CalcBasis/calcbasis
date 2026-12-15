@@ -144,7 +144,7 @@ register(
             "The reduction for long welds in lap joints is not applied.",
         ),
         sources=(OWN_GEOMETRY, EN_1993_1_8),
-        related=("mechanical/W-02", "mechanical/W-03"),
+        related=("mechanical/W-02", "mechanical/W-03", "mechanical/W-12", "mechanical/W-19"),
         formula=_formula,
     )
 )

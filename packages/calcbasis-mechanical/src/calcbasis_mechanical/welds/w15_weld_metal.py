@@ -188,7 +188,7 @@ register(
             "Welding time and cost are not computed.",
         ),
         sources=(OWN_GEOMETRY,),
-        related=("mechanical/W-01",),
+        related=("mechanical/W-01", "mechanical/W-22"),
         formula=_formula,
     )
 )

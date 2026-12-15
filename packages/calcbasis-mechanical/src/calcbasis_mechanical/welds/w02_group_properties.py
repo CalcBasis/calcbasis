@@ -103,7 +103,7 @@ register(
             "Geometric properties only: no stresses or strength. Use mechanical/W-03 for stresses.",
         ),
         sources=(WELD_AS_LINE, OWN_GEOMETRY),
-        related=("mechanical/W-01", "mechanical/W-03"),
+        related=("mechanical/W-01", "mechanical/W-03", "mechanical/W-26"),
         formula=_formula,
     )
 )

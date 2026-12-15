@@ -6,8 +6,9 @@ cases:
     source: >-
       Hand calculation. d = 50 mm: π·d = 157.080 mm. F = 10 kN: 63.6620 N/mm. V = 5 kN: 31.8310 N/mm.
       M = 400 N·m: 4 × 400 000/(π × 2 500) = 203.718 N/mm. T = 600 N·m: 2 × 600 000/(π × 2 500) =
-      152.789 N/mm. f = √((63.6620 + 203.718)² + 31.8310² + 152.789²) = 309.596 N/mm. Throat 5 mm:
-      61.9193 MPa; allowable 100 MPa: 0.619193; throat needed 3.09596 mm, leg 4.37835 mm.
+      152.789 N/mm. Normal: 63.6620 + 203.718 = 267.380. In plane: 31.8310 + 152.789 = 184.620.
+      f = √(267.380² + 184.620²) = 324.926 N/mm. Throat 5 mm: 64.9851 MPa; allowable 100 MPa: 0.649851;
+      throat needed 3.24926 mm, leg 4.59514 mm.
     inputs:
       weld_diameter: {value: 50, unit: mm}
       axial_force: {value: 10, unit: kN}
@@ -24,11 +25,11 @@ cases:
         shear_force_per_length: {value: 31.8310, unit: N/mm, rel_tol: 1.0e-5}
         bending_force_per_length: {value: 203.718, unit: N/mm, rel_tol: 1.0e-5}
         torsion_force_per_length: {value: 152.789, unit: N/mm, rel_tol: 1.0e-5}
-        force_per_length: {value: 309.596, unit: N/mm, rel_tol: 1.0e-5}
-        throat_stress: {value: 61.9193, unit: MPa, rel_tol: 1.0e-5}
-        utilization: {value: 0.619193, rel_tol: 1.0e-5}
-        required_throat: {value: 3.09596, unit: mm, rel_tol: 1.0e-5}
-        required_leg_size: {value: 4.37835, unit: mm, rel_tol: 1.0e-5}
+        force_per_length: {value: 324.926, unit: N/mm, rel_tol: 1.0e-5}
+        throat_stress: {value: 64.9851, unit: MPa, rel_tol: 1.0e-5}
+        utilization: {value: 0.649851, rel_tol: 1.0e-5}
+        required_throat: {value: 3.24926, unit: mm, rel_tol: 1.0e-5}
+        required_leg_size: {value: 4.59514, unit: mm, rel_tol: 1.0e-5}
   - id: W-17-V2
     title: Pure torsion agrees with the thin-ring formula
     kind: cross_check
@@ -64,7 +65,7 @@ cases:
     title: Throat too small for the allowable stress
     kind: boundary
     source: >-
-      Same loads as W-17-V1 with a 2.5 mm throat: 309.596/2.5 = 123.838 MPa; 1.23838, stress_exceeded warning.
+      Same loads as W-17-V1 with a 2.5 mm throat: 324.926/2.5 = 129.970 MPa; 1.29970, stress_exceeded warning.
     inputs:
       weld_diameter: {value: 50, unit: mm}
       axial_force: {value: 10, unit: kN}
@@ -76,8 +77,8 @@ cases:
     expect:
       warnings: [stress_exceeded]
       results:
-        throat_stress: {value: 123.838, unit: MPa, rel_tol: 1.0e-5}
-        utilization: {value: 1.23838, rel_tol: 1.0e-5}
+        throat_stress: {value: 129.970, unit: MPa, rel_tol: 1.0e-5}
+        utilization: {value: 1.29970, rel_tol: 1.0e-5}
   - id: W-17-V5
     title: No load given
     kind: reject
@@ -85,3 +86,16 @@ cases:
       weld_diameter: {value: 50, unit: mm}
       throat_thickness: {value: 5, unit: mm}
     expect_error: missing_input
+  - id: W-17-V6
+    title: Shear with torsion alone adds linearly
+    kind: hand_calculation
+    source: >-
+      Hand calculation. d = 40 mm, V = 4 kN: 4000/(π × 40) = 31.8310 N/mm. T = 500 N·m: 198.944 N/mm. A quarter
+      turn from the line of the shear force the two are parallel: 31.8310 + 198.944 = 230.775 N/mm.
+    inputs:
+      weld_diameter: {value: 40, unit: mm}
+      shear_force: {value: 4, unit: kN}
+      torsion: {value: 500, unit: N*m}
+    expect:
+      results:
+        force_per_length: {value: 230.775, unit: N/mm, rel_tol: 1.0e-5}

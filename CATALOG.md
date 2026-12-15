@@ -77,8 +77,8 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/W-13`](#mechanicalw-13) | Partial-penetration groove weld: effective throat and strength (AISC 360) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/W-14`](#mechanicalw-14) | Heat input and cooling time t8/5 | `open` | available | 1.0.0 | 6 |
 | [`mechanical/W-15`](#mechanicalw-15) | Weld metal cross-section, volume and mass | `open` | available | 1.0.0 | 6 |
-| [`mechanical/W-16`](#mechanicalw-16) | Fillet weld check (GB 50017) | `open` | available | 1.0.0 | 5 |
-| [`mechanical/W-17`](#mechanicalw-17) | Circular fillet weld on a round bar or tube | `open` | available | 1.0.0 | 5 |
+| [`mechanical/W-16`](#mechanicalw-16) | Fillet weld check (GB 50017) | `open` | available | 1.0.1 | 6 |
+| [`mechanical/W-17`](#mechanicalw-17) | Circular fillet weld on a round bar or tube | `open` | available | 1.1.0 | 6 |
 | [`mechanical/W-18`](#mechanicalw-18) | Shear flow in a built-up beam and load on its welds | `open` | available | 1.0.0 | 6 |
 | [`mechanical/W-19`](#mechanicalw-19) | Fillet weld in a skewed T-joint: effective throat | `open` | available | 1.0.0 | 7 |
 | [`mechanical/W-20`](#mechanicalw-20) | Plug and slot welds: shear strength (AISC 360) | `open` | available | 1.0.0 | 6 |
@@ -2633,7 +2633,7 @@ When to use: Start here for a fillet weld: it turns the leg size on the drawing 
 
 **Verification**: 7 cases (2 boundary, 2 hand_calculation, 1 published, 2 reject), in [`validation/mechanical/W-01.yaml`](validation/mechanical/W-01.yaml).
 
-Related: `mechanical/W-02`, `mechanical/W-03`
+Related: `mechanical/W-02`, `mechanical/W-03`, `mechanical/W-12`, `mechanical/W-19`
 
 **History**
 
@@ -2698,7 +2698,7 @@ When to use: Use this to get the centroid and the unit section properties of a w
 
 **Verification**: 9 cases (1 boundary, 3 cross_check, 1 hand_calculation, 1 published, 3 reject), in [`validation/mechanical/W-02.yaml`](validation/mechanical/W-02.yaml).
 
-Related: `mechanical/W-01`, `mechanical/W-03`
+Related: `mechanical/W-01`, `mechanical/W-03`, `mechanical/W-26`
 
 **History**
 
@@ -2784,7 +2784,7 @@ When to use: Use this for a bracket or plate held by several fillet welds under 
 
 **Verification**: 10 cases (1 boundary, 2 cross_check, 3 hand_calculation, 1 published, 3 reject), in [`validation/mechanical/W-03.yaml`](validation/mechanical/W-03.yaml).
 
-Related: `mechanical/W-01`, `mechanical/W-02`, `mechanical/W-04`, `mechanical/W-06`
+Related: `mechanical/W-01`, `mechanical/W-02`, `mechanical/W-04`, `mechanical/W-06`, `mechanical/W-10`, `mechanical/W-17`
 
 **History**
 
@@ -2850,7 +2850,7 @@ When to use: Use this for a fillet weld check to Eurocode 3 when you have the st
 
 **Verification**: 9 cases (2 boundary, 1 cross_check, 2 hand_calculation, 1 published, 3 reject), in [`validation/mechanical/W-04.yaml`](validation/mechanical/W-04.yaml).
 
-Related: `mechanical/W-01`, `mechanical/W-03`, `mechanical/W-06`
+Related: `mechanical/W-01`, `mechanical/W-03`, `mechanical/W-06`, `mechanical/W-10`, `mechanical/W-12`
 
 **History**
 
@@ -2921,7 +2921,7 @@ When to use: Use this for a butt weld under axial force, shear and in-plane bend
 
 **Verification**: 8 cases (2 boundary, 2 hand_calculation, 1 published, 3 reject), in [`validation/mechanical/W-05.yaml`](validation/mechanical/W-05.yaml).
 
-Related: `mechanical/W-01`, `mechanical/W-03`
+Related: `mechanical/W-01`, `mechanical/W-03`, `mechanical/W-13`, `mechanical/W-24`
 
 **History**
 
@@ -2994,7 +2994,7 @@ When to use: Use this at the design stage, when the weld layout and the loads ar
 
 **Verification**: 8 cases (1 boundary, 1 cross_check, 2 hand_calculation, 1 published, 3 reject), in [`validation/mechanical/W-06.yaml`](validation/mechanical/W-06.yaml).
 
-Related: `mechanical/W-01`, `mechanical/W-03`, `mechanical/W-04`
+Related: `mechanical/W-01`, `mechanical/W-03`, `mechanical/W-04`, `mechanical/W-10`
 
 **History**
 
@@ -3065,7 +3065,7 @@ When to use: Use this to judge how sensitive a steel is to hydrogen cracking and
 
 **Verification**: 10 cases (3 boundary, 2 hand_calculation, 1 published, 4 reject), in [`validation/mechanical/W-07.yaml`](validation/mechanical/W-07.yaml).
 
-Related: `mechanical/W-04`, `mechanical/W-05`
+Related: `mechanical/W-14`
 
 **History**
 
@@ -3086,7 +3086,7 @@ Methods: Nominal-stress FAT class method of the IIW fatigue recommendations.
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
-Related: `mechanical/W-03`, `mechanical/W-05`
+Related: `mechanical/W-23`, `mechanical/W-03`, `mechanical/W-05`
 
 ## mechanical/W-09
 
@@ -3102,7 +3102,7 @@ Methods: Linear damage accumulation (Palmgren-Miner) with the S-N curves of the 
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
-Related: `mechanical/W-08`
+Related: `mechanical/W-08`, `mechanical/W-23`
 
 ## mechanical/W-10
 
@@ -3214,7 +3214,7 @@ When to use: Use this for a fillet weld designed to AISC 360 or AWS D1.1: availa
 
 **Verification**: 7 cases (1 boundary, 2 hand_calculation, 2 published, 2 reject), in [`validation/mechanical/W-11.yaml`](validation/mechanical/W-11.yaml).
 
-Related: `mechanical/W-01`, `mechanical/W-03`, `mechanical/W-06`
+Related: `mechanical/W-01`, `mechanical/W-03`, `mechanical/W-06`, `mechanical/W-13`, `mechanical/W-20`, `mechanical/W-21`
 
 **History**
 
@@ -3268,7 +3268,7 @@ When to use: Use this next to a Eurocode strength check: it tells whether a fill
 
 **Verification**: 5 cases (2 boundary, 2 hand_calculation, 1 reject), in [`validation/mechanical/W-12.yaml`](validation/mechanical/W-12.yaml).
 
-Related: `mechanical/W-01`, `mechanical/W-04`, `mechanical/W-10`
+Related: `mechanical/W-01`, `mechanical/W-04`, `mechanical/W-10`, `mechanical/W-21`
 
 **History**
 
@@ -3329,7 +3329,7 @@ When to use: Use this for a groove weld that does not go through the full thickn
 
 **Verification**: 6 cases (1 boundary, 3 hand_calculation, 2 reject), in [`validation/mechanical/W-13.yaml`](validation/mechanical/W-13.yaml).
 
-Related: `mechanical/W-05`, `mechanical/W-11`, `mechanical/W-01`
+Related: `mechanical/W-05`, `mechanical/W-11`, `mechanical/W-01`, `mechanical/W-25`
 
 **History**
 
@@ -3398,7 +3398,7 @@ When to use: Use this when writing or checking a welding procedure: heat input f
 
 **Verification**: 6 cases (2 boundary, 2 hand_calculation, 2 reject), in [`validation/mechanical/W-14.yaml`](validation/mechanical/W-14.yaml).
 
-Related: `mechanical/W-07`
+Related: `mechanical/W-07`, `mechanical/W-22`
 
 **History**
 
@@ -3463,7 +3463,7 @@ When to use: Use this for estimating: the cross-section, volume and mass of weld
 
 **Verification**: 6 cases (1 boundary, 3 hand_calculation, 2 reject), in [`validation/mechanical/W-15.yaml`](validation/mechanical/W-15.yaml).
 
-Related: `mechanical/W-01`
+Related: `mechanical/W-01`, `mechanical/W-22`
 
 **History**
 
@@ -3473,7 +3473,7 @@ Related: `mechanical/W-01`
 
 **Fillet weld check (GB 50017)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Checks a right-angle fillet weld to the Chinese steel design standard GB 50017: stress across the weld length (σ_f), stress along it (τ_f) and their combination, on the effective throat 0.7 · h_f, against the design strength of the fillet weld f_f^w. Welds loaded across their length under static load get the 1.22 increase. The design strength comes from the table of the standard and is an input (for example 160 MPa for E43 electrodes on Q235 steel).
 
@@ -3524,19 +3524,20 @@ When to use: Use this to check a right-angle fillet weld to the Chinese steel de
 
 - GB 50017-2017, Standard for design of steel structures (钢结构设计标准), chapter 11: connections (Ministry of Housing and Urban-Rural Development of the People's Republic of China, 2017). Status: method_cited. Design formulas for bolted and welded connections. Method cited; text and the tables of design strengths are not reproduced. Design strengths are inputs.
 
-**Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/W-16.yaml`](validation/mechanical/W-16.yaml).
+**Verification**: 6 cases (2 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/W-16.yaml`](validation/mechanical/W-16.yaml).
 
-Related: `mechanical/W-01`, `mechanical/W-03`, `mechanical/W-04`, `mechanical/W-11`
+Related: `mechanical/W-01`, `mechanical/W-03`, `mechanical/W-24`, `mechanical/B-55`
 
 **History**
 
+- 2026-12-15 · 1.0.1 · change · New warning long_weld when the effective length is more than 60 leg sizes.
 - 2026-12-15 · 1.0.0 · added · First release. ([#28](https://github.com/CalcBasis/calcbasis/pull/28))
 
 ## mechanical/W-17
 
 **Circular fillet weld on a round bar or tube**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Largest force per unit length in a fillet weld that runs all round a shaft, pin, tube or boss, under any mix of axial force, transverse shear, bending and torsion, by the weld-as-line method with the closed-form properties of a circle. With a throat thickness it gives the throat stress; with an allowable stress it gives the throat and leg size needed. Elastic method for machine design; the allowable stress is the user's choice.
 
@@ -3573,13 +3574,14 @@ When to use: Use this for a fillet weld that runs all round a shaft, pin, tube o
 
 - `f_F = F / (π · d);   f_V = V / (π · d)`
 - `f_M = M / Z_w = 4 · M / (π · d²);   f_T = T · (d / 2) / J_w = 2 · T / (π · d²)`
-- `f = √((f_F + f_M)² + f_V² + f_T²)`
+- `f = √((f_F + f_M)² + (f_V + f_T)²)`
 - `τ = f / a;   a_required = f / τ_allowable`
 
 **Assumptions**
 
-- The weld is a thin line on a circle of diameter d; the three components act at right angles at the point of largest bending, and the transverse shear is spread evenly over the weld length.
+- The weld is a thin line on a circle of diameter d, and the transverse shear is spread evenly over the weld length.
 - Axial force and bending add at the most loaded point, whatever the sign of the axial force.
+- Shear and torsion both act in the joint plane and are parallel at one point of the circle, so they are added. The directions of the shear force and of the bending are not inputs, so the largest normal and the largest in-plane component are combined as if they met at one point. This is exact for shear with torsion alone and for bending with axial force alone, and on the safe side (by a few percent in typical shaft loadings) when all four act.
 
 **Limitations**
 
@@ -3591,12 +3593,13 @@ When to use: Use this for a fillet weld that runs all round a shaft, pin, tube o
 
 - Weld treated as a line: section properties of a circular weld (standard machine-design theory, for example Blodgett, Design of Welded Structures, section 7.4; Shigley's Mechanical Engineering Design, chapter on welding). Status: method_cited. Closed-form line properties of a circle and superposition of the force components. Restated in our own words.
 
-**Verification**: 5 cases (1 boundary, 1 cross_check, 2 hand_calculation, 1 reject), in [`validation/mechanical/W-17.yaml`](validation/mechanical/W-17.yaml).
+**Verification**: 6 cases (1 boundary, 1 cross_check, 3 hand_calculation, 1 reject), in [`validation/mechanical/W-17.yaml`](validation/mechanical/W-17.yaml).
 
 Related: `mechanical/W-03`, `mechanical/W-06`, `mechanical/W-01`
 
 **History**
 
+- 2026-12-15 · 1.1.0 · correction · Shear and torsion are now added before they are combined with the normal component: f = √((f_F + f_M)² + (f_V + f_T)²).
 - 2026-12-15 · 1.0.0 · added · First release. ([#29](https://github.com/CalcBasis/calcbasis/pull/29))
 
 ## mechanical/W-18
@@ -4037,7 +4040,7 @@ When to use: Use this to check a full-penetration butt weld between plates under
 
 **Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/W-24.yaml`](validation/mechanical/W-24.yaml).
 
-Related: `mechanical/W-05`, `mechanical/W-16`, `mechanical/W-13`
+Related: `mechanical/W-05`, `mechanical/W-16`, `mechanical/B-55`
 
 **History**
 
