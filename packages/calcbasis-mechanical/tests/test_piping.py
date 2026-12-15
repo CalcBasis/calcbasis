@@ -569,3 +569,111 @@ def test_elbow_flexibility_factor_and_sif_grow_as_the_wall_gets_thinner():
     assert thin["flexibility_factor"] > thick["flexibility_factor"]
     assert thin["in_plane_sif"] > thick["in_plane_sif"] >= 1.0
     assert thin["in_plane_sif"] >= thin["out_plane_sif"]
+
+
+def test_span_orders_by_end_condition_and_shortens_with_weight():
+    base = {
+        "outside_diameter": "168.3 mm",
+        "wall_thickness": "7.11 mm",
+        "weight_per_length": "460 N/m",
+        "elastic_modulus": "200 GPa",
+        "allowable_bending_stress": "30 MPa",
+        "allowable_deflection": "2.5 mm",
+    }
+    spans = {
+        end: _values(api.run_calculation("mechanical/P-701", {**base, "end_condition": end}))
+        for end in ("simply_supported", "continuous_typical", "fixed_ends")
+    }
+    for name in ("span_by_stress", "span_by_deflection", "allowable_span"):
+        assert spans["simply_supported"][name] < spans["continuous_typical"][name] < spans["fixed_ends"][name]
+    heavier = _values(api.run_calculation("mechanical/P-701", {**base, "weight_per_length": "920 N/m"}))
+    default = spans["continuous_typical"]
+    assert heavier["span_by_stress"] == pytest.approx(default["span_by_stress"] / math.sqrt(2.0))
+    assert heavier["span_by_deflection"] == pytest.approx(default["span_by_deflection"] / 2.0**0.25)
+
+
+def test_bare_pipe_loss_rises_with_wind_and_emissivity_and_vanishes_without_a_temperature_difference():
+    base = {"outside_diameter": "114.3 mm", "surface_temperature": "120 degC", "ambient_temperature": "20 degC"}
+    dull = _values(api.run_calculation("mechanical/P-801", {**base, "emissivity": 0.9}))
+    bright = _values(api.run_calculation("mechanical/P-801", {**base, "emissivity": 0.1}))
+    windy = _values(api.run_calculation("mechanical/P-801", {**base, "emissivity": 0.9, "wind_speed": "8 m/s"}))
+    assert bright["heat_loss_per_length"] < dull["heat_loss_per_length"] < windy["heat_loss_per_length"]
+    assert bright["convection_coefficient"] == pytest.approx(dull["convection_coefficient"])
+    assert windy["radiation_coefficient"] == pytest.approx(dull["radiation_coefficient"])
+    level = _values(
+        api.run_calculation("mechanical/P-801", {**base, "surface_temperature": "20 degC", "emissivity": 0.9})
+    )
+    assert level["heat_loss_per_length"] == pytest.approx(0.0, abs=1e-9)
+
+
+def test_insulation_cuts_the_loss_and_more_insulation_cools_the_surface():
+    base = {
+        "outside_diameter": "114.3 mm",
+        "pipe_temperature": "200 degC",
+        "insulation_conductivity": "0.05 W/(m*K)",
+        "ambient_temperature": "20 degC",
+        "emissivity": 0.3,
+    }
+    bare = _values(
+        api.run_calculation(
+            "mechanical/P-801",
+            {
+                "outside_diameter": "114.3 mm",
+                "surface_temperature": "200 degC",
+                "ambient_temperature": "20 degC",
+                "emissivity": 0.3,
+            },
+        )
+    )
+    previous = None
+    for thickness in (25, 50, 100, 200):
+        out = _values(api.run_calculation("mechanical/P-802", {**base, "insulation_thickness": f"{thickness} mm"}))
+        assert 20.0 < out["surface_temperature"] < 200.0
+        assert out["heat_loss_per_length"] < bare["heat_loss_per_length"]
+        if previous is not None:
+            assert out["surface_temperature"] < previous["surface_temperature"]
+            assert out["heat_loss_per_length"] < previous["heat_loss_per_length"]
+        previous = out
+
+
+def test_two_equal_layers_match_one_layer_of_the_combined_thickness():
+    base = {
+        "outside_diameter": "219.1 mm",
+        "pipe_temperature": "300 degC",
+        "insulation_conductivity": "0.06 W/(m*K)",
+        "ambient_temperature": "25 degC",
+        "emissivity": 0.2,
+    }
+    single = _values(api.run_calculation("mechanical/P-802", {**base, "insulation_thickness": "80 mm"}))
+    double = _values(
+        api.run_calculation(
+            "mechanical/P-802",
+            {
+                **base,
+                "insulation_thickness": "50 mm",
+                "outer_layer_thickness": "30 mm",
+                "outer_layer_conductivity": "0.06 W/(m*K)",
+            },
+        )
+    )
+    assert double["heat_loss_per_length"] == pytest.approx(single["heat_loss_per_length"], rel=1e-9)
+    assert double["surface_temperature"] == pytest.approx(single["surface_temperature"], abs=1e-6)
+    assert single["surface_temperature"] < double["interface_temperature"] < 300.0
+
+
+def test_personnel_protection_thickness_reproduces_the_limit_in_the_heat_loss_calculation():
+    base = {
+        "outside_diameter": "88.9 mm",
+        "pipe_temperature": "320 degC",
+        "insulation_conductivity": "0.07 W/(m*K)",
+        "ambient_temperature": "35 degC",
+        "emissivity": 0.15,
+    }
+    sized = _values(api.run_calculation("mechanical/P-803", base))
+    checked = _values(
+        api.run_calculation("mechanical/P-802", {**base, "insulation_thickness": f"{sized['required_thickness']} mm"})
+    )
+    assert checked["surface_temperature"] == pytest.approx(60.0, abs=1e-4)
+    assert checked["heat_loss_per_length"] == pytest.approx(sized["heat_loss_per_length"], rel=1e-6)
+    windy = _values(api.run_calculation("mechanical/P-803", {**base, "wind_speed": "5 m/s"}))
+    assert windy["required_thickness"] < sized["required_thickness"]

@@ -1,0 +1,78 @@
+calculation: mechanical/P-701
+cases:
+  - id: P-701-V1
+    title: DN 150 schedule 40 pipe, continuous run, deflection governs
+    kind: hand_calculation
+    source: >-
+      168.3 x 7.11 mm: I = π/64 x (168.3⁴ - 154.08⁴) = 1.17162e7 mm⁴, Z = I/84.15 = 139,230 mm³. w = 460 N/m =
+      0.46 N/mm. Stress: √(30 x 139,230/(0.046)) = 9529 mm. Deflection: (2.5 x 200,000 x 1.17162e7/(3/384 x
+      0.46))^0.25 = 6354 mm. The span is 6.354 m and deflection governs.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      wall_thickness: {value: 7.11, unit: mm}
+      weight_per_length: {value: 460, unit: N/m}
+      elastic_modulus: {value: 200, unit: GPa}
+      allowable_bending_stress: {value: 30, unit: MPa}
+      allowable_deflection: {value: 2.5, unit: mm}
+    expect:
+      results:
+        allowable_span: {value: 6.3541, unit: m, rel_tol: 1.0e-4}
+        span_by_stress: {value: 9.5290, unit: m, rel_tol: 1.0e-4}
+        span_by_deflection: {value: 6.3541, unit: m, rel_tol: 1.0e-4}
+        stress_governs: {value: 0, unit: "1", abs_tol: 1.0e-12}
+        deflection: {value: 2.5, unit: mm, rel_tol: 1.0e-6}
+        support_load: {value: 2.9229, unit: kN, rel_tol: 1.0e-4}
+  - id: P-701-V2
+    title: NPS 4 schedule 40 water-filled, simply supported, US customary units
+    kind: cross_check
+    source: >-
+      4.5 in x 0.237 in gives I = 7.233 in⁴ and Z = 3.214 in³, the values listed in pipe property tables for
+      NPS 4 schedule 40. With w = 16.3 lbf/ft, S_b = 2300 psi, E = 29e6 psi and 0.1 in sag, worked in inch
+      units: L_S = √(8 x 2300 x 3.2145/(16.3/12)) = 208.7 in = 17.39 ft; L_δ = (0.1 x 29e6 x 7.2326 x 384/(5 x
+      16.3/12))^0.25 = 185.6 in = 15.46 ft.
+    inputs:
+      outside_diameter: {value: 4.5, unit: inch}
+      wall_thickness: {value: 0.237, unit: inch}
+      weight_per_length: {value: 16.3, unit: lbf/ft}
+      elastic_modulus: {value: 29.0e+6, unit: psi}
+      allowable_bending_stress: {value: 2300, unit: psi}
+      allowable_deflection: {value: 0.1, unit: inch}
+      end_condition: simply_supported
+    expect:
+      results:
+        span_by_stress: {value: 17.389, unit: ft, rel_tol: 1.0e-4}
+        span_by_deflection: {value: 15.464, unit: ft, rel_tol: 1.0e-4}
+        allowable_span: {value: 15.464, unit: ft, rel_tol: 1.0e-4}
+        section_modulus: {value: 3.2145, unit: inch**3, rel_tol: 1.0e-4}
+        moment_of_inertia: {value: 7.2326, unit: inch**4, rel_tol: 1.0e-4}
+  - id: P-701-B1
+    title: Fixed ends with a generous sag limit, stress governs
+    kind: boundary
+    source: >-
+      Same pipe as V1 with fixed ends and 25 mm sag allowed: stress span √(30 x 139,230/(0.46/12)) = 10,439 mm;
+      deflection span (25 x 200,000 x 1.17162e7/(0.46/384))^0.25 = 14,871 mm. Stress governs at 10.44 m.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      wall_thickness: {value: 7.11, unit: mm}
+      weight_per_length: {value: 460, unit: N/m}
+      elastic_modulus: {value: 200, unit: GPa}
+      allowable_bending_stress: {value: 30, unit: MPa}
+      allowable_deflection: {value: 25, unit: mm}
+      end_condition: fixed_ends
+    expect:
+      results:
+        allowable_span: {value: 10.4385, unit: m, rel_tol: 1.0e-4}
+        stress_governs: {value: 1, unit: "1", abs_tol: 1.0e-12}
+        bending_stress: {value: 30, unit: MPa, rel_tol: 1.0e-6}
+  - id: P-701-R1
+    title: Wall thicker than the radius
+    kind: reject
+    source: "A 100 mm wall on a 168.3 mm pipe is not a pipe."
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      wall_thickness: {value: 100, unit: mm}
+      weight_per_length: {value: 460, unit: N/m}
+      elastic_modulus: {value: 200, unit: GPa}
+      allowable_bending_stress: {value: 30, unit: MPa}
+      allowable_deflection: {value: 2.5, unit: mm}
+    expect_error: out_of_scope

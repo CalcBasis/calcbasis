@@ -1,0 +1,96 @@
+calculation: mechanical/P-801
+cases:
+  - id: P-801-V1
+    title: Bare DN 150 pipe at 150 °C in still air at 20 °C
+    kind: hand_calculation
+    source: >-
+      Worked step by step outside the engine. Film 85 °C = 358.15 K; air property fits give Pr = 0.6954,
+      k = 0.03061 W/(m·K), ν = 2.140e-5 m²/s. Ra = 9.80665 x 130 x 0.1683³ x 0.6954/(358.15 x (2.140e-5)²) =
+      2.577e7. Nu_n = {0.60 + 0.387 x 17.19/1.2065}² = 37.36, so h_c = 37.36 x 0.03061/0.1683 = 6.796.
+      h_r = 0.8 x σ x (423.15⁴ - 293.15⁴)/130 = 8.611 W/(m²·K). q_l = π x 0.1683 x 15.407 x 130 = 1059.0 W/m.
+      The Nusselt number agrees with the Churchill-Chu function of the MIT-licensed 'ht' library.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      surface_temperature: {value: 150, unit: degC}
+      ambient_temperature: {value: 20, unit: degC}
+      emissivity: {value: 0.8, unit: "1"}
+    expect:
+      warnings: [hot_surface]
+      results:
+        heat_loss_per_length: {value: 1059.0, unit: W/m, rel_tol: 1.0e-4}
+        convection_coefficient: {value: 6.7965, unit: W/(m**2*K), rel_tol: 1.0e-4}
+        radiation_coefficient: {value: 8.6105, unit: W/(m**2*K), rel_tol: 1.0e-4}
+        rayleigh_number: {value: 2.5769e+7, unit: "1", rel_tol: 1.0e-4}
+        film_temperature: {value: 85, unit: degC, abs_tol: 1.0e-9}
+  - id: P-801-V2
+    title: The same pipe in a 5 m/s wind, 100 m long
+    kind: cross_check
+    source: >-
+      Same independent recomputation with the Churchill-Bernstein function of 'ht': Re = 5 x 0.1683/2.140e-5 =
+      39,325; combined h_c = 21.433 W/(m²·K); q_l = 2065.0 W/m, 206.5 kW over 100 m.
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      surface_temperature: {value: 150, unit: degC}
+      ambient_temperature: {value: 20, unit: degC}
+      emissivity: {value: 0.8, unit: "1"}
+      wind_speed: {value: 5, unit: m/s}
+      length: {value: 100, unit: m}
+    expect:
+      warnings: [hot_surface]
+      results:
+        heat_loss_per_length: {value: 2065.0, unit: W/m, rel_tol: 1.0e-4}
+        heat_loss: {value: 206.50, unit: kW, rel_tol: 1.0e-4}
+        convection_coefficient: {value: 21.433, unit: W/(m**2*K), rel_tol: 1.0e-4}
+        reynolds_number: {value: 39325, unit: "1", rel_tol: 1.0e-4}
+  - id: P-801-V3
+    title: DN 50 pipe at 80 °C, painted, still air
+    kind: cross_check
+    source: "Independent recomputation as in V1: h_c = 6.498, h_r = 6.948 W/(m²·K), q_l = 152.83 W/m, Ra = 8.763e5."
+    inputs:
+      outside_diameter: {value: 60.3, unit: mm}
+      surface_temperature: {value: 80, unit: degC}
+      ambient_temperature: {value: 20, unit: degC}
+      emissivity: {value: 0.9, unit: "1"}
+    expect:
+      warnings: [hot_surface]
+      results:
+        heat_loss_per_length: {value: 152.83, unit: W/m, rel_tol: 1.0e-4}
+  - id: P-801-B1
+    title: Cold pipe gains heat
+    kind: boundary
+    source: >-
+      60.3 mm pipe at -20 °C in air at 25 °C, emissivity 0.9: h_c = 6.415, h_r = 4.304 W/(m²·K); q_l = π x
+      0.0603 x 10.719 x (-45) = -91.38 W/m. Independent recomputation as in V1.
+    inputs:
+      outside_diameter: {value: 60.3, unit: mm}
+      surface_temperature: {value: -20, unit: degC}
+      ambient_temperature: {value: 25, unit: degC}
+      emissivity: {value: 0.9, unit: "1"}
+    expect:
+      results:
+        heat_loss_per_length: {value: -91.380, unit: W/m, rel_tol: 1.0e-4}
+  - id: P-801-B2
+    title: Thinner air at altitude lowers convection only
+    kind: boundary
+    source: "V1 at 70 kPa: h_c falls to 5.449 W/(m²·K) and h_r stays at 8.611. Independent recomputation as in V1."
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      surface_temperature: {value: 150, unit: degC}
+      ambient_temperature: {value: 20, unit: degC}
+      emissivity: {value: 0.8, unit: "1"}
+      air_pressure: {value: 70, unit: kPa}
+    expect:
+      warnings: [hot_surface]
+      results:
+        convection_coefficient: {value: 5.4490, unit: W/(m**2*K), rel_tol: 1.0e-4}
+        radiation_coefficient: {value: 8.6105, unit: W/(m**2*K), rel_tol: 1.0e-4}
+  - id: P-801-R1
+    title: Emissivity above one
+    kind: reject
+    source: "An emissivity of 1.2 is not physical."
+    inputs:
+      outside_diameter: {value: 168.3, unit: mm}
+      surface_temperature: {value: 150, unit: degC}
+      ambient_temperature: {value: 20, unit: degC}
+      emissivity: {value: 1.2, unit: "1"}
+    expect_error: out_of_scope

@@ -99,6 +99,8 @@ def test_schema_2_fields_for_the_website():
         "gas-steam-flow",
         "surge",
         "pipe-stress",
+        "pipe-supports",
+        "insulation",
     }
     entries = {e["id"]: e for e in built["calculations"]}
     slugs = [e["slug"] for e in entries.values()]
@@ -240,6 +242,10 @@ def test_published_slugs_never_change():
         "mechanical/P-612": "p-612-b313-flexibility-screening",
         "mechanical/P-613": "p-613-guided-cantilever-method",
         "mechanical/P-614": "p-614-expansion-loop-sizing",
+        "mechanical/P-701": "p-701-allowable-pipe-span",
+        "mechanical/P-801": "p-801-bare-pipe-heat-loss",
+        "mechanical/P-802": "p-802-insulated-pipe-heat-loss",
+        "mechanical/P-803": "p-803-personnel-protection-insulation",
         "mechanical/P-301": "p-301-reynolds-number",
         "mechanical/P-302": "p-302-flow-velocity-diameter",
         "mechanical/P-303": "p-303-friction-factor",
