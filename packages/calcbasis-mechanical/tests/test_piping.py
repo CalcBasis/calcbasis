@@ -1307,3 +1307,49 @@ def test_p321_series_parallel_pipes():
         )
     )
     assert alone["head_loss"] / 2 == pytest.approx(parallel["head_loss"], rel=1e-9)
+
+
+def test_p316_bore_and_drop_are_inverse():
+    base = {"inside_diameter": "77.9 mm", "volumetric_flow": "40 m**3/h", "density": "998.2 kg/m**3"}
+    drop = _values(api.run_calculation("mechanical/P-316", {**base, "orifice_diameter": "35 mm"}))["pressure_drop"]
+    bore = _values(api.run_calculation("mechanical/P-316", {**base, "pressure_drop": f"{drop} kPa"}))[
+        "orifice_diameter"
+    ]
+    assert bore == pytest.approx(35.0, rel=1e-8)
+
+
+def test_p316_drop_scales_with_flow_squared():
+    base = {"inside_diameter": "77.9 mm", "density": "998.2 kg/m**3", "orifice_diameter": "35 mm"}
+    one = _values(api.run_calculation("mechanical/P-316", {**base, "volumetric_flow": "20 m**3/h"}))["pressure_drop"]
+    two = _values(api.run_calculation("mechanical/P-316", {**base, "volumetric_flow": "40 m**3/h"}))["pressure_drop"]
+    assert two == pytest.approx(4 * one, rel=1e-10)
+
+
+def test_p316_needs_exactly_one_of_bore_and_drop():
+    base = {"inside_diameter": "77.9 mm", "volumetric_flow": "40 m**3/h", "density": "998.2 kg/m**3"}
+    assert api.run_calculation("mechanical/P-316", base)["status"] == "error"
+    both = {**base, "orifice_diameter": "35 mm", "pressure_drop": "100 kPa"}
+    assert api.run_calculation("mechanical/P-316", both)["status"] == "error"
+
+
+def test_p330_line_at_minimum_diameter_sits_on_the_limit():
+    d_min = _values(api.run_calculation("mechanical/P-330", {"volumetric_flow": "20 m**3/h"}))["minimum_diameter"]
+    out = _values(
+        api.run_calculation("mechanical/P-330", {"volumetric_flow": "20 m**3/h", "inside_diameter": f"{d_min} mm"})
+    )
+    assert out["froude_number"] == pytest.approx(0.3, rel=1e-9)
+    assert out["maximum_self_venting_flow"] == pytest.approx(20.0, rel=1e-9)
+
+
+def test_p228_energy_is_proportional_to_volume():
+    one = _values(api.run_calculation("mechanical/P-228", {"test_pressure": "1100 kPa", "volume": "1 m**3"}))
+    ten = _values(api.run_calculation("mechanical/P-228", {"test_pressure": "1100 kPa", "volume": "10 m**3"}))
+    assert ten["stored_energy"] == pytest.approx(10 * one["stored_energy"], rel=1e-12)
+    assert ten["safe_distance"] == pytest.approx(one["safe_distance"] * 10 ** (1 / 3), rel=1e-12)
+
+
+def test_p228_approaches_isothermal_limit_from_below():
+    inputs = {"test_pressure": "1100 kPa", "volume": "10 m**3", "heat_capacity_ratio": "1.001"}
+    out = _values(api.run_calculation("mechanical/P-228", inputs))
+    isothermal = 1201.325e3 * 10 * math.log(1201.325 / 101.325) / 1e6
+    assert out["stored_energy"] < isothermal

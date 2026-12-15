@@ -1,0 +1,85 @@
+calculation: mechanical/P-316
+cases:
+  - id: P-316-V1
+    title: Pressure drop of a 35 mm orifice in a 3 inch Schedule 40 water line
+    kind: hand_calculation
+    source: >-
+      d = 77.9 mm, Q = 40 m³/h, ρ = 998.2 kg/m³, C = 0.61. β = 35/77.9 = 0.449294. v = 2.33127 m/s,
+      v_o = 11.5487 m/s. Δp = ρ/2·(v_o/C)²·(1 − β⁴) = 171.602 kPa. Loss ratio
+      (√(1 − β⁴(1 − C²)) − Cβ²)/(√(1 − β⁴(1 − C²)) + Cβ²) = 0.778183, so the permanent drop is 133.538 kPa and
+      K = 133538/(998.2 x 2.33127²/2) = 49.230.
+    inputs:
+      inside_diameter: {value: 77.9, unit: mm}
+      volumetric_flow: {value: 40, unit: m**3/h}
+      density: {value: 998.2, unit: kg/m**3}
+      orifice_diameter: {value: 35, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        pressure_drop: {value: 133.538, unit: kPa, rel_tol: 1.0e-5}
+        beta_ratio: {value: 0.449294, unit: "1", rel_tol: 1.0e-5}
+        loss_coefficient: {value: 49.2302, unit: "1", rel_tol: 1.0e-5}
+        tap_differential: {value: 171.602, unit: kPa, rel_tol: 1.0e-5}
+        orifice_velocity: {value: 11.5487, unit: m/s, rel_tol: 1.0e-5}
+  - id: P-316-V2
+    title: Bore for a required permanent drop of 150 kPa
+    kind: hand_calculation
+    source: >-
+      Same line as V1. Trying d_o = 34.139 mm by hand: β = 0.438242, v_o = 12.1385 m/s, Δp = 190.342 kPa,
+      loss ratio 0.788053, permanent drop 150.000 kPa. The calculation finds the bore by bisection.
+    inputs:
+      inside_diameter: {value: 77.9, unit: mm}
+      volumetric_flow: {value: 40, unit: m**3/h}
+      density: {value: 998.2, unit: kg/m**3}
+      pressure_drop: {value: 150, unit: kPa}
+    expect:
+      no_warnings: true
+      results:
+        orifice_diameter: {value: 34.1390, unit: mm, rel_tol: 1.0e-5}
+        pressure_drop: {value: 150, unit: kPa, rel_tol: 1.0e-8}
+        beta_ratio: {value: 0.438242, unit: "1", rel_tol: 1.0e-5}
+        loss_coefficient: {value: 55.2991, unit: "1", rel_tol: 1.0e-5}
+  - id: P-316-C1
+    title: Unrecovered fraction against the fluids library
+    kind: cross_check
+    source: >-
+      fluids (MIT) dP_orifice(D=0.07366, Do=0.05, P1=200000, P2=183000, C=0.61512) returns 9069.4747 Pa for a
+      17 000 Pa differential, a loss ratio of 0.5334985. The same ratio applied to the 33.2723 kPa differential
+      of this case gives 17.7507 kPa.
+    inputs:
+      inside_diameter: {value: 73.66, unit: mm}
+      volumetric_flow: {value: 40, unit: m**3/h}
+      density: {value: 998.2, unit: kg/m**3}
+      orifice_diameter: {value: 50, unit: mm}
+      discharge_coefficient: {value: 0.61512, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        pressure_drop: {value: 17.7507, unit: kPa, rel_tol: 1.0e-5}
+        tap_differential: {value: 33.2723, unit: kPa, rel_tol: 1.0e-5}
+  - id: P-316-B1
+    title: Very small bore, outside the usual beta range and above 20 m/s
+    kind: boundary
+    source: >-
+      d_o = 12 mm in the V1 line: β = 0.154044, v_o = 98.244 m/s, Δp = 12 938.8 kPa, loss ratio 0.971458,
+      permanent drop 12 569.5 kPa. A single plate is the wrong device here; both warnings are expected.
+    inputs:
+      inside_diameter: {value: 77.9, unit: mm}
+      volumetric_flow: {value: 40, unit: m**3/h}
+      density: {value: 998.2, unit: kg/m**3}
+      orifice_diameter: {value: 12, unit: mm}
+    expect:
+      warnings: [beta_outside_usual_range, high_orifice_velocity]
+      results:
+        pressure_drop: {value: 12569.5, unit: kPa, rel_tol: 1.0e-5}
+        orifice_velocity: {value: 98.2438, unit: m/s, rel_tol: 1.0e-5}
+  - id: P-316-R1
+    title: Bore larger than the pipe
+    kind: reject
+    source: An 80 mm bore cannot sit in a 77.9 mm pipe.
+    inputs:
+      inside_diameter: {value: 77.9, unit: mm}
+      volumetric_flow: {value: 40, unit: m**3/h}
+      density: {value: 998.2, unit: kg/m**3}
+      orifice_diameter: {value: 80, unit: mm}
+    expect_error: invalid_value

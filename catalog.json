@@ -53,7 +53,7 @@
     }
   },
   "counts": {
-    "available": 141,
+    "available": 144,
     "hosted": 24,
     "planned": 0
   },
@@ -13637,6 +13637,212 @@
       "featured_case": "P-227-V1"
     },
     {
+      "id": "mechanical/P-228",
+      "name": "Pneumatic test stored energy and safe distance",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Energy stored in the gas of a pneumatic pressure test, E = (1/(k − 1))·p_at·V·(1 − (p_a/p_at)^((k − 1)/k)), its TNT equivalent (4.27 MJ/kg) and the blast distances R = R_scaled·TNT^(1/3) for scaled distances of 20, 12 and 6 m/kg^(1/3), following the method of ASME PCC-2 Article 501. The volume is the whole test volume, or 8 diameters of pipe length when only a pipe size is given.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "test_pressure",
+          "description": "Pneumatic test pressure, gauge (mechanical/P-227 gives it from the design pressure).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_t",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{t}"
+        },
+        {
+          "name": "volume",
+          "description": "Volume of gas under test: the whole test section for vessels and for a conservative piping figure. Give this or inside_diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Pipe inside diameter; the volume is then taken as 8 diameters of pipe length, the single-failure volume the 2022 edition of PCC-2 allows for piping. Give this or volume.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "Ratio of specific heats k of the test gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.7,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.4,
+            "reason": "air and nitrogen, the usual test gases; helium is 1.67",
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "atmospheric_pressure",
+          "description": "Absolute atmospheric pressure at the test site.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_a",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 110.0,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "standard atmosphere at sea level",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stored_energy",
+          "description": "Energy released by expansion of the gas to atmospheric pressure.",
+          "unit": "MJ",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "tnt_equivalent",
+          "description": "Mass of TNT with the same energy.",
+          "unit": "kg"
+        },
+        {
+          "name": "safe_distance",
+          "description": "Distance for a scaled distance of 20 m/kg^(1/3), the usual minimum for personnel.",
+          "unit": "m",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "distance_scaled_12",
+          "description": "Distance for a scaled distance of 12 m/kg^(1/3); inside it eardrum rupture is possible.",
+          "unit": "m"
+        },
+        {
+          "name": "distance_scaled_6",
+          "description": "Distance for a scaled distance of 6 m/kg^(1/3); inside it lung damage is possible.",
+          "unit": "m"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "test_volume",
+          "description": "Volume used.",
+          "unit": "m**3",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "absolute_test_pressure",
+          "description": "Absolute test pressure.",
+          "unit": "kPa",
+          "symbol": "p_at",
+          "symbol_latex": "p_{at}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "E = (1/(k − 1))·p_at·V·(1 − (p_a/p_at)^((k − 1)/k))",
+          "latex": "E = \\frac{1}{k - 1}\\,p_{at}\\,V\\left(1 - \\left(\\frac{p_a}{p_{at}}\\right)^{(k - 1)/k}\\right)"
+        },
+        {
+          "text": "TNT = E/(4.26692 MJ/kg)",
+          "latex": "\\mathrm{TNT} = \\frac{E}{4.26692\\ \\mathrm{MJ/kg}}"
+        },
+        {
+          "text": "R = R_scaled·TNT^(1/3)",
+          "latex": "R = R_{scaled}\\,\\mathrm{TNT}^{1/3}"
+        },
+        {
+          "text": "V = (π/4)·d²·8·d (piping, single failure)",
+          "latex": "V = \\frac{\\pi}{4}\\,d^2\\cdot 8\\,d \\quad \\text{(piping, single failure)}"
+        }
+      ],
+      "assumptions": [
+        "Ideal gas expanding isentropically to atmospheric pressure; all of the energy goes into the blast.",
+        "Blast effects only: fragments can travel much further than these distances."
+      ],
+      "limitations": [
+        "The biological effects named for the scaled distances are from memory of the PCC-2 table; use the standard and the site procedure for the actual exclusion zone, barriers and minimum distances.",
+        "Does not cover brittle fracture risk, which governs whether a pneumatic test is acceptable at all.",
+        "Liquid-filled (hydrostatic) tests store far less energy; this calculation is for gas only."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME PCC-2, Article 501 (pressure and tightness testing), appendices on stored energy and safe distance",
+          "license_status": "method_cited",
+          "note": "E = (1/(k − 1))·p_at·V·(1 − (p_a/p_at)^((k − 1)/k)) with absolute pressures (2.5·p_at·V·(1 − (p_a/p_at)^0.286) for air or nitrogen); TNT equivalent = E/4,266,920 J/kg; distance R = R_scaled·TNT^(1/3) with R_scaled = 20 m/kg^(1/3) as the usual minimum, and 12 and 6 as thresholds of more severe blast effects. The 271 MJ recommended ceiling and the 8-diameter volume for piping (2022 edition) were confirmed from a public discussion quoting the standard; the formula, the TNT constant and the scaled distances are from memory and the standard itself was not consulted."
+        }
+      ],
+      "related": [
+        "mechanical/P-227",
+        "mechanical/P-231",
+        "mechanical/P-401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-228.yaml"
+      },
+      "group": "pressure-design",
+      "slug": "p-228-pneumatic-test-energy",
+      "guidance": "Use this when a line or vessel is to be tested with air or nitrogen instead of water: it gives the energy stored in the gas, its TNT equivalent and the distances to keep people back. Split the system into smaller test sections if the energy is high. The site procedure and the governing code decide the actual exclusion zone.",
+      "updated": "2026-12-15T09:40:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-228-V1"
+    },
+    {
       "id": "mechanical/P-231",
       "name": "Line fill volume and pressurizing volume for a hydrostatic test",
       "version": "1.0.0",
@@ -16770,6 +16976,237 @@
       "featured_case": "P-314-V1"
     },
     {
+      "id": "mechanical/P-316",
+      "name": "Restriction orifice for liquids",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Permanent pressure drop of a liquid through a restriction orifice plate, or the bore that gives a required drop. The differential across the plate follows Q = C·A_o·√(2·Δp/(ρ·(1 − β⁴))) and the unrecovered part is Δϖ = Δp·(√(1 − β⁴·(1 − C²)) − C·β²)/(√(1 − β⁴·(1 − C²)) + C·β²). Also gives the resistance coefficient K referred to the pipe velocity.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "volumetric_flow",
+          "description": "Volumetric flow rate at flowing conditions (mechanical/P-302 converts from mass flow or velocity).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "density",
+          "description": "Liquid density at flowing conditions. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "orifice_diameter",
+          "description": "Bore of the orifice. Give this to get the pressure drop.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "pressure_drop",
+          "description": "Required permanent (unrecovered) pressure drop. Give this to get the bore.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δϖ",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "\\Delta\\varpi"
+        },
+        {
+          "name": "discharge_coefficient",
+          "description": "Discharge coefficient C of the plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "soft_min": 0.55,
+            "soft_max": 0.9,
+            "unit": "1",
+            "reason": "orifice discharge coefficients lie between about 0.6 (sharp thin plate) and 0.85 (thick plate)."
+          },
+          "default": {
+            "value": 0.61,
+            "reason": "sharp-edged thin plate in turbulent flow; ISO 5167 values lie between about 0.60 and 0.62 over the usual range. Thick plates (thickness above about half the bore) reattach and run nearer 0.8",
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure_drop",
+          "description": "Permanent pressure drop, calculated or as given.",
+          "unit": "kPa",
+          "symbol": "Δϖ",
+          "symbol_latex": "\\Delta\\varpi"
+        },
+        {
+          "name": "orifice_diameter",
+          "description": "Orifice bore, calculated or as given.",
+          "unit": "mm",
+          "symbol": "d_o",
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "beta_ratio",
+          "description": "Bore over pipe inside diameter.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "loss_coefficient",
+          "description": "Resistance coefficient K = Δϖ/(ρ·v²/2) on the pipe velocity.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "tap_differential",
+          "description": "Differential pressure across the plate before recovery.",
+          "unit": "kPa",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "orifice_velocity",
+          "description": "Mean velocity in the bore.",
+          "unit": "m/s",
+          "symbol": "v_o",
+          "symbol_latex": "v_{o}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "pipe_velocity",
+          "description": "Mean velocity in the pipe.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "loss_ratio",
+          "description": "Unrecovered fraction of the differential, Δϖ/Δp.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "β = d_o/d",
+          "latex": "\\beta = \\frac{d_o}{d}"
+        },
+        {
+          "text": "Δp = (ρ/2)·(1 − β⁴)·(Q/(C·A_o))²",
+          "latex": "\\Delta p = \\frac{\\rho}{2}\\,(1 - \\beta^4)\\left(\\frac{Q}{C\\,A_o}\\right)^2"
+        },
+        {
+          "text": "Δϖ = Δp·(√(1 − β⁴·(1 − C²)) − C·β²)/(√(1 − β⁴·(1 − C²)) + C·β²)",
+          "latex": "\\Delta\\varpi = \\Delta p\\,\\frac{\\sqrt{1 - \\beta^4\\,(1 - C^2)} - C\\,\\beta^2}{\\sqrt{1 - \\beta^4\\,(1 - C^2)} + C\\,\\beta^2}"
+        },
+        {
+          "text": "K = Δϖ/(ρ·v²/2)",
+          "latex": "K = \\frac{\\Delta\\varpi}{\\rho\\,v^2/2}"
+        }
+      ],
+      "assumptions": [
+        "Incompressible, single-phase turbulent flow through a concentric plate in a full pipe.",
+        "The discharge coefficient is constant at the value given."
+      ],
+      "limitations": [
+        "No cavitation or flashing check: when the pressure at the vena contracta approaches the vapour pressure the flow chokes and the plate is damaged; use several stages or a different device.",
+        "Not for gases or steam, which need the expansibility factor and a critical-flow check (mechanical/P-408).",
+        "For flow measurement the coefficient must come from ISO 5167 with its tapping and straight-length rules; this calculation is for restriction duty."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Orifice plate flow equation and permanent pressure loss (form of ISO 5167-2)",
+          "license_status": "method_cited",
+          "url": "https://fluids.readthedocs.io/fluids.flow_meter.html",
+          "note": "Q = C·A_o·√(2·Δp/(ρ·(1 − β⁴))) for the differential Δp across the plate, and the unrecovered loss Δϖ = Δp·(√(1 − β⁴·(1 − C²)) − C·β²)/(√(1 − β⁴·(1 − C²)) + C·β²). The loss ratio was compared with the open-source fluids library (MIT licence). The discharge coefficient is an input here, not the Reader-Harris/Gallagher equation of the standard; the standard itself was not consulted."
+        }
+      ],
+      "related": [
+        "mechanical/P-335",
+        "mechanical/P-311",
+        "mechanical/P-314",
+        "mechanical/P-408"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-316.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-316-restriction-orifice",
+      "guidance": "Use this to size a restriction orifice that takes a set pressure drop at a given liquid flow, or to find the drop of an existing plate: minimum-flow bypasses, flow balancing, pressure letdown. The result is the permanent loss, not the larger differential read across the plate. Check cavitation separately when the drop is a large part of the upstream pressure.",
+      "updated": "2026-12-15T09:40:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-316-V1"
+    },
+    {
       "id": "mechanical/P-320",
       "name": "Total pressure drop of a line (friction, fittings, elevation)",
       "version": "1.0.0",
@@ -17305,7 +17742,7 @@
       "group": "liquid-flow",
       "slug": "p-321-series-parallel-pipes",
       "guidance": "Use this when a line changes size along its length, or when two or more pipes run side by side between the same points, such as a looped section or a bypass. It gives the total head loss and, for parallel pipes, how the flow divides. Take each friction factor from P-303 and rerun once with the factors for the reported branch flows.",
-      "updated": "2026-12-15T09:28:42+00:00",
+      "updated": "2026-12-15T09:34:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -17764,6 +18201,164 @@
         }
       ],
       "featured_case": "P-324-V1"
+    },
+    {
+      "id": "mechanical/P-330",
+      "name": "Self-venting gravity flow line",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks or sizes a gravity drain, overflow or side-draw line so that it is self-venting: the Froude number Fr = v/√(g·d), with v on the full pipe area, must stay below about 0.3. Gives the Froude number of a line, the largest self-venting flow it can carry, and the smallest diameter for a given flow, d = (4·Q/(π·Fr·√g))^0.4.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "volumetric_flow",
+          "description": "Volumetric flow rate at flowing conditions (mechanical/P-302 converts from mass flow or velocity).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the line to check. Leave out to get only the minimum diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "froude_limit",
+          "description": "Froude number below which the line is taken as self-venting.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Fr_max",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "Simpson's criterion as cited in Perry's handbook; some company standards use 0.25 for margin",
+            "unit": "1"
+          },
+          "symbol_latex": "Fr_{max}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_diameter",
+          "description": "Smallest inside diameter that is self-venting at this flow.",
+          "unit": "mm",
+          "symbol": "d_min",
+          "symbol_latex": "d_{\\min}"
+        },
+        {
+          "name": "froude_number",
+          "description": "Froude number of the given line.",
+          "unit": "1",
+          "symbol": "Fr",
+          "symbol_latex": "\\mathrm{Fr}"
+        },
+        {
+          "name": "maximum_self_venting_flow",
+          "description": "Largest self-venting flow of the given line.",
+          "unit": "m**3/h",
+          "symbol": "Q_max",
+          "symbol_latex": "Q_{\\max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "velocity",
+          "description": "Velocity on the full pipe area.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Fr = v/√(g·d), v = 4·Q/(π·d²)",
+          "latex": "Fr = \\frac{v}{\\sqrt{g\\,d}},\\quad v = \\frac{4\\,Q}{\\pi\\,d^2}"
+        },
+        {
+          "text": "Fr < Fr_max",
+          "latex": "Fr < Fr_{max}"
+        },
+        {
+          "text": "d_min = (4·Q/(π·Fr_max·√g))^0.4",
+          "latex": "d_{min} = \\left(\\frac{4\\,Q}{\\pi\\,Fr_{max}\\,\\sqrt{g}}\\right)^{0.4}"
+        },
+        {
+          "text": "Q_max = Fr_max·√(g·d)·(π/4)·d²",
+          "latex": "Q_{max} = Fr_{max}\\,\\sqrt{g\\,d}\\;\\frac{\\pi}{4}\\,d^2"
+        }
+      ],
+      "assumptions": [
+        "Liquid enters the line by gravity from a vessel, tray or channel with gas above it.",
+        "Gas density is negligible beside the liquid density."
+      ],
+      "limitations": [
+        "A sizing criterion from experiments on vessel outlets; it says nothing about the pressure drop or capacity of the line further down (mechanical/P-308 for sloping lines running partly full).",
+        "Foaming or flashing liquids and lines with pockets need more margin.",
+        "Lines meant to run full, such as siphons and barometric legs, are designed differently."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Self-venting flow criterion, Froude number below 0.3 (Simpson, 1968)",
+          "license_status": "method_cited",
+          "url": "https://www.chemicalprocessing.com/processing-equipment/fluid-handling/article/11373640/insites-assess-the-gravity-of-the-situation-chemical-processing",
+          "note": "Liquid entering a vertical or downward-sloping line from a vessel runs without drawing gas down, and lets gas return upward, when Fr = v/√(g·d) based on the full pipe area is below about 0.3; the line then runs less than half full at the entrance. L. L. Simpson, Chemical Engineering, 17 June 1968, as cited in Perry's Chemical Engineers' Handbook (8th ed., p. 6-29). The limit of 0.3 was confirmed from a published article citing Perry; neither Simpson's paper nor Perry was consulted."
+        }
+      ],
+      "related": [
+        "mechanical/P-308",
+        "mechanical/P-302",
+        "mechanical/P-335"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-330.yaml"
+      },
+      "group": "liquid-flow",
+      "slug": "p-330-self-venting-flow",
+      "guidance": "Use this for lines that drain by gravity with gas above the liquid: tank overflows, vessel drains, column side draws, condensate drains. A self-venting line runs partly full and lets gas pass back up, so it does not gulp or siphon. Give the flow to get the minimum bore, or add the bore to check an existing line.",
+      "updated": "2026-12-15T09:40:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "P-330-V1"
     },
     {
       "id": "mechanical/P-335",
@@ -19075,7 +19670,7 @@
       "group": "liquid-flow",
       "slug": "p-341-pump-operating-point",
       "guidance": "Use this to find the flow a pump will actually deliver in a system. Enter points read from the manufacturer's head-flow curve and describe the system by its static head and one friction point (P-322). Change the speed ratio to see a variable-speed pump. Then check NPSH with P-337 and power with P-338 at the reported flow.",
-      "updated": "2026-12-15T09:28:42+00:00",
+      "updated": "2026-12-15T09:34:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -19314,7 +19909,7 @@
       "group": "liquid-flow",
       "slug": "p-342-pumps-series-parallel",
       "guidance": "Use this to see what a second or third identical pump adds. In parallel the gain in flow is always less than the number of pumps and can be small in a friction-dominated system; in series the pumps add head. The comparison with one pump running alone also shows whether a single pump would run off the end of its curve.",
-      "updated": "2026-12-15T09:28:42+00:00",
+      "updated": "2026-12-15T09:34:09+00:00",
       "changes": [
         {
           "version": "1.0.0",

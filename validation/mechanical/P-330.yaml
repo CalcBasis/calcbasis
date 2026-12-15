@@ -1,0 +1,50 @@
+calculation: mechanical/P-330
+cases:
+  - id: P-330-V1
+    title: Minimum self-venting diameter for 20 m³/h, checked on a 6 inch line
+    kind: hand_calculation
+    source: >-
+      Fr = v/√(g·d) = 0.3 with v = 4Q/(π·d²) gives d_min = (4Q/(π·0.3·√g))^0.4. Q = 20/3600 = 0.0055556 m³/s,
+      g = 9.80665 m/s²: d_min = 0.141482 m. In a 154.1 mm bore: v = 0.297874 m/s, Fr = 0.297874/√(9.80665 x 0.1541)
+      = 0.242310, and Q_max = 0.3·√(g·d)·π·d²/4 = 24.7617 m³/h.
+    inputs:
+      volumetric_flow: {value: 20, unit: m**3/h}
+      inside_diameter: {value: 154.1, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        minimum_diameter: {value: 141.482, unit: mm, rel_tol: 1.0e-5}
+        froude_number: {value: 0.242310, unit: "1", rel_tol: 1.0e-5}
+        maximum_self_venting_flow: {value: 24.7617, unit: m**3/h, rel_tol: 1.0e-5}
+  - id: P-330-V2
+    title: Minimum diameter only
+    kind: hand_calculation
+    source: Same flow as V1 without a line to check; only d_min = 141.482 mm is returned.
+    inputs:
+      volumetric_flow: {value: 20, unit: m**3/h}
+    expect:
+      no_warnings: true
+      results:
+        minimum_diameter: {value: 141.482, unit: mm, rel_tol: 1.0e-5}
+  - id: P-330-B1
+    title: Line too small to self-vent
+    kind: boundary
+    source: >-
+      20 m³/h in a 77.9 mm bore: v = 1.16564 m/s, Fr = 1.16564/√(9.80665 x 0.0779) = 1.33362, well above 0.3.
+      The line can carry only 4.49902 m³/h self-venting.
+    inputs:
+      volumetric_flow: {value: 20, unit: m**3/h}
+      inside_diameter: {value: 77.9, unit: mm}
+    expect:
+      warnings: [not_self_venting]
+      results:
+        froude_number: {value: 1.33362, unit: "1", rel_tol: 1.0e-5}
+        maximum_self_venting_flow: {value: 4.49902, unit: m**3/h, rel_tol: 1.0e-5}
+  - id: P-330-R1
+    title: Froude limit outside the supported range
+    kind: reject
+    source: A limit of 0.6 is above the 0.5 this calculation accepts; published criteria sit near 0.3.
+    inputs:
+      volumetric_flow: {value: 20, unit: m**3/h}
+      froude_limit: {value: 0.6, unit: "1"}
+    expect_error: out_of_scope
