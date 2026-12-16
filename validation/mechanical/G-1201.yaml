@@ -1,0 +1,83 @@
+calculation: mechanical/G-1201
+cases:
+  - id: G-1201-V1
+    title: Welded H section 500 x 300 x 12 x 20
+    kind: hand_calculation
+    source: >-
+      By the parallel-axis theorem, independent of the subtraction formula in the code. h_w = 460, h_0 = 480 mm.
+      A = 2 x 300 x 20 + 460 x 12 = 17,520 mm². I_x = 2 x (300 x 20³/12 + 6000 x 240²) + 12 x 460³/12
+      = 2 x (200,000 + 345,600,000) + 97,336,000 = 788,936,000 mm⁴. I_y = 2 x 20 x 300³/12 + 460 x 12³/12
+      = 90,000,000 + 66,240 = 90,066,240 mm⁴. W_x = I_x/250 = 3,155,744; W_y = I_y/150 = 600,442 mm³.
+      W_pl,x = 6000 x 480 + 2 x (230 x 12) x 115 = 2,880,000 + 634,800 = 3,514,800 mm³.
+      W_pl,y = 4 x (150 x 20) x 75 + 2 x (460 x 6) x 3 = 900,000 + 16,560 = 916,560 mm³.
+      i_x = sqrt(788,936,000/17,520) = 212.20; i_y = sqrt(90,066,240/17,520) = 71.70 mm.
+      I_t = (2 x 300 x 8000 + 480 x 1728)/3 = 1,876,480 mm⁴. I_w = 20 x 300³ x 480²/24 = 5.184 x 10¹² mm⁶.
+      Mass = 17,520 x 7850 x 10^-6 = 137.53 kg/m.
+    inputs:
+      depth: {value: 500, unit: mm}
+      flange_width: {value: 300, unit: mm}
+      flange_thickness: {value: 20, unit: mm}
+      web_thickness: {value: 12, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        area: {value: 17520, unit: mm**2, rel_tol: 1.0e-9}
+        mass_per_length: {value: 137.53, unit: kg/m, rel_tol: 1.0e-4}
+        moment_of_inertia_x: {value: 788936000, unit: mm**4, rel_tol: 1.0e-9}
+        moment_of_inertia_y: {value: 90066240, unit: mm**4, rel_tol: 1.0e-9}
+        elastic_modulus_x: {value: 3155744, unit: mm**3, rel_tol: 1.0e-9}
+        elastic_modulus_y: {value: 600442, unit: mm**3, rel_tol: 1.0e-5}
+        plastic_modulus_x: {value: 3514800, unit: mm**3, rel_tol: 1.0e-9}
+        plastic_modulus_y: {value: 916560, unit: mm**3, rel_tol: 1.0e-9}
+        radius_of_gyration_x: {value: 212.20, unit: mm, rel_tol: 1.0e-4}
+        radius_of_gyration_y: {value: 71.70, unit: mm, rel_tol: 1.0e-4}
+        torsion_constant: {value: 1876480, unit: mm**4, rel_tol: 1.0e-9}
+        warping_constant: {value: 5.184e12, unit: mm**6, rel_tol: 1.0e-9}
+  - id: G-1201-V2
+    title: Plates of an IPE 300 without the root fillets
+    kind: hand_calculation
+    source: >-
+      h = 300, b = 150, t_f = 10.7, t_w = 7.1 mm; h_w = 278.6, h_0 = 289.3 mm. A = 3210 + 1978.06 = 5188.06 mm².
+      I_x = 2 x (150 x 10.7³/12 + 1605 x 144.65²) + 7.1 x 278.6³/12 = 79,989,869 mm⁴ (7999 cm⁴; the rolled
+      section with its 15 mm fillets is tabulated at 8356 cm⁴, about 4 % more). I_y = 2 x 10.7 x 150³/12
+      + 278.6 x 7.1³/12 = 6,027,060 mm⁴.
+    inputs:
+      depth: {value: 300, unit: mm}
+      flange_width: {value: 150, unit: mm}
+      flange_thickness: {value: 10.7, unit: mm}
+      web_thickness: {value: 7.1, unit: mm}
+    expect:
+      results:
+        area: {value: 5188.06, unit: mm**2, rel_tol: 1.0e-9}
+        moment_of_inertia_x: {value: 7998.99, unit: cm**4, rel_tol: 1.0e-6}
+        moment_of_inertia_y: {value: 602.706, unit: cm**4, rel_tol: 1.0e-6}
+  - id: G-1201-B1
+    title: Web as wide as the flange, which is a solid rectangle
+    kind: boundary
+    source: >-
+      With t_w = b the section is a solid rectangle 100 x 200 mm: A = 20,000 mm², I_x = 100 x 200³/12
+      = 66,666,667 mm⁴, I_y = 200 x 100³/12 = 16,666,667 mm⁴, W_pl,x = 100 x 200²/4 = 1,000,000 mm³,
+      W_pl,y = 200 x 100²/4 = 500,000 mm³. The thin-wall torsion constants do not apply and a warning is given.
+    inputs:
+      depth: {value: 200, unit: mm}
+      flange_width: {value: 100, unit: mm}
+      flange_thickness: {value: 20, unit: mm}
+      web_thickness: {value: 100, unit: mm}
+    expect:
+      warnings: [stocky_plates]
+      results:
+        area: {value: 20000, unit: mm**2, rel_tol: 1.0e-9}
+        moment_of_inertia_x: {value: 66666667, unit: mm**4, rel_tol: 1.0e-7}
+        moment_of_inertia_y: {value: 16666667, unit: mm**4, rel_tol: 1.0e-7}
+        plastic_modulus_x: {value: 1000000, unit: mm**3, rel_tol: 1.0e-9}
+        plastic_modulus_y: {value: 500000, unit: mm**3, rel_tol: 1.0e-9}
+  - id: G-1201-R1
+    title: Flanges that fill the whole depth
+    kind: reject
+    source: "Two 100 mm flanges in a 200 mm depth leave no web."
+    inputs:
+      depth: {value: 200, unit: mm}
+      flange_width: {value: 150, unit: mm}
+      flange_thickness: {value: 100, unit: mm}
+      web_thickness: {value: 8, unit: mm}
+    expect_error: out_of_scope

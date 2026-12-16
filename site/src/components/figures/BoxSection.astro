@@ -1,0 +1,21 @@
+---
+/** Cross-section of a rectangular box or hollow section. Slots: h (outside depth), b (outside width), t (wall thickness), tw (web thickness, when different), ro (outside corner radius). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="Cross-section of a rectangular hollow section with rounded corners, with the outside depth, outside width, wall thickness and outside corner radius marked, and the two axes through the centroid.">
+  <Defs />
+  <path fill-rule="evenodd" d="M150 40 L270 40 Q294 40 294 64 L294 216 Q294 240 270 240 L150 240 Q126 240 126 216 L126 64 Q126 40 150 40 Z M154 56 Q142 56 142 68 L142 212 Q142 224 154 224 L266 224 Q278 224 278 212 L278 68 Q278 56 266 56 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#56666e" stroke-width="1" stroke-dasharray="14 4 2 4"><line x1="102" y1="140" x2="318" y2="140" /><line x1="210" y1="22" x2="210" y2="258" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.h && <><line x1="274" y1="40" x2="374" y2="40" /><line x1="274" y1="240" x2="374" y2="240" /><line x1="366" y1="42" x2="366" y2="238" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.b && <><line x1="126" y1="220" x2="126" y2="272" /><line x1="294" y1="220" x2="294" y2="272" /><line x1="128" y1="264" x2="292" y2="264" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.t && <><line x1="176" y1="14" x2="176" y2="39" marker-end="url(#ah)" /><line x1="176" y1="82" x2="176" y2="57" marker-end="url(#ah)" /></>}
+    {l.tw && <><line x1="96" y1="180" x2="125" y2="180" marker-end="url(#ah)" /><line x1="172" y1="180" x2="143" y2="180" marker-end="url(#ah)" /></>}
+    {l.ro && <line x1="330" y1="16" x2="288" y2="46" marker-end="url(#ah)" />}
+  </g>
+  <g class="sym"><Sym s={l.h} x={376} y={145} /><Sym s={l.b} x={210} y={278} anchor="middle" /><Sym s={l.t} x={182} y={96} /><Sym s={l.tw} x={92} y={174} anchor="end" /><Sym s={l.ro} x={334} y={18} /></g>
+  <g class="note"><text x="322" y="136">x</text><text x="214" y="20">y</text></g>
+</svg>

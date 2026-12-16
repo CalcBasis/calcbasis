@@ -61,10 +61,20 @@
       "name": "Pressure relief",
       "name_zh": "安全泄放",
       "description": "Relief valve sizing for gas, steam and liquid in the form of API 520, standard orifice selection, and relief loads for the fire case and thermal expansion."
+    },
+    "steel-sections": {
+      "name": "Steel materials and section properties",
+      "name_zh": "钢材与截面性质",
+      "description": "Material constants of structural steel by design code, and the geometric properties of welded and hollow sections that member checks start from."
+    },
+    "steel-columns": {
+      "name": "Steel members in tension and compression",
+      "name_zh": "钢结构轴心受力构件",
+      "description": "Effective lengths and the column buckling checks of AISC 360, EN 1993-1-1 and GB 50017 for steel members in axial compression."
     }
   },
   "counts": {
-    "available": 299,
+    "available": 306,
     "hosted": 46,
     "planned": 0
   },
@@ -387,7 +397,7 @@
       "group": "bolted-joints",
       "slug": "b-01-metric-thread-geometry",
       "guidance": "Start here for any ISO metric thread: it gives the pitch, pitch and root diameters and the tensile stress area that the other bolt calculations ask for. Give the pitch for a fine thread; without it the coarse pitch is used. For inch threads (UNC, UNF) use mechanical/B-15 instead.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -734,7 +744,7 @@
       "group": "bolted-joints",
       "slug": "b-02-long-torque-preload",
       "guidance": "Use this when you know, or can estimate, the friction in the thread and under the head separately. It works in both directions: torque from preload or preload from torque, and it also returns the thread torque that the stress checks need. If all you have is a nut factor K, use mechanical/B-02-short. For the spread of preload that a torque wrench gives, go on to mechanical/B-03.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -934,7 +944,7 @@
       "group": "bolted-joints",
       "slug": "b-02-short-nut-factor-torque",
       "guidance": "The quick estimate T = K·F·d, for when a nut factor is known from tests or from experience with the same fasteners and lubrication. It hides the friction in one number, so the result is only as good as K. Use mechanical/B-02-long when the friction coefficients are known or when the thread torque is needed.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1335,7 +1345,7 @@
       "group": "bolted-joints",
       "slug": "b-03-preload-scatter",
       "guidance": "Use this to see how much the preload can vary when a joint is tightened by torque: it combines the friction range and the wrench tolerance into a lowest and a highest preload. Check clamping and slip with the lowest value and bolt stress with the highest. For a single nominal value mechanical/B-02-long is enough.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1667,7 +1677,7 @@
       "group": "bolted-joints",
       "slug": "b-05-bolt-working-stress",
       "guidance": "Use this after the preload is known, to check the bolt under an external axial load: bolt force, tensile stress, safety against yield, and the stress during tightening when the thread torque is given. The share of the load taken by the bolt is an input; mechanical/B-04 calculates it. For shear loads use mechanical/B-12, and for tension with shear mechanical/B-18.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -2082,7 +2092,7 @@
       "group": "bolted-joints",
       "slug": "b-07-thread-stripping",
       "guidance": "Use this to check that the threads do not strip before the bolt breaks, and to find the engagement length needed, above all for screws in tapped holes in a weaker material such as aluminium or cast iron. It uses the thread shear areas; it does not include nut dilation or thread bending, so keep a margin on short engagements.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -2329,7 +2339,7 @@
       "group": "bolted-joints",
       "slug": "b-10-property-class-strength",
       "guidance": "Use this to turn a property class such as 8.8 or 10.9 into the nominal tensile and yield strength that the stress checks need. The values are the nominal ones encoded in the designation; where the exact minimum of ISO 898-1 or a proof load matters, take it from the standard or the supplier.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -3401,7 +3411,7 @@
       "group": "bolted-joints",
       "slug": "b-11-hex-fastener-dimensions",
       "guidance": "Use this to look up the dimensions of a standard metric hexagon bolt, nut, washer and clearance hole for M3 to M36. The bearing diameter and hole diameter it returns are inputs of mechanical/B-04, B-14 and B-17. For thread geometry and stress area use mechanical/B-01.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -3952,7 +3962,7 @@
       "group": "bolted-joints",
       "slug": "b-15-unified-inch-thread",
       "guidance": "Use this for Unified inch threads (UNC, UNF, UNEF and constant-pitch series): pitch, pitch and minor diameters and the tensile stress area from the size and the threads per inch. For ISO metric threads use mechanical/B-01.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -4222,7 +4232,7 @@
       "group": "bolted-joints",
       "slug": "b-16-tightening-stress",
       "guidance": "Use this to find how highly a bolt is stressed while it is being tightened, when tension and thread torsion act together, and the largest preload that keeps it below a chosen share of the yield strength. Use it to set a target preload. For the bolt under the working load afterwards use mechanical/B-05.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -4589,7 +4599,7 @@
       "group": "bolted-joints",
       "slug": "b-18-tension-shear-interaction",
       "guidance": "Use this when one bolt carries tension and shear at the same time and you already have its two capacities. Choose the elliptical criterion for machine design or the linear one of EN 1993-1-8. For Eurocode work mechanical/B-19 calculates the resistances and the combined check in one step.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -5250,7 +5260,7 @@
       "group": "bolted-joints",
       "slug": "b-20-turn-angle-preload",
       "guidance": "Use this to estimate the preload gained by turning the nut through a given angle after the joint is snug, or the angle needed for a preload, while everything stays elastic. It needs the stiffness of the bolt and of the clamped parts. It does not cover tightening into the plastic range.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -6615,7 +6625,7 @@
       "group": "bolted-joints",
       "slug": "b-23-aisc-bearing-tearout",
       "guidance": "Use this for the plate at one bolt hole to AISC 360, in LRFD or ASD: it returns the lower of bearing on the hole wall and tearout of the material towards the next hole or the edge. Enter the clear distance in the direction of the force. Run it for each bolt and add the results; the bolt itself is in mechanical/B-22. Block shear and the net section are not included.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -7192,7 +7202,7 @@
       "group": "bolted-joints",
       "slug": "b-25-eurocode-net-section",
       "guidance": "Use this for a plate or member in tension that is weakened by bolt holes, to Eurocode 3: it compares yielding of the gross section, fracture of the net section and block tearing of the bolt group, and returns the governing resistance. You supply the areas. Use it with mechanical/B-19 and B-21, which cover the bolt and the bearing at the holes.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -7491,7 +7501,7 @@
       "group": "bolted-joints",
       "slug": "b-26-aisc-tension-block-shear",
       "guidance": "Use this for a tension member or connecting plate at bolt holes to AISC 360, in LRFD or ASD: it compares tensile yielding, tensile rupture of the effective net section and block shear, and returns the governing strength. You supply the areas and the shear lag factor. Use it with mechanical/B-22 and B-23 for the bolts and the holes.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -7758,7 +7768,7 @@
       "group": "bolted-joints",
       "slug": "b-27-thread-stripping-nut-dilation",
       "guidance": "Use this after mechanical/B-07 when a nut or tapped hole must not strip and a realistic strength is needed: it applies the corrections for the nut widening under load and for thread bending, which usually lower the strip force. Give the two shear areas from B-07, the tensile strengths and the nut's width across flats. It was calibrated on steel bolts and nuts.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -9961,7 +9971,7 @@
       "group": "bolted-joints",
       "slug": "b-50-preload-from-elongation",
       "guidance": "Use this when preload is controlled or checked by measuring how much the bolt stretches: it turns a measured elongation into preload, or a target preload into the elongation to tighten to. Friction does not enter, so it is far more accurate than torque. It needs the shank and thread lengths inside the grip and holds only while the bolt is elastic.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -11817,7 +11827,7 @@
       "group": "bolted-joints",
       "slug": "b-55-gb50017-design-values",
       "guidance": "Use this to look up the design values a GB 50017 check needs: steel, weld and bolt design strengths by grade and thickness, the pretension of a high-strength bolt and the slip coefficient of the faying surface. Feed the results into mechanical/B-28, B-29, W-16 or W-24. The data were compared with a published copy of the standard.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -12038,7 +12048,7 @@
       "group": "bolted-joints",
       "slug": "b-56-iso898-property-data",
       "guidance": "Use this when a check needs the minimum values a bolt of a property class must reach: minimum tensile strength, minimum yield or 0.2 % proof strength, proof stress and proof load. For class 8.8 give the diameter, because the values change above 16 mm. For the nominal values encoded in the designation alone, mechanical/B-10 is enough.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -12499,7 +12509,7 @@
       "group": "bolted-joints",
       "slug": "b-58-embedding-guide-values",
       "guidance": "Use this to estimate the amount of embedding of a steel bolted joint from the surface roughness, the kind of load and the number of contact faces. Pass the result to mechanical/B-13 or B-14 for the preload loss. The guide values were compared with a published software handbook that reproduces them.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -12650,7 +12660,7 @@
       "group": "bolted-joints",
       "slug": "b-59-load-introduction-factor",
       "guidance": "Use this to pick the load introduction factor n for a single-bolt joint from its joint type (SV 1 to SV 6) and two geometry ratios. n is an input of mechanical/B-04, B-14 and B-32, where it scales the share of the working load carried by the bolt. The table was compared with the one published in the FVA-Workbench help.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -15331,6 +15341,1806 @@
       ]
     },
     {
+      "id": "mechanical/G-1107",
+      "name": "Physical constants of structural steel by design code",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Modulus of elasticity, shear modulus, Poisson's ratio, density and coefficient of thermal expansion of structural carbon steel as AISC 360, EN 1993-1-1 and GB 50017 take them in design. The three codes use slightly different moduli (about 200, 210 and 206 GPa), which matters when a buckling or deflection result is compared across codes. Room-temperature values; they do not apply to stainless steel or to elevated temperature.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "standard",
+          "description": "Design code whose values are wanted. No default: use the values of the code the design follows.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "AISC_360",
+            "EN_1993_1_1",
+            "GB_50017"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "unit": "MPa",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "Shear modulus as the code states it.",
+          "unit": "MPa",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio.",
+          "unit": "1",
+          "symbol": "ν",
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "density",
+          "description": "Density.",
+          "unit": "kg/m**3",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "thermal_expansion",
+          "description": "Coefficient of linear thermal expansion.",
+          "unit": "1/K",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "shear_modulus_isotropic",
+          "description": "E / (2 · (1 + ν)), for comparison with the stated shear modulus.",
+          "unit": "MPa"
+        },
+        {
+          "name": "unit_weight",
+          "description": "Weight per unit volume, ρ · g.",
+          "unit": "kN/m**3",
+          "symbol": "γ",
+          "symbol_latex": "\\gamma"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "E, G, ν, ρ, α = values of the chosen code",
+          "latex": "E,\\ G,\\ \\nu,\\ \\rho,\\ \\alpha = \\text{values of the chosen code}"
+        },
+        {
+          "text": "G_iso = E / (2 · (1 + ν))",
+          "latex": "G_{iso} = \\frac{E}{2\\,(1 + \\nu)}"
+        },
+        {
+          "text": "γ = ρ · g",
+          "latex": "\\gamma = \\rho\\, g"
+        }
+      ],
+      "assumptions": [
+        "Structural carbon and low-alloy steel at room temperature."
+      ],
+      "limitations": [
+        "Not for stainless steel, cast iron or aluminium, and not for elevated temperature or fire design.",
+        "The values are written from memory of the three codes and have not been compared with their text."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "note": "Modulus of elasticity and shear modulus of steel as used throughout the Specification. Values written here from memory and not compared with the current edition."
+        },
+        {
+          "title": "EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "3.2.6 (2005 edition)",
+          "note": "Design values of material coefficients. Written here from memory and not compared with the text."
+        },
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures",
+          "license_status": "method_cited",
+          "publisher": "MOHURD",
+          "section": "chapter 4, physical properties of steel",
+          "note": "Written here from memory and not compared with the text."
+        }
+      ],
+      "related": [
+        "mechanical/G-2101",
+        "mechanical/G-2202",
+        "mechanical/G-2302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-1107.yaml"
+      },
+      "name_zh": "钢材物理常数（弹性模量、剪切模量、泊松比、密度、线膨胀系数）各规范取值",
+      "keywords": [
+        "steel modulus of elasticity",
+        "Young's modulus steel",
+        "shear modulus",
+        "Poisson ratio",
+        "steel density",
+        "thermal expansion steel",
+        "29000 ksi",
+        "210000 MPa",
+        "206000",
+        "钢材弹性模量",
+        "剪切模量",
+        "泊松比",
+        "钢材密度",
+        "线膨胀系数",
+        "物理性能"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1107-steel-physical-constants",
+      "guidance": "Use this to pick up the modulus of elasticity, shear modulus, Poisson's ratio, density and thermal expansion that a design code assumes for structural steel, before a buckling, deflection or thermal calculation. Choose the code the design follows: AISC 360 works with 29,000 ksi (about 200 GPa), EN 1993-1-1 with 210 GPa and GB 50017 with 206 GPa. The values are for carbon and low-alloy structural steel at room temperature, not for stainless steel or fire design.",
+      "updated": "2026-12-16T22:27:58+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "G-1107-V1"
+    },
+    {
+      "id": "mechanical/G-1201",
+      "name": "Welded I and H section properties",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Geometric properties of a doubly symmetric I or H section built from three plates: area and mass, second moments of area, elastic and plastic section moduli and radii of gyration about both axes, the St Venant torsion constant and the warping constant. Use it for welded plate girders and columns, or as a first estimate for a rolled shape; the root fillets of rolled shapes are not included, so tabulated values of rolled sections are a few percent larger.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "depth",
+          "description": "Overall depth over both flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of each flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of each flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{f}"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "area",
+          "description": "Cross-sectional area.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "mass_per_length",
+          "description": "Mass per metre at 7850 kg/m³.",
+          "unit": "kg/m",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "moment_of_inertia_x",
+          "description": "Second moment of area about the strong axis.",
+          "unit": "mm**4",
+          "symbol": "I_x",
+          "symbol_latex": "I_{x}"
+        },
+        {
+          "name": "moment_of_inertia_y",
+          "description": "Second moment of area about the weak axis.",
+          "unit": "mm**4",
+          "symbol": "I_y",
+          "symbol_latex": "I_{y}"
+        },
+        {
+          "name": "elastic_modulus_x",
+          "description": "Elastic section modulus, strong axis.",
+          "unit": "mm**3",
+          "symbol": "W_x",
+          "symbol_latex": "W_{x}"
+        },
+        {
+          "name": "elastic_modulus_y",
+          "description": "Elastic section modulus, weak axis.",
+          "unit": "mm**3",
+          "symbol": "W_y",
+          "symbol_latex": "W_{y}"
+        },
+        {
+          "name": "plastic_modulus_x",
+          "description": "Plastic section modulus, strong axis.",
+          "unit": "mm**3",
+          "symbol": "W_pl,x",
+          "symbol_latex": "W_{\\mathrm{pl},x}"
+        },
+        {
+          "name": "plastic_modulus_y",
+          "description": "Plastic section modulus, weak axis.",
+          "unit": "mm**3",
+          "symbol": "W_pl,y",
+          "symbol_latex": "W_{\\mathrm{pl},y}"
+        },
+        {
+          "name": "radius_of_gyration_x",
+          "description": "Radius of gyration, strong axis.",
+          "unit": "mm",
+          "symbol": "i_x",
+          "symbol_latex": "i_{x}"
+        },
+        {
+          "name": "radius_of_gyration_y",
+          "description": "Radius of gyration, weak axis.",
+          "unit": "mm",
+          "symbol": "i_y",
+          "symbol_latex": "i_{y}"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "St Venant torsion constant.",
+          "unit": "mm**4",
+          "symbol": "I_t",
+          "symbol_latex": "I_{t}"
+        },
+        {
+          "name": "warping_constant",
+          "description": "Warping constant.",
+          "unit": "mm**6",
+          "symbol": "I_w",
+          "symbol_latex": "I_{w}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "web_clear_depth",
+          "description": "Depth of the web between the flanges, h − 2·t_f.",
+          "unit": "mm",
+          "symbol": "h_w",
+          "symbol_latex": "h_{w}"
+        },
+        {
+          "name": "flange_centre_distance",
+          "description": "Distance between the flange centre lines, h − t_f.",
+          "unit": "mm",
+          "symbol": "h_0",
+          "symbol_latex": "h_{0}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "h_w = h − 2·t_f;   h_0 = h − t_f",
+          "latex": "h_w = h - 2\\,t_f \\qquad h_0 = h - t_f"
+        },
+        {
+          "text": "A = 2·b·t_f + h_w·t_w",
+          "latex": "A = 2\\,b\\,t_f + h_w\\,t_w"
+        },
+        {
+          "text": "I_x = (b·h³ − (b − t_w)·h_w³)/12",
+          "latex": "I_x = \\frac{b\\,h^3 - (b - t_w)\\,h_w^3}{12}"
+        },
+        {
+          "text": "I_y = (2·t_f·b³ + h_w·t_w³)/12",
+          "latex": "I_y = \\frac{2\\,t_f\\,b^3 + h_w\\,t_w^3}{12}"
+        },
+        {
+          "text": "W_x = I_x/(h/2);   W_y = I_y/(b/2)",
+          "latex": "W_x = \\frac{I_x}{h/2} \\qquad W_y = \\frac{I_y}{b/2}"
+        },
+        {
+          "text": "W_pl,x = b·t_f·h_0 + t_w·h_w²/4",
+          "latex": "W_{pl,x} = b\\,t_f\\,h_0 + \\frac{t_w\\,h_w^2}{4}"
+        },
+        {
+          "text": "W_pl,y = t_f·b²/2 + h_w·t_w²/4",
+          "latex": "W_{pl,y} = \\frac{t_f\\,b^2}{2} + \\frac{h_w\\,t_w^2}{4}"
+        },
+        {
+          "text": "i_x = √(I_x/A);   i_y = √(I_y/A)",
+          "latex": "i_x = \\sqrt{\\frac{I_x}{A}} \\qquad i_y = \\sqrt{\\frac{I_y}{A}}"
+        },
+        {
+          "text": "I_t = (2·b·t_f³ + h_0·t_w³)/3",
+          "latex": "I_t = \\frac{2\\,b\\,t_f^3 + h_0\\,t_w^3}{3}"
+        },
+        {
+          "text": "I_w = t_f·b³·h_0²/24",
+          "latex": "I_w = \\frac{t_f\\,b^3\\,h_0^2}{24}"
+        }
+      ],
+      "assumptions": [
+        "Two equal flanges and a centred web, all rectangular plates; welds and root fillets are ignored.",
+        "The torsion and warping constants treat the plates as thin."
+      ],
+      "limitations": [
+        "Doubly symmetric sections only: unequal flanges, tapered flanges and channels are not covered.",
+        "Gross properties: no deduction for holes and no effective widths for slender plates."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Section properties of thin-walled open sections (strength of materials; Vlasov torsion theory)",
+          "license_status": "public_domain",
+          "note": "Area and second moments by subtraction of rectangles; plastic moduli from the equal-area axis; St Venant constant as the sum of b·t³/3 over the three plates; warping constant of a doubly symmetric I section, I_w = t_f·b³·h_0²/24."
+        }
+      ],
+      "related": [
+        "mechanical/G-1202",
+        "mechanical/G-2101",
+        "mechanical/G-2202",
+        "mechanical/G-2302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-1201.yaml"
+      },
+      "name_zh": "焊接工字形与 H 形截面性质",
+      "keywords": [
+        "I section properties",
+        "H section",
+        "welded plate girder",
+        "moment of inertia",
+        "second moment of area",
+        "section modulus",
+        "plastic modulus",
+        "radius of gyration",
+        "torsion constant",
+        "warping constant",
+        "工字形截面",
+        "H形截面",
+        "截面特性",
+        "惯性矩",
+        "截面模量",
+        "塑性截面模量",
+        "回转半径",
+        "扭转常数",
+        "翘曲常数"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1201-welded-i-section-properties",
+      "guidance": "Use this for a doubly symmetric I or H section made of three plates: a welded plate girder or column, or a first estimate of a rolled shape. Give the overall depth, flange width and the two thicknesses. It returns everything a member check needs: area, second moments, elastic and plastic moduli, radii of gyration, torsion constant and warping constant. Root fillets are not included, so a rolled section's tabulated values are a few percent higher; for unequal flanges use a calculation for monosymmetric sections.",
+      "updated": "2026-12-16T22:27:58+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "G-1201-V1"
+    },
+    {
+      "id": "mechanical/G-1202",
+      "name": "Box and rectangular hollow section properties",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Geometric properties of a rectangular box: area and mass, second moments of area, elastic and plastic section moduli and radii of gyration about both axes, and the torsion constant. It covers a welded box with different flange and web plates (sharp corners) and a square or rectangular hollow section with a uniform wall and rounded corners. With the corner radii of the product standard it reproduces the tabulated properties of structural hollow sections.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "depth",
+          "description": "Outside depth.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "width",
+          "description": "Outside width.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the two walls of length b (the flanges), and of all four walls of a hollow section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the two walls of length h (the webs). Optional: left out, it equals flange_thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "outer_corner_radius",
+          "description": "Outside corner radius. EN 10210-2 calculates hot-finished sections with 1.5·t; cold-formed sections have 2·t to 3·t.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "sharp corners, as in a box welded from four plates",
+            "unit": "mm"
+          },
+          "symbol_latex": "r_{o}"
+        },
+        {
+          "name": "inner_corner_radius",
+          "description": "Inside corner radius. Optional: left out, the corner is concentric (r_o − t, not below 0). EN 10210-2 calculates with 1.0·t.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_{i}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "area",
+          "description": "Cross-sectional area.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "mass_per_length",
+          "description": "Mass per metre at 7850 kg/m³.",
+          "unit": "kg/m",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "moment_of_inertia_x",
+          "description": "Second moment of area about the axis parallel to b.",
+          "unit": "mm**4",
+          "symbol": "I_x",
+          "symbol_latex": "I_{x}"
+        },
+        {
+          "name": "moment_of_inertia_y",
+          "description": "Second moment of area about the axis parallel to h.",
+          "unit": "mm**4",
+          "symbol": "I_y",
+          "symbol_latex": "I_{y}"
+        },
+        {
+          "name": "elastic_modulus_x",
+          "description": "Elastic section modulus about x.",
+          "unit": "mm**3",
+          "symbol": "W_x",
+          "symbol_latex": "W_{x}"
+        },
+        {
+          "name": "elastic_modulus_y",
+          "description": "Elastic section modulus about y.",
+          "unit": "mm**3",
+          "symbol": "W_y",
+          "symbol_latex": "W_{y}"
+        },
+        {
+          "name": "plastic_modulus_x",
+          "description": "Plastic section modulus about x.",
+          "unit": "mm**3",
+          "symbol": "W_pl,x",
+          "symbol_latex": "W_{\\mathrm{pl},x}"
+        },
+        {
+          "name": "plastic_modulus_y",
+          "description": "Plastic section modulus about y.",
+          "unit": "mm**3",
+          "symbol": "W_pl,y",
+          "symbol_latex": "W_{\\mathrm{pl},y}"
+        },
+        {
+          "name": "radius_of_gyration_x",
+          "description": "Radius of gyration about x.",
+          "unit": "mm",
+          "symbol": "i_x",
+          "symbol_latex": "i_{x}"
+        },
+        {
+          "name": "radius_of_gyration_y",
+          "description": "Radius of gyration about y.",
+          "unit": "mm",
+          "symbol": "i_y",
+          "symbol_latex": "i_{y}"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "St Venant torsion constant.",
+          "unit": "mm**4",
+          "symbol": "I_t",
+          "symbol_latex": "I_{t}"
+        },
+        {
+          "name": "torsion_modulus",
+          "description": "Torsional modulus 2·A_m·t_min: torque divided by it is the Bredt shear stress in the thinner wall.",
+          "unit": "mm**3",
+          "symbol": "W_t",
+          "symbol_latex": "W_{t}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "enclosed_area",
+          "description": "Area enclosed by the wall mid-line.",
+          "unit": "mm**2",
+          "symbol": "A_m",
+          "symbol_latex": "A_{m}"
+        },
+        {
+          "name": "midline_perimeter",
+          "description": "Length of the wall mid-line.",
+          "unit": "mm",
+          "symbol": "p",
+          "symbol_latex": "p"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = A_out − A_in,   with A(b, h, r) = b·h − (4 − π)·r²",
+          "latex": "A = A_{out} - A_{in}, \\qquad A(b, h, r) = b\\,h - (4 - \\pi)\\,r^2"
+        },
+        {
+          "text": "I_x = I_out − I_in,   with I(b, h, r) = b·h³/12 − 4·(I_square − I_quarter circle) about the centroid",
+          "latex": "I_x = I_{out} - I_{in}, \\qquad I(b, h, r) = \\frac{b\\,h^3}{12} - 4\\,\\left(I_{\\square} - I_{\\frown}\\right)"
+        },
+        {
+          "text": "W_x = I_x/(h/2);   W_y = I_y/(b/2)",
+          "latex": "W_x = \\frac{I_x}{h/2} \\qquad W_y = \\frac{I_y}{b/2}"
+        },
+        {
+          "text": "W_pl,x = S_out − S_in,   with S(b, h, r) = b·h²/4 − 4·(r²·y_sq − (π·r²/4)·y_qc)",
+          "latex": "W_{pl,x} = S_{out} - S_{in}, \\qquad S(b, h, r) = \\frac{b\\,h^2}{4} - 4\\,\\left(r^2\\,y_{\\square} - \\frac{\\pi r^2}{4}\\,y_{\\frown}\\right)"
+        },
+        {
+          "text": "i_x = √(I_x/A);   i_y = √(I_y/A)",
+          "latex": "i_x = \\sqrt{\\frac{I_x}{A}} \\qquad i_y = \\sqrt{\\frac{I_y}{A}}"
+        },
+        {
+          "text": "r_c = (r_o + r_i)/2;   A_m = (b − t_w)·(h − t) − (4 − π)·r_c²;   p = 2·((b − t_w) + (h − t)) − 2·(4 − π)·r_c",
+          "latex": "r_c = \\frac{r_o + r_i}{2} \\qquad A_m = (b - t_w)(h - t) - (4 - \\pi)\\,r_c^2 \\qquad p = 2\\,\\left((b - t_w) + (h - t)\\right) - 2\\,(4 - \\pi)\\,r_c"
+        },
+        {
+          "text": "I_t = 4·A_m²/∮(ds/t) + Σ s·t³/3",
+          "latex": "I_t = \\frac{4\\,A_m^2}{\\oint \\mathrm{d}s / t} + \\sum \\frac{s\\,t^3}{3}"
+        },
+        {
+          "text": "W_t = 2·A_m·t_min",
+          "latex": "W_t = 2\\,A_m\\,t_{min}"
+        }
+      ],
+      "assumptions": [
+        "Outline symmetric about both axes; all four corners alike.",
+        "The torsion constant treats the wall as thin and takes the mid-line corner as an arc of the mean radius."
+      ],
+      "limitations": [
+        "Corner radii are handled only for a uniform wall.",
+        "Gross properties: no effective widths for slender walls, and no warping or distortion of the box."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Section properties of closed thin-walled sections (strength of materials; Bredt's formula)",
+          "license_status": "public_domain",
+          "note": "A rectangle with rounded corners is a rectangle less four corner pieces, each a square of side r less a quarter circle. Area, second moments and plastic moduli follow exactly by subtraction of the inner outline from the outer one. Torsion constant = Bredt term 4·A_m²/∮(ds/t) plus the wall term Σ s·t³/3."
+        },
+        {
+          "title": "EN 10210-2, Hot finished structural hollow sections — Tolerances, dimensions and sectional properties",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "note": "For a uniform wall the torsion constant used here is the same expression as the formula the standard gives for its tables (I_t = t³·p/3 + 2·K·A_h with K = 2·A_h·t/p). The standard's nominal corner radii are 1.5·t outside and 1.0·t inside. Recalled from memory, not compared with the text."
+        }
+      ],
+      "related": [
+        "mechanical/G-1201",
+        "mechanical/P-105",
+        "mechanical/G-2101",
+        "mechanical/G-2202"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-1202.yaml"
+      },
+      "name_zh": "箱形与矩形管截面性质（含圆角）",
+      "keywords": [
+        "box section properties",
+        "rectangular hollow section",
+        "square hollow section",
+        "RHS",
+        "SHS",
+        "HSS",
+        "welded box girder",
+        "corner radius",
+        "torsion constant Bredt",
+        "moment of inertia",
+        "plastic modulus",
+        "箱形截面",
+        "矩形管",
+        "方管",
+        "方矩管",
+        "截面特性",
+        "惯性矩",
+        "截面模量",
+        "扭转常数",
+        "圆角"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1202-box-hollow-section-properties",
+      "guidance": "Use this for a rectangular box. For a box welded from four plates give the flange and web thickness and leave the corner radius at zero. For a square or rectangular hollow section give one wall thickness and the corner radii: EN 10210-2 calculates hot-finished sections with 1.5 t outside and 1.0 t inside, and with those radii the result matches the section tables. The torsion constant is the closed-section (Bredt) value, which is why a box is so much stiffer in torsion than an I section of the same size.",
+      "updated": "2026-12-16T22:27:58+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "G-1202-P2"
+    },
+    {
+      "id": "mechanical/G-2101",
+      "name": "Column flexural buckling strength (AISC 360 E3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Compressive strength of a steel column for flexural buckling by AISC 360 section E3: the elastic buckling stress F_e from the slenderness L_c/r, the critical stress F_cr on the inelastic or the elastic branch of the column curve, the nominal strength F_cr·A_g and the available strength for LRFD (φ_c = 0.90) or ASD (Ω_c = 1.67). It applies to members without slender elements; check the governing axis by running it with the larger L_c/r. Torsional and flexural-torsional buckling are not covered.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress, for example 50 ksi (345 MPa) for ASTM A992. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "Structural steels covered by the Specification have yield stresses of about 36 to 100 ksi."
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "effective_length",
+          "description": "Effective length L_c = K·L about the axis considered.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{c}"
+        },
+        {
+          "name": "radius_of_gyration",
+          "description": "Radius of gyration about the same axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "gross_area",
+          "description": "Gross area of the member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_g",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{g}"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: φ_c·P_n with φ_c = 0.90, to compare with factored loads. ASD: P_n/Ω_c with Ω_c = 1.67, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 199947.96,
+            "reason": "29,000 ksi, the value AISC 360 states for steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "required_strength",
+          "description": "Required axial compressive strength on the same basis (P_u for LRFD, P_a for ASD). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{r}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "φ_c·P_n (LRFD) or P_n/Ω_c (ASD).",
+          "unit": "kN",
+          "symbol": "P_c",
+          "symbol_latex": "P_{c}"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "Nominal compressive strength F_cr·A_g.",
+          "unit": "kN",
+          "symbol": "P_n",
+          "symbol_latex": "P_{n}"
+        },
+        {
+          "name": "critical_stress",
+          "description": "Critical stress.",
+          "unit": "MPa",
+          "symbol": "F_cr",
+          "symbol_latex": "F_{\\mathrm{cr}}"
+        },
+        {
+          "name": "elastic_buckling_stress",
+          "description": "Elastic buckling stress.",
+          "unit": "MPa",
+          "symbol": "F_e",
+          "symbol_latex": "F_{e}"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness L_c/r.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "λ"
+        },
+        {
+          "name": "utilization",
+          "description": "required_strength / available strength (when the load is given).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "slenderness_limit",
+          "description": "4.71·√(E/F_y), the slenderness at which the curve changes branch.",
+          "unit": "1"
+        },
+        {
+          "name": "inelastic_branch",
+          "description": "1 when the inelastic branch governs, 0 for the elastic branch.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "λ = L_c/r",
+          "latex": "\\lambda = \\frac{L_c}{r}"
+        },
+        {
+          "text": "F_e = π²·E/λ²",
+          "latex": "F_e = \\frac{\\pi^2 E}{\\lambda^2}"
+        },
+        {
+          "text": "F_cr = 0.658^(F_y/F_e)·F_y   when λ ≤ 4.71·√(E/F_y) (F_y/F_e ≤ 2.25)",
+          "latex": "F_{cr} = 0.658^{F_y/F_e}\\,F_y \\quad \\text{when } \\lambda \\le 4.71\\sqrt{E/F_y}"
+        },
+        {
+          "text": "F_cr = 0.877·F_e   otherwise",
+          "latex": "F_{cr} = 0.877\\,F_e \\quad \\text{otherwise}"
+        },
+        {
+          "text": "P_n = F_cr·A_g",
+          "latex": "P_n = F_{cr}\\,A_g"
+        },
+        {
+          "text": "LRFD: φ_c·P_n with φ_c = 0.90;   ASD: P_n/Ω_c with Ω_c = 1.67",
+          "latex": "\\text{LRFD: } \\phi_c P_n,\\ \\phi_c = 0.90 \\qquad \\text{ASD: } P_n/\\Omega_c,\\ \\Omega_c = 1.67"
+        }
+      ],
+      "assumptions": [
+        "All elements of the cross section are nonslender, so the full gross area is effective.",
+        "Flexural buckling about the axis whose L_c and r are given governs."
+      ],
+      "limitations": [
+        "No torsional or flexural-torsional buckling (section E4), no single angles (E5), built-up members (E6) or slender elements (E7).",
+        "One axis per run: the axis with the larger L_c/r governs."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, section E3 (flexural buckling of members without slender elements)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "note": "Critical stress F_cr from the elastic buckling stress F_e, with the inelastic branch 0.658^(F_y/F_e) and the elastic branch 0.877·F_e; φ_c = 0.90, Ω_c = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions, which state the same equations."
+        }
+      ],
+      "related": [
+        "mechanical/G-2501",
+        "mechanical/G-2202",
+        "mechanical/G-2302",
+        "mechanical/G-1201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-2101.yaml"
+      },
+      "name_zh": "轴心受压构件弯曲屈曲强度（AISC 360 E3）",
+      "keywords": [
+        "AISC 360",
+        "E3",
+        "column buckling",
+        "flexural buckling",
+        "compressive strength",
+        "critical stress Fcr",
+        "KL/r",
+        "slenderness",
+        "LRFD",
+        "ASD",
+        "美标",
+        "轴心受压",
+        "受压构件",
+        "柱稳定",
+        "弯曲屈曲",
+        "长细比",
+        "临界应力"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2101-aisc-column-buckling",
+      "guidance": "Use this for the compressive strength of a steel column or brace to AISC 360 when flexural buckling governs: W shapes, HSS and other doubly symmetric members without slender elements. Give the yield stress, the effective length K·L and radius of gyration for the axis checked, the gross area and whether the loads are LRFD or ASD. Run it for each axis; the larger slenderness governs. It does not cover torsional or flexural-torsional buckling, single angles or slender elements, which have their own sections of chapter E.",
+      "updated": "2026-12-16T22:27:58+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "G-2101-P1"
+    },
+    {
+      "id": "mechanical/G-2202",
+      "name": "Flexural buckling resistance N_b,Rd (EN 1993-1-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design buckling resistance of a uniform steel member in axial compression by EN 1993-1-1 clause 6.3.1: the non-dimensional slenderness from the buckling length and radius of gyration, the reduction factor χ for the chosen buckling curve (a0, a, b, c or d) and N_b,Rd = χ·A·f_y/γ_M1. For a class 4 section give the effective area as well. Check each axis with its own buckling length and curve; torsional and torsional-flexural buckling are not covered.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y for the steel grade and thickness, for example 355 MPa for S355 up to 40 mm (EN 1993-1-1 table 3.1). No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "EN 1993-1-1 covers grades S235 to S460; EN 1993-1-12 extends it to S700."
+          },
+          "symbol_latex": "f_{y}"
+        },
+        {
+          "name": "buckling_length",
+          "description": "Buckling length L_cr in the plane considered.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_cr",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{\\mathrm{cr}}"
+        },
+        {
+          "name": "radius_of_gyration",
+          "description": "Radius of gyration of the gross section about the axis of buckling.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "i"
+        },
+        {
+          "name": "area",
+          "description": "Gross cross-sectional area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "buckling_curve",
+          "description": "Buckling curve from EN 1993-1-1 table 6.2 for the section type, axis, thickness and grade. No default: it depends on the section.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "a0",
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        {
+          "name": "effective_area",
+          "description": "Effective area A_eff of a class 4 section. Optional: left out, the section is taken as class 1, 2 or 3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_eff",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{eff}}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "design value for steel in EN 1993-1-1 clause 3.2.6",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor γ_M1 for member instability.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "recommended value of EN 1993-1-1 for buildings; the National Annex may set another",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{M1}}"
+        },
+        {
+          "name": "design_force",
+          "description": "Design axial compression N_Ed. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{\\mathrm{Ed}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "buckling_resistance",
+          "description": "Design buckling resistance.",
+          "unit": "kN",
+          "symbol": "N_b,Rd",
+          "symbol_latex": "N_{b,\\mathrm{Rd}}"
+        },
+        {
+          "name": "reduction_factor",
+          "description": "Reduction factor for flexural buckling.",
+          "unit": "1",
+          "symbol": "χ",
+          "symbol_latex": "χ"
+        },
+        {
+          "name": "slenderness",
+          "description": "Non-dimensional slenderness.",
+          "unit": "1",
+          "symbol": "λ̄",
+          "symbol_latex": "\\bar{\\lambda}"
+        },
+        {
+          "name": "critical_force",
+          "description": "Elastic critical force of the gross section.",
+          "unit": "kN",
+          "symbol": "N_cr",
+          "symbol_latex": "N_{\\mathrm{cr}}"
+        },
+        {
+          "name": "utilization",
+          "description": "N_Ed / N_b,Rd (when the force is given).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "geometric_slenderness",
+          "description": "L_cr / i.",
+          "unit": "1"
+        },
+        {
+          "name": "reference_slenderness",
+          "description": "λ_1 = π·√(E/f_y).",
+          "unit": "1",
+          "symbol": "λ_1",
+          "symbol_latex": "λ_{1}"
+        },
+        {
+          "name": "phi",
+          "description": "Intermediate value Φ.",
+          "unit": "1",
+          "symbol": "Φ",
+          "symbol_latex": "\\Phi"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "λ_1 = π·√(E/f_y)",
+          "latex": "\\lambda_1 = \\pi\\sqrt{\\frac{E}{f_y}}"
+        },
+        {
+          "text": "λ̄ = (L_cr/i)/λ_1 · √(A_eff/A)",
+          "latex": "\\bar{\\lambda} = \\frac{L_{cr}/i}{\\lambda_1}\\sqrt{\\frac{A_{eff}}{A}}"
+        },
+        {
+          "text": "Φ = 0.5·(1 + α·(λ̄ − 0.2) + λ̄²)",
+          "latex": "\\Phi = 0.5\\left(1 + \\alpha\\,(\\bar{\\lambda} - 0.2) + \\bar{\\lambda}^2\\right)"
+        },
+        {
+          "text": "χ = 1/(Φ + √(Φ² − λ̄²)) ≤ 1;   χ = 1 for λ̄ ≤ 0.2",
+          "latex": "\\chi = \\frac{1}{\\Phi + \\sqrt{\\Phi^2 - \\bar{\\lambda}^2}} \\le 1"
+        },
+        {
+          "text": "N_b,Rd = χ·A_eff·f_y/γ_M1",
+          "latex": "N_{b,Rd} = \\frac{\\chi\\,A_{eff}\\,f_y}{\\gamma_{M1}}"
+        },
+        {
+          "text": "N_cr = π²·E·A/(L_cr/i)²",
+          "latex": "N_{cr} = \\frac{\\pi^2 E A}{(L_{cr}/i)^2}"
+        }
+      ],
+      "assumptions": [
+        "Uniform member in constant axial compression; A_eff = A for classes 1 to 3.",
+        "Flexural buckling in the plane whose buckling length and radius of gyration are given."
+      ],
+      "limitations": [
+        "No torsional or torsional-flexural buckling, and no shift of the centroid of a class 4 section.",
+        "The buckling curve is an input; it is not selected from the section type here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.3.1 (2005 edition)",
+          "note": "Reduction factor χ for flexural buckling from the non-dimensional slenderness and the imperfection factor of the buckling curve (a0 0.13, a 0.21, b 0.34, c 0.49, d 0.76). Method cited; text not reproduced. Written from memory of the 2005 edition; clause numbers differ in the 2022 edition."
+        }
+      ],
+      "related": [
+        "mechanical/G-2501",
+        "mechanical/G-2101",
+        "mechanical/G-2302",
+        "mechanical/G-1201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-2202.yaml"
+      },
+      "name_zh": "轴心受压构件弯曲屈曲承载力 Nb,Rd（EN 1993-1-1）",
+      "keywords": [
+        "EN 1993-1-1",
+        "Eurocode 3",
+        "flexural buckling",
+        "buckling resistance",
+        "Nb,Rd",
+        "buckling curve",
+        "reduction factor chi",
+        "non-dimensional slenderness",
+        "column buckling",
+        "欧标",
+        "欧洲规范",
+        "轴心受压",
+        "受压构件",
+        "弯曲屈曲",
+        "屈曲曲线",
+        "稳定系数",
+        "柱稳定"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2202-en-flexural-buckling",
+      "guidance": "Use this for the buckling resistance of a steel column or strut to Eurocode 3. Give the yield strength, the buckling length and radius of gyration for the plane checked, the area and the buckling curve, which EN 1993-1-1 table 6.2 assigns by section type, axis, flange thickness and grade (for example curve b for a rolled H section about the major axis with h/b up to 1.2). Run it for each axis with its own curve. For a class 4 section also give the effective area. The partial factor defaults to 1.0; some National Annexes use another value.",
+      "updated": "2026-12-16T22:27:58+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "G-2202-V1"
+    },
+    {
+      "id": "mechanical/G-2302",
+      "name": "Axial compression stability factor φ (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Overall stability of a solid-web steel member in axial compression by GB 50017-2017 clause 7.2.1: the slenderness λ = l_0/i, the stability factor φ for section class a, b, c or d from the expressions of appendix D, the capacity φ·A·f and, with the axial force, the check N/(φ·A·f) ≤ 1. The slenderness is that for flexural buckling about the axis given; for torsional or flexural-torsional buckling enter the equivalent slenderness of clause 7.2.2 through the effective length.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_strength",
+          "description": "Design value f of the steel strength in tension, compression and bending for the grade and thickness group, for example 215 MPa for Q235 up to 16 mm or 305 MPa for Q355 up to 16 mm (GB 50017 table 4.4.1). No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y of the steel, for example 235 MPa for Q235 or 355 MPa for Q355. It sets the normalised slenderness. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 500.0,
+            "unit": "MPa",
+            "reason": "GB 50017 covers grades Q235 to Q460."
+          },
+          "symbol_latex": "f_{y}"
+        },
+        {
+          "name": "effective_length",
+          "description": "Effective length l_0 about the axis considered.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{0}"
+        },
+        {
+          "name": "radius_of_gyration",
+          "description": "Radius of gyration about the same axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "i"
+        },
+        {
+          "name": "area",
+          "description": "Gross cross-sectional area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "section_class",
+          "description": "Section class a, b, c or d from GB 50017 tables 7.2.1-1 and 7.2.1-2 for the section type, axis and plate thickness. No default: it depends on the section.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "value for steel in GB 50017 chapter 4",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "axial_force",
+          "description": "Design axial compression N. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stability_factor",
+          "description": "Stability factor of the axially compressed member.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "capacity",
+          "description": "Axial force at which N/(φ·A·f) = 1.",
+          "unit": "kN",
+          "symbol": "N_max",
+          "symbol_latex": "N_{\\max}"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness l_0/i.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "λ"
+        },
+        {
+          "name": "utilization",
+          "description": "N/(φ·A·f) (when the force is given); must not exceed 1.",
+          "unit": "1"
+        },
+        {
+          "name": "stress",
+          "description": "N/(φ·A) (when the force is given), to compare with f.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "normalised_slenderness",
+          "description": "λ_n = (λ/π)·√(f_y/E).",
+          "unit": "1",
+          "symbol": "λ_n",
+          "symbol_latex": "λ_{n}"
+        },
+        {
+          "name": "slenderness_over_epsilon",
+          "description": "λ/ε_k with ε_k = √(235/f_y), the argument of the appendix D tables.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "λ = l_0/i",
+          "latex": "\\lambda = \\frac{l_0}{i}"
+        },
+        {
+          "text": "λ_n = (λ/π)·√(f_y/E)",
+          "latex": "\\lambda_n = \\frac{\\lambda}{\\pi}\\sqrt{\\frac{f_y}{E}}"
+        },
+        {
+          "text": "φ = 1 − α_1·λ_n²   for λ_n ≤ 0.215",
+          "latex": "\\varphi = 1 - \\alpha_1\\,\\lambda_n^2 \\quad (\\lambda_n \\le 0.215)"
+        },
+        {
+          "text": "φ = ((α_2 + α_3·λ_n + λ_n²) − √((α_2 + α_3·λ_n + λ_n²)² − 4·λ_n²))/(2·λ_n²)   for λ_n > 0.215",
+          "latex": "\\varphi = \\frac{(\\alpha_2 + \\alpha_3\\lambda_n + \\lambda_n^2) - \\sqrt{(\\alpha_2 + \\alpha_3\\lambda_n + \\lambda_n^2)^2 - 4\\lambda_n^2}}{2\\,\\lambda_n^2} \\quad (\\lambda_n > 0.215)"
+        },
+        {
+          "text": "N_max = φ·A·f",
+          "latex": "N_{max} = \\varphi\\,A\\,f"
+        },
+        {
+          "text": "N/(φ·A·f) ≤ 1",
+          "latex": "\\frac{N}{\\varphi\\,A\\,f} \\le 1"
+        }
+      ],
+      "assumptions": [
+        "Solid-web member in uniform axial compression; plate width-to-thickness ratios meet clause 7.3.1, so the gross area is effective.",
+        "The slenderness given is the governing one for the axis and buckling mode considered."
+      ],
+      "limitations": [
+        "The section class and any equivalent slenderness for torsional or flexural-torsional buckling are inputs; they are not derived here.",
+        "No strength check of the net section (clause 7.1) and no laced or battened members (clause 7.2.3)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures",
+          "license_status": "method_cited",
+          "publisher": "MOHURD",
+          "section": "7.2.1 and appendix D",
+          "note": "Stability check N/(φ·A·f) ≤ 1 with the stability factor φ of section classes a, b, c and d from the closed-form expressions behind the appendix D tables. Method cited; text and tables not reproduced. Coefficients written from memory; the results agree with the tabulated φ values recalled for λ/ε_k = 100."
+        }
+      ],
+      "related": [
+        "mechanical/G-2501",
+        "mechanical/G-2101",
+        "mechanical/G-2202",
+        "mechanical/G-1201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-2302.yaml"
+      },
+      "name_zh": "轴心受压构件整体稳定与稳定系数 φ（GB 50017）",
+      "keywords": [
+        "GB 50017",
+        "axial compression stability",
+        "stability factor phi",
+        "column buckling",
+        "slenderness ratio",
+        "section class a b c d",
+        "Q235",
+        "Q355",
+        "国标",
+        "钢结构设计标准",
+        "轴心受压",
+        "整体稳定",
+        "稳定系数",
+        "轴压稳定",
+        "长细比",
+        "受压构件",
+        "柱稳定"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2302-gb-axial-stability",
+      "guidance": "Use this for the overall stability of an axially compressed steel member to GB 50017-2017. Give the design strength f and the yield strength of the steel, the effective length and radius of gyration for the axis checked, the area and the section class a, b, c or d from the code's classification tables. It returns the stability factor φ, the capacity φ·A·f and, with the axial force, the ratio N/(φ·A·f), which must not exceed 1. Run it for each axis. For singly symmetric sections the code replaces the slenderness with an equivalent one; enter that through the effective length.",
+      "updated": "2026-12-16T22:27:58+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "G-2302-V1"
+    },
+    {
+      "id": "mechanical/G-2501",
+      "name": "Effective length factor K for ideal end conditions",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective length factor K of a column for the six textbook combinations of end restraint, as the theoretical value and as the larger value recommended for design where a fixed end is never perfectly rigid. With the column length it returns the effective length K·L, and with E and I the Euler buckling load π²·E·I/(K·L)². For columns in frames, where K depends on the stiffness of the connected beams, use an alignment-chart or code method instead.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "end_conditions",
+          "description": "Restraint at the two ends. fixed: rotation and translation prevented; pinned: translation prevented, rotation free; sway_guided: rotation prevented, sideways translation free; free: nothing prevented.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "fixed_fixed",
+            "fixed_pinned",
+            "fixed_sway_guided",
+            "pinned_pinned",
+            "fixed_free",
+            "pinned_sway_guided"
+          ]
+        },
+        {
+          "name": "k_basis",
+          "description": "recommended: design value that allows for imperfect fixity; theoretical: ideal restraint.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "recommended",
+            "theoretical"
+          ],
+          "default": {
+            "value": "recommended",
+            "reason": "a real fixed end is never fully rigid, so design uses the larger recommended K"
+          }
+        },
+        {
+          "name": "length",
+          "description": "Column length between the ends. Optional; needed for the effective length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity. Optional; with moment_of_inertia it gives the Euler load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "moment_of_inertia",
+          "description": "Second moment of area about the axis of buckling. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "k_used",
+          "description": "Effective length factor on the chosen basis.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "k_theoretical",
+          "description": "Theoretical K for ideal restraint.",
+          "unit": "1"
+        },
+        {
+          "name": "k_recommended",
+          "description": "Recommended design K.",
+          "unit": "1"
+        },
+        {
+          "name": "effective_length",
+          "description": "K · L (when the length is given).",
+          "unit": "mm",
+          "symbol": "L_e",
+          "symbol_latex": "L_{e}"
+        },
+        {
+          "name": "euler_load",
+          "description": "Elastic buckling load (when L, E and I are given).",
+          "unit": "kN",
+          "symbol": "P_e",
+          "symbol_latex": "P_{e}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "K = tabulated value for the end conditions (theoretical or recommended)",
+          "latex": "K = \\text{tabulated value for the end conditions}"
+        },
+        {
+          "text": "L_e = K·L",
+          "latex": "L_e = K\\,L"
+        },
+        {
+          "text": "P_e = π²·E·I/(K·L)²",
+          "latex": "P_e = \\frac{\\pi^2 E I}{(K L)^2}"
+        }
+      ],
+      "assumptions": [
+        "Straight prismatic column, constant axial force, restraint only at the two ends.",
+        "The Euler load is elastic: no residual stress, crookedness or yielding."
+      ],
+      "limitations": [
+        "Isolated column with idealised ends; not for columns whose restraint comes from frame members.",
+        "The Euler load is not a design strength. Use the column curve of the design code with K·L."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Euler buckling of an elastic column with ideal end conditions (Euler, 1744)",
+          "license_status": "public_domain",
+          "note": "P_e = π²·E·I/(K·L)². The theoretical K is the ratio of the half wavelength of the buckled shape to the column length; the 0.7 of the fixed-pinned case is the rounded root 0.6992 of tan x = x."
+        },
+        {
+          "title": "ANSI/AISC 360, Commentary to Appendix 7, table of approximate values of the effective length factor K",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "note": "Recommended design values where ideal conditions are approximated (0.65, 0.80, 1.2, 1.0, 2.1, 2.0), after the Structural Stability Research Council. Recalled from memory, not compared with the text."
+        }
+      ],
+      "related": [
+        "mechanical/G-2101",
+        "mechanical/G-2202",
+        "mechanical/G-2302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-2501.yaml"
+      },
+      "name_zh": "理想端部约束的计算长度系数 K 与欧拉临界力",
+      "keywords": [
+        "effective length factor",
+        "K factor",
+        "buckling length",
+        "Euler load",
+        "column end conditions",
+        "fixed pinned",
+        "cantilever column",
+        "计算长度系数",
+        "计算长度",
+        "欧拉临界力",
+        "压杆稳定",
+        "端部约束",
+        "悬臂柱"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2501-effective-length-factor",
+      "guidance": "Use this to turn the end restraint of an isolated column into an effective length. Pick one of the six textbook cases; it returns the theoretical K and the larger value recommended for design, because a real fixed end is never perfectly rigid. With the length it gives K·L, and with E and I the Euler load. Feed K·L into the column check of the design code. For a column in a frame, where the restraint comes from the beams, this table is only a starting point.",
+      "updated": "2026-12-16T22:27:58+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "G-2501-V2"
+    },
+    {
       "id": "mechanical/P-101",
       "name": "Steel pipe dimensions by NPS and schedule (ASME B36.10M data)",
       "version": "1.1.0",
@@ -15782,7 +17592,7 @@
       "group": "pipe-data",
       "slug": "p-102-stainless-pipe-dimensions",
       "guidance": "Use this for stainless steel pipe ordered by schedule 5S, 10S, 40S or 80S. It returns the same quantities as mechanical/P-101; the mass uses the density you give, by default that of austenitic grades. Schedules without the S suffix are in mechanical/P-101.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -15967,7 +17777,7 @@
       "group": "pipe-data",
       "slug": "p-103-en-pipe-dimensions",
       "guidance": "Use this for European steel tube ordered by DN and wall thickness, such as DN 100 (114.3 mm) with a 3.6 mm wall. It gives the bore and mass and tells you when the wall is not in the standard series. For NPS and schedule use P-101; for any other diameter use P-105.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -16457,7 +18267,7 @@
       "group": "pipe-data",
       "slug": "p-105-pipe-section-properties",
       "guidance": "Use this when a span, support load or stress check needs the section modulus, moment of inertia or weight per metre of a pipe. Give the fluid density to include the contents and the insulation thickness and density to include insulation. Take the diameter and wall from mechanical/P-101 or P-102 when you only know the nominal size.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -16604,7 +18414,7 @@
       "group": "pipe-data",
       "slug": "p-106-pipe-roughness",
       "guidance": "Use this to pick the absolute roughness for a friction factor calculation. Name the material; there is no default. The values are for new pipe, so raise them for old or corroded lines. For a material published as a range the upper end is returned, with the lower end as an intermediate.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -16857,7 +18667,7 @@
       "group": "pipe-data",
       "slug": "p-107-allowable-stress-basis",
       "guidance": "Use this to get the basic allowable stress S for a wall thickness or stress check when the code table is not at hand. Pick the pipe grade, or give the strengths of a custom material. Add the yield and tensile strength at temperature when you have them. Above the creep range, and for final design, read Table A-1 of the governing code edition.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -17032,7 +18842,7 @@
       "group": "pipe-data",
       "slug": "p-108-en13480-design-stress",
       "guidance": "Use this to get the EN 13480-3 design stress f of a material from the minimum proof and tensile strengths in its material standard, for use in P-206. It covers temperatures below the creep range; in the creep range the creep-rupture limit must be checked as well.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -19007,7 +20817,7 @@
       "group": "pipe-data",
       "slug": "p-122-water-properties",
       "guidance": "Use this to get the density and viscosity of water for a pressure-drop calculation, or its vapour pressure for an NPSH check, at a temperature from 0 to 150 °C. It is for liquid water near atmospheric or saturation pressure; it does not cover steam, sea water or glycol mixtures.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -19754,7 +21564,7 @@
       "group": "pipe-data",
       "slug": "p-125-viscosity-density-conversion",
       "guidance": "Use this to turn the viscosity and density figures on a data sheet into the units a pressure drop calculation needs: centipoise, centistokes, Saybolt seconds, specific gravity or API gravity. Give one viscosity form and one density form.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -20331,7 +22141,7 @@
       "group": "pipe-data",
       "slug": "p-128-fitting-resistance-data",
       "guidance": "Use this to look up the published resistance data of an elbow, tee or valve: the Crane equivalent length in diameters and the 2-K and 3-K coefficients. To get a resistance coefficient K for a given size and Reynolds number go straight to mechanical/P-309 (Crane) or P-310 (2-K, 3-K), which read this table themselves.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -20875,7 +22685,7 @@
       "group": "pressure-design",
       "slug": "p-202-b313-allowable-pressure",
       "guidance": "Use this for the reverse of P-201: the highest internal pressure an existing pipe wall allows under ASME B31.3, after taking off the mill under-tolerance and the corrosion allowance. Typical uses are re-rating a line and checking a pipe class against a new design condition. Flanges and other components may limit the line to a lower pressure.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -21133,7 +22943,7 @@
       "group": "pressure-design",
       "slug": "p-203-b311-wall-thickness",
       "guidance": "Use this to size the wall of straight power piping (steam, feedwater, boiler external piping) for internal pressure to ASME B31.1. Give the outside diameter for pipe bought to nominal size, or the inside diameter for pipe bought to a minimum bore. The stress to enter is the tabulated S·E value at design temperature. For process piping use P-201.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -21377,7 +23187,7 @@
       "group": "pressure-design",
       "slug": "p-204-b314-pipeline-wall-thickness",
       "guidance": "Use this for the wall thickness or the internal design pressure of a liquid pipeline (crude oil, products, water, slurry) to ASME B31.4. Give the specified minimum yield strength of the line pipe grade and either the design pressure or the nominal wall. For gas pipelines use P-205; for plant piping use P-201.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -21626,7 +23436,7 @@
       "group": "pressure-design",
       "slug": "p-205-b318-gas-pipeline-pressure",
       "guidance": "Use this for the design pressure or the wall thickness of a steel gas transmission or distribution line to ASME B31.8. Choose the location class of the section; the design factor follows from it. For crossings, stations and fabricated assemblies give the lower design factor the code sets for them. For liquid pipelines use P-204.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -21859,7 +23669,7 @@
       "group": "pressure-design",
       "slug": "p-206-en13480-wall-thickness",
       "guidance": "Use this for the wall thickness of straight pipe designed to EN 13480-3 (European industrial piping, PED). You need the design stress f and the joint coefficient z. For ASME B31.3 use P-201, for the Chinese codes P-207.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -22099,7 +23909,7 @@
       "group": "pressure-design",
       "slug": "p-207-gb-wall-thickness",
       "guidance": "Use this for the wall thickness of straight pipe designed to GB/T 20801.3 or GB 50316 (Chinese industrial piping). The equation has the same form as ASME B31.3 (P-201); the inputs and the calculated, design and nominal thickness follow the Chinese terms.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -22264,7 +24074,7 @@
       "group": "pressure-design",
       "slug": "p-208-barlow-formula",
       "guidance": "Use this for a quick hoop stress from pressure, or the pressure that brings the wall to a given stress: yield strength for a yield pressure, tensile strength for a burst estimate. Give either pressure or stress. It uses the outside diameter and no code factors; for a code wall thickness use P-201, and for thick walls use P-209.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -22528,7 +24338,7 @@
       "group": "pressure-design",
       "slug": "p-209-lame-thick-cylinder",
       "guidance": "Use this when the wall is too thick for the thin-wall formulas (roughly D/t below 10, or t at or above D/6): high-pressure tubing, hydraulic cylinders, heavy-wall pipe. It gives the elastic hoop, radial and axial stresses at the bore and the outside surface and the equivalent stress. It is elastic only: no autofrettage, no plastic collapse, no thermal stress.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -23062,7 +24872,7 @@
       "group": "pressure-design",
       "slug": "p-211-b313-bend-thickness",
       "guidance": "Use this for the wall a pipe bend or elbow needs after bending, to ASME B31.3. The inside of the bend (intrados) needs more wall than straight pipe and the outside (extrados) less. Compare the results with the thickness left after bending, since bending thins the extrados. Mitre bends are not covered.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -23642,7 +25452,7 @@
       "group": "pressure-design",
       "slug": "p-213-miter-bend-pressure",
       "guidance": "Use this to rate a fabricated miter (segmented) bend for internal pressure under B31.3. Give the cut angle, which is half the direction change at each joint, and for a multi-cut bend the centreline radius. Miters are usually rated well below the straight pipe.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -24136,7 +25946,7 @@
       "group": "pressure-design",
       "slug": "p-214-branch-reinforcement-area",
       "guidance": "Use this when a branch pipe is welded straight into a header without a tee or a reinforced outlet fitting. It tells you whether the opening needs a reinforcing pad and whether a given pad is enough. A ratio of 1 or more passes.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -24386,7 +26196,7 @@
       "group": "pressure-design",
       "slug": "p-217-b313-blank-thickness",
       "guidance": "Use this for the thickness of a permanent blank, spade or the solid half of a spectacle blind clamped between flanges, to ASME B31.3. Give the inside diameter of the gasket for raised or flat face flanges, or the gasket pitch diameter for ring joint flanges. A blank is wetted on both sides in some services; put the allowance for both sides into c.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -25169,7 +26979,7 @@
       "group": "pressure-design",
       "slug": "p-220-external-pressure-buckling",
       "guidance": "Use this to judge whether a thin-walled pipe or duct can stand vacuum or external pressure: large low-pressure lines, jacketed pipe, lines that can be steamed out and then cool. It gives the elastic collapse pressure, the effect of stiffener spacing and of ovality. For code design use the external pressure rules of the governing code; this is the physics behind them.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -25374,7 +27184,7 @@
       "group": "pressure-design",
       "slug": "p-222-flange-equivalent-pressure",
       "guidance": "Use this as a quick screen of whether pipe loads from a stress analysis could make a flanged joint leak. It is conservative: passing means the joint is fine, failing means look closer before changing the flange class.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -25661,7 +27471,7 @@
       "group": "pressure-design",
       "slug": "p-225-flange-bolt-torque",
       "guidance": "Use this for the assembly torque of flange bolts once the target bolt stress is chosen. Give the nut factor of the lubricant actually used; it has no default. Add the bolt count and gasket area to see the gasket stress. It does not check the flange or choose the bolt stress. For general bolted joints use B-02.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -26156,7 +27966,7 @@
       "group": "pressure-design",
       "slug": "p-227-b313-hydrotest-pressure",
       "guidance": "Use this for the minimum hydrostatic leak test pressure of an ASME B31.3 line, and the pneumatic test pressure if water cannot be used. Give the allowable stress at design temperature and at test temperature. Give the pipe size, wall and yield strength as well to have the test pressure reduced where it would take the pipe past yield. Check separately that flanges, valves and vessels in the test circuit can take the test pressure.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -26642,7 +28452,7 @@
       "group": "pressure-design",
       "slug": "p-229-code-test-pressure",
       "guidance": "Use this for the hydrostatic test pressure of piping to EN 13480, ASME B31.1, ASME B31.4 or GB/T 20801, or with a test factor from your own specification, and to check that the test does not overstress the pipe wall. For ASME B31.3 use P-227.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -26951,7 +28761,7 @@
       "group": "pressure-design",
       "slug": "p-230-test-pressure-temperature",
       "guidance": "Use this during the hold period of a hydrostatic test, to tell a pressure change caused by temperature from one that points to a leak. Give the pipe size, the test liquid properties and the temperature change; add the pressure change you measured and the section volume to see what volume of liquid the unexplained part corresponds to.",
-      "updated": "2026-12-15T13:50:00+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -27246,7 +29056,7 @@
       "group": "pressure-design",
       "slug": "p-231-fill-pressurizing-volume",
       "guidance": "Use this when planning a hydrostatic test: how much water fills the line, and how much more the test pump must add to reach test pressure. The litres per bar also show how a small leak or a temperature change will move the gauge. If the measured volume is well above the calculated one, air is trapped in the line.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -27514,7 +29324,7 @@
       "group": "pressure-design",
       "slug": "p-232-trapped-liquid-heating",
       "guidance": "Use this for a liquid-full section that can be closed at both ends and then warm up: sun on a blocked line, heat tracing, a hydrotest left overnight. It shows how fast the pressure climbs per degree, which is usually several bar, and so whether thermal relief is needed. P-911 gives the relief flow.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -28526,7 +30336,7 @@
       "group": "pressure-design",
       "slug": "p-236-corroded-pipe-strength",
       "guidance": "Use this when an inspection finds a corrosion pit or patch in a pipeline and you need to know whether the line can stay at its operating pressure. Enter the deepest point and the axial length. The modified method is less conservative for long, shallow defects.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -28800,7 +30610,7 @@
       "group": "pressure-design",
       "slug": "p-239-corrosion-remaining-life",
       "guidance": "Use this after a thickness survey to turn readings into a corrosion rate and the years left before the pipe reaches its minimum required thickness. Give the required thickness from P-201 or the owner's structural minimum. Half the remaining life is the usual basis for the next inspection date.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -29334,7 +31144,7 @@
       "group": "liquid-flow",
       "slug": "p-301-reynolds-number",
       "guidance": "Use this to find the Reynolds number and whether pipe flow is laminar or turbulent before choosing a friction formula. Give the kinematic viscosity, or the dynamic viscosity together with the density. Between 2000 and 4000 the regime is uncertain and a warning is returned.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -29550,7 +31360,7 @@
       "group": "liquid-flow",
       "slug": "p-302-flow-velocity-diameter",
       "guidance": "Use this to convert between flow rate, velocity and pipe bore. Give exactly two of the three and the third is returned. The flow can be a volume flow or a mass flow with the density. A bore solved for is exact; round up to a standard size with mechanical/P-101.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -29766,7 +31576,7 @@
       "group": "liquid-flow",
       "slug": "p-303-friction-factor",
       "guidance": "Use this for the Darcy friction factor from the Reynolds number and relative roughness. The default is the Colebrook equation; choose an explicit formula only to match another calculation. The result is the Darcy factor, four times the Fanning factor: check which one your pressure-drop formula uses.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -30037,7 +31847,7 @@
       "group": "liquid-flow",
       "slug": "p-304-darcy-weisbach-pressure-drop",
       "guidance": "Use this for the friction pressure drop of a liquid in a straight pipe when you know the flow. It works out the velocity, Reynolds number and friction factor itself. Roughness, density and viscosity must be given; there are no defaults. For fittings and elevation use mechanical/P-320.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -30274,7 +32084,7 @@
       "group": "liquid-flow",
       "slug": "p-305-flow-from-pressure-drop",
       "guidance": "Use this when the pressure drop is fixed (a head tank, a pump at a known duty, an allowable loss) and you need the flow a pipe will pass. The pressure drop must be the friction part in straight pipe only. No iteration is involved, so the answer is exact for the Colebrook equation.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -30505,7 +32315,7 @@
       "group": "liquid-flow",
       "slug": "p-306-diameter-for-pressure-drop",
       "guidance": "Use this to size a line: it returns the smallest bore that passes the flow within the allowable friction pressure drop. The result is an exact bore, not a pipe size, so pick the next standard size above it (mechanical/P-101) and confirm with mechanical/P-304. Check the velocity against the limits for the service.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -30745,7 +32555,7 @@
       "group": "liquid-flow",
       "slug": "p-307-hazen-williams",
       "guidance": "Use this for water mains, irrigation and fire sprinkler piping where the Hazen-Williams formula is the convention. Give the C factor, or the pipe material for a typical value. It is valid for water near room temperature only; for anything else use mechanical/P-304.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -30957,7 +32767,7 @@
       "group": "liquid-flow",
       "slug": "p-308-manning-gravity-flow",
       "guidance": "Use this for drains, sewers and other sloping pipes that run under gravity, full or part full. Give the bore, the slope, the Manning n for the pipe material and the depth ratio. For a pipe under pressure use the Darcy-Weisbach calculation instead.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -31174,7 +32984,7 @@
       "group": "liquid-flow",
       "slug": "p-309-fitting-k-crane",
       "guidance": "Use this for the K of fittings and open valves in ordinary turbulent flow, the Crane way. Name the fitting or give its L/D, with the pipe bore and the number of fittings. Add the K values of all fittings in a line and pass the sum to mechanical/P-320. For viscous or laminar flow use mechanical/P-310 instead.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -31466,7 +33276,7 @@
       "group": "liquid-flow",
       "slug": "p-310-fitting-2k-3k",
       "guidance": "Use this for the K of fittings and open valves when the Reynolds number is low (viscous liquids, laminar flow) or the pipe is large, where a constant K is wrong. Choose the method explicitly: hooper_2k needs the inside diameter, darby_3k the nominal size in inches. Pass the result to mechanical/P-320.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -31671,7 +33481,7 @@
       "group": "liquid-flow",
       "slug": "p-311-enlargement-contraction-losses",
       "guidance": "Use this for the loss at a reducer, a sudden change of bore, a pipe entrance from a tank or an exit into one. For size changes give the smaller and larger bore; the direction of flow is set by the kind. Use k_small with the velocity in the smaller pipe and k_large with the velocity in the larger pipe, never both.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -31862,7 +33672,7 @@
       "group": "liquid-flow",
       "slug": "p-312-pipe-bend-resistance",
       "guidance": "Use this for the loss in a pipe bend whose radius or angle is not one of the standard fittings: 3D or 5D bends, 30° or 60° bends, return bends, coils, or a single mitre cut. For standard elbows P-309 is quicker; for laminar flow use P-310.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -32123,7 +33933,7 @@
       "group": "liquid-flow",
       "slug": "p-313-tee-flow-split",
       "guidance": "Use this when flow divides or combines in a tee or lateral and the split matters: headers, manifolds, bypasses, mixing junctions. It gives separate coefficients for the branch path and the run path, both on the velocity of the combined flow. When all the flow turns into the branch or passes straight through, the fixed tee values in P-309 are enough.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -32364,7 +34174,7 @@
       "group": "liquid-flow",
       "slug": "p-314-valve-cv-kv",
       "guidance": "Use this when a valve maker gives Cv or Kv and you need the other, the equivalent K for a pressure-drop calculation, or the liquid flow for a pressure drop (or the reverse). Give exactly one coefficient. It does not size control valves: there is no choked-flow or cavitation check.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -32661,7 +34471,7 @@
       "group": "liquid-flow",
       "slug": "p-315-control-valve-liquid",
       "guidance": "Use this to find the Kv or Cv a control valve needs at one operating point of a liquid service, including the check for choked flow from cavitation or flashing. Give the valve and pipe sizes when the valve is smaller than the line so the reducers are accounted for. Run it at minimum, normal and maximum flow and choose a valve whose rated Kv comfortably exceeds the largest result.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -32909,7 +34719,7 @@
       "group": "liquid-flow",
       "slug": "p-316-restriction-orifice",
       "guidance": "Use this to size a restriction orifice that takes a set pressure drop at a given liquid flow, or to find the drop of an existing plate: minimum-flow bypasses, flow balancing, pressure letdown. The result is the permanent loss, not the larger differential read across the plate. Check cavitation separately when the drop is a large part of the upstream pressure.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -33142,7 +34952,7 @@
       "group": "liquid-flow",
       "slug": "p-317-orifice-flow-meter",
       "guidance": "Use this to turn the differential pressure read across a metering orifice plate into a liquid flow, or to check the range of a plate before it is ordered. Choose the tapping arrangement that is actually installed. For a plate used only to drop pressure, P-316 is simpler; for gases use P-413.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -33394,7 +35204,7 @@
       "group": "liquid-flow",
       "slug": "p-318-venturi-nozzle-meter",
       "guidance": "Use this to work out the liquid flow through a venturi tube or flow nozzle from its measured differential pressure, or to check the differential a given flow will produce. Pick the meter type that matches the device; for a square-edged orifice plate use mechanical/P-317.",
-      "updated": "2026-12-15T14:43:34+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -33962,7 +35772,7 @@
       "group": "liquid-flow",
       "slug": "p-320-line-pressure-drop",
       "guidance": "Use this for the pressure a pump or upstream vessel must supply to push a liquid through one line: pipe friction, fittings and the height difference together. Add up the K values of the fittings first and include K = 1 for discharge into a tank. Elevation is the outlet height minus the inlet height. For a line with several pipe sizes run each size separately.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -34212,7 +36022,7 @@
       "group": "liquid-flow",
       "slug": "p-321-series-parallel-pipes",
       "guidance": "Use this when a line changes size along its length, or when two or more pipes run side by side between the same points, such as a looped section or a bypass. It gives the total head loss and, for parallel pipes, how the flow divides. Take each friction factor from P-303 and rerun once with the factors for the reported branch flows.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -34434,7 +36244,7 @@
       "group": "liquid-flow",
       "slug": "p-322-system-head-curve",
       "guidance": "Use this to get the head a pump must deliver at a flow, from the static head and the friction head known at one flow. Run it at several flows to draw the system curve and compare it with the pump curve. Recalculate the friction head when the flow is far from the reference point.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -34719,7 +36529,7 @@
       "group": "liquid-flow",
       "slug": "p-324-hydraulic-diameter",
       "guidance": "Use this before a friction calculation for a rectangular duct, a jacket or annulus, or any other non-circular section running full. Put the hydraulic diameter into the Reynolds number and the pressure drop calculation, but take the velocity from the true flow area.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -34979,7 +36789,7 @@
       "group": "liquid-flow",
       "slug": "p-325-power-law-drop",
       "guidance": "Use this for liquids whose viscosity changes with shear rate and that have no yield stress: polymer solutions, many food products, fine suspensions. You need the power-law constants K and n from viscometer data. For ordinary liquids use P-304; for pastes with a yield stress this is not the right model.",
-      "updated": "2026-12-15T13:17:58+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -35238,7 +37048,7 @@
       "group": "liquid-flow",
       "slug": "p-326-bingham-plastic-drop",
       "guidance": "Use this for liquids and fine, non-settling slurries that do not flow until a yield stress is exceeded: drilling mud, mineral and sewage sludges, pastes. You need the yield stress and plastic viscosity from viscometer data. It also gives the pressure needed to restart a stopped line.",
-      "updated": "2026-12-15T13:50:00+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -35462,7 +37272,7 @@
       "group": "liquid-flow",
       "slug": "p-327-slurry-deposition-velocity",
       "guidance": "Use this to set the minimum velocity of a settling slurry line (sand, tailings, dredged material) so that solids do not settle into a bed. Read the Durand coefficient for the particle size and concentration, and design some margin above the result.",
-      "updated": "2026-12-15T14:49:27+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -35662,7 +37472,7 @@
       "group": "liquid-flow",
       "slug": "p-328-recommended-pipe-velocity",
       "guidance": "Use this at the start of line sizing: pick the service to get the usual velocity range, add the flow at flowing conditions to get the range of inside diameters, then pick a standard pipe (P-101) and check the pressure drop (P-320). Rules of thumb only; project standards come first.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -36157,7 +37967,7 @@
       "group": "liquid-flow",
       "slug": "p-330-self-venting-flow",
       "guidance": "Use this for lines that drain by gravity with gas above the liquid: tank overflows, vessel drains, column side draws, condensate drains. A self-venting line runs partly full and lets gas pass back up, so it does not gulp or siphon. Give the flow to get the minimum bore, or add the bore to check an existing line.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -36382,7 +38192,7 @@
       "group": "liquid-flow",
       "slug": "p-331-tank-drain-time",
       "guidance": "Use this to estimate how long a vented vertical tank takes to drain by gravity through its outlet line. Give the tank diameter, the outlet bore, the start and end levels above the nozzle and the total loss coefficient of the drain line. Add the outlet drop when the pipe ends below the tank.",
-      "updated": "2026-12-15T13:17:58+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -36685,7 +38495,7 @@
       "group": "liquid-flow",
       "slug": "p-332-coil-pressure-drop",
       "guidance": "Use this for the pressure drop through a helical coil: heating and cooling coils, coiled heat-exchanger tubes, sample coolers and coiled instrument tubing. Give the tube bore, the mean coil diameter and the developed tube length. The coil can lose several times the pressure of a straight tube of the same length.",
-      "updated": "2026-12-15T14:35:53+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -37091,7 +38901,7 @@
       "group": "liquid-flow",
       "slug": "p-334-sprinkler-k-factor",
       "guidance": "Use this at the start of a fire sprinkler hydraulic calculation: the flow a sprinkler gives at a pressure, or the pressure the most remote sprinkler needs to deliver the design density over its coverage area. Take the K-factor from the sprinkler's listing.",
-      "updated": "2026-12-15T14:57:34+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -37304,7 +39114,7 @@
       "group": "liquid-flow",
       "slug": "p-335-liquid-orifice-leak",
       "guidance": "Use this to estimate how fast a liquid escapes through a hole in a pipe or tank, or drains through an opening. Give the hole size, the liquid density and the pressure difference or liquid level. It does not apply to liquids that flash on release.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -37783,7 +39593,7 @@
       "group": "liquid-flow",
       "slug": "p-337-npsh-available",
       "guidance": "Use this to check that a pump will not cavitate. Give the vapour pressure of the liquid at pumping temperature, the height of the lowest liquid level above the pump (negative if the pump is above the liquid) and the friction loss of the suction line at the highest flow. Give the pump's NPSHr to get the margin. All pressures are absolute.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -38006,7 +39816,7 @@
       "group": "liquid-flow",
       "slug": "p-338-pump-head-power",
       "guidance": "Use this to turn a required pressure rise into pump head (or the reverse) and to get the hydraulic power, the shaft power and the electrical power of a pump. Give the flow, the liquid density, the pump efficiency from the curve and either head or differential pressure. Efficiencies are fractions, not percentages.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -38251,7 +40061,7 @@
       "group": "liquid-flow",
       "slug": "p-339-pump-affinity-laws",
       "guidance": "Use this to move a point of a pump curve to another speed (variable speed drive) or to a trimmed impeller. Give the known flow and head, and the two speeds, the two diameters or both. The result is the corresponding point on the new curve; the new operating point is where that curve crosses the system curve, which is at a different flow whenever the system has static head.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -38472,7 +40282,7 @@
       "group": "liquid-flow",
       "slug": "p-340-pump-specific-speed",
       "guidance": "Use this to classify a pump by impeller type and to judge its suction design. Give speed, flow and head at the best efficiency point; add NPSHr for the suction specific speed. State the units when you quote the result, because the metric and US values differ by a factor of about 52.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -38748,7 +40558,7 @@
       "group": "liquid-flow",
       "slug": "p-341-pump-operating-point",
       "guidance": "Use this to find the flow a pump will actually deliver in a system. Enter points read from the manufacturer's head-flow curve and describe the system by its static head and one friction point (P-322). Change the speed ratio to see a variable-speed pump. Then check NPSH with P-337 and power with P-338 at the reported flow.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -38998,7 +40808,7 @@
       "group": "liquid-flow",
       "slug": "p-342-pumps-series-parallel",
       "guidance": "Use this to see what a second or third identical pump adds. In parallel the gain in flow is always less than the number of pumps and can be small in a friction-dominated system; in series the pumps add head. The comparison with one pump running alone also shows whether a single pump would run off the end of its curve.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -39190,7 +41000,7 @@
       "group": "liquid-flow",
       "slug": "p-344-pump-minimum-flow",
       "guidance": "Use this to see how much a centrifugal pump heats the liquid at a given operating point, and to size a minimum-flow bypass on thermal grounds. Read head, efficiency and low-flow power from the pump curve. The maker's minimum stable flow is a separate, usually higher, limit.",
-      "updated": "2026-12-15T13:28:04+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -39396,7 +41206,7 @@
       "group": "liquid-flow",
       "slug": "p-345-pump-acceleration-head",
       "guidance": "Use this when checking NPSH for a plunger, piston or diaphragm pump. Each stroke has to speed up the liquid in the suction line, and that costs head on top of friction. Give the suction line length and velocity, the crank speed and the pump type; subtract the result from NPSH available.",
-      "updated": "2026-12-15T13:28:04+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -39842,7 +41652,7 @@
       "group": "gas-steam-flow",
       "slug": "p-401-gas-density-flow",
       "guidance": "Use this for the density of a gas at line conditions and to convert a gas flow between actual m³/h, normal or standard m³/h and kg/s. Pressure is absolute. Choose the reference condition the standard flow was stated at; there is no default because 0 °C, 15 °C, 20 °C and 60 °F are all in use. Give a compressibility factor for natural gas, carbon dioxide or any gas at high pressure.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -40069,7 +41879,7 @@
       "group": "gas-steam-flow",
       "slug": "p-402-gas-compressibility-factor",
       "guidance": "Use this for the compressibility factor Z of natural gas or another light hydrocarbon gas, to feed density, flow and pressure-drop calculations (P-401, P-405, P-409). Give the gas gravity, or the pseudo-critical pressure and temperature when you have a composition or the gas is sour. Not for steam, hydrogen, ammonia or refrigerants.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -40290,7 +42100,7 @@
       "group": "gas-steam-flow",
       "slug": "p-403-gas-viscosity",
       "guidance": "Use this for the viscosity of a gas when you need a Reynolds number or friction factor. Choose sutherland for air and other gases at low pressure, with a reference viscosity and constant from your data source; choose lee_gonzalez_eakin for natural gas at pipeline or wellhead pressure.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -40491,7 +42301,7 @@
       "group": "gas-steam-flow",
       "slug": "p-404-speed-of-sound",
       "guidance": "Use this for the speed of sound in a gas, to see how close a line velocity is to sonic, and for the pressure ratio at which a valve, orifice or nozzle chokes. A Mach number above about 0.3 means an incompressible pressure-drop calculation is no longer good enough.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -40846,7 +42656,7 @@
       "group": "gas-steam-flow",
       "slug": "p-405-isothermal-gas-flow",
       "guidance": "Use this for the pressure drop of a gas line when the drop is more than about 10 % of the inlet pressure, or to find the flow a gas line passes between two pressures: compressed air, nitrogen, fuel gas, vent lines. Pressures are absolute. For smaller drops P-304 or P-320 with the gas density is enough. Flows beyond the choking limit are refused.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -41243,7 +43053,7 @@
       "group": "gas-steam-flow",
       "slug": "p-406-adiabatic-gas-flow",
       "guidance": "Use this for gas lines that are short or insulated, such as vent, blowdown and relief discharge lines, where the gas speeds up and cools along the pipe. Give the mass flow to get the outlet pressure, or the outlet pressure to get the flow. When the result shows choked flow, the pressure at the pipe end is above the back pressure and the flow shown is the maximum.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -41531,7 +43341,7 @@
       "group": "gas-steam-flow",
       "slug": "p-407-net-expansion-factor",
       "guidance": "Use this for a quick estimate of gas flow through a short line, vent or blowdown when you have the total resistance coefficient K: it gives the net expansion factor Y, the flow, and whether the outlet is sonic. Pressures are absolute. When the friction factor should follow the Reynolds number use P-406; for a plain orifice or nozzle use P-408.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -41796,7 +43606,7 @@
       "group": "gas-steam-flow",
       "slug": "p-408-gas-nozzle-orifice-flow",
       "guidance": "Use this for the gas flow through a nozzle, a restriction orifice, a small hole or a leak between two pressures. It decides between subcritical and choked flow itself. Pressures are absolute and the discharge coefficient must be given: near 1 for a rounded nozzle, about 0.6 for a sharp edge. It is not a flow-meter or relief-valve sizing calculation.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -42191,7 +44001,7 @@
       "group": "gas-steam-flow",
       "slug": "p-409-gas-transmission-flow",
       "guidance": "Use this for long gas pipelines, kilometres rather than metres: capacity between two pressures, or the delivery pressure at a given flow. Choose the equation your company or code uses; the general equation with a calculated friction factor is the neutral choice. For plant piping and short lines use P-405 instead. Pressures are absolute and the flow is at the base conditions you choose.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -43018,7 +44828,7 @@
       "group": "gas-steam-flow",
       "slug": "p-412-control-valve-gas",
       "guidance": "Use this to find the Kv or Cv a control valve needs at one operating point of a gas, vapour or steam service, including the expansion factor and the check for choked flow. Give the valve and pipe sizes when the valve is smaller than the line. Run it at minimum, normal and maximum flow, and check noise and outlet velocity separately.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -43336,7 +45146,7 @@
       "group": "gas-steam-flow",
       "slug": "p-413-gas-orifice-flow",
       "guidance": "Use this for gas, vapour or steam flow through a metering orifice plate, or through a restriction orifice whose downstream pressure stays above about three quarters of the upstream pressure. Give the absolute upstream pressure. For a restriction orifice at a larger drop, compare with the critical flow from P-408.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -43625,7 +45435,7 @@
       "group": "gas-steam-flow",
       "slug": "p-414-steam-pipe-sizing",
       "guidance": "Use this to check or pick the size of a steam main: it gives the velocity and the pressure drop for saturated or superheated steam, and the bore that would give a velocity you choose. Good while the drop is under about a tenth of the inlet pressure.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -43843,7 +45653,7 @@
       "group": "gas-steam-flow",
       "slug": "p-415-flash-steam",
       "guidance": "Use this to find how much flash steam comes off when hot condensate is discharged to a lower pressure, for sizing a flash vessel, a vent or a condensate return line. Pressures are absolute.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -44338,7 +46148,7 @@
       "group": "gas-steam-flow",
       "slug": "p-417-steam-condensate-load",
       "guidance": "Use this to find the condensate a steam main produces while it warms up from cold and once it is running, as the load for drain points and steam traps. Take the pipe mass from the pipe tables and the running heat loss from the bare or insulated pipe heat loss calculations.",
-      "updated": "2026-12-15T14:57:34+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -44661,7 +46471,7 @@
       "group": "gas-steam-flow",
       "slug": "p-419-vessel-blowdown-time",
       "guidance": "Use this to estimate how long a gas-filled vessel or isolated pipe section takes to vent down through an orifice or blowdown valve, or to size the orifice for a target time. Run both the isothermal and the adiabatic case: the real time lies between them, and the adiabatic case shows how cold the gas can get.",
-      "updated": "2026-12-15T14:02:36+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -44907,7 +46717,7 @@
       "group": "gas-steam-flow",
       "slug": "p-420-pipeline-line-pack",
       "guidance": "Use this to find how much gas a pipeline section holds, for inventory, blowdown or purge planning. Give the bore, length, end pressures, gas temperature and Z, and say which reference conditions the volume should be stated at. Run it at two pressure profiles to get usable line pack.",
-      "updated": "2026-12-15T13:35:59+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -45077,7 +46887,7 @@
       "group": "gas-steam-flow",
       "slug": "p-421-joule-thomson-cooling",
       "guidance": "Use this to estimate how cold a gas gets after a pressure-reducing valve, choke or leak: for hydrate and icing checks at gas regulating stations and for the minimum design temperature downstream. Give a Joule-Thomson coefficient for the gas from property data.",
-      "updated": "2026-12-15T14:49:27+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -45433,7 +47243,7 @@
       "group": "gas-steam-flow",
       "slug": "p-423-homogeneous-two-phase",
       "guidance": "Use this for a first estimate of two-phase pressure drop when gas and liquid are well mixed: high velocity, high pressure, flashing condensate or mist flow. It treats the mixture as one fluid. When the warning about slip appears, compare with P-424. For long lines where the quality changes, run it in segments.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -45783,7 +47593,7 @@
       "group": "gas-steam-flow",
       "slug": "p-424-lockhart-martinelli-drop",
       "guidance": "Use this for the friction pressure drop of gas-liquid flow in horizontal pipes when the phases do not move as one mixture: stratified, slug or annular flow at low to moderate pressure. lockhart_martinelli is the classical estimate; chisholm_b suits higher mass flux. Expect an uncertainty of 30 % or more and keep a margin.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -46128,7 +47938,7 @@
       "group": "gas-steam-flow",
       "slug": "p-425-friedel-msh-drop",
       "guidance": "Use this as a second opinion on the two-phase friction pressure drop beside Lockhart-Martinelli (mechanical/P-424). friedel is widely recommended for liquids of low viscosity, such as water-steam and refrigerants; muller_steinhagen_heck is a simple, robust interpolation that needs no surface tension. Run more than one method and keep a margin of 30 % or more.",
-      "updated": "2026-12-15T14:28:25+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -46619,7 +48429,7 @@
       "group": "gas-steam-flow",
       "slug": "p-429-void-fraction-slip",
       "guidance": "Use this to turn a quality (gas mass fraction) into the share of the pipe actually filled with gas, the liquid holdup and the in-situ density for static head or liquid inventory. Pick the slip model deliberately and compare with the homogeneous value that is always reported.",
-      "updated": "2026-12-15T14:20:15+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -47061,7 +48871,7 @@
       "group": "gas-steam-flow",
       "slug": "p-431-slug-flow-force",
       "guidance": "Use this to size supports and anchors on a two-phase line that can run in slug flow: it gives the force of a liquid slug on a bend and along a straight leg. Give the liquid density, the bore and the slug velocity (about the mixture velocity in steady slug flow). It does not tell you whether slugs form.",
-      "updated": "2026-12-15T14:11:59+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -47283,7 +49093,7 @@
       "group": "surge",
       "slug": "p-501-pressure-wave-speed",
       "guidance": "Use this to get the water hammer wave speed of a liquid line before estimating surge with P-502. Give the bulk modulus and density of the liquid, the pipe bore and wall, the modulus of the pipe material and how the pipe is restrained. Free gas in the liquid lowers the wave speed far below this result.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -48232,7 +50042,7 @@
       "group": "surge",
       "slug": "p-505-surge-unbalanced-force",
       "guidance": "Use this to size restraints and check supports for water hammer. Give the surge pressure and the bore; add the leg length, wave speed and pressure rise time to allow for a wave front longer than the leg. Apply the design force along each straight leg in turn.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -48474,7 +50284,7 @@
       "group": "surge",
       "slug": "p-506-liquid-column-acceleration",
       "guidance": "Use this for slow changes of flow, where the liquid in the line moves as one mass: how long a gravity line takes to come up to speed after a valve opens, or how much head it takes to speed up or slow down the column over a given time. For fast valve closure use P-502 or P-503.",
-      "updated": "2026-12-15T13:28:04+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -48946,7 +50756,7 @@
       "group": "pipe-stress",
       "slug": "p-601-pipe-thermal-expansion",
       "guidance": "Use this for how much a pipe run grows or shrinks between installation and operating temperature. Give the mean expansion coefficient of the material over that temperature range. The result feeds the leg and loop sizing in P-613 and P-614 and the screening rule in P-612.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -49162,7 +50972,7 @@
       "group": "pipe-stress",
       "slug": "p-602-restrained-thermal-stress",
       "guidance": "Use this to see the stress and anchor force when a straight pipe is held so it cannot expand: between two anchors, buried, or cast into a wall. Give the pipe size as well to get the force. The numbers are usually large enough to show that the line needs flexibility.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -49320,7 +51130,7 @@
       "group": "pipe-stress",
       "slug": "p-603-pressure-stress-end-thrust",
       "guidance": "Use this for the hoop and longitudinal stress that internal pressure puts in a pipe wall, and for the pressure end force that an anchor, a blind flange or the tie rods of an expansion joint must carry. For a code wall thickness use P-201; for thick walls use P-209.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -49839,7 +51649,7 @@
       "group": "pipe-stress",
       "slug": "p-605-b313-displacement-stress-range",
       "guidance": "Use this to turn the moment ranges from a flexibility analysis at one point (an elbow, a tee, an anchor) into the ASME B31.3 displacement stress range S_E. Take the stress intensification factors from P-607 and compare the result with S_A from P-604.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -50163,7 +51973,7 @@
       "group": "pipe-stress",
       "slug": "p-606-b313-sustained-stress",
       "guidance": "Use this for the ASME B31.3 sustained stress check at one point: pressure plus the bending moments from weight, compared with S_h. For wind, earthquake or relief loads choose the occasional case and give the combined moments; the limit is then 1.33 S_h. Take the stress intensification factors from P-607.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -50437,7 +52247,7 @@
       "group": "pipe-stress",
       "slug": "p-607-flexibility-sif-factors",
       "guidance": "Use this to get the stress intensification factors and the flexibility factor of an elbow, bend, mitre bend or tee for the stress checks in P-605 and P-606. Give the outside diameter and wall of the matching pipe and the dimension the component needs. The formulas are those of B31.3 Appendix D before the code referred to ASME B31J.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -50784,7 +52594,7 @@
       "group": "pipe-stress",
       "slug": "p-609-b311-stress-equations",
       "guidance": "Use this to check one point of a power piping system (boiler and steam lines under B31.1) once you have the moments from a stress analysis. It covers the sustained, occasional and thermal displacement checks in one go. For process piping under B31.3 use P-606 and P-605.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -51215,7 +53025,7 @@
       "group": "pipe-stress",
       "slug": "p-610-pipeline-stresses",
       "guidance": "Use this for cross-country oil and gas pipelines. Choose restrained for buried pipe, where temperature rise puts the pipe in compression, and unrestrained for above-ground runs free to expand. Each stress is compared with a fraction of the pipe's yield strength.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -51411,7 +53221,7 @@
       "group": "pipe-stress",
       "slug": "p-612-b313-flexibility-screening",
       "guidance": "Use this quick ASME B31.3 rule to see whether a simple line between two anchors, of one size and with no supports that restrain it, needs a formal flexibility analysis. Give the displacement to absorb, the developed pipe length and the straight distance between the anchors. It says nothing about anchor or nozzle loads.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -51625,7 +53435,7 @@
       "group": "pipe-stress",
       "slug": "p-613-guided-cantilever-method",
       "guidance": "Use this at layout stage for the length of pipe leg needed to take up a sideways movement by bending, for example the leg at right angles to a run that expands. Give the expansion from P-601 and the allowable stress range from P-604. With a leg length it returns the stress in that leg instead.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -51833,7 +53643,7 @@
       "group": "pipe-stress",
       "slug": "p-614-expansion-loop-sizing",
       "guidance": "Use this for a first size of an L-bend, Z-bend or U-loop that absorbs a known thermal expansion. Give the total expansion from P-601 and the allowable stress range from P-604. The result is a layout estimate on the safe side; confirm the final layout and the anchor loads with a flexibility analysis.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -52040,7 +53850,7 @@
       "group": "pipe-stress",
       "slug": "p-616-cold-spring-reactions",
       "guidance": "Use this to see how much cold spring reduces the load on anchors or equipment nozzles in a simple two-anchor system. You need the reaction range from a flexibility analysis without cold spring. Cold spring does not reduce the displacement stress range.",
-      "updated": "2026-12-15T13:35:59+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -52259,7 +54069,7 @@
       "group": "pipe-stress",
       "slug": "p-617-expansion-joint-forces",
       "guidance": "Use this for the load an untied bellows expansion joint puts on the main anchors. Take the effective area and spring rate from the bellows data sheet, and give the test pressure, which usually governs. Tied, hinged and gimbal joints do not load the anchors this way.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -52690,7 +54500,7 @@
       "group": "pipe-stress",
       "slug": "p-622-nozzle-load-check",
       "guidance": "Use this after a pipe stress analysis to check the loads on a steam turbine nozzle (NEMA SM 23) or a compressor nozzle (API 617, 1.85 times NEMA). Give the resultant force and moment at the flange. It also returns how much moment is still allowed with that force. Not for API 610 pumps.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -52980,7 +54790,7 @@
       "group": "pipe-stress",
       "slug": "p-626-pipe-wind-load",
       "guidance": "Use this for the sideways wind force on an exposed pipe, per metre and per span, for guide and support loads and the occasional-load stress check. Take the design wind speed, the code factors and the force coefficient from the wind code for the site.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -53445,7 +55255,7 @@
       "group": "pipe-stress",
       "slug": "p-628-span-natural-frequency",
       "guidance": "Use this to screen a straight pipe span for vibration: it gives the first bending natural frequency for the span, end condition and total weight per metre. Compare it with pump or compressor frequencies and keep it away from them. Runs with elbows or heavy valves vibrate at lower frequencies than this value.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -53639,7 +55449,7 @@
       "group": "pipe-stress",
       "slug": "p-629-vortex-shedding-check",
       "guidance": "Use this for exposed pipe spans, stacks and risers in wind or current, to see whether vortex shedding could match a natural frequency of the span. Get the natural frequency from P-628. It is a frequency screening only and gives no vibration amplitude.",
-      "updated": "2026-12-15T13:35:59+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -54179,7 +55989,7 @@
       "group": "pipe-supports",
       "slug": "p-701-allowable-pipe-span",
       "guidance": "Use this to space the supports of a straight horizontal pipe run. Give the total weight per metre (pipe, contents and insulation), the bending stress you allow for weight and the sag you accept. It returns the span by each limit and the smaller one. Put extra supports next to valves and other heavy items, which this does not include.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -54607,7 +56417,7 @@
       "group": "pipe-supports",
       "slug": "p-703-span-deflection-slope",
       "guidance": "Use this to check the sag and weight stress of a pipe span of known length, and to find how much slope a line needs so that the sag between supports does not trap liquid. Give the total weight per metre. P-701 works the other way and gives the longest span for a stress and sag limit.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -54850,7 +56660,7 @@
       "group": "pipe-supports",
       "slug": "p-704-support-load-distribution",
       "guidance": "Use this for the weight a single pipe support or hanger carries: half of each neighbouring span plus its share of a valve or other heavy item. It is a weight-only estimate for cold or mildly warm lines; hot lines with spring hangers need a stress analysis.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -55053,7 +56863,7 @@
       "group": "pipe-supports",
       "slug": "p-705-spring-hanger-variability",
       "guidance": "Use this when a support point moves vertically with temperature and a rigid support would lift off or overload. It tells you whether a variable spring is acceptable or a constant support is needed, and gives the cold load to set the spring to.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -55424,7 +57234,7 @@
       "group": "pipe-supports",
       "slug": "p-707-support-friction-force",
       "guidance": "Use this for the horizontal load a thermally moving pipe puts on a sliding support, shoe or pipe rack beam. Give the operating load on the support and the friction coefficient of the sliding pair; add the axial and lateral movements to split the force, and the shoe height for the moment.",
-      "updated": "2026-12-15T14:20:15+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -55692,7 +57502,7 @@
       "group": "pipe-supports",
       "slug": "p-708-expansion-joint-guides",
       "guidance": "Use this to space the alignment guides on a line with an untied axial bellows, so the pipe does not buckle under the pressure thrust. Check it at the test pressure, and also keep within the ordinary weight span.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -55899,7 +57709,7 @@
       "group": "pipe-supports",
       "slug": "p-709-riser-support-load",
       "guidance": "Use this to find the weight a riser clamp, base support or hanger on a vertical pipe run must carry, and the axial stress that weight puts in the pipe wall. Give the weight per metre (filled), the height and any valves or connected pipe hanging on the riser.",
-      "updated": "2026-12-15T14:11:59+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -56191,7 +58001,7 @@
       "group": "pipe-supports",
       "slug": "p-711-thrust-block-sizing",
       "guidance": "Use this for buried pipe with push-on or mechanical gasketed joints, to find the thrust at a bend, tee or dead end and the bearing area of the concrete block that carries it into the soil. Use the test pressure and the allowable bearing pressure from the geotechnical report.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -56690,7 +58500,7 @@
       "group": "pipe-supports",
       "slug": "p-713-buried-pipe-earth-load",
       "guidance": "Use this for the weight of soil a buried pipe carries. The prism load is the usual choice for flexible pipe; give the trench width and the friction product to also get the Marston trench loads for rigid and flexible pipe. Add live loads separately.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -56881,7 +58691,7 @@
       "group": "pipe-supports",
       "slug": "p-714-buried-pipe-live-load",
       "guidance": "Use this for the extra pressure a wheel or other concentrated surface load puts on a buried pipe. Take the wheel load and the impact factor from the governing highway or railway code. Feed the pressure into P-715 together with the soil pressure from P-713.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -57772,7 +59582,7 @@
       "group": "pipe-supports",
       "slug": "p-717-virtual-anchor-length",
       "guidance": "Use this where a buried line comes out of the ground or meets a flexible section, to find how far back the soil friction holds the pipe and how much the end moves with temperature and pressure. The friction coefficient is uncertain, so run a low and a high value.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58032,7 +59842,7 @@
       "group": "pipe-supports",
       "slug": "p-719-buried-pipe-buoyancy",
       "guidance": "Use this to check that a buried pipe will not float when the ground is flooded, and to find the cover or extra weight needed. Check the empty pipe. Give the submerged unit weight of the backfill from the geotechnical report and the diameter over any coating.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58426,7 +60236,7 @@
       "group": "insulation",
       "slug": "p-801-bare-pipe-heat-loss",
       "guidance": "Use this for the heat lost by an uninsulated horizontal pipe whose surface temperature you know, indoors or in wind. The emissivity of the surface must be given because radiation is often half the loss. For an insulated pipe use P-802.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58798,7 +60608,7 @@
       "group": "insulation",
       "slug": "p-802-insulated-pipe-heat-loss",
       "guidance": "Use this for the heat loss per metre and the outer surface temperature of an insulated pipe, hot or cold, with one or two insulation layers. Give the conductivity at the mean insulation temperature and the emissivity of the outer finish. Fittings, supports and wet insulation lose extra heat that is not included.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -59092,7 +60902,7 @@
       "group": "insulation",
       "slug": "p-803-personnel-protection-insulation",
       "guidance": "Use this for the insulation thickness that keeps the outside of a hot pipe cool enough to touch, 60 °C unless you give another limit. Use the highest air temperature and still air. Bright metal cladding needs noticeably more thickness than a painted finish. Round the result up to a commercial thickness.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -59415,7 +61225,7 @@
       "group": "insulation",
       "slug": "p-804-condensation-control-thickness",
       "guidance": "Use this for chilled water, refrigerant and other cold lines that must not sweat. Give the humid design condition of the space (air temperature and relative humidity), the pipe temperature and the insulation conductivity. It returns the dew point and the thickness that keeps the outer surface above it; round up to a commercial thickness and keep the vapour barrier sealed.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -59724,7 +61534,7 @@
       "group": "insulation",
       "slug": "p-805-thickness-for-heat-loss",
       "guidance": "Use this to size insulation from a heat loss limit, given per metre of pipe or per square metre of surface as insulation standards do. Use the design wind speed. Compare with the burn-protection (P-803) and condensation (P-804) thicknesses and use the largest.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -60279,7 +62089,7 @@
       "group": "insulation",
       "slug": "p-807-critical-insulation-radius",
       "guidance": "Use this when insulating small tubing, tracing tube or wire, to see whether a thin layer would raise the heat loss instead of lowering it. Give the conductivity of the covering and the outside surface coefficient; add the tube diameter to get the thickness beyond which insulation starts to save heat.",
-      "updated": "2026-12-15T13:17:58+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -60626,7 +62436,7 @@
       "group": "insulation",
       "slug": "p-808-fluid-temperature-drop",
       "guidance": "Use this to find how much a liquid or gas cools (or a cold fluid warms) along an insulated line: arrival temperature at the end of a transfer line, or the insulation needed to hold a temperature. Give the mass flow and specific heat. Not for saturated steam, which condenses instead of cooling.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -61059,7 +62869,7 @@
       "group": "insulation",
       "slug": "p-809-cooling-freezing-time",
       "guidance": "Use this to find how long a shut-in line can stand before the liquid reaches a critical temperature or starts to freeze solid, for frost protection and for deciding whether tracing is needed. Use the lowest ambient temperature and the design wind. Small lines are the critical ones.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -61399,7 +63209,7 @@
       "group": "insulation",
       "slug": "p-810-heat-tracing-power",
       "guidance": "Use this for the watts per metre an electric heating cable must deliver to hold a line at temperature in the coldest design weather. Give the design wind speed and a safety factor, and the cable output at the maintain temperature to get the number of passes.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -61942,7 +63752,7 @@
       "group": "insulation",
       "slug": "p-812-buried-pipe-heat-loss",
       "guidance": "Use this for the steady heat loss of a single buried line, bare or insulated: district heating and chilled water mains, buried oil or process lines. Give the depth to the centreline, the soil conductivity (it varies several-fold with moisture) and the ground surface temperature.",
-      "updated": "2026-12-15T14:11:59+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -62223,7 +64033,7 @@
       "group": "insulation",
       "slug": "p-813-internal-convection-coefficient",
       "guidance": "Use this when the film inside the pipe matters to a heat transfer calculation: gases, viscous liquids, heat tracing, or heat exchange through the pipe wall. Give the fluid properties at the bulk temperature. For water and other thin liquids in insulated lines the inside film is usually negligible next to the insulation.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -62767,7 +64577,7 @@
       "group": "insulation",
       "slug": "p-815-solar-pipe-heating",
       "guidance": "Use this to estimate how hot a bare pipe gets when it stands in the sun with no flow, for the design temperature of sun-exposed lines and for deciding whether a blocked-in liquid line needs thermal relief. Give the site irradiance, the solar absorptivity and emissivity of the surface, the air temperature and the wind.",
-      "updated": "2026-12-15T14:02:36+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -63079,7 +64889,7 @@
       "group": "pressure-relief",
       "slug": "p-901-relief-valve-gas",
       "guidance": "Use this for the orifice area a relief valve needs to pass a known gas or vapour relieving rate. Give the absolute relieving pressure (set pressure plus overpressure plus atmospheric) and the gas properties at the inlet. It decides between critical and subcritical flow from the back pressure. Take the result to P-905 for the standard orifice. Use P-902 for steam.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -63291,7 +65101,7 @@
       "group": "pressure-relief",
       "slug": "p-902-relief-valve-steam",
       "guidance": "Use this for the orifice area of a relief valve on steam. Give the absolute relieving pressure. For superheated steam look up the superheat correction and enter it, otherwise the valve comes out too small. Take the result to P-905 for the standard orifice.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -63554,7 +65364,7 @@
       "group": "pressure-relief",
       "slug": "p-903-relief-valve-liquid",
       "guidance": "Use this for the orifice area of a relief valve on a liquid that does not flash. Give the relieving pressure and back pressure on the same basis. Add the viscosity for thick liquids to get the viscosity correction. Take the result to P-905 for the standard orifice. For blocked-in liquid heated from outside, get the rate from P-911 first.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -63743,7 +65553,7 @@
       "group": "pressure-relief",
       "slug": "p-905-relief-orifice-selection",
       "guidance": "Use this after P-901, P-902 or P-903 to turn a required area into a standard relief valve orifice letter (D to T). The letter is given in the note. If one valve is not enough, raise the number of valves. The purchased valve must still be checked against the maker's certified capacity.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -64106,7 +65916,7 @@
       "group": "pressure-relief",
       "slug": "p-906-iso4126-safety-valve",
       "guidance": "Use this to size a safety valve the ISO 4126 way, with the maker's certified derated coefficient K_dr and the actual flow area. Pressures are absolute. Choose gas, vapour by specific volume (steam) or liquid. For API 520 effective areas and orifice letters use P-901 to P-905 instead; do not mix the two systems.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -64433,7 +66243,7 @@
       "group": "pressure-relief",
       "slug": "p-907-gb-safety-valve",
       "guidance": "Use this to size a safety valve or bursting disc on a pressure vessel designed to Chinese standards, with the equations and constants of GB/T 150.1 Annex B. Pressures are absolute. For ISO 4126 use P-906, for API 520 use P-901 to P-905.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -64726,7 +66536,7 @@
       "group": "pressure-relief",
       "slug": "p-908-rupture-disk-sizing",
       "guidance": "Use this for a rupture disk that vents straight to atmosphere through a short, full-size pipe. Compare the area with the maker's minimum net flow area. For a disk in a longer line or feeding a header, the whole line must be sized by the flow resistance method instead.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -64898,7 +66708,7 @@
       "group": "pressure-relief",
       "slug": "p-909-fire-relief-load",
       "guidance": "Use this for the fire case of a vessel that holds liquid: the heat a pool fire puts into the wetted surface and the vapour rate the relief valve must pass. Give the wetted area up to 7.6 m above grade and say whether drainage and firefighting are adequate. Size the valve with P-901 using the relief rate.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -65092,7 +66902,7 @@
       "group": "pressure-relief",
       "slug": "p-910-fire-relief-gas-vessel",
       "guidance": "Use this for the fire case of a vessel with no liquid inside, such as a gas receiver or a vapour-filled drum. Then size the valve with P-901 at the relieving temperature. Remember that a relief valve alone does not protect a dry wall from overheating.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -65276,7 +67086,7 @@
       "group": "pressure-relief",
       "slug": "p-911-thermal-relief-rate",
       "guidance": "Use this for a pipe or vessel that can be blocked in full of liquid and then warmed by the sun, heat tracing or a hot stream. It gives the small volume rate that must be relieved to stop the pressure rising. Size the valve with P-903.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -65794,7 +67604,7 @@
       "group": "pressure-relief",
       "slug": "p-913-relief-inlet-loss",
       "guidance": "Use this to check the line between a vessel and its relief valve against the 3 % inlet loss rule. Use the valve's rated capacity, not the required rate, and add up the entrance, pipe friction and fittings into one resistance coefficient.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -66781,7 +68591,7 @@
       "group": "pressure-relief",
       "slug": "p-916-storage-tank-venting",
       "guidance": "Use this for the breathing of an atmospheric storage tank: how much air must flow out when it is filled or warms up, and in when it is emptied or cools down. Results are normal cubic metres of air per hour. Add the wetted area to get the emergency venting for fire. Size the breather valve from the maker's curves.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -68101,7 +69911,7 @@
       "group": "welds",
       "slug": "w-01-fillet-weld-throat",
       "guidance": "Start here for a fillet weld: it turns the leg size on the drawing into the throat thickness and the effective area that every strength check uses. Use it for equal and unequal legs. For several welds that act together use mechanical/W-02 and W-03.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -68362,7 +70172,7 @@
       "group": "welds",
       "slug": "w-02-weld-group-properties",
       "guidance": "Use this to get the centroid and the unit section properties of a weld pattern made of straight runs. It is the geometry step before a stress calculation and is useful when comparing layouts. mechanical/W-03 does the same step internally and goes on to the stress.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -68833,7 +70643,7 @@
       "group": "welds",
       "slug": "w-03-weld-group-stress",
       "guidance": "Use this for a bracket or plate held by several fillet welds under a load that does not pass through their centroid: it finds the highest resultant stress in the group by the elastic method. To find the weld size for a given allowable stress use mechanical/W-06. It is a stress calculation, not a code check; for Eurocode use mechanical/W-04 or W-10.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -69393,7 +71203,7 @@
       "group": "welds",
       "slug": "w-05-butt-weld-stress",
       "guidance": "Use this for a butt weld under axial force, shear and in-plane bending: it returns the normal, shear and equivalent stress on the weld section. For a full-penetration weld the section is the plate section; for partial penetration give the actual throat. Fillet welds are in mechanical/W-01 to W-04.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -69784,7 +71594,7 @@
       "group": "welds",
       "slug": "w-06-fillet-weld-sizing",
       "guidance": "Use this at the design stage, when the weld layout and the loads are known and the weld size is not: it returns the throat and leg size needed for an allowable stress. Check the chosen size afterwards with mechanical/W-03.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -70147,7 +71957,7 @@
       "group": "welds",
       "slug": "w-07-carbon-equivalent-preheat",
       "guidance": "Use this to judge how sensitive a steel is to hydrogen cracking and whether it needs preheating: it returns the common carbon equivalents from the chemical analysis and a preheat temperature by the CET method of EN 1011-2. The heat input it asks for comes from mechanical/W-14. It is for unalloyed and low-alloy steels only.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -70456,7 +72266,7 @@
       "group": "welds",
       "slug": "w-10-simplified-method",
       "guidance": "Use this for a quick fillet weld check or sizing to Eurocode 3 from the force per unit length, whatever its direction. It is the easiest of the two Eurocode methods and slightly conservative for welds loaded across their axis. When you have the stress components, mechanical/W-04 gives more resistance. For AISC use mechanical/W-11.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -71183,7 +72993,7 @@
       "group": "welds",
       "slug": "w-11-aisc-fillet-strength",
       "guidance": "Use this for a fillet weld designed to AISC 360 or AWS D1.1: available strength per unit length from the leg size and the electrode strength, in LRFD or ASD, with the increase for load across the weld axis. It does not check the base metal or the weld size limits. For Eurocode use mechanical/W-10 or W-04.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -71341,7 +73151,7 @@
       "group": "welds",
       "slug": "w-12-fillet-weld-rules",
       "guidance": "Use this next to a Eurocode strength check: it tells whether a fillet weld is large and long enough to count as load-carrying, and how much the resistance of a long lap joint has to be reduced. It checks detailing rules only; the strength itself is in mechanical/W-04 or W-10.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -71560,7 +73370,7 @@
       "group": "welds",
       "slug": "w-13-partial-penetration-groove",
       "guidance": "Use this for a groove weld that does not go through the full thickness, to AISC 360: it gives the effective throat from the groove depth and the weld metal strength per unit length in shear or in tension across the weld, in LRFD or ASD. Check the base metal next to the weld separately. For a full-penetration butt weld use mechanical/W-05.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -71846,7 +73656,7 @@
       "group": "welds",
       "slug": "w-14-heat-input-cooling-time",
       "guidance": "Use this when writing or checking a welding procedure: heat input from voltage, current and travel speed, and the cooling time from 800 to 500 °C, which governs the hardness and toughness of the heat-affected zone. The heat input is also an input of the preheat calculation, mechanical/W-07. It is for unalloyed and low-alloy steels.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -72133,7 +73943,7 @@
       "group": "welds",
       "slug": "w-15-weld-metal-quantity",
       "guidance": "Use this for estimating: the cross-section, volume and mass of weld metal in a fillet or butt joint, and the filler to buy when the deposition efficiency is given. It is a geometric estimate for cost and planning, not a strength calculation.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -72367,7 +74177,7 @@
       "group": "welds",
       "slug": "w-16-gb50017-fillet-weld",
       "guidance": "Use this to check a right-angle fillet weld to the Chinese steel design standard GB 50017 when the force acts through the centroid of the welds: it combines the stress across and along the weld and compares it with the design strength of the fillet weld, which you take from the standard. For an eccentric load on a weld group, get the forces from mechanical/W-03 first.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -72653,7 +74463,7 @@
       "group": "welds",
       "slug": "w-17-circular-fillet-weld",
       "guidance": "Use this for a fillet weld that runs all round a shaft, pin, tube or boss: it gives the largest force per unit length under axial force, shear, bending and torsion, the throat stress, and the weld size needed for an allowable stress that you choose. It is an elastic machine-design method. For welds made of straight runs use mechanical/W-03.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -72916,7 +74726,7 @@
       "group": "welds",
       "slug": "w-18-beam-shear-flow",
       "guidance": "Use this for the welds that hold a built-up beam together, such as flange to web in a plate girder or a cover plate: it turns the beam shear force into the force per unit length on each weld, for continuous or intermittent welds, and sizes the weld for an allowable stress. You supply Q and I of the section. The force per segment also applies to bolts at that spacing.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -73122,7 +74932,7 @@
       "group": "welds",
       "slug": "w-19-skewed-fillet-throat",
       "guidance": "Use this when the two plates of a T-joint do not meet at 90°: it gives the effective throat of the fillet weld on the obtuse or the acute side from its leg size, or the leg needed for a required throat. Put the throat into a strength check such as mechanical/W-04 or W-11. For a square joint use mechanical/W-01.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -73354,7 +75164,7 @@
       "group": "welds",
       "slug": "w-20-plug-slot-weld",
       "guidance": "Use this for the shear strength of plug welds or slot welds in a lap joint under AISC 360, in LRFD or ASD. It takes the hole diameter or the slot size and the filler metal strength. These welds carry shear only, and the size and spacing rules of the specification still have to be checked by hand.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -73770,7 +75580,7 @@
       "group": "welds",
       "slug": "w-21-intermittent-fillet-pitch",
       "guidance": "Use this to lay out intermittent (stitch) fillet welds: it gives the largest spacing of the segments that still carries the force per unit length, or the utilization of a spacing you chose. Take the force from mechanical/W-18 or the joint loads and the strength per unit length from W-10, W-11 or W-16. Avoid intermittent welds under fatigue loading.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -74022,7 +75832,7 @@
       "group": "welds",
       "slug": "w-22-welding-time-cost",
       "guidance": "Use this to estimate how long a weld takes and what it costs: give the weld metal mass from mechanical/W-15, the deposition rate and operating factor of the process, and the prices of labour, filler and gas. Use it to compare weld sizes, joint preparations or processes. The rates are yours to supply; typical values vary widely between shops.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -74187,7 +75997,7 @@
       "group": "welds",
       "slug": "w-23-fat-detail-classes",
       "guidance": "Use this to find the fatigue class (FAT) of a common welded steel detail before a nominal stress fatigue check, then pass the class to mechanical/W-08 or W-09. It covers a selection of details only. The classes were compared with the 2008 IIW document; unwelded rolled material has an S-N slope of 5 instead of 3.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -74481,7 +76291,7 @@
       "group": "welds",
       "slug": "w-24-gb50017-butt-weld",
       "guidance": "Use this to check a full-penetration butt weld between plates under GB 50017: tension or compression, in-plane bending and shear, and their combination. It matters mainly for grade 3 welds and for welds made without run-off tabs, where the ends do not count. You supply the design strengths of the weld.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -74706,7 +76516,7 @@
       "group": "welds",
       "slug": "w-25-flare-groove-weld",
       "guidance": "Use this for the weld in the curved gap beside a round bar or the corner of a rectangular hollow section (flare bevel or flare V groove) under AISC 360: it gives the effective throat for the welding process and the shear strength per unit length. The wall of the hollow section often governs and must be checked separately.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -74938,7 +76748,7 @@
       "group": "welds",
       "slug": "w-26-arc-weld-properties",
       "guidance": "Use this when part of a weld follows a circular arc, for example a weld part-way round a tube or the rounded corners of a weld around a hollow section. It gives the length, centroid and unit-throat second moments of the arc, which you combine with straight segments by the parallel-axis rule. For a complete circle use mechanical/W-17.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-15T15:00:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
