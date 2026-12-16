@@ -447,6 +447,78 @@ _PLANNED = (
         keywords=('nozzle reinforcement weld', 'UG-41', 'weld strength paths', 'ASME VIII-1 nozzle', '接管补强', '焊缝强度路径'),
         related=('mechanical/B-800', 'mechanical/W-01'),
     ),
+    PlannedCalculation(
+        id='mechanical/P-323',
+        name='Pipe network analysis: flows and heads in looped and branched networks',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Steady incompressible flow in a network of pipes with any number of loops, branches, demands and fixed-head sources (reservoirs, tanks, pump discharge at a known head). Solves the junction balances and the Darcy-Weisbach head losses together by Newton's iteration (global gradient method; the Hardy Cross problem), with the friction factor of every pipe updated at its own flow. Returns the flow, velocity and head loss of every pipe and the head and pressure at every node."
+        ),
+        methods=('Todini, E. and Pilati, S., A gradient algorithm for the analysis of pipe networks, in Computer Applications in Water Supply, vol. 1 (1988); Cross, H., Analysis of flow in networks of conduits or conductors, University of Illinois Engineering Experiment Station Bulletin 286 (1936)', 'Network equations: mass balance at junctions and Darcy-Weisbach head loss in pipes (own derivation)', 'Colebrook, C. F., Turbulent flow in pipes, with particular reference to the transition region between the smooth and rough pipe laws, J. Inst. Civil Engineers 11 (1939) 133–156'),
+        keywords=('pipe network', 'Hardy Cross', 'looped network', 'global gradient method', '管网水力计算', '管网平差', '环状管网'),
+        related=('mechanical/P-321', 'mechanical/P-320', 'mechanical/P-304', 'mechanical/P-303', 'mechanical/P-341'),
+    ),
+    PlannedCalculation(
+        id='mechanical/P-426',
+        name='Two-phase flow in inclined pipes: Beggs-Brill holdup and pressure drop',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Gas-liquid flow in a pipe at any angle from vertical downward to vertical upward by the Beggs-Brill correlation: the horizontal flow pattern (segregated, transition, intermittent or distributed) from the no-slip holdup and the mixture Froude number, the liquid holdup corrected for inclination, the two-phase friction factor f_tp = f_n·exp(S), and the pressure drop as the sum of friction and static head, divided by 1 − E_k for acceleration when the pressure is given.'
+        ),
+        methods=('Beggs and Brill, A Study of Two-Phase Flow in Inclined Pipes, Journal of Petroleum Technology 25 (1973), as restated in Brill and Beggs, Two-Phase Flow in Pipes, and Shoham, Mechanistic Modeling of Gas-Liquid Two-Phase Flow in Pipes (SPE, 2006)', 'Colebrook, C. F., Turbulent flow in pipes, with particular reference to the transition region between the smooth and rough pipe laws, J. Inst. Civil Engineers 11 (1939) 133–156'),
+        keywords=('Beggs-Brill', 'liquid holdup', 'two-phase flow pattern', 'inclined pipe two-phase pressure drop', '两相流', '持液率', '倾斜管两相压降'),
+        related=('mechanical/P-423', 'mechanical/P-424', 'mechanical/P-425'),
+    ),
+    PlannedCalculation(
+        id='mechanical/P-508',
+        name='Water hammer transient by the method of characteristics (valve closure, column separation)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Time-domain simulation of the pressure transient in a pipeline fed from a reservoir when the valve at its downstream end closes: method of characteristics with pipe friction, a closure law τ = (1 − t/t_c)^m, and vapour cavities where the head falls to the vapour head (column separation). Returns the highest and lowest head at the valve and along the pipe, when and where they occur, the cavity volume, and the Joukowsky value for comparison.'
+        ),
+        methods=('Method of characteristics for unsteady flow in pipes, with the discrete vapour cavity model for column separation (for example Wylie and Streeter, Fluid Transients in Systems; Chaudhry, Applied Hydraulic Transients)', 'Joukowsky relation ΔH = a·Δv/g for a sudden change of velocity'),
+        keywords=('method of characteristics', 'water hammer simulation', 'transient analysis', 'column separation', '特征线法', '水锤瞬变分析', '液柱分离'),
+        related=('mechanical/P-501', 'mechanical/P-502', 'mechanical/P-503', 'mechanical/P-504', 'mechanical/P-505', 'mechanical/P-303'),
+    ),
+    PlannedCalculation(
+        id='mechanical/P-904',
+        name='Relief valve sizing for two-phase and flashing flow (omega method)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Required effective discharge area of a pressure relief valve when the relieving stream is a two-phase mixture, a flashing liquid or a subcooled liquid that flashes in the valve, by the omega method used in API 520 Part I. The expansion of the fluid is described by one parameter ω, from the density at the inlet and after a flash to 90 % of the pressure. Gives the critical pressure ratio, whether the flow is critical, the mass flux and the area, for saturated or two-phase inlets and for low and high subcooling.'
+        ),
+        methods=('API Standard 520 Part I, Sizing, Selection and Installation of Pressure-relieving Devices, annex on sizing for two-phase liquid/vapour relief (omega method), after Leung, J. C., Easily size relief devices and piping for two-phase flow, Chemical Engineering Progress 92 (12), 1996', 'Homogeneous-equilibrium nozzle flow with the omega equation of state (own derivation)'),
+        keywords=('omega method', 'two-phase relief valve', 'flashing liquid relief', 'API 520 two-phase', '两相流安全阀', 'omega 法', '闪蒸泄放'),
+        related=('mechanical/P-901', 'mechanical/P-903', 'mechanical/P-905', 'mechanical/P-913', 'mechanical/P-914', 'mechanical/P-415'),
+    ),
+    PlannedCalculation(
+        id='mechanical/P-237',
+        name='Remaining strength of corroded pipe by the effective area method (RSTRENG)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Level 2 assessment of corrosion metal loss in a pipeline from its measured depth profile along the pipe axis (the river-bottom profile). Every stretch between two readings is evaluated with its own missing area and Folias factor; the stretch with the lowest failure stress governs. Gives the failure pressure, the safe pressure with a safety factor, where the governing stretch lies, and the modified B31G (0.85 dL) result for comparison.'
+        ),
+        methods=('ASME B31G, Manual for Determining the Remaining Strength of Corroded Pipelines, Level 2 evaluation (effective area method); Kiefner, J. F. and Vieth, P. H., A Modified Criterion for Evaluating the Remaining Strength of Corroded Pipe (RSTRENG), AGA Pipeline Research Committee, Project PR 3-805 (1989)',),
+        keywords=('RSTRENG', 'effective area method', 'B31G Level 2', 'river-bottom profile', '有效面积法', '腐蚀缺陷剩余强度', '腐蚀管道评价'),
+        related=('mechanical/P-236', 'mechanical/P-239', 'mechanical/P-205', 'mechanical/P-204'),
+    ),
+    PlannedCalculation(
+        id='mechanical/P-509',
+        name='Surge tank and air vessel sizing (mass oscillation)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Mass oscillation of the liquid in a pipeline protected by an open surge tank or a closed air vessel, by integrating the rigid-column equations in time with pipe friction. Surge tank: highest and lowest level after sudden stoppage of the flow, the frictionless amplitude and period, and the Thoma area for stability. Air vessel after pump trip: lowest and highest head at the vessel, the largest gas volume and the liquid reserve left in a vessel of given size.'
+        ),
+        methods=('Rigid water column (mass oscillation) equations of a pipeline with a surge tank or an air vessel (own derivation)', 'Surge tank and air chamber theory in hydraulic transients texts (for example Chaudhry, Applied Hydraulic Transients; Wylie and Streeter, Fluid Transients in Systems; Thoma, D., Zur Theorie des Wasserschlosses bei selbsttätig geregelten Turbinenanlagen, 1910)'),
+        keywords=('surge tank', 'air vessel', 'surge vessel sizing', 'mass oscillation', 'Thoma area', '调压塔', '气压罐', '停泵水锤防护'),
+        related=('mechanical/P-508', 'mechanical/P-502', 'mechanical/P-506', 'mechanical/P-501'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
