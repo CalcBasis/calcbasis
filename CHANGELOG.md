@@ -97,6 +97,8 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/P-112` 1.0.0 · added · First release. ([#90](https://github.com/CalcBasis/calcbasis/pull/90))
 - `mechanical/P-113` 1.0.0 · added · First release. ([#61](https://github.com/CalcBasis/calcbasis/pull/61))
 - `mechanical/P-113` 1.0.0 · verification · All 96 ratings of Classes 150 to 2500 were checked against a second published table (Emerson, ASME B16.34 ratings for WCB); they agree. Results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
+- `mechanical/P-117` 1.0.0 · added · First release. ([#144](https://github.com/CalcBasis/calcbasis/pull/144))
+- `mechanical/P-119` 1.0.0 · added · First release. ([#144](https://github.com/CalcBasis/calcbasis/pull/144))
 - `mechanical/P-120` 1.0.0 · added · First release. ([#142](https://github.com/CalcBasis/calcbasis/pull/142))
 - `mechanical/P-121` 1.0.0 · added · First release. ([#126](https://github.com/CalcBasis/calcbasis/pull/126))
 - `mechanical/P-121` 1.0.0 · maintenance · Points to mechanical/P-233 for temperature derating and the HDB method; results unchanged. ([#127](https://github.com/CalcBasis/calcbasis/pull/127))

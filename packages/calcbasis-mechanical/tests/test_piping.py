@@ -4180,3 +4180,54 @@ def test_pe_pipe_rating_derates_with_temperature_and_fluid():
         )
     )
     assert "pressure_rating" in same
+
+
+def test_p117_valve_ratings_table_shape():
+    from calcbasis_mechanical.piping import p117_valve_ratings as p117
+
+    for material, table in p117.RATINGS_BAR.items():
+        temps = table["temperatures"]
+        assert list(temps) == sorted(set(temps))
+        for cls in p117.CLASSES:
+            values = table[cls]
+            assert len(values) == len(temps), (material, cls)
+            # ratings never rise with temperature
+            assert all(a >= b for a, b in zip(values, values[1:], strict=False)), (material, cls)
+        # classes 300 and above scale with the class number (Class 150 follows its own rule)
+        for i, _ in enumerate(temps):
+            base = table["300"][i] / 300.0
+            for cls in ("600", "900", "1500", "2500", "4500"):
+                # the Class 300 value is rounded to 0.1 bar; that rounding scales with the class
+                slack = 0.05 * float(cls) / 300.0 + 0.06
+                assert table[cls][i] == pytest.approx(base * float(cls), rel=0.006, abs=slack), (material, cls, i)
+    r = _values(
+        api.run_calculation(
+            "mechanical/P-117", {"material": "cf8m", "temperature": "275 degC", "pressure_class": "600"}
+        )
+    )
+    assert r["rated_pressure"] == pytest.approx(64.8)
+
+
+def test_p119_flange_dimensions_table_shape():
+    from calcbasis_mechanical.piping import p119_flange_dimensions as p119
+
+    for cls, rows in p119.FLANGES_IN.items():
+        previous = None
+        for size, (od, count, bolt, circle) in rows.items():
+            assert count % 4 == 0, (cls, size)
+            # the bolt circle leaves room for the nut inside the flange edge
+            assert circle + bolt < od, (cls, size)
+            if previous is not None:
+                # Class 900 NPS 3 is genuinely smaller than NPS 2-1/2, which takes Class 1500 dimensions
+                assert od >= previous[0] or (cls, size) == ("900", "3"), (cls, size)
+                assert circle >= previous[3], (cls, size)
+            previous = (od, count, bolt, circle)
+    # heavier classes are never smaller
+    order = list(p119.FLANGES_IN)
+    for lo, hi in zip(order, order[1:], strict=False):
+        for size, row in p119.FLANGES_IN[hi].items():
+            if size in p119.FLANGES_IN[lo]:
+                assert row[0] >= p119.FLANGES_IN[lo][size][0], (hi, size)
+    r = _values(api.run_calculation("mechanical/P-119", {"pressure_class": "300", "nominal_size": "8"}))
+    assert r["bolt_hole_diameter"] == pytest.approx(25.4)
+    assert r["number_of_bolts"] == 12

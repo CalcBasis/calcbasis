@@ -2225,6 +2225,31 @@ PIPING = {
             r"P_r(T) = P_i + (P_{i+1} - P_i)\,\frac{T - T_i}{T_{i+1} - T_i}",
         ],
     },
+    "mechanical/P-117": {
+        "group": "pipe-data",
+        "slug": "p-117-valve-pressure-rating",
+        "guidance": (
+            "Use this to check a valve class against design pressure and temperature, or to find the lowest "
+            "standard class that is adequate, for carbon steel, 2¼Cr-1Mo, 304 and 316 stainless bodies. It is "
+            "the body rating; the seat, packing and trim of the actual valve can limit it further."
+        ),
+        "formulas_latex": [
+            r"p_r(T) = p_0 + (p_1 - p_0)\,\frac{T - T_0}{T_1 - T_0}",
+        ],
+    },
+    "mechanical/P-119": {
+        "group": "pipe-data",
+        "slug": "p-119-flange-bolt-dimensions",
+        "guidance": (
+            "Use this to look up the outside diameter, bolt circle, number and size of bolts and bolt hole of "
+            "an ASME B16.5 flange, for layout, bolt load and gasket calculations. Give the class and the "
+            "nominal size."
+        ),
+        "formulas_latex": [
+            r"d_h = d_b + \tfrac{1}{8}\,\text{in}",
+            r"p = \frac{\pi C}{n}",
+        ],
+    },
     "mechanical/P-120": {
         "group": "pipe-data",
         "slug": "p-120-copper-tube-gauges",
