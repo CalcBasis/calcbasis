@@ -14,7 +14,9 @@
   // Every tool: at most 120 calls a minute from one address (approximate). Daily limits are in src/limits.ts.
   "ratelimits": [
     { "name": "REPORT_LIMITER", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } },
-    { "name": "CALL_LIMITER", "namespace_id": "1003", "simple": { "limit": 120, "period": 60 } }
+    { "name": "CALL_LIMITER", "namespace_id": "1003", "simple": { "limit": 120, "period": 60 } },
+    // Every request to /mcp, tool call or not: at most 300 a minute from one address.
+    { "name": "REQUEST_LIMITER", "namespace_id": "1005", "simple": { "limit": 300, "period": 60 } }
   ],
   // Daily counters of the anonymous beta: one object per caller address and one for the total.
   "durable_objects": { "bindings": [{ "name": "QUOTA", "class_name": "QuotaCounter" }] },
@@ -37,7 +39,8 @@
       "routes": [{ "pattern": "staging-mcp.calcbasis.com", "custom_domain": true }],
       "ratelimits": [
         { "name": "REPORT_LIMITER", "namespace_id": "1002", "simple": { "limit": 3, "period": 60 } },
-        { "name": "CALL_LIMITER", "namespace_id": "1004", "simple": { "limit": 120, "period": 60 } }
+        { "name": "CALL_LIMITER", "namespace_id": "1004", "simple": { "limit": 120, "period": 60 } },
+        { "name": "REQUEST_LIMITER", "namespace_id": "1006", "simple": { "limit": 300, "period": 60 } }
       ],
       "durable_objects": { "bindings": [{ "name": "QUOTA", "class_name": "QuotaCounter" }] },
       "analytics_engine_datasets": [{ "binding": "USAGE", "dataset": "calcbasis_usage_staging" }],

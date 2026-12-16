@@ -85,4 +85,25 @@ await new Promise((resolve) => setTimeout(resolve, 500));
 const total = await search(C);
 check(limited(total) && /capacity for today/.test(total.data.error.message), "a new address is refused once the total for the day is reached", total.data);
 
+// Every request to /mcp counts against 300 a minute per address, before anything is parsed.
+const flood = await Promise.all(
+	Array.from({ length: 330 }, () =>
+		fetch(`${base}/mcp`, { method: "POST", headers: { "content-type": "application/json", "cf-connecting-ip": "192.0.2.77" }, body: "{}" }).then(
+			async (response) => {
+				await response.text();
+				return response;
+			},
+		),
+	),
+);
+const refusedFlood = flood.filter((response) => response.status === 429);
+check(refusedFlood.length >= 20 && refusedFlood.length <= 40, "past 300 requests a minute an address gets HTTP 429", refusedFlood.length);
+check(refusedFlood[0]?.headers.get("retry-after") === "60", "the 429 says when to retry");
+const other = await fetch(`${base}/mcp`, {
+	method: "POST",
+	headers: { "content-type": "application/json", "cf-connecting-ip": "192.0.2.78" },
+	body: "{}",
+});
+check(other.status !== 429, "other addresses are not affected", other.status);
+
 console.log(process.exitCode ? "FAILED" : "passed");

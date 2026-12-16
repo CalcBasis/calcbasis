@@ -26,6 +26,8 @@ interface RateLimiter {
 }
 
 export interface LimitsEnv {
+	/** Requests of any kind per address per minute. Optional. */
+	REQUEST_LIMITER?: RateLimiter;
 	/** Tool calls per address per minute. Optional: without the binding there is no burst limit. */
 	CALL_LIMITER?: RateLimiter;
 	/** Daily counters. Optional: without the binding there are no daily limits (local development). */
@@ -146,6 +148,30 @@ export function callerKey(request: Request): string {
 
 /** The UTC day on which this isolate learned that the total for the day is used up. */
 let totalFullOn = "";
+
+/**
+ * First gate, for every request to the MCP endpoint, before anything is parsed: connecting, listing
+ * tools and malformed requests never reach the counters above, so they are capped here. Returns the
+ * response to send when the address is over the limit, otherwise null.
+ */
+export async function tooManyRequests(env: LimitsEnv, request: Request): Promise<Response | null> {
+	if (!env.REQUEST_LIMITER) return null;
+	try {
+		const { success } = await env.REQUEST_LIMITER.limit({ key: `request:${callerKey(request)}` });
+		if (success) return null;
+	} catch (error) {
+		console.error(`limits: request limit not enforced: ${error instanceof Error ? error.message : String(error)}`);
+		return null;
+	}
+	return Response.json(
+		{
+			jsonrpc: "2.0",
+			id: null,
+			error: { code: -32000, message: "Too many requests from this network address. Wait a minute, then continue." },
+		},
+		{ status: 429, headers: { "retry-after": "60", "cache-control": "no-store" } },
+	);
+}
 
 type Refusal = { status: "error"; error: Record<string, unknown> };
 
