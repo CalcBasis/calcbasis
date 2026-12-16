@@ -355,6 +355,7 @@ def test_published_slugs_never_change():
         "mechanical/P-913": "p-913-relief-inlet-loss",
         "mechanical/P-915": "p-915-relief-reaction-force",
         "mechanical/P-617": "p-617-expansion-joint-forces",
+        "mechanical/P-210": "p-210-high-pressure-wall-thickness",
         "mechanical/P-115": "p-115-en-flange-rating",
         "mechanical/P-117": "p-117-valve-pressure-rating",
         "mechanical/P-118": "p-118-buttweld-fitting-dimensions",

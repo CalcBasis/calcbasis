@@ -35,6 +35,7 @@ from . import (  # noqa: F401
     p207_gb_wall_thickness,
     p208_barlow,
     p209_lame_thick_cylinder,
+    p210_b313_high_pressure_thickness,
     p211_b313_bend_thickness,
     p212_bend_thinning_ovality,
     p213_miter_bend_pressure,

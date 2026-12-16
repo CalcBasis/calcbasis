@@ -2837,6 +2837,21 @@ PIPING = {
             r"\sigma_e = \sqrt{\tfrac{1}{2}\left[(\sigma_\theta - \sigma_r)^2 + (\sigma_r - \sigma_z)^2 + (\sigma_z - \sigma_\theta)^2\right]}",
         ],
     },
+    "mechanical/P-210": {
+        "group": "pressure-design",
+        "slug": "p-210-high-pressure-wall-thickness",
+        "guidance": (
+            "Use this when the owner has designated the piping as high pressure fluid service under Chapter IX "
+            "of ASME B31.3, typically above Class 2500 pressures. It gives the required wall and, for a chosen "
+            "pipe or tube, the allowable pressure. For ordinary process piping use mechanical/P-201."
+        ),
+        "formulas_latex": [
+            r"t = \frac{D - 2 c_o}{2}\left[1 - \exp\!\left(-\frac{F P}{S}\right)\right]",
+            r"t_m = t + c_i + c_o",
+            r"P_a = \frac{S}{F}\,\ln\frac{D - 2 c_o}{D - 2\,(T_{min} - c_i)}",
+            r"T_{min} = T\,(1 - u)",
+        ],
+    },
     "mechanical/P-211": {
         "group": "pressure-design",
         "slug": "p-211-b313-bend-thickness",

@@ -1,0 +1,96 @@
+calculation: mechanical/P-210
+cases:
+  - id: P-210-V1
+    title: 60.3 mm pipe at 100 MPa, general material
+    kind: hand_calculation
+    source: >-
+      t = (60.3 − 0)/2·[1 − exp(−100/250)] = 30.15·0.329680 = 9.9399 mm; t_m = 9.9399 + 1.0 = 10.9399 mm.
+    inputs:
+      design_pressure: {value: 100, unit: MPa}
+      outside_diameter: {value: 60.3, unit: mm}
+      allowable_stress: {value: 250, unit: MPa}
+      material_class: general
+      external_allowance: {value: 0, unit: mm}
+      internal_allowance: {value: 1, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        pressure_design_thickness: {value: 9.93985, unit: mm, rel_tol: 1.0e-5}
+        minimum_required_thickness: {value: 10.93985, unit: mm, rel_tol: 1.0e-5}
+  - id: P-210-V2
+    title: Same pipe with a 14.2 mm wall, allowable pressure
+    kind: hand_calculation
+    source: >-
+      T_min = 14.2·0.875 = 12.425 mm. Inner diameter after the internal allowance 60.3 − 2·(12.425 − 1) = 37.45
+      mm. P_a = 250·ln(60.3/37.45) = 119.081 MPa; ratio 100/119.081 = 0.83976.
+    inputs:
+      design_pressure: {value: 100, unit: MPa}
+      outside_diameter: {value: 60.3, unit: mm}
+      allowable_stress: {value: 250, unit: MPa}
+      material_class: general
+      external_allowance: {value: 0, unit: mm}
+      internal_allowance: {value: 1, unit: mm}
+      wall_thickness: {value: 14.2, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        allowable_pressure: {value: 119.0813, unit: MPa, rel_tol: 1.0e-5}
+        pressure_ratio: {value: 0.839762, rel_tol: 1.0e-5}
+  - id: P-210-V3
+    title: Austenitic stainless tubing, factor 1.155
+    kind: hand_calculation
+    source: >-
+      9.525 mm (3/8 in) tube, 400 MPa, S = 300 MPa. t = 9.525/2·[1 − exp(−1.155·400/300)] = 4.7625·0.785619 =
+      3.7415 mm.
+    inputs:
+      design_pressure: {value: 400, unit: MPa}
+      outside_diameter: {value: 9.525, unit: mm}
+      allowable_stress: {value: 300, unit: MPa}
+      material_class: austenitic_or_nickel
+      external_allowance: {value: 0, unit: mm}
+      internal_allowance: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        pressure_design_thickness: {value: 3.74151, unit: mm, rel_tol: 1.0e-5}
+  - id: P-210-B1
+    title: Wall just below the requirement after mill tolerance
+    kind: boundary
+    source: >-
+      12.5 mm nominal wall gives T_min = 10.9375 mm, 0.002 mm below t_m = 10.9399 mm of case V1, so the wall is
+      flagged; P_a = 250·ln(60.3/40.425) = 99.971 MPa.
+    inputs:
+      design_pressure: {value: 100, unit: MPa}
+      outside_diameter: {value: 60.3, unit: mm}
+      allowable_stress: {value: 250, unit: MPa}
+      material_class: general
+      external_allowance: {value: 0, unit: mm}
+      internal_allowance: {value: 1, unit: mm}
+      wall_thickness: {value: 12.5, unit: mm}
+    expect:
+      warnings: [insufficient_wall]
+      results:
+        allowable_pressure: {value: 99.97092, unit: MPa, rel_tol: 1.0e-5}
+  - id: P-210-R1
+    title: Wall thickness of half the diameter is refused
+    kind: reject
+    inputs:
+      design_pressure: {value: 100, unit: MPa}
+      outside_diameter: {value: 60.3, unit: mm}
+      allowable_stress: {value: 250, unit: MPa}
+      material_class: general
+      external_allowance: {value: 0, unit: mm}
+      internal_allowance: {value: 0, unit: mm}
+      wall_thickness: {value: 31, unit: mm}
+    expect_error: out_of_scope
+  - id: P-210-R2
+    title: Zero allowable stress is refused
+    kind: reject
+    inputs:
+      design_pressure: {value: 100, unit: MPa}
+      outside_diameter: {value: 60.3, unit: mm}
+      allowable_stress: {value: 0, unit: MPa}
+      material_class: general
+      external_allowance: {value: 0, unit: mm}
+      internal_allowance: {value: 0, unit: mm}
+    expect_error: out_of_scope
