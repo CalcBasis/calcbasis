@@ -597,6 +597,12 @@ CATALOG_CHANGES = {
     'mechanical/P-904': [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
     ],
+    'mechanical/P-237': [
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release."},
+    ],
+    'mechanical/P-509': [
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release."},
+    ],
     'mechanical/W-900': [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
     ],

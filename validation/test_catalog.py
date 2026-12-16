@@ -247,6 +247,8 @@ def test_published_slugs_never_change():
         "mechanical/P-426": "p-426-beggs-brill-two-phase",
         "mechanical/P-508": "p-508-water-hammer-characteristics",
         "mechanical/P-904": "p-904-relief-valve-two-phase",
+        "mechanical/P-237": "p-237-effective-area-corrosion",
+        "mechanical/P-509": "p-509-surge-tank-air-vessel",
         "mechanical/W-900": "w-900-nozzle-weld-strength-paths",
         "mechanical/P-101": "p-101-steel-pipe-dimensions",
         "mechanical/P-102": "p-102-stainless-pipe-dimensions",

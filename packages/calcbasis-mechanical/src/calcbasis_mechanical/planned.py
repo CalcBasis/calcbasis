@@ -495,6 +495,30 @@ _PLANNED = (
         keywords=('omega method', 'two-phase relief valve', 'flashing liquid relief', 'API 520 two-phase', '两相流安全阀', 'omega 法', '闪蒸泄放'),
         related=('mechanical/P-901', 'mechanical/P-903', 'mechanical/P-905', 'mechanical/P-913', 'mechanical/P-914', 'mechanical/P-415'),
     ),
+    PlannedCalculation(
+        id='mechanical/P-237',
+        name='Remaining strength of corroded pipe by the effective area method (RSTRENG)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Level 2 assessment of corrosion metal loss in a pipeline from its measured depth profile along the pipe axis (the river-bottom profile). Every stretch between two readings is evaluated with its own missing area and Folias factor; the stretch with the lowest failure stress governs. Gives the failure pressure, the safe pressure with a safety factor, where the governing stretch lies, and the modified B31G (0.85 dL) result for comparison.'
+        ),
+        methods=('ASME B31G, Manual for Determining the Remaining Strength of Corroded Pipelines, Level 2 evaluation (effective area method); Kiefner, J. F. and Vieth, P. H., A Modified Criterion for Evaluating the Remaining Strength of Corroded Pipe (RSTRENG), AGA Pipeline Research Committee, Project PR 3-805 (1989)',),
+        keywords=('RSTRENG', 'effective area method', 'B31G Level 2', 'river-bottom profile', '有效面积法', '腐蚀缺陷剩余强度', '腐蚀管道评价'),
+        related=('mechanical/P-236', 'mechanical/P-239', 'mechanical/P-205', 'mechanical/P-204'),
+    ),
+    PlannedCalculation(
+        id='mechanical/P-509',
+        name='Surge tank and air vessel sizing (mass oscillation)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Mass oscillation of the liquid in a pipeline protected by an open surge tank or a closed air vessel, by integrating the rigid-column equations in time with pipe friction. Surge tank: highest and lowest level after sudden stoppage of the flow, the frictionless amplitude and period, and the Thoma area for stability. Air vessel after pump trip: lowest and highest head at the vessel, the largest gas volume and the liquid reserve left in a vessel of given size.'
+        ),
+        methods=('Rigid water column (mass oscillation) equations of a pipeline with a surge tank or an air vessel (own derivation)', 'Surge tank and air chamber theory in hydraulic transients texts (for example Chaudhry, Applied Hydraulic Transients; Wylie and Streeter, Fluid Transients in Systems; Thoma, D., Zur Theorie des Wasserschlosses bei selbsttätig geregelten Turbinenanlagen, 1910)'),
+        keywords=('surge tank', 'air vessel', 'surge vessel sizing', 'mass oscillation', 'Thoma area', '调压塔', '气压罐', '停泵水锤防护'),
+        related=('mechanical/P-508', 'mechanical/P-502', 'mechanical/P-506', 'mechanical/P-501'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

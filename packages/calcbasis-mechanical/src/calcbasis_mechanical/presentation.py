@@ -2057,6 +2057,20 @@ PIPING = {
             "Use this to size a relief valve when liquid and vapour flow together or the liquid flashes in the valve, for example a runaway reaction, a flashing liquid or a subcooled liquid near saturation. For gas alone use mechanical/P-901, for a liquid that does not flash P-903. It is part of the hosted service."
         ),
     },
+    "mechanical/P-237": {
+        "group": "pressure-design",
+        "slug": "p-237-effective-area-corrosion",
+        "guidance": (
+            "Use this when a corroded area failed the simple B31G check or when you have its depth profile: the effective area method uses the real shape of the metal loss and is less conservative than mechanical/P-236. It is part of the hosted service."
+        ),
+    },
+    "mechanical/P-509": {
+        "group": "surge",
+        "slug": "p-509-surge-tank-air-vessel",
+        "guidance": (
+            "Use this to size an open surge tank on a tunnel or penstock, or an air vessel at a pump station: it gives the level or head swings and the gas volume after the flow stops. It treats the liquid as a rigid column; for fast events use mechanical/P-508. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",

@@ -9164,6 +9164,358 @@
       ]
     },
     {
+      "id": "mechanical/P-237",
+      "name": "Remaining strength of corroded pipe by the effective area method (RSTRENG)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Level 2 assessment of corrosion metal loss in a pipeline from its measured depth profile along the pipe axis (the river-bottom profile). Every stretch between two readings is evaluated with its own missing area and Folias factor; the stretch with the lowest failure stress governs. Gives the failure pressure, the safe pressure with a safety factor, where the governing stretch lies, and the modified B31G (0.85 dL) result for comparison.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Nominal wall thickness of the pipe, uncorroded.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "profile",
+          "description": "Depth of metal loss along the pipe axis, in order: the deepest reading across the corroded width at each axial position. Start and end on sound wall (depth 0).",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "position",
+              "description": "Axial position of the reading.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "x",
+              "unit": "mm",
+              "symbol_latex": "x"
+            },
+            {
+              "name": "depth",
+              "description": "Depth of metal loss there.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "d",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "mm"
+              },
+              "symbol_latex": "d"
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 200
+        },
+        {
+          "name": "specified_minimum_yield",
+          "description": "Specified minimum yield strength of the pipe. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "SMYS",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\mathrm{SMYS}"
+        },
+        {
+          "name": "safety_factor",
+          "description": "Safety factor between failure pressure and safe operating pressure. No default: B31G relates it to the design factor of the line, for example 1/0.72 = 1.39 for a Class 1 gas line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "SF",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{SF}"
+        },
+        {
+          "name": "operating_pressure",
+          "description": "Maximum allowable operating pressure of the line. Optional: when given, it is compared with the safe pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "MAOP",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\mathrm{MAOP}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "failure_pressure",
+          "description": "Estimated failure pressure 2·S_F·t/D.",
+          "unit": "MPa",
+          "symbol": "P_F",
+          "symbol_latex": "P_{F}"
+        },
+        {
+          "name": "safe_pressure",
+          "description": "P_F/SF.",
+          "unit": "MPa",
+          "symbol": "P_S",
+          "symbol_latex": "P_{S}"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "MAOP/P_S; above 1 the defect is not acceptable at MAOP.",
+          "unit": "1"
+        },
+        {
+          "name": "failure_stress",
+          "description": "Lowest failure stress of any stretch.",
+          "unit": "MPa",
+          "symbol": "S_F",
+          "symbol_latex": "S_{F}"
+        },
+        {
+          "name": "effective_length",
+          "description": "Length of the governing stretch.",
+          "unit": "mm",
+          "symbol": "L_e",
+          "symbol_latex": "L_{e}"
+        },
+        {
+          "name": "effective_area",
+          "description": "Missing area of the governing stretch.",
+          "unit": "mm**2",
+          "symbol": "A_e",
+          "symbol_latex": "A_{e}"
+        },
+        {
+          "name": "level1_failure_pressure",
+          "description": "Modified B31G (0.85 dL) on the deepest point and the whole length, for comparison.",
+          "unit": "MPa"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "effective_start",
+          "description": "Position where the governing stretch starts.",
+          "unit": "mm"
+        },
+        {
+          "name": "effective_end",
+          "description": "Position where the governing stretch ends.",
+          "unit": "mm"
+        },
+        {
+          "name": "flow_stress",
+          "description": "SMYS + 69 MPa.",
+          "unit": "MPa",
+          "symbol": "S_flow",
+          "symbol_latex": "S_{\\mathrm{flow}}"
+        },
+        {
+          "name": "folias_factor",
+          "description": "Bulging factor M of the governing stretch.",
+          "unit": "1",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "area_ratio",
+          "description": "A_e/(L_e·t).",
+          "unit": "1"
+        },
+        {
+          "name": "depth_ratio",
+          "description": "Deepest point over the wall thickness.",
+          "unit": "1"
+        },
+        {
+          "name": "total_length",
+          "description": "Length of the whole profile.",
+          "unit": "mm"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "for every pair of readings i < j: L = x_j − x_i, A = ∫ d dx (trapezoid rule), A_0 = L·t",
+          "latex": "\\text{for every pair of readings } i < j:\\ L = x_j - x_i, \\quad A = \\int_{x_i}^{x_j} d\\, dx, \\quad A_0 = L t"
+        },
+        {
+          "text": "z = L²/(D·t); M = √(1 + 0.6275·z − 0.003375·z²) for z ≤ 50, M = 0.032·z + 3.3 above",
+          "latex": "z = \\frac{L^2}{D t}; \\quad M = \\sqrt{1 + 0.6275 z - 0.003375 z^2} \\ (z \\le 50), \\quad M = 0.032 z + 3.3 \\ (z > 50)"
+        },
+        {
+          "text": "S_F = S_flow·(1 − A/A_0)/(1 − (A/A_0)/M), S_flow = SMYS + 69 MPa; the lowest S_F governs",
+          "latex": "S_F = S_{flow} \\frac{1 - A/A_0}{1 - (A/A_0)/M}, \\quad S_{flow} = \\mathrm{SMYS} + 69\\ \\text{MPa}; \\quad \\text{the lowest } S_F \\text{ governs}"
+        },
+        {
+          "text": "P_F = 2·S_F·t/D, P_S = P_F/SF",
+          "latex": "P_F = \\frac{2 S_F t}{D}, \\quad P_S = \\frac{P_F}{SF}"
+        }
+      ],
+      "assumptions": [
+        "The profile is the envelope of the deepest metal loss projected on the axial plane; depth varies linearly between readings.",
+        "Blunt metal loss in ductile pipe steel under internal pressure; failure is by plastic collapse of the remaining ligament.",
+        "Depths up to 80 % of the wall."
+      ],
+      "limitations": [
+        "Not for cracks, grooves or selective seam corrosion, dents, gouges, or metal loss in welds of low toughness; not for circumferentially oriented loss under axial load.",
+        "Interaction with neighbouring corroded areas must be decided before building the profile; combine areas that are closer than the interaction rule of the governing code.",
+        "The result is only as good as the profile: reading spacing and depth accuracy govern it.",
+        "No published worked example is included: the cases are hand calculations and a comparison with modified B31G."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME B31G, Manual for Determining the Remaining Strength of Corroded Pipelines, Level 2 evaluation (effective area method); Kiefner, J. F. and Vieth, P. H., A Modified Criterion for Evaluating the Remaining Strength of Corroded Pipe (RSTRENG), AGA Pipeline Research Committee, Project PR 3-805 (1989)",
+          "license_status": "method_cited",
+          "publisher": "ASME",
+          "note": "Method cited and restated in our own words: the metal-loss profile along the pipe axis is searched for the stretch whose missing area gives the lowest failure stress, with the flow stress SMYS + 69 MPa (10 ksi) and the Folias factor of modified B31G. Restated from general knowledge of the method; neither document was read against its current edition. The constants are the same as in the open calculation mechanical/P-236 (modified B31G)."
+        }
+      ],
+      "related": [
+        "mechanical/P-236",
+        "mechanical/P-239",
+        "mechanical/P-205",
+        "mechanical/P-204"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "RSTRENG",
+        "effective area method",
+        "B31G Level 2",
+        "river-bottom profile",
+        "corroded pipe remaining strength",
+        "metal loss profile",
+        "有效面积法",
+        "腐蚀缺陷剩余强度",
+        "腐蚀管道评价",
+        "河底剖面"
+      ],
+      "group": "pressure-design",
+      "slug": "p-237-effective-area-corrosion",
+      "guidance": "Use this when a corroded area failed the simple B31G check or when you have its depth profile: the effective area method uses the real shape of the metal loss and is less conservative than mechanical/P-236. It is part of the hosted service.",
+      "updated": "2026-12-16T00:02:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "79dd204bf1aefb4d",
+      "featured_case": "P-237-V1",
+      "featured_cases": [
+        {
+          "id": "P-237-V1",
+          "title": "Triangular profile 200 mm long and 4 mm deep in a 610 × 9.5 mm pipe",
+          "kind": "hand_calculation",
+          "source": "Hand calculation. Whole profile: L = 200 mm, A = 0.5 × 200 × 4 = 400 mm², A_0 = 200 × 9.5 = 1900 mm², A/A_0 = 0.210526; z = 200²/(610 × 9.5) = 6.90250, M = √(1 + 0.6275 × 6.90250 − 0.003375 × 6.90250²) = √5.170520 = 2.273878. S_flow = 359 + 69 = 428 MPa, S_F = 428 × 0.789474/(1 − 0.210526/2.273878) = 428 × 0.789474/0.907415 = 372.371 MPa. Either half (L = 100 mm, same area ratio, M = 1.4396) gives a higher stress, 395.8 MPa, so the whole profile governs. P_F = 2 × 372.371 × 9.5/610 = 11.5984 MPa, P_S = 11.5984/1.39 = 8.3442 MPa.",
+          "inputs": {
+            "outside_diameter": {
+              "value": 610,
+              "unit": "mm"
+            },
+            "wall_thickness": {
+              "value": 9.5,
+              "unit": "mm"
+            },
+            "specified_minimum_yield": {
+              "value": 359,
+              "unit": "MPa"
+            },
+            "safety_factor": 1.39,
+            "profile": [
+              {
+                "position": "0 mm",
+                "depth": "0 mm"
+              },
+              {
+                "position": "100 mm",
+                "depth": "4 mm"
+              },
+              {
+                "position": "200 mm",
+                "depth": "0 mm"
+              }
+            ]
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "failure_stress": {
+                "value": 372.3705584,
+                "unit": "MPa",
+                "rel_tol": 1e-09
+              },
+              "failure_pressure": {
+                "value": 11.59842723,
+                "unit": "MPa",
+                "rel_tol": 1e-09
+              },
+              "safe_pressure": {
+                "value": 8.34419225,
+                "unit": "MPa",
+                "rel_tol": 1e-09
+              },
+              "folias_factor": {
+                "value": 2.2738777,
+                "rel_tol": 1e-08
+              },
+              "effective_length": {
+                "value": 200,
+                "unit": "mm",
+                "rel_tol": 1e-12
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/P-323",
       "name": "Pipe network analysis: flows and heads in looped and branched networks",
       "version": "1.0.0",
@@ -9516,7 +9868,7 @@
       "group": "liquid-flow",
       "slug": "p-323-pipe-network-analysis",
       "guidance": "Use this when pipes form loops or several sources feed one system, as in ring mains, cooling water and fire water networks: it finds the flow in every pipe and the pressure at every node. For pipes simply in series or in parallel, mechanical/P-321 is enough. It is part of the hosted service.",
-      "updated": "2026-12-15T23:48:34+00:00",
+      "updated": "2026-12-15T23:55:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -10639,7 +10991,7 @@
       "group": "surge",
       "slug": "p-508-water-hammer-characteristics",
       "guidance": "Use this when the hand formulas are not enough: closure times near the pipe period, a valve that cuts the flow late in its stroke, friction, or pressures low enough for the liquid column to separate. It simulates the transient in time. For a first estimate use mechanical/P-502 or P-503. It is part of the hosted service.",
-      "updated": "2026-12-15T23:48:34+00:00",
+      "updated": "2026-12-15T23:55:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -10714,6 +11066,489 @@
               "column_separation": {
                 "value": 0,
                 "abs_tol": 1e-12
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/P-509",
+      "name": "Surge tank and air vessel sizing (mass oscillation)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Mass oscillation of the liquid in a pipeline protected by an open surge tank or a closed air vessel, by integrating the rigid-column equations in time with pipe friction. Surge tank: highest and lowest level after sudden stoppage of the flow, the frictionless amplitude and period, and the Thoma area for stability. Air vessel after pump trip: lowest and highest head at the vessel, the largest gas volume and the liquid reserve left in a vessel of given size.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "device",
+          "description": "surge_tank: open tank at the downstream end of a tunnel or pipe from a reservoir, flow stopped suddenly downstream of the tank. air_vessel: closed vessel with a gas cushion at the pump discharge, pump stopped suddenly with its check valve closed. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "surge_tank",
+            "air_vessel"
+          ]
+        },
+        {
+          "name": "length",
+          "description": "Length of the pipe between the reservoir and the device.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the pipe (mechanical/P-101 gives it for a nominal size and schedule).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "velocity",
+          "description": "Steady velocity in the pipe before the event.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_0",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_{0}"
+        },
+        {
+          "name": "friction_factor",
+          "description": "Darcy friction factor of the pipe (mechanical/P-303); 0 for no friction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.2,
+            "unit": "1"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "minor_loss_k",
+          "description": "Sum of resistance coefficients K of fittings, entrance and the device throttle, on the pipe velocity head.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΣK",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no fittings or throttle",
+            "unit": "1"
+          },
+          "symbol_latex": "\\Sigma K"
+        },
+        {
+          "name": "tank_area",
+          "description": "Surge tank: horizontal cross-section area of the tank.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_s",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_{s}"
+        },
+        {
+          "name": "net_head",
+          "description": "Surge tank, optional: net head on the turbine, for the Thoma stability area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_n",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_{n}"
+        },
+        {
+          "name": "static_head",
+          "description": "Air vessel: level of the delivery reservoir above the vessel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "H_{s}"
+        },
+        {
+          "name": "gas_volume",
+          "description": "Air vessel: gas volume in the vessel in steady operation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_0",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V_{0}"
+        },
+        {
+          "name": "vessel_volume",
+          "description": "Air vessel, optional: total volume of the vessel, to check the liquid reserve.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_t",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V_{t}"
+        },
+        {
+          "name": "polytropic_exponent",
+          "description": "Air vessel: exponent n of the gas expansion, between 1 (slow, isothermal) and 1.4 (fast, adiabatic, air).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.67,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "the value commonly taken for air vessels, between isothermal and adiabatic",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "atmospheric_head",
+          "description": "Air vessel: atmospheric pressure as a height of the liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_atm",
+          "unit": "m",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "m"
+          },
+          "default": {
+            "value": 10.33,
+            "reason": "water at sea level, 101.325 kPa/(1000 kg/m³ × g)",
+            "unit": "m"
+          },
+          "symbol_latex": "H_{\\mathrm{atm}}"
+        },
+        {
+          "name": "wave_speed",
+          "description": "Optional: pressure wave speed (mechanical/P-501), to check that the rigid-column model is appropriate for an air vessel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "max_surge_level",
+          "description": "Surge tank: highest level, above the reservoir level.",
+          "unit": "m",
+          "symbol": "z_max",
+          "symbol_latex": "z_{\\max}"
+        },
+        {
+          "name": "min_surge_level",
+          "description": "Surge tank: lowest level after the first peak, relative to the reservoir level.",
+          "unit": "m",
+          "symbol": "z_min",
+          "symbol_latex": "z_{\\min}"
+        },
+        {
+          "name": "thoma_area",
+          "description": "Surge tank: Thoma area L·A/(2·g·c·H_n); needs net_head.",
+          "unit": "m**2",
+          "symbol": "A_th",
+          "symbol_latex": "A_{\\mathrm{th}}"
+        },
+        {
+          "name": "thoma_ratio",
+          "description": "A_s/A_th.",
+          "unit": "1"
+        },
+        {
+          "name": "min_vessel_head",
+          "description": "Air vessel: lowest gauge head at the vessel.",
+          "unit": "m",
+          "symbol": "H_min",
+          "symbol_latex": "H_{\\min}"
+        },
+        {
+          "name": "max_vessel_head",
+          "description": "Air vessel: highest gauge head at the vessel.",
+          "unit": "m",
+          "symbol": "H_max",
+          "symbol_latex": "H_{\\max}"
+        },
+        {
+          "name": "max_gas_volume",
+          "description": "Air vessel: largest gas volume.",
+          "unit": "m**3",
+          "symbol": "V_max",
+          "symbol_latex": "V_{\\max}"
+        },
+        {
+          "name": "liquid_reserve",
+          "description": "Air vessel: V_t − V_max; needs vessel_volume.",
+          "unit": "m**3"
+        },
+        {
+          "name": "period",
+          "description": "Period of the (small, frictionless) oscillation.",
+          "unit": "s",
+          "symbol": "T",
+          "symbol_latex": "T"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "frictionless_amplitude",
+          "description": "Surge tank: v_0·√(L·A/(g·A_s)), the rise without friction.",
+          "unit": "m",
+          "symbol": "Z",
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "initial_level",
+          "description": "Surge tank: level before the event, −h_f.",
+          "unit": "m",
+          "symbol": "z_0",
+          "symbol_latex": "z_{0}"
+        },
+        {
+          "name": "initial_vessel_head",
+          "description": "Air vessel: H_s + h_f.",
+          "unit": "m",
+          "symbol": "H_0",
+          "symbol_latex": "H_{0}"
+        },
+        {
+          "name": "min_gas_volume",
+          "description": "Air vessel: smallest gas volume.",
+          "unit": "m**3"
+        },
+        {
+          "name": "gas_expansion_ratio",
+          "description": "V_max/V_0.",
+          "unit": "1"
+        },
+        {
+          "name": "friction_head_loss",
+          "description": "h_f = c·v_0², c = (f·L/d + ΣK)/(2g).",
+          "unit": "m",
+          "symbol": "h_f",
+          "symbol_latex": "h_{f}"
+        },
+        {
+          "name": "time_of_extreme",
+          "description": "Time of the highest level (tank) or lowest head (vessel).",
+          "unit": "s"
+        },
+        {
+          "name": "pipe_area",
+          "description": "A = π·d²/4.",
+          "unit": "m**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "c = (f·L/d + ΣK)/(2·g), h_f = c·v_0²",
+          "latex": "c = \\frac{f L/d + \\Sigma K}{2 g}, \\quad h_f = c v_0^2"
+        },
+        {
+          "text": "surge tank: (L/g)·dv/dt = −z − c·v·|v|, A_s·dz/dt = A·v; start v = v_0, z = −h_f",
+          "latex": "\\text{surge tank: } \\frac{L}{g} \\frac{dv}{dt} = -z - c v |v|, \\quad A_s \\frac{dz}{dt} = A v; \\quad v(0) = v_0,\\ z(0) = -h_f"
+        },
+        {
+          "text": "frictionless: Z = v_0·√(L·A/(g·A_s)), T = 2π·√(L·A_s/(g·A)); Thoma: A_th = L·A/(2·g·c·H_n)",
+          "latex": "Z = v_0 \\sqrt{\\frac{L A}{g A_s}}, \\quad T = 2\\pi \\sqrt{\\frac{L A_s}{g A}}; \\quad A_{th} = \\frac{L A}{2 g c H_n}"
+        },
+        {
+          "text": "air vessel: (L/g)·dv/dt = H − H_s − c·v·|v|, dV/dt = A·v, (H + H_atm)·V^n = (H_0 + H_atm)·V_0^n; start v = v_0, H_0 = H_s + h_f",
+          "latex": "\\text{air vessel: } \\frac{L}{g} \\frac{dv}{dt} = H - H_s - c v |v|, \\quad \\frac{dV}{dt} = A v, \\quad (H + H_{atm}) V^{n} = (H_0 + H_{atm}) V_0^{n}; \\quad H_0 = H_s + h_f"
+        },
+        {
+          "text": "air vessel, small oscillations: T = 2π·√(L·V_0/(g·A·n·(H_s + H_atm)))",
+          "latex": "T = 2\\pi \\sqrt{\\frac{L V_0}{g A n (H_s + H_{atm})}}"
+        }
+      ],
+      "assumptions": [
+        "The liquid between the reservoir and the device moves as one rigid column; the pipe and liquid are not elastic.",
+        "Surge tank: simple tank of constant area at the end of the pipe, the flow beyond it stops at once and completely; reservoir level constant.",
+        "Air vessel: connected at the pump, the pump flow stops at once and the check valve prevents reverse flow through the pump; the liquid level in the vessel is taken at the pipe level; the throttle loss, if any, is the same in both directions and is part of ΣK.",
+        "Friction with a constant factor; the same loss coefficient for both flow directions."
+      ],
+      "limitations": [
+        "Rigid-column theory holds when the oscillation is slow compared with the wave travel time 4L/a. Small air vessels on long lines need an elastic analysis; this calculation says so when the wave speed is given.",
+        "No differential (non-return bypass) throttle, no restricted-orifice or differential surge tank, no overflow, no pump run-down inertia (taking the stop as instantaneous is on the safe side for the downsurge).",
+        "The pipe profile is not modelled: check the minimum head along the line against high points separately.",
+        "The Thoma area is the classical small-oscillation limit; codes ask for a margin above it.",
+        "No published worked example is included: the cases are hand calculations of the frictionless results and energy checks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Rigid water column (mass oscillation) equations of a pipeline with a surge tank or an air vessel (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Momentum of the liquid column, (L/g)·dv/dt = head difference between its ends − c·v·|v|, with continuity at the device: A_s·dz/dt = A·v for an open tank, dV/dt = A·v for the gas in a closed vessel that expands by H_abs·V^n = constant. Integrated with the classical fourth-order Runge-Kutta method. The unit tests check the frictionless amplitude and period and the conservation of energy."
+        },
+        {
+          "title": "Surge tank and air chamber theory in hydraulic transients texts (for example Chaudhry, Applied Hydraulic Transients; Wylie and Streeter, Fluid Transients in Systems; Thoma, D., Zur Theorie des Wasserschlosses bei selbsttätig geregelten Turbinenanlagen, 1910)",
+          "license_status": "method_cited",
+          "note": "The frictionless amplitude v_0·√(L·A/(g·A_s)), the period 2π·√(L·A_s/(g·A)) and the Thoma area L·A/(2·g·c·H_n) are standard results, restated from general knowledge; the books were not consulted."
+        }
+      ],
+      "related": [
+        "mechanical/P-508",
+        "mechanical/P-502",
+        "mechanical/P-506",
+        "mechanical/P-501"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "surge tank",
+        "air vessel",
+        "air chamber",
+        "surge vessel sizing",
+        "mass oscillation",
+        "Thoma area",
+        "pump trip protection",
+        "调压塔",
+        "调压井",
+        "气压罐",
+        "空气罐",
+        "停泵水锤防护",
+        "质量振荡"
+      ],
+      "group": "surge",
+      "slug": "p-509-surge-tank-air-vessel",
+      "guidance": "Use this to size an open surge tank on a tunnel or penstock, or an air vessel at a pump station: it gives the level or head swings and the gas volume after the flow stops. It treats the liquid as a rigid column; for fast events use mechanical/P-508. It is part of the hosted service.",
+      "updated": "2026-12-16T00:02:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "23e5461c32f998b7",
+      "featured_case": "P-509-V1",
+      "featured_cases": [
+        {
+          "id": "P-509-V1",
+          "title": "Surge tank without friction reaches the classical amplitude",
+          "kind": "hand_calculation",
+          "source": "Hand calculation. A = π × 3²/4 = 7.068583 m². Z = v_0·√(L·A/(g·A_s)) = 3 × √(2000 × 7.068583/(9.80665 × 80)) = 3 × 4.244982 = 12.73495 m; T = 2π·√(L·A_s/(g·A)) = 2π × √(2000 × 80/(9.80665 × 7.068583)) = 301.865 s. Without friction the level swings between +Z and −Z.",
+          "inputs": {
+            "device": "surge_tank",
+            "length": {
+              "value": 2000,
+              "unit": "m"
+            },
+            "inside_diameter": {
+              "value": 3000,
+              "unit": "mm"
+            },
+            "velocity": {
+              "value": 3,
+              "unit": "m/s"
+            },
+            "friction_factor": 0,
+            "tank_area": {
+              "value": 80,
+              "unit": "m**2"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "max_surge_level": {
+                "value": 12.73494626,
+                "unit": "m",
+                "rel_tol": 1e-08
+              },
+              "min_surge_level": {
+                "value": -12.73494626,
+                "unit": "m",
+                "rel_tol": 1e-08
+              },
+              "frictionless_amplitude": {
+                "value": 12.73494626,
+                "unit": "m",
+                "rel_tol": 1e-09
+              },
+              "period": {
+                "value": 301.8653929,
+                "unit": "s",
+                "rel_tol": 1e-09
               }
             }
           }
@@ -11087,7 +11922,7 @@
       "group": "pressure-relief",
       "slug": "p-904-relief-valve-two-phase",
       "guidance": "Use this to size a relief valve when liquid and vapour flow together or the liquid flashes in the valve, for example a runaway reaction, a flashing liquid or a subcooled liquid near saturation. For gas alone use mechanical/P-901, for a liquid that does not flash P-903. It is part of the hosted service.",
-      "updated": "2026-12-15T23:48:34+00:00",
+      "updated": "2026-12-15T23:55:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
