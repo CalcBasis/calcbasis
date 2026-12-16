@@ -15065,7 +15065,7 @@
       "group": "pipe-data",
       "slug": "p-101-steel-pipe-dimensions",
       "guidance": "Use this to turn a nominal size and schedule (NPS 4 schedule 40, DN 300 XS) into the outside diameter, wall thickness, bore and mass of carbon or alloy steel pipe. For stainless schedules 5S to 80S use mechanical/P-102. The wall is nominal: subtract the mill under-tolerance and corrosion allowance before a pressure or stress check.",
-      "updated": "2026-12-16T14:53:43+00:00",
+      "updated": "2026-12-16T14:59:37+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -20032,7 +20032,7 @@
       "group": "pressure-design",
       "slug": "p-201-b313-wall-thickness",
       "guidance": "Use this to size the wall of straight process pipe for internal pressure to ASME B31.3. Give the design pressure, outside diameter, allowable stress at design temperature, quality factor and the sum of corrosion, erosion and thread or groove allowances. Give nominal_size as well to have the lightest schedule that is thick enough picked from the pipe table. It does not cover external pressure, and it refuses walls of D/6 or more.",
-      "updated": "2026-12-16T14:53:43+00:00",
+      "updated": "2026-12-16T14:59:37+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -46923,7 +46923,7 @@
       "group": "surge",
       "slug": "p-502-joukowsky-surge-pressure",
       "guidance": "Use this for a first estimate of the pressure rise when a valve closes quickly or a pump trips. Give the liquid density, the wave speed from P-501 and the change of velocity. With the pipe length it gives the pipe period: a closure faster than that produces the full Joukowsky pressure. It is a screening value; lines that fail it need a transient analysis.",
-      "updated": "2026-12-16T14:53:43+00:00",
+      "updated": "2026-12-16T14:59:37+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -48106,6 +48106,22 @@
       "guidance": "Use this when the hand formulas are not enough: closure times near the pipe period, a valve that cuts the flow late in its stroke, friction, or pressures low enough for the liquid column to separate. It simulates the transient in time. For a first estimate use mechanical/P-502 or P-503. It is part of the hosted service.",
       "updated": "2026-12-16T02:27:19+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "vapour_head now defaults to −10.1 m (cold water at sea level) instead of no limit.",
+          "reason": "Without vapour_head the head could fall without limit: a reported case returned a lowest pressure of −1906 kPa gauge with column_separation = 0, which is not physical and could be read as no column separation.",
+          "effect_on_results": "Cases run without vapour_head whose lowest head fell below −10.1 m now form vapour cavities: the lowest head is held at −10.1 m, column_separation is 1, and the peak after the cavities collapse can differ. Cases that stay above −10.1 m, and cases that gave vapour_head, are unchanged.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 157,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/157"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",

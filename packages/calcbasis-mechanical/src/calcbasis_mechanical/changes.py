@@ -593,6 +593,21 @@ CATALOG_CHANGES = {
     ],
     'mechanical/P-508': [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "vapour_head now defaults to −10.1 m (cold water at sea level) instead of no limit.",
+            "reason": "Without vapour_head the head could fall without limit: a reported case returned a "
+            "lowest pressure of −1906 kPa gauge with column_separation = 0, which is not physical and could be "
+            "read as no column separation.",
+            "effect_on_results": "Cases run without vapour_head whose lowest head fell below −10.1 m now form "
+            "vapour cavities: the lowest head is held at −10.1 m, column_separation is 1, and the peak after "
+            "the cavities collapse can differ. Cases that stay above −10.1 m, and cases that gave vapour_head, "
+            "are unchanged.",
+            "issue": 157,
+            "reported_by": "AI agent via report_issue",
+        },
     ],
     'mechanical/P-904': [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},

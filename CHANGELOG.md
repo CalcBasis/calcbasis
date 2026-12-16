@@ -25,6 +25,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/P-216` 1.0.0 · added · First release.
 - `mechanical/P-237` 1.0.0 · added · First release.
 - `mechanical/P-502` 1.1.0 · change · New output peak_pressure_rapid_closure (operating pressure plus the full Joukowsky surge) and a warning when peak_pressure uses the reduced slow-closure estimate. Reason: A test of the hosted service: for a slow closure peak_pressure could be read as the full Joukowsky peak. Effect on results: Existing outputs are unchanged. One output and, for slow closure with an operating pressure, one warning are added.
+- `mechanical/P-508` 1.1.0 · change · vapour_head now defaults to −10.1 m (cold water at sea level) instead of no limit. Reason: Without vapour_head the head could fall without limit: a reported case returned a lowest pressure of −1906 kPa gauge with column_separation = 0, which is not physical and could be read as no column separation. Effect on results: Cases run without vapour_head whose lowest head fell below −10.1 m now form vapour cavities: the lowest head is held at −10.1 m, column_separation is 1, and the peak after the cavities collapse can differ. Cases that stay above −10.1 m, and cases that gave vapour_head, are unchanged. Reported by AI agent via report_issue. ([#157](https://github.com/CalcBasis/calcbasis/issues/157))
 - `mechanical/P-509` 1.0.0 · added · First release.
 - `mechanical/P-625` 1.0.0 · added · First release.
 - `mechanical/P-710` 1.0.0 · added · First release.
