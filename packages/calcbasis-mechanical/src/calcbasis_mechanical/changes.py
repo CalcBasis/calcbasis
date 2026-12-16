@@ -1332,6 +1332,9 @@ CATALOG_CHANGES = {
     "mechanical/P-235": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 142},
     ],
+    "mechanical/P-115": [
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 144},
+    ],
     "mechanical/P-117": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 144},
     ],

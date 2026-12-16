@@ -4231,3 +4231,26 @@ def test_p119_flange_dimensions_table_shape():
     r = _values(api.run_calculation("mechanical/P-119", {"pressure_class": "300", "nominal_size": "8"}))
     assert r["bolt_hole_diameter"] == pytest.approx(25.4)
     assert r["number_of_bolts"] == 12
+
+
+def test_p115_en_flange_ratings_table_shape():
+    from calcbasis_mechanical.piping import p115_en_flange_ratings as p115
+
+    for group, table in p115.RATINGS_BAR.items():
+        temps = table["temperatures"]
+        pns = [k for k in table if k != "temperatures"]
+        top = pns[-1]
+        for pn in pns:
+            values = table[pn]
+            assert len(values) == len(temps), (group, pn)
+            assert values[0] == float(pn)
+            assert all(a >= b for a, b in zip(values, values[1:], strict=False)), (group, pn)
+            # every PN row is the top row scaled by PN; the tabulation rounds down to 0.1 bar
+            scale = float(pn) / float(top)
+            for i, x in enumerate(values):
+                expected = table[top][i] * scale
+                assert expected - 0.1 - 0.1 * scale - 1e-9 <= x <= expected + 0.05 + 1e-9, (group, pn, temps[i])
+    r = _values(
+        api.run_calculation("mechanical/P-115", {"material_group": "3e0", "temperature": "175 degC", "pn": "16"})
+    )
+    assert r["rated_pressure"] == pytest.approx(13.65)

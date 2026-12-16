@@ -14,6 +14,10 @@ Every change to a calculation is recorded here and in the `changes` list of its 
 
 A calculation's version changes whenever a result or the accepted input range can change. CI compares a fingerprint of each calculation's inputs, outputs, formulas and code with `catalog.lock.json` and fails if it changed without a new version and an entry here.
 
+## 2026-12-16
+
+- `mechanical/P-115` 1.0.0 · added · First release. ([#144](https://github.com/CalcBasis/calcbasis/pull/144))
+
 ## 2026-12-15
 
 - **Engine** · review_status of calculations without a named reviewer is now community_verification (was pending_engineering_review). Results are unchanged. Reason: Calculations are verified by public test cases and by reports from users; no separate engineering review step is planned. ([#34](https://github.com/CalcBasis/calcbasis/pull/34))

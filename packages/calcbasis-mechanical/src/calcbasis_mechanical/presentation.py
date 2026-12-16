@@ -2225,6 +2225,18 @@ PIPING = {
             r"P_r(T) = P_i + (P_{i+1} - P_i)\,\frac{T - T_i}{T_{i+1} - T_i}",
         ],
     },
+    "mechanical/P-115": {
+        "group": "pipe-data",
+        "slug": "p-115-en-flange-rating",
+        "guidance": (
+            "Use this to check a PN designated steel flange against design pressure and temperature, or to find "
+            "the lowest PN that is adequate, for the common carbon steel, 16Mo3 and austenitic stainless "
+            "material groups of EN 1092-1. For ASME class flanges use mechanical/P-113."
+        ),
+        "formulas_latex": [
+            r"PS(T) = PS_0 + (PS_1 - PS_0)\,\frac{T - T_0}{T_1 - T_0}",
+        ],
+    },
     "mechanical/P-117": {
         "group": "pipe-data",
         "slug": "p-117-valve-pressure-rating",

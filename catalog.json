@@ -64,7 +64,7 @@
     }
   },
   "counts": {
-    "available": 296,
+    "available": 297,
     "hosted": 35,
     "planned": 0
   },
@@ -17235,6 +17235,164 @@
       "featured_case": "P-113-V1"
     },
     {
+      "id": "mechanical/P-115",
+      "name": "Flange pressure-temperature rating (EN 1092-1, PN designated)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Allowable pressure of EN 1092-1 steel flanges at a given temperature for material groups 3E0 (P245GH, P250GH), 3E1 (P280GH), 4E0 (16Mo3), 12E0 (1.4541), 13E0 (1.4404, 316L) and 15E0 (1.4571), PN 10 to PN 63 (PN 16 to PN 100 for 13E0). Values are interpolated linearly between tabulated temperatures; with a design pressure the lowest adequate PN is named.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "material_group",
+          "description": "EN 1092-1 material group: 3e0 (P245GH, P250GH), 3e1 (P280GH), 4e0 (16Mo3), 12e0 (1.4541, 1.4550), 13e0 (1.4404, 1.4435, 316L) or 15e0 (1.4571, 1.4580).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "3e0",
+            "3e1",
+            "4e0",
+            "12e0",
+            "13e0",
+            "15e0"
+          ]
+        },
+        {
+          "name": "temperature",
+          "description": "Design temperature of the flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "pn",
+          "description": "PN designation. Optional if a design pressure is given.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "10",
+            "16",
+            "25",
+            "40",
+            "63",
+            "100"
+          ]
+        },
+        {
+          "name": "design_pressure",
+          "description": "Design gauge pressure, to compare with the rating and to find the lowest adequate PN. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "bar"
+          },
+          "symbol_latex": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rated_pressure",
+          "description": "Allowable gauge pressure of the flange at the temperature.",
+          "unit": "bar",
+          "symbol": "PS",
+          "symbol_latex": "\\mathrm{PS}"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Design pressure over rated pressure.",
+          "unit": "1"
+        },
+        {
+          "name": "lowest_adequate_pn",
+          "description": "Lowest tabulated PN rated for the design pressure.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "PS(T) = PS_0 + (PS_1 − PS_0)·(T − T_0)/(T_1 − T_0)",
+          "latex": "PS(T) = PS_0 + (PS_1 - PS_0)\\,\\frac{T - T_0}{T_1 - T_0}"
+        }
+      ],
+      "assumptions": [
+        "Linear interpolation between tabulated temperatures, as the standard intends; the room temperature value applies from −10 °C to 50 °C.",
+        "The values are those for the smaller wall thickness range of the flange material; thick flanges of large sizes can have lower allowable pressures."
+      ],
+      "limitations": [
+        "Six material groups only; PN 2.5, PN 6 and PN 160 and above are not tabulated, and PN 100 only for 13E0.",
+        "Use below −10 °C is subject to the conditions of the standard and is refused here.",
+        "Flange rating only: the gasket, bolting and the connected valve or equipment can limit the joint further.",
+        "Follows the 2013 edition as reproduced by manufacturers; check against the edition in force."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1092-1, Flanges and their joints - Circular flanges for pipes, valves, fittings and accessories, PN designated - Part 1: Steel flanges: pressure-temperature ratings, as reproduced in the Bosch Industriekessel planning guide (boiler-planning.com, 'Pipework'), which cites EN 1092-1:2013-04 Tables G.2.2, G.3.2 and G.4.1, and in Siemens manual 47574-EN for material group 13E0",
+          "license_status": "method_cited",
+          "url": "https://www.boiler-planning.com/tools/steam-systems/pipework.html",
+          "note": "Groups 3E0, 3E1, 4E0, 12E0 and 15E0 for PN 10 to PN 63 were read from the Bosch planning guide on 2026-12-16; group 13E0 (316L) for PN 16 to PN 100 from the Siemens manual on 2026-12-15. Checks made: within each group every PN row is in proportion to PN to within rounding; the 15E0 rows for PN 10 to PN 40 agree digit for digit from 150 to 550 °C with the 1.4571 table in SAMSON data sheet T 8000-2. The carbon steel groups 3E0 and 3E1 and group 4E0 rest on the one reproduction plus the proportionality check. The standard itself was not read."
+        }
+      ],
+      "related": [
+        "mechanical/P-113",
+        "mechanical/P-117",
+        "mechanical/P-119"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 1,
+          "published": 3,
+          "reject": 4
+        },
+        "file": "validation/mechanical/P-115.yaml"
+      },
+      "name_zh": "法兰压力-温度额定值（EN 1092-1，PN 系列）",
+      "keywords": [
+        "EN 1092-1 pressure temperature rating",
+        "PN flange rating",
+        "PN 16 flange temperature derating",
+        "PN 40 flange allowable pressure",
+        "P250GH flange rating",
+        "1.4571 flange rating",
+        "material group 3E0",
+        "法兰压力温度额定值",
+        "PN 法兰",
+        "欧标法兰压力等级"
+      ],
+      "group": "pipe-data",
+      "slug": "p-115-en-flange-rating",
+      "guidance": "Use this to check a PN designated steel flange against design pressure and temperature, or to find the lowest PN that is adequate, for the common carbon steel, 16Mo3 and austenitic stainless material groups of EN 1092-1. For ASME class flanges use mechanical/P-113.",
+      "updated": "2026-12-16T00:10:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 144,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/144"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-115-V3"
+    },
+    {
       "id": "mechanical/P-117",
       "name": "Valve pressure-temperature rating (ASME B16.34 standard class)",
       "version": "1.0.0",
@@ -17372,7 +17530,7 @@
       "group": "pipe-data",
       "slug": "p-117-valve-pressure-rating",
       "guidance": "Use this to check a valve class against design pressure and temperature, or to find the lowest standard class that is adequate, for carbon steel, 2¼Cr-1Mo, 304 and 316 stainless bodies. It is the body rating; the seat, packing and trim of the actual valve can limit it further.",
-      "updated": "2026-12-16T00:01:13+00:00",
+      "updated": "2026-12-16T00:07:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -17561,7 +17719,7 @@
       "group": "pipe-data",
       "slug": "p-119-flange-bolt-dimensions",
       "guidance": "Use this to look up the outside diameter, bolt circle, number and size of bolts and bolt hole of an ASME B16.5 flange, for layout, bolt load and gasket calculations. Give the class and the nominal size.",
-      "updated": "2026-12-16T00:01:13+00:00",
+      "updated": "2026-12-16T00:07:00+00:00",
       "changes": [
         {
           "version": "1.0.0",

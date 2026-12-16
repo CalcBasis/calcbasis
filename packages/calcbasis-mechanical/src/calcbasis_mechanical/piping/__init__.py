@@ -13,6 +13,7 @@ from . import (  # noqa: F401
     p111_thermal_expansion_data,
     p112_line_pipe_grades,
     p113_flange_ratings,
+    p115_en_flange_ratings,
     p117_valve_ratings,
     p119_flange_dimensions,
     p120_copper_tube_gauges,
