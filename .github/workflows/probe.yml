@@ -34,3 +34,16 @@ jobs:
           set -o pipefail
           node scripts/measure.mjs "$URL" | tee -a "$GITHUB_STEP_SUMMARY"
           node scripts/mcp_smoke.mjs "$URL"
+      - uses: astral-sh/setup-uv@v6
+        if: always()
+        with:
+          enable-cache: true
+      - name: Official MCP Python client, and plain HTTP clients by User-Agent
+        if: always()
+        env:
+          TARGET: ${{ inputs.environment }}
+        run: |
+          if [ "$TARGET" = "production" ]; then URL=https://mcp.calcbasis.com; else URL=https://staging-mcp.calcbasis.com; fi
+          uv sync --locked
+          set -o pipefail
+          uv run python scripts/official_client_check.py "$URL/mcp" | tee -a "$GITHUB_STEP_SUMMARY"

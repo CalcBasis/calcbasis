@@ -9,7 +9,7 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import { createMcpHandler } from "agents/mcp/server";
 import { z } from "zod";
-import { type LimitsEnv, admit, describeLimits } from "./limits";
+import { type LimitsEnv, admit, describeLimits, tooManyRequests } from "./limits";
 import { MAX_CONTACT, type ReportEnv, fileReport, reportLimited } from "./report";
 import { type UsageEnv, recordCall } from "./usage";
 
@@ -330,6 +330,8 @@ export default {
 		const url = new URL(request.url);
 
 		if (url.pathname === "/mcp") {
+			const refused = await tooManyRequests(env, request);
+			if (refused) return refused;
 			const handler = createMcpHandler(() => createServer(env, request, ctx), { route: "/mcp" });
 			return handler(request, env, ctx);
 		}

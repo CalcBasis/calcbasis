@@ -13,6 +13,7 @@ The beta has no sign-in, so callers are told apart by network address (`workers/
 | Tool calls of any kind per address per day | 1000 | 5000 | `DAILY_CALLS_PER_ADDRESS` |
 | Tool calls per day, all callers together | 50 000 | 50 000 | `DAILY_CALLS_TOTAL` |
 | Tool calls per address per minute (approximate) | 120 | 120 | `CALL_LIMITER` binding (and `CALLS_PER_MINUTE` in `limits.ts`) |
+| Requests of any kind to `/mcp` per address per minute (approximate) | 300 | 300 | `REQUEST_LIMITER` binding; answered with HTTP 429 |
 | Problem reports | 3 a minute per address, 40 a day in total | same | `REPORT_LIMITER`, `workers/gateway/src/report.ts` |
 
 - A day is a UTC day. IPv6 callers are counted by /64.
@@ -29,8 +30,10 @@ The beta has no sign-in, so callers are told apart by network address (`workers/
 What the ceiling means for cost: 50 000 calls a day is about 1.5 million a month, each one invocation of
 the gateway, one of the engine and two Durable Object requests. That stays inside what the Workers Paid
 plan includes (10 million requests and 30 million CPU-milliseconds a month, at about 5 ms a call).
-Requests that are not tool calls (`initialize`, `tools/list`, `GET /`) never reach the engine and are not
-counted; a rate limiting rule on the zone is the place to cap those (see the checklist below).
+Requests that are not tool calls (`initialize`, `tools/list`) never reach the engine; they are capped per
+address by `REQUEST_LIMITER`. A refused request still counts as one invocation of the gateway (about
+$0.30 per million beyond the included 10 million a month). Only a rate limiting rule on the zone would
+stop requests before they are billed; Cloudflare's DDoS protection applies in any case.
 
 ## What is recorded
 
