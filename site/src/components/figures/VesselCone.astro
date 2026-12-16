@@ -1,0 +1,26 @@
+---
+/** Section along the axis of a conical transition between two cylindrical shells.
+ *  Slots: D (inside diameter at the large end), Do (outside diameter at the large end), alpha (half apex angle), t (thickness), P (pressure). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 264" role="img" aria-label="Section along the axis of a conical shell joining a large cylinder to a small one, with the diameter at the large end, the half apex angle and the wall thickness marked.">
+  <Defs />
+  <g fill="url(#hatch)" stroke="#14232b" stroke-width="1.5">
+    <path d="M60 32 L150 32 L320 87 L400 87 L400 95 L320 95 L150 40 L60 40 Z" />
+    <path d="M60 228 L150 228 L320 173 L400 173 L400 165 L320 165 L150 220 L60 220 Z" />
+  </g>
+  <line x1="44" y1="130" x2="416" y2="130" stroke="#56666e" stroke-width="1" stroke-dasharray="14 4 2 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.D && <line x1="140" y1="42" x2="140" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.Do && <><line x1="60" y1="32" x2="30" y2="32" /><line x1="60" y1="228" x2="30" y2="228" /><line x1="38" y1="34" x2="38" y2="226" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.alpha && <><line x1="235" y1="67.5" x2="318" y2="67.5" stroke-dasharray="3 3" /><path d="M295 67.5 A60 60 0 0 1 292.1 86" marker-end="url(#ah)" /></>}
+    {l.t && <><line x1="206.8" y1="27.3" x2="200.3" y2="47.3" marker-end="url(#ah)" /><line x1="190.9" y1="76.4" x2="197.4" y2="56.3" marker-end="url(#ah)" /></>}
+  </g>
+  {l.P && <g stroke="#b93a0a" stroke-width="2.5" fill="none"><line x1="96" y1="92" x2="96" y2="48" marker-end="url(#af)" /><line x1="96" y1="168" x2="96" y2="212" marker-end="url(#af)" /></g>}
+  <g class="sym"><Sym s={l.D} x={148} y={186} /><Sym s={l.Do} x={10} y={122} /><Sym s={l.alpha} x={324} y={72} /><Sym s={l.t} x={212} y={24} /></g>
+  <g class="sym load"><Sym s={l.P} x={104} y={74} /></g>
+  <g class="note"><text x="100" y="254" text-anchor="middle">large end</text><text x="235" y="254" text-anchor="middle">cone</text><text x="360" y="254" text-anchor="middle">small end</text></g>
+</svg>

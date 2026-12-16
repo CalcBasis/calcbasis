@@ -102,6 +102,7 @@ def test_schema_2_fields_for_the_website():
         "pipe-supports",
         "insulation",
         "pressure-relief",
+        "vessel-shells",
     }
     entries = {e["id"]: e for e in built["calculations"]}
     slugs = [e["slug"] for e in entries.values()]
@@ -464,6 +465,14 @@ def test_published_slugs_never_change():
         "mechanical/P-306": "p-306-diameter-for-pressure-drop",
         "mechanical/P-307": "p-307-hazen-williams",
         "mechanical/P-320": "p-320-line-pressure-drop",
+        "mechanical/V-2001": "v-2001-membrane-stress-shells",
+        "mechanical/V-2002": "v-2002-asme-cylinder-thickness",
+        "mechanical/V-2003": "v-2003-asme-sphere-thickness",
+        "mechanical/V-2004": "v-2004-asme-thick-shells",
+        "mechanical/V-2101": "v-2101-ellipsoidal-head-thickness",
+        "mechanical/V-2102": "v-2102-torispherical-head-thickness",
+        "mechanical/V-2103": "v-2103-hemispherical-head-thickness",
+        "mechanical/V-2201": "v-2201-conical-shell-thickness",
     }
     slugs = {e["id"]: e["slug"] for e in _catalog()["calculations"]}
     for calc_id, slug in frozen.items():

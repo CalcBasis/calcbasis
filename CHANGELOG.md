@@ -76,6 +76,14 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/P-720` 1.0.0 · added · First release.
 - `mechanical/P-721` 1.0.0 · added · First release.
 - `mechanical/P-806` 1.1.0 · change · When no thickness pays for itself, economic_thickness is 0 and the costs are those of the bare pipe. Reason: The search stopped at its lower end of 0.1 mm and returned the cost of a cladding around that film of insulation, with a warning that the pipe would be left bare. Effect on results: Only with the warning insulation_not_economic: economic_thickness 0 instead of 0.1 mm, annual costs, heat loss and surface temperature of the bare pipe. Reported by A test of the hosted service by an AI agent.
+- `mechanical/V-2001` 1.0.0 · added · First release.
+- `mechanical/V-2002` 1.0.0 · added · First release.
+- `mechanical/V-2003` 1.0.0 · added · First release.
+- `mechanical/V-2004` 1.0.0 · added · First release.
+- `mechanical/V-2101` 1.0.0 · added · First release.
+- `mechanical/V-2102` 1.0.0 · added · First release.
+- `mechanical/V-2103` 1.0.0 · added · First release.
+- `mechanical/V-2201` 1.0.0 · added · First release.
 - `mechanical/W-04` 1.1.0 · change · New warning compressive_normal_stress when σ⊥ is compressive and the normal stress condition governs. Reason: EN 1993-1-8 writes the second condition as σ⊥ ≤ 0.9·f_u/γ_M2 without an absolute value. The calculation applies it to |σ⊥|, which is the safe reading but can report a weld in pure compression as failing; the warning says so and points to utilization_equivalent. Effect on results: No numerical result changes; one warning is added. Reported by A test of the hosted service by an AI agent.
 - `mechanical/W-101` 1.1.0 · change · New warning root_gap_unusually_wide when the root gap exceeds the plate thickness (and 10 mm). Reason: A root gap of five times the plate thickness was accepted without comment. Effect on results: No numerical result changes; one warning is added. Reported by A test of the hosted service by an AI agent.
 - `mechanical/W-27` 1.1.0 · change · New warning compressive_normal_stress when σ⊥ is compressive and the normal stress condition governs. Reason: EN 1993-1-8 writes the second condition as σ⊥ ≤ 0.9·f_u/γ_M2 without an absolute value. The calculation applies it to |σ⊥|, which is the safe reading but can report a weld in pure compression as failing; the warning says so and points to utilization_equivalent. Effect on results: No numerical result changes; one warning is added. Reported by AI agent via report_issue. ([#190](https://github.com/CalcBasis/calcbasis/issues/190))

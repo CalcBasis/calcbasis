@@ -9,7 +9,8 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'hex-fastener' | 'head-marking' | 'thread-engagement' | 'interaction' | 'block-shear' | 'bolt-group' | 't-stub' | 'bolt-circle' | 'end-plate' | 'power-screw' | 'pipe-section' | 'pipe-run' | 'pipe-transition'
   | 'eccentric-joint' | 'gasket-flange' | 'pipe-bend' | 'pipe-blank' | 'moody-chart'
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
-  | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve';
+  | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
+  | 'vessel-head' | 'vessel-cone';
 export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
 
 const SN = 'The resistance curve of a welded detail on logarithmic axes. ';
@@ -769,5 +770,45 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'relief-valve', title: 'Relief valve on a vessel',
     labels: { P1: 'P_1', W: 'W', A: 'A' },
     caption: 'The required flow area follows from the flow to be relieved and the relieving pressure at the valve inlet.',
+  },
+  'mechanical/V-2001': {
+    figure: 'pipe-section', title: 'Cross section of a thin shell',
+    labels: { t: 't' },
+    caption: 'Section across a cylinder or through the centre of a sphere. In a thin shell the wall is small against the radius and the stress is taken as uniform through it.',
+  },
+  'mechanical/V-2002': {
+    figure: 'pipe-section', title: 'Cross section of the shell',
+    labels: { D: 'D_o', d: 'D', t: 't' },
+    caption: 'Give either the inside or the outside diameter. With the inside diameter the radius in the formula is taken in the corroded condition.',
+  },
+  'mechanical/V-2003': {
+    figure: 'pipe-section', title: 'Section through the centre of the sphere',
+    labels: { D: 'D_o', d: 'D', t: 't' },
+    caption: 'Give either the inside or the outside diameter. With the inside diameter the radius in the formula is taken in the corroded condition.',
+  },
+  'mechanical/V-2004': {
+    figure: 'pipe-section', title: 'Cross section of a thick shell',
+    labels: { D: 'D_o', d: 'D', t: 't' },
+    caption: 'In a thick shell the stress is highest at the bore and falls towards the outside, so the wall is sized from the ratio of the outside to the inside radius.',
+  },
+  'mechanical/V-2101': {
+    figure: 'vessel-head', title: 'Ellipsoidal head on a shell',
+    labels: { D: 'D', Do: 'D_o', h: 'h', t: 't', P: 'P' },
+    caption: 'Section along the vessel axis. The depth h is measured from the tangent line to the crown, without the straight flange; the standard 2:1 head has h equal to a quarter of the diameter.',
+  },
+  'mechanical/V-2102': {
+    figure: 'vessel-head', title: 'Torispherical head on a shell',
+    labels: { L: 'L', r: 'r', Do: 'D_o', t: 't', P: 'P' },
+    caption: 'Section along the vessel axis. The head is a spherical crown of radius L joined to the shell by a knuckle of radius r; both are inside radii. The sharper the knuckle, the higher the stress in it.',
+  },
+  'mechanical/V-2103': {
+    figure: 'vessel-head', title: 'Hemispherical head on a shell',
+    labels: { D: 'D', Do: 'D_o', t: 't', P: 'P' },
+    caption: 'Section along the vessel axis. The head is half a sphere of the shell diameter and needs about half the shell thickness; the drawing shows equal thicknesses for simplicity.',
+  },
+  'mechanical/V-2201': {
+    figure: 'vessel-cone', title: 'Conical section between two shells',
+    labels: { D: 'D', Do: 'D_o', alpha: 'α', t: 't', P: 'P' },
+    caption: 'Section along the vessel axis. The thickness is found at the large end, where the cone is widest; α is half the apex angle, measured from the axis.',
   },
 };

@@ -12,6 +12,8 @@ LaTeX here must render in KaTeX (CI runs scripts/check_katex.mjs over catalog.js
 
 from __future__ import annotations
 
+from .presentation_vessels import VESSEL_GROUPS, VESSELS
+
 GROUPS = {
     "bolted-joints": {
         "name": "Threads and bolted joints",
@@ -5339,6 +5341,8 @@ PIPING = {
 }
 
 CALCULATIONS.update(PIPING)
+GROUPS.update(VESSEL_GROUPS)
+CALCULATIONS.update(VESSELS)
 
 for _entry in CALCULATIONS.values():
     _entry["symbols_latex"] = SYMBOLS
