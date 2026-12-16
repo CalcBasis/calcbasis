@@ -57,6 +57,7 @@ const init = await rpc("initialize", {
 	clientInfo: { name: "calcbasis-smoke", version: "0" },
 });
 check(init.serverInfo?.name === "calcbasis", "initialize", init);
+check(/describe_calculation/.test(init.instructions ?? ""), "initialize gives the model instructions", init);
 
 const tools = (await rpc("tools/list", {})).tools.map((t) => t.name).sort();
 check(
@@ -69,6 +70,14 @@ check(
 
 const ping = await tool("ping");
 check(ping.data.status === "ok", "ping reaches the engine through the service binding", ping.data);
+check(ping.data.limits?.calculations_per_address_per_day > 0, "ping states the limits of the public beta", ping.data);
+
+const listed = (await rpc("tools/list", {})).tools;
+check(
+	listed.every((t) => typeof t.annotations?.readOnlyHint === "boolean" && Boolean(t.title)),
+	"every tool has a title and says whether it only reads",
+	listed.map((t) => [t.name, t.annotations]),
+);
 
 if (!mock) {
 	const search = await tool("search_calculations", { query: "thread stress area" });

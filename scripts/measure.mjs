@@ -4,11 +4,18 @@
  *
  *   node scripts/measure.mjs https://staging-mcp.calcbasis.com [requests]
  *
+ * Measures the first request (a cold start, if the Workers were idle), then sequential requests, then
+ * bursts of simultaneous requests. It runs about 60 calculations, which fits the daily allowance of
+ * one address on production (100) once, not twice.
+ *
  * Prints a Markdown table. Wall-clock times are measured from the client, so they include the
  * network. CPU time per invocation has to be read from Cloudflare (Workers Logs / observability).
  */
 const base = (process.argv[2] ?? "http://127.0.0.1:8787").replace(/\/$/, "");
-const count = Number(process.argv[3] ?? 40);
+const count = Number(process.argv[3] ?? 20);
+// Concurrent part: ROUNDS bursts of PARALLEL simultaneous requests.
+const PARALLEL = 10;
+const ROUNDS = 4;
 
 const body = JSON.stringify({
 	jsonrpc: "2.0",
@@ -39,11 +46,8 @@ async function timed(fn) {
 
 const quantile = (sorted, q) => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))];
 
-const first = await timed(() => fetch(`${base}/healthz`));
-const runs = [];
-let failures = 0;
-for (let i = 0; i < count; i++) {
-	const result = await timed(() =>
+const call = () =>
+	timed(() =>
 		fetch(`${base}/mcp`, {
 			method: "POST",
 			headers: {
@@ -54,10 +58,25 @@ for (let i = 0; i < count; i++) {
 			body,
 		}),
 	);
+
+const first = await timed(() => fetch(`${base}/healthz`));
+const runs = [];
+let failures = 0;
+for (let i = 0; i < count; i++) {
+	const result = await call();
 	if (result.status !== 200) failures++;
 	runs.push(result.ms);
 }
 runs.sort((a, b) => a - b);
+
+const parallel = [];
+for (let round = 0; round < ROUNDS; round++) {
+	for (const result of await Promise.all(Array.from({ length: PARALLEL }, call))) {
+		if (result.status !== 200) failures++;
+		parallel.push(result.ms);
+	}
+}
+parallel.sort((a, b) => a - b);
 
 console.log(`### Latency against ${base}\n`);
 console.log("| Measurement | Value |");
@@ -66,5 +85,8 @@ console.log(`| First request (/healthz, includes any cold start) | ${first.ms.to
 console.log(`| run_calculation over MCP, ${count} sequential requests, p50 | ${quantile(runs, 0.5).toFixed(1)} ms |`);
 console.log(`| run_calculation over MCP, p95 | ${quantile(runs, 0.95).toFixed(1)} ms |`);
 console.log(`| run_calculation over MCP, max | ${runs.at(-1).toFixed(1)} ms |`);
+console.log(`| ${PARALLEL} simultaneous requests, ${ROUNDS} bursts, p50 | ${quantile(parallel, 0.5).toFixed(1)} ms |`);
+console.log(`| ${PARALLEL} simultaneous requests, p95 | ${quantile(parallel, 0.95).toFixed(1)} ms |`);
+console.log(`| ${PARALLEL} simultaneous requests, max | ${parallel.at(-1).toFixed(1)} ms |`);
 console.log(`| Failed requests | ${failures} |`);
 if (failures) process.exitCode = 1;

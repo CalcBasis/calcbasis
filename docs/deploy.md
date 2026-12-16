@@ -49,6 +49,9 @@ Never put the token in an issue, a chat or a file in the repository.
    custom domain on the first deployment.
 4. Runs the MCP smoke test against the deployed URL and writes latency numbers to the run summary.
 
+The limits of the public beta, the usage statistics and what to do in an incident are in
+[operations.md](operations.md).
+
 ## Connecting a client
 
 ```bash

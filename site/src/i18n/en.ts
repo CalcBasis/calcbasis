@@ -5,13 +5,18 @@ export default {
     description:
       'CalcBasis is an open-source engineering calculation engine with an MCP server. Results carry units, validity checks and cited sources. Early development.',
   },
-  nav: { calculations: 'Calculations', search: 'Search calculations', searchShort: 'Search', checks: 'Checks', errata: 'Errata', changelog: 'Changelog', notes: 'Notes', about: 'About', github: 'GitHub' },
+  nav: { calculations: 'Calculations', search: 'Search calculations', searchShort: 'Search', checks: 'Checks', connect: 'Connect', errata: 'Errata', changelog: 'Changelog', notes: 'Notes', about: 'About', github: 'GitHub' },
   hero: {
     status: 'Status: early development · no release yet',
     title: 'Engineering calculations an AI agent can show its work for.',
     lead: 'CalcBasis is an open-source calculation engine with an MCP server. Agents call a checked method instead of guessing a formula, and get back units, a cited source, and a validity check.',
     primary: 'Follow on GitHub',
     secondary: 'How results are checked',
+    // Used instead once the public MCP endpoint is open (MCP_LIVE in site.config.ts).
+    live: {
+      status: 'Status: public beta · free, no sign-in · calculations may still change',
+      primary: 'Connect your agent',
+    },
   },
   sheet: {
     methodLabel: 'Method',
@@ -61,6 +66,11 @@ export default {
       'You use CalcBasis through MCP, from the AI agent you already work with. There is no calculator to click through here. This site is where people read what each method does, where it applies, and where it comes from.',
       'A hosted MCP endpoint is planned. It is not live yet.',
     ],
+    bodyLive: [
+      'You use CalcBasis through MCP, from the AI agent you already work with. There is no calculator to click through here. This site is where people read what each method does, where it applies, and where it comes from.',
+      'The hosted MCP endpoint is in public beta: free, with no sign-in and a daily allowance per network address.',
+    ],
+    connect: 'How to connect an agent',
   },
   open: {
     title: 'Open core',
@@ -75,6 +85,11 @@ export default {
     title: 'No release yet.',
     text: 'The packages on PyPI and npm are name placeholders. The engine runs from source today. Star or watch the repository to see the first release.',
     button: 'Watch on GitHub',
+    live: {
+      title: 'The public beta is open.',
+      text: 'Add one address to your AI agent and it can search, describe and run every calculation on this site. Free during the beta, no sign-in.',
+      button: 'Connect your agent',
+    },
   },
   footer: {
     line: 'CalcBasis · AGPL-3.0',
