@@ -9164,6 +9164,447 @@
       ]
     },
     {
+      "id": "mechanical/P-216",
+      "name": "Branch reinforcement by the pressure area method",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Checks a right-angle branch opening in a pipe under internal pressure by balancing the pressure on the cut bore area against the metal of main pipe, branch and pad within their reinforcing lengths. Gives the pressure the opening can carry, the utilisation at the design pressure, the areas and lengths used, and the metal that is missing when the opening is too weak.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pressure",
+          "description": "Design pressure (internal, gauge).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Analysis thickness of the main pipe: nominal thickness less corrosion allowance and manufacturing tolerance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e_{s}"
+        },
+        {
+          "name": "branch_outside_diameter",
+          "description": "Outside diameter of the branch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "branch_wall_thickness",
+          "description": "Analysis thickness of the branch, less allowances.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e_{b}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Design stress of the main pipe at design temperature, already multiplied by the weld joint coefficient if a longitudinal weld passes through the reinforcing zone. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_s",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{s}"
+        },
+        {
+          "name": "branch_allowable_stress",
+          "description": "Design stress of the branch. Optional: taken as that of the main pipe when left out; a higher value is counted at the main pipe value.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{b}"
+        },
+        {
+          "name": "pad_width",
+          "description": "Width of the reinforcing pad, from the branch outside wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_pl",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{\\mathrm{pl}}"
+        },
+        {
+          "name": "pad_thickness",
+          "description": "Thickness of the reinforcing pad.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_pl",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e_{\\mathrm{pl}}"
+        },
+        {
+          "name": "pad_allowable_stress",
+          "description": "Design stress of the pad. Optional: as for the branch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_pl",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{pl}}"
+        },
+        {
+          "name": "available_main_length",
+          "description": "Length of main pipe available on the checked side, from the branch outside wall to the next opening's reinforcing zone, weld to a thicker or thinner part, or end. Optional: limits l_s.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_s,av",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{s,av}"
+        },
+        {
+          "name": "available_branch_length",
+          "description": "Straight length of branch at this thickness above the main pipe surface. Optional: limits l_b.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_b,av",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{b,av}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "max_pressure",
+          "description": "Pressure the opening can carry.",
+          "unit": "MPa",
+          "symbol": "p_max",
+          "symbol_latex": "p_{\\max}"
+        },
+        {
+          "name": "utilisation",
+          "description": "p/p_max; above 1 the reinforcement is insufficient.",
+          "unit": "1"
+        },
+        {
+          "name": "required_extra_area",
+          "description": "Metal area at f_s missing on each side of the branch; 0 when the opening is adequate.",
+          "unit": "mm**2",
+          "symbol": "ΔA_f",
+          "symbol_latex": "\\Delta A_f"
+        },
+        {
+          "name": "reinforcement_margin",
+          "description": "Σ(f − p/2)·A_f − p·A_p; negative when insufficient.",
+          "unit": "N"
+        },
+        {
+          "name": "opening_efficiency",
+          "description": "p_max over the pressure of the plain main pipe, 2·f_s·e_s/(D_i + e_s).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "pressure_area",
+          "description": "Pressure-loaded area of the half section.",
+          "unit": "mm**2",
+          "symbol": "A_p",
+          "symbol_latex": "A_{p}"
+        },
+        {
+          "name": "main_metal_area",
+          "description": "l_s·e_s.",
+          "unit": "mm**2",
+          "symbol": "A_fs",
+          "symbol_latex": "A_{\\mathrm{fs}}"
+        },
+        {
+          "name": "branch_metal_area",
+          "description": "(l_b + e_s)·e_b.",
+          "unit": "mm**2",
+          "symbol": "A_fb",
+          "symbol_latex": "A_{\\mathrm{fb}}"
+        },
+        {
+          "name": "pad_metal_area",
+          "description": "Counted pad width times counted thickness.",
+          "unit": "mm**2",
+          "symbol": "A_fpl",
+          "symbol_latex": "A_{\\mathrm{fpl}}"
+        },
+        {
+          "name": "main_reinforcing_length",
+          "description": "Counted length of main pipe.",
+          "unit": "mm",
+          "symbol": "l_s",
+          "symbol_latex": "l_{s}"
+        },
+        {
+          "name": "branch_reinforcing_length",
+          "description": "Counted length of branch.",
+          "unit": "mm",
+          "symbol": "l_b",
+          "symbol_latex": "l_{b}"
+        },
+        {
+          "name": "plain_pipe_pressure",
+          "description": "2·f_s·e_s/(D_i + e_s).",
+          "unit": "MPa"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "l_s = √((D − e_s)·e_s), l_b = √((d_o − e_b)·e_b), each limited to the available length",
+          "latex": "l_s = \\sqrt{(D - e_s)\\, e_s}, \\quad l_b = \\sqrt{(d_o - e_b)\\, e_b}, \\quad \\text{each limited to the available length}"
+        },
+        {
+          "text": "A_p = (D_i/2)·(l_s + d_o/2) + (d_i/2)·(l_b + e_s), D_i = D − 2·e_s, d_i = d_o − 2·e_b",
+          "latex": "A_p = \\frac{D_i}{2}\\left(l_s + \\frac{d_o}{2}\\right) + \\frac{d_i}{2}\\,(l_b + e_s), \\quad D_i = D - 2 e_s, \\quad d_i = d_o - 2 e_b"
+        },
+        {
+          "text": "A_fs = l_s·e_s, A_fb = (l_b + e_s)·e_b, A_fpl = min(l_pl, l_s)·min(e_pl, e_s)",
+          "latex": "A_{fs} = l_s e_s, \\quad A_{fb} = (l_b + e_s)\\, e_b, \\quad A_{fpl} = \\min(l_{pl}, l_s) \\min(e_{pl}, e_s)"
+        },
+        {
+          "text": "(f_s − p/2)·A_fs + (min(f_b, f_s) − p/2)·A_fb + (min(f_pl, f_s) − p/2)·A_fpl ≥ p·A_p",
+          "latex": "\\left(f_s - \\frac{p}{2}\\right) A_{fs} + \\left(\\min(f_b, f_s) - \\frac{p}{2}\\right) A_{fb} + \\left(\\min(f_{pl}, f_s) - \\frac{p}{2}\\right) A_{fpl} \\ge p A_p"
+        },
+        {
+          "text": "p_max = (f_s·A_fs + f_b·A_fb + f_pl·A_fpl)/(A_p + (A_fs + A_fb + A_fpl)/2)",
+          "latex": "p_{max} = \\frac{f_s A_{fs} + f_b A_{fb} + f_{pl} A_{fpl}}{A_p + (A_{fs} + A_{fb} + A_{fpl})/2}"
+        }
+      ],
+      "assumptions": [
+        "Branch axis at a right angle to the main pipe axis and through it; circular opening.",
+        "The governing section is the longitudinal section of the main pipe; curvature of the main pipe within the section is neglected when the areas are measured.",
+        "Branch welded to the main pipe with full-strength welds; a pad is in full contact and fully welded. The branch wall through the thickness of the main pipe is counted (set-in or set-on with full penetration).",
+        "Internal pressure only, static, below the creep range."
+      ],
+      "limitations": [
+        "The reinforcing lengths and counting rules are restated from memory of EN 13480-3 and were not checked against the standard; its limits on diameter and thickness ratios are not applied.",
+        "Not for oblique or offset branches, extruded outlets, forged fittings rated by proof test, neighbouring openings whose reinforcing zones overlap, or openings in bends and reducers.",
+        "External loads on the branch (moments from piping flexibility) are not covered: see the stress intensification calculations.",
+        "No published worked example is included: the cases are hand calculations and the plain pipe limit."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Force balance on the longitudinal section through a branch opening (pressure area method)",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Cut the main pipe along the plane that contains both axes. The pressure acting on the cut bore area A_p must be carried by the cut metal area A_f at a mean stress that, with the Tresca criterion and a radial stress of −p/2 averaged through the wall, may reach f − p/2. Far from any opening this reduces to the mean diameter formula p = 2·f·e/(D_i + e), which the verification cases use as a check."
+        },
+        {
+          "title": "EN 13480-3, Metallic industrial piping, Part 3: Design and calculation, clause 8 (openings and branch connections); GB/T 20801.3, Pressure piping code, industrial piping, Part 3: Design and calculation",
+          "license_status": "method_cited",
+          "publisher": "CEN; SAC",
+          "note": "Method cited. The reinforcing lengths l_s = √((D_o − e_s)·e_s) and l_b = √((d_o − e_b)·e_b), the rule that a branch or pad of stronger material is counted at the strength of the main pipe, and the limits on the counted pad are restated from memory of the standard; the text was not read against its current edition. The standard's limits on diameter ratio and thickness ratio, its rules for oblique branches, neighbouring openings and openings near discontinuities are not implemented. Check the result against the standard before using it as a code calculation."
+        }
+      ],
+      "related": [
+        "mechanical/P-214",
+        "mechanical/P-201",
+        "mechanical/P-607",
+        "mechanical/W-900"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "pressure area method",
+        "branch reinforcement",
+        "opening reinforcement",
+        "EN 13480-3 branch",
+        "reinforcing pad",
+        "nozzle opening pipe",
+        "压力面积法",
+        "支管补强",
+        "开孔补强",
+        "补强圈"
+      ],
+      "group": "pressure-design",
+      "slug": "p-216-pressure-area-branch-reinforcement",
+      "guidance": "Use this to check a fabricated right-angle branch the European way: instead of replacing the removed area as mechanical/P-214 does, it balances pressure against metal in the cut section, and tells you how much metal is missing. It is part of the hosted service.",
+      "updated": "2026-12-16T00:23:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "363bc014db54a106",
+      "featured_case": "P-216-V1",
+      "featured_cases": [
+        {
+          "id": "P-216-V1",
+          "title": "DN 150 branch in a 508 × 10 mm pipe at 4 MPa, no pad, reinforcement insufficient",
+          "kind": "hand_calculation",
+          "source": "Hand calculation. l_s = √((508 − 10) × 10) = 70.5691 mm, l_b = √((168.3 − 7) × 7) = 33.6021 mm, D_i = 488 mm, d_i = 154.3 mm. A_p = 244 × (70.5691 + 84.15) + 77.15 × (33.6021 + 10) = 37751.46 + 3363.90 = 41115.36 mm². A_fs = 705.691 mm², A_fb = 43.6021 × 7 = 305.215 mm². p_max = 130 × 1010.906/(41115.36 + 505.453) = 131417.7/41620.82 = 3.15750 MPa. At 4 MPa the margin is (130 − 2) × 1010.906 − 4 × 41115.36 = −35065.5 N, and the missing area 35065.5/128 = 273.949 mm². The plain pipe carries 2 × 130 × 10/498 = 5.22088 MPa, so the opening is at 60.48 % of it.",
+          "inputs": {
+            "pressure": {
+              "value": 4,
+              "unit": "MPa"
+            },
+            "outside_diameter": {
+              "value": 508,
+              "unit": "mm"
+            },
+            "wall_thickness": {
+              "value": 10,
+              "unit": "mm"
+            },
+            "branch_outside_diameter": {
+              "value": 168.3,
+              "unit": "mm"
+            },
+            "branch_wall_thickness": {
+              "value": 7,
+              "unit": "mm"
+            },
+            "allowable_stress": {
+              "value": 130,
+              "unit": "MPa"
+            }
+          },
+          "expect": {
+            "warnings": [
+              "reinforcement_insufficient"
+            ],
+            "results": {
+              "max_pressure": {
+                "value": 3.157500326,
+                "unit": "MPa",
+                "rel_tol": 1e-09
+              },
+              "utilisation": {
+                "value": 1.266824889,
+                "rel_tol": 1e-09
+              },
+              "required_extra_area": {
+                "value": 273.9494165,
+                "unit": "mm**2",
+                "rel_tol": 1e-09
+              },
+              "reinforcement_margin": {
+                "value": -35065.52531,
+                "unit": "N",
+                "rel_tol": 1e-09
+              },
+              "pressure_area": {
+                "value": 41115.3648,
+                "unit": "mm**2",
+                "rel_tol": 1e-09
+              },
+              "main_metal_area": {
+                "value": 705.6911506,
+                "unit": "mm**2",
+                "rel_tol": 1e-09
+              },
+              "branch_metal_area": {
+                "value": 305.2145829,
+                "unit": "mm**2",
+                "rel_tol": 1e-09
+              },
+              "main_reinforcing_length": {
+                "value": 70.56911506,
+                "unit": "mm",
+                "rel_tol": 1e-09
+              },
+              "branch_reinforcing_length": {
+                "value": 33.60208327,
+                "unit": "mm",
+                "rel_tol": 1e-09
+              },
+              "opening_efficiency": {
+                "value": 0.6047827548,
+                "rel_tol": 1e-09
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/P-237",
       "name": "Remaining strength of corroded pipe by the effective area method (RSTRENG)",
       "version": "1.0.0",
@@ -9436,7 +9877,7 @@
       "group": "pressure-design",
       "slug": "p-237-effective-area-corrosion",
       "guidance": "Use this when a corroded area failed the simple B31G check or when you have its depth profile: the effective area method uses the real shape of the metal loss and is less conservative than mechanical/P-236. It is part of the hosted service.",
-      "updated": "2026-12-16T00:02:44+00:00",
+      "updated": "2026-12-16T00:11:12+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -11489,7 +11930,7 @@
       "group": "surge",
       "slug": "p-509-surge-tank-air-vessel",
       "guidance": "Use this to size an open surge tank on a tunnel or penstock, or an air vessel at a pump station: it gives the level or head swings and the gas volume after the flow stops. It treats the liquid as a rigid column; for fast events use mechanical/P-508. It is part of the hosted service.",
-      "updated": "2026-12-16T00:02:44+00:00",
+      "updated": "2026-12-16T00:11:12+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -11549,6 +11990,2161 @@
                 "value": 301.8653929,
                 "unit": "s",
                 "rel_tol": 1e-09
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/P-625",
+      "name": "Piping flexibility and stress analysis with beam elements",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Solves a three-dimensional piping system of straight beam elements between nodes, with anchors and supports that hold chosen directions, for thermal expansion and for weight. Gives the displacement stress range and the sustained stress with their locations, the largest movements, and the loads on every restraint.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "nodes",
+          "description": "The nodes: ends, changes of direction, supports and any point where results are wanted. Their number is the row number, starting at 1. Z is vertical, upward.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "x",
+              "description": "X coordinate.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "x",
+              "unit": "m",
+              "symbol_latex": "x"
+            },
+            {
+              "name": "y",
+              "description": "Y coordinate.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "y",
+              "unit": "m",
+              "symbol_latex": "y"
+            },
+            {
+              "name": "z",
+              "description": "Z coordinate, upward.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "z",
+              "unit": "m",
+              "symbol_latex": "z"
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 40
+        },
+        {
+          "name": "elements",
+          "description": "The straight pipe elements between nodes. Model a bend as one or more short straight elements with the flexibility factor and stress intensification factor of the bend.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "from_node",
+              "description": "Number of the node at one end.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              }
+            },
+            {
+              "name": "to_node",
+              "description": "Number of the node at the other end.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              }
+            },
+            {
+              "name": "outside_diameter",
+              "description": "Outside diameter.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              }
+            },
+            {
+              "name": "wall_thickness",
+              "description": "Wall thickness.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              }
+            },
+            {
+              "name": "weight",
+              "description": "Weight per length of pipe, contents and insulation; 0 to leave weight out.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "N/m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "N/m"
+              }
+            },
+            {
+              "name": "flexibility_factor",
+              "description": "Flexibility factor k of the element in bending: 1 for straight pipe.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100.0,
+                "unit": "1"
+              }
+            },
+            {
+              "name": "stress_intensification",
+              "description": "Stress intensification factor i applied to the bending moments at both ends of the element: 1 for straight pipe.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "hard_max": 20.0,
+                "unit": "1"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 60
+        },
+        {
+          "name": "restraints",
+          "description": "Anchors and supports. An anchor holds all six directions; a resting support holds tz; a guide holds the two directions across the pipe. Directions are the global axes.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "node",
+              "description": "Number of the node.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              }
+            },
+            {
+              "name": "tx",
+              "description": "1 if movement along X is held, 0 if free.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              }
+            },
+            {
+              "name": "ty",
+              "description": "1 if movement along Y is held, 0 if free.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              }
+            },
+            {
+              "name": "tz",
+              "description": "1 if movement along Z is held, 0 if free.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              }
+            },
+            {
+              "name": "rx",
+              "description": "1 if rotation about X is held, 0 if free.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              }
+            },
+            {
+              "name": "ry",
+              "description": "1 if rotation about Y is held, 0 if free.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              }
+            },
+            {
+              "name": "rz",
+              "description": "1 if rotation about Z is held, 0 if free.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 40
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus of the pipe material. No default; codes use the value at installation temperature for the stress range.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio, for the shear modulus in torsion.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "steel",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "expansion_coefficient",
+          "description": "Mean linear thermal expansion coefficient between installation and operating temperature. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "1/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/K"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "temperature_change",
+          "description": "Operating temperature less installation temperature; negative for cold lines.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ΔT",
+          "unit": "K",
+          "symbol_latex": "\\Delta T"
+        },
+        {
+          "name": "pressure",
+          "description": "Internal pressure, for the longitudinal pressure stress in the sustained stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "sustained stress from weight alone",
+            "unit": "MPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "allowable_stress_range",
+          "description": "Allowable displacement stress range S_A. Optional: when given, S_E is compared with it (mechanical/P-604).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_A",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{A}"
+        },
+        {
+          "name": "allowable_sustained_stress",
+          "description": "Allowable stress for sustained loads S_h. Optional: when given, S_L is compared with it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_h",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{h}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "expansion_stress_range",
+          "description": "Highest displacement stress range.",
+          "unit": "MPa",
+          "symbol": "S_E",
+          "symbol_latex": "S_{E}"
+        },
+        {
+          "name": "expansion_utilisation",
+          "description": "S_E/S_A.",
+          "unit": "1"
+        },
+        {
+          "name": "sustained_stress",
+          "description": "Highest sustained longitudinal stress.",
+          "unit": "MPa",
+          "symbol": "S_L",
+          "symbol_latex": "S_{L}"
+        },
+        {
+          "name": "sustained_utilisation",
+          "description": "S_L/S_h.",
+          "unit": "1"
+        },
+        {
+          "name": "expansion_displacement",
+          "description": "Largest node movement from thermal expansion.",
+          "unit": "mm"
+        },
+        {
+          "name": "weight_displacement",
+          "description": "Largest node deflection under weight.",
+          "unit": "mm"
+        },
+        {
+          "name": "expansion_reaction_force",
+          "description": "Largest resultant force on a restraint, thermal case.",
+          "unit": "kN"
+        },
+        {
+          "name": "expansion_reaction_moment",
+          "description": "Largest resultant moment on a restraint, thermal case.",
+          "unit": "kN*m"
+        },
+        {
+          "name": "weight_reaction_force",
+          "description": "Largest resultant force on a restraint, weight case.",
+          "unit": "kN"
+        },
+        {
+          "name": "weight_reaction_moment",
+          "description": "Largest resultant moment on a restraint, weight case.",
+          "unit": "kN*m"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "total_weight",
+          "description": "Weight of all elements.",
+          "unit": "kN"
+        },
+        {
+          "name": "vertical_reaction_sum",
+          "description": "Sum of the vertical reactions in the weight case; equals the total weight.",
+          "unit": "kN"
+        },
+        {
+          "name": "free_expansion_strain",
+          "description": "α·ΔT.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "K·u = F for the free degrees of freedom; K assembled from 12 × 12 beam element stiffness matrices with E·A/L, G·J/L and E·I/(k·L) terms",
+          "latex": "K u = F \\quad \\text{for the free degrees of freedom; element stiffness from } \\frac{E A}{L}, \\ \\frac{G J}{L}, \\ \\frac{E I}{k L}"
+        },
+        {
+          "text": "thermal case: F from the restrained axial force E·A·α·ΔT of every element; weight case: F from w·L/2 and w·L²/12 of every element",
+          "latex": "\\text{thermal case: } F \\text{ from } E A \\alpha \\Delta T; \\quad \\text{weight case: } F \\text{ from } \\frac{w L}{2} \\text{ and } \\frac{w L^2}{12}"
+        },
+        {
+          "text": "S_E = √(S_b² + 4·S_t²), S_b = i·M_b/Z, S_t = M_t/(2·Z), from the thermal case",
+          "latex": "S_E = \\sqrt{S_b^2 + 4 S_t^2}, \\quad S_b = \\frac{i M_b}{Z}, \\quad S_t = \\frac{M_t}{2 Z}"
+        },
+        {
+          "text": "S_L = p·D/(4·t) + √((i·M_b)² + M_t²)/Z, from the weight case",
+          "latex": "S_L = \\frac{p D}{4 t} + \\frac{\\sqrt{(i M_b)^2 + M_t^2}}{Z}"
+        },
+        {
+          "text": "reactions R = K·u − F at the held degrees of freedom",
+          "latex": "R = K u - F \\quad \\text{at the held degrees of freedom}"
+        }
+      ],
+      "assumptions": [
+        "Linear elastic, small displacements; all restraints are rigid, act in both directions and have no gaps or friction.",
+        "One temperature change and one material for the whole system.",
+        "Element weight is uniform along the element; valves and flanges are not modelled as point loads.",
+        "Pressure does not load the system (no pressure elongation, no Bourdon effect, no unbalanced thrust at expansion joints)."
+      ],
+      "limitations": [
+        "Not a substitute for a code stress analysis of a critical line: no one-way supports that lift off, gaps, friction, spring hangers, imposed anchor movements, expansion joints, nozzle flexibility, occasional loads or hot and cold load cases with different moduli.",
+        "Bends are straight elements with factors you supply; a coarse model of a bend shifts the moments somewhat.",
+        "The sustained stress formula is a simplified form and not that of a particular code edition.",
+        "At most 40 nodes and 60 elements.",
+        "No published worked example is included: the cases are closed-form beam and flexibility results."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Direct stiffness method with two-node space frame elements (own implementation)",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Each straight pipe is an Euler-Bernoulli beam with axial, torsional and two bending stiffnesses; shear deformation is neglected. Thermal expansion enters as the axial force E·A·α·ΔT of the restrained element, weight as the fixed-end forces of a uniformly loaded beam. The equations of the free degrees of freedom are solved by Gaussian elimination with partial pivoting. The unit tests compare the results with beam formulas, with a flexibility (Castigliano) solution of an L-shaped system written separately, and with the same system rotated in space."
+        },
+        {
+          "title": "ASME B31.3, Process Piping, paragraphs 319.4.4 and 320.2; ASME B31.1, Power Piping, paragraph 104.8",
+          "license_status": "method_cited",
+          "publisher": "ASME",
+          "note": "Cited for the form of the displacement stress range S_E = √(S_b² + 4·S_t²) with S_b = i·M_b/Z and S_t = M_t/(2·Z), and of the sustained longitudinal stress as pressure stress plus bending. Restated in our own words from general knowledge; the code text was not read against its current edition. The sustained stress here uses the full stress intensification factor on the resultant moment and no separate axial or torsional indices, which differs in detail from the current editions of both codes. Flexibility and stress intensification factors are inputs (see mechanical/P-607)."
+        }
+      ],
+      "related": [
+        "mechanical/P-607",
+        "mechanical/P-604",
+        "mechanical/P-605",
+        "mechanical/P-606",
+        "mechanical/P-613",
+        "mechanical/P-614"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "pipe stress analysis",
+        "piping flexibility analysis",
+        "beam element",
+        "stiffness method",
+        "anchor loads",
+        "displacement stress range",
+        "管道应力分析",
+        "柔性分析",
+        "梁单元",
+        "固定点推力"
+      ],
+      "group": "pipe-stress",
+      "slug": "p-625-beam-element-stress-analysis",
+      "guidance": "Use this when the hand methods (guided cantilever, expansion loop formulas) no longer fit the layout: it solves a small three-dimensional system with anchors and supports for thermal expansion and weight. It is a screening tool, not a full code stress analysis. It is part of the hosted service.",
+      "updated": "2026-12-16T00:51:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "e075973cf5f1d281",
+      "featured_case": "P-625-V1",
+      "featured_cases": [
+        {
+          "id": "P-625-V1",
+          "title": "Horizontal cantilever 4 m of 168.3 × 7.11 mm pipe under 500 N/m, with 2 MPa",
+          "kind": "hand_calculation",
+          "source": "Beam formulas. I = π × (168.3⁴ − 154.08⁴)/64 = 1.171623e7 mm⁴, Z = 139230 mm³. Tip deflection w·L⁴/(8·E·I) = 0.5 × 4000⁴/(8 × 200000 × 1.171623e7) = 6.8281 mm; root moment w·L²/2 = 4 kN·m; reaction 2 kN. S_L = 2 × 168.3/(4 × 7.11) + 4e6/139230 = 11.835 + 28.729 = 40.565 MPa. Four elements are used; the beam element is exact for this load.",
+          "inputs": {
+            "nodes": [
+              {
+                "x": "0 m",
+                "y": "0 m",
+                "z": "0 m"
+              },
+              {
+                "x": "1 m",
+                "y": "0 m",
+                "z": "0 m"
+              },
+              {
+                "x": "2 m",
+                "y": "0 m",
+                "z": "0 m"
+              },
+              {
+                "x": "3 m",
+                "y": "0 m",
+                "z": "0 m"
+              },
+              {
+                "x": "4 m",
+                "y": "0 m",
+                "z": "0 m"
+              }
+            ],
+            "elements": [
+              {
+                "from_node": 1,
+                "to_node": 2,
+                "outside_diameter": "168.3 mm",
+                "wall_thickness": "7.11 mm",
+                "weight": "500 N/m",
+                "flexibility_factor": 1,
+                "stress_intensification": 1
+              },
+              {
+                "from_node": 2,
+                "to_node": 3,
+                "outside_diameter": "168.3 mm",
+                "wall_thickness": "7.11 mm",
+                "weight": "500 N/m",
+                "flexibility_factor": 1,
+                "stress_intensification": 1
+              },
+              {
+                "from_node": 3,
+                "to_node": 4,
+                "outside_diameter": "168.3 mm",
+                "wall_thickness": "7.11 mm",
+                "weight": "500 N/m",
+                "flexibility_factor": 1,
+                "stress_intensification": 1
+              },
+              {
+                "from_node": 4,
+                "to_node": 5,
+                "outside_diameter": "168.3 mm",
+                "wall_thickness": "7.11 mm",
+                "weight": "500 N/m",
+                "flexibility_factor": 1,
+                "stress_intensification": 1
+              }
+            ],
+            "restraints": [
+              {
+                "node": 1,
+                "tx": 1,
+                "ty": 1,
+                "tz": 1,
+                "rx": 1,
+                "ry": 1,
+                "rz": 1
+              }
+            ],
+            "elastic_modulus": {
+              "value": 200,
+              "unit": "GPa"
+            },
+            "expansion_coefficient": {
+              "value": 1.2e-05,
+              "unit": "1/K"
+            },
+            "temperature_change": {
+              "value": 0,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 2,
+              "unit": "MPa"
+            }
+          },
+          "expect": {
+            "warnings": [
+              "governing_locations",
+              "element_stresses",
+              "restraint_reactions"
+            ],
+            "results": {
+              "weight_displacement": {
+                "value": 6.828134291,
+                "unit": "mm",
+                "rel_tol": 1e-09
+              },
+              "weight_reaction_moment": {
+                "value": 4,
+                "unit": "kN*m",
+                "rel_tol": 1e-09
+              },
+              "weight_reaction_force": {
+                "value": 2,
+                "unit": "kN",
+                "rel_tol": 1e-09
+              },
+              "sustained_stress": {
+                "value": 40.56481807,
+                "unit": "MPa",
+                "rel_tol": 1e-09
+              },
+              "vertical_reaction_sum": {
+                "value": 2,
+                "unit": "kN",
+                "rel_tol": 1e-09
+              },
+              "expansion_stress_range": {
+                "value": 0,
+                "unit": "MPa",
+                "abs_tol": 1e-09
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/P-710",
+      "name": "Pipe wall stress at saddle supports",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Checks a pipe that spans between saddle supports: the localized bending stress in the pipe wall at the saddle horns from the support reaction, the beam bending stress and deflection of the span, and the hoop and longitudinal stress with internal pressure. The saddle coefficient is that for ductile iron pipe, for steel pipe, or one you give.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Design wall thickness: nominal less casting or mill tolerance and service allowance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "span",
+          "description": "Distance between supports.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "unit_load",
+          "description": "Load per length of pipe: pipe, lining, contents, and earth and traffic load if buried.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "N/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "saddle_angle",
+          "description": "Angle of the pipe circumference in contact with the saddle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "β",
+          "unit": "deg",
+          "range": {
+            "hard_min": 60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 180.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "coefficient_basis",
+          "description": "Where the saddle coefficient comes from. ductile_iron_dipra: K = 0.03 − 0.00017·(β − 90°), 90° to 120°. steel_awwa_m11: k = 0.02 − 0.00012·(β − 90°), 90° to 150°, restated from memory. given: your own value in saddle_coefficient. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "ductile_iron_dipra",
+            "steel_awwa_m11",
+            "given"
+          ]
+        },
+        {
+          "name": "saddle_coefficient",
+          "description": "Saddle coefficient K, only with coefficient_basis 'given'.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.2,
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "span_type",
+          "description": "simple: each pipe length spans one pair of supports with flexible joints (moment w·L²/8 at midspan). continuous: welded or restrained pipe over many equal spans (moment w·L²/12 at the supports). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "simple",
+            "continuous"
+          ]
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus of the pipe material. No default: about 165 GPa (24e6 psi) for ductile iron, 207 GPa for steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "pressure",
+          "description": "Internal pressure, for the hoop and longitudinal stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "support check without pressure",
+            "unit": "MPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "allowable_local_stress",
+          "description": "Allowable localized stress at the saddle. Optional: when given, the localized stress is compared with it. The DIPRA procedure uses 331 MPa (48,000 psi) for ductile iron.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_a",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "local_stress",
+          "description": "Localized stress in the pipe wall at the saddle.",
+          "unit": "MPa",
+          "symbol": "f_r",
+          "symbol_latex": "f_{r}"
+        },
+        {
+          "name": "local_utilisation",
+          "description": "f_r over the allowable given.",
+          "unit": "1"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Beam bending stress of the span.",
+          "unit": "MPa",
+          "symbol": "f_b",
+          "symbol_latex": "f_{b}"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection at midspan.",
+          "unit": "mm",
+          "symbol": "y",
+          "symbol_latex": "y"
+        },
+        {
+          "name": "longitudinal_stress",
+          "description": "f_b plus half the hoop stress (closed ends).",
+          "unit": "MPa"
+        },
+        {
+          "name": "hoop_stress",
+          "description": "p·D/(2·t).",
+          "unit": "MPa"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "saddle_coefficient_used",
+          "description": "Saddle coefficient K used.",
+          "unit": "1"
+        },
+        {
+          "name": "reaction",
+          "description": "Support reaction w·L.",
+          "unit": "kN",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "bending_moment",
+          "description": "Governing beam moment.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "span_to_deflection",
+          "description": "L/y.",
+          "unit": "1"
+        },
+        {
+          "name": "saddle_width_guide",
+          "description": "√(2·D·t), the axial saddle width above which width matters little.",
+          "unit": "mm",
+          "symbol": "b",
+          "symbol_latex": "b"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_r = K·(w·L/t²)·ln(D/(2·t))",
+          "latex": "f_r = K\\, \\frac{w L}{t^2} \\ln\\frac{D}{2 t}"
+        },
+        {
+          "text": "K = 0.03 − 0.00017·(β − 90°) for ductile iron, 0.02 − 0.00012·(β − 90°) for steel, or as given",
+          "latex": "K = 0.03 - 0.00017\\,(\\beta - 90^\\circ) \\ \\text{(ductile iron)}, \\quad 0.02 - 0.00012\\,(\\beta - 90^\\circ) \\ \\text{(steel)}, \\quad \\text{or as given}"
+        },
+        {
+          "text": "simple span: M = w·L²/8, y = 5·w·L⁴/(384·E·I); continuous: M = w·L²/12, y = w·L⁴/(384·E·I)",
+          "latex": "\\text{simple span: } M = \\frac{w L^2}{8}, \\ y = \\frac{5 w L^4}{384 E I}; \\quad \\text{continuous: } M = \\frac{w L^2}{12}, \\ y = \\frac{w L^4}{384 E I}"
+        },
+        {
+          "text": "f_b = M·D/(2·I), I = π·(D⁴ − d⁴)/64",
+          "latex": "f_b = \\frac{M D}{2 I}, \\quad I = \\frac{\\pi (D^4 - d^4)}{64}"
+        },
+        {
+          "text": "hoop stress p·D/(2·t); longitudinal stress f_b + p·D/(4·t)",
+          "latex": "\\sigma_h = \\frac{p D}{2 t}; \\quad \\sigma_L = f_b + \\frac{p D}{4 t}"
+        }
+      ],
+      "assumptions": [
+        "Equal spans with one saddle per span, so each saddle carries w·L; uniformly distributed load.",
+        "The saddle fits the pipe and is at least about √(2·D·t) wide; no stiffening rings.",
+        "Thin-walled pipe; the pressure stresses use the outside diameter."
+      ],
+      "limitations": [
+        "The steel coefficient is restated from memory of AWWA M11 and was not confirmed.",
+        "Ring girder supports, stiffener rings, and the combination of the localized stress with hoop stress required by some manuals are not covered.",
+        "Not for supports near joints, bends or branches, for concentrated loads on the span, or for buckling of thin pipe at the saddle horns when empty or under vacuum.",
+        "Allowable stresses and deflection limits are those of the standard you design to; none is built in."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Bonds, R. W., Design of Ductile Iron Pipe on Supports, Ductile Iron Pipe Research Association (2025)",
+          "license_status": "method_cited",
+          "publisher": "DIPRA",
+          "url": "https://dipra.org/wp-content/uploads/2025/06/Design-of-Ductile-Iron-Pipe-on-Supports-2025v2.pdf",
+          "note": "Read for this calculation. Localized stress at the saddle f_r = K·(w·L/t²)·ln(D/(2t)) after Roark, with the saddle coefficient K = 0.03 − 0.00017·(β − 90°) for saddle angles of 90° to 120°, fitted to measurements on ductile iron pipe; flexural stress and deflection of a simple span; saddle width √(2·D·t). The worked example of the paper is a verification case."
+        },
+        {
+          "title": "AWWA Manual M11, Steel Pipe: A Guide for Design and Installation, chapter on supports for pipe",
+          "license_status": "method_cited",
+          "publisher": "American Water Works Association",
+          "note": "Cited for the same form of the localized stress with the coefficient k = 0.02 − 0.00012·(A − 90°) for steel pipe. This coefficient is restated from memory; the manual was not read. Ring girder supports, which the manual also covers, are not part of this calculation."
+        },
+        {
+          "title": "Bending moments and deflections of uniformly loaded beams (elementary beam theory)",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Simple span: M = w·L²/8 at midspan, y = 5·w·L⁴/(384·E·I). Continuous over many equal spans: M = w·L²/12 at the supports, y = w·L⁴/(384·E·I)."
+        }
+      ],
+      "related": [
+        "mechanical/P-701",
+        "mechanical/P-702",
+        "mechanical/P-703"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "saddle support",
+        "localized stress at saddle",
+        "pipe on supports",
+        "saddle angle",
+        "span between supports",
+        "AWWA M11 saddle",
+        "鞍座支承",
+        "鞍座局部应力",
+        "管道支墩",
+        "鞍座包角"
+      ],
+      "group": "pipe-supports",
+      "slug": "p-710-saddle-support-stress",
+      "guidance": "Use this for large thin pipe resting on saddles or piers, where the wall at the saddle horns, not the span, usually decides the spacing. For small process pipe on shoes use the span calculations instead. It is part of the hosted service.",
+      "updated": "2026-12-16T00:47:31+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "daae263ad28c3c46",
+      "featured_case": "P-710-V1",
+      "featured_cases": [
+        {
+          "id": "P-710-V1",
+          "title": "DIPRA design example, 24 in ductile iron pipe on 120° saddles at 20 ft, Pressure Class 250",
+          "kind": "published",
+          "source": "Bonds, R. W., Design of Ductile Iron Pipe on Supports, DIPRA (2025), design example: D = 25.8 in, t_n = 0.22 in, w = 1088 lb/ft, L = 20 ft, β = 120°, E = 24e6 psi. The paper gives f_r = 45,761 psi (315.51 MPa), f_b = 5,824 psi (40.155 MPa) and y = 0.11 in (2.79 mm). Evaluating its printed formula with these inputs gives K = 0.0249 and f_r = 0.0249 × 21760/0.22² × ln(25.8/0.44) = 45,578 psi, 0.4 % below the printed result (the paper's intermediate rounding is not shown); the tolerance on f_r is set to 0.5 %. The deflection is printed to two decimals only.",
+          "inputs": {
+            "outside_diameter": {
+              "value": 25.8,
+              "unit": "inch"
+            },
+            "wall_thickness": {
+              "value": 0.22,
+              "unit": "inch"
+            },
+            "span": {
+              "value": 20,
+              "unit": "ft"
+            },
+            "unit_load": {
+              "value": 1088,
+              "unit": "lbf/ft"
+            },
+            "saddle_angle": {
+              "value": 120,
+              "unit": "deg"
+            },
+            "coefficient_basis": "ductile_iron_dipra",
+            "span_type": "simple",
+            "elastic_modulus": {
+              "value": 24000000.0,
+              "unit": "psi"
+            },
+            "allowable_local_stress": {
+              "value": 48000,
+              "unit": "psi"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "local_stress": {
+                "value": 315.51,
+                "unit": "MPa",
+                "rel_tol": 0.005
+              },
+              "bending_stress": {
+                "value": 40.155,
+                "unit": "MPa",
+                "rel_tol": 0.0005
+              },
+              "deflection": {
+                "value": 2.794,
+                "unit": "mm",
+                "rel_tol": 0.05
+              },
+              "saddle_coefficient_used": {
+                "value": 0.0249,
+                "rel_tol": 1e-12
+              }
+            }
+          }
+        },
+        {
+          "id": "P-710-V2",
+          "title": "Welded steel pipe 1016 × 9.5 mm, continuous over 12 m spans, 120° saddles, 1 MPa",
+          "kind": "hand_calculation",
+          "source": "Hand calculation. k = 0.02 − 0.00012 × 30 = 0.0164; Q = 10 × 12 = 120 kN; f_r = 0.0164 × 120000/9.5² × ln(1016/19) = 0.0164 × 1329.64 × 3.97919 = 86.771 MPa. M = 10 × 12²/12 = 120 kN·m; I = π × (1016⁴ − 997⁴)/64 = 3.80420e9 mm⁴; f_b = 120e6 × 508/3.80420e9 = 16.024 MPa; y = 10 × 12000⁴/(384 × 207000 × 3.80420e9) = 0.68574 mm. Hoop stress 1 × 1016/19 = 53.474 MPa; longitudinal 16.024 + 26.737 = 42.761 MPa.",
+          "inputs": {
+            "outside_diameter": {
+              "value": 1016,
+              "unit": "mm"
+            },
+            "wall_thickness": {
+              "value": 9.5,
+              "unit": "mm"
+            },
+            "span": {
+              "value": 12,
+              "unit": "m"
+            },
+            "unit_load": {
+              "value": 10000,
+              "unit": "N/m"
+            },
+            "saddle_angle": {
+              "value": 120,
+              "unit": "deg"
+            },
+            "coefficient_basis": "steel_awwa_m11",
+            "span_type": "continuous",
+            "elastic_modulus": {
+              "value": 207,
+              "unit": "GPa"
+            },
+            "pressure": {
+              "value": 1,
+              "unit": "MPa"
+            }
+          },
+          "expect": {
+            "warnings": [
+              "steel_coefficient_from_memory"
+            ],
+            "results": {
+              "local_stress": {
+                "value": 86.77058426,
+                "unit": "MPa",
+                "rel_tol": 1e-09
+              },
+              "bending_stress": {
+                "value": 16.02438759,
+                "unit": "MPa",
+                "rel_tol": 1e-09
+              },
+              "deflection": {
+                "value": 0.6857406535,
+                "unit": "mm",
+                "rel_tol": 1e-09
+              },
+              "hoop_stress": {
+                "value": 53.47368421,
+                "unit": "MPa",
+                "rel_tol": 1e-09
+              },
+              "longitudinal_stress": {
+                "value": 42.7612297,
+                "unit": "MPa",
+                "rel_tol": 1e-09
+              },
+              "reaction": {
+                "value": 120,
+                "unit": "kN",
+                "rel_tol": 1e-12
+              },
+              "bending_moment": {
+                "value": 120,
+                "unit": "kN*m",
+                "rel_tol": 1e-12
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/P-720",
+      "name": "Upheaval buckling of a buried pipeline",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Finds the downward load per length needed to keep a hot, pressurised, axially restrained pipeline from lifting off an overbend of the trench bottom, by the method of Palmer and co-authors, and compares it with the weight of the pipe plus the uplift resistance of the cover. Gives the compressive axial force, the required and available download, and the soil resistance still needed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus of the pipe material. No default: about 207 GPa for carbon steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "expansion_coefficient",
+          "description": "Linear thermal expansion coefficient. No default: about 11.7e-6 1/K for carbon steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "1/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/K"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "steel",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "temperature_rise",
+          "description": "Operating temperature less the temperature at which the pipe was restrained (tie-in or backfill).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ΔT",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "K"
+          },
+          "symbol_latex": "\\Delta T"
+        },
+        {
+          "name": "pressure",
+          "description": "Internal pressure in operation less the internal pressure when the pipe was restrained.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "residual_tension",
+          "description": "Axial tension left in the pipe from laying.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no credit for lay tension",
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{r}"
+        },
+        {
+          "name": "installed_weight",
+          "description": "Weight per length of the pipe when it was laid on the imperfection (submerged, if laid under water). It shapes the imperfection in the design formula.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_0",
+          "unit": "N/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/m"
+          },
+          "symbol_latex": "w_{0}"
+        },
+        {
+          "name": "operating_weight",
+          "description": "Weight per length in operation, with contents. Optional: taken as the installed weight when left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_op",
+          "unit": "N/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/m"
+          },
+          "symbol_latex": "w_{\\mathrm{op}}"
+        },
+        {
+          "name": "imperfection_height",
+          "description": "Height of the overbend above the general line of the trench bottom. No default: it comes from survey data or from the trenching tolerance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "imperfection_length",
+          "description": "Total length of the imperfection, toe to toe. Optional: when left out, the design formula is used, in which the pipe's own weight over a point prop sets the length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_t",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{t}"
+        },
+        {
+          "name": "uplift_resistance",
+          "description": "Uplift resistance of the cover per length of pipe, if known. Optional; do not give it together with the cover data.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R",
+          "unit": "N/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/m"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "cover_depth",
+          "description": "Depth of cover over the top of the pipe.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "soil_unit_weight",
+          "description": "Unit weight of the cover (submerged unit weight under water).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ'",
+          "unit": "kN/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m**3"
+          },
+          "symbol_latex": "\\gamma'"
+        },
+        {
+          "name": "uplift_factor",
+          "description": "Uplift factor f of the cover material. No default; values around 0.1 for loose and 0.5 or more for dense sand and for rock are quoted, from memory.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "safety_factor",
+          "description": "Factor required between available and required download. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "SF",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{SF}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_download",
+          "description": "Download per length needed to hold the pipe down.",
+          "unit": "N/m",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "available_download",
+          "description": "Operating weight plus soil uplift resistance.",
+          "unit": "N/m",
+          "symbol": "w_av",
+          "symbol_latex": "w_{\\mathrm{av}}"
+        },
+        {
+          "name": "utilisation",
+          "description": "w/w_av; compare with 1/SF.",
+          "unit": "1"
+        },
+        {
+          "name": "safety_margin",
+          "description": "w_av/w.",
+          "unit": "1"
+        },
+        {
+          "name": "required_soil_resistance",
+          "description": "SF·w less the operating weight; 0 when the weight is enough.",
+          "unit": "N/m"
+        },
+        {
+          "name": "axial_force",
+          "description": "Compressive axial force of the restrained pipe.",
+          "unit": "kN",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "design_download",
+          "description": "Preliminary design formula, whatever length is given.",
+          "unit": "N/m"
+        },
+        {
+          "name": "conforming_download",
+          "description": "Download that holds the pipe to a cosine-shaped hill of the given length and height.",
+          "unit": "N/m"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "soil_resistance",
+          "description": "Uplift resistance of the cover used.",
+          "unit": "N/m",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "thermal_force",
+          "description": "E·A·α·ΔT.",
+          "unit": "kN"
+        },
+        {
+          "name": "pressure_force",
+          "description": "(1 − 2ν)·Δp·A_i.",
+          "unit": "kN"
+        },
+        {
+          "name": "bending_stiffness",
+          "description": "E·I.",
+          "unit": "N*m**2",
+          "symbol": "EI",
+          "symbol_latex": "\\mathrm{EI}"
+        },
+        {
+          "name": "dimensionless_length",
+          "description": "Φ_L = (L_t/2)·√(P/EI).",
+          "unit": "1",
+          "symbol": "Φ_L",
+          "symbol_latex": "\\Phi_{L}"
+        },
+        {
+          "name": "dimensionless_download",
+          "description": "Φ_w.",
+          "unit": "1",
+          "symbol": "Φ_w",
+          "symbol_latex": "\\Phi_{w}"
+        },
+        {
+          "name": "prop_length",
+          "description": "Length over which the pipe, laid with w_0, spans a point prop of height δ.",
+          "unit": "m"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P = E·A·α·ΔT + (1 − 2ν)·Δp·A_i − N_r",
+          "latex": "P = E A \\alpha \\Delta T + (1 - 2\\nu)\\, \\Delta p\\, A_i - N_r"
+        },
+        {
+          "text": "Φ_L = (L_t/2)·√(P/EI), Φ_w = w·EI/(δ·P²)",
+          "latex": "\\Phi_L = \\frac{L_t}{2} \\sqrt{\\frac{P}{EI}}, \\quad \\Phi_w = \\frac{w\\, EI}{\\delta P^2}"
+        },
+        {
+          "text": "Φ_w = 9.6/Φ_L² − 343/Φ_L⁴ for Φ_L ≥ 8.06; 5.68/Φ_L² − 88.35/Φ_L⁴ for 4.49 ≤ Φ_L < 8.06; 0.0646 below",
+          "latex": "\\Phi_w = \\frac{9.6}{\\Phi_L^2} - \\frac{343}{\\Phi_L^4} \\ (\\Phi_L \\ge 8.06); \\quad \\frac{5.68}{\\Phi_L^2} - \\frac{88.35}{\\Phi_L^4} \\ (4.49 \\le \\Phi_L < 8.06); \\quad 0.0646 \\ (\\Phi_L < 4.49)"
+        },
+        {
+          "text": "without a length: w = [1.16 − 4.76·√(EI·w_0/δ)/P]·P·√(δ·w_0/EI)",
+          "latex": "\\text{without a length: } w = \\left[1.16 - \\frac{4.76}{P} \\sqrt{\\frac{EI\\, w_0}{\\delta}}\\right] P \\sqrt{\\frac{\\delta\\, w_0}{EI}}"
+        },
+        {
+          "text": "w_av = w_op + R, R = γ'·H·D·(1 + f·H/D); required: w_av ≥ SF·w",
+          "latex": "w_{av} = w_{op} + R, \\quad R = \\gamma' H D \\left(1 + f \\frac{H}{D}\\right); \\quad w_{av} \\ge SF \\cdot w"
+        }
+      ],
+      "assumptions": [
+        "The pipe is fully restrained axially (far from ends and expansion loops) and thin-walled; the axial force is the fully restrained value and does not relax as the pipe moves.",
+        "A single isolated overbend; the pipe was laid in contact with it.",
+        "Elastic pipe; small slopes.",
+        "The cover is cohesionless and its uplift resistance is fully mobilised at small movement."
+      ],
+      "limitations": [
+        "A preliminary design method. Final design uses surveyed profiles and numerical analysis with soil springs, and design guides add partial factors on imperfection height, cover and resistance model: none of that is done here.",
+        "The fits for short imperfections (Φ_L below 8.06) and the soil uplift formula are restated from memory and were not confirmed against the papers.",
+        "Not for cohesive backfill, liquefiable or freshly jetted backfill that has not consolidated, ratcheting under temperature cycles, or lateral buckling of unburied pipe.",
+        "No published worked example is included: the cases are hand calculations."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Palmer, A. C., Ellinas, C. P., Richards, D. M. and Guijt, J., Design of Submarine Pipelines Against Upheaval Buckling, Offshore Technology Conference, OTC 6335 (1990)",
+          "license_status": "method_cited",
+          "publisher": "Offshore Technology Conference",
+          "note": "Method cited: dimensionless download Φ_w = w·EI/(δ·P²) against dimensionless imperfection length Φ_L = L·√(P/EI), L being half the length of the imperfection, and the preliminary design formula w = [1.16 − 4.76·√(EI·w_0/δ)/P]·P·√(δ·w_0/EI). The paper itself was not read. The fit Φ_w = 9.6/Φ_L² − 343/Φ_L⁴ and the constants 1.16 and 4.76 were confirmed in a review that reproduces them (Adebanjo, O. and Simms, N., Upheaval buckling, Journal of Pipeline Engineering 15(3), 2016). The fits for shorter imperfections, Φ_w = 5.68/Φ_L² − 88.35/Φ_L⁴ for 4.49 < Φ_L < 8.06 and Φ_w = 0.0646 below, are restated from memory; they join the confirmed fit and each other within 0.5 %, which the unit tests check."
+        },
+        {
+          "title": "Restrained axial force, pipe held to a cosine-shaped hill, and pipe draped over a point prop (own derivations)",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Fully restrained thin-walled pipe: P = E·A·α·ΔT + (1 − 2ν)·Δp·A_i − N_r. A pipe forced to follow y = (δ/2)·(1 + cos(2πx/L_t)) under compression P needs the download w(x) = −EI·y'''' − P·y'', greatest at the crest: w = (2π²·δ/L_t²)·(P − 4π²·EI/L_t²). A pipe of weight w_0 laid over a point prop of height δ leaves the ground over l = (72·EI·δ/w_0)^(1/4) on each side."
+        },
+        {
+          "title": "Schaminée, P. E. L., Zorn, N. F. and Schotman, G. J. M., Soil Response for Pipeline Upheaval Buckling Analyses: Full-Scale Laboratory Tests and Modelling, OTC 6486 (1990)",
+          "license_status": "method_cited",
+          "publisher": "Offshore Technology Conference",
+          "note": "Uplift resistance of cohesionless cover R = γ'·H·D·(1 + f·H/D), H measured to the top of the pipe. Restated from memory; the paper was not read. Design guides use variants of this formula (cover measured to the pipe centre, extra terms); the uplift factor f has no default and the resistance can be given directly instead."
+        }
+      ],
+      "related": [
+        "mechanical/P-602",
+        "mechanical/P-717",
+        "mechanical/P-719",
+        "mechanical/P-713"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "upheaval buckling",
+        "required download",
+        "overbend imperfection",
+        "buried pipeline",
+        "uplift resistance",
+        "restrained axial force",
+        "隆起屈曲",
+        "埋地管道",
+        "抗拔力",
+        "覆土深度"
+      ],
+      "group": "pipe-supports",
+      "slug": "p-720-upheaval-buckling",
+      "guidance": "Use this at preliminary design of a hot buried or trenched pipeline to see how much cover an overbend of given height needs, before detailed analysis of the surveyed profile. It is part of the hosted service.",
+      "updated": "2026-12-16T00:37:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "b7d2312d02a2c215",
+      "featured_case": "P-720-V1",
+      "featured_cases": [
+        {
+          "id": "P-720-V1",
+          "title": "323.9 × 12.7 mm line, 80 K and 15 MPa, 300 mm overbend, design formula, pipe weight only",
+          "kind": "hand_calculation",
+          "source": "Hand calculation. A = 0.0124163 m², A_i = 0.0699807 m², I = 1.505584e-4 m⁴, EI = 207e9 × 1.505584e-4 = 3.116559e7 N·m². P = 207e9 × 0.0124163 × 11.7e-6 × 80 + (1 − 0.6) × 15e6 × 0.0699807 = 2405688 + 419884 = 2825573 N. √(EI·w_0/δ) = √(3.116559e7 × 600/0.3) = 249662 N, √(δ·w_0/EI) = 2.403248e-3 1/m. w = (1.16 − 4.76 × 249662/2825573) × 2825573 × 2.403248e-3 = (1.16 − 0.420585) × 6790.55 = 5021.04 N/m. The pipe weighs 600 N/m, so the cover must supply 1.5 × 5021.04 − 600 = 6931.56 N/m. Prop span 2 × (72 × 3.116559e7 × 0.3/600)^0.25 = 65.09 m.",
+          "inputs": {
+            "outside_diameter": {
+              "value": 323.9,
+              "unit": "mm"
+            },
+            "wall_thickness": {
+              "value": 12.7,
+              "unit": "mm"
+            },
+            "elastic_modulus": {
+              "value": 207,
+              "unit": "GPa"
+            },
+            "expansion_coefficient": {
+              "value": 1.17e-05,
+              "unit": "1/K"
+            },
+            "temperature_rise": {
+              "value": 80,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 15,
+              "unit": "MPa"
+            },
+            "installed_weight": {
+              "value": 600,
+              "unit": "N/m"
+            },
+            "imperfection_height": {
+              "value": 300,
+              "unit": "mm"
+            },
+            "safety_factor": 1.5
+          },
+          "expect": {
+            "warnings": [
+              "download_insufficient"
+            ],
+            "results": {
+              "axial_force": {
+                "value": 2825.572873,
+                "unit": "kN",
+                "rel_tol": 1e-09
+              },
+              "thermal_force": {
+                "value": 2405.688412,
+                "unit": "kN",
+                "rel_tol": 1e-09
+              },
+              "pressure_force": {
+                "value": 419.884461,
+                "unit": "kN",
+                "rel_tol": 1e-09
+              },
+              "bending_stiffness": {
+                "value": 31165593.78,
+                "unit": "N*m**2",
+                "rel_tol": 1e-09
+              },
+              "required_download": {
+                "value": 5021.040009,
+                "unit": "N/m",
+                "rel_tol": 1e-09
+              },
+              "required_soil_resistance": {
+                "value": 6931.560014,
+                "unit": "N/m",
+                "rel_tol": 1e-09
+              },
+              "prop_length": {
+                "value": 65.09152885,
+                "unit": "m",
+                "rel_tol": 1e-09
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/P-721",
+      "name": "Pulling force for horizontal directional drilling",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Estimates the tension needed to pull a pipe through a drilled path made of straight and curved segments, from friction against the hole wall, drag of the drilling fluid and the submerged weight of the pipe, with the capstan effect in curves. Gives the peak pulling force, the tension at the end of each segment, the submerged weight, and the tensile and bending stresses in the pipe.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "pipe_density",
+          "description": "Density of the pipe material. No default: about 7850 kg/m³ for steel, 950 kg/m³ for polyethylene.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_p",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{p}"
+        },
+        {
+          "name": "mud_density",
+          "description": "Density of the drilling fluid in the hole during pullback, with cuttings. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_m",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{m}"
+        },
+        {
+          "name": "fill_density",
+          "description": "Density of the fluid inside the pipe during pullback: 0 for an empty pipe, about 1000 kg/m³ when ballasted with water.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_f",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "pipe pulled empty, the heaviest case for uplift",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{f}"
+        },
+        {
+          "name": "coating_weight",
+          "description": "Weight per length of coating and anything else attached, in air. Its displaced volume is not counted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_c",
+          "unit": "N/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "thin coating of negligible weight",
+            "unit": "N/m"
+          },
+          "symbol_latex": "w_{c}"
+        },
+        {
+          "name": "friction_coefficient",
+          "description": "Coefficient of friction between pipe and hole wall, lubricated by drilling fluid. No default; design guides commonly use 0.21 to 0.30.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "fluid_drag_stress",
+          "description": "Shear stress of the drilling fluid on the pipe surface. No default; design guides have used about 350 Pa (0.05 psi), and lower values are often argued for.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "Pa"
+          },
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "path",
+          "description": "The drilled path from the point where the pipe enters the ground to the rig, in the order the pull head travels it. Inclinations are of the direction of travel above horizontal: negative going down. A segment with equal start and end inclination is straight; otherwise it is a circular arc of radius length/|Δθ|.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "length",
+              "description": "Length along the path.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "L",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "L"
+            },
+            {
+              "name": "inclination_start",
+              "description": "Inclination at the start.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "θ_1",
+              "unit": "deg",
+              "range": {
+                "hard_min": -60.0,
+                "hard_min_exclusive": false,
+                "hard_max": 60.0,
+                "unit": "deg"
+              },
+              "symbol_latex": "\\theta_{1}"
+            },
+            {
+              "name": "inclination_end",
+              "description": "Inclination at the end.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "θ_2",
+              "unit": "deg",
+              "range": {
+                "hard_min": -60.0,
+                "hard_min_exclusive": false,
+                "hard_max": 60.0,
+                "unit": "deg"
+              },
+              "symbol_latex": "\\theta_{2}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 40
+        },
+        {
+          "name": "entry_tension",
+          "description": "Tension already in the pipe where it enters the ground, from the pipe string on rollers.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_0",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "roller friction above ground neglected",
+            "unit": "kN"
+          },
+          "symbol_latex": "T_{0}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus of the pipe material, for the bending stress in curves. No default: about 207 GPa for steel; for polyethylene use the short-term modulus.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "specified_minimum_yield",
+          "description": "Specified minimum yield strength. Optional: when given, tension plus bending is compared with it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "SMYS",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\mathrm{SMYS}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pull_force",
+          "description": "Highest tension along the path with the whole string in the hole.",
+          "unit": "kN",
+          "symbol": "T_max",
+          "symbol_latex": "T_{\\max}"
+        },
+        {
+          "name": "exit_tension",
+          "description": "Tension at the pull head when it reaches the rig.",
+          "unit": "kN",
+          "symbol": "T_exit",
+          "symbol_latex": "T_{\\mathrm{exit}}"
+        },
+        {
+          "name": "submerged_weight",
+          "description": "Weight per length in the drilling fluid; negative when the pipe floats.",
+          "unit": "N/m",
+          "symbol": "w_e",
+          "symbol_latex": "w_{e}"
+        },
+        {
+          "name": "tensile_stress",
+          "description": "T_max over the metal area.",
+          "unit": "MPa",
+          "symbol": "σ_t",
+          "symbol_latex": "\\sigma_{t}"
+        },
+        {
+          "name": "bending_stress",
+          "description": "E·D/(2·R) in the tightest curve; 0 for a straight path.",
+          "unit": "MPa",
+          "symbol": "σ_b",
+          "symbol_latex": "\\sigma_{b}"
+        },
+        {
+          "name": "combined_stress",
+          "description": "σ_t + σ_b, taken at the same place.",
+          "unit": "MPa"
+        },
+        {
+          "name": "stress_ratio",
+          "description": "(σ_t + σ_b)/SMYS.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "minimum_radius",
+          "description": "Tightest radius of the path.",
+          "unit": "m",
+          "symbol": "R_min",
+          "symbol_latex": "R_{\\min}"
+        },
+        {
+          "name": "radius_to_diameter",
+          "description": "R_min/D.",
+          "unit": "1"
+        },
+        {
+          "name": "fluid_drag",
+          "description": "π·D·τ.",
+          "unit": "N/m"
+        },
+        {
+          "name": "path_length",
+          "description": "Sum of the segment lengths.",
+          "unit": "m"
+        },
+        {
+          "name": "force_per_length",
+          "description": "T_max over the path length.",
+          "unit": "N/m"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "w_e = g·[ρ_p·π·(D² − d²)/4 + ρ_f·π·d²/4] + w_c − g·ρ_m·π·D²/4",
+          "latex": "w_e = g \\left[\\rho_p \\frac{\\pi (D^2 - d^2)}{4} + \\rho_f \\frac{\\pi d^2}{4}\\right] + w_c - g \\rho_m \\frac{\\pi D^2}{4}"
+        },
+        {
+          "text": "dT/ds = μ·|w_e·cos θ − T·dθ/ds| + π·D·τ + w_e·sin θ, integrated from T_0 at the entry",
+          "latex": "\\frac{dT}{ds} = \\mu \\left| w_e \\cos\\theta - T \\frac{d\\theta}{ds} \\right| + \\pi D \\tau + w_e \\sin\\theta, \\quad T(0) = T_0"
+        },
+        {
+          "text": "straight segment: T_2 = T_1 + (μ·|w_e·cos θ| + π·D·τ + w_e·sin θ)·L",
+          "latex": "\\text{straight segment: } T_2 = T_1 + \\left(\\mu |w_e \\cos\\theta| + \\pi D \\tau + w_e \\sin\\theta\\right) L"
+        },
+        {
+          "text": "curve without weight and drag: T_2 = T_1·exp(μ·|Δθ|)",
+          "latex": "\\text{curve without weight and drag: } T_2 = T_1 e^{\\mu |\\Delta\\theta|}"
+        },
+        {
+          "text": "σ_t = T_max/A, σ_b = E·D/(2·R_min)",
+          "latex": "\\sigma_t = \\frac{T_{max}}{A}, \\quad \\sigma_b = \\frac{E D}{2 R_{min}}"
+        }
+      ],
+      "assumptions": [
+        "The whole string is in the hole and moves steadily; the tension is evaluated at the pull head end of each segment, so the last segments carry the highest load.",
+        "The pipe follows the centreline of the path and is flexible; the hole is full of drilling fluid over the whole length.",
+        "Friction coefficient and fluid drag are the same over the whole path.",
+        "Tension and bending stress are added as if both peaks occurred at the same section."
+      ],
+      "limitations": [
+        "Not the PRCI method and not ASTM F1962: stiff pipe in tight curves gives a higher force than this flexible model. Use it for estimates and for comparing ballast and path options.",
+        "Does not include the pull of the reamer and swivel, a collapsed or partly empty hole, stuck pipe, the pipe string above ground beyond the entry tension given, or dynamic effects at start-up.",
+        "External pressure of the drilling fluid, collapse of an empty pipe and the combined stress check of a design guide are not covered.",
+        "No published worked example is included: the cases are hand calculations and the capstan formula."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Force balance along a pipe pulled through a drilled path (own derivation)",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Along the path, dT/ds = μ·|N| + π·D·τ + w_e·sin θ, with the wall reaction per length N = w_e·cos θ − T·dθ/ds, w_e the submerged weight per length (negative when the pipe floats), θ the inclination of the direction of travel above horizontal, and τ the shear stress of the drilling fluid on the pipe surface. On a straight section this integrates to a closed form; in a curve with w_e = 0 and τ = 0 it gives the capstan relation T_2 = T_1·exp(μ·|Δθ|). The equation is integrated numerically with the classical Runge-Kutta scheme. The pipe is treated as flexible: its bending stiffness adds no wall reaction."
+        },
+        {
+          "title": "Installation of Pipelines by Horizontal Directional Drilling, An Engineering Design Guide, PRCI report PR-227-9424 (1995); ASTM F1962, Standard Guide for Use of Maxi-Horizontal Directional Drilling for Placement of Polyethylene Pipe or Conduit Under Obstacles",
+          "license_status": "method_cited",
+          "publisher": "PRCI; ASTM",
+          "note": "Cited for the load components (friction on the hole wall, fluid drag, submerged weight) and for the usual ranges of friction coefficient and fluid drag named in the input descriptions, which are quoted from memory. Neither document was read. The PRCI method models curved sections as a beam pressed against the hole wall, which gives higher wall reactions for stiff pipe in tight curves than the flexible model used here; the ASTM guide gives closed formulas for a fixed four-point path. This calculation is neither of the two and its result must not be reported as a PRCI or ASTM F1962 calculation."
+        }
+      ],
+      "related": [
+        "mechanical/P-719",
+        "mechanical/P-220",
+        "mechanical/P-603"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "HDD pullback force",
+        "horizontal directional drilling",
+        "pulling load",
+        "capstan effect",
+        "submerged weight",
+        "drilling fluid drag",
+        "定向钻回拖力",
+        "水平定向钻",
+        "回拖",
+        "穿越"
+      ],
+      "group": "pipe-supports",
+      "slug": "p-721-hdd-pullback-force",
+      "guidance": "Use this to estimate the rig pull for a directionally drilled crossing and to compare path and ballast options: it adds friction, fluid drag and submerged weight segment by segment with the capstan effect in curves. It is a flexible-pipe estimate, not the PRCI or ASTM F1962 procedure. It is part of the hosted service.",
+      "updated": "2026-12-16T00:29:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "2306c1e4012e3a14",
+      "featured_case": "P-721-V1",
+      "featured_cases": [
+        {
+          "id": "P-721-V1",
+          "title": "Empty 610 × 12.7 mm steel pipe pulled through 200 m of level hole",
+          "kind": "hand_calculation",
+          "source": "Hand calculation. Metal area π/4 × (0.610² − 0.5846²) = 0.0238312 m², weight 9.80665 × 7850 × 0.0238312 = 1834.58 N/m; buoyancy 9.80665 × 1200 × π/4 × 0.610² = 3439.16 N/m; w_e = −1604.57 N/m (the pipe floats against the top of the hole). Drag π × 0.610 × 350 = 670.730 N/m. T = (0.3 × 1604.57 + 670.730) × 200 = 230420 N = 230.42 kN; stress 230420/23831.2 = 9.6689 MPa.",
+          "inputs": {
+            "outside_diameter": {
+              "value": 610,
+              "unit": "mm"
+            },
+            "wall_thickness": {
+              "value": 12.7,
+              "unit": "mm"
+            },
+            "pipe_density": {
+              "value": 7850,
+              "unit": "kg/m**3"
+            },
+            "mud_density": {
+              "value": 1200,
+              "unit": "kg/m**3"
+            },
+            "friction_coefficient": 0.3,
+            "fluid_drag_stress": {
+              "value": 350,
+              "unit": "Pa"
+            },
+            "elastic_modulus": {
+              "value": 207,
+              "unit": "GPa"
+            },
+            "path": [
+              {
+                "length": "200 m",
+                "inclination_start": "0 deg",
+                "inclination_end": "0 deg"
+              }
+            ]
+          },
+          "expect": {
+            "warnings": [
+              "segment_tensions"
+            ],
+            "results": {
+              "pull_force": {
+                "value": 230.4204291,
+                "unit": "kN",
+                "rel_tol": 1e-09
+              },
+              "submerged_weight": {
+                "value": -1604.573714,
+                "unit": "N/m",
+                "rel_tol": 1e-09
+              },
+              "fluid_drag": {
+                "value": 670.7300315,
+                "unit": "N/m",
+                "rel_tol": 1e-09
+              },
+              "tensile_stress": {
+                "value": 9.668851112,
+                "unit": "MPa",
+                "rel_tol": 1e-09
+              },
+              "bending_stress": {
+                "value": 0,
+                "unit": "MPa",
+                "abs_tol": 1e-12
               }
             }
           }

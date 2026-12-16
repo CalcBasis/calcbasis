@@ -2071,6 +2071,41 @@ PIPING = {
             "Use this to size an open surge tank on a tunnel or penstock, or an air vessel at a pump station: it gives the level or head swings and the gas volume after the flow stops. It treats the liquid as a rigid column; for fast events use mechanical/P-508. It is part of the hosted service."
         ),
     },
+    "mechanical/P-216": {
+        "group": "pressure-design",
+        "slug": "p-216-pressure-area-branch-reinforcement",
+        "guidance": (
+            "Use this to check a fabricated right-angle branch the European way: instead of replacing the removed area as mechanical/P-214 does, it balances pressure against metal in the cut section, and tells you how much metal is missing. It is part of the hosted service."
+        ),
+    },
+    "mechanical/P-625": {
+        "group": "pipe-stress",
+        "slug": "p-625-beam-element-stress-analysis",
+        "guidance": (
+            "Use this when the hand methods (guided cantilever, expansion loop formulas) no longer fit the layout: it solves a small three-dimensional system with anchors and supports for thermal expansion and weight. It is a screening tool, not a full code stress analysis. It is part of the hosted service."
+        ),
+    },
+    "mechanical/P-710": {
+        "group": "pipe-supports",
+        "slug": "p-710-saddle-support-stress",
+        "guidance": (
+            "Use this for large thin pipe resting on saddles or piers, where the wall at the saddle horns, not the span, usually decides the spacing. For small process pipe on shoes use the span calculations instead. It is part of the hosted service."
+        ),
+    },
+    "mechanical/P-720": {
+        "group": "pipe-supports",
+        "slug": "p-720-upheaval-buckling",
+        "guidance": (
+            "Use this at preliminary design of a hot buried or trenched pipeline to see how much cover an overbend of given height needs, before detailed analysis of the surveyed profile. It is part of the hosted service."
+        ),
+    },
+    "mechanical/P-721": {
+        "group": "pipe-supports",
+        "slug": "p-721-hdd-pullback-force",
+        "guidance": (
+            "Use this to estimate the rig pull for a directionally drilled crossing and to compare path and ballast options: it adds friction, fluid drag and submerged weight segment by segment with the capstan effect in curves. It is a flexible-pipe estimate, not the PRCI or ASTM F1962 procedure. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",
