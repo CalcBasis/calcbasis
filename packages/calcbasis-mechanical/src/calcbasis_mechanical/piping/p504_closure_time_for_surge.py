@@ -40,9 +40,11 @@ def _formula(v, ctx):
         target = allow / (rho * G)
 
         def rise(time: float) -> float:
-            return max(allievi_head_rise(length, wave, velocity, head, time))
+            return allievi_head_rise(length, wave, velocity, head, time)
 
         low, high = period, max(michaud, period) * 2.0
+        while rise(high) > target:
+            high *= 2.0
         if rise(low) > target:
             for _ in range(80):
                 mid = 0.5 * (low + high)
@@ -66,7 +68,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Valve closure time to limit surge pressure",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Minimum effective valve closure time that keeps the water hammer pressure rise within an allowable "
             "value, by inverting the Michaud formula and, with the static head, the Allievi result for uniform closure. "
@@ -106,7 +108,11 @@ register(
         ),
         outputs=(
             Output(
-                "closure_time_michaud", "Closure time by the Michaud formula (the longer, safer value).", "s", "t_c"
+                "closure_time_michaud",
+                "Closure time by the Michaud formula; 0 when the allowable rise is at least the Joukowsky pressure, "
+                "so that any closure time will do.",
+                "s",
+                "t_c",
             ),
             Output("closure_time_allievi", "Closure time by the Allievi result, when static head is given.", "s"),
             Output("pipe_period", "Time for the wave to reach the reflection point and return, 2L/a.", "s", "T_r"),
@@ -121,13 +127,13 @@ register(
         assumptions=(
             "Single uniform pipe from a constant-head source to the valve, frictionless.",
             "The valve opening closes linearly over the closure time.",
-            "The Allievi time is found by bisection on the larger of the first-phase and limiting head rise, and "
-            "is not allowed below the pipe period.",
+            "The Allievi time is found by bisection on the head rise of mechanical/P-503 and is not allowed below "
+            "the pipe period.",
         ),
         limitations=(
             "The stroke time of a real valve must be longer than the effective closure time found here.",
-            "The Allievi time is shorter than the Michaud time and is less conservative; it holds only for "
-            "uniform closure of the valve area.",
+            "The Allievi time holds only for uniform closure of the valve area. It is usually shorter than the "
+            "Michaud time, but can be longer when the Joukowsky head is several times the static head.",
             "Not a substitute for a transient analysis of long or branched systems.",
         ),
         sources=(SLOW_CLOSURE, JOUKOWSKY),

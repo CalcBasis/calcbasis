@@ -46,6 +46,12 @@ def _formula(v, ctx):
             f"The predicted deflection is {ratio:.2f} % of the diameter, above the allowable {limit:g} %. "
             "Improve the embedment (higher E′), increase the wall thickness or reduce the cover.",
         )
+    if limit is None and ratio > 5.0:
+        ctx.warn(
+            "deflection_above_usual_limit",
+            f"The predicted deflection is {ratio:.2f} % of the diameter. No allowable_deflection was given; "
+            "usual limits are 2 to 5 % depending on lining and coating, and this is above all of them.",
+        )
     if (d - t) / t < 20.0:
         ctx.warn(
             "thick_wall_pipe",
@@ -59,7 +65,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Buried flexible pipe deflection (modified Iowa formula)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Horizontal ring deflection of a buried flexible pipe under soil and live load by the modified "
             "Iowa formula, Δx = (D_l·W_s + W_L)·K·r³/(E·I + 0.061·E′·r³), as a length and as a percentage of "

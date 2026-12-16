@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+
 from calcbasis import Calculation, Output, Param, register
 
 from ._gb_detailing import GB_50017_DETAILING
@@ -31,12 +33,13 @@ def _formula(v, ctx):
     if v["case"] != "none":
         ctx.warn(
             "friction_bolts_excluded",
-            "The increase of 11.4.4 for filler plates and single lap joints does not apply to slip-critical "
-            "high-strength bolts.",
+            "The increases of 11.4.4 for filler plates and single lap joints do not apply to slip-critical "
+            "high-strength bolts. The 50 % increase on the outstanding leg of a short lug angle applies to "
+            "all bolt types.",
         )
     n = v["required_bolts"]
     if n is not None:
-        out["bolts_after_increase"] = n * (1.0 + inc)
+        out["bolts_after_increase"] = float(math.ceil(n * (1.0 + inc) - 1e-9))
     r = v["bolt_resistance"]
     if r is not None:
         out["reduced_resistance"] = eta * r
@@ -47,7 +50,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Long joint reduction and bolt number increase (GB 50017)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Works out the GB 50017-2017 11.4.5 reduction factor 1.1 - l1/(150 d0) on the design resistance of "
             "every bolt of a joint longer than 15 d0 in the force direction (0.7 beyond 60 d0), and the "
@@ -80,6 +83,7 @@ register(
                 symbol="n",
                 required=False,
                 hard_min=0.0,
+                whole=True,
             ),
             Param(
                 "bolt_resistance",

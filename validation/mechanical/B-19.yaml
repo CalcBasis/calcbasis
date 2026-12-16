@@ -146,3 +146,14 @@ cases:
       results:
         tension_resistance: {value: 141, unit: kN, rel_tol: 2.0e-3}
         shear_resistance: {value: 94.1, unit: kN, rel_tol: 1.0e-3}
+  - id: B-19-R9
+    title: A fractional number of shear planes is refused (reported in issue 186)
+    kind: reject
+    source: "1.5 shear planes is not a count."
+    inputs:
+      property_class: "8.8"
+      bolt_diameter: {value: 20, unit: mm}
+      stress_area: {value: 245, unit: mm**2}
+      shear_plane: threads
+      shear_planes: 1.5
+    expect_error: out_of_scope

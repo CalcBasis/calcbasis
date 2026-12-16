@@ -22,6 +22,19 @@ def _formula(v, ctx):
     n1, n2 = round(n1), round(n2)
     straight = t * n1 * d0
     zigzag = t * (n2 * d0 - (n2 - 1) * s**2 / (4.0 * p)) if n2 >= 2 else 0.0
+    if zigzag < 0.0:
+        ctx.warn(
+            "zigzag_path_not_critical",
+            "The stagger is so large against the gauge that the s²/4p allowance exceeds the holes on the "
+            "zig-zag line. That line is not a critical section; its deduction is taken as zero.",
+        )
+        zigzag = 0.0
+    if n2 >= 2 and n1 == 0:
+        ctx.warn(
+            "no_holes_in_straight_section",
+            "holes_straight is 0 although the zig-zag line passes through holes: a straight cross-section "
+            "through any one of them contains at least that hole. Check holes_straight.",
+        )
     deduction = max(straight, zigzag)
     gross = b * t
     net = gross - deduction
@@ -50,7 +63,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Net area with staggered holes (EN 1993-1-1, s²/4p)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Works out the net area of a plate with staggered holes by EN 1993-1-1 6.2.2.2: the deduction is the "
             "larger of the holes in a straight cross-section and t (n d0 - Σ s²/4p) along a zig-zag line through "

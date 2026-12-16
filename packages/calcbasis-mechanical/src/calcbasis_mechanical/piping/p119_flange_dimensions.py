@@ -216,7 +216,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Flange and bolting dimensions (ASME B16.5)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Looks up, for an ASME B16.5 flange of Class 150 to 2500 and NPS 1/2 to 24, the flange outside "
             "diameter, the bolt circle diameter, the number of bolts, the bolt diameter and the bolt hole "
@@ -249,7 +249,7 @@ register(
             Output("number_of_bolts", "Number of bolts.", "1", "n"),
             Output("bolt_diameter", "Nominal bolt diameter (inch series).", "mm", "d_b"),
             Output("bolt_hole_diameter", "Bolt hole diameter, 1/8 in larger than the bolt.", "mm", "d_h"),
-            Output("bolt_pitch", "Bolt spacing along the bolt circle, π·C/n.", "mm", "p", intermediate=True),
+            Output("bolt_pitch", "Bolt spacing along the bolt circle, π·C/n.", "mm", "p"),
             Output("bolt_diameter_inch", "Nominal bolt diameter in inches, as tabulated.", "inch", intermediate=True),
             Output("pitch_to_bolt_ratio", "Bolt pitch over bolt diameter.", "1", intermediate=True),
         ),

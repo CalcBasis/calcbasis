@@ -44,6 +44,13 @@ def _formula(v, ctx):
         )
 
     d = v["bolt_shank_diameter"]
+    if d is not None and n >= 2 and d >= 2.0 * radius * math.sin(math.pi / n):
+        raise reject(
+            CALC_ID,
+            "the bolts overlap: bolt_shank_diameter is not smaller than the distance between neighbouring "
+            "bolt centres on the bolt circle",
+            "Check bolt_shank_diameter, bolt_circle_diameter and bolt_count.",
+        )
     if d is not None:
         out["bolt_shear_stress"] = force / (math.pi * d**2 / 4.0)
         if v["flange_thickness"] is not None:
@@ -80,7 +87,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Flange coupling bolts: torque by friction or by bolt shear",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Bolts of a rigid flange coupling (or any bolted flange on a shaft) transmitting a torque. Gives the "
             "tangential force per bolt on the bolt circle and, for a friction-type coupling, the clamp force each "

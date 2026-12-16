@@ -128,7 +128,12 @@ register(
             Output("reaction_force", "Steady reaction force, opposite to the discharge direction.", "kN", "F"),
             Output("design_force", "Reaction force times the dynamic load factor.", "kN", "F_d"),
             Output("exit_velocity", "Gas velocity at the exit.", "m/s", "v_e"),
-            Output("exit_pressure", "Static gauge pressure at the exit plane.", "kPa", "p_e"),
+            Output(
+                "exit_pressure",
+                "Static pressure at the exit plane as gauge pressure, p_e − p_atm (p_e in the formulas is absolute).",
+                "kPa",
+                "p_e − p_atm",
+            ),
             Output("exit_mach_number", "Mach number at the exit.", "1", "Ma_e"),
             Output("momentum_force", "Momentum part W·v_e.", "kN", "F_m", intermediate=True),
             Output("pressure_force", "Pressure part (p_e − p_atm)·A.", "kN", "F_p", intermediate=True),

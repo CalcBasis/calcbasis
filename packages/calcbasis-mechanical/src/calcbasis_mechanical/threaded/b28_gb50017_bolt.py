@@ -31,6 +31,13 @@ def _formula(v, ctx):
             details={"missing": missing},
         )
     shear_area = a_e if threads else math.pi * d * d / 4.0
+    if threads and not high_strength:
+        ctx.warn(
+            "threads_with_ordinary_bolt",
+            "GB 50017 11.4.1 works out the shear capacity of an ordinary bolt on the nominal diameter; the "
+            "effective area applies to bearing-type high-strength bolts sheared through the thread. The "
+            "effective area was used as asked, which gives a lower capacity than the code value.",
+        )
     shear = planes * shear_area * v["shear_strength"]
     bearing = d * v["bearing_thickness"] * v["bearing_strength"]
     out = {"shear_capacity": shear, "bearing_capacity": bearing, "shear_design_capacity": min(shear, bearing)}
@@ -61,7 +68,7 @@ register(
     Calculation(
         id="mechanical/B-28",
         name="Ordinary and bearing-type high-strength bolts (GB 50017)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Design capacity of one bolt to the Chinese steel design standard GB 50017, for ordinary bolts and "
             "for high-strength bolts in bearing-type connections: shear, bearing on the plates, tension, and "
@@ -99,6 +106,7 @@ register(
                 default_reason="Single shear, the lower capacity.",
                 hard_min=1.0,
                 hard_max=6.0,
+                whole=True,
             ),
             Param(
                 "bearing_thickness",
@@ -161,7 +169,12 @@ register(
             ),
         ),  # fmt: skip
         outputs=(
-            Output("shear_design_capacity", "Lower of the shear and the bearing capacity.", "N"),
+            Output(
+                "shear_design_capacity",
+                "Lower of the shear and the bearing capacity. With tension on a bearing-type high-strength bolt the "
+                "bearing limit is N_c / 1.2; that is applied in bearing_utilization, not here.",
+                "N",
+            ),
             Output("shear_capacity", "N_v^b.", "N", "N_vb"),
             Output("bearing_capacity", "N_c^b.", "N", "N_cb"),
             Output("tension_capacity", "N_t^b (when the effective area and tensile strength are given).", "N", "N_tb"),

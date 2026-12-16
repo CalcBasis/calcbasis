@@ -57,3 +57,24 @@ cases:
       joint_length: {value: 100, unit: mm}
       hole_diameter: {value: 2, unit: mm}
     expect_error: out_of_scope
+  - id: B-600-V9
+    title: Increase rounded up to a whole bolt (reported in issue 166)
+    kind: hand_calculation
+    source: "7 bolts on the outstanding leg of a short lug angle: 7 × 1.5 = 10.5, rounded up to 11."
+    inputs:
+      joint_length: {value: 200, unit: mm}
+      hole_diameter: {value: 22, unit: mm}
+      case: lug_angle_outstand
+      required_bolts: 7
+    expect:
+      results:
+        bolts_after_increase: {value: 11, unit: "1", rel_tol: 1.0e-12}
+  - id: B-600-R9
+    title: A fractional number of bolts is refused
+    kind: reject
+    source: "7.5 bolts is not a count."
+    inputs:
+      joint_length: {value: 200, unit: mm}
+      hole_diameter: {value: 22, unit: mm}
+      required_bolts: 7.5
+    expect_error: out_of_scope

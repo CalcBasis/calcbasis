@@ -33,6 +33,13 @@ def _formula(v, ctx):
         "pitch_diameter": d2,
         "bearing_mean_diameter": d_km,
     }
+    if out["total_friction"] > 0.5:
+        ctx.warn(
+            "friction_implausibly_high",
+            f"The total friction coefficient comes out as {out['total_friction']:.2f}. Threaded fasteners "
+            "rarely exceed 0.4 unless they gall: check the units of torque and clamp_force and that both "
+            "belong to the same instant.",
+        )
     if v["thread_torque"] is not None:
         thread_torque = v["thread_torque"] * 1000.0
         problems = []
@@ -57,7 +64,7 @@ register(
     Calculation(
         id="mechanical/B-51",
         name="Friction coefficients from a torque/clamp-force test",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Evaluates a tightening test in which torque and clamp force were measured together: returns the nut "
             "factor K and the total friction coefficient, and, when the thread torque was measured too, the "

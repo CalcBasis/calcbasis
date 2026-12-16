@@ -55,7 +55,7 @@ register(
     Calculation(
         id="mechanical/B-22",
         name="Bolt tensile and shear strength (AISC 360)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Available strength of one bolt in a bearing-type connection to AISC 360: tension and shear from "
             "the bolt's tensile strength and its nominal (unthreaded body) area, in LRFD or ASD, with threads "
@@ -111,6 +111,7 @@ register(
                 default_reason="Single shear, the lower strength.",
                 hard_min=1.0,
                 hard_max=6.0,
+                whole=True,
             ),
             Param(
                 "shear_force",

@@ -117,6 +117,14 @@ def _formula(v, ctx):
         out["utilization_equivalent"] = use_equivalent
         out["utilization_normal"] = use_normal
         out["utilization"] = max(use_equivalent, use_normal)
+        if sigma < 0.0 and use_normal > use_equivalent:
+            ctx.warn(
+                "compressive_normal_stress",
+                "σ⊥ is compressive and the normal stress condition governs. EN 1993-1-8 writes that condition "
+                "as σ⊥ ≤ 0.9 f_u / γ_M2 without an absolute value, so a compressive σ⊥ is often read as "
+                "satisfying it; this calculation applies it to |σ⊥|, the safe reading. With the literal "
+                "reading the utilization is utilization_equivalent.",
+            )
         if out["utilization"] > 1.0:
             ctx.warn(
                 "resistance_exceeded",
@@ -130,7 +138,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Fillet weld resistance, EN 1993-1-8:2024 (with filler metal alternative)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Design resistance of a fillet weld to the 2024 edition of EN 1993-1-8: the correlation factor of "
             "that edition by steel grade (S235 to S700), the standard design strength f_u / (β_w · γ_M2) and, for "

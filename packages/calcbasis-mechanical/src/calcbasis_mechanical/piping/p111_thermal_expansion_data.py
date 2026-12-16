@@ -54,7 +54,7 @@ def expansion_from_zero(material: str, temp_c: float, calc_id: str) -> float:
     points = EXPANSION_IN_PER_100FT[material]
     temp_f = temp_c * 1.8 + 32.0
     low, high = points[0][0], points[-1][0]
-    if not low - 1e-9 <= temp_f <= high + 1e-9:
+    if not low - 1.0 <= temp_f <= high + 1.0:  # ends are whole °F; accept them quoted as rounded °C
         raise CalcError(
             "out_of_scope",
             f"{calc_id} does not apply to these inputs: {temp_c:g} °C is outside the tabulated range for "
@@ -83,7 +83,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Thermal expansion data for piping materials",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Expansion per metre of carbon steel, austenitic stainless steel, copper and aluminium pipe between "
             "an installation and an operating temperature, from tabulated total expansion data, with the mean "

@@ -41,7 +41,7 @@ register(
     Calculation(
         id="mechanical/B-29",
         name="Friction-type high-strength bolts (GB 50017)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Design capacity of high-strength bolts in a friction-type connection to the Chinese steel design "
             "standard GB 50017: shear carried by friction, tension, and the linear combined check, per bolt and "
@@ -93,6 +93,7 @@ register(
                 default_reason="One friction plane, the lower capacity.",
                 hard_min=1.0,
                 hard_max=6.0,
+                whole=True,
             ),
             Param(
                 "bolts",
@@ -102,6 +103,7 @@ register(
                 default_reason="Result for a single bolt.",
                 hard_min=1.0,
                 hard_max=1000.0,
+                whole=True,
             ),
             Param(
                 "shear_force",
@@ -126,7 +128,11 @@ register(
             Output("tension_capacity_per_bolt", "N_t^b = 0.8 · P.", "N", "N_tb"),
             Output("shear_utilization", "N_v / (n · N_v^b).", "1"),
             Output("tension_utilization", "N_t / (n · N_t^b).", "1"),
-            Output("combined_utilization", "N_v/N_v^b + N_t/N_t^b.", "1"),
+            Output(
+                "combined_utilization",
+                "N_v/N_v^b + N_t/N_t^b per bolt, the forces shared equally: shear_utilization + tension_utilization.",
+                "1",
+            ),
             Output("hole_factor", "Hole type factor k.", "1", "k", intermediate=True),
         ),
         formulas=(

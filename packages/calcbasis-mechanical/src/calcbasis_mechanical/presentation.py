@@ -705,7 +705,7 @@ CALCULATIONS = {
             "are not included."
         ),
         "formulas_latex": [
-            r"F_{b,Rd} = \frac{k_1\, \alpha_b\, f_u\, d\, t}{\gamma_{M2}}",
+            r"F_{b,Rd} = k_h\, \frac{k_1\, \alpha_b\, f_u\, d\, t}{\gamma_{M2}}, \qquad k_h = 0.8 \text{ for oversized holes, otherwise } 1",
             r"\alpha_b = \min\!\left( \alpha_d, \frac{f_{ub}}{f_u}, 1 \right), \quad "
             r"\alpha_d = \frac{e_1}{3 d_0} \ \text{(end bolt)}, \quad "
             r"\alpha_d = \frac{p_1}{3 d_0} - \frac{1}{4} \ \text{(inner bolt)}",
@@ -4120,14 +4120,16 @@ PIPING = {
         "slug": "p-503-slow-closure-surge",
         "guidance": (
             "Use this when a valve closes more slowly than the pipe period, where the Joukowsky pressure is too "
-            "pessimistic. Give the effective closure time, not the stroke time. The Michaud value is the upper "
-            "estimate; with the static head the Allievi value for uniform closure is also returned."
+            "pessimistic. Give the effective closure time, not the stroke time. The Michaud value is the "
+            "usual quick estimate; with the static head the Allievi value for uniform closure of the valve area "
+            "is also returned, and it can be the higher of the two when the Joukowsky head is several times the "
+            "static head."
         ),
         "formulas_latex": [
             r"T_r = \frac{2L}{a}",
             r"\Delta H_{\mathrm{Michaud}} = \frac{2\,L\,v_0}{g\,t_c}",
-            r"\frac{\Delta H}{H_0} = \frac{N}{2} + \sqrt{\frac{N^2}{4} + N},\quad N = \left(\frac{L\,v_0}{g\,H_0\,t_c}\right)^2",
-            r"\frac{\Delta H}{H_0} = \zeta^2 - 1,\quad \zeta^2 + 2\rho_A\tau_1\zeta - (1 + 2\rho_A) = 0,\quad \rho_A = \frac{a\,v_0}{2\,g\,H_0},\quad \tau_1 = 1 - \frac{T_r}{t_c}",
+            r"\zeta_t^2 + \zeta_{t-T_r}^2 - 2 = 2\rho_A\left(\tau_{t-T_r}\,\zeta_{t-T_r} - \tau_t\,\zeta_t\right),\quad \rho_A = \frac{a\,v_0}{2\,g\,H_0},\quad \tau_t = 1 - \frac{t}{t_c}",
+            r"\Delta H_{\mathrm{Allievi}} = H_0\left(\max_t \zeta_t^2 - 1\right)",
         ],
     },
     "mechanical/P-504": {
@@ -4238,7 +4240,7 @@ PIPING = {
             "cycles over the plant life. Give the sustained stress as well to get the higher liberal allowable."
         ),
         "formulas_latex": [
-            r"f = 6\,N^{-0.2} \le f_m",
+            r"f = 6\,N^{-0.2},\quad 0.15 \le f \le f_m",
             r"S_A = f\,(1.25\,S_c + 0.25\,S_h)",
             r"S_A = f\,\left(1.25\,(S_c + S_h) - S_L\right)",
         ],
@@ -4519,7 +4521,7 @@ PIPING = {
         "formulas_latex": [
             r"r_i = \frac{S_i}{S_E}",
             r"N = N_E + \sum r_i^5\,N_i",
-            r"f = 6\,N^{-0.2} \le f_m",
+            r"f = 6\,N^{-0.2},\quad 0.15 \le f \le f_m",
         ],
     },
     "mechanical/P-622": {

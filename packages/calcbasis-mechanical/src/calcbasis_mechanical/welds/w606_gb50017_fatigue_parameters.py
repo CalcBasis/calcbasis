@@ -59,6 +59,13 @@ def _formula(v, ctx):
             f"{CALC_ID}: give either plate_thickness (transverse welds) or bolt_diameter (bolts in tension), not both.",
             hint="The thickness correction factor applies to one of the two cases.",
         )
+    if s5 is None and (t is not None or d is not None):
+        raise CalcError(
+            "out_of_scope",
+            f"{CALC_ID} does not apply to these inputs: the thickness factor γt belongs to transverse welds and "
+            f"bolts in tension under normal stress, not to the shear category {cat}. No result is returned.",
+            hint="Leave plate_thickness and bolt_diameter out for categories J1 to J3.",
+        )
     gamma = 1.0
     if t is not None and t > 25.0:
         gamma = (25.0 / t) ** 0.25
@@ -86,7 +93,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="GB 50017 fatigue parameters of the detail categories",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Gives the fatigue parameters of a GB 50017-2017 detail category (Z1 to Z14 for normal stress, J1 "
             "to J3 for shear): C, β, the allowable stress range at 2·10^6 and 5·10^6 cycles and the cut-off "

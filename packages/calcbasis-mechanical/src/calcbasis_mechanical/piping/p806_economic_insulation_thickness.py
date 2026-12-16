@@ -96,9 +96,11 @@ def _formula(v, ctx):
     if energy_cost + capital_cost >= bare_energy:
         ctx.warn(
             "insulation_not_economic",
-            "Even the best thickness costs as much per year as the heat lost by the bare pipe; on cost alone "
-            "the pipe would be left bare. Insulate for personnel protection or process reasons if needed.",
+            "Even the best thickness costs at least as much per year as the heat lost by the bare pipe; on cost alone "
+            "the pipe would be left bare, so the economic thickness is returned as 0 with the costs of the bare "
+            "pipe. Insulate for personnel protection or process reasons if needed.",
         )
+        best, energy_cost, capital_cost, r = 0.0, bare_energy, 0.0, solve(0.0)
     elif best < 0.01:
         ctx.warn(
             "below_practical_thickness",
@@ -121,7 +123,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Economic insulation thickness of a pipe",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Insulation thickness on a horizontal pipe that gives the lowest total yearly cost per metre: the "
             "cost of the heat lost (from the heat balance of P-802, the operating hours and the energy price) "

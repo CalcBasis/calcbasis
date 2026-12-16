@@ -234,6 +234,9 @@ def _check_ranges(calc: Calculation, values: Mapping[str, Any], ctx: Context) ->
                 }
             )
             continue
+        if param.whole and value != round(value):
+            violations.append({"param": label, "value": value, "unit": param.unit, "allowed": "a whole number"})
+            continue
         soft_below = param.soft_min is not None and value < param.soft_min
         soft_above = param.soft_max is not None and value > param.soft_max
         if soft_below or soft_above:

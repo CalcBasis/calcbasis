@@ -321,6 +321,8 @@ def _limits(param: dict) -> str:
         parts.append(f"{'>' if rng.get('hard_min_exclusive') else '≥'} {rng['hard_min']:g}")
     if "hard_max" in rng:
         parts.append(f"≤ {rng['hard_max']:g}")
+    if param.get("whole_number"):
+        parts.append("whole number")
     text = ", ".join(parts)
     soft = []
     if "soft_min" in rng:

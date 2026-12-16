@@ -65,7 +65,7 @@
     {
       "id": "mechanical/B-04",
       "name": "Bolt and clamped-part stiffness, load factor",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Axial stiffness of a bolt and of the parts it clamps, and the load factor Φ: the share of an external axial load that is added to the bolt force (the rest unloads the clamped parts). The clamped parts are modelled by two 30° pressure cones that meet at mid-grip, layer by layer, so parts of different materials and washers are handled. Covers through-bolted joints and screws in tapped holes. Φ is the input bolt_load_fraction of mechanical/B-05 and load_factor of mechanical/B-06 and B-08.",
@@ -419,7 +419,7 @@
         "mechanical/B-59"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 8,
@@ -450,8 +450,24 @@
       "group": "bolted-joints",
       "slug": "b-04-joint-stiffness-load-factor",
       "guidance": "Use this to find how an external axial load is shared between the bolt and the clamped parts: it returns the bolt stiffness, the stiffness of the clamped parts and the load factor. That load factor is an input of mechanical/B-05. It is part of the hosted service.",
-      "updated": "2026-12-15T06:28:56+00:00",
+      "updated": "2026-12-16T19:01:11+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "A hole_diameter smaller than the nominal bolt diameter is refused; new warning bearing_face_wider_than_member when member_outer_diameter is smaller than the bearing diameter.",
+          "reason": "A hole the bolt cannot pass through was accepted and raised the member stiffness, where the related calculations refuse it.",
+          "effect_on_results": "No result changes for possible inputs. An impossible hole is refused; one warning is added.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 185,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/185"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-14",
@@ -460,7 +476,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "16576da93db61c4d",
+      "definition_fingerprint": "090948cfecfa33b4",
       "featured_case": "B-04-P1",
       "featured_cases": [
         {
@@ -2533,7 +2549,7 @@
     {
       "id": "mechanical/B-14",
       "name": "Complete check of a preloaded bolted joint",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "One-call verification of a single-bolt, concentrically loaded joint with an ISO metric bolt, in the step sequence of a systematic bolted-joint calculation: thread geometry, bolt and member stiffness and load factor, highest and lowest assembly preload from the tightening torque and tightening factor, preload change by embedding and temperature, as-tightened stress, working stress and yield safety, residual clamp force with safety against opening and slipping, fatigue of the thread, and surface pressure under the head. Each step equals the corresponding single calculation (B-01, B-02-long, B-04, B-05, B-06, B-08, B-13).",
@@ -3437,7 +3453,7 @@
         "mechanical/B-59"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 7,
@@ -3469,8 +3485,24 @@
       "group": "bolted-joints",
       "slug": "b-14-bolted-joint-check",
       "guidance": "Use this for a complete check of one concentrically loaded preloaded bolt in a single call: tightening, stiffness, working stress, clamping, fatigue and preload loss together. It is part of the hosted service. Use the single calculations when only one of these questions is open.",
-      "updated": "2026-12-15T06:28:56+00:00",
+      "updated": "2026-12-16T19:01:11+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "New warning bearing_geometry_assumed when bearing_diameter or hole_diameter is not given.",
+          "reason": "The assumed values (bearing face 1.5·d, hole equal to the bolt) appeared only under defaults_used. For a standard hexagon bolt in a clearance hole they give about half the real surface pressure and a lower load factor and stress amplitude.",
+          "effect_on_results": "No numerical result changes; one warning is added. A hole smaller than the bolt is refused, as in mechanical/B-04.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 184,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/184"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-14",
@@ -3479,7 +3511,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "ec312300cd363a0b",
+      "definition_fingerprint": "57c933ea0c228909",
       "featured_case": "B-14-P1",
       "featured_cases": [
         {
@@ -4111,7 +4143,7 @@
     {
       "id": "mechanical/B-300",
       "name": "Bolt and clamped-part resiliences, variable cone angle (VDI 2230)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Elastic resiliences of a bolt and of the parts it clamps by the method of VDI 2230 Part 1: the bolt as a chain of head, plain shank sections, free thread, engaged thread and nut; the clamped parts as a pressure cone whose angle depends on the grip and on the width of the parts, turning into a sleeve where the parts are narrower than the cone. Returns both stiffnesses and the load factor. For a quick estimate with a fixed 30° cone and several materials use mechanical/B-04.",
@@ -4526,7 +4558,7 @@
         "mechanical/B-13"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 6,
@@ -4556,8 +4588,24 @@
       "group": "bolted-joints",
       "slug": "b-300-vdi-variable-cone-resiliences",
       "guidance": "Use this for the bolt and clamped-part stiffness of a single bolted joint by VDI 2230, with the cone angle that depends on grip and part width and the flexibility of head, nut and engaged thread. It is part of the hosted service. For several clamped materials use mechanical/B-04.",
-      "updated": "2026-12-15T14:41:58+00:00",
+      "updated": "2026-12-16T19:01:11+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "A pitch of more than 0.3 times the nominal diameter is refused.",
+          "reason": "A pitch of 20 mm on an M12 thread gives a negative root diameter; its square hid the sign and a plausible-looking stiffness was returned.",
+          "effect_on_results": "No result changes for real threads. An impossible pitch is refused.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 170,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/170"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -4566,7 +4614,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "36b8e67541e9b109",
+      "definition_fingerprint": "eec36bcb69f30bff",
       "featured_case": "B-300-V1",
       "featured_cases": [
         {
@@ -5118,7 +5166,7 @@
     {
       "id": "mechanical/B-32",
       "name": "Eccentrically clamped and loaded bolted joint",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Single-bolt joint in which the bolt axis and the line of action of the working load are offset from the axis of symmetry of the clamped parts, by the method of VDI 2230: the load factor with the bending resilience of the clamped body, the clamp load needed to prevent one-sided opening of the interface, the minimum preload that follows, and the tensile stress in the bolt including the additional bending stress, with its amplitude for the fatigue check. Complements mechanical/B-14, which covers the concentric joint.",
@@ -5594,7 +5642,7 @@
         "mechanical/B-59"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 6,
@@ -5622,8 +5670,24 @@
       "group": "bolted-joints",
       "slug": "b-32-eccentric-bolted-joint",
       "guidance": "Use this when the bolt or the working load is offset from the centre of the clamped parts, as in flanged covers, bearing caps and brackets: it gives the higher load factor, the preload needed to keep the interface from opening on one side and the bolt stress with bending. It is part of the hosted service. For a concentric joint use mechanical/B-14; for thin flexible flanges B-30.",
-      "updated": "2026-12-15T06:28:56+00:00",
+      "updated": "2026-12-16T19:01:11+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "edge_distance + far_edge_distance must equal interface_length.",
+          "reason": "Both are measured from the axis of symmetry to the two edges of the interface. A far_edge_distance that did not fit the length was accepted and used in one branch only.",
+          "effect_on_results": "No result changes for consistent inputs. Inconsistent distances are refused.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 173,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/173"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -5632,7 +5696,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "e7cdfa2a68eb1f27",
+      "definition_fingerprint": "42e0a660b5b96f75",
       "featured_case": "B-32-V1",
       "featured_cases": [
         {
@@ -5749,7 +5813,7 @@
     {
       "id": "mechanical/B-33",
       "name": "Bolt loads of a gasketed flange joint (ASME Appendix 2 method)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Required bolt load and bolt area of a flange joint with a ring gasket inside the bolt circle, by the method of ASME Section VIII Division 1 Appendix 2: effective gasket width and gasket reaction diameter, bolt load for operating conditions (pressure end force plus the load that keeps the gasket tight, from the gasket factor m) and for gasket seating (from the seating stress y), required bolt area, and, with the actual bolting, the flange design bolt load and a gasket crushing check. The gasket factors m and y are inputs.",
@@ -6067,12 +6131,12 @@
         "mechanical/B-13"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 7,
         "by_kind": {
-          "boundary": 2,
+          "boundary": 3,
           "hand_calculation": 2,
           "reject": 2
         }
@@ -6096,8 +6160,24 @@
       "group": "bolted-joints",
       "slug": "b-33-gasketed-flange-bolt-load",
       "guidance": "Use this for the bolt load and bolt area of a pressure flange with a ring gasket, by the ASME Appendix 2 rules with gasket factors m and y. It is part of the hosted service. It does not check the flange itself; for the tightening torque of the resulting bolt load use mechanical/B-02-long.",
-      "updated": "2026-12-15T14:07:37+00:00",
+      "updated": "2026-12-16T19:01:11+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "A seating stress y of 0 with actual bolting no longer fails; bolt_count must be a whole number; a basic seating width larger than the gasket contact width is refused.",
+          "reason": "With y = 0 (self-energizing gaskets) the minimum gasket width divided by zero and the call ended in an internal error. A fractional bolt count and a seating width wider than the gasket were accepted.",
+          "effect_on_results": "y = 0 with bolt_count returns the results without min_gasket_width. No other result changes for possible inputs.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 169,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/169"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -6113,7 +6193,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "aaa1cbe05ca3aff3",
+      "definition_fingerprint": "86ccfd71a3bf6977",
       "featured_case": "B-33-V1",
       "featured_cases": [
         {
@@ -6361,7 +6441,7 @@
         },
         {
           "name": "shear_per_bolt",
-          "description": "Shear force per bolt (when shear_force is given).",
+          "description": "Shear force per bolt as a magnitude, |V|/n (when shear_force is given).",
           "unit": "N",
           "symbol": "F_v",
           "symbol_latex": "F_{v}"
@@ -6475,7 +6555,7 @@
       "group": "bolted-joints",
       "slug": "b-34-bolt-group-compression-zone",
       "guidance": "Use this for a bracket, end plate or base plate with snug-tight bolts that is bent so that one edge bears on the support: it finds the neutral axis and the tension in the top bolts. It is part of the hosted service. For forces and moments in all directions without bearing use mechanical/B-09; for a round flange use mechanical/B-35.",
-      "updated": "2026-12-15T06:06:13+00:00",
+      "updated": "2026-12-16T19:01:11+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -6588,7 +6668,7 @@
     {
       "id": "mechanical/B-35",
       "name": "Bolt circle under moment, axial force, torque and shear",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Forces on the bolts of a circular flange with equally spaced bolts from external loads: the largest and smallest axial bolt force from a bending moment and an axial force, and the largest bolt shear from a torque and a transverse force. With the gasket reaction diameter it also converts moment and axial force to the equivalent pressure used to check a pressure flange for external loads.",
@@ -6796,8 +6876,8 @@
           "latex": "F_T = \\frac{2 T}{n D}; \\quad F_V = \\frac{V}{n}; \\quad F_{v,max} = F_T + F_V"
         },
         {
-          "text": "P_eq = 16·M / (π·G³) + 4·F / (π·G²);   P_tot = P + P_eq",
-          "latex": "P_{eq} = \\frac{16 M}{\\pi G^3} + \\frac{4 F}{\\pi G^2}; \\quad P_{tot} = P + P_{eq}"
+          "text": "P_eq = 16·M / (π·G³) + 4·max(F, 0) / (π·G²);   P_tot = P + P_eq   (a compressive F gives no relief)",
+          "latex": "P_{eq} = \\frac{16 M}{\\pi G^3} + \\frac{4 \\max(F, 0)}{\\pi G^2}; \\quad P_{tot} = P + P_{eq}"
         }
       ],
       "assumptions": [
@@ -6830,7 +6910,7 @@
         "mechanical/B-05"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 6,
@@ -6859,8 +6939,24 @@
       "group": "bolted-joints",
       "slug": "b-35-bolt-circle-external-loads",
       "guidance": "Use this for a round flange with equally spaced bolts under a bending moment, axial force, torque or shear: it gives the most loaded bolt and, for pressure flanges, the equivalent pressure of the external loads. It is part of the hosted service. For other bolt patterns use mechanical/B-09.",
-      "updated": "2026-12-15T06:06:13+00:00",
+      "updated": "2026-12-16T19:01:11+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "The formula text states that a compressive axial force gives no relief in the equivalent pressure; new warning gasket_outside_bolt_circle.",
+          "reason": "The calculation already dropped a compressive force (with a warning), but the formula shown did not say so. A gasket reaction diameter larger than the bolt circle was accepted without comment.",
+          "effect_on_results": "No numerical result changes; one warning is added.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 175,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/175"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -6869,7 +6965,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "790a6a691d1a573f",
+      "definition_fingerprint": "5cfbc8a154360aeb",
       "featured_case": "B-35-P1",
       "featured_cases": [
         {
@@ -8797,7 +8893,7 @@
     {
       "id": "mechanical/B-950",
       "name": "Column base plate under axial load and moment: anchor tension and bearing (AISC Design Guide 1)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Anchor rod tension and concrete bearing of a column base plate under an axial compression and a bending moment, by the uniform bearing stress method of AISC Design Guide 1. For a small moment the bearing block lies within the plate and the anchors carry no tension; for a large moment the bearing stress reaches its limit and the anchors on the tension side carry the rest. The concrete bearing limit follows AISC 360 J8 (LRFD or ASD). Also works for a pure moment.",
@@ -9056,7 +9152,7 @@
         "mechanical/B-22"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 6,
@@ -9086,8 +9182,24 @@
       "group": "bolted-joints",
       "slug": "b-950-base-plate-anchor-tension",
       "guidance": "Use this for a moment-resisting column base: it finds whether the anchor rods are in tension, how much, and the concrete bearing length, by AISC Design Guide 1. It is part of the hosted service. Check the plate thickness and the anchors' own strength separately.",
-      "updated": "2026-12-15T14:41:58+00:00",
+      "updated": "2026-12-16T19:01:11+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "anchors_in_tension must be a whole number.",
+          "reason": "A value such as 2.5 was accepted and divided into the anchor tension.",
+          "effect_on_results": "No result changes for whole numbers. Fractional counts are refused.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 167,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/167"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -9096,7 +9208,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "f58760757a4d24e8",
+      "definition_fingerprint": "d94129f0a684b9f9",
       "featured_case": "B-950-V1",
       "featured_cases": [
         {
@@ -10309,7 +10421,7 @@
       "group": "liquid-flow",
       "slug": "p-323-pipe-network-analysis",
       "guidance": "Use this when pipes form loops or several sources feed one system, as in ring mains, cooling water and fire water networks: it finds the flow in every pipe and the pressure at every node. For pipes simply in series or in parallel, mechanical/P-321 is enough. It is part of the hosted service.",
-      "updated": "2026-12-16T14:47:43+00:00",
+      "updated": "2026-12-16T15:29:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -11437,7 +11549,7 @@
       "group": "surge",
       "slug": "p-508-water-hammer-characteristics",
       "guidance": "Use this when the hand formulas are not enough: closure times near the pipe period, a valve that cuts the flow late in its stroke, friction, or pressures low enough for the liquid column to separate. It simulates the transient in time. For a first estimate use mechanical/P-502 or P-503. It is part of the hosted service.",
-      "updated": "2026-12-16T14:47:43+00:00",
+      "updated": "2026-12-16T15:29:56+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -18050,6 +18162,7 @@
         }
       ],
       "assumptions": [
+        "As in mechanical/W-08 the S-N curve has its knee point at 10⁷ cycles and continues below it with the slope 22 for constant amplitude loading.",
         "Structural steel, failure from the weld toe, normal stress transverse to the toe. The treatment is carried out and inspected to the IIW recommendations for the method.",
         "The slope of the S-N curve stays 3; only the class changes."
       ],
@@ -18105,7 +18218,7 @@
       "group": "welds",
       "slug": "w-35-post-weld-improvement-fatigue",
       "guidance": "Use this to see how much fatigue life grinding, TIG dressing or peening of the weld toe adds to a steel detail under the IIW rules. It is part of the hosted service. The weld root is not improved by these treatments: check it with mechanical/W-08.",
-      "updated": "2026-12-15T06:56:08+00:00",
+      "updated": "2026-12-16T19:01:11+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -18203,7 +18316,7 @@
     {
       "id": "mechanical/W-36",
       "name": "Allowable fatigue stress range (AISC 360 Appendix 3)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Allowable stress range of a steel detail for a number of load cycles by Appendix 3 of the AISC specification, from its stress category (A, B, B′, C, D, E, E′ or F): the value from the S-N curve of the category, not less than the threshold of the category. With the applied stress range it also returns the utilisation and the number of cycles the detail can sustain.",
@@ -18350,7 +18463,7 @@
         "mechanical/W-11"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 6,
@@ -18378,8 +18491,18 @@
       "group": "welds",
       "slug": "w-36-aisc-fatigue-stress-range",
       "guidance": "Use this for fatigue design to the AISC specification when you know the stress category of the detail: it returns the allowable stress range for the number of cycles and the threshold. It is part of the hosted service. For the IIW or Eurocode methods use mechanical/W-08 or W-32.",
-      "updated": "2026-12-15T06:06:13+00:00",
+      "updated": "2026-12-16T19:01:11+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "The warning below 20 000 cycles now says that the stress range returned is not a usable design value.",
+          "reason": "For 1000 cycles the curve gives about 2000 MPa, far above yield; the warning only said that no fatigue evaluation is required.",
+          "effect_on_results": "No numerical result changes; the warning text is longer.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -18395,7 +18518,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "2cc332770130a5b0",
+      "definition_fingerprint": "08b8499e08d473a3",
       "featured_case": "W-36-P1",
       "featured_cases": [
         {
@@ -20061,7 +20184,7 @@
     {
       "id": "mechanical/W-601",
       "name": "Fatigue check of a welded detail (DNV-RP-C203)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Fatigue damage of a welded or plain steel detail by the S-N curves of DNV-RP-C203, for offshore and other structures: a two-slope curve (in air or in seawater with cathodic protection) or the single-slope curve for free corrosion, with the thickness effect (t/t_ref)^k, a stress concentration factor and the design fatigue factor DFF. Gives the Miner damage sum, D·DFF, the knee of the curve and the strength at 10⁷ cycles. The curve constants of the detail class (B1 to W3, T) are inputs.",
@@ -20357,7 +20480,7 @@
         "mechanical/W-600"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 6,
@@ -20388,8 +20511,24 @@
       "group": "welds",
       "slug": "w-601-dnv-fatigue-check",
       "guidance": "Use this for offshore and marine steel details checked to DNV-RP-C203: in air, in seawater with cathodic protection or in free corrosion, with the design fatigue factor. It is part of the hosted service. The curve constants are inputs.",
-      "updated": "2026-12-15T15:33:49+00:00",
+      "updated": "2026-12-16T19:01:11+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "New warning thickness_effect_not_applied when the thickness exceeds the reference thickness and thickness_exponent is 0.",
+          "reason": "A thickness of 50 mm given without the exponent was accepted and no thickness effect applied, with no hint; for a curve with k = 0.2 the damage is then about a third too low.",
+          "effect_on_results": "No numerical result changes; one warning is added.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 189,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/189"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -20398,7 +20537,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "66361f207a82e2d3",
+      "definition_fingerprint": "0e7aece6355db576",
       "featured_case": "W-601-P1",
       "featured_cases": [
         {
@@ -21035,7 +21174,7 @@
         },
         {
           "name": "utilization",
-          "description": "D^(1/3) of the governing mode (no damage: largest range over the fatigue limit).",
+          "description": "D^(1/3) of the governing mode (no damage: largest range over the constant amplitude fatigue limit Δσ_D at 5·10⁶ cycles, not the cut-off limit).",
           "unit": "1"
         },
         {
@@ -21171,7 +21310,7 @@
       "group": "welds",
       "slug": "w-603-fillet-weld-root-fatigue",
       "guidance": "Use this when the load of a cruciform or T joint passes through fillet welds, to see whether the weld root or the toe fails first in fatigue and how large the throat must be. It is part of the hosted service.",
-      "updated": "2026-12-15T14:53:44+00:00",
+      "updated": "2026-12-16T19:01:11+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -21249,7 +21388,7 @@
     {
       "id": "mechanical/W-660",
       "name": "Failure assessment diagram for a crack-like flaw (BS 7910 Option 1 / API 579 Level 2)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Places a crack-like flaw on the failure assessment diagram: K_r from the primary and secondary stress intensity factors over the fracture toughness, with the plasticity interaction factor ρ, and L_r from the reference stress over the yield strength. Uses the Option 1 curve of BS 7910 (the Level 2 curve of API 579-1) with the cut-off L_r,max, says whether the flaw is acceptable, and gives the factor on the primary loads that brings the point onto the curve. Stress intensity factors and the reference stress are inputs from the flaw and geometry solutions.",
@@ -21486,12 +21625,12 @@
         "mechanical/W-39"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 7,
         "by_kind": {
-          "boundary": 1,
+          "boundary": 2,
           "hand_calculation": 4,
           "reject": 1
         }
@@ -21520,8 +21659,25 @@
       "group": "welds",
       "slug": "w-660-failure-assessment-diagram",
       "guidance": "Use this to decide whether a crack found in a weld or a component is acceptable, by the failure assessment diagram of BS 7910 Option 1 or API 579-1 Level 2, once the stress intensity factors and reference stress of the flaw are known. It is part of the hosted service.",
-      "updated": "2026-12-15T14:57:53+00:00",
+      "updated": "2026-12-16T19:01:11+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "correction",
+          "summary": "With no primary stress intensity (K_I^P = 0) and a secondary one, ρ is now taken at the upper limit χ = 4 instead of 0. load_reserve_factor is not returned when there is no primary load at all.",
+          "reason": "χ = K_I^S·L_r/K_I^P is not defined for K_I^P = 0; the guard against the division returned ρ = 0, which is the unsafe end. With no primary load the load factor search returned its upper bound 1024 as if it were a result.",
+          "effect_on_results": "Only for K_I^P = 0 with K_I^S above 0: ρ rises from 0 to at most 0.188 and K_r with it (0.563 instead of 0.375 in the reported case), so a flaw assessed on residual stress alone can change from acceptable to not acceptable. All cases with a primary stress intensity are unchanged.",
+          "erratum": "E-0010",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 187,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/187"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -21530,7 +21686,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "9d549bda10a03dcd",
+      "definition_fingerprint": "3023c5482abf4169",
       "featured_case": "W-660-V1",
       "featured_cases": [
         {
@@ -21595,7 +21751,7 @@
     {
       "id": "mechanical/W-900",
       "name": "Nozzle attachment weld strength paths (ASME VIII-1 UG-41)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Checks the welds that attach a set-in nozzle (with or without a reinforcing pad) to a pressure vessel shell along the failure paths of ASME VIII-1 UG-41: the total load W the reinforcement must carry, the load along each path, and the strength of each path from fillet welds in shear (0.49 S), groove welds in tension (0.74 S) and the nozzle wall in shear (0.70 S_n), each over half the circumference. The reinforcement areas of UG-37 are inputs.",
@@ -22092,7 +22248,7 @@
         "mechanical/W-01"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 6,
@@ -22122,8 +22278,24 @@
       "group": "welds",
       "slug": "w-900-nozzle-weld-strength-paths",
       "guidance": "Use this after the reinforcement areas of a pressure vessel nozzle are known, to check that the attachment welds and nozzle wall can carry the reinforcement load along every failure path of ASME VIII-1 UG-41. It is part of the hosted service.",
-      "updated": "2026-12-15T14:57:53+00:00",
+      "updated": "2026-12-16T19:01:11+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "A nozzle thickness of half the outside diameter or more is refused; new warning shell_thinner_than_required.",
+          "reason": "A nozzle wall thicker than its radius (no bore) was accepted and gave a negative strength of the nozzle wall path, hidden behind the largest utilization.",
+          "effect_on_results": "No result changes for possible geometry. Impossible nozzles are refused; one warning is added.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 188,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/188"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -22132,7 +22304,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "8c3def9e1793900b",
+      "definition_fingerprint": "a81c6355759c6705",
       "featured_case": "W-900-V1",
       "featured_cases": [
         {

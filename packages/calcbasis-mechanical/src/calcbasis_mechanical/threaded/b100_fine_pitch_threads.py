@@ -145,7 +145,13 @@ register(
             Output("pitch", "Fine pitch P.", "mm", "P"),
             Output("coarse_pitch", "Coarse pitch of the same size.", "mm", "P_c"),
             Output("pitch_diameter", "Basic pitch diameter d2 = d - 0.649519 P.", "mm", "d_2"),
-            Output("minor_diameter", "Basic minor diameter of the bolt d3 = d - 1.226869 P.", "mm", "d_3"),
+            Output(
+                "minor_diameter",
+                "Minor (root) diameter of the bolt thread d3 = d - 1.226869 P. This is root_diameter in mechanical/B-01, "
+                "not its minor_diameter (d1 = D1, which is larger).",
+                "mm",
+                "d_3",
+            ),
             Output("stress_area", "Tensile stress area of the fine thread.", "mm**2", "A_s"),
             Output(
                 "coarse_stress_area", "Tensile stress area of the coarse thread.", "mm**2", "A_s,c", intermediate=True

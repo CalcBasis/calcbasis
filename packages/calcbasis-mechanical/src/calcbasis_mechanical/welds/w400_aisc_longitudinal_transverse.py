@@ -13,6 +13,13 @@ def _formula(v, ctx):
     fexx = v["electrode_strength"]
     area_l = v["longitudinal_throat"] * v["longitudinal_length"]
     area_t = v["transverse_throat"] * v["transverse_length"]
+    if abs(v["longitudinal_throat"] - v["transverse_throat"]) > 0.01 * v["transverse_throat"]:
+        ctx.warn(
+            "unequal_throats",
+            "The longitudinal and transverse welds have different throats. Section J2.4 states the combined "
+            "rule for a group of uniform size; with unequal sizes treat the 0.85/1.5 result with care, the "
+            "plain sum is the safe value.",
+        )
     r_l = 0.60 * fexx * area_l
     r_t = 0.60 * fexx * area_t
     sum_rule = r_l + r_t
@@ -47,7 +54,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="AISC 360 fillet weld group with longitudinal and transverse welds",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Nominal and available strength of a concentrically loaded group of fillet welds of uniform leg "
             "size in which some welds run along the load (longitudinal) and some across it (transverse), by "

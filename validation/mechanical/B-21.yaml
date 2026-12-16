@@ -117,3 +117,43 @@ cases:
       plate_ultimate_strength: {value: 360, unit: MPa}
       bolt_ultimate_strength: {value: 800, unit: MPa}
     expect_error: out_of_scope
+  - id: B-21-V7
+    title: Oversized hole, factor 0.8 applied (reported in issue 183)
+    kind: hand_calculation
+    source: >-
+      Hand calculation. M20 in a 24 mm hole (4 mm clearance, more than the 2 mm of a normal hole): k_h = 0.8.
+      k_1 = min(2.8 × 50/24 − 1.7, 1.4 × 70/24 − 1.7, 2.5) = 2.38333; end α_b = 60/72 = 0.833333.
+      0.8 × 2.38333 × 0.833333 × 410 × 20 × 10/1.25 = 104 231 N (130 289 N without the factor).
+    inputs:
+      bolt_diameter: {value: 20, unit: mm}
+      hole_diameter: {value: 24, unit: mm}
+      plate_thickness: {value: 10, unit: mm}
+      end_distance: {value: 60, unit: mm}
+      edge_distance: {value: 50, unit: mm}
+      pitch: {value: 80, unit: mm}
+      gauge: {value: 70, unit: mm}
+      plate_ultimate_strength: {value: 410, unit: MPa}
+      bolt_ultimate_strength: {value: 800, unit: MPa}
+    expect:
+      warnings: [oversized_hole]
+      results:
+        bearing_resistance: {value: 104231.1, unit: N, rel_tol: 1.0e-6}
+        hole_factor: {value: 0.8, unit: "1", rel_tol: 1.0e-12}
+  - id: B-21-B3
+    title: Distances exactly at the minimum raise no warning
+    kind: boundary
+    source: "d_0 = 22 mm: 1.2 d_0 = 26.4, 2.2 d_0 = 48.4, 2.4 d_0 = 52.8 mm. Exactly these values are permitted."
+    inputs:
+      bolt_diameter: {value: 20, unit: mm}
+      hole_diameter: {value: 22, unit: mm}
+      plate_thickness: {value: 10, unit: mm}
+      end_distance: {value: 26.4, unit: mm}
+      edge_distance: {value: 26.4, unit: mm}
+      pitch: {value: 48.4, unit: mm}
+      gauge: {value: 52.8, unit: mm}
+      plate_ultimate_strength: {value: 410, unit: MPa}
+      bolt_ultimate_strength: {value: 800, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        min_pitch: {value: 48.4, unit: mm, rel_tol: 1.0e-9}

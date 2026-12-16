@@ -100,7 +100,7 @@ def _formula(v, ctx):
                 "thermomechanically rolled, 0.97 for quenched and tempered in the datasheet read); none is "
                 "returned.",
             )
-        if data["smys"] >= 625.0:
+        if data["smys"] > 625.0:
             ctx.warn(
                 "proof_strength_basis",
                 "For grades above X90 the yield strength is defined as the 0.2 % proof strength, not the "
@@ -113,7 +113,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Line pipe grade strength (API 5L, ISO 3183)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Specified minimum yield strength (SMYS) and tensile strength (SMTS) of line pipe grades A25 to "
             "X120, with the PSL 2 upper limits on yield strength, tensile strength and yield to tensile ratio. "

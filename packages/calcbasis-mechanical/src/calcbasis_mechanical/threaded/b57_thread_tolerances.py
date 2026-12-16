@@ -158,7 +158,8 @@ register(
             ),
             Param(
                 "pitch_diameter_grade",
-                "Tolerance grade of the pitch diameter (the number of the class).",
+                "Tolerance grade of the pitch diameter (the number of the class). External threads: 3 to 9; "
+                "internal threads: 4 to 8.",
                 kind="choice",
                 choices=_GRADES,
                 default="6",
@@ -167,7 +168,8 @@ register(
             Param(
                 "crest_diameter_grade",
                 "Tolerance grade of the crest diameter: major diameter of an external thread, minor diameter "
-                "of an internal one. Equal to the pitch diameter grade unless the class names two, as in 4g6g.",
+                "of an internal one. Equal to the pitch diameter grade unless the class names two, as in 4g6g. "
+                "External threads: 4, 6 or 8; internal threads: 4 to 8.",
                 kind="choice",
                 choices=_GRADES,
                 default="6",

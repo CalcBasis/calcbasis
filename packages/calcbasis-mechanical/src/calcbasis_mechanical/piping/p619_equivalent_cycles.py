@@ -20,12 +20,12 @@ def _formula(v, ctx):
     largest = max(row["stress_range"] for row in rows)
     cycles = sum((row["stress_range"] / largest) ** 5 * row["cycles"] for row in rows)
     f_raw = 6.0 * cycles**-0.2
-    f = min(f_raw, v["maximum_factor"])
+    f = max(min(f_raw, v["maximum_factor"]), 0.15)
     if f_raw < 0.15:
         ctx.warn(
             "very_high_cycles",
-            f"f = {f_raw:.3f} for {cycles:.3g} equivalent cycles is below 0.15, the lowest value the equation is "
-            "meant for; a fatigue analysis is needed.",
+            f"6·N^-0.2 = {f_raw:.3f} for {cycles:.3g} equivalent cycles is below 0.15, the minimum of f in the "
+            "code, which stands for an indefinitely large number of cycles; f = 0.15 was used.",
         )
     total = sum(row["cycles"] for row in rows)
     return {
@@ -41,7 +41,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Equivalent displacement cycles and stress range factor f (B31.3)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Combines displacement cycles of different stress range into the equivalent number of full "
             "cycles of ASME B31.3, N = N_E + Σ(r_i⁵·N_i), and gives the stress range factor f = 6·N^(−0.2) "
@@ -97,7 +97,7 @@ register(
         formulas=(
             "r_i = S_i/S_E",
             "N = N_E + Σ(r_i⁵·N_i)",
-            "f = 6·N^(−0.2) ≤ f_m",
+            "f = 6·N^(−0.2), 0.15 ≤ f ≤ f_m",
         ),
         assumptions=(
             "Each row is a complete displacement cycle from one extreme to the other and back.",

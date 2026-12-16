@@ -307,7 +307,7 @@ register(
         ),
         limitations=(
             "NPS 1/8 to 24 only. Larger sizes are not in this table.",
-            "Schedule 5, schedule 10 below NPS 14 and schedule 30 below NPS 8 are left out.",
+            "Schedule 5 and schedule 30 below NPS 8 are left out; schedule 10 is listed from NPS 1/8.",
             "Some walls are published in two forms that differ by 0.001 in (0.437 or 0.438 in for 7/16 in); this "
             "table uses the rounded form.",
             "Millimetre values are exact conversions of the inch dimensions; the metric columns of the standard "

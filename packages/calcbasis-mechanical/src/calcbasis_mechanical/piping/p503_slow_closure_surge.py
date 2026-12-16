@@ -10,16 +10,16 @@ from .p304_darcy_weisbach import DENSITY
 
 CALC_ID = "mechanical/P-503"
 G = 9.80665
+_STARTS = 400  # starting instants followed within the first pipe period
 
 SLOW_CLOSURE = Source(
     title="Slow-closure water hammer estimates: rigid-column inertia, the Michaud formula, and Allievi's "
     "interlocked equations for uniform gate closure",
     license_status="public_domain",
-    note="Classical results (Michaud 1878; Allievi 1902-1913) found in hydraulic transient texts. The Allievi "
-    "first-phase and limiting-phase expressions were re-derived here from the characteristic equations with a "
-    "valve whose opening closes linearly and whose flow varies with the square root of head, and checked against "
-    "a frictionless method-of-characteristics model (agreement within about 5 % for closure times of two pipe "
-    "periods or more). The original papers were not read.",
+    note="Classical results (Michaud 1878; Allievi 1902-1913) found in hydraulic transient texts. Allievi's "
+    "interlocked equations for a valve whose opening closes linearly and whose flow varies with the square root "
+    "of head were re-derived here from the characteristic equations and are followed step by step, which is "
+    "exact for a frictionless pipe. The original papers were not read.",
 )
 
 WAVE_SPEED = Param(
@@ -59,15 +59,28 @@ STATIC_HEAD = Param(
 )
 
 
-def allievi_head_rise(length: float, wave: float, velocity: float, head: float, time: float) -> tuple[float, float]:
-    """First-phase and limiting head rise (m) for uniform gate closure in time >= 2L/a."""
+def allievi_head_rise(length: float, wave: float, velocity: float, head: float, time: float) -> float:
+    """Largest head rise (m) at the valve for uniform gate closure in time >= 2L/a.
+
+    Allievi's interlocked equations tie the head at the valve at time t to the head one pipe period earlier:
+    z_t² + z_(t-T)² − 2 = 2·r·(τ_(t-T)·z_(t-T) − τ_t·z_t), with z² = H/H_0 and τ the relative opening. They are
+    followed from every starting instant within the first period until one period after the valve has shut,
+    and the largest head is returned. This is exact for a frictionless pipe.
+    """
+    period = 2.0 * length / wave
     rho_a = wave * velocity / (2.0 * G * head)
-    tau_1 = 1.0 - (2.0 * length / wave) / time
-    zeta = -rho_a * tau_1 + math.sqrt((rho_a * tau_1) ** 2 + 1.0 + 2.0 * rho_a)
-    first = head * (zeta**2 - 1.0)
-    n = (length * velocity / (G * head * time)) ** 2
-    limit = head * (n / 2.0 + math.sqrt(n**2 / 4.0 + n))
-    return first, limit
+    best = 0.0
+    for j in range(1, _STARTS + 1):
+        t = period * j / _STARTS
+        zeta_prev, tau_prev = 1.0, 1.0
+        while t <= time + period * (1.0 + 1e-12):
+            tau = max(0.0, 1.0 - t / time)
+            rhs = 2.0 - zeta_prev**2 + 2.0 * rho_a * tau_prev * zeta_prev
+            zeta = -rho_a * tau + math.sqrt((rho_a * tau) ** 2 + max(rhs, 0.0))
+            best = max(best, head * (zeta**2 - 1.0))
+            zeta_prev, tau_prev = zeta, tau
+            t += period
+    return best
 
 
 def _formula(v, ctx):
@@ -95,8 +108,7 @@ def _formula(v, ctx):
     }
     head = v["static_head"]
     if head is not None:
-        first, limit = allievi_head_rise(length, wave, velocity, head, time)
-        allievi = max(first, limit)
+        allievi = allievi_head_rise(length, wave, velocity, head, time)
         out["allievi_surge_head"] = allievi
         out["allievi_surge_pressure"] = rho * G * allievi / 1.0e3
         out["allievi_parameter"] = wave * velocity / (2.0 * G * head)
@@ -113,7 +125,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Surge pressure for slow valve closure (Michaud, Allievi)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Water hammer pressure rise when a valve closes more slowly than the pipe period 2L/a: the Michaud "
             "formula 2·L·v/(g·t), the rigid-column value, and with the static head the Allievi result for "
@@ -153,7 +165,7 @@ register(
             ),
         ),
         outputs=(
-            Output("michaud_surge_pressure", "Pressure rise by the Michaud formula (upper estimate).", "kPa", "Δp"),
+            Output("michaud_surge_pressure", "Pressure rise by the Michaud formula.", "kPa", "Δp"),
             Output("michaud_surge_head", "The same as head of the liquid.", "m", "ΔH"),
             Output(
                 "allievi_surge_pressure", "Pressure rise for uniform gate closure, when static head is given.", "kPa"
@@ -178,13 +190,14 @@ register(
         formulas=(
             "T_r = 2*L/a",
             "dH_Michaud = 2*L*v_0/(g*t_c)",
-            "Allievi limit: dH/H_0 = N/2 + sqrt(N^2/4 + N), N = (L*v_0/(g*H_0*t_c))^2",
-            "Allievi first phase: dH/H_0 = z^2 - 1, z^2 + 2*r*tau_1*z - (1 + 2*r) = 0, r = a*v_0/(2*g*H_0), tau_1 = 1 - T_r/t_c",
+            "Allievi: z(t)^2 + z(t-T_r)^2 - 2 = 2*r*(tau(t-T_r)*z(t-T_r) - tau(t)*z(t)), r = a*v_0/(2*g*H_0), tau(t) = 1 - t/t_c (0 after closure)",
+            "dH_Allievi = H_0*(max z^2 - 1), followed from the start of closure until one period after it ends",
         ),
         assumptions=(
             "Single uniform pipe from a constant-head source to the valve, frictionless.",
             "The valve opening closes linearly in time and its flow varies with the square root of the head across it.",
-            "The Allievi value is the larger of the first-phase and limiting results.",
+            "The Allievi value is the largest head at the valve during the closure and the period after it; it "
+            "never exceeds the Joukowsky head.",
         ),
         limitations=(
             "Estimates only: no friction, branches, changes of section, pump trips, air or column separation.",

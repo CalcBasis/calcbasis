@@ -66,8 +66,13 @@ register(
         ),
         outputs=(
             Output("friction_low", "Lower end of the friction range.", "1", "μ_{low}"),
-            Output("friction_high", "Upper end of the friction range.", "1", "μ_{high}"),
-            Output("friction_mid", "Middle of the range.", "1", "μ_{mid}"),
+            Output(
+                "friction_high",
+                "Upper end of the friction range (not returned for class E, which has none).",
+                "1",
+                "μ_{high}",
+            ),
+            Output("friction_mid", "Middle of the range (not returned for class E).", "1", "μ_{mid}"),
         ),
         formulas=("μ_mid = (μ_low + μ_high)/2",),
         assumptions=(

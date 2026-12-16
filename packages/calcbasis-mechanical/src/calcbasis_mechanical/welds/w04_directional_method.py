@@ -48,6 +48,14 @@ def _formula(v, ctx):
     use_equivalent = equivalent / strength
     use_normal = abs(sigma) / normal_limit
     utilization = max(use_equivalent, use_normal)
+    if sigma < 0.0 and use_normal > use_equivalent:
+        ctx.warn(
+            "compressive_normal_stress",
+            "σ⊥ is compressive and the normal stress condition governs. EN 1993-1-8 writes that condition "
+            "as σ⊥ ≤ 0.9 f_u / γ_M2 without an absolute value, so a compressive σ⊥ is often read as "
+            "satisfying it; this calculation applies it to |σ⊥|, the safe reading. With the literal "
+            "reading the utilization is utilization_equivalent.",
+        )
     if utilization > 1.0:
         ctx.warn(
             "resistance_exceeded",
@@ -69,7 +77,7 @@ register(
     Calculation(
         id="mechanical/W-04",
         name="Fillet weld resistance check, directional method (EN 1993-1-8)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Checks a fillet weld against the directional method of EN 1993-1-8 from the three design stress "
             "components on the throat section: normal stress perpendicular to the throat, shear perpendicular to "

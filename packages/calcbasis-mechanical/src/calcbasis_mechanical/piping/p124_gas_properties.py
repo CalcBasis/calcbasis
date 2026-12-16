@@ -66,6 +66,20 @@ def _formula(v, ctx):
             f"{temp:g} °C is outside the −100 to 1200 °C span over which a one-constant Sutherland fit is "
             "normally trusted to a few percent.",
         )
+    if temp > 200.0:
+        ctx.warn(
+            "constant_heat_capacity_ratio",
+            f"The ratio of specific heats is the room-temperature value {k:g} and is not corrected for "
+            f"temperature. At {temp:g} °C the real specific heat is higher and the ratio lower (for air about "
+            "+7 % and 1.37 at 500 °C, +18 % and 1.32 at 1000 °C; more for carbon dioxide), so specific_heat, "
+            "heat_capacity_ratio and speed_of_sound are approximate. Density and viscosity are not affected.",
+        )
+    if gas == "carbon_dioxide" and temp < -56.6 and p > 101.0e3 * 10.0 ** ((temp + 78.5) / 31.0):
+        ctx.warn(
+            "below_sublimation_point",
+            f"At {temp:g} °C and {p / 1e3:g} kPa carbon dioxide is a solid (dry ice), not a gas: it sublimes at "
+            "−78.5 °C at atmospheric pressure. The gas properties returned do not describe a real state.",
+        )
     return {
         "density": rho,
         "dynamic_viscosity": mu * 1e3,
@@ -81,7 +95,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Properties of air and common gases at low pressure",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Density, dynamic and kinematic viscosity, ratio of specific heats, specific heat and speed of "
             "sound of air, nitrogen, oxygen, argon, carbon dioxide, carbon monoxide or hydrogen at a pressure "
