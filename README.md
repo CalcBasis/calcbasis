@@ -2,6 +2,8 @@
 
 **Auditable engineering calculations for AI agents.**
 
+[![MCP Checkup](https://mcpcheckup.com/badge/calcbasis/mcp.svg)](https://mcpcheckup.com/check/calcbasis/mcp)
+
 CalcBasis is an open-core calculation engine and MCP server for mechanical engineering. It does not
 just hand an agent a formula. Every calculation
 
