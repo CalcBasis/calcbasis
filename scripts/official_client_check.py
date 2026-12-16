@@ -63,7 +63,11 @@ def plain(user_agent: str | None) -> str:
             "jsonrpc": "2.0",
             "id": 1,
             "method": "initialize",
-            "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "plain", "version": "0"}},
+            "params": {
+                "protocolVersion": "2025-06-18",
+                "capabilities": {},
+                "clientInfo": {"name": "plain", "version": "0"},
+            },
         }
     ).encode()
     headers = {"content-type": "application/json", "accept": "application/json, text/event-stream"}
