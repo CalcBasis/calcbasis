@@ -28,6 +28,12 @@ def _formula(v, ctx):
     f = v["root_face"]
     angle = v["groove_angle"]
     radius = v["root_radius"]
+    if g > max(t, 10.0):
+        ctx.warn(
+            "root_gap_unusually_wide",
+            f"A root gap of {g:g} mm is wider than the plate is thick. The areas follow the geometry given; "
+            "check that root_gap is the opening at the root and not another dimension.",
+        )
     if prep != "square":
         if f >= t:
             raise _reject("root_face is not smaller than the thickness", "The root face must leave room for a groove.")
@@ -111,7 +117,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Groove weld cross-section from the joint preparation (V, X, bevel, K, U, J)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Cross-section area of a full-penetration groove weld between two plates of equal thickness, from "
             "the joint preparation: square, single-V, double-V (X), single-bevel, double-bevel (K), single-U and "

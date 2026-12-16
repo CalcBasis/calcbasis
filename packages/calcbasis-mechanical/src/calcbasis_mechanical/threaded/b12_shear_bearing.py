@@ -29,6 +29,12 @@ def _formula(v, ctx):
                 "Give stress_area (from mechanical/B-01); the threaded section is smaller than the shank.",
             )
         area_one = v["stress_area"]
+        if area_one > math.pi * d**2 / 4.0:
+            raise _reject(
+                "stress_area is larger than the shank area π·d²/4",
+                "The stress area of a thread is always smaller than the area of the nominal diameter. "
+                "Take it from mechanical/B-01.",
+            )
     else:
         area_one = math.pi * d**2 / 4.0
         if v["stress_area"] is not None:
@@ -66,7 +72,7 @@ register(
     Calculation(
         id="mechanical/B-12",
         name="Bolt in shear and bearing on the hole wall",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Nominal stresses for one bolt loaded across its axis: average shear stress in the bolt (single or "
             "multiple shear, on the shank or on the threaded section) and average bearing stress between bolt "

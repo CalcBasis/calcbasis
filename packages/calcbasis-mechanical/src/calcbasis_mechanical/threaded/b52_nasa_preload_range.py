@@ -48,7 +48,7 @@ register(
     Calculation(
         id="mechanical/B-52",
         name="Preload range from a torque specification (NASA-STD-5020)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Maximum and minimum preload of a torque-tightened fastener the way NASA-STD-5020 builds them: the "
             "torque tolerance, the running (prevailing) torque of a locking feature, the preload variation of the "
@@ -127,6 +127,7 @@ register(
                 default=1.0,
                 default_reason="A single fastener: the full variation, as required for separation-critical joints.",
                 hard_min=1.0,
+                whole=True,
             ),
             Param(
                 "running_torque_min",

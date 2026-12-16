@@ -13,15 +13,20 @@ B313_302 = Source(
     note="S_A = f·(1.25·S_c + 0.25·S_h); when S_h exceeds S_L the difference may be added: "
     "S_A = f·(1.25·(S_c + S_h) − S_L). Stress range factor f = 6·N^(−0.2), not above f_m, where f_m is 1.0 in "
     "general and 1.2 for ferrous materials with a tensile strength of 517 MPa or less at metal temperatures up "
-    "to 371 °C; with f above 1, S_c and S_h are limited to 138 MPa. Restated from general knowledge of the "
-    "code, not read against the current edition.",
+    "to 371 °C; with f above 1, S_c and S_h are limited to 138 MPa. The minimum of f is 0.15, added in the 2004 "
+    "edition as an endurance limit (Becht Engineering, 'Changes to f Factor in the 2022 Edition of ASME "
+    "B31.3'). The same article reports that the 2022 edition changed the curve for high cycle counts so that "
+    "0.15 is reached at about 2.4 million cycles instead of about 100 million; that newer curve is not used "
+    "here. Restated from general knowledge of the code, not read against the current edition.",
 )
+
+F_MIN = 0.15  # lower limit of f in B31.3 302.3.5(d): the value for an indefinitely large number of cycles
 
 
 def _formula(v, ctx):
     cycles, fm = v["equivalent_cycles"], v["maximum_factor"]
     f_raw = 6.0 * cycles**-0.2
-    f = min(f_raw, fm)
+    f = max(min(f_raw, fm), F_MIN)
     sc, sh = v["allowable_stress_cold"], v["allowable_stress_hot"]
     if f > 1.0:
         if sc > STRESS_CAP or sh > STRESS_CAP:
@@ -42,11 +47,11 @@ def _formula(v, ctx):
             )
         else:
             out["liberal_allowable_stress_range"] = f * (1.25 * (sc + sh) - sl)
-    if f_raw < 0.15:
+    if f_raw < F_MIN:
         ctx.warn(
             "very_high_cycles",
-            f"f = {f_raw:.3f} for {cycles:g} cycles is below 0.15, the lowest value the equation is meant for; "
-            "a fatigue analysis is the appropriate method.",
+            f"6·N^-0.2 = {f_raw:.3f} for {cycles:g} cycles is below {F_MIN:g}, the minimum of f in the code, "
+            f"which stands for an indefinitely large number of cycles; f = {F_MIN:g} was used.",
         )
     return out
 
@@ -55,7 +60,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="ASME B31.3 allowable displacement stress range",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Allowable displacement (expansion) stress range of ASME B31.3, S_A = f·(1.25·S_c + 0.25·S_h), with "
             "the stress range factor f = 6·N^(−0.2) for the number of equivalent full temperature cycles, and "
@@ -127,7 +132,7 @@ register(
             Output("stress_range_factor", "Stress range factor.", "1", "f"),
         ),
         formulas=(
-            "f = 6·N^(−0.2) ≤ f_m",
+            "f = 6·N^(−0.2), 0.15 ≤ f ≤ f_m",
             "S_A = f·(1.25·S_c + 0.25·S_h)",
             "S_A = f·(1.25·(S_c + S_h) − S_L)",
         ),
@@ -137,6 +142,8 @@ register(
         ),
         limitations=(
             "Does not compute N from a load spectrum.",
+            "Uses f = 6·N^(−0.2) of the editions before 2022. The 2022 edition lowers f for high cycle counts "
+            "(0.15 from about 2.4 million cycles); above roughly 7000 cycles check the edition in force.",
             "Restated from general knowledge of the code; confirm against the governing edition.",
         ),
         sources=(B313_302,),

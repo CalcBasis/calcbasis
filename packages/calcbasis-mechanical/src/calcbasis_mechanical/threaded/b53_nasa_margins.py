@@ -90,7 +90,7 @@ register(
     Calculation(
         id="mechanical/B-53",
         name="Bolt margins of safety (NASA-STD-5020)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Margins of safety of a preloaded bolt by NASA-STD-5020: ultimate and yield tension (deciding whether "
             "the joint separates before the bolt reaches its allowable, and counting preload only when it does "
@@ -151,6 +151,8 @@ register(
                 symbol="φ",
                 hard_min=0.0,
                 hard_min_exclusive=True,
+                hard_max=1.0,
+                range_reason="A share of the load: k_b / (k_b + k_c) cannot exceed 1.",
             ),
             Param(
                 "load_introduction_factor",

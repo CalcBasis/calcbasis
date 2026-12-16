@@ -49,6 +49,9 @@ class Param:
 
     ``hard_min``/``hard_max`` reject (``out_of_scope``); ``soft_min``/``soft_max``
     only warn. Bounds are inclusive unless ``hard_min_exclusive`` is set.
+
+    ``whole`` marks a count (bolts, shear planes, interfaces): a value that is
+    not a whole number is rejected (``out_of_scope``).
     """
 
     name: str
@@ -69,8 +72,11 @@ class Param:
     soft_min: float | None = None
     soft_max: float | None = None
     range_reason: str | None = None
+    whole: bool = False
 
     def __post_init__(self) -> None:
+        if self.whole and self.kind != "quantity":
+            raise ValueError(f'Param "{self.name}": only a quantity can be a whole number.')
         if self.default is not None and not self.default_reason:
             raise ValueError(f'Param "{self.name}": a default needs a default_reason (PRD FR-3).')
         if self.kind == "choice" and not self.choices:
@@ -115,6 +121,8 @@ class Param:
                 if self.range_reason:
                     limits["reason"] = self.range_reason
                 out["range"] = limits
+            if self.whole:
+                out["whole_number"] = True
         if self.default is not None:
             out["default"] = {"value": self.default, "reason": self.default_reason}
             if self.kind == "quantity":
@@ -131,6 +139,11 @@ class Output:
     unit: str = DIMENSIONLESS
     symbol: str | None = None
     intermediate: bool = False
+
+    def __post_init__(self) -> None:
+        if not self.unit:
+            # A dimensionless output is always reported with the unit "1", also when declared with "".
+            object.__setattr__(self, "unit", DIMENSIONLESS)
 
     def to_dict(self) -> dict[str, Any]:
         out: dict[str, Any] = {"name": self.name, "description": self.description, "unit": self.unit}

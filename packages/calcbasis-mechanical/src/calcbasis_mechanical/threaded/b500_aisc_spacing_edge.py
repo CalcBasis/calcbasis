@@ -62,6 +62,12 @@ def _formula(v, ctx):
         out["max_spacing"] = min(14.0 * t, 7.0)
     else:
         out["max_spacing"] = min(24.0 * t, 12.0)
+    if out["max_spacing"] < out["min_spacing"] or out["max_edge_distance"] < out["min_edge_distance"]:
+        ctx.warn(
+            "limits_incompatible",
+            "For this plate thickness and bolt diameter a maximum is smaller than the matching minimum: no "
+            "layout satisfies both. Use a thicker plate or a smaller bolt.",
+        )
     if v["hole_type"] == "long_slot_perpendicular":
         ctx.warn(
             "long_slot_reduction",
@@ -75,7 +81,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Bolt spacing and edge distance limits (AISC 360)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Gives the AISC 360-16 limits for a bolt layout: minimum spacing 2-2/3 d (3 d preferred), minimum edge "
             "distance from table J3.4 plus the increment C2 of table J3.5 for oversized and slotted holes, maximum "

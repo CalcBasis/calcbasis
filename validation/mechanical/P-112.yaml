@@ -62,12 +62,12 @@ cases:
   - id: P-112-B2
     title: X90, ratio depends on delivery condition
     kind: boundary
-    source: "PSL 2 row L625 or X90 - 625 to 775 MPa yield, 695 to 915 MPa tensile; no single ratio."
+    source: "PSL 2 row L625 or X90 - 625 to 775 MPa yield, 695 to 915 MPa tensile; no single ratio. The 0.2 % proof strength applies to grades above X90 only, so X90 carries no such note."
     inputs:
       grade: X90
       product_level: psl2
     expect:
-      warnings: [iso_designation, yield_ratio_by_delivery_condition, proof_strength_basis]
+      warnings: [iso_designation, yield_ratio_by_delivery_condition]
       results:
         minimum_yield_strength: {value: 625, unit: MPa, rel_tol: 1.0e-12}
         maximum_tensile_strength: {value: 915, unit: MPa, rel_tol: 1.0e-12}

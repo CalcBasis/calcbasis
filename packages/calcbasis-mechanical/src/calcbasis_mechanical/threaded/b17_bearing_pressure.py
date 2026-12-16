@@ -12,6 +12,13 @@ from ._common import MACHINE_DESIGN_TEXTS, VDI_2230
 def _formula(v, ctx):
     area = math.pi / 4.0 * (v["bearing_outer_diameter"] ** 2 - v["hole_diameter"] ** 2)
     out = {"bearing_area": area, "bearing_pressure": v["bolt_force"] / area}
+    if out["bearing_pressure"] > 2000.0:
+        ctx.warn(
+            "pressure_implausibly_high",
+            f"The surface pressure is {out['bearing_pressure']:.0f} MPa, above the strength of any clamped "
+            "material. Check bearing_outer_diameter and hole_diameter: the bearing ring is "
+            f"{(v['bearing_outer_diameter'] - v['hole_diameter']) / 2.0:g} mm wide.",
+        )
     limit = v["permissible_pressure"]
     if limit is not None:
         out["utilization"] = out["bearing_pressure"] / limit
@@ -28,7 +35,7 @@ register(
     Calculation(
         id="mechanical/B-17",
         name="Surface pressure under the bolt head or nut",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Average pressure between the bolt head (or nut, or washer) and the clamped part, from the bolt "
             "force and the ring-shaped bearing area, with a utilization if a permissible pressure is given. "

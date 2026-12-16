@@ -30,6 +30,12 @@ def _formula(v, ctx):
             details={"violations": ["weld_count is not a whole number"]},
         )
     out["total_shrinkage"] = shrink * count
+    if shrink > 10.0:
+        ctx.warn(
+            "shrinkage_implausibly_large",
+            f"A shrinkage of {shrink:.1f} mm for one weld is far beyond the few millimetres the relation was "
+            "derived for. Check weld_area, plate_thickness and root_opening.",
+        )
     if area / t > 3.0 * t:
         ctx.warn(
             "unusually_large_weld",
@@ -43,7 +49,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Transverse shrinkage of a butt weld (empirical)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Estimate of how much a butt-welded steel plate shortens across the weld when it cools: two tenths "
             "of the weld cross-section divided by the plate thickness, plus one twentieth of the root opening. "

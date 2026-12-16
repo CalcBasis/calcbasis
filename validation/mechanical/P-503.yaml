@@ -4,10 +4,12 @@ cases:
     title: 1000 m water line, 2 m/s, closed uniformly in 10 s against 100 m head
     kind: hand_calculation
     source: >-
-      T_r = 2 x 1000/1000 = 2 s. Michaud: 2 x 1000 x 2/(9.80665 x 10) = 40.789 m = 400.0 kPa. Allievi limit:
-      N = (1000 x 2/(9.80665 x 100 x 10))² = 0.041593; dH/H = 0.020797 + sqrt(0.000433 + 0.041593) = 0.22580.
-      First phase: r = 1000 x 2/(2 x 9.80665 x 100) = 1.01972, tau_1 = 0.8; z = -0.81578 + sqrt(0.66549 +
-      3.03944) = 1.10904; z² - 1 = 0.22998, which governs: 22.998 m = 225.53 kPa.
+      T_r = 2 x 1000/1000 = 2 s. Michaud: 2 x 1000 x 2/(9.80665 x 10) = 40.789 m = 400.0 kPa. Allievi:
+      r = 1000 x 2/(2 x 9.80665 x 100) = 1.01972. At the end of the first period (t = 2 s, tau = 0.8):
+      z = -0.81578 + sqrt(0.66549 + 3.03944) = 1.10904, z² - 1 = 0.22998. Following the interlocked equations
+      from every instant of the first period, the head keeps rising a little after the first reflection
+      returns and peaks at t = 2.915 s with z² - 1 = 0.23665: 23.665 m = 232.08 kPa. An independent
+      frictionless method-of-characteristics model (400 reaches) gives 23.6653 m at 2.9125 s.
     inputs:
       density: 1000 kg/m**3
       wave_speed: 1000 m/s
@@ -19,17 +21,17 @@ cases:
       results:
         michaud_surge_pressure: {value: 400.0, unit: kPa, rel_tol: 1.0e-9}
         michaud_surge_head: {value: 40.7887, unit: m, rel_tol: 1.0e-5}
-        allievi_surge_head: {value: 22.998, unit: m, rel_tol: 1.0e-4}
-        allievi_surge_pressure: {value: 225.53, unit: kPa, rel_tol: 1.0e-4}
+        allievi_surge_head: {value: 23.6653, unit: m, rel_tol: 1.0e-4}
+        allievi_surge_pressure: {value: 232.077, unit: kPa, rel_tol: 1.0e-4}
         pipe_period: {value: 2.0, unit: s, rel_tol: 1.0e-9}
       warnings: [effective_closure_time]
   - id: P-503-C1
-    title: Low Allievi parameter, first phase governs; compared with a characteristics model
+    title: Low Allievi parameter, peak at the end of the first period; compared with a characteristics model
     kind: cross_check
     source: >-
       A frictionless method-of-characteristics model (200 reaches, reservoir, valve with linear closure and
       square-root head law) of a 2000 m line at 1.5 m/s, a = 1000 m/s, H_0 = 150 m, closed in 20 s gives a peak
-      rise of 21.95 m. The first-phase formula gives 21.946 m; the limiting formula alone gives only 16.1 m.
+      rise of 21.95 m, reached at the end of the first period (first-phase value 21.946 m).
     inputs:
       density: 1000 kg/m**3
       wave_speed: 1000 m/s
@@ -70,3 +72,21 @@ cases:
       velocity: 2 m/s
       closure_time: 1.5 s
     expect_error: out_of_scope
+  - id: P-503-C2
+    title: Closure just above the pipe period stays below the Joukowsky head (reported in issue 160)
+    kind: cross_check
+    source: >-
+      Water, a = 1200 m/s, L = 1000 m (T_r = 1.667 s), v = 2 m/s, H_0 = 50 m, closed in 1.7 s. Joukowsky head
+      1200 × 2/9.80665 = 244.73 m. An independent frictionless method-of-characteristics model (400 reaches)
+      gives a peak rise of 241.895 m at the end of the closure; in 3 s it gives 142.227 m.
+    inputs:
+      density: 998 kg/m**3
+      wave_speed: 1200 m/s
+      length: 1000 m
+      velocity: 2 m/s
+      closure_time: 1.7 s
+      static_head: 50 m
+    expect:
+      results:
+        allievi_surge_head: {value: 241.895, unit: m, rel_tol: 1.0e-5}
+      warnings: [effective_closure_time]

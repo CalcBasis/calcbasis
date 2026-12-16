@@ -114,6 +114,15 @@ ENGINE_CHANGES: list[dict[str, Any]] = [
         "reason": "A test of the hosted service: groups of more than 50 calculations could not be listed, a "
         "search for VDI found nothing, and a wrong type hid a missing input.",
     },
+    {
+        "date": "2026-12-16",
+        "summary": "Inputs that count things (bolts, shear planes, friction surfaces) can be declared as whole "
+        "numbers; a fractional value is refused. describe_calculation shows whole_number on such inputs. "
+        "Dimensionless outputs are always reported with the unit 1; fourteen piping calculations returned an "
+        "empty unit string for ratios and Mach numbers.",
+        "reason": "A test of the hosted service: 1.5 shear planes or 2.5 bolts were accepted by several "
+        "calculations, and the unit of a ratio was sometimes empty and sometimes 1.",
+    },
 ]
 
 

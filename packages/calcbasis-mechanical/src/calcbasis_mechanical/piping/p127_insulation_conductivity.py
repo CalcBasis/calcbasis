@@ -69,7 +69,7 @@ def conductivity(material: str, mean_c: float) -> float:
     """Linear interpolation in the listed points; raises CalcError outside them."""
     points = MATERIALS[material][2]
     low, high = points[0][0], points[-1][0]
-    if mean_c < low - 1e-9 or mean_c > high + 1e-9:
+    if mean_c < low - 0.06 or mean_c > high + 0.06:  # ends are whole °F, shown to 0.1 °C
         raise CalcError(
             "out_of_scope",
             f"{CALC_ID} does not apply to these inputs: the mean temperature {mean_c:.1f} °C is outside the "
@@ -78,6 +78,7 @@ def conductivity(material: str, mean_c: float) -> float:
             hint="The mean temperature is the average of the pipe surface and the outer insulation surface. "
             "Use the maker's conductivity curve outside the listed range.",
         )
+    mean_c = min(max(mean_c, low), high)
     for (t0, k0), (t1, k1) in zip(points, points[1:], strict=False):
         if mean_c <= t1 + 1e-9:
             return k0 + (k1 - k0) * (mean_c - t0) / (t1 - t0)
@@ -122,7 +123,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Insulation thermal conductivity against temperature",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Thermal conductivity of common pipe insulation materials at the mean insulation temperature: "
             "calcium silicate, expanded perlite, mineral fibre, cellular glass, polyisocyanurate, elastomeric "
@@ -193,8 +194,9 @@ register(
             "Use the maker's data for a final design.",
             "Moisture, ageing of foam blowing agents, joints and supports raise the effective conductivity in "
             "service; none of that is included.",
-            "The listed points stop at 316 °C mean temperature (204 °C for cellular glass) even where the "
-            "material can be used hotter.",
+            "The list is not extrapolated. Listed mean temperatures: "
+            + "; ".join(f"{name} {pts[0][0]:.0f} to {pts[-1][0]:.0f} °C" for name, (_a, _u, pts) in MATERIALS.items())
+            + ". A material may be usable outside its listed points.",
         ),
         sources=(NIA_CHART,),
         related=("mechanical/P-802", "mechanical/P-803", "mechanical/P-804", "mechanical/P-805"),

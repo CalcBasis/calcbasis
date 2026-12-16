@@ -59,7 +59,8 @@ cases:
     kind: boundary
     source: >-
       At 0.0002 per kWh the bare pipe costs 0.7536 per metre and year while the cheapest insulated case costs
-      1.9258, so the result carries a note that insulation is not justified on cost alone.
+      1.9258, so the result carries a note that insulation is not justified on cost alone and returns the
+      bare pipe: thickness 0 and the bare cost.
     inputs:
       outside_diameter: {value: 114.3, unit: mm}
       pipe_temperature: {value: 150, unit: degC}
@@ -74,7 +75,8 @@ cases:
     expect:
       warnings: [insulation_not_economic]
       results:
-        total_annual_cost: {value: 1.92584, unit: 1/m, rel_tol: 1.0e-4}
+        economic_thickness: {value: 0, unit: mm, abs_tol: 1.0e-12}
+        total_annual_cost: {value: 0.753561, unit: 1/m, rel_tol: 1.0e-5}
         bare_annual_energy_cost: {value: 0.753561, unit: 1/m, rel_tol: 1.0e-5}
   - id: P-806-R1
     title: Free insulation has no optimum

@@ -83,7 +83,7 @@ register(
     Calculation(
         id="mechanical/B-19",
         name="Bolt design resistances in shear and tension (EN 1993-1-8)",
-        version="1.1.0",
+        version="1.2.0",
         summary=(
             "Design resistances of one bolt to Eurocode 3: shear resistance per bolt (threads or shank in the "
             "shear plane, one or more shear planes), tension resistance, and, when a slip factor is given, the "
@@ -146,6 +146,7 @@ register(
                 default_reason="Single shear, the lower resistance.",
                 hard_min=1.0,
                 hard_max=6.0,
+                whole=True,
             ),
             Param(
                 "head_type",
@@ -183,6 +184,7 @@ register(
                 default_reason="One friction surface, the lower resistance.",
                 hard_min=1.0,
                 hard_max=6.0,
+                whole=True,
             ),
             Param(
                 "hole_factor",

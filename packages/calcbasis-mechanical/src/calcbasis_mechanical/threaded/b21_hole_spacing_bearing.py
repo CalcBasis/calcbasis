@@ -6,6 +6,8 @@ from calcbasis import CalcError, Calculation, Output, Param, register
 
 from .b18_tension_shear import EN_1993_1_8
 
+_TOL = 1e-9
+
 
 def _formula(v, ctx):
     d, d0, t = v["bolt_diameter"], v["hole_diameter"], v["plate_thickness"]
@@ -29,21 +31,25 @@ def _formula(v, ctx):
         )
     strength_ratio = f_ub / f_u
     alpha_end = min(e1 / (3.0 * d0), strength_ratio, 1.0)
-    base = k1 * f_u * d * t / gamma
+    # Normal round holes: up to 2 mm clearance to M24, 3 mm above. Anything larger is taken as oversized.
+    oversized = d0 - d > (2.0 if d <= 24.0 else 3.0) + _TOL
+    hole_factor = 0.8 if oversized else 1.0
+    base = hole_factor * k1 * f_u * d * t / gamma
     out = {
         "min_end_distance": 1.2 * d0,
         "min_edge_distance": 1.2 * d0,
         "min_pitch": 2.2 * d0,
         "min_gauge": 2.4 * d0,
         "k1": k1,
+        "hole_factor": hole_factor,
         "alpha_b_end": alpha_end,
         "bearing_resistance_end": alpha_end * base,
     }
     governing = alpha_end * base
     below = []
-    if e1 < 1.2 * d0:
+    if e1 < 1.2 * d0 * (1.0 - _TOL):
         below.append("end_distance")
-    if e2 < 1.2 * d0:
+    if e2 < 1.2 * d0 * (1.0 - _TOL):
         below.append("edge_distance")
     if p1 is not None:
         alpha_inner = min(p1 / (3.0 * d0) - 0.25, strength_ratio, 1.0)
@@ -57,9 +63,9 @@ def _formula(v, ctx):
         out["alpha_b_inner"] = alpha_inner
         out["bearing_resistance_inner"] = alpha_inner * base
         governing = min(governing, alpha_inner * base)
-        if p1 < 2.2 * d0:
+        if p1 < 2.2 * d0 * (1.0 - _TOL):
             below.append("pitch")
-    if p2 is not None and p2 < 2.4 * d0:
+    if p2 is not None and p2 < 2.4 * d0 * (1.0 - _TOL):
         below.append("gauge")
     out["bearing_resistance"] = governing
     if below:
@@ -67,11 +73,12 @@ def _formula(v, ctx):
             "below_minimum_spacing",
             f"Below the minimum of EN 1993-1-8: {', '.join(below)}. The joint layout is not permitted as it is.",
         )
-    if d0 - d > 3.0:
+    if oversized:
         ctx.warn(
             "oversized_hole",
-            f"The hole is {d0 - d:g} mm larger than the bolt. The bearing resistance of oversized holes is "
-            "reduced to 0.8 times the value given here.",
+            f"The hole is {d0 - d:g} mm larger than the bolt, more than a normal round hole (2 mm up to M24, "
+            "3 mm above). It is treated as oversized: the bearing resistances returned already include the "
+            "factor 0.8 of EN 1993-1-8 Table 3.4.",
         )
     if v["bearing_force"] is not None:
         out["utilization"] = v["bearing_force"] / governing
@@ -87,7 +94,7 @@ register(
     Calculation(
         id="mechanical/B-21",
         name="Hole spacing, edge distances and bearing resistance (EN 1993-1-8)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Checks the layout of bolt holes in a plate against the minimum end distance, edge distance, pitch "
             "and gauge of Eurocode 3, and returns the design bearing resistance of the plate at an end bolt and "
@@ -219,11 +226,18 @@ register(
             Output("min_pitch", "Minimum pitch, 2.2 · d_0.", "mm"),
             Output("min_gauge", "Minimum gauge, 2.4 · d_0.", "mm"),
             Output("k1", "Factor k_1 for the distances across the force.", "1", "k_1", intermediate=True),
+            Output(
+                "hole_factor",
+                "0.8 when the hole is oversized (clearance above 2 mm up to M24, 3 mm above), otherwise 1. Already included in the resistances.",
+                "1",
+                "k_h",
+                intermediate=True,
+            ),
             Output("alpha_b_end", "Factor α_b at an end bolt.", "1", intermediate=True),
             Output("alpha_b_inner", "Factor α_b at an inner bolt.", "1", intermediate=True),
         ),  # fmt: skip
         formulas=(
-            "F_b,Rd = k_1 · α_b · f_u · d · t / γ_M2",
+            "F_b,Rd = k_h · k_1 · α_b · f_u · d · t / γ_M2;   k_h = 0.8 for oversized holes, otherwise 1",
             "α_b = min(α_d, f_ub / f_u, 1);   α_d = e_1 / (3·d_0) at an end bolt, p_1 / (3·d_0) − 1/4 at an inner bolt",
             "k_1 = min(2.8 · e_2 / d_0 − 1.7, 1.4 · p_2 / d_0 − 1.7, 2.5)",
             "minima: e_1, e_2 ≥ 1.2·d_0;   p_1 ≥ 2.2·d_0;   p_2 ≥ 2.4·d_0",

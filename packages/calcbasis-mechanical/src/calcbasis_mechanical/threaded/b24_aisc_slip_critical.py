@@ -50,7 +50,7 @@ register(
     Calculation(
         id="mechanical/B-24",
         name="Slip resistance of a slip-critical connection (AISC 360)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Available slip resistance of pretensioned high-strength bolts in a slip-critical connection to "
             "AISC 360, in LRFD or ASD: per bolt and for the group, with the factors for the hole type and for "
@@ -112,6 +112,7 @@ register(
                 default_reason="One slip plane, the lower resistance.",
                 hard_min=1.0,
                 hard_max=6.0,
+                whole=True,
             ),
             Param(
                 "bolts",
@@ -121,6 +122,7 @@ register(
                 default_reason="Result for a single bolt.",
                 hard_min=1.0,
                 hard_max=1000.0,
+                whole=True,
             ),
             Param(
                 "filler_factor",

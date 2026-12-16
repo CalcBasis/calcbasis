@@ -20,6 +20,13 @@ def _formula(v, ctx):
             "torque can raise the load. No result is returned.",
             hint="Check the lead (pitch times the number of starts) against the mean diameter, and the friction.",
         )
+    if v["collar_friction"] > 0.0 and v["collar_diameter"] <= 0.0:
+        raise CalcError(
+            "missing_input",
+            "mechanical/B-54 needs collar_diameter when collar_friction is given.",
+            hint="Give the mean diameter of the thrust collar, or leave collar_friction out for a rolling bearing.",
+            details={"missing": ["collar_diameter"]},
+        )
     arm = force * dm / 2.0  # N·mm
     thread_raise = arm * (lead + mu * circumference) / (circumference - mu * lead)
     thread_lower = arm * (mu * circumference - lead) / (circumference + mu * lead)
@@ -52,7 +59,7 @@ register(
     Calculation(
         id="mechanical/B-54",
         name="Power screw: torque, efficiency and self-locking",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Torque to raise and to lower a load with a power screw (lead screw, screw jack, clamp spindle) with "
             "square, Acme or trapezoidal thread, including collar friction, and the efficiency. Tells whether "

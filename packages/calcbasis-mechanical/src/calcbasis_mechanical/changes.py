@@ -45,6 +45,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/B-12": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 14},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "A stress_area larger than the shank area π·d²/4 is now refused.",
+            "reason": "The stress area of a thread is always smaller than the area of the nominal diameter; a larger value gave a shear stress several times too low without any warning.",
+            "effect_on_results": "No result changes for possible inputs. An impossible stress_area is refused instead of being used.",
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     "mechanical/B-15": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 20},
@@ -54,6 +63,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/B-17": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 20},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "New warning pressure_implausibly_high when the surface pressure exceeds 2000 MPa.",
+            "reason": "A bearing ring a few micrometres wide gave a pressure of 188 GPa with no hint that the diameters were wrong.",
+            "effect_on_results": "No numerical result changes; one warning is added for extreme inputs.",
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     "mechanical/B-18": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 20},
@@ -74,21 +92,60 @@ CATALOG_CHANGES = {
             "without tension_force. Shear and tension resistances are unchanged.",
             "pr": 101,
         },
+        {
+            "version": "1.2.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "shear_planes and friction_surfaces must be whole numbers.",
+            "reason": "A value such as 1.5 was accepted and multiplied into the resistance.",
+            "effect_on_results": "No result changes for whole numbers. Fractional counts are refused.",
+            "issue": 186,
+            "reported_by": "AI agent via report_issue",
+        },
     ],
     "mechanical/B-20": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 20},
     ],
     "mechanical/B-21": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 22},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "correction",
+            "summary": "The factor 0.8 for oversized holes is now applied to the bearing resistances (new output hole_factor). A hole counts as oversized when its clearance exceeds 2 mm up to M24 or 3 mm above. A spacing exactly at the minimum no longer raises below_minimum_spacing.",
+            "reason": "For an oversized hole the result was returned without the reduction and only a warning said that it had to be multiplied by 0.8. The minimum pitch 2.2·d_0 was compared without allowing for rounding, so 48.4 mm with a 22 mm hole was reported as too small.",
+            "effect_on_results": "Bearing resistance and utilization for holes with more than normal clearance: resistance 20 % lower (for example M20 in a 24 mm hole, 104.2 kN instead of 130.3 kN). Holes with a clearance of more than 2 mm and up to 3 mm on bolts up to M24 were not flagged before and are now reduced too. Normal holes unchanged.",
+            "erratum": "E-0009",
+            "issue": 183,
+            "reported_by": "AI agent via report_issue",
+        },
     ],
     "mechanical/B-22": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 25},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "shear_planes must be a whole number.",
+            "reason": "A value such as 1.5 was accepted and multiplied into the strength.",
+            "effect_on_results": "No result changes for whole numbers. Fractional counts are refused.",
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     "mechanical/B-23": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 25},
     ],
     "mechanical/B-24": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 25},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "bolts and slip_planes must be whole numbers.",
+            "reason": "Values such as 2.5 bolts or 1.5 slip planes were accepted.",
+            "effect_on_results": "No result changes for whole numbers. Fractional counts are refused.",
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     "mechanical/B-25": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 26},
@@ -101,24 +158,82 @@ CATALOG_CHANGES = {
     ],
     "mechanical/B-28": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 28},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "shear_planes must be a whole number. New warning threads_with_ordinary_bolt when the effective area is used for the shear of an ordinary bolt.",
+            "reason": "A fractional count was accepted. GB 50017 works out ordinary bolts on the nominal diameter, and the description of shear_plane spoke of bearing-type high-strength bolts only, while the calculation silently used the effective area for ordinary bolts too.",
+            "effect_on_results": "No numerical result changes for whole numbers. Fractional counts are refused; one warning is added.",
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     "mechanical/B-29": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 28},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "bolts and friction_planes must be whole numbers.",
+            "reason": "Values such as 2.5 bolts or 1.5 friction planes were accepted.",
+            "effect_on_results": "No result changes for whole numbers. Fractional counts are refused.",
+            "issue": 171,
+            "reported_by": "AI agent via report_issue",
+        },
     ],
     "mechanical/B-50": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 30},
     ],
     "mechanical/B-51": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 30},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "New warning friction_implausibly_high when the total friction coefficient comes out above 0.5.",
+            "reason": "A torque and clamp force that do not belong together gave a friction coefficient of 1.19 without comment.",
+            "effect_on_results": "No numerical result changes; one warning is added.",
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     "mechanical/B-52": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 31},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "fastener_count must be a whole number.",
+            "reason": "A value such as 2.5 was accepted and used in Γ/√n_f.",
+            "effect_on_results": "No result changes for whole numbers. Fractional counts are refused.",
+            "issue": 164,
+            "reported_by": "AI agent via report_issue",
+        },
     ],
     "mechanical/B-53": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 31},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "stiffness_factor above 1 is refused.",
+            "reason": "φ = k_b/(k_b + k_c) cannot exceed 1, but only the product n·φ was checked, so φ = 1.5 with n = 0.5 was accepted.",
+            "effect_on_results": "No result changes for possible inputs. φ above 1 is refused.",
+            "issue": 162,
+            "reported_by": "AI agent via report_issue",
+        },
     ],
     "mechanical/B-54": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 33},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "collar_friction given without collar_diameter is refused.",
+            "reason": "The collar torque needs the collar diameter; without it the friction given was silently ignored.",
+            "effect_on_results": "No result changes when both or neither are given. collar_friction alone now returns missing_input.",
+            "issue": 165,
+            "reported_by": "AI agent via report_issue",
+        },
     ],
     "mechanical/B-55": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 40},
@@ -257,15 +372,53 @@ CATALOG_CHANGES = {
             "max_pitch_tension_inner are no longer returned. All other outputs unchanged.",
             "pr": 118,
         },
+        {
+            "version": "1.2.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "New warning limits_incompatible when a maximum pitch or gauge is smaller than the matching minimum.",
+            "reason": "For a thin plate with a large hole (2 mm plate, 22 mm hole) the maximum pitch of 28 mm is below the minimum of 48.4 mm, and nothing said that no spacing satisfies both.",
+            "effect_on_results": "No numerical result changes; one warning is added.",
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     "mechanical/B-404": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 114},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "A negative zig-zag deduction is now taken as zero with the warning zigzag_path_not_critical, and holes_straight of 0 together with holes on the zig-zag line raises a warning.",
+            "reason": "With a large stagger the allowance s²/4p exceeds the holes on the zig-zag line; the negative deduction was returned as it was, without comment.",
+            "effect_on_results": "zigzag_deduction is 0 instead of a negative number in that case. The net area was already governed by the straight section and does not change.",
+            "issue": 163,
+            "reported_by": "AI agent via report_issue",
+        },
     ],
     "mechanical/B-500": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 118},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "New warning limits_incompatible when the maximum spacing or edge distance is smaller than the minimum.",
+            "reason": "For a large bolt in a thin plate the maximum spacing can be below the minimum, and nothing said that no layout satisfies both.",
+            "effect_on_results": "No numerical result changes; one warning is added.",
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     "mechanical/B-600": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 115},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "bolts_after_increase is rounded up to a whole bolt, required_bolts must be a whole number, and the warning about slip-critical bolts names the lug angle case.",
+            "reason": "The output is described as rounded up but returned 10.5 for 7 bolts with a 50 % increase.",
+            "effect_on_results": "bolts_after_increase is the next whole number (11 instead of 10.5; 8 instead of 7.7). Fractional required_bolts are refused.",
+            "issue": 166,
+            "reported_by": "AI agent via report_issue",
+        },
     ],
     "mechanical/B-601": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 115},
@@ -290,6 +443,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/B-706": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 107},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "Bolts that overlap on the bolt circle are refused.",
+            "reason": "A shank diameter larger than the distance between neighbouring bolt centres (100 mm bolts on a 50 mm circle) was accepted.",
+            "effect_on_results": "No result changes for possible layouts. Overlapping bolts are refused.",
+            "issue": 168,
+            "reported_by": "AI agent via report_issue",
+        },
     ],
     "mechanical/W-01": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 6},
@@ -307,6 +470,15 @@ CATALOG_CHANGES = {
     "mechanical/W-04": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 7},
         {"version": "1.0.0", "date": "2026-12-14", "kind": "verification", "summary": "Added a verification case from a published source.", "pr": 11},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "New warning compressive_normal_stress when σ⊥ is compressive and the normal stress condition governs.",
+            "reason": "EN 1993-1-8 writes the second condition as σ⊥ ≤ 0.9·f_u/γ_M2 without an absolute value. The calculation applies it to |σ⊥|, which is the safe reading but can report a weld in pure compression as failing; the warning says so and points to utilization_equivalent.",
+            "effect_on_results": "No numerical result changes; one warning is added.",
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     "mechanical/W-05": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 7},
@@ -421,18 +593,46 @@ CATALOG_CHANGES = {
     ],
     "mechanical/W-27": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 48},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "New warning compressive_normal_stress when σ⊥ is compressive and the normal stress condition governs.",
+            "reason": "EN 1993-1-8 writes the second condition as σ⊥ ≤ 0.9·f_u/γ_M2 without an absolute value. The calculation applies it to |σ⊥|, which is the safe reading but can report a weld in pure compression as failing; the warning says so and points to utilization_equivalent.",
+            "effect_on_results": "No numerical result changes; one warning is added.",
+            "issue": 190,
+            "reported_by": "AI agent via report_issue",
+        },
     ],
     "mechanical/W-100": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 111},
     ],
     "mechanical/W-101": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 111},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "New warning root_gap_unusually_wide when the root gap exceeds the plate thickness (and 10 mm).",
+            "reason": "A root gap of five times the plate thickness was accepted without comment.",
+            "effect_on_results": "No numerical result changes; one warning is added.",
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     "mechanical/W-200": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 111},
     ],
     "mechanical/W-400": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 111},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "New warning unequal_throats when the longitudinal and transverse welds have different throats.",
+            "reason": "The combined rule of AISC 360 J2.4 is stated for a group of uniform size, as the assumptions say, but different throats were accepted without comment.",
+            "effect_on_results": "No numerical result changes; one warning is added.",
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     "mechanical/W-604": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 112},
@@ -467,16 +667,44 @@ CATALOG_CHANGES = {
     ],
     "mechanical/W-606": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 112},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "plate_thickness or bolt_diameter given with a shear category (J1 to J3) is refused.",
+            "reason": "The thickness factor γt of GB 50017 belongs to transverse welds and bolts in tension under normal stress, but it was applied to the shear categories too.",
+            "effect_on_results": "Normal stress categories unchanged. For J1 to J3 with a thickness above 25 mm the allowable was reduced by γt before (for 50 mm by 16 %); that combination is now refused.",
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     "mechanical/W-700": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 111},
     ],
     "mechanical/W-800": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 111},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "New warning shrinkage_implausibly_large when one weld shrinks more than 10 mm.",
+            "reason": "Extreme inputs gave 69 mm per weld without comment.",
+            "effect_on_results": "No numerical result changes; one warning is added.",
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     # Closed-source calculations on the hosted service: history as published by the closed pack.
     "mechanical/B-04": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "A hole_diameter smaller than the nominal bolt diameter is refused; new warning bearing_face_wider_than_member when member_outer_diameter is smaller than the bearing diameter.",
+            "reason": "A hole the bolt cannot pass through was accepted and raised the member stiffness, where the related calculations refuse it.",
+            "effect_on_results": "No result changes for possible inputs. An impossible hole is refused; one warning is added.",
+            "issue": 185,
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     "mechanical/B-06": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release."},
@@ -492,6 +720,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/B-14": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "New warning bearing_geometry_assumed when bearing_diameter or hole_diameter is not given.",
+            "reason": "The assumed values (bearing face 1.5·d, hole equal to the bolt) appeared only under defaults_used. For a standard hexagon bolt in a clearance hole they give about half the real surface pressure and a lower load factor and stress amplitude.",
+            "effect_on_results": "No numerical result changes; one warning is added. A hole smaller than the bolt is refused, as in mechanical/B-04.",
+            "issue": 184,
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     "mechanical/B-30": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
@@ -501,19 +739,59 @@ CATALOG_CHANGES = {
     ],
     "mechanical/B-32": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "edge_distance + far_edge_distance must equal interface_length.",
+            "reason": "Both are measured from the axis of symmetry to the two edges of the interface. A far_edge_distance that did not fit the length was accepted and used in one branch only.",
+            "effect_on_results": "No result changes for consistent inputs. Inconsistent distances are refused.",
+            "issue": 173,
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     "mechanical/B-33": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
         {"version": "1.0.0", "date": "2026-12-15", "kind": "verification", "summary": "Formula review: effective seating width, gasket reaction diameter, the bolt loads W_m1 and W_m2, the required bolt area and the flange design bolt load compared with a published worked calculation to ASME VIII-1 Appendix 2. No value changed."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "A seating stress y of 0 with actual bolting no longer fails; bolt_count must be a whole number; a basic seating width larger than the gasket contact width is refused.",
+            "reason": "With y = 0 (self-energizing gaskets) the minimum gasket width divided by zero and the call ended in an internal error. A fractional bolt count and a seating width wider than the gasket were accepted.",
+            "effect_on_results": "y = 0 with bolt_count returns the results without min_gasket_width. No other result changes for possible inputs.",
+            "issue": 169,
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     "mechanical/B-34": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
     ],
     "mechanical/B-35": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "The formula text states that a compressive axial force gives no relief in the equivalent pressure; new warning gasket_outside_bolt_circle.",
+            "reason": "The calculation already dropped a compressive force (with a warning), but the formula shown did not say so. A gasket reaction diameter larger than the bolt circle was accepted without comment.",
+            "effect_on_results": "No numerical result changes; one warning is added.",
+            "issue": 175,
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     'mechanical/B-300': [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "A pitch of more than 0.3 times the nominal diameter is refused.",
+            "reason": "A pitch of 20 mm on an M12 thread gives a negative root diameter; its square hid the sign and a plausible-looking stiffness was returned.",
+            "effect_on_results": "No result changes for real threads. An impossible pitch is refused.",
+            "issue": 170,
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     'mechanical/B-400': [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
@@ -526,6 +804,16 @@ CATALOG_CHANGES = {
     ],
     'mechanical/B-950': [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "anchors_in_tension must be a whole number.",
+            "reason": "A value such as 2.5 was accepted and divided into the anchor tension.",
+            "effect_on_results": "No result changes for whole numbers. Fractional counts are refused.",
+            "issue": 167,
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     "mechanical/W-08": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release."},
@@ -559,6 +847,15 @@ CATALOG_CHANGES = {
     "mechanical/W-36": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
         {"version": "1.0.0", "date": "2026-12-15", "kind": "verification", "summary": "Constants review: the constants C_f and thresholds F_TH of categories A to E′ compared with a published AISC fatigue primer. No value changed. Category F was not found in a public source."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "The warning below 20 000 cycles now says that the stress range returned is not a usable design value.",
+            "reason": "For 1000 cycles the curve gives about 2000 MPa, far above yield; the warning only said that no fatigue evaluation is required.",
+            "effect_on_results": "No numerical result changes; the warning text is longer.",
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     "mechanical/W-37": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
@@ -575,6 +872,16 @@ CATALOG_CHANGES = {
     ],
     'mechanical/W-601': [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "New warning thickness_effect_not_applied when the thickness exceeds the reference thickness and thickness_exponent is 0.",
+            "reason": "A thickness of 50 mm given without the exponent was accepted and no thickness effect applied, with no hint; for a curve with k = 0.2 the damage is then about a third too low.",
+            "effect_on_results": "No numerical result changes; one warning is added.",
+            "issue": 189,
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     'mechanical/W-602': [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
@@ -584,6 +891,17 @@ CATALOG_CHANGES = {
     ],
     'mechanical/W-660': [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "correction",
+            "erratum": "E-0010",
+            "summary": "With no primary stress intensity (K_I^P = 0) and a secondary one, ρ is now taken at the upper limit χ = 4 instead of 0. load_reserve_factor is not returned when there is no primary load at all.",
+            "reason": "χ = K_I^S·L_r/K_I^P is not defined for K_I^P = 0; the guard against the division returned ρ = 0, which is the unsafe end. With no primary load the load factor search returned its upper bound 1024 as if it were a result.",
+            "effect_on_results": "Only for K_I^P = 0 with K_I^S above 0: ρ rises from 0 to at most 0.188 and K_r with it (0.563 instead of 0.375 in the reported case), so a flaw assessed on residual stress alone can change from acceptable to not acceptable. All cases with a primary stress intensity are unchanged.",
+            "issue": 187,
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     'mechanical/P-323': [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
@@ -635,6 +953,16 @@ CATALOG_CHANGES = {
     ],
     'mechanical/W-900': [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "A nozzle thickness of half the outside diameter or more is refused; new warning shell_thinner_than_required.",
+            "reason": "A nozzle wall thicker than its radius (no bore) was accepted and gave a negative strength of the nozzle wall path, hidden behind the largest utilization.",
+            "effect_on_results": "No result changes for possible geometry. Impossible nozzles are refused; one warning is added.",
+            "issue": 188,
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     "mechanical/P-101": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 47},
@@ -863,6 +1191,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-604": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 58},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "The stress range factor f is not taken below 0.15, the minimum in ASME B31.3.",
+            "reason": "Above about 100 million cycles 6·N^−0.2 falls below 0.15 and was returned as it was (0.095 at 10^9 cycles) with a warning only.",
+            "effect_on_results": "Only above about 1.0·10^8 equivalent cycles: f is 0.15 and S_A correspondingly higher than before. Unchanged below.",
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     "mechanical/P-605": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 58},
@@ -917,9 +1254,29 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-110": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 61},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "The ends of the tabulated range are accepted when given as rounded °C values (21 °C for 70 °F, 649 °C for 1200 °F).",
+            "reason": "The table ends are whole °F. The error message printed them rounded to whole °C, and that printed value was then refused.",
+            "effect_on_results": "Temperatures within 1 °F outside a table end are accepted and return the end value. Other results unchanged.",
+            "issue": 179,
+            "reported_by": "AI agent via report_issue",
+        },
     ],
     "mechanical/P-111": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 61},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "The ends of the tabulated range are accepted when given as rounded °C values (−129 and 538 °C).",
+            "reason": "The table ends are whole °F. The limits were stated in whole °C, and those stated values were refused.",
+            "effect_on_results": "Temperatures within 1 °F outside a table end are accepted and return the end value. Other results unchanged.",
+            "issue": 180,
+            "reported_by": "AI agent via report_issue",
+        },
     ],
     "mechanical/P-113": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 61},
@@ -958,9 +1315,31 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-503": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 64},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "correction",
+            "summary": "The Allievi result now follows Allievi's interlocked equations step by step through the closure and the period after it, instead of taking the larger of the first-phase and the limiting-phase formula.",
+            "reason": "The limiting-phase formula holds only for closures of many pipe periods. For closure times just above the pipe period it gave a head rise above the Joukowsky head, which no closure can exceed (331 m against 245 m in the reported case), and around two to three periods the two formulas together were up to about 10 % low.",
+            "effect_on_results": "allievi_surge_head and allievi_surge_pressure change. Example (water, a 1200 m/s, L 1000 m, v 2 m/s, H_0 50 m): closure in 1.7 s 241.9 m instead of 331.3 m; 2 s 216.7 instead of 249.6; 3 s 142.2 instead of 128.4; 5 s 62.8 instead of 60.7; 10 s 25.0 unchanged. The Michaud, rigid-column and Joukowsky outputs are unchanged.",
+            "erratum": "E-0008",
+            "issue": 160,
+            "reported_by": "AI agent via report_issue",
+        },
     ],
     "mechanical/P-504": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 64},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "correction",
+            "summary": "closure_time_allievi is found with the corrected Allievi head rise of mechanical/P-503.",
+            "reason": "It inverted the same pair of approximate formulas, which are wrong for closure times near the pipe period.",
+            "effect_on_results": "closure_time_allievi changes by up to about 10 % for results within a few pipe periods; for long closure times it is unchanged. closure_time_michaud is unchanged.",
+            "erratum": "E-0011",
+            "issue": 160,
+            "reported_by": "AI agent via report_issue",
+        },
     ],
     "mechanical/P-505": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 64},
@@ -1049,6 +1428,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-715": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 74},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "New warning deflection_above_usual_limit when the deflection exceeds 5 % and no allowable was given.",
+            "reason": "A deflection of 6 % of the diameter was returned without comment because the allowable is optional.",
+            "effect_on_results": "No numerical result changes; one warning is added.",
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     "mechanical/P-704": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 75},
@@ -1082,6 +1470,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-619": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 78},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "The stress range factor f is not taken below 0.15, the minimum in ASME B31.3.",
+            "reason": "Above about 100 million equivalent cycles 6·N^−0.2 falls below 0.15 and was returned as it was with a warning only.",
+            "effect_on_results": "Only above about 1.0·10^8 equivalent cycles: stress_range_factor is 0.15. unlimited_factor still gives 6·N^−0.2.",
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     "mechanical/P-626": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 78},
@@ -1147,6 +1544,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-123": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 83},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "Saturation and liquid states at exactly 0.01 °C are accepted.",
+            "reason": "0.01 °C is the stated lower limit, but after conversion to kelvin it fell a rounding error below the triple point and was refused.",
+            "effect_on_results": "0.01 °C returns the triple-point state (0.6117 kPa). Other results unchanged.",
+            "issue": 174,
+            "reported_by": "AI agent via report_issue",
+        },
     ],
     "mechanical/P-414": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 83},
@@ -1190,12 +1597,32 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-124": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 89},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "New warnings constant_heat_capacity_ratio above 200 °C and below_sublimation_point for carbon dioxide colder than its sublimation line.",
+            "reason": "The ratio of specific heats is a room-temperature constant. At 1000 °C the specific heat of air was 15 % low with no warning, and carbon dioxide at −100 °C and atmospheric pressure was returned as a gas.",
+            "effect_on_results": "No numerical result changes; warnings are added.",
+            "issue": 176,
+            "reported_by": "AI agent via report_issue",
+        },
     ],
     "mechanical/P-229": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 89},
     ],
     "mechanical/P-112": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 90},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "The note that the yield strength is the 0.2 % proof strength now appears for grades above X90 only.",
+            "reason": "It was attached to X90 itself, for which the strength at 0.5 % total extension applies.",
+            "effect_on_results": "No numerical result changes. X90 no longer carries the warning proof_strength_basis.",
+            "issue": 182,
+            "reported_by": "AI agent via report_issue",
+        },
     ],
     "mechanical/P-225": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 90},
@@ -1205,6 +1632,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-127": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 91},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "The ends of the listed range are accepted as printed (for example 23.9 or 93.3 °C), and the limitations list the temperature range of each material.",
+            "reason": "The list ends are whole °F; the end printed to 0.1 °C in the error message was refused. The description gave only the overall upper limit, so common mean temperatures were refused without notice.",
+            "effect_on_results": "Mean temperatures within 0.06 K outside a list end return the end value. Other results unchanged.",
+            "issue": 178,
+            "reported_by": "AI agent via report_issue",
+        },
     ],
     "mechanical/P-328": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 91},
@@ -1339,6 +1776,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-806": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 128},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "When no thickness pays for itself, economic_thickness is 0 and the costs are those of the bare pipe.",
+            "reason": "The search stopped at its lower end of 0.1 mm and returned the cost of a cladding around that film of insulation, with a warning that the pipe would be left bare.",
+            "effect_on_results": "Only with the warning insulation_not_economic: economic_thickness 0 instead of 0.1 mm, annual costs, heat loss and surface temperature of the bare pipe.",
+            "reported_by": "A test of the hosted service by an AI agent",
+        },
     ],
     "mechanical/P-329": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 129},
@@ -1423,6 +1869,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-119": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 144},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "bolt_pitch is returned as a regular output.",
+            "reason": "The summary and the formulas promise the bolt pitch, but it was marked as an intermediate value and left out of the default result.",
+            "effect_on_results": "Existing outputs unchanged; bolt_pitch is always returned.",
+            "issue": 181,
+            "reported_by": "AI agent via report_issue",
+        },
     ],
     "mechanical/P-210": [
         {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 153},

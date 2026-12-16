@@ -220,7 +220,7 @@ def _formula(v, ctx):
                 hint="For wet steam give the pressure and the quality.",
             )
         temp, p = t_c + T0, p_kpa / 1000.0
-        if temp < T_TRIPLE or temp > T_MAX or p > P_MAX:
+        if temp < T_TRIPLE - 1e-6 or temp > T_MAX or p > P_MAX:
             raise _range_error("The state is outside the range of IAPWS-IF97 regions 1 and 2.")
         out = {}
         if temp <= T_23:
@@ -258,7 +258,7 @@ def _formula(v, ctx):
         temp = saturation_temperature(p)
     else:
         temp = t_c + T0
-        if temp < T_TRIPLE or temp > T_23:
+        if temp < T_TRIPLE - 1e-6 or temp > T_23:
             raise _range_error("The temperature is outside the saturation range covered.")
         p = saturation_pressure(temp)
     sat = saturation_state(temp, p)
@@ -289,7 +289,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Water and steam properties (IAPWS-IF97)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Steam table values from the IAPWS-IF97 industrial formulation: specific volume, density, "
             "enthalpy, entropy and heat capacity of compressed water and superheated steam from pressure and "

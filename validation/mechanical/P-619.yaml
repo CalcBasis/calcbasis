@@ -45,14 +45,15 @@ cases:
   - id: P-619-B2
     title: Beyond the range of the equation
     kind: boundary
-    source: 6 x (2e8)^−0.2 = 0.131203, below 0.15, so a warning asks for a fatigue analysis.
+    source: 6 x (2e8)^−0.2 = 0.131203, below 0.15, the minimum of f in the code, so 0.15 is used with a warning.
     inputs:
       stress_cycles:
         - {stress_range: "140 MPa", cycles: "2.0e8"}
     expect:
       warnings: [very_high_cycles]
       results:
-        stress_range_factor: {value: 0.131203, unit: "1", rel_tol: 1.0e-5}
+        stress_range_factor: {value: 0.15, unit: "1", rel_tol: 1.0e-12}
+        unlimited_factor: {value: 0.131203, unit: "1", rel_tol: 1.0e-5}
   - id: P-619-R1
     title: Limit above 1.2
     kind: reject

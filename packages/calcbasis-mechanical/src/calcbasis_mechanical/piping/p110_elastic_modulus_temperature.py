@@ -41,6 +41,10 @@ MODULUS_MSI = {
 }  # fmt: skip
 
 
+# Table ends are whole °F; the same end quoted as a rounded °C value (21 °C for 70 °F) must be accepted.
+END_TOLERANCE_F = 1.0
+
+
 def points_f(material: str) -> list[tuple[float, float]]:
     return [(float(t), e) for t, e in zip(TEMPERATURES_F, MODULUS_MSI[material], strict=True) if e is not None]
 
@@ -48,7 +52,7 @@ def points_f(material: str) -> list[tuple[float, float]]:
 def modulus_msi(material: str, temp_f: float, calc_id: str) -> float:
     points = points_f(material)
     low, high = points[0][0], points[-1][0]
-    if not low - 1e-9 <= temp_f <= high + 1e-9:
+    if not low - END_TOLERANCE_F <= temp_f <= high + END_TOLERANCE_F:
         raise CalcError(
             "out_of_scope",
             f"{calc_id} does not apply to these inputs: {(temp_f - 32) / 1.8:.0f} °C is outside the tabulated "
@@ -77,7 +81,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Modulus of elasticity of piping materials by temperature",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Young's modulus of common piping material groups at a given temperature, interpolated from the "
             "values tabulated in the ASME B31 piping codes, with the ambient value and their ratio. Covers "

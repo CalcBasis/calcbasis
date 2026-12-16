@@ -37,6 +37,16 @@ def _formula(v, ctx):
                 "Steel not exposed to weather or corrosion: no maximum end or edge distance, and no maximum pitch "
                 "in tension members; the pitch maxima apply to compression members against local buckling.",
             )
+    floors = (("max_pitch", out["min_pitch"]), ("max_gauge", out["min_gauge"]))
+    tight = sorted(
+        name for name, value in out.items() for key, floor in floors if name.startswith(key) and value < floor
+    )
+    if tight:
+        ctx.warn(
+            "limits_incompatible",
+            "For this plate thickness and hole diameter a maximum is smaller than the matching minimum "
+            f"({', '.join(tight)}): no spacing satisfies both. Use a thicker plate or a smaller bolt.",
+        )
     return out
 
 
@@ -44,7 +54,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Bolt spacing and edge distance limits (EN 1993-1-8)",
-        version="1.1.0",
+        version="1.2.0",
         summary=(
             "Gives the minimum end and edge distances (1.2 d0), pitch (2.2 d0) and gauge (2.4 d0) and the maximum "
             "edge distance and spacings of EN 1993-1-8 table 3.3: for steel exposed to weather or corrosion "

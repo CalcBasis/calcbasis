@@ -71,6 +71,12 @@
   "engine_changes": [
     {
       "date": "2026-12-16",
+      "summary": "Inputs that count things (bolts, shear planes, friction surfaces) can be declared as whole numbers; a fractional value is refused. describe_calculation shows whole_number on such inputs. Dimensionless outputs are always reported with the unit 1; fourteen piping calculations returned an empty unit string for ratios and Mach numbers.",
+      "reason": "A test of the hosted service: 1.5 shear planes or 2.5 bolts were accepted by several calculations, and the unit of a ratio was sometimes empty and sometimes 1.",
+      "references": []
+    },
+    {
+      "date": "2026-12-16",
       "summary": "A refused run_calculation call now reports every problem with the inputs at once (unknown names, wrong types or units, missing required inputs) in details.problems, instead of the first only. search_calculations can page with offset and next_offset, reports strong_matches (matches in the id, the name, a keyword or a standard) next to total_matches, and finds standards by the organisation alone (VDI, ASME).",
       "reason": "A test of the hosted service: groups of more than 50 calculations could not be listed, a search for VDI found nothing, and a wrong type hid a missing input.",
       "references": []
@@ -1379,6 +1385,22 @@
       "updated": "2026-12-16T02:27:19+00:00",
       "changes": [
         {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "A hole_diameter smaller than the nominal bolt diameter is refused; new warning bearing_face_wider_than_member when member_outer_diameter is smaller than the bearing diameter.",
+          "reason": "A hole the bolt cannot pass through was accepted and raised the member stiffness, where the related calculations refuse it.",
+          "effect_on_results": "No result changes for possible inputs. An impossible hole is refused; one warning is added.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": [
+            {
+              "type": "issue",
+              "number": 185,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/185"
+            }
+          ]
+        },
+        {
           "version": "1.0.0",
           "date": "2026-12-14",
           "kind": "added",
@@ -2387,7 +2409,7 @@
         },
         {
           "name": "minor_diameter",
-          "description": "Basic minor diameter of the bolt d3 = d - 1.226869 P.",
+          "description": "Minor (root) diameter of the bolt thread d3 = d - 1.226869 P. This is root_diameter in mechanical/B-01, not its minor_diameter (d1 = D1, which is larger).",
           "unit": "mm",
           "symbol": "d_3",
           "symbol_latex": "d_{3}"
@@ -2482,7 +2504,7 @@
       "group": "bolted-joints",
       "slug": "b-100-fine-pitch-threads",
       "guidance": "Use this to find the fine pitch of a standard metric size and how much stress area it gains over the coarse thread. For a pitch that is not an ISO 262 selected one, use mechanical/B-01.",
-      "updated": "2026-12-15T15:40:59+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -3413,7 +3435,7 @@
     {
       "id": "mechanical/B-12",
       "name": "Bolt in shear and bearing on the hole wall",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Nominal stresses for one bolt loaded across its axis: average shear stress in the bolt (single or multiple shear, on the shank or on the threaded section) and average bearing stress between bolt and hole wall, with utilizations if allowable stresses are given. For a bolt group, first find the force on the most loaded bolt. Not a slip-resistance check, not a code check, and plate tear-out and net-section failure are not covered.",
@@ -3600,7 +3622,7 @@
         "mechanical/B-10"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 7,
@@ -3628,8 +3650,18 @@
       "group": "bolted-joints",
       "slug": "b-12-bolt-shear-bearing",
       "guidance": "Use this for a bolt or pin loaded across its axis: shear stress in the bolt and bearing stress on the hole wall, compared with allowable stresses you provide. It is the plain machine-design check. For design resistances to Eurocode 3 use mechanical/B-19 and B-21.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "A stress_area larger than the shank area π·d²/4 is now refused.",
+          "reason": "The stress area of a thread is always smaller than the area of the nominal diameter; a larger value gave a shear stress several times too low without any warning.",
+          "effect_on_results": "No result changes for possible inputs. An impossible stress_area is refused instead of being used.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-14",
@@ -3720,6 +3752,22 @@
       "guidance": "Use this for a complete check of one concentrically loaded preloaded bolt in a single call: tightening, stiffness, working stress, clamping, fatigue and preload loss together. It is part of the hosted service. Use the single calculations when only one of these questions is open.",
       "updated": "2026-12-16T02:27:19+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "New warning bearing_geometry_assumed when bearing_diameter or hole_diameter is not given.",
+          "reason": "The assumed values (bearing face 1.5·d, hole equal to the bolt) appeared only under defaults_used. For a standard hexagon bolt in a clearance hole they give about half the real surface pressure and a lower load factor and stress amplitude.",
+          "effect_on_results": "No numerical result changes; one warning is added. A hole smaller than the bolt is refused, as in mechanical/B-04.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": [
+            {
+              "type": "issue",
+              "number": 184,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/184"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-14",
@@ -4195,7 +4243,7 @@
     {
       "id": "mechanical/B-17",
       "name": "Surface pressure under the bolt head or nut",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Average pressure between the bolt head (or nut, or washer) and the clamped part, from the bolt force and the ring-shaped bearing area, with a utilization if a permissible pressure is given. Important for soft clamped materials such as aluminium, where too much pressure makes the surface creep and the joint lose preload.",
@@ -4325,7 +4373,7 @@
         "mechanical/B-16"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 6,
@@ -4352,8 +4400,18 @@
       "group": "bolted-joints",
       "slug": "b-17-head-bearing-pressure",
       "guidance": "Use this to check the pressure under the bolt head, nut or washer against what the clamped material can take, which matters for soft materials such as aluminium, and for high-strength bolts on mild steel. Too high a pressure makes the surface creep and the joint lose preload. It is not the bearing check of the hole wall; that is in mechanical/B-12.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "New warning pressure_implausibly_high when the surface pressure exceeds 2000 MPa.",
+          "reason": "A bearing ring a few micrometres wide gave a pressure of 188 GPa with no hint that the diameters were wrong.",
+          "effect_on_results": "No numerical result changes; one warning is added for extreme inputs.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-14",
@@ -4552,7 +4610,7 @@
     {
       "id": "mechanical/B-19",
       "name": "Bolt design resistances in shear and tension (EN 1993-1-8)",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "tier": "open",
       "availability": "available",
       "summary": "Design resistances of one bolt to Eurocode 3: shear resistance per bolt (threads or shank in the shear plane, one or more shear planes), tension resistance, and, when a slip factor is given, the preloading force and the slip resistance of a preloaded joint. With the design forces it also returns the utilizations and the combined shear-and-tension check. The bolt strength comes from the property class. Bearing on the plate and the hole spacing rules are in mechanical/B-21.",
@@ -4628,6 +4686,7 @@
             "hard_max": 6.0,
             "unit": "1"
           },
+          "whole_number": true,
           "default": {
             "value": 1.0,
             "reason": "Single shear, the lower resistance.",
@@ -4700,6 +4759,7 @@
             "hard_max": 6.0,
             "unit": "1"
           },
+          "whole_number": true,
           "default": {
             "value": 1.0,
             "reason": "One friction surface, the lower resistance.",
@@ -4886,15 +4946,15 @@
         "mechanical/B-21"
       ],
       "available_versions": [
-        "1.1.0"
+        "1.2.0"
       ],
       "verification": {
-        "cases": 9,
+        "cases": 10,
         "by_kind": {
           "boundary": 3,
           "hand_calculation": 3,
           "published": 1,
-          "reject": 2
+          "reject": 3
         },
         "file": "validation/mechanical/B-19.yaml"
       },
@@ -4920,8 +4980,24 @@
       "group": "bolted-joints",
       "slug": "b-19-eurocode-bolt-resistance",
       "guidance": "Use this for a bolt in a steel structure designed to Eurocode 3: design resistance in shear and in tension, slip resistance of a preloaded joint, and the combined check. It does not check the plate; bearing and hole spacing are in mechanical/B-21. For machine design with allowable stresses use mechanical/B-12 and B-18.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.2.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "shear_planes and friction_surfaces must be whole numbers.",
+          "reason": "A value such as 1.5 was accepted and multiplied into the resistance.",
+          "effect_on_results": "No result changes for whole numbers. Fractional counts are refused.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 186,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/186"
+            }
+          ]
+        },
         {
           "version": "1.1.0",
           "date": "2026-12-15",
@@ -5394,14 +5470,14 @@
         },
         {
           "name": "friction_high",
-          "description": "Upper end of the friction range.",
+          "description": "Upper end of the friction range (not returned for class E, which has none).",
           "unit": "1",
           "symbol": "μ_{high}",
           "symbol_latex": "\\mu_{high}"
         },
         {
           "name": "friction_mid",
-          "description": "Middle of the range.",
+          "description": "Middle of the range (not returned for class E).",
           "unit": "1",
           "symbol": "μ_{mid}",
           "symbol_latex": "\\mu_{mid}"
@@ -5469,7 +5545,7 @@
       "group": "bolted-joints",
       "slug": "b-201-friction-classes",
       "guidance": "Use this to pick a friction range for torque calculations when the coating and lubricant are known but no friction test has been made.",
-      "updated": "2026-12-15T16:04:33+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -5712,7 +5788,7 @@
     {
       "id": "mechanical/B-21",
       "name": "Hole spacing, edge distances and bearing resistance (EN 1993-1-8)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Checks the layout of bolt holes in a plate against the minimum end distance, edge distance, pitch and gauge of Eurocode 3, and returns the design bearing resistance of the plate at an end bolt and at an inner bolt. The bearing resistance depends on the layout, so both are done together. Distances are measured from hole centres; end distance and pitch are in the direction of the force, edge distance and gauge across it.",
@@ -5941,6 +6017,13 @@
           "symbol_latex": "k_{1}"
         },
         {
+          "name": "hole_factor",
+          "description": "0.8 when the hole is oversized (clearance above 2 mm up to M24, 3 mm above), otherwise 1. Already included in the resistances.",
+          "unit": "1",
+          "symbol": "k_h",
+          "symbol_latex": "k_{h}"
+        },
+        {
           "name": "alpha_b_end",
           "description": "Factor α_b at an end bolt.",
           "unit": "1"
@@ -5953,8 +6036,8 @@
       ],
       "formulas": [
         {
-          "text": "F_b,Rd = k_1 · α_b · f_u · d · t / γ_M2",
-          "latex": "F_{b,Rd} = \\frac{k_1\\, \\alpha_b\\, f_u\\, d\\, t}{\\gamma_{M2}}"
+          "text": "F_b,Rd = k_h · k_1 · α_b · f_u · d · t / γ_M2;   k_h = 0.8 for oversized holes, otherwise 1",
+          "latex": "F_{b,Rd} = k_h\\, \\frac{k_1\\, \\alpha_b\\, f_u\\, d\\, t}{\\gamma_{M2}}, \\qquad k_h = 0.8 \\text{ for oversized holes, otherwise } 1"
         },
         {
           "text": "α_b = min(α_d, f_ub / f_u, 1);   α_d = e_1 / (3·d_0) at an end bolt, p_1 / (3·d_0) − 1/4 at an inner bolt",
@@ -5992,13 +6075,13 @@
         "mechanical/B-19"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 8,
         "by_kind": {
-          "boundary": 3,
-          "hand_calculation": 1,
+          "boundary": 4,
+          "hand_calculation": 2,
           "reject": 2
         },
         "file": "validation/mechanical/B-21.yaml"
@@ -6028,8 +6111,25 @@
       "group": "bolted-joints",
       "slug": "b-21-hole-spacing-bearing",
       "guidance": "Use this for the plate side of a bolted joint to Eurocode 3: it checks end distance, edge distance, pitch and gauge against the minimum values and returns the bearing resistance, which depends on those distances. Use it together with mechanical/B-19 for the bolt itself. Block tearing and the net section are not included.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "correction",
+          "summary": "The factor 0.8 for oversized holes is now applied to the bearing resistances (new output hole_factor). A hole counts as oversized when its clearance exceeds 2 mm up to M24 or 3 mm above. A spacing exactly at the minimum no longer raises below_minimum_spacing.",
+          "reason": "For an oversized hole the result was returned without the reduction and only a warning said that it had to be multiplied by 0.8. The minimum pitch 2.2·d_0 was compared without allowing for rounding, so 48.4 mm with a 22 mm hole was reported as too small.",
+          "effect_on_results": "Bearing resistance and utilization for holes with more than normal clearance: resistance 20 % lower (for example M20 in a 24 mm hole, 104.2 kN instead of 130.3 kN). Holes with a clearance of more than 2 mm and up to 3 mm on bolts up to M24 were not flagged before and are now reduced too. Normal holes unchanged.",
+          "erratum": "E-0009",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 183,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/183"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-14",
@@ -6049,7 +6149,7 @@
     {
       "id": "mechanical/B-22",
       "name": "Bolt tensile and shear strength (AISC 360)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Available strength of one bolt in a bearing-type connection to AISC 360: tension and shear from the bolt's tensile strength and its nominal (unthreaded body) area, in LRFD or ASD, with threads included in or excluded from the shear plane. With both forces it applies the combined tension and shear rule. The tensile strength is an input: 120 ksi (830 MPa) for Group 120 bolts such as ASTM F3125 Grade A325, 150 ksi (1040 MPa) for Group 150 such as Grade A490.",
@@ -6120,6 +6220,7 @@
             "hard_max": 6.0,
             "unit": "1"
           },
+          "whole_number": true,
           "default": {
             "value": 1.0,
             "reason": "Single shear, the lower strength.",
@@ -6253,7 +6354,7 @@
         "mechanical/B-24"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 8,
@@ -6288,8 +6389,18 @@
       "group": "bolted-joints",
       "slug": "b-22-aisc-bolt-strength",
       "guidance": "Use this for the strength of one structural bolt to the US steel specification AISC 360, in LRFD or ASD: tension, shear and the two together in a bearing-type connection. Give the bolt's tensile strength (120 ksi for A325, 150 ksi for A490) and say whether the threads are in the shear plane. Check the plate at the holes with mechanical/B-23, and use mechanical/B-24 when the joint must not slip.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "shear_planes must be a whole number.",
+          "reason": "A value such as 1.5 was accepted and multiplied into the strength.",
+          "effect_on_results": "No result changes for whole numbers. Fractional counts are refused.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -6525,7 +6636,7 @@
     {
       "id": "mechanical/B-24",
       "name": "Slip resistance of a slip-critical connection (AISC 360)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Available slip resistance of pretensioned high-strength bolts in a slip-critical connection to AISC 360, in LRFD or ASD: per bolt and for the group, with the factors for the hole type and for fillers, and the reduction when tension acts on the connection. The minimum bolt pretension is an input (it is tabulated in the specification and is about 0.70 of the bolt's tensile strength); the slip coefficient is 0.30 for Class A and 0.50 for Class B surfaces. A slip-critical connection must also be checked in bearing (mechanical/B-22 and B-23).",
@@ -6597,6 +6708,7 @@
             "hard_max": 6.0,
             "unit": "1"
           },
+          "whole_number": true,
           "default": {
             "value": 1.0,
             "reason": "One slip plane, the lower resistance.",
@@ -6617,6 +6729,7 @@
             "hard_max": 1000.0,
             "unit": "1"
           },
+          "whole_number": true,
           "default": {
             "value": 1.0,
             "reason": "Result for a single bolt.",
@@ -6743,7 +6856,7 @@
         "mechanical/B-23"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 7,
@@ -6776,8 +6889,18 @@
       "group": "bolted-joints",
       "slug": "b-24-aisc-slip-critical",
       "guidance": "Use this when a bolted connection to AISC 360 must not slip: it returns the slip resistance of pretensioned bolts, per bolt and for the group, in LRFD or ASD, with the factors for hole type, fillers and applied tension. Give the minimum bolt pretension and the slip coefficient of the surfaces. The same connection still needs the bearing checks in mechanical/B-22 and B-23.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "bolts and slip_planes must be whole numbers.",
+          "reason": "Values such as 2.5 bolts or 1.5 slip planes were accepted.",
+          "effect_on_results": "No result changes for whole numbers. Fractional counts are refused.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -7656,7 +7779,7 @@
     {
       "id": "mechanical/B-28",
       "name": "Ordinary and bearing-type high-strength bolts (GB 50017)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Design capacity of one bolt to the Chinese steel design standard GB 50017, for ordinary bolts and for high-strength bolts in bearing-type connections: shear, bearing on the plates, tension, and the combined shear and tension check. The design strengths of the bolt and of the plate in bearing come from the tables of the standard and are inputs. Friction-type high-strength bolts are in mechanical/B-29.",
@@ -7700,6 +7823,7 @@
             "hard_max": 6.0,
             "unit": "1"
           },
+          "whole_number": true,
           "default": {
             "value": 1.0,
             "reason": "Single shear, the lower capacity.",
@@ -7827,7 +7951,7 @@
       "outputs": [
         {
           "name": "shear_design_capacity",
-          "description": "Lower of the shear and the bearing capacity.",
+          "description": "Lower of the shear and the bearing capacity. With tension on a bearing-type high-strength bolt the bearing limit is N_c / 1.2; that is applied in bearing_utilization, not here.",
           "unit": "N"
         },
         {
@@ -7916,7 +8040,7 @@
         "mechanical/B-01"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 5,
@@ -7944,8 +8068,18 @@
       "group": "bolted-joints",
       "slug": "b-28-gb50017-bolt-capacity",
       "guidance": "Use this for one ordinary bolt, or one high-strength bolt in a bearing-type connection, to the Chinese steel design standard GB 50017: shear, bearing on the plates, tension and the combined check. Take the design strengths from the tables of the standard and enter them. For friction-type high-strength bolts use mechanical/B-29.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "shear_planes must be a whole number. New warning threads_with_ordinary_bolt when the effective area is used for the shear of an ordinary bolt.",
+          "reason": "A fractional count was accepted. GB 50017 works out ordinary bolts on the nominal diameter, and the description of shear_plane spoke of bearing-type high-strength bolts only, while the calculation silently used the effective area for ordinary bolts too.",
+          "effect_on_results": "No numerical result changes for whole numbers. Fractional counts are refused; one warning is added.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -7965,7 +8099,7 @@
     {
       "id": "mechanical/B-29",
       "name": "Friction-type high-strength bolts (GB 50017)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Design capacity of high-strength bolts in a friction-type connection to the Chinese steel design standard GB 50017: shear carried by friction, tension, and the linear combined check, per bolt and for a group of bolts that share the load equally. The bolt pretension P and the slip coefficient μ of the faying surfaces come from the tables of the standard and are inputs.",
@@ -8028,6 +8162,7 @@
             "hard_max": 6.0,
             "unit": "1"
           },
+          "whole_number": true,
           "default": {
             "value": 1.0,
             "reason": "One friction plane, the lower capacity.",
@@ -8048,6 +8183,7 @@
             "hard_max": 1000.0,
             "unit": "1"
           },
+          "whole_number": true,
           "default": {
             "value": 1.0,
             "reason": "Result for a single bolt.",
@@ -8116,7 +8252,7 @@
         },
         {
           "name": "combined_utilization",
-          "description": "N_v/N_v^b + N_t/N_t^b.",
+          "description": "N_v/N_v^b + N_t/N_t^b per bolt, the forces shared equally: shear_utilization + tension_utilization.",
           "unit": "1"
         }
       ],
@@ -8171,7 +8307,7 @@
         "mechanical/B-24"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 5,
@@ -8197,8 +8333,24 @@
       "group": "bolted-joints",
       "slug": "b-29-gb50017-friction-bolts",
       "guidance": "Use this for high-strength bolts in a friction-type connection to the Chinese steel design standard GB 50017: shear carried by friction, tension and the combined check, per bolt and for the group. Take the bolt pretension and the slip coefficient from the tables of the standard and enter them. For ordinary and bearing-type bolts use mechanical/B-28.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "bolts and friction_planes must be whole numbers.",
+          "reason": "Values such as 2.5 bolts or 1.5 friction planes were accepted.",
+          "effect_on_results": "No result changes for whole numbers. Fractional counts are refused.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 171,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/171"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -8288,6 +8440,22 @@
       "updated": "2026-12-16T02:27:19+00:00",
       "changes": [
         {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "A pitch of more than 0.3 times the nominal diameter is refused.",
+          "reason": "A pitch of 20 mm on an M12 thread gives a negative root diameter; its square hid the sign and a plausible-looking stiffness was returned.",
+          "effect_on_results": "No result changes for real threads. An impossible pitch is refused.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": [
+            {
+              "type": "issue",
+              "number": 170,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/170"
+            }
+          ]
+        },
+        {
           "version": "1.0.0",
           "date": "2026-12-15",
           "kind": "added",
@@ -8367,6 +8535,22 @@
       "updated": "2026-12-16T02:27:19+00:00",
       "changes": [
         {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "edge_distance + far_edge_distance must equal interface_length.",
+          "reason": "Both are measured from the axis of symmetry to the two edges of the interface. A far_edge_distance that did not fit the length was accepted and used in one branch only.",
+          "effect_on_results": "No result changes for consistent inputs. Inconsistent distances are refused.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": [
+            {
+              "type": "issue",
+              "number": 173,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/173"
+            }
+          ]
+        },
+        {
           "version": "1.0.0",
           "date": "2026-12-15",
           "kind": "added",
@@ -8405,6 +8589,22 @@
       "guidance": "Use this for the bolt load and bolt area of a pressure flange with a ring gasket, by the ASME Appendix 2 rules with gasket factors m and y. It is part of the hosted service. It does not check the flange itself; for the tightening torque of the resulting bolt load use mechanical/B-02-long.",
       "updated": "2026-12-16T02:27:19+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "A seating stress y of 0 with actual bolting no longer fails; bolt_count must be a whole number; a basic seating width larger than the gasket contact width is refused.",
+          "reason": "With y = 0 (self-energizing gaskets) the minimum gasket width divided by zero and the call ended in an internal error. A fractional bolt count and a seating width wider than the gasket were accepted.",
+          "effect_on_results": "y = 0 with bolt_count returns the results without min_gasket_width. No other result changes for possible inputs.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": [
+            {
+              "type": "issue",
+              "number": 169,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/169"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -8490,6 +8690,22 @@
       "guidance": "Use this for a round flange with equally spaced bolts under a bending moment, axial force, torque or shear: it gives the most loaded bolt and, for pressure flanges, the equivalent pressure of the external loads. It is part of the hosted service. For other bolt patterns use mechanical/B-09.",
       "updated": "2026-12-16T02:27:19+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "The formula text states that a compressive axial force gives no relief in the equivalent pressure; new warning gasket_outside_bolt_circle.",
+          "reason": "The calculation already dropped a compressive force (with a warning), but the formula shown did not say so. A gasket reaction diameter larger than the bolt circle was accepted without comment.",
+          "effect_on_results": "No numerical result changes; one warning is added.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": [
+            {
+              "type": "issue",
+              "number": 175,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/175"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -8893,7 +9109,7 @@
     {
       "id": "mechanical/B-403",
       "name": "Bolt spacing and edge distance limits (EN 1993-1-8)",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "tier": "open",
       "availability": "available",
       "summary": "Gives the minimum end and edge distances (1.2 d0), pitch (2.2 d0) and gauge (2.4 d0) and the maximum edge distance and spacings of EN 1993-1-8 table 3.3: for steel exposed to weather or corrosion 4t + 40 mm at edges, pitches up to the smaller of 14t and 200 mm (28t and 400 mm for inner rows in tension; for steel not exposed only the compression limits apply); for weathering steel the larger of 8t and 125 mm at edges and the smaller of 14t and 175 mm for spacings.",
@@ -9047,7 +9263,7 @@
         "mechanical/B-404"
       ],
       "available_versions": [
-        "1.1.0"
+        "1.2.0"
       ],
       "verification": {
         "cases": 5,
@@ -9071,8 +9287,18 @@
       "group": "bolted-joints",
       "slug": "b-403-ec3-spacing-limits",
       "guidance": "Use this to lay out bolt holes: the least distances for which the bearing formulas apply and the largest ones that keep water out and the plate from buckling between bolts.",
-      "updated": "2026-12-15T17:54:28+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.2.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "New warning limits_incompatible when a maximum pitch or gauge is smaller than the matching minimum.",
+          "reason": "For a thin plate with a large hole (2 mm plate, 22 mm hole) the maximum pitch of 28 mm is below the minimum of 48.4 mm, and nothing said that no spacing satisfies both.",
+          "effect_on_results": "No numerical result changes; one warning is added.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": []
+        },
         {
           "version": "1.1.0",
           "date": "2026-12-15",
@@ -9107,7 +9333,7 @@
     {
       "id": "mechanical/B-404",
       "name": "Net area with staggered holes (EN 1993-1-1, s²/4p)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Works out the net area of a plate with staggered holes by EN 1993-1-1 6.2.2.2: the deduction is the larger of the holes in a straight cross-section and t (n d0 - Σ s²/4p) along a zig-zag line through n holes with stagger s and gauge p. With f_u it gives the net section resistance 0.9 A_net f_u / γM2.",
@@ -9334,7 +9560,7 @@
         "mechanical/B-26"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 4,
@@ -9358,8 +9584,24 @@
       "group": "bolted-joints",
       "slug": "b-404-staggered-net-section",
       "guidance": "Use this for a tension member with staggered holes: a zig-zag failure path can take less area than a straight one. Check each plausible path.",
-      "updated": "2026-12-15T15:48:05+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "A negative zig-zag deduction is now taken as zero with the warning zigzag_path_not_critical, and holes_straight of 0 together with holes on the zig-zag line raises a warning.",
+          "reason": "With a large stagger the allowance s²/4p exceeds the holes on the zig-zag line; the negative deduction was returned as it was, without comment.",
+          "effect_on_results": "zigzag_deduction is 0 instead of a negative number in that case. The net area was already governed by the straight section and does not change.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 163,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/163"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -9659,7 +9901,7 @@
     {
       "id": "mechanical/B-500",
       "name": "Bolt spacing and edge distance limits (AISC 360)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Gives the AISC 360-16 limits for a bolt layout: minimum spacing 2-2/3 d (3 d preferred), minimum edge distance from table J3.4 plus the increment C2 of table J3.5 for oversized and slotted holes, maximum edge distance 12 t up to 6 in, and maximum spacing 24 t up to 12 in for painted or protected members or 14 t up to 7 in for unpainted weathering steel. Inch bolts.",
@@ -9808,7 +10050,7 @@
         "mechanical/B-601"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 4,
@@ -9832,8 +10074,18 @@
       "group": "bolted-joints",
       "slug": "b-500-aisc-spacing-edge",
       "guidance": "Use this to lay out inch bolt holes to AISC 360: least spacing, least edge distance for standard, oversized and slotted holes, and the largest edge distance and spacing.",
-      "updated": "2026-12-15T17:54:28+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "New warning limits_incompatible when the maximum spacing or edge distance is smaller than the minimum.",
+          "reason": "For a large bolt in a thin plate the maximum spacing can be below the minimum, and nothing said that no layout satisfies both.",
+          "effect_on_results": "No numerical result changes; one warning is added.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -9853,7 +10105,7 @@
     {
       "id": "mechanical/B-51",
       "name": "Friction coefficients from a torque/clamp-force test",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Evaluates a tightening test in which torque and clamp force were measured together: returns the nut factor K and the total friction coefficient, and, when the thread torque was measured too, the friction coefficients of the thread and of the bearing face separately. These are the inputs of mechanical/B-02-short and B-02-long, so measured values can replace assumed ones. Uses the same three-term torque relation as B-02, inverted.",
@@ -10072,7 +10324,7 @@
         "mechanical/B-03"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 6,
@@ -10101,8 +10353,18 @@
       "group": "bolted-joints",
       "slug": "b-51-friction-from-test",
       "guidance": "Use this to evaluate a tightening test where torque and clamp force were measured together: it returns the nut factor and the friction coefficients, which you can then put into mechanical/B-02-short or B-02-long instead of assumed values. With the thread torque it separates thread friction from friction under the head. Evaluate several specimens, because friction scatters.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "New warning friction_implausibly_high when the total friction coefficient comes out above 0.5.",
+          "reason": "A torque and clamp force that do not belong together gave a friction coefficient of 1.19 without comment.",
+          "effect_on_results": "No numerical result changes; one warning is added.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -10122,7 +10384,7 @@
     {
       "id": "mechanical/B-52",
       "name": "Preload range from a torque specification (NASA-STD-5020)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Maximum and minimum preload of a torque-tightened fastener the way NASA-STD-5020 builds them: the torque tolerance, the running (prevailing) torque of a locking feature, the preload variation of the tightening method, short-term relaxation, creep and thermal change. The maximum is for strength checks, the minimum for separation and slip (mechanical/B-53). The preload variation and the nut factor are inputs.",
@@ -10213,6 +10475,7 @@
             "hard_min_exclusive": false,
             "unit": "1"
           },
+          "whole_number": true,
           "default": {
             "value": 1.0,
             "reason": "A single fastener: the full variation, as required for separation-critical joints.",
@@ -10454,7 +10717,7 @@
         "mechanical/B-03"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 6,
@@ -10486,8 +10749,24 @@
       "group": "bolted-joints",
       "slug": "b-52-nasa-preload-range",
       "guidance": "Use this to get the highest and lowest preload a torque specification can leave in the joint, the NASA-STD-5020 way: torque tolerance, running torque of a locking feature, preload scatter of the method, relaxation, creep and temperature. Use the maximum for strength and the minimum for separation and slip, for example in mechanical/B-53.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "fastener_count must be a whole number.",
+          "reason": "A value such as 2.5 was accepted and used in Γ/√n_f.",
+          "effect_on_results": "No result changes for whole numbers. Fractional counts are refused.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 164,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/164"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -10507,7 +10786,7 @@
     {
       "id": "mechanical/B-53",
       "name": "Bolt margins of safety (NASA-STD-5020)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Margins of safety of a preloaded bolt by NASA-STD-5020: ultimate and yield tension (deciding whether the joint separates before the bolt reaches its allowable, and counting preload only when it does not), joint separation with the minimum preload, ultimate shear, and the tension–shear interaction. Loads are limit loads multiplied by the fitting factor and the factors of safety. Preloads come from mechanical/B-52.",
@@ -10579,7 +10858,9 @@
           "range": {
             "hard_min": 0.0,
             "hard_min_exclusive": true,
-            "unit": "1"
+            "hard_max": 1.0,
+            "unit": "1",
+            "reason": "A share of the load: k_b / (k_b + k_c) cannot exceed 1."
           },
           "symbol_latex": "\\varphi"
         },
@@ -10853,7 +11134,7 @@
         "mechanical/B-07"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 6,
@@ -10882,8 +11163,24 @@
       "group": "bolted-joints",
       "slug": "b-53-nasa-bolt-margins",
       "guidance": "Use this for the strength and separation margins of a preloaded bolt under NASA-STD-5020: it applies the fitting factor and factors of safety to the limit loads, decides whether preload adds to the bolt load at ultimate, and checks separation with the minimum preload, shear, and combined tension and shear. Get the preloads from mechanical/B-52 first.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "stiffness_factor above 1 is refused.",
+          "reason": "φ = k_b/(k_b + k_c) cannot exceed 1, but only the product n·φ was checked, so φ = 1.5 with n = 0.5 was accepted.",
+          "effect_on_results": "No result changes for possible inputs. φ above 1 is refused.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 162,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/162"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -10903,7 +11200,7 @@
     {
       "id": "mechanical/B-54",
       "name": "Power screw: torque, efficiency and self-locking",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Torque to raise and to lower a load with a power screw (lead screw, screw jack, clamp spindle) with square, Acme or trapezoidal thread, including collar friction, and the efficiency. Tells whether the screw is self-locking, that is whether the load stays up without a brake. Uses the inclined-plane model of the thread at its mean diameter.",
@@ -11116,7 +11413,7 @@
         "mechanical/B-07"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 5,
@@ -11147,8 +11444,24 @@
       "group": "bolted-joints",
       "slug": "b-54-power-screw-torque",
       "guidance": "Use this for a screw that moves a load rather than clamps a joint: a lead screw, screw jack, press or clamp spindle with square, Acme or trapezoidal thread. It gives the torque to raise and to lower the load, the efficiency, and whether the screw holds the load by itself. For tightening a fastener to a preload use mechanical/B-02-long.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "collar_friction given without collar_diameter is refused.",
+          "reason": "The collar torque needs the collar diameter; without it the friction given was silently ignored.",
+          "effect_on_results": "No result changes when both or neither are given. collar_friction alone now returns missing_input.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 165,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/165"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -11740,7 +12053,7 @@
         },
         {
           "name": "pitch_diameter_grade",
-          "description": "Tolerance grade of the pitch diameter (the number of the class).",
+          "description": "Tolerance grade of the pitch diameter (the number of the class). External threads: 3 to 9; internal threads: 4 to 8.",
           "kind": "choice",
           "required": false,
           "choices": [
@@ -11759,7 +12072,7 @@
         },
         {
           "name": "crest_diameter_grade",
-          "description": "Tolerance grade of the crest diameter: major diameter of an external thread, minor diameter of an internal one. Equal to the pitch diameter grade unless the class names two, as in 4g6g.",
+          "description": "Tolerance grade of the crest diameter: major diameter of an external thread, minor diameter of an internal one. Equal to the pitch diameter grade unless the class names two, as in 4g6g. External threads: 4, 6 or 8; internal threads: 4 to 8.",
           "kind": "choice",
           "required": false,
           "choices": [
@@ -11915,7 +12228,7 @@
       "group": "bolted-joints",
       "slug": "b-57-thread-tolerances",
       "guidance": "Use this to turn a thread tolerance class such as 6g or 6H into numbers: the allowance, the tolerances and the largest and smallest pitch and crest diameters of an ISO metric thread. It calculates from the formulas behind ISO 965-1, so values can differ from the rounded tables by a few micrometres; use the standard itself for gauges and drawings.",
-      "updated": "2026-12-15T14:14:44+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -12293,7 +12606,7 @@
     {
       "id": "mechanical/B-600",
       "name": "Long joint reduction and bolt number increase (GB 50017)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Works out the GB 50017-2017 11.4.5 reduction factor 1.1 - l1/(150 d0) on the design resistance of every bolt of a joint longer than 15 d0 in the force direction (0.7 beyond 60 d0), and the increase of the number of bolts of 11.4.4: 10 % through a filler plate, 10 % for a single lap or splice plate joint with eccentric bending, 50 % on one leg of a short lug angle.",
@@ -12356,6 +12669,7 @@
             "hard_min_exclusive": false,
             "unit": "1"
           },
+          "whole_number": true,
           "symbol_latex": "n"
         },
         {
@@ -12446,14 +12760,14 @@
         "mechanical/B-402"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 5,
+        "cases": 7,
         "by_kind": {
           "boundary": 2,
-          "hand_calculation": 2,
-          "reject": 1
+          "hand_calculation": 3,
+          "reject": 2
         },
         "file": "validation/mechanical/B-600.yaml"
       },
@@ -12471,8 +12785,24 @@
       "group": "bolted-joints",
       "slug": "b-600-gb50017-long-joint",
       "guidance": "Use this for a GB 50017 bolted joint with many bolts in a line, or one made through a filler plate, a single lap or a lug angle: it gives the reduction on each bolt and how many more bolts to add.",
-      "updated": "2026-12-15T15:56:50+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "bolts_after_increase is rounded up to a whole bolt, required_bolts must be a whole number, and the warning about slip-critical bolts names the lug angle case.",
+          "reason": "The output is described as rounded up but returned 10.5 for 7 bolts with a 50 % increase.",
+          "effect_on_results": "bolts_after_increase is the next whole number (11 instead of 10.5; 8 instead of 7.7). Fractional required_bolts are refused.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 166,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/166"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -14439,7 +14769,7 @@
     {
       "id": "mechanical/B-706",
       "name": "Flange coupling bolts: torque by friction or by bolt shear",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Bolts of a rigid flange coupling (or any bolted flange on a shaft) transmitting a torque. Gives the tangential force per bolt on the bolt circle and, for a friction-type coupling, the clamp force each bolt must supply to just prevent slip and the slip safety factor for a given preload; for fitted bolts that carry the torque in shear, the shear stress in the bolt shank and the bearing stress on the flange.",
@@ -14692,7 +15022,7 @@
         "mechanical/B-05"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 5,
@@ -14721,8 +15051,24 @@
       "group": "bolted-joints",
       "slug": "b-706-flange-coupling-bolts",
       "guidance": "Use this for the bolts of a flange coupling or any bolted flange on a shaft: force per bolt on the bolt circle, the clamp force needed for friction drive and the slip safety factor, or the shear and bearing stress of fitted bolts. For the preload from a tightening torque use mechanical/B-02-short.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "Bolts that overlap on the bolt circle are refused.",
+          "reason": "A shank diameter larger than the distance between neighbouring bolt centres (100 mm bolts on a 50 mm circle) was accepted.",
+          "effect_on_results": "No result changes for possible layouts. Overlapping bolts are refused.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 168,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/168"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -14846,6 +15192,22 @@
       "guidance": "Use this for a moment-resisting column base: it finds whether the anchor rods are in tension, how much, and the concrete bearing length, by AISC Design Guide 1. It is part of the hosted service. Check the plate thickness and the anchors' own strength separately.",
       "updated": "2026-12-16T02:27:19+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "anchors_in_tension must be a whole number.",
+          "reason": "A value such as 2.5 was accepted and divided into the anchor tension.",
+          "effect_on_results": "No result changes for whole numbers. Fractional counts are refused.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": [
+            {
+              "type": "issue",
+              "number": 167,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/167"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -15011,7 +15373,7 @@
       ],
       "limitations": [
         "NPS 1/8 to 24 only. Larger sizes are not in this table.",
-        "Schedule 5, schedule 10 below NPS 14 and schedule 30 below NPS 8 are left out.",
+        "Schedule 5 and schedule 30 below NPS 8 are left out; schedule 10 is listed from NPS 1/8.",
         "Some walls are published in two forms that differ by 0.001 in (0.437 or 0.438 in for 7/16 in); this table uses the rounded form.",
         "Millimetre values are exact conversions of the inch dimensions; the metric columns of the standard are rounded (for example 6.02 mm for 0.237 in) and can differ in the last digit.",
         "The table was compared with a public summary and not checked against the current edition of the standard itself."
@@ -15065,7 +15427,7 @@
       "group": "pipe-data",
       "slug": "p-101-steel-pipe-dimensions",
       "guidance": "Use this to turn a nominal size and schedule (NPS 4 schedule 40, DN 300 XS) into the outside diameter, wall thickness, bore and mass of carbon or alloy steel pipe. For stainless schedules 5S to 80S use mechanical/P-102. The wall is nominal: subtract the mill under-tolerance and corrosion allowance before a pressure or stress check.",
-      "updated": "2026-12-16T14:59:37+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -16578,7 +16940,7 @@
     {
       "id": "mechanical/P-110",
       "name": "Modulus of elasticity of piping materials by temperature",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Young's modulus of common piping material groups at a given temperature, interpolated from the values tabulated in the ASME B31 piping codes, with the ambient value and their ratio. Covers carbon, low-alloy and stainless steels, cast iron, copper, Monel 400, titanium and aluminium.",
@@ -16678,7 +17040,7 @@
         "mechanical/P-613"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 4,
@@ -16703,8 +17065,24 @@
       "group": "pipe-data",
       "slug": "p-110-elastic-modulus-temperature",
       "guidance": "Use this to get Young's modulus of a piping material at operating temperature, for thermal stress, flexibility and span calculations. Pick the material group and give the temperature. Temperatures outside the tabulated range of a material are refused, not extrapolated.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "The ends of the tabulated range are accepted when given as rounded °C values (21 °C for 70 °F, 649 °C for 1200 °F).",
+          "reason": "The table ends are whole °F. The error message printed them rounded to whole °C, and that printed value was then refused.",
+          "effect_on_results": "Temperatures within 1 °F outside a table end are accepted and return the end value. Other results unchanged.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 179,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/179"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -16724,7 +17102,7 @@
     {
       "id": "mechanical/P-111",
       "name": "Thermal expansion data for piping materials",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Expansion per metre of carbon steel, austenitic stainless steel, copper and aluminium pipe between an installation and an operating temperature, from tabulated total expansion data, with the mean expansion coefficient over that range and the change of length of a given run.",
@@ -16867,7 +17245,7 @@
         "mechanical/P-614"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 5,
@@ -16892,8 +17270,24 @@
       "group": "pipe-data",
       "slug": "p-111-thermal-expansion-data",
       "guidance": "Use this to get the thermal expansion of carbon steel, stainless steel, copper or aluminium pipe between installation and operating temperature without looking up a coefficient. It returns the expansion per metre, the mean coefficient for P-601 and P-602, and the growth of a given run.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "The ends of the tabulated range are accepted when given as rounded °C values (−129 and 538 °C).",
+          "reason": "The table ends are whole °F. The limits were stated in whole °C, and those stated values were refused.",
+          "effect_on_results": "Temperatures within 1 °F outside a table end are accepted and return the end value. Other results unchanged.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 180,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/180"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -16913,7 +17307,7 @@
     {
       "id": "mechanical/P-112",
       "name": "Line pipe grade strength (API 5L, ISO 3183)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Specified minimum yield strength (SMYS) and tensile strength (SMTS) of line pipe grades A25 to X120, with the PSL 2 upper limits on yield strength, tensile strength and yield to tensile ratio. The values feed the pipeline wall thickness and test pressure calculations.",
@@ -17029,7 +17423,7 @@
         "mechanical/P-107"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 7,
@@ -17058,8 +17452,24 @@
       "group": "pipe-data",
       "slug": "p-112-line-pipe-grades",
       "guidance": "Use this to look up the specified minimum yield and tensile strength of an API 5L or ISO 3183 line pipe grade before a pipeline wall thickness (P-204, P-205) or test pressure (P-229) calculation. Say whether the pipe is PSL 1 or PSL 2. The ISO grade name is given in the note.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "The note that the yield strength is the 0.2 % proof strength now appears for grades above X90 only.",
+          "reason": "It was attached to X90 itself, for which the strength at 0.5 % total extension applies.",
+          "effect_on_results": "No numerical result changes. X90 no longer carries the warning proof_strength_basis.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 182,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/182"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -17719,7 +18129,7 @@
     {
       "id": "mechanical/P-119",
       "name": "Flange and bolting dimensions (ASME B16.5)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Looks up, for an ASME B16.5 flange of Class 150 to 2500 and NPS 1/2 to 24, the flange outside diameter, the bolt circle diameter, the number of bolts, the bolt diameter and the bolt hole diameter, and gives the bolt pitch around the circle.",
@@ -17804,16 +18214,16 @@
           "unit": "mm",
           "symbol": "d_h",
           "symbol_latex": "d_{h}"
-        }
-      ],
-      "intermediates": [
+        },
         {
           "name": "bolt_pitch",
           "description": "Bolt spacing along the bolt circle, π·C/n.",
           "unit": "mm",
           "symbol": "p",
           "symbol_latex": "p"
-        },
+        }
+      ],
+      "intermediates": [
         {
           "name": "bolt_diameter_inch",
           "description": "Nominal bolt diameter in inches, as tabulated.",
@@ -17859,7 +18269,7 @@
         "mechanical/P-101"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 6,
@@ -17887,8 +18297,24 @@
       "group": "pipe-data",
       "slug": "p-119-flange-bolt-dimensions",
       "guidance": "Use this to look up the outside diameter, bolt circle, number and size of bolts and bolt hole of an ASME B16.5 flange, for layout, bolt load and gasket calculations. Give the class and the nominal size.",
-      "updated": "2026-12-16T00:27:57+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "bolt_pitch is returned as a regular output.",
+          "reason": "The summary and the formulas promise the bolt pitch, but it was marked as an intermediate value and left out of the default result.",
+          "effect_on_results": "Existing outputs unchanged; bolt_pitch is always returned.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 181,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/181"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -18489,7 +18915,7 @@
     {
       "id": "mechanical/P-123",
       "name": "Water and steam properties (IAPWS-IF97)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Steam table values from the IAPWS-IF97 industrial formulation: specific volume, density, enthalpy, entropy and heat capacity of compressed water and superheated steam from pressure and temperature, or saturated liquid and vapour properties (and wet steam with a quality) from pressure or temperature alone.",
@@ -18703,7 +19129,7 @@
         "mechanical/P-401"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 9,
@@ -18729,8 +19155,24 @@
       "group": "pipe-data",
       "slug": "p-123-steam-properties-if97",
       "guidance": "Use this as a steam table. Give pressure and temperature for water or superheated steam, or just one of them for saturated steam and condensate, with a dryness fraction for wet steam. Pressures are absolute.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "Saturation and liquid states at exactly 0.01 °C are accepted.",
+          "reason": "0.01 °C is the stated lower limit, but after conversion to kelvin it fell a rounding error below the triple point and was refused.",
+          "effect_on_results": "0.01 °C returns the triple-point state (0.6117 kPa). Other results unchanged.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 174,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/174"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -18750,7 +19192,7 @@
     {
       "id": "mechanical/P-124",
       "name": "Properties of air and common gases at low pressure",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Density, dynamic and kinematic viscosity, ratio of specific heats, specific heat and speed of sound of air, nitrogen, oxygen, argon, carbon dioxide, carbon monoxide or hydrogen at a pressure and temperature, from the ideal gas law and Sutherland's viscosity law.",
@@ -18904,7 +19346,7 @@
         "mechanical/P-122"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 5,
@@ -18930,8 +19372,24 @@
       "group": "pipe-data",
       "slug": "p-124-common-gas-properties",
       "guidance": "Use this for quick properties of air, nitrogen, oxygen, argon, carbon dioxide, carbon monoxide or hydrogen at low pressure, to feed Reynolds number, pressure drop and sonic velocity calculations. Pressure is absolute. For natural gas use P-401 to P-403, for steam P-123.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "New warnings constant_heat_capacity_ratio above 200 °C and below_sublimation_point for carbon dioxide colder than its sublimation line.",
+          "reason": "The ratio of specific heats is a room-temperature constant. At 1000 °C the specific heat of air was 15 % low with no warning, and carbon dioxide at −100 °C and atmospheric pressure was returned as a gas.",
+          "effect_on_results": "No numerical result changes; warnings are added.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 176,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/176"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -19094,14 +19552,14 @@
         {
           "name": "specific_gravity",
           "description": "Specific gravity relative to water at 60 °F.",
-          "unit": "",
+          "unit": "1",
           "symbol": "SG",
           "symbol_latex": "\\mathrm{SG}"
         },
         {
           "name": "api_gravity",
           "description": "API gravity, degrees API.",
-          "unit": "",
+          "unit": "1",
           "symbol": "API",
           "symbol_latex": "{}^{\\circ}\\mathrm{API}"
         }
@@ -19404,7 +19862,7 @@
     {
       "id": "mechanical/P-127",
       "name": "Insulation thermal conductivity against temperature",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Thermal conductivity of common pipe insulation materials at the mean insulation temperature: calcium silicate, expanded perlite, mineral fibre, cellular glass, polyisocyanurate, elastomeric foam and aerogel. Specification-level values for heat loss and thickness calculations.",
@@ -19503,7 +19961,7 @@
       "limitations": [
         "Specification-level values, not a product's tested curve; products are usually somewhat better. Use the maker's data for a final design.",
         "Moisture, ageing of foam blowing agents, joints and supports raise the effective conductivity in service; none of that is included.",
-        "The listed points stop at 316 °C mean temperature (204 °C for cellular glass) even where the material can be used hotter."
+        "The list is not extrapolated. Listed mean temperatures: calcium_silicate 93 to 316 °C; expanded_perlite 93 to 316 °C; mineral_fiber_pipe 24 to 316 °C; cellular_glass_pipe -73 to 204 °C; polyisocyanurate -73 to 93 °C; elastomeric_foam -73 to 24 °C; aerogel_pipe 24 to 316 °C. A material may be usable outside its listed points."
       ],
       "applicability_checks": [],
       "sources": [
@@ -19521,7 +19979,7 @@
         "mechanical/P-805"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 7,
@@ -19550,8 +20008,24 @@
       "group": "pipe-data",
       "slug": "p-127-insulation-thermal-conductivity",
       "guidance": "Use this to get the thermal conductivity of an insulation material at its mean temperature before a heat loss or thickness calculation (P-802 to P-805). Give the mean temperature, or the two surface temperatures. The values are specification-level; use the maker's curve for a final design.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "The ends of the listed range are accepted as printed (for example 23.9 or 93.3 °C), and the limitations list the temperature range of each material.",
+          "reason": "The list ends are whole °F; the end printed to 0.1 °C in the error message was refused. The description gave only the overall upper limit, so common mean temperatures were refused without notice.",
+          "effect_on_results": "Mean temperatures within 0.06 K outside a list end return the end value. Other results unchanged.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 178,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/178"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -20032,7 +20506,7 @@
       "group": "pressure-design",
       "slug": "p-201-b313-wall-thickness",
       "guidance": "Use this to size the wall of straight process pipe for internal pressure to ASME B31.3. Give the design pressure, outside diameter, allowable stress at design temperature, quality factor and the sum of corrosion, erosion and thread or groove allowances. Give nominal_size as well to have the lightest schedule that is thick enough picked from the pipe table. It does not cover external pressure, and it refuses walls of D/6 or more.",
-      "updated": "2026-12-16T14:59:37+00:00",
+      "updated": "2026-12-16T15:30:14+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -22940,7 +23414,7 @@
         {
           "name": "utilization",
           "description": "Design pressure divided by the allowable pressure.",
-          "unit": "",
+          "unit": "1",
           "symbol": "P/P_m",
           "symbol_latex": "P/P_m"
         },
@@ -23383,7 +23857,7 @@
         {
           "name": "area_ratio",
           "description": "Available area divided by required area; 1 or more passes.",
-          "unit": "",
+          "unit": "1",
           "symbol": "U_A",
           "symbol_latex": "U_{A}"
         },
@@ -24691,7 +25165,7 @@
         {
           "name": "rating_ratio",
           "description": "Total equivalent pressure divided by the flange rating.",
-          "unit": "",
+          "unit": "1",
           "symbol": "U",
           "symbol_latex": "U"
         },
@@ -27249,7 +27723,7 @@
         },
         {
           "name": "temperature",
-          "description": "Service temperature, for the polyethylene temperature factor (1.0 up to 27 °C, 0.5 at 60 °C, the maximum). Not needed when temperature_factor is given.",
+          "description": "Service temperature, for the polyethylene temperature factor (1.0 up to 80 °F = 26.7 °C, 0.5 at 140 °F = 60 °C, the maximum). Not needed when temperature_factor is given.",
           "kind": "quantity",
           "required": false,
           "symbol": "T",
@@ -27418,7 +27892,7 @@
       "group": "pressure-design",
       "slug": "p-234-pe-pipe-pressure-rating",
       "guidance": "Use this to rate polyethylene pressure pipe (PE 2708, PE 3608, PE 4710) at its service temperature and for its fluid, in the North American DR and HDS system. For other plastics, or the ISO system with MRS, use mechanical/P-233.",
-      "updated": "2026-12-15T23:53:16+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -27816,7 +28290,7 @@
         {
           "name": "pressure_ratio",
           "description": "Operating pressure divided by the safe pressure.",
-          "unit": "",
+          "unit": "1",
           "symbol": "U",
           "symbol_latex": "U"
         },
@@ -27839,21 +28313,21 @@
         {
           "name": "folias_factor",
           "description": "Bulging (Folias) factor.",
-          "unit": "",
+          "unit": "1",
           "symbol": "M",
           "symbol_latex": "M"
         },
         {
           "name": "length_parameter",
           "description": "z = L²/(D·t).",
-          "unit": "",
+          "unit": "1",
           "symbol": "z",
           "symbol_latex": "z"
         },
         {
           "name": "depth_ratio",
           "description": "Defect depth over wall thickness.",
-          "unit": "",
+          "unit": "1",
           "symbol": "d/t",
           "symbol_latex": "d/t"
         }
@@ -28490,14 +28964,14 @@
         {
           "name": "thickness_ratio",
           "description": "Chosen wall divided by the handling minimum.",
-          "unit": "",
+          "unit": "1",
           "symbol": "t/t_min",
           "symbol_latex": "\\mathrm{t/t}_{\\min}"
         },
         {
           "name": "diameter_thickness_ratio",
           "description": "D/t of the chosen wall.",
-          "unit": "",
+          "unit": "1",
           "symbol": "D/t",
           "symbol_latex": "\\mathrm{D/t}"
         }
@@ -28506,7 +28980,7 @@
         {
           "name": "diameter_thickness_limit",
           "description": "D/t at the handling minimum.",
-          "unit": "",
+          "unit": "1",
           "symbol": "(D/t)_max",
           "symbol_latex": "\\mathrm{(D/t)}_{\\max}"
         }
@@ -38890,7 +39364,7 @@
         {
           "name": "submergence_ratio",
           "description": "Available submergence divided by the minimum.",
-          "unit": "",
+          "unit": "1",
           "symbol": "S_a/S",
           "symbol_latex": "S_{\\mathrm{a/S}}"
         },
@@ -38904,7 +39378,7 @@
         {
           "name": "froude_number",
           "description": "Froude number of the inlet.",
-          "unit": "",
+          "unit": "1",
           "symbol": "F_D",
           "symbol_latex": "F_{D}"
         }
@@ -42958,7 +43432,7 @@
         {
           "name": "friction_factor_used",
           "description": "Darcy friction factor used.",
-          "unit": "",
+          "unit": "1",
           "symbol": "f",
           "symbol_latex": "f"
         }
@@ -46923,7 +47397,7 @@
       "group": "surge",
       "slug": "p-502-joukowsky-surge-pressure",
       "guidance": "Use this for a first estimate of the pressure rise when a valve closes quickly or a pump trips. Give the liquid density, the wave speed from P-501 and the change of velocity. With the pipe length it gives the pipe period: a closure faster than that produces the full Joukowsky pressure. It is a screening value; lines that fail it need a transient analysis.",
-      "updated": "2026-12-16T14:59:37+00:00",
+      "updated": "2026-12-16T15:30:14+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -46953,7 +47427,7 @@
     {
       "id": "mechanical/P-503",
       "name": "Surge pressure for slow valve closure (Michaud, Allievi)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Water hammer pressure rise when a valve closes more slowly than the pipe period 2L/a: the Michaud formula 2·L·v/(g·t), the rigid-column value, and with the static head the Allievi result for uniform gate closure. Compares them with the Joukowsky pressure for instant closure.",
@@ -47052,7 +47526,7 @@
       "outputs": [
         {
           "name": "michaud_surge_pressure",
-          "description": "Pressure rise by the Michaud formula (upper estimate).",
+          "description": "Pressure rise by the Michaud formula.",
           "unit": "kPa",
           "symbol": "Δp",
           "symbol_latex": "\\Delta p"
@@ -47114,18 +47588,18 @@
           "latex": "\\Delta H_{\\mathrm{Michaud}} = \\frac{2\\,L\\,v_0}{g\\,t_c}"
         },
         {
-          "text": "Allievi limit: dH/H_0 = N/2 + sqrt(N^2/4 + N), N = (L*v_0/(g*H_0*t_c))^2",
-          "latex": "\\frac{\\Delta H}{H_0} = \\frac{N}{2} + \\sqrt{\\frac{N^2}{4} + N},\\quad N = \\left(\\frac{L\\,v_0}{g\\,H_0\\,t_c}\\right)^2"
+          "text": "Allievi: z(t)^2 + z(t-T_r)^2 - 2 = 2*r*(tau(t-T_r)*z(t-T_r) - tau(t)*z(t)), r = a*v_0/(2*g*H_0), tau(t) = 1 - t/t_c (0 after closure)",
+          "latex": "\\zeta_t^2 + \\zeta_{t-T_r}^2 - 2 = 2\\rho_A\\left(\\tau_{t-T_r}\\,\\zeta_{t-T_r} - \\tau_t\\,\\zeta_t\\right),\\quad \\rho_A = \\frac{a\\,v_0}{2\\,g\\,H_0},\\quad \\tau_t = 1 - \\frac{t}{t_c}"
         },
         {
-          "text": "Allievi first phase: dH/H_0 = z^2 - 1, z^2 + 2*r*tau_1*z - (1 + 2*r) = 0, r = a*v_0/(2*g*H_0), tau_1 = 1 - T_r/t_c",
-          "latex": "\\frac{\\Delta H}{H_0} = \\zeta^2 - 1,\\quad \\zeta^2 + 2\\rho_A\\tau_1\\zeta - (1 + 2\\rho_A) = 0,\\quad \\rho_A = \\frac{a\\,v_0}{2\\,g\\,H_0},\\quad \\tau_1 = 1 - \\frac{T_r}{t_c}"
+          "text": "dH_Allievi = H_0*(max z^2 - 1), followed from the start of closure until one period after it ends",
+          "latex": "\\Delta H_{\\mathrm{Allievi}} = H_0\\left(\\max_t \\zeta_t^2 - 1\\right)"
         }
       ],
       "assumptions": [
         "Single uniform pipe from a constant-head source to the valve, frictionless.",
         "The valve opening closes linearly in time and its flow varies with the square root of the head across it.",
-        "The Allievi value is the larger of the first-phase and limiting results."
+        "The Allievi value is the largest head at the valve during the closure and the period after it; it never exceeds the Joukowsky head."
       ],
       "limitations": [
         "Estimates only: no friction, branches, changes of section, pump trips, air or column separation.",
@@ -47137,7 +47611,7 @@
         {
           "title": "Slow-closure water hammer estimates: rigid-column inertia, the Michaud formula, and Allievi's interlocked equations for uniform gate closure",
           "license_status": "public_domain",
-          "note": "Classical results (Michaud 1878; Allievi 1902-1913) found in hydraulic transient texts. The Allievi first-phase and limiting-phase expressions were re-derived here from the characteristic equations with a valve whose opening closes linearly and whose flow varies with the square root of head, and checked against a frictionless method-of-characteristics model (agreement within about 5 % for closure times of two pipe periods or more). The original papers were not read."
+          "note": "Classical results (Michaud 1878; Allievi 1902-1913) found in hydraulic transient texts. Allievi's interlocked equations for a valve whose opening closes linearly and whose flow varies with the square root of head were re-derived here from the characteristic equations and are followed step by step, which is exact for a frictionless pipe. The original papers were not read."
         }
       ],
       "related": [
@@ -47147,13 +47621,13 @@
         "mechanical/P-505"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 4,
+        "cases": 5,
         "by_kind": {
           "boundary": 1,
-          "cross_check": 1,
+          "cross_check": 2,
           "hand_calculation": 1,
           "reject": 1
         },
@@ -47172,9 +47646,26 @@
       ],
       "group": "surge",
       "slug": "p-503-slow-closure-surge",
-      "guidance": "Use this when a valve closes more slowly than the pipe period, where the Joukowsky pressure is too pessimistic. Give the effective closure time, not the stroke time. The Michaud value is the upper estimate; with the static head the Allievi value for uniform closure is also returned.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "guidance": "Use this when a valve closes more slowly than the pipe period, where the Joukowsky pressure is too pessimistic. Give the effective closure time, not the stroke time. The Michaud value is the usual quick estimate; with the static head the Allievi value for uniform closure of the valve area is also returned, and it can be the higher of the two when the Joukowsky head is several times the static head.",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "correction",
+          "summary": "The Allievi result now follows Allievi's interlocked equations step by step through the closure and the period after it, instead of taking the larger of the first-phase and the limiting-phase formula.",
+          "reason": "The limiting-phase formula holds only for closures of many pipe periods. For closure times just above the pipe period it gave a head rise above the Joukowsky head, which no closure can exceed (331 m against 245 m in the reported case), and around two to three periods the two formulas together were up to about 10 % low.",
+          "effect_on_results": "allievi_surge_head and allievi_surge_pressure change. Example (water, a 1200 m/s, L 1000 m, v 2 m/s, H_0 50 m): closure in 1.7 s 241.9 m instead of 331.3 m; 2 s 216.7 instead of 249.6; 3 s 142.2 instead of 128.4; 5 s 62.8 instead of 60.7; 10 s 25.0 unchanged. The Michaud, rigid-column and Joukowsky outputs are unchanged.",
+          "erratum": "E-0008",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 160,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/160"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -47194,7 +47685,7 @@
     {
       "id": "mechanical/P-504",
       "name": "Valve closure time to limit surge pressure",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Minimum effective valve closure time that keeps the water hammer pressure rise within an allowable value, by inverting the Michaud formula and, with the static head, the Allievi result for uniform closure. Also gives the pipe period and the Joukowsky pressure for instant closure.",
@@ -47293,7 +47784,7 @@
       "outputs": [
         {
           "name": "closure_time_michaud",
-          "description": "Closure time by the Michaud formula (the longer, safer value).",
+          "description": "Closure time by the Michaud formula; 0 when the allowable rise is at least the Joukowsky pressure, so that any closure time will do.",
           "unit": "s",
           "symbol": "t_c",
           "symbol_latex": "t_{c}"
@@ -47340,11 +47831,11 @@
       "assumptions": [
         "Single uniform pipe from a constant-head source to the valve, frictionless.",
         "The valve opening closes linearly over the closure time.",
-        "The Allievi time is found by bisection on the larger of the first-phase and limiting head rise, and is not allowed below the pipe period."
+        "The Allievi time is found by bisection on the head rise of mechanical/P-503 and is not allowed below the pipe period."
       ],
       "limitations": [
         "The stroke time of a real valve must be longer than the effective closure time found here.",
-        "The Allievi time is shorter than the Michaud time and is less conservative; it holds only for uniform closure of the valve area.",
+        "The Allievi time holds only for uniform closure of the valve area. It is usually shorter than the Michaud time, but can be longer when the Joukowsky head is several times the static head.",
         "Not a substitute for a transient analysis of long or branched systems."
       ],
       "applicability_checks": [],
@@ -47352,7 +47843,7 @@
         {
           "title": "Slow-closure water hammer estimates: rigid-column inertia, the Michaud formula, and Allievi's interlocked equations for uniform gate closure",
           "license_status": "public_domain",
-          "note": "Classical results (Michaud 1878; Allievi 1902-1913) found in hydraulic transient texts. The Allievi first-phase and limiting-phase expressions were re-derived here from the characteristic equations with a valve whose opening closes linearly and whose flow varies with the square root of head, and checked against a frictionless method-of-characteristics model (agreement within about 5 % for closure times of two pipe periods or more). The original papers were not read."
+          "note": "Classical results (Michaud 1878; Allievi 1902-1913) found in hydraulic transient texts. Allievi's interlocked equations for a valve whose opening closes linearly and whose flow varies with the square root of head were re-derived here from the characteristic equations and are followed step by step, which is exact for a frictionless pipe. The original papers were not read."
         },
         {
           "title": "Joukowsky equation for the pressure change caused by an instantaneous change of velocity",
@@ -47366,7 +47857,7 @@
         "mechanical/P-503"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 4,
@@ -47391,8 +47882,25 @@
       "group": "surge",
       "slug": "p-504-closure-time-surge",
       "guidance": "Use this to find how slowly a valve must close to keep the surge within an allowable pressure rise. The answer is an effective closure time; the actuator stroke time has to be longer. If the allowable rise already covers the Joukowsky pressure, any closure time will do.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "correction",
+          "summary": "closure_time_allievi is found with the corrected Allievi head rise of mechanical/P-503.",
+          "reason": "It inverted the same pair of approximate formulas, which are wrong for closure times near the pipe period.",
+          "effect_on_results": "closure_time_allievi changes by up to about 10 % for results within a few pipe periods; for long closure times it is unchanged. closure_time_michaud is unchanged.",
+          "erratum": "E-0011",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 160,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/160"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -48720,7 +49228,7 @@
     {
       "id": "mechanical/P-604",
       "name": "ASME B31.3 allowable displacement stress range",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Allowable displacement (expansion) stress range of ASME B31.3, S_A = f·(1.25·S_c + 0.25·S_h), with the stress range factor f = 6·N^(−0.2) for the number of equivalent full temperature cycles, and the liberal form that adds the unused part of the sustained stress allowance.",
@@ -48834,8 +49342,8 @@
       "intermediates": [],
       "formulas": [
         {
-          "text": "f = 6·N^(−0.2) ≤ f_m",
-          "latex": "f = 6\\,N^{-0.2} \\le f_m"
+          "text": "f = 6·N^(−0.2), 0.15 ≤ f ≤ f_m",
+          "latex": "f = 6\\,N^{-0.2},\\quad 0.15 \\le f \\le f_m"
         },
         {
           "text": "S_A = f·(1.25·S_c + 0.25·S_h)",
@@ -48852,6 +49360,7 @@
       ],
       "limitations": [
         "Does not compute N from a load spectrum.",
+        "Uses f = 6·N^(−0.2) of the editions before 2022. The 2022 edition lowers f for high cycle counts (0.15 from about 2.4 million cycles); above roughly 7000 cycles check the edition in force.",
         "Restated from general knowledge of the code; confirm against the governing edition."
       ],
       "applicability_checks": [],
@@ -48859,7 +49368,7 @@
         {
           "title": "ASME B31.3, Process Piping, para. 302.3.5, allowable displacement stress range",
           "license_status": "method_cited",
-          "note": "S_A = f·(1.25·S_c + 0.25·S_h); when S_h exceeds S_L the difference may be added: S_A = f·(1.25·(S_c + S_h) − S_L). Stress range factor f = 6·N^(−0.2), not above f_m, where f_m is 1.0 in general and 1.2 for ferrous materials with a tensile strength of 517 MPa or less at metal temperatures up to 371 °C; with f above 1, S_c and S_h are limited to 138 MPa. Restated from general knowledge of the code, not read against the current edition."
+          "note": "S_A = f·(1.25·S_c + 0.25·S_h); when S_h exceeds S_L the difference may be added: S_A = f·(1.25·(S_c + S_h) − S_L). Stress range factor f = 6·N^(−0.2), not above f_m, where f_m is 1.0 in general and 1.2 for ferrous materials with a tensile strength of 517 MPa or less at metal temperatures up to 371 °C; with f above 1, S_c and S_h are limited to 138 MPa. The minimum of f is 0.15, added in the 2004 edition as an endurance limit (Becht Engineering, 'Changes to f Factor in the 2022 Edition of ASME B31.3'). The same article reports that the 2022 edition changed the curve for high cycle counts so that 0.15 is reached at about 2.4 million cycles instead of about 100 million; that newer curve is not used here. Restated from general knowledge of the code, not read against the current edition."
         }
       ],
       "related": [
@@ -48868,7 +49377,7 @@
         "mechanical/P-612"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 5,
@@ -48893,8 +49402,18 @@
       "group": "pipe-stress",
       "slug": "p-604-b313-allowable-stress-range",
       "guidance": "Use this for the allowable displacement stress range S_A that the expansion stress of an ASME B31.3 line is compared with. Give the basic allowable stress cold and hot and the number of temperature cycles over the plant life. Give the sustained stress as well to get the higher liberal allowable.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "The stress range factor f is not taken below 0.15, the minimum in ASME B31.3.",
+          "reason": "Above about 100 million cycles 6·N^−0.2 falls below 0.15 and was returned as it was (0.095 at 10^9 cycles) with a warning only.",
+          "effect_on_results": "Only above about 1.0·10^8 equivalent cycles: f is 0.15 and S_A correspondingly higher than before. Unchanged below.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -50020,7 +50539,7 @@
         {
           "name": "sustained_ratio",
           "description": "S_L divided by S_h.",
-          "unit": "",
+          "unit": "1",
           "symbol": "U_L",
           "symbol_latex": "U_{L}"
         },
@@ -50041,7 +50560,7 @@
         {
           "name": "occasional_ratio",
           "description": "Occasional stress divided by k·S_h.",
-          "unit": "",
+          "unit": "1",
           "symbol": "U_O",
           "symbol_latex": "U_{O}"
         },
@@ -50062,7 +50581,7 @@
         {
           "name": "displacement_ratio",
           "description": "S_E divided by its allowable.",
-          "unit": "",
+          "unit": "1",
           "symbol": "U_E",
           "symbol_latex": "U_{E}"
         }
@@ -50442,7 +50961,7 @@
         {
           "name": "hoop_ratio",
           "description": "Hoop stress divided by F·SMYS.",
-          "unit": "",
+          "unit": "1",
           "symbol": "U_h",
           "symbol_latex": "U_{h}"
         },
@@ -50456,7 +50975,7 @@
         {
           "name": "longitudinal_ratio",
           "description": "|σ_L| divided by k_L·SMYS.",
-          "unit": "",
+          "unit": "1",
           "symbol": "U_L",
           "symbol_latex": "U_{L}"
         },
@@ -50477,7 +50996,7 @@
         {
           "name": "combined_ratio",
           "description": "Tresca combined stress divided by k_c·SMYS.",
-          "unit": "",
+          "unit": "1",
           "symbol": "U_c",
           "symbol_latex": "U_{c}"
         }
@@ -51648,7 +52167,7 @@
     {
       "id": "mechanical/P-619",
       "name": "Equivalent displacement cycles and stress range factor f (B31.3)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Combines displacement cycles of different stress range into the equivalent number of full cycles of ASME B31.3, N = N_E + Σ(r_i⁵·N_i), and gives the stress range factor f = 6·N^(−0.2) used in the allowable displacement stress range.",
@@ -51758,8 +52277,8 @@
           "latex": "N = N_E + \\sum r_i^5\\,N_i"
         },
         {
-          "text": "f = 6·N^(−0.2) ≤ f_m",
-          "latex": "f = 6\\,N^{-0.2} \\le f_m"
+          "text": "f = 6·N^(−0.2), 0.15 ≤ f ≤ f_m",
+          "latex": "f = 6\\,N^{-0.2},\\quad 0.15 \\le f \\le f_m"
         }
       ],
       "assumptions": [
@@ -51784,7 +52303,7 @@
         "mechanical/P-605"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 5,
@@ -51809,8 +52328,18 @@
       "group": "pipe-stress",
       "slug": "p-619-equivalent-cycles-factor",
       "guidance": "Use this when a line sees several kinds of thermal cycle, such as daily swings plus occasional start-ups, to combine them into the equivalent cycle count and the factor f that B31.3 uses. Feed f or N into P-604.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "The stress range factor f is not taken below 0.15, the minimum in ASME B31.3.",
+          "reason": "Above about 100 million equivalent cycles 6·N^−0.2 falls below 0.15 and was returned as it was with a warning only.",
+          "effect_on_results": "Only above about 1.0·10^8 equivalent cycles: stress_range_factor is 0.15. unlimited_factor still gives 6·N^−0.2.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -56260,7 +56789,7 @@
     {
       "id": "mechanical/P-715",
       "name": "Buried flexible pipe deflection (modified Iowa formula)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Horizontal ring deflection of a buried flexible pipe under soil and live load by the modified Iowa formula, Δx = (D_l·W_s + W_L)·K·r³/(E·I + 0.061·E′·r³), as a length and as a percentage of the diameter, with the share of the resistance that comes from the soil.",
@@ -56489,7 +57018,7 @@
         "mechanical/P-719"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 4,
@@ -56514,8 +57043,18 @@
       "group": "pipe-supports",
       "slug": "p-715-flexible-pipe-deflection",
       "guidance": "Use this to predict how much a buried steel, ductile iron or plastic pipe ovalises under the soil and traffic above it. The answer depends mostly on the modulus of soil reaction of the embedment, so take that from the project specification. Get the soil pressure from P-713.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "New warning deflection_above_usual_limit when the deflection exceeds 5 % and no allowable was given.",
+          "reason": "A deflection of 6 % of the diameter was returned without comment because the allowable is optional.",
+          "effect_on_results": "No numerical result changes; one warning is added.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -56696,7 +57235,7 @@
         {
           "name": "utilisation",
           "description": "Applied pressure divided by the allowable.",
-          "unit": "",
+          "unit": "1",
           "symbol": "q/q_a",
           "symbol_latex": "\\mathrm{q/q}_{a}"
         }
@@ -56705,14 +57244,14 @@
         {
           "name": "water_buoyancy_factor",
           "description": "Reduction of soil support by groundwater.",
-          "unit": "",
+          "unit": "1",
           "symbol": "R_w",
           "symbol_latex": "R_{w}"
         },
         {
           "name": "elastic_support_coefficient",
           "description": "Empirical coefficient of elastic support.",
-          "unit": "",
+          "unit": "1",
           "symbol": "B'",
           "symbol_latex": "\\mathrm{B'}"
         }
@@ -59093,7 +59632,7 @@
     {
       "id": "mechanical/P-806",
       "name": "Economic insulation thickness of a pipe",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Insulation thickness on a horizontal pipe that gives the lowest total yearly cost per metre: the cost of the heat lost (from the heat balance of P-802, the operating hours and the energy price) plus the yearly charge on the installed insulation and cladding. Works for hot and cold lines.",
@@ -59422,7 +59961,7 @@
         "mechanical/P-127"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 5,
@@ -59447,8 +59986,18 @@
       "group": "insulation",
       "slug": "p-806-economic-insulation-thickness",
       "guidance": "Use this to choose an insulation thickness on cost: it balances the yearly cost of the heat lost against the yearly charge on the installed insulation. Put all prices in one currency. The minimum is flat, so round to a commercial thickness and check surface temperature separately.",
-      "updated": "2026-12-15T20:32:07+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "When no thickness pays for itself, economic_thickness is 0 and the costs are those of the bare pipe.",
+          "reason": "The search stopped at its lower end of 0.1 mm and returned the cost of a cladding around that film of insulation, with a warning that the pipe would be left bare.",
+          "effect_on_results": "Only with the warning insulation_not_economic: economic_thickness 0 instead of 0.1 mm, annual costs, heat loss and surface temperature of the bare pipe.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -60891,7 +61440,7 @@
         {
           "name": "required_tracers",
           "description": "Number of tracers needed, rounded up.",
-          "unit": "",
+          "unit": "1",
           "symbol": "n_req",
           "symbol_latex": "n_{\\mathrm{req}}"
         },
@@ -60921,7 +61470,7 @@
         {
           "name": "required_tracers_exact",
           "description": "Number of tracers before rounding.",
-          "unit": "",
+          "unit": "1",
           "symbol": "n_0",
           "symbol_latex": "n_{0}"
         }
@@ -65359,14 +65908,14 @@
         {
           "name": "exit_mach_number",
           "description": "Mach number at the pipe exit.",
-          "unit": "",
+          "unit": "1",
           "symbol": "Ma_2",
           "symbol_latex": "\\mathrm{Ma}_2"
         },
         {
           "name": "valve_outlet_mach_number",
           "description": "Mach number at the valve outlet.",
-          "unit": "",
+          "unit": "1",
           "symbol": "Ma_1",
           "symbol_latex": "\\mathrm{Ma}_1"
         }
@@ -65628,10 +66177,10 @@
         },
         {
           "name": "exit_pressure",
-          "description": "Static gauge pressure at the exit plane.",
+          "description": "Static pressure at the exit plane as gauge pressure, p_e − p_atm (p_e in the formulas is absolute).",
           "unit": "kPa",
-          "symbol": "p_e",
-          "symbol_latex": "p_{e}"
+          "symbol": "p_e − p_atm",
+          "symbol_latex": "p_{\\mathrm{e − p_atm}}"
         },
         {
           "name": "exit_mach_number",
@@ -65726,7 +66275,7 @@
       "group": "pressure-relief",
       "slug": "p-915-relief-reaction-force",
       "guidance": "Use this for the thrust on a relief valve and its supports when it discharges gas or vapour straight to atmosphere. Give the diameter at the point of discharge and the valve's rated capacity. The design force includes a dynamic load factor for the sudden opening.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -66635,14 +67184,14 @@
         {
           "name": "max_mach_number",
           "description": "Highest Mach number, found at the downstream end of a section.",
-          "unit": "",
+          "unit": "1",
           "symbol": "Ma_max",
           "symbol_latex": "\\mathrm{Ma}_{\\max}"
         },
         {
           "name": "max_mach_section",
           "description": "Number of the section where the Mach number is highest.",
-          "unit": "",
+          "unit": "1",
           "symbol": "n_Ma",
           "symbol_latex": "n_{\\mathrm{Ma}}"
         }
@@ -68218,7 +68767,7 @@
     {
       "id": "mechanical/W-04",
       "name": "Fillet weld resistance check, directional method (EN 1993-1-8)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Checks a fillet weld against the directional method of EN 1993-1-8 from the three design stress components on the throat section: normal stress perpendicular to the throat, shear perpendicular to the weld axis and shear parallel to the weld axis. Returns the equivalent stress, the design strength f_u / (β_w · γ_M2), both utilizations and, for comparison, the design shear strength of the simplified method. The steel's ultimate strength and correlation factor are inputs. For structural steels within the scope of EN 1993-1-8.",
@@ -68412,7 +68961,7 @@
         "mechanical/W-27"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 9,
@@ -68443,8 +68992,18 @@
       "group": "welds",
       "slug": "w-04-directional-method",
       "guidance": "Use this for a fillet weld check to Eurocode 3 when you have the stress components on the throat plane. It gives the most resistance the code allows because it takes the direction of the load into account. If you only have a force per unit length, mechanical/W-10 is simpler and a little more conservative.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "New warning compressive_normal_stress when σ⊥ is compressive and the normal stress condition governs.",
+          "reason": "EN 1993-1-8 writes the second condition as σ⊥ ≤ 0.9·f_u/γ_M2 without an absolute value. The calculation applies it to |σ⊥|, which is the safe reading but can report a weld in pure compression as failing; the warning says so and points to utilization_equivalent.",
+          "effect_on_results": "No numerical result changes; one warning is added.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-14",
@@ -70036,7 +70595,7 @@
     {
       "id": "mechanical/W-101",
       "name": "Groove weld cross-section from the joint preparation (V, X, bevel, K, U, J)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Cross-section area of a full-penetration groove weld between two plates of equal thickness, from the joint preparation: square, single-V, double-V (X), single-bevel, double-bevel (K), single-U and single-J, with root gap, root face, groove angle, root radius and an optional weld cap. Gives the groove area, the cap area, the top width and the weld metal volume and mass per metre, which feed the filler and cost estimate (mechanical/W-22) and the shrinkage estimate (mechanical/W-800).",
@@ -70272,7 +70831,7 @@
         "mechanical/W-800"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 8,
@@ -70302,8 +70861,18 @@
       "group": "welds",
       "slug": "w-101-groove-weld-geometry",
       "guidance": "Use this for the weld metal area of a butt weld from its joint preparation (V, X, bevel, K, U, J), with root gap, root face and cap. The area feeds the filler and cost estimate (mechanical/W-22), the travel speed (W-700) and the shrinkage estimate (W-800).",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "New warning root_gap_unusually_wide when the root gap exceeds the plate thickness (and 10 mm).",
+          "reason": "A root gap of five times the plate thickness was accepted without comment.",
+          "effect_on_results": "No numerical result changes; one warning is added.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -74277,7 +74846,7 @@
     {
       "id": "mechanical/W-27",
       "name": "Fillet weld resistance, EN 1993-1-8:2024 (with filler metal alternative)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Design resistance of a fillet weld to the 2024 edition of EN 1993-1-8: the correlation factor of that edition by steel grade (S235 to S700), the standard design strength f_u / (β_w · γ_M2) and, for S460 and above, the alternative strength that counts the filler metal, (0.25 · f_u + 0.75 · f_u,FM) / (β_w,mod · γ_M2). With the three design stress components on the throat it also makes the directional check and returns the utilization. For the 2005 edition use mechanical/W-04 or W-10.",
@@ -74517,7 +75086,7 @@
         "mechanical/W-03"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 7,
@@ -74549,8 +75118,24 @@
       "group": "welds",
       "slug": "w-27-ec3-2024-fillet-weld",
       "guidance": "Use this for a fillet weld designed to the 2024 edition of EN 1993-1-8, above all in high-strength steel: it picks the correlation factor of that edition and, for S460 and above, can count the strength of the filler metal, which matters when the filler is weaker than the steel. For the 2005 edition use mechanical/W-04 or W-10. The values were not compared with the standard itself.",
-      "updated": "2026-12-15T13:08:57+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "New warning compressive_normal_stress when σ⊥ is compressive and the normal stress condition governs.",
+          "reason": "EN 1993-1-8 writes the second condition as σ⊥ ≤ 0.9·f_u/γ_M2 without an absolute value. The calculation applies it to |σ⊥|, which is the safe reading but can report a weld in pure compression as failing; the warning says so and points to utilization_equivalent.",
+          "effect_on_results": "No numerical result changes; one warning is added.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 190,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/190"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -74857,6 +75442,16 @@
       "updated": "2026-12-16T02:27:19+00:00",
       "changes": [
         {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "The warning below 20 000 cycles now says that the stress range returned is not a usable design value.",
+          "reason": "For 1000 cycles the curve gives about 2000 MPa, far above yield; the warning only said that no fatigue evaluation is required.",
+          "effect_on_results": "No numerical result changes; the warning text is longer.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": []
+        },
+        {
           "version": "1.0.0",
           "date": "2026-12-15",
           "kind": "verification",
@@ -74997,7 +75592,7 @@
     {
       "id": "mechanical/W-400",
       "name": "AISC 360 fillet weld group with longitudinal and transverse welds",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Nominal and available strength of a concentrically loaded group of fillet welds of uniform leg size in which some welds run along the load (longitudinal) and some across it (transverse), by AISC 360 section J2.4: the larger of the plain sum of both strengths, and 0.85 times the longitudinal plus 1.5 times the transverse strength. The second rule credits the higher strength of transverse welds while allowing for their lower deformation capacity. LRFD or ASD.",
@@ -75182,7 +75777,7 @@
         "mechanical/W-30"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 5,
@@ -75208,8 +75803,18 @@
       "group": "welds",
       "slug": "w-400-aisc-weld-group-combination",
       "guidance": "Use this for an AISC 360 check of a concentrically loaded lap or end connection with fillet welds both along and across the load: it takes the larger of the plain sum and the 0.85 / 1.5 rule. For a single weld line use mechanical/W-11.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "New warning unequal_throats when the longitudinal and transverse welds have different throats.",
+          "reason": "The combined rule of AISC 360 J2.4 is stated for a group of uniform size, as the assumptions say, but different throats were accepted without comment.",
+          "effect_on_results": "No numerical result changes; one warning is added.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -75298,6 +75903,22 @@
       "guidance": "Use this for offshore and marine steel details checked to DNV-RP-C203: in air, in seawater with cathodic protection or in free corrosion, with the design fatigue factor. It is part of the hosted service. The curve constants are inputs.",
       "updated": "2026-12-16T02:27:19+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "New warning thickness_effect_not_applied when the thickness exceeds the reference thickness and thickness_exponent is 0.",
+          "reason": "A thickness of 50 mm given without the exponent was accepted and no thickness effect applied, with no hint; for a curve with k = 0.2 the damage is then about a third too low.",
+          "effect_on_results": "No numerical result changes; one warning is added.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": [
+            {
+              "type": "issue",
+              "number": 189,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/189"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -75865,7 +76486,7 @@
     {
       "id": "mechanical/W-606",
       "name": "GB 50017 fatigue parameters of the detail categories",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Gives the fatigue parameters of a GB 50017-2017 detail category (Z1 to Z14 for normal stress, J1 to J3 for shear): C, β, the allowable stress range at 2·10^6 and 5·10^6 cycles and the cut-off limit at 10^8 cycles. With a number of cycles it gives the allowable stress range of formulas 16.2.2-2 to 16.2.2-7 (slope β + 2 between 5·10^6 and 10^8 cycles for normal stress), and with a plate thickness or bolt diameter the thickness factor γt. The fatigue check itself is mechanical/W-602.",
@@ -76043,7 +76664,7 @@
         "mechanical/W-605"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 7,
@@ -76072,8 +76693,18 @@
       "group": "welds",
       "slug": "w-606-gb50017-fatigue-parameters",
       "guidance": "Use this to get the fatigue parameters of a GB 50017 detail category (Z1 to Z14, J1 to J3) and the allowable stress range at a number of cycles, with the thickness factor. All values were compared with a public scan of the standard. The full fatigue check is mechanical/W-602.",
-      "updated": "2026-12-15T15:31:28+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "plate_thickness or bolt_diameter given with a shear category (J1 to J3) is refused.",
+          "reason": "The thickness factor γt of GB 50017 belongs to transverse welds and bolts in tension under normal stress, but it was applied to the shear categories too.",
+          "effect_on_results": "Normal stress categories unchanged. For J1 to J3 with a thickness above 25 mm the allowable was reduced by γt before (for 50 mm by 16 %); that combination is now refused.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -76119,6 +76750,23 @@
       "guidance": "Use this to decide whether a crack found in a weld or a component is acceptable, by the failure assessment diagram of BS 7910 Option 1 or API 579-1 Level 2, once the stress intensity factors and reference stress of the flaw are known. It is part of the hosted service.",
       "updated": "2026-12-16T02:27:19+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "correction",
+          "summary": "With no primary stress intensity (K_I^P = 0) and a secondary one, ρ is now taken at the upper limit χ = 4 instead of 0. load_reserve_factor is not returned when there is no primary load at all.",
+          "reason": "χ = K_I^S·L_r/K_I^P is not defined for K_I^P = 0; the guard against the division returned ρ = 0, which is the unsafe end. With no primary load the load factor search returned its upper bound 1024 as if it were a result.",
+          "effect_on_results": "Only for K_I^P = 0 with K_I^S above 0: ρ rises from 0 to at most 0.188 and K_r with it (0.563 instead of 0.375 in the reported case), so a flaw assessed on residual stress alone can change from acceptable to not acceptable. All cases with a primary stress intensity are unchanged.",
+          "erratum": "E-0010",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": [
+            {
+              "type": "issue",
+              "number": 187,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/187"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -76362,7 +77010,7 @@
     {
       "id": "mechanical/W-800",
       "name": "Transverse shrinkage of a butt weld (empirical)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Estimate of how much a butt-welded steel plate shortens across the weld when it cools: two tenths of the weld cross-section divided by the plate thickness, plus one twentieth of the root opening. Use it to add a shrinkage allowance to the cut length of parts that are butt welded, or to sum the shrinkage of several parallel welds. The weld area comes from mechanical/W-101 or W-15.",
@@ -76495,7 +77143,7 @@
         "mechanical/W-14"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 5,
@@ -76521,8 +77169,18 @@
       "group": "welds",
       "slug": "w-800-transverse-shrinkage",
       "guidance": "Use this for a shrinkage allowance across a steel butt weld from its weld area, plate thickness and root opening. It is an empirical estimate with wide scatter; restraint reduces the shrinkage.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-16T19:07:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "New warning shrinkage_implausibly_large when one weld shrinks more than 10 mm.",
+          "reason": "Extreme inputs gave 69 mm per weld without comment.",
+          "effect_on_results": "No numerical result changes; one warning is added.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -76567,6 +77225,22 @@
       "guidance": "Use this after the reinforcement areas of a pressure vessel nozzle are known, to check that the attachment welds and nozzle wall can carry the reinforcement load along every failure path of ASME VIII-1 UG-41. It is part of the hosted service.",
       "updated": "2026-12-16T02:27:19+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "A nozzle thickness of half the outside diameter or more is refused; new warning shell_thinner_than_required.",
+          "reason": "A nozzle wall thicker than its radius (no bore) was accepted and gave a negative strength of the nozzle wall path, hidden behind the largest utilization.",
+          "effect_on_results": "No result changes for possible geometry. Impossible nozzles are refused; one warning is added.",
+          "reported_by": "A test of the hosted service by an AI agent",
+          "references": [
+            {
+              "type": "issue",
+              "number": 188,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/188"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",

@@ -140,7 +140,7 @@ register(
             ),
             Param(
                 "temperature",
-                "Service temperature, for the polyethylene temperature factor (1.0 up to 27 °C, 0.5 at 60 °C, "
+                "Service temperature, for the polyethylene temperature factor (1.0 up to 80 °F = 26.7 °C, 0.5 at 140 °F = 60 °C, "
                 "the maximum). Not needed when temperature_factor is given.",
                 unit="degC",
                 symbol="T",
