@@ -26,6 +26,13 @@ The beta has no sign-in, so callers are told apart by network address (`workers/
 - The total is counted after the answer is sent, so the ceiling takes effect a few calls late.
 - The checks that a deployment runs against the live service skip the allowance per address (they send
   the deployment's `SELFTEST_KEY`); they still count towards the total and the limits per minute.
+- The owner's test agent can skip the allowance per address too. Add a repository secret `TESTER_KEY`
+  (Settings, Secrets and variables, Actions): any random text of 32 characters or more, for example the
+  output of `openssl rand -hex 32`. The next deployment copies it to the gateway. The agent then sends
+  the header `x-calcbasis-tester: <key>` (or `Authorization: Bearer <key>`) with its requests. The key
+  works up to and including the day in `TESTER_KEY_EXPIRES` in `workers/gateway/wrangler.jsonc`
+  (2027-01-16); to extend it, change the date and merge. Calls with the key still count towards the
+  total and the limits per minute. To stop it early, set `TESTER_KEY_EXPIRES` to a past date and merge.
 - To change a limit, edit the value in `wrangler.jsonc` and merge; merging deploys. `GET /` and the `ping` tool state the limits in force.
 
 What the ceiling means for cost: 50 000 calls a day is about 1.5 million a month, each one invocation of

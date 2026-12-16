@@ -120,6 +120,7 @@ jobs:
           ISSUE_REPORTS_APP_ID: ${{ secrets.ISSUE_REPORTS_APP_ID }}
           ISSUE_REPORTS_APP_PRIVATE_KEY: ${{ secrets.ISSUE_REPORTS_APP_PRIVATE_KEY }}
           ISSUE_REPORTS_GITHUB_TOKEN: ${{ secrets.ISSUE_REPORTS_GITHUB_TOKEN }}
+          TESTER_KEY: ${{ secrets.TESTER_KEY }}
         run: |
           # Preferred: a GitHub App (issues appear under its bot name). Fallback: a personal access token.
           # With neither, report_issue still works: it returns a link for the user to submit.
@@ -132,6 +133,16 @@ jobs:
             echo "report_issue: files issues with a personal access token" | tee -a "$GITHUB_STEP_SUMMARY"
           else
             echo "report_issue: no credentials, callers get a pre-filled link" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          # Optional: the owner's test agent. With this key it skips the daily allowance per address until
+          # TESTER_KEY_EXPIRES (wrangler.jsonc). Removing the repository secret does not remove the Worker
+          # secret; delete that with "wrangler secret delete TESTER_KEY" or let the date pass.
+          if [ -n "$TESTER_KEY" ]; then
+            if [ "${#TESTER_KEY}" -lt 32 ]; then
+              echo "::warning::TESTER_KEY is shorter than 32 characters and will be ignored by the gateway."
+            fi
+            printf '%s' "$TESTER_KEY" | npx wrangler secret put TESTER_KEY
+            echo "tester key: set" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
           # A fresh secret for this deployment's own checks below, so that they do not use up the daily
           # allowance of the address this runner happens to have (workers/gateway/src/limits.ts).
