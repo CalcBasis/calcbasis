@@ -1,0 +1,36 @@
+name: Probe
+
+# Measure a deployed endpoint without deploying: first request (a cold start if the Workers were idle),
+# sequential and simultaneous calls, and the MCP smoke test. Run it by hand:
+# Actions -> Probe -> Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Which endpoint to measure
+        type: choice
+        options: [staging, production]
+        default: staging
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: Measure the deployed endpoint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Latency and smoke test
+        env:
+          TARGET: ${{ inputs.environment }}
+          # Both deployments carry the closed-tier pack; the smoke test checks for it.
+          WITH_CLOSED_PACK: "1"
+        run: |
+          if [ "$TARGET" = "production" ]; then URL=https://mcp.calcbasis.com; else URL=https://staging-mcp.calcbasis.com; fi
+          set -o pipefail
+          node scripts/measure.mjs "$URL" | tee -a "$GITHUB_STEP_SUMMARY"
+          node scripts/mcp_smoke.mjs "$URL"

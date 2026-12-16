@@ -11,6 +11,10 @@ Staging endpoint (MCP over Streamable HTTP, no sign-in):
 https://staging-mcp.calcbasis.com/mcp
 ```
 
+There is no sign-in. Each network address has a daily allowance (the `ping` tool states it); a call past it
+is refused with `rate_limited` and the time the allowance resets. Inputs and results are not stored; calls
+are counted per tool and calculation, without addresses ([details](operations.md#what-is-recorded)).
+
 ## Connect
 
 **Claude Code** (run in a terminal, not inside a session):
