@@ -79,7 +79,9 @@ check(!(await run(B2)).isError, "a second address in the same /64 is allowed (2 
 check(!(await run(B2)).isError, "...and shares the allowance (3 of 3)");
 check(limited(await run(B)), "the /64 is refused once its 3 calculations are used");
 
-// 6 (A) + 3 (B) = 9 counted calls: the ceiling over all callers is reached.
+// 6 (A) + 3 (B) = 9 counted calls: the ceiling over all callers is reached. The total is counted
+// after each answer is sent, so give the last count a moment to arrive.
+await new Promise((resolve) => setTimeout(resolve, 500));
 const total = await search(C);
 check(limited(total) && /capacity for today/.test(total.data.error.message), "a new address is refused once the total for the day is reached", total.data);
 

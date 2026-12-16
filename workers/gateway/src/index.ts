@@ -82,7 +82,7 @@ function compact(params: Record<string, unknown>): Record<string, unknown> {
 	return Object.fromEntries(Object.entries(params).filter(([, value]) => value !== undefined));
 }
 
-function createServer(env: GatewayEnv, request: Request) {
+function createServer(env: GatewayEnv, request: Request, ctx: ExecutionContext) {
 	const server = new McpServer(
 		{ name: "calcbasis", title: "CalcBasis", version: SERVER_VERSION, websiteUrl: "https://calcbasis.com/" },
 		{ instructions: INSTRUCTIONS },
@@ -95,7 +95,7 @@ function createServer(env: GatewayEnv, request: Request) {
 		work: () => Promise<EngineResult>,
 	) {
 		const startedAt = Date.now();
-		const refused = await admit(env, request, tool === "run_calculation");
+		const refused = await admit(env, request, tool === "run_calculation", (work) => ctx.waitUntil(work));
 		const result: EngineResult = refused ?? (await work());
 		recordCall(env, request, tool, calculationId, result, startedAt, refused !== null);
 		return toolResult(result);
@@ -330,7 +330,7 @@ export default {
 		const url = new URL(request.url);
 
 		if (url.pathname === "/mcp") {
-			const handler = createMcpHandler(() => createServer(env, request), { route: "/mcp" });
+			const handler = createMcpHandler(() => createServer(env, request, ctx), { route: "/mcp" });
 			return handler(request, env, ctx);
 		}
 

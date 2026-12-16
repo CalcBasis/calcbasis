@@ -13,6 +13,10 @@
  *
  * If a counter cannot be reached the call is let through: a limit that is briefly not enforced is better
  * than a service that is down.
+ *
+ * Cost in latency: one round trip to the caller's own counter, which lives near the caller. The total
+ * is counted after the answer has been sent (it may live far from the caller), so the ceiling takes
+ * effect a few calls late; that is accurate enough for a ceiling on cost.
  */
 import { DurableObject } from "cloudflare:workers";
 
@@ -74,6 +78,8 @@ interface Take {
 	allowed: boolean;
 	/** The counter that is used up, when not allowed. */
 	exhausted?: string;
+	/** True when a counter has reached its limit, whether or not this call was still allowed. */
+	full: boolean;
 }
 
 /**
@@ -101,11 +107,12 @@ export class QuotaCounter extends DurableObject {
 			await this.ctx.storage.setAlarm(Date.parse(`${day}T00:00:00Z`) + DAY_MS + 60 * 60 * 1000);
 		}
 		for (const [name, limit] of Object.entries(limits)) {
-			if ((this.counts[name] ?? 0) >= limit) return { allowed: false, exhausted: name };
+			if ((this.counts[name] ?? 0) >= limit) return { allowed: false, exhausted: name, full: true };
 		}
 		for (const name of Object.keys(limits)) this.counts[name] = (this.counts[name] ?? 0) + 1;
-		await this.ctx.storage.put("state", { day: this.day, counts: this.counts });
-		return { allowed: true };
+		// The answer does not wait for the write to reach disk: losing the last few counts in a crash is harmless.
+		void this.ctx.storage.put("state", { day: this.day, counts: this.counts }, { allowUnconfirmed: true });
+		return { allowed: true, full: Object.entries(limits).some(([name, limit]) => this.counts[name] >= limit) };
 	}
 
 	async alarm(): Promise<void> {
@@ -137,6 +144,9 @@ export function callerKey(request: Request): string {
 	return `${groups.slice(0, 4).join(":")}::/64`;
 }
 
+/** The UTC day on which this isolate learned that the total for the day is used up. */
+let totalFullOn = "";
+
 type Refusal = { status: "error"; error: Record<string, unknown> };
 
 function refusal(message: string, hint: string, extra: Record<string, unknown> = {}): Refusal {
@@ -149,7 +159,12 @@ const SELF_HOST = "To work without limits, run the engine yourself: https://gith
  * Decide whether a tool call may go ahead. Returns null to go ahead, or the error to give the caller.
  * `isRun` marks calls that run a calculation; they also count against the daily calculation allowance.
  */
-export async function admit(env: LimitsEnv, request: Request, isRun: boolean): Promise<Refusal | null> {
+export async function admit(
+	env: LimitsEnv,
+	request: Request,
+	isRun: boolean,
+	background: (work: Promise<unknown>) => void,
+): Promise<Refusal | null> {
 	const caller = callerKey(request);
 	try {
 		if (env.CALL_LIMITER) {
@@ -186,14 +201,22 @@ export async function admit(env: LimitsEnv, request: Request, isRun: boolean): P
 			);
 		}
 
-		const all = await env.QUOTA.get(env.QUOTA.idFromName("total")).take(day, { calls: limits.callsTotal });
-		if (!all.allowed) {
+		if (totalFullOn === day) {
 			return refusal(
 				"The public beta has reached its capacity for today, over all users.",
 				`Tell the user that the free beta is at capacity until the reset time. Do not replace the calculation with a guess. ${SELF_HOST}`,
 				{ resets_at: resetsAt, retry_after_seconds: retryAfter },
 			);
 		}
+		const total = env.QUOTA.get(env.QUOTA.idFromName("total"));
+		background(
+			total
+				.take(day, { calls: limits.callsTotal })
+				.then((all) => {
+					if (all.full) totalFullOn = day;
+				})
+				.catch((error) => console.error(`limits: total not counted: ${error instanceof Error ? error.message : String(error)}`)),
+		);
 		return null;
 	} catch (error) {
 		console.error(`limits: not enforced for this call: ${error instanceof Error ? error.message : String(error)}`);
