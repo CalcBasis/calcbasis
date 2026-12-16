@@ -4279,3 +4279,27 @@ def test_p118_buttweld_fittings_table_shape():
     r = _values(api.run_calculation("mechanical/P-118", {"fitting": "reducer", "nominal_size": "14"}))
     assert r["end_to_end_length"] == pytest.approx(330.2)
     assert "centre_to_end" not in r
+
+
+def test_p210_high_pressure_thickness_round_trip():
+    from calcbasis_mechanical.piping import p210_b313_high_pressure_thickness as p210
+
+    for factor in (1.0, 1.155):
+        for p, s, d, co, ci in (
+            (100.0, 250.0, 60.3, 0.0, 1.0),
+            (350.0, 400.0, 14.3, 0.2, 0.0),
+            (20.0, 138.0, 168.3, 1.5, 1.5),
+        ):
+            t = p210.design_thickness(p, s, d, co, factor)
+            # a wall of exactly t + c_i + c_o carries exactly the design pressure
+            assert p210.allowable_pressure(s, d, co, ci, t + ci + co, factor) == pytest.approx(p, rel=1e-12)
+    # at low pressure the rule approaches the thin-wall form P·D/(2·S)
+    thin = p210.design_thickness(1.0, 200.0, 100.0, 0.0, 1.0)
+    assert thin == pytest.approx(1.0 * 100.0 / (2 * 200.0), rel=0.003)
+    base = {
+        "design_pressure": "100 MPa", "outside_diameter": "60.3 mm", "allowable_stress": "250 MPa",
+        "external_allowance": "0 mm", "internal_allowance": "0 mm",
+    }  # fmt: skip
+    general = _values(api.run_calculation("mechanical/P-210", {**base, "material_class": "general"}))
+    austenitic = _values(api.run_calculation("mechanical/P-210", {**base, "material_class": "austenitic_or_nickel"}))
+    assert austenitic["pressure_design_thickness"] > general["pressure_design_thickness"]
