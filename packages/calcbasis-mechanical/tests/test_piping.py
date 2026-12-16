@@ -4254,3 +4254,28 @@ def test_p115_en_flange_ratings_table_shape():
         api.run_calculation("mechanical/P-115", {"material_group": "3e0", "temperature": "175 degC", "pn": "16"})
     )
     assert r["rated_pressure"] == pytest.approx(13.65)
+
+
+def test_p118_buttweld_fittings_table_shape():
+    from calcbasis_mechanical.piping import p118_buttweld_fittings as p118
+
+    nominal = [0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 24]
+    assert len(nominal) == len(p118.SIZES)
+    for fitting, row in p118.DIMENSIONS_IN.items():
+        assert len(row) == len(p118.SIZES), fitting
+        values = [x for x in row if x is not None]
+        assert values == sorted(values), fitting
+    for i, nps in enumerate(nominal):
+        long_radius = p118.DIMENSIONS_IN["elbow_90_long_radius"][i]
+        short_radius = p118.DIMENSIONS_IN["elbow_90_short_radius"][i]
+        if nps >= 1:
+            # long radius is 1.5 × NPS and short radius 1 × NPS, to the two decimals of the tables
+            assert long_radius == pytest.approx(1.5 * nps, abs=0.006)
+            assert short_radius == pytest.approx(nps, abs=0.006)
+        if nps >= 4:
+            # from NPS 4 up the 45° elbow is 5/8 of the nominal size
+            b = p118.DIMENSIONS_IN["elbow_45_long_radius"][i]
+            assert b == pytest.approx(0.625 * nps, abs=0.006)
+    r = _values(api.run_calculation("mechanical/P-118", {"fitting": "reducer", "nominal_size": "14"}))
+    assert r["end_to_end_length"] == pytest.approx(330.2)
+    assert "centre_to_end" not in r

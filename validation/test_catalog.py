@@ -346,6 +346,7 @@ def test_published_slugs_never_change():
         "mechanical/P-617": "p-617-expansion-joint-forces",
         "mechanical/P-115": "p-115-en-flange-rating",
         "mechanical/P-117": "p-117-valve-pressure-rating",
+        "mechanical/P-118": "p-118-buttweld-fitting-dimensions",
         "mechanical/P-119": "p-119-flange-bolt-dimensions",
         "mechanical/P-120": "p-120-copper-tube-gauges",
         "mechanical/P-234": "p-234-pe-pipe-pressure-rating",

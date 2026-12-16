@@ -2249,6 +2249,18 @@ PIPING = {
             r"p_r(T) = p_0 + (p_1 - p_0)\,\frac{T - T_0}{T_1 - T_0}",
         ],
     },
+    "mechanical/P-118": {
+        "group": "pipe-data",
+        "slug": "p-118-buttweld-fitting-dimensions",
+        "guidance": (
+            "Use this for the centre-to-end dimension of a butt-welding elbow or tee, or the length of a reducer "
+            "or cap, when laying out pipework or working out cut lengths. Dimensions are the same for every "
+            "schedule."
+        ),
+        "formulas_latex": [
+            r"R = A",
+        ],
+    },
     "mechanical/P-119": {
         "group": "pipe-data",
         "slug": "p-119-flange-bolt-dimensions",

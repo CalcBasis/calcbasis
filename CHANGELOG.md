@@ -17,6 +17,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 ## 2026-12-16
 
 - `mechanical/P-115` 1.0.0 · added · First release. ([#144](https://github.com/CalcBasis/calcbasis/pull/144))
+- `mechanical/P-118` 1.0.0 · added · First release. ([#144](https://github.com/CalcBasis/calcbasis/pull/144))
 
 ## 2026-12-15
 
