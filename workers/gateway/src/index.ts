@@ -109,7 +109,9 @@ function createServer(env: GatewayEnv, request: Request, ctx: ExecutionContext) 
 				"Find engineering calculations by keywords, a standard or an id, in English or Chinese, for example " +
 				"'bolt preload torque', 'ASME B31.3 wall thickness' or '螺栓预紧力'. Ranked: name, keyword and standard " +
 				"matches count most; one-letter typos and common synonyms (water hammer = surge) are handled. Each result " +
-				"says why it matched, its group and related calculations. Narrow a long list with group or standard. " +
+				"says why it matched, its group and related calculations. total_matches counts every match, strong_matches " +
+				"those in the name, a keyword, a standard or the id. Narrow a long list with group or standard, or read on " +
+				"with offset = next_offset. " +
 				"Always start here, then call describe_calculation before run_calculation. An empty query lists everything.",
 			inputSchema: {
 				query: z.string().default("").describe("Keywords describing the engineering problem."),
@@ -124,11 +126,17 @@ function createServer(env: GatewayEnv, request: Request, ctx: ExecutionContext) 
 					.string()
 					.optional()
 					.describe("Only calculations based on this standard, for example 'ASME B31.3', 'EN 1993-1-8', 'VDI 2230'."),
+				offset: z
+					.number()
+					.int()
+					.min(0)
+					.default(0)
+					.describe("Skip this many results: pass next_offset of the previous page to read on."),
 			},
 		},
-		async ({ query, limit, group, standard }) =>
+		async ({ query, limit, group, standard, offset }) =>
 			metered("search_calculations", undefined, () =>
-				callEngine(env, "search_calculations", compact({ query, limit, group, standard })),
+				callEngine(env, "search_calculations", compact({ query, limit, group, standard, offset: offset || undefined })),
 			),
 	);
 

@@ -133,7 +133,12 @@ def _formula(v, ctx):
         else:
             out["selected_wall_thickness"] = fit[0][0]
             ctx.warn(
-                "selected_schedule", f"Lightest tabulated wall that is thick enough: NPS {key} schedule {fit[0][1]}."
+                "selected_schedule",
+                f"Lightest wall in the table of mechanical/P-101 that is thick enough: NPS {key} schedule "
+                f"{fit[0][1]} ({fit[0][0]:.2f} mm). That table holds the walls with a schedule number or weight "
+                "class from schedule 10 up. ASME B36.10M also lists schedule 5 and walls without a schedule "
+                "number between them, so a thinner standard wall may be enough: compare "
+                "minimum_nominal_thickness with the full table of the standard.",
             )
     return out
 
@@ -142,12 +147,12 @@ register(
     Calculation(
         id=CALC_ID,
         name="ASME B31.3 straight pipe wall thickness for internal pressure",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Wall thickness of straight pipe under internal pressure by ASME B31.3 para. 304.1.2: the pressure "
             "design thickness t = P·D/(2·(S·E·W + P·Y)), the minimum required thickness with corrosion and other "
             "allowances, and the nominal thickness to order once the mill under-tolerance is allowed for. Given "
-            "the NPS size, the lightest tabulated schedule that is thick enough is named."
+            "the NPS size, the lightest schedule in the table of mechanical/P-101 that is thick enough is named."
         ),
         keywords=(
             "pipe wall thickness",
@@ -187,7 +192,7 @@ register(
             Output("pressure_design_thickness", "Pressure design thickness.", "mm", "t"),
             Output(
                 "selected_wall_thickness",
-                "Nominal wall of the lightest tabulated schedule that is thick enough (when nominal_size is given).",
+                "Nominal wall of the lightest schedule in the table of mechanical/P-101 that is thick enough (when nominal_size is given).",
                 "mm",
             ),
         ),

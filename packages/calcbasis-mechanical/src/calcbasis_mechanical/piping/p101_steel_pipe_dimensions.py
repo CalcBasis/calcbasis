@@ -16,8 +16,9 @@ ASME_B36_10M_DATA = Source(
     "complete table is reproduced. The values were entered from the dimensions in general use and compared "
     "with the tables of the Wikipedia article 'Nominal Pipe Size', which cites the 2015 edition. They agree, "
     "except that the article keeps older truncated values for some walls (0.437 in where this table has "
-    "0.438 in, a difference of 0.001 in); XXS for NPS 10 and 12 is not in the article. Not checked against the "
-    "current edition itself.",
+    "0.438 in, a difference of 0.001 in); XXS for NPS 10 and 12 is not in the article. Schedule 10 for NPS 1/8 "
+    "to 12 was added from the same article. The standard also lists schedule 5 and many walls without a "
+    "schedule number; those are not in this table. Not checked against the current edition itself.",
 )
 
 INCH = 25.4  # mm
@@ -56,22 +57,23 @@ SCHEDULES = ("STD", "XS", "XXS", "10", "20", "30", "40", "60", "80", "100", "120
 
 # NPS label: {schedule or weight class: wall thickness in inches}
 WALLS: dict[str, dict[str, float]] = {
-    "1/8": {"40": 0.068, "STD": 0.068, "80": 0.095, "XS": 0.095},
-    "1/4": {"40": 0.088, "STD": 0.088, "80": 0.119, "XS": 0.119},
-    "3/8": {"40": 0.091, "STD": 0.091, "80": 0.126, "XS": 0.126},
-    "1/2": {"40": 0.109, "STD": 0.109, "80": 0.147, "XS": 0.147, "160": 0.188, "XXS": 0.294},
-    "3/4": {"40": 0.113, "STD": 0.113, "80": 0.154, "XS": 0.154, "160": 0.219, "XXS": 0.308},
-    "1": {"40": 0.133, "STD": 0.133, "80": 0.179, "XS": 0.179, "160": 0.250, "XXS": 0.358},
-    "1-1/4": {"40": 0.140, "STD": 0.140, "80": 0.191, "XS": 0.191, "160": 0.250, "XXS": 0.382},
-    "1-1/2": {"40": 0.145, "STD": 0.145, "80": 0.200, "XS": 0.200, "160": 0.281, "XXS": 0.400},
-    "2": {"40": 0.154, "STD": 0.154, "80": 0.218, "XS": 0.218, "160": 0.344, "XXS": 0.436},
-    "2-1/2": {"40": 0.203, "STD": 0.203, "80": 0.276, "XS": 0.276, "160": 0.375, "XXS": 0.552},
-    "3": {"40": 0.216, "STD": 0.216, "80": 0.300, "XS": 0.300, "160": 0.438, "XXS": 0.600},
-    "3-1/2": {"40": 0.226, "STD": 0.226, "80": 0.318, "XS": 0.318, "XXS": 0.636},
-    "4": {"40": 0.237, "STD": 0.237, "80": 0.337, "XS": 0.337, "120": 0.438, "160": 0.531, "XXS": 0.674},
-    "5": {"40": 0.258, "STD": 0.258, "80": 0.375, "XS": 0.375, "120": 0.500, "160": 0.625, "XXS": 0.750},
-    "6": {"40": 0.280, "STD": 0.280, "80": 0.432, "XS": 0.432, "120": 0.562, "160": 0.719, "XXS": 0.864},
+    "1/8": {"10": 0.049, "40": 0.068, "STD": 0.068, "80": 0.095, "XS": 0.095},
+    "1/4": {"10": 0.065, "40": 0.088, "STD": 0.088, "80": 0.119, "XS": 0.119},
+    "3/8": {"10": 0.065, "40": 0.091, "STD": 0.091, "80": 0.126, "XS": 0.126},
+    "1/2": {"10": 0.083, "40": 0.109, "STD": 0.109, "80": 0.147, "XS": 0.147, "160": 0.188, "XXS": 0.294},
+    "3/4": {"10": 0.083, "40": 0.113, "STD": 0.113, "80": 0.154, "XS": 0.154, "160": 0.219, "XXS": 0.308},
+    "1": {"10": 0.109, "40": 0.133, "STD": 0.133, "80": 0.179, "XS": 0.179, "160": 0.250, "XXS": 0.358},
+    "1-1/4": {"10": 0.109, "40": 0.140, "STD": 0.140, "80": 0.191, "XS": 0.191, "160": 0.250, "XXS": 0.382},
+    "1-1/2": {"10": 0.109, "40": 0.145, "STD": 0.145, "80": 0.200, "XS": 0.200, "160": 0.281, "XXS": 0.400},
+    "2": {"10": 0.109, "40": 0.154, "STD": 0.154, "80": 0.218, "XS": 0.218, "160": 0.344, "XXS": 0.436},
+    "2-1/2": {"10": 0.120, "40": 0.203, "STD": 0.203, "80": 0.276, "XS": 0.276, "160": 0.375, "XXS": 0.552},
+    "3": {"10": 0.120, "40": 0.216, "STD": 0.216, "80": 0.300, "XS": 0.300, "160": 0.438, "XXS": 0.600},
+    "3-1/2": {"10": 0.120, "40": 0.226, "STD": 0.226, "80": 0.318, "XS": 0.318, "XXS": 0.636},
+    "4": {"10": 0.120, "40": 0.237, "STD": 0.237, "80": 0.337, "XS": 0.337, "120": 0.438, "160": 0.531, "XXS": 0.674},
+    "5": {"10": 0.134, "40": 0.258, "STD": 0.258, "80": 0.375, "XS": 0.375, "120": 0.500, "160": 0.625, "XXS": 0.750},
+    "6": {"10": 0.134, "40": 0.280, "STD": 0.280, "80": 0.432, "XS": 0.432, "120": 0.562, "160": 0.719, "XXS": 0.864},
     "8": {
+        "10": 0.148,
         "20": 0.250,
         "30": 0.277,
         "40": 0.322,
@@ -86,6 +88,7 @@ WALLS: dict[str, dict[str, float]] = {
         "XXS": 0.875,
     },
     "10": {
+        "10": 0.165,
         "20": 0.250,
         "30": 0.307,
         "40": 0.365,
@@ -100,6 +103,7 @@ WALLS: dict[str, dict[str, float]] = {
         "160": 1.125,
     },
     "12": {
+        "10": 0.180,
         "20": 0.250,
         "30": 0.330,
         "STD": 0.375,
@@ -256,7 +260,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Steel pipe dimensions by NPS and schedule (ASME B36.10M data)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Outside diameter, nominal wall thickness, inside diameter and plain-end mass of carbon and alloy "
             "steel pipe from its nominal size (NPS 1/8 to 24, or DN 6 to 600) and its schedule number or weight "

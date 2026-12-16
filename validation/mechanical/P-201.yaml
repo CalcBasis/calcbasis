@@ -22,7 +22,7 @@ cases:
     kind: cross_check
     source: >-
       NPS 6 walls from mechanical/P-101: schedule 40 is 0.280 in = 7.112 mm, the lightest wall that is at least
-      6.8633 mm (schedule 10S at 3.404 mm and the lighter walls are too thin).
+      6.8633 mm (schedule 10 at 3.404 mm is too thin).
     inputs:
       design_pressure: {value: 5, unit: MPa}
       outside_diameter: {value: 168.3, unit: mm}
@@ -35,6 +35,25 @@ cases:
       results:
         minimum_nominal_thickness: {value: 6.8633, unit: mm, rel_tol: 1.0e-4}
         selected_wall_thickness: {value: 7.112, unit: mm, rel_tol: 1.0e-9}
+  - id: P-201-V4
+    title: A low-pressure line for which schedule 10 is enough
+    kind: hand_calculation
+    source: >-
+      t = 1 x 168.3/(2 x (138 + 1 x 0.4)) = 168.3/276.8 = 0.60802 mm; without allowances the nominal wall must
+      be at least 0.60802/0.875 = 0.69488 mm. The lightest NPS 6 wall in the table of mechanical/P-101 is
+      schedule 10, 0.134 in = 3.4036 mm.
+    inputs:
+      design_pressure: {value: 1, unit: MPa}
+      outside_diameter: {value: 168.3, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      quality_factor: 1.0
+      allowances: {value: 0, unit: mm}
+      nominal_size: "6"
+    expect:
+      warnings: [selected_schedule]
+      results:
+        minimum_nominal_thickness: {value: 0.69488, unit: mm, rel_tol: 1.0e-4}
+        selected_wall_thickness: {value: 3.4036, unit: mm, rel_tol: 1.0e-9}
   - id: P-201-V3
     title: US customary units, welded pipe
     kind: hand_calculation

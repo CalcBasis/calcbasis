@@ -114,3 +114,24 @@ def test_every_calculation_has_a_chinese_name() -> None:
 
     stale = sorted(set(NAMES_ZH) - {doc.id for doc in docs})
     assert not stale, f"names_zh.py has ids that do not exist: {stale}"
+
+
+def test_paging_reads_every_match_once() -> None:
+    first = api.search_calculations("", group="bolted-joints", limit=50)
+    total = first["total_matches"]
+    assert total > 50 and first["offset"] == 0 and first["next_offset"] == 50
+    rest = api.search_calculations("", group="bolted-joints", limit=50, offset=first["next_offset"])
+    assert "next_offset" not in rest
+    ids = [c["id"] for c in first["calculations"] + rest["calculations"]]
+    assert len(ids) == total == len(set(ids))
+
+
+def test_organisation_alone_finds_its_standards() -> None:
+    with_number = {c["id"] for c in api.search_calculations("VDI 2230", limit=50)["calculations"]}
+    alone = {c["id"] for c in api.search_calculations("VDI", limit=50)["calculations"]}
+    assert with_number and with_number <= alone
+
+
+def test_strong_matches_leave_out_group_only_hits() -> None:
+    found = api.search_calculations("bolt", limit=5)
+    assert 0 < found["strong_matches"] < found["total_matches"]

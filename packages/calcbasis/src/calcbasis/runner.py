@@ -47,18 +47,22 @@ def _parse_inputs(calc: Calculation, raw_inputs: Mapping[str, Any], ctx: Context
             "inputs must be an object mapping input names to values.",
             hint='Example: {"nominal_diameter": {"value": 12, "unit": "mm"}}',
         )
+    # Every problem with the inputs is collected, so one refused call tells the caller all there is to fix.
+    problems: list[CalcError] = []
     known = [p.name for p in calc.inputs]
     unknown = [name for name in raw_inputs if name not in known]
     if unknown:
         suggestions = {name: difflib.get_close_matches(name, known, n=1) for name in unknown}
-        raise CalcError(
-            errors.UNKNOWN_INPUT,
-            f"{calc.id} has no input named " + ", ".join(f'"{n}"' for n in unknown) + ".",
-            hint="Valid inputs: "
-            + ", ".join(known)
-            + ". "
-            + " ".join(f'Did you mean "{s[0]}" instead of "{n}"?' for n, s in suggestions.items() if s),
-            details={"unknown": unknown, "valid_inputs": known},
+        problems.append(
+            CalcError(
+                errors.UNKNOWN_INPUT,
+                f"{calc.id} has no input named " + ", ".join(f'"{n}"' for n in unknown) + ".",
+                hint="Valid inputs: "
+                + ", ".join(known)
+                + ". "
+                + " ".join(f'Did you mean "{s[0]}" instead of "{n}"?' for n, s in suggestions.items() if s),
+                details={"unknown": unknown, "valid_inputs": known},
+            )
         )
 
     values: dict[str, Any] = {}
@@ -67,24 +71,10 @@ def _parse_inputs(calc: Calculation, raw_inputs: Mapping[str, Any], ctx: Context
     for param in calc.inputs:
         if param.name in raw_inputs and raw_inputs[param.name] is not None:
             raw = raw_inputs[param.name]
-            if param.kind == "choice":
-                if not isinstance(raw, str) or raw not in param.choices:
-                    raise CalcError(
-                        errors.INVALID_VALUE,
-                        f'Input "{param.name}" must be one of: ' + ", ".join(param.choices) + ".",
-                        hint="Pass one of the listed choices as text, in quotes, exactly as written.",
-                        details={"param": param.name, "choices": list(param.choices)},
-                    )
-                values[param.name] = raw
-                echo[param.name] = {"value": raw}
-            elif param.kind == "table":
-                rows = _parse_table(calc, param, raw)
-                values[param.name] = rows
-                echo[param.name] = {"value": rows, "units": {f.name: f.unit for f in param.fields}}
-            else:
-                magnitude, given = units.to_canonical(raw, param.unit, param=param.name)
-                values[param.name] = magnitude
-                echo[param.name] = {"value": magnitude, "unit": param.unit, "given": given}
+            try:
+                _parse_one(calc, param, raw, values, echo)
+            except CalcError as problem:
+                problems.append(problem)
         elif param.default is not None:
             values[param.name] = param.default
             echo[param.name] = {"value": param.default, "default": True}
@@ -101,23 +91,68 @@ def _parse_inputs(calc: Calculation, raw_inputs: Mapping[str, Any], ctx: Context
         else:
             values[param.name] = None
     if missing:
-        raise CalcError(
-            errors.MISSING_INPUT,
-            f"{calc.id} is missing required input(s): " + ", ".join(p.name for p in missing) + ".",
-            hint="Add: "
-            + "; ".join(
-                f'"{p.name}" ({p.description.rstrip(".")}'
-                + (
-                    f', e.g. {{"value": ..., "unit": "{p.unit}"}}'
-                    if p.kind == "quantity" and p.unit != units.DIMENSIONLESS
-                    else ""
-                )
-                + ")"
-                for p in missing
-            ),
-            details={"missing": [p.name for p in missing]},
+        problems.append(
+            CalcError(
+                errors.MISSING_INPUT,
+                f"{calc.id} is missing required input(s): " + ", ".join(p.name for p in missing) + ".",
+                hint="Add: "
+                + "; ".join(
+                    f'"{p.name}" ({p.description.rstrip(".")}'
+                    + (
+                        f', e.g. {{"value": ..., "unit": "{p.unit}"}}'
+                        if p.kind == "quantity" and p.unit != units.DIMENSIONLESS
+                        else ""
+                    )
+                    + ")"
+                    for p in missing
+                ),
+                details={"missing": [p.name for p in missing]},
+            )
         )
+    if len(problems) == 1:
+        raise problems[0]
+    if problems:
+        raise _combined(calc, problems)
     return values, echo
+
+
+def _combined(calc: Calculation, problems: list[CalcError]) -> CalcError:
+    """One error for several input problems. The code is that of the first; details.problems lists them all."""
+    details: dict[str, Any] = {"problems": [p.to_dict() for p in problems]}
+    for problem in problems:  # keep the well-known detail keys (missing, unknown, valid_inputs) at the top
+        for key in ("missing", "unknown", "valid_inputs"):
+            if key in problem.details:
+                details.setdefault(key, problem.details[key])
+    return CalcError(
+        problems[0].code,
+        f"{calc.id}: {len(problems)} problems with the inputs. "
+        + " ".join(f"({i}) {p.message}" for i, p in enumerate(problems, start=1)),
+        hint="Fix all of them before calling again. "
+        + " ".join(f"({i}) {p.hint}" for i, p in enumerate(problems, start=1) if p.hint),
+        details=details,
+    )
+
+
+def _parse_one(calc: Calculation, param: Param, raw: Any, values: dict[str, Any], echo: dict[str, Any]) -> None:
+    """Parse one given input into values and echo."""
+    if param.kind == "choice":
+        if not isinstance(raw, str) or raw not in param.choices:
+            raise CalcError(
+                errors.INVALID_VALUE,
+                f'Input "{param.name}" must be one of: ' + ", ".join(param.choices) + ".",
+                hint="Pass one of the listed choices as text, in quotes, exactly as written.",
+                details={"param": param.name, "choices": list(param.choices)},
+            )
+        values[param.name] = raw
+        echo[param.name] = {"value": raw}
+    elif param.kind == "table":
+        rows = _parse_table(calc, param, raw)
+        values[param.name] = rows
+        echo[param.name] = {"value": rows, "units": {f.name: f.unit for f in param.fields}}
+    else:
+        magnitude, given = units.to_canonical(raw, param.unit, param=param.name)
+        values[param.name] = magnitude
+        echo[param.name] = {"value": magnitude, "unit": param.unit, "given": given}
 
 
 def _parse_table(calc: Calculation, param: Param, raw: Any) -> list[dict[str, float]]:

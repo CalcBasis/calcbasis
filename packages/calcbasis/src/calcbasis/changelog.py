@@ -104,6 +104,16 @@ ENGINE_CHANGES: list[dict[str, Any]] = [
         "calculation its keywords and a Chinese name (name_zh).",
         "pr": 124,
     },
+    {
+        "date": "2026-12-16",
+        "summary": "A refused run_calculation call now reports every problem with the inputs at once (unknown "
+        "names, wrong types or units, missing required inputs) in details.problems, instead of the first only. "
+        "search_calculations can page with offset and next_offset, reports strong_matches (matches in the id, "
+        "the name, a keyword or a standard) next to total_matches, and finds standards by the organisation "
+        "alone (VDI, ASME).",
+        "reason": "A test of the hosted service: groups of more than 50 calculations could not be listed, a "
+        "search for VDI found nothing, and a wrong type hid a missing input.",
+    },
 ]
 
 

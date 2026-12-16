@@ -37,7 +37,7 @@ def _safe(fn: Callable[[], dict[str, Any]]) -> dict[str, Any]:
 
 # Bump when the behaviour of the API changes without any calculation id or version changing, so that
 # the fingerprint below still tells a new build from the one it replaces.
-API_REVISION = 5
+API_REVISION = 6
 
 
 def catalog_fingerprint(registry: Registry | None = None) -> str:
@@ -69,6 +69,7 @@ def search_calculations(
     pack: str | None = None,
     group: str | None = None,
     standard: str | None = None,
+    offset: int = 0,
     registry: Registry | None = None,
 ) -> dict[str, Any]:
     reg = registry or default_registry
@@ -82,7 +83,10 @@ def search_calculations(
                 hint="Leave group out, or use one of the group keys in details.",
                 details={"groups": {key: info.get("name", key) for key, info in groups.items()}},
             )
-        found = reg.search_full(query or "", limit=limit, pack=pack, group=group, standard=standard)
+        found = reg.search_full(
+            query or "", limit=limit, pack=pack, group=group, standard=standard, offset=int(offset or 0)
+        )
+        more = found["next_offset"] is not None
         return {
             "status": "ok",
             "query": query,
@@ -90,13 +94,17 @@ def search_calculations(
             **({"standard": standard} if standard else {}),
             "calculations": found["calculations"],
             "total_matches": found["total_matches"],
+            "strong_matches": found["strong_matches"],
+            "offset": found["offset"],
+            **({"next_offset": found["next_offset"]} if more else {}),
             "matches_by_group": found["matches_by_group"],
             **({"spelling_corrections": found["spelling_corrections"]} if found["spelling_corrections"] else {}),
             "total_available": len(reg.ids()),
             "next_step": "Call describe_calculation with an id before run_calculation."
             + (
-                " Narrow the search with group (see matches_by_group) or standard if the list is long."
-                if found["total_matches"] > limit
+                f" There are more matches: call again with offset {found['next_offset']} for the next page, or "
+                "narrow the search with group (see matches_by_group) or standard."
+                if more
                 else ""
             ),
         }

@@ -84,8 +84,12 @@ def create_server():
             str | None,
             Field(description="Only calculations based on this standard, for example 'ASME B31.3', 'VDI 2230'."),
         ] = None,
+        offset: Annotated[
+            int,
+            Field(description="Skip this many results: pass next_offset of the previous page to read on.", ge=0),
+        ] = 0,
     ) -> CallToolResult:
-        return result(api.search_calculations(query, limit=limit, group=group, standard=standard))
+        return result(api.search_calculations(query, limit=limit, group=group, standard=standard, offset=offset))
 
     @server.tool(
         description=(
