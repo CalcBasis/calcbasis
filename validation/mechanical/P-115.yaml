@@ -1,0 +1,129 @@
+calculation: mechanical/P-115
+cases:
+  - id: P-115-V1
+    title: P250GH flange PN 16 at 200 °C
+    kind: published
+    source: >-
+      Bosch Industriekessel planning guide, Pipework, pressure and temperature ratings in accordance with
+      EN 1092-1:2013-04, group 3E0, PN 16 at 200 °C, 13.3 bar.
+    inputs:
+      material_group: 3e0
+      temperature: {value: 200, unit: degC}
+      pn: "16"
+    expect:
+      no_warnings: true
+      results:
+        rated_pressure: {value: 13.3, unit: bar, rel_tol: 1.0e-9}
+  - id: P-115-V2
+    title: 1.4571 flange PN 40 at 300 °C, confirmed by a second tabulation
+    kind: published
+    source: >-
+      Bosch planning guide, group 15E0, PN 40 at 300 °C, 33.3 bar; SAMSON data sheet T 8000-2, material 1.4571,
+      PN 40 at 300 °C, 33.3 bar.
+    inputs:
+      material_group: 15e0
+      temperature: {value: 300, unit: degC}
+      pn: "40"
+    expect:
+      no_warnings: true
+      results:
+        rated_pressure: {value: 33.3, unit: bar, rel_tol: 1.0e-9}
+  - id: P-115-V3
+    title: Interpolation and lowest adequate PN, carbon steel at 175 °C
+    kind: hand_calculation
+    source: >-
+      Group 3E0, PN 16, 14.0 bar at 150 °C and 13.3 bar at 200 °C. At 175 °C, PS = 14.0 − 0.7·25/50 = 13.65 bar.
+      Design pressure 15 bar, ratio 15/13.65 = 1.0989, above the rating. PN 25 at 175 °C is
+      22.0 − 1.2·0.5 = 21.4 bar, so PN 25 is the lowest adequate.
+    inputs:
+      material_group: 3e0
+      temperature: {value: 175, unit: degC}
+      pn: "16"
+      design_pressure: {value: 15, unit: bar}
+    expect:
+      warnings: [pressure_exceeds_rating]
+      results:
+        rated_pressure: {value: 13.65, unit: bar, rel_tol: 1.0e-9}
+        pressure_ratio: {value: 1.098901, rel_tol: 1.0e-5}
+        lowest_adequate_pn: {value: 25, rel_tol: 1.0e-12}
+  - id: P-115-V4
+    title: 316L flange PN 100 at 250 °C
+    kind: published
+    source: >-
+      Siemens manual 47574-EN, pressure-temperature table for 316L flanges to EN 1092-1, PN 100 at 250 °C, 68 bar.
+    inputs:
+      material_group: 13e0
+      temperature: {value: 250, unit: degC}
+      pn: "100"
+    expect:
+      no_warnings: true
+      results:
+        rated_pressure: {value: 68.0, unit: bar, rel_tol: 1.0e-9}
+  - id: P-115-B1
+    title: Room temperature range ends at 50 °C
+    kind: boundary
+    source: >-
+      The room temperature column applies from −10 °C to 50 °C, so PN 40 in group 3E0 is 40 bar at 50 °C.
+    inputs:
+      material_group: 3e0
+      temperature: {value: 50, unit: degC}
+      pn: "40"
+    expect:
+      no_warnings: true
+      results:
+        rated_pressure: {value: 40.0, unit: bar, rel_tol: 1.0e-9}
+  - id: P-115-B2
+    title: Carbon steel at its last tabulated temperature, 450 °C
+    kind: boundary
+    source: >-
+      Bosch planning guide, group 3E0, PN 16 at 450 °C, 5.2 bar; the creep range is flagged.
+    inputs:
+      material_group: 3e0
+      temperature: {value: 450, unit: degC}
+      pn: "16"
+    expect:
+      warnings: [creep_range]
+      results:
+        rated_pressure: {value: 5.2, unit: bar, rel_tol: 1.0e-9}
+  - id: P-115-B3
+    title: 16Mo3 at 530 °C, nothing tabulated is adequate for 20 bar
+    kind: boundary
+    source: >-
+      Bosch planning guide, group 4E0 at 530 °C, PN 63 14.1 bar, the highest tabulated PN; 20 bar exceeds it.
+    inputs:
+      material_group: 4e0
+      temperature: {value: 530, unit: degC}
+      design_pressure: {value: 20, unit: bar}
+    expect:
+      warnings: [no_pn_adequate]
+  - id: P-115-R1
+    title: Carbon steel above 450 °C is refused
+    kind: reject
+    inputs:
+      material_group: 3e0
+      temperature: {value: 480, unit: degC}
+      pn: "16"
+    expect_error: out_of_scope
+  - id: P-115-R2
+    title: PN 100 is not tabulated for 3E0
+    kind: reject
+    inputs:
+      material_group: 3e0
+      temperature: {value: 100, unit: degC}
+      pn: "100"
+    expect_error: out_of_scope
+  - id: P-115-R3
+    title: Below −10 °C is refused
+    kind: reject
+    inputs:
+      material_group: 15e0
+      temperature: {value: -40, unit: degC}
+      pn: "16"
+    expect_error: out_of_scope
+  - id: P-115-R4
+    title: Neither PN nor design pressure
+    kind: reject
+    inputs:
+      material_group: 12e0
+      temperature: {value: 100, unit: degC}
+    expect_error: missing_input

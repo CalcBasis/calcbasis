@@ -1,0 +1,88 @@
+calculation: mechanical/P-118
+cases:
+  - id: P-118-V1
+    title: NPS 6 long radius 90° elbow
+    kind: published
+    source: >-
+      Texas Flange, 90° long radius elbow dimensions, NPS 6, centre to end 9.00 in; ProjectMaterials, ASME B16.9
+      fittings dimensions, NPS 6, 229 mm (9 in = 228.6 mm, rounded there to 1 mm).
+    inputs:
+      fitting: elbow_90_long_radius
+      nominal_size: "6"
+    expect:
+      no_warnings: true
+      results:
+        centre_to_end: {value: 228.6, unit: mm, rel_tol: 1.0e-9}
+        bend_radius: {value: 228.6, unit: mm, rel_tol: 1.0e-9}
+  - id: P-118-V2
+    title: NPS 4 straight tee
+    kind: published
+    source: >-
+      Texas Flange, straight tee dimensions, NPS 4, centre to end 4.12 in; ProjectMaterials, NPS 4, 105 mm.
+    inputs:
+      fitting: tee
+      nominal_size: "4"
+    expect:
+      no_warnings: true
+      results:
+        centre_to_end: {value: 4.12, unit: inch, rel_tol: 1.0e-9}
+  - id: P-118-V3
+    title: Reducer with NPS 14 large end
+    kind: published
+    source: >-
+      Texas Flange, reducer dimensions, large end NPS 14, length 13.00 in for every small end; ProjectMaterials,
+      14 × 8, 330 mm.
+    inputs:
+      fitting: reducer
+      nominal_size: "14"
+    expect:
+      no_warnings: true
+      results:
+        end_to_end_length: {value: 330.2, unit: mm, rel_tol: 1.0e-9}
+  - id: P-118-V4
+    title: NPS 2 short radius elbow and its bend radius
+    kind: hand_calculation
+    source: >-
+      Tabulated centre to end 2.00 in = 50.8 mm (both tabulations). For a 90° elbow the centreline bend radius
+      equals the centre-to-end dimension, R = 50.8 mm.
+    inputs:
+      fitting: elbow_90_short_radius
+      nominal_size: "2"
+    expect:
+      no_warnings: true
+      results:
+        centre_to_end: {value: 50.8, unit: mm, rel_tol: 1.0e-9}
+        bend_radius: {value: 50.8, unit: mm, rel_tol: 1.0e-9}
+  - id: P-118-B1
+    title: NPS 3/4 45° elbow, the size that changed between editions
+    kind: boundary
+    source: >-
+      Texas Flange, 45° long radius elbow, NPS 3/4, 0.75 in (ProjectMaterials gives the older 11.1 mm, 0.44 in).
+      The difference is flagged.
+    inputs:
+      fitting: elbow_45_long_radius
+      nominal_size: "3/4"
+    expect:
+      warnings: [edition_dependent]
+      results:
+        centre_to_end: {value: 0.75, unit: inch, rel_tol: 1.0e-9}
+  - id: P-118-B2
+    title: Largest size, NPS 24 cap
+    kind: boundary
+    source: >-
+      ProjectMaterials, cap length, NPS 24, 266.7 mm (10.5 in). Last row; the wall limit note always accompanies
+      caps.
+    inputs:
+      fitting: cap
+      nominal_size: "24"
+    expect:
+      warnings: [cap_wall_limit]
+      results:
+        end_to_end_length: {value: 266.7, unit: mm, rel_tol: 1.0e-9}
+  - id: P-118-R1
+    title: Short radius elbows start at NPS 1
+    kind: reject
+    inputs:
+      fitting: elbow_90_short_radius
+      nominal_size: "1/2"
+    expect_error: out_of_scope

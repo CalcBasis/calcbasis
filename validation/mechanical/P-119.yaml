@@ -1,0 +1,86 @@
+calculation: mechanical/P-119
+cases:
+  - id: P-119-V1
+    title: NPS 4 Class 150
+    kind: published
+    source: >-
+      Engineering ToolBox, ASME/ANSI B16.5 Flanges and Bolt Dimensions Class 150 to 2500, and Texas Flange Class
+      150 dimension chart, NPS 4: outside diameter 9 in, 8 bolts of 5/8 in, bolt circle 7.5 in; in millimetres
+      228.6, 15.875 and 190.5.
+    inputs:
+      pressure_class: "150"
+      nominal_size: "4"
+    expect:
+      no_warnings: true
+      results:
+        flange_outside_diameter: {value: 228.6, unit: mm, rel_tol: 1.0e-9}
+        bolt_circle_diameter: {value: 190.5, unit: mm, rel_tol: 1.0e-9}
+        number_of_bolts: {value: 8, rel_tol: 1.0e-12}
+        bolt_diameter: {value: 15.875, unit: mm, rel_tol: 1.0e-9}
+  - id: P-119-V2
+    title: NPS 16 Class 900, the row where two tabulations differ
+    kind: published
+    source: >-
+      Texas Flange Class 900 chart and a third tabulation (Thermometrics flange table), NPS 16: outside diameter
+      27.75 in, 20 bolts of 1-5/8 in, bolt circle 24.25 in (the Engineering ToolBox prints 24.5 in).
+    inputs:
+      pressure_class: "900"
+      nominal_size: "16"
+    expect:
+      no_warnings: true
+      results:
+        flange_outside_diameter: {value: 27.75, unit: inch, rel_tol: 1.0e-9}
+        bolt_circle_diameter: {value: 24.25, unit: inch, rel_tol: 1.0e-9}
+        number_of_bolts: {value: 20, rel_tol: 1.0e-12}
+        bolt_diameter: {value: 1.625, unit: inch, rel_tol: 1.0e-9}
+  - id: P-119-V3
+    title: Bolt hole and pitch, NPS 8 Class 300
+    kind: hand_calculation
+    source: >-
+      Tabulated: 12 bolts of 7/8 in on a 13 in bolt circle. Hole = 0.875 + 0.125 = 1.000 in = 25.4 mm.
+      Pitch = π·13/12 = 3.40339 in = 86.446 mm; pitch over bolt diameter = 3.40339/0.875 = 3.8896.
+    inputs:
+      pressure_class: "300"
+      nominal_size: "8"
+    expect:
+      no_warnings: true
+      results:
+        bolt_hole_diameter: {value: 25.4, unit: mm, rel_tol: 1.0e-9}
+        bolt_pitch: {value: 86.4461, unit: mm, rel_tol: 1.0e-5}
+        pitch_to_bolt_ratio: {value: 3.88959, rel_tol: 1.0e-5}
+  - id: P-119-B1
+    title: Largest size, NPS 24 Class 1500
+    kind: boundary
+    source: >-
+      Last row of the Class 1500 table in both tabulations: outside diameter 46 in, 16 bolts of 3-1/2 in, bolt
+      circle 39 in.
+    inputs:
+      pressure_class: "1500"
+      nominal_size: "24"
+    expect:
+      no_warnings: true
+      results:
+        flange_outside_diameter: {value: 46, unit: inch, rel_tol: 1.0e-9}
+        bolt_circle_diameter: {value: 39, unit: inch, rel_tol: 1.0e-9}
+        number_of_bolts: {value: 16, rel_tol: 1.0e-12}
+        bolt_diameter: {value: 3.5, unit: inch, rel_tol: 1.0e-9}
+  - id: P-119-B2
+    title: NPS 5, a rarely stocked size
+    kind: boundary
+    source: >-
+      Class 150 NPS 5 in both tabulations: outside diameter 10 in, 8 bolts of 3/4 in, bolt circle 8.5 in.
+    inputs:
+      pressure_class: "150"
+      nominal_size: "5"
+    expect:
+      warnings: [uncommon_size]
+      results:
+        flange_outside_diameter: {value: 10, unit: inch, rel_tol: 1.0e-9}
+        bolt_circle_diameter: {value: 8.5, unit: inch, rel_tol: 1.0e-9}
+  - id: P-119-R1
+    title: Class 2500 is not made in NPS 14
+    kind: reject
+    inputs:
+      pressure_class: "2500"
+      nominal_size: "14"
+    expect_error: out_of_scope

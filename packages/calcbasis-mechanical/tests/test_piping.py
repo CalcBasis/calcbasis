@@ -4180,3 +4180,102 @@ def test_pe_pipe_rating_derates_with_temperature_and_fluid():
         )
     )
     assert "pressure_rating" in same
+
+
+def test_p117_valve_ratings_table_shape():
+    from calcbasis_mechanical.piping import p117_valve_ratings as p117
+
+    for material, table in p117.RATINGS_BAR.items():
+        temps = table["temperatures"]
+        assert list(temps) == sorted(set(temps))
+        for cls in p117.CLASSES:
+            values = table[cls]
+            assert len(values) == len(temps), (material, cls)
+            # ratings never rise with temperature
+            assert all(a >= b for a, b in zip(values, values[1:], strict=False)), (material, cls)
+        # classes 300 and above scale with the class number (Class 150 follows its own rule)
+        for i, _ in enumerate(temps):
+            base = table["300"][i] / 300.0
+            for cls in ("600", "900", "1500", "2500", "4500"):
+                # the Class 300 value is rounded to 0.1 bar; that rounding scales with the class
+                slack = 0.05 * float(cls) / 300.0 + 0.06
+                assert table[cls][i] == pytest.approx(base * float(cls), rel=0.006, abs=slack), (material, cls, i)
+    r = _values(
+        api.run_calculation(
+            "mechanical/P-117", {"material": "cf8m", "temperature": "275 degC", "pressure_class": "600"}
+        )
+    )
+    assert r["rated_pressure"] == pytest.approx(64.8)
+
+
+def test_p119_flange_dimensions_table_shape():
+    from calcbasis_mechanical.piping import p119_flange_dimensions as p119
+
+    for cls, rows in p119.FLANGES_IN.items():
+        previous = None
+        for size, (od, count, bolt, circle) in rows.items():
+            assert count % 4 == 0, (cls, size)
+            # the bolt circle leaves room for the nut inside the flange edge
+            assert circle + bolt < od, (cls, size)
+            if previous is not None:
+                # Class 900 NPS 3 is genuinely smaller than NPS 2-1/2, which takes Class 1500 dimensions
+                assert od >= previous[0] or (cls, size) == ("900", "3"), (cls, size)
+                assert circle >= previous[3], (cls, size)
+            previous = (od, count, bolt, circle)
+    # heavier classes are never smaller
+    order = list(p119.FLANGES_IN)
+    for lo, hi in zip(order, order[1:], strict=False):
+        for size, row in p119.FLANGES_IN[hi].items():
+            if size in p119.FLANGES_IN[lo]:
+                assert row[0] >= p119.FLANGES_IN[lo][size][0], (hi, size)
+    r = _values(api.run_calculation("mechanical/P-119", {"pressure_class": "300", "nominal_size": "8"}))
+    assert r["bolt_hole_diameter"] == pytest.approx(25.4)
+    assert r["number_of_bolts"] == 12
+
+
+def test_p115_en_flange_ratings_table_shape():
+    from calcbasis_mechanical.piping import p115_en_flange_ratings as p115
+
+    for group, table in p115.RATINGS_BAR.items():
+        temps = table["temperatures"]
+        pns = [k for k in table if k != "temperatures"]
+        top = pns[-1]
+        for pn in pns:
+            values = table[pn]
+            assert len(values) == len(temps), (group, pn)
+            assert values[0] == float(pn)
+            assert all(a >= b for a, b in zip(values, values[1:], strict=False)), (group, pn)
+            # every PN row is the top row scaled by PN; the tabulation rounds down to 0.1 bar
+            scale = float(pn) / float(top)
+            for i, x in enumerate(values):
+                expected = table[top][i] * scale
+                assert expected - 0.1 - 0.1 * scale - 1e-9 <= x <= expected + 0.05 + 1e-9, (group, pn, temps[i])
+    r = _values(
+        api.run_calculation("mechanical/P-115", {"material_group": "3e0", "temperature": "175 degC", "pn": "16"})
+    )
+    assert r["rated_pressure"] == pytest.approx(13.65)
+
+
+def test_p118_buttweld_fittings_table_shape():
+    from calcbasis_mechanical.piping import p118_buttweld_fittings as p118
+
+    nominal = [0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 24]
+    assert len(nominal) == len(p118.SIZES)
+    for fitting, row in p118.DIMENSIONS_IN.items():
+        assert len(row) == len(p118.SIZES), fitting
+        values = [x for x in row if x is not None]
+        assert values == sorted(values), fitting
+    for i, nps in enumerate(nominal):
+        long_radius = p118.DIMENSIONS_IN["elbow_90_long_radius"][i]
+        short_radius = p118.DIMENSIONS_IN["elbow_90_short_radius"][i]
+        if nps >= 1:
+            # long radius is 1.5 × NPS and short radius 1 × NPS, to the two decimals of the tables
+            assert long_radius == pytest.approx(1.5 * nps, abs=0.006)
+            assert short_radius == pytest.approx(nps, abs=0.006)
+        if nps >= 4:
+            # from NPS 4 up the 45° elbow is 5/8 of the nominal size
+            b = p118.DIMENSIONS_IN["elbow_45_long_radius"][i]
+            assert b == pytest.approx(0.625 * nps, abs=0.006)
+    r = _values(api.run_calculation("mechanical/P-118", {"fitting": "reducer", "nominal_size": "14"}))
+    assert r["end_to_end_length"] == pytest.approx(330.2)
+    assert "centre_to_end" not in r
