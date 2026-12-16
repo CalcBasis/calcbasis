@@ -1,6 +1,6 @@
 """Check a CalcBasis MCP endpoint with the official MCP Python SDK client.
 
-    uv run python scripts/official_client_check.py https://staging-mcp.calcbasis.com/mcp
+    uv run python scripts/official_client_check.py https://mcp.calcbasis.com/mcp
 
 The smoke test (mcp_smoke.mjs) speaks JSON-RPC by hand. This connects the way a real Python agent
 does, reads the longest answers the server gives (every calculation in one list), and then reports

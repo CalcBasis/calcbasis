@@ -8,6 +8,8 @@
  * Talks plain JSON-RPC over Streamable HTTP, so it has no dependencies.
  */
 const base = (process.argv[2] ?? "http://127.0.0.1:8787").replace(/\/$/, "");
+// Set by the deployment workflow, so that its own checks do not use up a daily allowance (limits.ts).
+const selfTest = process.env.CALCBASIS_SELFTEST_KEY ? { "x-calcbasis-selftest": process.env.CALCBASIS_SELFTEST_KEY } : {};
 const mock = process.argv.includes("--mock");
 let nextId = 1;
 
@@ -18,6 +20,7 @@ async function rpc(method, params) {
 			"content-type": "application/json",
 			accept: "application/json, text/event-stream",
 			"mcp-protocol-version": "2025-06-18",
+			...selfTest,
 		},
 		body: JSON.stringify({ jsonrpc: "2.0", id: nextId++, method, params }),
 	});

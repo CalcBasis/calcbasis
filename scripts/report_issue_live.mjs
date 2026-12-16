@@ -4,9 +4,11 @@
  * gateway can create issues with its GitHub credentials. Run by the Deploy workflow when
  * "file_test_report" is ticked. Close the resulting issue afterwards.
  *
- *   node scripts/report_issue_live.mjs https://staging-mcp.calcbasis.com
+ *   node scripts/report_issue_live.mjs https://mcp.calcbasis.com
  */
 const base = (process.argv[2] ?? "").replace(/\/$/, "");
+// Set by the deployment workflow, so that its own checks do not use up a daily allowance (limits.ts).
+const selfTest = process.env.CALCBASIS_SELFTEST_KEY ? { "x-calcbasis-selftest": process.env.CALCBASIS_SELFTEST_KEY } : {};
 if (!base) throw new Error("usage: report_issue_live.mjs <gateway url>");
 
 const response = await fetch(`${base}/mcp`, {
@@ -15,6 +17,7 @@ const response = await fetch(`${base}/mcp`, {
 		"content-type": "application/json",
 		accept: "application/json, text/event-stream",
 		"mcp-protocol-version": "2025-06-18",
+		...selfTest,
 	},
 	body: JSON.stringify({
 		jsonrpc: "2.0",

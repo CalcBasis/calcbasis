@@ -1,19 +1,17 @@
 name: Probe
 
-# Measure a deployed endpoint without deploying: first request (a cold start if the Workers were idle),
+# Measure the hosted service (https://mcp.calcbasis.com) without deploying: first request (a cold start if the Workers were idle),
 # sequential and simultaneous calls, and the MCP smoke test. Run it by hand:
 # Actions -> Probe -> Run workflow.
 on:
   workflow_dispatch:
-    inputs:
-      environment:
-        description: Which endpoint to measure
-        type: choice
-        options: [staging, production]
-        default: staging
 
 permissions:
   contents: read
+
+# This run comes from one address and uses about 70 of its 100 calculations for the day.
+env:
+  URL: https://mcp.calcbasis.com
 
 jobs:
   probe:
@@ -26,11 +24,9 @@ jobs:
           node-version: 22
       - name: Latency and smoke test
         env:
-          TARGET: ${{ inputs.environment }}
-          # Both deployments carry the closed-tier pack; the smoke test checks for it.
+          # The deployment carries the closed-tier pack; the smoke test checks for it.
           WITH_CLOSED_PACK: "1"
         run: |
-          if [ "$TARGET" = "production" ]; then URL=https://mcp.calcbasis.com; else URL=https://staging-mcp.calcbasis.com; fi
           set -o pipefail
           node scripts/measure.mjs "$URL" | tee -a "$GITHUB_STEP_SUMMARY"
           node scripts/mcp_smoke.mjs "$URL"
@@ -40,10 +36,7 @@ jobs:
           enable-cache: true
       - name: Official MCP Python client, and plain HTTP clients by User-Agent
         if: always()
-        env:
-          TARGET: ${{ inputs.environment }}
         run: |
-          if [ "$TARGET" = "production" ]; then URL=https://mcp.calcbasis.com; else URL=https://staging-mcp.calcbasis.com; fi
           uv sync --locked
           set -o pipefail
           uv run python scripts/official_client_check.py "$URL/mcp" | tee -a "$GITHUB_STEP_SUMMARY"
