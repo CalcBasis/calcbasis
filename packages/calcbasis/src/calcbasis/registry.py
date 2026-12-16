@@ -145,13 +145,15 @@ class Registry:
         pack: str | None = None,
         group: str | None = None,
         standard: str | None = None,
+        offset: int = 0,
     ) -> list[dict[str, Any]]:
         """Ranked search; see :mod:`calcbasis.search`. Empty query lists everything.
 
         Runnable calculations and hosted-only entries are returned. Planned entries appear in the
         generated catalog files, not here.
         """
-        return self.search_full(query, limit=limit, pack=pack, group=group, standard=standard)["calculations"]
+        found = self.search_full(query, limit=limit, pack=pack, group=group, standard=standard, offset=offset)
+        return found["calculations"]
 
     def search_full(
         self,
@@ -160,9 +162,10 @@ class Registry:
         pack: str | None = None,
         group: str | None = None,
         standard: str | None = None,
+        offset: int = 0,
     ) -> dict[str, Any]:
-        """Like :meth:`search`, with totals, matches per group and spelling corrections."""
-        return self.index().search(query, limit=limit, pack=pack, group=group, standard=standard)
+        """Like :meth:`search`, with totals, matches per group, paging and spelling corrections."""
+        return self.index().search(query, limit=limit, pack=pack, group=group, standard=standard, offset=offset)
 
 
 default_registry = Registry()

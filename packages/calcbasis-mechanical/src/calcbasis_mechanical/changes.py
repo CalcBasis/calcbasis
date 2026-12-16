@@ -623,6 +623,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-101": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 47},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "Schedule 10 added for NPS 1/8 to 12 (it was only listed from NPS 14).",
+            "reason": "A test of the hosted service found that the thin-wall schedule was missing for the "
+            "common sizes, so wall selection jumped to schedule 40.",
+            "effect_on_results": "Existing size and schedule combinations are unchanged. Schedule 10 for NPS "
+            "1/8 to 12 is no longer refused.",
+        },
     ],
     "mechanical/P-102": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 47},
@@ -707,6 +717,17 @@ CATALOG_CHANGES = {
             "summary": "The reason given for the default W = 1 now says that the weld strength reduction starts "
             "at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged.",
             "pr": 120,
+        },
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "Schedule selection can now name schedule 10 for NPS 1/8 to 12, and the selection "
+            "warning says that the table leaves out schedule 5 and walls without a schedule number.",
+            "reason": "A test of the hosted service: for NPS 6 with a small required thickness the warning "
+            "named schedule 40 as the lightest tabulated wall although the standard has thinner walls.",
+            "effect_on_results": "selected_wall_thickness is lower where schedule 10 is thick enough. The "
+            "required thicknesses are unchanged.",
         },
     ],
     "mechanical/P-202": [
@@ -804,6 +825,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-502": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 57},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-16",
+            "kind": "change",
+            "summary": "New output peak_pressure_rapid_closure (operating pressure plus the full Joukowsky "
+            "surge) and a warning when peak_pressure uses the reduced slow-closure estimate.",
+            "reason": "A test of the hosted service: for a slow closure peak_pressure could be read as the "
+            "full Joukowsky peak.",
+            "effect_on_results": "Existing outputs are unchanged. One output and, for slow closure with an "
+            "operating pressure, one warning are added.",
+        },
     ],
     "mechanical/P-601": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 58},

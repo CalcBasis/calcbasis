@@ -89,7 +89,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/B-800`](#mechanicalb-800) | Flange stresses and rigidity (ASME VIII-1 Appendix 2) | `cloud` | hosted | — | — |
 | [`mechanical/B-801`](#mechanicalb-801) | Assembly bolt stress for a gasketed flange joint (after ASME PCC-1 Appendix O) | `cloud` | hosted | — | — |
 | [`mechanical/B-950`](#mechanicalb-950) | Column base plate under axial load and moment: anchor tension and bearing (AISC Design Guide 1) | `cloud` | hosted | — | — |
-| [`mechanical/P-101`](#mechanicalp-101) | Steel pipe dimensions by NPS and schedule (ASME B36.10M data) | `open` | available | 1.0.0 | 5 |
+| [`mechanical/P-101`](#mechanicalp-101) | Steel pipe dimensions by NPS and schedule (ASME B36.10M data) | `open` | available | 1.1.0 | 6 |
 | [`mechanical/P-102`](#mechanicalp-102) | Stainless steel pipe dimensions by NPS and schedule (ASME B36.19M data) | `open` | available | 1.0.0 | 4 |
 | [`mechanical/P-103`](#mechanicalp-103) | European steel tube dimensions by DN (EN 10220 data) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/P-104`](#mechanicalp-104) | Chinese steel pipe dimensions by outside diameter (GB/T 17395 series) | `open` | available | 1.0.0 | 5 |
@@ -114,7 +114,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/P-126`](#mechanicalp-126) | ASME B31.3 factors E, W and Y | `open` | available | 1.1.0 | 7 |
 | [`mechanical/P-127`](#mechanicalp-127) | Insulation thermal conductivity against temperature | `open` | available | 1.0.0 | 7 |
 | [`mechanical/P-128`](#mechanicalp-128) | Fitting and valve resistance data (Crane L/D, 2-K, 3-K) | `open` | available | 1.0.0 | 4 |
-| [`mechanical/P-201`](#mechanicalp-201) | ASME B31.3 straight pipe wall thickness for internal pressure | `open` | available | 1.0.0 | 6 |
+| [`mechanical/P-201`](#mechanicalp-201) | ASME B31.3 straight pipe wall thickness for internal pressure | `open` | available | 1.1.0 | 7 |
 | [`mechanical/P-202`](#mechanicalp-202) | ASME B31.3 maximum allowable pressure of a pipe | `open` | available | 1.0.0 | 4 |
 | [`mechanical/P-203`](#mechanicalp-203) | ASME B31.1 straight pipe wall thickness for internal pressure | `open` | available | 1.0.0 | 6 |
 | [`mechanical/P-204`](#mechanicalp-204) | ASME B31.4 liquid pipeline wall thickness and design pressure | `open` | available | 1.0.0 | 6 |
@@ -224,7 +224,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/P-430`](#mechanicalp-430) | Erosional velocity (API RP 14E) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/P-431`](#mechanicalp-431) | Slug flow force on a bend | `open` | available | 1.0.0 | 4 |
 | [`mechanical/P-501`](#mechanicalp-501) | Pressure wave speed in a liquid-filled pipe | `open` | available | 1.0.0 | 5 |
-| [`mechanical/P-502`](#mechanicalp-502) | Joukowsky surge pressure and pipe period | `open` | available | 1.0.0 | 5 |
+| [`mechanical/P-502`](#mechanicalp-502) | Joukowsky surge pressure and pipe period | `open` | available | 1.1.0 | 5 |
 | [`mechanical/P-503`](#mechanicalp-503) | Surge pressure for slow valve closure (Michaud, Allievi) | `open` | available | 1.0.0 | 4 |
 | [`mechanical/P-504`](#mechanicalp-504) | Valve closure time to limit surge pressure | `open` | available | 1.0.0 | 4 |
 | [`mechanical/P-505`](#mechanicalp-505) | Unbalanced force on a pipe leg from a surge wave | `open` | available | 1.0.0 | 4 |
@@ -4260,7 +4260,7 @@ Related: `mechanical/B-34`, `mechanical/B-400`, `mechanical/B-22`
 
 **Steel pipe dimensions by NPS and schedule (ASME B36.10M data)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Outside diameter, nominal wall thickness, inside diameter and plain-end mass of carbon and alloy steel pipe from its nominal size (NPS 1/8 to 24, or DN 6 to 600) and its schedule number or weight class (STD, XS, XXS, schedules 10 to 160). The dimensions are the inch values of ASME B36.10M converted exactly to millimetres. Stainless schedules 5S to 80S are in mechanical/P-102.
 
@@ -4306,14 +4306,15 @@ When to use: Use this to turn a nominal size and schedule (NPS 4 schedule 40, DN
 
 **Methods and sources**
 
-- ASME B36.10M, Welded and Seamless Wrought Steel Pipe (ASME). Status: method_cited. Outside diameters and wall thicknesses per size and schedule, entered as data in inches. No text or complete table is reproduced. The values were entered from the dimensions in general use and compared with the tables of the Wikipedia article 'Nominal Pipe Size', which cites the 2015 edition. They agree, except that the article keeps older truncated values for some walls (0.437 in where this table has 0.438 in, a difference of 0.001 in); XXS for NPS 10 and 12 is not in the article. Not checked against the current edition itself.
+- ASME B36.10M, Welded and Seamless Wrought Steel Pipe (ASME). Status: method_cited. Outside diameters and wall thicknesses per size and schedule, entered as data in inches. No text or complete table is reproduced. The values were entered from the dimensions in general use and compared with the tables of the Wikipedia article 'Nominal Pipe Size', which cites the 2015 edition. They agree, except that the article keeps older truncated values for some walls (0.437 in where this table has 0.438 in, a difference of 0.001 in); XXS for NPS 10 and 12 is not in the article. Schedule 10 for NPS 1/8 to 12 was added from the same article. The standard also lists schedule 5 and many walls without a schedule number; those are not in this table. Not checked against the current edition itself.
 
-**Verification**: 5 cases (1 boundary, 1 hand_calculation, 2 published, 1 reject), in [`validation/mechanical/P-101.yaml`](validation/mechanical/P-101.yaml).
+**Verification**: 6 cases (1 boundary, 1 hand_calculation, 3 published, 1 reject), in [`validation/mechanical/P-101.yaml`](validation/mechanical/P-101.yaml).
 
 Related: `mechanical/P-102`, `mechanical/P-105`
 
 **History**
 
+- 2026-12-16 · 1.1.0 · change · Schedule 10 added for NPS 1/8 to 12 (it was only listed from NPS 14).
 - 2026-12-15 · 1.0.0 · added · First release. ([#47](https://github.com/CalcBasis/calcbasis/pull/47))
 
 ## mechanical/P-102
@@ -5733,9 +5734,9 @@ Related: `mechanical/P-309`, `mechanical/P-310`, `mechanical/P-320`
 
 **ASME B31.3 straight pipe wall thickness for internal pressure**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
-Wall thickness of straight pipe under internal pressure by ASME B31.3 para. 304.1.2: the pressure design thickness t = P·D/(2·(S·E·W + P·Y)), the minimum required thickness with corrosion and other allowances, and the nominal thickness to order once the mill under-tolerance is allowed for. Given the NPS size, the lightest tabulated schedule that is thick enough is named.
+Wall thickness of straight pipe under internal pressure by ASME B31.3 para. 304.1.2: the pressure design thickness t = P·D/(2·(S·E·W + P·Y)), the minimum required thickness with corrosion and other allowances, and the nominal thickness to order once the mill under-tolerance is allowed for. Given the NPS size, the lightest schedule in the table of mechanical/P-101 that is thick enough is named.
 
 When to use: Use this to size the wall of straight process pipe for internal pressure to ASME B31.3. Give the design pressure, outside diameter, allowable stress at design temperature, quality factor and the sum of corrosion, erosion and thread or groove allowances. Give nominal_size as well to have the lightest schedule that is thick enough picked from the pipe table. It does not cover external pressure, and it refuses walls of D/6 or more.
 
@@ -5760,7 +5761,7 @@ When to use: Use this to size the wall of straight process pipe for internal pre
 | `minimum_required_thickness` | mm | Minimum required thickness including allowances. |
 | `minimum_nominal_thickness` | mm | Smallest nominal wall to order, t_m/(1 − u). |
 | `pressure_design_thickness` | mm | Pressure design thickness. |
-| `selected_wall_thickness` | mm | Nominal wall of the lightest tabulated schedule that is thick enough (when nominal_size is given). |
+| `selected_wall_thickness` | mm | Nominal wall of the lightest schedule in the table of mechanical/P-101 that is thick enough (when nominal_size is given). |
 
 **Formulas**
 
@@ -5784,12 +5785,13 @@ When to use: Use this to size the wall of straight process pipe for internal pre
 
 - ASME B31.3, Process Piping, para. 304.1.1 and 304.1.2, straight pipe under internal pressure. Status: method_cited. t = P·D/(2·(S·E·W + P·Y)), t_m = t + c, for t < D/6; for t ≥ D/6 or P/(S·E) > 0.385 the code asks for special consideration. Equation restated from general knowledge of the code, not read against the current edition.
 
-**Verification**: 6 cases (1 boundary, 1 cross_check, 2 hand_calculation, 2 reject), in [`validation/mechanical/P-201.yaml`](validation/mechanical/P-201.yaml).
+**Verification**: 7 cases (1 boundary, 1 cross_check, 3 hand_calculation, 2 reject), in [`validation/mechanical/P-201.yaml`](validation/mechanical/P-201.yaml).
 
 Related: `mechanical/P-202`, `mechanical/P-126`, `mechanical/P-101`, `mechanical/P-211`
 
 **History**
 
+- 2026-12-16 · 1.1.0 · change · Schedule selection can now name schedule 10 for NPS 1/8 to 12, and the selection warning says that the table leaves out schedule 5 and walls without a schedule number.
 - 2026-12-15 · 1.0.0 · maintenance · The reason given for the default W = 1 now says that the weld strength reduction starts at 427 °C for Cr-Mo and 510 °C for austenitic stainless steel; results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
 - 2026-12-15 · 1.0.0 · added · First release. ([#53](https://github.com/CalcBasis/calcbasis/pull/53))
 
@@ -12641,7 +12643,7 @@ Related: `mechanical/P-502`, `mechanical/P-122`
 
 **Joukowsky surge pressure and pipe period**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Pressure rise from a sudden change of liquid velocity (water hammer) by the Joukowsky equation, Δp = ρ·a·Δv, with the pipe period 2·L/a that separates rapid from slow valve closure and a rough reduced estimate for slow closure.
 
@@ -12666,7 +12668,8 @@ When to use: Use this for a first estimate of the pressure rise when a valve clo
 | `surge_head` | m | The same as head of the liquid. |
 | `pipe_period` | s | Time for the wave to travel to the reflection point and back, 2·L/a. |
 | `slow_closure_surge_pressure` | kPa | Rough estimate of the pressure change when the closure time exceeds the pipe period. |
-| `peak_pressure` | kPa | Operating pressure plus the surge that applies. |
+| `peak_pressure` | kPa | Operating pressure plus the surge that applies: the full Joukowsky surge for a closure within the pipe period (or when no closure time is given), otherwise the reduced slow-closure estimate. |
+| `peak_pressure_rapid_closure` | kPa | Operating pressure plus the full Joukowsky surge, whatever the closure time: the upper bound without column separation. |
 | `closure_time_ratio` | — | Closure time over pipe period. |
 
 **Formulas**
@@ -12697,6 +12700,7 @@ Related: `mechanical/P-501`, `mechanical/P-302`
 
 **History**
 
+- 2026-12-16 · 1.1.0 · change · New output peak_pressure_rapid_closure (operating pressure plus the full Joukowsky surge) and a warning when peak_pressure uses the reduced slow-closure estimate.
 - 2026-12-15 · 1.0.0 · added · First release. ([#57](https://github.com/CalcBasis/calcbasis/pull/57))
 
 ## mechanical/P-503

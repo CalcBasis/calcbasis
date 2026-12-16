@@ -31,6 +31,7 @@ cases:
     kind: hand_calculation
     source: >-
       T_r = 2 x 600/1200 = 1 s. Closure in 5 s: estimate 2400 x 1/5 = 480 kPa; peak = 600 + 480 = 1080 kPa.
+      With the full Joukowsky surge the peak would be 600 + 2400 = 3000 kPa.
     inputs:
       density: {value: 1000, unit: kg/m**3}
       wave_speed: {value: 1200, unit: m/s}
@@ -39,11 +40,12 @@ cases:
       closure_time: {value: 5, unit: s}
       operating_pressure: {value: 600, unit: kPa}
     expect:
-      warnings: [slow_closure_estimate]
+      warnings: [slow_closure_estimate, peak_uses_slow_closure_estimate]
       results:
         pipe_period: {value: 1.0, unit: s, rel_tol: 1.0e-12}
         slow_closure_surge_pressure: {value: 480, unit: kPa, rel_tol: 1.0e-12}
         peak_pressure: {value: 1080, unit: kPa, rel_tol: 1.0e-12}
+        peak_pressure_rapid_closure: {value: 3000, unit: kPa, rel_tol: 1.0e-12}
   - id: P-502-B1
     title: Closure exactly at the pipe period is still rapid
     kind: boundary

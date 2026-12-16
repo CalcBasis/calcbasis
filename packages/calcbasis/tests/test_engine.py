@@ -318,3 +318,18 @@ def test_a_real_calculation_takes_the_place_of_its_planned_entry(reg):
     reg.register(released)
     assert reg.planned() == [] and "test/later" in reg.ids()
     assert api.describe_calculation("test/later", registry=reg)["status"] == "ok"
+
+
+def test_all_input_problems_are_reported_at_once(reg):
+    # a wrong type, a misspelt name and a missing required input in one call
+    with pytest.raises(CalcError) as exc:
+        run("test/rect", {"width": [1, 2], "heigth": "5 mm"}, registry=reg)
+    err = exc.value
+    codes = [p["code"] for p in err.details["problems"]]
+    assert codes == ["unknown_input", "invalid_value", "missing_input"]
+    assert err.code == "unknown_input" and "3 problems" in err.message
+    assert err.details["missing"] == ["height"] and err.details["unknown"] == ["heigth"]
+    # a single problem keeps its own error, unchanged
+    with pytest.raises(CalcError) as exc:
+        run("test/rect", {"width": [1, 2], "height": "5 mm"}, registry=reg)
+    assert "problems" not in exc.value.details

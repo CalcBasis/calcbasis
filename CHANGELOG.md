@@ -16,11 +16,15 @@ A calculation's version changes whenever a result or the accepted input range ca
 
 ## 2026-12-16
 
+- **Engine** · A refused run_calculation call now reports every problem with the inputs at once (unknown names, wrong types or units, missing required inputs) in details.problems, instead of the first only. search_calculations can page with offset and next_offset, reports strong_matches (matches in the id, the name, a keyword or a standard) next to total_matches, and finds standards by the organisation alone (VDI, ASME). Reason: A test of the hosted service: groups of more than 50 calculations could not be listed, a search for VDI found nothing, and a wrong type hid a missing input.
+- `mechanical/P-101` 1.1.0 · change · Schedule 10 added for NPS 1/8 to 12 (it was only listed from NPS 14). Reason: A test of the hosted service found that the thin-wall schedule was missing for the common sizes, so wall selection jumped to schedule 40. Effect on results: Existing size and schedule combinations are unchanged. Schedule 10 for NPS 1/8 to 12 is no longer refused.
 - `mechanical/P-115` 1.0.0 · added · First release. ([#144](https://github.com/CalcBasis/calcbasis/pull/144))
 - `mechanical/P-118` 1.0.0 · added · First release. ([#144](https://github.com/CalcBasis/calcbasis/pull/144))
+- `mechanical/P-201` 1.1.0 · change · Schedule selection can now name schedule 10 for NPS 1/8 to 12, and the selection warning says that the table leaves out schedule 5 and walls without a schedule number. Reason: A test of the hosted service: for NPS 6 with a small required thickness the warning named schedule 40 as the lightest tabulated wall although the standard has thinner walls. Effect on results: selected_wall_thickness is lower where schedule 10 is thick enough. The required thicknesses are unchanged.
 - `mechanical/P-210` 1.0.0 · added · First release. ([#153](https://github.com/CalcBasis/calcbasis/pull/153))
 - `mechanical/P-216` 1.0.0 · added · First release.
 - `mechanical/P-237` 1.0.0 · added · First release.
+- `mechanical/P-502` 1.1.0 · change · New output peak_pressure_rapid_closure (operating pressure plus the full Joukowsky surge) and a warning when peak_pressure uses the reduced slow-closure estimate. Reason: A test of the hosted service: for a slow closure peak_pressure could be read as the full Joukowsky peak. Effect on results: Existing outputs are unchanged. One output and, for slow closure with an operating pressure, one warning are added.
 - `mechanical/P-509` 1.0.0 · added · First release.
 - `mechanical/P-625` 1.0.0 · added · First release.
 - `mechanical/P-710` 1.0.0 · added · First release.

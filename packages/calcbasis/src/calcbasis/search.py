@@ -42,6 +42,8 @@ W_CODE_WEAK = 2.0
 Q_EXACT = 1.0
 Q_SYNONYM = 0.85
 Q_PREFIX = 0.7
+# A hit in these fields alone is a weak match: it is counted in total_matches, not in strong_matches.
+_WEAK_FIELDS = ("group:", "summary:")
 
 # Organisation prefixes that may be left out of a designation: "EN 1993-1-8" also matches "1993-1-8".
 _ORG_PREFIXES = frozenset(
@@ -99,6 +101,7 @@ class Tokens:
     codes: set[str] = field(default_factory=set)  # normalised designations
     code_groups: list[tuple[str, set[str]]] = field(default_factory=list)  # (as written, its keys)
     cjk: str = ""  # Chinese text, runs joined by a space
+    orgs: set[str] = field(default_factory=set)  # organisation prefixes of designations: "vdi" of "VDI 2230"
 
 
 def tokenize(text: str) -> Tokens:
@@ -117,6 +120,9 @@ def tokenize(text: str) -> Tokens:
             keys = code_keys(token)
             out.codes |= keys
             out.code_groups.append((token, keys))
+            prefix = re.match(r"^([a-z]+)[./\-_]?\d", token)
+            if prefix and prefix.group(1) in _ORG_PREFIXES:
+                out.orgs.add(prefix.group(1))
         for part in _SEP.split(token):
             if part and part.isalpha():
                 out.words.append(stem(part))
@@ -186,6 +192,8 @@ def _field(name: str, weight: float, texts: Iterable[str]) -> _Field:
     for text in texts:
         toks = tokenize(text)
         words += toks.words
+        # In a document "VDI 2230" is one designation; the organisation alone ("VDI") must find it too.
+        words += sorted(toks.orgs - set(toks.words))
         if toks.cjk:
             cjk.append(toks.cjk)
     joined = " ".join(cjk)
@@ -406,6 +414,7 @@ class SearchIndex:
         pack: str | None = None,
         group: str | None = None,
         standard: str | None = None,
+        offset: int = 0,
     ) -> dict[str, Any]:
         docs = [d for d in self.documents if not pack or d.id.split("/", 1)[0] == pack]
         if group:
@@ -419,10 +428,11 @@ class SearchIndex:
         units, corrections = self.parse(query or "")
         if not units and not exact:
             ranked = [(0.0, d, []) for d in sorted(docs, key=lambda d: d.id)]
-            return self._result(ranked, limit, corrections, units)
+            return self._result(ranked, limit, corrections, units, offset)
         idf_bigram = self._bigram_idf()
         n = max(1, len(self.documents))
         scored: list[tuple[float, Document, list[str]]] = []
+        strong = 0  # matches of every query term in the id, the standard, the name or a keyword
         hits_per_unit: list[dict[str, tuple[float, str]]] = []
         for unit in units:
             hits = {}
@@ -451,9 +461,11 @@ class SearchIndex:
             if counted:
                 coverage = min(1.0, matched / len(counted))
                 total *= 0.4 + 0.6 * coverage**2
+            if (not counted or matched == len(counted)) and not any(r.startswith(_WEAK_FIELDS) for r in reasons):
+                strong += 1
             scored.append((total, doc, reasons))
         scored.sort(key=lambda item: (-round(item[0], 9), item[1].id))
-        return self._result(scored, limit, corrections, units)
+        return self._result(scored, limit, corrections, units, offset, strong)
 
     def _bigram_idf(self) -> dict[str, float]:
         cached = getattr(self, "_idf_cache", None)
@@ -494,9 +506,12 @@ class SearchIndex:
         limit: int,
         corrections: list[dict[str, str]],
         units: list[_Unit],
+        offset: int = 0,
+        strong: int | None = None,
     ) -> dict[str, Any]:
         limit = max(1, limit)
-        top = scored[:limit]
+        offset = max(0, offset)
+        top = scored[offset : offset + limit]
         shown = {doc.id for _, doc, _ in top}
         matched_ids = [doc.id for _, doc, _ in scored]
         rank = {calc_id: i for i, calc_id in enumerate(matched_ids)}
@@ -519,6 +534,9 @@ class SearchIndex:
         return {
             "calculations": items,
             "total_matches": len(scored),
+            "strong_matches": len(scored) if strong is None else strong,
+            "offset": offset,
+            "next_offset": offset + len(top) if offset + len(top) < len(scored) else None,
             "matches_by_group": dict(sorted(groups.items(), key=lambda kv: (-kv[1], kv[0]))),
             "spelling_corrections": corrections,
         }

@@ -10158,7 +10158,7 @@
       "outputs": [
         {
           "name": "lowest_pressure",
-          "description": "Lowest gauge pressure at a node without fixed head; the list of all nodes is in the node_heads note.",
+          "description": "Lowest gauge pressure at a node without fixed head; all nodes are listed in the warnings entry node_heads.",
           "unit": "kPa",
           "symbol": "p_min",
           "symbol_latex": "p_{\\min}"
@@ -10175,7 +10175,7 @@
         },
         {
           "name": "highest_velocity",
-          "description": "Highest velocity in any pipe; the list of all pipes is in the pipe_flows note.",
+          "description": "Highest velocity in any pipe; all pipes are listed in the warnings entry pipe_flows.",
           "unit": "m/s",
           "symbol": "v_max",
           "symbol_latex": "v_{\\max}"
@@ -10309,7 +10309,7 @@
       "group": "liquid-flow",
       "slug": "p-323-pipe-network-analysis",
       "guidance": "Use this when pipes form loops or several sources feed one system, as in ring mains, cooling water and fire water networks: it finds the flow in every pipe and the pressure at every node. For pipes simply in series or in parallel, mechanical/P-321 is enough. It is part of the hosted service.",
-      "updated": "2026-12-15T23:55:27+00:00",
+      "updated": "2026-12-16T14:47:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -11018,7 +11018,7 @@
     {
       "id": "mechanical/P-508",
       "name": "Water hammer transient by the method of characteristics (valve closure, column separation)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Time-domain simulation of the pressure transient in a pipeline fed from a reservoir when the valve at its downstream end closes: method of characteristics with pipe friction, a closure law τ = (1 − t/t_c)^m, and vapour cavities where the head falls to the vapour head (column separation). Returns the highest and lowest head at the valve and along the pipe, when and where they occur, the cavity volume, and the Joukowsky value for comparison.",
@@ -11166,7 +11166,7 @@
         },
         {
           "name": "vapour_head",
-          "description": "Gauge head at which vapour forms, vapour pressure minus atmospheric pressure as a height of the liquid: about −10.1 m for water at 20 °C at sea level. Give it to model column separation; without it the head may fall without limit.",
+          "description": "Gauge head at which vapour forms, vapour pressure minus atmospheric pressure as a height of the liquid. The head in the pipe cannot fall below it: where it would, a vapour cavity opens (column separation). Give your own value for a liquid other than cold water, a warm liquid or a site well above sea level.",
           "kind": "quantity",
           "required": false,
           "symbol": "H_v",
@@ -11175,6 +11175,11 @@
             "hard_min": -11.0,
             "hard_min_exclusive": false,
             "hard_max": 0.0,
+            "unit": "m"
+          },
+          "default": {
+            "value": -10.1,
+            "reason": "water at about 20 °C at sea level: (2.3 kPa − 101.3 kPa)/(ρ·g)",
             "unit": "m"
           },
           "symbol_latex": "H_{v}"
@@ -11403,12 +11408,12 @@
         "mechanical/P-303"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 7,
         "by_kind": {
-          "boundary": 1,
+          "boundary": 2,
           "cross_check": 2,
           "hand_calculation": 1,
           "reject": 2
@@ -11432,8 +11437,24 @@
       "group": "surge",
       "slug": "p-508-water-hammer-characteristics",
       "guidance": "Use this when the hand formulas are not enough: closure times near the pipe period, a valve that cuts the flow late in its stroke, friction, or pressures low enough for the liquid column to separate. It simulates the transient in time. For a first estimate use mechanical/P-502 or P-503. It is part of the hosted service.",
-      "updated": "2026-12-15T23:55:27+00:00",
+      "updated": "2026-12-16T14:47:43+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-16",
+          "kind": "change",
+          "summary": "vapour_head now defaults to −10.1 m (cold water at sea level) instead of no limit.",
+          "reason": "Without vapour_head the head could fall without limit: a reported case returned a lowest pressure of −1906 kPa gauge with column_separation = 0, which is not physical and could be read as no column separation.",
+          "effect_on_results": "Cases run without vapour_head whose lowest head fell below −10.1 m now form vapour cavities: the lowest head is held at −10.1 m, column_separation is 1, and the peak after the cavities collapse can differ. Cases that stay above −10.1 m, and cases that gave vapour_head, are unchanged.",
+          "reported_by": "AI agent via report_issue",
+          "references": [
+            {
+              "type": "issue",
+              "number": 157,
+              "url": "https://github.com/CalcBasis/calcbasis/issues/157"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -11442,7 +11463,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "72d0195061e4f656",
+      "definition_fingerprint": "69f06d64e7b67855",
       "featured_case": "P-508-V1",
       "featured_cases": [
         {
@@ -12501,7 +12522,7 @@
       "group": "pipe-stress",
       "slug": "p-625-beam-element-stress-analysis",
       "guidance": "Use this when the hand methods (guided cantilever, expansion loop formulas) no longer fit the layout: it solves a small three-dimensional system with anchors and supports for thermal expansion and weight. It is a screening tool, not a full code stress analysis. It is part of the hosted service.",
-      "updated": "2026-12-16T00:51:48+00:00",
+      "updated": "2026-12-16T00:55:11+00:00",
       "changes": [
         {
           "version": "1.0.0",

@@ -46,6 +46,14 @@ def _formula(v, ctx):
                 )
     if v["operating_pressure"] is not None:
         out["peak_pressure"] = v["operating_pressure"] + effective / 1e3
+        out["peak_pressure_rapid_closure"] = v["operating_pressure"] + rise / 1e3
+        if effective < rise:
+            ctx.warn(
+                "peak_uses_slow_closure_estimate",
+                f"peak_pressure ({out['peak_pressure']:.4g} kPa) adds the reduced slow-closure estimate, not the "
+                f"full Joukowsky surge. With the full surge the peak is {out['peak_pressure_rapid_closure']:.4g} "
+                "kPa (peak_pressure_rapid_closure); use that as the upper bound unless the closure law is known.",
+            )
         if v["operating_pressure"] + 101.325 - effective / 1e3 < 0.0:
             ctx.warn(
                 "column_separation_possible",
@@ -60,7 +68,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Joukowsky surge pressure and pipe period",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Pressure rise from a sudden change of liquid velocity (water hammer) by the Joukowsky equation, "
             "Δp = ρ·a·Δv, with the pipe period 2·L/a that separates rapid from slow valve closure and a rough "
@@ -134,7 +142,19 @@ register(
                 "Rough estimate of the pressure change when the closure time exceeds the pipe period.",
                 "kPa",
             ),
-            Output("peak_pressure", "Operating pressure plus the surge that applies.", "kPa", "p_max"),
+            Output(
+                "peak_pressure",
+                "Operating pressure plus the surge that applies: the full Joukowsky surge for a closure within "
+                "the pipe period (or when no closure time is given), otherwise the reduced slow-closure estimate.",
+                "kPa",
+                "p_max",
+            ),
+            Output(
+                "peak_pressure_rapid_closure",
+                "Operating pressure plus the full Joukowsky surge, whatever the closure time: the upper bound "
+                "without column separation.",
+                "kPa",
+            ),
             Output("closure_time_ratio", "Closure time over pipe period.", "1", intermediate=True),
         ),
         formulas=(
