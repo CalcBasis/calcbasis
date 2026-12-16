@@ -2,6 +2,7 @@
 import { t, GITHUB_REPO, type Locale } from '../i18n';
 import ScopeIcon from './ScopeIcon.astro';
 import HeroSheet from './HeroSheet.astro';
+import { MCP_LIVE } from '../site.config';
 import { calculations, groups, inGroup, groupUrl, groupsOf, generatedFor, calcUrl, shortId } from '../lib/catalog';
 /** A card names one group, or an id prefix: then it lists every group in the catalog whose calculations carry that prefix, so new groups appear without editing the text. */
 const cardGroups = (item: { group?: string; idPrefix?: string }): string[] =>
@@ -15,11 +16,11 @@ const areaCount = s.scope.items.filter((item) => cardGroups(item).length > 0).le
 ---
 <section class="hero">
   <div class="hero-copy">
-    <p class="status">{s.hero.status}</p>
+    <p class="status">{MCP_LIVE ? s.hero.live.status : s.hero.status}</p>
     <h1>{s.hero.title}</h1>
     <p class="lead">{s.hero.lead}</p>
     <div class="actions">
-      <a class="btn btn-solid" href={GITHUB_REPO}>{s.hero.primary}</a>
+      {MCP_LIVE ? <a class="btn btn-solid" href="/agents/">{s.hero.live.primary}</a> : <a class="btn btn-solid" href={GITHUB_REPO}>{s.hero.primary}</a>}
       <a class="btn" href="#checks">{s.hero.secondary}</a>
     </div>
     <ul class="stats hero-stats">
@@ -88,7 +89,8 @@ const areaCount = s.scope.items.filter((item) => cardGroups(item).length > 0).le
   <div class="prose" id="use">
     <span class="num">03</span>
     <h2>{s.use.title}</h2>
-    {s.use.body.map((p) => <p>{p}</p>)}
+    {(MCP_LIVE ? s.use.bodyLive : s.use.body).map((p) => <p>{p}</p>)}
+    <p><a href="/agents/">{s.use.connect}</a></p>
   </div>
   <div id="open">
     <span class="num">04</span>
@@ -100,6 +102,11 @@ const areaCount = s.scope.items.filter((item) => cardGroups(item).length > 0).le
 </section>
 
 <section class="cta">
-  <div><h2>{s.cta.title}</h2><p>{s.cta.text}</p></div>
-  <a class="btn btn-invert" href={GITHUB_REPO}>{s.cta.button}</a>
+  {MCP_LIVE ? (
+    <><div><h2>{s.cta.live.title}</h2><p>{s.cta.live.text}</p></div>
+    <a class="btn btn-invert" href="/agents/">{s.cta.live.button}</a></>
+  ) : (
+    <><div><h2>{s.cta.title}</h2><p>{s.cta.text}</p></div>
+    <a class="btn btn-invert" href={GITHUB_REPO}>{s.cta.button}</a></>
+  )}
 </section>

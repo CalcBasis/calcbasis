@@ -90,6 +90,26 @@ Actions, **Probe**, Run workflow: measures the first request (a cold start if th
 20 sequential and 4 x 10 simultaneous calculations, then runs the smoke test. It uses about 66
 calculations of the address it runs from. Every deployment runs the same measurement.
 
+## Listing in the MCP Registry
+
+`server.json` in the repository root describes the hosted endpoint for the official MCP Registry
+(registry.modelcontextprotocol.io), under the name `com.calcbasis/calcbasis`. Its `version` must equal
+`SERVER_VERSION` in `workers/gateway/src/index.ts`. Publish only after production answers at the URL in
+the file: the registry requires a remote server to be publicly reachable.
+
+The name is in the `com.calcbasis` namespace, so publishing needs proof of control of calcbasis.com,
+either a DNS TXT record or a file at `https://calcbasis.com/.well-known/mcp-registry-auth`
+(https://modelcontextprotocol.io/registry/authentication). In short:
+
+```bash
+openssl genpkey -algorithm Ed25519 -out key.pem      # keep key.pem private; never commit it
+echo "v=MCPv1; k=ed25519; p=$(openssl pkey -in key.pem -pubout -outform DER | tail -c 32 | base64)"
+# Put that line in a TXT record on calcbasis.com, or in site/public/.well-known/mcp-registry-auth.
+mcp-publisher login dns --domain calcbasis.com \
+  --private-key "$(openssl pkey -in key.pem -noout -text | grep -A3 "priv:" | tail -n +2 | tr -d ' :\n')"
+mcp-publisher publish
+```
+
 ## When something goes wrong
 
 - **A calculation returns a wrong result.** Fix it through a pull request with a correction record (see
