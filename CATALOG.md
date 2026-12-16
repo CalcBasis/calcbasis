@@ -4336,7 +4336,7 @@ Related: `mechanical/G-2101`, `mechanical/G-2202`, `mechanical/G-2302`
 
 **History**
 
-- 2026-12-16 · 1.0.0 · added · First release.
+- 2026-12-16 · 1.0.0 · added · First release. ([#194](https://github.com/CalcBasis/calcbasis/pull/194))
 
 ## mechanical/G-1201
 
@@ -4409,7 +4409,7 @@ Related: `mechanical/G-1202`, `mechanical/G-2101`, `mechanical/G-2202`, `mechani
 
 **History**
 
-- 2026-12-16 · 1.0.0 · added · First release.
+- 2026-12-16 · 1.0.0 · added · First release. ([#194](https://github.com/CalcBasis/calcbasis/pull/194))
 
 ## mechanical/G-1202
 
@@ -4483,7 +4483,7 @@ Related: `mechanical/G-1201`, `mechanical/P-105`, `mechanical/G-2101`, `mechanic
 
 **History**
 
-- 2026-12-16 · 1.0.0 · added · First release.
+- 2026-12-16 · 1.0.0 · added · First release. ([#194](https://github.com/CalcBasis/calcbasis/pull/194))
 
 ## mechanical/G-2101
 
@@ -4549,7 +4549,7 @@ Related: `mechanical/G-2501`, `mechanical/G-2202`, `mechanical/G-2302`, `mechani
 
 **History**
 
-- 2026-12-16 · 1.0.0 · added · First release.
+- 2026-12-16 · 1.0.0 · added · First release. ([#194](https://github.com/CalcBasis/calcbasis/pull/194))
 
 ## mechanical/G-2202
 
@@ -4617,7 +4617,7 @@ Related: `mechanical/G-2501`, `mechanical/G-2101`, `mechanical/G-2302`, `mechani
 
 **History**
 
-- 2026-12-16 · 1.0.0 · added · First release.
+- 2026-12-16 · 1.0.0 · added · First release. ([#194](https://github.com/CalcBasis/calcbasis/pull/194))
 
 ## mechanical/G-2302
 
@@ -4683,7 +4683,7 @@ Related: `mechanical/G-2501`, `mechanical/G-2101`, `mechanical/G-2202`, `mechani
 
 **History**
 
-- 2026-12-16 · 1.0.0 · added · First release.
+- 2026-12-16 · 1.0.0 · added · First release. ([#194](https://github.com/CalcBasis/calcbasis/pull/194))
 
 ## mechanical/G-2501
 
@@ -4742,7 +4742,7 @@ Related: `mechanical/G-2101`, `mechanical/G-2202`, `mechanical/G-2302`
 
 **History**
 
-- 2026-12-16 · 1.0.0 · added · First release.
+- 2026-12-16 · 1.0.0 · added · First release. ([#194](https://github.com/CalcBasis/calcbasis/pull/194))
 
 ## mechanical/P-101
 

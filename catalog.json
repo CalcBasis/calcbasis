@@ -15494,14 +15494,20 @@
       "group": "steel-sections",
       "slug": "g-1107-steel-physical-constants",
       "guidance": "Use this to pick up the modulus of elasticity, shear modulus, Poisson's ratio, density and thermal expansion that a design code assumes for structural steel, before a buckling, deflection or thermal calculation. Choose the code the design follows: AISC 360 works with 29,000 ksi (about 200 GPa), EN 1993-1-1 with 210 GPa and GB 50017 with 206 GPa. The values are for carbon and low-alloy structural steel at room temperature, not for stainless steel or fire design.",
-      "updated": "2026-12-16T22:27:58+00:00",
+      "updated": "2026-12-16T22:32:52+00:00",
       "changes": [
         {
           "version": "1.0.0",
           "date": "2026-12-16",
           "kind": "added",
           "summary": "First release.",
-          "references": []
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 194,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/194"
+            }
+          ]
         }
       ],
       "featured_case": "G-1107-V1"
@@ -15775,14 +15781,20 @@
       "group": "steel-sections",
       "slug": "g-1201-welded-i-section-properties",
       "guidance": "Use this for a doubly symmetric I or H section made of three plates: a welded plate girder or column, or a first estimate of a rolled shape. Give the overall depth, flange width and the two thicknesses. It returns everything a member check needs: area, second moments, elastic and plastic moduli, radii of gyration, torsion constant and warping constant. Root fillets are not included, so a rolled section's tabulated values are a few percent higher; for unequal flanges use a calculation for monosymmetric sections.",
-      "updated": "2026-12-16T22:27:58+00:00",
+      "updated": "2026-12-16T22:32:52+00:00",
       "changes": [
         {
           "version": "1.0.0",
           "date": "2026-12-16",
           "kind": "added",
           "summary": "First release.",
-          "references": []
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 194,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/194"
+            }
+          ]
         }
       ],
       "featured_case": "G-1201-V1"
@@ -16089,14 +16101,20 @@
       "group": "steel-sections",
       "slug": "g-1202-box-hollow-section-properties",
       "guidance": "Use this for a rectangular box. For a box welded from four plates give the flange and web thickness and leave the corner radius at zero. For a square or rectangular hollow section give one wall thickness and the corner radii: EN 10210-2 calculates hot-finished sections with 1.5 t outside and 1.0 t inside, and with those radii the result matches the section tables. The torsion constant is the closed-section (Bredt) value, which is why a box is so much stiffer in torsion than an I section of the same size.",
-      "updated": "2026-12-16T22:27:58+00:00",
+      "updated": "2026-12-16T22:32:52+00:00",
       "changes": [
         {
           "version": "1.0.0",
           "date": "2026-12-16",
           "kind": "added",
           "summary": "First release.",
-          "references": []
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 194,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/194"
+            }
+          ]
         }
       ],
       "featured_case": "G-1202-P2"
@@ -16352,14 +16370,20 @@
       "group": "steel-columns",
       "slug": "g-2101-aisc-column-buckling",
       "guidance": "Use this for the compressive strength of a steel column or brace to AISC 360 when flexural buckling governs: W shapes, HSS and other doubly symmetric members without slender elements. Give the yield stress, the effective length K·L and radius of gyration for the axis checked, the gross area and whether the loads are LRFD or ASD. Run it for each axis; the larger slenderness governs. It does not cover torsional or flexural-torsional buckling, single angles or slender elements, which have their own sections of chapter E.",
-      "updated": "2026-12-16T22:27:58+00:00",
+      "updated": "2026-12-16T22:32:52+00:00",
       "changes": [
         {
           "version": "1.0.0",
           "date": "2026-12-16",
           "kind": "added",
           "summary": "First release.",
-          "references": []
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 194,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/194"
+            }
+          ]
         }
       ],
       "featured_case": "G-2101-P1"
@@ -16655,14 +16679,20 @@
       "group": "steel-columns",
       "slug": "g-2202-en-flexural-buckling",
       "guidance": "Use this for the buckling resistance of a steel column or strut to Eurocode 3. Give the yield strength, the buckling length and radius of gyration for the plane checked, the area and the buckling curve, which EN 1993-1-1 table 6.2 assigns by section type, axis, flange thickness and grade (for example curve b for a rolled H section about the major axis with h/b up to 1.2). Run it for each axis with its own curve. For a class 4 section also give the effective area. The partial factor defaults to 1.0; some National Annexes use another value.",
-      "updated": "2026-12-16T22:27:58+00:00",
+      "updated": "2026-12-16T22:32:52+00:00",
       "changes": [
         {
           "version": "1.0.0",
           "date": "2026-12-16",
           "kind": "added",
           "summary": "First release.",
-          "references": []
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 194,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/194"
+            }
+          ]
         }
       ],
       "featured_case": "G-2202-V1"
@@ -16930,14 +16960,20 @@
       "group": "steel-columns",
       "slug": "g-2302-gb-axial-stability",
       "guidance": "Use this for the overall stability of an axially compressed steel member to GB 50017-2017. Give the design strength f and the yield strength of the steel, the effective length and radius of gyration for the axis checked, the area and the section class a, b, c or d from the code's classification tables. It returns the stability factor φ, the capacity φ·A·f and, with the axial force, the ratio N/(φ·A·f), which must not exceed 1. Run it for each axis. For singly symmetric sections the code replaces the slenderness with an equivalent one; enter that through the effective length.",
-      "updated": "2026-12-16T22:27:58+00:00",
+      "updated": "2026-12-16T22:32:52+00:00",
       "changes": [
         {
           "version": "1.0.0",
           "date": "2026-12-16",
           "kind": "added",
           "summary": "First release.",
-          "references": []
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 194,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/194"
+            }
+          ]
         }
       ],
       "featured_case": "G-2302-V1"
@@ -17128,14 +17164,20 @@
       "group": "steel-columns",
       "slug": "g-2501-effective-length-factor",
       "guidance": "Use this to turn the end restraint of an isolated column into an effective length. Pick one of the six textbook cases; it returns the theoretical K and the larger value recommended for design, because a real fixed end is never perfectly rigid. With the length it gives K·L, and with E and I the Euler load. Feed K·L into the column check of the design code. For a column in a frame, where the restraint comes from the beams, this table is only a starting point.",
-      "updated": "2026-12-16T22:27:58+00:00",
+      "updated": "2026-12-16T22:32:52+00:00",
       "changes": [
         {
           "version": "1.0.0",
           "date": "2026-12-16",
           "kind": "added",
           "summary": "First release.",
-          "references": []
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 194,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/194"
+            }
+          ]
         }
       ],
       "featured_case": "G-2501-V2"
