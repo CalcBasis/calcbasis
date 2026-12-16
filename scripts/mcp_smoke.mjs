@@ -60,6 +60,57 @@ const init = await rpc("initialize", {
 	clientInfo: { name: "calcbasis-smoke", version: "0" },
 });
 check(init.serverInfo?.name === "calcbasis", "initialize", init);
+check(init.protocolVersion === "2025-06-18", "a 2025-06-18 client is still served (older revisions keep working)", init);
+
+// Revision 2026-07-28: no handshake; every request names its protocol version in a header and in _meta.
+const META = {
+	"io.modelcontextprotocol/protocolVersion": "2026-07-28",
+	"io.modelcontextprotocol/clientCapabilities": {},
+	"io.modelcontextprotocol/clientInfo": { name: "calcbasis-smoke", version: "0" },
+};
+async function modern(method, params = {}, name) {
+	const response = await fetch(`${base}/mcp`, {
+		method: "POST",
+		headers: {
+			"content-type": "application/json",
+			accept: "application/json, text/event-stream",
+			"mcp-protocol-version": "2026-07-28",
+			"mcp-method": method,
+			...(name ? { "mcp-name": name } : {}),
+			...selfTest,
+		},
+		body: JSON.stringify({ jsonrpc: "2.0", id: nextId++, method, params: { ...params, _meta: META } }),
+	});
+	const text = await response.text();
+	const payload = (response.headers.get("content-type") ?? "").includes("text/event-stream")
+		? text
+				.split("\n")
+				.filter((line) => line.startsWith("data:"))
+				.map((line) => line.slice(5).trim())
+				.filter(Boolean)
+				.at(-1)
+		: text;
+	return JSON.parse(payload);
+}
+const discover = await modern("server/discover");
+check(
+	discover.result?.supportedVersions?.includes("2026-07-28") &&
+		discover.result?._meta?.["io.modelcontextprotocol/serverInfo"]?.name === "calcbasis",
+	"server/discover offers protocol revision 2026-07-28",
+	discover,
+);
+const modernTools = await modern("tools/list");
+check(
+	modernTools.result?.tools?.length === 6 && modernTools.result?.resultType === "complete",
+	"2026-07-28: tools/list without a handshake",
+	modernTools,
+);
+const modernPing = await modern("tools/call", { name: "ping", arguments: {} }, "ping");
+check(
+	modernPing.result?.isError === false && JSON.parse(modernPing.result.content[0].text).status === "ok",
+	"2026-07-28: a tool call without a handshake",
+	modernPing,
+);
 check(/describe_calculation/.test(init.instructions ?? ""), "initialize gives the model instructions", init);
 
 const tools = (await rpc("tools/list", {})).tools.map((t) => t.name).sort();

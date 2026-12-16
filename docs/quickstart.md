@@ -11,6 +11,9 @@ Endpoint (MCP over Streamable HTTP, no sign-in):
 https://mcp.calcbasis.com/mcp
 ```
 
+The server speaks MCP revision 2026-07-28 (no handshake, no sessions) and still answers clients on the
+2025 revisions.
+
 There is no sign-in. Each network address has a daily allowance (the `ping` tool states it); a call past it
 is refused with `rate_limited` and the time the allowance resets. Inputs and results are not stored; calls
 are counted per tool and calculation, without addresses ([details](operations.md#what-is-recorded)).

@@ -6,8 +6,7 @@
  * engine; the gateway owns transport, the limits of the anonymous beta (limits.ts), anonymous usage
  * statistics (usage.ts), filing problem reports (report.ts), and later authentication and metering.
  */
-import { McpServer } from "@modelcontextprotocol/server";
-import { createMcpHandler } from "agents/mcp/server";
+import { McpServer, createMcpHandler } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { type LimitsEnv, admit, describeLimits, tooManyRequests } from "./limits";
 import { MAX_CONTACT, type ReportEnv, fileReport, reportLimited } from "./report";
@@ -325,6 +324,15 @@ const INFO = {
 	disclaimer: DISCLAIMER,
 };
 
+/** The endpoint is public and has no cookies or sign-in, so any web page may call it (browser-based MCP clients). */
+const CORS = {
+	"access-control-allow-origin": "*",
+	"access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
+	"access-control-allow-headers": "*",
+	"access-control-expose-headers": "*",
+	"access-control-max-age": "86400",
+};
+
 export default {
 	async fetch(request: Request, env: GatewayEnv, ctx: ExecutionContext): Promise<Response> {
 		const url = new URL(request.url);
@@ -332,8 +340,16 @@ export default {
 		if (url.pathname === "/mcp") {
 			const refused = await tooManyRequests(env, request);
 			if (refused) return refused;
-			const handler = createMcpHandler(() => createServer(env, request, ctx), { route: "/mcp" });
-			return handler(request, env, ctx);
+			if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+			// One handler for both protocol eras: revision 2026-07-28 (no handshake, every request carries
+			// its protocol version) and, for older clients, stateless serving of the 2025 revisions.
+			const handler = createMcpHandler(() => createServer(env, request, ctx), {
+				onerror: (error) => console.error(`mcp: ${error.message}`),
+			});
+			const response = await handler.fetch(request);
+			const headers = new Headers(response.headers);
+			for (const [name, value] of Object.entries(CORS)) headers.set(name, value);
+			return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 		}
 
 		if (url.pathname === "/healthz") {
