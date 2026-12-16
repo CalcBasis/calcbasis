@@ -5,10 +5,11 @@
  * Start the gateway with small limits, then run this:
  *
  *   npx wrangler dev -c wrangler.jsonc -c test/mock-engine/wrangler.jsonc --port 8789 \
- *     --var DAILY_RUNS_PER_ADDRESS:3 --var DAILY_CALLS_PER_ADDRESS:6 --var DAILY_CALLS_TOTAL:9
+ *     --var DAILY_RUNS_PER_ADDRESS:3 --var DAILY_CALLS_PER_ADDRESS:6 --var DAILY_CALLS_TOTAL:9 \
+ *     --persist-to "$(mktemp -d)"
  *   node scripts/limits_test.mjs http://127.0.0.1:8789
  *
- * Each run needs a fresh gateway (or fresh local state): the counters are for the whole day.
+ * Each run needs fresh local state (--persist-to): the counters are for the whole day.
  */
 const base = (process.argv[2] ?? "http://127.0.0.1:8789").replace(/\/$/, "");
 let nextId = 1;

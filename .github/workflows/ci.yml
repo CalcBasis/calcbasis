@@ -92,8 +92,10 @@ jobs:
         run: |
           pkill -f "wrangler dev" || true
           sleep 2
+          # Fresh local state: the counters of the earlier steps would count against the small total.
           npx wrangler dev -c wrangler.jsonc -c test/mock-engine/wrangler.jsonc --port 8789 \
-            --var DAILY_RUNS_PER_ADDRESS:3 --var DAILY_CALLS_PER_ADDRESS:6 --var DAILY_CALLS_TOTAL:9 > /tmp/gateway-limits.log 2>&1 &
+            --var DAILY_RUNS_PER_ADDRESS:3 --var DAILY_CALLS_PER_ADDRESS:6 --var DAILY_CALLS_TOTAL:9 \
+            --persist-to "$(mktemp -d)" > /tmp/gateway-limits.log 2>&1 &
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:8789/ > /dev/null && break; sleep 1; done
           node ../../scripts/limits_test.mjs http://127.0.0.1:8789 || { cat /tmp/gateway-limits.log; exit 1; }
 
