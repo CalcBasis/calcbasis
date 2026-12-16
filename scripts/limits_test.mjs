@@ -92,6 +92,11 @@ const total = await search(C);
 check(limited(total) && /capacity for today/.test(total.data.error.message), "a new address is refused once the total for the day is reached", total.data);
 
 // Every request to /mcp counts against 300 a minute per address, before anything is parsed.
+// The local limiter counts in fixed windows that start on each full minute of the clock. A flood that
+// straddles a full minute is split over two windows and may never pass 300 in either, so start it in
+// the first half of a minute.
+const intoMinute = Date.now() % 60_000;
+if (intoMinute > 30_000) await new Promise((resolve) => setTimeout(resolve, 60_000 - intoMinute + 500));
 const flood = await Promise.all(
 	Array.from({ length: 330 }, () =>
 		fetch(`${base}/mcp`, { method: "POST", headers: { "content-type": "application/json", "cf-connecting-ip": "192.0.2.77" }, body: "{}" }).then(
