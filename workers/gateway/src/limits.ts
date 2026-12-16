@@ -12,6 +12,7 @@
  * object's name; it is not written to storage, logs or statistics.
  *
  * The deployment's own checks carry a secret that changes with every deployment; they skip layer 2.
+ * So does the owner's test agent, with a secret of its own that stops working on a set date.
  *
  * If a counter cannot be reached the call is let through: a limit that is briefly not enforced is better
  * than a service that is down.
@@ -39,6 +40,10 @@ export interface LimitsEnv {
 	DAILY_CALLS_TOTAL?: string;
 	/** Secret of the deployment's own checks (see `selfTest`). Optional. */
 	SELFTEST_KEY?: string;
+	/** Secret of the owner's test agent (see `tester`). Optional. */
+	TESTER_KEY?: string;
+	/** Last UTC day (YYYY-MM-DD) on which TESTER_KEY is honoured. Without a valid date the key is ignored. */
+	TESTER_KEY_EXPIRES?: string;
 }
 
 /** Limits that apply when a deployment does not set its own. */
@@ -160,12 +165,32 @@ export const SELFTEST_HEADER = "x-calcbasis-selftest";
  * can come from one address). Such calls still count towards the burst limits and the total.
  */
 export function selfTest(env: LimitsEnv, request: Request): boolean {
-	const key = env.SELFTEST_KEY;
-	const given = request.headers.get(SELFTEST_HEADER);
+	return sameSecret(env.SELFTEST_KEY, request.headers.get(SELFTEST_HEADER));
+}
+
+/** True when a secret of at least 32 characters is configured and `given` equals it (constant time). */
+function sameSecret(key: string | undefined, given: string | null): boolean {
 	if (!key || key.length < 32 || !given || given.length !== key.length) return false;
 	let difference = 0;
 	for (let i = 0; i < key.length; i++) difference |= key.charCodeAt(i) ^ given.charCodeAt(i);
 	return difference === 0;
+}
+
+/** Header by which the owner's test agent identifies itself; `Authorization: Bearer <key>` works too. */
+export const TESTER_HEADER = "x-calcbasis-tester";
+
+/**
+ * True for a call from the owner's test agent: it sends TESTER_KEY, and today (UTC) is not after
+ * TESTER_KEY_EXPIRES. Such calls skip the daily allowance per address, because a long test run uses
+ * more than one caller's share; they still count towards the burst limits and the total. The key is a
+ * Worker secret set at deployment from the repository secret of the same name. Without the secret, or
+ * without a valid expiry date, nothing is exempt.
+ */
+export function tester(env: LimitsEnv, request: Request, now = new Date()): boolean {
+	const expires = env.TESTER_KEY_EXPIRES ?? "";
+	if (!/^\d{4}-\d{2}-\d{2}$/.test(expires) || now.toISOString().slice(0, 10) > expires) return false;
+	const bearer = (request.headers.get("authorization") ?? "").match(/^Bearer\s+(\S+)$/i)?.[1] ?? null;
+	return sameSecret(env.TESTER_KEY, request.headers.get(TESTER_HEADER)) || sameSecret(env.TESTER_KEY, bearer);
 }
 
 /** The UTC day on which this isolate learned that the total for the day is used up. */
@@ -233,8 +258,9 @@ export async function admit(
 		const resetsAt = new Date(Date.parse(`${day}T00:00:00Z`) + DAY_MS).toISOString();
 		const retryAfter = Math.ceil((Date.parse(resetsAt) - now.getTime()) / 1000);
 
-		const own = selfTest(env, request)
-			? { allowed: true, full: false }
+		const own =
+			selfTest(env, request) || tester(env, request, now)
+				? { allowed: true, full: false }
 			: await env.QUOTA.get(env.QUOTA.idFromName(`address:${caller}`)).take(day, {
 					...(isRun ? { runs: limits.runsPerAddress } : {}),
 					calls: limits.callsPerAddress,

@@ -5,8 +5,8 @@
  * Start the gateway with small limits, then run this:
  *
  *   npx wrangler dev -c wrangler.jsonc -c test/mock-engine/wrangler.jsonc --port 8789 \
- *     --var DAILY_RUNS_PER_ADDRESS:3 --var DAILY_CALLS_PER_ADDRESS:6 --var DAILY_CALLS_TOTAL:10 \
- *     --var SELFTEST_KEY:0123456789abcdef0123456789abcdef --persist-to "$(mktemp -d)"
+ *     --var DAILY_RUNS_PER_ADDRESS:3 --var DAILY_CALLS_PER_ADDRESS:6 --var DAILY_CALLS_TOTAL:12 \
+ *     --var SELFTEST_KEY:0123456789abcdef0123456789abcdef --var TESTER_KEY:abcdef0123456789abcdef0123456789 --persist-to "$(mktemp -d)"
  *   node scripts/limits_test.mjs http://127.0.0.1:8789
  *
  * Each run needs fresh local state (--persist-to): the counters are for the whole day.
@@ -79,13 +79,19 @@ check(limited(seventh) && /6 tool calls a day/.test(seventh.data.error.message),
 const KEY = "0123456789abcdef0123456789abcdef";
 check(limited(await tool("run_calculation", { calculation_id: "mechanical/B-01", inputs: {} }, A, { "x-calcbasis-selftest": "f".repeat(32) })), "a wrong self-test key changes nothing");
 check(!(await tool("run_calculation", { calculation_id: "mechanical/B-01", inputs: {} }, A, { "x-calcbasis-selftest": KEY })).isError, "with the self-test key, address A is let through although its allowance is used");
+// The owner's test key does the same, by its own header or as a bearer token, until its expiry date.
+const TESTER = "abcdef0123456789abcdef0123456789";
+check(!(await tool("run_calculation", { calculation_id: "mechanical/B-01", inputs: {} }, A, { "x-calcbasis-tester": TESTER })).isError, "with the tester key, address A is let through although its allowance is used");
+check(!(await tool("run_calculation", { calculation_id: "mechanical/B-01", inputs: {} }, A, { authorization: `Bearer ${TESTER}` })).isError, "the tester key also works as a bearer token");
+check(limited(await tool("run_calculation", { calculation_id: "mechanical/B-01", inputs: {} }, A, { "x-calcbasis-tester": "0".repeat(32) })), "a wrong tester key changes nothing");
+
 
 check(!(await run(B)).isError, "another address (IPv6) has its own allowance");
 check(!(await run(B2)).isError, "a second address in the same /64 is allowed (2 of 3)...");
 check(!(await run(B2)).isError, "...and shares the allowance (3 of 3)");
 check(limited(await run(B)), "the /64 is refused once its 3 calculations are used");
 
-// 6 (A) + 1 (self-test) + 3 (B) = 10 counted calls: the ceiling over all callers is reached. The total is counted
+// 6 (A) + 1 (self-test) + 2 (tester) + 3 (B) = 12 counted calls: the ceiling over all callers is reached. The total is counted
 // after each answer is sent, so give the last count a moment to arrive.
 await new Promise((resolve) => setTimeout(resolve, 500));
 const total = await search(C);
