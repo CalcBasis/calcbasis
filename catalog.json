@@ -64,7 +64,7 @@
     }
   },
   "counts": {
-    "available": 294,
+    "available": 298,
     "hosted": 35,
     "planned": 0
   },
@@ -17235,6 +17235,662 @@
       "featured_case": "P-113-V1"
     },
     {
+      "id": "mechanical/P-115",
+      "name": "Flange pressure-temperature rating (EN 1092-1, PN designated)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Allowable pressure of EN 1092-1 steel flanges at a given temperature for material groups 3E0 (P245GH, P250GH), 3E1 (P280GH), 4E0 (16Mo3), 12E0 (1.4541), 13E0 (1.4404, 316L) and 15E0 (1.4571), PN 10 to PN 63 (PN 16 to PN 100 for 13E0). Values are interpolated linearly between tabulated temperatures; with a design pressure the lowest adequate PN is named.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "material_group",
+          "description": "EN 1092-1 material group: 3e0 (P245GH, P250GH), 3e1 (P280GH), 4e0 (16Mo3), 12e0 (1.4541, 1.4550), 13e0 (1.4404, 1.4435, 316L) or 15e0 (1.4571, 1.4580).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "3e0",
+            "3e1",
+            "4e0",
+            "12e0",
+            "13e0",
+            "15e0"
+          ]
+        },
+        {
+          "name": "temperature",
+          "description": "Design temperature of the flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "pn",
+          "description": "PN designation. Optional if a design pressure is given.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "10",
+            "16",
+            "25",
+            "40",
+            "63",
+            "100"
+          ]
+        },
+        {
+          "name": "design_pressure",
+          "description": "Design gauge pressure, to compare with the rating and to find the lowest adequate PN. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "bar"
+          },
+          "symbol_latex": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rated_pressure",
+          "description": "Allowable gauge pressure of the flange at the temperature.",
+          "unit": "bar",
+          "symbol": "PS",
+          "symbol_latex": "\\mathrm{PS}"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Design pressure over rated pressure.",
+          "unit": "1"
+        },
+        {
+          "name": "lowest_adequate_pn",
+          "description": "Lowest tabulated PN rated for the design pressure.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "PS(T) = PS_0 + (PS_1 − PS_0)·(T − T_0)/(T_1 − T_0)",
+          "latex": "PS(T) = PS_0 + (PS_1 - PS_0)\\,\\frac{T - T_0}{T_1 - T_0}"
+        }
+      ],
+      "assumptions": [
+        "Linear interpolation between tabulated temperatures, as the standard intends; the room temperature value applies from −10 °C to 50 °C.",
+        "The values are those for the smaller wall thickness range of the flange material; thick flanges of large sizes can have lower allowable pressures."
+      ],
+      "limitations": [
+        "Six material groups only; PN 2.5, PN 6 and PN 160 and above are not tabulated, and PN 100 only for 13E0.",
+        "Use below −10 °C is subject to the conditions of the standard and is refused here.",
+        "Flange rating only: the gasket, bolting and the connected valve or equipment can limit the joint further.",
+        "Follows the 2013 edition as reproduced by manufacturers; check against the edition in force."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1092-1, Flanges and their joints - Circular flanges for pipes, valves, fittings and accessories, PN designated - Part 1: Steel flanges: pressure-temperature ratings, as reproduced in the Bosch Industriekessel planning guide (boiler-planning.com, 'Pipework'), which cites EN 1092-1:2013-04 Tables G.2.2, G.3.2 and G.4.1, and in Siemens manual 47574-EN for material group 13E0",
+          "license_status": "method_cited",
+          "url": "https://www.boiler-planning.com/tools/steam-systems/pipework.html",
+          "note": "Groups 3E0, 3E1, 4E0, 12E0 and 15E0 for PN 10 to PN 63 were read from the Bosch planning guide on 2026-12-16; group 13E0 (316L) for PN 16 to PN 100 from the Siemens manual on 2026-12-15. Checks made: within each group every PN row is in proportion to PN to within rounding; the 15E0 rows for PN 10 to PN 40 agree digit for digit from 150 to 550 °C with the 1.4571 table in SAMSON data sheet T 8000-2. The carbon steel groups 3E0 and 3E1 and group 4E0 rest on the one reproduction plus the proportionality check. The standard itself was not read."
+        }
+      ],
+      "related": [
+        "mechanical/P-113",
+        "mechanical/P-117",
+        "mechanical/P-119"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 1,
+          "published": 3,
+          "reject": 4
+        },
+        "file": "validation/mechanical/P-115.yaml"
+      },
+      "name_zh": "法兰压力-温度额定值（EN 1092-1，PN 系列）",
+      "keywords": [
+        "EN 1092-1 pressure temperature rating",
+        "PN flange rating",
+        "PN 16 flange temperature derating",
+        "PN 40 flange allowable pressure",
+        "P250GH flange rating",
+        "1.4571 flange rating",
+        "material group 3E0",
+        "法兰压力温度额定值",
+        "PN 法兰",
+        "欧标法兰压力等级"
+      ],
+      "group": "pipe-data",
+      "slug": "p-115-en-flange-rating",
+      "guidance": "Use this to check a PN designated steel flange against design pressure and temperature, or to find the lowest PN that is adequate, for the common carbon steel, 16Mo3 and austenitic stainless material groups of EN 1092-1. For ASME class flanges use mechanical/P-113.",
+      "updated": "2026-12-16T00:15:59+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 144,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/144"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-115-V3"
+    },
+    {
+      "id": "mechanical/P-117",
+      "name": "Valve pressure-temperature rating (ASME B16.34 standard class)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Working pressure of ASME B16.34 standard class valves, Classes 150 to 4500, at a given temperature for four common body materials: carbon steel (A105, A216 WCB), 2¼Cr-1Mo (A182 F22, A217 WC9), 304 stainless (A182 F304, A351 CF8) and 316 stainless (A182 F316, A351 CF8M). Values are interpolated between tabulated temperatures; with a design pressure the lowest adequate class is named.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "material",
+          "description": "Body material: wcb (A105, A216 WCB), wc9 (A182 F22, A217 WC9), cf8 (A182 F304, A351 CF8) or cf8m (A182 F316, A351 CF8M).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "cf8m",
+            "cf8",
+            "wc9",
+            "wcb"
+          ]
+        },
+        {
+          "name": "temperature",
+          "description": "Design temperature of the valve body.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "pressure_class",
+          "description": "Valve class. Optional if a design pressure is given.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "150",
+            "300",
+            "600",
+            "900",
+            "1500",
+            "2500",
+            "4500"
+          ]
+        },
+        {
+          "name": "design_pressure",
+          "description": "Design gauge pressure, to compare with the rating and to find the lowest adequate class. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "bar"
+          },
+          "symbol_latex": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rated_pressure",
+          "description": "Standard class working gauge pressure at the temperature.",
+          "unit": "bar",
+          "symbol": "p_r",
+          "symbol_latex": "p_{r}"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Design pressure over rated pressure.",
+          "unit": "1"
+        },
+        {
+          "name": "lowest_adequate_class",
+          "description": "Lowest standard class rated for the design pressure.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "p_r(T) = p_0 + (p_1 − p_0)·(T − T_0)/(T_1 − T_0)",
+          "latex": "p_r(T) = p_0 + (p_1 - p_0)\\,\\frac{T - T_0}{T_1 - T_0}"
+        }
+      ],
+      "assumptions": [
+        "Linear interpolation between tabulated temperatures; the value of the first column applies from the minimum temperature (−29 °C for wcb and wc9, −254 °C for cf8 and cf8m) to 38 °C.",
+        "Standard class, as for flanged-end valves. Welding-end valves may use special class ratings, which are higher and are not tabulated."
+      ],
+      "limitations": [
+        "Body rating only: seats, seals, packing and actuators often limit the valve to lower pressures or temperatures; use the manufacturer's rating for the complete valve.",
+        "Four material groups only. The table follows the 2025 edition as reproduced by a manufacturer; earlier editions differ by a few percent.",
+        "Flanged valves of Class 4500 are not made; that class applies to welding-end valves."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME B16.34, Valves - Flanged, Threaded, and Welding End: standard class pressure-temperature ratings in bar and °C, as reproduced in Velan, 'Body Materials - Pressure-Temperature Ratings' (VEL 09-25), which cites ASME B16.34-2025",
+          "license_status": "method_cited",
+          "url": "https://velan.com/wp-content/uploads/2025/10/BODY-MATERIALS-PT-RATINGS_-VEL-09-25.pdf",
+          "note": "The standard class tables for A105/A216 WCB, A182 F22/A217 WC9, A182 F304/A351 CF8 and A182 F316/A351 CF8M were read from the Velan document on 2026-12-15. Every row was checked for the fixed class ratios of the standard (Classes 300 to 4500 are in proportion 1 : 2 : 3 : 5 : 8.33 : 15); one value departs: WC9, Class 300, 425 °C is printed as 36.8 bar while the other five classes all give 36.6 bar, so the lower, consistent 36.6 bar is used. The values were also compared with Emerson bulletin VCBUL-04493 ('Pressure-Temperature Ratings per ASME B16.34', no edition named): that bulletin follows an earlier edition and differs by up to about 3 % for WCB and CF8 and more for WC9 above 300 °C, so it confirms the layout and magnitude but not the digits. The standard itself was not read. Special and limited class ratings are not included."
+        }
+      ],
+      "related": [
+        "mechanical/P-113",
+        "mechanical/P-119",
+        "mechanical/P-315"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/P-117.yaml"
+      },
+      "name_zh": "阀门压力-温度额定值（ASME B16.34 标准级）",
+      "keywords": [
+        "valve pressure rating",
+        "ASME B16.34",
+        "standard class",
+        "valve pressure temperature rating",
+        "WCB valve rating",
+        "CF8M valve rating",
+        "Class 4500",
+        "阀门压力温度额定值",
+        "阀门磅级",
+        "阀门压力等级"
+      ],
+      "group": "pipe-data",
+      "slug": "p-117-valve-pressure-rating",
+      "guidance": "Use this to check a valve class against design pressure and temperature, or to find the lowest standard class that is adequate, for carbon steel, 2¼Cr-1Mo, 304 and 316 stainless bodies. It is the body rating; the seat, packing and trim of the actual valve can limit it further.",
+      "updated": "2026-12-16T00:07:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 144,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/144"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-117-V2"
+    },
+    {
+      "id": "mechanical/P-118",
+      "name": "Butt-welding fitting dimensions (ASME B16.9)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Looks up the centre-to-end dimension of ASME B16.9 long radius 90° and 45° elbows, short radius 90° elbows and straight tees, and the end-to-end length of reducers and caps, for NPS 1/2 to 24.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "fitting",
+          "description": "Fitting type. For a reducer the nominal size is that of the large end.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "elbow_90_long_radius",
+            "elbow_45_long_radius",
+            "elbow_90_short_radius",
+            "tee",
+            "reducer",
+            "cap"
+          ]
+        },
+        {
+          "name": "nominal_size",
+          "description": "Nominal pipe size as text, for example \"3/4\", \"1-1/2\", \"8\", \"24\".",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "1/2",
+            "3/4",
+            "1",
+            "1-1/4",
+            "1-1/2",
+            "2",
+            "2-1/2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "8",
+            "10",
+            "12",
+            "14",
+            "16",
+            "18",
+            "20",
+            "24"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "centre_to_end",
+          "description": "Centre-to-end dimension (elbows and tees).",
+          "unit": "mm",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "end_to_end_length",
+          "description": "End-to-end length (reducers and caps).",
+          "unit": "mm",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "bend_radius",
+          "description": "Centreline bend radius of a 90° elbow.",
+          "unit": "mm",
+          "symbol": "R",
+          "symbol_latex": "R"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "R = A",
+          "latex": "R = A"
+        }
+      ],
+      "assumptions": [
+        "Dimensions do not depend on schedule; they are the same for all wall thicknesses, except heavy-wall caps.",
+        "For a straight tee the run and outlet centre-to-end dimensions are equal up to NPS 24.",
+        "Inch dimensions converted at 25.4 mm per inch; the standard's metric table rounds to 1 mm."
+      ],
+      "limitations": [
+        "Reducing tees, reducing elbows, 180° returns, 3D elbows, lap joint stub ends and sizes above NPS 24 are not included.",
+        "Nominal dimensions; manufacturing tolerances are not given."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME B16.9, Factory-Made Wrought Buttwelding Fittings: centre-to-end and end-to-end dimensions, as tabulated by Texas Flange (butt weld fitting dimension charts) and ProjectMaterials (ASME B16.9 fittings dimensions)",
+          "license_status": "method_cited",
+          "url": "https://texasflange.com/butt-weld-fittings/",
+          "note": "Read on 2026-12-16. Elbows (90° long radius, 45° long radius, 90° short radius), straight tees and reducers were compared size by size, NPS 1/2 to 24, between the Texas Flange inch charts and the ProjectMaterials millimetre tables. They agree everywhere except NPS 3/4 elbows, where ProjectMaterials gives the older 1.12 in (90°) and 0.44 in (45°) and Texas Flange the 1.50 in and 0.75 in of current editions; the current values are used and flagged. Cap lengths come from ProjectMaterials alone; its NPS 16 value (178.8 mm) is not a whole fraction of an inch and is taken as 7.00 in (177.8 mm). The standard itself was not read."
+        }
+      ],
+      "related": [
+        "mechanical/P-101",
+        "mechanical/P-119",
+        "mechanical/P-211",
+        "mechanical/P-312"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-118.yaml"
+      },
+      "name_zh": "对焊管件尺寸（ASME B16.9）",
+      "keywords": [
+        "butt weld fitting dimensions",
+        "ASME B16.9",
+        "long radius elbow centre to end",
+        "short radius elbow dimension",
+        "tee centre to end",
+        "reducer length",
+        "pipe cap length",
+        "对焊管件尺寸",
+        "弯头中心至端面",
+        "三通尺寸",
+        "异径管长度"
+      ],
+      "group": "pipe-data",
+      "slug": "p-118-buttweld-fitting-dimensions",
+      "guidance": "Use this for the centre-to-end dimension of a butt-welding elbow or tee, or the length of a reducer or cap, when laying out pipework or working out cut lengths. Dimensions are the same for every schedule.",
+      "updated": "2026-12-16T00:18:19+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 144,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/144"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-118-V4"
+    },
+    {
+      "id": "mechanical/P-119",
+      "name": "Flange and bolting dimensions (ASME B16.5)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Looks up, for an ASME B16.5 flange of Class 150 to 2500 and NPS 1/2 to 24, the flange outside diameter, the bolt circle diameter, the number of bolts, the bolt diameter and the bolt hole diameter, and gives the bolt pitch around the circle.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pressure_class",
+          "description": "Flange class.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "150",
+            "300",
+            "400",
+            "600",
+            "900",
+            "1500",
+            "2500"
+          ]
+        },
+        {
+          "name": "nominal_size",
+          "description": "Nominal pipe size as text, for example \"1/2\", \"1-1/2\", \"8\", \"24\".",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "1/2",
+            "3/4",
+            "1",
+            "1-1/4",
+            "1-1/2",
+            "2",
+            "2-1/2",
+            "3",
+            "3-1/2",
+            "4",
+            "5",
+            "6",
+            "8",
+            "10",
+            "12",
+            "14",
+            "16",
+            "18",
+            "20",
+            "24"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "flange_outside_diameter",
+          "description": "Outside diameter of the flange.",
+          "unit": "mm",
+          "symbol": "O",
+          "symbol_latex": "O"
+        },
+        {
+          "name": "bolt_circle_diameter",
+          "description": "Diameter of the bolt circle.",
+          "unit": "mm",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "number_of_bolts",
+          "description": "Number of bolts.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "bolt_diameter",
+          "description": "Nominal bolt diameter (inch series).",
+          "unit": "mm",
+          "symbol": "d_b",
+          "symbol_latex": "d_{b}"
+        },
+        {
+          "name": "bolt_hole_diameter",
+          "description": "Bolt hole diameter, 1/8 in larger than the bolt.",
+          "unit": "mm",
+          "symbol": "d_h",
+          "symbol_latex": "d_{h}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "bolt_pitch",
+          "description": "Bolt spacing along the bolt circle, π·C/n.",
+          "unit": "mm",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "bolt_diameter_inch",
+          "description": "Nominal bolt diameter in inches, as tabulated.",
+          "unit": "inch"
+        },
+        {
+          "name": "pitch_to_bolt_ratio",
+          "description": "Bolt pitch over bolt diameter.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "d_h = d_b + 1/8 in",
+          "latex": "d_h = d_b + \\tfrac{1}{8}\\,\\text{in}"
+        },
+        {
+          "text": "p = π·C/n",
+          "latex": "p = \\frac{\\pi C}{n}"
+        }
+      ],
+      "assumptions": [
+        "Dimensions are the same for weld neck, slip-on, socket weld, threaded, lap joint and blind flanges of one class and size.",
+        "Inch dimensions converted at 25.4 mm per inch; the standard's own metric tables round to 0.1 mm or 1 mm, so they can differ slightly."
+      ],
+      "limitations": [
+        "Flange thickness, hub, bore, raised face and ring joint dimensions are not included.",
+        "Bolt length depends on the facing and gasket and is not given.",
+        "NPS 26 and larger are in ASME B16.47, which is not tabulated. Class 2500 ends at NPS 12."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME B16.5, Pipe Flanges and Flanged Fittings: flange outside diameter, bolt circle, number and size of bolts, as reproduced by The Engineering ToolBox, 'ASME/ANSI B16.5 Flanges and Bolt Dimensions - Class 150 to 2500', and by Texas Flange, 'ANSI B16.5 Forged Flanges' (one page per class)",
+          "license_status": "method_cited",
+          "url": "https://www.engineeringtoolbox.com/flanges-bolts-dimensions-d_464.html",
+          "note": "On 2026-12-15 all rows of Classes 150 to 2500 were read from the Engineering ToolBox page and compared with the Texas Flange dimension pages (outside diameter, bolt circle, number of holes, hole diameter; 125 rows; Texas Flange lists Class 900 from NPS 3 only, the smaller sizes being the Class 1500 dimensions). They agree except the Class 900 NPS 16 bolt circle, 24-1/2 in on the Engineering ToolBox and 24.25 in at Texas Flange; 24.25 in is used, as a third table (Thermometrics, 'Class 900 flanges') also gives it. Bolt holes are 1/8 in larger than the bolts in both tabulations. The standard itself was not read and no edition is named by the sources. Flange thickness, hub and facing dimensions are not included: only one of the sources lists them."
+        }
+      ],
+      "related": [
+        "mechanical/P-113",
+        "mechanical/P-226",
+        "mechanical/P-101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/P-119.yaml"
+      },
+      "name_zh": "法兰与螺栓尺寸（ASME B16.5）",
+      "keywords": [
+        "flange dimensions",
+        "bolt circle diameter",
+        "number of flange bolts",
+        "flange bolt size",
+        "ASME B16.5 dimensions",
+        "ANSI flange chart",
+        "法兰尺寸",
+        "螺栓孔中心圆",
+        "法兰螺栓数量",
+        "法兰螺栓规格"
+      ],
+      "group": "pipe-data",
+      "slug": "p-119-flange-bolt-dimensions",
+      "guidance": "Use this to look up the outside diameter, bolt circle, number and size of bolts and bolt hole of an ASME B16.5 flange, for layout, bolt load and gasket calculations. Give the class and the nominal size.",
+      "updated": "2026-12-16T00:07:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 144,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/144"
+            }
+          ]
+        }
+      ],
+      "featured_case": "P-119-V3"
+    },
+    {
       "id": "mechanical/P-120",
       "name": "Copper water tube and tube wall gauges (ASTM B88 Types K, L, M; BWG; SWG)",
       "version": "1.0.0",
@@ -17419,7 +18075,7 @@
       "group": "pipe-data",
       "slug": "p-120-copper-tube-gauges",
       "guidance": "Use this to look up the diameter and wall of copper water tube Types K, L and M, or the wall thickness behind a BWG or SWG gauge number on an instrument or heat exchanger tube. The result feeds flow and pressure calculations.",
-      "updated": "2026-12-15T23:44:16+00:00",
+      "updated": "2026-12-15T23:53:16+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -26438,7 +27094,7 @@
       "group": "pressure-design",
       "slug": "p-234-pe-pipe-pressure-rating",
       "guidance": "Use this to rate polyethylene pressure pipe (PE 2708, PE 3608, PE 4710) at its service temperature and for its fluid, in the North American DR and HDS system. For other plastics, or the ISO system with MRS, use mechanical/P-233.",
-      "updated": "2026-12-15T23:44:16+00:00",
+      "updated": "2026-12-15T23:53:16+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -26677,7 +27333,7 @@
       "group": "pressure-design",
       "slug": "p-235-copper-tube-pressure",
       "guidance": "Use this for the pressure a copper tube can carry at its service temperature, for annealed or drawn temper and with the wall tolerance taken off. Check the joints and fittings separately; they often govern.",
-      "updated": "2026-12-15T23:44:16+00:00",
+      "updated": "2026-12-15T23:53:16+00:00",
       "changes": [
         {
           "version": "1.0.0",

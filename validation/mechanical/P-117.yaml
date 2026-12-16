@@ -1,0 +1,113 @@
+calculation: mechanical/P-117
+cases:
+  - id: P-117-V1
+    title: Carbon steel Class 300 at 200 °C
+    kind: published
+    source: >-
+      Velan, Body Materials Pressure-Temperature Ratings (VEL 09-25, citing ASME B16.34-2025), A105 and A216 WCB,
+      standard class 300 at 200 °C, 43.8 bar.
+    inputs:
+      material: wcb
+      temperature: {value: 200, unit: degC}
+      pressure_class: "300"
+    expect:
+      no_warnings: true
+      results:
+        rated_pressure: {value: 43.8, unit: bar, rel_tol: 1.0e-9}
+  - id: P-117-V2
+    title: 316 stainless Class 600 between two tabulated temperatures
+    kind: hand_calculation
+    source: >-
+      Velan table, A182 F316 and A351 CF8M, Class 600, 66.7 bar at 250 °C and 62.9 bar at 300 °C. At 275 °C,
+      p = 66.7 + (62.9 − 66.7)·25/50 = 64.8 bar. Design pressure 60 bar, ratio 60/64.8 = 0.92593.
+    inputs:
+      material: cf8m
+      temperature: {value: 275, unit: degC}
+      pressure_class: "600"
+      design_pressure: {value: 60, unit: bar}
+    expect:
+      no_warnings: true
+      results:
+        rated_pressure: {value: 64.8, unit: bar, rel_tol: 1.0e-9}
+        pressure_ratio: {value: 0.925926, rel_tol: 1.0e-5}
+        lowest_adequate_class: {value: 600, rel_tol: 1.0e-12}
+  - id: P-117-V3
+    title: Lowest class for 120 bar in carbon steel at ambient temperature
+    kind: published
+    source: >-
+      Velan table, A105 and A216 WCB at 38 °C, Class 600 102.0 bar and Class 900 153.1 bar; 120 bar therefore
+      needs Class 900.
+    inputs:
+      material: wcb
+      temperature: {value: 20, unit: degC}
+      design_pressure: {value: 120, unit: bar}
+    expect:
+      no_warnings: true
+      results:
+        lowest_adequate_class: {value: 900, rel_tol: 1.0e-12}
+  - id: P-117-V4
+    title: 2¼Cr-1Mo Class 1500 at 500 °C, design pressure above the rating
+    kind: published
+    source: >-
+      Velan table, A182 F22 and A217 WC9, Class 1500 at 500 °C, 153.3 bar. 160 bar exceeds it.
+    inputs:
+      material: wc9
+      temperature: {value: 500, unit: degC}
+      pressure_class: "1500"
+      design_pressure: {value: 160, unit: bar}
+    expect:
+      warnings: [pressure_exceeds_rating]
+      results:
+        rated_pressure: {value: 153.3, unit: bar, rel_tol: 1.0e-9}
+        lowest_adequate_class: {value: 2500, rel_tol: 1.0e-12}
+  - id: P-117-B1
+    title: Highest tabulated temperature for 304 stainless, Class 150
+    kind: boundary
+    source: >-
+      Last column of the Velan table for A182 F304 and A351 CF8, 816 °C, Class 150, 1.0 bar. Above 538 °C the
+      carbon content condition is flagged.
+    inputs:
+      material: cf8
+      temperature: {value: 816, unit: degC}
+      pressure_class: "150"
+    expect:
+      warnings: [carbon_content_condition]
+      results:
+        rated_pressure: {value: 1.0, unit: bar, rel_tol: 1.0e-9}
+  - id: P-117-B2
+    title: Carbon steel at its upper limit of 538 °C
+    kind: boundary
+    source: >-
+      Last column of the Velan table for A105 and A216 WCB, 538 °C, Class 600, 11.6 bar; above 425 °C the
+      graphitization note applies.
+    inputs:
+      material: wcb
+      temperature: {value: 538, unit: degC}
+      pressure_class: "600"
+    expect:
+      warnings: [graphitization_range]
+      results:
+        rated_pressure: {value: 11.6, unit: bar, rel_tol: 1.0e-9}
+  - id: P-117-R1
+    title: 2¼Cr-1Mo above 649 °C is refused
+    kind: reject
+    inputs:
+      material: wc9
+      temperature: {value: 700, unit: degC}
+      pressure_class: "300"
+    expect_error: out_of_scope
+  - id: P-117-R2
+    title: Carbon steel below −29 °C is refused
+    kind: reject
+    inputs:
+      material: wcb
+      temperature: {value: -46, unit: degC}
+      pressure_class: "300"
+    expect_error: out_of_scope
+  - id: P-117-R3
+    title: Neither class nor design pressure
+    kind: reject
+    inputs:
+      material: cf8m
+      temperature: {value: 100, unit: degC}
+    expect_error: missing_input

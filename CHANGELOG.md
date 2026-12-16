@@ -14,6 +14,11 @@ Every change to a calculation is recorded here and in the `changes` list of its 
 
 A calculation's version changes whenever a result or the accepted input range can change. CI compares a fingerprint of each calculation's inputs, outputs, formulas and code with `catalog.lock.json` and fails if it changed without a new version and an entry here.
 
+## 2026-12-16
+
+- `mechanical/P-115` 1.0.0 · added · First release. ([#144](https://github.com/CalcBasis/calcbasis/pull/144))
+- `mechanical/P-118` 1.0.0 · added · First release. ([#144](https://github.com/CalcBasis/calcbasis/pull/144))
+
 ## 2026-12-15
 
 - **Engine** · review_status of calculations without a named reviewer is now community_verification (was pending_engineering_review). Results are unchanged. Reason: Calculations are verified by public test cases and by reports from users; no separate engineering review step is planned. ([#34](https://github.com/CalcBasis/calcbasis/pull/34))
@@ -97,6 +102,8 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/P-112` 1.0.0 · added · First release. ([#90](https://github.com/CalcBasis/calcbasis/pull/90))
 - `mechanical/P-113` 1.0.0 · added · First release. ([#61](https://github.com/CalcBasis/calcbasis/pull/61))
 - `mechanical/P-113` 1.0.0 · verification · All 96 ratings of Classes 150 to 2500 were checked against a second published table (Emerson, ASME B16.34 ratings for WCB); they agree. Results unchanged. ([#120](https://github.com/CalcBasis/calcbasis/pull/120))
+- `mechanical/P-117` 1.0.0 · added · First release. ([#144](https://github.com/CalcBasis/calcbasis/pull/144))
+- `mechanical/P-119` 1.0.0 · added · First release. ([#144](https://github.com/CalcBasis/calcbasis/pull/144))
 - `mechanical/P-120` 1.0.0 · added · First release. ([#142](https://github.com/CalcBasis/calcbasis/pull/142))
 - `mechanical/P-121` 1.0.0 · added · First release. ([#126](https://github.com/CalcBasis/calcbasis/pull/126))
 - `mechanical/P-121` 1.0.0 · maintenance · Points to mechanical/P-233 for temperature derating and the HDB method; results unchanged. ([#127](https://github.com/CalcBasis/calcbasis/pull/127))
