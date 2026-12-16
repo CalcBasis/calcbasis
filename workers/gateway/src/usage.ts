@@ -9,16 +9,17 @@
  * Columns of the dataset (docs/operations.md has the queries):
  *   index1  tool
  *   blob1   tool            blob2  calculation id, or ""      blob3  outcome: ok | error | limited
- *   blob4   error code      blob5  client (product name of the User-Agent, no version)
+ *   blob4   error code      blob5  client (product name of the User-Agent, no version; "selftest" for our own checks)
  *   blob6   country code    blob7  environment
  *   double1 duration in ms  double2 number of search results (search_calculations only, else -1)
  */
+import { type LimitsEnv, selfTest } from "./limits";
 
 interface AnalyticsDataset {
 	writeDataPoint(point: { indexes?: string[]; blobs?: string[]; doubles?: number[] }): void;
 }
 
-export interface UsageEnv {
+export interface UsageEnv extends LimitsEnv {
 	/** Optional: without the binding nothing is recorded. */
 	USAGE?: AnalyticsDataset;
 	ENVIRONMENT?: string;
@@ -30,8 +31,12 @@ const CALCULATION_ID = /^[a-z][a-z0-9-]{0,30}\/[A-Za-z0-9][A-Za-z0-9.-]{0,30}$/;
 const ERROR_CODE = /^[a-z][a-z0-9_]{0,40}$/;
 const CLIENT = /^[A-Za-z][A-Za-z0-9_.-]{0,30}/;
 
-/** Product name of the calling program, for example "claude-code" or "node". Never the full header. */
-function clientOf(request: Request): string {
+/**
+ * Product name of the calling program, for example "claude-code" or "node". Never the full header.
+ * The deployment's own checks are recorded as "selftest", so that statistics can leave them out.
+ */
+function clientOf(env: UsageEnv, request: Request): string {
+	if (selfTest(env, request)) return "selftest";
 	const product = (request.headers.get("user-agent") ?? "").match(CLIENT)?.[0];
 	return product ? product.toLowerCase() : "unknown";
 }
@@ -60,7 +65,7 @@ export function recordCall(
 				known ? (requestedId as string) : "",
 				limited ? "limited" : result.status === "ok" ? "ok" : "error",
 				code,
-				clientOf(request),
+				clientOf(env, request),
 				typeof country === "string" && /^[A-Z0-9]{2}$/.test(country) ? country : "",
 				env.ENVIRONMENT ?? "unknown",
 			],

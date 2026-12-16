@@ -1,17 +1,13 @@
 name: Deploy
 
-# Staging deploys on every push to main. Production is deployed by hand:
-# Actions -> Deploy -> Run workflow -> environment: production.
+# Every push to main deploys the hosted service (https://mcp.calcbasis.com). There is no separate
+# staging deployment: pull requests are tested in CI against local Workers before they can merge, and
+# this workflow checks the live service after deploying. A manual run redeploys main.
 on:
   push:
     branches: [main]
   workflow_dispatch:
     inputs:
-      environment:
-        description: Where to deploy
-        type: choice
-        options: [staging, production]
-        default: staging
       closed_pack:
         description: Also deploy the closed-tier pack from the private repository
         type: boolean
@@ -29,11 +25,11 @@ permissions:
   contents: read
 
 concurrency:
-  group: deploy-${{ inputs.environment || 'staging' }}
+  group: deploy
   cancel-in-progress: false
 
 env:
-  TARGET: ${{ inputs.environment || 'staging' }}
+  URL: https://mcp.calcbasis.com
   CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
   CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
   # The closed-tier pack is deployed with every push to main, and with a manual run unless unticked.
@@ -110,13 +106,13 @@ jobs:
         run: |
           npm ci
           uv sync
-          if [ "$TARGET" = "production" ]; then uv run pywrangler deploy --env=""; else uv run pywrangler deploy --env staging; fi
+          uv run pywrangler deploy
       - name: Deploy the gateway (TypeScript Worker)
         if: steps.secrets.outputs.ready == 'true'
         working-directory: workers/gateway
         run: |
           npm ci
-          if [ "$TARGET" = "production" ]; then npx wrangler deploy --env=""; else npx wrangler deploy --env staging; fi
+          npx wrangler deploy
       - name: Give the gateway its credentials for filing problem reports
         if: steps.secrets.outputs.ready == 'true'
         working-directory: workers/gateway
@@ -127,21 +123,25 @@ jobs:
         run: |
           # Preferred: a GitHub App (issues appear under its bot name). Fallback: a personal access token.
           # With neither, report_issue still works: it returns a link for the user to submit.
-          if [ "$TARGET" = "production" ]; then ENV=""; else ENV=staging; fi
           if [ -n "$ISSUE_REPORTS_APP_ID" ] && [ -n "$ISSUE_REPORTS_APP_PRIVATE_KEY" ]; then
-            printf '%s' "$ISSUE_REPORTS_APP_ID" | npx wrangler secret put GITHUB_APP_ID --env="$ENV"
-            printf '%s' "$ISSUE_REPORTS_APP_PRIVATE_KEY" | npx wrangler secret put GITHUB_APP_PRIVATE_KEY --env="$ENV"
+            printf '%s' "$ISSUE_REPORTS_APP_ID" | npx wrangler secret put GITHUB_APP_ID
+            printf '%s' "$ISSUE_REPORTS_APP_PRIVATE_KEY" | npx wrangler secret put GITHUB_APP_PRIVATE_KEY
             echo "report_issue: files issues as the GitHub App" | tee -a "$GITHUB_STEP_SUMMARY"
           elif [ -n "$ISSUE_REPORTS_GITHUB_TOKEN" ]; then
-            printf '%s' "$ISSUE_REPORTS_GITHUB_TOKEN" | npx wrangler secret put GITHUB_ISSUES_TOKEN --env="$ENV"
+            printf '%s' "$ISSUE_REPORTS_GITHUB_TOKEN" | npx wrangler secret put GITHUB_ISSUES_TOKEN
             echo "report_issue: files issues with a personal access token" | tee -a "$GITHUB_STEP_SUMMARY"
           else
             echo "report_issue: no credentials, callers get a pre-filled link" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
+          # A fresh secret for this deployment's own checks below, so that they do not use up the daily
+          # allowance of the address this runner happens to have (workers/gateway/src/limits.ts).
+          KEY=$(openssl rand -hex 32)
+          echo "::add-mask::$KEY"
+          printf '%s' "$KEY" | npx wrangler secret put SELFTEST_KEY
+          echo "CALCBASIS_SELFTEST_KEY=$KEY" >> "$GITHUB_ENV"
       - name: Smoke test and latency measurement
         if: steps.secrets.outputs.ready == 'true'
         run: |
-          if [ "$TARGET" = "production" ]; then URL=https://mcp.calcbasis.com; else URL=https://staging-mcp.calcbasis.com; fi
           # Wait until the build just uploaded is the one answering: a new custom domain can take a moment
           # to get its certificate, and a new Worker version takes a moment to replace the old one everywhere.
           # The expected fingerprint comes from the same packs that were bundled (see extra_packs.py).
@@ -163,12 +163,11 @@ jobs:
             exit 1
           fi
           echo "New engine version live after about $(( (i - 1) * 10 )) s (catalog $EXPECTED)" | tee -a "$GITHUB_STEP_SUMMARY"
+          sleep 20  # let the gateway version with the new secrets take over everywhere
           node scripts/measure.mjs "$URL" | tee -a "$GITHUB_STEP_SUMMARY"
           node scripts/mcp_smoke.mjs "$URL"
       - name: File one real test report
         if: steps.secrets.outputs.ready == 'true' && inputs.file_test_report
         run: |
-          if [ "$TARGET" = "production" ]; then URL=https://mcp.calcbasis.com; else URL=https://staging-mcp.calcbasis.com; fi
           set -o pipefail
-          sleep 20  # let the gateway version with the new credentials take over everywhere
           node scripts/report_issue_live.mjs "$URL" | tee -a "$GITHUB_STEP_SUMMARY"

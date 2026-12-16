@@ -11,6 +11,8 @@
  * nothing but numbers for the current UTC day and erases itself afterwards. The address is only the
  * object's name; it is not written to storage, logs or statistics.
  *
+ * The deployment's own checks carry a secret that changes with every deployment; they skip layer 2.
+ *
  * If a counter cannot be reached the call is let through: a limit that is briefly not enforced is better
  * than a service that is down.
  *
@@ -35,6 +37,8 @@ export interface LimitsEnv {
 	DAILY_RUNS_PER_ADDRESS?: string;
 	DAILY_CALLS_PER_ADDRESS?: string;
 	DAILY_CALLS_TOTAL?: string;
+	/** Secret of the deployment's own checks (see `selfTest`). Optional. */
+	SELFTEST_KEY?: string;
 }
 
 /** Limits that apply when a deployment does not set its own. */
@@ -146,6 +150,24 @@ export function callerKey(request: Request): string {
 	return `${groups.slice(0, 4).join(":")}::/64`;
 }
 
+/** Header by which the deployment's own checks identify themselves. */
+export const SELFTEST_HEADER = "x-calcbasis-selftest";
+
+/**
+ * True for a call from the deployment's own checks (.github/workflows/deploy.yml). Each deployment
+ * sets a fresh random SELFTEST_KEY and sends it with its smoke test and latency run, so that these do
+ * not use up the daily allowance of the address they happen to come from (several deployments a day
+ * can come from one address). Such calls still count towards the burst limits and the total.
+ */
+export function selfTest(env: LimitsEnv, request: Request): boolean {
+	const key = env.SELFTEST_KEY;
+	const given = request.headers.get(SELFTEST_HEADER);
+	if (!key || key.length < 32 || !given || given.length !== key.length) return false;
+	let difference = 0;
+	for (let i = 0; i < key.length; i++) difference |= key.charCodeAt(i) ^ given.charCodeAt(i);
+	return difference === 0;
+}
+
 /** The UTC day on which this isolate learned that the total for the day is used up. */
 let totalFullOn = "";
 
@@ -211,10 +233,12 @@ export async function admit(
 		const resetsAt = new Date(Date.parse(`${day}T00:00:00Z`) + DAY_MS).toISOString();
 		const retryAfter = Math.ceil((Date.parse(resetsAt) - now.getTime()) / 1000);
 
-		const own = await env.QUOTA.get(env.QUOTA.idFromName(`address:${caller}`)).take(day, {
-			...(isRun ? { runs: limits.runsPerAddress } : {}),
-			calls: limits.callsPerAddress,
-		});
+		const own = selfTest(env, request)
+			? { allowed: true, full: false }
+			: await env.QUOTA.get(env.QUOTA.idFromName(`address:${caller}`)).take(day, {
+					...(isRun ? { runs: limits.runsPerAddress } : {}),
+					calls: limits.callsPerAddress,
+				});
 		if (!own.allowed) {
 			const runs = own.exhausted === "runs";
 			return refusal(

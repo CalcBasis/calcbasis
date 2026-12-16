@@ -184,7 +184,9 @@ Found something wrong? Ask your agent to report it with `report_issue`, or open 
 the calculation, its version and the `result_hash`; the inputs are attached only if you agree. See
 [docs/reporting-problems.md](docs/reporting-problems.md).
 
-The hosted endpoint is not public yet. See [docs/deploy.md](docs/deploy.md) to run your own on Cloudflare.
+The hosted endpoint is a free public beta without sign-in: `https://mcp.calcbasis.com/mcp`
+([how to connect](docs/quickstart.md), limits per network address apply). See
+[docs/deploy.md](docs/deploy.md) to run your own on Cloudflare.
 
 ### Run it locally (stdio)
 

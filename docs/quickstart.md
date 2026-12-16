@@ -1,14 +1,14 @@
 # Quick start: try CalcBasis from an AI assistant
 
 CalcBasis is used through MCP tools by an AI agent, not through a web page. This guide connects an assistant to
-the **staging** server, which is a test deployment: it can change or be reset at any time, has no uptime
-promise. Do not rely on its results for real design decisions without checking them; if one looks wrong,
-report it with the `report_issue` tool.
+the hosted server, which is a free public beta: it has no uptime promise, and its limits may change. Every
+result states its sources and assumptions; check them before relying on a number for a real design
+decision, and if one looks wrong, report it with the `report_issue` tool.
 
-Staging endpoint (MCP over Streamable HTTP, no sign-in):
+Endpoint (MCP over Streamable HTTP, no sign-in):
 
 ```
-https://staging-mcp.calcbasis.com/mcp
+https://mcp.calcbasis.com/mcp
 ```
 
 There is no sign-in. Each network address has a daily allowance (the `ping` tool states it); a call past it
@@ -20,7 +20,7 @@ are counted per tool and calculation, without addresses ([details](operations.md
 **Claude Code** (run in a terminal, not inside a session):
 
 ```bash
-claude mcp add --transport http calcbasis https://staging-mcp.calcbasis.com/mcp
+claude mcp add --transport http calcbasis https://mcp.calcbasis.com/mcp
 ```
 
 **Claude (claude.ai or the desktop app):** open Settings, then Connectors, choose to add a custom connector and

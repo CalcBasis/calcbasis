@@ -3,10 +3,14 @@
 Deployment runs from GitHub Actions (`.github/workflows/deploy.yml`). Nothing is deployed from a
 laptop.
 
-| Environment | Trigger | Gateway | Engine | URL |
-| --- | --- | --- | --- | --- |
-| staging | every push to `main` | `calcbasis-gateway-staging` | `calcbasis-engine-staging` | `https://staging-mcp.calcbasis.com/mcp` |
-| production | manual: Actions → Deploy → Run workflow → `production` | `calcbasis-gateway` | `calcbasis-engine` | `https://mcp.calcbasis.com/mcp` |
+| Trigger | Gateway | Engine | URL |
+| --- | --- | --- | --- |
+| every push to `main` (or by hand: Actions → Deploy → Run workflow) | `calcbasis-gateway` | `calcbasis-engine` | `https://mcp.calcbasis.com/mcp` |
+
+There is one deployment and no staging copy. A change is tested before it merges (CI runs the gateway
+and the Python engine locally in `workerd`, with the MCP smoke test and the limits test), and the
+workflow checks the live service after it deploys. If a deployment turns out bad, roll back in the
+Cloudflare dashboard (see [operations.md](operations.md#when-something-goes-wrong)).
 
 The engine Worker has no public URL. Only the gateway can call it, through a Service Binding.
 
@@ -48,6 +52,9 @@ Never put the token in an issue, a chat or a file in the repository.
 3. Deploys the engine, then the gateway. Cloudflare creates the DNS record and certificate for the
    custom domain on the first deployment.
 4. Runs the MCP smoke test against the deployed URL and writes latency numbers to the run summary.
+   These checks send a secret that the workflow sets anew on every deployment (`SELFTEST_KEY`), so that
+   they do not use up the daily allowance of the runner's address; they are recorded with the client
+   name `selftest`.
 
 The limits of the public beta, the usage statistics and what to do in an incident are in
 [operations.md](operations.md).
@@ -55,7 +62,7 @@ The limits of the public beta, the usage statistics and what to do in an inciden
 ## Connecting a client
 
 ```bash
-claude mcp add --transport http calcbasis https://staging-mcp.calcbasis.com/mcp
+claude mcp add --transport http calcbasis https://mcp.calcbasis.com/mcp
 ```
 
 ## Running the Workers locally

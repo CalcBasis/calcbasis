@@ -2,7 +2,7 @@
 /**
  * Latency measurement for a CalcBasis endpoint (Python Workers spike, docs/spike/python-workers.md).
  *
- *   node scripts/measure.mjs https://staging-mcp.calcbasis.com [requests]
+ *   node scripts/measure.mjs https://mcp.calcbasis.com [requests]
  *
  * Measures the first request (a cold start, if the Workers were idle), then sequential requests, then
  * bursts of simultaneous requests. It runs about 60 calculations, which fits the daily allowance of
@@ -12,6 +12,8 @@
  * network. CPU time per invocation has to be read from Cloudflare (Workers Logs / observability).
  */
 const base = (process.argv[2] ?? "http://127.0.0.1:8787").replace(/\/$/, "");
+// Set by the deployment workflow, so that its own checks do not use up a daily allowance (limits.ts).
+const selfTest = process.env.CALCBASIS_SELFTEST_KEY ? { "x-calcbasis-selftest": process.env.CALCBASIS_SELFTEST_KEY } : {};
 const count = Number(process.argv[3] ?? 20);
 // Concurrent part: ROUNDS bursts of PARALLEL simultaneous requests.
 const PARALLEL = 10;
@@ -54,6 +56,7 @@ const call = () =>
 				"content-type": "application/json",
 				accept: "application/json, text/event-stream",
 				"mcp-protocol-version": "2025-06-18",
+				...selfTest,
 			},
 			body,
 		}),

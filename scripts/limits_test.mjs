@@ -5,8 +5,8 @@
  * Start the gateway with small limits, then run this:
  *
  *   npx wrangler dev -c wrangler.jsonc -c test/mock-engine/wrangler.jsonc --port 8789 \
- *     --var DAILY_RUNS_PER_ADDRESS:3 --var DAILY_CALLS_PER_ADDRESS:6 --var DAILY_CALLS_TOTAL:9 \
- *     --persist-to "$(mktemp -d)"
+ *     --var DAILY_RUNS_PER_ADDRESS:3 --var DAILY_CALLS_PER_ADDRESS:6 --var DAILY_CALLS_TOTAL:10 \
+ *     --var SELFTEST_KEY:0123456789abcdef0123456789abcdef --persist-to "$(mktemp -d)"
  *   node scripts/limits_test.mjs http://127.0.0.1:8789
  *
  * Each run needs fresh local state (--persist-to): the counters are for the whole day.
@@ -14,7 +14,7 @@
 const base = (process.argv[2] ?? "http://127.0.0.1:8789").replace(/\/$/, "");
 let nextId = 1;
 
-async function tool(name, args, address) {
+async function tool(name, args, address, extraHeaders = {}) {
 	const response = await fetch(`${base}/mcp`, {
 		method: "POST",
 		headers: {
@@ -22,6 +22,7 @@ async function tool(name, args, address) {
 			accept: "application/json, text/event-stream",
 			"mcp-protocol-version": "2025-06-18",
 			"cf-connecting-ip": address,
+			...extraHeaders,
 		},
 		body: JSON.stringify({ jsonrpc: "2.0", id: nextId++, method: "tools/call", params: { name, arguments: args } }),
 	});
@@ -74,12 +75,17 @@ for (let i = 4; i <= 6; i++) check(!(await search(A)).isError, `address A, tool 
 const seventh = await search(A);
 check(limited(seventh) && /6 tool calls a day/.test(seventh.data.error.message), "address A, the 7th tool call is refused", seventh.data);
 
+// The deployment's own checks send a secret and skip the allowance per address (not the total).
+const KEY = "0123456789abcdef0123456789abcdef";
+check(limited(await tool("run_calculation", { calculation_id: "mechanical/B-01", inputs: {} }, A, { "x-calcbasis-selftest": "f".repeat(32) })), "a wrong self-test key changes nothing");
+check(!(await tool("run_calculation", { calculation_id: "mechanical/B-01", inputs: {} }, A, { "x-calcbasis-selftest": KEY })).isError, "with the self-test key, address A is let through although its allowance is used");
+
 check(!(await run(B)).isError, "another address (IPv6) has its own allowance");
 check(!(await run(B2)).isError, "a second address in the same /64 is allowed (2 of 3)...");
 check(!(await run(B2)).isError, "...and shares the allowance (3 of 3)");
 check(limited(await run(B)), "the /64 is refused once its 3 calculations are used");
 
-// 6 (A) + 3 (B) = 9 counted calls: the ceiling over all callers is reached. The total is counted
+// 6 (A) + 1 (self-test) + 3 (B) = 10 counted calls: the ceiling over all callers is reached. The total is counted
 // after each answer is sent, so give the last count a moment to arrive.
 await new Promise((resolve) => setTimeout(resolve, 500));
 const total = await search(C);
