@@ -3,15 +3,34 @@
  *
  * A thin TypeScript Worker that speaks MCP (Streamable HTTP, stateless) and forwards every tool
  * call to the Python engine Worker through a Service Binding. All engineering logic lives in the
- * engine; the gateway owns transport, filing problem reports, and later authentication, rate
- * limiting and metering.
+ * engine; the gateway owns transport, the limits of the anonymous beta (limits.ts), anonymous usage
+ * statistics (usage.ts), filing problem reports (report.ts), and later authentication and metering.
  */
 import { McpServer } from "@modelcontextprotocol/server";
 import { createMcpHandler } from "agents/mcp/server";
 import { z } from "zod";
+import { type LimitsEnv, admit, describeLimits } from "./limits";
 import { MAX_CONTACT, type ReportEnv, fileReport, reportLimited } from "./report";
+import { type UsageEnv, recordCall } from "./usage";
 
-const SERVER_VERSION = "0.1.0";
+export { QuotaCounter } from "./limits";
+
+const SERVER_VERSION = "0.2.0";
+
+/** Sent to the client when it connects; most clients pass it on to the model. */
+const INSTRUCTIONS =
+	"CalcBasis runs engineering calculations (fasteners and bolted joints, welds, piping) with enforced units, " +
+	"applicability checks, cited methods and verification cases. Use it instead of working a formula out yourself. " +
+	"Workflow: search_calculations, then describe_calculation (read the limitations), then run_calculation. " +
+	"Every dimensioned input needs a unit. If a call is refused (out_of_scope, missing_unit, rate_limited), tell " +
+	"the user what the refusal says; never substitute a number of your own. Pass warnings and the method sources " +
+	"on to the user. If a result looks wrong, use report_issue. This is a free public beta without sign-in: each " +
+	"network address has a daily allowance, and calculations may still change (every change is in the changelog " +
+	"at https://calcbasis.com/changelog/). " +
+	"Results are for reference only and must be reviewed by a qualified engineer.";
+
+/** Hints for clients: these tools only read. */
+const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 
 const DISCLAIMER =
 	"Results are for reference only and must be reviewed by a qualified engineer.";
@@ -21,7 +40,7 @@ interface EngineRpc {
 	call(method: string, paramsJson: string): Promise<string>;
 }
 
-interface GatewayEnv extends ReportEnv {
+interface GatewayEnv extends ReportEnv, LimitsEnv, UsageEnv {
 	ENGINE: EngineRpc;
 	ENVIRONMENT?: string;
 }
@@ -64,11 +83,29 @@ function compact(params: Record<string, unknown>): Record<string, unknown> {
 }
 
 function createServer(env: GatewayEnv, request: Request) {
-	const server = new McpServer({ name: "calcbasis", version: SERVER_VERSION });
+	const server = new McpServer(
+		{ name: "calcbasis", title: "CalcBasis", version: SERVER_VERSION, websiteUrl: "https://calcbasis.com/" },
+		{ instructions: INSTRUCTIONS },
+	);
+
+	/** One tool call: check the limits, do the work, record that it happened (never what was asked). */
+	async function metered(
+		tool: string,
+		calculationId: unknown,
+		work: () => Promise<EngineResult>,
+	) {
+		const startedAt = Date.now();
+		const refused = await admit(env, request, tool === "run_calculation");
+		const result: EngineResult = refused ?? (await work());
+		recordCall(env, request, tool, calculationId, result, startedAt, refused !== null);
+		return toolResult(result);
+	}
 
 	server.registerTool(
 		"search_calculations",
 		{
+			title: "Search calculations",
+			annotations: READ_ONLY,
 			description:
 				"Find engineering calculations by keywords, a standard or an id, in English or Chinese, for example " +
 				"'bolt preload torque', 'ASME B31.3 wall thickness' or '螺栓预紧力'. Ranked: name, keyword and standard " +
@@ -91,12 +128,16 @@ function createServer(env: GatewayEnv, request: Request) {
 			},
 		},
 		async ({ query, limit, group, standard }) =>
-			toolResult(await callEngine(env, "search_calculations", compact({ query, limit, group, standard }))),
+			metered("search_calculations", undefined, () =>
+				callEngine(env, "search_calculations", compact({ query, limit, group, standard })),
+			),
 	);
 
 	server.registerTool(
 		"describe_calculation",
 		{
+			title: "Describe a calculation",
+			annotations: READ_ONLY,
 			description:
 				"Get the full contract of one calculation before running it: every input with its unit, allowed range and " +
 				"default (with the reason for the default), outputs, formulas, assumptions, applicability limits and " +
@@ -107,12 +148,16 @@ function createServer(env: GatewayEnv, request: Request) {
 			},
 		},
 		async ({ calculation_id, version }) =>
-			toolResult(await callEngine(env, "describe_calculation", compact({ calculation_id, version }))),
+			metered("describe_calculation", calculation_id, () =>
+				callEngine(env, "describe_calculation", compact({ calculation_id, version })),
+			),
 	);
 
 	server.registerTool(
 		"run_calculation",
 		{
+			title: "Run a calculation",
+			annotations: READ_ONLY,
 			description:
 				"Run a calculation and get an auditable result: values with units, intermediate values, formulas, " +
 				"defaults used, warnings, method sources, version and a result_hash. Every dimensioned input MUST carry a " +
@@ -138,18 +183,16 @@ function createServer(env: GatewayEnv, request: Request) {
 			},
 		},
 		async ({ calculation_id, inputs, output_units, calculation_version }) =>
-			toolResult(
-				await callEngine(
-					env,
-					"run_calculation",
-					compact({ calculation_id, inputs, output_units, calculation_version }),
-				),
+			metered("run_calculation", calculation_id, () =>
+				callEngine(env, "run_calculation", compact({ calculation_id, inputs, output_units, calculation_version })),
 			),
 	);
 
 	server.registerTool(
 		"convert_units",
 		{
+			title: "Convert units",
+			annotations: READ_ONLY,
 			description:
 				"Convert a value between two units with a dimension check, for example 50 lbf*ft to N*m or 640 MPa to psi. " +
 				"Incompatible units (for example N to N*m) are refused.",
@@ -160,12 +203,14 @@ function createServer(env: GatewayEnv, request: Request) {
 			},
 		},
 		async ({ value, from_unit, to_unit }) =>
-			toolResult(await callEngine(env, "convert_units", { value, from_unit, to_unit })),
+			metered("convert_units", undefined, () => callEngine(env, "convert_units", { value, from_unit, to_unit })),
 	);
 
 	server.registerTool(
 		"report_issue",
 		{
+			title: "Report a problem",
+			annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
 			description:
 				"Report a problem with CalcBasis to its maintainers: a result that disagrees with a trusted reference, a " +
 				"wrong formula or source, a case that was wrongly accepted or refused, a unit problem, unclear " +
@@ -228,33 +273,39 @@ function createServer(env: GatewayEnv, request: Request) {
 					),
 			},
 		},
-		async ({ contact, ...report }) => {
-			const limited = await reportLimited(env, request);
-			if (limited) return toolResult(limited);
-			const prepared = await callEngine(
-				env,
-				"prepare_issue_report",
-				compact({ ...report, channel: `hosted-${env.ENVIRONMENT ?? "unknown"}` }),
-			);
-			// The contact stays in the gateway: the engine, and so the public issue text, never sees it.
-			return toolResult(await fileReport(env, prepared, contact?.trim() || undefined));
-		},
+		async ({ contact, ...report }) =>
+			metered("report_issue", report.calculation_id, async () => {
+				const limited = await reportLimited(env, request);
+				if (limited) return limited;
+				const prepared = await callEngine(
+					env,
+					"prepare_issue_report",
+					compact({ ...report, channel: `hosted-${env.ENVIRONMENT ?? "unknown"}` }),
+				);
+				// The contact stays in the gateway: the engine, and so the public issue text, never sees it.
+				return fileReport(env, prepared, contact?.trim() || undefined);
+			}),
 	);
 
 	server.registerTool(
 		"ping",
 		{
-			description: "Check that the CalcBasis gateway and calculation engine are reachable. Returns versions.",
+			title: "Check the service",
+			annotations: READ_ONLY,
+			description:
+				"Check that the CalcBasis gateway and calculation engine are reachable. Returns versions and the limits of the public beta.",
 		},
-		async () => {
-			const engine = await callEngine(env, "ping");
-			return toolResult({
-				status: engine.status,
-				gateway_version: SERVER_VERSION,
-				environment: env.ENVIRONMENT ?? "unknown",
-				engine,
-			});
-		},
+		async () =>
+			metered("ping", undefined, async () => {
+				const engine = await callEngine(env, "ping");
+				return {
+					status: engine.status,
+					gateway_version: SERVER_VERSION,
+					environment: env.ENVIRONMENT ?? "unknown",
+					limits: describeLimits(env),
+					engine,
+				};
+			}),
 	);
 
 	return server;
@@ -266,7 +317,10 @@ const INFO = {
 		"Auditable engineering calculations for AI agents: enforced units, applicability checks, method sources and verification cases.",
 	mcp_endpoint: "/mcp",
 	transport: "MCP Streamable HTTP",
+	website: "https://calcbasis.com/",
+	connect: "https://calcbasis.com/agents/",
 	source: "https://github.com/calcbasis/calcbasis",
+	privacy: "No sign-in. Inputs and results are not stored. Calls are counted per calculation, without addresses.",
 	license: "AGPL-3.0-or-later",
 	disclaimer: DISCLAIMER,
 };
@@ -296,7 +350,7 @@ export default {
 		}
 
 		if (url.pathname === "/") {
-			return Response.json({ ...INFO, version: SERVER_VERSION });
+			return Response.json({ ...INFO, version: SERVER_VERSION, limits: describeLimits(env) });
 		}
 
 		return Response.json({ error: "not_found", mcp_endpoint: "/mcp" }, { status: 404 });

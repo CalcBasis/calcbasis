@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/calc/Crumbs.astro';
+import { GITHUB_REPO } from '../i18n';
+import { CONTACT_EMAIL, MCP_ENDPOINT, MCP_LIVE } from '../site.config';
+import { calculations } from '../lib/catalog';
+import { betaLimits } from '../lib/beta';
+
+const n = (value: number) => value.toLocaleString('en-US');
+const description = MCP_LIVE
+  ? `Connect Claude, Cursor, VS Code or any MCP client to CalcBasis: one address, no sign-in. Free public beta with ${n(betaLimits.runsPerAddress)} calculations a day per network address.`
+  : 'How an AI agent connects to CalcBasis over MCP: the address, settings for Claude, Cursor and VS Code, the tools, limits and what is recorded. The public endpoint opens soon.';
+const tools = [
+  ['search_calculations', 'Find calculations by keyword, standard or id, in English or Chinese.'],
+  ['describe_calculation', 'Inputs with units and limits, outputs, formulas, assumptions, limitations and sources of one calculation.'],
+  ['run_calculation', 'Run one calculation. Returns values with units, intermediate values, warnings, sources, the version and a result hash.'],
+  ['convert_units', 'Convert a value between compatible units, with a dimension check.'],
+  ['report_issue', 'Report a wrong result, formula or source to the maintainers as a public GitHub issue.'],
+  ['ping', 'Check that the service answers, which catalog it serves and which limits apply.'],
+];
+const cursor = JSON.stringify({ mcpServers: { calcbasis: { url: MCP_ENDPOINT } } }, null, 2);
+const vscode = JSON.stringify({ servers: { calcbasis: { type: 'http', url: MCP_ENDPOINT } } }, null, 2);
+---
+<Base title="Connect an AI agent to CalcBasis over MCP | CalcBasis" description={description} path="/agents/" graph={[]}>
+  <Crumbs items={[{ name: 'Connect an agent' }]} />
+  <h1 class="calc-title">Connect an AI agent</h1>
+  <p class="calc-lead">CalcBasis is used through MCP, from the AI agent you already work with. Add one address and the agent can search, describe and run all {calculations.length} <a href="/calculations/">calculations</a>, with units enforced and sources cited.</p>
+
+  <section class="list-section">
+    <h2 class="h-small">{MCP_LIVE ? 'Public beta' : 'Status: opening soon'}</h2>
+    {MCP_LIVE ? (
+      <p class="measure">The hosted endpoint is in public beta. It is free and needs no sign-in. Calculations can still change during the beta; every change is listed in the <a href="/changelog/">changelog</a>, and confirmed errors in the <a href="/errata/">errata</a>.</p>
+    ) : (
+      <p class="measure"><strong>The public endpoint is not open yet.</strong> The address below does not answer until the public beta starts; the settings are shown so that you can see what connecting will take. Until then the engine can be run from source, see <a href="#local">Run it yourself</a>.</p>
+    )}
+    <pre class="code">{MCP_ENDPOINT}</pre>
+    <p class="measure">Transport: MCP over Streamable HTTP. Authentication: none.</p>
+  </section>
+
+  <section class="list-section">
+    <h2 class="h-small">Settings by client</h2>
+    <h3 class="h-mini">Claude Code</h3>
+    <p class="measure">Run this in a terminal, not inside a session:</p>
+    <pre class="code">claude mcp add --transport http calcbasis {MCP_ENDPOINT}</pre>
+    <h3 class="h-mini">Claude (claude.ai and the desktop app)</h3>
+    <p class="measure">Open Settings, then Connectors, choose to add a custom connector and enter the address above. Leave the authentication fields empty.</p>
+    <h3 class="h-mini">Cursor</h3>
+    <p class="measure">Add this to <code>.cursor/mcp.json</code> in a project, or to <code>~/.cursor/mcp.json</code> for every project:</p>
+    <pre class="code">{cursor}</pre>
+    <h3 class="h-mini">VS Code</h3>
+    <p class="measure">Add this to <code>.vscode/mcp.json</code> in a workspace:</p>
+    <pre class="code">{vscode}</pre>
+    <h3 class="h-mini">Any other MCP client</h3>
+    <p class="measure">Add a remote server of type Streamable HTTP with the address above. No headers or keys are needed.</p>
+  </section>
+
+  <section class="list-section">
+    <h2 class="h-small">The tools</h2>
+    <div class="scroll">
+      <table class="t">
+        <thead><tr><th scope="col">Tool</th><th scope="col">What it is for</th></tr></thead>
+        <tbody>
+          {tools.map(([name, text]) => <tr><td class="mono small nowrap">{name}</td><td>{text}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p class="measure">An agent normally searches first, reads the description and its limitations, then runs the calculation. Things to expect in the answers:</p>
+    <ul class="measure">
+      <li>An input with a dimension but no unit is refused, not guessed.</li>
+      <li>Inputs outside the range a method is valid for are refused with a reason, and no number is returned.</li>
+      <li>Assumptions and anything unusual about the inputs come back as warnings.</li>
+      <li>Every result names the sources of its method, the calculation version and a result hash.</li>
+    </ul>
+  </section>
+
+  <section class="list-section">
+    <h2 class="h-small">Prompts to try</h2>
+    <ul class="measure">
+      <li>"Using CalcBasis, what tightening torque gives 38 kN preload in an M12 bolt with thread and head friction 0.12? The head bearing diameter is 16.6 mm and the hole is 13.5 mm."</li>
+      <li>"Use CalcBasis to size a fillet weld for a C-shaped weld group (150 mm vertical run, two 100 mm horizontal runs) carrying 60 kN at 250 mm eccentricity, allowable weld stress 140 MPa."</li>
+      <li>"With CalcBasis, what wall thickness does ASME B31.3 require for a pipe of 168.3 mm outside diameter at 40 bar, with an allowable stress of 138 MPa and 1.5 mm corrosion allowance?"</li>
+      <li>"Ask CalcBasis for the stress area of a 12 bolt." The diameter has no unit, so the engine refuses and tells the agent what to send.</li>
+    </ul>
+  </section>
+
+  <section class="list-section">
+    <h2 class="h-small">Limits and price</h2>
+    <p class="measure">The beta is free. Because there is no sign-in, limits apply per network address:</p>
+    <ul class="measure">
+      <li>{n(betaLimits.runsPerAddress)} calculations a day;</li>
+      <li>{n(betaLimits.callsPerAddress)} tool calls of any kind a day (searching and describing count here, not as calculations);</li>
+      <li>{n(betaLimits.callsPerMinute)} tool calls a minute.</li>
+    </ul>
+    <p class="measure">A day is a UTC day. A call past a limit is refused with the time the allowance resets; the agent is told to say so and not to estimate the number itself. People behind one shared address, such as an office network, share one allowance.</p>
+    <p class="measure">After the beta, the hosted service will have accounts with a free allowance and usage-based pricing above it. Limits and prices can change, and changes will be announced on this page before they apply. Running the open-source engine yourself stays free.</p>
+  </section>
+
+  <section class="list-section">
+    <h2 class="h-small">What is recorded</h2>
+    <p class="measure">Inputs and results are not stored. For each tool call the service records the tool, the calculation id, whether the call succeeded and with which error code, the name of the client program, the country and the duration. It does not record network addresses in these statistics. The daily allowance is counted per address and the count is deleted after the day. The service runs on Cloudflare, which processes network addresses to deliver requests.</p>
+    <p class="measure">A problem report sent with <code>report_issue</code> becomes a public GitHub issue. The inputs of a calculation are attached only if you agree, and a contact you choose to leave is kept privately.</p>
+  </section>
+
+  <section class="list-section" id="local">
+    <h2 class="h-small">Run it yourself</h2>
+    <p class="measure">The open-source engine has a local MCP server (stdio) with the same tools and no limits. It contains the open-source calculations; the closed-source ones are available on the hosted endpoint only. Setup is in the <a href={`${GITHUB_REPO}#run-it-locally-stdio`}>README</a>.</p>
+  </section>
+
+  <section class="list-section">
+    <h2 class="h-small">Use and liability</h2>
+    <p class="measure">Results are for reference only and must be reviewed by a qualified engineer. CalcBasis provides no engineering certification or sign-off, and the beta comes with no promise of availability. Found a wrong result? Let the agent report it with <code>report_issue</code>, <a href={`${GITHUB_REPO}/issues/new/choose`}>open an issue</a>, or write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  </section>
+</Base>
