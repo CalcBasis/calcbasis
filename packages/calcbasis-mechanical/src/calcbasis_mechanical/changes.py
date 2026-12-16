@@ -1002,25 +1002,25 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
     ],
     'mechanical/P-237': [
-        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
     ],
     'mechanical/P-509': [
-        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
     ],
     'mechanical/P-216': [
-        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
     ],
     'mechanical/P-625': [
-        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
     ],
     'mechanical/P-710': [
-        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
     ],
     'mechanical/P-720': [
-        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
     ],
     'mechanical/P-721': [
-        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
     ],
     'mechanical/W-900': [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
@@ -1955,27 +1955,27 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 153},
     ],
     "mechanical/V-2001": [
-        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
     ],
     "mechanical/V-2002": [
-        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
     ],
     "mechanical/V-2003": [
-        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
     ],
     "mechanical/V-2004": [
-        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
     ],
     "mechanical/V-2101": [
-        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
     ],
     "mechanical/V-2102": [
-        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
     ],
     "mechanical/V-2103": [
-        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
     ],
     "mechanical/V-2201": [
-        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
     ],
 }  # fmt: skip
