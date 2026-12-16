@@ -23,6 +23,22 @@ for _pack in EXTRA_PACKS:
 
 units.warm_up()
 
+# Do once, here, what the first call of each kind would otherwise do after every cold start: the
+# search index is built on the first search (the slowest of these by far), and the first run and
+# description touch code paths that are otherwise still unloaded. Results are thrown away.
+api.dispatch("ping", {})
+for _query in ("bolt preload torque", "ASME B31.3 wall thicknes", "螺栓 预紧力"):
+    api.dispatch("search_calculations", {"query": _query})
+api.dispatch("search_calculations", {"query": "weld", "group": "welds", "limit": 50})
+api.dispatch("describe_calculation", {"calculation_id": "mechanical/B-01"})
+api.dispatch(
+    "run_calculation",
+    {
+        "calculation_id": "mechanical/B-01",
+        "inputs": {"nominal_diameter": {"value": 12, "unit": "mm"}, "pitch": {"value": 1.75, "unit": "mm"}},
+    },
+)
+
 
 class Default(WorkerEntrypoint):
     async def call(self, method: str, params_json: str = "{}") -> str:
