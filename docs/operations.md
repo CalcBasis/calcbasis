@@ -22,6 +22,7 @@ The beta has no sign-in, so callers are told apart by network address (`workers/
   holds only numbers for the current day and deletes its storage after the day. The address is the
   object's name and is stored nowhere else.
 - If a counter cannot be reached, the call is let through.
+- The total is counted after the answer is sent, so the ceiling takes effect a few calls late.
 - To change a limit, edit the value in `wrangler.jsonc` (top level is production, `env.staging` is
   staging) and deploy. `GET /` and the `ping` tool state the limits in force.
 
