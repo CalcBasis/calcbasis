@@ -519,6 +519,66 @@ _PLANNED = (
         keywords=('surge tank', 'air vessel', 'surge vessel sizing', 'mass oscillation', 'Thoma area', '调压塔', '气压罐', '停泵水锤防护'),
         related=('mechanical/P-508', 'mechanical/P-502', 'mechanical/P-506', 'mechanical/P-501'),
     ),
+    PlannedCalculation(
+        id='mechanical/P-216',
+        name='Branch reinforcement by the pressure area method',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Checks a right-angle branch opening in a pipe under internal pressure by balancing the pressure on the cut bore area against the metal of main pipe, branch and pad within their reinforcing lengths. Gives the pressure the opening can carry, the utilisation at the design pressure, the areas and lengths used, and the metal that is missing when the opening is too weak.'
+        ),
+        methods=('Force balance on the longitudinal section through a branch opening (pressure area method)', 'EN 13480-3, Metallic industrial piping, Part 3: Design and calculation, clause 8 (openings and branch connections); GB/T 20801.3, Pressure piping code, industrial piping, Part 3: Design and calculation'),
+        keywords=('pressure area method', 'branch reinforcement', 'opening reinforcement', 'EN 13480-3 branch', 'reinforcing pad', '压力面积法', '支管补强', '开孔补强'),
+        related=('mechanical/P-214', 'mechanical/P-201', 'mechanical/P-607', 'mechanical/W-900'),
+    ),
+    PlannedCalculation(
+        id='mechanical/P-625',
+        name='Piping flexibility and stress analysis with beam elements',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Solves a three-dimensional piping system of straight beam elements between nodes, with anchors and supports that hold chosen directions, for thermal expansion and for weight. Gives the displacement stress range and the sustained stress with their locations, the largest movements, and the loads on every restraint.'
+        ),
+        methods=('Direct stiffness method with two-node space frame elements (own implementation)', 'ASME B31.3, Process Piping, paragraphs 319.4.4 and 320.2; ASME B31.1, Power Piping, paragraph 104.8'),
+        keywords=('pipe stress analysis', 'piping flexibility analysis', 'beam element', 'stiffness method', 'anchor loads', '管道应力分析', '柔性分析', '梁单元', '固定点推力'),
+        related=('mechanical/P-607', 'mechanical/P-604', 'mechanical/P-605', 'mechanical/P-606', 'mechanical/P-613', 'mechanical/P-614'),
+    ),
+    PlannedCalculation(
+        id='mechanical/P-710',
+        name='Pipe wall stress at saddle supports',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Checks a pipe that spans between saddle supports: the localized bending stress in the pipe wall at the saddle horns from the support reaction, the beam bending stress and deflection of the span, and the hoop and longitudinal stress with internal pressure. The saddle coefficient is that for ductile iron pipe, for steel pipe, or one you give.'
+        ),
+        methods=('Bonds, R. W., Design of Ductile Iron Pipe on Supports, Ductile Iron Pipe Research Association (2025)', 'AWWA Manual M11, Steel Pipe: A Guide for Design and Installation, chapter on supports for pipe', 'Bending moments and deflections of uniformly loaded beams (elementary beam theory)'),
+        keywords=('saddle support', 'localized stress at saddle', 'pipe on supports', 'saddle angle', 'AWWA M11 saddle', '鞍座支承', '鞍座局部应力', '鞍座包角'),
+        related=('mechanical/P-701', 'mechanical/P-702', 'mechanical/P-703'),
+    ),
+    PlannedCalculation(
+        id='mechanical/P-720',
+        name='Upheaval buckling of a buried pipeline',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Finds the downward load per length needed to keep a hot, pressurised, axially restrained pipeline from lifting off an overbend of the trench bottom, by the method of Palmer and co-authors, and compares it with the weight of the pipe plus the uplift resistance of the cover. Gives the compressive axial force, the required and available download, and the soil resistance still needed.'
+        ),
+        methods=('Palmer, A. C., Ellinas, C. P., Richards, D. M. and Guijt, J., Design of Submarine Pipelines Against Upheaval Buckling, Offshore Technology Conference, OTC 6335 (1990)', 'Restrained axial force, pipe held to a cosine-shaped hill, and pipe draped over a point prop (own derivations)', 'Schaminée, P. E. L., Zorn, N. F. and Schotman, G. J. M., Soil Response for Pipeline Upheaval Buckling Analyses: Full-Scale Laboratory Tests and Modelling, OTC 6486 (1990)'),
+        keywords=('upheaval buckling', 'required download', 'overbend imperfection', 'uplift resistance', '隆起屈曲', '埋地管道', '抗拔力', '覆土深度'),
+        related=('mechanical/P-602', 'mechanical/P-717', 'mechanical/P-719', 'mechanical/P-713'),
+    ),
+    PlannedCalculation(
+        id='mechanical/P-721',
+        name='Pulling force for horizontal directional drilling',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Estimates the tension needed to pull a pipe through a drilled path made of straight and curved segments, from friction against the hole wall, drag of the drilling fluid and the submerged weight of the pipe, with the capstan effect in curves. Gives the peak pulling force, the tension at the end of each segment, the submerged weight, and the tensile and bending stresses in the pipe.'
+        ),
+        methods=('Force balance along a pipe pulled through a drilled path (own derivation)', 'Installation of Pipelines by Horizontal Directional Drilling, An Engineering Design Guide, PRCI report PR-227-9424 (1995); ASTM F1962, Standard Guide for Use of Maxi-Horizontal Directional Drilling for Placement of Polyethylene Pipe or Conduit Under Obstacles'),
+        keywords=('HDD pullback force', 'horizontal directional drilling', 'pulling load', 'capstan effect', '定向钻回拖力', '水平定向钻', '回拖', '穿越'),
+        related=('mechanical/P-719', 'mechanical/P-220', 'mechanical/P-603'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
