@@ -1,0 +1,82 @@
+---
+title: Seven errors we found in our own calculations
+description: What a review of the CalcBasis bolt, weld and piping calculations against published sources turned up, how large each error was, and what we changed because of it.
+pubDate: 2026-12-16T09:00:00Z
+calcs: [mechanical/W-17, mechanical/W-23, mechanical/W-605, mechanical/P-126, mechanical/B-59, mechanical/B-57, mechanical/W-31]
+---
+import Tex from '../../components/notes/Tex.astro';
+import Bars from '../../components/notes/Bars.astro';
+import { noteRuns } from '../../lib/notes';
+
+export const r = noteRuns('seven-errors-in-our-own-calculations');
+export const fV = r.n('w17-shear-only.force_per_length', 'N/mm');
+export const fNew = r.n('w17-shear-torsion.force_per_length', 'N/mm');
+export const fOld = Math.SQRT2 * fV;
+export const fat = r.n('w23-auto-fillet.fat_class', 'MPa');
+export const kC = r.n('w605-c.thickness_factor');
+export const kOld = Math.pow(2, 0.05);
+export const wCrMo = r.n('p126-crmo-510.weld_strength_reduction');
+
+A calculation library is only useful if its numbers can be trusted, and the people who wrote it are the first who should doubt them. On 15 December 2026 we went back through the bolt, weld and piping calculations on this site and compared formulas and table values with published sources. We found seven errors. Each one is fixed, versioned and listed on the [errata page](/errata/). This note describes what they were, how much they mattered and what they have in common.
+
+## The seven
+
+| | Calculation | What was wrong | Effect on results |
+| --- | --- | --- | --- |
+| E-0001 | [W-23](/calculations/mechanical/w-23-fat-detail-classes/), fatigue classes of welded details | Rolled base metal had S-N slope 3 instead of 5. An automatic longitudinal fillet weld was given FAT 125; it is FAT {r.f(fat)}. | Calculated fatigue life of that weld about 28 % too long. |
+| E-0002 | [B-59](/calculations/mechanical/b-59-load-introduction-factor/), load introduction factor of a bolted joint | Nine table values for joint types SV 4 to SV 6 differed from the published table. | The factor changed by at most 0.04. |
+| E-0003 | [W-17](/calculations/mechanical/w-17-circular-fillet-weld/), fillet weld around a shaft | Shear and torsion were combined as if always at right angles. | Correct weld force up to 41 % higher than the result given. |
+| E-0004 | [W-31](/calculations/mechanical/w-31-hot-spot-fatigue/), hot-spot stress fatigue | A validity warning used the limit for nominal stress, 1.5 times yield, where hot-spot stress has 2 times yield. | No number changed. The warning appeared too early. |
+| E-0005 | [B-57](/calculations/mechanical/b-57-thread-tolerances/), thread tolerances | Pitch diameter tolerances of nut threads in grades 4, 5, 7 and 8 were scaled with the ratios that belong to bolt threads. | Tolerance too small by 0.4 to 3 %, a few micrometres. |
+| E-0006 | [W-605](/calculations/mechanical/w-605-dnv-sn-curves/), DNV S-N curves | For free corrosion, the thickness exponent of curves C and C1 was taken from the table for air. | Allowed stress range of thick plate up to 7 % too high. |
+| E-0007 | [P-126](/calculations/mechanical/p-126-b313-design-factors/), B31.3 design factors | The weld strength reduction factor used one general rule for every material. Cr-Mo steel starts to lose weld strength at 427 °C, not 510 °C. | Factor up to 14 % too high for Cr-Mo welds between 427 and 649 °C. |
+
+Four of the seven overstated what a part can carry: E-0001, E-0003, E-0006 and E-0007. Those are the ones that matter, because an engineer who trusted the result would have had less margin than the calculation showed. Two changed results by amounts that seldom affect a decision, and one changed only a warning.
+
+## The largest one: a weld around a shaft
+
+W-17 treats a circular fillet weld as a line and adds up the force per unit length from axial load, shear, bending and torsion. The first version combined them as
+
+<Tex block f="f = \sqrt{(f_F + f_M)^2 + f_V^2 + f_T^2}" />
+
+which treats the shear part and the torsion part as perpendicular. Around a circle that holds only at some points. The force from torsion runs along the weld everywhere. The force from a transverse shear load keeps one direction in space, so at the two points a quarter turn away from the point of largest bending it also runs along the weld. On one side the two add. The corrected combination is
+
+<Tex block f="f = \sqrt{(f_F + f_M)^2 + (f_V + f_T)^2}" />
+
+Take a weld of 50 mm diameter with a shear force of 10 kN and a torque of 250 N·m, chosen so that each alone gives the same {r.f(fV)} N/mm. The corrected calculation returns {r.f(fNew)} N/mm. The first version gave {r.f(fOld)} N/mm. The correct value is {r.f((fNew / fOld - 1) * 100, 2)} % higher.
+
+<Bars title="Largest force per unit length in a 50 mm circular weld under 10 kN shear and 250 N·m torque. Dark: version 1.0.0. Orange: corrected version 1.1.0." unit="N/mm" items={[
+  { label: 'W-17 1.0.0 (wrong)', value: fOld },
+  { label: 'W-17 1.1.0', value: fNew, group: 'b' },
+]} />
+
+That is the worst case: shear and torsion with nothing else. In a typical shaft loading with all four loads present the error was about 5 %, and with either shear or torsion at zero there was none. The first version passed its validation cases. A case whose expected value is worked out with the same formula shows that the code matches the formula, not that the formula is right. The error was found by deriving the formula again from the geometry.
+
+## The most common one: tables written from memory
+
+Five of the seven are not errors of method. They are wrong entries in tables: E-0001, E-0002, E-0005, E-0006 and E-0007. In each case a value, or the rule that generates a column of values, was entered from recollection of a standard and not checked against a copy of it.
+
+Such errors look plausible, which is why they survive. FAT 125 is a real class in the same family of automatic longitudinal welds; the fillet weld sits one class lower, at {r.f(fat)}. The difference is one class, and it changes the calculated life by the cube of the ratio:
+
+<Tex block f="\left(\frac{112}{125}\right)^3 = 0.72" />
+
+The DNV thickness exponent is the same kind of slip. A 50 mm plate on curve C in free corrosion has a thickness factor of {r.f(kC, 4)} with the correct exponent of 0.15. With the exponent for air, 0.05, it was {r.f(kOld, 4)}. And the general rule for the B31.3 weld factor, 1.0 up to 510 °C, is right for many materials and wrong for the Cr-Mo steels that high-temperature piping is usually made of. For a Cr-Mo weld at 510 °C the corrected P-126 returns {r.f(wCrMo)}.
+
+A unit test does not catch any of these. A test written from the same memory as the table repeats the same mistake and passes.
+
+## What we changed
+
+- **Table data is compared with a published source before release.** The source note of each calculation now says what the values were compared with, or says plainly that they were not compared. "From general knowledge of the standard" is a warning to the reader, and we treat it as a to-do item.
+- **Formulas are derived again, not only tested.** The W-17 error was in a formula whose tests passed. In the weld review all 26 calculations then published were worked through again from first principles.
+- **Every correction is public and versioned.** A fix gets an erratum number, a new version of the calculation and an entry in its change history. A result always states the version that produced it, so an earlier result can be traced to the version and checked against the errata.
+- **Limits are stated on the page.** Several calculations still rest on sources we could not read in the original, mostly standards that are sold and not published. Their pages say so.
+
+## What this does not show
+
+Seven errors found is not the same as no errors left. The review covered the bolt and weld calculations fully and the piping calculations in part, and it could only compare with sources that are publicly readable. Some table values have a single source, and some equations are still restated from general knowledge of a code. Results from this site are for reference and need review by a qualified engineer, as every result says.
+
+If a number here disagrees with your standard or your hand calculation, [report it on GitHub](https://github.com/CalcBasis/calcbasis/issues/new/choose). A report with a source gets an erratum and a credit in the errata list.
+
+## Reproduce it
+
+The corrected values quoted above are computed by the open-source engine when this site is built, from the inputs in [seven-errors-in-our-own-calculations.runs.json](https://github.com/CalcBasis/calcbasis/blob/main/site/src/content/notes/seven-errors-in-our-own-calculations.runs.json). The values of the earlier versions are worked out from the earlier formula or exponent as stated: √2 × {r.f(fV)} N/mm for the weld, and 2<sup>0.05</sup> for the thickness factor. The full text of each erratum is on the [errata page](/errata/).
