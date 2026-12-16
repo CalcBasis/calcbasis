@@ -4,6 +4,13 @@ Merged into CATALOG_PRESENTATION by presentation.py; same fields as the entries 
 """
 
 VESSEL_GROUPS = {
+    "vessel-basics": {
+        "name": "Vessel design data, geometry and testing",
+        "name_zh": "容器设计基础、几何与试验",
+        "description": "The pressure each component sees with the liquid head, the volume and surface of heads, "
+        "the liquid volume of a partly filled horizontal or vertical vessel, and the hydrostatic and pneumatic "
+        "test pressures.",
+    },
     "vessel-shells": {
         "name": "Pressure vessel shells and heads",
         "name_zh": "压力容器壳体与封头",
@@ -16,6 +23,96 @@ VESSEL_GROUPS = {
 _PMAX = r"t = t_n - c"
 
 VESSELS = {
+    "mechanical/V-1002": {
+        "group": "vessel-basics",
+        "slug": "v-1002-vessel-static-head",
+        "guidance": (
+            "Use this to find the pressure for which a shell course, head or nozzle below the liquid surface "
+            "must be designed: the pressure at the top of the vessel plus the head of the liquid above the "
+            "component. Use the density of the heaviest liquid the vessel will hold, and the water density "
+            "for the hydrostatic test."
+        ),
+        "formulas_latex": [
+            r"P_s = \rho\,g\,h",
+            r"P_c = P_{top} + P_s",
+        ],
+    },
+    "mechanical/V-1011": {
+        "group": "vessel-basics",
+        "slug": "v-1011-vessel-head-volume",
+        "guidance": (
+            "Use this for the capacity of one head, the plate area to line, clad or paint, or the depth a "
+            "torispherical head adds to the vessel. Give inside dimensions. For a standard 2:1 ellipsoidal "
+            "head the depth is a quarter of the diameter; for a torispherical head give the crown and "
+            "knuckle radii and the depth follows."
+        ),
+        "formulas_latex": [
+            r"V = \tfrac{2}{3}\,\pi\left(\frac{D}{2}\right)^2 h",
+            r"h_i = L - \sqrt{(L - r)^2 - \left(\frac{D}{2} - r\right)^2}",
+            r"V = \frac{\pi\,h_i}{3}\left(R^2 + R\,R_d + R_d^2\right),\quad h_i = \frac{D - d}{2\tan\alpha}",
+            r"A = \pi\,a^2 + \frac{\pi\,b^2}{2\,e}\ln\frac{1 + e}{1 - e},\quad a = \frac{D}{2},\ b = h,\ "
+            r"e = \sqrt{1 - \frac{b^2}{a^2}}",
+        ],
+    },
+    "mechanical/V-1012": {
+        "group": "vessel-basics",
+        "slug": "v-1012-horizontal-vessel-volume",
+        "guidance": (
+            "Use this for the contents of a horizontal drum or tank at a given level, for a level-to-volume "
+            "table, or to find the level at which a required volume is reached. Give the level from the "
+            "bottom of the shell, or give the volume and get the level. The length is between the tangent "
+            "lines of the two heads."
+        ),
+        "formulas_latex": [
+            r"V_{cyl} = L_t\left[R^2\arccos\frac{R - h}{R} - (R - h)\sqrt{2\,R\,h - h^2}\right],\quad R = \frac{D}{2}",
+            r"V_{heads} = \frac{\pi\,a\,h^2\,(3\,R - h)}{3\,R}",
+            r"V_{heads} = 2\int A_{seg}\big(\rho(x),\ h - R + \rho(x)\big)\,dx",
+            r"V = V_{cyl} + V_{heads},\quad f = \frac{V}{V_t}",
+        ],
+    },
+    "mechanical/V-1013": {
+        "group": "vessel-basics",
+        "slug": "v-1013-vertical-vessel-volume",
+        "guidance": (
+            "Use this for the contents of a vertical vessel, column bottom or cone-bottom tank at a given "
+            "level, or for the level at which a required volume is reached. The level is measured from the "
+            "lowest point of the bottom head. Choose flat for the top head of an open tank."
+        ),
+        "formulas_latex": [
+            r"V(z) = \frac{\pi\,R^2\,z^2\,(3\,a - z)}{3\,a^2}",
+            r"V(z) = \frac{\pi\,z}{3}\left(R_d^2 + R_d\,\rho + \rho^2\right),\quad \rho = R_d + z\tan\alpha",
+            r"V = V_{bottom} + \pi\,R^2\,(z - a)",
+            r"V = V_{bottom} + \pi\,R^2\,L_t + V_{top}(z - a - L_t),\quad f = \frac{V}{V_t}",
+        ],
+    },
+    "mechanical/V-1301": {
+        "group": "vessel-basics",
+        "slug": "v-1301-hydrostatic-test-pressure",
+        "guidance": (
+            "Use this for the minimum hydrostatic test pressure at the top of a vessel built to ASME VIII "
+            "Division 1. Give the maximum allowable working pressure and the allowable stresses of the "
+            "governing material at test and at design temperature. Add the water head to get the pressure "
+            "at lower components, and check that no part is stressed beyond what the test allows."
+        ),
+        "formulas_latex": [
+            r"LSR = \frac{S_t}{S_d}",
+            r"P_T = 1.3\,P_{MAWP}\,LSR",
+        ],
+    },
+    "mechanical/V-1302": {
+        "group": "vessel-basics",
+        "slug": "v-1302-pneumatic-test-pressure",
+        "guidance": (
+            "Use this for the minimum pneumatic test pressure of a vessel built to ASME VIII Division 1, "
+            "where a hydrostatic test is not practical. A gas under pressure stores far more energy than "
+            "water, so the test needs the staged pressurising and the safety distances the code and the "
+            "site rules call for."
+        ),
+        "formulas_latex": [
+            r"LSR = \frac{S_t}{S_d}",
+            r"P_T = 1.1\,P_{MAWP}\,LSR",
+        ],
+    },
     "mechanical/V-2001": {
         "group": "vessel-shells",
         "slug": "v-2001-membrane-stress-shells",

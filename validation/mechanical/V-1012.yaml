@@ -1,0 +1,110 @@
+calculation: mechanical/V-1012
+cases:
+  - id: V-1012-P1
+    title: Published example, ellipsoidal heads (Jones)
+    kind: published
+    source: >-
+      Example of D. Jones, Calculating Tank Volume, as reproduced in the documentation of
+      fluids.geometry.V_horiz_ellipsoidal (read 2026-12-16; the paper itself was not read). D = 108 in, L =
+      156 in, head depth 42 in, level 36 in gives 2380.9565 US gal = 9.012901 m³.
+    inputs:
+      inside_diameter: {value: 108, unit: in}
+      tangent_length: {value: 156, unit: in}
+      head_shape: ellipsoidal
+      head_depth: {value: 42, unit: in}
+      liquid_level: {value: 36, unit: in}
+    expect:
+      no_warnings: true
+      results:
+        liquid_volume_result: {value: 9.012901, unit: m**3, rel_tol: 1.0e-5}
+  - id: V-1012-P2
+    title: Published example, torispherical heads (Jones)
+    kind: published
+    source: >-
+      Same source, fluids.geometry.V_horiz_torispherical. D = 108 in, L = 156 in, crown radius 108 in (f = 1),
+      knuckle 6.48 in (k = 0.06), level 36 in gives 2028.62667 US gal = 7.679187 m³. The heads are integrated
+      numerically here, so the tolerance is 1e-5.
+    inputs:
+      inside_diameter: {value: 108, unit: in}
+      tangent_length: {value: 156, unit: in}
+      head_shape: torispherical
+      crown_radius: {value: 108, unit: in}
+      knuckle_radius: {value: 6.48, unit: in}
+      liquid_level: {value: 36, unit: in}
+    expect:
+      no_warnings: true
+      results:
+        liquid_volume_result: {value: 7.679187, unit: m**3, rel_tol: 1.0e-5}
+  - id: V-1012-V1
+    title: Flat ends, quarter-diameter level
+    kind: hand_calculation
+    source: >-
+      R = 1000, h = 500. Segment area 1000²·arccos(0.5) − 500·√750000 = 1,047,197.6 − 433,012.7 = 614,184.9
+      mm²; times 5000 mm is 3.070924 m³. Full volume π·1000²·5000 = 15.70796 m³, fill 0.1955011.
+    inputs:
+      inside_diameter: {value: 2000, unit: mm}
+      tangent_length: {value: 5000, unit: mm}
+      head_shape: flat
+      liquid_level: {value: 500, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        liquid_volume_result: {value: 3.070924, unit: m**3, rel_tol: 1.0e-5}
+        total_volume: {value: 15.70796, unit: m**3, rel_tol: 1.0e-5}
+        fill_fraction: {value: 0.1955011, unit: "1", rel_tol: 1.0e-5}
+  - id: V-1012-V2
+    title: Volume to level, torispherical heads
+    kind: cross_check
+    source: >-
+      Inverse of the level calculation. With fluids.geometry.TANK(D=2, L=5, horizontal=True,
+      sideA='torispherical', sideB='torispherical', sideA_f=1, sideA_k=0.1, sideB_f=1, sideB_k=0.1) the volume
+      at h = 0.6673137 m is 5.000000 m³ and the total volume 17.29142 m³.
+    inputs:
+      inside_diameter: {value: 2000, unit: mm}
+      tangent_length: {value: 5000, unit: mm}
+      head_shape: torispherical
+      crown_radius: {value: 2000, unit: mm}
+      knuckle_radius: {value: 200, unit: mm}
+      liquid_volume: {value: 5, unit: m**3}
+    expect:
+      no_warnings: true
+      results:
+        liquid_level_result: {value: 667.3137, unit: mm, rel_tol: 1.0e-5}
+        total_volume: {value: 17.29142, unit: m**3, rel_tol: 1.0e-5}
+  - id: V-1012-B1
+    title: Vessel full, hemispherical heads
+    kind: boundary
+    source: >-
+      At the top of the shell the volume is the full one, π·1000²·5000 + (4/3)·π·1000³ = 15.70796 + 4.18879 =
+      19.89675 m³, and the fill fraction is 1.
+    inputs:
+      inside_diameter: {value: 2000, unit: mm}
+      tangent_length: {value: 5000, unit: mm}
+      head_shape: hemispherical
+      liquid_level: {value: 2000, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        liquid_volume_result: {value: 19.89675, unit: m**3, rel_tol: 1.0e-5}
+        fill_fraction: {value: 1, unit: "1", rel_tol: 1.0e-5}
+  - id: V-1012-R1
+    title: Level above the top of the vessel
+    kind: reject
+    source: >-
+      A level of 2500 mm does not exist in a 2000 mm vessel.
+    inputs:
+      inside_diameter: {value: 2000, unit: mm}
+      tangent_length: {value: 5000, unit: mm}
+      head_shape: ellipsoidal
+      liquid_level: {value: 2500, unit: mm}
+    expect_error: invalid_value
+  - id: V-1012-R2
+    title: Neither level nor volume given
+    kind: reject
+    source: >-
+      One of the two is needed.
+    inputs:
+      inside_diameter: {value: 2000, unit: mm}
+      tangent_length: {value: 5000, unit: mm}
+      head_shape: ellipsoidal
+    expect_error: missing_input

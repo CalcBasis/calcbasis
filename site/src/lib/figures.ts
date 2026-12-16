@@ -10,7 +10,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'eccentric-joint' | 'gasket-flange' | 'pipe-bend' | 'pipe-blank' | 'moody-chart'
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
-  | 'vessel-head' | 'vessel-cone';
+  | 'vessel-head' | 'vessel-cone' | 'vessel-level';
 export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
 
 const SN = 'The resistance curve of a welded detail on logarithmic axes. ';
@@ -770,6 +770,26 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'relief-valve', title: 'Relief valve on a vessel',
     labels: { P1: 'P_1', W: 'W', A: 'A' },
     caption: 'The required flow area follows from the flow to be relieved and the relieving pressure at the valve inlet.',
+  },
+  'mechanical/V-1002': {
+    figure: 'vessel-level', title: 'Liquid column above a component',
+    labels: { h: 'h', Ptop: 'P_top', Pc: 'P_c' },
+    caption: 'The component, here the lowest point of the bottom head, sees the pressure at the top of the vessel plus the head of the liquid column h above it.',
+  },
+  'mechanical/V-1011': {
+    figure: 'vessel-head', title: 'Head on a shell',
+    labels: { D: 'D', h: 'h_i' },
+    caption: 'Section along the vessel axis, drawn for an ellipsoidal head. The volume and the area are those inside the head beyond the tangent line; a straight flange is added when given.',
+  },
+  'mechanical/V-1012': {
+    figure: 'vessel-level', title: 'Partly filled horizontal vessel',
+    labels: { D: 'D', Lt: 'L_t', hz: 'h_l' },
+    caption: 'The liquid level is measured from the lowest point inside the shell. The length is between the tangent lines; the heads beyond them are added by their shape.',
+  },
+  'mechanical/V-1013': {
+    figure: 'vessel-level', title: 'Partly filled vertical vessel',
+    labels: { D: 'D', Lt: 'L_t', hl: 'h_l' },
+    caption: 'The liquid level is measured from the lowest point inside the bottom head. The shell length is between the tangent lines of the two heads.',
   },
   'mechanical/V-2001': {
     figure: 'pipe-section', title: 'Cross section of a thin shell',

@@ -62,6 +62,11 @@
       "name_zh": "安全泄放",
       "description": "Relief valve sizing for gas, steam and liquid in the form of API 520, standard orifice selection, and relief loads for the fire case and thermal expansion."
     },
+    "vessel-basics": {
+      "name": "Vessel design data, geometry and testing",
+      "name_zh": "容器设计基础、几何与试验",
+      "description": "The pressure each component sees with the liquid head, the volume and surface of heads, the liquid volume of a partly filled horizontal or vertical vessel, and the hydrostatic and pneumatic test pressures."
+    },
     "vessel-shells": {
       "name": "Pressure vessel shells and heads",
       "name_zh": "压力容器壳体与封头",
@@ -69,7 +74,7 @@
     }
   },
   "counts": {
-    "available": 307,
+    "available": 313,
     "hosted": 46,
     "planned": 0
   },
@@ -67933,6 +67938,1188 @@
         }
       ],
       "featured_case": "P-920-V2"
+    },
+    {
+      "id": "mechanical/V-1002",
+      "name": "Static head and pressure at a vessel component",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure at a component of a liquid-filled vessel: the pressure at the top of the vessel plus the static head of the liquid column above the component, as the vessel codes require for the design and the test of each shell course, head and nozzle.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "top_pressure",
+          "description": "Gauge pressure at the top of the vessel: the design pressure, the MAWP or the test pressure. Give 0 for the static head alone.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_top",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P_{\\mathrm{top}}"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid; for a hydrostatic test, of the test water. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 3000.0,
+            "unit": "kg/m**3",
+            "reason": "process liquids are rarely heavier than 3000 kg/m³; check the units"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "liquid_height",
+          "description": "Height of the liquid surface above the component, measured vertically; for a full vessel, from the top of the vessel down to the lowest point of the component.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "component_pressure",
+          "description": "Pressure at the component: top pressure plus static head.",
+          "unit": "MPa",
+          "symbol": "P_c",
+          "symbol_latex": "P_{c}"
+        },
+        {
+          "name": "static_head",
+          "description": "Static head of the liquid column.",
+          "unit": "MPa",
+          "symbol": "P_s",
+          "symbol_latex": "P_{s}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "static_head_fraction",
+          "description": "Static head as a fraction of the pressure at the component.",
+          "unit": "1",
+          "symbol": "f_s",
+          "symbol_latex": "f_{s}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P_s = ρ·g·h",
+          "latex": "P_s = \\rho\\,g\\,h"
+        },
+        {
+          "text": "P_c = P_top + P_s",
+          "latex": "P_c = P_{top} + P_s"
+        }
+      ],
+      "assumptions": [
+        "Liquid at rest, uniform density, standard gravity 9.806 65 m/s².",
+        "The gas space above the liquid is at the top pressure."
+      ],
+      "limitations": [
+        "No sloshing, acceleration or flow pressure drop.",
+        "Which liquid level to assume (normal, full, or full of test water) is a design decision; the codes ask for the highest that can occur in the condition considered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Hydrostatic pressure of a liquid column, p = ρ·g·h (any fluid mechanics text); standard gravity 9.806 65 m/s² (CGPM 1901)",
+          "license_status": "public_domain"
+        },
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII Division 1, UG-21 and UG-22 (design pressure and loadings); GB/T 150.1, 4.3.3",
+          "license_status": "method_cited",
+          "note": "The codes require each component to be designed for the pressure at its location, which is the pressure at the top of the vessel plus the static head of the liquid above the component. Restated from general knowledge of the codes, not read against the current editions."
+        }
+      ],
+      "related": [
+        "mechanical/V-2002",
+        "mechanical/V-1301",
+        "mechanical/V-1013"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-1002.yaml"
+      },
+      "name_zh": "液柱静压与元件计算压力",
+      "keywords": [
+        "static head",
+        "hydrostatic head",
+        "liquid column pressure",
+        "design pressure at bottom",
+        "UG-22",
+        "液柱静压",
+        "静压头",
+        "计算压力",
+        "液柱压力"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1002-vessel-static-head",
+      "guidance": "Use this to find the pressure for which a shell course, head or nozzle below the liquid surface must be designed: the pressure at the top of the vessel plus the head of the liquid above the component. Use the density of the heaviest liquid the vessel will hold, and the water density for the hydrostatic test.",
+      "updated": "2026-12-16T22:53:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-1002-V1"
+    },
+    {
+      "id": "mechanical/V-1011",
+      "name": "Vessel head volume, surface area and depth",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Inside volume, inside surface area and depth of a vessel head: hemispherical, ellipsoidal of any depth, torispherical from its crown and knuckle radii, conical (to the apex or truncated) or flat, with an optional straight flange.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "Shape of the head.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "flat",
+            "hemispherical",
+            "ellipsoidal",
+            "torispherical",
+            "conical"
+          ]
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the shell and of the head at its tangent line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "head_depth",
+          "description": "Ellipsoidal head: inside depth h of the dished part, without the straight flange. Optional: left out, the head is the standard 2:1 shape, h = D/4.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "crown_radius",
+          "description": "Torispherical head: inside crown (dish) radius.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "knuckle_radius",
+          "description": "Torispherical head: inside knuckle radius.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "half_apex_angle",
+          "description": "Conical head: half of the apex angle, measured from the axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 89.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "small_diameter",
+          "description": "Conical head: inside diameter at the small end of a truncated cone. Optional: left out, the cone runs to its apex.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "straight_flange",
+          "description": "Length of the straight (cylindrical) flange of the head, added to the volume and the area. Optional: left out, none is added.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_sf",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{\\mathrm{sf}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "volume",
+          "description": "Inside volume of the head, with the straight flange if given.",
+          "unit": "m**3",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "inside_surface_area",
+          "description": "Inside surface area of the head, with the straight flange if given. For a flat head and for the closed end of a truncated cone the flat disc is included.",
+          "unit": "m**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "head_depth_result",
+          "description": "Inside depth of the head from the tangent line to the apex.",
+          "unit": "mm",
+          "symbol": "h_i",
+          "symbol_latex": "h_{i}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "equivalent_cylinder_length",
+          "description": "Length of shell of the same diameter that holds the same volume as the head without flange.",
+          "unit": "mm",
+          "symbol": "l_eq",
+          "symbol_latex": "l_{\\mathrm{eq}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V = (2/3)·π·(D/2)²·h   (ellipsoidal; hemispherical with h = D/2)",
+          "latex": "V = \\tfrac{2}{3}\\,\\pi\\left(\\frac{D}{2}\\right)^2 h"
+        },
+        {
+          "text": "h_i = L − √((L − r)² − (D/2 − r)²)   (torispherical; volume and area by summing the spherical crown and the knuckle, a segment of a torus)",
+          "latex": "h_i = L - \\sqrt{(L - r)^2 - \\left(\\frac{D}{2} - r\\right)^2}"
+        },
+        {
+          "text": "V = π·h_i·(R² + R·R_d + R_d²)/3, h_i = (D − d)/(2·tan α)   (conical, R = D/2, R_d = d/2)",
+          "latex": "V = \\frac{\\pi\\,h_i}{3}\\left(R^2 + R\\,R_d + R_d^2\\right),\\quad h_i = \\frac{D - d}{2\\tan\\alpha}"
+        },
+        {
+          "text": "A = π·a² + π·b²/(2·e)·ln((1 + e)/(1 − e)), a = D/2, b = h, e = √(1 − b²/a²)   (ellipsoidal)",
+          "latex": "A = \\pi\\,a^2 + \\frac{\\pi\\,b^2}{2\\,e}\\ln\\frac{1 + e}{1 - e},\\quad a = \\frac{D}{2},\\ b = h,\\ e = \\sqrt{1 - \\frac{b^2}{a^2}}"
+        }
+      ],
+      "assumptions": [
+        "Inside dimensions; the head is an exact body of revolution of the named shape.",
+        "An ellipsoidal head is a true semi-ellipsoid; pressed heads sold as 2:1 are often a two-radius approximation with a slightly different volume."
+      ],
+      "limitations": [
+        "No allowance for nozzles, manways, internals or the thickness of linings.",
+        "Outside area (for insulation or painting) needs the outside dimensions as input."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Solid geometry of bodies of revolution: spherical cap, spheroid, torus segment and cone frustum",
+          "license_status": "public_domain",
+          "url": "https://github.com/CalebBell/fluids",
+          "note": "Volumes by integrating the cross-section π·ρ² along the axis, areas by integrating 2·π·ρ along the meridian; the closed forms are standard results. On 2026-12-16 the volumes, areas and depths were compared with the open-source fluids library (C. Bell, MIT licence), functions V_vertical_ellipsoidal, V_vertical_torispherical, SA_ellipsoidal_head, SA_torispheroidal and a_torispherical; they agree to rounding."
+        }
+      ],
+      "related": [
+        "mechanical/V-1012",
+        "mechanical/V-1013",
+        "mechanical/V-2101",
+        "mechanical/V-2102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-1011.yaml"
+      },
+      "name_zh": "封头容积、内表面积与深度（半球、椭圆、碟形、锥形）",
+      "keywords": [
+        "head volume",
+        "dished end volume",
+        "head surface area",
+        "torispherical head depth",
+        "ellipsoidal head volume",
+        "tank head capacity",
+        "封头容积",
+        "封头内表面积",
+        "封头高度",
+        "碟形封头深度",
+        "椭圆封头容积"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1011-vessel-head-volume",
+      "guidance": "Use this for the capacity of one head, the plate area to line, clad or paint, or the depth a torispherical head adds to the vessel. Give inside dimensions. For a standard 2:1 ellipsoidal head the depth is a quarter of the diameter; for a torispherical head give the crown and knuckle radii and the depth follows.",
+      "updated": "2026-12-16T22:53:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-1011-V1"
+    },
+    {
+      "id": "mechanical/V-1012",
+      "name": "Horizontal vessel partial volume and level",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Liquid volume in a horizontal cylindrical vessel filled to a given level, or the level for a given volume, with flat, hemispherical, ellipsoidal or torispherical heads; also the full volume and the fill fraction.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the shell and of the head at its tangent line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "tangent_length",
+          "description": "Length of the cylindrical shell between the tangent lines of the two heads, including straight flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{t}"
+        },
+        {
+          "name": "head_shape",
+          "description": "Shape of the two heads (both the same).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "flat",
+            "hemispherical",
+            "ellipsoidal",
+            "torispherical"
+          ]
+        },
+        {
+          "name": "head_depth",
+          "description": "Ellipsoidal head: inside depth h of the dished part, without the straight flange. Optional: left out, the head is the standard 2:1 shape, h = D/4.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "crown_radius",
+          "description": "Torispherical head: inside crown (dish) radius.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "knuckle_radius",
+          "description": "Torispherical head: inside knuckle radius.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "liquid_level",
+          "description": "Liquid height above the lowest point inside the vessel. Give this or liquid_volume, not both.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{l}"
+        },
+        {
+          "name": "liquid_volume",
+          "description": "Liquid volume in the vessel, to find the level. Give this or liquid_level, not both.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_l",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V_{l}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "liquid_volume_result",
+          "description": "Liquid volume in the vessel.",
+          "unit": "m**3",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "liquid_level_result",
+          "description": "Liquid height above the lowest point inside the vessel.",
+          "unit": "mm",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "total_volume",
+          "description": "Volume of the full vessel.",
+          "unit": "m**3",
+          "symbol": "V_t",
+          "symbol_latex": "V_{t}"
+        },
+        {
+          "name": "fill_fraction",
+          "description": "Liquid volume as a fraction of the full volume.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V_cyl = L_t·[R²·arccos((R − h)/R) − (R − h)·√(2·R·h − h²)], R = D/2",
+          "latex": "V_{cyl} = L_t\\left[R^2\\arccos\\frac{R - h}{R} - (R - h)\\sqrt{2\\,R\\,h - h^2}\\right],\\quad R = \\frac{D}{2}"
+        },
+        {
+          "text": "V_heads = π·a·h²·(3·R − h)/(3·R)   (two ellipsoidal heads of depth a; hemispherical with a = R)",
+          "latex": "V_{heads} = \\frac{\\pi\\,a\\,h^2\\,(3\\,R - h)}{3\\,R}"
+        },
+        {
+          "text": "V_heads = 2·∫ A_seg(ρ(x), h − R + ρ(x)) dx   (torispherical, by numerical integration)",
+          "latex": "V_{heads} = 2\\int A_{seg}\\big(\\rho(x),\\ h - R + \\rho(x)\\big)\\,dx"
+        },
+        {
+          "text": "V = V_cyl + V_heads, f = V/V_t",
+          "latex": "V = V_{cyl} + V_{heads},\\quad f = \\frac{V}{V_t}"
+        }
+      ],
+      "assumptions": [
+        "The vessel axis is level and both heads are the same.",
+        "Inside dimensions; the liquid level is measured from the lowest point inside the shell."
+      ],
+      "limitations": [
+        "No slope, no internals, nozzles or boots.",
+        "Conical heads are not offered for a horizontal vessel.",
+        "Torispherical heads are integrated numerically, accurate to about six digits."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Geometry of a partly filled horizontal cylinder with dished heads (circular segment; segment of a spheroid; numerical integration for torispherical heads)",
+          "license_status": "public_domain",
+          "url": "https://github.com/CalebBell/fluids",
+          "note": "Cylinder: segment area of a circle times the length. The two ellipsoidal or hemispherical heads together form a spheroid, whose partial volume is that of a sphere scaled by the ratio of head depth to radius. Torispherical heads are integrated numerically along the axis, each cross-section being a circle filled to a segment. On 2026-12-16 the results were compared with the open-source fluids library (C. Bell, MIT licence), functions V_horiz_ellipsoidal and V_horiz_torispherical; they agree to six digits or better."
+        }
+      ],
+      "related": [
+        "mechanical/V-1013",
+        "mechanical/V-1011",
+        "mechanical/P-331"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-1012.yaml"
+      },
+      "name_zh": "卧式容器部分充装体积与液位换算",
+      "keywords": [
+        "horizontal tank volume",
+        "partial volume",
+        "tank strapping",
+        "liquid level to volume",
+        "horizontal vessel capacity",
+        "dished head partial volume",
+        "卧式容器充装体积",
+        "卧罐液位体积",
+        "卧式储罐容积",
+        "液位换算"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1012-horizontal-vessel-volume",
+      "guidance": "Use this for the contents of a horizontal drum or tank at a given level, for a level-to-volume table, or to find the level at which a required volume is reached. Give the level from the bottom of the shell, or give the volume and get the level. The length is between the tangent lines of the two heads.",
+      "updated": "2026-12-16T22:53:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-1012-V1"
+    },
+    {
+      "id": "mechanical/V-1013",
+      "name": "Vertical vessel partial volume and level",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Liquid volume in a vertical cylindrical vessel filled to a given level, or the level for a given volume, with a flat, hemispherical, ellipsoidal, torispherical or conical bottom and top head; also the full volume and the fill fraction.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the shell and of the head at its tangent line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "tangent_length",
+          "description": "Length of the cylindrical shell between the tangent lines of the two heads, including straight flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{t}"
+        },
+        {
+          "name": "bottom_head",
+          "description": "Shape of the bottom head.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "flat",
+            "hemispherical",
+            "ellipsoidal",
+            "torispherical",
+            "conical"
+          ]
+        },
+        {
+          "name": "top_head",
+          "description": "Shape of the top head; flat also stands for an open top.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "flat",
+            "hemispherical",
+            "ellipsoidal",
+            "torispherical",
+            "conical"
+          ]
+        },
+        {
+          "name": "head_depth",
+          "description": "Ellipsoidal head: inside depth h of the dished part, without the straight flange. Optional: left out, the head is the standard 2:1 shape, h = D/4.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "crown_radius",
+          "description": "Torispherical head: inside crown (dish) radius.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "knuckle_radius",
+          "description": "Torispherical head: inside knuckle radius.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "half_apex_angle",
+          "description": "Conical head: half of the apex angle, measured from the axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 89.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "small_diameter",
+          "description": "Conical bottom: inside diameter of the outlet at the small end. Optional: left out, the cone runs to its apex. A conical top always runs to its apex.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "liquid_level",
+          "description": "Liquid height above the lowest point inside the vessel. Give this or liquid_volume, not both.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{l}"
+        },
+        {
+          "name": "liquid_volume",
+          "description": "Liquid volume in the vessel, to find the level. Give this or liquid_level, not both.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_l",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V_{l}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "liquid_volume_result",
+          "description": "Liquid volume in the vessel.",
+          "unit": "m**3",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "liquid_level_result",
+          "description": "Liquid height above the lowest point inside the vessel.",
+          "unit": "mm",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "total_volume",
+          "description": "Volume of the full vessel.",
+          "unit": "m**3",
+          "symbol": "V_t",
+          "symbol_latex": "V_{t}"
+        },
+        {
+          "name": "fill_fraction",
+          "description": "Liquid volume as a fraction of the full volume.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V(z) = π·R²·z²·(3·a − z)/(3·a²)   (ellipsoidal bottom of depth a, z ≤ a; hemispherical with a = R)",
+          "latex": "V(z) = \\frac{\\pi\\,R^2\\,z^2\\,(3\\,a - z)}{3\\,a^2}"
+        },
+        {
+          "text": "V(z) = π·z·(R_d² + R_d·ρ + ρ²)/3, ρ = R_d + z·tan α   (conical bottom, R_d = d/2)",
+          "latex": "V(z) = \\frac{\\pi\\,z}{3}\\left(R_d^2 + R_d\\,\\rho + \\rho^2\\right),\\quad \\rho = R_d + z\\tan\\alpha"
+        },
+        {
+          "text": "V = V_bottom + π·R²·(z − a)   (level in the shell, R = D/2)",
+          "latex": "V = V_{bottom} + \\pi\\,R^2\\,(z - a)"
+        },
+        {
+          "text": "V = V_bottom + π·R²·L_t + V_top(z − a − L_t), f = V/V_t",
+          "latex": "V = V_{bottom} + \\pi\\,R^2\\,L_t + V_{top}(z - a - L_t),\\quad f = \\frac{V}{V_t}"
+        }
+      ],
+      "assumptions": [
+        "The vessel axis is vertical. The head dimensions given apply to both heads where they have that shape.",
+        "Inside dimensions; the liquid level is measured from the lowest point inside the bottom head (for a truncated cone, from its small end)."
+      ],
+      "limitations": [
+        "No internals, nozzles, outlet pipes or skirt.",
+        "Two heads of the same shape but different dimensions need two runs of mechanical/V-1011."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Geometry of a partly filled vertical cylinder with dished or conical heads (spherical zone, spheroid, torus segment, cone frustum)",
+          "license_status": "public_domain",
+          "url": "https://github.com/CalebBell/fluids",
+          "note": "The volume below a horizontal plane is the integral of the circular cross-section π·ρ² over the height; closed forms for each head shape. On 2026-12-16 the results were compared with the open-source fluids library (C. Bell, MIT licence), functions V_vertical_ellipsoidal, V_vertical_torispherical and V_vertical_conical; they agree to rounding."
+        }
+      ],
+      "related": [
+        "mechanical/V-1012",
+        "mechanical/V-1011",
+        "mechanical/P-331"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-1013.yaml"
+      },
+      "name_zh": "立式容器部分充装体积与液位换算",
+      "keywords": [
+        "vertical tank volume",
+        "partial volume",
+        "liquid level to volume",
+        "vertical vessel capacity",
+        "conical bottom tank",
+        "dished bottom volume",
+        "立式容器充装体积",
+        "立罐液位体积",
+        "锥底罐容积",
+        "液位换算"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1013-vertical-vessel-volume",
+      "guidance": "Use this for the contents of a vertical vessel, column bottom or cone-bottom tank at a given level, or for the level at which a required volume is reached. The level is measured from the lowest point of the bottom head. Choose flat for the top head of an open tank.",
+      "updated": "2026-12-16T22:53:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-1013-V1"
+    },
+    {
+      "id": "mechanical/V-1301",
+      "name": "Hydrostatic test pressure (ASME VIII-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Minimum hydrostatic test pressure of a pressure vessel by ASME VIII-1 UG-99(b): 1.3 times the MAWP times the lowest ratio of allowable stress at test temperature to allowable stress at design temperature.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "maximum_allowable_working_pressure",
+          "description": "Maximum allowable working pressure of the vessel (at its top); the design pressure may be used when the MAWP was not calculated.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_MAWP",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P_{\\mathrm{MAWP}}"
+        },
+        {
+          "name": "allowable_stress_test",
+          "description": "Allowable stress at the test temperature of the material that gives the lowest ratio.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{t}"
+        },
+        {
+          "name": "allowable_stress_design",
+          "description": "Allowable stress at the design temperature of the same material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_d",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{d}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "test_pressure",
+          "description": "Minimum test pressure at the top of the vessel.",
+          "unit": "MPa",
+          "symbol": "P_T",
+          "symbol_latex": "P_{T}"
+        },
+        {
+          "name": "stress_ratio",
+          "description": "Ratio of the allowable stresses at test and design temperature.",
+          "unit": "1",
+          "symbol": "LSR",
+          "symbol_latex": "\\mathrm{LSR}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "LSR = S_t/S_d",
+          "latex": "LSR = \\frac{S_t}{S_d}"
+        },
+        {
+          "text": "P_T = 1.3·P_MAWP·LSR",
+          "latex": "P_T = 1.3\\,P_{MAWP}\\,LSR"
+        }
+      ],
+      "assumptions": [
+        "The stress ratio given is the lowest of all pressure-boundary materials of the vessel (bolting excluded): calculate it for each material and enter the pair with the lowest ratio.",
+        "The pressure is that at the top of the vessel in its test position."
+      ],
+      "limitations": [
+        "The alternative of UG-99(c), a test pressure calculated from the new and cold thicknesses, is not covered.",
+        "The code sets no upper limit on the test pressure but lets the inspector reject a vessel that is visibly distorted; the stress in each component at the test pressure, including the static head of the test water (mechanical/V-1002), is not checked here.",
+        "Metal temperature during the test and the pressure at which the vessel is inspected are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII Division 1, UG-99 (standard hydrostatic test)",
+          "license_status": "method_cited",
+          "url": "https://www.engineersedge.com/pressure,045vessel/hydrostatic_pressure_tests_13917.htm",
+          "note": "UG-99(b): the test pressure at the top of the vessel is at least 1.3 times the MAWP multiplied by the lowest stress ratio, the ratio of the allowable stress at the test temperature to that at the design temperature, taken over the materials of which the vessel is built. On 2026-12-16 the factor and the stress ratio were checked against two public summaries (Engineers Edge, hydrostatic pressure tests; EPCLand, hydrotest of pressure vessels). The factor has been 1.3 since the 1999 addenda; it was 1.5 before. The code text itself was not read against the current edition."
+        }
+      ],
+      "related": [
+        "mechanical/V-1302",
+        "mechanical/V-1002",
+        "mechanical/V-2002",
+        "mechanical/P-227"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-1301.yaml"
+      },
+      "name_zh": "液压试验压力（ASME VIII-1 UG-99）",
+      "keywords": [
+        "hydrostatic test pressure",
+        "hydrotest",
+        "UG-99",
+        "ASME VIII-1",
+        "lowest stress ratio",
+        "pressure test",
+        "水压试验压力",
+        "耐压试验",
+        "液压试验",
+        "试验压力"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1301-hydrostatic-test-pressure",
+      "guidance": "Use this for the minimum hydrostatic test pressure at the top of a vessel built to ASME VIII Division 1. Give the maximum allowable working pressure and the allowable stresses of the governing material at test and at design temperature. Add the water head to get the pressure at lower components, and check that no part is stressed beyond what the test allows.",
+      "updated": "2026-12-16T22:53:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-1301-V1"
+    },
+    {
+      "id": "mechanical/V-1302",
+      "name": "Pneumatic test pressure (ASME VIII-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Minimum pneumatic test pressure of a pressure vessel by ASME VIII-1 UG-100: 1.1 times the MAWP times the lowest ratio of allowable stress at test temperature to allowable stress at design temperature.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "maximum_allowable_working_pressure",
+          "description": "Maximum allowable working pressure of the vessel (at its top); the design pressure may be used when the MAWP was not calculated.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_MAWP",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P_{\\mathrm{MAWP}}"
+        },
+        {
+          "name": "allowable_stress_test",
+          "description": "Allowable stress at the test temperature of the material that gives the lowest ratio.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{t}"
+        },
+        {
+          "name": "allowable_stress_design",
+          "description": "Allowable stress at the design temperature of the same material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_d",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{d}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "test_pressure",
+          "description": "Minimum test pressure at the top of the vessel.",
+          "unit": "MPa",
+          "symbol": "P_T",
+          "symbol_latex": "P_{T}"
+        },
+        {
+          "name": "stress_ratio",
+          "description": "Ratio of the allowable stresses at test and design temperature.",
+          "unit": "1",
+          "symbol": "LSR",
+          "symbol_latex": "\\mathrm{LSR}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "LSR = S_t/S_d",
+          "latex": "LSR = \\frac{S_t}{S_d}"
+        },
+        {
+          "text": "P_T = 1.1·P_MAWP·LSR",
+          "latex": "P_T = 1.1\\,P_{MAWP}\\,LSR"
+        }
+      ],
+      "assumptions": [
+        "The stress ratio given is the lowest of all pressure-boundary materials of the vessel (bolting excluded).",
+        "The pneumatic test is used in place of the hydrostatic test, not in addition to it."
+      ],
+      "limitations": [
+        "A gas under pressure stores far more energy than water: the stepwise pressurisation, the additional weld examination the code requires and the exclusion distance are not covered here (for the stored energy see mechanical/P-228).",
+        "The code text sets a limit on the stress during the test in some cases; that check is not part of this calculation."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII Division 1, UG-100 (pneumatic test)",
+          "license_status": "method_cited",
+          "url": "https://www.engineersedge.com/pressure,045vessel/hydrostatic_pressure_tests_13917.htm",
+          "note": "UG-100(b): the test pressure is at least 1.1 times the MAWP multiplied by the lowest stress ratio, as for the hydrostatic test. A pneumatic test is allowed where the vessel cannot safely be filled with water or traces of the test liquid cannot be tolerated. On 2026-12-16 the factor and the conditions were checked against two public summaries (Engineers Edge, hydrostatic pressure tests; EPCLand, hydrotest of pressure vessels). The code text itself was not read against the current edition."
+        }
+      ],
+      "related": [
+        "mechanical/V-1301",
+        "mechanical/P-228",
+        "mechanical/V-1002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-1302.yaml"
+      },
+      "name_zh": "气压试验压力（ASME VIII-1 UG-100）",
+      "keywords": [
+        "pneumatic test pressure",
+        "gas pressure test",
+        "UG-100",
+        "ASME VIII-1",
+        "lowest stress ratio",
+        "气压试验压力",
+        "气压试验",
+        "耐压试验"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1302-pneumatic-test-pressure",
+      "guidance": "Use this for the minimum pneumatic test pressure of a vessel built to ASME VIII Division 1, where a hydrostatic test is not practical. A gas under pressure stores far more energy than water, so the test needs the staged pressurising and the safety distances the code and the site rules call for.",
+      "updated": "2026-12-16T22:53:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-1302-V1"
     },
     {
       "id": "mechanical/V-2001",

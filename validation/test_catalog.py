@@ -102,6 +102,7 @@ def test_schema_2_fields_for_the_website():
         "pipe-supports",
         "insulation",
         "pressure-relief",
+        "vessel-basics",
         "vessel-shells",
     }
     entries = {e["id"]: e for e in built["calculations"]}
@@ -465,6 +466,12 @@ def test_published_slugs_never_change():
         "mechanical/P-306": "p-306-diameter-for-pressure-drop",
         "mechanical/P-307": "p-307-hazen-williams",
         "mechanical/P-320": "p-320-line-pressure-drop",
+        "mechanical/V-1002": "v-1002-vessel-static-head",
+        "mechanical/V-1011": "v-1011-vessel-head-volume",
+        "mechanical/V-1012": "v-1012-horizontal-vessel-volume",
+        "mechanical/V-1013": "v-1013-vertical-vessel-volume",
+        "mechanical/V-1301": "v-1301-hydrostatic-test-pressure",
+        "mechanical/V-1302": "v-1302-pneumatic-test-pressure",
         "mechanical/V-2001": "v-2001-membrane-stress-shells",
         "mechanical/V-2002": "v-2002-asme-cylinder-thickness",
         "mechanical/V-2003": "v-2003-asme-sphere-thickness",

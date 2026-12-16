@@ -1,0 +1,57 @@
+calculation: mechanical/V-1302
+cases:
+  - id: V-1302-V1
+    title: Vessel with a lower allowable stress at design temperature
+    kind: hand_calculation
+    source: >-
+      LSR = 138/118 = 1.169492. P_T = 1.1 x 1 x 1.169492 = 1.286441 MPa. The factor 1.1 and the stress ratio
+      of UG-100(b) were checked on 2026-12-16 against two public summaries of the rule (Engineers Edge and
+      EPCLand); the code itself was not read.
+    inputs:
+      maximum_allowable_working_pressure: {value: 1, unit: MPa}
+      allowable_stress_test: {value: 138, unit: MPa}
+      allowable_stress_design: {value: 118, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        test_pressure: {value: 1.286441, unit: MPa, rel_tol: 1.0e-5}
+        stress_ratio: {value: 1.169492, unit: "1", rel_tol: 1.0e-5}
+  - id: V-1302-V2
+    title: Design temperature at ambient
+    kind: hand_calculation
+    source: >-
+      Equal allowable stresses give LSR = 1 and P_T = 1.1 x 2.5 = 2.75 MPa.
+    inputs:
+      maximum_allowable_working_pressure: {value: 2.5, unit: MPa}
+      allowable_stress_test: {value: 138, unit: MPa}
+      allowable_stress_design: {value: 138, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        test_pressure: {value: 2.75, unit: MPa, rel_tol: 1.0e-5}
+        stress_ratio: {value: 1, unit: "1", rel_tol: 1.0e-5}
+  - id: V-1302-B1
+    title: Very high stress ratio
+    kind: boundary
+    source: >-
+      LSR = 138/40 = 3.45, P_T = 1.1 x 3.45 = 3.795 MPa. Above a ratio of 3 a warning asks for a check of the
+      cold vessel at the test pressure.
+    inputs:
+      maximum_allowable_working_pressure: {value: 1, unit: MPa}
+      allowable_stress_test: {value: 138, unit: MPa}
+      allowable_stress_design: {value: 40, unit: MPa}
+    expect:
+      warnings: [high_stress_ratio]
+      results:
+        test_pressure: {value: 3.795, unit: MPa, rel_tol: 1.0e-5}
+        stress_ratio: {value: 3.45, unit: "1", rel_tol: 1.0e-5}
+  - id: V-1302-R1
+    title: Allowable stresses exchanged
+    kind: reject
+    source: >-
+      The allowable stress at the test temperature cannot be below the one at the design temperature.
+    inputs:
+      maximum_allowable_working_pressure: {value: 1, unit: MPa}
+      allowable_stress_test: {value: 100, unit: MPa}
+      allowable_stress_design: {value: 138, unit: MPa}
+    expect_error: invalid_value

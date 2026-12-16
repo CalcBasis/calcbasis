@@ -76,6 +76,12 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/P-720` 1.0.0 · added · First release.
 - `mechanical/P-721` 1.0.0 · added · First release.
 - `mechanical/P-806` 1.1.0 · change · When no thickness pays for itself, economic_thickness is 0 and the costs are those of the bare pipe. Reason: The search stopped at its lower end of 0.1 mm and returned the cost of a cladding around that film of insulation, with a warning that the pipe would be left bare. Effect on results: Only with the warning insulation_not_economic: economic_thickness 0 instead of 0.1 mm, annual costs, heat loss and surface temperature of the bare pipe. Reported by A test of the hosted service by an AI agent.
+- `mechanical/V-1002` 1.0.0 · added · First release.
+- `mechanical/V-1011` 1.0.0 · added · First release.
+- `mechanical/V-1012` 1.0.0 · added · First release.
+- `mechanical/V-1013` 1.0.0 · added · First release.
+- `mechanical/V-1301` 1.0.0 · added · First release.
+- `mechanical/V-1302` 1.0.0 · added · First release.
 - `mechanical/V-2001` 1.0.0 · added · First release. ([#195](https://github.com/CalcBasis/calcbasis/pull/195))
 - `mechanical/V-2002` 1.0.0 · added · First release. ([#195](https://github.com/CalcBasis/calcbasis/pull/195))
 - `mechanical/V-2003` 1.0.0 · added · First release. ([#195](https://github.com/CalcBasis/calcbasis/pull/195))

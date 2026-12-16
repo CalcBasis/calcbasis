@@ -182,3 +182,76 @@ def test_errors_and_warnings():
         {**BASE, "crown_radius": "1100 mm", "knuckle_radius": "50 mm", "skirt_outside_diameter": "1000 mm"},
     )
     assert {w["code"] for w in r["warnings"]} == {"small_knuckle", "flat_crown"}
+
+
+HORIZONTAL = {"inside_diameter": "2000 mm", "tangent_length": "5000 mm"}
+TORI = {"crown_radius": "2000 mm", "knuckle_radius": "200 mm"}
+
+
+@pytest.mark.parametrize(
+    "heads",
+    [
+        {"head_shape": "flat"},
+        {"head_shape": "hemispherical"},
+        {"head_shape": "ellipsoidal"},
+        {"head_shape": "ellipsoidal", "head_depth": "700 mm"},
+        {"head_shape": "torispherical", **TORI},
+    ],
+)
+def test_horizontal_vessel_is_symmetric_and_invertible(heads):
+    """Half the diameter is half the volume; levels h and D − h add up to the total; volume → level inverts."""
+    half = _run("V-1012", **HORIZONTAL, **heads, liquid_level="1000 mm")
+    assert half["fill_fraction"] == pytest.approx(0.5, rel=1e-6)
+    low = _run("V-1012", **HORIZONTAL, **heads, liquid_level="600 mm")
+    high = _run("V-1012", **HORIZONTAL, **heads, liquid_level="1400 mm")
+    assert low["liquid_volume_result"] + high["liquid_volume_result"] == pytest.approx(half["total_volume"], rel=1e-6)
+    back = _run("V-1012", **HORIZONTAL, **heads, liquid_volume=f"{low['liquid_volume_result']} m**3")
+    assert back["liquid_level_result"] == pytest.approx(600.0, abs=1e-3)
+
+
+@pytest.mark.parametrize(
+    ("shape", "extra"),
+    [
+        ("hemispherical", {}),
+        ("ellipsoidal", {}),
+        ("torispherical", TORI),
+        ("conical", {"half_apex_angle": "30 deg"}),
+        ("conical", {"half_apex_angle": "30 deg", "small_diameter": "300 mm"}),
+    ],
+)
+def test_vertical_vessel_agrees_with_the_head_volume(shape, extra):
+    """Filled to the bottom tangent line the vessel holds the head volume of V-1011; the level inverts."""
+    head = _run("V-1011", shape=shape, inside_diameter="2000 mm", **extra)
+    common = {"inside_diameter": "2000 mm", "tangent_length": "3000 mm", "bottom_head": shape, "top_head": "flat"}
+    at_tangent = _run("V-1013", **common, **extra, liquid_level=f"{head['head_depth_result']} mm")
+    assert at_tangent["liquid_volume_result"] == pytest.approx(head["volume"], rel=1e-9)
+    assert at_tangent["total_volume"] == pytest.approx(head["volume"] + math.pi * 3.0, rel=1e-9)
+    back = _run("V-1013", **common, **extra, liquid_volume=f"{0.4 * head['volume']} m**3")
+    again = _run("V-1013", **common, **extra, liquid_level=f"{back['liquid_level_result']} mm")
+    assert again["liquid_volume_result"] == pytest.approx(0.4 * head["volume"], rel=1e-7)
+
+
+def test_torispherical_head_tends_to_the_hemisphere():
+    """With the crown and knuckle radii both equal to D/2 the torispherical head is a hemisphere."""
+    tori = _run(
+        "V-1011", shape="torispherical", inside_diameter="2000 mm", crown_radius="1000 mm", knuckle_radius="1000 mm"
+    )
+    hemi = _run("V-1011", shape="hemispherical", inside_diameter="2000 mm")
+    for key in ("volume", "inside_surface_area", "head_depth_result"):
+        assert tori[key] == pytest.approx(hemi[key], rel=1e-9)
+    assert hemi["equivalent_cylinder_length"] == pytest.approx(2000.0 / 3.0)
+
+
+def test_static_head_and_test_pressures():
+    head = _run("V-1002", top_pressure="0.5 MPa", liquid_density="1000 kg/m**3", liquid_height="5 m")
+    assert head["static_head"] == pytest.approx(1000 * 9.80665 * 5 / 1e6)
+    assert head["static_head_fraction"] == pytest.approx(head["static_head"] / head["component_pressure"])
+    common = {"allowable_stress_test": "138 MPa", "allowable_stress_design": "118 MPa"}
+    hydro = _run("V-1301", maximum_allowable_working_pressure="1 MPa", **common)
+    pneu = _run("V-1302", maximum_allowable_working_pressure="1 MPa", **common)
+    assert hydro["test_pressure"] / pneu["test_pressure"] == pytest.approx(1.3 / 1.1)
+    r = api.run_calculation(
+        "mechanical/V-1012",
+        {**HORIZONTAL, "head_shape": "ellipsoidal", "liquid_level": "1 m", "liquid_volume": "1 m**3"},
+    )
+    assert r["status"] == "error" and r["error"]["code"] == "invalid_value"
