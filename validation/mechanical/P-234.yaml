@@ -1,0 +1,79 @@
+calculation: mechanical/P-234
+cases:
+  - id: P-234-V1
+    title: PE4710, DR 11, water at 80 °F
+    kind: published
+    source: >-
+      Performance Pipe technical note PP 816-TN, pressure ratings for water at 80 °F: DR 11, PE4710, 200 psi.
+      PR = 2·1000·1.0·1.0/(11 − 1) = 200 psi = 13.790 bar.
+    inputs: &base
+      outside_diameter: {value: 110, unit: mm}
+      wall_thickness: {value: 10, unit: mm}
+      material: pe4710
+      temperature: {value: 80, unit: degF}
+      environment_factor: 1.0
+    expect:
+      no_warnings: true
+      results:
+        pressure_rating: {value: 200, unit: psi, rel_tol: 1.0e-6}
+        dimension_ratio: {value: 11, rel_tol: 1.0e-9}
+  - id: P-234-V2
+    title: PE3608, DR 17, water at 80 °F
+    kind: published
+    source: >-
+      PP 816-TN, same table: DR 17, PE3608, 100 psi. PR = 2·800/(17 − 1) = 100 psi.
+    inputs:
+      outside_diameter: {value: 170, unit: mm}
+      wall_thickness: {value: 10, unit: mm}
+      material: pe3608
+      temperature: {value: 80, unit: degF}
+      environment_factor: 1.0
+    expect:
+      no_warnings: true
+      results:
+        pressure_rating: {value: 100, unit: psi, rel_tol: 1.0e-6}
+  - id: P-234-V3
+    title: PE4710, DR 11, crude oil at 115 °F
+    kind: hand_calculation
+    source: >-
+      Hand calculation. F_T at 115 °F by interpolation between 0.75 (110 °F) and 0.63 (120 °F) = 0.69; A_F = 0.5
+      for liquid hydrocarbons. PR = 2·1000·0.69·0.5/10 = 69 psi = 4.7574 bar. Design pressure 5 bar: ratio 1.0510.
+    inputs:
+      <<: *base
+      temperature: {value: 115, unit: degF}
+      environment_factor: 0.5
+      design_pressure: {value: 5, unit: bar}
+    expect:
+      warnings: [pressure_exceeds_rating]
+      results:
+        pressure_rating: {value: 69, unit: psi, rel_tol: 1.0e-6}
+        temperature_factor_used: {value: 0.69, rel_tol: 1.0e-9}
+        pressure_ratio: {value: 1.0510, rel_tol: 1.0e-4}
+  - id: P-234-B1
+    title: Maximum service temperature, 140 °F
+    kind: boundary
+    source: >-
+      Limit of the temperature table: F_T = 0.50 at 140 °F (60 °C). PR = 2·1000·0.5/10 = 100 psi.
+    inputs:
+      <<: *base
+      temperature: {value: 60, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        pressure_rating: {value: 100, unit: psi, rel_tol: 1.0e-6}
+  - id: P-234-R1
+    title: Above 60 °C is refused
+    kind: reject
+    inputs:
+      <<: *base
+      temperature: {value: 65, unit: degC}
+    expect_error: out_of_scope
+  - id: P-234-R2
+    title: Neither temperature nor factor given
+    kind: reject
+    inputs:
+      outside_diameter: {value: 110, unit: mm}
+      wall_thickness: {value: 10, unit: mm}
+      material: pe4710
+      environment_factor: 1.0
+    expect_error: missing_input

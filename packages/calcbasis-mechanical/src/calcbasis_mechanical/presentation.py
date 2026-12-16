@@ -2267,6 +2267,19 @@ PIPING = {
             r"P_r(T) = P_i + (P_{i+1} - P_i)\,\frac{T - T_i}{T_{i+1} - T_i}",
         ],
     },
+    "mechanical/P-120": {
+        "group": "pipe-data",
+        "slug": "p-120-copper-tube-gauges",
+        "guidance": (
+            "Use this to look up the diameter and wall of copper water tube Types K, L and M, or the wall "
+            "thickness behind a BWG or SWG gauge number on an instrument or heat exchanger tube. The result "
+            "feeds flow and pressure calculations."
+        ),
+        "formulas_latex": [
+            r"d = D - 2 t",
+            r"A = \frac{\pi d^2}{4}",
+        ],
+    },
     "mechanical/P-121": {
         "group": "pipe-data",
         "slug": "p-121-plastic-pipe-sdr",
@@ -2892,6 +2905,32 @@ PIPING = {
             r"P_{eq} = \frac{16 M}{\pi G^3} + \frac{4 F}{\pi G^2}",
             r"P_{\mathrm{tot}} = P + P_{eq}",
             r"U = \frac{P_{\mathrm{tot}}}{P_r}",
+        ],
+    },
+    "mechanical/P-234": {
+        "group": "pressure-design",
+        "slug": "p-234-pe-pipe-pressure-rating",
+        "guidance": (
+            "Use this to rate polyethylene pressure pipe (PE 2708, PE 3608, PE 4710) at its service "
+            "temperature and for its fluid, in the North American DR and HDS system. For other plastics, or "
+            "the ISO system with MRS, use mechanical/P-233."
+        ),
+        "formulas_latex": [
+            r"DR = \frac{D}{t}",
+            r"PR = \frac{2\, HDS\, F_T\, A_F}{DR - 1}",
+        ],
+    },
+    "mechanical/P-235": {
+        "group": "pressure-design",
+        "slug": "p-235-copper-tube-pressure",
+        "guidance": (
+            "Use this for the pressure a copper tube can carry at its service temperature, for annealed or "
+            "drawn temper and with the wall tolerance taken off. Check the joints and fittings separately; "
+            "they often govern."
+        ),
+        "formulas_latex": [
+            r"P = \frac{2 S\, t_{min}}{D_{max} - 0.8\, t_{min}}",
+            r"t_{min} = t - \text{tolerance}, \quad D_{max} = D + \text{tolerance}",
         ],
     },
     "mechanical/P-236": {

@@ -1,0 +1,93 @@
+calculation: mechanical/P-120
+cases:
+  - id: P-120-V1
+    title: 3/4 in Type L copper tube
+    kind: published
+    source: >-
+      Engineers Edge, Copper Tubing Size Chart ASTM B88, Type L, nominal 3/4: outside diameter 0.875 in, inside
+      diameter 0.785 in, wall 0.045 in; in millimetres 22.225, 19.939 and 1.143.
+    inputs:
+      series: type_l
+      nominal_size: "3/4"
+    expect:
+      no_warnings: true
+      results:
+        outside_diameter: {value: 22.225, unit: mm, rel_tol: 1.0e-9}
+        wall_thickness: {value: 1.143, unit: mm, rel_tol: 1.0e-9}
+        inside_diameter: {value: 19.939, unit: mm, rel_tol: 1.0e-9}
+  - id: P-120-V2
+    title: 4 in Type L, the size where two tabulations differ
+    kind: published
+    source: >-
+      Engineers Edge chart, Type L, nominal 4: outside diameter 4.125 in, inside diameter 3.905 in, wall 0.110 in
+      (the Engineering ToolBox prints 0.114 in; 0.110 in is consistent with the inside diameter).
+    inputs:
+      series: type_l
+      nominal_size: "4"
+    expect:
+      no_warnings: true
+      results:
+        wall_thickness: {value: 0.110, unit: inch, rel_tol: 1.0e-9}
+        inside_diameter: {value: 3.905, unit: inch, rel_tol: 1.0e-9}
+  - id: P-120-V3
+    title: 3/4 in tube, 16 BWG
+    kind: hand_calculation
+    source: >-
+      16 BWG = 0.065 in = 1.651 mm (Engineering ToolBox BWG table). d = 19.05 − 2·1.651 = 15.748 mm;
+      A = π/4·15.748² = 194.778 mm².
+    inputs:
+      series: bwg
+      gauge: 16
+      outside_diameter: {value: 19.05, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        wall_thickness: {value: 1.651, unit: mm, rel_tol: 1.0e-9}
+        inside_diameter: {value: 15.748, unit: mm, rel_tol: 1.0e-9}
+        flow_area: {value: 194.7784, unit: mm**2, rel_tol: 1.0e-6}
+  - id: P-120-V4
+    title: 28 SWG, thickness only
+    kind: published
+    source: >-
+      Engineering ToolBox, SWG - Standard Wire Gauge, gauge 28: 0.0148 in.
+    inputs:
+      series: swg
+      gauge: 28
+    expect:
+      no_warnings: true
+      results:
+        wall_thickness: {value: 0.0148, unit: inch, rel_tol: 1.0e-9}
+  - id: P-120-B1
+    title: Largest size, 12 in Type K
+    kind: boundary
+    source: >-
+      Last row of the table. Engineers Edge chart, Type K, nominal 12: outside diameter 12.125 in, inside
+      diameter 11.315 in, wall 0.405 in.
+    inputs:
+      series: type_k
+      nominal_size: "12"
+    expect:
+      no_warnings: true
+      results:
+        outside_diameter: {value: 12.125, unit: inch, rel_tol: 1.0e-9}
+        inside_diameter: {value: 11.315, unit: inch, rel_tol: 1.0e-9}
+  - id: P-120-R1
+    title: Type M is not made in 5/8
+    kind: reject
+    inputs:
+      series: type_m
+      nominal_size: "5/8"
+    expect_error: out_of_scope
+  - id: P-120-R2
+    title: Gauge above 36 is refused
+    kind: reject
+    inputs:
+      series: bwg
+      gauge: 40
+    expect_error: out_of_scope
+  - id: P-120-R3
+    title: Copper tube without a nominal size
+    kind: reject
+    inputs:
+      series: type_k
+    expect_error: missing_input

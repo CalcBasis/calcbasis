@@ -1,0 +1,116 @@
+calculation: mechanical/P-235
+cases:
+  - id: P-235-V1
+    title: 1/2 in Type K, annealed, 100 °F
+    kind: published
+    source: >-
+      Copper Development Association, Copper Tube Handbook, Table 14.3a (Type K), nominal 1/2, annealed, 100 °F
+      (S = 6000 psi): 891 psi. With the ASTM B88 tolerances (wall 0.049 − 0.005 in, diameter 0.625 + 0.0025 in):
+      P = 2·6000·0.044/(0.6275 − 0.8·0.044) = 891.4 psi = 6.1463 MPa.
+    inputs: &half
+      outside_diameter: {value: 0.625, unit: inch}
+      wall_thickness: {value: 0.049, unit: inch}
+      wall_tolerance: {value: 0.005, unit: inch}
+      diameter_tolerance: {value: 0.0025, unit: inch}
+      temper: annealed
+      joint: soldered_or_mechanical
+      temperature: {value: 100, unit: degF}
+    expect:
+      warnings: [joint_may_govern]
+      results:
+        rated_pressure: {value: 891, unit: psi, rel_tol: 1.0e-3}
+        minimum_wall: {value: 0.044, unit: inch, rel_tol: 1.0e-9}
+  - id: P-235-V2
+    title: 2 in Type K, drawn, 300 °F
+    kind: published
+    source: >-
+      Copper Tube Handbook, Table 14.3a, nominal 2, drawn, 300 °F (S = 10 000 psi): 726 psi. With wall
+      0.083 − 0.008 in and diameter 2.125 + 0.002 in: P = 2·10000·0.075/(2.127 − 0.06) = 725.7 psi.
+    inputs: &two
+      outside_diameter: {value: 2.125, unit: inch}
+      wall_thickness: {value: 0.083, unit: inch}
+      wall_tolerance: {value: 0.008, unit: inch}
+      diameter_tolerance: {value: 0.002, unit: inch}
+      temper: drawn
+      joint: soldered_or_mechanical
+      temperature: {value: 300, unit: degF}
+    expect:
+      warnings: [joint_may_govern]
+      results:
+        rated_pressure: {value: 726, unit: psi, rel_tol: 1.0e-3}
+        allowable_stress_used: {value: 10000, unit: psi, rel_tol: 1.0e-9}
+  - id: P-235-V3
+    title: 4 in Type L, annealed, 150 °F
+    kind: published
+    source: >-
+      The Engineering ToolBox, Copper Tubes Type K, L and M - Working Pressures vs. Size (150 °F, S = 5100 psi
+      annealed), Type L, nominal 4: 249 psi. With wall 0.110 − 0.011 in and diameter 4.125 + 0.005 in:
+      P = 2·5100·0.099/(4.130 − 0.0792) = 249.3 psi.
+    inputs:
+      outside_diameter: {value: 4.125, unit: inch}
+      wall_thickness: {value: 0.110, unit: inch}
+      wall_tolerance: {value: 0.011, unit: inch}
+      diameter_tolerance: {value: 0.005, unit: inch}
+      temper: annealed
+      joint: soldered_or_mechanical
+      temperature: {value: 150, unit: degF}
+    expect:
+      warnings: [joint_may_govern]
+      results:
+        rated_pressure: {value: 249, unit: psi, rel_tol: 2.0e-3}
+  - id: P-235-V4
+    title: Drawn tube with brazed joints takes the annealed rating
+    kind: published
+    source: >-
+      Copper Tube Handbook, Table 14.3a, nominal 2, annealed, 300 °F (S = 4700 psi): 341 psi; the table note says
+      drawn tube joined by brazing or welding takes the annealed rating. P = 2·4700·0.075/(2.127 − 0.06) =
+      341.1 psi.
+    inputs:
+      <<: *two
+      joint: brazed_or_welded
+    expect:
+      warnings: [annealed_rating_used, joint_may_govern]
+      results:
+        rated_pressure: {value: 341, unit: psi, rel_tol: 1.0e-3}
+  - id: P-235-V5
+    title: Interpolated stress at 325 °F, with a design pressure
+    kind: hand_calculation
+    source: >-
+      Hand calculation. Drawn, 325 °F: S = (10000 + 9700)/2 = 9850 psi. P = 2·9850·0.075/2.067 = 714.80 psi =
+      4.92840 MPa. Design pressure 4 MPa: ratio 0.81162.
+    inputs:
+      <<: *two
+      temperature: {value: 325, unit: degF}
+      design_pressure: {value: 4, unit: MPa}
+    expect:
+      warnings: [joint_may_govern]
+      results:
+        rated_pressure: {value: 4.92840, unit: MPa, rel_tol: 1.0e-5}
+        pressure_ratio: {value: 0.81162, rel_tol: 1.0e-4}
+  - id: P-235-B1
+    title: Highest tabulated temperature, 400 °F
+    kind: boundary
+    source: >-
+      Limit of the table. Copper Tube Handbook, Table 14.3a, nominal 1/2, annealed, 400 °F (S = 3000 psi):
+      446 psi. P = 2·3000·0.044/0.5923 = 445.7 psi.
+    inputs:
+      <<: *half
+      temperature: {value: 400, unit: degF}
+    expect:
+      warnings: [joint_may_govern]
+      results:
+        rated_pressure: {value: 446, unit: psi, rel_tol: 1.0e-3}
+  - id: P-235-R1
+    title: Above 400 °F is refused
+    kind: reject
+    inputs:
+      <<: *half
+      temperature: {value: 210, unit: degC}
+    expect_error: out_of_scope
+  - id: P-235-R2
+    title: Tolerance as large as the wall is refused
+    kind: reject
+    inputs:
+      <<: *half
+      wall_tolerance: {value: 0.049, unit: inch}
+    expect_error: out_of_scope
