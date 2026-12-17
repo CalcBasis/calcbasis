@@ -454,6 +454,9 @@ CATALOG_CHANGES = {
             "reported_by": "AI agent via report_issue",
         },
     ],
+    "mechanical/V-1017": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/V-2014": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 214},
     ],
@@ -477,6 +480,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-3305": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 217},
+    ],
+    "mechanical/V-6002": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},
     ],
     "mechanical/V-6010": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 218},
@@ -505,6 +511,9 @@ CATALOG_CHANGES = {
     "mechanical/V-8319": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 219},
     ],
+    "mechanical/V-9204": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/V-9302": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 218},
     ],
@@ -531,6 +540,12 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-9502": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 218},
+    ],
+    "mechanical/V-9603": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/V-9605": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},
     ],
     "mechanical/W-01": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 6},

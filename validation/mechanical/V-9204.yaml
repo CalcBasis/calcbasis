@@ -1,0 +1,126 @@
+calculation: mechanical/V-9204
+cases:
+  - id: V-9204-V1
+    title: Staggered bank of 16.4 mm tubes in air, 7 rows
+    kind: hand_calculation
+    source: >-
+      V_max = 6 x 31.3/(31.3 - 16.4) = 12.604 m/s; Re = 1.217 x 12.604 x 0.0164/1.802e-5 = 13 960. Gap ratio
+      14.9/16.4 = 0.9085; f = (0.25 + 0.118/0.9085^1.08) x 13 960^-0.16 = 0.3809 x 0.2172 = 0.0827. Velocity
+      head 1.217 x 12.604^2/2 = 96.67 Pa; pressure drop 4 x 0.0827 x 7 x 96.67 = 223.9 Pa. The digitised
+      Zukauskas charts in the ht library give 235 Pa for the same bank.
+    inputs:
+      approach_velocity: {value: 6, unit: m/s}
+      tube_outside_diameter: {value: 16.4, unit: mm}
+      transverse_pitch: {value: 31.3, unit: mm}
+      longitudinal_pitch: {value: 34.3, unit: mm}
+      arrangement: staggered
+      tube_rows: 7
+      density: {value: 1.217, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.01802, unit: mPa*s}
+    expect:
+      no_warnings: true
+      results:
+        pressure_drop: {value: 223.8942, unit: Pa, rel_tol: 1.0e-6}
+        friction_factor: {value: 0.08271905, unit: "1", rel_tol: 1.0e-6}
+        velocity_heads: {value: 2.316134, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 13960.11, unit: "1", rel_tol: 1.0e-6}
+        maximum_velocity: {value: 12.60403, unit: m/s, rel_tol: 1.0e-6}
+  - id: V-9204-V2
+    title: The same bank with aligned rows
+    kind: hand_calculation
+    source: >-
+      S_L/d = 2.0915, exponent 0.43 + 1.13/2.0915 = 0.9703; f = (0.044 + 0.08 x 2.0915/0.9085^0.9703) x 13
+      960^-0.15 = 0.2276 x 0.2389 = 0.0544; pressure drop 4 x 0.0544 x 7 x 96.67 = 147.2 Pa.
+    inputs:
+      approach_velocity: {value: 6, unit: m/s}
+      tube_outside_diameter: {value: 16.4, unit: mm}
+      transverse_pitch: {value: 31.3, unit: mm}
+      longitudinal_pitch: {value: 34.3, unit: mm}
+      arrangement: aligned
+      tube_rows: 7
+      density: {value: 1.217, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.01802, unit: mPa*s}
+    expect:
+      no_warnings: true
+      results:
+        pressure_drop: {value: 147.2132, unit: Pa, rel_tol: 1.0e-6}
+        friction_factor: {value: 0.05438881, unit: "1", rel_tol: 1.0e-6}
+        velocity_heads: {value: 1.522887, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 13960.11, unit: "1", rel_tol: 1.0e-6}
+        maximum_velocity: {value: 12.60403, unit: m/s, rel_tol: 1.0e-6}
+  - id: V-9204-V3
+    title: Heated tubes, wall viscosity 0.020 mPa.s
+    kind: hand_calculation
+    source: >-
+      As case V1 times (0.020/0.01802)^0.14 = 1.0147: 223.9 x 1.0147 = 227.2 Pa.
+    inputs:
+      approach_velocity: {value: 6, unit: m/s}
+      tube_outside_diameter: {value: 16.4, unit: mm}
+      transverse_pitch: {value: 31.3, unit: mm}
+      longitudinal_pitch: {value: 34.3, unit: mm}
+      arrangement: staggered
+      tube_rows: 7
+      density: {value: 1.217, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.01802, unit: mPa*s}
+      wall_viscosity: {value: 0.020, unit: mPa*s}
+    expect:
+      no_warnings: true
+      results:
+        pressure_drop: {value: 227.1859, unit: Pa, rel_tol: 1.0e-6}
+        friction_factor: {value: 0.08271905, unit: "1", rel_tol: 1.0e-6}
+        velocity_heads: {value: 2.350185, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 13960.11, unit: "1", rel_tol: 1.0e-6}
+        maximum_velocity: {value: 12.60403, unit: m/s, rel_tol: 1.0e-6}
+  - id: V-9204-B1
+    title: Low velocity, Reynolds number just above the lower limit
+    kind: boundary
+    source: >-
+      At 0.45 m/s approach velocity Re is 1047, inside the limit of 1000 but below the fitted range, so the
+      note on the Reynolds range appears.
+    inputs:
+      approach_velocity: {value: 0.45, unit: m/s}
+      tube_outside_diameter: {value: 16.4, unit: mm}
+      transverse_pitch: {value: 31.3, unit: mm}
+      longitudinal_pitch: {value: 34.3, unit: mm}
+      arrangement: staggered
+      tube_rows: 7
+      density: {value: 1.217, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.01802, unit: mPa*s}
+    expect:
+      warnings: [reynolds_outside_data]
+      results:
+        pressure_drop: {value: 1.906143, unit: Pa, rel_tol: 1.0e-6}
+        friction_factor: {value: 0.1251975, unit: "1", rel_tol: 1.0e-6}
+        velocity_heads: {value: 3.505531, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 1047.009, unit: "1", rel_tol: 1.0e-6}
+        maximum_velocity: {value: 0.945302, unit: m/s, rel_tol: 1.0e-6}
+  - id: V-9204-R1
+    title: Reynolds number below 1000
+    kind: reject
+    source: >-
+      At 0.1 m/s Re = 233, below the range of the correlation.
+    inputs:
+      approach_velocity: {value: 0.1, unit: m/s}
+      tube_outside_diameter: {value: 16.4, unit: mm}
+      transverse_pitch: {value: 31.3, unit: mm}
+      longitudinal_pitch: {value: 34.3, unit: mm}
+      arrangement: staggered
+      tube_rows: 7
+      density: {value: 1.217, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.01802, unit: mPa*s}
+    expect_error: out_of_scope
+  - id: V-9204-R2
+    title: Transverse pitch not larger than the tube
+    kind: reject
+    source: >-
+      Tubes of 16.4 mm on a 16 mm pitch overlap.
+    inputs:
+      approach_velocity: {value: 6, unit: m/s}
+      tube_outside_diameter: {value: 16.4, unit: mm}
+      transverse_pitch: {value: 16, unit: mm}
+      longitudinal_pitch: {value: 34.3, unit: mm}
+      arrangement: staggered
+      tube_rows: 7
+      density: {value: 1.217, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.01802, unit: mPa*s}
+    expect_error: invalid_value
