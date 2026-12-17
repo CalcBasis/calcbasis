@@ -21330,7 +21330,7 @@ Related: `mechanical/V-1309`, `mechanical/V-1310`, `mechanical/V-1002`, `mechani
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#222](https://github.com/CalcBasis/calcbasis/pull/222))
 
 ## mechanical/V-1314
 
@@ -21389,7 +21389,7 @@ Related: `mechanical/V-1309`, `mechanical/V-1003`, `mechanical/V-2002`
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#222](https://github.com/CalcBasis/calcbasis/pull/222))
 
 ## mechanical/V-2001
 
@@ -21703,7 +21703,7 @@ Related: `mechanical/V-2002`, `mechanical/V-3305`, `mechanical/V-6304`, `mechani
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#222](https://github.com/CalcBasis/calcbasis/pull/222))
 
 ## mechanical/V-2014
 
@@ -23323,7 +23323,7 @@ Related: `mechanical/V-6305`, `mechanical/V-6304`, `mechanical/V-6308`
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#222](https://github.com/CalcBasis/calcbasis/pull/222))
 
 ## mechanical/V-6308
 
@@ -23614,7 +23614,7 @@ Related: `mechanical/V-2016`, `mechanical/V-7015`
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#222](https://github.com/CalcBasis/calcbasis/pull/222))
 
 ## mechanical/V-7103
 
