@@ -1,0 +1,121 @@
+calculation: mechanical/V-7110
+cases:
+  - id: V-7110-V1
+    title: 3 mm stainless cladding on 40 mm low-alloy steel, 20 to 300 degC
+    kind: hand_calculation
+    source: >-
+      Strain mismatch (13.0e-6 - 17.5e-6) x 280 = -0.00126. Cladding stress -0.00126/(0.7/180000 + 0.075 x
+      0.7/190000) = -302.51 MPa (compression, the cladding wants to grow more); base 22.69 MPa. For a very
+      thick base it would be -324.0 MPa. Against a yield strength of 150 MPa the cladding yields; a note says
+      so.
+    inputs:
+      clad_thickness: {value: 3, unit: mm}
+      base_thickness: {value: 40, unit: mm}
+      clad_modulus: {value: 180000, unit: MPa}
+      base_modulus: {value: 190000, unit: MPa}
+      clad_poisson: 0.3
+      base_poisson: 0.3
+      clad_expansion_coefficient: {value: 17.5e-6, unit: 1/K}
+      base_expansion_coefficient: {value: 13.0e-6, unit: 1/K}
+      temperature: {value: 300, unit: degC}
+      stress_free_temperature: {value: 20, unit: degC}
+      clad_yield_strength: {value: 150, unit: MPa}
+    expect:
+      warnings: [clad_yields]
+      results:
+        clad_stress: {value: -302.5061, unit: MPa, rel_tol: 1.0e-6}
+        base_stress: {value: 22.68796, unit: MPa, rel_tol: 1.0e-6}
+        clad_utilisation: {value: 2.016708, unit: "1", rel_tol: 1.0e-6}
+        thin_clad_stress: {value: -324, unit: MPa, rel_tol: 1.0e-6}
+        strain_mismatch: {value: -0.00126, unit: "1", rel_tol: 1.0e-6}
+  - id: V-7110-V2
+    title: Same plate cooled from a stress-free 620 degC to ambient
+    kind: hand_calculation
+    source: >-
+      Cooling 600 K from the heat treatment temperature: mismatch +0.0027; the cladding is in tension at 700.9
+      MPa on an elastic basis.
+    inputs:
+      clad_thickness: {value: 3, unit: mm}
+      base_thickness: {value: 40, unit: mm}
+      clad_modulus: {value: 195000, unit: MPa}
+      base_modulus: {value: 200000, unit: MPa}
+      clad_poisson: 0.3
+      base_poisson: 0.3
+      clad_expansion_coefficient: {value: 17.5e-6, unit: 1/K}
+      base_expansion_coefficient: {value: 13.0e-6, unit: 1/K}
+      temperature: {value: 20, unit: degC}
+      stress_free_temperature: {value: 620, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        clad_stress: {value: 700.8903, unit: MPa, rel_tol: 1.0e-6}
+        base_stress: {value: -52.56677, unit: MPa, rel_tol: 1.0e-6}
+        thin_clad_stress: {value: 752.1429, unit: MPa, rel_tol: 1.0e-6}
+        strain_mismatch: {value: 0.0027, unit: "1", rel_tol: 1.0e-6}
+  - id: V-7110-V3
+    title: Two layers of equal thickness
+    kind: hand_calculation
+    source: >-
+      With t_c = t_b and equal moduli the two share the mismatch equally: (12e-6 - 13.5e-6) x 180 x
+      200000/(0.7 x 2) = -38.57 MPa in one and the opposite in the other; utilisation against 250 MPa is
+      0.1543.
+    inputs:
+      clad_thickness: {value: 10, unit: mm}
+      base_thickness: {value: 10, unit: mm}
+      clad_modulus: {value: 200000, unit: MPa}
+      base_modulus: {value: 200000, unit: MPa}
+      clad_poisson: 0.3
+      base_poisson: 0.3
+      clad_expansion_coefficient: {value: 13.5e-6, unit: 1/K}
+      base_expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      temperature: {value: 200, unit: degC}
+      stress_free_temperature: {value: 20, unit: degC}
+      clad_yield_strength: {value: 250, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        clad_stress: {value: -38.57143, unit: MPa, rel_tol: 1.0e-6}
+        base_stress: {value: 38.57143, unit: MPa, rel_tol: 1.0e-6}
+        clad_utilisation: {value: 0.1542857, unit: "1", rel_tol: 1.0e-6}
+        thin_clad_stress: {value: -77.14286, unit: MPa, rel_tol: 1.0e-6}
+        strain_mismatch: {value: -0.00027, unit: "1", rel_tol: 1.0e-6}
+  - id: V-7110-B1
+    title: At the stress-free temperature
+    kind: boundary
+    source: >-
+      No temperature change, no stress in either layer.
+    inputs:
+      clad_thickness: {value: 3, unit: mm}
+      base_thickness: {value: 40, unit: mm}
+      clad_modulus: {value: 180000, unit: MPa}
+      base_modulus: {value: 190000, unit: MPa}
+      clad_poisson: 0.3
+      base_poisson: 0.3
+      clad_expansion_coefficient: {value: 17.5e-6, unit: 1/K}
+      base_expansion_coefficient: {value: 13.0e-6, unit: 1/K}
+      temperature: {value: 20, unit: degC}
+      stress_free_temperature: {value: 20, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        clad_stress: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+        base_stress: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+        thin_clad_stress: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+        strain_mismatch: {value: 0, unit: "1", abs_tol: 1.0e-9}
+  - id: V-7110-R1
+    title: Negative cladding thickness
+    kind: reject
+    source: >-
+      Thicknesses must be positive.
+    inputs:
+      clad_thickness: -1 mm
+      base_thickness: {value: 40, unit: mm}
+      clad_modulus: {value: 180000, unit: MPa}
+      base_modulus: {value: 190000, unit: MPa}
+      clad_poisson: 0.3
+      base_poisson: 0.3
+      clad_expansion_coefficient: {value: 17.5e-6, unit: 1/K}
+      base_expansion_coefficient: {value: 13.0e-6, unit: 1/K}
+      temperature: {value: 300, unit: degC}
+      stress_free_temperature: {value: 20, unit: degC}
+    expect_error: out_of_scope

@@ -343,6 +343,30 @@ VESSEL_SYMBOLS = {
     "σ_m − σ_b": r"\sigma_m - \sigma_b",
     "σ_F1": r"\sigma_{F1}",
     "σ_F2": r"\sigma_{F2}",
+    "CR_e": r"CR_e",
+    "c_min": r"c_{min}",
+    "c_i": r"c_i",
+    "c_e": r"c_e",
+    "μ_JT": r"\mu_{JT}",
+    "T_2s": r"T_{2s}",
+    "T_2h": r"T_{2h}",
+    "ΔT_s": r"\Delta T_s",
+    "ΔT_h": r"\Delta T_h",
+    "α_i": r"\alpha_i",
+    "α_o": r"\alpha_o",
+    "σ_i": r"\sigma_i",
+    "σ_o": r"\sigma_o",
+    "Δ_f": r"\Delta_f",
+    "4·e/D": r"4e/D",
+    "M_x": r"M_x",
+    "M_y": r"M_y",
+    "ν_c": r"\nu_c",
+    "ν_b": r"\nu_b",
+    "α_c": r"\alpha_c",
+    "α_b": r"\alpha_b",
+    "|σ_c|/S_y": r"|\sigma_c|/S_y",
+    "σ_c0": r"\sigma_{c0}",
+    "Δε": r"\Delta\varepsilon",
 }
 
 _PMAX = r"t = t_n - c"
@@ -360,6 +384,18 @@ VESSELS = {
         "formulas_latex": [
             r"P_s = \rho\,g\,h",
             r"P_c = P_{top} + P_s",
+        ],
+    },
+    "mechanical/V-1010": {
+        "group": "vessel-basics",
+        "slug": "v-1010-corrosion-allowance-life",
+        "guidance": (
+            "Use this at the start of a design to set the corrosion allowance: give the expected corrosion "
+            "rate and the design life, and the rate on the outside if that surface corrodes too. A minimum "
+            "from the code or the specification can be applied."
+        ),
+        "formulas_latex": [
+            r"c = \max\left(CR\,\tau + CR_e\,\tau,\ c_{min}\right)",
         ],
     },
     "mechanical/V-1011": {
@@ -437,6 +473,19 @@ VESSELS = {
             r"m_i = \rho_i\left\{\frac{\pi}{4}\left[(D + 2s)^2 - D^2\right] L + A_h\,s\right\}",
             r"m_c = \rho_c\,s_c\left[\pi\,(D + 2s)\,L + A_h\left(\frac{D + 2s}{D}\right)^2\right]",
             r"m_{pl} = A_p\,m_p,\qquad m_{la} = L_l\,m_l",
+        ],
+    },
+    "mechanical/V-1211": {
+        "group": "vessel-basics",
+        "slug": "v-1211-depressuring-gas-temperature",
+        "guidance": (
+            "Use this when choosing the minimum design metal temperature of a gas vessel that can be blown "
+            "down: it gives how cold the gas left inside can get, and with a Joule-Thomson coefficient how "
+            "cold the gas is after the valve. Both are bounds on the gas, not the wall temperature."
+        ),
+        "formulas_latex": [
+            r"T_{2s} = T_1\left(\frac{P_2}{P_1}\right)^{(k-1)/k}",
+            r"T_{2h} = T_1 - \mu_{JT}\left(P_1 - P_2\right)",
         ],
     },
     "mechanical/V-1301": {
@@ -877,6 +926,20 @@ VESSELS = {
             r"y/b)}{m\,n\left(m^2/a^2 + n^2/b^2\right)^2},\qquad D = \frac{E\,t^3}{12\,(1-\nu^2)}",
         ],
     },
+    "mechanical/V-2508": {
+        "group": "vessel-shells",
+        "slug": "v-2508-jacket-differential-expansion",
+        "guidance": (
+            "Use this for a jacketed vessel whose inner shell and jacket run at different temperatures or are "
+            "of different materials: it gives the axial force locked between them and the stress in each. Add "
+            "the pressure stresses and check the compressed one for buckling."
+        ),
+        "formulas_latex": [
+            r"F = \frac{\alpha_i\,(T_i - T_0) - \alpha_o\,(T_o - T_0)}{\dfrac{1}{E_i A_i} + \dfrac{1}{E_o A_o}}",
+            r"\sigma_i = -\frac{F}{A_i},\qquad \sigma_o = \frac{F}{A_o},\qquad A = \pi\,(D - t)\,t",
+            r"\Delta_f = \left[\alpha_i\,(T_i - T_0) - \alpha_o\,(T_o - T_0)\right] L",
+        ],
+    },
     "mechanical/V-2601": {
         "group": "vessel-shells",
         "slug": "v-2601-thick-cylinder-burst",
@@ -1126,6 +1189,20 @@ VESSELS = {
             r"M_e = W\,e_G",
         ],
     },
+    "mechanical/V-6503": {
+        "group": "vessel-supports",
+        "slug": "v-6503-eccentric-attached-loads",
+        "guidance": (
+            "Use this when a reboiler, platforms or heavy piping hang off one side of a column: list the "
+            "vessel and each item with its offset from the axis, and it returns the total weight, the moment "
+            "to carry down to the support and whether a circular section stays in compression."
+        ),
+        "formulas_latex": [
+            r"W = g \sum m_i",
+            r"M_x = g \sum m_i\,x_i,\qquad M_y = g \sum m_i\,y_i,\qquad M = \sqrt{M_x^2 + M_y^2}",
+            r"e = \frac{M}{W},\qquad e \le \frac{D}{4}",
+        ],
+    },
     "mechanical/V-6603": {
         "group": "vessel-supports",
         "slug": "v-6603-lifting-bending-stress",
@@ -1265,6 +1342,21 @@ VESSELS = {
             r"\frac{P\,r}{2\,t}",
             r"\text{cone: } r_\theta = \frac{x}{\cos\alpha},\qquad r_\varphi = \infty",
             r"\sigma_e = \sqrt{\sigma_\theta^2 - \sigma_\theta\,\sigma_\varphi + \sigma_\varphi^2}",
+        ],
+    },
+    "mechanical/V-7110": {
+        "group": "vessel-stress",
+        "slug": "v-7110-clad-thermal-stress",
+        "guidance": (
+            "Use this for clad or weld-overlaid shells: from the two expansion coefficients and the "
+            "temperature change since the stress-free state it gives the stress in the cladding and in the "
+            "base metal. Compare the cladding stress with its yield strength to see if it cycles plastically."
+        ),
+        "formulas_latex": [
+            r"\Delta\varepsilon = \left(\alpha_b - \alpha_c\right)\left(T - T_0\right)",
+            r"\sigma_c = \frac{\Delta\varepsilon}{\dfrac{1 - \nu_c}{E_c} + \dfrac{t_c}{t_b}\,\dfrac{1 - "
+            r"\nu_b}{E_b}}",
+            r"\sigma_b = -\sigma_c\,\frac{t_c}{t_b}",
         ],
     },
     "mechanical/V-8008": {

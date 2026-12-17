@@ -1,0 +1,85 @@
+calculation: mechanical/V-1010
+cases:
+  - id: V-1010-V1
+    title: Carbon steel, 0.1 mm/year for 20 years
+    kind: hand_calculation
+    source: >-
+      0.1 mm/year x 20 years = 2.0 mm on the fluid side; nothing on the outside.
+    inputs:
+      corrosion_rate: {value: 0.1, unit: mm/year}
+      design_life: {value: 20, unit: year}
+    expect:
+      no_warnings: true
+      results:
+        corrosion_allowance: {value: 2, unit: mm, rel_tol: 1.0e-6}
+        internal_allowance: {value: 2, unit: mm, rel_tol: 1.0e-6}
+        external_allowance: {value: 0, unit: mm, abs_tol: 1.0e-9}
+  - id: V-1010-V2
+    title: Both surfaces corrode
+    kind: hand_calculation
+    source: >-
+      Inside 0.15 x 15 = 2.25 mm, outside (jacket side) 0.05 x 15 = 0.75 mm, together 3.0 mm.
+    inputs:
+      corrosion_rate: {value: 0.15, unit: mm/year}
+      design_life: {value: 15, unit: year}
+      external_corrosion_rate: {value: 0.05, unit: mm/year}
+    expect:
+      no_warnings: true
+      results:
+        corrosion_allowance: {value: 3, unit: mm, rel_tol: 1.0e-6}
+        internal_allowance: {value: 2.25, unit: mm, rel_tol: 1.0e-6}
+        external_allowance: {value: 0.75, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1010-V3
+    title: Minimum allowance governs
+    kind: hand_calculation
+    source: >-
+      0.02 x 20 + 0.01 x 20 = 0.6 mm is below the specified minimum of 1 mm, so 1 mm is returned with a note.
+    inputs:
+      corrosion_rate: {value: 0.02, unit: mm/year}
+      design_life: {value: 20, unit: year}
+      external_corrosion_rate: {value: 0.01, unit: mm/year}
+      minimum_allowance: {value: 1, unit: mm}
+    expect:
+      warnings: [minimum_allowance_governs]
+      results:
+        corrosion_allowance: {value: 1, unit: mm, rel_tol: 1.0e-6}
+        internal_allowance: {value: 0.4, unit: mm, rel_tol: 1.0e-6}
+        external_allowance: {value: 0.2, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1010-V4
+    title: Large allowance
+    kind: hand_calculation
+    source: >-
+      0.4 mm/year x 20 years = 8 mm; above 6 mm a note suggests comparing with a resistant material or a
+      lining.
+    inputs:
+      corrosion_rate: {value: 0.4, unit: mm/year}
+      design_life: {value: 20, unit: year}
+    expect:
+      warnings: [large_allowance]
+      results:
+        corrosion_allowance: {value: 8, unit: mm, rel_tol: 1.0e-6}
+        internal_allowance: {value: 8, unit: mm, rel_tol: 1.0e-6}
+        external_allowance: {value: 0, unit: mm, abs_tol: 1.0e-9}
+  - id: V-1010-B1
+    title: No corrosion
+    kind: boundary
+    source: >-
+      A rate of zero gives an allowance of zero (stainless steel in clean service).
+    inputs:
+      corrosion_rate: {value: 0, unit: mm/year}
+      design_life: {value: 20, unit: year}
+    expect:
+      no_warnings: true
+      results:
+        corrosion_allowance: {value: 0, unit: mm, abs_tol: 1.0e-9}
+        internal_allowance: {value: 0, unit: mm, abs_tol: 1.0e-9}
+        external_allowance: {value: 0, unit: mm, abs_tol: 1.0e-9}
+  - id: V-1010-R1
+    title: Design life of zero
+    kind: reject
+    source: >-
+      The design life must be positive.
+    inputs:
+      corrosion_rate: {value: 0.1, unit: mm/year}
+      design_life: {value: 0, unit: year}
+    expect_error: out_of_scope
