@@ -1,0 +1,107 @@
+calculation: mechanical/V-9012
+cases:
+  - id: V-9012-V1
+    title: Clean tube, hot fluid outside
+    kind: hand_calculation
+    source: >-
+      Resistances on the outside surface: film 1/1500 = 0.000666667, wall 0.0000477040, inside film
+      1.284558/4000 = 0.000321140; total 0.00103551 m2K/W. q = (150 - 40)/0.00103551 = 106 228 W/m2. Outside
+      surface 150 - 106228 x 0.000666667 = 79.181 degC; inside surface 79.181 - 106228 x 0.0000477040 = 74.114
+      degC; mean 76.648 degC. Film temperatures (150 + 79.181)/2 = 114.591 and (40 + 74.114)/2 = 57.057 degC.
+    inputs:
+      outside_coefficient: {value: 1500, unit: W/(m**2*K)}
+      inside_coefficient: {value: 4000, unit: W/(m**2*K)}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      wall_conductivity: {value: 50, unit: W/(m*K)}
+      outside_fluid_temperature: {value: 150, unit: degC}
+      inside_fluid_temperature: {value: 40, unit: degC}
+      outside_fouling_resistance: {value: 0, unit: m**2*K/W}
+      inside_fouling_resistance: {value: 0, unit: m**2*K/W}
+    expect:
+      no_warnings: true
+      results:
+        outside_wall_temperature: {value: 79.18145, unit: degC, rel_tol: 1.0e-5}
+        inside_wall_temperature: {value: 74.11396, unit: degC, rel_tol: 1.0e-5}
+        mean_wall_temperature: {value: 76.64771, unit: degC, rel_tol: 1.0e-5}
+        outside_film_temperature: {value: 114.5907, unit: degC, rel_tol: 1.0e-5}
+        inside_film_temperature: {value: 57.05698, unit: degC, rel_tol: 1.0e-5}
+        heat_flux: {value: 106227.8, unit: W/m**2, rel_tol: 1.0e-5}
+        outside_deposit_temperature: {value: 79.18145, unit: degC, rel_tol: 1.0e-5}
+        inside_deposit_temperature: {value: 74.11396, unit: degC, rel_tol: 1.0e-5}
+        overall_coefficient: {value: 965.7074, unit: W/(m**2*K), rel_tol: 1.0e-5}
+  - id: V-9012-V2
+    title: Fouled tube
+    kind: hand_calculation
+    source: >-
+      With R_fo = 0.00018 and R_fi = 0.00035 the total is 0.00166511 m2K/W (mechanical/V-9008 case V1), q =
+      110/0.00166511 = 66 061.9 W/m2. Deposit surface outside 150 - 66061.9 x 0.000666667 = 105.959 degC;
+      metal outside 105.959 - 66061.9 x 0.00018 = 94.068 degC; metal inside 94.068 - 66061.9 x 0.0000477040 =
+      90.916 degC; deposit surface inside 90.916 - 66061.9 x 1.284558 x 0.00035 = 61.215 degC.
+    inputs:
+      outside_coefficient: {value: 1500, unit: W/(m**2*K)}
+      inside_coefficient: {value: 4000, unit: W/(m**2*K)}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      wall_conductivity: {value: 50, unit: W/(m*K)}
+      outside_fluid_temperature: {value: 150, unit: degC}
+      inside_fluid_temperature: {value: 40, unit: degC}
+      outside_fouling_resistance: {value: 0.00018, unit: m**2*K/W}
+      inside_fouling_resistance: {value: 0.00035, unit: m**2*K/W}
+    expect:
+      no_warnings: true
+      results:
+        outside_wall_temperature: {value: 94.06762, unit: degC, rel_tol: 1.0e-5}
+        inside_wall_temperature: {value: 90.9162, unit: degC, rel_tol: 1.0e-5}
+        mean_wall_temperature: {value: 92.49191, unit: degC, rel_tol: 1.0e-5}
+        outside_film_temperature: {value: 127.9794, unit: degC, rel_tol: 1.0e-5}
+        inside_film_temperature: {value: 50.60754, unit: degC, rel_tol: 1.0e-5}
+        heat_flux: {value: 66061.87, unit: W/m**2, rel_tol: 1.0e-5}
+        outside_deposit_temperature: {value: 105.9588, unit: degC, rel_tol: 1.0e-5}
+        inside_deposit_temperature: {value: 61.21508, unit: degC, rel_tol: 1.0e-5}
+        overall_coefficient: {value: 600.5625, unit: W/(m**2*K), rel_tol: 1.0e-5}
+  - id: V-9012-B1
+    title: Cold fluid outside
+    kind: boundary
+    source: >-
+      The same clean tube with the fluids exchanged: the heat flux is negative (from inside to outside), q =
+      (40 - 150)/0.00103551 = -106 228 W/m2. Outside surface 40 + 70.819 = 110.819 degC, inside surface
+      110.819 + 5.067 = 115.886 degC.
+    inputs:
+      outside_coefficient: {value: 1500, unit: W/(m**2*K)}
+      inside_coefficient: {value: 4000, unit: W/(m**2*K)}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      wall_conductivity: {value: 50, unit: W/(m*K)}
+      outside_fluid_temperature: {value: 40, unit: degC}
+      inside_fluid_temperature: {value: 150, unit: degC}
+      outside_fouling_resistance: {value: 0, unit: m**2*K/W}
+      inside_fouling_resistance: {value: 0, unit: m**2*K/W}
+    expect:
+      no_warnings: true
+      results:
+        outside_wall_temperature: {value: 110.8185, unit: degC, rel_tol: 1.0e-5}
+        inside_wall_temperature: {value: 115.886, unit: degC, rel_tol: 1.0e-5}
+        mean_wall_temperature: {value: 113.3523, unit: degC, rel_tol: 1.0e-5}
+        outside_film_temperature: {value: 75.40927, unit: degC, rel_tol: 1.0e-5}
+        inside_film_temperature: {value: 132.943, unit: degC, rel_tol: 1.0e-5}
+        heat_flux: {value: -106227.8, unit: W/m**2, rel_tol: 1.0e-5}
+        outside_deposit_temperature: {value: 110.8185, unit: degC, rel_tol: 1.0e-5}
+        inside_deposit_temperature: {value: 115.886, unit: degC, rel_tol: 1.0e-5}
+        overall_coefficient: {value: 965.7074, unit: W/(m**2*K), rel_tol: 1.0e-5}
+  - id: V-9012-R1
+    title: Equal fluid temperatures
+    kind: reject
+    source: >-
+      With both fluids at the same temperature no heat flows and there is nothing to calculate.
+    inputs:
+      outside_coefficient: {value: 1500, unit: W/(m**2*K)}
+      inside_coefficient: {value: 4000, unit: W/(m**2*K)}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      wall_conductivity: {value: 50, unit: W/(m*K)}
+      outside_fluid_temperature: {value: 80, unit: degC}
+      inside_fluid_temperature: {value: 80, unit: degC}
+      outside_fouling_resistance: {value: 0, unit: m**2*K/W}
+      inside_fouling_resistance: {value: 0, unit: m**2*K/W}
+    expect_error: out_of_scope

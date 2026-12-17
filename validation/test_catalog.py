@@ -504,6 +504,7 @@ def test_published_slugs_never_change():
         "mechanical/V-1015": "v-1015-shell-head-mass",
         "mechanical/V-1301": "v-1301-hydrostatic-test-pressure",
         "mechanical/V-1302": "v-1302-pneumatic-test-pressure",
+        "mechanical/V-1304": "v-1304-en-hydrostatic-test-pressure",
         "mechanical/V-1305": "v-1305-gb-pressure-test",
         "mechanical/V-1309": "v-1309-component-mawp",
         "mechanical/V-1310": "v-1310-component-map-new-cold",
@@ -521,9 +522,13 @@ def test_published_slugs_never_change():
         "mechanical/V-9001": "v-9001-stream-heat-duty",
         "mechanical/V-9002": "v-9002-log-mean-temperature-difference",
         "mechanical/V-9003": "v-9003-lmtd-correction-factor",
+        "mechanical/V-9004": "v-9004-crossflow-correction-factor",
+        "mechanical/V-9005": "v-9005-temperature-cross-shells",
         "mechanical/V-9006": "v-9006-effectiveness-ntu-method",
         "mechanical/V-9008": "v-9008-overall-heat-transfer-coefficient",
         "mechanical/V-9011": "v-9011-fouling-allowance-excess-area",
+        "mechanical/V-9012": "v-9012-tube-wall-temperature",
+        "mechanical/V-9013": "v-9013-preliminary-exchanger-sizing",
     }
     slugs = {e["id"]: e["slug"] for e in _catalog()["calculations"]}
     for calc_id, slug in frozen.items():

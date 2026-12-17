@@ -1,0 +1,163 @@
+calculation: mechanical/V-9004
+cases:
+  - id: V-9004-V1
+    title: Hot fluid mixed, by hand
+    kind: hand_calculation
+    source: >-
+      120 to 90 degC against 20 to 80 degC: P = 0.6, R = 0.5; the cold stream has the smaller capacity rate
+      and the mixed hot stream the larger. The mixed-C_max relation inverts to NTU_x = -ln[1 + ln(1 - 0.6 x
+      0.5)/0.5] = -ln(1 - 0.713350) = 1.249494. Counterflow NTU = ln(0.7/0.4)/0.5 = 1.119232. F =
+      1.119232/1.249494 = 0.895749. LMTD = (70 - 40)/ln(70/40) = 53.60820 K.
+    inputs:
+      hot_inlet_temperature: {value: 120, unit: degC}
+      hot_outlet_temperature: {value: 90, unit: degC}
+      cold_inlet_temperature: {value: 20, unit: degC}
+      cold_outlet_temperature: {value: 80, unit: degC}
+      mixing: hot_mixed
+    expect:
+      no_warnings: true
+      results:
+        correction_factor: {value: 0.8957486, unit: "1", rel_tol: 1.0e-5}
+        corrected_temperature_difference: {value: 48.01948, unit: delta_degC, rel_tol: 1.0e-5}
+        counterflow_lmtd: {value: 53.60821, unit: delta_degC, rel_tol: 1.0e-5}
+        temperature_effectiveness: {value: 0.6, unit: "1", rel_tol: 1.0e-5}
+        capacity_rate_ratio: {value: 0.5, unit: "1", rel_tol: 1.0e-5}
+  - id: V-9004-V2
+    title: Both fluids unmixed
+    kind: cross_check
+    source: >-
+      Same temperatures. From the open-source ht library (run on 2026-12-17): NTU_from_effectiveness(0.6, 0.5,
+      subtype='crossflow') inverts its exact crossflow relation; counterflow NTU over that value gives F =
+      0.928917.
+    inputs:
+      hot_inlet_temperature: {value: 120, unit: degC}
+      hot_outlet_temperature: {value: 90, unit: degC}
+      cold_inlet_temperature: {value: 20, unit: degC}
+      cold_outlet_temperature: {value: 80, unit: degC}
+      mixing: both_unmixed
+    expect:
+      no_warnings: true
+      results:
+        correction_factor: {value: 0.928917, unit: "1", rel_tol: 1.0e-5}
+        corrected_temperature_difference: {value: 49.79758, unit: delta_degC, rel_tol: 1.0e-5}
+        counterflow_lmtd: {value: 53.60821, unit: delta_degC, rel_tol: 1.0e-5}
+        temperature_effectiveness: {value: 0.6, unit: "1", rel_tol: 1.0e-5}
+        capacity_rate_ratio: {value: 0.5, unit: "1", rel_tol: 1.0e-5}
+  - id: V-9004-V3
+    title: Cold fluid mixed
+    kind: cross_check
+    source: >-
+      Same temperatures; the mixed cold stream has the smaller capacity rate. ht NTU_from_effectiveness(0.6,
+      0.5, subtype='crossflow, mixed Cmin') gives F = 0.913274 (run on 2026-12-17). By hand NTU_x = -ln[1 +
+      0.5 x ln(0.4)]/0.5 = -ln(0.541855)/0.5 = 1.225514 and F = 1.119232/1.225514 = 0.913275.
+    inputs:
+      hot_inlet_temperature: {value: 120, unit: degC}
+      hot_outlet_temperature: {value: 90, unit: degC}
+      cold_inlet_temperature: {value: 20, unit: degC}
+      cold_outlet_temperature: {value: 80, unit: degC}
+      mixing: cold_mixed
+    expect:
+      no_warnings: true
+      results:
+        correction_factor: {value: 0.9132745, unit: "1", rel_tol: 1.0e-5}
+        corrected_temperature_difference: {value: 48.95901, unit: delta_degC, rel_tol: 1.0e-5}
+        counterflow_lmtd: {value: 53.60821, unit: delta_degC, rel_tol: 1.0e-5}
+        temperature_effectiveness: {value: 0.6, unit: "1", rel_tol: 1.0e-5}
+        capacity_rate_ratio: {value: 0.5, unit: "1", rel_tol: 1.0e-5}
+  - id: V-9004-V4
+    title: Hot stream with the smaller capacity rate, unmixed
+    kind: cross_check
+    source: >-
+      200 to 100 degC against 50 to 100 degC: P = 0.333333, R = 2, so the hot stream is the smaller one with
+      effectiveness 0.666667 and C_r = 0.5. ht NTU_from_effectiveness(0.666667, 0.5, subtype='crossflow')
+      gives F = 0.900266 (run on 2026-12-17).
+    inputs:
+      hot_inlet_temperature: {value: 200, unit: degC}
+      hot_outlet_temperature: {value: 100, unit: degC}
+      cold_inlet_temperature: {value: 50, unit: degC}
+      cold_outlet_temperature: {value: 100, unit: degC}
+      mixing: both_unmixed
+    expect:
+      no_warnings: true
+      results:
+        correction_factor: {value: 0.9002658, unit: "1", rel_tol: 1.0e-5}
+        corrected_temperature_difference: {value: 64.94045, unit: delta_degC, rel_tol: 1.0e-5}
+        counterflow_lmtd: {value: 72.13475, unit: delta_degC, rel_tol: 1.0e-5}
+        temperature_effectiveness: {value: 0.3333333, unit: "1", rel_tol: 1.0e-5}
+        capacity_rate_ratio: {value: 2, unit: "1", rel_tol: 1.0e-5}
+  - id: V-9004-B1
+    title: Low F close to the limit of one pass
+    kind: boundary
+    source: >-
+      150 to 78 degC against 30 to 102 degC: P = 0.6, R = 1, hot fluid mixed; the limit of this arrangement is
+      1 - exp(-1) = 0.632121. NTU_x = -ln[1 + ln(1 - 0.6)] = -ln(0.083709) = 2.480410; counterflow NTU =
+      0.6/0.4 = 1.5; F = 0.604739, far below 0.75, and a warning is given. LMTD = 48 K.
+    inputs:
+      hot_inlet_temperature: {value: 150, unit: degC}
+      hot_outlet_temperature: {value: 78, unit: degC}
+      cold_inlet_temperature: {value: 30, unit: degC}
+      cold_outlet_temperature: {value: 102, unit: degC}
+      mixing: hot_mixed
+    expect:
+      warnings: [low_correction_factor]
+      results:
+        correction_factor: {value: 0.6047398, unit: "1", rel_tol: 1.0e-5}
+        corrected_temperature_difference: {value: 29.02751, unit: delta_degC, rel_tol: 1.0e-5}
+        counterflow_lmtd: {value: 48, unit: delta_degC, rel_tol: 1.0e-5}
+        temperature_effectiveness: {value: 0.6, unit: "1", rel_tol: 1.0e-5}
+        capacity_rate_ratio: {value: 1, unit: "1", rel_tol: 1.0e-5}
+  - id: V-9004-V5
+    title: Both fluids mixed
+    kind: cross_check
+    source: >-
+      150 to 90 degC against 30 to 90 degC: P = 0.5, R = 1, both mixed: F = 0.795905. The NTU found,
+      1/0.795905 = 1.256432, was put back into the relation of the ht library
+      (temperature_effectiveness_basic, subtype 'crossflow, mixed 1&2', run on 2026-12-17), which returns P =
+      0.5.
+    inputs:
+      hot_inlet_temperature: {value: 150, unit: degC}
+      hot_outlet_temperature: {value: 90, unit: degC}
+      cold_inlet_temperature: {value: 30, unit: degC}
+      cold_outlet_temperature: {value: 90, unit: degC}
+      mixing: both_mixed
+    expect:
+      no_warnings: true
+      results:
+        correction_factor: {value: 0.7959051, unit: "1", rel_tol: 1.0e-5}
+        corrected_temperature_difference: {value: 47.75431, unit: delta_degC, rel_tol: 1.0e-5}
+        counterflow_lmtd: {value: 60, unit: delta_degC, rel_tol: 1.0e-5}
+        temperature_effectiveness: {value: 0.5, unit: "1", rel_tol: 1.0e-5}
+        capacity_rate_ratio: {value: 1, unit: "1", rel_tol: 1.0e-5}
+  - id: V-9004-B2
+    title: Condensing stream
+    kind: boundary
+    source: >-
+      With the hot stream isothermal R = 0 and F = 1 for any mixing; LMTD = (100 - 40)/ln(100/40) = 65.48141
+      K.
+    inputs:
+      hot_inlet_temperature: {value: 120, unit: degC}
+      hot_outlet_temperature: {value: 120, unit: degC}
+      cold_inlet_temperature: {value: 20, unit: degC}
+      cold_outlet_temperature: {value: 80, unit: degC}
+      mixing: both_unmixed
+    expect:
+      no_warnings: true
+      results:
+        correction_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        corrected_temperature_difference: {value: 65.4814, unit: delta_degC, rel_tol: 1.0e-6}
+        counterflow_lmtd: {value: 65.4814, unit: delta_degC, rel_tol: 1.0e-6}
+        temperature_effectiveness: {value: 0.6, unit: "1", rel_tol: 1.0e-6}
+        capacity_rate_ratio: {value: 0, unit: "1", abs_tol: 1.0e-9}
+  - id: V-9004-R1
+    title: Temperatures not reachable in one crossflow pass
+    kind: reject
+    source: >-
+      150 to 70 degC against 30 to 110 degC: P = 0.666667 with R = 1 is beyond the limit of a single pass with
+      one fluid mixed, 1 - exp(-1) = 0.632121.
+    inputs:
+      hot_inlet_temperature: {value: 150, unit: degC}
+      hot_outlet_temperature: {value: 70, unit: degC}
+      cold_inlet_temperature: {value: 30, unit: degC}
+      cold_outlet_temperature: {value: 110, unit: degC}
+      mixing: hot_mixed
+    expect_error: out_of_scope

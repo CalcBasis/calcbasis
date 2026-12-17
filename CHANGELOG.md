@@ -36,6 +36,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-1003` 1.0.0 · added · First release. ([#197](https://github.com/CalcBasis/calcbasis/pull/197))
 - `mechanical/V-1014` 1.0.0 · added · First release. ([#197](https://github.com/CalcBasis/calcbasis/pull/197))
 - `mechanical/V-1015` 1.0.0 · added · First release. ([#197](https://github.com/CalcBasis/calcbasis/pull/197))
+- `mechanical/V-1304` 1.0.0 · added · First release. ([#202](https://github.com/CalcBasis/calcbasis/pull/202))
 - `mechanical/V-1305` 1.0.0 · added · First release. ([#201](https://github.com/CalcBasis/calcbasis/pull/201))
 - `mechanical/V-1309` 1.0.0 · added · First release. ([#197](https://github.com/CalcBasis/calcbasis/pull/197))
 - `mechanical/V-1310` 1.0.0 · added · First release. ([#197](https://github.com/CalcBasis/calcbasis/pull/197))
@@ -45,9 +46,13 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-9001` 1.0.0 · added · First release. ([#201](https://github.com/CalcBasis/calcbasis/pull/201))
 - `mechanical/V-9002` 1.0.0 · added · First release. ([#201](https://github.com/CalcBasis/calcbasis/pull/201))
 - `mechanical/V-9003` 1.0.0 · added · First release. ([#201](https://github.com/CalcBasis/calcbasis/pull/201))
+- `mechanical/V-9004` 1.0.0 · added · First release. ([#202](https://github.com/CalcBasis/calcbasis/pull/202))
+- `mechanical/V-9005` 1.0.0 · added · First release. ([#202](https://github.com/CalcBasis/calcbasis/pull/202))
 - `mechanical/V-9006` 1.0.0 · added · First release. ([#201](https://github.com/CalcBasis/calcbasis/pull/201))
 - `mechanical/V-9008` 1.0.0 · added · First release. ([#201](https://github.com/CalcBasis/calcbasis/pull/201))
 - `mechanical/V-9011` 1.0.0 · added · First release. ([#201](https://github.com/CalcBasis/calcbasis/pull/201))
+- `mechanical/V-9012` 1.0.0 · added · First release. ([#202](https://github.com/CalcBasis/calcbasis/pull/202))
+- `mechanical/V-9013` 1.0.0 · added · First release. ([#202](https://github.com/CalcBasis/calcbasis/pull/202))
 
 ## 2026-12-16
 

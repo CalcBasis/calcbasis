@@ -9,7 +9,7 @@ VESSEL_GROUPS = {
         "name_zh": "容器设计基础、几何与试验",
         "description": "The pressure each component sees with the liquid head, the volume and surface of heads, "
         "the liquid volume of a partly filled vessel or sphere, the mass of shells and heads, the chain from "
-        "required to nominal thickness, the hydrostatic and pneumatic test pressures by ASME VIII and GB/T 150 "
+        "required to nominal thickness, the hydrostatic and pneumatic test pressures by ASME VIII, the European rules and GB/T 150 "
         "and the pressure rating of a component.",
     },
     "vessel-shells": {
@@ -30,7 +30,8 @@ VESSEL_GROUPS = {
         "name_zh": "换热器传热基础",
         "description": "The heat balance of the two streams, the log mean temperature difference and its "
         "correction factor for multi-pass exchangers, the effectiveness-NTU method, the overall heat transfer "
-        "coefficient from films, fouling and tube wall, and the fouling allowance as excess area.",
+        "coefficient from films, fouling and tube wall, the tube wall temperature, the fouling allowance as excess "
+        "area and a first estimate of area and number of tubes.",
     },
 }
 
@@ -49,6 +50,9 @@ VESSEL_SYMBOLS = {
     "T_c2": r"T_{c2}",
     "ε_∞": r"\varepsilon_{\infty}",
     "UA": r"UA",
+    "f_a/f_t": r"f_a/f_t",
+    "ΔT_x": r"\Delta T_x",
+    "L/d_o": r"L/d_o",
 }
 
 _PMAX = r"t = t_n - c"
@@ -520,6 +524,89 @@ VESSELS = {
             r"CF = \frac{U_d}{U_c}",
             r"OS = \frac{U_c}{U_d} - 1 = U_c\,R_f",
             r"OD = \frac{U_d}{U_{req}} - 1",
+        ],
+    },
+    "mechanical/V-1304": {
+        "group": "vessel-basics",
+        "slug": "v-1304-en-hydrostatic-test-pressure",
+        "guidance": (
+            "Use this for the minimum hydrostatic test pressure of a vessel under the European Pressure "
+            "Equipment Directive, designed for example to EN 13445. Give the maximum allowable pressure and "
+            "the nominal design stresses at test and design temperature. The factor 1.43 governs unless the "
+            "design stress falls by more than about 13 % at the design temperature."
+        ),
+        "formulas_latex": [
+            r"P_t = \max\left(1.25\,PS\,\frac{f_a}{f_t},\ 1.43\,PS\right)",
+            r"\frac{f_a}{f_t} > \frac{1.43}{1.25} = 1.144",
+        ],
+    },
+    "mechanical/V-9004": {
+        "group": "exchanger-thermal",
+        "slug": "v-9004-crossflow-correction-factor",
+        "guidance": (
+            "Use this for the mean temperature difference of a single-pass crossflow exchanger: an air "
+            "cooler or finned coil with one tube row or pass, or a plate-fin core. Choose whether each "
+            "fluid is mixed: a fluid inside separate tubes or fin channels is unmixed; a fluid flowing "
+            "freely across bare tubes is mixed."
+        ),
+        "formulas_latex": [
+            r"P = \frac{T_{c2} - T_{c1}}{T_{h1} - T_{c1}},\quad R = \frac{T_{h1} - T_{h2}}{T_{c2} - T_{c1}}",
+            r"F = \frac{NTU_{cf}}{NTU_x},\quad NTU_{cf} = \frac{1}{1 - R}\ln\frac{1 - P\,R}{1 - P};\qquad "
+            r"NTU_{cf} = \frac{P}{1 - P}\ \ (R = 1)",
+            r"\varepsilon(NTU_x,\,C_r) = P\ \ \text{(the stream with the smaller heat capacity rate)}",
+            r"\varepsilon = \frac{1}{C_r\,NTU}\sum_{k=0}^{\infty}\left[1 - e^{-NTU}\sum_{j=0}^{k}\frac{NTU^j}{j!}\right]"
+            r"\left[1 - e^{-C_r NTU}\sum_{j=0}^{k}\frac{(C_r\,NTU)^j}{j!}\right]",
+            r"\varepsilon = \frac{1}{C_r}\left\{1 - \exp\left[-C_r\left(1 - e^{-NTU}\right)\right]\right\};\qquad "
+            r"\varepsilon = 1 - \exp\left[-\frac{1}{C_r}\left(1 - e^{-C_r\,NTU}\right)\right]",
+            r"\frac{1}{\varepsilon} = \frac{1}{1 - e^{-NTU}} + \frac{C_r}{1 - e^{-C_r\,NTU}} - \frac{1}{NTU}",
+            r"\Delta T_m = F\,\Delta T_{lm}",
+        ],
+    },
+    "mechanical/V-9005": {
+        "group": "exchanger-thermal",
+        "slug": "v-9005-temperature-cross-shells",
+        "guidance": (
+            "Use this at the start of a shell-and-tube design to see whether the outlet temperatures cross "
+            "and how many shells in series the duty needs. Give the four terminal temperatures and the "
+            "lowest correction factor you accept, usually 0.75 to 0.8."
+        ),
+        "formulas_latex": [
+            r"\Delta T_x = T_{c2} - T_{h2}",
+            r"N = \min\{n : F(P, R, n) \ge F_{min}\}",
+            r"\Delta T_m = F\,\Delta T_{lm}",
+        ],
+    },
+    "mechanical/V-9012": {
+        "group": "exchanger-thermal",
+        "slug": "v-9012-tube-wall-temperature",
+        "guidance": (
+            "Use this for the metal temperature of a tube for the mechanical design, or for the surface "
+            "temperature a fluid sees, to judge boiling, freezing, coking or the viscosity at the wall. "
+            "Give the bulk temperatures of both fluids at the section of interest. The wall lies closer to "
+            "the fluid with the higher film coefficient."
+        ),
+        "formulas_latex": [
+            r"q_o = U_o\,(T_o - T_i),\quad \frac{1}{U_o} = \frac{1}{h_o} + R_{fo} + \frac{d_o\ln(d_o/d_i)}{2\,k} + "
+            r"\frac{d_o}{d_i}\left(R_{fi} + \frac{1}{h_i}\right)",
+            r"T_{so} = T_o - \frac{q_o}{h_o},\quad T_{wo} = T_{so} - q_o\,R_{fo}",
+            r"T_{wi} = T_{wo} - q_o\,\frac{d_o\ln(d_o/d_i)}{2\,k},\quad T_{si} = T_{wi} - q_o\,\frac{d_o}{d_i}\,R_{fi}",
+            r"T_{fo} = \frac{T_o + T_{so}}{2},\quad T_{fi} = \frac{T_i + T_{si}}{2},\quad "
+            r"T_{wm} = \frac{T_{wo} + T_{wi}}{2}",
+        ],
+    },
+    "mechanical/V-9013": {
+        "group": "exchanger-thermal",
+        "slug": "v-9013-preliminary-exchanger-sizing",
+        "guidance": (
+            "Use this for a first estimate of the size of a tubular exchanger: the area from the duty, an "
+            "assumed overall coefficient and the mean temperature difference, then the number of tubes of "
+            "a chosen length. Repeat it once the film coefficients, and with them the real overall "
+            "coefficient, are known."
+        ),
+        "formulas_latex": [
+            r"A = \frac{Q}{U\,\Delta T_m}",
+            r"N_t = \frac{A}{\pi\,d_o\,L}\quad\text{or}\quad L = \frac{A}{N_t\,\pi\,d_o}",
+            r"A_{inst} = N_t\,\pi\,d_o\,L",
         ],
     },
 }

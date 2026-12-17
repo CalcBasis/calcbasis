@@ -1,0 +1,84 @@
+calculation: mechanical/V-1304
+cases:
+  - id: V-1304-V1
+    title: Factor 1.43 governs
+    kind: hand_calculation
+    source: >-
+      PS = 1.6 MPa, f_a/f_t = 170/160 = 1.0625: (a) 1.25 x 1.6 x 1.0625 = 2.125 MPa, (b) 1.43 x 1.6 = 2.288
+      MPa; the greater is 2.288 MPa. The two requirements were read in Annex I, section 7.4 of Directive
+      2014/68/EU on 2026-12-17.
+    inputs:
+      maximum_allowable_pressure: {value: 1.6, unit: MPa}
+      design_stress_test: {value: 170, unit: MPa}
+      design_stress_design: {value: 160, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        test_pressure: {value: 2.288, unit: MPa, rel_tol: 1.0e-6}
+        pressure_by_stress_ratio: {value: 2.125, unit: MPa, rel_tol: 1.0e-6}
+        pressure_by_factor: {value: 2.288, unit: MPa, rel_tol: 1.0e-6}
+        stress_ratio: {value: 1.0625, unit: "1", rel_tol: 1.0e-6}
+        stress_ratio_governs: {value: 0, unit: "1", abs_tol: 1.0e-9}
+  - id: V-1304-V2
+    title: Stress ratio governs at a high design temperature
+    kind: hand_calculation
+    source: >-
+      PS = 1.6 MPa, f_a/f_t = 170/120 = 1.416667: (a) 1.25 x 1.6 x 1.416667 = 2.833333 MPa, (b) 2.288 MPa; the
+      greater is 2.833333 MPa.
+    inputs:
+      maximum_allowable_pressure: {value: 1.6, unit: MPa}
+      design_stress_test: {value: 170, unit: MPa}
+      design_stress_design: {value: 120, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        test_pressure: {value: 2.833333, unit: MPa, rel_tol: 1.0e-6}
+        pressure_by_stress_ratio: {value: 2.833333, unit: MPa, rel_tol: 1.0e-6}
+        pressure_by_factor: {value: 2.288, unit: MPa, rel_tol: 1.0e-6}
+        stress_ratio: {value: 1.416667, unit: "1", rel_tol: 1.0e-6}
+        stress_ratio_governs: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1304-B1
+    title: Design at ambient temperature
+    kind: boundary
+    source: >-
+      With equal design stresses (a) is 1.25 PS and (b) 1.43 PS governs: 1.43 x 4 = 5.72 MPa.
+    inputs:
+      maximum_allowable_pressure: {value: 4, unit: MPa}
+      design_stress_test: {value: 150, unit: MPa}
+      design_stress_design: {value: 150, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        test_pressure: {value: 5.72, unit: MPa, rel_tol: 1.0e-6}
+        pressure_by_stress_ratio: {value: 5, unit: MPa, rel_tol: 1.0e-6}
+        pressure_by_factor: {value: 5.72, unit: MPa, rel_tol: 1.0e-6}
+        stress_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        stress_ratio_governs: {value: 0, unit: "1", abs_tol: 1.0e-9}
+  - id: V-1304-B2
+    title: Very high stress ratio
+    kind: boundary
+    source: >-
+      f_a/f_t = 170/50 = 3.4: (a) 1.25 x 1 x 3.4 = 4.25 MPa governs; above a ratio of 3 a warning points to
+      the creep range.
+    inputs:
+      maximum_allowable_pressure: {value: 1, unit: MPa}
+      design_stress_test: {value: 170, unit: MPa}
+      design_stress_design: {value: 50, unit: MPa}
+    expect:
+      warnings: [high_stress_ratio]
+      results:
+        test_pressure: {value: 4.25, unit: MPa, rel_tol: 1.0e-6}
+        pressure_by_stress_ratio: {value: 4.25, unit: MPa, rel_tol: 1.0e-6}
+        pressure_by_factor: {value: 1.43, unit: MPa, rel_tol: 1.0e-6}
+        stress_ratio: {value: 3.4, unit: "1", rel_tol: 1.0e-6}
+        stress_ratio_governs: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1304-R1
+    title: Design stresses exchanged
+    kind: reject
+    source: >-
+      The design stress at the test temperature cannot be below the one at the design temperature.
+    inputs:
+      maximum_allowable_pressure: {value: 1.6, unit: MPa}
+      design_stress_test: {value: 120, unit: MPa}
+      design_stress_design: {value: 170, unit: MPa}
+    expect_error: invalid_value

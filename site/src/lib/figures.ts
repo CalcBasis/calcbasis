@@ -917,6 +917,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { Th1: 'T_h1', Th2: 'T_h2', Tc1: 'T_c1', Tc2: 'T_c2' },
     caption: 'The four terminal temperatures, drawn as they would run in pure counterflow. In a shell with several tube passes part of the tube side runs in parallel flow, so the mean temperature difference is lower by the factor F.',
   },
+  'mechanical/V-9004': {
+    figure: 'exchanger-temps', title: 'Terminal temperatures of the two streams',
+    labels: { Th1: 'T_h1', Th2: 'T_h2', Tc1: 'T_c1', Tc2: 'T_c2' },
+    caption: 'The four terminal temperatures, drawn as they would run in pure counterflow, the reference for the factor F. In crossflow the streams run at right angles, so the outlet temperature varies across each outlet face and the values given are the mixed means.',
+  },
+  'mechanical/V-9005': {
+    figure: 'exchanger-temps', title: 'Terminal temperatures of the two streams',
+    labels: { Th1: 'T_h1', Th2: 'T_h2', Tc1: 'T_c1', Tc2: 'T_c2' },
+    caption: 'Drawn without a temperature cross: the cold outlet stays below the hot outlet. When the cold stream must leave hotter than the hot stream leaves, one shell with several tube passes is no longer enough.',
+  },
   'mechanical/V-9006': {
     figure: 'exchanger-temps', title: 'Inlet and outlet temperatures of the two streams',
     labels: { Th1: 'T_h1', Th2: 'T_h2', Tc1: 'T_c1', Tc2: 'T_c2' },
@@ -926,5 +936,10 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'pipe-section', title: 'Tube cross section',
     labels: { D: 'd_o', t: 's' },
     caption: 'The overall coefficient is referred to the outside surface of the tube. The film and fouling on the inside act on the smaller inside surface, so their resistances are multiplied by the ratio of the diameters.',
+  },
+  'mechanical/V-9012': {
+    figure: 'pipe-section', title: 'Tube cross section',
+    labels: { D: 'd_o', t: 's' },
+    caption: 'The temperature falls from the hotter fluid through its film, any deposit, the tube wall, the deposit and the film on the other side. The wall temperatures given are those of the metal surfaces.',
   },
 };
