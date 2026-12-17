@@ -5665,7 +5665,7 @@ Related: `mechanical/G-3406`, `mechanical/G-3101`, `mechanical/G-3104`
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#213](https://github.com/CalcBasis/calcbasis/pull/213))
 
 ## mechanical/G-3104
 
@@ -5901,7 +5901,7 @@ Related: `mechanical/G-3203`, `mechanical/G-3201`, `mechanical/G-1201`
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#213](https://github.com/CalcBasis/calcbasis/pull/213))
 
 ## mechanical/G-3203
 
@@ -5954,7 +5954,7 @@ Related: `mechanical/G-3202`, `mechanical/G-3201`, `mechanical/G-4111`
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#213](https://github.com/CalcBasis/calcbasis/pull/213))
 
 ## mechanical/G-3205
 
@@ -6079,7 +6079,7 @@ Related: `mechanical/G-3001`, `mechanical/G-1402`, `mechanical/G-3406`
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#213](https://github.com/CalcBasis/calcbasis/pull/213))
 
 ## mechanical/G-3406
 
@@ -6130,7 +6130,7 @@ Related: `mechanical/G-3103`, `mechanical/G-3101`, `mechanical/G-3401`
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#213](https://github.com/CalcBasis/calcbasis/pull/213))
 
 ## mechanical/G-4001
 
@@ -6186,7 +6186,7 @@ Related: `mechanical/G-2101`, `mechanical/G-3001`, `mechanical/G-4202`
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#213](https://github.com/CalcBasis/calcbasis/pull/213))
 
 ## mechanical/G-4111
 
@@ -6239,7 +6239,7 @@ Related: `mechanical/G-3406`, `mechanical/G-3101`, `mechanical/G-3203`
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#213](https://github.com/CalcBasis/calcbasis/pull/213))
 
 ## mechanical/G-4201
 
@@ -6299,7 +6299,7 @@ Related: `mechanical/G-4202`, `mechanical/G-3201`, `mechanical/G-2301`, `mechani
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#213](https://github.com/CalcBasis/calcbasis/pull/213))
 
 ## mechanical/G-4202
 
@@ -6359,7 +6359,7 @@ Related: `mechanical/G-4201`, `mechanical/G-2302`, `mechanical/G-3205`, `mechani
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#213](https://github.com/CalcBasis/calcbasis/pull/213))
 
 ## mechanical/P-101
 
