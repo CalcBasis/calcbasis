@@ -1,0 +1,102 @@
+calculation: mechanical/V-1005
+cases:
+  - id: V-1005-P1
+    title: asme_viii_1 type_1_double_butt spot
+    kind: published
+    source: >-
+      Table UW-12 as summarised by Engineers Edge: double-welded butt joint, spot examined, 0.85.
+    inputs:
+      code: asme_viii_1
+      joint: type_1_double_butt
+      examination: spot
+    expect:
+      no_warnings: true
+      results:
+        joint_efficiency: {value: 0.85, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1005-P2
+    title: asme_viii_1 type_2_single_butt_backing full
+    kind: published
+    source: >-
+      Table UW-12 as summarised by Engineers Edge: single-welded butt joint with backing strip, fully
+      examined, 0.90.
+    inputs:
+      code: asme_viii_1
+      joint: type_2_single_butt_backing
+      examination: full
+    expect:
+      no_warnings: true
+      results:
+        joint_efficiency: {value: 0.9, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1005-P3
+    title: gb_150 type_2_single_butt_backing spot
+    kind: published
+    source: >-
+      GB/T 150.1-2011 4.5.2.2 b): single-sided butt joint with backing strip, partial examination, 0.8.
+    inputs:
+      code: gb_150
+      joint: type_2_single_butt_backing
+      examination: spot
+    expect:
+      no_warnings: true
+      results:
+        joint_efficiency: {value: 0.8, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1005-P4
+    title: ped any none
+    kind: published
+    source: >-
+      Directive 2014/68/EU Annex I 7.2: visual inspection only, 0.7.
+    inputs:
+      code: ped
+      joint: any
+      examination: none
+    expect:
+      no_warnings: true
+      results:
+        joint_efficiency: {value: 0.7, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1005-P5
+    title: Lap joint, single fillet without plug welds
+    kind: published
+    source: >-
+      Table UW-12 as summarised by Engineers Edge: single full fillet lap joint without plug welds, not
+      examined, 0.45; the type limits are noted.
+    inputs:
+      code: asme_viii_1
+      joint: type_6_single_fillet_lap
+      examination: none
+    expect:
+      warnings: [joint_type_limits]
+      results:
+        joint_efficiency: {value: 0.45, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1005-B1
+    title: Best case, fully examined double butt joint
+    kind: boundary
+    source: >-
+      All three codes give 1.0; here GB/T 150.1.
+    inputs:
+      code: gb_150
+      joint: type_1_double_butt
+      examination: full
+    expect:
+      no_warnings: true
+      results:
+        joint_efficiency: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1005-R1
+    title: No radiography under GB/T 150.1
+    kind: reject
+    source: >-
+      GB/T 150.1 lists full and partial examination only.
+    inputs:
+      code: gb_150
+      joint: type_1_double_butt
+      examination: none
+    expect_error: out_of_scope
+  - id: V-1005-R2
+    title: Type 3 joint with full radiography
+    kind: reject
+    source: >-
+      Table UW-12 gives type 3 an efficiency without radiography only.
+    inputs:
+      code: asme_viii_1
+      joint: type_3_single_butt_no_backing
+      examination: full
+    expect_error: out_of_scope

@@ -614,11 +614,29 @@ VESSEL_SYMBOLS = {
     "f_AD": r"(K/S)_{\mathrm{AD}}",
     "f_PD": r"f_{\mathrm{PD}}",
     "p_T,max": r"p_{T,max}",
+    "Δp_z": r"\Delta p_z",
+    "K_zt": r"K_{zt}",
 }
 
 _PMAX = r"t = t_n - c"
 
 VESSELS = {
+    "mechanical/V-1001": {
+        "group": "vessel-basics",
+        "slug": "v-1001-design-pressure-basis",
+        "guidance": (
+            "Use this at the start of a vessel design to GB/T 150 to turn the highest working pressure into a "
+            "safety valve set pressure and a design pressure, or to get the external design pressure of a "
+            "vacuum vessel with or without a vacuum relief valve."
+        ),
+        "formulas_latex": [
+            r"p_z = k\,p_w,\qquad p \ge p_z",
+            r"\Delta p_z = \max(0.03\,p_z,\ 0.015\ \text{MPa}),\qquad p_{max} = p + \max(0.1\,p,\ 0.02\ "
+            r"\text{MPa})",
+            r"p = \min(1.25\,\Delta p,\ 0.1\ \text{MPa})\ \text{(vacuum, with relief)},\qquad p = 0.1\ "
+            r"\text{MPa}\ \text{(without)}",
+        ],
+    },
     "mechanical/V-1002": {
         "group": "vessel-basics",
         "slug": "v-1002-vessel-static-head",
@@ -644,6 +662,18 @@ VESSELS = {
         "formulas_latex": [
             r"t = \max(t_r,\ t_{min}) + c",
             r"t_{av} = t_n - c_1 - c_f",
+        ],
+    },
+    "mechanical/V-1005": {
+        "group": "vessel-basics",
+        "slug": "v-1005-weld-joint-efficiency",
+        "guidance": (
+            "Use this to pick the joint efficiency that goes into the shell and head thickness formulas: "
+            "choose the code, the joint type and how much of the weld is examined, and it returns E (or the "
+            "coefficient the code calls φ or z)."
+        ),
+        "formulas_latex": [
+            r"E = E(\text{code},\ \text{joint type},\ \text{examination})",
         ],
     },
     "mechanical/V-1009": {
@@ -1710,6 +1740,20 @@ VESSELS = {
             r"Q_{max} = \frac{W}{N} + \frac{4\,M}{N\,D},\qquad Q_{min} = \frac{W}{N} - "
             r"\frac{4\,M}{N\,D},\qquad W = m\,g",
             r"V = \frac{F}{N},\qquad M_{leg} = \frac{F\,L}{N}",
+        ],
+    },
+    "mechanical/V-6301": {
+        "group": "vessel-supports",
+        "slug": "v-6301-asce-velocity-pressure",
+        "guidance": (
+            "Use this for the wind velocity pressure on a vessel, tower or stack designed to ASCE 7-16: give "
+            "the basic wind speed, exposure category and height, and it returns the exposure coefficient and "
+            "the velocity pressure to which gust and force coefficients are then applied."
+        ),
+        "formulas_latex": [
+            r"q_z = 0.613\,K_z K_{zt} K_d K_e V^2",
+            r"K_z = 2.01\left(\frac{\max(z,\ 4.6\ \text{m})}{z_g}\right)^{2/\alpha}",
+            r"K_e = e^{-0.000119\,z_e}",
         ],
     },
     "mechanical/V-6304": {
