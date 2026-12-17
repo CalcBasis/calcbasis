@@ -149,7 +149,7 @@
     }
   },
   "counts": {
-    "available": 525,
+    "available": 527,
     "hosted": 46,
     "planned": 0
   },
@@ -11516,7 +11516,7 @@
             "reason": "No collar friction.",
             "unit": "mm"
           },
-          "symbol_latex": "d_{c}"
+          "symbol_latex": "d_c"
         }
       ],
       "outputs": [
@@ -30757,7 +30757,7 @@
             "reason": "buried gas lines run well below 121 °C (250 °F), where the derating factor is 1",
             "unit": "degC"
           },
-          "symbol_latex": "T_{d}"
+          "symbol_latex": "T_d"
         },
         {
           "name": "design_factor",
@@ -45581,7 +45581,7 @@
           "description": "Velocity in the outlet at the start.",
           "unit": "m/s",
           "symbol": "v_1",
-          "symbol_latex": "v_{1}"
+          "symbol_latex": "v_1"
         },
         {
           "name": "drained_volume",
@@ -50017,7 +50017,7 @@
           "description": "Velocity at the inlet.",
           "unit": "m/s",
           "symbol": "v_1",
-          "symbol_latex": "v_{1}"
+          "symbol_latex": "v_1"
         },
         {
           "name": "limiting_velocity_ratio",
@@ -50416,7 +50416,7 @@
           "description": "Velocity at the inlet.",
           "unit": "m/s",
           "symbol": "v_1",
-          "symbol_latex": "v_{1}"
+          "symbol_latex": "v_1"
         },
         {
           "name": "reynolds_number",
@@ -63951,7 +63951,7 @@
             "hard_min_exclusive": false,
             "unit": "m"
           },
-          "symbol_latex": "L_{1}"
+          "symbol_latex": "L_1"
         },
         {
           "name": "span_right",
@@ -63965,7 +63965,7 @@
             "hard_min_exclusive": false,
             "unit": "m"
           },
-          "symbol_latex": "L_{2}"
+          "symbol_latex": "L_2"
         },
         {
           "name": "concentrated_load_left",
@@ -64893,14 +64893,14 @@
           "description": "Largest distance from the joint to the first guide, 4 D.",
           "unit": "mm",
           "symbol": "L_1",
-          "symbol_latex": "L_{1}"
+          "symbol_latex": "L_1"
         },
         {
           "name": "second_guide_distance",
           "description": "Largest distance from the first to the second guide, 14 D.",
           "unit": "mm",
           "symbol": "L_2",
-          "symbol_latex": "L_{2}"
+          "symbol_latex": "L_2"
         }
       ],
       "intermediates": [
@@ -68584,7 +68584,7 @@
           "description": "Dew point of the surrounding air.",
           "unit": "degC",
           "symbol": "T_d",
-          "symbol_latex": "T_{d}"
+          "symbol_latex": "T_d"
         },
         {
           "name": "outer_diameter",
@@ -81578,7 +81578,7 @@
           "description": "1.1/3.5 of the tensile strength at temperature.",
           "unit": "MPa",
           "symbol": "S_3",
-          "symbol_latex": "S_{3}"
+          "symbol_latex": "S_3"
         },
         {
           "name": "hot_yield_criterion",
@@ -81594,14 +81594,14 @@
           "description": "S_T/3.5.",
           "unit": "MPa",
           "symbol": "S_1",
-          "symbol_latex": "S_{1}"
+          "symbol_latex": "S_1"
         },
         {
           "name": "yield_criterion",
           "description": "Two thirds of S_y.",
           "unit": "MPa",
           "symbol": "S_2",
-          "symbol_latex": "S_{2}"
+          "symbol_latex": "S_2"
         },
         {
           "name": "creep_rate_criterion",
@@ -81870,14 +81870,14 @@
           "description": "S_T/2.4.",
           "unit": "MPa",
           "symbol": "S_1",
-          "symbol_latex": "S_{1}"
+          "symbol_latex": "S_1"
         },
         {
           "name": "yield_criterion",
           "description": "S_y/1.5.",
           "unit": "MPa",
           "symbol": "S_2",
-          "symbol_latex": "S_{2}"
+          "symbol_latex": "S_2"
         },
         {
           "name": "creep_rate_criterion",
@@ -82286,14 +82286,14 @@
           "description": "R_m/2.7 or R_m/3.0.",
           "unit": "MPa",
           "symbol": "S_1",
-          "symbol_latex": "S_{1}"
+          "symbol_latex": "S_1"
         },
         {
           "name": "yield_criterion",
           "description": "R_eL/1.5.",
           "unit": "MPa",
           "symbol": "S_2",
-          "symbol_latex": "S_{2}"
+          "symbol_latex": "S_2"
         },
         {
           "name": "rupture_criterion",
@@ -82542,6 +82542,222 @@
         }
       ],
       "featured_case": "V-1118-V1"
+    },
+    {
+      "id": "mechanical/V-1208",
+      "name": "Low-temperature low-stress condition and adjusted temperature (GB/T 150.3 annex E)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks whether a carbon or low-alloy steel pressure part below −20 °C is in the low-temperature low-stress condition of GB/T 150.3-2024 annex E and gives the adjusted temperature for choosing the material.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_temperature",
+          "description": "Design temperature T_d of the part.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_d",
+          "unit": "degC",
+          "range": {
+            "hard_min": -196.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_d"
+        },
+        {
+          "name": "component_kind",
+          "description": "Whether the thickness is set by primary general membrane stress (cylinder, sphere, cone) or not (flat cover, tubesheet, flange).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "membrane_governed",
+            "not_membrane_governed"
+          ]
+        },
+        {
+          "name": "heat_treatment",
+          "description": "Whether the part is post-weld heat treated.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "post_weld_heat_treated",
+            "as_welded"
+          ]
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Specified minimum tensile strength R_m of the material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_m"
+        },
+        {
+          "name": "membrane_stress",
+          "description": "Largest primary general membrane tensile stress at the low temperature, axial stress from bending included (membrane_governed).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "ambient_allowable_stress",
+          "description": "Allowable stress of the material at room temperature (membrane_governed).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]"
+        },
+        {
+          "name": "calculation_pressure",
+          "description": "Largest calculation pressure at the design temperature (not_membrane_governed).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{c}"
+        },
+        {
+          "name": "maximum_allowable_pressure",
+          "description": "Maximum allowable working pressure of the part at the design temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[p_w]",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[p_w]"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "selection_temperature",
+          "description": "Temperature at which the material is chosen.",
+          "unit": "degC",
+          "symbol": "T_dm",
+          "symbol_latex": "T_{dm}"
+        },
+        {
+          "name": "low_stress_condition",
+          "description": "1 if the low-stress condition is met, 0 if not.",
+          "unit": "1",
+          "symbol": "LS",
+          "symbol_latex": "LS"
+        },
+        {
+          "name": "stress_ratio",
+          "description": "σ/[σ] or p_c/[p_w]; not above 0.25.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "η"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "membrane-governed parts: σ ≤ 50 MPa and σ/[σ] ≤ 0.25; other parts: p_c/[p_w] ≤ 0.25",
+          "latex": "\\sigma \\le 50\\ \\text{MPa and}\\ \\sigma/[\\sigma] \\le 0.25\\ \\text{(membrane-governed)};\\quad p_c/[p_w] \\le 0.25\\ \\text{(other parts)}"
+        },
+        {
+          "text": "T_dm = T_d + 50 °C with post-weld heat treatment, T_d + 40 °C without",
+          "latex": "T_{dm} = T_d + 50\\ ^\\circ\\text{C (post-weld heat treated)},\\quad T_d + 40\\ ^\\circ\\text{C (as welded)}"
+        }
+      ],
+      "assumptions": [
+        "Carbon or low-alloy steel pressure part that is not a fastener and not a Q235 plate.",
+        "Nozzle reinforcement, stiffening rings and saddle pads take the stress ratio of the shell they are on."
+      ],
+      "limitations": [
+        "The material requirements at the adjusted temperature (GB/T 150.2) are not included.",
+        "Austenitic stainless steels follow other clauses of the annex."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024 Pressure vessels, Part 3: Design, annex E (vessels below −20 °C), clauses E.1 and E.4",
+          "license_status": "method_cited",
+          "note": "Read on 2026-12-17 in the 2024 edition and restated here in our own words. Annex E applies to carbon and low-alloy steel vessels with a design temperature below −20 °C. A pressure part is in the low-temperature low-stress condition when (a) its thickness is set by primary general membrane tensile stress (cylinder, sphere, cone) and the largest such stress at that temperature is not above 50 MPa and not above 0.25 of the allowable stress of the material at room temperature, axial stress from bending and other loads included; or (b) its thickness is not set by membrane stress (flat cover, tubesheet, flange) and the largest calculation pressure at the design temperature is not above 0.25 of the maximum allowable working pressure at that temperature (E.4.1). The material is then chosen at an adjusted temperature: design temperature plus 50 °C with post-weld heat treatment, plus 40 °C without (E.4.2). Below −20 °C adjusted, the annex still applies with the impact test at or below the adjusted temperature; from −20 °C to below 0 °C the impact requirements of GB/T 150.2 table 3 apply and the rest of the annex need not; at 0 °C or above the annex need not be followed (E.4.3). The condition is not available for materials with a specified tensile strength above 540 MPa, design temperatures below −100 °C, fasteners and Q235 plates (E.4.4). GB/T 150.2-2024 (materials, impact energies, lower temperature limits) was not read, so this calculation stops at the adjusted temperature. The 2011 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-1004",
+        "mechanical/V-2007"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 4,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-1208.yaml"
+      },
+      "name_zh": "国标低温低应力工况判定与调整后的选材温度（GB/T 150.3-2024 附录 E）",
+      "keywords": [
+        "low temperature vessel",
+        "low stress condition",
+        "GB/T 150.3 annex E",
+        "minus 20 degC",
+        "impact test temperature",
+        "brittle fracture",
+        "低温低应力工况",
+        "低温容器",
+        "低温压力容器判定",
+        "冲击试验温度",
+        "调整后的温度"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1208-gb-low-temperature-stress",
+      "guidance": "Use this for a carbon or low-alloy steel part of a GB/T 150 vessel designed below −20 °C: it tells you whether the low-temperature low-stress condition applies and at which adjusted temperature the material is then chosen.",
+      "updated": "2026-12-17T20:36:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 247,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/247"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-1208-V1"
     },
     {
       "id": "mechanical/V-1211",
@@ -89754,7 +89970,7 @@
           "description": "Maximum allowable working pressure.",
           "unit": "MPa",
           "symbol": "[p_w]",
-          "symbol_latex": "\\mathrm{[p}_{\\mathrm{w]}}"
+          "symbol_latex": "[p_w]"
         },
         {
           "name": "strength_thickness",
@@ -96383,7 +96599,7 @@
       "group": "vessel-openings",
       "slug": "v-4001-exempt-openings",
       "guidance": "Use this for a small nozzle to find out whether a reinforcement calculation is needed at all: it checks the opening size, nozzle wall, pressure limit and spacing to the next opening against ASME VIII-1 UG-36(c)(3) or GB/T 150.3.",
-      "updated": "2026-12-17T20:16:12+00:00",
+      "updated": "2026-12-17T20:22:14+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -97899,7 +98115,7 @@
       "group": "vessel-openings",
       "slug": "v-4012-gb-opening-reinforcement",
       "guidance": "Use this to check a single nozzle opening of a GB/T 150 vessel by the equal-area method: it gives the required area, the area available in shell, nozzle and welds, and how much pad or extra metal is still needed.",
-      "updated": "2026-12-17T20:16:12+00:00",
+      "updated": "2026-12-17T20:22:14+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -97916,6 +98132,243 @@
         }
       ],
       "featured_case": "V-4012-V1"
+    },
+    {
+      "id": "mechanical/V-4201",
+      "name": "Ligament efficiency of rows of holes in a cylinder (GB/T 150.3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Gives the ligament efficiency of a cylinder drilled with rows of holes by GB/T 150.3-2024 clause 8.4.2: longitudinal rows at one pitch or in repeating groups, a single diagonal or circumferential row, and staggered patterns. The result replaces the joint efficiency in the cylinder formula.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "arrangement",
+          "description": "How the holes are arranged.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "longitudinal_uniform",
+            "longitudinal_group",
+            "diagonal_row",
+            "staggered"
+          ]
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Opening diameter d_op of the holes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_op",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{op}"
+        },
+        {
+          "name": "longitudinal_pitch",
+          "description": "Pitch S1 along the cylinder axis (longitudinal_uniform, staggered).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "S_1"
+        },
+        {
+          "name": "group_length",
+          "description": "Length S2 over which the unequal pitches repeat, or the length rated for an irregular row (longitudinal_group).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "S_2"
+        },
+        {
+          "name": "hole_count",
+          "description": "Number n of holes within the length S2 (longitudinal_group).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "diagonal_pitch",
+          "description": "Centre distance S3 of neighbouring holes along the diagonal (diagonal_row, staggered).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "S_3"
+        },
+        {
+          "name": "diagonal_angle",
+          "description": "Angle θ between the row and the cylinder axis; 90° is a circumferential row (diagonal_row).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "irregular_basis",
+          "description": "For an irregular row: whether the rated length equals the inside diameter (at most 1500 mm) or the inside radius (at most 750 mm, result times 1.25). Leave out for regular rows.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "regular",
+            "inside_diameter_length",
+            "inside_radius_length"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ligament_efficiency",
+          "description": "Governing ligament efficiency, used in place of φ.",
+          "unit": "1",
+          "symbol": "v",
+          "symbol_latex": "v"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "longitudinal_efficiency",
+          "description": "Longitudinal ligament efficiency v1.",
+          "unit": "1",
+          "symbol": "v_1",
+          "symbol_latex": "v_1"
+        },
+        {
+          "name": "diagonal_efficiency",
+          "description": "Equivalent longitudinal efficiency of the diagonal ligament (v2 or v3), limited to 1.",
+          "unit": "1",
+          "symbol": "v_d",
+          "symbol_latex": "v_d"
+        },
+        {
+          "name": "diagonal_angle_used",
+          "description": "Angle of the diagonal to the axis in a staggered pattern.",
+          "unit": "deg",
+          "symbol": "θ_s",
+          "symbol_latex": "\\theta_s"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "v1 = (S1 − d_op)/S1, or (S2 − n·d_op)/S2 for a repeating group",
+          "latex": "v_1 = \\dfrac{S_1 - d_{op}}{S_1}\\quad\\text{or}\\quad \\dfrac{S_2 - n\\,d_{op}}{S_2}"
+        },
+        {
+          "text": "v2 = [sec²θ + 1 − (sec θ/(S3/d_op))·√(3 + sec²θ)]/(1.5 + 0.5·sec²θ)",
+          "latex": "v_2 = \\dfrac{\\sec^2\\theta + 1 - \\dfrac{\\sec\\theta}{S_3/d_{op}}\\sqrt{3 + \\sec^2\\theta}}{1.5 + 0.5\\sec^2\\theta}"
+        },
+        {
+          "text": "v3 = [J + 0.25 − (1 − v1)·√(0.75 + J)]/(0.375 + 0.5·J), J = (S3/S1)²",
+          "latex": "v_3 = \\dfrac{J + 0.25 - (1 - v_1)\\sqrt{0.75 + J}}{0.375 + 0.5J},\\quad J = \\left(\\dfrac{S_3}{S_1}\\right)^2"
+        },
+        {
+          "text": "v = least of the applicable values; 1.25 times it when rated over a length of one inside radius",
+          "latex": "v = \\min(v_1, v_2, v_3)\\quad (\\times 1.25\\ \\text{over a length of one inside radius})"
+        }
+      ],
+      "assumptions": [
+        "All holes in the pattern have the same diameter.",
+        "In a staggered pattern the rows are offset by half the longitudinal pitch."
+      ],
+      "limitations": [
+        "The check that the axial stress between holes of a circumferential row stays within half the hoop stress between holes (clause 8.4.2 e) is not made.",
+        "Choosing the worst length of an irregular row is left to the user."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024 Pressure vessels, Part 3: Design, clause 8.4.2 (rows of holes), figures 8-5 to 8-10",
+          "license_status": "method_cited",
+          "note": "Read on 2026-12-17 in the 2024 edition and restated here in our own words. Where a cylinder has rows of holes, the ligament efficiency takes the place of the joint efficiency in the cylinder formula. Holes at one pitch along the axis: v1 = (S1 − d_op)/S1 (8-13); unequal pitches repeating over a length S2 with n holes: v1 = (S2 − n·d_op)/S2 (8-14). For several regular rows or a diagonal pattern the equivalent longitudinal efficiency v2 (figure 8-9, from the angle θ between the diagonal and the axis and S3/d_op) and the diagonal efficiency v3 (figure 8-10, from S3/S1 and v1) are also checked and the least of v1, v2 and v3 governs. The formulas printed under the two figures are used here in place of reading the curves; the standard allows the v2 formula only inside the range of its chart (θ from 0° to 90°, S3/d_op from 1.2 to 20) and the v3 formula also outside its chart. A single row that is not along the axis is rated by v2. For irregular rows the least efficiency of any length equal to the inside diameter (at most 1500 mm) is used, or 1.25 times the least efficiency of any length equal to the inside radius (at most 750 mm). For a staggered pattern cos θ = S1/(2·S3), and with that angle the v2 formula and the v3 formula are algebraically the same expression; the unit tests check this identity and the two end values v2(0°) = 1 − d_op/S3 and v2(90°) = 2(1 − d_op/S3). ASME VIII-1 UG-53, which the same charts appear to come from, was not read. The 2011 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-2007",
+        "mechanical/V-4012",
+        "mechanical/V-4001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 4,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/V-4201.yaml"
+      },
+      "name_zh": "国标排孔削弱系数（孔桥效率：轴向、对角向、环向，GB/T 150.3-2024 8.4.2）",
+      "keywords": [
+        "ligament efficiency",
+        "tube holes",
+        "row of holes",
+        "diagonal ligament",
+        "drum",
+        "header",
+        "GB/T 150.3 8.4.2",
+        "排孔削弱系数",
+        "孔桥效率",
+        "孔桥减弱系数",
+        "排孔",
+        "对角向排孔"
+      ],
+      "group": "vessel-openings",
+      "slug": "v-4201-gb-ligament-efficiency",
+      "guidance": "Use this when a cylinder is drilled with rows of tube holes: it gives the ligament efficiency that replaces the joint efficiency in the cylinder thickness formula, for longitudinal, diagonal, circumferential and staggered rows.",
+      "updated": "2026-12-17T20:36:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 247,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/247"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-4201-V1"
     },
     {
       "id": "mechanical/V-6001",
@@ -101369,7 +101822,7 @@
           "description": "Developed length of one strake.",
           "unit": "m",
           "symbol": "L_1",
-          "symbol_latex": "L_{1}"
+          "symbol_latex": "L_1"
         },
         {
           "name": "turns",
@@ -101542,7 +101995,7 @@
             "hard_max": 10.0,
             "unit": "1"
           },
-          "symbol_latex": "S_{1}"
+          "symbol_latex": "S_1"
         },
         {
           "name": "response_modification",

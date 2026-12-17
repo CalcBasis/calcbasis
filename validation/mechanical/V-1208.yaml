@@ -1,0 +1,195 @@
+calculation: mechanical/V-1208
+cases:
+  - id: V-1208-V1
+    title: Shell at -40 degC with 40 MPa membrane stress, not heat treated
+    kind: hand_calculation
+    source: >-
+      40 MPa is not above 50 MPa and 40/181 = 0.2210 is not above 0.25, so the low-stress condition is met.
+      Without post-weld heat treatment the material is chosen at -40 + 40 = 0 degC, where annex E need not be
+      followed.
+    inputs:
+      design_temperature: -40 degC
+      component_kind: membrane_governed
+      heat_treatment: as_welded
+      tensile_strength: {value: 490, unit: MPa}
+      membrane_stress: {value: 40, unit: MPa}
+      ambient_allowable_stress: {value: 181, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        selection_temperature: {value: 0, unit: degC, abs_tol: 1.0e-9}
+        low_stress_condition: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        stress_ratio: {value: 0.2209945, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1208-V2
+    title: The same shell at -45 degC with post-weld heat treatment
+    kind: hand_calculation
+    source: >-
+      Ratio 40/181 = 0.2210. Adjusted temperature -45 + 50 = 5 degC.
+    inputs:
+      design_temperature: -45 degC
+      component_kind: membrane_governed
+      heat_treatment: post_weld_heat_treated
+      tensile_strength: {value: 490, unit: MPa}
+      membrane_stress: {value: 40, unit: MPa}
+      ambient_allowable_stress: {value: 181, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        selection_temperature: {value: 5, unit: degC, rel_tol: 1.0e-6}
+        low_stress_condition: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        stress_ratio: {value: 0.2209945, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1208-V3
+    title: Flat cover at -50 degC working at a fifth of its allowable pressure
+    kind: hand_calculation
+    source: >-
+      pc/[pw] = 0.4/2.0 = 0.2, not above 0.25. As welded: -50 + 40 = -10 degC, between -20 and 0 degC, so only
+      the impact requirements of GB/T 150.2 table 3 apply.
+    inputs:
+      design_temperature: -50 degC
+      component_kind: not_membrane_governed
+      heat_treatment: as_welded
+      tensile_strength: {value: 490, unit: MPa}
+      calculation_pressure: {value: 0.4, unit: MPa}
+      maximum_allowable_pressure: {value: 2.0, unit: MPa}
+    expect:
+      warnings: [impact_test_by_material_part]
+      results:
+        selection_temperature: {value: -10, unit: degC, rel_tol: 1.0e-6}
+        low_stress_condition: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        stress_ratio: {value: 0.2, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1208-V4
+    title: Shell at -90 degC
+    kind: hand_calculation
+    source: >-
+      Ratio 30/147 = 0.2041; adjusted temperature -90 + 50 = -40 degC, still below -20 degC, so annex E
+      applies with the impact test at -40 degC or lower.
+    inputs:
+      design_temperature: -90 degC
+      component_kind: membrane_governed
+      heat_treatment: post_weld_heat_treated
+      tensile_strength: {value: 400, unit: MPa}
+      membrane_stress: {value: 30, unit: MPa}
+      ambient_allowable_stress: {value: 147, unit: MPa}
+    expect:
+      warnings: [annex_still_applies]
+      results:
+        selection_temperature: {value: -40, unit: degC, rel_tol: 1.0e-6}
+        low_stress_condition: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        stress_ratio: {value: 0.2040816, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1208-V5
+    title: Shell stressed to 80 MPa
+    kind: hand_calculation
+    source: >-
+      80 MPa is above 50 MPa and 80/181 = 0.4420 is above 0.25: not a low-stress condition, the material is
+      chosen at the design temperature -40 degC.
+    inputs:
+      design_temperature: -40 degC
+      component_kind: membrane_governed
+      heat_treatment: as_welded
+      tensile_strength: {value: 490, unit: MPa}
+      membrane_stress: {value: 80, unit: MPa}
+      ambient_allowable_stress: {value: 181, unit: MPa}
+    expect:
+      warnings: [low_stress_condition_not_met]
+      results:
+        selection_temperature: {value: -40, unit: degC, rel_tol: 1.0e-6}
+        low_stress_condition: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        stress_ratio: {value: 0.441989, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1208-B1
+    title: Stress exactly 50 MPa and a quarter of the allowable
+    kind: boundary
+    source: >-
+      50 MPa and 50/200 = 0.25 are both at the limit, which still qualifies. -30 + 40 = 10 degC.
+    inputs:
+      design_temperature: -30 degC
+      component_kind: membrane_governed
+      heat_treatment: as_welded
+      tensile_strength: {value: 540, unit: MPa}
+      membrane_stress: {value: 50, unit: MPa}
+      ambient_allowable_stress: {value: 200, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        selection_temperature: {value: 10, unit: degC, rel_tol: 1.0e-6}
+        low_stress_condition: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        stress_ratio: {value: 0.25, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1208-B2
+    title: Stress below 50 MPa but above a quarter of the allowable
+    kind: boundary
+    source: >-
+      45/147 = 0.3061 is above 0.25 although the stress is below 50 MPa: not a low-stress condition.
+    inputs:
+      design_temperature: -40 degC
+      component_kind: membrane_governed
+      heat_treatment: as_welded
+      tensile_strength: {value: 400, unit: MPa}
+      membrane_stress: {value: 45, unit: MPa}
+      ambient_allowable_stress: {value: 147, unit: MPa}
+    expect:
+      warnings: [low_stress_condition_not_met]
+      results:
+        selection_temperature: {value: -40, unit: degC, rel_tol: 1.0e-6}
+        low_stress_condition: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        stress_ratio: {value: 0.3061224, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1208-B3
+    title: Steel above 540 MPa tensile strength
+    kind: boundary
+    source: >-
+      The stress ratio 40/226 = 0.1770 would qualify, but the condition is not available above 540 MPa tensile
+      strength.
+    inputs:
+      design_temperature: -40 degC
+      component_kind: membrane_governed
+      heat_treatment: post_weld_heat_treated
+      tensile_strength: {value: 610, unit: MPa}
+      membrane_stress: {value: 40, unit: MPa}
+      ambient_allowable_stress: {value: 226, unit: MPa}
+    expect:
+      warnings: [low_stress_condition_not_met]
+      results:
+        selection_temperature: {value: -40, unit: degC, rel_tol: 1.0e-6}
+        low_stress_condition: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        stress_ratio: {value: 0.1769912, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1208-B4
+    title: Design temperature of -10 degC
+    kind: boundary
+    source: >-
+      Annex E covers design temperatures below -20 degC; the result is given with a note.
+    inputs:
+      design_temperature: -10 degC
+      component_kind: membrane_governed
+      heat_treatment: as_welded
+      tensile_strength: {value: 490, unit: MPa}
+      membrane_stress: {value: 40, unit: MPa}
+      ambient_allowable_stress: {value: 181, unit: MPa}
+    expect:
+      warnings: [annex_not_applicable]
+      results:
+        selection_temperature: {value: 30, unit: degC, rel_tol: 1.0e-6}
+        low_stress_condition: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        stress_ratio: {value: 0.2209945, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1208-R1
+    title: Membrane-governed part without the stress
+    kind: reject
+    source: >-
+      The membrane stress is needed.
+    inputs:
+      design_temperature: -40 degC
+      component_kind: membrane_governed
+      heat_treatment: as_welded
+      tensile_strength: {value: 490, unit: MPa}
+      ambient_allowable_stress: {value: 181, unit: MPa}
+    expect_error: missing_input
+  - id: V-1208-R2
+    title: Design temperature of -250 degC
+    kind: reject
+    source: >-
+      Below the range of the calculation.
+    inputs:
+      design_temperature: -250 degC
+      component_kind: membrane_governed
+      heat_treatment: as_welded
+      tensile_strength: {value: 490, unit: MPa}
+      membrane_stress: {value: 40, unit: MPa}
+      ambient_allowable_stress: {value: 181, unit: MPa}
+    expect_error: out_of_scope

@@ -3948,3 +3948,47 @@ def test_vessels_batch_42_independent_checks():
         connection="welded",
     )
     assert gb["minimum_nozzle_wall"] == 5.0 and gb["exempt"] == 1.0
+
+
+def test_vessels_batch_43_independent_checks():
+    from calcbasis_mechanical.vessels.v4201_gb_ligament_efficiency import diagonal, equivalent_longitudinal
+
+    # end values of the equivalent longitudinal efficiency: along the axis the plain ligament, around the
+    # circumference twice the plain ligament (the axial stress is half the hoop stress)
+    for ratio in (1.2, 1.5, 2.0, 5.0, 20.0):
+        assert equivalent_longitudinal(0.0, ratio) == pytest.approx(1.0 - 1.0 / ratio)
+        assert equivalent_longitudinal(math.pi / 2.0, ratio) == pytest.approx(2.0 * (1.0 - 1.0 / ratio))
+        assert equivalent_longitudinal(math.radians(89.999), ratio) == pytest.approx(
+            2.0 * (1.0 - 1.0 / ratio), rel=1.0e-4
+        )
+    # in a staggered pattern cos θ = S1/(2·S3); with that angle figure 8-9 and figure 8-10 are the same rule
+    d = 51.0
+    for s1, s3 in ((102.0, 102.0), (120.0, 90.0), (150.0, 80.0), (90.0, 140.0), (200.0, 100.0)):
+        theta = math.acos(s1 / (2.0 * s3))
+        assert diagonal((s1 - d) / s1, s3, s1) == pytest.approx(equivalent_longitudinal(theta, s3 / d))
+    # the same rule multiplied through by cos²θ, which stays finite at 90°
+    for deg, ratio in ((30.0, 1.5), (45.0, 2.0), (60.0, 3.0), (75.0, 1.3)):
+        c2 = math.cos(math.radians(deg)) ** 2
+        other = (1.0 + c2 - (1.0 / ratio) * math.sqrt(3.0 * c2 + 1.0)) / (1.5 * c2 + 0.5)
+        assert equivalent_longitudinal(math.radians(deg), ratio) == pytest.approx(other)
+    r = _run(
+        "V-4201", arrangement="staggered", hole_diameter="51 mm", longitudinal_pitch="120 mm", diagonal_pitch="90 mm"
+    )
+    assert r["ligament_efficiency"] == pytest.approx(min(r["longitudinal_efficiency"], r["diagonal_efficiency"]))
+    one = _run(
+        "V-4201", arrangement="longitudinal_group", hole_diameter="51 mm", group_length="102 mm", hole_count="1 1"
+    )
+    assert one["ligament_efficiency"] == pytest.approx(0.5)
+
+    # low-temperature low-stress condition: the adjusted temperature moves by 50 or 40 °C only when it applies
+    base = dict(
+        design_temperature="-60 degC",
+        component_kind="membrane_governed",
+        tensile_strength="490 MPa",
+        ambient_allowable_stress="181 MPa",
+    )
+    ok = _run("V-1208", heat_treatment="post_weld_heat_treated", membrane_stress="45 MPa", **base)
+    aw = _run("V-1208", heat_treatment="as_welded", membrane_stress="45 MPa", **base)
+    no = _run("V-1208", heat_treatment="as_welded", membrane_stress="46 MPa", **base)
+    assert ok["selection_temperature"] == pytest.approx(-10.0) and aw["selection_temperature"] == pytest.approx(-20.0)
+    assert no["low_stress_condition"] == 0.0 and no["selection_temperature"] == pytest.approx(-60.0)
