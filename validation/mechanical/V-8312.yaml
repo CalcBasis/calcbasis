@@ -1,0 +1,139 @@
+calculation: mechanical/V-8312
+cases:
+  - id: V-8312-P1
+    title: API 510 course example, Do/t = 32
+    kind: published
+    source: >-
+      API 510 preparatory course slides on UG-28: Do = 40 in., t = 1.25 in., B = 13 000 psi, Pa = 4 x 13000/(3
+      x 32) = 541.66 psi (3.7346 MPa). The rule is the same for shells and tubes.
+    inputs:
+      tube_outside_diameter: {value: 40, unit: inch}
+      wall_thickness: {value: 1.25, unit: inch}
+      undertolerance: 0.0
+      corrosion_allowance: {value: 0, unit: mm}
+      allowable_stress: {value: 17500, unit: psi}
+      joint_efficiency: 1.0
+      external_pressure: {value: 500, unit: psi}
+      factor_b: {value: 13000, unit: psi}
+    expect:
+      no_warnings: true
+      results:
+        available_thickness: {value: 31.75, unit: mm, rel_tol: 1.0e-6}
+        allowable_external_pressure: {value: 3.73466, unit: MPa, rel_tol: 1.0e-6}
+        external_ratio: {value: 1.083333, unit: "1", rel_tol: 1.0e-6}
+        diameter_thickness_ratio: {value: 32, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8312-V1
+    title: 19.05 x 2.11 mm minimum-wall tube, 5 MPa inside
+    kind: hand_calculation
+    source: >-
+      t_r = 5 x 9.525/(118 + 2) = 0.3969 mm; P_max = 118 x 2.11/(9.525 - 0.844) = 28.681 MPa.
+    inputs:
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      wall_thickness: {value: 2.11, unit: mm}
+      undertolerance: 0.0
+      corrosion_allowance: {value: 0, unit: mm}
+      allowable_stress: {value: 118, unit: MPa}
+      joint_efficiency: 1.0
+      internal_pressure: {value: 5, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        available_thickness: {value: 2.11, unit: mm, rel_tol: 1.0e-6}
+        required_thickness_internal: {value: 0.396875, unit: mm, rel_tol: 1.0e-6}
+        allowable_internal_pressure: {value: 28.68103, unit: MPa, rel_tol: 1.0e-6}
+        internal_ratio: {value: 5.316535, unit: "1", rel_tol: 1.0e-6}
+        diameter_thickness_ratio: {value: 9.028436, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8312-V2
+    title: Same tube, 6 MPa outside, Do/t below 10
+    kind: hand_calculation
+    source: >-
+      Do/t = 9.0284. Pa1 = (2.167/9.0284 - 0.0833) x 80 = 12.538 MPa; S' = min(2 x 118, 0.9 x 200) = 180 MPa,
+      Pa2 = (360/9.0284) x (1 - 1/9.0284) = 35.458 MPa; the smaller governs.
+    inputs:
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      wall_thickness: {value: 2.11, unit: mm}
+      undertolerance: 0.0
+      corrosion_allowance: {value: 0, unit: mm}
+      allowable_stress: {value: 118, unit: MPa}
+      joint_efficiency: 1.0
+      external_pressure: {value: 6, unit: MPa}
+      factor_b: {value: 80, unit: MPa}
+      yield_strength: {value: 200, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        available_thickness: {value: 2.11, unit: mm, rel_tol: 1.0e-6}
+        allowable_external_pressure: {value: 12.53755, unit: MPa, rel_tol: 1.0e-6}
+        external_ratio: {value: 2.089592, unit: "1", rel_tol: 1.0e-6}
+        diameter_thickness_ratio: {value: 9.028436, unit: "1", rel_tol: 1.0e-6}
+        stress_limited_pressure: {value: 35.45752, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-8312-B1
+    title: Do/t exactly 10 uses the thin-tube formula
+    kind: boundary
+    source: >-
+      25 x 2.5 mm: Do/t = 10, Pa = 4 x 60/(3 x 10) = 8 MPa; no yield strength is needed.
+    inputs:
+      tube_outside_diameter: {value: 25, unit: mm}
+      wall_thickness: {value: 2.5, unit: mm}
+      undertolerance: 0.0
+      corrosion_allowance: {value: 0, unit: mm}
+      allowable_stress: {value: 118, unit: MPa}
+      joint_efficiency: 1.0
+      external_pressure: {value: 6, unit: MPa}
+      factor_b: {value: 60, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        available_thickness: {value: 2.5, unit: mm, rel_tol: 1.0e-6}
+        allowable_external_pressure: {value: 8, unit: MPa, rel_tol: 1.0e-6}
+        external_ratio: {value: 1.333333, unit: "1", rel_tol: 1.0e-6}
+        diameter_thickness_ratio: {value: 10, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8312-W1
+    title: Thin average-wall welded tube at 12 MPa
+    kind: hand_calculation
+    source: >-
+      t = 1.24 x 0.9 - 0.3 = 0.816 mm; t_r = 12 x 9.525/(118 x 0.85 + 4.8) = 1.0875 mm, more than the wall
+      left.
+    inputs:
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      wall_thickness: {value: 1.24, unit: mm}
+      undertolerance: 0.1
+      corrosion_allowance: {value: 0.3, unit: mm}
+      allowable_stress: {value: 118, unit: MPa}
+      joint_efficiency: 0.85
+      internal_pressure: {value: 12, unit: MPa}
+    expect:
+      warnings: [wall_below_internal_requirement]
+      results:
+        available_thickness: {value: 0.816, unit: mm, rel_tol: 1.0e-6}
+        required_thickness_internal: {value: 1.087536, unit: mm, rel_tol: 1.0e-6}
+        allowable_internal_pressure: {value: 8.897528, unit: MPa, rel_tol: 1.0e-6}
+        internal_ratio: {value: 0.7503202, unit: "1", rel_tol: 1.0e-6}
+        diameter_thickness_ratio: {value: 23.34559, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8312-R1
+    title: No pressure given
+    kind: reject
+    source: >-
+      Internal or external pressure is needed.
+    inputs:
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      wall_thickness: {value: 2.11, unit: mm}
+      undertolerance: 0.0
+      corrosion_allowance: {value: 0, unit: mm}
+      allowable_stress: {value: 118, unit: MPa}
+      joint_efficiency: 1.0
+    expect_error: missing_input
+  - id: V-8312-R2
+    title: Internal pressure above 0.385 S E
+    kind: reject
+    source: >-
+      50 MPa exceeds 0.385 x 118 = 45.4 MPa.
+    inputs:
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      wall_thickness: {value: 2.11, unit: mm}
+      undertolerance: 0.0
+      corrosion_allowance: {value: 0, unit: mm}
+      allowable_stress: {value: 118, unit: MPa}
+      joint_efficiency: 1.0
+      internal_pressure: {value: 50, unit: MPa}
+    expect_error: out_of_scope

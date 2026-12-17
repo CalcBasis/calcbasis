@@ -1,0 +1,82 @@
+calculation: mechanical/V-8313
+cases:
+  - id: V-8313-V1
+    title: 19.05 mm tube bent at 1.5 diameters
+    kind: hand_calculation
+    source: >-
+      R = 28.575 mm: 1 + 19.05/(4 x 28.575) = 1.16667; t0 = 1.5 x 1.16667 = 1.75 mm; a 2.11 mm wall gives
+      2.11/1.75 = 1.2057 and 2.11/1.16667 = 1.8086 mm after bending; thinning 14.29 %.
+    inputs:
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      bend_mean_radius: {value: 28.575, unit: mm}
+      straight_required_thickness: {value: 1.5, unit: mm}
+      nominal_wall: {value: 2.11, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        wall_before_bending: {value: 1.75, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 1.205714, unit: "1", rel_tol: 1.0e-6}
+        wall_after_bending: {value: 1.808571, unit: mm, rel_tol: 1.0e-6}
+        thinning_fraction: {value: 0.1428571, unit: "1", rel_tol: 1.0e-6}
+        bend_factor: {value: 1.166667, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8313-V2
+    title: 25.4 mm tube on a 200 mm radius
+    kind: hand_calculation
+    source: >-
+      1 + 25.4/800 = 1.03175; t0 = 2 x 1.03175 = 2.0635 mm.
+    inputs:
+      tube_outside_diameter: {value: 25.4, unit: mm}
+      bend_mean_radius: {value: 200, unit: mm}
+      straight_required_thickness: {value: 2, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        wall_before_bending: {value: 2.0635, unit: mm, rel_tol: 1.0e-6}
+        thinning_fraction: {value: 0.03077296, unit: "1", rel_tol: 1.0e-6}
+        bend_factor: {value: 1.03175, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8313-B1
+    title: Chosen wall exactly at the minimum
+    kind: boundary
+    source: >-
+      t0 = 1.5 x 1.16667 = 1.75 mm equals the chosen wall: ratio 1, no warning.
+    inputs:
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      bend_mean_radius: {value: 28.575, unit: mm}
+      straight_required_thickness: {value: 1.5, unit: mm}
+      nominal_wall: {value: 1.75, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        wall_before_bending: {value: 1.75, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        wall_after_bending: {value: 1.5, unit: mm, rel_tol: 1.0e-6}
+        thinning_fraction: {value: 0.1428571, unit: "1", rel_tol: 1.0e-6}
+        bend_factor: {value: 1.166667, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8313-W1
+    title: Wall too thin for a tight bend
+    kind: hand_calculation
+    source: >-
+      t0 = 1.9 x 1.16667 = 2.2167 mm, above the 2.11 mm wall.
+    inputs:
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      bend_mean_radius: {value: 28.575, unit: mm}
+      straight_required_thickness: {value: 1.9, unit: mm}
+      nominal_wall: {value: 2.11, unit: mm}
+    expect:
+      warnings: [wall_too_thin_for_bend]
+      results:
+        wall_before_bending: {value: 2.216667, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 0.9518797, unit: "1", rel_tol: 1.0e-6}
+        wall_after_bending: {value: 1.808571, unit: mm, rel_tol: 1.0e-6}
+        thinning_fraction: {value: 0.1428571, unit: "1", rel_tol: 1.0e-6}
+        bend_factor: {value: 1.166667, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8313-R1
+    title: Zero bend radius
+    kind: reject
+    source: >-
+      The bend radius must be positive.
+    inputs:
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      bend_mean_radius: {value: 0, unit: mm}
+      straight_required_thickness: {value: 1.5, unit: mm}
+    expect_error: out_of_scope

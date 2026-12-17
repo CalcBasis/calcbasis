@@ -149,7 +149,7 @@
     }
   },
   "counts": {
-    "available": 500,
+    "available": 505,
     "hosted": 46,
     "planned": 0
   },
@@ -5180,7 +5180,7 @@
             "hard_min_exclusive": true,
             "unit": "N/mm"
           },
-          "symbol_latex": "k_{b}"
+          "symbol_latex": "k_b"
         },
         {
           "name": "clamped_stiffness",
@@ -9992,7 +9992,7 @@
           "description": "Axial stiffness of the bolt over the measured length.",
           "unit": "N/mm",
           "symbol": "k_b",
-          "symbol_latex": "k_{b}"
+          "symbol_latex": "k_b"
         }
       ],
       "formulas": [
@@ -92460,6 +92460,855 @@
       "featured_case": "V-4001-V1"
     },
     {
+      "id": "mechanical/V-4002",
+      "name": "Nozzle reinforcement by area replacement (ASME VIII-1 UG-37)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Required and available reinforcement areas for a nozzle inserted in a cylindrical shell under internal pressure by ASME VIII-1 UG-37: shell and nozzle excess thickness, inward projection, welds and an optional reinforcing pad.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "opening_diameter",
+          "description": "Finished diameter of the opening in the corroded condition.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "shell_thickness",
+          "description": "Thickness of the vessel wall as built, corroded.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "shell_required_thickness",
+          "description": "Required thickness of a seamless shell for the design pressure by the circumferential-stress formula (V-2002 with E = 1), without corrosion allowance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "nozzle_thickness",
+          "description": "Thickness of the nozzle wall, corroded.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{n}"
+        },
+        {
+          "name": "nozzle_required_thickness",
+          "description": "Required thickness of a seamless nozzle wall for the same pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_rn",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{rn}"
+        },
+        {
+          "name": "shell_allowable_stress",
+          "description": "Allowable stress of the vessel wall material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_v",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{v}"
+        },
+        {
+          "name": "nozzle_allowable_stress",
+          "description": "Allowable stress of the nozzle material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_n",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{n}"
+        },
+        {
+          "name": "joint_efficiency_e1",
+          "description": "E_1: 1 when the opening is in solid plate or passes through a circumferential joint; otherwise the efficiency of the joint the opening passes through. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "E_{1}"
+        },
+        {
+          "name": "outer_weld_leg",
+          "description": "Leg of the outward nozzle fillet weld (to the pad if there is one).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_41",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "w_{41}"
+        },
+        {
+          "name": "pad_thickness",
+          "description": "Thickness of the reinforcing pad (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "pad_outside_diameter",
+          "description": "Outside diameter of the reinforcing pad (with pad_thickness).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_p"
+        },
+        {
+          "name": "pad_allowable_stress",
+          "description": "Allowable stress of the pad material (with a pad).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_p",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{p}"
+        },
+        {
+          "name": "pad_weld_leg",
+          "description": "Leg of the fillet weld at the outer edge of the pad (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_42",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "w_{42}"
+        },
+        {
+          "name": "inward_projection",
+          "description": "Length the nozzle projects inside the vessel wall (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "inward_nozzle_thickness",
+          "description": "Thickness of the inward projection, corroded on both faces (with inward_projection).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{i}"
+        },
+        {
+          "name": "inner_weld_leg",
+          "description": "Leg of the inward nozzle fillet weld (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_43",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "w_{43}"
+        },
+        {
+          "name": "correction_factor_f",
+          "description": "Factor F for the plane considered; 1 except for integrally reinforced nozzles in cylinders and cones, where the code figure allows less off the longitudinal plane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "F = 1 applies to every plane of every nozzle and is the only value for nozzles with a pad",
+            "unit": "1"
+          },
+          "symbol_latex": "F"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_area",
+          "description": "Required area of reinforcement.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "available_area",
+          "description": "Total area available.",
+          "unit": "mm**2",
+          "symbol": "A_av",
+          "symbol_latex": "A_{av}"
+        },
+        {
+          "name": "area_ratio",
+          "description": "Available area over required area.",
+          "unit": "1",
+          "symbol": "A_av/A",
+          "symbol_latex": "A_{av}/A"
+        },
+        {
+          "name": "shell_area",
+          "description": "Excess thickness of the vessel wall.",
+          "unit": "mm**2",
+          "symbol": "A_1",
+          "symbol_latex": "A_{1}"
+        },
+        {
+          "name": "nozzle_area",
+          "description": "Excess thickness of the nozzle wall outside the vessel.",
+          "unit": "mm**2",
+          "symbol": "A_2",
+          "symbol_latex": "A_{2}"
+        },
+        {
+          "name": "inward_nozzle_area",
+          "description": "Inward projection of the nozzle.",
+          "unit": "mm**2",
+          "symbol": "A_3",
+          "symbol_latex": "A_{3}"
+        },
+        {
+          "name": "pad_area",
+          "description": "Reinforcing pad within the limit.",
+          "unit": "mm**2",
+          "symbol": "A_5",
+          "symbol_latex": "A_{5}"
+        },
+        {
+          "name": "limit_diameter",
+          "description": "Diameter of the limit of reinforcement along the wall.",
+          "unit": "mm",
+          "symbol": "D_lim",
+          "symbol_latex": "D_{lim}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "outer_weld_area",
+          "description": "Outward nozzle weld.",
+          "unit": "mm**2",
+          "symbol": "A_41",
+          "symbol_latex": "A_{41}"
+        },
+        {
+          "name": "pad_weld_area",
+          "description": "Weld at the outer edge of the pad.",
+          "unit": "mm**2",
+          "symbol": "A_42",
+          "symbol_latex": "A_{42}"
+        },
+        {
+          "name": "inner_weld_area",
+          "description": "Inward nozzle weld.",
+          "unit": "mm**2",
+          "symbol": "A_43",
+          "symbol_latex": "A_{43}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = d·t_r·F + 2·t_n·t_r·F·(1 − f_r1)",
+          "latex": "A = d\\,t_r F + 2\\,t_n t_r F\\,(1 - f_{r1})"
+        },
+        {
+          "text": "f_r1 = f_r2 = min(1, S_n/S_v), f_r3 = min(1, min(S_n, S_p)/S_v), f_r4 = min(1, S_p/S_v)",
+          "latex": "f_{r1} = f_{r2} = \\min(1, S_n/S_v),\\quad f_{r3} = \\min\\!\\left(1, \\frac{\\min(S_n, S_p)}{S_v}\\right),\\quad f_{r4} = \\min(1, S_p/S_v)"
+        },
+        {
+          "text": "A_1 = max[d·(E_1·t − F·t_r), 2·(t + t_n)·(E_1·t − F·t_r)] − 2·t_n·(E_1·t − F·t_r)·(1 − f_r1)",
+          "latex": "A_1 = \\max\\!\\left[d,\\ 2(t + t_n)\\right](E_1 t - F t_r) - 2\\,t_n (E_1 t - F t_r)(1 - f_{r1})"
+        },
+        {
+          "text": "A_2 = min[5·(t_n − t_rn)·f_r2·t, 2·(t_n − t_rn)·f_r2·(2.5·t_n + t_e)]",
+          "latex": "A_2 = \\min\\!\\left[5\\,(t_n - t_{rn})\\,f_{r2}\\,t,\\ 2\\,(t_n - t_{rn})\\,f_{r2}\\,(2.5\\,t_n + t_e)\\right]"
+        },
+        {
+          "text": "A_3 = min(5·t·t_i·f_r2, 5·t_i²·f_r2, 2·h·t_i·f_r2)",
+          "latex": "A_3 = \\min\\!\\left(5\\,t\\,t_i f_{r2},\\ 5\\,t_i^2 f_{r2},\\ 2\\,h\\,t_i f_{r2}\\right)"
+        },
+        {
+          "text": "A_41 = w_41²·f_r3, A_42 = w_42²·f_r4, A_43 = w_43²·f_r2",
+          "latex": "A_{41} = w_{41}^2 f_{r3},\\quad A_{42} = w_{42}^2 f_{r4},\\quad A_{43} = w_{43}^2 f_{r2}"
+        },
+        {
+          "text": "A_5 = (min(D_p, D_lim) − d − 2·t_n)·t_e·f_r4, D_lim = 2·max(d, d/2 + t_n + t)",
+          "latex": "A_5 = \\left(\\min(D_p, D_{lim}) - d - 2\\,t_n\\right) t_e f_{r4},\\quad D_{lim} = 2\\max\\!\\left(d,\\ \\tfrac{d}{2} + t_n + t\\right)"
+        }
+      ],
+      "assumptions": [
+        "All dimensions are in the corroded condition.",
+        "The pad, if any, is as wide as its outside diameter says all round the nozzle."
+      ],
+      "limitations": [
+        "Nozzle inserted through the wall with its axis normal to it; nozzles set on the surface and hillside or oblique nozzles are not covered.",
+        "Large openings, openings close to each other and weld strength paths are separate checks.",
+        "The welds are counted in full; check that they lie inside the limits of reinforcement."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII, Division 1, UG-37 and UG-40: reinforcement required for openings in shells and formed heads, and limits of reinforcement",
+          "license_status": "method_cited",
+          "note": "Area replacement for a nozzle inserted through the vessel wall. The code text was not read. The formulas for A, A1 (both alternatives), A2 (with and without a pad), A3, A41, A42, A43 and A5 and the strength reduction factors were checked against a published fabricator's calculation (Paget Equipment, 'Engineering example calculation', a 5 in. nozzle with a reinforcing pad on a 42 in. shell at 200 psi), which prints each formula with its numbers; that example is reproduced in the verification cases to four figures, for internal and for external pressure. The form of A2 without a pad, the smaller of 5·(t_n − t_rn)·f_r2·t and 5·(t_n − t_rn)·f_r2·t_n, is the same formula with t_e = 0 and is from memory. The limit of reinforcement along the wall, the larger of d and R_n + t_n + t on each side of the axis, is from memory; the example confirms the value 2·d and the second form of A1 carries the other one."
+        }
+      ],
+      "related": [
+        "mechanical/V-4001",
+        "mechanical/V-4004",
+        "mechanical/V-4006",
+        "mechanical/V-2002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-4002.yaml"
+      },
+      "name_zh": "开孔补强：等面积法（ASME VIII-1 UG-37，可带补强圈）",
+      "keywords": [
+        "nozzle reinforcement",
+        "area replacement",
+        "UG-37",
+        "reinforcing pad",
+        "opening reinforcement",
+        "repad",
+        "开孔补强",
+        "等面积补强",
+        "补强圈",
+        "接管补强"
+      ],
+      "group": "vessel-openings",
+      "slug": "v-4002-nozzle-area-reinforcement",
+      "guidance": "Use this to check whether a nozzle inserted in a shell under internal pressure has enough reinforcement by the ASME area replacement rule, with or without a reinforcing pad, and to see which term (shell, nozzle, welds or pad) supplies it.",
+      "updated": "2026-12-17T17:42:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 238,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/238"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-4002-V1"
+    },
+    {
+      "id": "mechanical/V-4004",
+      "name": "Nozzle reinforcement under external pressure (ASME VIII-1 UG-37(d))",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Area replacement for a nozzle in a shell under external pressure by ASME VIII-1 UG-37(d): half the internal-pressure area, based on the wall thickness required for the external pressure.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "opening_diameter",
+          "description": "Finished diameter of the opening in the corroded condition.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "shell_thickness",
+          "description": "Thickness of the vessel wall as built, corroded.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "shell_required_thickness",
+          "description": "Thickness the vessel wall needs for the external pressure by the external pressure rules, without corrosion allowance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "nozzle_thickness",
+          "description": "Thickness of the nozzle wall, corroded.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{n}"
+        },
+        {
+          "name": "nozzle_required_thickness",
+          "description": "Required thickness of a seamless nozzle wall for the same pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_rn",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{rn}"
+        },
+        {
+          "name": "shell_allowable_stress",
+          "description": "Allowable stress of the vessel wall material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_v",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{v}"
+        },
+        {
+          "name": "nozzle_allowable_stress",
+          "description": "Allowable stress of the nozzle material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_n",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{n}"
+        },
+        {
+          "name": "joint_efficiency_e1",
+          "description": "E_1: 1 when the opening is in solid plate or passes through a circumferential joint; otherwise the efficiency of the joint the opening passes through. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "E_{1}"
+        },
+        {
+          "name": "outer_weld_leg",
+          "description": "Leg of the outward nozzle fillet weld (to the pad if there is one).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_41",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "w_{41}"
+        },
+        {
+          "name": "pad_thickness",
+          "description": "Thickness of the reinforcing pad (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "pad_outside_diameter",
+          "description": "Outside diameter of the reinforcing pad (with pad_thickness).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_p"
+        },
+        {
+          "name": "pad_allowable_stress",
+          "description": "Allowable stress of the pad material (with a pad).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_p",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{p}"
+        },
+        {
+          "name": "pad_weld_leg",
+          "description": "Leg of the fillet weld at the outer edge of the pad (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_42",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "w_{42}"
+        },
+        {
+          "name": "inward_projection",
+          "description": "Length the nozzle projects inside the vessel wall (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "inward_nozzle_thickness",
+          "description": "Thickness of the inward projection, corroded on both faces (with inward_projection).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{i}"
+        },
+        {
+          "name": "inner_weld_leg",
+          "description": "Leg of the inward nozzle fillet weld (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_43",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "w_{43}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_area",
+          "description": "Required area of reinforcement.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "available_area",
+          "description": "Total area available.",
+          "unit": "mm**2",
+          "symbol": "A_av",
+          "symbol_latex": "A_{av}"
+        },
+        {
+          "name": "area_ratio",
+          "description": "Available area over required area.",
+          "unit": "1",
+          "symbol": "A_av/A",
+          "symbol_latex": "A_{av}/A"
+        },
+        {
+          "name": "shell_area",
+          "description": "Excess thickness of the vessel wall.",
+          "unit": "mm**2",
+          "symbol": "A_1",
+          "symbol_latex": "A_{1}"
+        },
+        {
+          "name": "nozzle_area",
+          "description": "Excess thickness of the nozzle wall outside the vessel.",
+          "unit": "mm**2",
+          "symbol": "A_2",
+          "symbol_latex": "A_{2}"
+        },
+        {
+          "name": "inward_nozzle_area",
+          "description": "Inward projection of the nozzle.",
+          "unit": "mm**2",
+          "symbol": "A_3",
+          "symbol_latex": "A_{3}"
+        },
+        {
+          "name": "pad_area",
+          "description": "Reinforcing pad within the limit.",
+          "unit": "mm**2",
+          "symbol": "A_5",
+          "symbol_latex": "A_{5}"
+        },
+        {
+          "name": "limit_diameter",
+          "description": "Diameter of the limit of reinforcement along the wall.",
+          "unit": "mm",
+          "symbol": "D_lim",
+          "symbol_latex": "D_{lim}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "outer_weld_area",
+          "description": "Outward nozzle weld.",
+          "unit": "mm**2",
+          "symbol": "A_41",
+          "symbol_latex": "A_{41}"
+        },
+        {
+          "name": "pad_weld_area",
+          "description": "Weld at the outer edge of the pad.",
+          "unit": "mm**2",
+          "symbol": "A_42",
+          "symbol_latex": "A_{42}"
+        },
+        {
+          "name": "inner_weld_area",
+          "description": "Inward nozzle weld.",
+          "unit": "mm**2",
+          "symbol": "A_43",
+          "symbol_latex": "A_{43}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = 0.5·[d·t_r + 2·t_n·t_r·(1 − f_r1)], F = 1",
+          "latex": "A = 0.5\\left[d\\,t_r + 2\\,t_n t_r (1 - f_{r1})\\right],\\quad F = 1"
+        },
+        {
+          "text": "f_r1 = f_r2 = min(1, S_n/S_v), f_r3 = min(1, min(S_n, S_p)/S_v), f_r4 = min(1, S_p/S_v)",
+          "latex": "f_{r1} = f_{r2} = \\min(1, S_n/S_v),\\quad f_{r3} = \\min\\!\\left(1, \\frac{\\min(S_n, S_p)}{S_v}\\right),\\quad f_{r4} = \\min(1, S_p/S_v)"
+        },
+        {
+          "text": "A_1 = max[d·(E_1·t − F·t_r), 2·(t + t_n)·(E_1·t − F·t_r)] − 2·t_n·(E_1·t − F·t_r)·(1 − f_r1)",
+          "latex": "A_1 = \\max\\!\\left[d,\\ 2(t + t_n)\\right](E_1 t - F t_r) - 2\\,t_n (E_1 t - F t_r)(1 - f_{r1})"
+        },
+        {
+          "text": "A_2 = min[5·(t_n − t_rn)·f_r2·t, 2·(t_n − t_rn)·f_r2·(2.5·t_n + t_e)]",
+          "latex": "A_2 = \\min\\!\\left[5\\,(t_n - t_{rn})\\,f_{r2}\\,t,\\ 2\\,(t_n - t_{rn})\\,f_{r2}\\,(2.5\\,t_n + t_e)\\right]"
+        },
+        {
+          "text": "A_3 = min(5·t·t_i·f_r2, 5·t_i²·f_r2, 2·h·t_i·f_r2)",
+          "latex": "A_3 = \\min\\!\\left(5\\,t\\,t_i f_{r2},\\ 5\\,t_i^2 f_{r2},\\ 2\\,h\\,t_i f_{r2}\\right)"
+        },
+        {
+          "text": "A_41 = w_41²·f_r3, A_42 = w_42²·f_r4, A_43 = w_43²·f_r2",
+          "latex": "A_{41} = w_{41}^2 f_{r3},\\quad A_{42} = w_{42}^2 f_{r4},\\quad A_{43} = w_{43}^2 f_{r2}"
+        },
+        {
+          "text": "A_5 = (min(D_p, D_lim) − d − 2·t_n)·t_e·f_r4, D_lim = 2·max(d, d/2 + t_n + t)",
+          "latex": "A_5 = \\left(\\min(D_p, D_{lim}) - d - 2\\,t_n\\right) t_e f_{r4},\\quad D_{lim} = 2\\max\\!\\left(d,\\ \\tfrac{d}{2} + t_n + t\\right)"
+        }
+      ],
+      "assumptions": [
+        "All dimensions are in the corroded condition.",
+        "A vessel that sees internal and external pressure is checked for each; the larger demand governs."
+      ],
+      "limitations": [
+        "Nozzle inserted through the wall with its axis normal to it; nozzles set on the surface and hillside or oblique nozzles are not covered.",
+        "Large openings, openings close to each other and weld strength paths are separate checks.",
+        "The welds are counted in full; check that they lie inside the limits of reinforcement."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII, Division 1, UG-37(d): reinforcement required for external pressure",
+          "license_status": "method_cited",
+          "note": "Under external pressure the required area is half of that for internal pressure, with t_r the thickness the wall needs for the external pressure and F = 1; the available areas use the same formulas with that t_r. The code text was not read. The rule was checked against the external pressure part of a published fabricator's calculation (Paget Equipment, 'Engineering example calculation', 5 in. nozzle with pad, 15 psi external), whose required area 0.5389 in² and available areas are reproduced in the verification cases; the example does not print its t_r, which was recovered from its A1."
+        }
+      ],
+      "related": [
+        "mechanical/V-4002",
+        "mechanical/V-3003",
+        "mechanical/V-3014",
+        "mechanical/V-4006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-4004.yaml"
+      },
+      "name_zh": "外压开孔补强（ASME VIII-1 UG-37(d)）",
+      "keywords": [
+        "nozzle reinforcement external pressure",
+        "UG-37(d)",
+        "vacuum nozzle reinforcement",
+        "area replacement",
+        "外压开孔补强",
+        "真空开孔补强",
+        "等面积补强"
+      ],
+      "group": "vessel-openings",
+      "slug": "v-4004-external-pressure-reinforcement",
+      "guidance": "Use this for a nozzle in a shell or jacketed wall under vacuum or external pressure: the required area is half the internal-pressure value, based on the wall thickness the external pressure needs.",
+      "updated": "2026-12-17T17:42:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 238,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/238"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-4004-V1"
+    },
+    {
       "id": "mechanical/V-4006",
       "name": "Minimum nozzle neck thickness (ASME VIII-1 UG-45)",
       "version": "1.0.0",
@@ -100596,6 +101445,487 @@
       "featured_case": "V-8112-V1"
     },
     {
+      "id": "mechanical/V-8312",
+      "name": "Heat exchanger tube wall for internal and external pressure (ASME VIII-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks a heat exchanger tube against tube-side pressure inside (UG-27, outside-radius formula) and shell-side pressure outside (UG-28(c), including the thick-tube branch for Do/t below 10), after mill tolerance and corrosion allowance.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "tube_outside_diameter",
+          "description": "Tube outside diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Nominal tube wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{n}"
+        },
+        {
+          "name": "undertolerance",
+          "description": "Wall under-tolerance as a fraction: 0 for minimum-wall tubes, about 0.1 for average-wall tubes (see the tube specification). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "u",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.3,
+            "unit": "1"
+          },
+          "symbol_latex": "u"
+        },
+        {
+          "name": "corrosion_allowance",
+          "description": "Total corrosion allowance on the tube wall. Give 0 if there is none.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress of the tube material at the design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Joint efficiency for internal pressure: 1 for seamless tubes; for welded tubes as the stress table directs (often 1 because the tabulated stress already carries 0.85). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "internal_pressure",
+          "description": "Design pressure inside the tube (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "external_pressure",
+          "description": "Design pressure outside the tube (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_e",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P_{e}"
+        },
+        {
+          "name": "factor_b",
+          "description": "Factor B from the external pressure chart of the tube material (external only).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength at the design temperature (needed when D_o/t < 10).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{y}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_thickness",
+          "description": "Wall after tolerance and corrosion.",
+          "unit": "mm",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "required_thickness_internal",
+          "description": "Wall required for the internal pressure.",
+          "unit": "mm",
+          "symbol": "t_r",
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "allowable_internal_pressure",
+          "description": "Internal pressure the available wall allows.",
+          "unit": "MPa",
+          "symbol": "P_max",
+          "symbol_latex": "P_{max}"
+        },
+        {
+          "name": "allowable_external_pressure",
+          "description": "Allowable external pressure.",
+          "unit": "MPa",
+          "symbol": "P_a",
+          "symbol_latex": "P_a"
+        },
+        {
+          "name": "internal_ratio",
+          "description": "Available wall over the wall required inside.",
+          "unit": "1",
+          "symbol": "t/t_r",
+          "symbol_latex": "t/t_r"
+        },
+        {
+          "name": "external_ratio",
+          "description": "Allowable over design external pressure.",
+          "unit": "1",
+          "symbol": "P_a/P_e",
+          "symbol_latex": "P_a/P_e"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "diameter_thickness_ratio",
+          "description": "D_o/t.",
+          "unit": "1",
+          "symbol": "D_o/t",
+          "symbol_latex": "D_o/t"
+        },
+        {
+          "name": "stress_limited_pressure",
+          "description": "Stress-limited value P_a2 (D_o/t < 10).",
+          "unit": "MPa",
+          "symbol": "P_a2",
+          "symbol_latex": "P_{a2}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "t = t_n·(1 − u) − c",
+          "latex": "t = t_n (1 - u) - c"
+        },
+        {
+          "text": "t_r = P·(D_o/2)/(S·E + 0.4·P), P_max = S·E·t/(D_o/2 − 0.4·t)",
+          "latex": "t_r = \\frac{P\\,D_o/2}{S E + 0.4 P},\\quad P_{max} = \\frac{S E\\,t}{D_o/2 - 0.4\\,t}"
+        },
+        {
+          "text": "D_o/t ≥ 10: P_a = 4·B/(3·(D_o/t))",
+          "latex": "D_o/t \\ge 10:\\quad P_a = \\frac{4 B}{3\\,(D_o/t)}"
+        },
+        {
+          "text": "D_o/t < 10: P_a = min[(2.167/(D_o/t) − 0.0833)·B, (2·S'/(D_o/t))·(1 − 1/(D_o/t))], S' = min(2·S, 0.9·S_y)",
+          "latex": "D_o/t < 10:\\quad P_a = \\min\\!\\left[\\left(\\frac{2.167}{D_o/t} - 0.0833\\right) B,\\ \\frac{2 S'}{D_o/t}\\left(1 - \\frac{1}{D_o/t}\\right)\\right],\\quad S' = \\min(2 S,\\ 0.9\\,S_y)"
+        }
+      ],
+      "assumptions": [
+        "Plain straight tube; factor B was read for the tube's own factor A at the design temperature."
+      ],
+      "limitations": [
+        "The external pressure charts and factor A are not included.",
+        "U-bends need extra wall before bending (V-8313); tube-to-tubesheet joints and tube buckling under axial load are separate checks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII, Division 1, UG-27 and Appendix 1-1: cylinders under internal pressure, outside-radius form (applied to tubes through UG-31)",
+          "license_status": "method_cited",
+          "note": "t = P·R_o/(S·E + 0.4·P), valid to P = 0.385·S·E. The same formula as V-2002, which was checked against the University of Washington ME356 summary of the code rules. The code text was not read."
+        },
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII, Division 1, UG-28(c): cylindrical shells and tubes under external pressure",
+          "license_status": "method_cited",
+          "note": "D_o/t ≥ 10: P_a = 4·B/(3·D_o/t). D_o/t < 10: P_a1 = (2.167/(D_o/t) − 0.0833)·B and P_a2 = (2·S'/(D_o/t))·(1 − 1/(D_o/t)), with S' the lesser of twice the allowable stress and 0.9 times the yield strength at temperature; the smaller of the two governs. The code text was not read. The formulas were read in a step-by-step transcription of UG-28(c) posted on the CR4 engineering forum (thread 24530), and the first one also in a published sample calculation by Pressure Vessel Engineering and in API 510 course slides whose worked numbers (B = 13 000 psi, D_o/t = 32, P_a = 541.7 psi) are reproduced in the verification cases. Factor B comes from the external pressure chart of the tube material at its factor A and temperature; the charts are not included, so B is an input."
+        }
+      ],
+      "related": [
+        "mechanical/V-8313",
+        "mechanical/V-8314",
+        "mechanical/V-2002",
+        "mechanical/V-3003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-8312.yaml"
+      },
+      "name_zh": "换热管壁厚校核（内压与外压，ASME VIII-1）",
+      "keywords": [
+        "tube wall thickness",
+        "tube external pressure",
+        "UG-28 tubes",
+        "UG-31",
+        "exchanger tube pressure rating",
+        "换热管壁厚",
+        "换热管外压",
+        "换热管内压",
+        "管子壁厚校核"
+      ],
+      "group": "exchanger-mechanical",
+      "slug": "v-8312-tube-wall-pressure",
+      "guidance": "Use this to confirm that a chosen exchanger tube gauge carries the tube-side pressure inside and the shell-side pressure outside after mill tolerance and corrosion, including thick tubes with Do/t below 10.",
+      "updated": "2026-12-17T17:42:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 238,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/238"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-8312-V1"
+    },
+    {
+      "id": "mechanical/V-8313",
+      "name": "U-bend tube wall thickness before bending (TEMA)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Minimum tube wall before bending a U-tube so that the thinned outer side of the bend still has the wall a straight tube needs, by the TEMA rule t0 = t1·(1 + do/4R), with a check of a chosen gauge.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "tube_outside_diameter",
+          "description": "Tube outside diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "bend_mean_radius",
+          "description": "Mean radius of the bend, to the tube centreline.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "straight_required_thickness",
+          "description": "Minimum wall a straight tube needs by the pressure code (V-8312).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "nominal_wall",
+          "description": "Minimum wall of the chosen tube before bending (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{n}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wall_before_bending",
+          "description": "Minimum wall before bending.",
+          "unit": "mm",
+          "symbol": "t_0",
+          "symbol_latex": "t_0"
+        },
+        {
+          "name": "thickness_ratio",
+          "description": "Chosen wall over the minimum before bending.",
+          "unit": "1",
+          "symbol": "t_n/t_0",
+          "symbol_latex": "t_n/t_0"
+        },
+        {
+          "name": "wall_after_bending",
+          "description": "Chosen wall at the outside of the bend by the same rule.",
+          "unit": "mm",
+          "symbol": "t_b",
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "thinning_fraction",
+          "description": "Thinning at the outside of the bend implied by the rule.",
+          "unit": "1",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "bend_factor",
+          "description": "Factor 1 + d_o/(4·R).",
+          "unit": "1",
+          "symbol": "k_b",
+          "symbol_latex": "k_b"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "t_0 = t_1·(1 + d_o/(4·R))",
+          "latex": "t_0 = t_1\\left(1 + \\frac{d_o}{4 R}\\right)"
+        },
+        {
+          "text": "t_b = t_n/(1 + d_o/(4·R)), τ = 1 − 1/(1 + d_o/(4·R))",
+          "latex": "t_b = \\frac{t_n}{1 + d_o/(4 R)},\\quad \\tau = 1 - \\frac{1}{1 + d_o/(4 R)}"
+        }
+      ],
+      "assumptions": [
+        "The bend is a plain 180° bend made cold with a mandrel or a suitable die."
+      ],
+      "limitations": [
+        "The rule estimates thinning from geometry; actual thinning depends on the bending method and is confirmed by the tube maker.",
+        "Flattening of the bend and heat treatment after bending are separate requirements."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Standards of the Tubular Exchanger Manufacturers Association, section 5, U-bend requirements (RCB-2.31 in the editions that number it so)",
+          "license_status": "method_cited",
+          "note": "t_0 = t_1·(1 + d_o/(4·R)): t_0 the wall before bending, t_1 the minimum wall a straight tube needs by the pressure code, d_o the tube outside diameter and R the mean bend radius. The TEMA standard was not read. The formula and the definitions of its four symbols were read on a tube maker's public data page for U-bent exchanger tubes (Zhejiang Guanyu, tubingchina.com), and the same expression is quoted from vessel software output in an Eng-Tips thread. The same page states that thinning in the bend should not exceed a nominal 17 % of the original wall for materials that do not work-harden much, and flattening 10 % of the outside diameter."
+        }
+      ],
+      "related": [
+        "mechanical/V-8312",
+        "mechanical/V-8314",
+        "mechanical/V-8112"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-8313.yaml"
+      },
+      "name_zh": "U 形管弯管段弯前最小壁厚（TEMA）",
+      "keywords": [
+        "U-bend thinning",
+        "U-tube wall thickness",
+        "TEMA RCB-2.31",
+        "bend radius",
+        "inner row U-tubes",
+        "U形管弯管减薄",
+        "U形管壁厚",
+        "弯曲半径"
+      ],
+      "group": "exchanger-mechanical",
+      "slug": "v-8313-u-bend-wall-thickness",
+      "guidance": "Use this when choosing the tube gauge for the inner rows of a U-tube bundle: it gives the wall needed before bending so that the thinned outside of the bend still meets the straight-tube requirement.",
+      "updated": "2026-12-17T17:42:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 238,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/238"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-8313-V1"
+    },
+    {
       "id": "mechanical/V-8314",
       "name": "Heat exchanger tube characteristics (bore, areas, surface, mass, moment of inertia)",
       "version": "1.0.0",
@@ -105061,7 +106391,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9009-fouling-resistance-data",
       "guidance": "Use this when you need a fouling resistance for the overall heat transfer coefficient and have no plant data or client specification: pick the fluid and take the typical range from Coulson and Richardson, designing with the dirty end.",
-      "updated": "2026-12-17T17:11:30+00:00",
+      "updated": "2026-12-17T17:16:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -105078,6 +106408,191 @@
         }
       ],
       "featured_case": "V-9009-V1"
+    },
+    {
+      "id": "mechanical/V-9010",
+      "name": "Typical overall heat transfer coefficients (shell and tube)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Typical range of the overall heat transfer coefficient of a shell and tube exchanger for thirty-six hot and cold fluid pairs, as given in Coulson and Richardson, with the area range it implies for a duty and mean temperature difference.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "service",
+          "description": "Kind of exchanger and fluids, hot side first: exchanger (no phase change), cooler, heater, condenser or vaporiser.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "exchanger_water_water",
+            "exchanger_organic_solvents",
+            "exchanger_light_oils",
+            "exchanger_heavy_oils",
+            "exchanger_reduced_crude_flashed_crude",
+            "exchanger_regenerated_dea_foul_dea",
+            "exchanger_gases_1atm",
+            "exchanger_gases_200bar",
+            "cooler_organic_solvents_water",
+            "cooler_light_oils_water",
+            "cooler_heavy_oils_water",
+            "cooler_reduced_crude_water",
+            "cooler_gases_1atm_water",
+            "cooler_gases_200bar_water",
+            "cooler_gases_water",
+            "cooler_organic_solvents_brine",
+            "cooler_water_brine",
+            "cooler_gases_brine",
+            "heater_steam_water",
+            "heater_steam_organic_solvents",
+            "heater_steam_light_oils",
+            "heater_steam_heavy_oils",
+            "heater_steam_gases",
+            "heater_hot_oil_heavy_oils",
+            "heater_hot_oil_gases",
+            "heater_flue_gases_steam",
+            "heater_flue_gases_hydrocarbon_vapours",
+            "condenser_aqueous_vapours_water",
+            "condenser_organic_vapours_water",
+            "condenser_refinery_hydrocarbons_water",
+            "condenser_vapours_with_noncondensables_water",
+            "condenser_vacuum_water",
+            "vaporiser_steam_aqueous_solutions",
+            "vaporiser_steam_light_organics",
+            "vaporiser_steam_heavy_organics",
+            "vaporiser_hot_oil_refinery_hydrocarbons"
+          ]
+        },
+        {
+          "name": "heat_duty",
+          "description": "Heat duty (optional, with mean_temperature_difference).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "mean_temperature_difference",
+          "description": "Corrected mean temperature difference (optional, with heat_duty).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΔT_m",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta T_m"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "overall_coefficient_low",
+          "description": "Lower end of the typical range.",
+          "unit": "W/(m**2*K)",
+          "symbol": "U_min",
+          "symbol_latex": "U_{min}"
+        },
+        {
+          "name": "overall_coefficient_high",
+          "description": "Upper end of the typical range.",
+          "unit": "W/(m**2*K)",
+          "symbol": "U_max",
+          "symbol_latex": "U_{max}"
+        },
+        {
+          "name": "area_high",
+          "description": "Area with the lower coefficient.",
+          "unit": "m**2",
+          "symbol": "A_max",
+          "symbol_latex": "A_{max}"
+        },
+        {
+          "name": "area_low",
+          "description": "Area with the upper coefficient.",
+          "unit": "m**2",
+          "symbol": "A_min",
+          "symbol_latex": "A_{min}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A_max = Q/(U_min·ΔT_m), A_min = Q/(U_max·ΔT_m)",
+          "latex": "A_{max} = \\frac{Q}{U_{min}\\,\\Delta T_m},\\quad A_{min} = \\frac{Q}{U_{max}\\,\\Delta T_m}"
+        }
+      ],
+      "assumptions": [
+        "Ordinary fluids, velocities and fouling; the ranges include usual fouling resistances."
+      ],
+      "limitations": [
+        "A starting value for preliminary sizing only; the coefficient of a design comes from the film coefficients and fouling resistances (V-9008).",
+        "Air-cooled exchangers, coils and jacketed vessels are not in the table."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Coulson and Richardson's Chemical Engineering, Volume 6 (Sinnott), chapter 12, table of typical overall coefficients, shell and tube exchangers",
+          "license_status": "method_cited",
+          "note": "Typical ranges of the overall coefficient in W/(m²·K) for thirty-six pairs of fluids, restated in this project's own table. The book was not read: the values were taken from a public reproduction of the table (energiazero.org, 'Typical Heat Transfer Coefficients'), which names no source; its sections and numbers agree with the Coulson and Richardson table as remembered. The air-cooled, immersed coil and jacketed vessel parts of the book's table are not in that copy and are not included."
+        }
+      ],
+      "related": [
+        "mechanical/V-9013",
+        "mechanical/V-9008",
+        "mechanical/V-9009",
+        "mechanical/V-9002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "published": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-9010.yaml"
+      },
+      "name_zh": "典型总传热系数范围（管壳式）",
+      "keywords": [
+        "typical overall heat transfer coefficient",
+        "typical U values",
+        "U value table",
+        "first estimate of U",
+        "preliminary heat exchanger area",
+        "典型总传热系数",
+        "总传热系数经验值",
+        "K值经验值",
+        "传热系数范围"
+      ],
+      "group": "exchanger-thermal",
+      "slug": "v-9010-typical-overall-coefficients",
+      "guidance": "Use this for a first estimate of the overall coefficient when sizing a shell and tube exchanger before any film coefficients are known: pick the fluid pair and take the typical range, then confirm with V-9008.",
+      "updated": "2026-12-17T17:42:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 238,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/238"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-9010-P1"
     },
     {
       "id": "mechanical/V-9011",

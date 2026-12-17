@@ -1,0 +1,113 @@
+calculation: mechanical/V-4004
+cases:
+  - id: V-4004-P1
+    title: Paget Equipment example, external pressure 15 psi
+    kind: published
+    source: >-
+      Same nozzle under 15 psi external: required area 0.5389 in2 (347.7 mm2); available A1 = 0.1669, A2 =
+      0.3334, A41 = 0.0568, A42 = 0.0319, A5 = 0.6093, total 1.1983 in2 (773.1 mm2). The example does not
+      print t_r; 0.2158 in. reproduces its A1, and with it the required area follows.
+    inputs:
+      opening_diameter: {value: 4.938, unit: inch}
+      shell_thickness: {value: 0.25, unit: inch}
+      nozzle_thickness: {value: 0.3125, unit: inch}
+      shell_allowable_stress: {value: 18800, unit: psi}
+      nozzle_allowable_stress: {value: 17100, unit: psi}
+      joint_efficiency_e1: 1.0
+      outer_weld_leg: {value: 0.25, unit: inch}
+      pad_thickness: {value: 0.25, unit: inch}
+      pad_outside_diameter: {value: 8, unit: inch}
+      pad_allowable_stress: {value: 18800, unit: psi}
+      pad_weld_leg: {value: 0.1786, unit: inch}
+      shell_required_thickness: {value: 0.215809, unit: inch}
+      nozzle_required_thickness: {value: 0.0193, unit: inch}
+    expect:
+      no_warnings: true
+      results:
+        required_area: {value: 347.6966, unit: mm**2, rel_tol: 1.0e-6}
+        available_area: {value: 773.0683, unit: mm**2, rel_tol: 1.0e-6}
+        area_ratio: {value: 2.223399, unit: "1", rel_tol: 1.0e-6}
+        shell_area: {value: 107.679, unit: mm**2, rel_tol: 1.0e-6}
+        nozzle_area: {value: 215.0699, unit: mm**2, rel_tol: 1.0e-6}
+        inward_nozzle_area: {value: 0, unit: mm**2, abs_tol: 1.0e-9}
+        pad_area: {value: 393.0637, unit: mm**2, rel_tol: 1.0e-6}
+        limit_diameter: {value: 250.8504, unit: mm, rel_tol: 1.0e-6}
+        outer_weld_area: {value: 36.67632, unit: mm**2, rel_tol: 1.0e-6}
+        pad_weld_area: {value: 20.57929, unit: mm**2, rel_tol: 1.0e-6}
+        inner_weld_area: {value: 0, unit: mm**2, abs_tol: 1.0e-9}
+  - id: V-4004-V1
+    title: Vacuum vessel nozzle without pad
+    kind: hand_calculation
+    source: >-
+      t_r for the external pressure 8 mm. A = 0.5 x (200 x 8 + 2 x 8 x 8 x (1 - fr)) = 809.3; A1 = 200 x 4 - 2
+      x 8 x 4 x (1 - fr) = 790.7; A2 = 222.3; A41 = 54.7; total 1067.8 mm2.
+    inputs:
+      opening_diameter: {value: 200, unit: mm}
+      shell_thickness: {value: 12, unit: mm}
+      shell_required_thickness: {value: 8, unit: mm}
+      nozzle_thickness: {value: 8, unit: mm}
+      nozzle_required_thickness: {value: 1.5, unit: mm}
+      shell_allowable_stress: {value: 138, unit: MPa}
+      nozzle_allowable_stress: {value: 118, unit: MPa}
+      joint_efficiency_e1: 1.0
+      outer_weld_leg: {value: 8, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_area: {value: 809.2754, unit: mm**2, rel_tol: 1.0e-6}
+        available_area: {value: 1067.768, unit: mm**2, rel_tol: 1.0e-6}
+        area_ratio: {value: 1.319413, unit: "1", rel_tol: 1.0e-6}
+        shell_area: {value: 790.7246, unit: mm**2, rel_tol: 1.0e-6}
+        nozzle_area: {value: 222.3188, unit: mm**2, rel_tol: 1.0e-6}
+        inward_nozzle_area: {value: 0, unit: mm**2, abs_tol: 1.0e-9}
+        pad_area: {value: 0, unit: mm**2, abs_tol: 1.0e-9}
+        limit_diameter: {value: 400, unit: mm, rel_tol: 1.0e-6}
+        outer_weld_area: {value: 54.72464, unit: mm**2, rel_tol: 1.0e-6}
+        pad_weld_area: {value: 0, unit: mm**2, abs_tol: 1.0e-9}
+        inner_weld_area: {value: 0, unit: mm**2, abs_tol: 1.0e-9}
+  - id: V-4004-B1
+    title: Wall with no excess thickness
+    kind: boundary
+    source: >-
+      t = t_r = 12 mm: A1 = 0; only the nozzle and weld contribute, 222.3 + 54.7 = 277.0 mm2 against A = 0.5 x
+      (2400 + 192 x 0.1449) = 1213.9 mm2.
+    inputs:
+      opening_diameter: {value: 200, unit: mm}
+      shell_thickness: {value: 12, unit: mm}
+      shell_required_thickness: {value: 12, unit: mm}
+      nozzle_thickness: {value: 8, unit: mm}
+      nozzle_required_thickness: {value: 1.5, unit: mm}
+      shell_allowable_stress: {value: 138, unit: MPa}
+      nozzle_allowable_stress: {value: 118, unit: MPa}
+      joint_efficiency_e1: 1.0
+      outer_weld_leg: {value: 8, unit: mm}
+    expect:
+      warnings: [reinforcement_insufficient]
+      results:
+        required_area: {value: 1213.913, unit: mm**2, rel_tol: 1.0e-6}
+        available_area: {value: 277.0435, unit: mm**2, rel_tol: 1.0e-6}
+        area_ratio: {value: 0.2282235, unit: "1", rel_tol: 1.0e-6}
+        shell_area: {value: 0, unit: mm**2, abs_tol: 1.0e-9}
+        nozzle_area: {value: 222.3188, unit: mm**2, rel_tol: 1.0e-6}
+        inward_nozzle_area: {value: 0, unit: mm**2, abs_tol: 1.0e-9}
+        pad_area: {value: 0, unit: mm**2, abs_tol: 1.0e-9}
+        limit_diameter: {value: 400, unit: mm, rel_tol: 1.0e-6}
+        outer_weld_area: {value: 54.72464, unit: mm**2, rel_tol: 1.0e-6}
+        pad_weld_area: {value: 0, unit: mm**2, abs_tol: 1.0e-9}
+        inner_weld_area: {value: 0, unit: mm**2, abs_tol: 1.0e-9}
+  - id: V-4004-R1
+    title: Zero opening diameter
+    kind: reject
+    source: >-
+      The opening diameter must be positive.
+    inputs:
+      opening_diameter: {value: 0, unit: mm}
+      shell_thickness: {value: 12, unit: mm}
+      shell_required_thickness: {value: 9, unit: mm}
+      nozzle_thickness: {value: 8, unit: mm}
+      nozzle_required_thickness: {value: 1.5, unit: mm}
+      shell_allowable_stress: {value: 138, unit: MPa}
+      nozzle_allowable_stress: {value: 118, unit: MPa}
+      joint_efficiency_e1: 1.0
+      outer_weld_leg: {value: 8, unit: mm}
+    expect_error: out_of_scope

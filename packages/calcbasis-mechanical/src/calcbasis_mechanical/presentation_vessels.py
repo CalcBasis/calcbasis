@@ -618,6 +618,24 @@ VESSEL_SYMBOLS = {
     "K_zt": r"K_{zt}",
     "R_f,min": r"R_{f,min}",
     "h_f,max": r"h_{f,max}",
+    "A_av": r"A_{av}",
+    "A_av/A": r"A_{av}/A",
+    "D_lim": r"D_{lim}",
+    "w_41": r"w_{41}",
+    "w_42": r"w_{42}",
+    "w_43": r"w_{43}",
+    "A_41": r"A_{41}",
+    "A_42": r"A_{42}",
+    "A_43": r"A_{43}",
+    "t/t_r": r"t/t_r",
+    "P_a/P_e": r"P_a/P_e",
+    "P_a2": r"P_{a2}",
+    "t_n/t_0": r"t_n/t_0",
+    "k_b": r"k_b",
+    "U_min": r"U_{min}",
+    "U_max": r"U_{max}",
+    "A_max": r"A_{max}",
+    "A_min": r"A_{min}",
 }
 
 _PMAX = r"t = t_n - c"
@@ -1592,6 +1610,46 @@ VESSELS = {
             r"p \le 2.5\ \text{MPa},\qquad d \le 89\ \text{mm},\qquad L_{min} = d + d_2\ \text{or}\ 2.5\,(d + d_2)",
         ],
     },
+    "mechanical/V-4002": {
+        "group": "vessel-openings",
+        "slug": "v-4002-nozzle-area-reinforcement",
+        "guidance": (
+            "Use this to check whether a nozzle inserted in a shell under internal pressure has enough "
+            "reinforcement by the ASME area replacement rule, with or without a reinforcing pad, and to see "
+            "which term (shell, nozzle, welds or pad) supplies it."
+        ),
+        "formulas_latex": [
+            r"A = d\,t_r F + 2\,t_n t_r F\,(1 - f_{r1})",
+            r"f_{r1} = f_{r2} = \min(1, S_n/S_v),\quad f_{r3} = \min\!\left(1, \frac{\min(S_n, "
+            r"S_p)}{S_v}\right),\quad f_{r4} = \min(1, S_p/S_v)",
+            r"A_1 = \max\!\left[d,\ 2(t + t_n)\right](E_1 t - F t_r) - 2\,t_n (E_1 t - F t_r)(1 - f_{r1})",
+            r"A_2 = \min\!\left[5\,(t_n - t_{rn})\,f_{r2}\,t,\ 2\,(t_n - t_{rn})\,f_{r2}\,(2.5\,t_n + t_e)\right]",
+            r"A_3 = \min\!\left(5\,t\,t_i f_{r2},\ 5\,t_i^2 f_{r2},\ 2\,h\,t_i f_{r2}\right)",
+            r"A_{41} = w_{41}^2 f_{r3},\quad A_{42} = w_{42}^2 f_{r4},\quad A_{43} = w_{43}^2 f_{r2}",
+            r"A_5 = \left(\min(D_p, D_{lim}) - d - 2\,t_n\right) t_e f_{r4},\quad D_{lim} = 2\max\!\left(d,\ "
+            r"\tfrac{d}{2} + t_n + t\right)",
+        ],
+    },
+    "mechanical/V-4004": {
+        "group": "vessel-openings",
+        "slug": "v-4004-external-pressure-reinforcement",
+        "guidance": (
+            "Use this for a nozzle in a shell or jacketed wall under vacuum or external pressure: the "
+            "required area is half the internal-pressure value, based on the wall thickness the external "
+            "pressure needs."
+        ),
+        "formulas_latex": [
+            r"A = 0.5\left[d\,t_r + 2\,t_n t_r (1 - f_{r1})\right],\quad F = 1",
+            r"f_{r1} = f_{r2} = \min(1, S_n/S_v),\quad f_{r3} = \min\!\left(1, \frac{\min(S_n, "
+            r"S_p)}{S_v}\right),\quad f_{r4} = \min(1, S_p/S_v)",
+            r"A_1 = \max\!\left[d,\ 2(t + t_n)\right](E_1 t - F t_r) - 2\,t_n (E_1 t - F t_r)(1 - f_{r1})",
+            r"A_2 = \min\!\left[5\,(t_n - t_{rn})\,f_{r2}\,t,\ 2\,(t_n - t_{rn})\,f_{r2}\,(2.5\,t_n + t_e)\right]",
+            r"A_3 = \min\!\left(5\,t\,t_i f_{r2},\ 5\,t_i^2 f_{r2},\ 2\,h\,t_i f_{r2}\right)",
+            r"A_{41} = w_{41}^2 f_{r3},\quad A_{42} = w_{42}^2 f_{r4},\quad A_{43} = w_{43}^2 f_{r2}",
+            r"A_5 = \left(\min(D_p, D_{lim}) - d - 2\,t_n\right) t_e f_{r4},\quad D_{lim} = 2\max\!\left(d,\ "
+            r"\tfrac{d}{2} + t_n + t\right)",
+        ],
+    },
     "mechanical/V-4006": {
         "group": "vessel-openings",
         "slug": "v-4006-nozzle-neck-thickness",
@@ -2108,6 +2166,35 @@ VESSELS = {
             r"N_r = \frac{D_b}{P_t},\qquad D_s = D_b + c",
         ],
     },
+    "mechanical/V-8312": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8312-tube-wall-pressure",
+        "guidance": (
+            "Use this to confirm that a chosen exchanger tube gauge carries the tube-side pressure inside and "
+            "the shell-side pressure outside after mill tolerance and corrosion, including thick tubes with "
+            "Do/t below 10."
+        ),
+        "formulas_latex": [
+            r"t = t_n (1 - u) - c",
+            r"t_r = \frac{P\,D_o/2}{S E + 0.4 P},\quad P_{max} = \frac{S E\,t}{D_o/2 - 0.4\,t}",
+            r"D_o/t \ge 10:\quad P_a = \frac{4 B}{3\,(D_o/t)}",
+            r"D_o/t < 10:\quad P_a = \min\!\left[\left(\frac{2.167}{D_o/t} - 0.0833\right) B,\ \frac{2 "
+            r"S'}{D_o/t}\left(1 - \frac{1}{D_o/t}\right)\right],\quad S' = \min(2 S,\ 0.9\,S_y)",
+        ],
+    },
+    "mechanical/V-8313": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8313-u-bend-wall-thickness",
+        "guidance": (
+            "Use this when choosing the tube gauge for the inner rows of a U-tube bundle: it gives the wall "
+            "needed before bending so that the thinned outside of the bend still meets the straight-tube "
+            "requirement."
+        ),
+        "formulas_latex": [
+            r"t_0 = t_1\left(1 + \frac{d_o}{4 R}\right)",
+            r"t_b = \frac{t_n}{1 + d_o/(4 R)},\quad \tau = 1 - \frac{1}{1 + d_o/(4 R)}",
+        ],
+    },
     "mechanical/V-8314": {
         "group": "exchanger-mechanical",
         "slug": "v-8314-tube-characteristics",
@@ -2360,6 +2447,18 @@ VESSELS = {
         ),
         "formulas_latex": [
             r"R_f = \frac{1}{h_f}",
+        ],
+    },
+    "mechanical/V-9010": {
+        "group": "exchanger-thermal",
+        "slug": "v-9010-typical-overall-coefficients",
+        "guidance": (
+            "Use this for a first estimate of the overall coefficient when sizing a shell and tube exchanger "
+            "before any film coefficients are known: pick the fluid pair and take the typical range, then "
+            "confirm with V-9008."
+        ),
+        "formulas_latex": [
+            r"A_{max} = \frac{Q}{U_{min}\,\Delta T_m},\quad A_{min} = \frac{Q}{U_{max}\,\Delta T_m}",
         ],
     },
     "mechanical/V-9011": {
