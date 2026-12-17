@@ -1,0 +1,131 @@
+calculation: mechanical/V-2005
+cases:
+  - id: V-2005-V1
+    title: Cylinder, inside diameter 2000 mm at 2 MPa
+    kind: hand_calculation
+    source: >-
+      t = 1000 x (exp(2/138) - 1) = 14.5983 mm (UG-27 gives 14.6199 mm). A 16 mm plate allows 138 x
+      ln(2032/2000) = 2.1905 MPa.
+    inputs:
+      shape: cylinder
+      design_pressure: {value: 2, unit: MPa}
+      inside_diameter: {value: 2000, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: 1
+      corrosion_allowance: {value: 0, unit: mm}
+      nominal_thickness: {value: 16, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 14.59828, unit: mm, rel_tol: 1.0e-6}
+        thickness_with_allowance: {value: 14.59828, unit: mm, rel_tol: 1.0e-6}
+        maximum_allowable_pressure: {value: 2.190522, unit: MPa, rel_tol: 1.0e-6}
+        pressure_ratio: {value: 0.9130243, unit: "1", rel_tol: 1.0e-6}
+        wall_ratio: {value: 1.014598, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2005-V2
+    title: Sphere, same data
+    kind: hand_calculation
+    source: >-
+      t = 1000 x (exp(0.5 x 2/138) - 1) = 7.2727 mm.
+    inputs:
+      shape: sphere
+      design_pressure: {value: 2, unit: MPa}
+      inside_diameter: {value: 2000, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: 1
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 7.272695, unit: mm, rel_tol: 1.0e-6}
+        thickness_with_allowance: {value: 7.272695, unit: mm, rel_tol: 1.0e-6}
+        wall_ratio: {value: 1.007273, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2005-V3
+    title: Thick cylinder at 60 MPa
+    kind: hand_calculation
+    source: >-
+      t = 150 x (exp(60/(200 x 1)) - 1) = 52.4788 mm; wall ratio exp(0.3) = 1.3499. The exponential form needs
+      no thick-wall switch.
+    inputs:
+      shape: cylinder
+      design_pressure: {value: 60, unit: MPa}
+      inside_diameter: {value: 300, unit: mm}
+      allowable_stress: {value: 200, unit: MPa}
+      joint_efficiency: 1
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 52.47882, unit: mm, rel_tol: 1.0e-6}
+        thickness_with_allowance: {value: 52.47882, unit: mm, rel_tol: 1.0e-6}
+        wall_ratio: {value: 1.349859, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2005-V4
+    title: Outside diameter with joint efficiency 0.85 and corrosion
+    kind: hand_calculation
+    source: >-
+      t = 750 x (1 - exp(-1.6/(150 x 0.85))) = 9.3530 mm; plus 3 mm corrosion allowance.
+    inputs:
+      shape: cylinder
+      design_pressure: {value: 1.6, unit: MPa}
+      outside_diameter: {value: 1500, unit: mm}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: 0.85
+      corrosion_allowance: {value: 3, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 9.352957, unit: mm, rel_tol: 1.0e-6}
+        thickness_with_allowance: {value: 12.35296, unit: mm, rel_tol: 1.0e-6}
+        wall_ratio: {value: 1.012628, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2005-X1
+    title: Lame limit pressure check
+    kind: cross_check
+    source: >-
+      For the thickness of case V3 the Tresca limit pressure S ln(D_o/D) returns the 60 MPa design pressure,
+      so the pressure ratio is 1 when that thickness is entered as nominal.
+    inputs:
+      shape: cylinder
+      design_pressure: {value: 60, unit: MPa}
+      inside_diameter: {value: 300, unit: mm}
+      allowable_stress: {value: 200, unit: MPa}
+      joint_efficiency: 1
+      corrosion_allowance: {value: 0, unit: mm}
+      nominal_thickness: {value: 52.4788211364, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 52.47882, unit: mm, rel_tol: 1.0e-6}
+        thickness_with_allowance: {value: 52.47882, unit: mm, rel_tol: 1.0e-6}
+        maximum_allowable_pressure: {value: 60, unit: MPa, rel_tol: 1.0e-6}
+        pressure_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        wall_ratio: {value: 1.349859, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2005-B1
+    title: Very low pressure
+    kind: boundary
+    source: >-
+      At 0.01 MPa: 500 x (exp(0.0001) - 1) = 0.0500 mm.
+    inputs:
+      shape: cylinder
+      design_pressure: {value: 0.01, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      allowable_stress: {value: 100, unit: MPa}
+      joint_efficiency: 1
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 0.0500025, unit: mm, rel_tol: 1.0e-6}
+        thickness_with_allowance: {value: 0.0500025, unit: mm, rel_tol: 1.0e-6}
+        wall_ratio: {value: 1.0001, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2005-R1
+    title: Neither diameter given
+    kind: reject
+    source: >-
+      Give exactly one of the inside and outside diameter.
+    inputs:
+      shape: cylinder
+      design_pressure: {value: 2, unit: MPa}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: 1
+      corrosion_allowance: {value: 0, unit: mm}
+    expect_error: missing_input

@@ -149,7 +149,7 @@
     }
   },
   "counts": {
-    "available": 489,
+    "available": 494,
     "hosted": 46,
     "planned": 0
   },
@@ -77991,7 +77991,7 @@
       "group": "vessel-basics",
       "slug": "v-1009-asme-scope-limits",
       "guidance": "Use this at the start of a job to see whether a small or low-pressure vessel is inside the scope of ASME VIII-1: it checks the 15 psi and 6 inch exclusions, the water-service exclusion, and the small-vessel exemption from inspection.",
-      "updated": "2026-12-17T13:12:32+00:00",
+      "updated": "2026-12-17T13:17:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -80719,7 +80719,7 @@
       "group": "vessel-basics",
       "slug": "v-1103-division-2-allowable-stress",
       "guidance": "Use this to see how an ASME VIII-2 allowable stress is derived and how much it gains over Division 1: it applies tensile over 2.4, yield over 1.5 and the creep and rupture criteria, and names the one that governs.",
-      "updated": "2026-12-17T13:12:32+00:00",
+      "updated": "2026-12-17T13:17:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -83964,6 +83964,1203 @@
         }
       ],
       "featured_case": "V-2004-V1"
+    },
+    {
+      "id": "mechanical/V-2005",
+      "name": "Cylindrical and spherical shells under internal pressure (ASME VIII-2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Required thickness and maximum allowable pressure of a cylindrical or spherical shell under internal pressure by the design-by-rule formulas of ASME VIII-2, 4.3.3 and 4.3.5.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "Cylindrical shell or spherical shell.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "cylinder",
+            "sphere"
+          ]
+        },
+        {
+          "name": "design_pressure",
+          "description": "Internal design gauge pressure at the component, including static head where it applies.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter in the new condition. Give this or outside_diameter, not both.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter. Give this or inside_diameter, not both.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress S at design temperature from the Division 2 tables.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Weld joint efficiency E.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "corrosion_allowance",
+          "description": "Corrosion allowance c on the inside surface. Give 0 if there is none; there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "nominal_thickness",
+          "description": "Thickness of the component as built, after forming and less any mill under-tolerance. Optional: when given, the pressure this thickness allows in the corroded condition is returned.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{n}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_thickness",
+          "description": "Minimum required thickness for pressure, before corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "thickness_with_allowance",
+          "description": "Required thickness plus corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "maximum_allowable_pressure",
+          "description": "Pressure the nominal thickness allows for this component in the corroded condition (only when nominal_thickness is given).",
+          "unit": "MPa",
+          "symbol": "P_max",
+          "symbol_latex": "P_{max}"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Design pressure over the maximum allowable pressure.",
+          "unit": "1",
+          "symbol": "P/P_max",
+          "symbol_latex": "P/P_{max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "wall_ratio",
+          "description": "Outside over inside diameter at the required thickness.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "t = (D/2)·(exp(P/(S·E)) − 1) for a cylinder",
+          "latex": "t = \\frac{D}{2}\\left(e^{P/(S E)} - 1\\right)"
+        },
+        {
+          "text": "t = (D/2)·(exp(0.5·P/(S·E)) − 1) for a sphere",
+          "latex": "t = \\frac{D}{2}\\left(e^{0.5 P/(S E)} - 1\\right)"
+        },
+        {
+          "text": "P_max = S·E·ln(D_o/D) for a cylinder, 2·S·E·ln(D_o/D) for a sphere",
+          "latex": "P_{max} = S E \\ln\\frac{D_o}{D}\\ \\text{(cylinder)},\\qquad P_{max} = 2\\,S E \\ln\\frac{D_o}{D}\\ \\text{(sphere)}"
+        }
+      ],
+      "assumptions": [
+        "Internal pressure only; with the inside diameter given, the corrosion allowance is added to the bore."
+      ],
+      "limitations": [
+        "Combined loadings (4.3.10), external pressure and local stresses at nozzles and supports are separate checks.",
+        "The allowable stress must come from the Division 2 tables (V-1103 shows its basis)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII, Division 2, Part 4, 4.3.3 (cylindrical shells) and 4.3.5 (spherical shells)",
+          "license_status": "method_cited",
+          "note": "Cylinder: t = (D/2)·(exp(P/(S·E)) − 1); sphere: t = (D/2)·(exp(0.5·P/(S·E)) − 1), D being the inside diameter. They are the limit-pressure solutions of a thick shell with the Tresca criterion, P = S·E·ln(D_o/D) and P = 2·S·E·ln(D_o/D), so they hold for any wall ratio; the outside-diameter forms used here follow from D_o = D + 2·t. The code text was not read. Both thickness formulas were checked against transcriptions of 4.3.3.1 and 4.3.5.1 posted by engineers on the CR4 and Eng-Tips forums, which agree with the forms above; no published worked example was found."
+        }
+      ],
+      "related": [
+        "mechanical/V-2002",
+        "mechanical/V-2004",
+        "mechanical/V-1103",
+        "mechanical/V-2006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-2005.yaml"
+      },
+      "name_zh": "VIII-2 圆筒与球壳",
+      "keywords": [
+        "ASME VIII-2 cylinder",
+        "Division 2 shell thickness",
+        "4.3.3",
+        "spherical shell",
+        "exponential formula",
+        "VIII-2 圆筒",
+        "VIII-2 球壳",
+        "内压圆筒厚度"
+      ],
+      "group": "vessel-shells",
+      "slug": "v-2005-division-2-shells",
+      "guidance": "Use this for the wall thickness of a cylinder or sphere under internal pressure when the vessel is built to ASME VIII-2: it applies the exponential design-by-rule formulas and gives the maximum allowable pressure of the plate you chose.",
+      "updated": "2026-12-17T13:37:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 233,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/233"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-2005-V1"
+    },
+    {
+      "id": "mechanical/V-2006",
+      "name": "Cylindrical and spherical shells under internal pressure (EN 13445-3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Required thickness and maximum pressure of a cylindrical or spherical shell under internal pressure by EN 13445-3 clauses 7.4.2 and 7.4.3, with the nominal design stress and the joint coefficient.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "Cylindrical shell or spherical shell.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "cylinder",
+            "sphere"
+          ]
+        },
+        {
+          "name": "design_pressure",
+          "description": "Internal design gauge pressure at the component, including static head where it applies.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter in the new condition. Give this or outside_diameter, not both.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter. Give this or inside_diameter, not both.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Nominal design stress f at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Joint coefficient z (1, 0.85 or 0.7 by testing group).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "corrosion_allowance",
+          "description": "Corrosion allowance c on the inside surface. Give 0 if there is none; there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "nominal_thickness",
+          "description": "Thickness of the component as built, after forming and less any mill under-tolerance. Optional: when given, the pressure this thickness allows in the corroded condition is returned.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{n}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_thickness",
+          "description": "Minimum required thickness for pressure, before corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "thickness_with_allowance",
+          "description": "Required thickness plus corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "maximum_allowable_pressure",
+          "description": "Pressure the nominal thickness allows for this component in the corroded condition (only when nominal_thickness is given).",
+          "unit": "MPa",
+          "symbol": "P_max",
+          "symbol_latex": "P_{max}"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Design pressure over the maximum allowable pressure.",
+          "unit": "1",
+          "symbol": "P/P_max",
+          "symbol_latex": "P/P_{max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "wall_ratio",
+          "description": "Outside over inside diameter at the required thickness.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "e = P·D_i/(2·f·z − P) or P·D_e/(2·f·z + P) for a cylinder",
+          "latex": "e = \\frac{P D_i}{2 f z - P}\\quad \\text{or}\\quad e = \\frac{P D_e}{2 f z + P}"
+        },
+        {
+          "text": "e = P·D_i/(4·f·z − P) or P·D_e/(4·f·z + P) for a sphere",
+          "latex": "e = \\frac{P D_i}{4 f z - P}\\quad \\text{or}\\quad e = \\frac{P D_e}{4 f z + P}"
+        },
+        {
+          "text": "P_max = 2·f·z·e_a/D_m for a cylinder, 4·f·z·e_a/D_m for a sphere",
+          "latex": "P_{max} = \\frac{2 f z\\,e_a}{D_m}\\ \\text{(cylinder)},\\qquad P_{max} = \\frac{4 f z\\,e_a}{D_m}\\ \\text{(sphere)}"
+        }
+      ],
+      "assumptions": [
+        "Internal pressure only; with the inside diameter given, the corrosion allowance is added to the bore."
+      ],
+      "limitations": [
+        "Valid for e/D_e not above 0.16.",
+        "The nominal design stress f (clause 6) and the test and exceptional load cases are not derived here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 13445-3 Unfired pressure vessels, Part 3: Design, clauses 7.4.2 (cylindrical shells) and 7.4.3 (spherical shells)",
+          "license_status": "method_cited",
+          "note": "Cylinder: e = P·D_i/(2·f·z − P) or P·D_e/(2·f·z + P), P_max = 2·f·z·e_a/D_m. Sphere: e = P·D_i/(4·f·z − P) or P·D_e/(4·f·z + P), P_max = 4·f·z·e_a/D_m. Valid for e/D_e not above 0.16. The standard was not read. Equations 7.4-1 to 7.4-6 and the 0.16 limit were checked against a public calculation worksheet for EN 13445-3 clause 7.4 from a CERN engineering course (indico.cern.ch event 633791), whose worked numbers are reproduced in the verification cases."
+        }
+      ],
+      "related": [
+        "mechanical/V-2002",
+        "mechanical/V-2005",
+        "mechanical/V-1304",
+        "mechanical/V-2007"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 4,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-2006.yaml"
+      },
+      "name_zh": "欧标圆筒与球壳（EN 13445-3）",
+      "keywords": [
+        "EN 13445 cylinder",
+        "EN 13445-3 7.4.2",
+        "nominal design stress",
+        "joint coefficient",
+        "spherical shell",
+        "欧标圆筒",
+        "欧标球壳",
+        "EN 13445 壁厚"
+      ],
+      "group": "vessel-shells",
+      "slug": "v-2006-en-shell-thickness",
+      "guidance": "Use this for the wall thickness of a cylinder or sphere under internal pressure to EN 13445-3: it applies clauses 7.4.2 and 7.4.3 with the nominal design stress and joint coefficient, and gives the maximum pressure of the plate you chose.",
+      "updated": "2026-12-17T13:37:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 233,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/233"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-2006-V1"
+    },
+    {
+      "id": "mechanical/V-2007",
+      "name": "Cylindrical and spherical shells under internal pressure (GB/T 150.3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Calculated thickness and maximum allowable working pressure of a cylindrical or spherical shell under internal pressure by GB/T 150.3 chapter 3; the pressure ratio equals the calculated stress over the allowable stress times the joint coefficient.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "Cylindrical shell or spherical shell.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "cylinder",
+            "sphere"
+          ]
+        },
+        {
+          "name": "design_pressure",
+          "description": "Internal design gauge pressure at the component, including static head where it applies.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter in the new condition. Give this or outside_diameter, not both.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter. Give this or inside_diameter, not both.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress [σ]^t at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]^t"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Welded joint coefficient φ.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "corrosion_allowance",
+          "description": "Corrosion allowance c on the inside surface. Give 0 if there is none; there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "nominal_thickness",
+          "description": "Thickness of the component as built, after forming and less any mill under-tolerance. Optional: when given, the pressure this thickness allows in the corroded condition is returned.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{n}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_thickness",
+          "description": "Minimum required thickness for pressure, before corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "thickness_with_allowance",
+          "description": "Required thickness plus corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "maximum_allowable_pressure",
+          "description": "Pressure the nominal thickness allows for this component in the corroded condition (only when nominal_thickness is given).",
+          "unit": "MPa",
+          "symbol": "P_max",
+          "symbol_latex": "P_{max}"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Design pressure over the maximum allowable pressure.",
+          "unit": "1",
+          "symbol": "P/P_max",
+          "symbol_latex": "P/P_{max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "wall_ratio",
+          "description": "Outside over inside diameter at the required thickness.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "δ = p_c·D_i/(2·[σ]^t·φ − p_c) or p_c·D_o/(2·[σ]^t·φ + p_c) for a cylinder",
+          "latex": "\\delta = \\frac{p_c D_i}{2[\\sigma]^t\\phi - p_c}\\quad \\text{or}\\quad \\delta = \\frac{p_c D_o}{2[\\sigma]^t\\phi + p_c}"
+        },
+        {
+          "text": "δ = p_c·D_i/(4·[σ]^t·φ − p_c) or p_c·D_o/(4·[σ]^t·φ + p_c) for a sphere",
+          "latex": "\\delta = \\frac{p_c D_i}{4[\\sigma]^t\\phi - p_c}\\quad \\text{or}\\quad \\delta = \\frac{p_c D_o}{4[\\sigma]^t\\phi + p_c}"
+        },
+        {
+          "text": "[p_w] = 2·δ_e·[σ]^t·φ/(D_i + δ_e) for a cylinder, 4·δ_e·[σ]^t·φ/(D_i + δ_e) for a sphere",
+          "latex": "[p_w] = \\frac{2\\,\\delta_e [\\sigma]^t\\phi}{D_i + \\delta_e}\\ \\text{(cylinder)},\\qquad [p_w] = \\frac{4\\,\\delta_e [\\sigma]^t\\phi}{D_i + \\delta_e}\\ \\text{(sphere)}"
+        }
+      ],
+      "assumptions": [
+        "Internal pressure only; with the inside diameter given, the corrosion allowance is added to the bore."
+      ],
+      "limitations": [
+        "Valid for p_c not above 0.4·[σ]^t·φ (cylinder) or 0.6·[σ]^t·φ (sphere).",
+        "The plate under-tolerance and the minimum thickness of GB/T 150.1 (V-1004, V-1003) are applied separately."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2011 Pressure vessels, Part 3: Design, chapter 3 (cylindrical and spherical shells under internal pressure)",
+          "license_status": "method_cited",
+          "note": "Cylinder: δ = p_c·D_i/(2·[σ]^t·φ − p_c) or p_c·D_o/(2·[σ]^t·φ + p_c), valid for p_c not above 0.4·[σ]^t·φ; stress check σ^t = p_c·(D_i + δ_e)/(2·δ_e) ≤ [σ]^t·φ, [p_w] = 2·δ_e·[σ]^t·φ/(D_i + δ_e). Sphere: δ = p_c·D_i/(4·[σ]^t·φ − p_c) or p_c·D_o/(4·[σ]^t·φ + p_c), valid for p_c not above 0.6·[σ]^t·φ; [p_w] = 4·δ_e·[σ]^t·φ/(D_i + δ_e). No public copy of Part 3 was read, and the 2024 edition was not read. The inside-diameter thickness formulas were checked against a design article quoting GB/T 150.3 (pvdar.com), and the 0.4 and 0.6 limits and the stress conditions against the textbook chapter on internal-pressure cylinders and spheres of a GB 150 design guide; the outside-diameter forms and [p_w] follow from them by algebra with D_o = D_i + 2·δ."
+        }
+      ],
+      "related": [
+        "mechanical/V-2002",
+        "mechanical/V-1003",
+        "mechanical/V-1305",
+        "mechanical/V-1111"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-2007.yaml"
+      },
+      "name_zh": "国标圆筒与球壳（GB/T 150.3，含计算应力校核）",
+      "keywords": [
+        "GB 150 cylinder",
+        "GB/T 150.3",
+        "calculated thickness",
+        "welded joint coefficient",
+        "spherical shell",
+        "国标圆筒",
+        "内压圆筒计算厚度",
+        "国标球壳",
+        "最大允许工作压力"
+      ],
+      "group": "vessel-shells",
+      "slug": "v-2007-gb-shell-thickness",
+      "guidance": "Use this for the calculated thickness of a cylinder or sphere under internal pressure to GB/T 150.3: it applies the chapter 3 formulas with the allowable stress and welded joint coefficient, and gives the maximum allowable working pressure of the plate you chose.",
+      "updated": "2026-12-17T13:37:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 233,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/233"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-2007-V1"
+    },
+    {
+      "id": "mechanical/V-2008",
+      "name": "Cylindrical and spherical shells under internal pressure (AD 2000 B 1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Required wall thickness and maximum pressure of a cylindrical or spherical shell under internal pressure by AD 2000-Merkblatt B 1, with the design strength over safety factor K/S and the weld factor v.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "Cylindrical shell or spherical shell.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "cylinder",
+            "sphere"
+          ]
+        },
+        {
+          "name": "design_pressure",
+          "description": "Internal design gauge pressure at the component, including static head where it applies.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter in the new condition. Give this or outside_diameter, not both.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter. Give this or inside_diameter, not both.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Design strength over safety factor, K/S, at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K/S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "K/S"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Weld factor v (1.0 or 0.85).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "corrosion_allowance",
+          "description": "Corrosion allowance c on the inside surface. Give 0 if there is none; there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "nominal_thickness",
+          "description": "Thickness of the component as built, after forming and less any mill under-tolerance. Optional: when given, the pressure this thickness allows in the corroded condition is returned.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{n}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_thickness",
+          "description": "Minimum required thickness for pressure, before corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "thickness_with_allowance",
+          "description": "Required thickness plus corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "maximum_allowable_pressure",
+          "description": "Pressure the nominal thickness allows for this component in the corroded condition (only when nominal_thickness is given).",
+          "unit": "MPa",
+          "symbol": "P_max",
+          "symbol_latex": "P_{max}"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Design pressure over the maximum allowable pressure.",
+          "unit": "1",
+          "symbol": "P/P_max",
+          "symbol_latex": "P/P_{max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "wall_ratio",
+          "description": "Outside over inside diameter at the required thickness.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "s = D_a·p/(2·(K/S)·v + p) for a cylinder (p in MPa)",
+          "latex": "s = \\frac{D_a\\,p}{2\\,(K/S)\\,v + p}"
+        },
+        {
+          "text": "s = D_a·p/(4·(K/S)·v + p) for a sphere",
+          "latex": "s = \\frac{D_a\\,p}{4\\,(K/S)\\,v + p}"
+        },
+        {
+          "text": "p_max = 2·(K/S)·v·s/(D_a − s) for a cylinder, 4·(K/S)·v·s/(D_a − s) for a sphere",
+          "latex": "p_{max} = \\frac{2\\,(K/S)\\,v\\,s}{D_a - s}\\ \\text{(cylinder)},\\qquad p_{max} = \\frac{4\\,(K/S)\\,v\\,s}{D_a - s}\\ \\text{(sphere)}"
+        }
+      ],
+      "assumptions": [
+        "Internal pressure only; with the inside diameter given, the corrosion allowance is added to the bore."
+      ],
+      "limitations": [
+        "Valid for D_a/D_i not above 1.2.",
+        "The allowances c_1 (under-tolerance) and c_2 (wear) are added outside; here the corrosion allowance stands for c_2."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AD 2000-Merkblatt B 1: cylindrical and spherical shells subjected to internal overpressure",
+          "license_status": "method_cited",
+          "note": "With p in bar and K in N/mm²: cylinder s = D_a·p/(20·(K/S)·v + p) + c_1 + c_2; sphere s = D_a·p/(40·(K/S)·v + p) + c_1 + c_2, valid for D_a/D_i not above 1.2. In MPa these are D_a·p/(2·(K/S)·v + p) and D_a·p/(4·(K/S)·v + p); the inside-diameter forms follow from D_a = D_i + 2·s. The Merkblatt was not read. The cylinder formula, the factor 40 for spheres, the D_a/D_i limit of 1.2, S = 1.5 and the weld factors were checked against German public summaries (a vessel manufacturer's Kesselformel page and university Apparatebau lecture notes). An extension of the limit to 1.7 for small pipes is remembered but could not be checked, so it is not applied. The allowable stress entered here is K/S (design strength over safety factor, S = 1.5 for rolled and forged steel at design temperature)."
+        }
+      ],
+      "related": [
+        "mechanical/V-2002",
+        "mechanical/V-2006",
+        "mechanical/V-2009",
+        "mechanical/V-2005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-2008.yaml"
+      },
+      "name_zh": "AD 2000 圆筒与球壳（B 1）",
+      "keywords": [
+        "AD 2000 B1",
+        "AD-Merkblatt cylinder",
+        "design strength K",
+        "weld factor v",
+        "spherical shell",
+        "AD 2000 圆筒",
+        "德国规范壁厚",
+        "AD 2000 球壳"
+      ],
+      "group": "vessel-shells",
+      "slug": "v-2008-ad2000-shell-thickness",
+      "guidance": "Use this for the wall thickness of a cylinder or sphere under internal pressure to AD 2000-Merkblatt B 1: it applies the formulas with the design strength over safety factor and the weld factor, and gives the maximum pressure of the plate you chose.",
+      "updated": "2026-12-17T13:37:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 233,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/233"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-2008-V1"
+    },
+    {
+      "id": "mechanical/V-2009",
+      "name": "Cylindrical and spherical shells under internal pressure (PD 5500)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Required thickness and maximum pressure of a cylindrical or spherical shell under internal pressure by PD 5500 section 3.5.1, with the design strength f.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "Cylindrical shell or spherical shell.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "cylinder",
+            "sphere"
+          ]
+        },
+        {
+          "name": "design_pressure",
+          "description": "Internal design gauge pressure at the component, including static head where it applies.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter in the new condition. Give this or outside_diameter, not both.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter. Give this or inside_diameter, not both.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Design strength f at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Joint factor (PD 5500 uses none).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "J",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "PD 5500 has no joint factor in the shell formulas",
+            "unit": "1"
+          },
+          "symbol_latex": "J"
+        },
+        {
+          "name": "corrosion_allowance",
+          "description": "Corrosion allowance c on the inside surface. Give 0 if there is none; there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "nominal_thickness",
+          "description": "Thickness of the component as built, after forming and less any mill under-tolerance. Optional: when given, the pressure this thickness allows in the corroded condition is returned.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{n}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_thickness",
+          "description": "Minimum required thickness for pressure, before corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "thickness_with_allowance",
+          "description": "Required thickness plus corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "maximum_allowable_pressure",
+          "description": "Pressure the nominal thickness allows for this component in the corroded condition (only when nominal_thickness is given).",
+          "unit": "MPa",
+          "symbol": "P_max",
+          "symbol_latex": "P_{max}"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Design pressure over the maximum allowable pressure.",
+          "unit": "1",
+          "symbol": "P/P_max",
+          "symbol_latex": "P/P_{max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "wall_ratio",
+          "description": "Outside over inside diameter at the required thickness.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "e = p·D_i/(2·f − p) or p·D_o/(2·f + p) for a cylinder",
+          "latex": "e = \\frac{p D_i}{2 f - p}\\quad \\text{or}\\quad e = \\frac{p D_o}{2 f + p}"
+        },
+        {
+          "text": "e = p·D_i/(4·f − 1.2·p) or p·D_o/(4·f + 0.8·p) for a sphere",
+          "latex": "e = \\frac{p D_i}{4 f - 1.2\\,p}\\quad \\text{or}\\quad e = \\frac{p D_o}{4 f + 0.8\\,p}"
+        },
+        {
+          "text": "p_max = 2·f·e/(D_i + e) for a cylinder, 4·f·e/(D_i + 1.2·e) for a sphere",
+          "latex": "p_{max} = \\frac{2 f e}{D_i + e}\\ \\text{(cylinder)},\\qquad p_{max} = \\frac{4 f e}{D_i + 1.2\\,e}\\ \\text{(sphere)}"
+        }
+      ],
+      "assumptions": [
+        "Internal pressure only; with the inside diameter given, the corrosion allowance is added to the bore."
+      ],
+      "limitations": [
+        "The design strength f (section 2.3 and Annex K) is not derived here.",
+        "Thick-wall limits of the specification are not checked; combined loads and external pressure are separate checks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "PD 5500 Specification for unfired fusion welded pressure vessels, 3.5.1 (cylindrical and spherical shells)",
+          "license_status": "method_cited",
+          "note": "Cylinder: e = p·D_i/(2·f − p) or p·D_o/(2·f + p). Sphere: e = p·D_i/(4·f − 1.2·p) or p·D_o/(4·f + 0.8·p). PD 5500 has no joint factor in these formulas (the construction category sets the testing instead), so the factor is 1 unless entered. The specification was not read. The two cylinder forms were checked against an Eng-Tips forum thread quoting PD 5500, and the sphere denominator 4·f − 1.2·p against the notes of a public PD 5500 calculator (checalc.com); the outside-diameter sphere form follows by algebra with D_o = D_i + 2·e."
+        }
+      ],
+      "related": [
+        "mechanical/V-2002",
+        "mechanical/V-2006",
+        "mechanical/V-2008",
+        "mechanical/V-2005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-2009.yaml"
+      },
+      "name_zh": "PD 5500 圆筒与球壳",
+      "keywords": [
+        "PD 5500 cylinder",
+        "PD 5500 3.5.1",
+        "design strength f",
+        "British pressure vessel code",
+        "spherical shell",
+        "PD 5500 圆筒",
+        "英国规范壁厚",
+        "PD 5500 球壳"
+      ],
+      "group": "vessel-shells",
+      "slug": "v-2009-pd5500-shell-thickness",
+      "guidance": "Use this for the wall thickness of a cylinder or sphere under internal pressure to PD 5500: it applies the section 3.5.1 formulas with the design strength, and gives the maximum pressure of the plate you chose.",
+      "updated": "2026-12-17T13:37:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 233,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/233"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-2009-V1"
     },
     {
       "id": "mechanical/V-2011",
@@ -94723,7 +95920,7 @@
       "group": "vessel-supports",
       "slug": "v-6504-tray-support-beam",
       "guidance": "Use this for the internals of a tray column: it checks a tray support beam for bending stress and deflection under the tray, liquid and maintenance load, gives the end reaction for the clips, and checks the support ring as a cantilever.",
-      "updated": "2026-12-17T13:12:32+00:00",
+      "updated": "2026-12-17T13:17:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -95872,7 +97069,7 @@
       "group": "vessel-stress",
       "slug": "v-7014-misalignment-stress-factor",
       "guidance": "Use this when a butt weld has offset or peaking and you need its effect on stress for a fatigue or fitness-for-service assessment: it gives the stress magnification factor from the offset and from the angular misalignment.",
-      "updated": "2026-12-17T13:12:32+00:00",
+      "updated": "2026-12-17T13:17:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -97071,7 +98268,7 @@
       "group": "vessel-stress",
       "slug": "v-7104-triaxial-stress-limit",
       "guidance": "Use this in an ASME VIII-2 elastic design-by-analysis check for protection against local failure: it adds the three primary principal stresses at a point and compares the sum with four times the allowable stress.",
-      "updated": "2026-12-17T13:12:32+00:00",
+      "updated": "2026-12-17T13:17:43+00:00",
       "changes": [
         {
           "version": "1.0.0",

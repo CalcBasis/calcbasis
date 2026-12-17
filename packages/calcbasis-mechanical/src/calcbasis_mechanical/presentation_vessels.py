@@ -599,6 +599,8 @@ VESSEL_SYMBOLS = {
     "η_3": r"\eta_3",
     "Σσ": r"\Sigma\sigma",
     "4S": r"4S",
+    "P/P_max": r"P/P_{max}",
+    "K/S": r"K/S",
 }
 
 _PMAX = r"t = t_n - c"
@@ -932,6 +934,83 @@ VESSELS = {
             r"P_{\max} = S\,E\,\frac{Z - 1}{Z + 1},\ Z = \left(\frac{R_o}{R}\right)^2 \quad\text{or}\quad "
             r"P_{\max} = 2\,S\,E\,\frac{Y - 1}{Y + 2},\ Y = \left(\frac{R_o}{R}\right)^3",
             r"t_m = t + c",
+        ],
+    },
+    "mechanical/V-2005": {
+        "group": "vessel-shells",
+        "slug": "v-2005-division-2-shells",
+        "guidance": (
+            "Use this for the wall thickness of a cylinder or sphere under internal pressure when the vessel "
+            "is built to ASME VIII-2: it applies the exponential design-by-rule formulas and gives the "
+            "maximum allowable pressure of the plate you chose."
+        ),
+        "formulas_latex": [
+            r"t = \frac{D}{2}\left(e^{P/(S E)} - 1\right)",
+            r"t = \frac{D}{2}\left(e^{0.5 P/(S E)} - 1\right)",
+            r"P_{max} = S E \ln\frac{D_o}{D}\ \text{(cylinder)},\qquad P_{max} = 2\,S E \ln\frac{D_o}{D}\ "
+            r"\text{(sphere)}",
+        ],
+    },
+    "mechanical/V-2006": {
+        "group": "vessel-shells",
+        "slug": "v-2006-en-shell-thickness",
+        "guidance": (
+            "Use this for the wall thickness of a cylinder or sphere under internal pressure to EN 13445-3: "
+            "it applies clauses 7.4.2 and 7.4.3 with the nominal design stress and joint coefficient, and "
+            "gives the maximum pressure of the plate you chose."
+        ),
+        "formulas_latex": [
+            r"e = \frac{P D_i}{2 f z - P}\quad \text{or}\quad e = \frac{P D_e}{2 f z + P}",
+            r"e = \frac{P D_i}{4 f z - P}\quad \text{or}\quad e = \frac{P D_e}{4 f z + P}",
+            r"P_{max} = \frac{2 f z\,e_a}{D_m}\ \text{(cylinder)},\qquad P_{max} = \frac{4 f z\,e_a}{D_m}\ "
+            r"\text{(sphere)}",
+        ],
+    },
+    "mechanical/V-2007": {
+        "group": "vessel-shells",
+        "slug": "v-2007-gb-shell-thickness",
+        "guidance": (
+            "Use this for the calculated thickness of a cylinder or sphere under internal pressure to GB/T "
+            "150.3: it applies the chapter 3 formulas with the allowable stress and welded joint coefficient, "
+            "and gives the maximum allowable working pressure of the plate you chose."
+        ),
+        "formulas_latex": [
+            r"\delta = \frac{p_c D_i}{2[\sigma]^t\phi - p_c}\quad \text{or}\quad \delta = \frac{p_c "
+            r"D_o}{2[\sigma]^t\phi + p_c}",
+            r"\delta = \frac{p_c D_i}{4[\sigma]^t\phi - p_c}\quad \text{or}\quad \delta = \frac{p_c "
+            r"D_o}{4[\sigma]^t\phi + p_c}",
+            r"[p_w] = \frac{2\,\delta_e [\sigma]^t\phi}{D_i + \delta_e}\ \text{(cylinder)},\qquad [p_w] = "
+            r"\frac{4\,\delta_e [\sigma]^t\phi}{D_i + \delta_e}\ \text{(sphere)}",
+        ],
+    },
+    "mechanical/V-2008": {
+        "group": "vessel-shells",
+        "slug": "v-2008-ad2000-shell-thickness",
+        "guidance": (
+            "Use this for the wall thickness of a cylinder or sphere under internal pressure to AD "
+            "2000-Merkblatt B 1: it applies the formulas with the design strength over safety factor and the "
+            "weld factor, and gives the maximum pressure of the plate you chose."
+        ),
+        "formulas_latex": [
+            r"s = \frac{D_a\,p}{2\,(K/S)\,v + p}",
+            r"s = \frac{D_a\,p}{4\,(K/S)\,v + p}",
+            r"p_{max} = \frac{2\,(K/S)\,v\,s}{D_a - s}\ \text{(cylinder)},\qquad p_{max} = "
+            r"\frac{4\,(K/S)\,v\,s}{D_a - s}\ \text{(sphere)}",
+        ],
+    },
+    "mechanical/V-2009": {
+        "group": "vessel-shells",
+        "slug": "v-2009-pd5500-shell-thickness",
+        "guidance": (
+            "Use this for the wall thickness of a cylinder or sphere under internal pressure to PD 5500: it "
+            "applies the section 3.5.1 formulas with the design strength, and gives the maximum pressure of "
+            "the plate you chose."
+        ),
+        "formulas_latex": [
+            r"e = \frac{p D_i}{2 f - p}\quad \text{or}\quad e = \frac{p D_o}{2 f + p}",
+            r"e = \frac{p D_i}{4 f - 1.2\,p}\quad \text{or}\quad e = \frac{p D_o}{4 f + 0.8\,p}",
+            r"p_{max} = \frac{2 f e}{D_i + e}\ \text{(cylinder)},\qquad p_{max} = \frac{4 f e}{D_i + 1.2\,e}\ "
+            r"\text{(sphere)}",
         ],
     },
     "mechanical/V-2011": {
