@@ -549,9 +549,14 @@ def test_published_slugs_never_change():
         "mechanical/V-9203": "v-9203-tube-bank-crossflow-zukauskas",
         "mechanical/V-3201": "v-3201-stiffening-ring-section",
         "mechanical/V-6001": "v-6001-saddle-reactions-moments",
+        "mechanical/V-6101": "v-6101-skirt-shell-thickness",
+        "mechanical/V-6104": "v-6104-anchor-bolts-simplified",
+        "mechanical/V-6304": "v-6304-wind-force-sections",
         "mechanical/V-6305": "v-6305-vertical-vessel-period",
         "mechanical/V-8008": "v-8008-differential-expansion-force",
         "mechanical/V-8112": "v-8112-tube-count-layout",
+        "mechanical/V-8314": "v-8314-tube-characteristics",
+        "mechanical/V-8401": "v-8401-tube-natural-frequency",
         "mechanical/V-8504": "v-8504-finned-tube-geometry",
     }
     slugs = {e["id"]: e["slug"] for e in _catalog()["calculations"]}

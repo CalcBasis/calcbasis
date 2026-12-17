@@ -1273,3 +1273,138 @@ def test_tube_count_round_trip_and_trends():
     assert wide["tube_count"] == math.floor(
         tri["tube_count"] * 0 + 0.319 * (800 / 19.05) ** 2.142 * (23.8125 / 25.4) ** 2
     )
+
+
+SKIRT = {
+    "skirt_outside_diameter": "2424 mm",
+    "overturning_moment": "1800 kN*m",
+    "allowable_tensile_stress": "140 MPa",
+    "joint_efficiency": 0.55,
+    "allowable_compressive_stress": "90 MPa",
+}
+
+
+def test_skirt_required_thickness_is_fully_utilised():
+    for mass in (40000, 120000, 400000):
+        need = _run("V-6101", mass=f"{mass} kg", **SKIRT)
+        at = _run("V-6101", mass=f"{mass} kg", skirt_thickness=f"{need['required_thickness']} mm", **SKIRT)
+        assert max(at["tension_utilisation"], at["compression_utilisation"]) == pytest.approx(1.0)
+        # Exact ring section properties differ from the thin-ring ones by (t/D)² only.
+        d_o, t = 2424.0, need["required_thickness"]
+        d_i = d_o - 2 * t
+        area = math.pi / 4 * (d_o**2 - d_i**2)
+        modulus = math.pi / 32 * (d_o**4 - d_i**4) / d_o
+        exact = 1800e6 / modulus + mass * 9.80665 / area
+        assert at["compressive_stress"] == pytest.approx(exact, rel=5e-3)
+    # No moment: pure compression W/(π·D·t).
+    still = _run("V-6101", mass="120000 kg", skirt_thickness="12 mm", **{**SKIRT, "overturning_moment": "0 kN*m"})
+    assert still["compressive_stress"] == pytest.approx(120000 * 9.80665 / (math.pi * 2412 * 12))
+    assert still["tensile_stress"] == pytest.approx(-still["compressive_stress"])
+
+
+def test_anchor_bolt_group_statics():
+    # Sum the bolt forces of a rigid base rotating about its centre line: the largest equals 4M/(N·D).
+    moment, circle = 1800e6, 2600.0
+    for count in (3, 4, 8, 12, 20):
+        r = circle / 2
+        ys = [r * math.cos(2 * math.pi * i / count) for i in range(count)]
+        largest = moment * max(ys) / sum(y * y for y in ys)
+        got = _run(
+            "V-6104",
+            overturning_moment="1800 kN*m",
+            mass="0 kg",
+            bolt_count=count,
+            bolt_circle_diameter="2600 mm",
+            allowable_bolt_stress="120 MPa",
+        )
+        assert got["bolt_tension"] == pytest.approx(largest / 1e3)
+    with_weight = _run(
+        "V-6104",
+        overturning_moment="1800 kN*m",
+        mass="40000 kg",
+        bolt_count=12,
+        bolt_circle_diameter="2600 mm",
+        allowable_bolt_stress="120 MPa",
+        bolt_root_area="1650.669979 mm**2",
+    )
+    assert with_weight["utilisation"] == pytest.approx(1.0)
+
+
+def _wind(height, diameter, pressure):
+    return {"height": f"{height} m", "effective_diameter": f"{diameter} mm", "wind_pressure": f"{pressure} Pa"}
+
+
+def test_wind_sections_agree_with_a_cantilever_and_with_refinement():
+    one = _run("V-6304", sections=[_wind(30, 2500, 900)])
+    assert one["base_shear"] == pytest.approx(900 * 2.5 * 30 / 1e3)
+    assert one["base_moment"] == pytest.approx(900 * 2.5 * 30**2 / 2 / 1e3)
+    cut = _run("V-6304", sections=[_wind(30, 2500, 900)], elevation="12 m")
+    assert cut["shear"] == pytest.approx(900 * 2.5 * 18 / 1e3)
+    assert cut["moment"] == pytest.approx(900 * 2.5 * 18**2 / 2 / 1e3)
+    # Cutting the same tower into more sections changes nothing.
+    many = _run("V-6304", sections=[_wind(7, 2500, 900), _wind(11, 2500, 900), _wind(12, 2500, 900)], elevation="12 m")
+    assert many["moment"] == pytest.approx(cut["moment"])
+    assert many["base_moment"] == pytest.approx(one["base_moment"])
+    tower = [_wind(10, 3000, 800), _wind(10, 3000, 1000), _wind(10, 2600, 1150)]
+    low = _run("V-6304", sections=tower, elevation="10 m")
+    base = _run("V-6304", sections=tower)
+    # Moment at the base = moment at 10 m + shear at 10 m × 10 m + the first section's own moment.
+    assert base["moment"] == pytest.approx(low["moment"] + low["shear"] * 10 + 24.0 * 5)
+
+
+def test_tube_data_matches_gauge_table_and_section_formulas():
+    from calcbasis_mechanical.vessels.v8314_tube_data import BWG
+
+    assert BWG["16"] == 0.065 and BWG["14"] == 0.083 and BWG["18"] == 0.049
+    assert list(BWG.values()) == sorted(BWG.values(), reverse=True)
+    gauge = _run("V-8314", tube_outside_diameter="19.05 mm", bwg_gauge="14", metal_density="7850 kg/m**3")
+    wall = _run("V-8314", tube_outside_diameter="19.05 mm", wall_thickness="2.1082 mm", metal_density="7850 kg/m**3")
+    for key, value in gauge.items():
+        assert wall[key] == pytest.approx(value)
+    assert gauge["inside_diameter"] / 25.4 == pytest.approx(0.584)
+    assert gauge["flow_area"] + gauge["metal_area"] == pytest.approx(math.pi / 4 * 19.05**2)
+    assert gauge["radius_of_gyration"] == pytest.approx(math.sqrt(19.05**2 + gauge["inside_diameter"] ** 2) / 4)
+    # The tube frequency calculation uses the same moment of inertia.
+    span = _run(
+        "V-8401",
+        tube_outside_diameter="19.05 mm",
+        tube_wall_thickness="2.1082 mm",
+        span_length="1 m",
+        end_condition="pinned_pinned",
+        elastic_modulus="200000 MPa",
+        metal_density="7850 kg/m**3",
+        tube_fluid_density="0 kg/m**3",
+        shell_fluid_density="0 kg/m**3",
+        added_mass_coefficient=1,
+    )
+    assert span["moment_of_inertia"] == pytest.approx(gauge["moment_of_inertia"])
+    assert span["effective_mass_per_length"] == pytest.approx(gauge["mass_per_length"])
+
+
+def test_tube_frequency_eigenvalues_and_scaling():
+    from calcbasis_mechanical.vessels.v8401_tube_natural_frequency import SPANS
+
+    # The eigenvalues solve the frequency equations of the three spans, and K the buckling equations.
+    lam, k = SPANS["fixed_pinned"]
+    assert math.tan(lam) == pytest.approx(math.tanh(lam), rel=1e-5)
+    assert math.tan(k) == pytest.approx(k, rel=1e-5)
+    lam, k = SPANS["fixed_fixed"]
+    assert math.cos(lam) * math.cosh(lam) == pytest.approx(1.0, rel=1e-4)
+    assert k == pytest.approx(2 * math.pi)
+    base = {
+        "tube_outside_diameter": "19.05 mm",
+        "tube_wall_thickness": "2.11 mm",
+        "end_condition": "pinned_pinned",
+        "elastic_modulus": "200000 MPa",
+        "metal_density": "7850 kg/m**3",
+        "tube_fluid_density": "995 kg/m**3",
+        "shell_fluid_density": "850 kg/m**3",
+        "added_mass_coefficient": 1.8,
+    }
+    short = _run("V-8401", span_length="0.45 m", **base)
+    long = _run("V-8401", span_length="0.9 m", **base)
+    assert short["natural_frequency"] == pytest.approx(4 * long["natural_frequency"])
+    # Tension equal to three times the Euler load doubles the frequency of a pinned span.
+    pulled = _run("V-8401", span_length="0.9 m", axial_force=f"{3 * long['euler_load']} kN", **base)
+    assert pulled["natural_frequency"] == pytest.approx(2 * long["natural_frequency"])
+    assert long["frequency_constant"] == pytest.approx(math.pi**2)

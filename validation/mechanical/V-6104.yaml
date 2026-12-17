@@ -1,0 +1,97 @@
+calculation: mechanical/V-6104
+cases:
+  - id: V-6104-V1
+    title: Twelve bolts on a 2600 mm circle
+    kind: hand_calculation
+    source: >-
+      M = 1800 kN m, empty mass 40 t: 4 x 1800/(12 x 2.6) = 230.769 kN from the moment, less 392.266/12 =
+      32.689 kN from the weight: T = 198.080 kN. Root area needed 198 080/120 = 1650.67 mm2 per bolt.
+    inputs:
+      overturning_moment: {value: 1800, unit: kN*m}
+      bolt_count: 12
+      bolt_circle_diameter: {value: 2600, unit: mm}
+      allowable_bolt_stress: {value: 120, unit: MPa}
+      mass: {value: 40000, unit: kg}
+    expect:
+      no_warnings: true
+      results:
+        bolt_tension: {value: 198.0804, unit: kN, rel_tol: 1.0e-6}
+        required_root_area: {value: 1650.67, unit: mm**2, rel_tol: 1.0e-6}
+        net_uplift_per_bolt: {value: 198.0804, unit: kN, rel_tol: 1.0e-6}
+        moment_load_per_bolt: {value: 230.7692, unit: kN, rel_tol: 1.0e-6}
+        weight_per_bolt: {value: 32.68883, unit: kN, rel_tol: 1.0e-6}
+  - id: V-6104-V2
+    title: Chosen bolt too small
+    kind: hand_calculation
+    source: >-
+      With a root area of 1120 mm2 the stress is 198 080/1120 = 176.857 MPa, 1.474 times the allowable 120
+      MPa.
+    inputs:
+      overturning_moment: {value: 1800, unit: kN*m}
+      bolt_count: 12
+      bolt_circle_diameter: {value: 2600, unit: mm}
+      allowable_bolt_stress: {value: 120, unit: MPa}
+      mass: {value: 40000, unit: kg}
+      bolt_root_area: {value: 1120, unit: mm**2}
+    expect:
+      warnings: [bolts_overstressed]
+      results:
+        bolt_tension: {value: 198.0804, unit: kN, rel_tol: 1.0e-6}
+        required_root_area: {value: 1650.67, unit: mm**2, rel_tol: 1.0e-6}
+        bolt_stress: {value: 176.8575, unit: MPa, rel_tol: 1.0e-6}
+        utilisation: {value: 1.473812, unit: "1", rel_tol: 1.0e-6}
+        net_uplift_per_bolt: {value: 198.0804, unit: kN, rel_tol: 1.0e-6}
+        moment_load_per_bolt: {value: 230.7692, unit: kN, rel_tol: 1.0e-6}
+        weight_per_bolt: {value: 32.68883, unit: kN, rel_tol: 1.0e-6}
+  - id: V-6104-B1
+    title: Weight outweighs the moment
+    kind: boundary
+    source: >-
+      With 400 t the weight per bolt, 326.888 kN, exceeds the 230.769 kN from the moment: net -96.119 kN, no
+      uplift, bolt tension zero.
+    inputs:
+      overturning_moment: {value: 1800, unit: kN*m}
+      bolt_count: 12
+      bolt_circle_diameter: {value: 2600, unit: mm}
+      allowable_bolt_stress: {value: 120, unit: MPa}
+      mass: {value: 400000, unit: kg}
+    expect:
+      warnings: [no_uplift]
+      results:
+        bolt_tension: {value: 0, unit: kN, abs_tol: 1.0e-9}
+        required_root_area: {value: 0, unit: mm**2, abs_tol: 1.0e-9}
+        net_uplift_per_bolt: {value: -96.1191, unit: kN, rel_tol: 1.0e-6}
+        moment_load_per_bolt: {value: 230.7692, unit: kN, rel_tol: 1.0e-6}
+        weight_per_bolt: {value: 326.8883, unit: kN, rel_tol: 1.0e-6}
+  - id: V-6104-B2
+    title: Ten bolts
+    kind: boundary
+    source: >-
+      The formula holds for any number of equally spaced bolts from three: 4 x 1800/(10 x 2.6) - 392.266/10 =
+      276.923 - 39.227 = 237.696 kN, with a note that anchor bolts normally come in multiples of four.
+    inputs:
+      overturning_moment: {value: 1800, unit: kN*m}
+      bolt_count: 10
+      bolt_circle_diameter: {value: 2600, unit: mm}
+      allowable_bolt_stress: {value: 120, unit: MPa}
+      mass: {value: 40000, unit: kg}
+    expect:
+      warnings: [bolt_count_not_multiple_of_four]
+      results:
+        bolt_tension: {value: 237.6965, unit: kN, rel_tol: 1.0e-6}
+        required_root_area: {value: 1980.804, unit: mm**2, rel_tol: 1.0e-6}
+        net_uplift_per_bolt: {value: 237.6965, unit: kN, rel_tol: 1.0e-6}
+        moment_load_per_bolt: {value: 276.9231, unit: kN, rel_tol: 1.0e-6}
+        weight_per_bolt: {value: 39.2266, unit: kN, rel_tol: 1.0e-6}
+  - id: V-6104-R1
+    title: Two bolts
+    kind: reject
+    source: >-
+      Two bolts cannot resist a moment about their own line; at least three are needed.
+    inputs:
+      overturning_moment: {value: 1800, unit: kN*m}
+      bolt_count: 2
+      bolt_circle_diameter: {value: 2600, unit: mm}
+      allowable_bolt_stress: {value: 120, unit: MPa}
+      mass: {value: 40000, unit: kg}
+    expect_error: out_of_scope
