@@ -1,0 +1,68 @@
+calculation: mechanical/V-2301
+cases:
+  - id: V-2301-P1
+    title: Published example, 12 in head at 150 psi
+    kind: published
+    source: >-
+      Worked example on the Industrial Monitor Direct knowledge base page on UG-34 (read 2026-12-17), d = 12
+      in, P = 150 psi, S = 20,000 psi, E = 1, C = 0.30, t = 12 x √(0.30 x 150/20000) = 0.569 in = 14.458 mm.
+    inputs:
+      design_pressure: {value: 150, unit: psi}
+      diameter: {value: 12, unit: in}
+      attachment_factor: {value: 0.3, unit: "1"}
+      allowable_stress: {value: 20000, unit: psi}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 0.5692, unit: in, rel_tol: 1.0e-3}
+  - id: V-2301-V1
+    title: 1000 mm head, C = 0.17, with corrosion allowance
+    kind: hand_calculation
+    source: >-
+      t = 1000 x √(0.17 x 1/138) = 1000 x 0.0350982 = 35.0982 mm; with 3 mm allowance 38.0982 mm. A 40 mm
+      plate leaves 37 mm, which allows 138 x 0.037²/0.17 = 1.111306 MPa.
+    inputs:
+      design_pressure: {value: 1, unit: MPa}
+      diameter: {value: 1000, unit: mm}
+      attachment_factor: {value: 0.17, unit: "1"}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 3, unit: mm}
+      nominal_thickness: {value: 40, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 35.09821, unit: mm, rel_tol: 1.0e-5}
+        thickness_with_allowance: {value: 38.09821, unit: mm, rel_tol: 1.0e-5}
+        maximum_allowable_pressure: {value: 1.111306, unit: MPa, rel_tol: 1.0e-5}
+  - id: V-2301-B1
+    title: Factor above the usual span
+    kind: boundary
+    source: >-
+      C = 0.9 is above 0.75 and gives a warning. t = 1000 x √(0.9/138) = 80.7573 mm.
+    inputs:
+      design_pressure: {value: 1, unit: MPa}
+      diameter: {value: 1000, unit: mm}
+      attachment_factor: {value: 0.9, unit: "1"}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      warnings: [unusual_factor]
+      results:
+        required_thickness: {value: 80.75729, unit: mm, rel_tol: 1.0e-5}
+  - id: V-2301-R1
+    title: Factor above 1
+    kind: reject
+    source: >-
+      No attachment has a factor above 1.
+    inputs:
+      design_pressure: {value: 1, unit: MPa}
+      diameter: {value: 1000, unit: mm}
+      attachment_factor: {value: 1.2, unit: "1"}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect_error: out_of_scope

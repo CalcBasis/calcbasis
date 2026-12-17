@@ -75,16 +75,21 @@
     "vessel-basics": {
       "name": "Vessel design data, geometry and testing",
       "name_zh": "容器设计基础、几何与试验",
-      "description": "The pressure each component sees with the liquid head, the volume and surface of heads, the liquid volume of a partly filled horizontal or vertical vessel, and the hydrostatic and pneumatic test pressures."
+      "description": "The pressure each component sees with the liquid head, the volume and surface of heads, the liquid volume of a partly filled vessel or sphere, the mass of shells and heads, the chain from required to nominal thickness, the hydrostatic and pneumatic test pressures and the pressure rating of a component."
     },
     "vessel-shells": {
       "name": "Pressure vessel shells and heads",
       "name_zh": "压力容器壳体与封头",
       "description": "Thickness of cylindrical, spherical and conical shells and of formed heads under internal pressure by the pressure vessel codes, the pressure an existing thickness allows, and the membrane theory behind the formulas."
+    },
+    "vessel-flat-covers": {
+      "name": "Flat heads, covers and plates",
+      "name_zh": "平盖与平板",
+      "description": "Thickness of welded and bolted flat heads and covers by the pressure vessel codes, and the plate theory for circular plates under pressure or a central force."
     }
   },
   "counts": {
-    "available": 320,
+    "available": 328,
     "hosted": 46,
     "planned": 0
   },
@@ -15504,7 +15509,7 @@
       "group": "steel-sections",
       "slug": "g-1107-steel-physical-constants",
       "guidance": "Use this to pick up the modulus of elasticity, shear modulus, Poisson's ratio, density and thermal expansion that a design code assumes for structural steel, before a buckling, deflection or thermal calculation. Choose the code the design follows: AISC 360 works with 29,000 ksi (about 200 GPa), EN 1993-1-1 with 210 GPa and GB 50017 with 206 GPa. The values are for carbon and low-alloy structural steel at room temperature, not for stainless steel or fire design.",
-      "updated": "2026-12-17T01:43:11+00:00",
+      "updated": "2026-12-17T01:42:32+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -15791,7 +15796,7 @@
       "group": "steel-sections",
       "slug": "g-1201-welded-i-section-properties",
       "guidance": "Use this for a doubly symmetric I or H section made of three plates: a welded plate girder or column, or a first estimate of a rolled shape. Give the overall depth, flange width and the two thicknesses. It returns everything a member check needs: area, second moments, elastic and plastic moduli, radii of gyration, torsion constant and warping constant. Root fillets are not included, so a rolled section's tabulated values are a few percent higher; for unequal flanges use a calculation for monosymmetric sections.",
-      "updated": "2026-12-17T01:43:11+00:00",
+      "updated": "2026-12-17T01:42:32+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -16111,7 +16116,7 @@
       "group": "steel-sections",
       "slug": "g-1202-box-hollow-section-properties",
       "guidance": "Use this for a rectangular box. For a box welded from four plates give the flange and web thickness and leave the corner radius at zero. For a square or rectangular hollow section give one wall thickness and the corner radii: EN 10210-2 calculates hot-finished sections with 1.5 t outside and 1.0 t inside, and with those radii the result matches the section tables. The torsion constant is the closed-section (Bredt) value, which is why a box is so much stiffer in torsion than an I section of the same size.",
-      "updated": "2026-12-17T01:43:11+00:00",
+      "updated": "2026-12-17T01:42:32+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -16380,7 +16385,7 @@
       "group": "steel-columns",
       "slug": "g-2101-aisc-column-buckling",
       "guidance": "Use this for the compressive strength of a steel column or brace to AISC 360 when flexural buckling governs: W shapes, HSS and other doubly symmetric members without slender elements. Give the yield stress, the effective length K·L and radius of gyration for the axis checked, the gross area and whether the loads are LRFD or ASD. Run it for each axis; the larger slenderness governs. It does not cover torsional or flexural-torsional buckling, single angles or slender elements, which have their own sections of chapter E.",
-      "updated": "2026-12-17T01:43:11+00:00",
+      "updated": "2026-12-17T01:42:32+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -16689,7 +16694,7 @@
       "group": "steel-columns",
       "slug": "g-2202-en-flexural-buckling",
       "guidance": "Use this for the buckling resistance of a steel column or strut to Eurocode 3. Give the yield strength, the buckling length and radius of gyration for the plane checked, the area and the buckling curve, which EN 1993-1-1 table 6.2 assigns by section type, axis, flange thickness and grade (for example curve b for a rolled H section about the major axis with h/b up to 1.2). Run it for each axis with its own curve. For a class 4 section also give the effective area. The partial factor defaults to 1.0; some National Annexes use another value.",
-      "updated": "2026-12-17T01:43:11+00:00",
+      "updated": "2026-12-17T01:42:32+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -16970,7 +16975,7 @@
       "group": "steel-columns",
       "slug": "g-2302-gb-axial-stability",
       "guidance": "Use this for the overall stability of an axially compressed steel member to GB 50017-2017. Give the design strength f and the yield strength of the steel, the effective length and radius of gyration for the axis checked, the area and the section class a, b, c or d from the code's classification tables. It returns the stability factor φ, the capacity φ·A·f and, with the axial force, the ratio N/(φ·A·f), which must not exceed 1. Run it for each axis. For singly symmetric sections the code replaces the slenderness with an equivalent one; enter that through the effective length.",
-      "updated": "2026-12-17T01:43:11+00:00",
+      "updated": "2026-12-17T01:42:32+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -17174,7 +17179,7 @@
       "group": "steel-columns",
       "slug": "g-2501-effective-length-factor",
       "guidance": "Use this to turn the end restraint of an isolated column into an effective length. Pick one of the six textbook cases; it returns the theoretical K and the larger value recommended for design, because a real fixed end is never perfectly rigid. With the length it gives K·L, and with E and I the Euler load. Feed K·L into the column check of the design code. For a column in a frame, where the restraint comes from the beams, this table is only a starting point.",
-      "updated": "2026-12-17T01:43:11+00:00",
+      "updated": "2026-12-17T01:42:32+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -69932,7 +69937,7 @@
       "group": "vessel-basics",
       "slug": "v-1002-vessel-static-head",
       "guidance": "Use this to find the pressure for which a shell course, head or nozzle below the liquid surface must be designed: the pressure at the top of the vessel plus the head of the liquid above the component. Use the density of the heaviest liquid the vessel will hold, and the water density for the hydrostatic test.",
-      "updated": "2026-12-16T22:59:15+00:00",
+      "updated": "2026-12-17T01:51:38+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -69949,6 +69954,224 @@
         }
       ],
       "featured_case": "V-1002-V1"
+    },
+    {
+      "id": "mechanical/V-1003",
+      "name": "Design, nominal and effective thickness of a vessel component",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "From the required thickness of a strength formula to the plate to order and back: design thickness with corrosion allowance, minimum nominal thickness with plate undertolerance and forming allowance, rounding to an available plate, and the effective thickness left for the strength check.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "required_thickness",
+          "description": "Required (calculation) thickness from the strength formula, without any allowance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "corrosion_allowance",
+          "description": "Corrosion (and erosion) allowance over the design life; 0 when none is needed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "C_{2}"
+        },
+        {
+          "name": "plate_undertolerance",
+          "description": "Amount by which the delivered plate may be thinner than ordered, from the material standard; 0 when the plate is ordered to a minimum thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "C_{1}"
+        },
+        {
+          "name": "forming_allowance",
+          "description": "Thinning expected in forming a head or a bend, to be made up by a thicker plate. Optional: left out, none is added.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "C_{3}"
+        },
+        {
+          "name": "nominal_thickness",
+          "description": "Nominal (ordered) thickness to check. Optional: give this or rounding_increment, or neither to get only the minimum.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{n}"
+        },
+        {
+          "name": "rounding_increment",
+          "description": "Step of the available plate thicknesses, to round the minimum up to the next one (for example 1 or 2 mm). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δ",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\Delta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_thickness",
+          "description": "Required thickness plus corrosion allowance.",
+          "unit": "mm",
+          "symbol": "δ_d",
+          "symbol_latex": "\\delta_{d}"
+        },
+        {
+          "name": "minimum_nominal_thickness",
+          "description": "Smallest nominal thickness that covers the design thickness, the undertolerance and the forming allowance, before rounding.",
+          "unit": "mm",
+          "symbol": "δ_min",
+          "symbol_latex": "\\delta_{\\min}"
+        },
+        {
+          "name": "nominal_thickness_result",
+          "description": "Nominal thickness: the one given, or the minimum rounded up to the increment.",
+          "unit": "mm",
+          "symbol": "δ_n",
+          "symbol_latex": "\\delta_{n}"
+        },
+        {
+          "name": "effective_thickness",
+          "description": "Nominal thickness less undertolerance, corrosion allowance and forming allowance: the thickness the strength check may count on at the end of life.",
+          "unit": "mm",
+          "symbol": "δ_e",
+          "symbol_latex": "\\delta_{e}"
+        },
+        {
+          "name": "thickness_margin",
+          "description": "Effective thickness less required thickness.",
+          "unit": "mm",
+          "symbol": "δ_m",
+          "symbol_latex": "\\delta_{m}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "δ_d = δ + C_2",
+          "latex": "\\delta_d = \\delta + C_2"
+        },
+        {
+          "text": "δ_min = δ_d + C_1 + C_3",
+          "latex": "\\delta_{min} = \\delta_d + C_1 + C_3"
+        },
+        {
+          "text": "δ_n = Δ·⌈δ_min/Δ⌉   (or as given)",
+          "latex": "\\delta_n = \\Delta\\left\\lceil\\frac{\\delta_{min}}{\\Delta}\\right\\rceil"
+        },
+        {
+          "text": "δ_e = δ_n − C_1 − C_2 − C_3",
+          "latex": "\\delta_e = \\delta_n - C_1 - C_2 - C_3"
+        }
+      ],
+      "assumptions": [
+        "The undertolerance is an absolute value in mm; for a percentage tolerance (pipe, 12.5 %) enter the percentage of the nominal thickness in mm.",
+        "The forming allowance is taken as lost: the formed part is counted at the plate thickness less this allowance."
+      ],
+      "limitations": [
+        "The minimum thickness rules of the codes, independent of pressure, are not checked here.",
+        "Some codes allow a small undertolerance to be ignored; that choice is the user's, by entering 0."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.1 Pressure vessels, Part 1: General requirements, clause 3 (thickness definitions) and 4.3.6 (thickness additions); ASME Section VIII Division 1, UG-16 and UG-25; EN 13445-3, 5.2",
+          "license_status": "method_cited",
+          "url": "https://law.resource.org/pub/cn/ibr/gb.150.1.c.2011.pdf",
+          "note": "The chain of definitions is common to the vessel codes: required (calculation) thickness from the strength formula; design thickness = required thickness + corrosion allowance; nominal thickness = design thickness + plate undertolerance (+ forming allowance), rounded up to an available plate thickness; effective thickness = nominal thickness less corrosion allowance and undertolerance. Restated in own words. On 2026-12-17 the four definitions and C = C1 + C2 were checked against clauses 3.1.10 to 3.1.13 and 4.3.6 of GB 150.1-2011 in the public copy at law.resource.org; the 2024 edition and the ASME and EN clauses were not read. Taking the forming allowance off the effective thickness is this calculation's own, conservative, convention."
+        }
+      ],
+      "related": [],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-1003.yaml"
+      },
+      "name_zh": "厚度换算链：计算厚度、设计厚度、名义厚度、有效厚度",
+      "keywords": [
+        "nominal thickness",
+        "design thickness",
+        "effective thickness",
+        "corrosion allowance",
+        "plate undertolerance",
+        "mill tolerance",
+        "forming allowance",
+        "名义厚度",
+        "设计厚度",
+        "有效厚度",
+        "计算厚度",
+        "腐蚀裕量",
+        "钢板负偏差",
+        "厚度附加量"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1003-vessel-thickness-chain",
+      "guidance": "Use this after a strength formula has given the required thickness, to find the plate to order, or to find what an existing plate leaves for the strength check. Give the corrosion allowance and the undertolerance of the plate standard; add a forming allowance for heads. Give a rounding step to pick the next plate thickness, or a nominal thickness to check.",
+      "updated": "2026-12-17T02:12:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 197,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/197"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-1003-V1"
     },
     {
       "id": "mechanical/V-1011",
@@ -70176,7 +70399,7 @@
       "group": "vessel-basics",
       "slug": "v-1011-vessel-head-volume",
       "guidance": "Use this for the capacity of one head, the plate area to line, clad or paint, or the depth a torispherical head adds to the vessel. Give inside dimensions. For a standard 2:1 ellipsoidal head the depth is a quarter of the diameter; for a torispherical head give the crown and knuckle radii and the depth follows.",
-      "updated": "2026-12-16T22:59:15+00:00",
+      "updated": "2026-12-17T01:51:38+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -70416,7 +70639,7 @@
       "group": "vessel-basics",
       "slug": "v-1012-horizontal-vessel-volume",
       "guidance": "Use this for the contents of a horizontal drum or tank at a given level, for a level-to-volume table, or to find the level at which a required volume is reached. Give the level from the bottom of the shell, or give the volume and get the level. The length is between the tangent lines of the two heads.",
-      "updated": "2026-12-16T22:59:15+00:00",
+      "updated": "2026-12-17T01:51:38+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -70697,7 +70920,7 @@
       "group": "vessel-basics",
       "slug": "v-1013-vertical-vessel-volume",
       "guidance": "Use this for the contents of a vertical vessel, column bottom or cone-bottom tank at a given level, or for the level at which a required volume is reached. The level is measured from the lowest point of the bottom head. Choose flat for the top head of an open tank.",
-      "updated": "2026-12-16T22:59:15+00:00",
+      "updated": "2026-12-17T01:51:38+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -70714,6 +70937,472 @@
         }
       ],
       "featured_case": "V-1013-V1"
+    },
+    {
+      "id": "mechanical/V-1014",
+      "name": "Spherical vessel volume and partial volume",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Liquid volume in a spherical vessel filled to a given level, or the level for a given volume, with the full volume, the fill fraction and the wetted inside surface.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the shell and of the head at its tangent line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "liquid_level",
+          "description": "Liquid height above the lowest point inside the vessel. Give this or liquid_volume, not both.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{l}"
+        },
+        {
+          "name": "liquid_volume",
+          "description": "Liquid volume in the vessel, to find the level. Give this or liquid_level, not both.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_l",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V_{l}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "liquid_volume_result",
+          "description": "Liquid volume in the vessel.",
+          "unit": "m**3",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "liquid_level_result",
+          "description": "Liquid height above the lowest point inside the vessel.",
+          "unit": "mm",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "total_volume",
+          "description": "Volume of the full vessel.",
+          "unit": "m**3",
+          "symbol": "V_t",
+          "symbol_latex": "V_{t}"
+        },
+        {
+          "name": "fill_fraction",
+          "description": "Liquid volume as a fraction of the full volume.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "wetted_area",
+          "description": "Inside surface in contact with the liquid.",
+          "unit": "m**2",
+          "symbol": "A_w",
+          "symbol_latex": "A_{w}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V = π·h²·(3·R − h)/3, R = D/2",
+          "latex": "V = \\frac{\\pi\\,h^2\\,(3\\,R - h)}{3},\\quad R = \\frac{D}{2}"
+        },
+        {
+          "text": "V_t = (4/3)·π·R³, f = V/V_t",
+          "latex": "V_t = \\tfrac{4}{3}\\,\\pi\\,R^3,\\quad f = \\frac{V}{V_t}"
+        },
+        {
+          "text": "A_w = 2·π·R·h",
+          "latex": "A_w = 2\\,\\pi\\,R\\,h"
+        }
+      ],
+      "assumptions": [
+        "A true sphere of the inside diameter; the level is measured from the lowest point inside."
+      ],
+      "limitations": [
+        "No nozzles, internals or support legs."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Volume and surface of a spherical cap, V = π·h²·(3·R − h)/3, A = 2·π·R·h (solid geometry)",
+          "license_status": "public_domain",
+          "url": "https://mathworld.wolfram.com/SphericalCap.html",
+          "note": "On 2026-12-17 the cap volume was compared with the documented example of the open-source fluids library (C. Bell, MIT licence), V_partial_sphere(D=1, h=0.7) = 0.41050144 m³, which cites MathWorld, Spherical Cap."
+        }
+      ],
+      "related": [],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-1014.yaml"
+      },
+      "name_zh": "球罐容积与部分充装体积",
+      "keywords": [
+        "sphere volume",
+        "spherical tank",
+        "partial volume",
+        "spherical cap",
+        "storage sphere capacity",
+        "wetted area",
+        "球罐容积",
+        "球罐充装体积",
+        "球形容器液位",
+        "球缺体积"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1014-sphere-partial-volume",
+      "guidance": "Use this for the contents of a storage sphere or spherical vessel at a given level, or for the level at which a required volume is reached. The level is measured from the lowest point inside. The wetted area is the surface in contact with the liquid, as used for heat input in a fire case.",
+      "updated": "2026-12-17T02:12:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 197,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/197"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-1014-V1"
+    },
+    {
+      "id": "mechanical/V-1015",
+      "name": "Mass and plate blank of a shell course, head or cone",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mass of a cylindrical shell course, a hemispherical, ellipsoidal or torispherical head or a conical section from its inside dimensions, thickness and density, with the developed plate: length of the shell plate, blank diameter of the head, or the sector of the cone.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "component",
+          "description": "Component to weigh.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "cylinder",
+            "hemispherical",
+            "ellipsoidal",
+            "torispherical",
+            "conical"
+          ]
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the shell and of the head at its tangent line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "thickness",
+          "description": "Wall thickness of the component (nominal, for the mass as bought).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "density",
+          "description": "Density of the material; carbon and low-alloy steel about 7850 kg/m³, austenitic stainless steel about 7900 to 8000 kg/m³.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "length",
+          "description": "Cylinder: length of the shell course.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "head_depth",
+          "description": "Ellipsoidal head: inside depth h of the dished part, without the straight flange. Optional: left out, the head is the standard 2:1 shape, h = D/4.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "crown_radius",
+          "description": "Torispherical head: inside crown (dish) radius.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "knuckle_radius",
+          "description": "Torispherical head: inside knuckle radius.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "half_apex_angle",
+          "description": "Conical head: half of the apex angle, measured from the axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 89.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "small_diameter",
+          "description": "Conical section: inside diameter at the small end. Optional: left out, the cone runs to its apex.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "straight_flange",
+          "description": "Head or cone: length of the straight (cylindrical) flange, added to the area and the mass. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_sf",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{\\mathrm{sf}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mass",
+          "description": "Mass of the component.",
+          "unit": "kg",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "mid_surface_area",
+          "description": "Area of the mid-surface of the wall.",
+          "unit": "m**2",
+          "symbol": "A_m",
+          "symbol_latex": "A_{m}"
+        },
+        {
+          "name": "developed_length",
+          "description": "Cylinder: length of the plate that rolls into the shell, π·(D + t).",
+          "unit": "mm",
+          "symbol": "l_d",
+          "symbol_latex": "l_{d}"
+        },
+        {
+          "name": "blank_diameter",
+          "description": "Head: diameter of the flat disc with the area of the mid-surface, without trimming allowance.",
+          "unit": "mm",
+          "symbol": "D_b",
+          "symbol_latex": "D_{b}"
+        },
+        {
+          "name": "developed_outer_radius",
+          "description": "Cone: outer radius of the developed sector.",
+          "unit": "mm",
+          "symbol": "R_s",
+          "symbol_latex": "R_{s}"
+        },
+        {
+          "name": "developed_inner_radius",
+          "description": "Cone: inner radius of the developed sector.",
+          "unit": "mm",
+          "symbol": "r_s",
+          "symbol_latex": "r_{s}"
+        },
+        {
+          "name": "developed_sector_angle",
+          "description": "Cone: angle of the developed sector.",
+          "unit": "deg",
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "m = ρ·t·A_m",
+          "latex": "m = \\rho\\,t\\,A_m"
+        },
+        {
+          "text": "A_m = π·(D + t)·L, l_d = π·(D + t)   (cylinder)",
+          "latex": "A_m = \\pi\\,(D + t)\\,L,\\quad l_d = \\pi\\,(D + t)"
+        },
+        {
+          "text": "D_b = √(4·A_m/π)   (head, A_m of the head shape at the mid-surface, with the straight flange)",
+          "latex": "D_b = \\sqrt{\\frac{4\\,A_m}{\\pi}}"
+        },
+        {
+          "text": "A_m = π·(R_m + r_m)·s, R_s = R_m/sin α, r_s = r_m/sin α, θ = 360°·sin α   (cone, s = slant length)",
+          "latex": "A_m = \\pi\\,(R_m + r_m)\\,s,\\quad R_s = \\frac{R_m}{\\sin\\alpha},\\ r_s = \\frac{r_m}{\\sin\\alpha},\\ \\theta = 360^\\circ\\sin\\alpha"
+        }
+      ],
+      "assumptions": [
+        "Uniform thickness; the wall is thin against the diameter, so the mid-surface area times the thickness is its volume.",
+        "Forming keeps the plate volume: the blank has the area of the formed mid-surface."
+      ],
+      "limitations": [
+        "No trimming, machining or weld-preparation allowance on the blank; head makers add their own.",
+        "No nozzles, reinforcement, cladding or weld metal."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Mass of a thin shell of revolution as mid-surface area times thickness times density; developed plate of a cylinder and of a cone frustum (solid geometry)",
+          "license_status": "public_domain",
+          "note": "The mid-surface is the inside surface moved outwards by half the thickness: diameter D + t, head depth h + t/2, crown and knuckle radii L + t/2 and r + t/2. The blank diameter of a head is the disc of the same area as the mid-surface (constant-volume forming), without trimming allowance."
+        }
+      ],
+      "related": [],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-1015.yaml"
+      },
+      "name_zh": "筒体、封头、锥壳的质量与展开坯料尺寸",
+      "keywords": [
+        "shell weight",
+        "head weight",
+        "dished end blank diameter",
+        "cone development",
+        "plate development",
+        "vessel mass",
+        "封头质量",
+        "筒体质量",
+        "封头下料直径",
+        "锥壳展开",
+        "坯料尺寸"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1015-shell-head-mass",
+      "guidance": "Use this for the mass of one shell course, head or cone for a weight estimate, a lifting plan or a material order, and for the size of plate it is made from. Give inside dimensions and the nominal thickness. The head blank is a starting figure; the head maker adds the trimming allowance.",
+      "updated": "2026-12-17T02:12:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 197,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/197"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-1015-V1"
     },
     {
       "id": "mechanical/V-1301",
@@ -70846,7 +71535,7 @@
       "group": "vessel-basics",
       "slug": "v-1301-hydrostatic-test-pressure",
       "guidance": "Use this for the minimum hydrostatic test pressure at the top of a vessel built to ASME VIII Division 1. Give the maximum allowable working pressure and the allowable stresses of the governing material at test and at design temperature. Add the water head to get the pressure at lower components, and check that no part is stressed beyond what the test allows.",
-      "updated": "2026-12-16T22:59:15+00:00",
+      "updated": "2026-12-17T01:51:38+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -70991,7 +71680,7 @@
       "group": "vessel-basics",
       "slug": "v-1302-pneumatic-test-pressure",
       "guidance": "Use this for the minimum pneumatic test pressure of a vessel built to ASME VIII Division 1, where a hydrostatic test is not practical. A gas under pressure stores far more energy than water, so the test needs the staged pressurising and the safety distances the code and the site rules call for.",
-      "updated": "2026-12-16T22:59:15+00:00",
+      "updated": "2026-12-17T01:51:38+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -71008,6 +71697,527 @@
         }
       ],
       "featured_case": "V-1302-V1"
+    },
+    {
+      "id": "mechanical/V-1309",
+      "name": "MAWP of a vessel component (ASME VIII-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Maximum allowable working pressure of one component by ASME VIII-1 UG-98: the pressure a cylinder, sphere, ellipsoidal or torispherical head or conical shell allows in the corroded condition at design temperature, less the static head down to the component.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "component",
+          "description": "Component to rate.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "cylinder",
+            "sphere",
+            "ellipsoidal_head",
+            "torispherical_head",
+            "conical_shell"
+          ]
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the shell and of the head at its tangent line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "nominal_thickness",
+          "description": "Nominal thickness of the component as built (for a formed head, the minimum thickness after forming).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{n}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Maximum allowable stress S of the material at the design temperature, from the code's stress tables. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Joint efficiency E of the governing welded joint (1.0 seamless or fully radiographed, lower for spot or no radiography, by the code's joint efficiency table). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "corrosion_allowance",
+          "description": "Corrosion allowance c on the inside surface. Give 0 if there is none; there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "head_depth",
+          "description": "Ellipsoidal head: inside depth h of the dished part, without the straight flange. Optional: left out, the head is the standard 2:1 shape, h = D/4.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "crown_radius",
+          "description": "Torispherical head: inside crown (dish) radius.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "knuckle_radius",
+          "description": "Torispherical head: inside knuckle radius.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "half_apex_angle",
+          "description": "Conical head: half of the apex angle, measured from the axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 89.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "static_head",
+          "description": "Static head of the liquid between the top of the vessel and the component (see mechanical/V-1002). Optional: left out, none is subtracted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_s",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P_{s}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "maximum_allowable_working_pressure",
+          "description": "Pressure at the top of the vessel that this component allows: the allowable pressure less the static head.",
+          "unit": "MPa",
+          "symbol": "P_MAWP",
+          "symbol_latex": "P_{\\mathrm{MAWP}}"
+        },
+        {
+          "name": "allowable_pressure",
+          "description": "Pressure the component allows at its own location.",
+          "unit": "MPa",
+          "symbol": "P_a",
+          "symbol_latex": "P_{a}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "shape_factor",
+          "description": "Factor K of the ellipsoidal head or M of the torispherical head; 1 for the other components.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P_a = S·E·t/(R + 0.6·t)   (cylinder, R = D/2)",
+          "latex": "P_a = \\frac{S\\,E\\,t}{R + 0.6\\,t}"
+        },
+        {
+          "text": "P_a = 2·S·E·t/(R + 0.2·t)   (sphere and hemispherical head)",
+          "latex": "P_a = \\frac{2\\,S\\,E\\,t}{R + 0.2\\,t}"
+        },
+        {
+          "text": "P_a = 2·S·E·t/(K·D + 0.2·t), K = [2 + (D/2h)²]/6   (ellipsoidal head)",
+          "latex": "P_a = \\frac{2\\,S\\,E\\,t}{K\\,D + 0.2\\,t},\\quad K = \\frac{1}{6}\\left[2 + \\left(\\frac{D}{2\\,h}\\right)^2\\right]"
+        },
+        {
+          "text": "P_a = 2·S·E·t/(L·M + 0.2·t), M = [3 + √(L/r)]/4   (torispherical head)",
+          "latex": "P_a = \\frac{2\\,S\\,E\\,t}{L\\,M + 0.2\\,t},\\quad M = \\frac{1}{4}\\left(3 + \\sqrt{\\frac{L}{r}}\\right)"
+        },
+        {
+          "text": "P_a = 2·S·E·t·cos α/(D + 1.2·t·cos α)   (conical shell, α ≤ 30°)",
+          "latex": "P_a = \\frac{2\\,S\\,E\\,t\\cos\\alpha}{D + 1.2\\,t\\cos\\alpha}"
+        },
+        {
+          "text": "t = t_n − c, inside dimensions enlarged by c; P_MAWP = P_a − P_s",
+          "latex": "t = t_n - c,\\quad P_{MAWP} = P_a - P_s"
+        }
+      ],
+      "assumptions": [
+        "Inside dimensions as built; in the corroded condition the inside radius, head depth and head radii grow by the corrosion allowance.",
+        "For the cylinder only the circumferential stress (long seam) is rated; it governs unless the girth seam efficiency is below half that of the long seam.",
+        "Allowable stress at the design temperature."
+      ],
+      "limitations": [
+        "The MAWP of the vessel is the lowest value over all its components, including flanges, nozzles, reinforcement and external loads, which need their own calculations.",
+        "No external pressure."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII Division 1, UG-98 (maximum allowable working pressure), with the shell and head formulas of UG-27, UG-32 and Appendix 1-4",
+          "license_status": "method_cited",
+          "note": "UG-98: the MAWP of a part is the pressure its thickness allows by the code formulas, with the corrosion allowance taken off and at the design temperature; the MAWP of the vessel is the lowest of its parts after subtracting the static head between the part and the top of the vessel. The formulas are those of mechanical/V-2002 to V-2201 solved for pressure, where their sources and checks are listed. Restated from general knowledge of the code; the code text was not read against the current edition."
+        }
+      ],
+      "related": [],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-1309.yaml"
+      },
+      "name_zh": "单个元件的最大允许工作压力 MAWP（ASME VIII-1 UG-98）",
+      "keywords": [
+        "MAWP",
+        "maximum allowable working pressure",
+        "UG-98",
+        "hot and corroded",
+        "ASME VIII-1",
+        "component rating",
+        "最大允许工作压力",
+        "最高允许工作压力",
+        "元件 MAWP",
+        "腐蚀后"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1309-component-mawp",
+      "guidance": "Use this to rate an existing or chosen component: what pressure at the top of the vessel does its thickness allow, corroded and at design temperature. Run it for each shell course and head; the lowest value, together with flanges and nozzles, is the MAWP of the vessel.",
+      "updated": "2026-12-17T02:12:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 197,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/197"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-1309-V1"
+    },
+    {
+      "id": "mechanical/V-1310",
+      "name": "MAP of a vessel component, new and cold (ASME VIII-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Maximum allowable pressure of a cylinder, sphere, ellipsoidal or torispherical head or conical shell in the new and cold condition by ASME VIII-1: full nominal thickness, no corrosion allowance, allowable stress at ambient temperature.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "component",
+          "description": "Component to rate.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "cylinder",
+            "sphere",
+            "ellipsoidal_head",
+            "torispherical_head",
+            "conical_shell"
+          ]
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the shell and of the head at its tangent line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "nominal_thickness",
+          "description": "Nominal thickness of the component as built (for a formed head, the minimum thickness after forming).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{n}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Maximum allowable stress S of the material at the design temperature, from the code's stress tables. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Joint efficiency E of the governing welded joint (1.0 seamless or fully radiographed, lower for spot or no radiography, by the code's joint efficiency table). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "head_depth",
+          "description": "Ellipsoidal head: inside depth h of the dished part, without the straight flange. Optional: left out, the head is the standard 2:1 shape, h = D/4.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "crown_radius",
+          "description": "Torispherical head: inside crown (dish) radius.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "knuckle_radius",
+          "description": "Torispherical head: inside knuckle radius.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "half_apex_angle",
+          "description": "Conical head: half of the apex angle, measured from the axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 89.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowable_pressure",
+          "description": "Pressure the component allows at its own location.",
+          "unit": "MPa",
+          "symbol": "P_a",
+          "symbol_latex": "P_{a}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "shape_factor",
+          "description": "Factor K of the ellipsoidal head or M of the torispherical head; 1 for the other components.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P_a = S·E·t/(R + 0.6·t)   (cylinder, R = D/2)",
+          "latex": "P_a = \\frac{S\\,E\\,t}{R + 0.6\\,t}"
+        },
+        {
+          "text": "P_a = 2·S·E·t/(R + 0.2·t)   (sphere and hemispherical head)",
+          "latex": "P_a = \\frac{2\\,S\\,E\\,t}{R + 0.2\\,t}"
+        },
+        {
+          "text": "P_a = 2·S·E·t/(K·D + 0.2·t), K = [2 + (D/2h)²]/6   (ellipsoidal head)",
+          "latex": "P_a = \\frac{2\\,S\\,E\\,t}{K\\,D + 0.2\\,t},\\quad K = \\frac{1}{6}\\left[2 + \\left(\\frac{D}{2\\,h}\\right)^2\\right]"
+        },
+        {
+          "text": "P_a = 2·S·E·t/(L·M + 0.2·t), M = [3 + √(L/r)]/4   (torispherical head)",
+          "latex": "P_a = \\frac{2\\,S\\,E\\,t}{L\\,M + 0.2\\,t},\\quad M = \\frac{1}{4}\\left(3 + \\sqrt{\\frac{L}{r}}\\right)"
+        },
+        {
+          "text": "P_a = 2·S·E·t·cos α/(D + 1.2·t·cos α)   (conical shell, α ≤ 30°)",
+          "latex": "P_a = \\frac{2\\,S\\,E\\,t\\cos\\alpha}{D + 1.2\\,t\\cos\\alpha}"
+        }
+      ],
+      "assumptions": [
+        "Inside dimensions and nominal thickness as built, nothing taken off for corrosion.",
+        "Allowable stress at the test (ambient) temperature: enter that value as the allowable stress.",
+        "For the cylinder only the circumferential stress (long seam) is rated."
+      ],
+      "limitations": [
+        "The MAP of the vessel is the lowest value over all its components, including flanges and nozzles, which need their own calculations; static head is not subtracted here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII Division 1, UG-99(c) (test pressure based on the calculated pressure of the new and cold vessel), with the shell and head formulas of UG-27, UG-32 and Appendix 1-4",
+          "license_status": "method_cited",
+          "note": "The maximum allowable pressure new and cold (MAP) is the pressure the nominal thickness allows with no corrosion allowance taken off and the allowable stress at the test (ambient) temperature. UG-99(c) lets the hydrostatic test be based on it. The formulas are those of mechanical/V-2002 to V-2201 solved for pressure. Restated from general knowledge of the code; the code text was not read against the current edition."
+        }
+      ],
+      "related": [],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-1310.yaml"
+      },
+      "name_zh": "新且冷状态的最大允许压力 MAP（ASME VIII-1）",
+      "keywords": [
+        "MAP",
+        "maximum allowable pressure",
+        "new and cold",
+        "UG-99(c)",
+        "ASME VIII-1",
+        "test pressure basis",
+        "新且冷",
+        "最大允许压力",
+        "MAP 新冷状态",
+        "试验压力基准"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1310-component-map-new-cold",
+      "guidance": "Use this for the pressure a component allows when new and at ambient temperature, with its full thickness. The lowest value over the vessel is the MAP, which the code allows as the basis of the hydrostatic test instead of the MAWP. Enter the allowable stress at ambient temperature.",
+      "updated": "2026-12-17T02:12:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 197,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/197"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-1310-V1"
     },
     {
       "id": "mechanical/V-2001",
@@ -71228,7 +72438,7 @@
       "group": "vessel-shells",
       "slug": "v-2001-membrane-stress-shells",
       "guidance": "Use this to see what stress a pressure produces in a thin shell, before or beside a code calculation: a cylinder, a sphere, a cone at a given section, or any point of a head from its two radii of curvature. It is theory, not a code check, and it does not hold near junctions, nozzles and supports.",
-      "updated": "2026-12-16T22:37:28+00:00",
+      "updated": "2026-12-17T01:51:38+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -71488,7 +72698,7 @@
       "group": "vessel-shells",
       "slug": "v-2002-asme-cylinder-thickness",
       "guidance": "Use this for a cylindrical shell course of a vessel designed to ASME VIII Division 1. Give the design pressure at that course, the diameter, the allowable stress at temperature and the joint efficiency of the long seams. Add the nominal thickness to get the pressure the course allows when corroded. Wind, weight and support loads need their own checks.",
-      "updated": "2026-12-16T22:37:28+00:00",
+      "updated": "2026-12-17T01:51:38+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -71713,7 +72923,7 @@
       "group": "vessel-shells",
       "slug": "v-2003-asme-sphere-thickness",
       "guidance": "Use this for a spherical vessel or a spherical shell section designed to ASME VIII Division 1. A sphere needs about half the thickness of a cylinder of the same diameter. For a storage sphere add the liquid head to the pressure for the lower zones.",
-      "updated": "2026-12-16T22:37:28+00:00",
+      "updated": "2026-12-17T01:51:38+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -71983,7 +73193,7 @@
       "group": "vessel-shells",
       "slug": "v-2004-asme-thick-shells",
       "guidance": "Use this when the pressure is above the range of the ordinary shell formulas: above 0.385 S·E for a cylinder or 0.665 S·E for a sphere, where the wall is no longer thin. The formulas keep the elastic stress at the bore within S·E. Below those limits use the thin-shell calculations, which are the code formulas there.",
-      "updated": "2026-12-16T22:37:28+00:00",
+      "updated": "2026-12-17T01:51:38+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -72236,7 +73446,7 @@
       "group": "vessel-shells",
       "slug": "v-2101-ellipsoidal-head-thickness",
       "guidance": "Use this for an ellipsoidal head of a vessel designed to ASME VIII Division 1. Leave the depth out for the standard 2:1 head, which needs about the thickness of the shell it closes; give the depth for a deeper or shallower head. The thickness is the minimum after forming.",
-      "updated": "2026-12-16T22:37:28+00:00",
+      "updated": "2026-12-17T01:51:38+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -72481,7 +73691,7 @@
       "group": "vessel-shells",
       "slug": "v-2102-torispherical-head-thickness",
       "guidance": "Use this for a torispherical (flanged and dished) head of a vessel designed to ASME VIII Division 1. Give the inside crown and knuckle radii; the standard head has a crown radius equal to the skirt diameter and a knuckle of 6 % of it, and needs about 1.77 times the thickness of the shell. A larger knuckle radius lowers the thickness.",
-      "updated": "2026-12-16T22:37:28+00:00",
+      "updated": "2026-12-17T01:51:38+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -72706,7 +73916,7 @@
       "group": "vessel-shells",
       "slug": "v-2103-hemispherical-head-thickness",
       "guidance": "Use this for a hemispherical head of a vessel designed to ASME VIII Division 1. It needs about half the thickness of the shell, which is why it is used at high pressure and large diameter despite the cost of forming.",
-      "updated": "2026-12-16T22:37:28+00:00",
+      "updated": "2026-12-17T01:51:38+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -72947,7 +74157,7 @@
       "group": "vessel-shells",
       "slug": "v-2201-conical-shell-thickness",
       "guidance": "Use this for a conical head, a conical bottom or a conical transition between two shell diameters in a vessel designed to ASME VIII Division 1, when half the apex angle is 30° or less. Give the diameter at the large end. The junctions with the cylinders need a separate reinforcement check.",
-      "updated": "2026-12-16T22:37:28+00:00",
+      "updated": "2026-12-17T01:51:38+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -72964,6 +74174,707 @@
         }
       ],
       "featured_case": "V-2201-V1"
+    },
+    {
+      "id": "mechanical/V-2301",
+      "name": "Circular flat head thickness, welded or integral (ASME VIII-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Minimum thickness of a circular unstayed flat head or cover without bolting moment by ASME VIII-1 UG-34, t = d·√(C·P/(S·E)), from the attachment factor C of the code figure; with a nominal thickness also the pressure the head allows.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Internal design gauge pressure at the component, including static head where it applies.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter d of the head as defined for its attachment in Figure UG-34: usually the inside diameter of the shell for a welded head.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "attachment_factor",
+          "description": "Factor C for the way the head is attached, from Figure UG-34 of the code. No default: it ranges from about 0.10 for a head forged in one piece with the shell to 0.75 for a screwed plug, and many sketches make it depend on the shell thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Maximum allowable stress S of the material at the design temperature, from the code's stress tables. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Joint efficiency E of the governing welded joint (1.0 seamless or fully radiographed, lower for spot or no radiography, by the code's joint efficiency table). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "corrosion_allowance",
+          "description": "Corrosion allowance c on the inside surface. Give 0 if there is none; there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "nominal_thickness",
+          "description": "Thickness of the component as built, after forming and less any mill under-tolerance. Optional: when given, the pressure this thickness allows in the corroded condition is returned.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{n}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_thickness",
+          "description": "Minimum required thickness for pressure, before corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "thickness_with_allowance",
+          "description": "Required thickness plus corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "maximum_allowable_pressure",
+          "description": "Pressure the nominal thickness allows for this component in the corroded condition (only when nominal_thickness is given).",
+          "unit": "MPa",
+          "symbol": "P_max",
+          "symbol_latex": "P_{\\max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t = d·√(C·P/(S·E))",
+          "latex": "t = d\\sqrt{\\frac{C\\,P}{S\\,E}}"
+        },
+        {
+          "text": "t_m = t + c",
+          "latex": "t_m = t + c"
+        },
+        {
+          "text": "P_max = S·E·(t/d)²/C, t = t_n − c",
+          "latex": "P_{\\max} = \\frac{S\\,E}{C}\\left(\\frac{t}{d}\\right)^2,\\quad t = t_n - c"
+        }
+      ],
+      "assumptions": [
+        "Circular head, uniform thickness, no edge moment from bolts (for a bolted cover use mechanical/V-2302).",
+        "E is the efficiency of a welded joint within the head itself; 1 for a head cut from one plate."
+      ],
+      "limitations": [
+        "The factor C and the weld details that go with each sketch are the user's to take from the code.",
+        "Openings in the head need reinforcement by UG-39, which is not part of this calculation."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII Division 1, UG-34 (unstayed flat heads and covers), equation (1)",
+          "license_status": "method_cited",
+          "url": "https://industrialmonitordirect.com/blogs/knowledgebase/asme-ug-34-unstayed-flat-head-thickness-calculation",
+          "note": "UG-34(c)(2): t = d·√(C·P/(S·E)) for a circular flat head without an edge moment from bolting. The factor C depends on how the head is attached and is read from Figure UG-34 by the user; it is an input here with no default. On 2026-12-17 the formula was checked against two public sources (a Lawrence Berkeley Laboratory design note citing UG-34 eq. (1), and a worked example with d = 12 in, P = 150 psi, S = 20,000 psi, C = 0.30 giving 0.569 in, used as a validation case). With C = 0.30 the formula is the bending stress of a simply supported plate, 3·(3 + ν)·P·d²/(32·t²), at ν = 0.3. The code text and the table of C values were not read; the span of C quoted in the input description (about 0.10 to 0.75) is from memory."
+        }
+      ],
+      "related": [],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-2301.yaml"
+      },
+      "name_zh": "焊接或整体圆形平盖厚度（ASME VIII-1 UG-34）",
+      "keywords": [
+        "flat head",
+        "flat cover",
+        "unstayed flat head",
+        "UG-34",
+        "ASME VIII-1",
+        "flat end thickness",
+        "attachment factor C",
+        "平盖厚度",
+        "平封头",
+        "圆形平盖",
+        "结构系数"
+      ],
+      "group": "vessel-flat-covers",
+      "slug": "v-2301-flat-head-thickness",
+      "guidance": "Use this for a circular flat head welded to or forged with the shell of a vessel designed to ASME VIII Division 1. Take the factor C and the diameter d from the sketch of Figure UG-34 that matches the attachment; there is no default. A flat head is several times thicker than a formed head for the same pressure, so it suits small diameters and low pressures.",
+      "updated": "2026-12-17T02:12:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 197,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/197"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-2301-V1"
+    },
+    {
+      "id": "mechanical/V-2302",
+      "name": "Bolted circular flat cover thickness (ASME VIII-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Minimum thickness of a circular flat cover or blind flange bolted outside its gasket by ASME VIII-1 UG-34 equation (2): pressure bending plus the edge moment of the bolt load, for the operating condition and for gasket seating.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Internal design gauge pressure at the component, including static head where it applies.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "gasket_reaction_diameter",
+          "description": "Diameter d at the location of the gasket load reaction (G of the flange rules).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "gasket_moment_arm",
+          "description": "Radial distance h_G from the bolt circle to the gasket load reaction, (bolt circle − G)/2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_G",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{G}"
+        },
+        {
+          "name": "bolt_load_operating",
+          "description": "Total bolt load W for the operating condition (W_m1 of the flange rules).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_o",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "W_{o}"
+        },
+        {
+          "name": "bolt_load_seating",
+          "description": "Total bolt load W for gasket seating, (A_m + A_b)·S_a/2 of the flange rules.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_g",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "W_{g}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Maximum allowable stress S of the material at the design temperature, from the code's stress tables. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "allowable_stress_ambient",
+          "description": "Allowable stress of the cover material at ambient temperature, for gasket seating.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_a",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{a}"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Joint efficiency E of the governing welded joint (1.0 seamless or fully radiographed, lower for spot or no radiography, by the code's joint efficiency table). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "corrosion_allowance",
+          "description": "Corrosion allowance c on the inside surface. Give 0 if there is none; there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_thickness",
+          "description": "Minimum thickness, the larger of the two conditions.",
+          "unit": "mm",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "thickness_with_allowance",
+          "description": "Required thickness plus corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "thickness_operating",
+          "description": "Thickness for the operating condition.",
+          "unit": "mm",
+          "symbol": "t_o",
+          "symbol_latex": "t_{o}"
+        },
+        {
+          "name": "thickness_seating",
+          "description": "Thickness for gasket seating.",
+          "unit": "mm",
+          "symbol": "t_g",
+          "symbol_latex": "t_{g}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t_o = d·√(0.3·P/(S·E) + 1.9·W_o·h_G/(S·E·d³))",
+          "latex": "t_o = d\\sqrt{\\frac{0.3\\,P}{S\\,E} + \\frac{1.9\\,W_o\\,h_G}{S\\,E\\,d^3}}"
+        },
+        {
+          "text": "t_g = d·√(1.9·W_g·h_G/(S_a·E·d³))",
+          "latex": "t_g = d\\sqrt{\\frac{1.9\\,W_g\\,h_G}{S_a\\,E\\,d^3}}"
+        },
+        {
+          "text": "t = max(t_o, t_g), t_m = t + c",
+          "latex": "t = \\max(t_o,\\ t_g),\\quad t_m = t + c"
+        }
+      ],
+      "assumptions": [
+        "Circular cover of uniform thickness with the gasket entirely inside the bolt circle.",
+        "The bolt loads come from the flange design (ASME VIII-1 Appendix 2); they are inputs here.",
+        "E is the efficiency of a welded joint within the cover; 1 for a cover cut from one plate."
+      ],
+      "limitations": [
+        "Full-face gaskets, covers grooved for a gasket and covers with openings follow other rules.",
+        "The flange the cover is bolted to is not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII Division 1, UG-34 (unstayed flat heads and covers), equation (2)",
+          "license_status": "method_cited",
+          "url": "https://industrialmonitordirect.com/blogs/knowledgebase/asme-ug-34-unstayed-flat-head-thickness-calculation",
+          "note": "UG-34(c)(2), equation (2): t = d·√(C·P/(S·E) + 1.9·W·h_G/(S·E·d³)) with C = 0.3 for a cover bolted outside a gasket, checked for the operating condition (W the operating bolt load, S at design temperature) and for gasket seating (P = 0, W the seating bolt load, S at ambient temperature). The second term is the bending stress of the edge moment W·h_G spread over the circumference, 6·W·h_G/(π·d·t²), with 6/π = 1.9. On 2026-12-17 the first term and C = 0.30 were checked against a public worked example and the form of the bolt term against the same page; equation (2) as a whole and the rules for W are restated from memory and were not read in the code."
+        }
+      ],
+      "related": [],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-2302.yaml"
+      },
+      "name_zh": "螺栓连接圆形平盖厚度（ASME VIII-1 UG-34，含垫片力矩）",
+      "keywords": [
+        "bolted flat cover",
+        "blind flange thickness",
+        "UG-34",
+        "ASME VIII-1",
+        "gasket seating",
+        "bolt load",
+        "flat cover with gasket moment",
+        "螺栓连接平盖",
+        "法兰盖厚度",
+        "盲板厚度",
+        "垫片力矩"
+      ],
+      "group": "vessel-flat-covers",
+      "slug": "v-2302-bolted-flat-cover",
+      "guidance": "Use this for a blind flange or bolted flat cover of a vessel designed to ASME VIII Division 1. The bolts bend the cover about the gasket, so the bolt loads and the gasket moment arm from the flange design are needed. Both the operating condition and gasket seating are checked and the thicker result governs.",
+      "updated": "2026-12-17T02:12:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 197,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/197"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-2302-V1"
+    },
+    {
+      "id": "mechanical/V-2311",
+      "name": "Circular flat plate under pressure or central force",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Deflection and bending stress of a solid circular plate of uniform thickness, simply supported or clamped at its edge, under uniform pressure or a central force, by small-deflection plate theory.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "edge",
+          "description": "Support of the edge.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "simply_supported",
+            "clamped"
+          ]
+        },
+        {
+          "name": "plate_radius",
+          "description": "Radius of the plate to its support.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of the plate material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio of the material; about 0.3 for steel, 0.33 for aluminium.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "pressure",
+          "description": "Uniform pressure on the whole plate. Give this or central_force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "central_force",
+          "description": "Force at the centre of the plate. Give this or pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "W"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "maximum_deflection",
+          "description": "Deflection at the centre.",
+          "unit": "mm",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "maximum_stress",
+          "description": "Largest bending stress in the plate (uniform pressure only).",
+          "unit": "MPa",
+          "symbol": "σ_max",
+          "symbol_latex": "\\sigma_{\\max}"
+        },
+        {
+          "name": "center_stress",
+          "description": "Bending stress at the centre (uniform pressure only).",
+          "unit": "MPa",
+          "symbol": "σ_c",
+          "symbol_latex": "\\sigma_{c}"
+        },
+        {
+          "name": "edge_stress",
+          "description": "Radial bending stress at a clamped edge.",
+          "unit": "MPa",
+          "symbol": "σ_e",
+          "symbol_latex": "\\sigma_e"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "deflection_ratio",
+          "description": "Deflection divided by thickness.",
+          "unit": "1",
+          "symbol": "w_t",
+          "symbol_latex": "w_{t}"
+        },
+        {
+          "name": "flexural_rigidity",
+          "description": "Flexural rigidity of the plate.",
+          "unit": "N*mm",
+          "symbol": "D",
+          "symbol_latex": "D"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "D = E·t³/(12·(1 − ν²))",
+          "latex": "D = \\frac{E\\,t^3}{12\\,(1 - \\nu^2)}"
+        },
+        {
+          "text": "w = q·a⁴/(64·D), σ_e = 3·q·a²/(4·t²), σ_c = 3·(1 + ν)·q·a²/(8·t²)   (clamped, pressure)",
+          "latex": "w = \\frac{q\\,a^4}{64\\,D},\\quad \\sigma_e = \\frac{3\\,q\\,a^2}{4\\,t^2},\\quad \\sigma_c = \\frac{3\\,(1 + \\nu)\\,q\\,a^2}{8\\,t^2}"
+        },
+        {
+          "text": "w = (5 + ν)·q·a⁴/(64·(1 + ν)·D), σ_c = 3·(3 + ν)·q·a²/(8·t²)   (simply supported, pressure)",
+          "latex": "w = \\frac{(5 + \\nu)\\,q\\,a^4}{64\\,(1 + \\nu)\\,D},\\quad \\sigma_c = \\frac{3\\,(3 + \\nu)\\,q\\,a^2}{8\\,t^2}"
+        },
+        {
+          "text": "w = W·a²/(16·π·D), σ_e = 3·W/(2·π·t²)   (clamped, central force)",
+          "latex": "w = \\frac{W\\,a^2}{16\\,\\pi\\,D},\\quad \\sigma_e = \\frac{3\\,W}{2\\,\\pi\\,t^2}"
+        },
+        {
+          "text": "w = (3 + ν)·W·a²/(16·π·(1 + ν)·D)   (simply supported, central force)",
+          "latex": "w = \\frac{(3 + \\nu)\\,W\\,a^2}{16\\,\\pi\\,(1 + \\nu)\\,D}"
+        }
+      ],
+      "assumptions": [
+        "Thin, flat, homogeneous isotropic plate; deflection small against the thickness; linear elastic.",
+        "The edge is either free to rotate (simply supported) or fully fixed (clamped); real edges lie between the two."
+      ],
+      "limitations": [
+        "No membrane stiffening at large deflection, no shear deflection, no holes.",
+        "A code flat head is sized by its code formula (mechanical/V-2301), not by this theory."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Classical (Kirchhoff) theory of thin plates: axisymmetric bending of a circular plate (S. Timoshenko and S. Woinowsky-Krieger, Theory of Plates and Shells, chapter 3)",
+          "license_status": "public_domain",
+          "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Structural_Mechanics_(Wierzbicki)/06%3A_Bending_Response_of_Plates_and_Optimum_Design/6.02%3A_Deflections_of_Circular_Plates",
+          "note": "Closed-form solutions of the plate equation for a solid circular plate. On 2026-12-17 the deflections under uniform pressure, p·a⁴/(64·D) clamped and (5 + ν)/(1 + ν) times that simply supported, were checked against the MIT structural mechanics notes of T. Wierzbicki (LibreTexts, section 6.2). The stresses and the central-force cases are restated from the textbook solution and are checked in the unit tests against a numerical integration of the plate equation."
+        }
+      ],
+      "related": [],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-2311.yaml"
+      },
+      "name_zh": "圆平板理论解（简支与固支；均布压力与中心集中力）",
+      "keywords": [
+        "circular plate",
+        "flat plate bending",
+        "clamped plate",
+        "simply supported plate",
+        "plate deflection",
+        "Timoshenko plate",
+        "Roark circular plate",
+        "圆平板",
+        "圆板弯曲",
+        "固支圆板",
+        "简支圆板",
+        "平板挠度"
+      ],
+      "group": "vessel-flat-covers",
+      "slug": "v-2311-circular-plate-bending",
+      "guidance": "Use this for the deflection and bending stress of a round cover, diaphragm, base plate or window that is not sized by a code formula. Real edges lie between simply supported and clamped, so run both and take the worse. The theory holds while the deflection stays below about half the thickness.",
+      "updated": "2026-12-17T02:12:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 197,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/197"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-2311-V1"
     },
     {
       "id": "mechanical/W-01",

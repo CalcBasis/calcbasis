@@ -2,11 +2,16 @@
 
 from . import (  # noqa: F401
     v1002_static_head,
+    v1003_thickness_chain,
     v1011_head_geometry,
     v1012_horizontal_vessel_volume,
     v1013_vertical_vessel_volume,
+    v1014_sphere_volume,
+    v1015_component_mass,
     v1301_hydrostatic_test_pressure,
     v1302_pneumatic_test_pressure,
+    v1309_component_mawp,
+    v1310_component_map,
     v2001_membrane_stress,
     v2002_cylinder_thickness,
     v2003_sphere_thickness,
@@ -15,4 +20,7 @@ from . import (  # noqa: F401
     v2102_torispherical_head,
     v2103_hemispherical_head,
     v2201_conical_shell,
+    v2301_flat_head,
+    v2302_bolted_flat_cover,
+    v2311_circular_plate,
 )

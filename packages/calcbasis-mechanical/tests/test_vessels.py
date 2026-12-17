@@ -255,3 +255,138 @@ def test_static_head_and_test_pressures():
         {**HORIZONTAL, "head_shape": "ellipsoidal", "liquid_level": "1 m", "liquid_volume": "1 m**3"},
     )
     assert r["status"] == "error" and r["error"]["code"] == "invalid_value"
+
+
+def _plate_centre_deflection(edge, a, t, e_mod, nu, pressure=None, force=None, n=4000):
+    """Centre deflection of a circular plate by finite differences on the slope equation.
+
+    φ'' + φ'/r − φ/r² = Q(r)/D with Q the shear per unit length, φ(0) = 0, and φ(a) = 0 (clamped) or
+    φ' + ν·φ/r = 0 (simply supported); the deflection is the integral of the slope.
+    """
+    rigidity = e_mod * t**3 / (12 * (1 - nu * nu))
+    h = a / n
+    lower, diag, upper, rhs = [0.0] * (n + 1), [0.0] * (n + 1), [0.0] * (n + 1), [0.0] * (n + 1)
+    diag[0] = 1.0
+    for i in range(1, n):
+        r = i * h
+        lower[i] = 1 / h**2 - 1 / (2 * h * r)
+        diag[i] = -2 / h**2 - 1 / r**2
+        upper[i] = 1 / h**2 + 1 / (2 * h * r)
+        shear = pressure * r / 2 if pressure is not None else force / (2 * math.pi * r)
+        rhs[i] = shear / rigidity
+    if edge == "clamped":
+        diag[n] = 1.0
+    else:  # second-order one-sided derivative: (3φ_n − 4φ_{n−1} + φ_{n−2})/(2h) + ν·φ_n/a = 0
+        diag[n] = 3 / (2 * h) + nu / a
+        lower[n] = -4 / (2 * h)
+        extra = 1 / (2 * h)  # coefficient of φ_{n−2}; eliminated with row n−1
+        factor = extra / lower[n - 1]
+        lower[n] -= factor * diag[n - 1]
+        diag[n] -= factor * upper[n - 1]
+        rhs[n] -= factor * rhs[n - 1]
+    for i in range(1, n + 1):  # Thomas algorithm
+        m = lower[i] / diag[i - 1]
+        diag[i] -= m * upper[i - 1]
+        rhs[i] -= m * rhs[i - 1]
+    phi = [0.0] * (n + 1)
+    phi[n] = rhs[n] / diag[n]
+    for i in range(n - 1, -1, -1):
+        phi[i] = (rhs[i] - upper[i] * phi[i + 1]) / diag[i]
+    return -h * (sum(phi) - 0.5 * (phi[0] + phi[n]))
+
+
+@pytest.mark.parametrize("edge", ["clamped", "simply_supported"])
+@pytest.mark.parametrize("load", [{"pressure": 0.1}, {"force": 10000.0}])
+def test_circular_plate_agrees_with_numerical_integration(edge, load):
+    numeric = _plate_centre_deflection(edge, 500.0, 20.0, 200000.0, 0.3, **load)
+    inputs = {"pressure": "0.1 MPa"} if "pressure" in load else {"central_force": "10000 N"}
+    plate = _run(
+        "V-2311",
+        edge=edge,
+        plate_radius="500 mm",
+        thickness="20 mm",
+        elastic_modulus="200000 MPa",
+        poisson_ratio=0.3,
+        **inputs,
+    )
+    assert plate["maximum_deflection"] == pytest.approx(numeric, rel=2e-3)
+
+
+def test_flat_head_matches_simply_supported_plate_stress():
+    """With C = 0.3 the code thickness puts the simply supported plate stress at about S (ν = 0.3)."""
+    head = _run(
+        "V-2301",
+        design_pressure="1 MPa",
+        diameter="1000 mm",
+        attachment_factor=0.3,
+        allowable_stress="138 MPa",
+        joint_efficiency=1,
+        corrosion_allowance="0 mm",
+    )
+    plate = _run(
+        "V-2311",
+        edge="simply_supported",
+        plate_radius="500 mm",
+        thickness=f"{head['required_thickness']} mm",
+        elastic_modulus="200000 MPa",
+        poisson_ratio=0.3,
+        pressure="1 MPa",
+    )
+    assert plate["maximum_stress"] == pytest.approx(138.0 * 3 * 3.3 / 32 / 0.3, rel=1e-9)
+    assert plate["maximum_stress"] == pytest.approx(138.0, rel=0.04)
+
+
+@pytest.mark.parametrize(
+    ("component", "calc", "extra"),
+    [
+        ("cylinder", "V-2002", {}),
+        ("sphere", "V-2003", {}),
+        ("ellipsoidal_head", "V-2101", {}),
+        ("ellipsoidal_head", "V-2101", {"head_depth": "300 mm"}),
+        ("torispherical_head", "V-2102", {"crown_radius": "1000 mm", "knuckle_radius": "100 mm"}),
+        ("conical_shell", "V-2201", {"half_apex_angle": "25 deg"}),
+    ],
+)
+def test_component_rating_agrees_with_the_thickness_calculations(component, calc, extra):
+    """V-1309 returns the pressure that the thickness calculation reports for the same corroded wall."""
+    rating = _run(
+        "V-1309",
+        component=component,
+        inside_diameter="1000 mm",
+        nominal_thickness="12 mm",
+        allowable_stress="138 MPa",
+        joint_efficiency=0.85,
+        corrosion_allowance="1.5 mm",
+        **extra,
+    )
+    diameter = {} if calc == "V-2102" else {"inside_diameter": "1000 mm"}
+    design = _run(
+        calc,
+        **{**BASE, "joint_efficiency": 0.85, "corrosion_allowance": "1.5 mm", "design_pressure": "0.5 MPa"},
+        **diameter,
+        nominal_thickness="12 mm",
+        **extra,
+    )
+    assert rating["allowable_pressure"] == pytest.approx(design["maximum_allowable_pressure"], rel=1e-12)
+    new = _run(
+        "V-1310",
+        component=component,
+        inside_diameter="1000 mm",
+        nominal_thickness="12 mm",
+        allowable_stress="138 MPa",
+        joint_efficiency=0.85,
+        **extra,
+    )
+    assert new["allowable_pressure"] > rating["allowable_pressure"]
+
+
+def test_sphere_volume_and_mass_consistency():
+    sphere = _run("V-1014", inside_diameter="3000 mm", liquid_level="1000 mm")
+    back = _run("V-1014", inside_diameter="3000 mm", liquid_volume=f"{sphere['liquid_volume_result']} m**3")
+    assert back["liquid_level_result"] == pytest.approx(1000.0, abs=1e-3)
+    common = {"inside_diameter": "2000 mm", "thickness": "10 mm", "density": "7850 kg/m**3"}
+    hemi = _run("V-1015", component="hemispherical", **common)
+    tori = _run("V-1015", component="torispherical", **common, crown_radius="1000 mm", knuckle_radius="1000 mm")
+    assert tori["mass"] == pytest.approx(hemi["mass"], rel=1e-9)
+    flanged = _run("V-1015", component="hemispherical", **common, straight_flange="100 mm")
+    assert flanged["mass"] - hemi["mass"] == pytest.approx(math.pi * 2.010 * 0.1 * 0.010 * 7850, rel=1e-9)

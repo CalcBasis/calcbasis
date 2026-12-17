@@ -1,0 +1,107 @@
+calculation: mechanical/V-2311
+cases:
+  - id: V-2311-V1
+    title: Clamped plate under 0.1 MPa
+    kind: hand_calculation
+    source: >-
+      D = 200000 x 20³/(12 x 0.91) = 1.465201e8 N·mm. w = 0.1 x 500⁴/(64 D) = 0.6665039 mm (formula
+      p·R⁴/(64·D) as in the MIT notes of Wierzbicki, section 6.2). Edge stress 3 x 0.1 x 500²/(4 x 20²) =
+      46.875 MPa, centre stress 3 x 1.3 x 0.1 x 500²/(8 x 400) = 30.46875 MPa.
+    inputs:
+      edge: clamped
+      plate_radius: {value: 500, unit: mm}
+      thickness: {value: 20, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      poisson_ratio: {value: 0.3, unit: "1"}
+      pressure: {value: 0.1, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        maximum_deflection: {value: 0.6665039, unit: mm, rel_tol: 1.0e-5}
+        edge_stress: {value: 46.875, unit: MPa, rel_tol: 1.0e-5}
+        center_stress: {value: 30.46875, unit: MPa, rel_tol: 1.0e-5}
+        maximum_stress: {value: 46.875, unit: MPa, rel_tol: 1.0e-5}
+        flexural_rigidity: {value: 146520100.0, unit: N*mm, rel_tol: 1.0e-5}
+  - id: V-2311-V2
+    title: Simply supported plate under 0.1 MPa
+    kind: hand_calculation
+    source: >-
+      The deflection is (5 + ν)/(1 + ν) = 4.076923 times the clamped one, 2.717285 mm (same notes). Centre
+      stress 3 x 3.3 x 0.1 x 500²/(8 x 400) = 77.34375 MPa.
+    inputs:
+      edge: simply_supported
+      plate_radius: {value: 500, unit: mm}
+      thickness: {value: 20, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      poisson_ratio: {value: 0.3, unit: "1"}
+      pressure: {value: 0.1, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        maximum_deflection: {value: 2.717285, unit: mm, rel_tol: 1.0e-5}
+        center_stress: {value: 77.34375, unit: MPa, rel_tol: 1.0e-5}
+        maximum_stress: {value: 77.34375, unit: MPa, rel_tol: 1.0e-5}
+  - id: V-2311-V3
+    title: Clamped plate under a central force of 10 kN
+    kind: hand_calculation
+    source: >-
+      w = 10000 x 500²/(16·π·D) = 2.5e9/7.364905e9 = 0.3394477 mm. Edge stress 3 x 10000/(2·π·400) = 11.93662
+      MPa. No centre stress is returned for a point force.
+    inputs:
+      edge: clamped
+      plate_radius: {value: 500, unit: mm}
+      thickness: {value: 20, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      poisson_ratio: {value: 0.3, unit: "1"}
+      central_force: {value: 10000, unit: N}
+    expect:
+      warnings: [stress_under_force]
+      results:
+        maximum_deflection: {value: 0.3394477, unit: mm, rel_tol: 1.0e-5}
+        edge_stress: {value: 11.93662, unit: MPa, rel_tol: 1.0e-5}
+  - id: V-2311-V4
+    title: Simply supported plate under a central force
+    kind: hand_calculation
+    source: >-
+      (3 + ν)/(1 + ν) = 2.538462 times the clamped deflection, 0.8616748 mm.
+    inputs:
+      edge: simply_supported
+      plate_radius: {value: 500, unit: mm}
+      thickness: {value: 20, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      poisson_ratio: {value: 0.3, unit: "1"}
+      central_force: {value: 10000, unit: N}
+    expect:
+      warnings: [stress_under_force]
+      results:
+        maximum_deflection: {value: 0.8616748, unit: mm, rel_tol: 1.0e-5}
+  - id: V-2311-B1
+    title: Deflection beyond the small-deflection range
+    kind: boundary
+    source: >-
+      At 1 MPa the linear deflection is 27.17285 mm, 1.36 times the thickness; the result is returned with a
+      warning that membrane action is not included.
+    inputs:
+      edge: simply_supported
+      plate_radius: {value: 500, unit: mm}
+      thickness: {value: 20, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      poisson_ratio: {value: 0.3, unit: "1"}
+      pressure: {value: 1, unit: MPa}
+    expect:
+      warnings: [large_deflection]
+      results:
+        maximum_deflection: {value: 27.17285, unit: mm, rel_tol: 1.0e-5}
+        deflection_ratio: {value: 1.358643, unit: "1", rel_tol: 1.0e-5}
+  - id: V-2311-R1
+    title: No load given
+    kind: reject
+    source: >-
+      One of pressure and central force is needed.
+    inputs:
+      edge: clamped
+      plate_radius: {value: 500, unit: mm}
+      thickness: {value: 20, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      poisson_ratio: {value: 0.3, unit: "1"}
+    expect_error: missing_input

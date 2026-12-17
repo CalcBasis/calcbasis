@@ -1,0 +1,101 @@
+calculation: mechanical/V-1310
+cases:
+  - id: V-1310-V1
+    title: Cylinder, new and cold
+    kind: hand_calculation
+    source: >-
+      P_a = 138 x 10/(500 + 6) = 2.727273 MPa, against 2.178374 MPa for the same shell 2 mm corroded
+      (mechanical/V-1309).
+    inputs:
+      component: cylinder
+      inside_diameter: {value: 1000, unit: mm}
+      nominal_thickness: {value: 10, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        allowable_pressure: {value: 2.727273, unit: MPa, rel_tol: 1.0e-5}
+  - id: V-1310-V2
+    title: Torispherical head, new and cold
+    kind: hand_calculation
+    source: >-
+      M = (3 + √10)/4 = 1.540569. P_a = 2 x 138 x 10/(1000 x 1.540569 + 2) = 1.789223 MPa.
+    inputs:
+      component: torispherical_head
+      inside_diameter: {value: 1000, unit: mm}
+      nominal_thickness: {value: 10, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      crown_radius: {value: 1000, unit: mm}
+      knuckle_radius: {value: 100, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        allowable_pressure: {value: 1.789223, unit: MPa, rel_tol: 1.0e-5}
+        shape_factor: {value: 1.540569, unit: "1", rel_tol: 1.0e-5}
+  - id: V-1310-V3
+    title: Conical shell, 30°
+    kind: hand_calculation
+    source: >-
+      cos 30° = 0.866025. P_a = 2 x 138 x 10 x 0.866025/(1000 + 12 x 0.866025) = 2390.230/1010.392 = 2.365646
+      MPa.
+    inputs:
+      component: conical_shell
+      inside_diameter: {value: 1000, unit: mm}
+      nominal_thickness: {value: 10, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      half_apex_angle: {value: 30, unit: deg}
+    expect:
+      warnings: [junction_not_checked]
+      results:
+        allowable_pressure: {value: 2.365646, unit: MPa, rel_tol: 1.0e-5}
+  - id: V-1310-P1
+    title: Hemispherical head, agrees with the published thickness formula
+    kind: published
+    source: >-
+      University of Washington ME 356 summary of the ASME VIII-1 rules, Table 9.3 (read 2026-12-16), gives the
+      spherical shell and hemispherical head as t = P·R/(2·S·E − 0.2·P). Solved for pressure with t = 10 mm
+      and R = 500 mm, P = 2 x 138 x 10/(500 + 2) = 5.498008 MPa; putting that pressure back gives 5.498008 x
+      500/(276 − 1.099602) = 10.000 mm.
+    inputs:
+      component: sphere
+      inside_diameter: {value: 1000, unit: mm}
+      nominal_thickness: {value: 10, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        allowable_pressure: {value: 5.498008, unit: MPa, rel_tol: 1.0e-5}
+  - id: V-1310-B1
+    title: Knuckle at the 6 % limit and below
+    kind: boundary
+    source: >-
+      A knuckle of 50 mm on a 1000 mm crown is 5 %, below the 6 % the code allows, and gives a warning. M = (3
+      + √20)/4 = 1.868034, P_a = 2760/(1868.034 + 2) = 1.475909 MPa.
+    inputs:
+      component: torispherical_head
+      inside_diameter: {value: 1000, unit: mm}
+      nominal_thickness: {value: 10, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      crown_radius: {value: 1000, unit: mm}
+      knuckle_radius: {value: 50, unit: mm}
+    expect:
+      warnings: [small_knuckle]
+      results:
+        allowable_pressure: {value: 1.475909, unit: MPa, rel_tol: 1.0e-5}
+  - id: V-1310-R1
+    title: Torispherical head without its radii
+    kind: reject
+    source: >-
+      The crown and knuckle radii have no default.
+    inputs:
+      component: torispherical_head
+      inside_diameter: {value: 1000, unit: mm}
+      nominal_thickness: {value: 10, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+    expect_error: missing_input
