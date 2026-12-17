@@ -8,19 +8,27 @@ STEEL_GROUPS = {
     "steel-sections": {
         "name": "Steel materials and section properties",
         "name_zh": "钢材与截面性质",
-        "description": "Material constants of structural steel by design code, and the geometric properties "
-        "of welded and hollow sections that member checks start from.",
+        "description": "Material constants of structural steel by design code, the geometric properties of "
+        "welded and hollow sections, and the width-to-thickness limits that classify a section.",
     },
     "steel-columns": {
         "name": "Steel members in tension and compression",
         "name_zh": "钢结构轴心受力构件",
-        "description": "Effective lengths and the column buckling checks of AISC 360, EN 1993-1-1 and "
-        "GB 50017 for steel members in axial compression.",
+        "description": "Tension strength, cross-section compression resistance, effective lengths and the "
+        "column buckling checks of AISC 360, EN 1993-1-1 and GB 50017 for axially loaded steel members.",
+    },
+    "steel-beams": {
+        "name": "Steel beams: bending and lateral-torsional buckling",
+        "name_zh": "钢结构受弯构件",
+        "description": "Flexural strength of steel beams with lateral-torsional buckling, and the moment "
+        "gradient factors that go with it.",
     },
 }
 
 STEEL_SYMBOLS = {
     "λ̄": r"\bar{\lambda}",
+    "h/t_w": r"h/t_w",
+    "c/t": r"c/t",
 }
 
 STEEL = {
@@ -87,6 +95,97 @@ STEEL = {
             r"W_t = 2\,A_m\,t_{min}",
         ],
     },
+    "mechanical/G-1203": {
+        "group": "steel-sections",
+        "slug": "g-1203-circular-hollow-section-properties",
+        "featured_case": "G-1203-P1",
+        "guidance": (
+            "Use this for a round tube used as a column, brace or beam. Give the outside diameter and wall "
+            "thickness. It returns the area, mass, second moment, elastic and plastic moduli, radius of "
+            "gyration and torsion properties, plus the outside surface per metre and D/t for section "
+            "classification. The formulas are exact, so it also serves for thick-walled tubes and bars with a "
+            "bore. For pressure piping, with schedules and contents, use the pipe section calculation P-105."
+        ),
+        "formulas_latex": [
+            r"d = D - 2\,t",
+            r"A = \frac{\pi\,(D^2 - d^2)}{4}",
+            r"I = \frac{\pi\,(D^4 - d^4)}{64}",
+            r"W = \frac{I}{D/2}",
+            r"W_{pl} = \frac{D^3 - d^3}{6}",
+            r"i = \sqrt{\frac{I}{A}}",
+            r"I_t = 2\,I \qquad W_t = 2\,W",
+            r"A_L = \pi\,D",
+        ],
+    },
+    "mechanical/G-1401": {
+        "group": "steel-sections",
+        "slug": "g-1401-aisc-slender-element-limit",
+        "guidance": (
+            "Use this before an AISC 360 column check to see whether a flange, web, leg or wall is slender in "
+            "compression. Pick the element type, give its width-to-thickness ratio as the table defines it and "
+            "the yield stress. If every element is at or below its limit the member has no slender elements "
+            "and section E3 applies directly; if any is above, the strength must be reduced by section E7. "
+            "For a built-up flange also give h/t_w of the web. Flexure has its own limits and is not covered."
+        ),
+        "formulas_latex": [
+            r"\lambda_r = C\,\sqrt{\frac{E}{F_y}}, \qquad C \text{ by element type}",
+            r"\text{built-up flange: } \lambda_r = 0.64\,\sqrt{\frac{k_c E}{F_y}}, \qquad k_c = \frac{4}{\sqrt{h/t_w}},\ 0.35 \le k_c \le 0.76",
+            r"\text{round HSS: } \lambda_r = 0.11\,\frac{E}{F_y}",
+            r"\text{slender when } \lambda > \lambda_r",
+        ],
+    },
+    "mechanical/G-1403": {
+        "group": "steel-sections",
+        "slug": "g-1403-en-section-classification",
+        "guidance": (
+            "Use this to classify a part of a steel cross-section to Eurocode 3. Pick the kind of part, give "
+            "c/t (or d/t for a tube) and the yield strength. Run it for the flange and for the web; the section "
+            "takes the worse class. Class 1 and 2 sections may use the plastic resistance, class 3 the elastic "
+            "resistance, and class 4 needs effective widths. Webs under combined bending and compression and "
+            "angles have other limits that this calculation does not cover."
+        ),
+        "formulas_latex": [
+            r"\varepsilon = \sqrt{\frac{235}{f_y}}",
+            r"\text{internal part, compression: } c/t \le 33\,\varepsilon,\ 38\,\varepsilon,\ 42\,\varepsilon",
+            r"\text{internal part, bending: } c/t \le 72\,\varepsilon,\ 83\,\varepsilon,\ 124\,\varepsilon",
+            r"\text{outstand flange, compression: } c/t \le 9\,\varepsilon,\ 10\,\varepsilon,\ 14\,\varepsilon",
+            r"\text{tube: } d/t \le 50\,\varepsilon^2,\ 70\,\varepsilon^2,\ 90\,\varepsilon^2",
+        ],
+    },
+    "mechanical/G-2002": {
+        "group": "steel-columns",
+        "slug": "g-2002-en-tension-resistance",
+        "guidance": (
+            "Use this for a steel tie, hanger or brace in tension to Eurocode 3. Give the gross area and yield "
+            "strength; for a bolted member also give the net area at the holes and the ultimate strength. It "
+            "returns the yield resistance of the gross section, the fracture resistance of the net section and "
+            "the smaller of the two, and warns when the net section governs. An angle connected by one leg "
+            "needs the reduced net-section rule of EN 1993-1-8 instead."
+        ),
+        "formulas_latex": [
+            r"N_{pl,Rd} = \frac{A\,f_y}{\gamma_{M0}}",
+            r"N_{u,Rd} = \frac{0.9\,A_{net}\,f_u}{\gamma_{M2}}",
+            r"N_{t,Rd} = \min\left(N_{pl,Rd},\ N_{u,Rd}\right)",
+        ],
+    },
+    "mechanical/G-2003": {
+        "group": "steel-columns",
+        "slug": "g-2003-gb-tension-strength",
+        "featured_case": "G-2003-V2",
+        "guidance": (
+            "Use this for a steel member in axial tension to GB 50017-2017. Give the gross area and the design "
+            "strength f; for a member with holes also give the net area and the tensile strength f_u. For a "
+            "friction-type high-strength bolted joint add the number of bolts on one side and the number in "
+            "the first row, and the net-section force is reduced for the load already passed by friction. It "
+            "returns the yielding and fracture capacities and the governing one."
+        ),
+        "formulas_latex": [
+            r"\sigma = \frac{N}{A} \le f",
+            r"\sigma_n = \frac{N}{A_n} \le 0.7\,f_u",
+            r"\sigma_n = \left(1 - 0.5\,\frac{n_1}{n}\right)\frac{N}{A_n} \le 0.7\,f_u",
+            r"N_{max} = \min\left(A\,f,\ \frac{0.7\,f_u\,A_n}{1 - 0.5\,n_1/n}\right)",
+        ],
+    },
     "mechanical/G-2101": {
         "group": "steel-columns",
         "slug": "g-2101-aisc-column-buckling",
@@ -106,6 +205,20 @@ STEEL = {
             r"F_{cr} = 0.877\,F_e \quad \text{otherwise}",
             r"P_n = F_{cr}\,A_g",
             r"\text{LRFD: } \phi_c P_n,\ \phi_c = 0.90 \qquad \text{ASD: } P_n/\Omega_c,\ \Omega_c = 1.67",
+        ],
+    },
+    "mechanical/G-2201": {
+        "group": "steel-columns",
+        "slug": "g-2201-en-compression-resistance",
+        "guidance": (
+            "Use this for the squash load of a steel cross-section to Eurocode 3: the area times the yield "
+            "strength, or the effective area for a class 4 section. It is the upper bound of what a column can "
+            "carry and the value used in interaction checks. A member of any real length must also pass the "
+            "buckling check (G-2202), which usually gives the smaller resistance."
+        ),
+        "formulas_latex": [
+            r"N_{c,Rd} = \frac{A\,f_y}{\gamma_{M0}} \quad \text{(classes 1, 2 and 3)}",
+            r"N_{c,Rd} = \frac{A_{eff}\,f_y}{\gamma_{M0}} \quad \text{(class 4)}",
         ],
     },
     "mechanical/G-2202": {
@@ -166,6 +279,43 @@ STEEL = {
             r"K = \text{tabulated value for the end conditions}",
             r"L_e = K\,L",
             r"P_e = \frac{\pi^2 E I}{(K L)^2}",
+        ],
+    },
+    "mechanical/G-3001": {
+        "group": "steel-beams",
+        "slug": "g-3001-aisc-beam-flexural-strength",
+        "featured_case": "G-3001-V1",
+        "guidance": (
+            "Use this for the bending strength of a rolled W shape or other compact doubly symmetric I beam to "
+            "AISC 360. Take Z_x, S_x, r_y, r_ts, J and h_o from the shape tables, give the unbraced length of "
+            "the compression flange and whether the loads are LRFD or ASD. It returns L_p, L_r and the strength "
+            "for yielding or lateral-torsional buckling. C_b defaults to 1.0, which is safe; get a larger value "
+            "from G-3013 when the moment varies along the unbraced length. Check that flange and web are "
+            "compact first; channels and noncompact shapes follow other sections."
+        ),
+        "formulas_latex": [
+            r"M_p = F_y\,Z_x",
+            r"L_p = 1.76\,r_y\sqrt{\frac{E}{F_y}}",
+            r"L_r = 1.95\,r_{ts}\,\frac{E}{0.7 F_y}\sqrt{\frac{J}{S_x h_o} + \sqrt{\left(\frac{J}{S_x h_o}\right)^2 + 6.76\left(\frac{0.7 F_y}{E}\right)^2}}",
+            r"L_b \le L_p: \quad M_n = M_p",
+            r"L_p < L_b \le L_r: \quad M_n = C_b\left[M_p - (M_p - 0.7 F_y S_x)\,\frac{L_b - L_p}{L_r - L_p}\right] \le M_p",
+            r"L_b > L_r: \quad F_{cr} = \frac{C_b\,\pi^2 E}{(L_b/r_{ts})^2}\sqrt{1 + 0.078\,\frac{J}{S_x h_o}\left(\frac{L_b}{r_{ts}}\right)^2}, \quad M_n = F_{cr}\,S_x \le M_p",
+            r"\text{LRFD: } \phi_b M_n,\ \phi_b = 0.90 \qquad \text{ASD: } M_n/\Omega_b,\ \Omega_b = 1.67",
+        ],
+    },
+    "mechanical/G-3013": {
+        "group": "steel-beams",
+        "slug": "g-3013-aisc-cb-factor",
+        "featured_case": "G-3013-P1",
+        "guidance": (
+            "Use this to get C_b for an AISC 360 beam check. Take the unbraced segment between two brace "
+            "points, read the bending moment at its quarter point, centre and three-quarter point, and give "
+            "those with the largest moment anywhere in the segment. Signs do not matter. The result is 1.0 for "
+            "uniform moment, about 1.14 for a uniformly loaded span braced only at its ends, and 1.67 for a "
+            "moment at one end only. Feed it into the flexural strength calculation G-3001."
+        ),
+        "formulas_latex": [
+            r"C_b = \frac{12.5\,M_{max}}{2.5\,M_{max} + 3\,M_A + 4\,M_B + 3\,M_C}",
         ],
     },
 }

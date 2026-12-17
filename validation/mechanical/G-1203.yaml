@@ -1,0 +1,68 @@
+calculation: mechanical/G-1203
+cases:
+  - id: G-1203-P1
+    title: Circular hollow section 219.1 x 8
+    kind: published
+    source: >-
+      Section tables to EN 10210-2 for CHS 219.1 x 8.0: A = 53.1 cm², I = 2960 cm⁴, W_el = 270 cm³,
+      W_pl = 357 cm³, i = 7.47 cm, I_t = 5919 cm⁴, mass 41.6 kg/m. Tabulated values quoted from memory, not
+      re-read from the tables.
+    inputs:
+      outside_diameter: {value: 219.1, unit: mm}
+      wall_thickness: {value: 8, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        area: {value: 53.1, unit: cm**2, rel_tol: 2.0e-3}
+        mass_per_length: {value: 41.6, unit: kg/m, rel_tol: 2.0e-3}
+        moment_of_inertia: {value: 2960, unit: cm**4, rel_tol: 1.0e-3}
+        elastic_modulus: {value: 270, unit: cm**3, rel_tol: 2.0e-3}
+        plastic_modulus: {value: 357, unit: cm**3, rel_tol: 2.0e-3}
+        radius_of_gyration: {value: 7.47, unit: cm, rel_tol: 1.0e-3}
+        torsion_constant: {value: 5919, unit: cm**4, rel_tol: 1.0e-3}
+  - id: G-1203-V1
+    title: Tube 100 x 10
+    kind: hand_calculation
+    source: >-
+      D = 100, d = 80 mm. A = π(100² - 80²)/4 = 900π = 2827.4 mm². I = π(100⁴ - 80⁴)/64 = π x 59,040,000/64
+      = 2,898,119 mm⁴. W = I/50 = 57,962 mm³. W_pl = (100³ - 80³)/6 = 488,000/6 = 81,333 mm³.
+      i = sqrt(I/A) = sqrt(1025) = 32.016 mm (for a ring, i² = (D² + d²)/16). I_t = 2 I = 5,796,238 mm⁴.
+      Mass = 2827.4 x 0.00785 = 22.195 kg/m. Surface = π x 0.1 = 0.31416 m²/m. D/t = 10.
+    inputs:
+      outside_diameter: {value: 100, unit: mm}
+      wall_thickness: {value: 10, unit: mm}
+    expect:
+      results:
+        area: {value: 2827.4, unit: mm**2, rel_tol: 1.0e-4}
+        moment_of_inertia: {value: 2898119, unit: mm**4, rel_tol: 1.0e-6}
+        elastic_modulus: {value: 57962, unit: mm**3, rel_tol: 1.0e-5}
+        plastic_modulus: {value: 81333, unit: mm**3, rel_tol: 1.0e-5}
+        radius_of_gyration: {value: 32.016, unit: mm, rel_tol: 1.0e-4}
+        torsion_constant: {value: 5796238, unit: mm**4, rel_tol: 1.0e-6}
+        torsion_modulus: {value: 115925, unit: mm**3, rel_tol: 1.0e-5}
+        mass_per_length: {value: 22.195, unit: kg/m, rel_tol: 1.0e-4}
+        surface_area_per_length: {value: 0.31416, unit: m**2/m, rel_tol: 1.0e-4}
+        diameter_to_thickness: {value: 10, unit: "1", rel_tol: 1.0e-9}
+  - id: G-1203-B1
+    title: Very thin wall, where the ring formulas approach the thin-wall ones
+    kind: boundary
+    source: >-
+      D = 1000, t = 2 mm; mean radius r = 499 mm. Thin-wall values: A = 2π r t = 6270.62 mm²;
+      I = π r³ t = 7.80695 x 10⁸ mm⁴; W_pl = 4 r² t = 1,992,008 mm³. The exact ring values agree within
+      0.001 %.
+    inputs:
+      outside_diameter: {value: 1000, unit: mm}
+      wall_thickness: {value: 2, unit: mm}
+    expect:
+      results:
+        area: {value: 6270.62, unit: mm**2, rel_tol: 1.0e-5}
+        moment_of_inertia: {value: 780695000, unit: mm**4, rel_tol: 2.0e-5}
+        plastic_modulus: {value: 1992008, unit: mm**3, rel_tol: 1.0e-5}
+  - id: G-1203-R1
+    title: Wall as thick as the radius
+    kind: reject
+    source: "A 50 mm wall on a 100 mm outside diameter leaves no bore."
+    inputs:
+      outside_diameter: {value: 100, unit: mm}
+      wall_thickness: {value: 50, unit: mm}
+    expect_error: out_of_scope

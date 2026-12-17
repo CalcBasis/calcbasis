@@ -111,3 +111,86 @@ def test_material_constants_match_the_defaults_of_the_column_checks():
         described = api.describe_calculation(f"mechanical/{calc}")
         default = next(p for p in described["inputs"] if p["name"] == "elastic_modulus")["default"]
         assert default["value"] == pytest.approx(modulus, rel=1e-6)
+
+
+W18X50 = {
+    "yield_strength": "50 ksi",
+    "plastic_modulus": "101 in**3",
+    "elastic_section_modulus": "88.9 in**3",
+    "radius_of_gyration_y": "1.65 in",
+    "rts": "1.98 in",
+    "torsion_constant": "1.24 in**4",
+    "flange_centre_distance": "17.4 in",
+    "design_basis": "LRFD",
+}
+
+
+def test_beam_strength_falls_with_unbraced_length_and_is_continuous_at_lp_and_lr():
+    base = _run("G-3001", unbraced_length="0 mm", **W18X50)
+    lp, lr = base["limiting_length_lp"], base["limiting_length_lr"]
+    previous = base["nominal_strength"]
+    for length in range(500, 12001, 500):
+        strength = _run("G-3001", unbraced_length=f"{length} mm", **W18X50)["nominal_strength"]
+        assert strength <= previous + 1e-9
+        previous = strength
+    for point in (lp, lr):
+        below = _run("G-3001", unbraced_length=f"{point - 0.01} mm", **W18X50)["nominal_strength"]
+        above = _run("G-3001", unbraced_length=f"{point + 0.01} mm", **W18X50)["nominal_strength"]
+        # The rounded coefficients of F2 (1.95, 0.078, 6.76) leave a step of about 0.1 % at L_r.
+        assert above == pytest.approx(below, rel=2e-3)
+
+
+def test_cb_raises_buckling_strength_but_never_above_the_plastic_moment():
+    plain = _run("G-3001", unbraced_length="20 ft", **W18X50)
+    cb = _run(
+        "G-3013", moment_max="100 kN*m", moment_quarter="75 kN*m", moment_centre="100 kN*m",
+        moment_three_quarter="75 kN*m",
+    )["cb"]  # fmt: skip
+    raised = _run("G-3001", unbraced_length="20 ft", cb=cb, **W18X50)
+    assert raised["nominal_strength"] == pytest.approx(cb * plain["nominal_strength"])
+    capped = _run("G-3001", unbraced_length="20 ft", cb=4.0, **W18X50)
+    assert capped["nominal_strength"] == pytest.approx(capped["plastic_moment"])
+
+
+def test_tube_matches_a_square_box_rounded_into_a_circle():
+    tube = _run("G-1203", outside_diameter="200 mm", wall_thickness="8 mm")
+    box = _run(
+        "G-1202", depth="200 mm", width="200 mm", flange_thickness="8 mm", outer_corner_radius="100 mm",
+        inner_corner_radius="92 mm",
+    )  # fmt: skip
+    for tube_key, box_key in (
+        ("area", "area"),
+        ("moment_of_inertia", "moment_of_inertia_x"),
+        ("plastic_modulus", "plastic_modulus_x"),
+    ):
+        assert box[box_key] == pytest.approx(tube[tube_key], rel=1e-9)
+    assert box["torsion_constant"] == pytest.approx(tube["torsion_constant"], rel=2e-3)
+
+
+def test_section_class_gets_worse_with_slenderness_and_with_stronger_steel():
+    classes = [_run("G-1403", part="internal_compression", width_to_thickness=r, yield_strength="235 MPa")
+               ["section_class"] for r in (20, 33, 36, 40, 45)]  # fmt: skip
+    assert classes == [1, 1, 2, 3, 4]
+    mild = _run("G-1403", part="outstand_compression", width_to_thickness=9, yield_strength="235 MPa")
+    strong = _run("G-1403", part="outstand_compression", width_to_thickness=9, yield_strength="460 MPa")
+    assert mild["section_class"] == 1 and strong["section_class"] == 3
+
+
+def test_tension_checks_of_the_two_codes_on_the_same_member():
+    euro = _run("G-2002", area="2000 mm**2", yield_strength="235 MPa", net_area="1700 mm**2",
+                ultimate_strength="360 MPa")  # fmt: skip
+    china = _run("G-2003", area="2000 mm**2", design_strength="215 MPa", net_area="1700 mm**2",
+                 ultimate_strength="370 MPa")  # fmt: skip
+    assert euro["tension_resistance"] == min(euro["plastic_resistance"], euro["ultimate_resistance"])
+    assert china["capacity"] == min(china["gross_capacity"], china["net_capacity"])
+    assert 0.8 < china["capacity"] / euro["tension_resistance"] < 1.2
+
+
+def test_squash_load_bounds_the_buckling_resistance():
+    squash = _run("G-2201", area="6000 mm**2", yield_strength="355 MPa")["compression_resistance"]
+    for length in (500, 2000, 6000):
+        buckling = _run(
+            "G-2202", yield_strength="355 MPa", buckling_length=f"{length} mm", radius_of_gyration="60 mm",
+            area="6000 mm**2", buckling_curve="b",
+        )["buckling_resistance"]  # fmt: skip
+        assert buckling <= squash + 1e-9

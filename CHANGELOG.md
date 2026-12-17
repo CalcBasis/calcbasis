@@ -14,6 +14,17 @@ Every change to a calculation is recorded here and in the `changes` list of its 
 
 A calculation's version changes whenever a result or the accepted input range can change. CI compares a fingerprint of each calculation's inputs, outputs, formulas and code with `catalog.lock.json` and fails if it changed without a new version and an entry here.
 
+## 2026-12-17
+
+- `mechanical/G-1203` 1.0.0 · added · First release.
+- `mechanical/G-1401` 1.0.0 · added · First release.
+- `mechanical/G-1403` 1.0.0 · added · First release.
+- `mechanical/G-2002` 1.0.0 · added · First release.
+- `mechanical/G-2003` 1.0.0 · added · First release.
+- `mechanical/G-2201` 1.0.0 · added · First release.
+- `mechanical/G-3001` 1.0.0 · added · First release.
+- `mechanical/G-3013` 1.0.0 · added · First release.
+
 ## 2026-12-16
 
 - **Engine** · A refused run_calculation call now reports every problem with the inputs at once (unknown names, wrong types or units, missing required inputs) in details.problems, instead of the first only. search_calculations can page with offset and next_offset, reports strong_matches (matches in the id, the name, a keyword or a standard) next to total_matches, and finds standards by the organisation alone (VDI, ASME). Reason: A test of the hosted service: groups of more than 50 calculations could not be listed, a search for VDI found nothing, and a wrong type hid a missing input.

@@ -1,0 +1,88 @@
+calculation: mechanical/G-1401
+cases:
+  - id: G-1401-P1
+    title: Flange of a rolled W shape in 50 ksi steel
+    kind: published
+    source: >-
+      For F_y = 50 ksi the limits of AISC 360 table B4.1a are the well-known 0.56 sqrt(29,000/50) = 13.5 for
+      flanges of rolled I shapes and 1.49 sqrt(29,000/50) = 35.9 for webs, as printed in the AISC Design
+      Examples for compression members. Quoted from memory, not re-read. A flange with b/t = 9 is nonslender:
+      9/13.49 = 0.667.
+    inputs:
+      element: rolled_flange
+      width_to_thickness: 9
+      yield_strength: {value: 50, unit: ksi}
+    expect:
+      no_warnings: true
+      results:
+        limit: {value: 13.5, unit: "1", rel_tol: 2.0e-3}
+        ratio_to_limit: {value: 0.667, unit: "1", rel_tol: 2.0e-3}
+        slender: {value: 0, unit: "1", abs_tol: 1.0e-9}
+  - id: G-1401-P2
+    title: Web of a W shape in 50 ksi steel
+    kind: published
+    source: "Same source: 1.49 sqrt(29,000/50) = 35.9. A web with h/t_w = 40 is slender."
+    inputs:
+      element: i_web
+      width_to_thickness: 40
+      yield_strength: {value: 50, unit: ksi}
+    expect:
+      warnings: [slender_element]
+      results:
+        limit: {value: 35.9, unit: "1", rel_tol: 1.0e-3}
+        slender: {value: 1, unit: "1", abs_tol: 1.0e-9}
+  - id: G-1401-V1
+    title: Built-up flange with a slender web
+    kind: hand_calculation
+    source: >-
+      h/t_w = 100: k_c = 4/sqrt(100) = 0.40, inside 0.35 to 0.76. λ_r = 0.64 x sqrt(0.40 x 29,000/50)
+      = 0.64 x 15.232 = 9.748. A flange with b/t = 12 is slender: 12/9.748 = 1.231.
+    inputs:
+      element: built_up_flange
+      width_to_thickness: 12
+      yield_strength: {value: 50, unit: ksi}
+      web_slenderness: 100
+    expect:
+      warnings: [slender_element]
+      results:
+        kc: {value: 0.40, unit: "1", rel_tol: 1.0e-9}
+        limit: {value: 9.748, unit: "1", rel_tol: 1.0e-4}
+        ratio_to_limit: {value: 1.231, unit: "1", rel_tol: 1.0e-3}
+  - id: G-1401-V2
+    title: Round HSS and rectangular HSS wall
+    kind: hand_calculation
+    source: >-
+      Round HSS in ASTM A500 grade B, F_y = 42 ksi: λ_r = 0.11 x 29,000/42 = 75.95. D/t = 40 is nonslender,
+      40/75.95 = 0.5266.
+    inputs:
+      element: round_hss
+      width_to_thickness: 40
+      yield_strength: {value: 42, unit: ksi}
+    expect:
+      results:
+        limit: {value: 75.95, unit: "1", rel_tol: 1.0e-4}
+        ratio_to_limit: {value: 0.5266, unit: "1", rel_tol: 1.0e-3}
+  - id: G-1401-B1
+    title: Built-up flange with a stocky web, where k_c is capped
+    kind: boundary
+    source: >-
+      h/t_w = 20 gives 4/sqrt(20) = 0.894, above the cap, so k_c = 0.76 and λ_r = 0.64 x sqrt(0.76 x 29,000/50)
+      = 13.44. With h/t_w = 200 the floor 0.35 would apply instead (4/sqrt(200) = 0.283).
+    inputs:
+      element: built_up_flange
+      width_to_thickness: 13.44
+      yield_strength: {value: 50, unit: ksi}
+      web_slenderness: 20
+    expect:
+      results:
+        kc: {value: 0.76, unit: "1", rel_tol: 1.0e-9}
+        limit: {value: 13.44, unit: "1", rel_tol: 1.0e-3}
+  - id: G-1401-R1
+    title: Built-up flange without the web slenderness
+    kind: reject
+    source: "k_c of a built-up flange depends on h/t_w of the web."
+    inputs:
+      element: built_up_flange
+      width_to_thickness: 12
+      yield_strength: {value: 50, unit: ksi}
+    expect_error: missing_input
