@@ -1,0 +1,153 @@
+calculation: mechanical/G-4201
+cases:
+- id: G-4201-V1
+  title: I section in Q235, compression with strong-axis bending
+  kind: hand_calculation
+  source: 500,000/8000 = 62.5 MPa; 150e6/(1.05 x 1,100,000) = 129.9 MPa; total 192.4 MPa; 192.4/215 = 0.895.
+  inputs:
+    axial_force:
+      value: 500
+      unit: kN
+    net_area:
+      value: 8000
+      unit: mm**2
+    moment_x:
+      value: 150
+      unit: kN*m
+    net_section_modulus_x:
+      value: 1100000
+      unit: mm**3
+    design_strength:
+      value: 215
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.894745
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress:
+        value: 192.37
+        unit: MPa
+        rel_tol: 1.0e-05
+      axial_stress:
+        value: 62.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress_x:
+        value: 129.87
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-4201-V2
+  title: The same with weak-axis bending added
+  kind: hand_calculation
+  source: '10e6/(1.2 x 150,000) = 55.6 MPa more: 247.9 MPa; 247.9/215 = 1.153, which fails.'
+  inputs:
+    axial_force:
+      value: 500
+      unit: kN
+    net_area:
+      value: 8000
+      unit: mm**2
+    moment_x:
+      value: 150
+      unit: kN*m
+    net_section_modulus_x:
+      value: 1100000
+      unit: mm**3
+    design_strength:
+      value: 215
+      unit: MPa
+    moment_y:
+      value: 10
+      unit: kN*m
+    net_section_modulus_y:
+      value: 150000
+      unit: mm**3
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      utilization:
+        value: 1.15314
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress:
+        value: 247.926
+        unit: MPa
+        rel_tol: 1.0e-05
+      axial_stress:
+        value: 62.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress_x:
+        value: 129.87
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress_y:
+        value: 55.5556
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-4201-B1
+  title: 'No bending: the axial check alone'
+  kind: boundary
+  source: 'With M_x = 0 the check is N/A_n: 62.5/215 = 0.291.'
+  inputs:
+    axial_force:
+      value: 500
+      unit: kN
+    net_area:
+      value: 8000
+      unit: mm**2
+    moment_x:
+      value: 0
+      unit: kN*m
+    net_section_modulus_x:
+      value: 1100000
+      unit: mm**3
+    design_strength:
+      value: 215
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.290698
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress:
+        value: 62.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      axial_stress:
+        value: 62.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress_x:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+- id: G-4201-R1
+  title: Weak-axis moment without its section modulus
+  kind: reject
+  inputs:
+    axial_force:
+      value: 500
+      unit: kN
+    net_area:
+      value: 8000
+      unit: mm**2
+    moment_x:
+      value: 150
+      unit: kN*m
+    net_section_modulus_x:
+      value: 1100000
+      unit: mm**3
+    design_strength:
+      value: 215
+      unit: MPa
+    moment_y:
+      value: 10
+      unit: kN*m
+  expect_error: missing_input

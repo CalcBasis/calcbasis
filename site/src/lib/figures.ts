@@ -53,6 +53,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: {},
     caption: 'Between lateral supports the compression flange can bow sideways while the section twists. The slenderness λ_y is the distance between those supports over the weak-axis radius of gyration.',
   },
+  'mechanical/G-3401': {
+    figure: 'i-section', title: 'I shape with the web in shear',
+    labels: { h: 'd', tw: 't_w' },
+    caption: 'The web carries the shear. Its area is taken as the overall depth times the web thickness, and h is the clear web depth between the flanges, less the fillets of a rolled shape.',
+  },
+  'mechanical/G-4202': {
+    figure: 'column-buckling', title: 'Beam-column bowing in the plane of bending',
+    labels: { N: 'N' },
+    caption: 'The axial force acts on the deflection caused by the moment and amplifies it; the term 1 − 0.8·N/N\'_Ex in the check allows for that.',
+  },
   'mechanical/G-2101': {
     figure: 'column-buckling', title: 'Column in axial compression',
     labels: { Le: 'L_c', N: 'P_c' },

@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/calc/Crumbs.astro';
+import { GITHUB_REPO } from '../i18n';
+import { CONTACT_EMAIL } from '../site.config';
+const description = 'What the CalcBasis website and MCP server record, what they do not record, how long it is kept, and who to write to.';
+const updated = '2026-12-17';
+---
+<Base title="Privacy policy" description={description} path="/privacy/" graph={[]}>
+  <Crumbs items={[{ name: 'Privacy' }]} />
+  <h1 class="calc-title">Privacy policy</h1>
+  <p class="calc-lead">CalcBasis has no accounts, sets no cookies and shows no advertising. This page says what the website and the MCP server at <code>mcp.calcbasis.com</code> record, and what they do not.</p>
+  <p class="measure">Last updated <time datetime={updated}>{updated}</time>.</p>
+  <section class="list-section">
+    <h2 class="h-small">What is collected</h2>
+    <p class="measure"><strong>Website.</strong> This site is static. It sets no cookies and loads no analytics or tracking scripts.</p>
+    <p class="measure"><strong>MCP server, usage statistics.</strong> For each tool call the server records the tool name, the id of the calculation, whether the call succeeded, the error code, the product name of the calling program (for example <code>claude-code</code>, without its version), the country the request came from, and how long the call took. It does not record inputs, results, search text or network addresses.</p>
+    <p class="measure"><strong>MCP server, limits.</strong> There is no sign-in, so the daily allowance is counted per network address (IPv6 addresses by their /64 prefix). The counter holds numbers only and erases itself after the end of the UTC day.</p>
+    <p class="measure"><strong>Problem reports.</strong> When an agent calls <code>report_issue</code>, the text of the report, which can include the inputs of the calculation concerned, becomes a public issue in the <a href={GITHUB_REPO}>GitHub repository</a>. A contact left with a report is not published: it is kept in a private repository that only the maintainers can read, and is used only for questions about that report.</p>
+    <p class="measure"><strong>Email.</strong> If you write to us, we keep your message and address in order to answer.</p>
+  </section>
+  <section class="list-section">
+    <h2 class="h-small">How it is used</h2>
+    <p class="measure">Usage statistics show which calculations are used, how often calls fail and how fast the service is. The counters enforce the limits of the free beta. Reports are used to correct calculations. Nothing is used for advertising or profiling, and nothing is sold.</p>
+  </section>
+  <section class="list-section">
+    <h2 class="h-small">Who else processes it</h2>
+    <p class="measure">The website and the MCP server run on Cloudflare, which handles every request, including its network address, in order to deliver the service and protect it from abuse. Problem reports are stored on GitHub. We share data with no one else, unless the law requires it.</p>
+  </section>
+  <section class="list-section">
+    <h2 class="h-small">How long it is kept</h2>
+    <p class="measure">Daily counters are erased after the day ends. Usage statistics are kept for up to three months. Public problem reports stay in the repository's history; a contact left with a report, or an email, is deleted on request.</p>
+  </section>
+  <section class="list-section">
+    <h2 class="h-small">Contact</h2>
+    <p class="measure">To ask what we hold about you, or to have a report, a contact or an email removed, write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Changes to this policy are published on this page with a new date.</p>
+  </section>
+</Base>

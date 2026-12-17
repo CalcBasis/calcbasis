@@ -1,0 +1,193 @@
+calculation: mechanical/G-4202
+cases:
+- id: G-4202-V1
+  title: I-section beam-column in Q235, uniform moment
+  kind: hand_calculation
+  source: N'_Ex = π² x 206,000 x 8000/(1.1 x 60²) = 4107 kN. Axial term 500,000/(0.80 x 8000 x 215) = 0.3634. Amplifier
+    1 - 0.8 x 500/4107 = 0.9026. Bending term 100e6/(1.05 x 1,100,000 x 0.9026 x 215) = 0.4461. Sum 0.810.
+  inputs:
+    axial_force:
+      value: 500
+      unit: kN
+    moment_x:
+      value: 100
+      unit: kN*m
+    area:
+      value: 8000
+      unit: mm**2
+    stability_factor_x: 0.8
+    slenderness_x: 60
+    section_modulus_1x:
+      value: 1100000
+      unit: mm**3
+    design_strength:
+      value: 215
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.809519
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_term:
+        value: 0.363372
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_term:
+        value: 0.446147
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_force:
+        value: 4107.35
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-4202-V2
+  title: End moments in reverse curvature, β_mx = 0.4
+  kind: hand_calculation
+  source: Bending term 0.4 x 0.4461 = 0.1785; sum 0.542.
+  inputs:
+    axial_force:
+      value: 500
+      unit: kN
+    moment_x:
+      value: 100
+      unit: kN*m
+    beta_mx: 0.4
+    area:
+      value: 8000
+      unit: mm**2
+    stability_factor_x: 0.8
+    slenderness_x: 60
+    section_modulus_1x:
+      value: 1100000
+      unit: mm**3
+    design_strength:
+      value: 215
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.541831
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_term:
+        value: 0.363372
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_term:
+        value: 0.178459
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_force:
+        value: 4107.35
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-4202-V3
+  title: Larger moment, check fails
+  kind: hand_calculation
+  source: Bending term 0.4461 x 1.6 = 0.7138; sum 1.077.
+  inputs:
+    axial_force:
+      value: 500
+      unit: kN
+    moment_x:
+      value: 160
+      unit: kN*m
+    area:
+      value: 8000
+      unit: mm**2
+    stability_factor_x: 0.8
+    slenderness_x: 60
+    section_modulus_1x:
+      value: 1100000
+      unit: mm**3
+    design_strength:
+      value: 215
+      unit: MPa
+  expect:
+    warnings:
+    - stability_exceeded
+    results:
+      utilization:
+        value: 1.07721
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_term:
+        value: 0.363372
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_term:
+        value: 0.713835
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_force:
+        value: 4107.35
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-4202-B1
+  title: 'No moment: the column check alone'
+  kind: boundary
+  source: With M_x = 0 the sum is the axial term N/(φ_x·A·f) = 0.3634.
+  inputs:
+    axial_force:
+      value: 500
+      unit: kN
+    moment_x:
+      value: 0
+      unit: kN*m
+    area:
+      value: 8000
+      unit: mm**2
+    stability_factor_x: 0.8
+    slenderness_x: 60
+    section_modulus_1x:
+      value: 1100000
+      unit: mm**3
+    design_strength:
+      value: 215
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.363372
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_term:
+        value: 0.363372
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_term:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      euler_force:
+        value: 4107.35
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-4202-R1
+  title: Axial force above N'_Ex/0.8
+  kind: reject
+  source: 'A very slender member: N''_Ex = π² x 206,000 x 8000/(1.1 x 250²) = 236.6 kN, so 0.8·N/N''_Ex exceeds
+    1 for N = 500 kN.'
+  inputs:
+    axial_force:
+      value: 500
+      unit: kN
+    moment_x:
+      value: 100
+      unit: kN*m
+    area:
+      value: 8000
+      unit: mm**2
+    stability_factor_x: 0.15
+    slenderness_x: 250
+    section_modulus_1x:
+      value: 1100000
+      unit: mm**3
+    design_strength:
+      value: 215
+      unit: MPa
+  expect_error: out_of_scope
