@@ -3518,3 +3518,59 @@ def test_vessels_batch_36_independent_checks():
         tensile_strength_t="400 MPa",
     )
     assert out["design_stress"] == pytest.approx(max(150.0 / 1.5, min(150.0 / 1.2, 400.0 / 3.0)))
+
+
+def test_vessels_batch_37_independent_checks():
+    # V-1016: depth against the head maker's formula, volume by slicing the profile.
+    for da, s in ((1000.0, 10.0), (2400.0, 16.0), (600.0, 6.0)):
+        out = _run(
+            "V-1016",
+            head_type="klopper_din_28011",
+            outside_diameter=f"{da} mm",
+            wall_thickness=f"{s} mm",
+            straight_flange="0 mm",
+        )
+        assert out["inside_depth"] == pytest.approx(0.1935 * da - 0.455 * s, rel=2e-3)
+        assert out["volume"] * 1e9 == pytest.approx(0.1 * (da - 2 * s) ** 3, rel=0.02)
+    for form, crown_k, knuckle_k in (("klopper_din_28011", 1.0, 0.1), ("korbbogen_din_28013", 0.8, 0.154)):
+        da, s = 1600.0, 12.0
+        out = _run(
+            "V-1016", head_type=form, outside_diameter=f"{da} mm", wall_thickness=f"{s} mm", straight_flange="0 mm"
+        )
+        crown, knuckle, r0 = crown_k * da, knuckle_k * da, da / 2 - s
+        depth = out["inside_depth"]
+        z_join = knuckle * math.sqrt(1 - ((r0 - knuckle) / (crown - knuckle)) ** 2)  # knuckle height above the rim
+        n, volume = 20000, 0.0
+        for i in range(n):
+            z = (i + 0.5) * depth / n
+            if z < z_join:
+                radius = r0 - knuckle + math.sqrt(knuckle**2 - z**2)
+            else:
+                radius = math.sqrt(crown**2 - (crown - depth + z) ** 2)
+            volume += math.pi * radius**2 * depth / n
+        assert out["volume"] * 1e9 == pytest.approx(volume, rel=1e-6)
+
+    # V-1118: in every thickness range the four classes share one total band; B is -0.3, C has no minus,
+    # D is symmetrical.
+    for t in (3, 6, 10, 20, 30, 60, 100, 200, 250):
+        rows = {c: _run("V-1118", nominal_thickness=f"{t} mm", tolerance_class=c) for c in "ABCD"}
+        bands = {round(r["lower_tolerance"] + r["upper_tolerance"], 9) for r in rows.values()}
+        assert len(bands) == 1, t
+        assert rows["B"]["lower_tolerance"] == 0.3
+        assert rows["C"]["lower_tolerance"] == 0.0
+        assert rows["D"]["lower_tolerance"] == rows["D"]["upper_tolerance"]
+
+    # V-2406: C = 3.2 is the centre stress of a simply supported circular plate of diameter p (nu = 0.3).
+    base = {"stay_pitch": "240 mm", "design_pressure": "0.8 MPa", "allowable_stress": "130 MPa"}
+    out = _run("V-2406", **base, stay_attachment="nuts_inside_and_outside_with_washers")
+    plate = 240.0 * math.sqrt(3 * (3 + 0.3) * 0.8 / (32 * 130.0))
+    assert out["required_thickness"] == pytest.approx(plate, rel=0.01)
+    # the chosen plate at the required thickness carries exactly the design pressure
+    back = _run(
+        "V-2406",
+        **base,
+        stay_attachment="nuts_inside_and_outside_with_washers",
+        plate_thickness=f"{out['required_thickness']!r} mm",
+    )
+    assert back["allowable_pressure"] == pytest.approx(0.8)
+    assert back["maximum_pitch"] == pytest.approx(240.0)

@@ -660,6 +660,13 @@ VESSEL_SYMBOLS = {
     "f_y": r"f_y",
     "f_m": r"f_m",
     "δ_s": r"\delta_s",
+    "c_+": r"c_{+}",
+    "p_max": r"p_{max}",
+    "t_max": r"t_{max}",
+    "h_2": r"h_2",
+    "h_3": r"h_3",
+    "c_1": r"c_1",
+    "t_n": r"t_n",
 }
 
 _PMAX = r"t = t_n - c"
@@ -793,6 +800,20 @@ VESSELS = {
             r"V(z) = \frac{\pi\,z}{3}\left(R_d^2 + R_d\,\rho + \rho^2\right),\quad \rho = R_d + z\tan\alpha",
             r"V = V_{bottom} + \pi\,R^2\,(z - a)",
             r"V = V_{bottom} + \pi\,R^2\,L_t + V_{top}(z - a - L_t),\quad f = \frac{V}{V_t}",
+        ],
+    },
+    "mechanical/V-1016": {
+        "group": "vessel-basics",
+        "slug": "v-1016-din-head-dimensions",
+        "guidance": (
+            "Use this to get the depth, heights, volume and inside area of a standard German Klöpper or "
+            "Korbbogen head from its outside diameter and wall, for layout drawings, volume and nozzle "
+            "elevation work."
+        ),
+        "formulas_latex": [
+            r"\text{Kl\"opper: } R = D_a,\ r = 0.1\,D_a;\quad \text{Korbbogen: } R = 0.8\,D_a,\ r = 0.154\,D_a",
+            r"h_2 = R - \sqrt{(R - r)^2 - (D_a/2 - s - r)^2}",
+            r"h_3 = h_1 + h_2,\quad H = h_3 + s",
         ],
     },
     "mechanical/V-1017": {
@@ -937,6 +958,17 @@ VESSELS = {
         "formulas_latex": [
             r"[\sigma]^t = \min\left(\frac{R_m}{2.7},\ \frac{R_{eL}}{1.5},\ \frac{R_{eL}^t}{1.5}\ \text{or}\ "
             r"0.9\,R_{p0.2}^t,\ \frac{R_D^t}{1.5},\ \frac{R_n^t}{1.0}\right)",
+        ],
+    },
+    "mechanical/V-1118": {
+        "group": "vessel-basics",
+        "slug": "v-1118-plate-thickness-tolerance",
+        "guidance": (
+            "Use this to get the minus and plus thickness tolerance of an EN 10029 plate for the class "
+            "ordered, so that the minus tolerance can be taken into the thickness chain of a shell or head."
+        ),
+        "formulas_latex": [
+            r"t_{min} = t_n - c_1,\quad t_{max} = t_n + c_{+}",
         ],
     },
     "mechanical/V-1211": {
@@ -1536,6 +1568,18 @@ VESSELS = {
             r"w_{max} = \alpha\,\frac{q\,b^4}{E\,t^3}",
             r"w = \frac{16\,q}{\pi^6 D}\sum_{m,n\ \mathrm{odd}}\frac{\sin(m\pi x/a)\,\sin(n\pi "
             r"y/b)}{m\,n\left(m^2/a^2 + n^2/b^2\right)^2},\qquad D = \frac{E\,t^3}{12\,(1-\nu^2)}",
+        ],
+    },
+    "mechanical/V-2406": {
+        "group": "vessel-flat-covers",
+        "slug": "v-2406-stayed-flat-plate",
+        "guidance": (
+            "Use this for a flat wall held by stays or staybolts, such as a stayed jacket or a flat-sided "
+            "vessel, to size the plate for a stay pitch or to find the largest pitch for a chosen plate."
+        ),
+        "formulas_latex": [
+            r"t_r = p\,\sqrt{\dfrac{P}{S\,C}}",
+            r"P_{max} = \dfrac{t^2\,S\,C}{p^2},\quad p_{max} = t\,\sqrt{\dfrac{S\,C}{P}}",
         ],
     },
     "mechanical/V-2508": {

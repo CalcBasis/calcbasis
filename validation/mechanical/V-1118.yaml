@@ -1,0 +1,87 @@
+calculation: mechanical/V-1118
+cases:
+  - id: V-1118-P1
+    title: 20 mm plate, class B, 2500 mm wide
+    kind: published
+    source: >-
+      Table for 15 <= t < 25, class B: -0.3 and +1.6 mm, so 19.7 to 21.6 mm. Largest difference in a plate
+      2500 to under 3000 mm wide: 1.2 mm.
+    inputs:
+      nominal_thickness: {value: 20, unit: mm}
+      tolerance_class: B
+      plate_width: {value: 2500, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        minimum_thickness: {value: 19.7, unit: mm, rel_tol: 1.0e-6}
+        maximum_thickness: {value: 21.6, unit: mm, rel_tol: 1.0e-6}
+        lower_tolerance: {value: 0.3, unit: mm, rel_tol: 1.0e-6}
+        upper_tolerance: {value: 1.6, unit: mm, rel_tol: 1.0e-6}
+        thickness_difference: {value: 1.2, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1118-P2
+    title: 50 mm plate, class A
+    kind: published
+    source: >-
+      Table for 40 <= t < 80, class A: -1.0 and +1.8 mm, so 49.0 to 51.8 mm.
+    inputs:
+      nominal_thickness: {value: 50, unit: mm}
+      tolerance_class: A
+    expect:
+      no_warnings: true
+      results:
+        minimum_thickness: {value: 49, unit: mm, rel_tol: 1.0e-6}
+        maximum_thickness: {value: 51.8, unit: mm, rel_tol: 1.0e-6}
+        lower_tolerance: {value: 1, unit: mm, rel_tol: 1.0e-6}
+        upper_tolerance: {value: 1.8, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1118-V1
+    title: 10 mm plate, class C with no minus tolerance
+    kind: hand_calculation
+    source: >-
+      Table for 8 <= t < 15, class C: -0 and +1.7 mm, so 10.0 to 11.7 mm.
+    inputs:
+      nominal_thickness: {value: 10, unit: mm}
+      tolerance_class: C
+    expect:
+      no_warnings: true
+      results:
+        minimum_thickness: {value: 10, unit: mm, rel_tol: 1.0e-6}
+        maximum_thickness: {value: 11.7, unit: mm, rel_tol: 1.0e-6}
+        lower_tolerance: {value: 0, unit: mm, abs_tol: 1.0e-9}
+        upper_tolerance: {value: 1.7, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1118-B1
+    title: Thickness exactly 15 mm, class D
+    kind: boundary
+    source: >-
+      15 mm belongs to the range 15 <= t < 25: plus and minus 0.95 mm, so 14.05 to 15.95 mm. Width exactly
+      2000 mm belongs to the second width range: 1.1 mm.
+    inputs:
+      nominal_thickness: {value: 15, unit: mm}
+      tolerance_class: D
+      plate_width: {value: 2000, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        minimum_thickness: {value: 14.05, unit: mm, rel_tol: 1.0e-6}
+        maximum_thickness: {value: 15.95, unit: mm, rel_tol: 1.0e-6}
+        lower_tolerance: {value: 0.95, unit: mm, rel_tol: 1.0e-6}
+        upper_tolerance: {value: 0.95, unit: mm, rel_tol: 1.0e-6}
+        thickness_difference: {value: 1.1, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1118-R1
+    title: Thin plate wider than the table covers
+    kind: reject
+    source: >-
+      The table has no thickness difference for a 6 mm plate 4200 mm wide.
+    inputs:
+      nominal_thickness: {value: 6, unit: mm}
+      tolerance_class: A
+      plate_width: {value: 4200, unit: mm}
+    expect_error: out_of_scope
+  - id: V-1118-R2
+    title: Sheet below 3 mm
+    kind: reject
+    source: >-
+      EN 10029 starts at 3 mm.
+    inputs:
+      nominal_thickness: {value: 2, unit: mm}
+      tolerance_class: A
+    expect_error: out_of_scope

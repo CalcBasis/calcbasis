@@ -1,0 +1,106 @@
+calculation: mechanical/V-2406
+cases:
+  - id: V-2406-V1
+    title: Welded stays at 200 mm pitch, 10 mm plate
+    kind: hand_calculation
+    source: >-
+      t = 200 x sqrt(0.5/(120 x 2.1)) = 200 x 0.044544 = 8.909 mm, not over 11 mm so C = 2.1 holds. For the 10
+      mm plate: Pmax = 100 x 120 x 2.1/40000 = 0.63 MPa, pitch 10 x sqrt(252/0.5) = 224.5 mm, ratio 1.1225.
+    inputs:
+      stay_pitch: {value: 200, unit: mm}
+      design_pressure: {value: 0.5, unit: MPa}
+      allowable_stress: {value: 120, unit: MPa}
+      stay_attachment: welded_or_screwed_with_riveted_ends
+      plate_thickness: {value: 10, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 8.908708, unit: mm, rel_tol: 1.0e-6}
+        allowable_pressure: {value: 0.63, unit: MPa, rel_tol: 1.0e-6}
+        maximum_pitch: {value: 224.4994, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 1.122497, unit: "1", rel_tol: 1.0e-6}
+        stay_factor: {value: 2.1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2406-V2
+    title: Stays with nuts and washers at 300 mm pitch, plate too thin
+    kind: hand_calculation
+    source: >-
+      C = 3.2. t = 300 x sqrt(1/(138 x 3.2)) = 300 x 0.047587 = 14.276 mm. A 12 mm plate allows 144 x
+      441.6/90000 = 0.7066 MPa, below the 1 MPa design pressure.
+    inputs:
+      stay_pitch: {value: 300, unit: mm}
+      design_pressure: {value: 1, unit: MPa}
+      allowable_stress: {value: 138, unit: MPa}
+      stay_attachment: nuts_inside_and_outside_with_washers
+      plate_thickness: {value: 12, unit: mm}
+    expect:
+      warnings: [plate_too_thin]
+      results:
+        required_thickness: {value: 14.27601, unit: mm, rel_tol: 1.0e-6}
+        allowable_pressure: {value: 0.70656, unit: MPa, rel_tol: 1.0e-6}
+        maximum_pitch: {value: 252.1714, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 0.8405712, unit: "1", rel_tol: 1.0e-6}
+        stay_factor: {value: 3.2, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2406-V3
+    title: Headed stays, small pitch
+    kind: hand_calculation
+    source: >-
+      C = 2.8. t = 100 x sqrt(0.3/(120 x 2.8)) = 2.988 mm, below the 8 mm minimum for stayed plates, so the
+      result carries a note.
+    inputs:
+      stay_pitch: {value: 100, unit: mm}
+      design_pressure: {value: 0.3, unit: MPa}
+      allowable_stress: {value: 120, unit: MPa}
+      stay_attachment: headed_stays
+    expect:
+      warnings: [below_minimum_stayed_thickness]
+      results:
+        required_thickness: {value: 2.988072, unit: mm, rel_tol: 1.0e-6}
+        stay_factor: {value: 2.8, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2406-B1
+    title: Welded stays where the factor changes at 11 mm
+    kind: boundary
+    source: >-
+      With C = 2.1: 250 x sqrt(0.5/252) = 11.136 mm, over 11 mm, so C = 2.2 applies: 250 x sqrt(0.5/264) =
+      10.880 mm. That is under 11 mm, where 2.2 may not be used, so the plate must be just over 11 mm; 11 mm
+      is returned.
+    inputs:
+      stay_pitch: {value: 250, unit: mm}
+      design_pressure: {value: 0.5, unit: MPa}
+      allowable_stress: {value: 120, unit: MPa}
+      stay_attachment: welded_or_screwed_with_riveted_ends
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 11, unit: mm, rel_tol: 1.0e-6}
+        stay_factor: {value: 2.2, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2406-B2
+    title: The same plate at exactly 11 mm
+    kind: boundary
+    source: >-
+      At exactly 11 mm the factor is still 2.1: Pmax = 121 x 120 x 2.1/62500 = 0.4879 MPa, below 0.5 MPa, so
+      the plate is flagged although the thickness ratio is 1.
+    inputs:
+      stay_pitch: {value: 250, unit: mm}
+      design_pressure: {value: 0.5, unit: MPa}
+      allowable_stress: {value: 120, unit: MPa}
+      stay_attachment: welded_or_screwed_with_riveted_ends
+      plate_thickness: {value: 11, unit: mm}
+    expect:
+      warnings: [plate_too_thin]
+      results:
+        required_thickness: {value: 11, unit: mm, rel_tol: 1.0e-6}
+        allowable_pressure: {value: 0.487872, unit: MPa, rel_tol: 1.0e-6}
+        maximum_pitch: {value: 246.9494, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        stay_factor: {value: 2.2, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2406-R1
+    title: Attachment not in the list
+    kind: reject
+    source: >-
+      Only the four listed attachments have a factor.
+    inputs:
+      stay_pitch: {value: 200, unit: mm}
+      design_pressure: {value: 0.5, unit: MPa}
+      allowable_stress: {value: 120, unit: MPa}
+      stay_attachment: riveted
+    expect_error: invalid_value

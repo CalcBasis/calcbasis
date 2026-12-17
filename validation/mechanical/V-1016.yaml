@@ -1,0 +1,102 @@
+calculation: mechanical/V-1016
+cases:
+  - id: V-1016-V1
+    title: Kloepper head 1000 x 10 with a 40 mm straight flange
+    kind: hand_calculation
+    source: >-
+      R = 1000, r = 100, inside radius 490: h2 = 1000 - sqrt(900^2 - 390^2) = 1000 - 811.11 = 188.89 mm (the
+      head maker's formula 0.1935 x 1000 - 0.455 x 10 gives 188.95 mm). h3 = 228.89, H = 238.89 mm. The dished
+      part holds about 0.1 x 980^3 = 0.0941 m3 by the maker's approximation; the flange adds pi x 0.49^2 x
+      0.04 = 0.0302 m3.
+    inputs:
+      head_type: klopper_din_28011
+      outside_diameter: {value: 1000, unit: mm}
+      wall_thickness: {value: 10, unit: mm}
+      straight_flange: {value: 40, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        inside_depth: {value: 188.8896, unit: mm, rel_tol: 1.0e-5}
+        inside_height: {value: 228.8896, unit: mm, rel_tol: 1.0e-5}
+        overall_height: {value: 238.8896, unit: mm, rel_tol: 1.0e-5}
+        volume: {value: 0.1234768, unit: m**3, rel_tol: 1.0e-5}
+        inside_area: {value: 1.075432, unit: m**2, rel_tol: 1.0e-5}
+        crown_radius: {value: 1000, unit: mm, rel_tol: 1.0e-5}
+        knuckle_radius: {value: 100, unit: mm, rel_tol: 1.0e-5}
+        inside_diameter: {value: 980, unit: mm, rel_tol: 1.0e-5}
+  - id: V-1016-V2
+    title: Korbbogen head 2000 x 12, dished part alone
+    kind: hand_calculation
+    source: >-
+      R = 1600, r = 308, inside radius 988: h2 = 1600 - sqrt(1292^2 - 680^2) = 1600 - 1098.57 = 501.43 mm; H =
+      513.43 mm.
+    inputs:
+      head_type: korbbogen_din_28013
+      outside_diameter: {value: 2000, unit: mm}
+      wall_thickness: {value: 12, unit: mm}
+      straight_flange: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        inside_depth: {value: 501.4264, unit: mm, rel_tol: 1.0e-5}
+        inside_height: {value: 501.4264, unit: mm, rel_tol: 1.0e-5}
+        overall_height: {value: 513.4264, unit: mm, rel_tol: 1.0e-5}
+        volume: {value: 1.0104, unit: m**3, rel_tol: 1.0e-5}
+        inside_area: {value: 4.252614, unit: m**2, rel_tol: 1.0e-5}
+        crown_radius: {value: 1600, unit: mm, rel_tol: 1.0e-5}
+        knuckle_radius: {value: 308, unit: mm, rel_tol: 1.0e-5}
+        inside_diameter: {value: 1976, unit: mm, rel_tol: 1.0e-5}
+  - id: V-1016-B1
+    title: Straight flange exactly 3.5 times the wall
+    kind: boundary
+    source: >-
+      3.5 x 8 = 28 mm, the usual minimum, so there is no note. R = 600, r = 60, inside radius 292, h2 = 600 -
+      sqrt(540^2 - 232^2) = 112.38 mm.
+    inputs:
+      head_type: klopper_din_28011
+      outside_diameter: {value: 600, unit: mm}
+      wall_thickness: {value: 8, unit: mm}
+      straight_flange: {value: 28, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        inside_depth: {value: 112.3772, unit: mm, rel_tol: 1.0e-5}
+        inside_height: {value: 140.3772, unit: mm, rel_tol: 1.0e-5}
+        overall_height: {value: 148.3772, unit: mm, rel_tol: 1.0e-5}
+        volume: {value: 0.02725993, unit: m**3, rel_tol: 1.0e-5}
+        inside_area: {value: 0.3897385, unit: m**2, rel_tol: 1.0e-5}
+        crown_radius: {value: 600, unit: mm, rel_tol: 1.0e-5}
+        knuckle_radius: {value: 60, unit: mm, rel_tol: 1.0e-5}
+        inside_diameter: {value: 584, unit: mm, rel_tol: 1.0e-5}
+  - id: V-1016-B2
+    title: Kloepper head with a short straight flange
+    kind: boundary
+    source: >-
+      20 mm is below 3.5 x 8 = 28 mm, so the result carries a note.
+    inputs:
+      head_type: klopper_din_28011
+      outside_diameter: {value: 600, unit: mm}
+      wall_thickness: {value: 8, unit: mm}
+      straight_flange: {value: 20, unit: mm}
+    expect:
+      warnings: [straight_flange_below_usual_minimum]
+      results:
+        inside_depth: {value: 112.3772, unit: mm, rel_tol: 1.0e-5}
+        inside_height: {value: 132.3772, unit: mm, rel_tol: 1.0e-5}
+        overall_height: {value: 140.3772, unit: mm, rel_tol: 1.0e-5}
+        volume: {value: 0.02511701, unit: m**3, rel_tol: 1.0e-5}
+        inside_area: {value: 0.3750609, unit: m**2, rel_tol: 1.0e-5}
+        crown_radius: {value: 600, unit: mm, rel_tol: 1.0e-5}
+        knuckle_radius: {value: 60, unit: mm, rel_tol: 1.0e-5}
+        inside_diameter: {value: 584, unit: mm, rel_tol: 1.0e-5}
+  - id: V-1016-R1
+    title: Wall so thick that no knuckle is left
+    kind: reject
+    source: >-
+      Inside radius 100 - 85 = 15 mm is below the 20 mm knuckle radius.
+    inputs:
+      head_type: klopper_din_28011
+      outside_diameter: {value: 200, unit: mm}
+      wall_thickness: {value: 85, unit: mm}
+      straight_flange: {value: 0, unit: mm}
+    expect_error: out_of_scope
