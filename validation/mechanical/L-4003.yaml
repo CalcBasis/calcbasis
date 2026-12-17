@@ -1,0 +1,86 @@
+calculation: mechanical/L-4003
+cases:
+  - id: L-4003-V1
+    title: Roughness A at 100 m
+    kind: published
+    source: "GB 50009-2012 Table 8.2.1: μ_z = 2.23 for roughness A at 100 m. By hand 1.284 x 10^0.24 = 2.231."
+    inputs:
+      terrain_roughness: A
+      height: {value: 100, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        height_factor: {value: 2.23, unit: "1", abs_tol: 0.006}
+  - id: L-4003-V2
+    title: Roughness B at 50 m
+    kind: published
+    source: "GB 50009-2012 Table 8.2.1: μ_z = 1.62 for roughness B at 50 m. By hand 5^0.30 = 1.621."
+    inputs:
+      terrain_roughness: B
+      height: {value: 50, unit: m}
+    expect:
+      results:
+        height_factor: {value: 1.62, unit: "1", abs_tol: 0.006}
+  - id: L-4003-V3
+    title: Roughness B at 20 m
+    kind: published
+    source: "GB 50009-2012 Table 8.2.1: μ_z = 1.23 for roughness B at 20 m. By hand 2^0.30 = 1.2311."
+    inputs:
+      terrain_roughness: B
+      height: {value: 20, unit: m}
+    expect:
+      results:
+        height_factor: {value: 1.23, unit: "1", abs_tol: 0.006}
+  - id: L-4003-V4
+    title: Roughness C at 100 m
+    kind: published
+    source: "GB 50009-2012 Table 8.2.1: μ_z = 1.50 for roughness C at 100 m. By hand 0.544 x 10^0.44 = 1.498."
+    inputs:
+      terrain_roughness: C
+      height: {value: 100, unit: m}
+    expect:
+      results:
+        height_factor: {value: 1.50, unit: "1", abs_tol: 0.006}
+  - id: L-4003-V5
+    title: Roughness D at 300 m
+    kind: published
+    source: "GB 50009-2012 Table 8.2.1: μ_z = 2.02 for roughness D at 300 m. By hand 0.262 x 30^0.60 = 2.017."
+    inputs:
+      terrain_roughness: D
+      height: {value: 300, unit: m}
+    expect:
+      results:
+        height_factor: {value: 2.02, unit: "1", abs_tol: 0.006}
+  - id: L-4003-B1
+    title: Below the cut-off height of roughness C
+    kind: boundary
+    source: >-
+      GB 50009-2012 Table 8.2.1: μ_z = 0.65 for roughness C at 5, 10 and 15 m. The profile is cut off at
+      15 m: 0.544 x 1.5^0.44 = 0.6502.
+    inputs:
+      terrain_roughness: C
+      height: {value: 5, unit: m}
+    expect:
+      warnings: [below_cutoff_height]
+      results:
+        height_factor: {value: 0.65, unit: "1", abs_tol: 0.006}
+  - id: L-4003-B2
+    title: Gradient height
+    kind: boundary
+    source: >-
+      GB 50009-2012 Table 8.2.1: μ_z = 2.91 for every roughness at 550 m. Roughness B reaches its gradient
+      height at 350 m: 35^0.30 = 2.905, and keeps that value above.
+    inputs:
+      terrain_roughness: B
+      height: {value: 550, unit: m}
+    expect:
+      results:
+        height_factor: {value: 2.91, unit: "1", abs_tol: 0.006}
+  - id: L-4003-R1
+    title: Negative height
+    kind: reject
+    source: "A height below the ground surface is refused."
+    inputs:
+      terrain_roughness: B
+      height: {value: -5, unit: m}
+    expect_error: out_of_scope
