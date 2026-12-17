@@ -62,6 +62,26 @@
       "name_zh": "安全泄放",
       "description": "Relief valve sizing for gas, steam and liquid in the form of API 520, standard orifice selection, and relief loads for the fire case and thermal expansion."
     },
+    "load-basis": {
+      "name": "Design basis, dead and live loads",
+      "name_zh": "荷载基础、恒载与活载",
+      "description": "Return periods and probabilities of exceedance, conversion of wind and snow values between return periods, and the dead and live loads that every structure starts from."
+    },
+    "wind-asce": {
+      "name": "Wind loads to ASCE 7",
+      "name_zh": "风荷载（ASCE 7）",
+      "description": "Exposure coefficients, velocity pressure and the factors of the ASCE 7 wind provisions, with the differences between the 7-16 and 7-22 editions made explicit."
+    },
+    "wind-eurocode": {
+      "name": "Wind actions to EN 1991-1-4",
+      "name_zh": "风荷载（欧标 EN 1991-1-4）",
+      "description": "Wind velocity profile, turbulence and peak velocity pressure of Eurocode 1 by terrain category, with the recommended values of the code as defaults."
+    },
+    "wind-gb": {
+      "name": "Wind loads to GB 50009",
+      "name_zh": "风荷载（国标 GB 50009）",
+      "description": "Height variation factor and characteristic wind load of the Chinese load code GB 50009 from the basic wind pressure and the ground roughness category."
+    },
     "steel-sections": {
       "name": "Steel materials and section properties",
       "name_zh": "钢材与截面性质",
@@ -124,7 +144,7 @@
     }
   },
   "counts": {
-    "available": 391,
+    "available": 398,
     "hosted": 46,
     "planned": 0
   },
@@ -17879,7 +17899,7 @@
           "description": "Nominal compressive strength F_cr·A_g.",
           "unit": "kN",
           "symbol": "P_n",
-          "symbol_latex": "P_{n}"
+          "symbol_latex": "P_n"
         },
         {
           "name": "critical_stress",
@@ -23098,6 +23118,1450 @@
         }
       ],
       "featured_case": "G-4202-V1"
+    },
+    {
+      "id": "mechanical/L-1005",
+      "name": "Return period and probability of exceedance",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Converts between the mean return period of a load (wind, snow, flood, earthquake), its annual probability of exceedance and the probability that it is exceeded at least once in a design life. Give any one of the three; with a design life it also returns the probability over that life. Years are treated as independent, so it is the standard relation behind statements such as a 10 % probability in 50 years being a 475-year event.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "return_period",
+          "description": "Mean return period (mean recurrence interval). Give this, annual_probability or lifetime_probability.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "year",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "unit": "year"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "annual_probability",
+          "description": "Probability that the value is exceeded in any one year.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999,
+            "unit": "1"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "lifetime_probability",
+          "description": "Probability of at least one exceedance during design_life.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999999,
+            "unit": "1"
+          },
+          "symbol_latex": "P_n"
+        },
+        {
+          "name": "design_life",
+          "description": "Period the lifetime probability refers to (design working life, exposure period). Optional unless lifetime_probability is given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "year",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "year"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "return_period",
+          "description": "Mean return period.",
+          "unit": "year",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "annual_probability",
+          "description": "Annual probability of exceedance.",
+          "unit": "1",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "lifetime_probability",
+          "description": "Probability of at least one exceedance in the design life.",
+          "unit": "1",
+          "symbol": "P_n",
+          "symbol_latex": "P_n"
+        },
+        {
+          "name": "expected_exceedances",
+          "description": "Mean number of exceedances in the design life, n·p.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "p = 1/T",
+          "latex": "p = \\frac{1}{T}"
+        },
+        {
+          "text": "P_n = 1 − (1 − p)^n",
+          "latex": "P_n = 1 - (1 - p)^{n}"
+        },
+        {
+          "text": "T = 1/(1 − (1 − P_n)^(1/n))",
+          "latex": "T = \\frac{1}{1 - (1 - P_n)^{1/n}}"
+        }
+      ],
+      "assumptions": [
+        "The annual maxima of different years are independent and have the same distribution.",
+        "The return period is the mean interval between exceedances, not a fixed interval."
+      ],
+      "limitations": [
+        "It says nothing about the size of the load for another return period; that needs the distribution of the annual maxima (see mechanical/L-1006 for wind and snow)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Probability of exceedance of independent annual maxima (Bernoulli trials)",
+          "license_status": "own_derivation",
+          "note": "Standard probability theory: with an annual probability of exceedance p the mean return period is 1/p, and the probability of at least one exceedance in n independent years is 1 − (1 − p)^n. The two published check values, 475 years for 10 % in 50 years and 2475 years for 2 % in 50 years, are the return periods quoted by seismic design codes for those probabilities."
+        }
+      ],
+      "related": [
+        "mechanical/L-1006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/L-1005.yaml"
+      },
+      "name_zh": "重现期、年超越概率与设计年限内超越概率换算",
+      "keywords": [
+        "return period",
+        "annual probability of exceedance",
+        "mean recurrence interval",
+        "MRI",
+        "design life",
+        "475 year",
+        "50-year wind",
+        "probability of exceedance",
+        "重现期",
+        "年超越概率",
+        "设计使用年限",
+        "超越概率",
+        "五十年一遇",
+        "百年一遇"
+      ],
+      "group": "load-basis",
+      "slug": "l-1005-return-period-exceedance-probability",
+      "guidance": "Use this to move between the three ways a design event is described: its return period, its chance of being exceeded in one year, and its chance of being exceeded during the life of the structure. Give any one of them; add the design life to get the probability over that life, or to turn a statement such as 10 % in 50 years into a return period. It answers how likely the event is, not how large the load is: for the size of a wind or snow load at another return period use mechanical/L-1006.",
+      "updated": "2026-12-17T07:45:42+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 210,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/210"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-1005-V1"
+    },
+    {
+      "id": "mechanical/L-1006",
+      "name": "Wind and snow values for another return period",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Adjusts a characteristic wind or snow value to a return period other than the 50 years of the codes. Method gb_50009 interpolates on the logarithm of the return period between the 10-year and 100-year pressures tabulated in GB 50009 Appendix E. Method en_1991_1_4 returns the probability factor c_prob of EN 1991-1-4 on the basic wind velocity, and its square, which is the factor on the velocity pressure.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "method",
+          "description": "gb_50009: logarithmic interpolation between the 10-year and 100-year pressures. en_1991_1_4: probability factor on the basic wind velocity. No default: the two use different data.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "gb_50009",
+            "en_1991_1_4"
+          ]
+        },
+        {
+          "name": "return_period",
+          "description": "Target return period. Give this or annual_probability.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R",
+          "unit": "year",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10000.0,
+            "unit": "year"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "annual_probability",
+          "description": "Target annual probability of exceedance, 1/R.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0001,
+            "hard_min_exclusive": false,
+            "hard_max": 0.999,
+            "unit": "1"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "value_10_year",
+          "description": "Wind or snow pressure with a 10-year return period (gb_50009 only).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_10",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "x_{10}"
+        },
+        {
+          "name": "value_100_year",
+          "description": "Wind or snow pressure with a 100-year return period (gb_50009 only).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_100",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "x_{100}"
+        },
+        {
+          "name": "shape_parameter",
+          "description": "Shape parameter K of the extreme value distribution (en_1991_1_4 only).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.2,
+            "reason": "recommended value of EN 1991-1-4 4.2(2)P Note 5; the National Annex may set another",
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "exponent",
+          "description": "Exponent n (en_1991_1_4 only).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "recommended value of EN 1991-1-4 4.2(2)P Note 5; the National Annex may set another",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "adjusted_value",
+          "description": "Pressure for the target return period (gb_50009).",
+          "unit": "kPa",
+          "symbol": "x_R",
+          "symbol_latex": "x_{R}"
+        },
+        {
+          "name": "ratio_to_50_year",
+          "description": "Adjusted value over the 50-year value by the same law (gb_50009).",
+          "unit": "1"
+        },
+        {
+          "name": "probability_factor",
+          "description": "Factor on the basic wind velocity (en_1991_1_4).",
+          "unit": "1",
+          "symbol": "c_prob",
+          "symbol_latex": "c_{prob}"
+        },
+        {
+          "name": "pressure_factor",
+          "description": "Factor on the velocity pressure, c_prob² (en_1991_1_4).",
+          "unit": "1"
+        },
+        {
+          "name": "return_period",
+          "description": "Return period used.",
+          "unit": "year",
+          "symbol": "R",
+          "symbol_latex": "R"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "x_R = x_10 + (x_100 − x_10)·(ln R/ln 10 − 1)",
+          "latex": "x_R = x_{10} + (x_{100} - x_{10}) \\left( \\frac{\\ln R}{\\ln 10} - 1 \\right)"
+        },
+        {
+          "text": "c_prob = ((1 − K·ln(−ln(1 − p)))/(1 − K·ln(−ln 0.98)))^n",
+          "latex": "c_{prob} = \\left( \\frac{1 - K \\ln(-\\ln(1 - p))}{1 - K \\ln(-\\ln 0.98)} \\right)^{n}"
+        },
+        {
+          "text": "p = 1/R",
+          "latex": "p = \\frac{1}{R}"
+        }
+      ],
+      "assumptions": [
+        "gb_50009: the pressure varies linearly with the logarithm of the return period, as the code assumes between its tabulated values.",
+        "en_1991_1_4: the reference is the 50-year value (p = 0.02), for which c_prob = 1."
+      ],
+      "limitations": [
+        "Does not look up the site values; the city table of GB 50009 is not included.",
+        "Not for ASCE 7, whose wind speed maps are drawn per risk category, nor for the snow rule of EN 1991-1-3 Annex D.",
+        "Return periods allowed for temporary structures and execution stages are set by the codes (for example EN 1991-1-6), not by this conversion."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50009-2012, Load code for the design of building structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "Appendix E, E.3.4",
+          "note": "Wind or snow pressure for a return period R from the tabulated 10-year and 100-year values, x_R = x_10 + (x_100 − x_10)(ln R/ln 10 − 1). The form of the expression was checked against a public copy of the 2012 edition whose formula text is partly garbled by OCR; the method is cited, the city table is not reproduced."
+        },
+        {
+          "title": "EN 1991-1-4:2005, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "4.2(2)P Note 4, expression (4.2)",
+          "note": "Probability factor c_prob on the basic wind velocity for an annual probability of exceedance p other than 0.02. The recommended values K = 0.2 and n = 0.5 were read from a public copy of the 2005 edition; the expression itself is written from memory and reproduces the commonly quoted c_prob ≈ 1.04 for a 100-year return period. The National Annex may set other K and n."
+        }
+      ],
+      "related": [
+        "mechanical/L-1005",
+        "mechanical/L-4005",
+        "mechanical/L-3005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/L-1006.yaml"
+      },
+      "name_zh": "不同重现期的风压、雪压换算（GB 50009 附录 E、EN 1991-1-4 概率系数）",
+      "keywords": [
+        "return period",
+        "cprob",
+        "probability factor",
+        "GB 50009",
+        "EN 1991-1-4",
+        "basic wind pressure",
+        "100-year wind",
+        "10-year wind",
+        "temporary structure wind",
+        "重现期换算",
+        "基本风压",
+        "基本雪压",
+        "百年一遇风压",
+        "十年一遇风压",
+        "重现期调整系数"
+      ],
+      "group": "load-basis",
+      "slug": "l-1006-wind-snow-return-period",
+      "guidance": "Use this when the design needs a wind or snow value for a return period other than 50 years: a 100-year value for a sensitive structure, or a shorter period for a temporary one. With gb_50009 give the 10-year and 100-year pressures of the site from the city table of the code and the target return period. With en_1991_1_4 give the return period or the annual probability and it returns c_prob for the basic wind velocity; square it for pressures, which is also returned. The site values themselves are not looked up here.",
+      "updated": "2026-12-17T07:45:42+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 210,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/210"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-1006-V1"
+    },
+    {
+      "id": "mechanical/L-2006",
+      "name": "Velocity pressure exposure coefficient K_z (ASCE 7)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Velocity pressure exposure coefficient K_z (K_h at the mean roof height) of ASCE 7 for Exposure B, C or D at a height above ground, from the power-law expression behind Table 26.10-1. The edition has to be chosen because ASCE 7-22 changed the profile constants: the two editions agree near the ground and differ at height in Exposures B and C. The result goes into the velocity pressure q_z of mechanical/L-2007.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "edition",
+          "description": "Edition of ASCE 7. No default: the profile constants differ between the two.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "asce_7_22",
+            "asce_7_16"
+          ]
+        },
+        {
+          "name": "exposure",
+          "description": "Exposure category of the site for the wind direction considered (ASCE 7 26.7).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "name": "height",
+          "description": "Height above ground: z for a windward wall strip, the mean roof height h for K_h.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "exposure_coefficient",
+          "description": "Velocity pressure exposure coefficient.",
+          "unit": "1",
+          "symbol": "K_z",
+          "symbol_latex": "K_{z}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "height_used",
+          "description": "Height the expression was evaluated at.",
+          "unit": "m"
+        },
+        {
+          "name": "exponent_alpha",
+          "description": "Power-law exponent α of the exposure.",
+          "unit": "1",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "gradient_height",
+          "description": "Gradient height of the exposure.",
+          "unit": "m",
+          "symbol": "z_g",
+          "symbol_latex": "z_{g}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "K_z = c·(z/z_g)^(2/α), z not below 15 ft and not above z_g",
+          "latex": "K_z = c \\left( \\frac{z}{z_g} \\right)^{2/\\alpha}, \\quad 15\\ \\text{ft} \\le z \\le z_g"
+        },
+        {
+          "text": "c = 2.41 (ASCE 7-22), c = 2.01 (ASCE 7-16)",
+          "latex": "c = 2.41\\ \\text{(ASCE 7-22)}, \\quad c = 2.01\\ \\text{(ASCE 7-16)}"
+        }
+      ],
+      "assumptions": [
+        "The exposure category has been settled from the upwind surface roughness; one category applies over the whole height."
+      ],
+      "limitations": [
+        "The expression is not rounded as the table is, so a result can differ from the tabulated value in the second decimal.",
+        "Does not apply the K_z minimum of the Chapter 28 envelope procedure in Exposure B.",
+        "No interpolation between exposure categories and no transition zones after a change of roughness."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASCE/SEI 7, Minimum Design Loads and Associated Criteria for Buildings and Other Structures",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "26.10.1, Table 26.10-1 and its footnote; Table 26.11-1 (editions 7-16 and 7-22)",
+          "note": "Power-law expression behind the tabulated K_z: K_z = 2.01 (z/z_g)^(2/α) in ASCE 7-16 and 2.41 (z/z_g)^(2/α) in ASCE 7-22, with z taken as 15 ft below 15 ft. The constants α and z_g of both editions and the constant value above z_g in 7-22 are written from memory, not read from the standard; they reproduce the tabulated values at 15 ft (0.57, 0.85, 1.03 for Exposures B, C, D) seen in a public ICC seminar handout on ASCE 7-22. Method cited; the table is not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/L-2007"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "published": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-2006.yaml"
+      },
+      "name_zh": "速度压暴露系数 Kz、Kh（ASCE 7）",
+      "keywords": [
+        "ASCE 7",
+        "Kz",
+        "Kh",
+        "velocity pressure exposure coefficient",
+        "exposure category",
+        "Exposure B",
+        "Exposure C",
+        "Exposure D",
+        "wind profile",
+        "美标风荷载",
+        "风压高度系数",
+        "暴露类别",
+        "速度压暴露系数"
+      ],
+      "group": "wind-asce",
+      "slug": "l-2006-asce-exposure-coefficient-kz",
+      "guidance": "Use this to get K_z at a height, or K_h at the mean roof height, for an ASCE 7 wind calculation. Choose the edition the project is designed to, the exposure category of the site and the height. The two editions give nearly the same value near the ground; at height ASCE 7-22 is lower in Exposure B and C. Below 15 ft the value at 15 ft applies. The result is the K_z input of the velocity pressure, mechanical/L-2007.",
+      "updated": "2026-12-17T07:45:42+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 210,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/210"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-2006-V6"
+    },
+    {
+      "id": "mechanical/L-2007",
+      "name": "Velocity pressure q_z (ASCE 7)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Velocity pressure q_z (q_h at the mean roof height) of ASCE 7 from the basic wind speed, the exposure coefficient K_z, the topographic factor K_zt and the ground elevation factor K_e. ASCE 7-16 includes the directionality factor K_d in the velocity pressure and ASCE 7-22 does not, so the edition has to be chosen. It is the starting value of every ASCE 7 wind pressure and force; the pressure coefficients are separate calculations.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "edition",
+          "description": "Edition of ASCE 7. No default: 7-16 has K_d in the velocity pressure, 7-22 does not.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "asce_7_22",
+            "asce_7_16"
+          ]
+        },
+        {
+          "name": "wind_speed",
+          "description": "Basic wind speed V for the risk category (3-second gust at 33 ft in Exposure C), for example 115 mph.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 35.0,
+            "soft_max": 100.0,
+            "unit": "m/s",
+            "reason": "basic wind speeds of the ASCE 7 maps run from about 85 to 200 mph"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "exposure_coefficient",
+          "description": "Velocity pressure exposure coefficient K_z or K_h (mechanical/L-2006).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "K_{z}"
+        },
+        {
+          "name": "topographic_factor",
+          "description": "Topographic factor K_zt.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_zt",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 4.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "level ground with no speed-up over a hill, ridge or escarpment",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{zt}"
+        },
+        {
+          "name": "elevation_factor",
+          "description": "Ground elevation factor K_e. Optional: left out, it is found from ground_elevation or taken as 1.0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_e",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.1,
+            "unit": "1"
+          },
+          "symbol_latex": "K_{e}"
+        },
+        {
+          "name": "ground_elevation",
+          "description": "Ground elevation above sea level, used for K_e. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_e",
+          "unit": "m",
+          "range": {
+            "hard_min": -500.0,
+            "hard_min_exclusive": false,
+            "hard_max": 6000.0,
+            "unit": "m"
+          },
+          "symbol_latex": "z_{e}"
+        },
+        {
+          "name": "directionality_factor",
+          "description": "Wind directionality factor K_d. Needed with asce_7_16 only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "K_{d}"
+        },
+        {
+          "name": "equation_units",
+          "description": "Which form of the equation is evaluated: 0.00256 with mi/h and lb/ft², or 0.613 with m/s and N/m². The two rounded constants differ by 0.05 %.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "us_customary",
+            "si"
+          ],
+          "default": {
+            "value": "us_customary",
+            "reason": "ASCE 7 is written in US customary units; SI values are its conversions"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "velocity_pressure",
+          "description": "Velocity pressure.",
+          "unit": "Pa",
+          "symbol": "q_z",
+          "symbol_latex": "q_{z}"
+        },
+        {
+          "name": "velocity_pressure_psf",
+          "description": "The same in pounds per square foot.",
+          "unit": "lbf/ft**2"
+        },
+        {
+          "name": "elevation_factor",
+          "description": "Ground elevation factor used.",
+          "unit": "1",
+          "symbol": "K_e",
+          "symbol_latex": "K_{e}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "q_z = 0.00256·K_z·K_zt·K_e·V² (lb/ft², V in mi/h), ASCE 7-22",
+          "latex": "q_z = 0.00256\\, K_z K_{zt} K_e V^2 \\quad \\text{(lb/ft}^2\\text{, V in mi/h), ASCE 7-22}"
+        },
+        {
+          "text": "q_z = 0.00256·K_z·K_zt·K_d·K_e·V² (lb/ft², V in mi/h), ASCE 7-16",
+          "latex": "q_z = 0.00256\\, K_z K_{zt} K_d K_e V^2 \\quad \\text{(lb/ft}^2\\text{, V in mi/h), ASCE 7-16}"
+        },
+        {
+          "text": "q_z = 0.613·K_z·K_zt·K_e·V² (N/m², V in m/s), SI form",
+          "latex": "q_z = 0.613\\, K_z K_{zt} K_e V^2 \\quad \\text{(N/m}^2\\text{, V in m/s), SI form}"
+        },
+        {
+          "text": "K_e = exp(−0.0000362·z_e), z_e in ft",
+          "latex": "K_e = e^{-0.0000362\\, z_e}, \\quad z_e\\ \\text{in ft}"
+        }
+      ],
+      "assumptions": [
+        "V is the basic wind speed of the edition chosen, for the risk category of the structure.",
+        "The constant 0.00256 stands for the mass density of air at sea level and 59 °F; K_e adjusts it for elevation."
+      ],
+      "limitations": [
+        "Returns the velocity pressure only: gust effect, pressure and force coefficients and, in ASCE 7-22, K_d are applied afterwards.",
+        "Not the tornado velocity pressure of ASCE 7-22 Chapter 32."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASCE/SEI 7, Minimum Design Loads and Associated Criteria for Buildings and Other Structures",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "26.10.2, Eq. (26.10-1); 26.9 (ground elevation factor); 26.6 (directionality), editions 7-16 and 7-22",
+          "note": "q_z = 0.00256 K_z K_zt K_e V² (lb/ft², V in mi/h), or 0.613 K_z K_zt K_e V² (N/m², V in m/s). ASCE 7-16 also has the directionality factor K_d in this equation; ASCE 7-22 took it out and applies it in the pressure and force equations instead. That change and the US customary equation were checked against public summaries of ASCE 7-22 (GAF building science, ICC seminar handout). The SI constant 0.613, K_e = e^(−0.0000362 z_e) with z_e in ft and the permission to use K_e = 1 are written from memory; the K_e expression reproduces the 0.82 quoted for Denver (5,280 ft) in a public ASCE branch presentation."
+        }
+      ],
+      "related": [
+        "mechanical/L-2006",
+        "mechanical/L-3005",
+        "mechanical/L-4005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/L-2007.yaml"
+      },
+      "name_zh": "速度压 qz（ASCE 7）",
+      "keywords": [
+        "ASCE 7",
+        "velocity pressure",
+        "qz",
+        "qh",
+        "0.00256",
+        "basic wind speed",
+        "Kzt",
+        "Kd",
+        "Ke",
+        "ground elevation factor",
+        "wind load",
+        "美标风荷载",
+        "速度压",
+        "风压",
+        "基本风速"
+      ],
+      "group": "wind-asce",
+      "slug": "l-2007-asce-velocity-pressure",
+      "guidance": "Use this for the velocity pressure q_z or q_h that every ASCE 7 wind pressure starts from. Give the basic wind speed for the risk category, K_z from mechanical/L-2006 and the edition. For ASCE 7-16 also give K_d, which is inside the velocity pressure in that edition; in ASCE 7-22 K_d is applied later with the pressure coefficients. K_zt is 1.0 on level ground. Give the ground elevation to take credit for thinner air at altitude; left out, K_e is 1.0.",
+      "updated": "2026-12-17T07:45:42+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 210,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/210"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-2007-V1"
+    },
+    {
+      "id": "mechanical/L-3005",
+      "name": "Peak velocity pressure q_p(z) (EN 1991-1-4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Peak velocity pressure q_p(z) of Eurocode 1 at a height above ground from the basic wind velocity and the terrain category, by the recommended procedure of EN 1991-1-4 section 4: roughness factor c_r(z), mean wind velocity v_m(z), turbulence intensity I_v(z) and q_p = [1 + 7 I_v]·½ρ v_m². It also returns the exposure factor c_e(z) = q_p/q_b. The pressure and force coefficients that turn q_p into a wind action are separate calculations.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "basic_wind_velocity",
+          "description": "Basic wind velocity v_b = c_dir·c_season·v_b,0 (10-minute mean at 10 m in terrain category II).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_b",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 15.0,
+            "soft_max": 40.0,
+            "unit": "m/s",
+            "reason": "fundamental basic wind velocities of the European national maps are about 20 to 36 m/s"
+          },
+          "symbol_latex": "v_{b}"
+        },
+        {
+          "name": "terrain_category",
+          "description": "Terrain category of Table 4.1: 0 sea and open coast, I lakes and flat country without obstacles, II low vegetation with isolated obstacles, III regular cover such as suburbs, villages and forest, IV at least 15 % covered by buildings over 15 m high.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "0",
+            "I",
+            "II",
+            "III",
+            "IV"
+          ]
+        },
+        {
+          "name": "height",
+          "description": "Height above ground z (the reference height z_e of the surface or structure).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "m"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "orography_factor",
+          "description": "Orography factor c_o(z).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "flat terrain: no speed-up over a hill, cliff or escarpment",
+            "unit": "1"
+          },
+          "symbol_latex": "c_{o}"
+        },
+        {
+          "name": "turbulence_factor",
+          "description": "Turbulence factor k_I.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_I",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "recommended value of EN 1991-1-4 4.4(1); the National Annex may set another",
+            "unit": "1"
+          },
+          "symbol_latex": "k_{I}"
+        },
+        {
+          "name": "air_density",
+          "description": "Air density ρ.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.9,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "recommended value of EN 1991-1-4 4.5(1) Note 2; the National Annex may set another",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "peak_velocity_pressure",
+          "description": "Peak velocity pressure at the height.",
+          "unit": "Pa",
+          "symbol": "q_p",
+          "symbol_latex": "q_{p}"
+        },
+        {
+          "name": "exposure_factor",
+          "description": "Exposure factor q_p/q_b.",
+          "unit": "1",
+          "symbol": "c_e",
+          "symbol_latex": "c_{e}"
+        },
+        {
+          "name": "mean_wind_velocity",
+          "description": "Mean wind velocity at the height.",
+          "unit": "m/s",
+          "symbol": "v_m",
+          "symbol_latex": "v_{m}"
+        },
+        {
+          "name": "turbulence_intensity",
+          "description": "Turbulence intensity at the height.",
+          "unit": "1",
+          "symbol": "I_v",
+          "symbol_latex": "I_{v}"
+        },
+        {
+          "name": "roughness_factor",
+          "description": "Roughness factor at the height.",
+          "unit": "1",
+          "symbol": "c_r",
+          "symbol_latex": "c_{r}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "terrain_factor",
+          "description": "Terrain factor of the category.",
+          "unit": "1",
+          "symbol": "k_r",
+          "symbol_latex": "k_{r}"
+        },
+        {
+          "name": "basic_velocity_pressure",
+          "description": "Basic velocity pressure ½ρ v_b².",
+          "unit": "Pa",
+          "symbol": "q_b",
+          "symbol_latex": "q_{b}"
+        },
+        {
+          "name": "height_used",
+          "description": "Height the profile was evaluated at (not below z_min).",
+          "unit": "m"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "k_r = 0.19·(z_0/0.05)^0.07",
+          "latex": "k_r = 0.19 \\left( \\frac{z_0}{0.05} \\right)^{0.07}"
+        },
+        {
+          "text": "c_r = k_r·ln(z/z_0), z not below z_min",
+          "latex": "c_r = k_r \\ln\\frac{z}{z_0}, \\quad z \\ge z_{min}"
+        },
+        {
+          "text": "v_m = c_r·c_o·v_b",
+          "latex": "v_m = c_r\\, c_o\\, v_b"
+        },
+        {
+          "text": "I_v = k_I/(c_o·ln(z/z_0))",
+          "latex": "I_v = \\frac{k_I}{c_o \\ln(z/z_0)}"
+        },
+        {
+          "text": "q_p = (1 + 7·I_v)·ρ·v_m²/2",
+          "latex": "q_p = (1 + 7 I_v)\\, \\frac{\\rho\\, v_m^2}{2}"
+        },
+        {
+          "text": "c_e = q_p/q_b, q_b = ρ·v_b²/2",
+          "latex": "c_e = \\frac{q_p}{q_b}, \\quad q_b = \\frac{\\rho\\, v_b^2}{2}"
+        }
+      ],
+      "assumptions": [
+        "One terrain category applies upwind; the roughness changes and averaging rules of Annex A are not considered.",
+        "The recommended logarithmic profile and the recommended values are used; a National Annex can replace them."
+      ],
+      "limitations": [
+        "Heights up to 200 m, the limit of the profile in the code.",
+        "The orography factor is an input; it is not derived from the shape of the hill here.",
+        "Does not include the increase for neighbouring tall buildings or closely spaced obstacles (Annex A.4, A.5)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "4.3 to 4.5, expressions (4.3) to (4.10), Table 4.1",
+          "note": "Roughness factor, mean wind velocity, turbulence intensity and peak velocity pressure by the recommended procedure. Table 4.1 (z_0 and z_min of the five terrain categories), z_0,II = 0.05 m, z_max = 200 m, the factor 0.19 with exponent 0.07, k_I = 1.0, ρ = 1.25 kg/m³ and the factor 7 were read from a public copy of the 2005 edition. The expressions are restated, not copied. The National Annex may change the procedure and every recommended value."
+        }
+      ],
+      "related": [
+        "mechanical/L-1006",
+        "mechanical/L-2007",
+        "mechanical/L-4005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-3005.yaml"
+      },
+      "name_zh": "峰值速度压 qp(z) 与暴露系数 ce(z)（EN 1991-1-4）",
+      "keywords": [
+        "EN 1991-1-4",
+        "Eurocode 1",
+        "peak velocity pressure",
+        "qp",
+        "exposure factor",
+        "ce(z)",
+        "terrain category",
+        "roughness factor",
+        "turbulence intensity",
+        "basic wind velocity",
+        "wind load",
+        "欧标风荷载",
+        "峰值速度压",
+        "地形类别",
+        "基本风速",
+        "紊流强度"
+      ],
+      "group": "wind-eurocode",
+      "slug": "l-3005-en-peak-velocity-pressure",
+      "guidance": "Use this for the peak velocity pressure q_p(z) that Eurocode wind pressures and forces are built on. Give the basic wind velocity v_b of the site, the terrain category and the reference height. It follows the recommended procedure and values of EN 1991-1-4; where the National Annex gives its own profile, map of q_p or values of k_I and ρ, use those instead or override the defaults. Below z_min of the category the value at z_min applies. On hills and escarpments give the orography factor.",
+      "updated": "2026-12-17T07:45:42+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 210,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/210"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-3005-V1"
+    },
+    {
+      "id": "mechanical/L-4003",
+      "name": "Wind pressure height factor μ_z (GB 50009)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Height variation factor μ_z of the wind pressure in GB 50009-2012 clause 8.2.1 for ground roughness A, B, C or D at a height above ground, from the power-law profiles behind Table 8.2.1. The factor is constant below the cut-off height of the category and above its gradient height. It multiplies the basic wind pressure in the wind load of mechanical/L-4005.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "terrain_roughness",
+          "description": "Ground roughness category: A open sea, islands, coast, lake shore and desert; B open country, villages and sparsely built towns; C urban areas with dense buildings; D urban areas with dense and tall buildings.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "name": "height",
+          "description": "Height above the ground or sea surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 550.0,
+            "unit": "m",
+            "reason": "the table of the code ends at 550 m"
+          },
+          "symbol_latex": "z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "height_factor",
+          "description": "Wind pressure height variation factor.",
+          "unit": "1",
+          "symbol": "μ_z",
+          "symbol_latex": "\\mu_z"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "height_used",
+          "description": "Height the profile was evaluated at.",
+          "unit": "m"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "μ_z = 1.284·(z/10)^0.24 (A), 1.000·(z/10)^0.30 (B)",
+          "latex": "\\mu_z = 1.284 \\left( \\frac{z}{10} \\right)^{0.24} \\text{(A)}, \\quad 1.000 \\left( \\frac{z}{10} \\right)^{0.30} \\text{(B)}"
+        },
+        {
+          "text": "μ_z = 0.544·(z/10)^0.44 (C), 0.262·(z/10)^0.60 (D)",
+          "latex": "\\mu_z = 0.544 \\left( \\frac{z}{10} \\right)^{0.44} \\text{(C)}, \\quad 0.262 \\left( \\frac{z}{10} \\right)^{0.60} \\text{(D)}"
+        },
+        {
+          "text": "z not below 5, 10, 15, 30 m and not above 300, 350, 450, 550 m for A, B, C, D",
+          "latex": "z \\ge 5,\\ 10,\\ 15,\\ 30\\ \\text{m}; \\quad z \\le 300,\\ 350,\\ 450,\\ 550\\ \\text{m (A, B, C, D)}"
+        }
+      ],
+      "assumptions": [
+        "Level ground of one roughness category; the height is measured from the ground or sea surface."
+      ],
+      "limitations": [
+        "The expression is not rounded as the table is, so a result can differ from the tabulated value in the second decimal.",
+        "No terrain correction for hills, slopes, valleys or offshore islands (clause 8.2.2)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50009-2012, Load code for the design of building structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "8.2.1, Table 8.2.1 and its commentary",
+          "note": "Power-law profiles behind Table 8.2.1: μ_z = 1.284 (z/10)^0.24, 1.000 (z/10)^0.30, 0.544 (z/10)^0.44 and 0.262 (z/10)^0.60 for roughness A to D, constant below the cut-off heights 5, 10, 15 and 30 m and above the gradient heights 300, 350, 450 and 550 m. The four expressions are written from memory of the commentary; they were checked against the tabulated values of a public copy of the 2012 edition at 5, 10, 15, 20, 30, 50, 100, 300 and 550 m, which they reproduce to the two decimals of the table. The table is not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/L-4005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "published": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-4003.yaml"
+      },
+      "name_zh": "风压高度变化系数 μz（GB 50009）",
+      "keywords": [
+        "GB 50009",
+        "height variation factor",
+        "wind pressure height coefficient",
+        "ground roughness",
+        "terrain roughness category",
+        "wind profile",
+        "Chinese wind load",
+        "风压高度变化系数",
+        "地面粗糙度",
+        "粗糙度类别",
+        "风荷载",
+        "国标风荷载",
+        "μz"
+      ],
+      "group": "wind-gb",
+      "slug": "l-4003-gb-wind-height-factor",
+      "guidance": "Use this for the height variation factor μ_z of a wind load to GB 50009. Choose the ground roughness category A to D of the site and give the height above ground. Near the ground the factor is constant up to the cut-off height of the category, and above the gradient height it stays at 2.91. The result is computed from the profile, so it can differ from the rounded table value in the second decimal. Hills and offshore islands need the terrain correction of clause 8.2.2 on top.",
+      "updated": "2026-12-17T07:45:42+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 210,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/210"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-4003-V1"
+    },
+    {
+      "id": "mechanical/L-4005",
+      "name": "Wind load on the main structure w_k (GB 50009)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Characteristic wind load per unit area on the main load-bearing structure by GB 50009-2012 clause 8.1.1: w_k = β_z μ_s μ_z w_0, from the basic wind pressure, the shape coefficient of the surface, the height variation factor and the along-wind vibration factor. The height factor can be given or computed from the roughness category and height. A negative shape coefficient gives suction. Cladding uses a different expression with the gust factor β_gz.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "basic_wind_pressure",
+          "description": "Basic wind pressure w_0 of the site (50-year return period unless the design asks otherwise).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_0",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 2.0,
+            "unit": "kPa",
+            "reason": "tabulated basic wind pressures in China are about 0.2 to 1.9 kN/m²"
+          },
+          "symbol_latex": "w_{0}"
+        },
+        {
+          "name": "shape_coefficient",
+          "description": "Shape coefficient μ_s of the surface or structure (GB 50009 Table 8.3.1): positive for pressure on the surface, negative for suction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_s",
+          "unit": "1",
+          "range": {
+            "hard_min": -5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_s"
+        },
+        {
+          "name": "gust_response_factor",
+          "description": "Along-wind vibration factor β_z at the height.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_z",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no along-wind dynamic amplification, for structures to which GB 50009 8.4.1 does not apply (not over 30 m high or not slender, fundamental period not over 0.25 s)",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_z"
+        },
+        {
+          "name": "height_factor",
+          "description": "Height variation factor μ_z. Optional: left out, it is computed from terrain_roughness and height.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_z"
+        },
+        {
+          "name": "terrain_roughness",
+          "description": "Ground roughness category: A open sea, islands, coast, lake shore and desert; B open country, villages and sparsely built towns; C urban areas with dense buildings; D urban areas with dense and tall buildings.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "name": "height",
+          "description": "Height above the ground or sea surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 550.0,
+            "unit": "m",
+            "reason": "the table of the code ends at 550 m"
+          },
+          "symbol_latex": "z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wind_load",
+          "description": "Characteristic wind load per unit area, negative for suction.",
+          "unit": "kPa",
+          "symbol": "w_k",
+          "symbol_latex": "w_{k}"
+        },
+        {
+          "name": "height_factor",
+          "description": "Height variation factor used.",
+          "unit": "1",
+          "symbol": "μ_z",
+          "symbol_latex": "\\mu_z"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "w_k = β_z·μ_s·μ_z·w_0",
+          "latex": "w_k = \\beta_z\\, \\mu_s\\, \\mu_z\\, w_0"
+        }
+      ],
+      "assumptions": [
+        "The load acts normal to the surface and is taken at the height the factors refer to."
+      ],
+      "limitations": [
+        "For the main structure only: cladding and its fixings use w_k = β_gz μ_s1 μ_z w_0 with the gust factor and local shape coefficients.",
+        "β_z is an input; it is not derived from the dynamic properties of the structure here.",
+        "Does not apply the requirements that GB 55001-2021 adds for the amplification of the wind load; check that code separately.",
+        "No terrain correction of μ_z and no interference factor for groups of tall buildings."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50009-2012, Load code for the design of building structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "8.1.1, expression (8.1.1-1); 8.1.2; 8.4.1",
+          "note": "w_k = β_z μ_s μ_z w_0 for the main load-bearing structure; the expression was read from a public copy of the 2012 edition. The lower limit of 0.3 kN/m² on the basic wind pressure (8.1.2) and the conditions under which along-wind vibration has to be considered (8.4.1: buildings over 30 m high with a height-to-width ratio above 1.5, and structures with a fundamental period above 0.25 s) are written from memory."
+        }
+      ],
+      "related": [
+        "mechanical/L-4003",
+        "mechanical/L-1006",
+        "mechanical/L-2007",
+        "mechanical/L-3005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/L-4005.yaml"
+      },
+      "name_zh": "主体结构风荷载标准值 wk（GB 50009）",
+      "keywords": [
+        "GB 50009",
+        "wind load",
+        "characteristic wind load",
+        "basic wind pressure",
+        "shape coefficient",
+        "wind vibration factor",
+        "Chinese wind load",
+        "风荷载标准值",
+        "基本风压",
+        "体型系数",
+        "风振系数",
+        "风压高度变化系数",
+        "主体结构风荷载",
+        "国标风荷载"
+      ],
+      "group": "wind-gb",
+      "slug": "l-4005-gb-main-wind-load",
+      "guidance": "Use this for the characteristic wind load per unit area on the main structure to GB 50009. Give the basic wind pressure of the site and the shape coefficient of the surface, and either μ_z or the roughness category and height. β_z is 1.0 unless along-wind vibration has to be considered, which GB 50009 asks for in tall or flexible structures; then give the β_z of the height considered. A negative shape coefficient returns suction. For cladding use the gust factor expression instead.",
+      "updated": "2026-12-17T07:45:42+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 210,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/210"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-4005-V1"
     },
     {
       "id": "mechanical/P-101",
@@ -72791,7 +74255,7 @@
             "hard_min_exclusive": true,
             "unit": "kPa"
           },
-          "symbol_latex": "P_{n}"
+          "symbol_latex": "P_n"
         },
         {
           "name": "normal_temperature",

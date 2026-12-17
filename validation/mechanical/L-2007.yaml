@@ -1,0 +1,94 @@
+calculation: mechanical/L-2007
+cases:
+  - id: L-2007-V1
+    title: ASCE 7-22, 115 mph in Exposure C at 15 ft
+    kind: hand_calculation
+    source: >-
+      q = 0.00256 x 0.85 x 1.0 x 1.0 x 115² = 0.00256 x 0.85 x 13225 = 28.7776 lb/ft², which is
+      28.7776 x 47.8803 = 1377.88 Pa. K_d is not in the velocity pressure in ASCE 7-22.
+    inputs:
+      edition: asce_7_22
+      wind_speed: {value: 115, unit: mph}
+      exposure_coefficient: {value: 0.85, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        velocity_pressure_psf: {value: 28.7776, unit: lbf/ft**2, rel_tol: 1.0e-6}
+        velocity_pressure: {value: 1377.88, unit: Pa, rel_tol: 1.0e-5}
+        elevation_factor: {value: 1.0, unit: "1", rel_tol: 1.0e-9}
+  - id: L-2007-V2
+    title: ASCE 7-16, same site with K_d = 0.85
+    kind: hand_calculation
+    source: "q = 0.00256 x 0.85 x 1.0 x 0.85 x 1.0 x 115² = 24.4610 lb/ft²."
+    inputs:
+      edition: asce_7_16
+      wind_speed: {value: 115, unit: mph}
+      exposure_coefficient: {value: 0.85, unit: "1"}
+      directionality_factor: {value: 0.85, unit: "1"}
+    expect:
+      results:
+        velocity_pressure_psf: {value: 24.4610, unit: lbf/ft**2, rel_tol: 1.0e-5}
+  - id: L-2007-V3
+    title: Ground elevation factor at Denver
+    kind: published
+    source: >-
+      A public ASCE branch presentation on ASCE 7-16 gives K_e = 0.82 for Denver, Colorado, at 5,280 ft.
+      By hand e^(-0.0000362 x 5280) = e^(-0.191136) = 0.8260. With V = 130 mph, K_z = 1.13, K_zt = 1.2:
+      q = 0.00256 x 1.13 x 1.2 x 0.8260 x 16900 = 48.459 lb/ft².
+    inputs:
+      edition: asce_7_22
+      wind_speed: {value: 130, unit: mph}
+      exposure_coefficient: {value: 1.13, unit: "1"}
+      topographic_factor: {value: 1.2, unit: "1"}
+      ground_elevation: {value: 5280, unit: ft}
+    expect:
+      results:
+        elevation_factor: {value: 0.82, unit: "1", abs_tol: 0.01}
+        velocity_pressure_psf: {value: 48.459, unit: lbf/ft**2, rel_tol: 1.0e-4}
+  - id: L-2007-V4
+    title: SI form of the equation
+    kind: hand_calculation
+    source: >-
+      V = 115 mph = 51.4096 m/s. q = 0.613 x 0.85 x 51.4096² = 0.52105 x 2642.95 = 1377.11 N/m², 0.06 %
+      below the US customary form because of the rounded constants.
+    inputs:
+      edition: asce_7_22
+      wind_speed: {value: 51.4096, unit: m/s}
+      exposure_coefficient: {value: 0.85, unit: "1"}
+      equation_units: si
+    expect:
+      results:
+        velocity_pressure: {value: 1377.11, unit: Pa, rel_tol: 1.0e-5}
+  - id: L-2007-B1
+    title: K_d given with ASCE 7-22 is not applied
+    kind: boundary
+    source: "ASCE 7-22 keeps K_d out of q, so the result is the 28.7776 lb/ft² of the first case and a warning says so."
+    inputs:
+      edition: asce_7_22
+      wind_speed: {value: 115, unit: mph}
+      exposure_coefficient: {value: 0.85, unit: "1"}
+      directionality_factor: {value: 0.85, unit: "1"}
+    expect:
+      warnings: [directionality_not_in_velocity_pressure]
+      results:
+        velocity_pressure_psf: {value: 28.7776, unit: lbf/ft**2, rel_tol: 1.0e-6}
+  - id: L-2007-R1
+    title: ASCE 7-16 without K_d
+    kind: reject
+    source: "In ASCE 7-16 the velocity pressure includes K_d, so it cannot be left out."
+    inputs:
+      edition: asce_7_16
+      wind_speed: {value: 115, unit: mph}
+      exposure_coefficient: {value: 0.85, unit: "1"}
+    expect_error: missing_input
+  - id: L-2007-R2
+    title: Both K_e and the ground elevation
+    kind: reject
+    source: "The two say the same thing; giving both is refused rather than choosing one."
+    inputs:
+      edition: asce_7_22
+      wind_speed: {value: 115, unit: mph}
+      exposure_coefficient: {value: 0.85, unit: "1"}
+      elevation_factor: {value: 0.9, unit: "1"}
+      ground_elevation: {value: 1000, unit: m}
+    expect_error: conflicting_inputs
