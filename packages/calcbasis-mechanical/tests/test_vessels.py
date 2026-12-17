@@ -2334,3 +2334,66 @@ def test_batch_17_attachments_air_cooler_plate_pack_tank_heating():
     calm = _run("V-9607", **tank)
     assert windy["wall_heat_loss"] > calm["wall_heat_loss"]
     assert calm["wall_surface_temperature"] == 60
+
+
+def test_batch_18_mawp_summary_remaining_life_longitudinal_vortex_larson_miller():
+    # V-1311: order of the rows does not matter; the limiting row follows the component.
+    rows = [
+        {"component_mawp": "1.25 MPa", "static_head": "0 kPa"},
+        {"component_mawp": "1.21 MPa", "static_head": "45 kPa"},
+        {"component_mawp": "1.30 MPa", "static_head": "98 kPa"},
+    ]
+    first = _run("V-1311", components=rows)
+    swapped = _run("V-1311", components=rows[::-1])
+    assert first["vessel_mawp"] == pytest.approx(1.165)
+    assert swapped["vessel_mawp"] == pytest.approx(first["vessel_mawp"])
+    assert (first["limiting_component"], swapped["limiting_component"]) == (2, 2)
+    assert first["margin_to_next"] == pytest.approx(1.202 - 1.165)
+
+    # V-1314: interval rules at the 4-year and 20-year break points.
+    def life(actual):
+        return _run(
+            "V-1314",
+            actual_thickness=f"{actual} mm",
+            previous_thickness=f"{actual + 1} mm",
+            years_between_readings="5 year",
+            required_thickness="8 mm",
+        )
+
+    assert life(8.6)["remaining_life"] == pytest.approx(3.0)
+    assert life(8.6)["inspection_interval"] == pytest.approx(2.0)
+    assert life(8.3)["inspection_interval"] == pytest.approx(1.5)
+    assert life(9.0)["inspection_interval"] == pytest.approx(2.5)
+    assert life(11.0)["inspection_interval"] == pytest.approx(7.5)
+    assert life(13.0)["inspection_interval"] == pytest.approx(10.0)
+    assert life(8.0)["remaining_life"] == 0
+    # V-2011: bending cancels in the mean; pressure alone gives half the hoop membrane stress on D_m.
+    load = dict(inside_diameter="2000 mm", thickness="12 mm")
+    both = _run("V-2011", pressure="1 MPa", axial_force="-400 kN", bending_moment="1500 kN*m", **load)
+    mean = (both["tension_side_stress"] + both["compression_side_stress"]) / 2
+    assert mean == pytest.approx(both["pressure_stress"] + both["axial_stress"])
+    assert both["pressure_stress"] == pytest.approx(1.0 * 2012 / (4 * 12))
+    section_modulus = math.pi / 32 * (2024**4 - 2000**4) / 2024  # exact ring, mm³
+    assert both["bending_stress"] == pytest.approx(1500e6 / section_modulus, rel=0.01)
+    area = math.pi / 4 * (2024**2 - 2000**2)
+    assert both["axial_stress"] == pytest.approx(-400e3 / area, rel=1e-9)
+    flipped = _run("V-2011", pressure="1 MPa", axial_force="-400 kN", bending_moment="-1500 kN*m", **load)
+    assert flipped["tension_side_stress"] == pytest.approx(both["tension_side_stress"])
+    # V-6306: at the critical speed the shedding frequency equals the natural frequency.
+    stack = _run("V-6306", natural_frequency="0.8 Hz", diameter="2.4 m", design_wind_speed="9.6 m/s")
+    assert stack["critical_wind_speed"] == pytest.approx(9.6)
+    assert stack["shedding_frequency"] == pytest.approx(0.8)
+    assert stack["speed_ratio"] == pytest.approx(1.0)
+    # V-7018: the conversion is reversible and the same temperature returns the same time.
+    there = _run("V-7018", temperature="550 degC", time="100000 h", constant=20, second_temperature="570 degC")
+    back = _run(
+        "V-7018",
+        temperature="570 degC",
+        time=f"{there['equivalent_time']} h",
+        constant=20,
+        second_temperature="550 degC",
+    )
+    assert back["equivalent_time"] == pytest.approx(1.0e5, rel=1e-9)
+    assert back["larson_miller_parameter"] == pytest.approx(there["larson_miller_parameter"])
+    same = _run("V-7018", temperature="550 degC", time="100000 h", constant=20, second_temperature="550 degC")
+    assert same["life_factor"] == pytest.approx(1.0)

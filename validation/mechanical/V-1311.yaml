@@ -1,0 +1,83 @@
+calculation: mechanical/V-1311
+cases:
+  - id: V-1311-V1
+    title: Column with top head, shell course and bottom head
+    kind: hand_calculation
+    source: >-
+      At the top of the vessel: 1.25 - 0 = 1.25, 1.21 - 0.045 = 1.165 and 1.30 - 0.098 = 1.202 MPa. The shell
+      course (row 2) limits the vessel at 1.165 MPa; the next component is 0.037 MPa stronger; 16.5 % above
+      the design pressure of 1.0 MPa.
+    inputs:
+      components:
+        - {component_mawp: "1.25 MPa", static_head: "0 kPa"}
+        - {component_mawp: "1.21 MPa", static_head: "45 kPa"}
+        - {component_mawp: "1.30 MPa", static_head: "98 kPa"}
+      design_pressure: {value: 1.0, unit: MPa}
+    expect:
+      warnings: [limiting_component]
+      results:
+        vessel_mawp: {value: 1.165, unit: MPa, rel_tol: 1.0e-6}
+        limiting_component: {value: 2, unit: "1", rel_tol: 1.0e-6}
+        margin_to_next: {value: 0.037, unit: MPa, rel_tol: 1.0e-6}
+        design_margin: {value: 0.165, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1311-V2
+    title: Gas service, no static head
+    kind: hand_calculation
+    source: >-
+      Without liquid the lowest component MAWP governs: min(2.4, 2.1, 2.6, 2.0) = 2.0 MPa, row 4 (a flange
+      rating), 0.1 MPa below the next.
+    inputs:
+      components:
+        - {component_mawp: "2.4 MPa", static_head: "0 kPa"}
+        - {component_mawp: "2.1 MPa", static_head: "0 kPa"}
+        - {component_mawp: "2.6 MPa", static_head: "0 kPa"}
+        - {component_mawp: "2.0 MPa", static_head: "0 kPa"}
+    expect:
+      warnings: [limiting_component]
+      results:
+        vessel_mawp: {value: 2, unit: MPa, rel_tol: 1.0e-6}
+        limiting_component: {value: 4, unit: "1", rel_tol: 1.0e-6}
+        margin_to_next: {value: 0.1, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1311-V3
+    title: Vessel MAWP below the design pressure
+    kind: hand_calculation
+    source: >-
+      As case V1 against a design pressure of 1.2 MPa: 1.165/1.2 - 1 = -2.9 %; a note says the vessel does not
+      reach the design pressure.
+    inputs:
+      components:
+        - {component_mawp: "1.25 MPa", static_head: "0 kPa"}
+        - {component_mawp: "1.21 MPa", static_head: "45 kPa"}
+        - {component_mawp: "1.30 MPa", static_head: "98 kPa"}
+      design_pressure: {value: 1.2, unit: MPa}
+    expect:
+      warnings: [limiting_component, below_design_pressure]
+      results:
+        vessel_mawp: {value: 1.165, unit: MPa, rel_tol: 1.0e-6}
+        limiting_component: {value: 2, unit: "1", rel_tol: 1.0e-6}
+        margin_to_next: {value: 0.037, unit: MPa, rel_tol: 1.0e-6}
+        design_margin: {value: -0.02916667, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1311-B1
+    title: Single component
+    kind: boundary
+    source: >-
+      With one component the vessel MAWP is that component's MAWP less its head, 0.6 - 0.02 = 0.58 MPa, and
+      the margin to the next is 0.
+    inputs:
+      components:
+        - {component_mawp: "0.6 MPa", static_head: "20 kPa"}
+    expect:
+      warnings: [limiting_component]
+      results:
+        vessel_mawp: {value: 0.58, unit: MPa, rel_tol: 1.0e-6}
+        limiting_component: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        margin_to_next: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+  - id: V-1311-R1
+    title: Negative component MAWP
+    kind: reject
+    source: >-
+      A component MAWP cannot be negative.
+    inputs:
+      components:
+        - {component_mawp: "-0.1 MPa", static_head: "0 kPa"}
+    expect_error: out_of_scope

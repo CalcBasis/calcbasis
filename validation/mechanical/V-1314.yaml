@@ -1,0 +1,109 @@
+calculation: mechanical/V-1314
+cases:
+  - id: V-1314-V1
+    title: Shell 12.7 mm new, 10.4 mm after 15 years, required 8.2 mm
+    kind: hand_calculation
+    source: >-
+      Short-term rate (11.0 - 10.4)/5 = 0.12 mm/year; long-term (12.7 - 10.4)/15 = 0.1533 mm/year governs.
+      Remaining life (10.4 - 8.2)/0.1533 = 14.35 years; interval the lesser of half of that, 7.17 years, and
+      10 years.
+    inputs:
+      actual_thickness: {value: 10.4, unit: mm}
+      previous_thickness: {value: 11.0, unit: mm}
+      years_between_readings: {value: 5, unit: year}
+      required_thickness: {value: 8.2, unit: mm}
+      initial_thickness: {value: 12.7, unit: mm}
+      years_in_service: {value: 15, unit: year}
+    expect:
+      no_warnings: true
+      results:
+        remaining_life: {value: 14.34783, unit: year, rel_tol: 1.0e-6}
+        inspection_interval: {value: 7.173913, unit: year, rel_tol: 1.0e-6}
+        governing_rate: {value: 0.1533333, unit: mm/year, rel_tol: 1.0e-6}
+        short_term_rate: {value: 0.12, unit: mm/year, rel_tol: 1.0e-6}
+        long_term_rate: {value: 0.1533333, unit: mm/year, rel_tol: 1.0e-6}
+        remaining_allowance: {value: 2.2, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1314-V2
+    title: Short-term rate only
+    kind: hand_calculation
+    source: >-
+      Rate 0.12 mm/year, remaining life 2.2/0.12 = 18.33 years, half of it is 9.17 years.
+    inputs:
+      actual_thickness: {value: 10.4, unit: mm}
+      previous_thickness: {value: 11.0, unit: mm}
+      years_between_readings: {value: 5, unit: year}
+      required_thickness: {value: 8.2, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        remaining_life: {value: 18.33333, unit: year, rel_tol: 1.0e-6}
+        inspection_interval: {value: 9.166667, unit: year, rel_tol: 1.0e-6}
+        governing_rate: {value: 0.12, unit: mm/year, rel_tol: 1.0e-6}
+        short_term_rate: {value: 0.12, unit: mm/year, rel_tol: 1.0e-6}
+        remaining_allowance: {value: 2.2, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1314-V3
+    title: Remaining life under four years
+    kind: hand_calculation
+    source: >-
+      Rate (9.4 - 8.6)/4 = 0.2 mm/year; remaining life (8.6 - 8.2)/0.2 = 2 years, under 4 years, so the
+      interval is the full remaining life up to 2 years: 2 years.
+    inputs:
+      actual_thickness: {value: 8.6, unit: mm}
+      previous_thickness: {value: 9.4, unit: mm}
+      years_between_readings: {value: 4, unit: year}
+      required_thickness: {value: 8.2, unit: mm}
+    expect:
+      warnings: [short_remaining_life]
+      results:
+        remaining_life: {value: 2, unit: year, rel_tol: 1.0e-6}
+        inspection_interval: {value: 2, unit: year, rel_tol: 1.0e-6}
+        governing_rate: {value: 0.2, unit: mm/year, rel_tol: 1.0e-6}
+        short_term_rate: {value: 0.2, unit: mm/year, rel_tol: 1.0e-6}
+        remaining_allowance: {value: 0.4, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1314-B1
+    title: Long remaining life, 10-year cap
+    kind: boundary
+    source: >-
+      Rate (11.0 - 10.9)/5 = 0.02 mm/year; remaining life 2.7/0.02 = 135 years; the interval is capped at 10
+      years.
+    inputs:
+      actual_thickness: {value: 10.9, unit: mm}
+      previous_thickness: {value: 11.0, unit: mm}
+      years_between_readings: {value: 5, unit: year}
+      required_thickness: {value: 8.2, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        remaining_life: {value: 135, unit: year, rel_tol: 1.0e-6}
+        inspection_interval: {value: 10, unit: year, rel_tol: 1.0e-6}
+        governing_rate: {value: 0.02, unit: mm/year, rel_tol: 1.0e-6}
+        short_term_rate: {value: 0.02, unit: mm/year, rel_tol: 1.0e-6}
+        remaining_allowance: {value: 2.7, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1314-B2
+    title: No metal loss between readings
+    kind: boundary
+    source: >-
+      Equal readings give a zero rate: no remaining life is returned and the interval is the 10-year maximum.
+    inputs:
+      actual_thickness: {value: 10.4, unit: mm}
+      previous_thickness: {value: 10.4, unit: mm}
+      years_between_readings: {value: 5, unit: year}
+      required_thickness: {value: 8.2, unit: mm}
+    expect:
+      warnings: [no_measurable_corrosion]
+      results:
+        inspection_interval: {value: 10, unit: year, rel_tol: 1.0e-6}
+        governing_rate: {value: 0, unit: mm/year, abs_tol: 1.0e-9}
+        short_term_rate: {value: 0, unit: mm/year, abs_tol: 1.0e-9}
+        remaining_allowance: {value: 2.2, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1314-R1
+    title: Reading larger than the previous one
+    kind: reject
+    source: >-
+      A wall cannot grow; the readings are rejected.
+    inputs:
+      actual_thickness: {value: 10.4, unit: mm}
+      previous_thickness: {value: 10.0, unit: mm}
+      years_between_readings: {value: 5, unit: year}
+      required_thickness: {value: 8.2, unit: mm}
+    expect_error: invalid_value

@@ -144,7 +144,7 @@
     }
   },
   "counts": {
-    "available": 434,
+    "available": 439,
     "hosted": 46,
     "planned": 0
   },
@@ -8973,7 +8973,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{p}"
+          "symbol_latex": "t_p"
         },
         {
           "name": "plate_ultimate_strength",
@@ -21381,7 +21381,7 @@
             "reason": "no concentrated load at the section",
             "unit": "MPa"
           },
-          "symbol_latex": "\\sigma_{c}"
+          "symbol_latex": "\\sigma_c"
         }
       ],
       "outputs": [
@@ -21898,7 +21898,7 @@
           "description": "φ_v·V_n (LRFD) or V_n/Ω_v (ASD).",
           "unit": "kN",
           "symbol": "V_c",
-          "symbol_latex": "V_{c}"
+          "symbol_latex": "V_c"
         },
         {
           "name": "nominal_strength",
@@ -45835,7 +45835,7 @@
           "description": "Friction factor of a straight pipe at the same Re.",
           "unit": "1",
           "symbol": "f_s",
-          "symbol_latex": "f_{s}"
+          "symbol_latex": "f_s"
         },
         {
           "name": "critical_reynolds_number",
@@ -57390,7 +57390,7 @@
             "hard_min_exclusive": true,
             "unit": "s"
           },
-          "symbol_latex": "t_{r}"
+          "symbol_latex": "t_r"
         },
         {
           "name": "dynamic_load_factor",
@@ -58645,7 +58645,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "S_{c}"
+          "symbol_latex": "S_c"
         },
         {
           "name": "allowable_stress_hot",
@@ -62827,7 +62827,7 @@
           "description": "Vortex shedding frequency.",
           "unit": "Hz",
           "symbol": "f_s",
-          "symbol_latex": "f_{s}"
+          "symbol_latex": "f_s"
         },
         {
           "name": "frequency_ratio",
@@ -77295,7 +77295,7 @@
           "description": "Static head as a fraction of the pressure at the component.",
           "unit": "1",
           "symbol": "f_s",
-          "symbol_latex": "f_{s}"
+          "symbol_latex": "f_s"
         }
       ],
       "formulas": [
@@ -79365,7 +79365,7 @@
       "group": "vessel-basics",
       "slug": "v-1018-attachment-mass-estimate",
       "guidance": "Use this to add up what hangs on the outside of a vessel or column for the weight summary: insulation and its cladding from the dimensions, platforms and ladders from their size and a unit mass. Leave out the items that do not apply.",
-      "updated": "2026-12-17T10:10:48+00:00",
+      "updated": "2026-12-17T10:15:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -80648,6 +80648,387 @@
       "featured_case": "V-1310-V1"
     },
     {
+      "id": "mechanical/V-1311",
+      "name": "Vessel MAWP from its components, static head deducted",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Maximum allowable working pressure of a whole vessel at its top: the smallest component MAWP after the liquid static head at each component is deducted, with the component that limits the vessel and the margin to the next one.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "components",
+          "description": "Pressure parts of the vessel: shells, heads, cones, nozzles, flanges.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "component_mawp",
+              "description": "MAWP of the component at its own location (mechanical/V-1309, or the flange rating).",
+              "kind": "quantity",
+              "required": true,
+              "unit": "MPa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "MPa"
+              }
+            },
+            {
+              "name": "static_head",
+              "description": "Liquid static head at the component in operation (mechanical/V-1002); 0 for gas or for parts at the top.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "kPa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kPa"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 60
+        },
+        {
+          "name": "design_pressure",
+          "description": "Design pressure at the top of the vessel (optional; gives the margin).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "vessel_mawp",
+          "description": "MAWP of the vessel at its top.",
+          "unit": "MPa",
+          "symbol": "MAWP",
+          "symbol_latex": "\\mathrm{MAWP}"
+        },
+        {
+          "name": "limiting_component",
+          "description": "Row number of the component that limits the vessel.",
+          "unit": "1",
+          "symbol": "i",
+          "symbol_latex": "i"
+        },
+        {
+          "name": "margin_to_next",
+          "description": "Pressure by which the next weakest component is stronger.",
+          "unit": "MPa",
+          "symbol": "ΔP",
+          "symbol_latex": "\\Delta P"
+        },
+        {
+          "name": "design_margin",
+          "description": "MAWP over design pressure, less 1 (with the design pressure).",
+          "unit": "1",
+          "symbol": "MAWP/P − 1",
+          "symbol_latex": "MAWP/P - 1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "MAWP = min(MAWP_i − p_h,i)",
+          "latex": "MAWP = \\min_i\\left(MAWP_i - p_{h,i}\\right)"
+        }
+      ],
+      "assumptions": [
+        "All component MAWPs are for the same condition (corroded and at design temperature, or new and cold) and the static heads for the same liquid level."
+      ],
+      "limitations": [
+        "The component MAWPs are inputs; external loads, supports and the test condition are not considered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII Division 1, UG-98 (maximum allowable working pressure)",
+          "license_status": "method_cited",
+          "note": "The MAWP of a vessel is the gauge pressure at the top of the vessel in its operating position, and is the smallest of the values found for the parts after each has been adjusted for the difference in static head between that part and the top. Restated from memory of the paragraph; the code text was not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-1309",
+        "mechanical/V-1310",
+        "mechanical/V-1002",
+        "mechanical/V-1301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-1311.yaml"
+      },
+      "name_zh": "整台容器 MAWP 汇总与限制元件识别（扣除液柱）",
+      "keywords": [
+        "vessel MAWP",
+        "limiting component",
+        "static head deduction",
+        "maximum allowable working pressure",
+        "UG-98",
+        "MAWP summary",
+        "整台容器最高允许工作压力",
+        "限制元件",
+        "扣除液柱",
+        "最大允许工作压力汇总"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1311-vessel-mawp-summary",
+      "guidance": "Use this after the component calculations to find the MAWP that goes on the nameplate: list the MAWP of each shell, head, nozzle and flange with the liquid head at its location. It returns the lowest value at the top of the vessel and tells you which component limits it.",
+      "updated": "2026-12-17T10:23:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 222,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/222"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-1311-V1"
+    },
+    {
+      "id": "mechanical/V-1314",
+      "name": "In-service corrosion rate, remaining life and inspection interval",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Short-term and long-term corrosion rate from thickness readings, remaining life down to the required thickness, and the longest internal or on-stream inspection interval by the half-life and 10-year rule of API 510.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "actual_thickness",
+          "description": "Thickness measured at the latest inspection.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "previous_thickness",
+          "description": "Thickness measured at the previous inspection, same location.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "years_between_readings",
+          "description": "Time between the previous and the latest reading.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δτ",
+          "unit": "year",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "year"
+          },
+          "symbol_latex": "\\Delta\\tau"
+        },
+        {
+          "name": "required_thickness",
+          "description": "Minimum required thickness of the component for its design condition, without corrosion allowance (from the thickness calculation).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "initial_thickness",
+          "description": "Thickness when new (optional; for the long-term rate).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_0"
+        },
+        {
+          "name": "years_in_service",
+          "description": "Time since the initial thickness applied (needed with it).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ",
+          "unit": "year",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "year"
+          },
+          "symbol_latex": "\\tau"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "remaining_life",
+          "description": "Time until the required thickness is reached.",
+          "unit": "year",
+          "symbol": "RL",
+          "symbol_latex": "RL"
+        },
+        {
+          "name": "inspection_interval",
+          "description": "Longest interval to the next internal or on-stream inspection.",
+          "unit": "year",
+          "symbol": "I",
+          "symbol_latex": "I"
+        },
+        {
+          "name": "governing_rate",
+          "description": "Corrosion rate used (the larger of the two).",
+          "unit": "mm/year",
+          "symbol": "CR",
+          "symbol_latex": "CR"
+        },
+        {
+          "name": "short_term_rate",
+          "description": "Rate between the last two readings.",
+          "unit": "mm/year",
+          "symbol": "CR_s",
+          "symbol_latex": "CR_s"
+        },
+        {
+          "name": "long_term_rate",
+          "description": "Rate since new (with the initial thickness).",
+          "unit": "mm/year",
+          "symbol": "CR_l",
+          "symbol_latex": "CR_l"
+        },
+        {
+          "name": "remaining_allowance",
+          "description": "Actual less required thickness.",
+          "unit": "mm",
+          "symbol": "t_a − t_r",
+          "symbol_latex": "t_a - t_r"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "CR_s = (t_p − t_a)/Δτ, CR_l = (t_0 − t_a)/τ",
+          "latex": "CR_s = \\frac{t_p - t_a}{\\Delta\\tau},\\qquad CR_l = \\frac{t_0 - t_a}{\\tau}"
+        },
+        {
+          "text": "RL = (t_a − t_r)/CR",
+          "latex": "RL = \\frac{t_a - t_r}{CR}"
+        },
+        {
+          "text": "I = min(RL/2, 10 years);  RL < 4 years: I = min(RL, 2 years)",
+          "latex": "I = \\min\\left(\\frac{RL}{2},\\ 10\\right)\\qquad (RL < 4:\\ I = \\min(RL,\\ 2))"
+        }
+      ],
+      "assumptions": [
+        "Uniform metal loss at a constant rate; readings at the same location with the same method.",
+        "The larger of the short-term and long-term rates governs; the inspector may choose otherwise."
+      ],
+      "limitations": [
+        "No localised corrosion, pitting, cracking or creep damage, which need a fitness-for-service assessment; no risk-based intervals; national rules may set other intervals."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API 510, Pressure Vessel Inspection Code: In-service Inspection, Rating, Repair, and Alteration, sections on corrosion rate, remaining life and inspection intervals",
+          "license_status": "method_cited",
+          "note": "Short-term rate = (previous − actual thickness)/time between the two readings; long-term rate = (initial − actual)/time in service; remaining life = (actual − required thickness)/rate. The internal or on-stream inspection interval is at most half the remaining life or 10 years, whichever is less; when the remaining life is under 4 years the interval may be the full remaining life up to 2 years. Restated from memory; the code was not read, and its edition-specific rules (risk-based intervals, external inspection, relief devices) are not covered."
+        }
+      ],
+      "related": [
+        "mechanical/V-1309",
+        "mechanical/V-1003",
+        "mechanical/V-2002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-1314.yaml"
+      },
+      "name_zh": "在役最小要求厚度、腐蚀速率、剩余寿命与检验周期",
+      "keywords": [
+        "remaining life",
+        "corrosion rate",
+        "inspection interval",
+        "API 510",
+        "thickness measurement",
+        "minimum required thickness",
+        "剩余寿命",
+        "腐蚀速率",
+        "检验周期",
+        "在役容器",
+        "测厚"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1314-corrosion-remaining-life",
+      "guidance": "Use this after a thickness survey of a vessel in service: from two readings and the required thickness it gives the corrosion rate, the years left before the required thickness is reached and the longest interval to the next inspection by the half-life rule.",
+      "updated": "2026-12-17T10:23:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 222,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/222"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-1314-V1"
+    },
+    {
       "id": "mechanical/V-2001",
       "name": "Membrane stress in thin pressure shells",
       "version": "1.0.0",
@@ -81638,6 +82019,262 @@
         }
       ],
       "featured_case": "V-2004-V1"
+    },
+    {
+      "id": "mechanical/V-2011",
+      "name": "Cylinder longitudinal stress under pressure, axial force and bending",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Longitudinal stress on the tension and compression sides of a cylindrical shell from internal pressure, weight or other axial force, and a bending moment from wind, earthquake or supports, with the utilisation against allowable tensile and compressive stresses.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pressure",
+          "description": "Internal gauge pressure for the load case (0 for empty or shut-down cases; negative for vacuum).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": -0.11,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "thickness",
+          "description": "Wall thickness available for the load case (corroded for operating cases).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "axial_force",
+          "description": "Axial force at the section, tension positive: weight below a support is negative (compression), weight hanging below the section positive.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kN",
+          "range": {
+            "hard_min": -10000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10000000.0,
+            "unit": "kN"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "bending_moment",
+          "description": "Bending moment at the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": -100000000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000000.0,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "allowable_tensile_stress",
+          "description": "Allowable tensile stress for the load case (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Efficiency of the circumferential joints (optional; 1 without it).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "allowable_compressive_stress",
+          "description": "Allowable longitudinal compressive stress (optional; from the code's buckling rules).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_c"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tension_side_stress",
+          "description": "Longitudinal stress on the side stretched by bending.",
+          "unit": "MPa",
+          "symbol": "σ_t",
+          "symbol_latex": "\\sigma_t"
+        },
+        {
+          "name": "compression_side_stress",
+          "description": "Longitudinal stress on the side compressed by bending.",
+          "unit": "MPa",
+          "symbol": "σ_c",
+          "symbol_latex": "\\sigma_c"
+        },
+        {
+          "name": "tension_utilisation",
+          "description": "σ_t/(S·E) (with the allowable).",
+          "unit": "1",
+          "symbol": "σ_t/(S·E)",
+          "symbol_latex": "\\sigma_t/(S E)"
+        },
+        {
+          "name": "compression_utilisation",
+          "description": "−σ_c/S_c (with the allowable).",
+          "unit": "1",
+          "symbol": "|σ_c|/S_c",
+          "symbol_latex": "|\\sigma_c|/S_c"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "pressure_stress",
+          "description": "Stress from pressure.",
+          "unit": "MPa",
+          "symbol": "σ_P",
+          "symbol_latex": "\\sigma_P"
+        },
+        {
+          "name": "axial_stress",
+          "description": "Stress from the axial force.",
+          "unit": "MPa",
+          "symbol": "σ_W",
+          "symbol_latex": "\\sigma_W"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Stress from the bending moment.",
+          "unit": "MPa",
+          "symbol": "σ_M",
+          "symbol_latex": "\\sigma_M"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "σ_P = P·D_m/(4·t), σ_W = W/(π·D_m·t), σ_M = 4·M/(π·D_m²·t), D_m = D + t",
+          "latex": "\\sigma_P = \\frac{P\\,D_m}{4\\,t},\\qquad \\sigma_W = \\frac{W}{\\pi\\,D_m\\,t},\\qquad \\sigma_M = \\frac{4\\,M}{\\pi\\,D_m^2\\,t},\\qquad D_m = D + t"
+        },
+        {
+          "text": "σ_t = σ_P + σ_W + σ_M, σ_c = σ_P + σ_W − σ_M",
+          "latex": "\\sigma_t = \\sigma_P + \\sigma_W + \\sigma_M,\\qquad \\sigma_c = \\sigma_P + \\sigma_W - \\sigma_M"
+        }
+      ],
+      "assumptions": [
+        "Thin shell; stresses on the mean diameter; the section is away from supports, cones and other discontinuities."
+      ],
+      "limitations": [
+        "Longitudinal direction only: the circumferential stress from pressure is checked by the shell thickness calculation (mechanical/V-2002).",
+        "The allowable stresses, any increase for wind or earthquake cases and the load combinations come from the design code and are inputs."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Thin-walled cylinder under pressure, axial force and bending (strength of materials); the longitudinal check of ASME Section VIII Division 1, UG-27(c)(2) and UG-23",
+          "license_status": "public_domain",
+          "note": "Pressure gives the longitudinal membrane stress P·D_m/(4·t); an axial force W gives W/(π·D_m·t); a bending moment M gives ±4·M/(π·D_m²·t) on a thin ring of mean diameter D_m. The sums on the tension and compression sides are compared with the allowable tensile stress times the circumferential joint efficiency and with the allowable compressive stress, which are inputs. The code paragraphs are named for orientation only; their text was not read, and the code formula with its 0.4·P term is not used."
+        }
+      ],
+      "related": [
+        "mechanical/V-2002",
+        "mechanical/V-3305",
+        "mechanical/V-6304",
+        "mechanical/V-6101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-2011.yaml"
+      },
+      "name_zh": "圆筒纵向应力校核（内压加轴力和弯矩）",
+      "keywords": [
+        "longitudinal stress",
+        "combined loading",
+        "axial stress",
+        "bending moment on shell",
+        "wind moment",
+        "tower shell stress",
+        "纵向应力",
+        "轴向应力",
+        "塔壳组合应力",
+        "内压加弯矩",
+        "风弯矩应力"
+      ],
+      "group": "vessel-shells",
+      "slug": "v-2011-shell-longitudinal-stress",
+      "guidance": "Use this at any cross section of a column, a tall vessel or a horizontal vessel between saddles: it adds the longitudinal stresses from pressure, weight and the wind, earthquake or saddle moment on both sides of the shell. Run it for each load case, with and without pressure.",
+      "updated": "2026-12-17T10:23:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 222,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/222"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-2011-V1"
     },
     {
       "id": "mechanical/V-2014",
@@ -84221,7 +84858,7 @@
           "description": "Bending stress at the centre (uniform pressure only).",
           "unit": "MPa",
           "symbol": "σ_c",
-          "symbol_latex": "\\sigma_{c}"
+          "symbol_latex": "\\sigma_c"
         },
         {
           "name": "edge_stress",
@@ -86506,7 +87143,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "S_{c}"
+          "symbol_latex": "S_c"
         },
         {
           "name": "skirt_thickness",
@@ -86529,21 +87166,21 @@
           "description": "Thickness that meets both stress limits.",
           "unit": "mm",
           "symbol": "t_r",
-          "symbol_latex": "t_{r}"
+          "symbol_latex": "t_r"
         },
         {
           "name": "tensile_stress",
           "description": "Longitudinal stress on the windward side (negative: compression).",
           "unit": "MPa",
           "symbol": "σ_t",
-          "symbol_latex": "\\sigma_{t}"
+          "symbol_latex": "\\sigma_t"
         },
         {
           "name": "compressive_stress",
           "description": "Longitudinal compressive stress on the leeward side.",
           "unit": "MPa",
           "symbol": "σ_c",
-          "symbol_latex": "\\sigma_{c}"
+          "symbol_latex": "\\sigma_c"
         },
         {
           "name": "tension_utilisation",
@@ -87795,6 +88432,191 @@
       "featured_case": "V-6305-V1"
     },
     {
+      "id": "mechanical/V-6306",
+      "name": "Vortex shedding: critical wind speed of a column or stack",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Wind speed at which vortices shed from a column, stack or tall vessel at its natural frequency, by the Strouhal relation, compared with the design wind speed at the top.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "natural_frequency",
+          "description": "Natural frequency of the mode considered (first mode from mechanical/V-6305).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "diameter",
+          "description": "Outside diameter of the upper third of the column, insulation included.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "strouhal_number",
+          "description": "Strouhal number.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "St",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 0.3,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.2,
+            "reason": "the usual value for circular cylinders; codes use 0.18 to 0.2",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{St}"
+        },
+        {
+          "name": "design_wind_speed",
+          "description": "Mean design wind speed at the top of the column (optional; gives the comparison).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "V"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "critical_wind_speed",
+          "description": "Wind speed at which shedding matches the natural frequency.",
+          "unit": "m/s",
+          "symbol": "V_c",
+          "symbol_latex": "V_c"
+        },
+        {
+          "name": "speed_ratio",
+          "description": "Critical speed over design wind speed (with the wind speed).",
+          "unit": "1",
+          "symbol": "V_c/V",
+          "symbol_latex": "V_c/V"
+        },
+        {
+          "name": "shedding_frequency",
+          "description": "Shedding frequency at the design wind speed.",
+          "unit": "Hz",
+          "symbol": "f_s",
+          "symbol_latex": "f_s"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "reynolds_number",
+          "description": "Reynolds number at the critical speed.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "\\mathrm{Re}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V_c = f·D/St",
+          "latex": "V_c = \\frac{f\\,D}{St}"
+        },
+        {
+          "text": "f_s = St·V/D",
+          "latex": "f_s = \\frac{St\\,V}{D}"
+        },
+        {
+          "text": "Re = V_c·D/ν   (ν = 1.5·10⁻⁵ m²/s for air)",
+          "latex": "Re = \\frac{V_c\\,D}{\\nu}"
+        }
+      ],
+      "assumptions": [
+        "Circular cross section; steady wind; air near 20 °C for the Reynolds number."
+      ],
+      "limitations": [
+        "A screening of whether resonance can occur, not of how large the vibration is: the amplitude depends on mass and damping (Scruton number) and needs the rules of the stack or tower code.",
+        "For higher modes run it with their frequencies; groups of columns and ovalling of thin shells are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Vortex shedding from a circular cylinder (Strouhal relation); as used for columns and stacks in ASME STS-1 and tower design handbooks",
+          "license_status": "method_cited",
+          "note": "Vortices leave a cylinder of diameter D in a wind of speed V at the frequency St·V/D with a Strouhal number of about 0.2 over the Reynolds range of interest. Resonance across the wind occurs when this equals a natural frequency: V_c = f·D/St. The usual screening rule, that resonance needs attention when V_c is below the design wind speed at the top, is restated from memory; ASME STS-1 and its criteria for mass and damping were not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-6305",
+        "mechanical/V-6304",
+        "mechanical/V-6308"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-6306.yaml"
+      },
+      "name_zh": "涡激共振临界风速与判定",
+      "keywords": [
+        "vortex shedding",
+        "critical wind speed",
+        "Strouhal number",
+        "wind induced vibration",
+        "stack vibration",
+        "column resonance",
+        "涡激共振",
+        "临界风速",
+        "卡门涡街",
+        "塔器共振",
+        "横风向振动"
+      ],
+      "group": "vessel-supports",
+      "slug": "v-6306-vortex-shedding-speed",
+      "guidance": "Use this for tall slender columns and stacks to see whether steady wind can make them vibrate across the wind: give the natural frequency and the diameter of the upper part. If the critical speed is below the design wind speed, the vibration needs a closer check or strakes.",
+      "updated": "2026-12-17T10:23:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 222,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/222"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-6306-V1"
+    },
+    {
       "id": "mechanical/V-6308",
       "name": "Top deflection of a vertical vessel under wind",
       "version": "1.0.0",
@@ -88710,6 +89532,175 @@
       "featured_case": "V-7015-V1"
     },
     {
+      "id": "mechanical/V-7018",
+      "name": "Larson-Miller parameter and equivalent rupture time",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Larson-Miller parameter of a temperature and time, and the time at a second temperature that uses up the same creep rupture life at the same stress, for comparing operating periods and short tests with long service.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "temperature",
+          "description": "Metal temperature of the first condition.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": 200.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1200.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{1}"
+        },
+        {
+          "name": "time",
+          "description": "Time at the first condition (time to rupture, or a period of service).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "h"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "constant",
+          "description": "Larson-Miller constant C of the material, for time in hours and temperature in kelvin (commonly 20 for carbon and low-alloy steels, about 15 to 18 for some austenitic steels; take it from the material data). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "second_temperature",
+          "description": "Metal temperature of the second condition (optional; gives the equivalent time).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_2",
+          "unit": "degC",
+          "range": {
+            "hard_min": 200.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1200.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{2}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "larson_miller_parameter",
+          "description": "T·(C + log t)/1000, T in K and t in h.",
+          "unit": "1",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "equivalent_time",
+          "description": "Time at the second temperature with the same parameter.",
+          "unit": "h",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "life_factor",
+          "description": "Equivalent time over the first time.",
+          "unit": "1",
+          "symbol": "t_2/t_1",
+          "symbol_latex": "t_2/t_1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P = T_1·(C + log₁₀ t_1)/1000",
+          "latex": "P = \\frac{T_1\\left(C + \\log_{10} t_1\\right)}{1000}"
+        },
+        {
+          "text": "t_2 = 10^(1000·P/T_2 − C)",
+          "latex": "t_2 = 10^{\\,1000\\,P/T_2 - C}"
+        }
+      ],
+      "assumptions": [
+        "Same stress and same material condition in both cases; one constant C over the range."
+      ],
+      "limitations": [
+        "A way to compare times and temperatures, not a life prediction: rupture life at a stress needs the material's parameter-stress curve and the scatter band of the data.",
+        "Extrapolation beyond about three times the longest test, or across changes of mechanism or microstructure, is unreliable."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Larson, F. R. and Miller, J., A time-temperature relationship for rupture and creep stresses, Trans. ASME 74 (1952), 765-775",
+          "license_status": "method_cited",
+          "note": "At a given stress, time to rupture t_r and absolute temperature T trade off so that P = T·(C + log10 t_r) stays the same, with T in kelvin, t_r in hours and C about 20 for many steels. Two conditions with the same stress then satisfy T_1·(C + log t_1) = T_2·(C + log t_2). This is the textbook form; material-specific constants and the stress dependence of P (API 579-1, API 530, EN 10028 data) are not included. The paper was not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-2016",
+        "mechanical/V-7015"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-7018.yaml"
+      },
+      "name_zh": "Larson-Miller 参数与持久寿命换算",
+      "keywords": [
+        "Larson-Miller parameter",
+        "creep rupture life",
+        "time temperature parameter",
+        "creep life",
+        "LMP",
+        "equivalent time",
+        "拉森米勒参数",
+        "持久寿命",
+        "蠕变寿命",
+        "时间温度参数",
+        "高温寿命"
+      ],
+      "group": "vessel-stress",
+      "slug": "v-7018-larson-miller-parameter",
+      "guidance": "Use this to compare creep exposure at different temperatures: it turns a temperature and a time into the Larson-Miller parameter and gives the time at another temperature that uses up the same rupture life, for example to judge what a period of overheating has cost.",
+      "updated": "2026-12-17T10:23:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 222,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/222"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-7018-V1"
+    },
+    {
       "id": "mechanical/V-7103",
       "name": "Equivalent stress (von Mises, Tresca) and principal stresses",
       "version": "1.0.0",
@@ -89461,7 +90452,7 @@
           "description": "Axial stress in the tubes (tension positive).",
           "unit": "MPa",
           "symbol": "σ_t",
-          "symbol_latex": "\\sigma_{t}"
+          "symbol_latex": "\\sigma_t"
         },
         {
           "name": "force_per_tube",
@@ -98113,7 +99104,7 @@
           "description": "Volume flow of the condensate at its leaving temperature.",
           "unit": "L/h",
           "symbol": "V_c",
-          "symbol_latex": "V_{c}"
+          "symbol_latex": "V_c"
         },
         {
           "name": "saturation_temperature",
@@ -98552,7 +99543,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9401-air-cooler-sizing",
       "guidance": "Use this early in a project to see how big an air cooler will be: give the duty, the process temperatures, the design air temperature, an estimated overall coefficient and a number of rows. It returns the air flow, the face area and the number of tubes; try several numbers of rows.",
-      "updated": "2026-12-17T10:10:48+00:00",
+      "updated": "2026-12-17T10:15:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -100391,7 +101382,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9503-plate-exchanger-sizing",
       "guidance": "Use this to turn a duty into a plate count for a gasketed plate heat exchanger: give the four temperatures, the overall coefficient and the area of one plate. Then check the coefficient and the pressure drop for the channels per pass it returns.",
-      "updated": "2026-12-17T10:10:48+00:00",
+      "updated": "2026-12-17T10:15:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -101964,7 +102955,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9606-tank-heating-coil",
       "guidance": "Use this to size a steam or hot-water coil lying in an unstirred storage tank: the liquid moves past the tubes by natural convection only, which for viscous oils sets the coil length. Give the liquid properties at the film temperature.",
-      "updated": "2026-12-17T10:10:48+00:00",
+      "updated": "2026-12-17T10:15:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -102315,7 +103306,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9607-tank-heat-loss",
       "guidance": "Use this for the heat a heated storage tank loses in wind or still air, to size its heater or to compare insulation thicknesses on wall and roof. For bare tanks it is an upper estimate, because the films inside the tank are left out.",
-      "updated": "2026-12-17T10:10:48+00:00",
+      "updated": "2026-12-17T10:15:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -108793,14 +109784,14 @@
           "description": "N / (l_w · t) + 6 · M / (t · l_w²), if tensile.",
           "unit": "MPa",
           "symbol": "σ_t",
-          "symbol_latex": "\\sigma_{t}"
+          "symbol_latex": "\\sigma_t"
         },
         {
           "name": "max_compressive_stress",
           "description": "6 · M / (t · l_w²) − N / (l_w · t), if compressive.",
           "unit": "MPa",
           "symbol": "σ_c",
-          "symbol_latex": "\\sigma_{c}"
+          "symbol_latex": "\\sigma_c"
         },
         {
           "name": "max_shear_stress",

@@ -1,0 +1,82 @@
+calculation: mechanical/V-2011
+cases:
+  - id: V-2011-V1
+    title: Column section, 1 MPa, 400 kN weight, 1500 kN.m wind moment
+    kind: hand_calculation
+    source: >-
+      D_m = 2012 mm. Pressure 1.0 x 2012/(4 x 12) = 41.92 MPa; weight -400 000/(pi x 2012 x 12) = -5.27 MPa;
+      bending 4 x 1.5e9/(pi x 2012^2 x 12) = 39.32 MPa. Tension side 75.96 MPa, compression side -2.67 MPa.
+      Against 138 x 0.85 = 117.3 MPa the tension side is at 0.648; against 90 MPa the compression side is at
+      0.0297.
+    inputs:
+      pressure: {value: 1.0, unit: MPa}
+      inside_diameter: {value: 2000, unit: mm}
+      thickness: {value: 12, unit: mm}
+      axial_force: -400 kN
+      bending_moment: {value: 1500, unit: kN*m}
+      allowable_tensile_stress: {value: 138, unit: MPa}
+      joint_efficiency: 0.85
+      allowable_compressive_stress: {value: 90, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        tension_side_stress: {value: 75.95868, unit: MPa, rel_tol: 1.0e-6}
+        compression_side_stress: {value: -2.672391, unit: MPa, rel_tol: 1.0e-6}
+        tension_utilisation: {value: 0.6475591, unit: "1", rel_tol: 1.0e-6}
+        compression_utilisation: {value: 0.02969323, unit: "1", rel_tol: 1.0e-6}
+        pressure_stress: {value: 41.91667, unit: MPa, rel_tol: 1.0e-6}
+        axial_stress: {value: -5.273524, unit: MPa, rel_tol: 1.0e-6}
+        bending_stress: {value: 39.31553, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-2011-V2
+    title: The same section without pressure
+    kind: hand_calculation
+    source: >-
+      Without pressure: tension side 34.04 MPa, compression side -44.59 MPa, utilisation 0.4954 of 90 MPa.
+    inputs:
+      pressure: {value: 0, unit: MPa}
+      inside_diameter: {value: 2000, unit: mm}
+      thickness: {value: 12, unit: mm}
+      axial_force: -400 kN
+      bending_moment: {value: 1500, unit: kN*m}
+      allowable_compressive_stress: {value: 90, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        tension_side_stress: {value: 34.04201, unit: MPa, rel_tol: 1.0e-6}
+        compression_side_stress: {value: -44.58906, unit: MPa, rel_tol: 1.0e-6}
+        compression_utilisation: {value: 0.495434, unit: "1", rel_tol: 1.0e-6}
+        pressure_stress: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+        axial_stress: {value: -5.273524, unit: MPa, rel_tol: 1.0e-6}
+        bending_stress: {value: 39.31553, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-2011-B1
+    title: Compression without an allowable
+    kind: boundary
+    source: >-
+      Without pressure and without an allowable compressive stress the stresses are returned with a note that
+      the compression side was not checked.
+    inputs:
+      pressure: {value: 0, unit: MPa}
+      inside_diameter: {value: 2000, unit: mm}
+      thickness: {value: 12, unit: mm}
+      axial_force: -400 kN
+      bending_moment: {value: 1500, unit: kN*m}
+    expect:
+      warnings: [compression_not_checked]
+      results:
+        tension_side_stress: {value: 34.04201, unit: MPa, rel_tol: 1.0e-6}
+        compression_side_stress: {value: -44.58906, unit: MPa, rel_tol: 1.0e-6}
+        pressure_stress: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+        axial_stress: {value: -5.273524, unit: MPa, rel_tol: 1.0e-6}
+        bending_stress: {value: 39.31553, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-2011-R1
+    title: Vacuum without an allowable compressive stress
+    kind: reject
+    source: >-
+      With external pressure the compressive allowable is needed.
+    inputs:
+      pressure: -0.1 MPa
+      inside_diameter: {value: 2000, unit: mm}
+      thickness: {value: 12, unit: mm}
+      axial_force: -400 kN
+      bending_moment: {value: 1500, unit: kN*m}
+    expect_error: missing_input

@@ -294,6 +294,27 @@ VESSEL_SYMBOLS = {
     "T_sr": r"T_{sr}",
     "h_w": r"h_w",
     "h_r": r"h_r",
+    "MAWP/P − 1": r"MAWP/P - 1",
+    "t_a": r"t_a",
+    "t_p": r"t_p",
+    "Δτ": r"\Delta\tau",
+    "t_r": r"t_r",
+    "t_0": r"t_0",
+    "CR_s": r"CR_s",
+    "CR_l": r"CR_l",
+    "t_a − t_r": r"t_a - t_r",
+    "S_c": r"S_c",
+    "σ_t": r"\sigma_t",
+    "σ_c": r"\sigma_c",
+    "σ_t/(S·E)": r"\sigma_t/(S E)",
+    "|σ_c|/S_c": r"|\sigma_c|/S_c",
+    "σ_P": r"\sigma_P",
+    "σ_W": r"\sigma_W",
+    "σ_M": r"\sigma_M",
+    "V_c": r"V_c",
+    "V_c/V": r"V_c/V",
+    "f_s": r"f_s",
+    "t_2/t_1": r"t_2/t_1",
 }
 
 _PMAX = r"t = t_n - c"
@@ -418,6 +439,32 @@ VESSELS = {
             r"P_T = 1.1\,P_{MAWP}\,LSR",
         ],
     },
+    "mechanical/V-1311": {
+        "group": "vessel-basics",
+        "slug": "v-1311-vessel-mawp-summary",
+        "guidance": (
+            "Use this after the component calculations to find the MAWP that goes on the nameplate: list the "
+            "MAWP of each shell, head, nozzle and flange with the liquid head at its location. It returns the "
+            "lowest value at the top of the vessel and tells you which component limits it."
+        ),
+        "formulas_latex": [
+            r"MAWP = \min_i\left(MAWP_i - p_{h,i}\right)",
+        ],
+    },
+    "mechanical/V-1314": {
+        "group": "vessel-basics",
+        "slug": "v-1314-corrosion-remaining-life",
+        "guidance": (
+            "Use this after a thickness survey of a vessel in service: from two readings and the required "
+            "thickness it gives the corrosion rate, the years left before the required thickness is reached "
+            "and the longest interval to the next inspection by the half-life rule."
+        ),
+        "formulas_latex": [
+            r"CR_s = \frac{t_p - t_a}{\Delta\tau},\qquad CR_l = \frac{t_0 - t_a}{\tau}",
+            r"RL = \frac{t_a - t_r}{CR}",
+            r"I = \min\left(\frac{RL}{2},\ 10\right)\qquad (RL < 4:\ I = \min(RL,\ 2))",
+        ],
+    },
     "mechanical/V-2001": {
         "group": "vessel-shells",
         "slug": "v-2001-membrane-stress-shells",
@@ -481,6 +528,20 @@ VESSELS = {
             r"P_{\max} = S\,E\,\frac{Z - 1}{Z + 1},\ Z = \left(\frac{R_o}{R}\right)^2 \quad\text{or}\quad "
             r"P_{\max} = 2\,S\,E\,\frac{Y - 1}{Y + 2},\ Y = \left(\frac{R_o}{R}\right)^3",
             r"t_m = t + c",
+        ],
+    },
+    "mechanical/V-2011": {
+        "group": "vessel-shells",
+        "slug": "v-2011-shell-longitudinal-stress",
+        "guidance": (
+            "Use this at any cross section of a column, a tall vessel or a horizontal vessel between saddles: "
+            "it adds the longitudinal stresses from pressure, weight and the wind, earthquake or saddle "
+            "moment on both sides of the shell. Run it for each load case, with and without pressure."
+        ),
+        "formulas_latex": [
+            r"\sigma_P = \frac{P\,D_m}{4\,t},\qquad \sigma_W = \frac{W}{\pi\,D_m\,t},\qquad \sigma_M = "
+            r"\frac{4\,M}{\pi\,D_m^2\,t},\qquad D_m = D + t",
+            r"\sigma_t = \sigma_P + \sigma_W + \sigma_M,\qquad \sigma_c = \sigma_P + \sigma_W - \sigma_M",
         ],
     },
     "mechanical/V-2014": {
@@ -980,6 +1041,20 @@ VESSELS = {
             r"\text{ by successive approximation}\quad\text{(stepped section)}",
         ],
     },
+    "mechanical/V-6306": {
+        "group": "vessel-supports",
+        "slug": "v-6306-vortex-shedding-speed",
+        "guidance": (
+            "Use this for tall slender columns and stacks to see whether steady wind can make them vibrate "
+            "across the wind: give the natural frequency and the diameter of the upper part. If the critical "
+            "speed is below the design wind speed, the vibration needs a closer check or strakes."
+        ),
+        "formulas_latex": [
+            r"V_c = \frac{f\,D}{St}",
+            r"f_s = \frac{St\,V}{D}",
+            r"Re = \frac{V_c\,D}{\nu}",
+        ],
+    },
     "mechanical/V-6308": {
         "group": "vessel-supports",
         "slug": "v-6308-tower-top-deflection",
@@ -1039,6 +1114,19 @@ VESSELS = {
             r"\sigma_0 = \frac{E\,\alpha\,|\Delta T|}{1-\nu}",
             r"Bi = \frac{h\,a}{k}",
             r"\sigma_{max} = \frac{\sigma_0}{1.5 + 3.25/Bi - 0.5\,e^{-16/Bi}}",
+        ],
+    },
+    "mechanical/V-7018": {
+        "group": "vessel-stress",
+        "slug": "v-7018-larson-miller-parameter",
+        "guidance": (
+            "Use this to compare creep exposure at different temperatures: it turns a temperature and a time "
+            "into the Larson-Miller parameter and gives the time at another temperature that uses up the same "
+            "rupture life, for example to judge what a period of overheating has cost."
+        ),
+        "formulas_latex": [
+            r"P = \frac{T_1\left(C + \log_{10} t_1\right)}{1000}",
+            r"t_2 = 10^{\,1000\,P/T_2 - C}",
         ],
     },
     "mechanical/V-7103": {
