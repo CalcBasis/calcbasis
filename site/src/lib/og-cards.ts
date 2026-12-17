@@ -146,6 +146,7 @@ async function build(): Promise<Map<string, Card>> {
     footer: `${all.length} ${all.length === 1 ? 'note' : 'notes'}`, alt: 'CalcBasis engineering notes.',
   });
   cards.set('/about/', { kicker: 'ABOUT', title: 'About CalcBasis', strap: 'Who builds it and how calculations are checked', alt: 'About CalcBasis.' });
+  cards.set('/privacy/', { kicker: 'PRIVACY', title: 'Privacy policy', strap: 'What the website and the MCP server record', alt: 'CalcBasis privacy policy.' });
   cards.set('/agents/', { kicker: 'MCP', title: 'Connect an AI agent to CalcBasis', strap: 'One address for Claude, Cursor, VS Code and other MCP clients', alt: 'Connect an AI agent to CalcBasis over MCP.' });
   cards.set('/errata/', { kicker: 'ERRATA', title: 'Errata: confirmed errors and fixes', strap: 'Affected versions, the fix and the effect on results', alt: 'CalcBasis errata: confirmed errors and fixes.' });
   cards.set('/changelog/', { kicker: 'CHANGELOG', title: 'Changelog: every change to the calculations', strap: 'What changed, why, and whether results changed', alt: 'CalcBasis changelog: every change to the calculations.' });

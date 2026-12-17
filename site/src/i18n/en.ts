@@ -102,6 +102,7 @@ export default {
     line: 'CalcBasis · AGPL-3.0',
     github: 'GitHub',
     contact: 'Contact',
+    privacy: 'Privacy',
     disclaimer:
       'Results are for reference only and must be reviewed by a qualified engineer. CalcBasis provides no engineering certification or sign-off. Formulas, sources and verification cases are public so that anyone can check them. Found an error? Report it on GitHub.',
   },
