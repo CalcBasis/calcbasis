@@ -1,0 +1,68 @@
+calculation: mechanical/V-6502
+cases:
+  - id: V-6502-V1
+    title: Column shell, skirt and a top platform on one side
+    kind: hand_calculation
+    source: >-
+      Total 15 800 kg, 154.945 kN. Elevation (12 000 x 9000 + 3000 x 1500 + 800 x 15 000)/15 800 = 7879.7 mm.
+      Offset 800 x 1800/15 800 = 91.14 mm, eccentric moment 800 x 9.80665 x 1.8 = 14.12 kN m.
+    inputs:
+      parts:
+        - {mass: "12000 kg", elevation: "9000 mm", offset: "0 mm"}
+        - {mass: "3000 kg", elevation: "1500 mm", offset: "0 mm"}
+        - {mass: "800 kg", elevation: "15000 mm", offset: "1800 mm"}
+    expect:
+      no_warnings: true
+      results:
+        total_mass: {value: 15800, unit: kg, rel_tol: 1.0e-6}
+        weight: {value: 154.9451, unit: kN, rel_tol: 1.0e-6}
+        centre_of_gravity_elevation: {value: 7879.747, unit: mm, rel_tol: 1.0e-6}
+        centre_of_gravity_offset: {value: 91.13924, unit: mm, rel_tol: 1.0e-6}
+        eccentric_moment: {value: 14.12158, unit: kN*m, rel_tol: 1.0e-6}
+        first_moment_about_base: {value: 1220.928, unit: kN*m, rel_tol: 1.0e-6}
+  - id: V-6502-V2
+    title: Single part
+    kind: hand_calculation
+    source: >-
+      One part of 5000 kg at 2000 mm on the axis: the centre of gravity is its own, the weight is 49.033 kN.
+    inputs:
+      parts:
+        - {mass: "5000 kg", elevation: "2000 mm", offset: "0 mm"}
+    expect:
+      no_warnings: true
+      results:
+        total_mass: {value: 5000, unit: kg, rel_tol: 1.0e-6}
+        weight: {value: 49.03325, unit: kN, rel_tol: 1.0e-6}
+        centre_of_gravity_elevation: {value: 2000, unit: mm, rel_tol: 1.0e-6}
+        centre_of_gravity_offset: {value: 0, unit: mm, abs_tol: 1.0e-9}
+        eccentric_moment: {value: 0, unit: kN*m, abs_tol: 1.0e-9}
+        first_moment_about_base: {value: 98.0665, unit: kN*m, rel_tol: 1.0e-6}
+  - id: V-6502-B1
+    title: Offsets that cancel
+    kind: boundary
+    source: >-
+      Two equal platforms on opposite sides at +1500 and -1500 mm cancel: the centre of gravity is on the
+      centre line and a note says so.
+    inputs:
+      parts:
+        - {mass: "10000 kg", elevation: "5000 mm", offset: "0 mm"}
+        - {mass: "500 kg", elevation: "8000 mm", offset: "1500 mm"}
+        - {mass: "500 kg", elevation: "8000 mm", offset: "-1500 mm"}
+    expect:
+      warnings: [offsets_cancel]
+      results:
+        total_mass: {value: 11000, unit: kg, rel_tol: 1.0e-6}
+        weight: {value: 107.8731, unit: kN, rel_tol: 1.0e-6}
+        centre_of_gravity_elevation: {value: 5272.727, unit: mm, rel_tol: 1.0e-6}
+        centre_of_gravity_offset: {value: 0, unit: mm, abs_tol: 1.0e-9}
+        eccentric_moment: {value: 0, unit: kN*m, abs_tol: 1.0e-9}
+        first_moment_about_base: {value: 568.7857, unit: kN*m, rel_tol: 1.0e-6}
+  - id: V-6502-R1
+    title: All masses zero
+    kind: reject
+    source: >-
+      Without mass there is no centre of gravity.
+    inputs:
+      parts:
+        - {mass: "0 kg", elevation: "2000 mm", offset: "0 mm"}
+    expect_error: invalid_value

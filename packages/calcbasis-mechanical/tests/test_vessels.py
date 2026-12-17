@@ -1882,3 +1882,140 @@ def test_critical_heat_flux_constants_and_bundle_factor():
     assert small["bundle_factor"] == 1.0
     assert large["bundle_factor"] == pytest.approx(3.1 * 1200 / (900 * 25))
     assert large["bundle_critical_heat_flux"] == pytest.approx(tube["critical_heat_flux"] * large["bundle_factor"])
+
+
+def test_lifting_moments_match_numerical_integration_and_optimum_overhang():
+    from calcbasis_mechanical.vessels.v6603_lifting_bending import moments
+
+    weight, length, a, b = 1000.0, 10.0, 1.5, 3.0
+    r1, r2, m1, m2, m_span = moments(weight, length, a, b)
+    assert r1 + r2 == pytest.approx(weight)
+    assert r1 * a + r2 * (length - b) == pytest.approx(weight * length / 2)
+    # Integrate the shear along the beam and compare the moment diagram.
+    n = 20000
+    w = weight / length
+    shear = moment = 0.0
+    largest = 0.0
+    at_first = at_second = None
+    for i in range(n):
+        x = (i + 0.5) * length / n
+        if at_first is None and x > a:
+            at_first = moment
+            shear += r1
+        if at_second is None and x > length - b:
+            at_second = moment
+            shear += r2
+        shear -= w * length / n
+        moment += shear * length / n
+        if a < x < length - b:
+            largest = max(largest, moment)
+    assert at_first == pytest.approx(m1, rel=2e-3)
+    assert at_second == pytest.approx(m2, rel=2e-3)
+    assert largest == pytest.approx(m_span, rel=2e-3)
+    # Equal overhangs of 0.2071·L make the hogging and sagging moments equal.
+    c = (math.sqrt(2.0) - 1.0) / 2.0 * length
+    _, _, m1, _, m_span = moments(weight, length, c, c)
+    assert -m1 == pytest.approx(m_span)
+    out = _run(
+        "V-6603",
+        mass="1000 kg",
+        length="10 m",
+        first_lift_position="0 m",
+        outside_diameter="500 mm",
+        thickness="5 mm",
+        dynamic_factor=2.0,
+    )
+    assert out["largest_moment"] == pytest.approx(2.0 * 1000 * 9.80665 * 10 / 8 / 1e3)
+
+
+def test_saddle_friction_and_mass_summary_basics():
+    out = _run("V-6010", sliding_saddle_load="150 kN", friction_coefficient=0.1, saddle_height="900 mm", bolt_count=4)
+    assert out["friction_force"] == pytest.approx(15.0)
+    assert out["saddle_moment"] == pytest.approx(13.5)
+    assert out["shear_per_bolt"] == pytest.approx(3.75)
+    assert "thermal_movement" not in out
+    parts = [
+        {"mass": "2000 kg", "elevation": "1000 mm", "offset": "0 mm"},
+        {"mass": "6000 kg", "elevation": "5000 mm", "offset": "200 mm"},
+    ]
+    one = _run("V-6502", parts=parts)
+    assert one["centre_of_gravity_elevation"] == pytest.approx(4000.0)
+    assert one["centre_of_gravity_offset"] == pytest.approx(150.0)
+    assert one["eccentric_moment"] == pytest.approx(6000 * 9.80665 * 0.2 / 1e3)
+    # The order of the parts does not matter, and shifting the datum shifts the result by the same amount.
+    two = _run("V-6502", parts=parts[::-1])
+    assert two["centre_of_gravity_elevation"] == pytest.approx(one["centre_of_gravity_elevation"])
+    shifted = [dict(p, elevation=f"{float(p['elevation'].split()[0]) + 500} mm") for p in parts]
+    assert _run("V-6502", parts=shifted)["centre_of_gravity_elevation"] == pytest.approx(4500.0)
+
+
+def test_tube_condensation_limits():
+    base = dict(
+        mass_flow="0.05 kg/s",
+        tube_inside_diameter="20 mm",
+        liquid_viscosity="0.2 mPa*s",
+        liquid_conductivity="0.1 W/(m*K)",
+        liquid_specific_heat="2500 J/(kg*K)",
+        liquid_density="600 kg/m**3",
+        vapour_density="10 kg/m**3",
+        pressure="500 kPa",
+        critical_pressure="4000 kPa",
+    )
+    # At x = 0 Boyko-Kruzhilin is single-phase flow with 0.021·Re^0.8·Pr^0.43, and Shah is Dittus-Boelter.
+    liquid = _run("V-9302", method="boyko_kruzhilin", vapour_quality=0, **base)
+    re, pr = liquid["liquid_only_reynolds_number"], liquid["liquid_prandtl_number"]
+    assert re == pytest.approx(0.05 / (math.pi / 4 * 0.02**2) * 0.02 / 0.2e-3)
+    assert liquid["heat_transfer_coefficient"] == pytest.approx(0.021 * re**0.8 * pr**0.43 * 0.1 / 0.02)
+    shah0 = _run("V-9302", method="shah", vapour_quality=0, **base)
+    assert shah0["heat_transfer_coefficient"] == pytest.approx(0.023 * re**0.8 * pr**0.4 * 0.1 / 0.02)
+    # More vapour, more shear: every method rises with quality over the middle range.
+    for method in ("shah", "akers", "boyko_kruzhilin"):
+        values = [
+            _run("V-9302", method=method, vapour_quality=x, **base)["heat_transfer_coefficient"]
+            for x in (0.1, 0.3, 0.6, 0.9)
+        ]
+        assert values == sorted(values)
+    # The three methods agree within a factor of two at mid quality for this hydrocarbon-like fluid.
+    mid = [
+        _run("V-9302", method=m, vapour_quality=0.5, **base)["heat_transfer_coefficient"]
+        for m in ("shah", "akers", "boyko_kruzhilin")
+    ]
+    assert max(mid) / min(mid) < 2.0
+
+
+def test_plate_exchanger_correlation_and_geometry():
+    from calcbasis_mechanical.vessels.v9501_plate_heat_transfer import enlargement_factor, friction_factor, nusselt
+
+    # fluids.geometry.PlateExchanger(amplitude=5e-4, wavelength=3.7e-3) documents an enlargement of 1.16119.
+    assert enlargement_factor(1.0, 3.7) == pytest.approx(1.16119, abs=1e-5)
+    assert enlargement_factor(1e-9, 10.0) == pytest.approx(1.0)
+    # Martin's own approximation of the same integral.
+    x = math.pi * 3.0 / 11.0
+    approx = (1 + math.sqrt(1 + x * x) + 4 * math.sqrt(1 + x * x / 2)) / 6
+    assert enlargement_factor(3.0, 11.0) == pytest.approx(approx, rel=3e-3)
+    # ht documentation values.
+    assert friction_factor(20000, 45) == pytest.approx(0.7818916308365043)
+    assert nusselt(2000.0, 0.7, 45.0) == pytest.approx(30.427601053757)
+    # Steeper corrugations: more friction and more heat transfer.
+    assert friction_factor(3000, 30) < friction_factor(3000, 45) < friction_factor(3000, 60)
+    assert nusselt(3000, 4, 30) < nusselt(3000, 4, 60)
+    common = dict(
+        mass_flow="8 kg/s",
+        channel_count=20,
+        plate_width="400 mm",
+        channel_gap="3 mm",
+        chevron_angle="60 deg",
+        enlargement_factor=1.2,
+        density="1000 kg/m**3",
+        viscosity="0.8 mPa*s",
+    )
+    heat = _run("V-9501", conductivity="0.6 W/(m*K)", specific_heat="4180 J/(kg*K)", **common)
+    drop = _run("V-9502", port_length="1.0 m", **common)
+    assert heat["friction_factor"] == pytest.approx(drop["friction_factor"])
+    u = 8 / (1000 * 20 * 0.003 * 0.4)
+    assert drop["channel_velocity"] == pytest.approx(u)
+    assert drop["channel_pressure_drop"] * 1e3 == pytest.approx(
+        drop["friction_factor"] * 1.0 / 0.005 * 1000 * u * u / 2
+    )
+    twice = _run("V-9502", port_length="1.0 m", pass_count=2, **common)
+    assert twice["channel_pressure_drop"] == pytest.approx(2 * drop["channel_pressure_drop"])

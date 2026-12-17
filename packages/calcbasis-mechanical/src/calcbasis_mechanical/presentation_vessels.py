@@ -166,6 +166,34 @@ VESSEL_SYMBOLS = {
     "φ_b": r"\phi_b",
     "ψ_b": r"\psi_b",
     "R'": r"R'",
+    "L_s": r"L_s",
+    "τ_all": r"\tau_{all}",
+    "τ/τ_all": r"\tau/\tau_{all}",
+    "V_b": r"V_b",
+    "A_b": r"A_b",
+    "z_G": r"z_G",
+    "e_G": r"e_G",
+    "M_e": r"M_e",
+    "W·z_G": r"W z_G",
+    "σ_b": r"\sigma_b",
+    "σ_b/S": r"\sigma_b/S",
+    "M_max": r"M_{max}",
+    "R_1": r"R_1",
+    "R_2": r"R_2",
+    "M_1": r"M_1",
+    "M_2": r"M_2",
+    "M_s": r"M_s",
+    "DAF": r"DAF",
+    "Re_lo": r"Re_{lo}",
+    "Re_e": r"Re_e",
+    "h_L": r"h_L",
+    "N_c": r"N_c",
+    "d_h": r"d_h",
+    "Δp_c": r"\Delta p_c",
+    "Δp_p": r"\Delta p_p",
+    "u_p": r"u_p",
+    "D_p": r"D_p",
+    "N_p": r"N_p",
 }
 
 _PMAX = r"t = t_n - c"
@@ -687,6 +715,22 @@ VESSELS = {
             r"V = Q\,\frac{L - 2A}{L + 4H/3}",
         ],
     },
+    "mechanical/V-6010": {
+        "group": "vessel-supports",
+        "slug": "v-6010-saddle-friction-force",
+        "guidance": (
+            "Use this for a horizontal vessel or exchanger that runs hot or cold: it gives the force the "
+            "sliding saddle puts on both saddles when the shell expands, how far the sliding end moves (for "
+            "the slotted holes), and the shear on the anchor bolts of the fixed saddle. Try a PTFE slide "
+            "plate if the force is too large."
+        ),
+        "formulas_latex": [
+            r"F = \mu\,Q",
+            r"\Delta L = \alpha\,L_s\,|\Delta T|",
+            r"M = F\,h",
+            r"V_b = \frac{F}{n},\qquad \tau = \frac{V_b}{A_b}",
+        ],
+    },
     "mechanical/V-6101": {
         "group": "vessel-supports",
         "slug": "v-6101-skirt-shell-thickness",
@@ -790,6 +834,37 @@ VESSELS = {
             r"M(z) = P\,(H - z) + \sum_i q_i\,l_i(z)\,a_i(z)",
             r"I = \frac{\pi\left[D_o^4 - (D_o - 2\,t)^4\right]}{64}",
             r"\text{one uniform section: } \delta = \frac{q\,H^4}{8\,E\,I} + \frac{P\,H^3}{3\,E\,I}",
+        ],
+    },
+    "mechanical/V-6502": {
+        "group": "vessel-supports",
+        "slug": "v-6502-mass-centre-gravity",
+        "guidance": (
+            "Use this to add up the parts of a vessel or column for one load case and find where its centre "
+            "of gravity is: needed for seismic forces, for lifting and transport, and for the moment that "
+            "platforms, piping or a reboiler hung on one side put on the support."
+        ),
+        "formulas_latex": [
+            r"m = \sum m_i,\qquad W = m\,g",
+            r"z_G = \frac{\sum m_i z_i}{m},\qquad e_G = \frac{\sum m_i e_i}{m}",
+            r"M_e = W\,e_G",
+        ],
+    },
+    "mechanical/V-6603": {
+        "group": "vessel-supports",
+        "slug": "v-6603-lifting-bending-stress",
+        "guidance": (
+            "Use this when a vessel or column is lifted or transported lying down on two points: it gives the "
+            "load in each sling and the bending stress in the shell, so you can choose where to put the "
+            "lifting lugs or transport saddles. Overhangs of about a fifth of the length give the smallest "
+            "stress."
+        ),
+        "formulas_latex": [
+            r"w = \frac{DAF\,m\,g}{L}",
+            r"R_2 = \frac{w\,L\,(L/2 - a)}{L - a - b},\qquad R_1 = w\,L - R_2",
+            r"M_1 = -\frac{w\,a^2}{2},\qquad M_2 = -\frac{w\,b^2}{2},\qquad M_s = R_1\,(x_0 - a) - "
+            r"\frac{w\,x_0^2}{2},\quad x_0 = \frac{R_1}{w}",
+            r"\sigma_b = \frac{M_{max}}{Z},\qquad Z = \frac{\pi\,(D_o^4 - D_i^4)}{32\,D_o}",
         ],
     },
     "mechanical/V-7015": {
@@ -1288,6 +1363,25 @@ VESSELS = {
             r"\Gamma = \frac{q\,L}{h_{fg}},\qquad Re_f = \frac{4\,\Gamma}{\mu_l}\quad\text{(vertical)}",
         ],
     },
+    "mechanical/V-9302": {
+        "group": "exchanger-thermal",
+        "slug": "v-9302-condensation-inside-tubes",
+        "guidance": (
+            "Use this for vapour condensing inside tubes, as in air-cooled condensers, tube-side condensers "
+            "and refrigerant condensers: give the flow in one tube, the vapour fraction and the liquid "
+            "properties. The value is local, so evaluate it at several vapour fractions along the tube and "
+            "average."
+        ),
+        "formulas_latex": [
+            r"G = \frac{\dot m}{\pi D^2/4},\qquad Re_{lo} = \frac{G\,D}{\mu_l}",
+            r"\text{Shah: } h = 0.023\,Re_{lo}^{0.8}\,Pr_l^{0.4}\,\frac{k_l}{D}\left[(1-x)^{0.8} + "
+            r"\frac{3.8\,x^{0.76}(1-x)^{0.04}}{P_r^{0.38}}\right]",
+            r"\text{Akers: } Re_e = Re_{lo}\left[(1-x) + x\sqrt{\rho_l/\rho_v}\right],\quad Nu = "
+            r"0.0265\,Re_e^{0.8}Pr_l^{1/3}\ (Re_e > 5\times10^4),\ \ 5.03\,Re_e^{1/3}Pr_l^{1/3}",
+            r"\text{Boyko-Kruzhilin: } h = 0.021\,\frac{k_l}{D}\,Re_{lo}^{0.8}\,Pr_l^{0.43}\sqrt{1 + "
+            r"x\left(\frac{\rho_l}{\rho_v} - 1\right)}",
+        ],
+    },
     "mechanical/V-9304": {
         "group": "exchanger-thermal",
         "slug": "v-9304-nucleate-pool-boiling",
@@ -1356,6 +1450,39 @@ VESSELS = {
             r"X = m\,r_i\,\varphi,\quad \varphi = \left(\frac{r_{oc}}{r_i}-1\right)"
             r"\left[1 + 0.35\ln\frac{r_{oc}}{r_i}\right]\quad\text{(annular fin)}",
             r"\eta_o = 1 - \frac{A_f}{A}\,(1-\eta_f)",
+        ],
+    },
+    "mechanical/V-9501": {
+        "group": "exchanger-thermal",
+        "slug": "v-9501-plate-exchanger-coefficient",
+        "guidance": (
+            "Use this to estimate the film coefficient on one side of a chevron plate heat exchanger, to "
+            "check a supplier's rating or to size a unit roughly. Run it once for each stream and combine the "
+            "two with the plate wall and fouling in the overall coefficient."
+        ),
+        "formulas_latex": [
+            r"u = \frac{\dot m}{\rho\,N_c\,b\,w},\qquad d_h = \frac{2\,b}{\Phi},\qquad Re = "
+            r"\frac{\rho\,u\,d_h}{\mu}",
+            r"\frac{1}{\sqrt{f/4}} = \frac{\cos\phi}{\sqrt{0.045\tan\phi + 0.09\sin\phi + "
+            r"f_0/\cos\phi}} + \frac{1-\cos\phi}{\sqrt{3.8\,f_1}}",
+            r"Nu = 0.122\,Pr^{1/3}\left(\frac{\mu}{\mu_w}\right)^{1/6}\left(f\,Re^2\sin 2\phi\right)^{0.374}",
+            r"h = \frac{Nu\,k}{d_h}",
+        ],
+    },
+    "mechanical/V-9502": {
+        "group": "exchanger-thermal",
+        "slug": "v-9502-plate-exchanger-pressure-drop",
+        "guidance": (
+            "Use this to estimate the pressure drop of one stream through a chevron plate heat exchanger: "
+            "friction in the channels plus the loss in the ports. Use it to check a quotation or to see how "
+            "the chevron angle and the number of channels trade pressure drop against heat transfer."
+        ),
+        "formulas_latex": [
+            r"u = \frac{\dot m}{\rho\,N_c\,b\,w},\qquad d_h = \frac{2\,b}{\Phi},\qquad Re = "
+            r"\frac{\rho\,u\,d_h}{\mu}",
+            r"\Delta p_c = N_p\,f\,\frac{L}{d_h}\,\frac{\rho\,u^2}{2}",
+            r"\Delta p_p = 1.4\,N_p\,\frac{\rho\,u_p^2}{2},\qquad u_p = \frac{4\,\dot m}{\rho\,\pi\,D_p^2}",
+            r"\Delta p = \Delta p_c + \Delta p_p",
         ],
     },
     "mechanical/V-9601": {

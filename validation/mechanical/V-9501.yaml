@@ -1,0 +1,136 @@
+calculation: mechanical/V-9501
+cases:
+  - id: V-9501-P1
+    title: Nusselt number at Re = 2000, Pr = 0.7, 45 degrees
+    kind: published
+    source: >-
+      Documentation of the ht library, function Nu_plate_Martin (Re = 2000, Pr = 0.7, chevron angle 45
+      degrees) gives Nu = 30.4276. The inputs are chosen to give exactly these groups: gap 5 mm and
+      enlargement 1 (hydraulic diameter 10 mm), velocity 0.2 m/s, density 1000, viscosity 1 mPa s,
+      conductivity 1 and specific heat 700, so h = 3042.76 W/(m2 K). Read 2026-12-17.
+    inputs:
+      mass_flow: {value: 0.2, unit: kg/s}
+      channel_count: 1
+      plate_width: {value: 200, unit: mm}
+      channel_gap: {value: 5, unit: mm}
+      chevron_angle: {value: 45, unit: deg}
+      enlargement_factor: 1.0
+      density: {value: 1000, unit: kg/m**3}
+      viscosity: {value: 1, unit: mPa*s}
+      conductivity: {value: 1, unit: W/(m*K)}
+      specific_heat: {value: 700, unit: J/(kg*K)}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 3042.76, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        nusselt_number: {value: 30.4276, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 2000, unit: "1", rel_tol: 1.0e-6}
+        friction_factor: {value: 0.8807312, unit: "1", rel_tol: 1.0e-6}
+        channel_velocity: {value: 0.2, unit: m/s, rel_tol: 1.0e-6}
+        prandtl_number: {value: 0.7, unit: "1", rel_tol: 1.0e-6}
+        hydraulic_diameter: {value: 10, unit: mm, rel_tol: 1.0e-6}
+        enlargement_factor_used: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9501-V1
+    title: Water, 25 channels, 45 degree plates
+    kind: hand_calculation
+    source: >-
+      Channel area 25 x 3 x 300 = 22 500 mm2, u = 10/(990 x 0.0225) = 0.4489 m/s. A sine corrugation of 3 mm
+      height and 11 mm pitch has an enlargement of 1.1639, so d_h = 6/1.1639 = 5.155 mm and Re = 990 x 0.4489
+      x 0.005155/0.0006 = 3819. Martin's friction factor is 0.8469 and Nu = 0.122 x 3.919^(1/3) x (0.8469 x
+      3819^2)^0.374 = 86.37, h = 86.37 x 0.64/0.005155 = 10 722 W/(m2 K).
+    inputs:
+      mass_flow: {value: 10, unit: kg/s}
+      channel_count: 25
+      plate_width: {value: 300, unit: mm}
+      channel_gap: {value: 3, unit: mm}
+      chevron_angle: {value: 45, unit: deg}
+      density: {value: 990, unit: kg/m**3}
+      viscosity: {value: 0.6, unit: mPa*s}
+      conductivity: {value: 0.64, unit: W/(m*K)}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      corrugation_pitch: {value: 11, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 10722.26, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        nusselt_number: {value: 86.36952, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 3818.744, unit: "1", rel_tol: 1.0e-6}
+        friction_factor: {value: 0.8468949, unit: "1", rel_tol: 1.0e-6}
+        channel_velocity: {value: 0.4489338, unit: m/s, rel_tol: 1.0e-6}
+        prandtl_number: {value: 3.91875, unit: "1", rel_tol: 1.0e-6}
+        hydraulic_diameter: {value: 5.155305, unit: mm, rel_tol: 1.0e-6}
+        enlargement_factor_used: {value: 1.16385, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9501-B1
+    title: Laminar side of the jump at Re = 2000, with wall viscosity
+    kind: boundary
+    source: >-
+      Half the flow gives Re about 1900, just below 2000 where the correlation switches its friction terms; a
+      wall viscosity of 0.9 mPa s lowers Nu by (0.6/0.9)^(1/6) = 0.935.
+    inputs:
+      mass_flow: {value: 5, unit: kg/s}
+      channel_count: 25
+      plate_width: {value: 300, unit: mm}
+      channel_gap: {value: 3, unit: mm}
+      chevron_angle: {value: 45, unit: deg}
+      density: {value: 990, unit: kg/m**3}
+      viscosity: {value: 0.6, unit: mPa*s}
+      conductivity: {value: 0.64, unit: W/(m*K)}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      enlargement_factor: 1.17
+      wall_viscosity: {value: 0.9, unit: mPa*s}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 5953.493, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        nusselt_number: {value: 47.70427, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 1899.335, unit: "1", rel_tol: 1.0e-6}
+        friction_factor: {value: 0.8387373, unit: "1", rel_tol: 1.0e-6}
+        channel_velocity: {value: 0.2244669, unit: m/s, rel_tol: 1.0e-6}
+        prandtl_number: {value: 3.91875, unit: "1", rel_tol: 1.0e-6}
+        hydraulic_diameter: {value: 5.128205, unit: mm, rel_tol: 1.0e-6}
+        enlargement_factor_used: {value: 1.17, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9501-B2
+    title: Very low flow
+    kind: boundary
+    source: >-
+      Re about 76 is below the 200 of the data; the value is returned with a note.
+    inputs:
+      mass_flow: {value: 0.2, unit: kg/s}
+      channel_count: 25
+      plate_width: {value: 300, unit: mm}
+      channel_gap: {value: 3, unit: mm}
+      chevron_angle: {value: 45, unit: deg}
+      density: {value: 990, unit: kg/m**3}
+      viscosity: {value: 0.6, unit: mPa*s}
+      conductivity: {value: 0.64, unit: W/(m*K)}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      enlargement_factor: 1.17
+    expect:
+      warnings: [outside_correlation_range]
+      results:
+        heat_transfer_coefficient: {value: 899.0624, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        nusselt_number: {value: 7.204026, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 75.97341, unit: "1", rel_tol: 1.0e-6}
+        friction_factor: {value: 2.791868, unit: "1", rel_tol: 1.0e-6}
+        channel_velocity: {value: 0.008978676, unit: m/s, rel_tol: 1.0e-6}
+        prandtl_number: {value: 3.91875, unit: "1", rel_tol: 1.0e-6}
+        hydraulic_diameter: {value: 5.128205, unit: mm, rel_tol: 1.0e-6}
+        enlargement_factor_used: {value: 1.17, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9501-R1
+    title: Enlargement factor and pitch together
+    kind: reject
+    source: >-
+      The enlargement would be defined twice.
+    inputs:
+      mass_flow: {value: 10, unit: kg/s}
+      channel_count: 25
+      plate_width: {value: 300, unit: mm}
+      channel_gap: {value: 3, unit: mm}
+      chevron_angle: {value: 45, unit: deg}
+      density: {value: 990, unit: kg/m**3}
+      viscosity: {value: 0.6, unit: mPa*s}
+      conductivity: {value: 0.64, unit: W/(m*K)}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      enlargement_factor: 1.17
+      corrugation_pitch: {value: 11, unit: mm}
+    expect_error: invalid_value

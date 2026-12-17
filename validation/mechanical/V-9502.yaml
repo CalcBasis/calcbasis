@@ -1,0 +1,130 @@
+calculation: mechanical/V-9502
+cases:
+  - id: V-9502-P1
+    title: Friction factor at Re = 20 000, 45 degrees
+    kind: published
+    source: >-
+      Documentation of the ht library, function friction_plate_Martin_1999 (Re = 20 000, 45 degrees) gives f =
+      0.781892. Inputs chosen for that Reynolds number: hydraulic diameter 10 mm, 2 m/s, 1000 kg/m3, 1 mPa s;
+      over 1 m the channel loss is 0.781892 x 100 x 1000 x 4/2 = 156.38 kPa. Re is above the 10 000 of the
+      data, hence the note. Read 2026-12-17.
+    inputs:
+      mass_flow: {value: 2, unit: kg/s}
+      channel_count: 1
+      plate_width: {value: 200, unit: mm}
+      channel_gap: {value: 5, unit: mm}
+      chevron_angle: {value: 45, unit: deg}
+      enlargement_factor: 1.0
+      density: {value: 1000, unit: kg/m**3}
+      viscosity: {value: 1, unit: mPa*s}
+      port_length: {value: 1, unit: m}
+    expect:
+      warnings: [outside_correlation_range, ports_not_included]
+      results:
+        pressure_drop: {value: 156.3783, unit: kPa, rel_tol: 1.0e-6}
+        channel_pressure_drop: {value: 156.3783, unit: kPa, rel_tol: 1.0e-6}
+        friction_factor: {value: 0.7818916, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 20000, unit: "1", rel_tol: 1.0e-6}
+        channel_velocity: {value: 2, unit: m/s, rel_tol: 1.0e-6}
+        hydraulic_diameter: {value: 10, unit: mm, rel_tol: 1.0e-6}
+  - id: V-9502-V1
+    title: Water, 25 channels, 1.2 m plates, 100 mm ports
+    kind: hand_calculation
+    source: >-
+      u = 0.4489 m/s, d_h = 6/1.17 = 5.128 mm, Re = 3799, f = 0.8471. Channels 0.8471 x (1.2/0.005128) x 990 x
+      0.4489^2/2 = 19.78 kPa. Port velocity 10/(990 x pi/4 x 0.1^2) = 1.286 m/s, loss 1.4 x 990 x 1.286^2/2 =
+      1.146 kPa. Total 20.92 kPa.
+    inputs:
+      mass_flow: {value: 10, unit: kg/s}
+      channel_count: 25
+      plate_width: {value: 300, unit: mm}
+      channel_gap: {value: 3, unit: mm}
+      chevron_angle: {value: 45, unit: deg}
+      density: {value: 990, unit: kg/m**3}
+      viscosity: {value: 0.6, unit: mPa*s}
+      enlargement_factor: 1.17
+      port_length: {value: 1.2, unit: m}
+      port_diameter: {value: 100, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        pressure_drop: {value: 20.92245, unit: kPa, rel_tol: 1.0e-6}
+        channel_pressure_drop: {value: 19.77619, unit: kPa, rel_tol: 1.0e-6}
+        port_pressure_drop: {value: 1.14626, unit: kPa, rel_tol: 1.0e-6}
+        friction_factor: {value: 0.8471435, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 3798.67, unit: "1", rel_tol: 1.0e-6}
+        channel_velocity: {value: 0.4489338, unit: m/s, rel_tol: 1.0e-6}
+        port_velocity: {value: 1.286101, unit: m/s, rel_tol: 1.0e-6}
+        hydraulic_diameter: {value: 5.128205, unit: mm, rel_tol: 1.0e-6}
+  - id: V-9502-V2
+    title: Two passes
+    kind: hand_calculation
+    source: >-
+      Two passes with 12 channels each: u = 10/(990 x 12 x 0.0009) = 0.9353 m/s; channel and port losses both
+      count twice.
+    inputs:
+      mass_flow: {value: 10, unit: kg/s}
+      channel_count: 12
+      plate_width: {value: 300, unit: mm}
+      channel_gap: {value: 3, unit: mm}
+      chevron_angle: {value: 45, unit: deg}
+      density: {value: 990, unit: kg/m**3}
+      viscosity: {value: 0.6, unit: mPa*s}
+      pass_count: 2
+      enlargement_factor: 1.17
+      port_length: {value: 1.2, unit: m}
+      port_diameter: {value: 100, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        pressure_drop: {value: 167.5705, unit: kPa, rel_tol: 1.0e-6}
+        channel_pressure_drop: {value: 165.278, unit: kPa, rel_tol: 1.0e-6}
+        port_pressure_drop: {value: 2.29252, unit: kPa, rel_tol: 1.0e-6}
+        friction_factor: {value: 0.8156086, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 7913.897, unit: "1", rel_tol: 1.0e-6}
+        channel_velocity: {value: 0.9352787, unit: m/s, rel_tol: 1.0e-6}
+        port_velocity: {value: 1.286101, unit: m/s, rel_tol: 1.0e-6}
+        hydraulic_diameter: {value: 5.128205, unit: mm, rel_tol: 1.0e-6}
+  - id: V-9502-B1
+    title: Small ports
+    kind: boundary
+    source: >-
+      With 40 mm ports the port velocity is 8.04 m/s and the ports take most of the pressure drop.
+    inputs:
+      mass_flow: {value: 10, unit: kg/s}
+      channel_count: 25
+      plate_width: {value: 300, unit: mm}
+      channel_gap: {value: 3, unit: mm}
+      chevron_angle: {value: 45, unit: deg}
+      density: {value: 990, unit: kg/m**3}
+      viscosity: {value: 0.6, unit: mPa*s}
+      enlargement_factor: 1.17
+      port_length: {value: 1.2, unit: m}
+      port_diameter: {value: 40, unit: mm}
+    expect:
+      warnings: [high_port_loss]
+      results:
+        pressure_drop: {value: 64.55196, unit: kPa, rel_tol: 1.0e-6}
+        channel_pressure_drop: {value: 19.77619, unit: kPa, rel_tol: 1.0e-6}
+        port_pressure_drop: {value: 44.77578, unit: kPa, rel_tol: 1.0e-6}
+        friction_factor: {value: 0.8471435, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 3798.67, unit: "1", rel_tol: 1.0e-6}
+        channel_velocity: {value: 0.4489338, unit: m/s, rel_tol: 1.0e-6}
+        port_velocity: {value: 8.038128, unit: m/s, rel_tol: 1.0e-6}
+        hydraulic_diameter: {value: 5.128205, unit: mm, rel_tol: 1.0e-6}
+  - id: V-9502-R1
+    title: Chevron angle of 90 degrees
+    kind: reject
+    source: >-
+      At 90 degrees the correlation is singular; the input is outside the hard range.
+    inputs:
+      mass_flow: {value: 10, unit: kg/s}
+      channel_count: 25
+      plate_width: {value: 300, unit: mm}
+      channel_gap: {value: 3, unit: mm}
+      chevron_angle: {value: 90, unit: deg}
+      density: {value: 990, unit: kg/m**3}
+      viscosity: {value: 0.6, unit: mPa*s}
+      enlargement_factor: 1.17
+      port_length: {value: 1.2, unit: m}
+    expect_error: out_of_scope

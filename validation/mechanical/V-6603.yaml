@@ -1,0 +1,105 @@
+calculation: mechanical/V-6603
+cases:
+  - id: V-6603-V1
+    title: 40 t, 20 m long, lifted 4 m from each end, DAF 1.5
+    kind: hand_calculation
+    source: >-
+      w = 1.5 x 40 000 x 9.80665/20 = 29 420 N/m. Each sling 294.2 kN. At the lifting points -29.42 x 4^2/2 =
+      -235.36 kN m; at mid-length 294.2 x 6 - 29.42 x 10^2/2 = 294.2 kN m. Z = pi x (2000^4 - 1976^4)/(32 x
+      2000) = 3.7026e7 mm3, stress 294.2e6/3.7026e7 = 7.946 MPa.
+    inputs:
+      mass: {value: 40000, unit: kg}
+      length: {value: 20, unit: m}
+      outside_diameter: {value: 2000, unit: mm}
+      thickness: {value: 12, unit: mm}
+      first_lift_position: {value: 4, unit: m}
+      dynamic_factor: 1.5
+      allowable_stress: {value: 100, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        bending_stress: {value: 7.945767, unit: MPa, rel_tol: 1.0e-6}
+        largest_moment: {value: 294.1995, unit: kN*m, rel_tol: 1.0e-6}
+        first_sling_load: {value: 294.1995, unit: kN, rel_tol: 1.0e-6}
+        second_sling_load: {value: 294.1995, unit: kN, rel_tol: 1.0e-6}
+        utilisation: {value: 0.07945767, unit: "1", rel_tol: 1.0e-6}
+        moment_at_first_lift: {value: -235.3596, unit: kN*m, rel_tol: 1.0e-6}
+        moment_at_second_lift: {value: -235.3596, unit: kN*m, rel_tol: 1.0e-6}
+        moment_in_span: {value: 294.1995, unit: kN*m, rel_tol: 1.0e-6}
+        section_modulus: {value: 0.03702594, unit: m**3, rel_tol: 1.0e-6}
+  - id: V-6603-V2
+    title: Unequal overhangs of 2 m and 6 m, static
+    kind: hand_calculation
+    source: >-
+      W = 392.27 kN, w = 19.613 kN/m. R2 = 392.27 x (10 - 2)/12 = 261.51 kN, R1 = 130.76 kN. Moments -39.23 kN
+      m and -19.613 x 36/2 = -353.04 kN m at the points; between them, at x0 = 130.76/19.613 = 6.667 m, 130.76
+      x 4.667 - 19.613 x 6.667^2/2 = 174.34 kN m. The second point governs: 353.04e6/3.7026e7 = 9.535 MPa.
+    inputs:
+      mass: {value: 40000, unit: kg}
+      length: {value: 20, unit: m}
+      outside_diameter: {value: 2000, unit: mm}
+      thickness: {value: 12, unit: mm}
+      first_lift_position: {value: 2, unit: m}
+      second_lift_position: {value: 6, unit: m}
+      dynamic_factor: 1.0
+    expect:
+      no_warnings: true
+      results:
+        bending_stress: {value: 9.534921, unit: MPa, rel_tol: 1.0e-6}
+        largest_moment: {value: 353.0394, unit: kN*m, rel_tol: 1.0e-6}
+        first_sling_load: {value: 130.7553, unit: kN, rel_tol: 1.0e-6}
+        second_sling_load: {value: 261.5107, unit: kN, rel_tol: 1.0e-6}
+        moment_at_first_lift: {value: -39.2266, unit: kN*m, rel_tol: 1.0e-6}
+        moment_at_second_lift: {value: -353.0394, unit: kN*m, rel_tol: 1.0e-6}
+        moment_in_span: {value: 174.3404, unit: kN*m, rel_tol: 1.0e-6}
+        section_modulus: {value: 0.03702594, unit: m**3, rel_tol: 1.0e-6}
+  - id: V-6603-B1
+    title: Lifted at the very ends, thin shell
+    kind: boundary
+    source: >-
+      With no overhang the vessel is a simple beam: M = w L^2/8 = 19.613 x 400/8 = 980.7 kN m. A 4 mm shell on
+      2000 mm (D/t = 500) brings the note on buckling and ovalling.
+    inputs:
+      mass: {value: 40000, unit: kg}
+      length: {value: 20, unit: m}
+      outside_diameter: {value: 2000, unit: mm}
+      thickness: {value: 4, unit: mm}
+      first_lift_position: {value: 0, unit: m}
+      dynamic_factor: 1.0
+    expect:
+      warnings: [thin_shell]
+      results:
+        bending_stress: {value: 78.50864, unit: MPa, rel_tol: 1.0e-6}
+        largest_moment: {value: 980.665, unit: kN*m, rel_tol: 1.0e-6}
+        first_sling_load: {value: 196.133, unit: kN, rel_tol: 1.0e-6}
+        second_sling_load: {value: 196.133, unit: kN, rel_tol: 1.0e-6}
+        moment_at_first_lift: {value: 0, unit: kN*m, abs_tol: 1.0e-9}
+        moment_at_second_lift: {value: 0, unit: kN*m, abs_tol: 1.0e-9}
+        moment_in_span: {value: 980.665, unit: kN*m, rel_tol: 1.0e-6}
+        section_modulus: {value: 0.01249117, unit: m**3, rel_tol: 1.0e-6}
+  - id: V-6603-R1
+    title: Lifting points beyond mid-length
+    kind: reject
+    source: >-
+      Overhangs of 12 m at each end of a 20 m vessel leave no span.
+    inputs:
+      mass: {value: 40000, unit: kg}
+      length: {value: 20, unit: m}
+      outside_diameter: {value: 2000, unit: mm}
+      thickness: {value: 12, unit: mm}
+      first_lift_position: {value: 12, unit: m}
+      dynamic_factor: 1.0
+    expect_error: invalid_value
+  - id: V-6603-R2
+    title: Dynamic factor below 1
+    kind: reject
+    source: >-
+      A factor below 1 would lift less than the weight; the input is outside the hard range.
+    inputs:
+      mass: {value: 40000, unit: kg}
+      length: {value: 20, unit: m}
+      outside_diameter: {value: 2000, unit: mm}
+      thickness: {value: 12, unit: mm}
+      first_lift_position: {value: 4, unit: m}
+      dynamic_factor: 0.8
+    expect_error: out_of_scope
