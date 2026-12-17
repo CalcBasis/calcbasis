@@ -126,6 +126,22 @@ h2 { font-size: clamp(28px, 3.4vw, 38px); letter-spacing: -0.02em; line-height: 
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .disclaimer { padding: 0 0 40px; font-size: 13px; color: var(--ink-3); max-width: 760px; }
 
+/* Back to top: a square ink button beside the content column, shown after scrolling (see Base.astro). */
+.to-top {
+  position: fixed; z-index: 5;
+  right: max(16px, env(safe-area-inset-right), calc((100vw - var(--wrap)) / 2 - 68px));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: grid; place-items: center; width: 44px; height: 44px;
+  background: var(--ink); color: var(--on-ink); border: 1.5px solid var(--ink);
+  box-shadow: 0 0 0 2px var(--paper);
+  opacity: 0; visibility: hidden;
+}
+.to-top.on { opacity: 1; visibility: visible; }
+.to-top:hover, .to-top:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* Where the button sits over the page rather than beside it, leave room under the last line. */
+@media (max-width: 1272px) { .disclaimer { padding-bottom: 76px; } }
+@media print { .to-top { display: none; } }
+
 .notfound { padding: 120px 0; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
 
 @media (max-width: 520px) {
@@ -489,6 +505,9 @@ ul.measure li + li { margin-top: 6px; }
   .area-links a:hover, .added-calcs a:hover, .area-links a:focus-visible { background-size: 100% 1px; }
   .btn { transition: transform 80ms ease-out, background-color 150ms ease-out; }
   .btn:active { transform: translateY(1px); }
+  .to-top { transform: translateY(8px); transition: opacity 180ms ease-out, transform 180ms ease-out, visibility 0s 180ms, background-color 150ms ease-out; }
+  .to-top.on { transform: none; transition-delay: 0s; }
+  .to-top.on:active { transform: translateY(1px); }
   .hs-tabs > label { transition: background-color 150ms ease-out, color 150ms ease-out; }
   .hs-tabs > label:hover { color: var(--ink); }
   .hs-tabs > input:checked + label:hover { color: #fff; }
