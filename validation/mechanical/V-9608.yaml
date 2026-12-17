@@ -1,0 +1,91 @@
+calculation: mechanical/V-9608
+cases:
+  - id: V-9608-V1
+    title: 60 kW heater in oil
+    kind: hand_calculation
+    source: >-
+      A = 18 x pi x 0.012 x 1.5 = 1.01788 m2; q = 60000/1.01788 = 58946 W/m2, 1.684 times the 35 kW/m2
+      allowed: each leg would need 2.526 m. Sheath: 80 + 58946/400 = 227.4 C, above 200 C.
+    inputs:
+      power: {value: 60, unit: kW}
+      element_count: 18
+      element_diameter: {value: 12, unit: mm}
+      heated_length: {value: 1.5, unit: m}
+      allowable_surface_load: {value: 35000, unit: W/m**2}
+      film_coefficient: {value: 400, unit: W/(m**2*K)}
+      fluid_temperature: {value: 80, unit: degC}
+      sheath_temperature_limit: {value: 200, unit: degC}
+    expect:
+      warnings: [surface_load_too_high, sheath_too_hot]
+      results:
+        surface_load: {value: 58946.28, unit: W/m**2, rel_tol: 1.0e-6}
+        sheath_temperature: {value: 227.3657, unit: degC, rel_tol: 1.0e-6}
+        load_ratio: {value: 1.684179, unit: "1", rel_tol: 1.0e-6}
+        required_heated_length: {value: 2.526269, unit: m, rel_tol: 1.0e-6}
+        heated_area: {value: 1.017876, unit: m**2, rel_tol: 1.0e-6}
+        sheath_temperature_rise: {value: 147.3657, unit: delta_degC, rel_tol: 1.0e-6}
+  - id: V-9608-V2
+    title: Water heater
+    kind: hand_calculation
+    source: >-
+      A = 6 x pi x 0.008 x 0.5 = 0.075398 m2; q = 9000/0.075398 = 119366 W/m2 against 150 kW/m2: 0.796. Sheath
+      60 + 119366/3000 = 99.8 C.
+    inputs:
+      power: {value: 9, unit: kW}
+      element_count: 6
+      element_diameter: {value: 8, unit: mm}
+      heated_length: {value: 0.5, unit: m}
+      allowable_surface_load: {value: 150000, unit: W/m**2}
+      film_coefficient: {value: 3000, unit: W/(m**2*K)}
+      fluid_temperature: {value: 60, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        surface_load: {value: 119366.2, unit: W/m**2, rel_tol: 1.0e-6}
+        sheath_temperature: {value: 99.78874, unit: degC, rel_tol: 1.0e-6}
+        load_ratio: {value: 0.7957747, unit: "1", rel_tol: 1.0e-6}
+        required_heated_length: {value: 0.3978874, unit: m, rel_tol: 1.0e-6}
+        heated_area: {value: 0.07539822, unit: m**2, rel_tol: 1.0e-6}
+        sheath_temperature_rise: {value: 39.78874, unit: delta_degC, rel_tol: 1.0e-6}
+  - id: V-9608-V3
+    title: Surface load only
+    kind: hand_calculation
+    source: >-
+      A = 3 x pi x 0.016 x 2 = 0.30159 m2; q = 12000/0.30159 = 39789 W/m2.
+    inputs:
+      power: {value: 12, unit: kW}
+      element_count: 3
+      element_diameter: {value: 16, unit: mm}
+      heated_length: {value: 2, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        surface_load: {value: 39788.74, unit: W/m**2, rel_tol: 1.0e-6}
+        heated_area: {value: 0.3015929, unit: m**2, rel_tol: 1.0e-6}
+  - id: V-9608-B1
+    title: Single short element
+    kind: boundary
+    source: >-
+      One 10 mm leg 0.1 m long at 0.1 kW: A = 0.0031416 m2, q = 31831 W/m2.
+    inputs:
+      power: {value: 0.1, unit: kW}
+      element_count: 1
+      element_diameter: {value: 10, unit: mm}
+      heated_length: {value: 0.1, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        surface_load: {value: 31830.99, unit: W/m**2, rel_tol: 1.0e-6}
+        heated_area: {value: 0.003141593, unit: m**2, rel_tol: 1.0e-6}
+  - id: V-9608-R1
+    title: Film coefficient without fluid temperature
+    kind: reject
+    source: >-
+      The sheath temperature needs both.
+    inputs:
+      power: {value: 12, unit: kW}
+      element_count: 3
+      element_diameter: {value: 16, unit: mm}
+      heated_length: {value: 2, unit: m}
+      film_coefficient: {value: 500, unit: W/(m**2*K)}
+    expect_error: missing_input

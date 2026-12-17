@@ -1,0 +1,114 @@
+calculation: mechanical/V-1020
+cases:
+  - id: V-1020-V1
+    title: 50 mm plate rolled to 500 mm mean radius
+    kind: hand_calculation
+    source: >-
+      Flat plate: epsilon = 50 x 50/500 = 5.0 %, exactly at the 5 % threshold; the radius for the limit is 50
+      x 50/5 = 500 mm.
+    inputs:
+      shape: cylinder
+      thickness: {value: 50, unit: mm}
+      final_radius: {value: 500, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        forming_strain: {value: 5, unit: percent, rel_tol: 1.0e-6}
+        strain_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        radius_for_limit: {value: 500, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1020-V2
+    title: Head knuckle pressed from flat plate
+    kind: hand_calculation
+    source: >-
+      Double curvature with a 170 mm mean knuckle radius in 20 mm plate: 75 x 20/170 = 8.82 %, above 5 %.
+    inputs:
+      shape: double_curvature
+      thickness: {value: 20, unit: mm}
+      final_radius: {value: 170, unit: mm}
+    expect:
+      warnings: [strain_above_limit]
+      results:
+        forming_strain: {value: 8.823529, unit: percent, rel_tol: 1.0e-6}
+        strain_ratio: {value: 1.764706, unit: "1", rel_tol: 1.0e-6}
+        radius_for_limit: {value: 300, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1020-V3
+    title: Re-rolling a pre-curved plate
+    kind: hand_calculation
+    source: >-
+      From 2000 mm to 800 mm mean radius in 40 mm plate: 50 x 40/800 x (1 - 800/2000) = 2.5 x 0.6 = 1.5 %.
+    inputs:
+      shape: cylinder
+      thickness: {value: 40, unit: mm}
+      final_radius: {value: 800, unit: mm}
+      original_radius: {value: 2000, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        forming_strain: {value: 1.5, unit: percent, rel_tol: 1.0e-6}
+        strain_ratio: {value: 0.3, unit: "1", rel_tol: 1.0e-6}
+        radius_for_limit: {value: 400, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1020-V4
+    title: Pipe bend at three diameters
+    kind: hand_calculation
+    source: >-
+      60 mm pipe (r = 30 mm) bent to a 180 mm centreline radius: 100 x 30/180 = 16.67 %.
+    inputs:
+      shape: pipe_bend
+      pipe_outside_radius: {value: 30, unit: mm}
+      bend_radius: {value: 180, unit: mm}
+    expect:
+      warnings: [strain_above_limit]
+      results:
+        forming_strain: {value: 16.66667, unit: percent, rel_tol: 1.0e-6}
+        strain_ratio: {value: 3.333333, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1020-V5
+    title: Austenitic steel with its own limit
+    kind: hand_calculation
+    source: >-
+      12 mm plate to 150 mm radius: 50 x 12/150 = 4.0 % against a 10 % limit entered by the user: ratio 0.4.
+    inputs:
+      shape: cylinder
+      thickness: {value: 12, unit: mm}
+      final_radius: {value: 150, unit: mm}
+      strain_limit: {value: 10, unit: percent}
+    expect:
+      no_warnings: true
+      results:
+        forming_strain: {value: 4, unit: percent, rel_tol: 1.0e-6}
+        strain_ratio: {value: 0.4, unit: "1", rel_tol: 1.0e-6}
+        radius_for_limit: {value: 60, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1020-B1
+    title: Thin plate at large radius
+    kind: boundary
+    source: >-
+      6 mm plate to 3000 mm: 50 x 6/3000 = 0.1 %.
+    inputs:
+      shape: cylinder
+      thickness: {value: 6, unit: mm}
+      final_radius: {value: 3000, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        forming_strain: {value: 0.1, unit: percent, rel_tol: 1.0e-6}
+        strain_ratio: {value: 0.02, unit: "1", rel_tol: 1.0e-6}
+        radius_for_limit: {value: 60, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1020-R1
+    title: Plate without the final radius
+    kind: reject
+    source: >-
+      A formed plate needs its thickness and final radius.
+    inputs:
+      shape: cylinder
+      thickness: {value: 20, unit: mm}
+    expect_error: missing_input
+  - id: V-1020-R2
+    title: Original radius smaller than final
+    kind: reject
+    source: >-
+      Forming cannot open the plate up in this formula.
+    inputs:
+      shape: cylinder
+      thickness: {value: 20, unit: mm}
+      final_radius: {value: 800, unit: mm}
+      original_radius: {value: 500, unit: mm}
+    expect_error: out_of_scope

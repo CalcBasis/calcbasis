@@ -1,0 +1,135 @@
+calculation: mechanical/V-1111
+cases:
+  - id: V-1111-V1
+    title: Q345R-type plate at 300 C
+    kind: hand_calculation
+    source: >-
+      R_m = 510, R_eL = 345, yield at temperature 255 MPa: 510/2.7 = 188.89; 345/1.5 = 230; 255/1.5 = 170 MPa
+      governs.
+    inputs:
+      material: carbon_low_alloy_steel
+      tensile_strength: {value: 510, unit: MPa}
+      yield_strength: {value: 345, unit: MPa}
+      yield_at_temperature: {value: 255, unit: MPa}
+    expect:
+      warnings: [governing_criterion]
+      results:
+        allowable_stress: {value: 170, unit: MPa, rel_tol: 1.0e-6}
+        ratio_to_tensile: {value: 0.3333333, unit: "1", rel_tol: 1.0e-6}
+        hot_yield_criterion: {value: 170, unit: MPa, rel_tol: 1.0e-6}
+        tensile_criterion: {value: 188.8889, unit: MPa, rel_tol: 1.0e-6}
+        yield_criterion: {value: 230, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1111-V2
+    title: Carbon steel at room temperature
+    kind: hand_calculation
+    source: >-
+      R_m = 400, R_eL = 245 MPa: 400/2.7 = 148.15 MPa governs over 245/1.5 = 163.33 MPa.
+    inputs:
+      material: carbon_low_alloy_steel
+      tensile_strength: {value: 400, unit: MPa}
+      yield_strength: {value: 245, unit: MPa}
+    expect:
+      warnings: [governing_criterion]
+      results:
+        allowable_stress: {value: 148.1481, unit: MPa, rel_tol: 1.0e-6}
+        ratio_to_tensile: {value: 0.3703704, unit: "1", rel_tol: 1.0e-6}
+        tensile_criterion: {value: 148.1481, unit: MPa, rel_tol: 1.0e-6}
+        yield_criterion: {value: 163.3333, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1111-V3
+    title: Austenitic steel on the 0.9 basis
+    kind: hand_calculation
+    source: >-
+      R_m = 520, R_p0.2 = 205, at temperature 137 MPa: 520/2.7 = 192.59; 205/1.5 = 136.67; 0.9 x 137 = 123.3
+      MPa governs (two thirds would give 91.33 MPa).
+    inputs:
+      material: high_alloy_steel
+      tensile_strength: {value: 520, unit: MPa}
+      yield_strength: {value: 205, unit: MPa}
+      yield_at_temperature: {value: 137, unit: MPa}
+      yield_basis: nine_tenths
+    expect:
+      warnings: [higher_deformation_values, governing_criterion]
+      results:
+        allowable_stress: {value: 123.3, unit: MPa, rel_tol: 1.0e-6}
+        ratio_to_tensile: {value: 0.2371154, unit: "1", rel_tol: 1.0e-6}
+        hot_yield_criterion: {value: 123.3, unit: MPa, rel_tol: 1.0e-6}
+        tensile_criterion: {value: 192.5926, unit: MPa, rel_tol: 1.0e-6}
+        yield_criterion: {value: 136.6667, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1111-V4
+    title: Cr-Mo steel in the creep range
+    kind: hand_calculation
+    source: >-
+      450/2.7 = 166.67; 295/1.5 = 196.67; 200/1.5 = 133.33; rupture 90/1.5 = 60 MPa governs over the creep
+      limit 70 MPa.
+    inputs:
+      material: carbon_low_alloy_steel
+      tensile_strength: {value: 450, unit: MPa}
+      yield_strength: {value: 295, unit: MPa}
+      yield_at_temperature: {value: 200, unit: MPa}
+      rupture_strength: {value: 90, unit: MPa}
+      creep_limit: {value: 70, unit: MPa}
+    expect:
+      warnings: [governing_criterion]
+      results:
+        allowable_stress: {value: 60, unit: MPa, rel_tol: 1.0e-6}
+        ratio_to_tensile: {value: 0.1333333, unit: "1", rel_tol: 1.0e-6}
+        hot_yield_criterion: {value: 133.3333, unit: MPa, rel_tol: 1.0e-6}
+        tensile_criterion: {value: 166.6667, unit: MPa, rel_tol: 1.0e-6}
+        yield_criterion: {value: 196.6667, unit: MPa, rel_tol: 1.0e-6}
+        rupture_criterion: {value: 60, unit: MPa, rel_tol: 1.0e-6}
+        creep_criterion: {value: 70, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1111-V5
+    title: Aluminium alloy
+    kind: hand_calculation
+    source: >-
+      R_m = 275, R_p0.2 = 125 MPa with factor 3.0: 275/3 = 91.67; 125/1.5 = 83.33 MPa governs.
+    inputs:
+      material: aluminium
+      tensile_strength: {value: 275, unit: MPa}
+      yield_strength: {value: 125, unit: MPa}
+    expect:
+      warnings: [governing_criterion]
+      results:
+        allowable_stress: {value: 83.33333, unit: MPa, rel_tol: 1.0e-6}
+        ratio_to_tensile: {value: 0.3030303, unit: "1", rel_tol: 1.0e-6}
+        tensile_criterion: {value: 91.66667, unit: MPa, rel_tol: 1.0e-6}
+        yield_criterion: {value: 83.33333, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1111-B1
+    title: Yield equal to tensile
+    kind: boundary
+    source: >-
+      R_m = R_eL = 540 MPa: 540/2.7 = 200 MPa governs.
+    inputs:
+      material: titanium
+      tensile_strength: {value: 540, unit: MPa}
+      yield_strength: {value: 540, unit: MPa}
+    expect:
+      warnings: [governing_criterion]
+      results:
+        allowable_stress: {value: 200, unit: MPa, rel_tol: 1.0e-6}
+        ratio_to_tensile: {value: 0.3703704, unit: "1", rel_tol: 1.0e-6}
+        tensile_criterion: {value: 200, unit: MPa, rel_tol: 1.0e-6}
+        yield_criterion: {value: 360, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1111-R1
+    title: 0.9 basis for carbon steel
+    kind: reject
+    source: >-
+      Only austenitic high-alloy steel may use 0.9 of the proof strength.
+    inputs:
+      material: carbon_low_alloy_steel
+      tensile_strength: {value: 510, unit: MPa}
+      yield_strength: {value: 345, unit: MPa}
+      yield_at_temperature: {value: 255, unit: MPa}
+      yield_basis: nine_tenths
+    expect_error: out_of_scope
+  - id: V-1111-R2
+    title: Creep data for copper
+    kind: reject
+    source: >-
+      Table 1 has no creep criteria for copper.
+    inputs:
+      material: copper
+      tensile_strength: {value: 205, unit: MPa}
+      yield_strength: {value: 70, unit: MPa}
+      creep_limit: {value: 30, unit: MPa}
+    expect_error: out_of_scope
