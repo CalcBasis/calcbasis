@@ -2603,3 +2603,85 @@ def test_vessels_batch_21_independent_checks():
     )
     centred = _run("V-2013", code="GB_150", thicker_thickness="32 mm", thinner_thickness="20 mm", alignment="centred")
     assert flush["taper_length"] == pytest.approx(2.0 * centred["taper_length"]) == pytest.approx(36.0)
+
+
+def test_vessels_batch_22_independent_checks():
+    # V-3014: Boyle's law and the steam-table saturation pressure at 30 degC (4.247 kPa).
+    r = _run("V-3014", case="steam_condensing", cooled_temperature="30 degC")
+    assert r["minimum_internal_pressure"] == pytest.approx(4.247, rel=2e-4)
+    r = _run(
+        "V-3014",
+        case="drain_without_vent",
+        initial_pressure="150 kPa",
+        initial_gas_volume="1 m**3",
+        liquid_removed="2 m**3",
+        atmospheric_pressure="100 kPa",
+    )
+    assert r["minimum_internal_pressure"] == pytest.approx(50.0)
+    assert r["external_design_pressure"] == pytest.approx(50.0)
+    assert r["vacuum_fraction"] == pytest.approx(0.5)
+
+    # V-8320: the design force is the larger of friction and the specified multiple of the weight.
+    for mu, k in ((0.3, 1.5), (1.8, 1.5), (0.5, 0.5)):
+        r = _run("V-8320", bundle_mass="12000 kg", friction_coefficient=mu, weight_multiple=k, pulling_eyes=3)
+        weight = 12000 * 9.80665 / 1000
+        assert r["design_pulling_force"] == pytest.approx(max(mu, k) * weight)
+        assert r["load_per_eye"] * 3 == pytest.approx(r["design_pulling_force"])
+
+    # V-9015: the two friction corrections and the heat-transfer correction are powers of one ratio.
+    r = _run(
+        "V-9015",
+        inlet_temperature="200 degC",
+        outlet_temperature="100 degC",
+        wall_temperature="60 degC",
+        caloric_fraction=0.3,
+        bulk_viscosity="3 mPa*s",
+        wall_viscosity="9 mPa*s",
+    )
+    assert r["caloric_temperature"] == pytest.approx(130.0)
+    assert r["film_temperature"] == pytest.approx(105.0)
+    assert r["heat_transfer_correction"] * r["friction_correction_turbulent"] == pytest.approx(1.0)
+    assert math.log(r["friction_correction_laminar"]) / math.log(r["viscosity_ratio"]) == pytest.approx(-0.25)
+
+    # V-9018: march the lumped energy balance m c dT/dt = h A (T_inf - T) with small explicit steps.
+    inputs = dict(
+        characteristic_length="15 mm",
+        heat_transfer_coefficient="80 W/(m**2*K)",
+        conductivity="50 W/(m*K)",
+        density="7800 kg/m**3",
+        specific_heat="470 J/(kg*K)",
+        initial_temperature="400 degC",
+        ambient_temperature="30 degC",
+    )
+    r = _run("V-9018", time="900 s", **inputs)
+    temp, dt = 400.0, 0.05
+    for _ in range(int(900 / dt)):
+        temp += dt * 80.0 * (30.0 - temp) / (7800.0 * 470.0 * 0.015)
+    assert r["temperature"] == pytest.approx(temp, rel=1e-4)
+    back = _run("V-9018", target_temperature=f"{r['temperature']} degC", **inputs)
+    assert back["time_to_target"] == pytest.approx(900.0, rel=1e-9)
+
+    # V-9609: mass and energy balance close with steam-table enthalpies at 400 kPa (hg 2738.1, hf 604.7 kJ/kg).
+    r = _run(
+        "V-9609",
+        liquid_flow="2 kg/s",
+        specific_heat="4180 J/(kg*K)",
+        inlet_temperature="20 degC",
+        outlet_temperature="80 degC",
+        steam_pressure="400 kPa",
+        dryness_fraction=1.0,
+    )
+    steam = r["steam_flow"] / 3600
+    assert r["outlet_flow"] == pytest.approx(2 + steam)
+    assert steam * r["heat_per_mass"] == pytest.approx(r["heat_duty"])
+    assert r["heat_per_mass"] == pytest.approx(2738.1 - 335.3, rel=2e-4)
+    wet = _run(
+        "V-9609",
+        liquid_flow="2 kg/s",
+        specific_heat="4180 J/(kg*K)",
+        inlet_temperature="20 degC",
+        outlet_temperature="80 degC",
+        steam_pressure="400 kPa",
+        dryness_fraction=0.9,
+    )
+    assert r["heat_per_mass"] - wet["heat_per_mass"] == pytest.approx(0.1 * 2133.4, rel=5e-4)
