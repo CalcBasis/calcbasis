@@ -1099,3 +1099,177 @@ def test_finned_tube_geometry_feeds_fin_efficiency():
     assert g["fin_area_fraction"] == pytest.approx(fins / (fins + root))
     assert g["fin_height"] == pytest.approx(15.875)
     assert "bundle_area" not in g
+
+
+def test_natural_convection_orientation_and_scaling():
+    from calcbasis_mechanical.vessels.v9016_natural_convection import nusselt
+
+    # Documented values of the ht library.
+    assert nusselt("vertical_plate", 0.69 * 2.63e9, 0.69, True) == pytest.approx(147.16185223770603)
+    assert nusselt("horizontal_cylinder", 0.69 * 2.63e9, 0.69, True) == pytest.approx(139.13493970073597)
+    assert nusselt("sphere", 0.7 * 1e7, 0.7, True) == pytest.approx(25.670869440317578)
+    assert nusselt("horizontal_plate_up", 5.54 * 3.21e8, 5.54, True) == pytest.approx(181.73121274384457)
+    assert nusselt("horizontal_plate_up", 5.54 * 3.21e8, 5.54, False) == pytest.approx(55.44564799362829)
+    # A sphere in a fluid at rest tends to pure conduction.
+    assert nusselt("sphere", 1e-12, 0.7, True) == pytest.approx(2.0, abs=1e-3)
+    air = {
+        "characteristic_length": "250 mm",
+        "density": "1.127 kg/m**3",
+        "dynamic_viscosity": "0.01907 mPa*s",
+        "specific_heat": "1007 J/(kg*K)",
+        "thermal_conductivity": "0.02662 W/(m*K)",
+        "expansion_coefficient": "0.003193358 1/K",
+    }
+    hot_up = _run(
+        "V-9016", geometry="horizontal_plate_up", surface_temperature="60 degC", fluid_temperature="20 degC", **air
+    )
+    cold_down = _run(
+        "V-9016", geometry="horizontal_plate_down", surface_temperature="20 degC", fluid_temperature="60 degC", **air
+    )
+    cold_up = _run(
+        "V-9016", geometry="horizontal_plate_up", surface_temperature="20 degC", fluid_temperature="60 degC", **air
+    )
+    assert hot_up["heat_transfer_coefficient"] == pytest.approx(cold_down["heat_transfer_coefficient"])
+    assert cold_up["nusselt_number"] == pytest.approx(0.27 * cold_up["rayleigh_number"] ** 0.25)
+    assert hot_up["rayleigh_number"] == pytest.approx(hot_up["grashof_number"] * hot_up["prandtl_number"])
+
+
+def test_radiation_special_cases_agree_with_general_formula():
+    common = {
+        "surface_1_temperature": "100 degC",
+        "surface_2_temperature": "20 degC",
+        "emissivity_1": 0.8,
+        "area_1": "2 m**2",
+    }
+    enclosed = _run("V-9017", configuration="enclosed_body", emissivity_2=0.3, area_2="5 m**2", **common)
+    general = _run("V-9017", configuration="view_factor", emissivity_2=0.3, area_2="5 m**2", view_factor=1, **common)
+    assert enclosed["heat_flow"] == pytest.approx(general["heat_flow"])
+    plates = _run("V-9017", configuration="parallel_plates", emissivity_2=0.3, **common)
+    same_area = _run("V-9017", configuration="enclosed_body", emissivity_2=0.3, area_2="2 m**2", **common)
+    assert plates["heat_flux"] == pytest.approx(same_area["heat_flux"])
+    small = _run("V-9017", configuration="small_body", **common)
+    huge = _run("V-9017", configuration="enclosed_body", emissivity_2=0.3, area_2="2e9 m**2", **common)
+    assert small["heat_flow"] == pytest.approx(huge["heat_flow"], rel=1e-8)
+    assert small["exchange_factor"] == pytest.approx(0.8)
+    # The coefficient returns the flux with the temperature difference, and the flow reverses with the sign.
+    assert small["radiation_coefficient"] * 80 == pytest.approx(small["heat_flux"])
+    back = _run(
+        "V-9017",
+        configuration="small_body",
+        **{**common, "surface_1_temperature": "20 degC", "surface_2_temperature": "100 degC"},
+    )
+    assert back["heat_flow"] == pytest.approx(-small["heat_flow"])
+
+
+def _zone(duty, hot_in, hot_out, cold_in, cold_out, u):
+    return {
+        "duty": f"{duty} kW",
+        "hot_inlet_temperature": f"{hot_in} degC",
+        "hot_outlet_temperature": f"{hot_out} degC",
+        "cold_inlet_temperature": f"{cold_in} degC",
+        "cold_outlet_temperature": f"{cold_out} degC",
+        "overall_coefficient": f"{u} W/(m**2*K)",
+    }
+
+
+def test_zone_weighted_difference_is_consistent():
+    # Splitting one counterflow exchanger with a constant coefficient into two zones changes nothing.
+    whole = _run("V-9014", zones=[_zone(1000, 120, 60, 20, 70, 500)])
+    lmtd = _run(
+        "V-9002",
+        flow_arrangement="counterflow",
+        hot_inlet_temperature="120 degC",
+        hot_outlet_temperature="60 degC",
+        cold_inlet_temperature="20 degC",
+        cold_outlet_temperature="70 degC",
+    )
+    assert whole["weighted_temperature_difference"] == pytest.approx(lmtd["log_mean_temperature_difference"])
+    split = _run("V-9014", zones=[_zone(400, 120, 96, 50, 70, 500), _zone(600, 96, 60, 20, 50, 500)])
+    assert split["total_area"] == pytest.approx(whole["total_area"])
+    assert split["weighted_temperature_difference"] == pytest.approx(whole["weighted_temperature_difference"])
+    assert split["mean_overall_coefficient"] == pytest.approx(500)
+    three = _run(
+        "V-9014",
+        zones=[_zone(300, 150, 100, 56, 60, 150), _zone(2400, 100, 100, 24, 56, 900), _zone(300, 100, 40, 20, 24, 400)],
+    )
+    assert three["total_duty"] == pytest.approx(
+        three["mean_overall_coefficient"] * three["total_area"] * three["weighted_temperature_difference"] / 1e3
+    )
+
+
+ANNULUS = {
+    "mass_flow": "1.2 kg/s",
+    "inner_pipe_outside_diameter": "42.2 mm",
+    "outer_pipe_inside_diameter": "62.7 mm",
+    "leg_length": "6 m",
+    "hairpins": 4,
+    "density": "995 kg/m**3",
+    "dynamic_viscosity": "0.8 mPa*s",
+    "specific_heat": "4180 J/(kg*K)",
+    "thermal_conductivity": "0.615 W/(m*K)",
+    "roughness": "0.046 mm",
+    "return_loss_coefficient": 1,
+}
+
+
+def test_double_pipe_annulus_matches_tube_relations():
+    kern = _run("V-9601", heat_transfer_diameter="heated_perimeter", **ANNULUS)
+    hyd = _run("V-9601", heat_transfer_diameter="hydraulic", **ANNULUS)
+    assert kern["heat_transfer_diameter_value"] == pytest.approx((62.7**2 - 42.2**2) / 42.2)
+    assert hyd["heat_transfer_diameter_value"] == pytest.approx(20.5)
+    assert kern["reynolds_number"] == pytest.approx(
+        hyd["reynolds_number"] * kern["heat_transfer_diameter_value"] / 20.5
+    )
+    # The pressure drop does not depend on the heat transfer convention.
+    assert kern["pressure_drop"] == pytest.approx(hyd["pressure_drop"])
+    assert kern["pressure_drop"] == pytest.approx(kern["friction_pressure_drop"] + kern["return_pressure_drop"])
+    # A single tube with the bore of the hydraulic diameter and the same mass velocity gives the same Nusselt number.
+    flow = 1.2 * (math.pi / 4 * 0.0205**2) / (kern["flow_area"] / 1e6)
+    tube = _run(
+        "V-9102",
+        mass_flow=f"{flow} kg/s",
+        tube_outside_diameter="24.5 mm",
+        tube_wall_thickness="2 mm",
+        tube_count=1,
+        tube_passes=1,
+        tube_length="6 m",
+        dynamic_viscosity="0.8 mPa*s",
+        specific_heat="4180 J/(kg*K)",
+        thermal_conductivity="0.615 W/(m*K)",
+    )
+    assert hyd["nusselt_number"] == pytest.approx(tube["nusselt_number"])
+    # Two parallel banks: half the velocity, half the path.
+    par = _run("V-9601", heat_transfer_diameter="hydraulic", parallel_streams=2, **ANNULUS)
+    assert par["velocity"] == pytest.approx(hyd["velocity"] / 2)
+    assert par["return_pressure_drop"] == pytest.approx(hyd["return_pressure_drop"] / 8)
+    assert par["surface_area"] == pytest.approx(hyd["surface_area"])
+
+
+def test_tube_count_round_trip_and_trends():
+    from calcbasis_mechanical.vessels.v8112_tube_count import CONSTANTS
+
+    tubes = {"tube_outside_diameter": "19.05 mm", "tube_pitch": "23.8125 mm"}
+    for layout, table in CONSTANTS.items():
+        counts = []
+        for passes in table:
+            n = _run("V-8112", tube_layout=layout, tube_passes=passes, bundle_diameter="800 mm", **tubes)
+            back = _run("V-8112", tube_layout=layout, tube_passes=passes, tube_count=int(n["tube_count"]), **tubes)
+            assert 0 <= 800 - back["bundle_diameter"] < 0.5
+            assert n["tube_count"] <= n["single_pass_limit"]
+            counts.append(n["tube_count"])
+        # More passes, fewer tubes.
+        assert counts == sorted(counts, reverse=True)
+    tri = _run("V-8112", tube_layout="triangular", tube_passes=1, bundle_diameter="800 mm", **tubes)
+    square = _run("V-8112", tube_layout="square", tube_passes=1, bundle_diameter="800 mm", **tubes)
+    assert 1.10 < tri["tube_count"] / square["tube_count"] < 1.20
+    wide = _run(
+        "V-8112",
+        tube_layout="triangular",
+        tube_passes=1,
+        bundle_diameter="800 mm",
+        tube_outside_diameter="19.05 mm",
+        tube_pitch="25.4 mm",
+    )
+    assert wide["tube_count"] == math.floor(
+        tri["tube_count"] * 0 + 0.319 * (800 / 19.05) ** 2.142 * (23.8125 / 25.4) ** 2
+    )

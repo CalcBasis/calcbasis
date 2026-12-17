@@ -46,8 +46,8 @@ VESSEL_GROUPS = {
     "exchanger-mechanical": {
         "name": "Heat exchanger mechanical design",
         "name_zh": "换热器机械设计",
-        "description": "Mechanical side of tubular exchangers: the force between shell and tubes from "
-        "differential thermal expansion and the surface geometry of finned tubes.",
+        "description": "Mechanical side of tubular exchangers: tube count and bundle diameter, the force "
+        "between shell and tubes from differential thermal expansion and the surface geometry of finned tubes.",
     },
     "exchanger-thermal": {
         "name": "Heat exchanger thermal basics",
@@ -106,6 +106,12 @@ VESSEL_SYMBOLS = {
     "A/A_i": r"A/A_i",
     "H/D": r"H/D",
     "Δ": r"\Delta",
+    "ΔP": r"\Delta P",
+    "ΔT_w": r"\Delta T_w",
+    "ΔT_min": r"\Delta T_{min}",
+    "ℱ": r"\mathcal{F}",
+    "P_t/d_o": r"P_t/d_o",
+    "N_max": r"N_{max}",
 }
 
 _PMAX = r"t = t_n - c"
@@ -553,6 +559,22 @@ VESSELS = {
             r"\Delta = \left[\alpha_t\,(T_t - T_0) - \alpha_s\,(T_s - T_0)\right] L",
         ],
     },
+    "mechanical/V-8112": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8112-tube-count-layout",
+        "guidance": (
+            "Use this at the start of an exchanger design to see how many tubes a shell holds, or how large "
+            "the bundle and shell must be for the tubes the heat transfer needs. It covers triangular and "
+            "square layouts with up to eight tube passes. The final count comes from the tube layout drawing."
+        ),
+        "formulas_latex": [
+            r"N_t = K_1\left(\frac{D_b}{d_o}\right)^{n_1}\left(\frac{1.25\,d_o}{P_t}\right)^2,\qquad "
+            r"D_b = d_o\left[\frac{N_t}{K_1\,(1.25\,d_o/P_t)^2}\right]^{1/n_1}",
+            r"N_{max} = \frac{0.78\,(D_b - d_o)^2}{C_1\,P_t^2},\qquad C_1 = 0.866 \text{ (triangular) or } 1 "
+            r"\text{ (square)}",
+            r"N_r = \frac{D_b}{P_t},\qquad D_s = D_b + c",
+        ],
+    },
     "mechanical/V-8504": {
         "group": "exchanger-mechanical",
         "slug": "v-8504-finned-tube-geometry",
@@ -760,6 +782,62 @@ VESSELS = {
             r"A_{inst} = N_t\,\pi\,d_o\,L",
         ],
     },
+    "mechanical/V-9014": {
+        "group": "exchanger-thermal",
+        "slug": "v-9014-weighted-temperature-difference",
+        "guidance": (
+            "Use this for a condenser with desuperheating or subcooling, a vaporiser with preheating, or any "
+            "exchanger whose temperature curve has a kink, where one log mean temperature difference over "
+            "the end temperatures is wrong. Split the duty at the kinks, enter each zone as a row, and read "
+            "the surface of each zone, the total and the weighted temperature difference."
+        ),
+        "formulas_latex": [
+            r"\Delta T_i = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)}\quad\text{for each zone, "
+            r"counterflow}",
+            r"A = \sum_i \frac{Q_i}{U_i\,\Delta T_i}",
+            r"\Delta T_w = \frac{Q}{\sum_i Q_i/\Delta T_i},\qquad Q = \sum_i Q_i",
+            r"U_m = \frac{Q}{A\,\Delta T_w}",
+        ],
+    },
+    "mechanical/V-9016": {
+        "group": "exchanger-thermal",
+        "slug": "v-9016-natural-convection-coefficient",
+        "guidance": (
+            "Use this for the heat loss or gain of a surface in still air or liquid: tank and vessel walls, "
+            "roofs and bottoms, bare pipes and ducts, heating coils and immersed bodies. Take the fluid "
+            "properties at the mean of surface and fluid temperature. In air, add the radiation coefficient."
+        ),
+        "formulas_latex": [
+            r"Ra = Gr\,Pr,\qquad Gr = \frac{g\,\beta\,|T_s - T_f|\,L^3}{\nu^2},\qquad \nu = \frac{\mu}{\rho},"
+            r"\qquad Pr = \frac{c_p\,\mu}{k}",
+            r"Nu = \left\{0.825 + \frac{0.387\,Ra^{1/6}}{\left[1 + (0.492/Pr)^{9/16}\right]^{8/27}}\right\}^2"
+            r"\quad\text{(vertical plate)}",
+            r"Nu = \left\{0.60 + \frac{0.387\,Ra^{1/6}}{\left[1 + (0.559/Pr)^{9/16}\right]^{8/27}}\right\}^2"
+            r"\quad\text{(horizontal cylinder)}",
+            r"Nu = 2 + \frac{0.589\,Ra^{1/4}}{\psi^{4/9}}\left[1 + \frac{7.44\times10^{-8}\,Ra}{\psi^{16/9}}"
+            r"\right]^{1/12},\quad \psi = 1 + (0.469/Pr)^{9/16}\quad\text{(sphere)}",
+            r"Nu = 0.54\,Ra^{1/4}\ (Ra \le 10^7)\ \text{or}\ 0.15\,Ra^{1/3}\quad\text{(horizontal plate, layer "
+            r"free to leave)};\qquad Nu = 0.27\,Ra^{1/4}\quad\text{(layer trapped)}",
+            r"h = \frac{Nu\,k}{L}",
+        ],
+    },
+    "mechanical/V-9017": {
+        "group": "exchanger-thermal",
+        "slug": "v-9017-radiation-two-surfaces",
+        "guidance": (
+            "Use this for the radiant heat flow between two surfaces: a hot vessel or pipe and the room, two "
+            "facing walls, an inner and an outer shell, or any pair with a known view factor. The radiation "
+            "coefficient it returns can be added to the convection coefficient of the same surface."
+        ),
+        "formulas_latex": [
+            r"Q = A_1\,\mathcal{F}\,\sigma\,(T_1^4 - T_2^4),\quad T \text{ in K}",
+            r"\frac{1}{\mathcal{F}} = \frac{1-\varepsilon_1}{\varepsilon_1} + \frac{1}{F_{12}} + "
+            r"\frac{A_1}{A_2}\,\frac{1-\varepsilon_2}{\varepsilon_2}",
+            r"\text{parallel plates: } F_{12} = 1,\ A_1 = A_2;\quad \text{enclosed body: } F_{12} = 1;\quad "
+            r"\text{small body: } \mathcal{F} = \varepsilon_1",
+            r"h_r = \mathcal{F}\,\sigma\,(T_1^2 + T_2^2)(T_1 + T_2)",
+        ],
+    },
     "mechanical/V-9101": {
         "group": "exchanger-thermal",
         "slug": "v-9101-tube-side-velocity-passes",
@@ -893,6 +971,27 @@ VESSELS = {
             r"X = m\,r_i\,\varphi,\quad \varphi = \left(\frac{r_{oc}}{r_i}-1\right)"
             r"\left[1 + 0.35\ln\frac{r_{oc}}{r_i}\right]\quad\text{(annular fin)}",
             r"\eta_o = 1 - \frac{A_f}{A}\,(1-\eta_f)",
+        ],
+    },
+    "mechanical/V-9601": {
+        "group": "exchanger-thermal",
+        "slug": "v-9601-double-pipe-annulus",
+        "guidance": (
+            "Use this for the annulus stream of a double-pipe or hairpin exchanger: its film coefficient on "
+            "the inner pipe and its pressure drop through hairpins in series or in parallel banks. The "
+            "stream in the inner pipe is calculated as a plain tube. Choose the equivalent diameter for "
+            "heat transfer deliberately; the two conventions differ by a factor of two and more."
+        ),
+        "formulas_latex": [
+            r"A_a = \frac{\pi\,(D_2^2 - D_1^2)}{4},\qquad G = \frac{\dot m}{n\,A_a},\qquad v = \frac{G}{\rho}",
+            r"D_e = \frac{D_2^2 - D_1^2}{D_1}\ \text{(heated perimeter) or}\ D_2 - D_1\ \text{(hydraulic)},"
+            r"\qquad D_h = D_2 - D_1",
+            r"Re = \frac{G\,D_e}{\mu},\qquad Nu \text{ by Gnielinski } (Re \ge 2300) \text{ or Hausen, with } "
+            r"\left(\frac{\mu}{\mu_w}\right)^{0.14},\qquad h_o = \frac{Nu\,k}{D_e}",
+            r"\Delta P_f = f\,\frac{2\,L\,N_h/n}{D_h}\,\frac{\rho v^2}{2}\left(\frac{\mu}{\mu_w}\right)^{-m},"
+            r"\quad f = f\!\left(\frac{G\,D_h}{\mu},\frac{\varepsilon}{D_h}\right),\quad m = 0.14\ (0.25 "
+            r"\text{ laminar})",
+            r"\Delta P_r = K_r\,\frac{N_h}{n}\,\frac{\rho v^2}{2},\qquad \Delta P = \Delta P_f + \Delta P_r",
         ],
     },
     "mechanical/V-9602": {

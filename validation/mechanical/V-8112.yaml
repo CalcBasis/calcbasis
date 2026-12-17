@@ -1,0 +1,145 @@
+calculation: mechanical/V-8112
+cases:
+  - id: V-8112-V1
+    title: Tubes of 19.05 mm in a bundle of 800 mm, triangular, two passes
+    kind: hand_calculation
+    source: >-
+      N_t = 0.249 x (800/19.05)^2.207 = 0.249 x 3822.9 = 951.9, rounded down to 951 (pitch 1.25 d_o, no
+      scaling). Single-pass limit 0.78 x (800 - 19.05)^2/(0.866025 x 23.8125^2) = 968.7, so 968. Centre row
+      800/23.8125 = 33.60 tubes; shell 800 + 14 = 814 mm.
+    inputs:
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_pitch: {value: 23.8125, unit: mm}
+      tube_layout: triangular
+      tube_passes: 2
+      bundle_diameter: {value: 800, unit: mm}
+      shell_clearance: {value: 14, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        tube_count: {value: 951, unit: "1", rel_tol: 1.0e-6}
+        bundle_diameter: {value: 800, unit: mm, rel_tol: 1.0e-6}
+        shell_inside_diameter: {value: 814, unit: mm, rel_tol: 1.0e-6}
+        single_pass_limit: {value: 968, unit: "1", rel_tol: 1.0e-6}
+        tubes_in_centre_row: {value: 33.5958, unit: "1", rel_tol: 1.0e-6}
+        pitch_ratio: {value: 1.25, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8112-V2
+    title: Bundle diameter for 400 tubes, square, four passes
+    kind: hand_calculation
+    source: >-
+      D_b = 19.05 x (400/0.158)^(1/2.263) = 19.05 x 31.9105 = 607.896 mm. Single-pass limit 0.78 x (607.896 -
+      19.05)^2/23.8125^2 = 476.9, so 476.
+    inputs:
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_pitch: {value: 23.8125, unit: mm}
+      tube_layout: square
+      tube_passes: 4
+      tube_count: 400
+    expect:
+      no_warnings: true
+      results:
+        tube_count: {value: 400, unit: "1", rel_tol: 1.0e-6}
+        bundle_diameter: {value: 607.8957, unit: mm, rel_tol: 1.0e-6}
+        single_pass_limit: {value: 476, unit: "1", rel_tol: 1.0e-6}
+        tubes_in_centre_row: {value: 25.52843, unit: "1", rel_tol: 1.0e-6}
+        pitch_ratio: {value: 1.25, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8112-V3
+    title: Single-pass limit against the documented example of the ht library
+    kind: cross_check
+    source: >-
+      Documentation of the open-source ht library: Ntubes_HEDH(DBundle = 1.184, Do = 0.028, pitch = 0.036,
+      angle = 30) = 928, reproduced as the single-pass limit (ht counts 931 tubes for the same bundle with
+      Phadke's exact method). The power law, scaled from 1.25 d_o to this pitch of 1.286 d_o, gives 0.319 x
+      (1184/28)^2.142 x (35/36)^2 = 917.
+    inputs:
+      tube_outside_diameter: {value: 28, unit: mm}
+      tube_pitch: {value: 36, unit: mm}
+      tube_layout: triangular
+      tube_passes: 1
+      bundle_diameter: {value: 1184, unit: mm}
+    expect:
+      warnings: [pitch_scaled]
+      results:
+        tube_count: {value: 917, unit: "1", rel_tol: 1.0e-6}
+        bundle_diameter: {value: 1184, unit: mm, rel_tol: 1.0e-6}
+        single_pass_limit: {value: 928, unit: "1", rel_tol: 1.0e-6}
+        tubes_in_centre_row: {value: 32.88889, unit: "1", rel_tol: 1.0e-6}
+        pitch_ratio: {value: 1.285714, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8112-B1
+    title: Small bundle on a wide pitch
+    kind: boundary
+    source: >-
+      Tubes of 25.4 mm on a 38.1 mm square pitch in a 250 mm bundle, two passes: 0.156 x (250/25.4)^2.291 x
+      (1.25/1.5)^2 = 20.4, so 20 tubes, with the warning that the count is scaled from the tabulated pitch of
+      1.25 d_o.
+    inputs:
+      tube_outside_diameter: {value: 25.4, unit: mm}
+      tube_pitch: {value: 38.1, unit: mm}
+      tube_layout: square
+      tube_passes: 2
+      bundle_diameter: {value: 250, unit: mm}
+    expect:
+      warnings: [pitch_scaled]
+      results:
+        tube_count: {value: 20, unit: "1", rel_tol: 1.0e-6}
+        bundle_diameter: {value: 250, unit: mm, rel_tol: 1.0e-6}
+        single_pass_limit: {value: 27, unit: "1", rel_tol: 1.0e-6}
+        tubes_in_centre_row: {value: 6.56168, unit: "1", rel_tol: 1.0e-6}
+        pitch_ratio: {value: 1.5, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8112-B2
+    title: Very small bundle
+    kind: boundary
+    source: >-
+      The same tubes in a 200 mm bundle: 0.156 x (200/25.4)^2.291 x 0.694444 = 12.2, so 12 tubes, with a
+      warning that the fit is poor for so few tubes.
+    inputs:
+      tube_outside_diameter: {value: 25.4, unit: mm}
+      tube_pitch: {value: 38.1, unit: mm}
+      tube_layout: square
+      tube_passes: 2
+      bundle_diameter: {value: 200, unit: mm}
+    expect:
+      warnings: [few_tubes, pitch_scaled]
+      results:
+        tube_count: {value: 12, unit: "1", rel_tol: 1.0e-6}
+        bundle_diameter: {value: 200, unit: mm, rel_tol: 1.0e-6}
+        single_pass_limit: {value: 16, unit: "1", rel_tol: 1.0e-6}
+        tubes_in_centre_row: {value: 5.249344, unit: "1", rel_tol: 1.0e-6}
+        pitch_ratio: {value: 1.5, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8112-R1
+    title: Three tube passes
+    kind: reject
+    source: >-
+      The constants are tabulated for 1, 2, 4, 6 and 8 passes only.
+    inputs:
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_pitch: {value: 23.8125, unit: mm}
+      tube_layout: triangular
+      tube_passes: 3
+      bundle_diameter: {value: 800, unit: mm}
+    expect_error: out_of_scope
+  - id: V-8112-R2
+    title: Bundle diameter and tube count both given
+    kind: reject
+    source: >-
+      Only one of the two can be the unknown.
+    inputs:
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_pitch: {value: 23.8125, unit: mm}
+      tube_layout: triangular
+      tube_passes: 2
+      bundle_diameter: {value: 800, unit: mm}
+      tube_count: 900
+    expect_error: invalid_value
+  - id: V-8112-R3
+    title: Pitch not larger than the tube
+    kind: reject
+    source: >-
+      A pitch of 19 mm cannot hold tubes of 19.05 mm.
+    inputs:
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_pitch: {value: 19, unit: mm}
+      tube_layout: triangular
+      tube_passes: 2
+      bundle_diameter: {value: 800, unit: mm}
+    expect_error: invalid_value
