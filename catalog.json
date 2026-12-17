@@ -149,7 +149,7 @@
     }
   },
   "counts": {
-    "available": 495,
+    "available": 496,
     "hosted": 46,
     "planned": 0
   },
@@ -81901,6 +81901,251 @@
       "featured_case": "V-1305-V1"
     },
     {
+      "id": "mechanical/V-1307",
+      "name": "Test-condition stress check of shell components with liquid head (GB/T 150.1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "General membrane stress of each cylinder and sphere of a vessel at the test pressure plus its liquid head, checked against 0.9·R_eL·φ (hydraulic) or 0.8·R_eL·φ (pneumatic), with the governing component and the highest test pressure at the top that all components allow.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "test_pressure",
+          "description": "Test pressure at the top of the vessel in the test position.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_T",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{T}"
+        },
+        {
+          "name": "test_medium",
+          "description": "Hydraulic test (liquid), pneumatic test (gas) or combined gas and liquid test.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "liquid",
+            "gas",
+            "gas_liquid"
+          ]
+        },
+        {
+          "name": "components",
+          "description": "Shell components: cylindrical courses, spheres and hemispherical heads.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "spherical",
+              "description": "1 for a sphere or hemispherical head, 0 for a cylinder.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              }
+            },
+            {
+              "name": "inside_diameter",
+              "description": "Inside diameter of the component.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              }
+            },
+            {
+              "name": "effective_thickness",
+              "description": "Effective thickness in the test (nominal less under-tolerance, and less corrosion allowance for a vessel in service).",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              }
+            },
+            {
+              "name": "yield_strength",
+              "description": "Yield strength R_eL (or R_p0.2) of the material at test temperature.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "MPa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "MPa"
+              }
+            },
+            {
+              "name": "joint_coefficient",
+              "description": "Welded joint coefficient φ of the component.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "hard_max": 1.0,
+                "unit": "1"
+              }
+            },
+            {
+              "name": "static_head",
+              "description": "Liquid head at the lowest point of the component in the test position (mechanical/V-1002); 0 in a pneumatic test.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "kPa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kPa"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 60
+        }
+      ],
+      "outputs": [
+        {
+          "name": "governing_stress",
+          "description": "Membrane stress of the governing component in the test.",
+          "unit": "MPa",
+          "symbol": "σ_T",
+          "symbol_latex": "\\sigma_{T}"
+        },
+        {
+          "name": "stress_limit",
+          "description": "Limit of the test stress for the governing component.",
+          "unit": "MPa",
+          "symbol": "σ_lim",
+          "symbol_latex": "\\sigma_{\\mathrm{lim}}"
+        },
+        {
+          "name": "stress_utilisation",
+          "description": "Highest test stress over its limit.",
+          "unit": "1",
+          "symbol": "σ_T/σ_lim",
+          "symbol_latex": "\\sigma_T/\\sigma_{lim}"
+        },
+        {
+          "name": "maximum_test_pressure",
+          "description": "Highest test pressure at the top that every component allows.",
+          "unit": "MPa",
+          "symbol": "p_T,max",
+          "symbol_latex": "p_{T,max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "governing_component",
+          "description": "Row number of the governing component.",
+          "unit": "1",
+          "symbol": "i",
+          "symbol_latex": "i"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "σ_T = (p_T + p_h)·(D_i + δ_e)/(2·δ_e) for a cylinder, (p_T + p_h)·(D_i + δ_e)/(4·δ_e) for a sphere",
+          "latex": "\\sigma_T = \\frac{(p_T + p_h)(D_i + \\delta_e)}{2\\,\\delta_e}\\ \\text{(cylinder)},\\qquad \\sigma_T = \\frac{(p_T + p_h)(D_i + \\delta_e)}{4\\,\\delta_e}\\ \\text{(sphere)}"
+        },
+        {
+          "text": "σ_T ≤ 0.9·R_eL·φ (hydraulic) or 0.8·R_eL·φ (pneumatic, combined)",
+          "latex": "\\sigma_T \\le 0.9\\,R_{eL}\\,\\varphi\\ \\text{(hydraulic)},\\qquad \\sigma_T \\le 0.8\\,R_{eL}\\,\\varphi\\ \\text{(pneumatic)}"
+        },
+        {
+          "text": "p_T,max = min(σ_lim·m·δ_e/(D_i + δ_e) − p_h), m = 2 or 4",
+          "latex": "p_{T,max} = \\min\\left(\\frac{\\sigma_{lim}\\,m\\,\\delta_e}{D_i + \\delta_e} - p_h\\right)"
+        }
+      ],
+      "assumptions": [
+        "Each component is a thin cylinder or sphere under the test pressure plus the liquid head at its lowest point."
+      ],
+      "limitations": [
+        "Formed heads other than hemispherical, cones, flat covers, nozzles and flanges are not covered.",
+        "The limits are those of GB/T 150.1; ASME VIII-1 UG-99 states no numerical stress limit for the test.",
+        "Weight, wind and support loads in the test position are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.1-2011 Pressure vessels, Part 1: General requirements, 4.6.2.1 and 4.6.3 (stress check in the pressure test)",
+          "license_status": "method_cited",
+          "note": "4.6.3 limits the maximum general membrane stress σ_T of a shell in the test to 0.9·R_eL·φ in a hydraulic test and 0.8·R_eL·φ in a pneumatic or combined test, R_eL being the yield strength at test temperature; 4.6.2.1 has the liquid column counted when a vertical vessel is tested lying down. Both were read in the public copy at law.resource.org (2011 edition; the 2024 edition was not read). The clause gives no formula for σ_T; the mean-diameter membrane stresses used here are thin-shell theory."
+        },
+        {
+          "title": "Membrane theory of thin shells of revolution",
+          "license_status": "public_domain_theory",
+          "note": "σ = p·(D_i + δ_e)/(2·δ_e) in a cylinder and p·(D_i + δ_e)/(4·δ_e) in a sphere, on the mean diameter."
+        }
+      ],
+      "related": [
+        "mechanical/V-1305",
+        "mechanical/V-1002",
+        "mechanical/V-1301",
+        "mechanical/V-2007"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-1307.yaml"
+      },
+      "name_zh": "试验工况各元件应力校核（含液柱）",
+      "keywords": [
+        "test stress check",
+        "hydrotest stress",
+        "0.9 yield",
+        "liquid head in test",
+        "vertical vessel tested horizontally",
+        "耐压试验应力校核",
+        "水压试验应力",
+        "液柱静压力",
+        "试验工况"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1307-test-stress-check",
+      "guidance": "Use this before a pressure test at more than the standard test pressure, or when a tall vessel is tested full of water: list each cylinder and sphere with its liquid head in the test position, and it shows which one comes closest to the GB/T 150.1 test stress limit and the highest test pressure they all allow.",
+      "updated": "2026-12-17T14:16:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 235,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/235"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-1307-V1"
+    },
+    {
       "id": "mechanical/V-1309",
       "name": "MAWP of a vessel component (ASME VIII-1)",
       "version": "1.0.0",
@@ -85466,7 +85711,7 @@
       "group": "vessel-shells",
       "slug": "v-2010-code-thickness-comparison",
       "guidance": "Use this to see how much the required wall thickness of the same cylinder or sphere differs between ASME VIII-1, ASME VIII-2, EN 13445-3, GB/T 150.3, AD 2000 and PD 5500: enter the allowable stress each code gives for your material and it lists the thickness by code and the spread.",
-      "updated": "2026-12-17T13:57:17+00:00",
+      "updated": "2026-12-17T14:01:02+00:00",
       "changes": [
         {
           "version": "1.0.0",

@@ -22,6 +22,7 @@ from . import (  # noqa: F401
     v1302_pneumatic_test_pressure,
     v1304_en_test_pressure,
     v1305_gb_test_pressure,
+    v1307_test_stress_check,
     v1309_component_mawp,
     v1310_component_map,
     v1311_vessel_mawp_summary,
