@@ -1,0 +1,150 @@
+calculation: mechanical/V-9607
+cases:
+  - id: V-9607-V1
+    title: Bare 12 m tank at 60 degC, air 5 degC, wind 5 m/s
+    kind: hand_calculation
+    source: >-
+      Air at the film temperature 32.5 degC: nu = 1.621e-05 m2/s, k = 0.02667 W/(m.K), Pr = 0.7060. Wall:
+      natural 4.90 (Ra = 4.74e+12 on 10 m), forced 8.68 (Re = 3.7e+06 on 12 m), radiation 5.88; h = (4.90^4 +
+      8.68^4)^0.25 + 5.88 = 14.77 W/(m2.K); loss 14.77 x 55 x pi x 12 x 10 = 306.3 kW. Roof: natural 6.72,
+      forced 13.16, h = 19.25; loss 19.25 x 55 x 113.1 = 119.8 kW. Bottom 2 x 12 x 1.5 x 50 = 1.8 kW. Total
+      427.9 kW.
+    inputs:
+      tank_diameter: {value: 12, unit: m}
+      shell_height: {value: 10, unit: m}
+      liquid_temperature: {value: 60, unit: degC}
+      ambient_temperature: {value: 5, unit: degC}
+      wind_speed: {value: 5, unit: m/s}
+      emissivity: 0.9
+      ground_conductivity: {value: 1.5, unit: W/(m*K)}
+      ground_temperature: {value: 10, unit: degC}
+    expect:
+      warnings: [bare_surface_at_liquid_temperature, rayleigh_outside_range]
+      results:
+        total_heat_loss: {value: 427.8743, unit: kW, rel_tol: 1.0e-5}
+        wall_heat_loss: {value: 306.3037, unit: kW, rel_tol: 1.0e-5}
+        roof_heat_loss: {value: 119.7706, unit: kW, rel_tol: 1.0e-5}
+        bottom_heat_loss: {value: 1.8, unit: kW, rel_tol: 1.0e-5}
+        wall_surface_temperature: {value: 60, unit: degC, rel_tol: 1.0e-5}
+        roof_surface_temperature: {value: 60, unit: degC, rel_tol: 1.0e-5}
+        wall_coefficient: {value: 14.77265, unit: W/(m**2*K), rel_tol: 1.0e-5}
+        roof_coefficient: {value: 19.25463, unit: W/(m**2*K), rel_tol: 1.0e-5}
+  - id: V-9607-V2
+    title: Wall and roof with 50 mm insulation, still air
+    kind: cross_check
+    source: >-
+      Check of the balance at the result: wall surface 11.20 degC, conduction (60 - 11.20) x 0.045/0.05 =
+      43.92 W/m2 equals the surface loss 7.078 x (11.20 - 5) = 43.9 W/m2; wall 43.92 x pi x 12 x 10 = 16.56
+      kW. Roof surface 10.65 degC, (60 - 10.65) x 0.9 = 44.41 W/m2 x 113.1 m2 = 5.02 kW. Bottom 1.8 kW. Total
+      23.4 kW.
+    inputs:
+      tank_diameter: {value: 12, unit: m}
+      shell_height: {value: 10, unit: m}
+      liquid_temperature: {value: 60, unit: degC}
+      ambient_temperature: {value: 5, unit: degC}
+      wind_speed: {value: 0, unit: m/s}
+      emissivity: 0.9
+      ground_conductivity: {value: 1.5, unit: W/(m*K)}
+      ground_temperature: {value: 10, unit: degC}
+      wall_insulation_thickness: {value: 50, unit: mm}
+      roof_insulation_thickness: {value: 50, unit: mm}
+      insulation_conductivity: {value: 0.045, unit: W/(m*K)}
+    expect:
+      no_warnings: true
+      results:
+        total_heat_loss: {value: 23.3787, unit: kW, rel_tol: 1.0e-5}
+        wall_heat_loss: {value: 16.5559, unit: kW, rel_tol: 1.0e-5}
+        roof_heat_loss: {value: 5.022802, unit: kW, rel_tol: 1.0e-5}
+        bottom_heat_loss: {value: 1.8, unit: kW, rel_tol: 1.0e-5}
+        wall_surface_temperature: {value: 11.20457, unit: degC, rel_tol: 1.0e-5}
+        roof_surface_temperature: {value: 10.65409, unit: degC, rel_tol: 1.0e-5}
+        wall_coefficient: {value: 7.077986, unit: W/(m**2*K), rel_tol: 1.0e-5}
+        roof_coefficient: {value: 7.854729, unit: W/(m**2*K), rel_tol: 1.0e-5}
+  - id: V-9607-V3
+    title: Insulated wall, bare roof, wind 5 m/s
+    kind: cross_check
+    source: >-
+      The wall loss falls from 306 kW bare to 17.5 kW with 50 mm of insulation, while the bare roof still
+      loses 119.8 kW as in case V1: the roof now dominates.
+    inputs:
+      tank_diameter: {value: 12, unit: m}
+      shell_height: {value: 10, unit: m}
+      liquid_temperature: {value: 60, unit: degC}
+      ambient_temperature: {value: 5, unit: degC}
+      wind_speed: {value: 5, unit: m/s}
+      emissivity: 0.9
+      ground_conductivity: {value: 1.5, unit: W/(m*K)}
+      ground_temperature: {value: 10, unit: degC}
+      wall_insulation_thickness: {value: 50, unit: mm}
+      insulation_conductivity: {value: 0.045, unit: W/(m*K)}
+    expect:
+      warnings: [bare_surface_at_liquid_temperature]
+      results:
+        total_heat_loss: {value: 139.0876, unit: kW, rel_tol: 1.0e-5}
+        wall_heat_loss: {value: 17.51704, unit: kW, rel_tol: 1.0e-5}
+        roof_heat_loss: {value: 119.7706, unit: kW, rel_tol: 1.0e-5}
+        bottom_heat_loss: {value: 1.8, unit: kW, rel_tol: 1.0e-5}
+        wall_surface_temperature: {value: 8.371793, unit: degC, rel_tol: 1.0e-5}
+        roof_surface_temperature: {value: 60, unit: degC, rel_tol: 1.0e-5}
+        wall_coefficient: {value: 13.78061, unit: W/(m**2*K), rel_tol: 1.0e-5}
+        roof_coefficient: {value: 19.25463, unit: W/(m**2*K), rel_tol: 1.0e-5}
+  - id: V-9607-B1
+    title: Lukewarm tank on warm ground
+    kind: boundary
+    source: >-
+      A tank at 20 degC on ground at 25 degC gains 2 x 12 x 1.5 x 5 = 0.18 kW through the bottom; the bottom
+      loss is negative and a note says so.
+    inputs:
+      tank_diameter: {value: 12, unit: m}
+      shell_height: {value: 10, unit: m}
+      liquid_temperature: {value: 20, unit: degC}
+      ambient_temperature: {value: 5, unit: degC}
+      wind_speed: {value: 5, unit: m/s}
+      emissivity: 0.9
+      ground_conductivity: {value: 1.5, unit: W/(m*K)}
+      ground_temperature: {value: 25, unit: degC}
+      wall_insulation_thickness: {value: 50, unit: mm}
+      roof_insulation_thickness: {value: 50, unit: mm}
+      insulation_conductivity: {value: 0.045, unit: W/(m*K)}
+    expect:
+      warnings: [ground_warmer_than_liquid]
+      results:
+        total_heat_loss: {value: 6.051839, unit: kW, rel_tol: 1.0e-5}
+        wall_heat_loss: {value: 4.776704, unit: kW, rel_tol: 1.0e-5}
+        roof_heat_loss: {value: 1.455134, unit: kW, rel_tol: 1.0e-5}
+        bottom_heat_loss: {value: -0.18, unit: kW, rel_tol: 1.0e-5}
+        wall_surface_temperature: {value: 5.921554, unit: degC, rel_tol: 1.0e-5}
+        roof_surface_temperature: {value: 5.704208, unit: degC, rel_tol: 1.0e-5}
+        wall_coefficient: {value: 13.74917, unit: W/(m**2*K), rel_tol: 1.0e-5}
+        roof_coefficient: {value: 18.27046, unit: W/(m**2*K), rel_tol: 1.0e-5}
+  - id: V-9607-R1
+    title: Liquid colder than the air
+    kind: reject
+    source: >-
+      The calculation is for heated tanks.
+    inputs:
+      tank_diameter: {value: 12, unit: m}
+      shell_height: {value: 10, unit: m}
+      liquid_temperature: {value: 0, unit: degC}
+      ambient_temperature: {value: 5, unit: degC}
+      wind_speed: {value: 5, unit: m/s}
+      emissivity: 0.9
+      ground_conductivity: {value: 1.5, unit: W/(m*K)}
+      ground_temperature: {value: 10, unit: degC}
+    expect_error: out_of_scope
+  - id: V-9607-R2
+    title: Insulation thickness without conductivity
+    kind: reject
+    source: >-
+      The conductivity of the insulation is needed with a thickness.
+    inputs:
+      tank_diameter: {value: 12, unit: m}
+      shell_height: {value: 10, unit: m}
+      liquid_temperature: {value: 60, unit: degC}
+      ambient_temperature: {value: 5, unit: degC}
+      wind_speed: {value: 5, unit: m/s}
+      emissivity: 0.9
+      ground_conductivity: {value: 1.5, unit: W/(m*K)}
+      ground_temperature: {value: 10, unit: degC}
+      wall_insulation_thickness: {value: 50, unit: mm}
+    expect_error: missing_input

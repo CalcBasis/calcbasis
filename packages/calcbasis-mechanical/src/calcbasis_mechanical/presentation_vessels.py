@@ -258,6 +258,42 @@ VESSEL_SYMBOLS = {
     "F_c": r"F_c",
     "Re_c": r"Re_c",
     "Re_crit": r"Re_{crit}",
+    "ρ_i": r"\rho_i",
+    "s_c": r"s_c",
+    "ρ_c": r"\rho_c",
+    "A_p": r"A_p",
+    "m_p": r"m_p",
+    "L_l": r"L_l",
+    "m_l": r"m_l",
+    "m_i": r"m_i",
+    "m_pl": r"m_{pl}",
+    "m_la": r"m_{la}",
+    "V_i": r"V_i",
+    "t_1": r"t_1",
+    "t_2": r"t_2",
+    "ṁ_a": r"\dot m_a",
+    "V̇_a": r"\dot V_a",
+    "A_f": r"A_f",
+    "ΔT_m": r"\Delta T_m",
+    "a_p": r"a_p",
+    "n_p": r"n_p",
+    "N_e": r"N_e",
+    "N_cp": r"N_{cp}",
+    "A_i": r"A_i",
+    "A_i/A − 1": r"A_i/A - 1",
+    "T_b": r"T_b",
+    "s_w": r"s_w",
+    "s_r": r"s_r",
+    "k_i": r"k_i",
+    "k_g": r"k_g",
+    "T_g": r"T_g",
+    "Q_w": r"Q_w",
+    "Q_r": r"Q_r",
+    "Q_b": r"Q_b",
+    "T_sw": r"T_{sw}",
+    "T_sr": r"T_{sr}",
+    "h_w": r"h_w",
+    "h_r": r"h_r",
 }
 
 _PMAX = r"t = t_n - c"
@@ -338,6 +374,20 @@ VESSELS = {
             r"z_e = \frac{\sum m_i z_i}{m_e},\qquad z_o = \frac{\sum m_i z_i + m_c z_c}{m_o},\qquad z_t = "
             r"\frac{\sum m_i z_i + m_w z_w}{m_t}",
             r"W = m\,g",
+        ],
+    },
+    "mechanical/V-1018": {
+        "group": "vessel-basics",
+        "slug": "v-1018-attachment-mass-estimate",
+        "guidance": (
+            "Use this to add up what hangs on the outside of a vessel or column for the weight summary: "
+            "insulation and its cladding from the dimensions, platforms and ladders from their size and a "
+            "unit mass. Leave out the items that do not apply."
+        ),
+        "formulas_latex": [
+            r"m_i = \rho_i\left\{\frac{\pi}{4}\left[(D + 2s)^2 - D^2\right] L + A_h\,s\right\}",
+            r"m_c = \rho_c\,s_c\left[\pi\,(D + 2s)\,L + A_h\left(\frac{D + 2s}{D}\right)^2\right]",
+            r"m_{pl} = A_p\,m_p,\qquad m_{la} = L_l\,m_l",
         ],
     },
     "mechanical/V-1301": {
@@ -1593,6 +1643,21 @@ VESSELS = {
             r"V_c = m_s\,v_c",
         ],
     },
+    "mechanical/V-9401": {
+        "group": "exchanger-thermal",
+        "slug": "v-9401-air-cooler-sizing",
+        "guidance": (
+            "Use this early in a project to see how big an air cooler will be: give the duty, the process "
+            "temperatures, the design air temperature, an estimated overall coefficient and a number of rows. "
+            "It returns the air flow, the face area and the number of tubes; try several numbers of rows."
+        ),
+        "formulas_latex": [
+            r"Q = \dot m_a\,c_p\,(t_2 - t_1) = U\,A\,F\,\Delta T_{lm}",
+            r"\Delta T_{lm} = \frac{(T_1 - t_2) - (T_2 - t_1)}{\ln\left[(T_1 - t_2)/(T_2 - t_1)\right]}",
+            r"A_f = \frac{\dot m_a}{\rho_1\,V_f},\qquad A = N_r\,\frac{\pi\,d_o}{P_t}\,A_f",
+            r"N_t = \frac{A}{\pi\,d_o\,L},\qquad W = \frac{A_f}{L}",
+        ],
+    },
     "mechanical/V-9402": {
         "group": "exchanger-thermal",
         "slug": "v-9402-fin-efficiency",
@@ -1677,6 +1742,20 @@ VESSELS = {
             r"\Delta p = \Delta p_c + \Delta p_p",
         ],
     },
+    "mechanical/V-9503": {
+        "group": "exchanger-thermal",
+        "slug": "v-9503-plate-exchanger-sizing",
+        "guidance": (
+            "Use this to turn a duty into a plate count for a gasketed plate heat exchanger: give the four "
+            "temperatures, the overall coefficient and the area of one plate. Then check the coefficient and "
+            "the pressure drop for the channels per pass it returns."
+        ),
+        "formulas_latex": [
+            r"A = \frac{Q}{U\,F\,\Delta T_{lm}}",
+            r"N_e = \left\lceil A/a_p \right\rceil,\qquad N = N_e + 2,\qquad N_c = \frac{N - 1}{2}",
+            r"A_i = (N - 2)\,a_p",
+        ],
+    },
     "mechanical/V-9601": {
         "group": "exchanger-thermal",
         "slug": "v-9601-double-pipe-annulus",
@@ -1742,6 +1821,37 @@ VESSELS = {
             r"h_i = 0.027\,Re_c^{0.8}\,Pr_c^{1/3}\,\frac{k_c}{d_i}\left(1 + 3.5\,\frac{d_i}{D_c}\right),\qquad"
             r" Re_c = \frac{4\,\dot m_c}{\pi\,d_i\,\mu_c}",
             r"Re_{crit} = 2100\left(1 + 12\sqrt{d_i/D_c}\right)",
+        ],
+    },
+    "mechanical/V-9606": {
+        "group": "exchanger-thermal",
+        "slug": "v-9606-tank-heating-coil",
+        "guidance": (
+            "Use this to size a steam or hot-water coil lying in an unstirred storage tank: the liquid moves "
+            "past the tubes by natural convection only, which for viscous oils sets the coil length. Give the "
+            "liquid properties at the film temperature."
+        ),
+        "formulas_latex": [
+            r"Nu = \left\{0.60 + \frac{0.387\,Ra^{1/6}}{\left[1 + "
+            r"(0.559/Pr)^{9/16}\right]^{8/27}}\right\}^2,\qquad h = \frac{Nu\,k}{d_o}",
+            r"Ra = \frac{g\,\beta\,(T_s - T_b)\,d_o^3}{\nu^2}\,Pr",
+            r"A = \frac{Q}{h\,(T_s - T_b)},\qquad L = \frac{A}{\pi\,d_o}",
+        ],
+    },
+    "mechanical/V-9607": {
+        "group": "exchanger-thermal",
+        "slug": "v-9607-tank-heat-loss",
+        "guidance": (
+            "Use this for the heat a heated storage tank loses in wind or still air, to size its heater or to "
+            "compare insulation thicknesses on wall and roof. For bare tanks it is an upper estimate, because "
+            "the films inside the tank are left out."
+        ),
+        "formulas_latex": [
+            r"Q_w = \pi\,D\,H\,h_w\,(T_{sw} - T_a),\qquad Q_r = \frac{\pi D^2}{4}\,h_r\,(T_{sr} - T_a)",
+            r"(T - T_s)\,\frac{k_i}{s} = h\,(T_s - T_a)",
+            r"h = \left(h_n^4 + h_f^4\right)^{1/4} + \varepsilon\,\sigma\,(T_s^2 + T_a^2)(T_s + T_a)",
+            r"Q_b = 2\,D\,k_g\,(T - T_g)",
+            r"Q = Q_w + Q_r + Q_b",
         ],
     },
 }

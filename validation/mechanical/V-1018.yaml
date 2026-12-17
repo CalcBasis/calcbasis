@@ -1,0 +1,82 @@
+calculation: mechanical/V-1018
+cases:
+  - id: V-1018-V1
+    title: 2 m column, 100 mm mineral wool, aluminium cladding, platforms and ladder
+    kind: hand_calculation
+    source: >-
+      Shell insulation pi/4 x (2.2^2 - 2.0^2) x 10 = 6.597 m3, heads 9 x 0.1 = 0.9 m3; 7.497 m3 x 120 = 899.7
+      kg. Cladding surface pi x 2.2 x 10 + 9 x 1.21 = 80.00 m2; x 0.0008 x 2700 = 172.8 kg. Platforms 12 x 200
+      = 2400 kg, ladder 14 x 40 = 560 kg. Total 4032.5 kg.
+    inputs:
+      shell_outside_diameter: {value: 2000, unit: mm}
+      insulated_length: {value: 10, unit: m}
+      insulation_thickness: {value: 100, unit: mm}
+      insulation_density: {value: 120, unit: kg/m**3}
+      head_surface_area: {value: 9, unit: m**2}
+      cladding_thickness: {value: 0.8, unit: mm}
+      cladding_density: {value: 2700, unit: kg/m**3}
+      platform_area: {value: 12, unit: m**2}
+      platform_unit_mass: {value: 200, unit: kg/m**2}
+      ladder_length: {value: 14, unit: m}
+      ladder_unit_mass: {value: 40, unit: kg/m}
+    expect:
+      no_warnings: true
+      results:
+        total_mass: {value: 4032.492, unit: kg, rel_tol: 1.0e-6}
+        insulation_mass: {value: 899.6813, unit: kg, rel_tol: 1.0e-6}
+        cladding_mass: {value: 172.8109, unit: kg, rel_tol: 1.0e-6}
+        platform_mass: {value: 2400, unit: kg, rel_tol: 1.0e-6}
+        ladder_mass: {value: 560, unit: kg, rel_tol: 1.0e-6}
+        insulation_volume: {value: 7.497345, unit: m**3, rel_tol: 1.0e-6}
+  - id: V-1018-V2
+    title: Shell insulation only
+    kind: hand_calculation
+    source: >-
+      pi/4 x (2.2^2 - 2.0^2) x 10 = 6.597 m3; x 120 = 791.7 kg. Nothing else is given.
+    inputs:
+      shell_outside_diameter: {value: 2000, unit: mm}
+      insulated_length: {value: 10, unit: m}
+      insulation_thickness: {value: 100, unit: mm}
+      insulation_density: {value: 120, unit: kg/m**3}
+    expect:
+      no_warnings: true
+      results:
+        total_mass: {value: 791.6813, unit: kg, rel_tol: 1.0e-6}
+        insulation_mass: {value: 791.6813, unit: kg, rel_tol: 1.0e-6}
+        cladding_mass: {value: 0, unit: kg, abs_tol: 1.0e-9}
+        platform_mass: {value: 0, unit: kg, abs_tol: 1.0e-9}
+        ladder_mass: {value: 0, unit: kg, abs_tol: 1.0e-9}
+        insulation_volume: {value: 6.597345, unit: m**3, rel_tol: 1.0e-6}
+  - id: V-1018-B1
+    title: Thick insulation on a small vessel
+    kind: boundary
+    source: >-
+      100 mm on a 200 mm shell: pi/4 x (0.4^2 - 0.2^2) x 2 = 0.1885 m3 plus heads 0.1 x 0.1 = 0.01 m3, 23.8
+      kg. The thickness is more than a quarter of the diameter, so the note on the heads appears.
+    inputs:
+      shell_outside_diameter: {value: 200, unit: mm}
+      insulated_length: {value: 2, unit: m}
+      insulation_thickness: {value: 100, unit: mm}
+      insulation_density: {value: 120, unit: kg/m**3}
+      head_surface_area: {value: 0.1, unit: m**2}
+    expect:
+      warnings: [thick_insulation_on_heads]
+      results:
+        total_mass: {value: 23.81947, unit: kg, rel_tol: 1.0e-6}
+        insulation_mass: {value: 23.81947, unit: kg, rel_tol: 1.0e-6}
+        cladding_mass: {value: 0, unit: kg, abs_tol: 1.0e-9}
+        platform_mass: {value: 0, unit: kg, abs_tol: 1.0e-9}
+        ladder_mass: {value: 0, unit: kg, abs_tol: 1.0e-9}
+        insulation_volume: {value: 0.1984956, unit: m**3, rel_tol: 1.0e-6}
+  - id: V-1018-R1
+    title: Cladding thickness without density
+    kind: reject
+    source: >-
+      The cladding needs both its thickness and its density.
+    inputs:
+      shell_outside_diameter: {value: 2000, unit: mm}
+      insulated_length: {value: 10, unit: m}
+      insulation_thickness: {value: 100, unit: mm}
+      insulation_density: {value: 120, unit: kg/m**3}
+      cladding_thickness: {value: 0.8, unit: mm}
+    expect_error: missing_input

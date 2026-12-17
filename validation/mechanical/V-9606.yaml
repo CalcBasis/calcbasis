@@ -1,0 +1,97 @@
+calculation: mechanical/V-9606
+cases:
+  - id: V-9606-V1
+    title: Steam coil of 60.3 mm tube in fuel oil at 50 degC
+    kind: hand_calculation
+    source: >-
+      nu = 0.012/870 = 1.379e-5 m2/s, Pr = 2000 x 0.012/0.13 = 184.6; Ra = 9.807 x 0.0007 x 70 x 0.0603^3 x
+      184.6/(1.379e-5)^2 = 1.022e+08. Nu = (0.60 + 0.387 x Ra^(1/6)/[1 + (0.559/Pr)^(9/16)]^(8/27))^2 = 78.78;
+      h = 78.78 x 0.13/0.0603 = 169.8 W/(m2.K). Flux 169.8 x 70 = 11.89 kW/m2; area 50/11.89 = 4.206 m2;
+      length 22.2 m.
+    inputs:
+      heat_duty: {value: 50, unit: kW}
+      tube_outside_diameter: {value: 60.3, unit: mm}
+      surface_temperature: {value: 120, unit: degC}
+      liquid_temperature: {value: 50, unit: degC}
+      density: {value: 870, unit: kg/m**3}
+      dynamic_viscosity: {value: 12, unit: mPa*s}
+      specific_heat: {value: 2000, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.13, unit: W/(m*K)}
+      expansion_coefficient: {value: 0.0007, unit: 1/K}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 169.8409, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        heat_flux: {value: 11.88886, unit: kW/m**2, rel_tol: 1.0e-6}
+        required_area: {value: 4.205617, unit: m**2, rel_tol: 1.0e-6}
+        required_length: {value: 22.20049, unit: m, rel_tol: 1.0e-6}
+        nusselt_number: {value: 78.78003, unit: "1", rel_tol: 1.0e-6}
+        rayleigh_number: {value: 1.022381e+08, unit: "1", rel_tol: 1.0e-6}
+        prandtl_number: {value: 184.6154, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9606-V2
+    title: Hot-water tube of 48.3 mm in a water tank
+    kind: hand_calculation
+    source: >-
+      Pr = 3.592, Ra = 2.357e+08, Nu = 88.3, h = 1170 W/(m2.K); flux 46.81 kW/m2, area 0.427 m2 for 20 kW,
+      length 2.82 m.
+    inputs:
+      heat_duty: {value: 20, unit: kW}
+      tube_outside_diameter: {value: 48.3, unit: mm}
+      surface_temperature: {value: 90, unit: degC}
+      liquid_temperature: {value: 50, unit: degC}
+      density: {value: 988, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.55, unit: mPa*s}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.64, unit: W/(m*K)}
+      expansion_coefficient: {value: 0.00046, unit: 1/K}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 1170.242, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        heat_flux: {value: 46.80969, unit: kW/m**2, rel_tol: 1.0e-6}
+        required_area: {value: 0.427262, unit: m**2, rel_tol: 1.0e-6}
+        required_length: {value: 2.81577, unit: m, rel_tol: 1.0e-6}
+        nusselt_number: {value: 88.31672, unit: "1", rel_tol: 1.0e-6}
+        rayleigh_number: {value: 2.356825e+08, unit: "1", rel_tol: 1.0e-6}
+        prandtl_number: {value: 3.592187, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9606-B1
+    title: Coil only 1 K warmer than the oil
+    kind: boundary
+    source: >-
+      With 1 K of driving difference the coefficient falls and the coil needed for 50 kW becomes very long.
+    inputs:
+      heat_duty: {value: 50, unit: kW}
+      tube_outside_diameter: {value: 60.3, unit: mm}
+      surface_temperature: {value: 51, unit: degC}
+      liquid_temperature: {value: 50, unit: degC}
+      density: {value: 870, unit: kg/m**3}
+      dynamic_viscosity: {value: 12, unit: mPa*s}
+      specific_heat: {value: 2000, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.13, unit: W/(m*K)}
+      expansion_coefficient: {value: 0.0007, unit: 1/K}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 47.14979, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        heat_flux: {value: 0.04714979, unit: kW/m**2, rel_tol: 1.0e-6}
+        required_area: {value: 1060.45, unit: m**2, rel_tol: 1.0e-6}
+        required_length: {value: 5597.873, unit: m, rel_tol: 1.0e-6}
+        nusselt_number: {value: 21.87025, unit: "1", rel_tol: 1.0e-6}
+        rayleigh_number: {value: 1460544, unit: "1", rel_tol: 1.0e-6}
+        prandtl_number: {value: 184.6154, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9606-R1
+    title: Coil colder than the liquid
+    kind: reject
+    source: >-
+      The calculation is for heating coils.
+    inputs:
+      heat_duty: {value: 50, unit: kW}
+      tube_outside_diameter: {value: 60.3, unit: mm}
+      surface_temperature: {value: 40, unit: degC}
+      liquid_temperature: {value: 50, unit: degC}
+      density: {value: 870, unit: kg/m**3}
+      dynamic_viscosity: {value: 12, unit: mPa*s}
+      specific_heat: {value: 2000, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.13, unit: W/(m*K)}
+      expansion_coefficient: {value: 0.0007, unit: 1/K}
+    expect_error: out_of_scope

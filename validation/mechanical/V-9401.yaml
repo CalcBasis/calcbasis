@@ -1,0 +1,129 @@
+calculation: mechanical/V-9401
+cases:
+  - id: V-9401-V1
+    title: 2 MW cooler, 120 to 60 degC, air at 35 degC, four rows
+    kind: hand_calculation
+    source: >-
+      Check of the balance at the result t2 = 59.87 degC: LMTD = (60.13 - 25)/ln(60.13/25) = 40.03 K, times
+      0.95 = 38.03 K; A = 2 000 000/(450 x 38.03) = 116.9 m2. Surface per face area 4 x pi x 25.4/63.5 =
+      5.027, so the face area is 23.25 m2; air density 101 325/(287.05 x 308.15) = 1.1455 kg/m3, air flow
+      23.25 x 1.1455 x 3 = 79.9 kg/s; heat picked up 79.9 x 1006.5 x 24.87 = 2000 kW. Tubes 116.9/(pi x 0.0254
+      x 9) = 162.7, width 23.25/9 = 2.58 m.
+    inputs:
+      heat_duty: {value: 2000, unit: kW}
+      hot_inlet_temperature: {value: 120, unit: degC}
+      hot_outlet_temperature: {value: 60, unit: degC}
+      air_inlet_temperature: {value: 35, unit: degC}
+      overall_coefficient: {value: 450, unit: W/(m**2*K)}
+      correction_factor: 0.95
+      face_velocity: {value: 3, unit: m/s}
+      tube_rows: 4
+      tube_outside_diameter: {value: 25.4, unit: mm}
+      transverse_pitch: {value: 63.5, unit: mm}
+      tube_length: {value: 9, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        air_outlet_temperature: {value: 59.86833, unit: degC, rel_tol: 1.0e-5}
+        air_mass_flow: {value: 79.90429, unit: kg/s, rel_tol: 1.0e-5}
+        air_volume_flow: {value: 69.75466, unit: m**3/s, rel_tol: 1.0e-5}
+        face_area: {value: 23.25155, unit: m**2, rel_tol: 1.0e-5}
+        bare_tube_area: {value: 116.8751, unit: m**2, rel_tol: 1.0e-5}
+        tube_count: {value: 162.7405, unit: "1", rel_tol: 1.0e-5}
+        bundle_width: {value: 2.583506, unit: m, rel_tol: 1.0e-5}
+        mean_temperature_difference: {value: 38.02732, unit: delta_degC, rel_tol: 1.0e-5}
+  - id: V-9401-V2
+    title: The same duty with eight rows
+    kind: cross_check
+    source: >-
+      With twice the rows the face area falls to 13.9 m2 and the air leaves hotter, at 76.5 degC, above the
+      process outlet of 60 degC; a note says the correction factor must allow for it. Balance: surface 8 x
+      0.6283 x 13.93 x 2 = 140.0 m2 = 2 000 000/(450 x 31.74).
+    inputs:
+      heat_duty: {value: 2000, unit: kW}
+      hot_inlet_temperature: {value: 120, unit: degC}
+      hot_outlet_temperature: {value: 60, unit: degC}
+      air_inlet_temperature: {value: 35, unit: degC}
+      overall_coefficient: {value: 450, unit: W/(m**2*K)}
+      correction_factor: 0.95
+      face_velocity: {value: 3, unit: m/s}
+      tube_rows: 8
+      tube_outside_diameter: {value: 25.4, unit: mm}
+      transverse_pitch: {value: 63.5, unit: mm}
+      tube_length: {value: 9, unit: m}
+    expect:
+      warnings: [temperature_cross]
+      results:
+        air_outlet_temperature: {value: 76.48509, unit: degC, rel_tol: 1.0e-5}
+        air_mass_flow: {value: 47.8717, unit: kg/s, rel_tol: 1.0e-5}
+        air_volume_flow: {value: 41.79093, unit: m**3/s, rel_tol: 1.0e-5}
+        face_area: {value: 13.93031, unit: m**2, rel_tol: 1.0e-5}
+        bare_tube_area: {value: 140.0427, unit: m**2, rel_tol: 1.0e-5}
+        tube_count: {value: 194.9999, unit: "1", rel_tol: 1.0e-5}
+        bundle_width: {value: 1.547812, unit: m, rel_tol: 1.0e-5}
+        mean_temperature_difference: {value: 31.73634, unit: delta_degC, rel_tol: 1.0e-5}
+  - id: V-9401-B1
+    title: Close approach, process outlet 7 K above the air
+    kind: boundary
+    source: >-
+      Cooling to 42 degC with air at 35 degC leaves an approach of 7 K; the cooler grows, the air leaves above
+      the process outlet, and the notes on the approach and on the temperature cross appear.
+    inputs:
+      heat_duty: {value: 2000, unit: kW}
+      hot_inlet_temperature: {value: 120, unit: degC}
+      hot_outlet_temperature: {value: 42, unit: degC}
+      air_inlet_temperature: {value: 35, unit: degC}
+      overall_coefficient: {value: 450, unit: W/(m**2*K)}
+      correction_factor: 0.95
+      face_velocity: {value: 3, unit: m/s}
+      tube_rows: 4
+      tube_outside_diameter: {value: 25.4, unit: mm}
+      transverse_pitch: {value: 63.5, unit: mm}
+      tube_length: {value: 9, unit: m}
+    expect:
+      warnings: [close_approach, temperature_cross]
+      results:
+        air_outlet_temperature: {value: 51.71914, unit: degC, rel_tol: 1.0e-5}
+        air_mass_flow: {value: 118.8824, unit: kg/s, rel_tol: 1.0e-5}
+        air_volume_flow: {value: 103.7817, unit: m**3/s, rel_tol: 1.0e-5}
+        face_area: {value: 34.59389, unit: m**2, rel_tol: 1.0e-5}
+        bare_tube_area: {value: 173.8878, unit: m**2, rel_tol: 1.0e-5}
+        tube_count: {value: 242.127, unit: "1", rel_tol: 1.0e-5}
+        bundle_width: {value: 3.843765, unit: m, rel_tol: 1.0e-5}
+        mean_temperature_difference: {value: 25.55926, unit: delta_degC, rel_tol: 1.0e-5}
+  - id: V-9401-R1
+    title: Process outlet below the air inlet
+    kind: reject
+    source: >-
+      Air at 35 degC cannot cool the process to 30 degC.
+    inputs:
+      heat_duty: {value: 2000, unit: kW}
+      hot_inlet_temperature: {value: 120, unit: degC}
+      hot_outlet_temperature: {value: 30, unit: degC}
+      air_inlet_temperature: {value: 35, unit: degC}
+      overall_coefficient: {value: 450, unit: W/(m**2*K)}
+      correction_factor: 0.95
+      face_velocity: {value: 3, unit: m/s}
+      tube_rows: 4
+      tube_outside_diameter: {value: 25.4, unit: mm}
+      transverse_pitch: {value: 63.5, unit: mm}
+      tube_length: {value: 9, unit: m}
+    expect_error: out_of_scope
+  - id: V-9401-R2
+    title: Pitch not larger than the tube
+    kind: reject
+    source: >-
+      Tubes of 25.4 mm on a 25 mm pitch overlap.
+    inputs:
+      heat_duty: {value: 2000, unit: kW}
+      hot_inlet_temperature: {value: 120, unit: degC}
+      hot_outlet_temperature: {value: 60, unit: degC}
+      air_inlet_temperature: {value: 35, unit: degC}
+      overall_coefficient: {value: 450, unit: W/(m**2*K)}
+      correction_factor: 0.95
+      face_velocity: {value: 3, unit: m/s}
+      tube_rows: 4
+      tube_outside_diameter: {value: 25.4, unit: mm}
+      transverse_pitch: {value: 25, unit: mm}
+      tube_length: {value: 9, unit: m}
+    expect_error: invalid_value
