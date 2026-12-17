@@ -1,0 +1,48 @@
+calculation: mechanical/G-2201
+cases:
+  - id: G-2201-V1
+    title: Class 1 to 3 section in S355
+    kind: hand_calculation
+    source: "N_c,Rd = 5000 x 355/1.0 = 1775 kN. With N_Ed = 1200 kN the utilization is 0.6761."
+    inputs:
+      area: {value: 5000, unit: mm**2}
+      yield_strength: {value: 355, unit: MPa}
+      design_force: {value: 1200, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        compression_resistance: {value: 1775, unit: kN, rel_tol: 1.0e-9}
+        utilization: {value: 0.6761, unit: "1", rel_tol: 1.0e-4}
+  - id: G-2201-V2
+    title: Class 4 section with an effective area and a National Annex factor
+    kind: hand_calculation
+    source: "A_eff = 4000 mm², γ_M0 = 1.1: N_c,Rd = 4000 x 355/1.1 = 1290.9 kN."
+    inputs:
+      area: {value: 5000, unit: mm**2}
+      effective_area: {value: 4000, unit: mm**2}
+      yield_strength: {value: 355, unit: MPa}
+      gamma_m0: 1.1
+    expect:
+      results:
+        compression_resistance: {value: 1290.9, unit: kN, rel_tol: 1.0e-4}
+        area_used: {value: 4000, unit: mm**2, rel_tol: 1.0e-9}
+  - id: G-2201-B1
+    title: Effective area equal to the gross area
+    kind: boundary
+    source: "With A_eff = A the class 4 expression gives the same result as classes 1 to 3: 5000 x 235 = 1175 kN."
+    inputs:
+      area: {value: 5000, unit: mm**2}
+      effective_area: {value: 5000, unit: mm**2}
+      yield_strength: {value: 235, unit: MPa}
+    expect:
+      results:
+        compression_resistance: {value: 1175, unit: kN, rel_tol: 1.0e-9}
+  - id: G-2201-R1
+    title: Effective area larger than the gross area
+    kind: reject
+    source: "The effective area of a class 4 section cannot exceed the gross area."
+    inputs:
+      area: {value: 4000, unit: mm**2}
+      effective_area: {value: 5000, unit: mm**2}
+      yield_strength: {value: 355, unit: MPa}
+    expect_error: out_of_scope

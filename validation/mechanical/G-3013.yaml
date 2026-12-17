@@ -1,0 +1,79 @@
+calculation: mechanical/G-3013
+cases:
+  - id: G-3013-P1
+    title: Simply supported beam with uniform load, braced at the ends only
+    kind: published
+    source: >-
+      AISC Manual table 3-1 lists C_b for common cases: 1.14 for a uniformly loaded simple span without
+      intermediate bracing, 1.32 for a central point load, and 1.67 for a segment with a moment at one end
+      and zero at the other. Quoted from memory, not re-read. For the uniform load the moments at the quarter
+      points are 0.75 of the midspan moment: C_b = 12.5/(2.5 + 2.25 + 4 + 2.25) = 12.5/11 = 1.136.
+    inputs:
+      moment_max: {value: 100, unit: kN*m}
+      moment_quarter: {value: 75, unit: kN*m}
+      moment_centre: {value: 100, unit: kN*m}
+      moment_three_quarter: {value: 75, unit: kN*m}
+    expect:
+      results:
+        cb: {value: 1.14, unit: "1", rel_tol: 4.0e-3}
+  - id: G-3013-P2
+    title: Simply supported beam with a central point load
+    kind: published
+    source: "Same table: 1.32. Quarter-point moments are half the midspan moment: 12.5/(2.5 + 1.5 + 4 + 1.5) = 1.316."
+    inputs:
+      moment_max: {value: 100, unit: kN*m}
+      moment_quarter: {value: 50, unit: kN*m}
+      moment_centre: {value: 100, unit: kN*m}
+      moment_three_quarter: {value: 50, unit: kN*m}
+    expect:
+      results:
+        cb: {value: 1.32, unit: "1", rel_tol: 4.0e-3}
+  - id: G-3013-P3
+    title: Moment at one end falling to zero at the other
+    kind: published
+    source: "Same table: 1.67. Moments 0.25, 0.5 and 0.75 of the end moment: 12.5/(2.5 + 0.75 + 2 + 2.25) = 1.667."
+    inputs:
+      moment_max: {value: 200, unit: kN*m}
+      moment_quarter: {value: 50, unit: kN*m}
+      moment_centre: {value: 100, unit: kN*m}
+      moment_three_quarter: {value: 150, unit: kN*m}
+    expect:
+      results:
+        cb: {value: 1.67, unit: "1", rel_tol: 4.0e-3}
+  - id: G-3013-V1
+    title: Reverse curvature with equal end moments, signs ignored
+    kind: hand_calculation
+    source: >-
+      End moments +100 and -100 kN·m with a straight moment diagram: +50 at the quarter point, 0 at the centre,
+      -50 at the three-quarter point. Absolute values are used: C_b = 12.5 x 100/(250 + 150 + 0 + 150)
+      = 1250/550 = 2.273.
+    inputs:
+      moment_max: {value: 100, unit: kN*m}
+      moment_quarter: {value: 50, unit: kN*m}
+      moment_centre: {value: 0, unit: kN*m}
+      moment_three_quarter: {value: -50, unit: kN*m}
+    expect:
+      results:
+        cb: {value: 2.273, unit: "1", rel_tol: 1.0e-3}
+  - id: G-3013-B1
+    title: Uniform moment
+    kind: boundary
+    source: "With the same moment everywhere C_b = 12.5/(2.5 + 3 + 4 + 3) = 1.0, its lowest value."
+    inputs:
+      moment_max: {value: 80, unit: kN*m}
+      moment_quarter: {value: 80, unit: kN*m}
+      moment_centre: {value: 80, unit: kN*m}
+      moment_three_quarter: {value: 80, unit: kN*m}
+    expect:
+      results:
+        cb: {value: 1.0, unit: "1", rel_tol: 1.0e-12}
+  - id: G-3013-R1
+    title: A quarter-point moment larger than the stated maximum
+    kind: reject
+    source: "moment_max must be the largest absolute moment in the segment."
+    inputs:
+      moment_max: {value: 50, unit: kN*m}
+      moment_quarter: {value: 75, unit: kN*m}
+      moment_centre: {value: 100, unit: kN*m}
+      moment_three_quarter: {value: 75, unit: kN*m}
+    expect_error: out_of_scope

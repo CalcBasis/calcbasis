@@ -1,0 +1,85 @@
+calculation: mechanical/G-1403
+cases:
+  - id: G-1403-V1
+    title: Outstand flange in S355
+    kind: hand_calculation
+    source: >-
+      ε = sqrt(235/355) = 0.8136. Outstand flange in compression: limits 9ε = 7.32, 10ε = 8.14, 14ε = 11.39.
+      c/t = 8.5 is above the class 2 limit and below the class 3 limit: class 3.
+    inputs:
+      part: outstand_compression
+      width_to_thickness: 8.5
+      yield_strength: {value: 355, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        section_class: {value: 3, unit: "1", abs_tol: 1.0e-9}
+        epsilon: {value: 0.8136, unit: "1", rel_tol: 1.0e-4}
+        limit_class_1: {value: 7.32, unit: "1", rel_tol: 1.0e-3}
+        limit_class_2: {value: 8.14, unit: "1", rel_tol: 1.0e-3}
+        limit_class_3: {value: 11.39, unit: "1", rel_tol: 1.0e-3}
+  - id: G-1403-V2
+    title: Web in bending and in compression, S355
+    kind: hand_calculation
+    source: >-
+      A web with c/t = 60 in S355. In pure bending the limits are 72ε = 58.58, 83ε = 67.53, 124ε = 100.89:
+      class 2. The same web in uniform compression (33ε = 26.85, 38ε = 30.92, 42ε = 34.17) is class 4; that
+      is case V3.
+    inputs:
+      part: internal_bending
+      width_to_thickness: 60
+      yield_strength: {value: 355, unit: MPa}
+    expect:
+      results:
+        section_class: {value: 2, unit: "1", abs_tol: 1.0e-9}
+        limit_class_1: {value: 58.58, unit: "1", rel_tol: 1.0e-4}
+        limit_class_3: {value: 100.89, unit: "1", rel_tol: 1.0e-4}
+  - id: G-1403-V3
+    title: The same web in uniform compression
+    kind: hand_calculation
+    source: "c/t = 60 against 42ε = 34.17 for class 3: class 4, with a warning."
+    inputs:
+      part: internal_compression
+      width_to_thickness: 60
+      yield_strength: {value: 355, unit: MPa}
+    expect:
+      warnings: [class_4]
+      results:
+        section_class: {value: 4, unit: "1", abs_tol: 1.0e-9}
+        limit_class_3: {value: 34.17, unit: "1", rel_tol: 1.0e-4}
+  - id: G-1403-V4
+    title: Circular hollow section 219.1 x 8 in S355
+    kind: hand_calculation
+    source: >-
+      d/t = 219.1/8 = 27.39. Tube limits use ε² = 235/355 = 0.6620: 50ε² = 33.10, 70ε² = 46.34, 90ε² = 59.58.
+      Class 1.
+    inputs:
+      part: tube
+      width_to_thickness: 27.39
+      yield_strength: {value: 355, unit: MPa}
+    expect:
+      results:
+        section_class: {value: 1, unit: "1", abs_tol: 1.0e-9}
+        limit_class_1: {value: 33.10, unit: "1", rel_tol: 1.0e-4}
+        limit_class_2: {value: 46.34, unit: "1", rel_tol: 1.0e-4}
+        limit_class_3: {value: 59.58, unit: "1", rel_tol: 1.0e-4}
+  - id: G-1403-B1
+    title: Exactly at a limit, S235
+    kind: boundary
+    source: "For S235 ε = 1, so an internal part in compression with c/t = 33 is exactly at the class 1 limit and is class 1."
+    inputs:
+      part: internal_compression
+      width_to_thickness: 33
+      yield_strength: {value: 235, unit: MPa}
+    expect:
+      results:
+        section_class: {value: 1, unit: "1", abs_tol: 1.0e-9}
+        epsilon: {value: 1.0, unit: "1", rel_tol: 1.0e-12}
+  - id: G-1403-R1
+    title: A part type that is not covered
+    kind: reject
+    inputs:
+      part: angle
+      width_to_thickness: 12
+      yield_strength: {value: 355, unit: MPa}
+    expect_error: invalid_value

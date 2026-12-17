@@ -1,0 +1,58 @@
+calculation: mechanical/G-2002
+cases:
+  - id: G-2002-V1
+    title: S355 flat with bolt holes, net section governs
+    kind: hand_calculation
+    source: >-
+      A = 2000 mm², A_net = 1600 mm², f_y = 355, f_u = 510 MPa. N_pl,Rd = 2000 x 355/1.0 = 710.0 kN.
+      N_u,Rd = 0.9 x 1600 x 510/1.25 = 587.52 kN. N_t,Rd = 587.52 kN. With N_Ed = 500 kN the utilization is
+      0.851.
+    inputs:
+      area: {value: 2000, unit: mm**2}
+      yield_strength: {value: 355, unit: MPa}
+      net_area: {value: 1600, unit: mm**2}
+      ultimate_strength: {value: 510, unit: MPa}
+      design_force: {value: 500, unit: kN}
+    expect:
+      warnings: [net_section_governs]
+      results:
+        plastic_resistance: {value: 710.0, unit: kN, rel_tol: 1.0e-9}
+        ultimate_resistance: {value: 587.52, unit: kN, rel_tol: 1.0e-9}
+        tension_resistance: {value: 587.52, unit: kN, rel_tol: 1.0e-9}
+        utilization: {value: 0.851, unit: "1", rel_tol: 1.0e-3}
+  - id: G-2002-V2
+    title: Small holes, gross section governs
+    kind: hand_calculation
+    source: >-
+      Same member with A_net = 1900 mm²: N_u,Rd = 0.9 x 1900 x 510/1.25 = 697.68 kN, still below 710 kN, so
+      the net section governs by a small margin. With A_net = 1950 mm²: 0.9 x 1950 x 510/1.25 = 716.04 kN,
+      above 710 kN, and the gross section governs: N_t,Rd = 710.0 kN.
+    inputs:
+      area: {value: 2000, unit: mm**2}
+      yield_strength: {value: 355, unit: MPa}
+      net_area: {value: 1950, unit: mm**2}
+      ultimate_strength: {value: 510, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        ultimate_resistance: {value: 716.04, unit: kN, rel_tol: 1.0e-9}
+        tension_resistance: {value: 710.0, unit: kN, rel_tol: 1.0e-9}
+  - id: G-2002-B1
+    title: Member without holes
+    kind: boundary
+    source: "Without a net area only the gross section is checked: N_t,Rd = N_pl,Rd = 2000 x 235/1.0 = 470 kN."
+    inputs:
+      area: {value: 2000, unit: mm**2}
+      yield_strength: {value: 235, unit: MPa}
+    expect:
+      results:
+        tension_resistance: {value: 470, unit: kN, rel_tol: 1.0e-9}
+  - id: G-2002-R1
+    title: Net area without the ultimate strength
+    kind: reject
+    source: "The net-section check needs both the net area and f_u."
+    inputs:
+      area: {value: 2000, unit: mm**2}
+      yield_strength: {value: 355, unit: MPa}
+      net_area: {value: 1600, unit: mm**2}
+    expect_error: missing_input
