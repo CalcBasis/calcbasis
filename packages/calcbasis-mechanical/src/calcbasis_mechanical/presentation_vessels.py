@@ -773,6 +773,15 @@ VESSEL_SYMBOLS = {
     "D_G": r"D_G",
     "D_b": r"D_b",
     "p_c": r"p_c",
+    "Δp_max": r"\Delta p_{max}",
+    "δ_req": r"\delta_{req}",
+    "δ_eq": r"\delta_{eq}",
+    "δ_1": r"\delta_1",
+    "δ_2": r"\delta_2",
+    "[σ]_1^t": r"[\sigma]_1^t",
+    "[σ]_2^t": r"[\sigma]_2^t",
+    "δ_1+δ_2": r"\delta_1+\delta_2",
+    "[σ]^t/[σ]_1^t": r"[\sigma]^t/[\sigma]_1^t",
 }
 
 _PMAX = r"t = t_n - c"
@@ -1065,6 +1074,18 @@ VESSELS = {
         "formulas_latex": [
             r"[\sigma]^t = \min\left(\frac{R_m}{2.7},\ \frac{R_{eL}}{1.5},\ \frac{R_{eL}^t}{1.5}\ \text{or}\ "
             r"0.9\,R_{p0.2}^t,\ \frac{R_D^t}{1.5},\ \frac{R_n^t}{1.0}\right)",
+        ],
+    },
+    "mechanical/V-1115": {
+        "group": "vessel-basics",
+        "slug": "v-1115-gb-clad-plate-allowable",
+        "guidance": (
+            "Use this when a GB/T 150 vessel is made of clad plate and the cladding is to be counted in the "
+            "strength: it gives the allowable stress to use with the total thickness of base and cladding."
+        ),
+        "formulas_latex": [
+            r"[\sigma]^t = \dfrac{[\sigma]_1^t\,\delta_1 + [\sigma]_2^t\,\delta_2}{\delta_1 + \delta_2}",
+            r"\delta_{eq} = \dfrac{[\sigma]^t(\delta_1 + \delta_2)}{[\sigma]_1^t}",
         ],
     },
     "mechanical/V-1118": {
@@ -2654,6 +2675,19 @@ VESSELS = {
             r"N_r = \frac{D_b}{P_t},\qquad D_s = D_b + c",
         ],
     },
+    "mechanical/V-8306": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8306-gb-pass-partition-thickness",
+        "guidance": (
+            "Use this to size the pass partition plate of an exchanger channel for the pressure difference "
+            "between tube passes, with the dimension factor B read from table 8-2 of GB/T 151 for the edge "
+            "conditions."
+        ),
+        "formulas_latex": [
+            r"\delta = b\sqrt{\dfrac{\Delta p\,B}{1.5\,[\sigma]^t}}",
+            r"\Delta p_{max} = \dfrac{1.5\,[\sigma]^t\,\delta_n^2}{B\,b^2}",
+        ],
+    },
     "mechanical/V-8307": {
         "group": "exchanger-mechanical",
         "slug": "v-8307-gb-impingement-entrance-area",
@@ -2749,6 +2783,21 @@ VESSELS = {
             r"\frac{R_w}{2}}{\frac{d_o}{d_i}\left(\frac{1}{h_i} + R_{fi}\right) + R_w + R_{fo} + "
             r"\frac{1}{h_o}}",
             r"T_{tm} = T_t + x_t\,(T_s - T_t),\qquad T_{sm} = T_s",
+        ],
+    },
+    "mechanical/V-8317": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8317-gb-longitudinal-baffle-thickness",
+        "guidance": (
+            "Use this for the longitudinal baffle of a two-pass shell: it gives the minimum thickness by the "
+            "way the baffle is sealed to the shell and the thickness needed for the pressure difference "
+            "between the two shell passes."
+        ),
+        "formulas_latex": [
+            r"\delta = b\sqrt{\dfrac{\Delta p\,B}{1.5\,[\sigma]^t}}",
+            r"\delta_{req} = \max(\delta,\ 6\ \mathrm{mm}\ \text{(sealing strips)},\ 8\ \mathrm{mm}\ "
+            r"\text{(welded)})",
+            r"\Delta p_{max} = \dfrac{1.5\,[\sigma]^t\,\delta_n^2}{B\,b^2}",
         ],
     },
     "mechanical/V-8319": {

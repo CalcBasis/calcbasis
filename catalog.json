@@ -149,7 +149,7 @@
     }
   },
   "counts": {
-    "available": 531,
+    "available": 534,
     "hosted": 46,
     "planned": 0
   },
@@ -82465,6 +82465,183 @@
       "featured_case": "V-1111-V1"
     },
     {
+      "id": "mechanical/V-1115",
+      "name": "Allowable stress of clad plate counting the cladding (GB/T 150.1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Gives the allowable stress of clad plate when the cladding is counted in the strength, by GB/T 150.1-2024 clause 5.4.3: the thickness-weighted mean of the allowable stresses of base and cladding at design temperature.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "base_allowable_stress",
+          "description": "Allowable stress of the base material at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_1^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_1^t"
+        },
+        {
+          "name": "clad_allowable_stress",
+          "description": "Allowable stress of the cladding at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_2^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_2^t"
+        },
+        {
+          "name": "base_thickness",
+          "description": "Nominal thickness of the base plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_1"
+        },
+        {
+          "name": "clad_thickness",
+          "description": "Thickness of the cladding without its corrosion allowance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_2"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress of the clad plate.",
+          "unit": "MPa",
+          "symbol": "[σ]^t",
+          "symbol_latex": "[\\sigma]^t"
+        },
+        {
+          "name": "total_thickness",
+          "description": "Thickness δ1 + δ2 that goes with it.",
+          "unit": "mm",
+          "symbol": "δ_1+δ_2",
+          "symbol_latex": "\\delta_1+\\delta_2"
+        },
+        {
+          "name": "ratio_to_base",
+          "description": "Allowable stress over that of the base material.",
+          "unit": "1",
+          "symbol": "[σ]^t/[σ]_1^t",
+          "symbol_latex": "[\\sigma]^t/[\\sigma]_1^t"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "equivalent_base_thickness",
+          "description": "Thickness of base material alone with the same strength, [σ]t(δ1 + δ2)/[σ]1.",
+          "unit": "mm",
+          "symbol": "δ_eq",
+          "symbol_latex": "\\delta_{eq}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "[σ]t = ([σ]1·δ1 + [σ]2·δ2)/(δ1 + δ2)",
+          "latex": "[\\sigma]^t = \\dfrac{[\\sigma]_1^t\\,\\delta_1 + [\\sigma]_2^t\\,\\delta_2}{\\delta_1 + \\delta_2}"
+        },
+        {
+          "text": "δ_eq = [σ]t·(δ1 + δ2)/[σ]1",
+          "latex": "\\delta_{eq} = \\dfrac{[\\sigma]^t(\\delta_1 + \\delta_2)}{[\\sigma]_1^t}"
+        }
+      ],
+      "assumptions": [
+        "The bond between cladding and base reaches grade 2 or better of NB/T 47002.",
+        "Both allowable stresses are taken at the design temperature."
+      ],
+      "limitations": [
+        "When the cladding is not counted, design on the base plate alone; this calculation is not needed.",
+        "Weld overlay and loose linings are not covered.",
+        "The corrosion allowance of the cladding is taken off before it is given here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.1-2024 Pressure vessels, Part 1: General requirements, clause 5.4.3 (allowable stress of clad plate), formula (2)",
+          "license_status": "method_cited",
+          "note": "Read on 2026-12-17 in the 2024 edition and restated here in our own words. For clad plate whose bond between cladding and base reaches grade 2 or better of NB/T 47002, the strength of the cladding may be counted in design, with the allowable stress at design temperature [σ]t = ([σ]1·δ1 + [σ]2·δ2)/(δ1 + δ2) (2): [σ]1 and [σ]2 the allowable stresses of base and cladding at design temperature, δ1 the nominal thickness of the base and δ2 the thickness of the cladding without its corrosion allowance. NB/T 47002 was not read. The casting quality factor of ASME UG-24 and the cladding rules of ASME UCL-23 are not covered: no readable source was found for them."
+        }
+      ],
+      "related": [
+        "mechanical/V-1003",
+        "mechanical/V-1111",
+        "mechanical/V-7110"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-1115.yaml"
+      },
+      "name_zh": "复合板计入覆层的许用应力（GB/T 150.1-2024 5.4.3）",
+      "keywords": [
+        "clad plate",
+        "cladding strength",
+        "clad allowable stress",
+        "composite plate",
+        "stainless clad",
+        "GB/T 150.1 5.4.3",
+        "复合板",
+        "复合板许用应力",
+        "覆层",
+        "基层",
+        "覆层计入强度"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1115-gb-clad-plate-allowable",
+      "guidance": "Use this when a GB/T 150 vessel is made of clad plate and the cladding is to be counted in the strength: it gives the allowable stress to use with the total thickness of base and cladding.",
+      "updated": "2026-12-17T21:22:17+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 250,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/250"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-1115-V1"
+    },
+    {
       "id": "mechanical/V-1118",
       "name": "Thickness tolerances of hot-rolled steel plate (EN 10029)",
       "version": "1.0.0",
@@ -106562,7 +106739,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8007-gb-tube-stability-stress",
       "guidance": "Use this when the tubes of a fixed-tubesheet or floating-head exchanger go into axial compression: it gives the allowable compressive stress of a plain tube from its section, the unsupported spans between tubesheets and baffles, the modulus and the yield strength.",
-      "updated": "2026-12-17T21:07:39+00:00",
+      "updated": "2026-12-17T21:14:47+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -107176,6 +107353,182 @@
       "featured_case": "V-8112-V1"
     },
     {
+      "id": "mechanical/V-8306",
+      "name": "Pass partition plate thickness (GB/T 151)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Gives the calculated thickness of a channel pass partition plate by GB/T 151-2026 formula (8-7) from the plate dimension, the pressure difference across it, the dimension factor B of table 8-2 and the allowable stress, and the allowable pressure difference of a chosen thickness.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "plate_dimension",
+          "description": "Plate dimension b as defined in table 8-2 for the edge conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "pressure_difference",
+          "description": "Pressure difference Δp across the plate (twice the calculated pressure drop unless specified otherwise).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "dimension_factor",
+          "description": "Dimension factor B read from table 8-2 for the edge conditions and a/b (between 0.020 and 0.750).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.02,
+            "soft_max": 0.75,
+            "unit": "1"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress of the plate at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]^t"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the plate less corrosion on both sides; give it to get the allowable pressure difference.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "calculated_thickness",
+          "description": "Calculated thickness of the partition.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "allowable_pressure_difference",
+          "description": "Pressure difference the given thickness can carry.",
+          "unit": "MPa",
+          "symbol": "Δp_max",
+          "symbol_latex": "\\Delta p_{max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "δ = b·√(Δp·B/(1.5·[σ]t))",
+          "latex": "\\delta = b\\sqrt{\\dfrac{\\Delta p\\,B}{1.5\\,[\\sigma]^t}}"
+        },
+        {
+          "text": "Δp_max = 1.5·[σ]t·δ_n²/(B·b²)",
+          "latex": "\\Delta p_{max} = \\dfrac{1.5\\,[\\sigma]^t\\,\\delta_n^2}{B\\,b^2}"
+        }
+      ],
+      "assumptions": [
+        "Flat rectangular plate with the edge conditions for which B was read.",
+        "B is read from table 8-2 of GB/T 151-2026 with interpolation on a/b."
+      ],
+      "limitations": [
+        "The minimum nominal thickness of table 8-3 is not checked; compare the result with it.",
+        "Corrosion allowance (both sides of the plate) is not added.",
+        "Partitions with stiffeners are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 151-2026 Heat exchangers, clause 8.1.4 (pass partitions), formula (8-7), tables 8-2 and 8-3",
+          "license_status": "method_cited",
+          "note": "Read on 2026-12-17 in the 2026 edition and restated here in our own words. Calculated thickness of a channel pass partition δ = b·√(Δp·B/(1.5·[σ]t)) (8-7): b is the plate dimension shown in table 8-2, Δp the pressure difference across the partition (twice the calculated pressure drop between the two sides unless specified otherwise, with the impact of the inlet flow added where needed), [σ]t the allowable stress of the plate at design temperature and B the dimension factor of table 8-2, read for the edge conditions (three edges fixed and one simply supported; long edges fixed and short edges simply supported; short edges fixed and long edges simply supported) and the ratio a/b, with interpolation. Table 8-2 is not reproduced, so B is an input. Table 8-3 gives the minimum nominal thickness by nominal diameter and material; it is not reproduced either, and the result still has to be compared with it. Clause 8.1.4.3: a longitudinal baffle in the shell is at least 6 mm thick when sealed to the shell by sealing strips and at least 8 mm when welded to it, and may be checked by the same formula (V-8317). TEMA RCB-9.13 was not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-8317",
+        "mechanical/V-8308",
+        "mechanical/V-9103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-8306.yaml"
+      },
+      "name_zh": "管箱分程隔板厚度（GB/T 151-2026 8.1.4）",
+      "keywords": [
+        "pass partition",
+        "partition plate thickness",
+        "channel partition",
+        "pass partition pressure difference",
+        "GB/T 151 8.1.4",
+        "分程隔板",
+        "分程隔板厚度",
+        "管箱隔板",
+        "隔板两侧压差"
+      ],
+      "group": "exchanger-mechanical",
+      "slug": "v-8306-gb-pass-partition-thickness",
+      "guidance": "Use this to size the pass partition plate of an exchanger channel for the pressure difference between tube passes, with the dimension factor B read from table 8-2 of GB/T 151 for the edge conditions.",
+      "updated": "2026-12-17T21:22:17+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 250,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/250"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-8306-V1"
+    },
+    {
       "id": "mechanical/V-8307",
       "name": "Impingement protection and shell entrance area (GB/T 151)",
       "version": "1.0.0",
@@ -107519,7 +107872,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8307-gb-impingement-entrance-area",
       "guidance": "Use this at a shell-side nozzle of a shell-and-tube exchanger: it tells from the nozzle momentum flux whether an impingement plate or rods are required, gives the smallest plate size, and checks the shell and bundle entrance or exit areas against the momentum flux limit.",
-      "updated": "2026-12-17T21:07:39+00:00",
+      "updated": "2026-12-17T21:14:47+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -107880,7 +108233,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8308-gb-channel-cover-thickness",
       "guidance": "Use this for the bolted flat cover of an exchanger channel: it gives the thickness for the operating and bolt-up cases, the thickness that limits the deflection when the channel has a pass partition, and the centre deflection of a chosen thickness.",
-      "updated": "2026-12-17T21:07:39+00:00",
+      "updated": "2026-12-17T21:14:47+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -108361,7 +108714,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8313-u-bend-wall-thickness",
       "guidance": "Use this when choosing the tube gauge for the inner rows of a U-tube bundle: it gives the wall needed before bending so that the thinned outside of the bend still meets the straight-tube requirement.",
-      "updated": "2026-12-17T21:07:39+00:00",
+      "updated": "2026-12-17T21:14:47+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -108941,6 +109294,208 @@
         }
       ],
       "featured_case": "V-8316-V1"
+    },
+    {
+      "id": "mechanical/V-8317",
+      "name": "Longitudinal baffle thickness (GB/T 151)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Gives the thickness of a shell-side longitudinal baffle by GB/T 151-2026 clause 8.1.4.3: the minimum of 6 mm with sealing strips or 8 mm when welded to the shell, and the thickness by formula (8-7) for the pressure difference between the two shell passes.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shell_seal",
+          "description": "How the baffle is sealed to the shell: by sealing strips (gasket) or by welding.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "sealing_strips",
+            "welded"
+          ]
+        },
+        {
+          "name": "plate_dimension",
+          "description": "Plate dimension b as defined in table 8-2 for the edge conditions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "pressure_difference",
+          "description": "Pressure difference Δp across the plate (twice the calculated pressure drop unless specified otherwise).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "dimension_factor",
+          "description": "Dimension factor B read from table 8-2 for the edge conditions and a/b (between 0.020 and 0.750).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.02,
+            "soft_max": 0.75,
+            "unit": "1"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress of the plate at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]^t"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the plate less corrosion on both sides; give it to get the allowable pressure difference.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_thickness",
+          "description": "Larger of the calculated and the minimum thickness.",
+          "unit": "mm",
+          "symbol": "δ_req",
+          "symbol_latex": "\\delta_{req}"
+        },
+        {
+          "name": "calculated_thickness",
+          "description": "Thickness by formula (8-7).",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "minimum_thickness",
+          "description": "Minimum thickness of clause 8.1.4.3.",
+          "unit": "mm",
+          "symbol": "δ_min",
+          "symbol_latex": "\\delta_{min}"
+        },
+        {
+          "name": "allowable_pressure_difference",
+          "description": "Pressure difference the given thickness can carry.",
+          "unit": "MPa",
+          "symbol": "Δp_max",
+          "symbol_latex": "\\Delta p_{max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "δ = b·√(Δp·B/(1.5·[σ]t))",
+          "latex": "\\delta = b\\sqrt{\\dfrac{\\Delta p\\,B}{1.5\\,[\\sigma]^t}}"
+        },
+        {
+          "text": "δ_req = max(δ, 6 mm with sealing strips, 8 mm welded)",
+          "latex": "\\delta_{req} = \\max(\\delta,\\ 6\\ \\mathrm{mm}\\ \\text{(sealing strips)},\\ 8\\ \\mathrm{mm}\\ \\text{(welded)})"
+        },
+        {
+          "text": "Δp_max = 1.5·[σ]t·δ_n²/(B·b²)",
+          "latex": "\\Delta p_{max} = \\dfrac{1.5\\,[\\sigma]^t\\,\\delta_n^2}{B\\,b^2}"
+        }
+      ],
+      "assumptions": [
+        "Flat rectangular plate with the edge conditions for which B was read from table 8-2.",
+        "The pressure difference is the shell-side pressure drop between the two passes unless specified otherwise."
+      ],
+      "limitations": [
+        "Corrosion allowance (both sides of the plate) is not added.",
+        "Thermal stress from the temperature difference between the two passes is not calculated."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 151-2026 Heat exchangers, clause 8.1.4 (pass partitions), formula (8-7), tables 8-2 and 8-3",
+          "license_status": "method_cited",
+          "note": "Read on 2026-12-17 in the 2026 edition and restated here in our own words. Calculated thickness of a channel pass partition δ = b·√(Δp·B/(1.5·[σ]t)) (8-7): b is the plate dimension shown in table 8-2, Δp the pressure difference across the partition (twice the calculated pressure drop between the two sides unless specified otherwise, with the impact of the inlet flow added where needed), [σ]t the allowable stress of the plate at design temperature and B the dimension factor of table 8-2, read for the edge conditions (three edges fixed and one simply supported; long edges fixed and short edges simply supported; short edges fixed and long edges simply supported) and the ratio a/b, with interpolation. Table 8-2 is not reproduced, so B is an input. Table 8-3 gives the minimum nominal thickness by nominal diameter and material; it is not reproduced either, and the result still has to be compared with it. Clause 8.1.4.3: a longitudinal baffle in the shell is at least 6 mm thick when sealed to the shell by sealing strips and at least 8 mm when welded to it, and may be checked by the same formula (V-8317). TEMA RCB-9.13 was not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-8306",
+        "mechanical/V-9202",
+        "mechanical/V-9005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-8317.yaml"
+      },
+      "name_zh": "壳程纵向隔板厚度（GB/T 151-2026 8.1.4.3）",
+      "keywords": [
+        "longitudinal baffle",
+        "two-pass shell",
+        "F shell",
+        "longitudinal baffle thickness",
+        "GB/T 151 8.1.4.3",
+        "纵向隔板",
+        "纵向隔板厚度",
+        "双壳程"
+      ],
+      "group": "exchanger-mechanical",
+      "slug": "v-8317-gb-longitudinal-baffle-thickness",
+      "guidance": "Use this for the longitudinal baffle of a two-pass shell: it gives the minimum thickness by the way the baffle is sealed to the shell and the thickness needed for the pressure difference between the two shell passes.",
+      "updated": "2026-12-17T21:22:17+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 250,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/250"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-8317-V1"
     },
     {
       "id": "mechanical/V-8319",
@@ -118556,7 +119111,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9211-nozzle-pressure-drop",
       "guidance": "Use this when sizing exchanger nozzles: it gives the velocity, the momentum flux and the pressure lost in the inlet and outlet nozzles, to add to the tube-side or shell-side pressure drop, and flags when the inlet momentum flux calls for impingement protection.",
-      "updated": "2026-12-17T21:07:39+00:00",
+      "updated": "2026-12-17T21:14:47+00:00",
       "changes": [
         {
           "version": "1.0.1",

@@ -515,6 +515,9 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 231},
         {"version": "1.0.1", "date": "2026-12-17", "kind": "verification", "summary": "The safety factors and the cap of note 1 were checked against Table 1 of GB/T 150.1-2024 and agree. Results are unchanged.", "pr": 248},
     ],
+    "mechanical/V-1115": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 250},
+    ],
     "mechanical/V-1118": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 241},
     ],
@@ -740,6 +743,9 @@ CATALOG_CHANGES = {
     "mechanical/V-8007": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 249},
     ],
+    "mechanical/V-8306": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 250},
+    ],
     "mechanical/V-8307": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 249},
     ],
@@ -755,6 +761,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-8316": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 227},
+    ],
+    "mechanical/V-8317": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 250},
     ],
     "mechanical/V-8319": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 219},

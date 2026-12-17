@@ -1,0 +1,106 @@
+calculation: mechanical/V-8306
+cases:
+  - id: V-8306-V1
+    title: DN 800 two-pass channel, three edges fixed, a/b = 1
+    kind: hand_calculation
+    source: >-
+      Formula (8-7): 400 x sqrt(0.1 x 0.307/(1.5 x 147)) = 4.72 mm.
+    inputs:
+      plate_dimension: {value: 400, unit: mm}
+      pressure_difference: {value: 0.1, unit: MPa}
+      dimension_factor: {value: 0.307, unit: "1"}
+      allowable_stress: {value: 147, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        calculated_thickness: {value: 4.719814, unit: mm, rel_tol: 1.0e-6}
+  - id: V-8306-V2
+    title: Long edges fixed, a/b = 1.6, with a 12 mm plate
+    kind: hand_calculation
+    source: >-
+      Formula (8-7): 500 x sqrt(0.06 x 0.4968/(1.5 x 147)) = 5.81 mm. A 12 mm plate carries 1.5 x 147 x
+      12^2/(0.4968 x 500^2) = 0.2557 MPa.
+    inputs:
+      plate_dimension: {value: 500, unit: mm}
+      pressure_difference: {value: 0.06, unit: MPa}
+      dimension_factor: {value: 0.4968, unit: "1"}
+      allowable_stress: {value: 147, unit: MPa}
+      plate_thickness: {value: 12, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        calculated_thickness: {value: 5.813426, unit: mm, rel_tol: 1.0e-6}
+        allowable_pressure_difference: {value: 0.2556522, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-8306-V3
+    title: Short edges fixed, a/b above 2
+    kind: hand_calculation
+    source: >-
+      Formula (8-7): 300 x sqrt(0.2 x 0.75/(1.5 x 137)) = 8.11 mm.
+    inputs:
+      plate_dimension: {value: 300, unit: mm}
+      pressure_difference: {value: 0.2, unit: MPa}
+      dimension_factor: {value: 0.75, unit: "1"}
+      allowable_stress: {value: 137, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        calculated_thickness: {value: 8.105148, unit: mm, rel_tol: 1.0e-6}
+  - id: V-8306-V4
+    title: Stainless partition, small pressure difference
+    kind: hand_calculation
+    source: >-
+      Formula (8-7): 600 x sqrt(0.03 x 0.173/(1.5 x 120)) = 3.22 mm. A 8 mm plate carries 1.5 x 120 x
+      8^2/(0.173 x 600^2) = 0.1850 MPa.
+    inputs:
+      plate_dimension: {value: 600, unit: mm}
+      pressure_difference: {value: 0.03, unit: MPa}
+      dimension_factor: {value: 0.173, unit: "1"}
+      allowable_stress: {value: 120, unit: MPa}
+      plate_thickness: {value: 8, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        calculated_thickness: {value: 3.221801, unit: mm, rel_tol: 1.0e-6}
+        allowable_pressure_difference: {value: 0.1849711, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-8306-B1
+    title: Chosen plate thinner than calculated
+    kind: boundary
+    source: >-
+      Formula (8-7): 400 x sqrt(0.1 x 0.307/(1.5 x 147)) = 4.72 mm. A 4 mm plate carries 1.5 x 147 x
+      4^2/(0.307 x 400^2) = 0.0718 MPa.
+    inputs:
+      plate_dimension: {value: 400, unit: mm}
+      pressure_difference: {value: 0.1, unit: MPa}
+      dimension_factor: {value: 0.307, unit: "1"}
+      allowable_stress: {value: 147, unit: MPa}
+      plate_thickness: {value: 4, unit: mm}
+    expect:
+      warnings: [thickness_below_required]
+      results:
+        calculated_thickness: {value: 4.719814, unit: mm, rel_tol: 1.0e-6}
+        allowable_pressure_difference: {value: 0.0718241, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-8306-B2
+    title: Largest factor of table 8-2
+    kind: boundary
+    source: >-
+      Formula (8-7): 800 x sqrt(0.1 x 0.75/(1.5 x 147)) = 14.75 mm.
+    inputs:
+      plate_dimension: {value: 800, unit: mm}
+      pressure_difference: {value: 0.1, unit: MPa}
+      dimension_factor: {value: 0.75, unit: "1"}
+      allowable_stress: {value: 147, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        calculated_thickness: {value: 14.75422, unit: mm, rel_tol: 1.0e-6}
+  - id: V-8306-R1
+    title: Zero pressure difference
+    kind: reject
+    source: >-
+      A pressure difference of zero gives no load on the plate; the input must be above zero.
+    inputs:
+      plate_dimension: {value: 400, unit: mm}
+      pressure_difference: {value: 0, unit: MPa}
+      dimension_factor: {value: 0.307, unit: "1"}
+      allowable_stress: {value: 147, unit: MPa}
+    expect_error: out_of_scope

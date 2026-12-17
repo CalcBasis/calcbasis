@@ -4112,3 +4112,50 @@ def test_vessels_batch_45_independent_checks():
     one = _run("V-8307", mass_flow="30 kg/s", impingement_plate="none", **base)["nozzle_momentum_flux"]
     two = _run("V-8307", mass_flow="60 kg/s", impingement_plate="none", **base)["nozzle_momentum_flux"]
     assert two / one == pytest.approx(4.0)
+
+
+def test_vessels_batch_46_independent_checks():
+    from calcbasis_mechanical.vessels.v8306_gb_pass_partition_thickness import (
+        allowable_difference,
+        partition_thickness,
+    )
+
+    # V-8306: the allowable pressure difference is the inverse of formula (8-7)
+    for width, dp, factor, stress in ((400.0, 0.1, 0.307, 147.0), (800.0, 0.02, 0.75, 120.0)):
+        thickness = partition_thickness(width, dp, factor, stress)
+        assert allowable_difference(width, thickness, factor, stress) == pytest.approx(dp)
+    # (8-7) is the plate bending stress B·Δp·(b/δ)² set equal to 1.5·[σ]
+    thickness = partition_thickness(500.0, 0.06, 0.4968, 147.0)
+    assert 0.4968 * 0.06 * (500.0 / thickness) ** 2 == pytest.approx(1.5 * 147.0)
+    # thickness grows with the square root of the pressure difference and in proportion to b
+    assert partition_thickness(500.0, 0.24, 0.5, 147.0) == pytest.approx(
+        2.0 * partition_thickness(500.0, 0.06, 0.5, 147.0)
+    )
+    assert partition_thickness(1000.0, 0.06, 0.5, 147.0) == pytest.approx(
+        2.0 * partition_thickness(500.0, 0.06, 0.5, 147.0)
+    )
+
+    # V-8317: same formula as V-8306, with the 6 mm and 8 mm minimums
+    common = dict(
+        plate_dimension="900 mm", pressure_difference="0.04 MPa", dimension_factor="0.5", allowable_stress="120 MPa"
+    )
+    plain = _run("V-8306", **common)["calculated_thickness"]
+    strips = _run("V-8317", shell_seal="sealing_strips", **common)
+    assert strips["calculated_thickness"] == pytest.approx(plain) and strips["required_thickness"] == pytest.approx(
+        plain
+    )
+    small = dict(common, pressure_difference="0.001 MPa")
+    assert _run("V-8317", shell_seal="sealing_strips", **small)["required_thickness"] == 6.0
+    assert _run("V-8317", shell_seal="welded", **small)["required_thickness"] == 8.0
+
+    # V-1115: the combined value lies between the two allowable stresses, and the membrane force is conserved
+    r = _run(
+        "V-1115",
+        base_allowable_stress="189 MPa",
+        clad_allowable_stress="137 MPa",
+        base_thickness="20 mm",
+        clad_thickness="3 mm",
+    )
+    assert 137.0 < r["allowable_stress"] < 189.0
+    assert r["allowable_stress"] * r["total_thickness"] == pytest.approx(189.0 * 20.0 + 137.0 * 3.0)
+    assert r["equivalent_base_thickness"] * 189.0 == pytest.approx(189.0 * 20.0 + 137.0 * 3.0)

@@ -1,0 +1,109 @@
+calculation: mechanical/V-8317
+cases:
+  - id: V-8317-V1
+    title: Welded longitudinal baffle, shell pressure drop 50 kPa
+    kind: hand_calculation
+    source: >-
+      Formula (8-7): 600 x sqrt(0.05 x 0.5/(1.5 x 147)) = 6.39 mm. Minimum for a baffle welded to the shell: 8
+      mm; required thickness 8.00 mm.
+    inputs:
+      shell_seal: welded
+      plate_dimension: {value: 600, unit: mm}
+      pressure_difference: {value: 0.05, unit: MPa}
+      dimension_factor: {value: 0.5, unit: "1"}
+      allowable_stress: {value: 147, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 8, unit: mm, rel_tol: 1.0e-6}
+        calculated_thickness: {value: 6.388766, unit: mm, rel_tol: 1.0e-6}
+        minimum_thickness: {value: 8, unit: mm, rel_tol: 1.0e-6}
+  - id: V-8317-V2
+    title: Baffle with sealing strips, minimum governs
+    kind: hand_calculation
+    source: >-
+      Formula (8-7): 500 x sqrt(0.01 x 0.5/(1.5 x 147)) = 2.38 mm. Minimum for a baffle with sealing strips: 6
+      mm; required thickness 6.00 mm.
+    inputs:
+      shell_seal: sealing_strips
+      plate_dimension: {value: 500, unit: mm}
+      pressure_difference: {value: 0.01, unit: MPa}
+      dimension_factor: {value: 0.5, unit: "1"}
+      allowable_stress: {value: 147, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 6, unit: mm, rel_tol: 1.0e-6}
+        calculated_thickness: {value: 2.380952, unit: mm, rel_tol: 1.0e-6}
+        minimum_thickness: {value: 6, unit: mm, rel_tol: 1.0e-6}
+  - id: V-8317-V3
+    title: Welded baffle with a 10 mm plate
+    kind: hand_calculation
+    source: >-
+      Formula (8-7): 700 x sqrt(0.03 x 0.4973/(1.5 x 137)) = 5.96 mm. Minimum for a baffle welded to the
+      shell: 8 mm; required thickness 8.00 mm. A 10 mm plate carries 1.5 x 137 x 10^2/(0.4973 x 700^2) =
+      0.0843 MPa.
+    inputs:
+      shell_seal: welded
+      plate_dimension: {value: 700, unit: mm}
+      pressure_difference: {value: 0.03, unit: MPa}
+      dimension_factor: {value: 0.4973, unit: "1"}
+      allowable_stress: {value: 137, unit: MPa}
+      plate_thickness: {value: 10, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 8, unit: mm, rel_tol: 1.0e-6}
+        calculated_thickness: {value: 5.964334, unit: mm, rel_tol: 1.0e-6}
+        minimum_thickness: {value: 8, unit: mm, rel_tol: 1.0e-6}
+        allowable_pressure_difference: {value: 0.08433295, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-8317-V4
+    title: Sealing strips, formula governs
+    kind: hand_calculation
+    source: >-
+      Formula (8-7): 900 x sqrt(0.04 x 0.5/(1.5 x 120)) = 9.49 mm. Minimum for a baffle with sealing strips: 6
+      mm; required thickness 9.49 mm.
+    inputs:
+      shell_seal: sealing_strips
+      plate_dimension: {value: 900, unit: mm}
+      pressure_difference: {value: 0.04, unit: MPa}
+      dimension_factor: {value: 0.5, unit: "1"}
+      allowable_stress: {value: 120, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 9.486833, unit: mm, rel_tol: 1.0e-6}
+        calculated_thickness: {value: 9.486833, unit: mm, rel_tol: 1.0e-6}
+        minimum_thickness: {value: 6, unit: mm, rel_tol: 1.0e-6}
+  - id: V-8317-B1
+    title: Welded baffle of 6 mm, below the 8 mm minimum
+    kind: boundary
+    source: >-
+      Formula (8-7): 500 x sqrt(0.01 x 0.5/(1.5 x 147)) = 2.38 mm. Minimum for a baffle welded to the shell: 8
+      mm; required thickness 8.00 mm. A 6 mm plate carries 1.5 x 147 x 6^2/(0.5 x 500^2) = 0.0635 MPa.
+    inputs:
+      shell_seal: welded
+      plate_dimension: {value: 500, unit: mm}
+      pressure_difference: {value: 0.01, unit: MPa}
+      dimension_factor: {value: 0.5, unit: "1"}
+      allowable_stress: {value: 147, unit: MPa}
+      plate_thickness: {value: 6, unit: mm}
+    expect:
+      warnings: [thickness_below_required]
+      results:
+        required_thickness: {value: 8, unit: mm, rel_tol: 1.0e-6}
+        calculated_thickness: {value: 2.380952, unit: mm, rel_tol: 1.0e-6}
+        minimum_thickness: {value: 8, unit: mm, rel_tol: 1.0e-6}
+        allowable_pressure_difference: {value: 0.063504, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-8317-R1
+    title: Unknown way of sealing
+    kind: reject
+    source: >-
+      The clause gives minimums for sealing strips and for welding only; another choice is refused.
+    inputs:
+      shell_seal: bolted
+      plate_dimension: {value: 600, unit: mm}
+      pressure_difference: {value: 0.05, unit: MPa}
+      dimension_factor: {value: 0.5, unit: "1"}
+      allowable_stress: {value: 147, unit: MPa}
+    expect_error: invalid_value
