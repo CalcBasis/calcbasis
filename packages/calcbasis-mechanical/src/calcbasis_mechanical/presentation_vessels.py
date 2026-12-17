@@ -670,6 +670,26 @@ VESSEL_SYMBOLS = {
     "h_c": r"h_c",
     "ΔP/L": r"\Delta P/L",
     "c_p": r"c_p",
+    "[p]": r"[p]",
+    "p_c/[p]": r"p_c/[p]",
+    "[p]_e": r"[p]_e",
+    "R_o/δ_e": r"R_o/\delta_e",
+    "δ_e": r"\delta_e",
+    "E^t": r"E^t",
+    "K_1": r"K_1",
+    "D_o/(2·h_o)": r"D_o/(2 h_o)",
+    "D_i/(2·h_i)": r"D_i/(2 h_i)",
+    "δ_eh": r"\delta_{eh}",
+    "δ_h": r"\delta_h",
+    "δ_c": r"\delta_c",
+    "δ_b": r"\delta_b",
+    "δ_b,emp": r"\delta_{b,emp}",
+    "[p_w]_b": r"[p_w]_b",
+    "n_b": r"n_b",
+    "[σ]_c^t": r"[\sigma]_c^t",
+    "δ_r": r"\delta_r",
+    "x_Q": r"x_Q",
+    "R_i/D_i": r"R_i/D_i",
 }
 
 _PMAX = r"t = t_n - c"
@@ -1382,6 +1402,49 @@ VESSELS = {
             r"P_{\max} = \frac{2\,S\,E\,t}{R + 0.2\,t},\quad " + _PMAX,
         ],
     },
+    "mechanical/V-2108": {
+        "group": "vessel-shells",
+        "slug": "v-2108-gb-formed-heads",
+        "guidance": (
+            "Use this to size an ellipsoidal or torispherical head of a GB/T 150 vessel for internal "
+            "pressure, including the 2024 edition's check whether a thin head may buckle in the knuckle."
+        ),
+        "formulas_latex": [
+            r"\delta_c = \dfrac{K p_c D_i}{2[\sigma]^t\phi - 0.5 p_c},\quad K = \dfrac{1}{6}\left[2 + "
+            r"\left(\dfrac{D_i}{2 h_i}\right)^2\right]\quad \text{(ellipsoidal)}",
+            r"\delta_c = \dfrac{M p_c R_i}{2[\sigma]^t\phi - 0.5 p_c},\quad M = \dfrac{1}{4}\left(3 + "
+            r"\sqrt{\dfrac{R_i}{r}}\right)\quad \text{(torispherical)}",
+            r"\dfrac{D_i}{2 h_i} \ge 1640\left(\dfrac{D_i}{\delta_e}\right)^{-1.414} + 1.48\quad "
+            r"\text{or}\quad \dfrac{R_i}{r} \ge 4.6\times10^{5}\left(\dfrac{D_i}{\delta_e}\right)^{-2.1} + "
+            r"2.17",
+            r"\delta_b = D_i\left[\dfrac{p_c}{23 R_{eL}^t}\left(\dfrac{D_i}{2 "
+            r"h_i}\right)^{1.93}\right]^{0.77}\quad \text{or}\quad \delta_b \ge 0.0015\,D_i\ "
+            r"\left(\tfrac{D_i}{2 h_i} \le 2\right),\ 0.0030\,D_i",
+            r"\delta_b = D_i\left[\dfrac{p_c}{120 "
+            r"R_{eL}^t}\,\dfrac{(R_i/D_i)^{1.32}}{(r/D_i)^{0.47}}\right]^{0.6}\quad \text{or}\quad \delta_b "
+            r"\ge 0.0015\,D_i\ \left(\tfrac{R_i}{r} \le 5.5\right),\ 0.0030\,D_i",
+            r"[p_w] = \dfrac{2[\sigma]^t\phi\,\delta_{eh}}{K D_i + 0.5\,\delta_{eh}}\quad \text{or}\quad "
+            r"\dfrac{2[\sigma]^t\phi\,\delta_{eh}}{M R_i + 0.5\,\delta_{eh}}",
+            r"[p_w] \le 23 R_{eL}^t\left(\dfrac{\delta_{eh}}{D_i}\right)^{1.29}\left(\dfrac{D_i}{2 "
+            r"h_i}\right)^{-1.93}\quad \text{or}\quad 120 "
+            r"R_{eL}^t\left(\dfrac{\delta_{eh}}{D_i}\right)^{1.67}\left(\dfrac{R_i}{D_i}\right)^{-1.32}\left(\dfrac{r}{D_i}\right)^{0.47}",
+        ],
+    },
+    "mechanical/V-2109": {
+        "group": "vessel-shells",
+        "slug": "v-2109-gb-spherical-cap-head",
+        "guidance": (
+            "Use this for a spherical cap head welded straight to the cylinder, as an end head or between two "
+            "chambers, to get the cap thickness and the thickness and length of the reinforced edge once Q is "
+            "read from the standard."
+        ),
+        "formulas_latex": [
+            r"\delta_h = \dfrac{2 p_c R_i}{4[\sigma]^t\phi - p_c}",
+            r"\delta = \dfrac{p_c D_i}{2[\sigma]_c^t\phi - p_c};\quad \delta = 0.001\,D_i\ \text{where}\ "
+            r"2\delta/D_i < 0.002",
+            r"\delta_r = Q\,\delta,\quad L_{min} = \sqrt{2 D_i \delta_r}",
+        ],
+    },
     "mechanical/V-2201": {
         "group": "vessel-shells",
         "slug": "v-2201-conical-shell-thickness",
@@ -1645,6 +1708,18 @@ VESSELS = {
             r"p_{cr} = \frac{2E}{\sqrt{3\,(1 - \nu^2)}}\left(\frac{t}{R}\right)^2",
         ],
     },
+    "mechanical/V-3010": {
+        "group": "vessel-external-pressure",
+        "slug": "v-3010-gb-sphere-external-pressure",
+        "guidance": (
+            "Use this to check a spherical shell of a GB/T 150 vessel under vacuum or jacket pressure: it "
+            "gives factor A to enter the material chart and the allowable external pressure from factor B."
+        ),
+        "formulas_latex": [
+            r"A = \dfrac{0.125}{R_o/\delta_e}",
+            r"[p] = \dfrac{B}{R_o/\delta_e};\quad B = \dfrac{2 A E^t}{3}\ \text{to the left of the material line}",
+        ],
+    },
     "mechanical/V-3013": {
         "group": "vessel-external-pressure",
         "slug": "v-3013-cylinder-elastic-buckling",
@@ -1690,6 +1765,20 @@ VESSELS = {
             r"R_o = R_c\ \text{(torispherical)}",
             r"A = \frac{0.125}{R_o/t}",
             r"P_a = \frac{B}{R_o/t}\quad \text{or}\quad P_a = \frac{0.0625\,E}{(R_o/t)^2}",
+        ],
+    },
+    "mechanical/V-3105": {
+        "group": "vessel-external-pressure",
+        "slug": "v-3105-gb-head-external-pressure",
+        "guidance": (
+            "Use this to check an ellipsoidal, torispherical, spherical cap or hemispherical head of a GB/T "
+            "150 vessel with pressure on the convex side, as an equivalent sphere under external pressure."
+        ),
+        "formulas_latex": [
+            r"R_o = K_1 D_o\ \text{(ellipsoidal)};\quad R_o = \text{crown outside radius (torispherical, "
+            r"spherical cap)};\quad R_o = D_o/2\ \text{(hemispherical)}",
+            r"A = \dfrac{0.125}{R_o/\delta_e}",
+            r"[p] = \dfrac{B}{R_o/\delta_e};\quad B = \dfrac{2 A E^t}{3}\ \text{to the left of the material line}",
         ],
     },
     "mechanical/V-3201": {

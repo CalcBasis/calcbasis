@@ -3682,3 +3682,82 @@ def test_vessels_batch_38_independent_checks():
         4 * out["friction_factor"] / (out["hydraulic_diameter"] / 1000) * 10**2 / (2 * 1.1)
     )
     assert 0.2 < out["colburn_factor"] / out["friction_factor"] < 0.35
+
+
+def test_vessels_batch_39_independent_checks():
+    from calcbasis_mechanical.vessels.v2108_gb_formed_heads import may_buckle
+    from calcbasis_mechanical.vessels.v3105_gb_head_external_pressure import k1
+
+    # V-3010: in the elastic range [p] = 0.0833·E/(R_o/δ_e)², one third above the ASME value 0.0625·E/(R_o/t)²
+    gb = _run("V-3010", outside_radius="2000 mm", effective_thickness="8 mm", elastic_modulus="195000 MPa")
+    assert gb["allowable_external_pressure"] == pytest.approx(195000.0 / 12.0 / 250.0**2)
+    asme = _run("V-3003", outside_radius="2000 mm", thickness="8 mm", elastic_modulus="195000 MPa")
+    assert gb["allowable_external_pressure"] / asme["allowable_external_pressure"] == pytest.approx(4.0 / 3.0)
+    assert gb["factor_a"] == pytest.approx(asme["factor_a"])
+    # V-3105: a hemisphere is the sphere, and an ellipsoidal head of ratio 1 has K1 = 0.5 (the same sphere)
+    common = dict(effective_thickness="8 mm", elastic_modulus="195000 MPa", factor_b="60 MPa")
+    hemi = _run("V-3105", head_shape="hemispherical", outside_diameter="4000 mm", **common)
+    ell = _run("V-3105", head_shape="ellipsoidal", outside_diameter="4000 mm", diameter_depth_ratio="1", **common)
+    sphere = _run("V-3010", outside_radius="2000 mm", **common)
+    assert hemi["allowable_external_pressure"] == pytest.approx(sphere["allowable_external_pressure"])
+    assert ell["allowable_external_pressure"] == pytest.approx(sphere["allowable_external_pressure"])
+    assert k1(1.9) == pytest.approx(0.855) and k1(2.6) == pytest.approx(1.18)
+    assert all(k1(a) < k1(a + 0.1) for a in (1.0, 1.35, 1.7, 2.05, 2.4))
+    # V-2108: K = 1 and the cylinder-like formula for the standard head; M tabulated values
+    std = _run(
+        "V-2108",
+        head_shape="ellipsoidal",
+        design_pressure="1.6 MPa",
+        allowable_stress="170 MPa",
+        joint_efficiency="1",
+        inside_diameter="2000 mm",
+        diameter_depth_ratio="2",
+    )
+    assert std["required_thickness"] == pytest.approx(1.6 * 2000.0 / (340.0 - 0.8))
+    tor = dict(
+        head_shape="torispherical",
+        design_pressure="0.3 MPa",
+        allowable_stress="137 MPa",
+        joint_efficiency="0.85",
+        inside_diameter="4000 mm",
+        crown_radius="4000 mm",
+        knuckle_radius="400 mm",
+        yield_strength="205 MPa",
+    )
+    need = _run("V-2108", **tor)
+    assert need["shape_factor"] == pytest.approx(1.54, abs=0.005)  # tabulated M at R_i/r = 10
+    assert need["buckling_possible"] == 1.0
+    # the buckling thickness and the buckling pressure are inverses up to the rounded exponents of the standard
+    back = _run("V-2108", **tor, effective_thickness=f"{need['buckling_thickness']} mm")
+    assert back["buckling_pressure_limit"] == pytest.approx(0.3, rel=0.03)
+    ell = dict(
+        head_shape="ellipsoidal",
+        design_pressure="0.15 MPa",
+        allowable_stress="137 MPa",
+        joint_efficiency="1",
+        inside_diameter="5000 mm",
+        diameter_depth_ratio="2",
+        yield_strength="205 MPa",
+    )
+    need = _run("V-2108", **ell)
+    assert need["buckling_possible"] == 1.0
+    back = _run("V-2108", **ell, effective_thickness=f"{need['buckling_thickness']} mm")
+    assert back["buckling_pressure_limit"] == pytest.approx(0.15, rel=0.08)  # 1.29 against 1/0.77 = 1.299
+    # thick heads are never judged to buckle, thin ones always are
+    assert not may_buckle("ellipsoidal", 2.0, 100.0) and may_buckle("ellipsoidal", 2.0, 1000.0)
+    assert not may_buckle("torispherical", 5.0, 100.0) and may_buckle("torispherical", 5.0, 1000.0)
+    # V-2109: the cylinder and cap thicknesses are the shell formulas of V-2007
+    cap = _run(
+        "V-2109",
+        design_pressure="1 MPa",
+        inside_diameter="1200 mm",
+        crown_radius="1000 mm",
+        head_allowable_stress="150 MPa",
+        shell_allowable_stress="150 MPa",
+        joint_efficiency="1",
+        factor_q="2.2",
+    )
+    assert cap["shell_thickness"] == pytest.approx(1200.0 / 299.0)
+    assert cap["head_thickness"] == pytest.approx(2000.0 / 599.0)
+    assert cap["reinforced_thickness"] == pytest.approx(2.2 * cap["shell_thickness"])
+    assert cap["minimum_reinforced_length"] ** 2 == pytest.approx(2.0 * 1200.0 * cap["reinforced_thickness"])
