@@ -1,0 +1,128 @@
+calculation: mechanical/V-9503
+cases:
+  - id: V-9503-V1
+    title: 500 kW water to water, 20 K difference at both ends, 0.5 m2 plates
+    kind: hand_calculation
+    source: >-
+      Both end differences are 20 K, so the log mean is 20 K. A = 500 000/(4000 x 20) = 6.25 m2; 6.25/0.5 =
+      12.5, so 13 thermal plates and 15 plates in all, 7 channels per fluid. Installed 13 x 0.5 = 6.5 m2, 4 %
+      over.
+    inputs:
+      heat_duty: {value: 500, unit: kW}
+      hot_inlet_temperature: {value: 80, unit: degC}
+      hot_outlet_temperature: {value: 50, unit: degC}
+      cold_inlet_temperature: {value: 30, unit: degC}
+      cold_outlet_temperature: {value: 60, unit: degC}
+      overall_coefficient: {value: 4000, unit: W/(m**2*K)}
+      correction_factor: 1.0
+      plate_area: {value: 0.5, unit: m**2}
+      passes: 1
+    expect:
+      no_warnings: true
+      results:
+        required_area: {value: 6.25, unit: m**2, rel_tol: 1.0e-6}
+        total_plates: {value: 15, unit: "1", rel_tol: 1.0e-6}
+        thermal_plates: {value: 13, unit: "1", rel_tol: 1.0e-6}
+        channels_per_side: {value: 7, unit: "1", rel_tol: 1.0e-6}
+        channels_per_pass: {value: 7, unit: "1", rel_tol: 1.0e-6}
+        installed_area: {value: 6.5, unit: m**2, rel_tol: 1.0e-6}
+        area_margin: {value: 0.04, unit: "1", rel_tol: 1.0e-6}
+        log_mean_temperature_difference: {value: 20, unit: delta_degC, rel_tol: 1.0e-6}
+  - id: V-9503-V2
+    title: Two passes on each side, F = 0.9
+    kind: hand_calculation
+    source: >-
+      A = 500 000/(4000 x 0.9 x 20) = 6.944 m2; 13.9 gives 14 thermal plates, 16 in all, made odd: 17 plates
+      with 8 channels per fluid, 4 per pass; 15 thermal plates give 7.5 m2, 8 % over.
+    inputs:
+      heat_duty: {value: 500, unit: kW}
+      hot_inlet_temperature: {value: 80, unit: degC}
+      hot_outlet_temperature: {value: 50, unit: degC}
+      cold_inlet_temperature: {value: 30, unit: degC}
+      cold_outlet_temperature: {value: 60, unit: degC}
+      overall_coefficient: {value: 4000, unit: W/(m**2*K)}
+      correction_factor: 0.9
+      plate_area: {value: 0.5, unit: m**2}
+      passes: 2
+    expect:
+      no_warnings: true
+      results:
+        required_area: {value: 6.944444, unit: m**2, rel_tol: 1.0e-6}
+        total_plates: {value: 17, unit: "1", rel_tol: 1.0e-6}
+        thermal_plates: {value: 15, unit: "1", rel_tol: 1.0e-6}
+        channels_per_side: {value: 8, unit: "1", rel_tol: 1.0e-6}
+        channels_per_pass: {value: 4, unit: "1", rel_tol: 1.0e-6}
+        installed_area: {value: 7.5, unit: m**2, rel_tol: 1.0e-6}
+        area_margin: {value: 0.08, unit: "1", rel_tol: 1.0e-6}
+        log_mean_temperature_difference: {value: 20, unit: delta_degC, rel_tol: 1.0e-6}
+  - id: V-9503-V3
+    title: Unequal end differences
+    kind: hand_calculation
+    source: >-
+      80 to 40 degC against 30 to 60 degC: end differences 20 and 10 K, log mean 10/ln 2 = 14.43 K. A = 500
+      000/(4000 x 14.43) = 8.664 m2; 18 thermal plates, 20 in all, made odd: 21 plates, 10 channels per fluid,
+      19 x 0.5 = 9.5 m2, 9.6 % over.
+    inputs:
+      heat_duty: {value: 500, unit: kW}
+      hot_inlet_temperature: {value: 80, unit: degC}
+      hot_outlet_temperature: {value: 40, unit: degC}
+      cold_inlet_temperature: {value: 30, unit: degC}
+      cold_outlet_temperature: {value: 60, unit: degC}
+      overall_coefficient: {value: 4000, unit: W/(m**2*K)}
+      correction_factor: 1.0
+      plate_area: {value: 0.5, unit: m**2}
+      passes: 1
+    expect:
+      no_warnings: true
+      results:
+        required_area: {value: 8.66434, unit: m**2, rel_tol: 1.0e-6}
+        total_plates: {value: 21, unit: "1", rel_tol: 1.0e-6}
+        thermal_plates: {value: 19, unit: "1", rel_tol: 1.0e-6}
+        channels_per_side: {value: 10, unit: "1", rel_tol: 1.0e-6}
+        channels_per_pass: {value: 10, unit: "1", rel_tol: 1.0e-6}
+        installed_area: {value: 9.5, unit: m**2, rel_tol: 1.0e-6}
+        area_margin: {value: 0.09644823, unit: "1", rel_tol: 1.0e-6}
+        log_mean_temperature_difference: {value: 14.42695, unit: delta_degC, rel_tol: 1.0e-6}
+  - id: V-9503-B1
+    title: Very small duty
+    kind: boundary
+    source: >-
+      5 kW needs 0.0625 m2, less than one plate: the smallest pack is one thermal plate between two end
+      plates, one channel per fluid, with a large surplus.
+    inputs:
+      heat_duty: {value: 5, unit: kW}
+      hot_inlet_temperature: {value: 80, unit: degC}
+      hot_outlet_temperature: {value: 50, unit: degC}
+      cold_inlet_temperature: {value: 30, unit: degC}
+      cold_outlet_temperature: {value: 60, unit: degC}
+      overall_coefficient: {value: 4000, unit: W/(m**2*K)}
+      correction_factor: 1.0
+      plate_area: {value: 0.5, unit: m**2}
+      passes: 1
+    expect:
+      no_warnings: true
+      results:
+        required_area: {value: 0.0625, unit: m**2, rel_tol: 1.0e-6}
+        total_plates: {value: 3, unit: "1", rel_tol: 1.0e-6}
+        thermal_plates: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        channels_per_side: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        channels_per_pass: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        installed_area: {value: 0.5, unit: m**2, rel_tol: 1.0e-6}
+        area_margin: {value: 7, unit: "1", rel_tol: 1.0e-6}
+        log_mean_temperature_difference: {value: 20, unit: delta_degC, rel_tol: 1.0e-6}
+  - id: V-9503-R1
+    title: Cold outlet above the hot inlet
+    kind: reject
+    source: >-
+      The cold stream cannot leave hotter than the hot stream enters.
+    inputs:
+      heat_duty: {value: 500, unit: kW}
+      hot_inlet_temperature: {value: 80, unit: degC}
+      hot_outlet_temperature: {value: 50, unit: degC}
+      cold_inlet_temperature: {value: 30, unit: degC}
+      cold_outlet_temperature: {value: 85, unit: degC}
+      overall_coefficient: {value: 4000, unit: W/(m**2*K)}
+      correction_factor: 1.0
+      plate_area: {value: 0.5, unit: m**2}
+      passes: 1
+    expect_error: out_of_scope

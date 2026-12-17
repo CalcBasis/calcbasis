@@ -2227,3 +2227,110 @@ def test_batch_16_weights_saddles_tube_bank_agitated_vessel():
     # Schmidt's correlation for the same coil (ht.helical_turbulent_Nu_Schmidt) gives 6267 W/(m²·K).
     assert coil["inside_coefficient"] == pytest.approx(6267.2, rel=0.08)
     assert coil["critical_reynolds_number"] == pytest.approx(6359.577443831724)
+
+
+def test_batch_17_attachments_air_cooler_plate_pack_tank_heating():
+    # V-1018: items add up; without the optional items only the shell insulation remains.
+    base = dict(
+        shell_outside_diameter="2000 mm",
+        insulated_length="10 m",
+        insulation_thickness="100 mm",
+        insulation_density="120 kg/m**3",
+    )
+    bare = _run("V-1018", **base)
+    assert bare["insulation_mass"] == pytest.approx(math.pi / 4 * (2.2**2 - 2.0**2) * 10 * 120)
+    assert bare["total_mass"] == pytest.approx(bare["insulation_mass"])
+    full = _run("V-1018", platform_area="12 m**2", platform_unit_mass="200 kg/m**2", **base)
+    assert full["total_mass"] - bare["total_mass"] == pytest.approx(2400)
+    # V-9401: the result satisfies both the heat balance of the air and the rate equation.
+    cooler = _run(
+        "V-9401",
+        heat_duty="2000 kW",
+        hot_inlet_temperature="120 degC",
+        hot_outlet_temperature="60 degC",
+        air_inlet_temperature="35 degC",
+        overall_coefficient="450 W/(m**2*K)",
+        correction_factor=0.95,
+        face_velocity="3 m/s",
+        tube_rows=4,
+        tube_outside_diameter="25.4 mm",
+        transverse_pitch="63.5 mm",
+        tube_length="9 m",
+    )
+    t2 = cooler["air_outlet_temperature"]
+    lmtd = ((120 - t2) - (60 - 35)) / math.log((120 - t2) / (60 - 35))
+    assert cooler["bare_tube_area"] == pytest.approx(2.0e6 / (450 * 0.95 * lmtd), rel=1e-8)
+    assert cooler["mean_temperature_difference"] == pytest.approx(0.95 * lmtd, rel=1e-8)
+    assert cooler["bare_tube_area"] == pytest.approx(4 * math.pi * 25.4 / 63.5 * cooler["face_area"])
+    rho = 101325 / (287.05 * 308.15)
+    assert cooler["air_mass_flow"] == pytest.approx(cooler["face_area"] * rho * 3)
+    cp = 2.0e6 / (cooler["air_mass_flow"] * (t2 - 35))
+    assert 1004 < cp < 1010
+    assert cooler["tube_count"] * math.pi * 0.0254 * 9 == pytest.approx(cooler["bare_tube_area"])
+    # V-9503: the pack is odd, has N − 1 channels shared equally, and covers the area.
+    plate = dict(
+        hot_inlet_temperature="80 degC",
+        hot_outlet_temperature="50 degC",
+        cold_inlet_temperature="30 degC",
+        cold_outlet_temperature="60 degC",
+        overall_coefficient="4000 W/(m**2*K)",
+        plate_area="0.5 m**2",
+    )
+    for duty in (5, 120, 500, 1333):
+        for passes in (1, 2, 3):
+            pack = _run("V-9503", heat_duty=f"{duty} kW", correction_factor=0.9, passes=passes, **plate)
+            assert pack["total_plates"] % 2 == 1
+            assert pack["channels_per_side"] == (pack["total_plates"] - 1) / 2
+            assert pack["channels_per_side"] == passes * pack["channels_per_pass"]
+            assert pack["installed_area"] >= pack["required_area"]
+            assert pack["required_area"] == pytest.approx(duty * 1e3 / (4000 * 0.9 * 20))
+    # V-9606 uses the same relation as V-9016 for a horizontal cylinder.
+    oil = dict(
+        density="870 kg/m**3",
+        dynamic_viscosity="12 mPa*s",
+        specific_heat="2000 J/(kg*K)",
+        thermal_conductivity="0.13 W/(m*K)",
+        expansion_coefficient="0.0007 1/K",
+    )
+    coil = _run(
+        "V-9606",
+        heat_duty="50 kW",
+        tube_outside_diameter="60.3 mm",
+        surface_temperature="120 degC",
+        liquid_temperature="50 degC",
+        **oil,
+    )
+    free = _run(
+        "V-9016",
+        geometry="horizontal_cylinder",
+        characteristic_length="60.3 mm",
+        surface_temperature="120 degC",
+        fluid_temperature="50 degC",
+        **oil,
+    )
+    assert coil["heat_transfer_coefficient"] == pytest.approx(free["heat_transfer_coefficient"])
+    assert coil["required_area"] * coil["heat_flux"] == pytest.approx(50)
+    # V-9607: insulation satisfies the surface balance; more insulation loses less; the bottom is 2·D·k·ΔT.
+    tank = dict(
+        tank_diameter="12 m",
+        shell_height="10 m",
+        liquid_temperature="60 degC",
+        ambient_temperature="5 degC",
+        emissivity=0.9,
+        ground_conductivity="1.5 W/(m*K)",
+        ground_temperature="10 degC",
+    )
+    thin = _run("V-9607", wall_insulation_thickness="50 mm", insulation_conductivity="0.045 W/(m*K)", **tank)
+    thick = _run("V-9607", wall_insulation_thickness="100 mm", insulation_conductivity="0.045 W/(m*K)", **tank)
+    flux = (60 - thin["wall_surface_temperature"]) * 0.045 / 0.05
+    assert flux == pytest.approx(thin["wall_coefficient"] * (thin["wall_surface_temperature"] - 5), rel=1e-9)
+    assert thin["wall_heat_loss"] == pytest.approx(flux * math.pi * 12 * 10 / 1e3)
+    assert thick["wall_heat_loss"] < thin["wall_heat_loss"]
+    assert thin["bottom_heat_loss"] == pytest.approx(2 * 12 * 1.5 * 50 / 1e3)
+    assert thin["total_heat_loss"] == pytest.approx(
+        thin["wall_heat_loss"] + thin["roof_heat_loss"] + thin["bottom_heat_loss"]
+    )
+    windy = _run("V-9607", wind_speed="10 m/s", **tank)
+    calm = _run("V-9607", **tank)
+    assert windy["wall_heat_loss"] > calm["wall_heat_loss"]
+    assert calm["wall_surface_temperature"] == 60
