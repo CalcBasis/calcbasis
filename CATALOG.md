@@ -20936,7 +20936,7 @@ Related: `mechanical/V-1012`, `mechanical/V-1013`, `mechanical/V-2101`, `mechani
 
 **History**
 
-- 2026-12-17 · 1.0.1 · verification · Area and volume of hemispherical and 2:1 ellipsoidal heads were checked against annex A of GB/T 25198-2023 and agree. Results are unchanged.
+- 2026-12-17 · 1.0.1 · verification · Area and volume of hemispherical and 2:1 ellipsoidal heads were checked against annex A of GB/T 25198-2023 and agree. Results are unchanged. ([#251](https://github.com/CalcBasis/calcbasis/pull/251))
 - 2026-12-16 · 1.0.0 · added · First release. ([#195](https://github.com/CalcBasis/calcbasis/pull/195))
 
 ## mechanical/V-1012
@@ -28081,7 +28081,7 @@ Related: `mechanical/V-8315`, `mechanical/V-8112`, `mechanical/V-8314`
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#251](https://github.com/CalcBasis/calcbasis/pull/251))
 
 ## mechanical/V-8112
 
@@ -28594,7 +28594,7 @@ Related: `mechanical/V-8111`, `mechanical/V-8007`, `mechanical/V-8312`
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#251](https://github.com/CalcBasis/calcbasis/pull/251))
 
 ## mechanical/V-8316
 
