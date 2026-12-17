@@ -1,0 +1,125 @@
+calculation: mechanical/V-6504
+cases:
+  - id: V-6504-V1
+    title: 3 m beam under a 3 kPa tray load
+    kind: hand_calculation
+    source: >-
+      w = 3000 x 0.6 + 10 x 9.80665 = 1898.07 N/m; M = w L^2/8 = 2135.3 N m; sigma = M/Z = 53.38 MPa with Z =
+      40 cm3; delta = 5 w L^4/(384 E I) = 3.422 mm (span/877); R = 2.847 kN. Ring: q = 3000 x 0.6 = 1.8 N/mm
+      at a 30 mm arm on a 10 mm ring: 6 x 1.8 x 30/100 = 3.24 MPa.
+    inputs:
+      design_load: {value: 3000, unit: Pa}
+      beam_span: {value: 3, unit: m}
+      tributary_width: {value: 0.6, unit: m}
+      beam_mass_per_length: {value: 10, unit: kg/m}
+      section_modulus: {value: 40, unit: cm**3}
+      moment_of_inertia: {value: 300, unit: cm**4}
+      elastic_modulus: {value: 195000, unit: MPa}
+      allowable_stress: {value: 115, unit: MPa}
+      deflection_limit: {value: 3.5, unit: mm}
+      ring_thickness: {value: 10, unit: mm}
+      ring_load_arm: {value: 30, unit: mm}
+      supported_width: {value: 0.6, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        beam_stress: {value: 53.38312, unit: MPa, rel_tol: 1.0e-6}
+        beam_deflection: {value: 3.421995, unit: mm, rel_tol: 1.0e-6}
+        beam_stress_ratio: {value: 0.464201, unit: "1", rel_tol: 1.0e-6}
+        span_to_deflection: {value: 876.6816, unit: "1", rel_tol: 1.0e-6}
+        beam_reaction: {value: 2.8471, unit: kN, rel_tol: 1.0e-6}
+        beam_moment: {value: 2.135325, unit: kN*m, rel_tol: 1.0e-6}
+        beam_line_load: {value: 1898.066, unit: N/m, rel_tol: 1.0e-6}
+        ring_stress: {value: 3.24, unit: MPa, rel_tol: 1.0e-6}
+        ring_stress_ratio: {value: 0.01878261, unit: "1", rel_tol: 1.0e-6}
+        ring_edge_load: {value: 1.8, unit: N/mm, rel_tol: 1.0e-6}
+  - id: V-6504-V2
+    title: Light beam, too flexible
+    kind: hand_calculation
+    source: >-
+      w = 2500 x 0.75 = 1875 N/m over 4 m: M = 3750 N m, sigma = 3750/25e-6 = 150 MPa (above 115 MPa); delta =
+      5 x 1875 x 256/(384 x 200e9 x 150e-8) = 20.83 mm, above a 4.5 mm limit.
+    inputs:
+      design_load: {value: 2500, unit: Pa}
+      beam_span: {value: 4, unit: m}
+      tributary_width: {value: 0.75, unit: m}
+      section_modulus: {value: 25, unit: cm**3}
+      moment_of_inertia: {value: 150, unit: cm**4}
+      elastic_modulus: {value: 200000, unit: MPa}
+      allowable_stress: {value: 115, unit: MPa}
+      deflection_limit: {value: 4.5, unit: mm}
+    expect:
+      warnings: [beam_overstressed, beam_deflection_high]
+      results:
+        beam_stress: {value: 150, unit: MPa, rel_tol: 1.0e-6}
+        beam_deflection: {value: 20.83333, unit: mm, rel_tol: 1.0e-6}
+        beam_stress_ratio: {value: 1.304348, unit: "1", rel_tol: 1.0e-6}
+        span_to_deflection: {value: 192, unit: "1", rel_tol: 1.0e-6}
+        beam_reaction: {value: 3.75, unit: kN, rel_tol: 1.0e-6}
+        beam_moment: {value: 3.75, unit: kN*m, rel_tol: 1.0e-6}
+        beam_line_load: {value: 1875, unit: N/m, rel_tol: 1.0e-6}
+  - id: V-6504-V3
+    title: Thin ring under a wide panel
+    kind: hand_calculation
+    source: >-
+      q = 5000 x 1.2 = 6 N/mm at 40 mm on a 6 mm ring: 6 x 6 x 40/36 = 40 MPa, 0.232 of 1.5 x 115 MPa.
+    inputs:
+      design_load: {value: 5000, unit: Pa}
+      beam_span: {value: 2, unit: m}
+      tributary_width: {value: 0.5, unit: m}
+      section_modulus: {value: 30, unit: cm**3}
+      moment_of_inertia: {value: 200, unit: cm**4}
+      elastic_modulus: {value: 195000, unit: MPa}
+      allowable_stress: {value: 115, unit: MPa}
+      ring_thickness: {value: 6, unit: mm}
+      ring_load_arm: {value: 40, unit: mm}
+      supported_width: {value: 1.2, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        beam_stress: {value: 41.66667, unit: MPa, rel_tol: 1.0e-6}
+        beam_deflection: {value: 1.33547, unit: mm, rel_tol: 1.0e-6}
+        beam_stress_ratio: {value: 0.3623188, unit: "1", rel_tol: 1.0e-6}
+        span_to_deflection: {value: 1497.6, unit: "1", rel_tol: 1.0e-6}
+        beam_reaction: {value: 2.5, unit: kN, rel_tol: 1.0e-6}
+        beam_moment: {value: 1.25, unit: kN*m, rel_tol: 1.0e-6}
+        beam_line_load: {value: 2500, unit: N/m, rel_tol: 1.0e-6}
+        ring_stress: {value: 40, unit: MPa, rel_tol: 1.0e-6}
+        ring_stress_ratio: {value: 0.2318841, unit: "1", rel_tol: 1.0e-6}
+        ring_edge_load: {value: 6, unit: N/mm, rel_tol: 1.0e-6}
+  - id: V-6504-B1
+    title: Beam only, no limits
+    kind: boundary
+    source: >-
+      Without allowable stress, deflection limit or ring data only the beam results are returned: w = 1000
+      N/m, M = 125 N m.
+    inputs:
+      design_load: {value: 2000, unit: Pa}
+      beam_span: {value: 1, unit: m}
+      tributary_width: {value: 0.5, unit: m}
+      section_modulus: {value: 10, unit: cm**3}
+      moment_of_inertia: {value: 50, unit: cm**4}
+      elastic_modulus: {value: 200000, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        beam_stress: {value: 12.5, unit: MPa, rel_tol: 1.0e-6}
+        beam_deflection: {value: 0.1302083, unit: mm, rel_tol: 1.0e-6}
+        span_to_deflection: {value: 7680, unit: "1", rel_tol: 1.0e-6}
+        beam_reaction: {value: 0.5, unit: kN, rel_tol: 1.0e-6}
+        beam_moment: {value: 0.125, unit: kN*m, rel_tol: 1.0e-6}
+        beam_line_load: {value: 1000, unit: N/m, rel_tol: 1.0e-6}
+  - id: V-6504-R1
+    title: Ring thickness without the load arm
+    kind: reject
+    source: >-
+      The ring check needs all three ring inputs.
+    inputs:
+      design_load: {value: 2000, unit: Pa}
+      beam_span: {value: 1, unit: m}
+      tributary_width: {value: 0.5, unit: m}
+      section_modulus: {value: 10, unit: cm**3}
+      moment_of_inertia: {value: 50, unit: cm**4}
+      elastic_modulus: {value: 200000, unit: MPa}
+      ring_thickness: {value: 8, unit: mm}
+    expect_error: missing_input

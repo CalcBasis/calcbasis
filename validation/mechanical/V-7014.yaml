@@ -1,0 +1,99 @@
+calculation: mechanical/V-7014
+cases:
+  - id: V-7014-V1
+    title: Offset only
+    kind: hand_calculation
+    source: >-
+      A 2 mm offset in 20 mm plate: K_m = 1 + 3 x 2/20 = 1.3.
+    inputs:
+      thickness: {value: 20, unit: mm}
+      offset: {value: 2, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        magnification_factor: {value: 1.3, unit: "1", rel_tol: 1.0e-6}
+        offset_term: {value: 0.3, unit: "1", rel_tol: 1.0e-6}
+  - id: V-7014-V2
+    title: Offset and peaking, pinned ends, with straightening
+    kind: hand_calculation
+    source: >-
+      y = 200 x 2 deg in rad / 2 = 3.4907 mm; beta = (2 x 200/20) x sqrt(3 x 150/200000) = 0.9487; K_alpha = 6
+      x 0.17453 x tanh(beta)/beta = 0.8159; K_m = 1 + 0.3 + K_alpha = 2.1159.
+    inputs:
+      thickness: {value: 20, unit: mm}
+      offset: {value: 2, unit: mm}
+      angular_misalignment: {value: 2, unit: deg}
+      half_span: {value: 200, unit: mm}
+      membrane_stress: {value: 150, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        magnification_factor: {value: 2.115946, unit: "1", rel_tol: 1.0e-6}
+        local_stress: {value: 317.3919, unit: MPa, rel_tol: 1.0e-6}
+        offset_term: {value: 0.3, unit: "1", rel_tol: 1.0e-6}
+        angular_term: {value: 0.8159458, unit: "1", rel_tol: 1.0e-6}
+        peaking_height: {value: 3.490659, unit: mm, rel_tol: 1.0e-6}
+        straightening_parameter: {value: 0.9486833, unit: "1", rel_tol: 1.0e-6}
+  - id: V-7014-V3
+    title: Peaking with fixed ends
+    kind: hand_calculation
+    source: >-
+      Same joint with fixed ends: K_alpha = 3 x 0.17453 x tanh(beta/2)/(beta/2) = 0.4876.
+    inputs:
+      thickness: {value: 20, unit: mm}
+      offset: {value: 0, unit: mm}
+      angular_misalignment: {value: 2, unit: deg}
+      half_span: {value: 200, unit: mm}
+      membrane_stress: {value: 150, unit: MPa}
+      end_restraint: fixed
+    expect:
+      no_warnings: true
+      results:
+        magnification_factor: {value: 1.487568, unit: "1", rel_tol: 1.0e-6}
+        local_stress: {value: 223.1352, unit: MPa, rel_tol: 1.0e-6}
+        offset_term: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        angular_term: {value: 0.4875682, unit: "1", rel_tol: 1.0e-6}
+        peaking_height: {value: 3.490659, unit: mm, rel_tol: 1.0e-6}
+        straightening_parameter: {value: 0.9486833, unit: "1", rel_tol: 1.0e-6}
+  - id: V-7014-V4
+    title: Peaking without straightening
+    kind: hand_calculation
+    source: >-
+      Without a membrane stress no straightening is counted: K_alpha = 6 y/t = 1.0472 (statics of a pinned
+      kinked strip).
+    inputs:
+      thickness: {value: 20, unit: mm}
+      offset: {value: 0, unit: mm}
+      angular_misalignment: {value: 2, unit: deg}
+      half_span: {value: 200, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        magnification_factor: {value: 2.047198, unit: "1", rel_tol: 1.0e-6}
+        offset_term: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        angular_term: {value: 1.047198, unit: "1", rel_tol: 1.0e-6}
+        peaking_height: {value: 3.490659, unit: mm, rel_tol: 1.0e-6}
+        straightening_parameter: {value: 0, unit: "1", abs_tol: 1.0e-9}
+  - id: V-7014-B1
+    title: Perfect joint
+    kind: boundary
+    source: >-
+      No offset and no angle given: K_m = 1.
+    inputs:
+      thickness: {value: 12, unit: mm}
+      offset: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        magnification_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        offset_term: {value: 0, unit: "1", abs_tol: 1.0e-9}
+  - id: V-7014-R1
+    title: Angle without the half span
+    kind: reject
+    source: >-
+      The angular term needs both inputs.
+    inputs:
+      thickness: {value: 20, unit: mm}
+      offset: {value: 1, unit: mm}
+      angular_misalignment: {value: 1, unit: deg}
+    expect_error: missing_input

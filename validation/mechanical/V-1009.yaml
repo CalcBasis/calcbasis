@@ -1,0 +1,105 @@
+calculation: mechanical/V-1009
+cases:
+  - id: V-1009-V1
+    title: Small air receiver within scope and exempt from inspection
+    kind: hand_calculation
+    source: >-
+      0.5 MPa is above 100 kPa and 400 mm is above 152 mm: in scope. 0.1 m3 falls in the 0.14 m3 step, limit
+      1.7 MPa: the small-vessel exemption applies.
+    inputs:
+      design_pressure: {value: 0.5, unit: MPa}
+      inside_dimension: {value: 400, unit: mm}
+      volume: {value: 0.1, unit: m**3}
+    expect:
+      warnings: [small_vessel_exemption]
+      results:
+        in_scope: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        inspection_exempt: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        pressure_ratio: {value: 5, unit: "1", rel_tol: 1.0e-6}
+        dimension_ratio: {value: 2.631579, unit: "1", rel_tol: 1.0e-6}
+        exemption_pressure_limit: {value: 1.7, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1009-V2
+    title: Low-pressure tank
+    kind: hand_calculation
+    source: >-
+      0.08 MPa is not above 100 kPa: outside the scope (ratio 0.8).
+    inputs:
+      design_pressure: {value: 0.08, unit: MPa}
+      inside_dimension: {value: 2000, unit: mm}
+    expect:
+      warnings: [outside_scope]
+      results:
+        in_scope: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        pressure_ratio: {value: 0.8, unit: "1", rel_tol: 1.0e-6}
+        dimension_ratio: {value: 13.15789, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1009-V3
+    title: Small-bore high-pressure cylinder
+    kind: hand_calculation
+    source: >-
+      150 mm inside diameter is not above 152 mm: outside the scope whatever the pressure.
+    inputs:
+      design_pressure: {value: 25, unit: MPa}
+      inside_dimension: {value: 150, unit: mm}
+    expect:
+      warnings: [outside_scope]
+      results:
+        in_scope: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        pressure_ratio: {value: 250, unit: "1", rel_tol: 1.0e-6}
+        dimension_ratio: {value: 0.9868421, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1009-V4
+    title: Hydropneumatic water tank
+    kind: hand_calculation
+    source: >-
+      Water at 1 MPa and 60 C is within the water exclusion (2 MPa, 99 C): outside the scope.
+    inputs:
+      design_pressure: {value: 1, unit: MPa}
+      inside_dimension: {value: 1000, unit: mm}
+      service: water_with_or_without_air_cushion
+      design_temperature: {value: 60, unit: degC}
+    expect:
+      warnings: [outside_scope]
+      results:
+        in_scope: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        pressure_ratio: {value: 10, unit: "1", rel_tol: 1.0e-6}
+        dimension_ratio: {value: 6.578947, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1009-V5
+    title: High-pressure vessel
+    kind: hand_calculation
+    source: >-
+      30 MPa and 300 mm: in scope, with the caution above 20 MPa. A 0.03 m3 volume would allow 4.1 MPa only,
+      so no inspection exemption.
+    inputs:
+      design_pressure: {value: 30, unit: MPa}
+      inside_dimension: {value: 300, unit: mm}
+      volume: {value: 0.03, unit: m**3}
+    expect:
+      warnings: [above_3000_psi]
+      results:
+        in_scope: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        inspection_exempt: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        pressure_ratio: {value: 300, unit: "1", rel_tol: 1.0e-6}
+        dimension_ratio: {value: 1.973684, unit: "1", rel_tol: 1.0e-6}
+        exemption_pressure_limit: {value: 4.1, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1009-B1
+    title: Exactly 100 kPa
+    kind: boundary
+    source: >-
+      Not exceeding 100 kPa means 100 kPa itself is still outside the scope.
+    inputs:
+      design_pressure: {value: 0.1, unit: MPa}
+      inside_dimension: {value: 500, unit: mm}
+    expect:
+      warnings: [outside_scope]
+      results:
+        in_scope: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        pressure_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        dimension_ratio: {value: 3.289474, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1009-R1
+    title: Zero pressure
+    kind: reject
+    source: >-
+      A design pressure is needed.
+    inputs:
+      design_pressure: {value: 0, unit: MPa}
+      inside_dimension: {value: 500, unit: mm}
+    expect_error: out_of_scope

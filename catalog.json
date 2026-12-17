@@ -149,7 +149,7 @@
     }
   },
   "counts": {
-    "available": 484,
+    "available": 489,
     "hosted": 46,
     "planned": 0
   },
@@ -23792,7 +23792,7 @@
             "hard_max": 1.1,
             "unit": "1"
           },
-          "symbol_latex": "K_{e}"
+          "symbol_latex": "K_e"
         },
         {
           "name": "ground_elevation",
@@ -23857,7 +23857,7 @@
           "description": "Ground elevation factor used.",
           "unit": "1",
           "symbol": "K_e",
-          "symbol_latex": "K_{e}"
+          "symbol_latex": "K_e"
         }
       ],
       "intermediates": [],
@@ -77823,6 +77823,187 @@
       "featured_case": "V-1004-V1"
     },
     {
+      "id": "mechanical/V-1009",
+      "name": "Scope of ASME VIII-1: pressure, size and volume limits (U-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks the numeric scope limits of ASME VIII-1 U-1: the 100 kPa pressure and 152 mm size exclusions, the water-service exclusion, the 20 MPa caution and the small-vessel exemption from inspection.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Internal or external design pressure (gauge).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "inside_dimension",
+          "description": "Inside diameter, or the largest of width, height and cross-section diagonal.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "service",
+          "description": "General service, or a vessel containing water under pressure.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "general",
+            "water_with_or_without_air_cushion"
+          ],
+          "default": {
+            "value": "general",
+            "reason": "the water exclusion applies only to water service"
+          }
+        },
+        {
+          "name": "design_temperature",
+          "description": "Design temperature (water service).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "degC",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "volume",
+          "description": "Vessel volume (optional, for the small-vessel exemption).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "in_scope",
+          "description": "1 when the numeric limits put the vessel within Division 1, 0 otherwise.",
+          "unit": "1",
+          "symbol": "scope",
+          "symbol_latex": "\\text{scope}"
+        },
+        {
+          "name": "inspection_exempt",
+          "description": "1 when the small-vessel exemption from inspection applies.",
+          "unit": "1",
+          "symbol": "UM",
+          "symbol_latex": "\\text{UM}"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Design pressure over 100 kPa.",
+          "unit": "1",
+          "symbol": "P/P_0",
+          "symbol_latex": "P/P_0"
+        },
+        {
+          "name": "dimension_ratio",
+          "description": "Inside dimension over 152 mm.",
+          "unit": "1",
+          "symbol": "D/D_0",
+          "symbol_latex": "D/D_0"
+        },
+        {
+          "name": "exemption_pressure_limit",
+          "description": "Pressure limit of the small-vessel exemption for this volume.",
+          "unit": "MPa",
+          "symbol": "P_UM",
+          "symbol_latex": "P_{UM}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "in scope when P > 100 kPa and D > 152 mm (and, for water, P > 2 MPa or T > 99 °C)",
+          "latex": "P > 100\\ \\text{kPa}\\ \\text{and}\\ D > 152\\ \\text{mm}\\quad \\left(\\text{water: } P > 2\\ \\text{MPa or } T > 99\\,^{\\circ}\\text{C}\\right)"
+        },
+        {
+          "text": "inspection exemption: V ≤ 0.14 m³ and P ≤ 1.7 MPa, V ≤ 0.08 m³ and P ≤ 2.4 MPa, or V ≤ 0.04 m³ and P ≤ 4.1 MPa",
+          "latex": "V \\le 0.14\\ \\text{m}^3,\\ P \\le 1.7\\ \\text{MPa};\\quad V \\le 0.08\\ \\text{m}^3,\\ P \\le 2.4\\ \\text{MPa};\\quad V \\le 0.04\\ \\text{m}^3,\\ P \\le 4.1\\ \\text{MPa}"
+        }
+      ],
+      "assumptions": [
+        "The vessel is not one of the service-based exclusions of U-1(c)(2)."
+      ],
+      "limitations": [
+        "Only the numeric limits are checked; local law may require registration or Code construction for vessels outside the Code scope.",
+        "A vessel outside the scope may still be built and stamped to the Code if it meets all its rules."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII, Division 1, U-1: scope",
+          "license_status": "method_cited",
+          "note": "Outside the scope (U-1(c)(2)), among others: vessels with an internal or external pressure not exceeding 100 kPa (15 psi); vessels with an inside diameter, width, height or cross-section diagonal not exceeding 152 mm (6 in), whatever the length; vessels containing water under pressure, air cushion included, with design pressure not above 2 MPa (300 psi) and design temperature not above 99 °C (210 °F). Above 20 MPa (3000 psi) additions to the rules may be needed (U-1(d)). Small vessels may be exempt from inspection by an Authorized Inspector (U-1(j)): at most 0.14 m³ (5 ft³) and 1.7 MPa (250 psi), 0.08 m³ (3 ft³) and 2.4 MPa (350 psi), or 0.04 m³ (1.5 ft³) and 4.1 MPa (600 psi). The code text was not read; the limits are restated from memory, and the other exclusions (fired heaters, piping components, rotating machinery casings, hot water storage tanks, vessels for human occupancy) are judged by service, not numbers. Jurisdictions may regulate vessels the Code leaves out."
+        }
+      ],
+      "related": [
+        "mechanical/V-1004",
+        "mechanical/V-1313",
+        "mechanical/V-1011"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-1009.yaml"
+      },
+      "name_zh": "是否属于 ASME VIII-1 管辖范围的判定（压力、容积、直径限值）",
+      "keywords": [
+        "ASME VIII-1 scope",
+        "U-1",
+        "15 psi",
+        "6 inch diameter",
+        "UM stamp",
+        "管辖范围",
+        "是否属于压力容器",
+        "规范适用范围"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1009-asme-scope-limits",
+      "guidance": "Use this at the start of a job to see whether a small or low-pressure vessel is inside the scope of ASME VIII-1: it checks the 15 psi and 6 inch exclusions, the water-service exclusion, and the small-vessel exemption from inspection.",
+      "updated": "2026-12-17T13:04:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-1009-V1"
+    },
+    {
       "id": "mechanical/V-1010",
       "name": "Corrosion allowance from corrosion rate and design life",
       "version": "1.0.0",
@@ -79967,7 +80148,7 @@
       "group": "vessel-basics",
       "slug": "v-1020-cold-forming-strain",
       "guidance": "Use this when rolling a thick shell course, pressing a head or bending pipe cold: it gives the extreme fibre elongation by the ASME VIII-1 formulas and compares it with the strain above which heat treatment after forming has to be considered.",
-      "updated": "2026-12-17T12:53:44+00:00",
+      "updated": "2026-12-17T12:59:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -80276,6 +80457,275 @@
       "featured_case": "V-1102-V1"
     },
     {
+      "id": "mechanical/V-1103",
+      "name": "Allowable stress on the ASME VIII-2 basis (tensile over 2.4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Allowable stress for ASME VIII-2 construction from the criteria of Section II-D Appendix 10: tensile strength over 2.4, yield over 1.5 at room and design temperature, and the creep and rupture criteria, with the governing one named.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "tensile_strength",
+          "description": "Specified minimum tensile strength at room temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_T",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{T}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield strength at room temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{y}"
+        },
+        {
+          "name": "yield_at_temperature",
+          "description": "Yield strength at temperature, S_y·R_y (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_y R_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_y R_y"
+        },
+        {
+          "name": "material_class",
+          "description": "General material, or austenitic stainless steel or nickel alloy.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "general",
+            "austenitic_or_nickel"
+          ]
+        },
+        {
+          "name": "yield_basis",
+          "description": "Fraction of the yield strength at temperature: two thirds, or 0.9 (austenitic steels and nickel alloys).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "two_thirds",
+            "nine_tenths"
+          ],
+          "default": {
+            "value": "two_thirds",
+            "reason": "the two-thirds basis suits every part, including flanges"
+          }
+        },
+        {
+          "name": "creep_rate_stress",
+          "description": "Average stress for a creep rate of 0.01 % per 1000 h (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_c"
+        },
+        {
+          "name": "average_rupture_stress",
+          "description": "Average stress to cause rupture in 100 000 h (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_Ravg",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{Ravg}"
+        },
+        {
+          "name": "minimum_rupture_stress",
+          "description": "Minimum stress to cause rupture in 100 000 h (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_Rmin",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{Rmin}"
+        },
+        {
+          "name": "rupture_factor",
+          "description": "Factor on the average rupture stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_avg",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.67,
+            "reason": "F_avg = 0.67 at 815 °C and below",
+            "unit": "1"
+          },
+          "symbol_latex": "F_{avg}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress, the lowest criterion.",
+          "unit": "MPa",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "ratio_to_tensile",
+          "description": "Allowable stress over the tensile strength.",
+          "unit": "1",
+          "symbol": "S/S_T",
+          "symbol_latex": "S/S_T"
+        },
+        {
+          "name": "division_1_room_value",
+          "description": "Division 1 room-temperature value, for comparison.",
+          "unit": "MPa",
+          "symbol": "S_D1",
+          "symbol_latex": "S_{D1}"
+        },
+        {
+          "name": "hot_yield_criterion",
+          "description": "Yield at temperature over 1.5, or 0.9 times it.",
+          "unit": "MPa",
+          "symbol": "S_4",
+          "symbol_latex": "S_{4}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "tensile_criterion",
+          "description": "S_T/2.4.",
+          "unit": "MPa",
+          "symbol": "S_1",
+          "symbol_latex": "S_{1}"
+        },
+        {
+          "name": "yield_criterion",
+          "description": "S_y/1.5.",
+          "unit": "MPa",
+          "symbol": "S_2",
+          "symbol_latex": "S_{2}"
+        },
+        {
+          "name": "creep_rate_criterion",
+          "description": "Creep-rate stress.",
+          "unit": "MPa",
+          "symbol": "S_5",
+          "symbol_latex": "S_{5}"
+        },
+        {
+          "name": "average_rupture_criterion",
+          "description": "F_avg times average rupture stress.",
+          "unit": "MPa",
+          "symbol": "S_6",
+          "symbol_latex": "S_{6}"
+        },
+        {
+          "name": "minimum_rupture_criterion",
+          "description": "0.8 times minimum rupture stress.",
+          "unit": "MPa",
+          "symbol": "S_7",
+          "symbol_latex": "S_{7}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "S = min(S_T/2.4, S_y/1.5, S_y·R_y/1.5 or 0.9·S_y·R_y, S_c, F_avg·S_Ravg, 0.8·S_Rmin)",
+          "latex": "S = \\min\\left(\\frac{S_T}{2.4},\\ \\frac{S_y}{1.5},\\ \\frac{S_y R_y}{1.5}\\ \\text{or}\\ 0.9\\,S_y R_y,\\ S_c,\\ F_{avg}\\,S_{Ravg},\\ 0.8\\,S_{Rmin}\\right)"
+        }
+      ],
+      "assumptions": [
+        "The strength at temperature comes from the material's trend curve."
+      ],
+      "limitations": [
+        "Bolting and the Class 1 basis of recent editions (tensile over 3.0) follow other tables.",
+        "Published table values are rounded and govern in design."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section II, Part D, Mandatory Appendix 10: basis for establishing maximum allowable stress values for Tables 5A and 5B (Section VIII, Division 2)",
+          "license_status": "method_cited",
+          "note": "For wrought or cast materials other than bolting the allowable stress is the lowest of: S_T/2.4; S_y/1.5; R_y·S_y/1.5 at temperature, or for austenitic stainless steels and nickel alloys 0.9·S_y·R_y but not above S_y/1.5; and in the creep range 100 % of the average stress for a creep rate of 0.01 % per 1000 h, F_avg times the average stress for rupture in 100 000 h (F_avg = 0.67 up to 815 °C) and 80 % of the minimum stress for rupture in 100 000 h. The appendix was not read; the criteria are restated from memory. Division 1 uses 3.5 on tensile strength (V-1102)."
+        }
+      ],
+      "related": [
+        "mechanical/V-1102",
+        "mechanical/V-1111",
+        "mechanical/V-7101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-1103.yaml"
+      },
+      "name_zh": "VIII-2 许用应力（抗拉 2.4）",
+      "keywords": [
+        "Division 2 allowable stress",
+        "tensile over 2.4",
+        "ASME VIII-2",
+        "Table 5A",
+        "yield over 1.5",
+        "VIII-2 许用应力",
+        "抗拉 2.4",
+        "许用应力准则"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1103-division-2-allowable-stress",
+      "guidance": "Use this to see how an ASME VIII-2 allowable stress is derived and how much it gains over Division 1: it applies tensile over 2.4, yield over 1.5 and the creep and rupture criteria, and names the one that governs.",
+      "updated": "2026-12-17T13:04:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-1103-V1"
+    },
+    {
       "id": "mechanical/V-1111",
       "name": "Allowable stress from GB/T 150.1 safety factors",
       "version": "1.0.0",
@@ -80488,7 +80938,7 @@
       "group": "vessel-basics",
       "slug": "v-1111-gb-allowable-stress",
       "guidance": "Use this to see how a GB/T 150 allowable stress is derived, or to estimate one for a material outside the tables: it applies tensile over 2.7, yield over 1.5 and the rupture and creep criteria of GB/T 150.1 Table 1, and names the one that governs.",
-      "updated": "2026-12-17T12:53:44+00:00",
+      "updated": "2026-12-17T12:59:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -93941,6 +94391,339 @@
       "featured_case": "V-6503-V1"
     },
     {
+      "id": "mechanical/V-6504",
+      "name": "Tray support beam and support ring",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bending stress, deflection and end reaction of a tray support beam spanning a column, and the bending stress in the tray support ring taken as a cantilever strip under the tray edge load.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_load",
+          "description": "Design load on the tray area (tray, liquid, maintenance load).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Pa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "beam_span",
+          "description": "Span of the beam between its supports.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "tributary_width",
+          "description": "Width of tray carried by the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "beam_mass_per_length",
+          "description": "Mass of the beam per length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_b",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "beam weight neglected; enter it for heavy beams",
+            "unit": "kg/m"
+          },
+          "symbol_latex": "m_b"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Elastic section modulus of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z",
+          "unit": "cm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "moment_of_inertia",
+          "description": "Second moment of area of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress at design temperature (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "deflection_limit",
+          "description": "Allowed beam deflection (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_lim",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{lim}"
+        },
+        {
+          "name": "ring_thickness",
+          "description": "Support ring thickness, corroded (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "ring_load_arm",
+          "description": "Distance from the shell wall to where the tray bears on the ring (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "supported_width",
+          "description": "Width of tray whose load goes to each unit length of ring (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_r",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b_r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "beam_stress",
+          "description": "Bending stress in the beam.",
+          "unit": "MPa",
+          "symbol": "σ_b",
+          "symbol_latex": "\\sigma_b"
+        },
+        {
+          "name": "beam_deflection",
+          "description": "Midspan deflection of the beam.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "beam_stress_ratio",
+          "description": "Beam stress over the allowable stress.",
+          "unit": "1",
+          "symbol": "σ_b/S",
+          "symbol_latex": "\\sigma_b/S"
+        },
+        {
+          "name": "span_to_deflection",
+          "description": "Span over deflection.",
+          "unit": "1",
+          "symbol": "L/δ",
+          "symbol_latex": "L/\\delta"
+        },
+        {
+          "name": "beam_reaction",
+          "description": "Reaction at each end of the beam.",
+          "unit": "kN",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "beam_moment",
+          "description": "Midspan bending moment.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "beam_line_load",
+          "description": "Load per length of beam.",
+          "unit": "N/m",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "ring_stress",
+          "description": "Bending stress in the support ring.",
+          "unit": "MPa",
+          "symbol": "σ_r",
+          "symbol_latex": "\\sigma_r"
+        },
+        {
+          "name": "ring_stress_ratio",
+          "description": "Ring stress over 1.5 times the allowable stress.",
+          "unit": "1",
+          "symbol": "σ_r/1.5S",
+          "symbol_latex": "\\sigma_r/1.5S"
+        },
+        {
+          "name": "ring_edge_load",
+          "description": "Tray load per length of ring.",
+          "unit": "N/mm",
+          "symbol": "q",
+          "symbol_latex": "q"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "w = p·b + m_b·g",
+          "latex": "w = p\\,b + m_b\\,g"
+        },
+        {
+          "text": "M = w·L²/8, σ_b = M/Z, R = w·L/2",
+          "latex": "M = \\frac{w L^2}{8},\\qquad \\sigma_b = \\frac{M}{Z},\\qquad R = \\frac{w L}{2}"
+        },
+        {
+          "text": "δ = 5·w·L⁴/(384·E·I)",
+          "latex": "\\delta = \\frac{5\\,w L^4}{384\\,E I}"
+        },
+        {
+          "text": "q = p·b_r, σ_r = 6·q·a/t_r²",
+          "latex": "q = p\\,b_r,\\qquad \\sigma_r = \\frac{6\\,q\\,a}{t_r^2}"
+        }
+      ],
+      "assumptions": [
+        "The beam is simply supported and laterally restrained by the tray panels.",
+        "The ring acts as a cantilever from the shell; its bending is local, so 1.5 times the allowable stress is used as the limit."
+      ],
+      "limitations": [
+        "Clip, bolt and weld checks at the beam ends and the local shell stress under the ring are not covered.",
+        "Uplift from process upsets needs its own load case."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Simply supported beam under uniform load and a cantilever strip under an edge load (beam theory, as applied to tray supports in Moss, Pressure Vessel Design Manual)",
+          "license_status": "public_domain_theory",
+          "note": "A tray support beam spans the column as a simply supported beam carrying the tray load over its tributary width plus its own weight: M = w·L²/8, δ = 5·w·L⁴/(384·E·I). The support ring is taken as a cantilever strip of unit circumferential length loaded by the tray edge reaction at its bearing point, M = q·a and σ = 6·q·a/t², which ignores the hoop stiffness of the ring and is on the safe side. Moss was not read; tray makers set their own design loads and deflection limits (commonly a few millimetres, or about span/900), so both are inputs."
+        }
+      ],
+      "related": [
+        "mechanical/V-6502",
+        "mechanical/V-1017",
+        "mechanical/V-2311"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-6504.yaml"
+      },
+      "name_zh": "塔盘支承圈与支承梁",
+      "keywords": [
+        "tray support ring",
+        "tray support beam",
+        "column internals",
+        "beam deflection",
+        "tray load",
+        "塔盘支承圈",
+        "塔盘支承梁",
+        "塔内件"
+      ],
+      "group": "vessel-supports",
+      "slug": "v-6504-tray-support-beam",
+      "guidance": "Use this for the internals of a tray column: it checks a tray support beam for bending stress and deflection under the tray, liquid and maintenance load, gives the end reaction for the clips, and checks the support ring as a cantilever.",
+      "updated": "2026-12-17T13:04:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-6504-V1"
+    },
+    {
       "id": "mechanical/V-6603",
       "name": "Bending stress in a vessel lifted horizontally at two points",
       "version": "1.0.0",
@@ -94847,6 +95630,243 @@
       "featured_case": "V-7013-V1"
     },
     {
+      "id": "mechanical/V-7014",
+      "name": "Stress magnification from weld misalignment (offset and peaking)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Stress magnification factor at a butt weld from offset of the plate mid-planes and from angular misalignment (peaking), including the straightening effect of the membrane stress, for fatigue and fitness-for-service assessments.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "thickness",
+          "description": "Plate thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "offset",
+          "description": "Offset between the mid-planes of the two plates.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "angular_misalignment",
+          "description": "Total angular change at the joint (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "half_span",
+          "description": "Distance from the joint to the point where the plate is held (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "end_restraint",
+          "description": "Ends fixed or pinned against rotation.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "fixed",
+            "pinned"
+          ],
+          "default": {
+            "value": "pinned",
+            "reason": "pinned ends give the larger factor"
+          }
+        },
+        {
+          "name": "membrane_stress",
+          "description": "Membrane stress across the weld (optional; without it no straightening is counted).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{m}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "carbon and low-alloy steel near room temperature",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "magnification_factor",
+          "description": "Stress magnification factor.",
+          "unit": "1",
+          "symbol": "K_m",
+          "symbol_latex": "K_m"
+        },
+        {
+          "name": "local_stress",
+          "description": "Membrane plus secondary bending stress at the weld.",
+          "unit": "MPa",
+          "symbol": "σ_loc",
+          "symbol_latex": "\\sigma_{loc}"
+        },
+        {
+          "name": "offset_term",
+          "description": "Bending over membrane from the offset.",
+          "unit": "1",
+          "symbol": "K_e",
+          "symbol_latex": "K_e"
+        },
+        {
+          "name": "angular_term",
+          "description": "Bending over membrane from the angular misalignment.",
+          "unit": "1",
+          "symbol": "K_α",
+          "symbol_latex": "K_\\alpha"
+        },
+        {
+          "name": "peaking_height",
+          "description": "Height of the peak at the joint.",
+          "unit": "mm",
+          "symbol": "y",
+          "symbol_latex": "y"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "straightening_parameter",
+          "description": "Straightening parameter.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "K_e = 3·e/t",
+          "latex": "K_e = \\frac{3 e}{t}"
+        },
+        {
+          "text": "y = l·α/2, β = (2·l/t)·√(3·σ_m/E)",
+          "latex": "y = \\frac{l\\,\\alpha}{2},\\qquad \\beta = \\frac{2 l}{t}\\sqrt{\\frac{3\\,\\sigma_m}{E}}"
+        },
+        {
+          "text": "K_α = 3·(y/t)·tanh(β/2)/(β/2) (fixed), 6·(y/t)·tanh(β)/β (pinned)",
+          "latex": "K_\\alpha = \\frac{3 y}{t}\\,\\frac{\\tanh(\\beta/2)}{\\beta/2}\\ \\text{(fixed)},\\qquad K_\\alpha = \\frac{6 y}{t}\\,\\frac{\\tanh\\beta}{\\beta}\\ \\text{(pinned)}"
+        },
+        {
+          "text": "K_m = 1 + K_e + K_α",
+          "latex": "K_m = 1 + K_e + K_\\alpha"
+        }
+      ],
+      "assumptions": [
+        "Both plates have the same thickness and the load is membrane tension across the weld.",
+        "The offset joint is free to rotate; restraint lowers the factor."
+      ],
+      "limitations": [
+        "Fabrication tolerances for offset and peaking are set by the construction code (UW-33, GB/T 150.4, EN 13445-4); this calculation gives their effect on stress, not the limits.",
+        "Joints between unequal thicknesses and the code-specific formulas for cylinders and spheres are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Secondary bending at misaligned butt joints (beam theory; formulas as used in BS 7910 Annex D, PD 5500 Annex C and EN 13445-3 clause 18)",
+          "license_status": "public_domain_theory",
+          "note": "An offset e between the mid-planes of two plates of equal thickness t makes the membrane force eccentric: with the joint free to rotate the bending stress is 3·e/t times the membrane stress, so K_m = 1 + 3·e/t. Angular misalignment of height y at the joint (y = l·α/2 for an angle α over a half span l) gives K_m = 1 + 3·(y/t)·tanh(β/2)/(β/2) with fixed ends and 1 + 6·(y/t)·tanh(β)/β with pinned ends, β = (2·l/t)·√(3·σ_m/E) accounting for the straightening under tension. The two bending terms add. The offset term follows from statics; the angular expressions are restated from memory of BS 7910 and none of the three documents was read. Their own detailed rules (different thicknesses, cylinders, ovality) are not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/V-7012",
+        "mechanical/V-2013",
+        "mechanical/V-7101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-7014.yaml"
+      },
+      "name_zh": "错边与角变形引起的应力集中系数",
+      "keywords": [
+        "misalignment",
+        "offset",
+        "peaking",
+        "angular distortion",
+        "stress magnification factor",
+        "错边",
+        "棱角度",
+        "应力集中系数"
+      ],
+      "group": "vessel-stress",
+      "slug": "v-7014-misalignment-stress-factor",
+      "guidance": "Use this when a butt weld has offset or peaking and you need its effect on stress for a fatigue or fitness-for-service assessment: it gives the stress magnification factor from the offset and from the angular misalignment.",
+      "updated": "2026-12-17T13:04:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-7014-V1"
+    },
+    {
       "id": "mechanical/V-7015",
       "name": "Thermal shock stress from a sudden temperature change",
       "version": "1.0.0",
@@ -95494,7 +96514,7 @@
       "group": "vessel-stress",
       "slug": "v-7101-stress-category-limits",
       "guidance": "Use this after a finite element stress linearization to check the results against the ASME VIII-2 elastic analysis limits: general membrane against S, local membrane and membrane plus bending against 1.5 S, and the primary plus secondary range against 3 S.",
-      "updated": "2026-12-17T12:53:44+00:00",
+      "updated": "2026-12-17T12:59:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -95892,6 +96912,152 @@
         }
       ],
       "featured_case": "V-7103-V1"
+    },
+    {
+      "id": "mechanical/V-7104",
+      "name": "Triaxial stress limit for local failure (ASME VIII-2 5.3.2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Elastic-analysis check against local failure: the sum of the three primary principal stresses compared with four times the allowable stress.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "principal_stress_1",
+          "description": "Principal stress 1 of the linearized primary stress (P_L + P_b), tension positive.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_1",
+          "unit": "MPa",
+          "symbol_latex": "\\sigma_{1}"
+        },
+        {
+          "name": "principal_stress_2",
+          "description": "Principal stress 2 of the linearized primary stress (P_L + P_b), tension positive.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_2",
+          "unit": "MPa",
+          "symbol_latex": "\\sigma_{2}"
+        },
+        {
+          "name": "principal_stress_3",
+          "description": "Principal stress 3 of the linearized primary stress (P_L + P_b), tension positive.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_3",
+          "unit": "MPa",
+          "symbol_latex": "\\sigma_{3}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress S at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "triaxial_ratio",
+          "description": "Sum of principal stresses over 4·S.",
+          "unit": "1",
+          "symbol": "η_3",
+          "symbol_latex": "\\eta_3"
+        },
+        {
+          "name": "principal_sum",
+          "description": "Sum of the three principal stresses.",
+          "unit": "MPa",
+          "symbol": "Σσ",
+          "symbol_latex": "\\Sigma\\sigma"
+        },
+        {
+          "name": "triaxial_limit",
+          "description": "Limit 4·S.",
+          "unit": "MPa",
+          "symbol": "4S",
+          "symbol_latex": "4S"
+        },
+        {
+          "name": "mean_stress",
+          "description": "Mean (hydrostatic) stress.",
+          "unit": "MPa",
+          "symbol": "σ_m",
+          "symbol_latex": "\\sigma_{m}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "σ_1 + σ_2 + σ_3 ≤ 4·S",
+          "latex": "\\sigma_1 + \\sigma_2 + \\sigma_3 \\le 4\\,S"
+        }
+      ],
+      "assumptions": [
+        "The principal stresses are those of the linearized primary local membrane plus bending stress."
+      ],
+      "limitations": [
+        "The elastic-plastic route (strain limit damage) is not covered.",
+        "Plastic collapse (V-7101), buckling and fatigue are separate checks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII, Division 2, Part 5, 5.3.2: protection against local failure, elastic analysis",
+          "license_status": "method_cited",
+          "note": "The algebraic sum of the three linearized primary principal stresses (local membrane plus bending) at each point is limited to four times the allowable stress: σ_1 + σ_2 + σ_3 ≤ 4·S. The code text was not read; the limit is restated from memory. It guards against ductile fracture under high hydrostatic tension; compressive principal stresses reduce the sum."
+        }
+      ],
+      "related": [
+        "mechanical/V-7101",
+        "mechanical/V-7103",
+        "mechanical/V-7102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-7104.yaml"
+      },
+      "name_zh": "局部失效的三轴应力限值",
+      "keywords": [
+        "local failure",
+        "triaxial stress",
+        "sum of principal stresses",
+        "4S limit",
+        "design by analysis",
+        "三轴应力",
+        "局部失效",
+        "主应力之和"
+      ],
+      "group": "vessel-stress",
+      "slug": "v-7104-triaxial-stress-limit",
+      "guidance": "Use this in an ASME VIII-2 elastic design-by-analysis check for protection against local failure: it adds the three primary principal stresses at a point and compares the sum with four times the allowable stress.",
+      "updated": "2026-12-17T13:04:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-7104-V1"
     },
     {
       "id": "mechanical/V-7109",
@@ -110950,7 +112116,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9407-air-cooler-recirculation",
       "guidance": "Use this for an air cooler that must not freeze or wax up in winter: it gives the share of warm exhaust air to recirculate for a chosen bundle inlet temperature, and the tube wall temperature at the cold end against the pour or freezing point.",
-      "updated": "2026-12-17T12:53:44+00:00",
+      "updated": "2026-12-17T12:59:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -114303,7 +115469,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9608-electric-heater-load",
       "guidance": "Use this when sizing an electric immersion or circulation heater: it gives the surface load of the elements, the heated length needed to stay within the load the maker allows for your fluid, and the sheath temperature from the film coefficient.",
-      "updated": "2026-12-17T12:53:44+00:00",
+      "updated": "2026-12-17T12:59:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
