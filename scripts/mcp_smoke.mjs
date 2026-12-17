@@ -128,8 +128,8 @@ check(ping.data.limits?.calculations_per_address_per_day > 0, "ping states the l
 
 const listed = (await rpc("tools/list", {})).tools;
 check(
-	listed.every((t) => typeof t.annotations?.readOnlyHint === "boolean" && Boolean(t.title)),
-	"every tool has a title and says whether it only reads",
+	listed.every((t) => typeof t.annotations?.readOnlyHint === "boolean" && Boolean(t.title) && t.annotations.title === t.title),
+	"every tool has a title (also in its annotations) and says whether it only reads",
 	listed.map((t) => [t.name, t.annotations]),
 );
 

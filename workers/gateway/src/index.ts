@@ -104,7 +104,7 @@ function createServer(env: GatewayEnv, request: Request, ctx: ExecutionContext) 
 		"search_calculations",
 		{
 			title: "Search calculations",
-			annotations: READ_ONLY,
+			annotations: { title: "Search calculations", ...READ_ONLY },
 			description:
 				"Find engineering calculations by keywords, a plain question, a standard or an id, in English or Chinese, " +
 				"for example 'bolt preload torque', 'how much torque for an M16 bolt', 'ASME B31.3 wall thickness' or " +
@@ -147,7 +147,7 @@ function createServer(env: GatewayEnv, request: Request, ctx: ExecutionContext) 
 		"describe_calculation",
 		{
 			title: "Describe a calculation",
-			annotations: READ_ONLY,
+			annotations: { title: "Describe a calculation", ...READ_ONLY },
 			description:
 				"Get the full contract of one calculation before running it: every input with its unit, allowed range and " +
 				"default (with the reason for the default), outputs, formulas, assumptions, applicability limits and " +
@@ -167,7 +167,7 @@ function createServer(env: GatewayEnv, request: Request, ctx: ExecutionContext) 
 		"run_calculation",
 		{
 			title: "Run a calculation",
-			annotations: READ_ONLY,
+			annotations: { title: "Run a calculation", ...READ_ONLY },
 			description:
 				"Run a calculation and get an auditable result: values with units, intermediate values, formulas, " +
 				"defaults used, warnings, method sources, version and a result_hash. Every dimensioned input MUST carry a " +
@@ -202,7 +202,7 @@ function createServer(env: GatewayEnv, request: Request, ctx: ExecutionContext) 
 		"convert_units",
 		{
 			title: "Convert units",
-			annotations: READ_ONLY,
+			annotations: { title: "Convert units", ...READ_ONLY },
 			description:
 				"Convert a value between two units with a dimension check, for example 50 lbf*ft to N*m or 640 MPa to psi. " +
 				"Incompatible units (for example N to N*m) are refused.",
@@ -220,7 +220,7 @@ function createServer(env: GatewayEnv, request: Request, ctx: ExecutionContext) 
 		"report_issue",
 		{
 			title: "Report a problem",
-			annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+			annotations: { title: "Report a problem", readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
 			description:
 				"Report a problem with CalcBasis to its maintainers: a result that disagrees with a trusted reference, a " +
 				"wrong formula or source, a case that was wrongly accepted or refused, a unit problem, unclear " +
@@ -301,7 +301,7 @@ function createServer(env: GatewayEnv, request: Request, ctx: ExecutionContext) 
 		"ping",
 		{
 			title: "Check the service",
-			annotations: READ_ONLY,
+			annotations: { title: "Check the service", ...READ_ONLY },
 			description:
 				"Check that the CalcBasis gateway and calculation engine are reachable. Returns versions and the limits of the public beta.",
 		},
