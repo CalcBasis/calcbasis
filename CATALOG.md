@@ -30514,7 +30514,7 @@ Related: `mechanical/V-9004`, `mechanical/V-9401`, `mechanical/V-9002`, `mechani
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#242](https://github.com/CalcBasis/calcbasis/pull/242))
 
 ## mechanical/V-9406
 
@@ -30914,7 +30914,7 @@ Related: `mechanical/V-9505`, `mechanical/V-9004`, `mechanical/V-9006`
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#242](https://github.com/CalcBasis/calcbasis/pull/242))
 
 ## mechanical/V-9505
 
