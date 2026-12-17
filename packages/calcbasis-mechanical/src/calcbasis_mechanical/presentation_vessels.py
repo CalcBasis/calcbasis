@@ -667,6 +667,9 @@ VESSEL_SYMBOLS = {
     "h_3": r"h_3",
     "c_1": r"c_1",
     "t_n": r"t_n",
+    "h_c": r"h_c",
+    "ΔP/L": r"\Delta P/L",
+    "c_p": r"c_p",
 }
 
 _PMAX = r"t = t_n - c"
@@ -3183,6 +3186,38 @@ VESSELS = {
             r"\Delta p = \left(K_a + N_r K_f\right)\frac{\rho\,V_{max}^2}{2}",
         ],
     },
+    "mechanical/V-9405": {
+        "group": "exchanger-thermal",
+        "slug": "v-9405-air-cooler-correction",
+        "guidance": (
+            "Use this for an air cooler or finned coil with a few tube rows, to get the mean temperature "
+            "difference from the terminal temperatures for the actual number of rows and passes instead of "
+            "the ideal crossflow of V-9004."
+        ),
+        "formulas_latex": [
+            r"P = \dfrac{\Delta T_{outside}}{T_{h1} - T_{c1}},\quad R = \dfrac{\Delta T_{tube}}{\Delta "
+            r"T_{outside}},\quad K = 1 - e^{-NTU/N}",
+            r"P = \dfrac{1}{R}\left[1 - e^{-K R}\right]\quad \text{(one row)}",
+            r"P = \dfrac{1}{R}\left[1 - e^{-2 K R}\left(1 + R K^2\right)\right]\quad \text{(two rows, one pass)}",
+            r"P = \dfrac{1}{R}\left\{1 - e^{-3 K R}\left[1 + R K^2 (3 - K) + \tfrac{3}{2} R^2 "
+            r"K^4\right]\right\}\quad \text{(three rows, one pass)}",
+            r"P = \dfrac{1}{R}\left\{1 - e^{-4 K R}\left[1 + R K^2 (6 - 4K + K^2) + 4 R^2 K^4 (2 - K) + "
+            r"\tfrac{8}{3} R^3 K^6\right]\right\}\quad \text{(four rows, one pass)}",
+            r"P = \dfrac{1}{R}\left\{1 - \dfrac{1}{K/2 + (1 - K/2)\, e^{2 K R}}\right\}\quad \text{(two rows, "
+            r"two passes)}",
+            r"\xi = K\left[1 - \tfrac{K}{4} - R K \left(1 - \tfrac{K}{2}\right)\right] e^{K R} + \left(1 - "
+            r"\tfrac{K}{2}\right)^2 e^{3 K R},\quad P = \dfrac{1}{R}\left(1 - \dfrac{1}{\xi}\right)\quad "
+            r"\text{(three rows, three passes)}",
+            r"\xi = \dfrac{\tfrac{R}{2} K^3 (4 - K + 2 R K^2) + e^{4 K R} + K\left(1 - \tfrac{K}{2} + "
+            r"\tfrac{K^2}{8}\right)\left(1 - e^{4 K R}\right)}{(1 + R K^2)^2}\quad \text{(four rows, two "
+            r"passes)}",
+            r"\xi = \tfrac{K}{2}\left(1 - \tfrac{K}{2} + \tfrac{K^2}{4}\right) + K\left(1 - "
+            r"\tfrac{K}{2}\right)\left[1 - 2 R K\left(1 - \tfrac{K}{2}\right)\right] e^{2 K R} + \left(1 - "
+            r"\tfrac{K}{2}\right)^3 e^{4 K R}\quad \text{(four rows, four passes)}",
+            r"F = \dfrac{NTU_{cf}}{NTU},\quad NTU_{cf} = \dfrac{\ln\left[(1 - P R)/(1 - P)\right]}{1 - R}\ "
+            r"\left(\dfrac{P}{1 - P}\ \text{for } R = 1\right),\quad \Delta T_m = F\, \Delta T_{lm}",
+        ],
+    },
     "mechanical/V-9406": {
         "group": "exchanger-thermal",
         "slug": "v-9406-air-cooler-fan-power",
@@ -3256,6 +3291,23 @@ VESSELS = {
             r"A = \frac{Q}{U\,F\,\Delta T_{lm}}",
             r"N_e = \left\lceil A/a_p \right\rceil,\qquad N = N_e + 2,\qquad N_c = \frac{N - 1}{2}",
             r"A_i = (N - 2)\,a_p",
+        ],
+    },
+    "mechanical/V-9504": {
+        "group": "exchanger-thermal",
+        "slug": "v-9504-offset-strip-fin",
+        "guidance": (
+            "Use this for a brazed plate-fin exchanger or cold plate with offset strip (serrated) fins to get "
+            "the film coefficient and core pressure gradient from the fin dimensions and the mass velocity."
+        ),
+        "formulas_latex": [
+            r"D_h = \dfrac{4 s h l}{2 (s l + h l + t h) + t s},\quad Re = \dfrac{G D_h}{\mu},\quad \alpha = "
+            r"\dfrac{s}{h},\ \delta = \dfrac{t}{l},\ \gamma = \dfrac{t}{s}",
+            r"j = 0.6522\, Re^{-0.5403} \alpha^{-0.1541} \delta^{0.1499} \gamma^{-0.0678} \left[1 + "
+            r"5.269\times10^{-5}\, Re^{1.340} \alpha^{0.504} \delta^{0.456} \gamma^{-1.055}\right]^{0.1}",
+            r"f = 9.6243\, Re^{-0.7422} \alpha^{-0.1856} \delta^{0.3053} \gamma^{-0.2659} \left[1 + "
+            r"7.669\times10^{-8}\, Re^{4.429} \alpha^{0.920} \delta^{3.767} \gamma^{0.236}\right]^{0.1}",
+            r"h_c = \dfrac{j\, G\, c_p}{Pr^{2/3}},\quad \dfrac{\Delta P}{L} = \dfrac{2 f G^2}{\rho D_h}",
         ],
     },
     "mechanical/V-9505": {

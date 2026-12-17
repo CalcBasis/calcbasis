@@ -1,0 +1,150 @@
+calculation: mechanical/V-9405
+cases:
+  - id: V-9405-P1
+    title: Two rows in two passes at R = 0.5 and NTU = 2
+    kind: published
+    source: >-
+      The documentation of the open-source ht library gives temperature_effectiveness_air_cooler(R1 = 0.5,
+      NTU1 = 2, rows = 2, passes = 2) = 0.7523072855817072. With air from 0 to 75.23072856 degC against a tube
+      stream cooled from 100 degC by 0.5 x 75.23072856 = 37.61536428 K, the relation must return NTU = 2, so F
+      = NTUcf/2 with NTUcf = ln[(1 - 0.37615)/(1 - 0.75231)]/(1 - 0.5) = 1.84766, F = 0.92383.
+    inputs:
+      hot_inlet_temperature: {value: 100, unit: degC}
+      hot_outlet_temperature: {value: 62.38463572, unit: degC}
+      cold_inlet_temperature: {value: 0, unit: degC}
+      cold_outlet_temperature: {value: 75.23072856, unit: degC}
+      tube_side_stream: hot
+      arrangement: two_rows_two_passes_counterflow
+    expect:
+      no_warnings: true
+      results:
+        correction_factor: {value: 0.9237152, unit: "1", rel_tol: 1.0e-6}
+        corrected_temperature_difference: {value: 37.61536, unit: delta_degC, rel_tol: 1.0e-6}
+        counterflow_lmtd: {value: 40.72182, unit: delta_degC, rel_tol: 1.0e-6}
+        temperature_effectiveness: {value: 0.7523073, unit: "1", rel_tol: 1.0e-6}
+        capacity_rate_ratio: {value: 0.5, unit: "1", rel_tol: 1.0e-6}
+        transfer_units: {value: 2, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9405-V1
+    title: One row, process stream 120 to 60 degC, air 30 to 55 degC
+    kind: hand_calculation
+    source: >-
+      P = 25/90 = 0.27778, R = 60/25 = 2.4. One row inverts in closed form: K = -ln(1 - P R)/R = 1.098612/2.4
+      = 0.457755, NTU = -ln(1 - K) = 0.612038. NTUcf = ln(0.333333/0.722222)/(1 - 2.4) = 0.552279. F =
+      0.552279/0.612038 = 0.90236. Counterflow LMTD = (65 - 30)/ln(65/30) = 45.267 K.
+    inputs:
+      hot_inlet_temperature: {value: 120, unit: degC}
+      hot_outlet_temperature: {value: 60, unit: degC}
+      cold_inlet_temperature: {value: 30, unit: degC}
+      cold_outlet_temperature: {value: 55, unit: degC}
+      tube_side_stream: hot
+      arrangement: one_row
+    expect:
+      no_warnings: true
+      results:
+        correction_factor: {value: 0.9023604, unit: "1", rel_tol: 1.0e-6}
+        corrected_temperature_difference: {value: 40.84717, unit: delta_degC, rel_tol: 1.0e-6}
+        counterflow_lmtd: {value: 45.26702, unit: delta_degC, rel_tol: 1.0e-6}
+        temperature_effectiveness: {value: 0.2777778, unit: "1", rel_tol: 1.0e-6}
+        capacity_rate_ratio: {value: 2.4, unit: "1", rel_tol: 1.0e-6}
+        transfer_units: {value: 0.6120376, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9405-V2
+    title: The same duty with four rows in two passes
+    kind: cross_check
+    source: >-
+      Same P and R as V1. The four-row two-pass relation gives P = 0.27778 at NTU = 0.568096 (checked by the
+      cell simulation in the unit tests), so F = 0.552279/0.568096 = 0.97216.
+    inputs:
+      hot_inlet_temperature: {value: 120, unit: degC}
+      hot_outlet_temperature: {value: 60, unit: degC}
+      cold_inlet_temperature: {value: 30, unit: degC}
+      cold_outlet_temperature: {value: 55, unit: degC}
+      tube_side_stream: hot
+      arrangement: four_rows_two_passes_counterflow
+    expect:
+      no_warnings: true
+      results:
+        correction_factor: {value: 0.9721575, unit: "1", rel_tol: 1.0e-6}
+        corrected_temperature_difference: {value: 44.00667, unit: delta_degC, rel_tol: 1.0e-6}
+        counterflow_lmtd: {value: 45.26702, unit: delta_degC, rel_tol: 1.0e-6}
+        temperature_effectiveness: {value: 0.2777778, unit: "1", rel_tol: 1.0e-6}
+        capacity_rate_ratio: {value: 2.4, unit: "1", rel_tol: 1.0e-6}
+        transfer_units: {value: 0.5680957, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9405-V3
+    title: Chilled water coil, three rows in three passes, cold stream in the tubes
+    kind: cross_check
+    source: >-
+      Air 35 to 20 degC outside, water 7 to 12 degC in the tubes: P = 15/28 = 0.535714, R = 5/15 = 0.333333.
+      NTUcf = ln[(1 - 0.178571)/(1 - 0.535714)]/(1 - 0.333333) = 0.855797.
+    inputs:
+      hot_inlet_temperature: {value: 35, unit: degC}
+      hot_outlet_temperature: {value: 20, unit: degC}
+      cold_inlet_temperature: {value: 7, unit: degC}
+      cold_outlet_temperature: {value: 12, unit: degC}
+      tube_side_stream: cold
+      arrangement: three_rows_three_passes_counterflow
+    expect:
+      no_warnings: true
+      results:
+        correction_factor: {value: 0.9954788, unit: "1", rel_tol: 1.0e-6}
+        corrected_temperature_difference: {value: 17.44786, unit: delta_degC, rel_tol: 1.0e-6}
+        counterflow_lmtd: {value: 17.52711, unit: delta_degC, rel_tol: 1.0e-6}
+        temperature_effectiveness: {value: 0.5357143, unit: "1", rel_tol: 1.0e-6}
+        capacity_rate_ratio: {value: 0.3333333, unit: "1", rel_tol: 1.0e-6}
+        transfer_units: {value: 0.8597042, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9405-B1
+    title: Condensing steam in the tubes
+    kind: boundary
+    source: >-
+      The tube stream stays at 100 degC, so R = 0 and every arrangement has F = 1; P = 40/80 = 0.5, NTU =
+      -ln(0.5) = 0.693147, LMTD = (80 - 40)/ln 2 = 57.708 K.
+    inputs:
+      hot_inlet_temperature: {value: 100, unit: degC}
+      hot_outlet_temperature: {value: 100, unit: degC}
+      cold_inlet_temperature: {value: 20, unit: degC}
+      cold_outlet_temperature: {value: 60, unit: degC}
+      tube_side_stream: hot
+      arrangement: four_rows_one_pass
+    expect:
+      no_warnings: true
+      results:
+        correction_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        corrected_temperature_difference: {value: 57.7078, unit: delta_degC, rel_tol: 1.0e-6}
+        counterflow_lmtd: {value: 57.7078, unit: delta_degC, rel_tol: 1.0e-6}
+        temperature_effectiveness: {value: 0.5, unit: "1", rel_tol: 1.0e-6}
+        capacity_rate_ratio: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        transfer_units: {value: 0.6931472, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9405-B2
+    title: Air leaving far above the process outlet, four rows in one pass
+    kind: boundary
+    source: >-
+      125 to 45 degC against air from 25 to 95 degC: P = 0.7, R = 1.142857. F is about 0.53, in the steep
+      range, so the result carries a note.
+    inputs:
+      hot_inlet_temperature: {value: 125, unit: degC}
+      hot_outlet_temperature: {value: 45, unit: degC}
+      cold_inlet_temperature: {value: 25, unit: degC}
+      cold_outlet_temperature: {value: 95, unit: degC}
+      tube_side_stream: hot
+      arrangement: four_rows_one_pass
+    expect:
+      warnings: [low_correction_factor]
+      results:
+        correction_factor: {value: 0.5301743, unit: "1", rel_tol: 1.0e-6}
+        corrected_temperature_difference: {value: 13.07571, unit: delta_degC, rel_tol: 1.0e-6}
+        counterflow_lmtd: {value: 24.66303, unit: delta_degC, rel_tol: 1.0e-6}
+        temperature_effectiveness: {value: 0.7, unit: "1", rel_tol: 1.0e-6}
+        capacity_rate_ratio: {value: 1.142857, unit: "1", rel_tol: 1.0e-6}
+        transfer_units: {value: 5.353438, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9405-R1
+    title: Temperatures one row cannot reach
+    kind: reject
+    source: >-
+      P = 65/80 = 0.8125, R = 0.923. With one row P cannot exceed (1 - e^-R)/R = 0.653.
+    inputs:
+      hot_inlet_temperature: {value: 100, unit: degC}
+      hot_outlet_temperature: {value: 40, unit: degC}
+      cold_inlet_temperature: {value: 20, unit: degC}
+      cold_outlet_temperature: {value: 85, unit: degC}
+      tube_side_stream: hot
+      arrangement: one_row
+    expect_error: out_of_scope
