@@ -458,7 +458,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 220},
     ],
     "mechanical/V-1018": [
-        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 221},
     ],
     "mechanical/V-2014": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 214},
@@ -533,7 +533,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 216},
     ],
     "mechanical/V-9401": [
-        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 221},
     ],
     "mechanical/V-9403": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 219},
@@ -548,7 +548,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 218},
     ],
     "mechanical/V-9503": [
-        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 221},
     ],
     "mechanical/V-9603": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 220},
@@ -557,10 +557,10 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 220},
     ],
     "mechanical/V-9606": [
-        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 221},
     ],
     "mechanical/V-9607": [
-        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 221},
     ],
     "mechanical/W-01": [
         {"version": "1.0.0", "date": "2026-12-14", "kind": "added", "summary": "First release.", "pr": 6},
