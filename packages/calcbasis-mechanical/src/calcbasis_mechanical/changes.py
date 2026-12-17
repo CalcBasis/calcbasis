@@ -1122,6 +1122,27 @@ CATALOG_CHANGES = {
     "mechanical/G-3205": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 200},
     ],
+    "mechanical/L-1005": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 210},
+    ],
+    "mechanical/L-1006": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 210},
+    ],
+    "mechanical/L-2006": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 210},
+    ],
+    "mechanical/L-2007": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 210},
+    ],
+    "mechanical/L-3005": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 210},
+    ],
+    "mechanical/L-4003": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 210},
+    ],
+    "mechanical/L-4005": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 210},
+    ],
     "mechanical/P-101": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 47},
         {

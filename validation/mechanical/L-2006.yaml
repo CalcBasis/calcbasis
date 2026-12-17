@@ -1,0 +1,108 @@
+calculation: mechanical/L-2006
+cases:
+  - id: L-2006-V1
+    title: ASCE 7-22, Exposure B at 15 ft
+    kind: published
+    source: >-
+      K_z = 0.57 for Exposure B at 0 to 15 ft in Table 26.10-1 of ASCE 7-22, as shown in a public ICC seminar
+      handout on the 2024 IBC and ASCE 7-22. By hand 2.41 x (15/3280)^(2/7.5) = 0.573.
+    inputs:
+      edition: asce_7_22
+      exposure: B
+      height: {value: 15, unit: ft}
+    expect:
+      warnings: [envelope_procedure_minimum]
+      results:
+        exposure_coefficient: {value: 0.57, unit: "1", abs_tol: 0.006}
+  - id: L-2006-V2
+    title: ASCE 7-22, Exposure C at 15 ft
+    kind: published
+    source: "Same table: K_z = 0.85 for Exposure C at 0 to 15 ft. By hand 2.41 x (15/2460)^(2/9.8) = 0.851."
+    inputs:
+      edition: asce_7_22
+      exposure: C
+      height: {value: 15, unit: ft}
+    expect:
+      no_warnings: true
+      results:
+        exposure_coefficient: {value: 0.85, unit: "1", abs_tol: 0.006}
+  - id: L-2006-V3
+    title: ASCE 7-22, Exposure D at 15 ft
+    kind: published
+    source: "Same table: K_z = 1.03 for Exposure D at 0 to 15 ft. By hand 2.41 x (15/1935)^(2/11.5) = 1.035."
+    inputs:
+      edition: asce_7_22
+      exposure: D
+      height: {value: 15, unit: ft}
+    expect:
+      results:
+        exposure_coefficient: {value: 1.03, unit: "1", abs_tol: 0.006}
+  - id: L-2006-V4
+    title: ASCE 7-22, Exposure C at the 33 ft reference height
+    kind: hand_calculation
+    source: >-
+      The basic wind speed is defined at 33 ft in Exposure C, so K_z is 1.00 there. ASCE 7-22:
+      2.41 x (33/2460)^(2/9.8) = 0.99975.
+    inputs:
+      edition: asce_7_22
+      exposure: C
+      height: {value: 33, unit: ft}
+    expect:
+      results:
+        exposure_coefficient: {value: 0.99975, unit: "1", rel_tol: 1.0e-4}
+  - id: L-2006-V5
+    title: ASCE 7-16, Exposure B at 100 ft
+    kind: hand_calculation
+    source: "ASCE 7-16 Exposure B at 100 ft: 2.01 x (100/1200)^(2/7) = 0.98823 (0.99 in the table)."
+    inputs:
+      edition: asce_7_16
+      exposure: B
+      height: {value: 100, unit: ft}
+    expect:
+      no_warnings: true
+      results:
+        exposure_coefficient: {value: 0.98823, unit: "1", rel_tol: 1.0e-4}
+  - id: L-2006-V6
+    title: ASCE 7-22, Exposure B at 100 ft in metres
+    kind: hand_calculation
+    source: "30.48 m = 100 ft. 2.41 x (100/3280)^(2/7.5) = 0.95013, lower than the 0.988 of ASCE 7-16."
+    inputs:
+      edition: asce_7_22
+      exposure: B
+      height: {value: 30.48, unit: m}
+    expect:
+      results:
+        exposure_coefficient: {value: 0.95013, unit: "1", rel_tol: 1.0e-4}
+  - id: L-2006-B1
+    title: Ground level uses the 15 ft value
+    kind: boundary
+    source: "Below 15 ft the coefficient is constant: Exposure D at ground level 2.41 x (15/1935)^(2/11.5) = 1.0350."
+    inputs:
+      edition: asce_7_22
+      exposure: D
+      height: {value: 0, unit: m}
+    expect:
+      warnings: [below_minimum_height]
+      results:
+        exposure_coefficient: {value: 1.0350, unit: "1", rel_tol: 1.0e-4}
+  - id: L-2006-B2
+    title: Above the gradient height in ASCE 7-22
+    kind: boundary
+    source: "Exposure C at 2800 ft, above z_g = 2460 ft: K_z stays at 2.41 x 1 = 2.41."
+    inputs:
+      edition: asce_7_22
+      exposure: C
+      height: {value: 2800, unit: ft}
+    expect:
+      warnings: [above_gradient_height]
+      results:
+        exposure_coefficient: {value: 2.41, unit: "1", rel_tol: 1.0e-9}
+  - id: L-2006-R1
+    title: ASCE 7-16 above the gradient height
+    kind: reject
+    source: "ASCE 7-16 defines the profile up to z_g = 900 ft in Exposure C; 1000 ft is outside it."
+    inputs:
+      edition: asce_7_16
+      exposure: C
+      height: {value: 1000, unit: ft}
+    expect_error: out_of_scope

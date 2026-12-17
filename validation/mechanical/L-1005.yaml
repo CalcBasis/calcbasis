@@ -1,0 +1,69 @@
+calculation: mechanical/L-1005
+cases:
+  - id: L-1005-V1
+    title: 10 % probability of exceedance in 50 years
+    kind: published
+    source: >-
+      The return period of 475 years quoted by seismic codes (EN 1998-1, earlier US codes) for a 10 %
+      probability of exceedance in 50 years. By hand p = 1 - 0.9^(1/50) = 0.0021050, T = 1/p = 475.06 years.
+    inputs:
+      lifetime_probability: {value: 0.10, unit: "1"}
+      design_life: {value: 50, unit: year}
+    expect:
+      no_warnings: true
+      results:
+        return_period: {value: 475, unit: year, rel_tol: 5.0e-4}
+        annual_probability: {value: 0.0021050, unit: "1", rel_tol: 1.0e-4}
+  - id: L-1005-V2
+    title: 2 % probability of exceedance in 50 years
+    kind: published
+    source: >-
+      The return period of about 2475 years (often rounded to 2500) quoted for a 2 % probability of
+      exceedance in 50 years. By hand p = 1 - 0.98^(1/50) = 0.00040397, T = 2475.4 years.
+    inputs:
+      lifetime_probability: {value: 0.02, unit: "1"}
+      design_life: {value: 50, unit: year}
+    expect:
+      results:
+        return_period: {value: 2475, unit: year, rel_tol: 5.0e-4}
+  - id: L-1005-V3
+    title: 50-year event over a 50-year life
+    kind: hand_calculation
+    source: >-
+      p = 1/50 = 0.02. Over 50 years P = 1 - 0.98^50 = 1 - 0.364170 = 0.635830, so the 50-year load is
+      more likely than not to be exceeded during a 50-year life. Expected number of exceedances 50 x 0.02 = 1.
+    inputs:
+      return_period: {value: 50, unit: year}
+      design_life: {value: 50, unit: year}
+    expect:
+      warnings: [design_life_not_below_return_period]
+      results:
+        annual_probability: {value: 0.02, unit: "1", rel_tol: 1.0e-9}
+        lifetime_probability: {value: 0.635830, unit: "1", rel_tol: 1.0e-5}
+        expected_exceedances: {value: 1.0, unit: "1", rel_tol: 1.0e-9}
+  - id: L-1005-B1
+    title: One year of exposure
+    kind: boundary
+    source: "Over a single year the lifetime probability is the annual probability: T = 1/0.01 = 100 years, P = 0.01."
+    inputs:
+      annual_probability: {value: 0.01, unit: "1"}
+      design_life: {value: 1, unit: year}
+    expect:
+      results:
+        return_period: {value: 100, unit: year, rel_tol: 1.0e-9}
+        lifetime_probability: {value: 0.01, unit: "1", rel_tol: 1.0e-9}
+  - id: L-1005-R1
+    title: Lifetime probability without a design life
+    kind: reject
+    source: "A probability over a life means nothing without the length of that life."
+    inputs:
+      lifetime_probability: {value: 0.10, unit: "1"}
+    expect_error: missing_input
+  - id: L-1005-R2
+    title: Two of the three given
+    kind: reject
+    source: "Return period and annual probability are the same information; giving both is refused."
+    inputs:
+      return_period: {value: 50, unit: year}
+      annual_probability: {value: 0.02, unit: "1"}
+    expect_error: conflicting_inputs
