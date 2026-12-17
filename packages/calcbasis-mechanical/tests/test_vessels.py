@@ -3408,3 +3408,42 @@ def test_vessels_batch_34_independent_checks():
     assert all(0.0 < low < high for low, high in COEFFICIENTS.values())
     assert min(low for low, _ in COEFFICIENTS.values()) == 5.0
     assert max(high for _, high in COEFFICIENTS.values()) == 4000.0
+
+
+def test_vessels_batch_35_independent_checks():
+    # V-6401: SkyCiv ASCE 7-16 example; its printed values carry Cs rounded to 0.0645.
+    kip = 4.4482216
+    heights = (15.0, 30.0, 45.0, 60.0, 75.0)
+    weights = (1878.951, 1878.951, 1878.951, 1878.951, 1432.401)
+    out = _run(
+        "V-6401",
+        sds=0.708,
+        sd1=0.402,
+        s1=0.402,
+        response_modification=8,
+        importance_factor=1.0,
+        period="0.7792 s",
+        long_period="16 s",
+        levels=[{"weight": f"{w} kip", "height": f"{h} ft"} for w, h in zip(weights, heights, strict=True)],
+    )
+    assert out["coefficient_basic"] == pytest.approx(0.0885, abs=5.0e-5)
+    assert out["coefficient_upper"] == pytest.approx(0.0645, abs=5.0e-5)
+    assert out["coefficient_lower"] == pytest.approx(0.0312, abs=5.0e-5)
+    assert out["distribution_exponent"] == pytest.approx(1.1396, abs=5.0e-5)
+    assert out["seismic_weight"] / kip == pytest.approx(8948.203, rel=1.0e-6)
+    assert out["base_shear"] / kip == pytest.approx(577.159, rel=3.0e-4)
+    # printed storey forces (kips), bottom to top
+    printed = (35.3501, 77.8845, 123.6315, 171.5980, 168.6950)
+    moment = sum(f * h for f, h in zip(printed, heights, strict=True))  # kip ft
+    assert out["overturning_moment"] / (kip * 0.3048) == pytest.approx(moment, rel=3.0e-4)
+
+    # V-1308: the test pressure is always the design pressure; the requirement follows clause 4.7.2.
+    for toxicity, leakage, required in (
+        ("extreme", "tolerated", 1.0),
+        ("high", "not_tolerated", 1.0),
+        ("moderate", "not_tolerated", 1.0),
+        ("mild_or_none", "tolerated", 0.0),
+    ):
+        got = _run("V-1308", design_pressure="1.0 MPa", toxicity=toxicity, slight_leakage=leakage)
+        assert got["tightness_test_pressure"] == pytest.approx(1.0)
+        assert got["leak_test_required"] == required

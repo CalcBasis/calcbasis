@@ -149,7 +149,7 @@
     }
   },
   "counts": {
-    "available": 505,
+    "available": 507,
     "hosted": 46,
     "planned": 0
   },
@@ -1628,7 +1628,7 @@
           "description": "Factor by which the external load could grow before the bolt yields (preload unchanged). Only returned when the bolt takes part of an external load.",
           "unit": "1",
           "symbol": "n_L",
-          "symbol_latex": "n_{L}"
+          "symbol_latex": "n_L"
         },
         {
           "name": "assembly_equivalent_stress",
@@ -11532,7 +11532,7 @@
           "description": "Torque to move the load with the force; negative if it lowers itself.",
           "unit": "N*m",
           "symbol": "T_L",
-          "symbol_latex": "T_{L}"
+          "symbol_latex": "T_L"
         },
         {
           "name": "efficiency",
@@ -62312,7 +62312,7 @@
             "unit": "1",
             "reason": "Site values rarely exceed about 2 g."
           },
-          "symbol_latex": "S_{\\mathrm{DS}}"
+          "symbol_latex": "S_{DS}"
         },
         {
           "name": "amplification_factor",
@@ -66094,7 +66094,7 @@
           "description": "Vertical pressure at the top of the pipe, with impact.",
           "unit": "kPa",
           "symbol": "p_L",
-          "symbol_latex": "p_{L}"
+          "symbol_latex": "p_L"
         },
         {
           "name": "live_load_per_length",
@@ -66275,7 +66275,7 @@
             "reason": "no traffic or surface load; under roads and railways give the live load pressure at pipe depth",
             "unit": "kPa"
           },
-          "symbol_latex": "p_{L}"
+          "symbol_latex": "p_L"
         },
         {
           "name": "soil_reaction_modulus",
@@ -82462,6 +82462,135 @@
       "featured_case": "V-1307-V1"
     },
     {
+      "id": "mechanical/V-1308",
+      "name": "Leak test requirement and gas tightness test pressure (GB/T 150.1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Tells whether GB/T 150.1 requires a leak test after the pressure test, from the toxicity of the medium and whether slight leakage is tolerated, and gives the gas tightness test pressure, which equals the design pressure.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Design pressure of the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "toxicity",
+          "description": "Toxicity class of the medium (extreme, high, moderate, mild or none).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "extreme",
+            "high",
+            "moderate",
+            "mild_or_none"
+          ]
+        },
+        {
+          "name": "slight_leakage",
+          "description": "Whether the service tolerates slight leakage.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "not_tolerated",
+            "tolerated"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tightness_test_pressure",
+          "description": "Gas tightness test pressure.",
+          "unit": "MPa",
+          "symbol": "p_L",
+          "symbol_latex": "p_L"
+        },
+        {
+          "name": "leak_test_required",
+          "description": "1 if the standard requires a leak test, 0 if not.",
+          "unit": "1",
+          "symbol": "n_L",
+          "symbol_latex": "n_L"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "p_L = p",
+          "latex": "p_L = p"
+        }
+      ],
+      "assumptions": [
+        "The vessel has passed its pressure test before the leak test."
+      ],
+      "limitations": [
+        "The method (gas tightness, ammonia, halogen or helium) and its acceptance requirements are set by the designer and are not chosen here.",
+        "Safety accessories are normally fitted for the gas tightness test; set pressures are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.1-2011 压力容器 第1部分：通用要求, 4.7 泄漏试验",
+          "license_status": "method_cited",
+          "note": "Clauses 4.7.1 to 4.7.5 were read in the public copy of the standard at law.resource.org: leak tests comprise the gas tightness test and ammonia, halogen and helium leak tests; vessels whose medium is of extreme or high toxicity, or which may not leak even slightly, are leak tested after passing the pressure test; the designer states the method and requirements; and the gas tightness test pressure equals the design pressure. The 2024 edition was not read. HG/T 20584, named in some specifications for further detail, was not read and nothing from it is used."
+        }
+      ],
+      "related": [
+        "mechanical/V-1305",
+        "mechanical/V-1307",
+        "mechanical/V-1001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-1308.yaml"
+      },
+      "name_zh": "泄漏试验要求与气密性试验压力（GB/T 150.1）",
+      "keywords": [
+        "leak test",
+        "gas tightness test",
+        "tightness test pressure",
+        "air tightness test",
+        "GB 150 leak test",
+        "气密性试验",
+        "泄漏试验",
+        "气密试验压力",
+        "氨检漏"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1308-leak-test-pressure",
+      "guidance": "Use this when writing the test requirements of a GB/T 150 vessel: it tells whether the standard calls for a leak test after the pressure test and gives the gas tightness test pressure.",
+      "updated": "2026-12-17T17:50:54+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-1308-V1"
+    },
+    {
       "id": "mechanical/V-1309",
       "name": "MAWP of a vessel component (ASME VIII-1)",
       "version": "1.0.0",
@@ -92877,7 +93006,7 @@
       "group": "vessel-openings",
       "slug": "v-4002-nozzle-area-reinforcement",
       "guidance": "Use this to check whether a nozzle inserted in a shell under internal pressure has enough reinforcement by the ASME area replacement rule, with or without a reinforcing pad, and to see which term (shell, nozzle, welds or pad) supplies it.",
-      "updated": "2026-12-17T17:42:05+00:00",
+      "updated": "2026-12-17T17:48:34+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -93290,7 +93419,7 @@
       "group": "vessel-openings",
       "slug": "v-4004-external-pressure-reinforcement",
       "guidance": "Use this for a nozzle in a shell or jacketed wall under vacuum or external pressure: the required area is half the internal-pressure value, based on the wall thickness the external pressure needs.",
-      "updated": "2026-12-17T17:42:05+00:00",
+      "updated": "2026-12-17T17:48:34+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -96110,7 +96239,7 @@
           "description": "Height of the resultant wind force above the base.",
           "unit": "m",
           "symbol": "z_F",
-          "symbol_latex": "z_{F}"
+          "symbol_latex": "z_F"
         }
       ],
       "formulas": [
@@ -97146,6 +97275,308 @@
         }
       ],
       "featured_case": "V-6309-V1"
+    },
+    {
+      "id": "mechanical/V-6401",
+      "name": "Seismic base shear by the equivalent lateral force procedure (ASCE 7)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Seismic response coefficient, base shear, forces at each mass level and base overturning moment of a vessel or its supporting structure by the ASCE 7-16 equivalent lateral force procedure, from the design spectral accelerations, R, the importance factor and the fundamental period.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "sds",
+          "description": "Design spectral response acceleration at short periods, S_DS, as a fraction of g.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_DS",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{DS}"
+        },
+        {
+          "name": "sd1",
+          "description": "Design spectral response acceleration at 1 s, S_D1, as a fraction of g.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_D1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{D1}"
+        },
+        {
+          "name": "s1",
+          "description": "Mapped spectral response acceleration at 1 s, S_1, as a fraction of g.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{1}"
+        },
+        {
+          "name": "response_modification",
+          "description": "Response modification coefficient R of the structure type, from the standard's tables. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 8.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "importance_factor",
+          "description": "Seismic importance factor I_e of the risk category (1.0, 1.25 or 1.5). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_e",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "symbol_latex": "I_{e}"
+        },
+        {
+          "name": "period",
+          "description": "Fundamental period of the vessel or structure (V-6305 for a vertical vessel).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "s"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "long_period",
+          "description": "Long-period transition period T_L of the site, from the standard's maps.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_L",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "s"
+          },
+          "symbol_latex": "T_L"
+        },
+        {
+          "name": "levels",
+          "description": "Mass levels: the effective seismic weight lumped at each level and its height above the base. One row for a single lumped mass.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "weight",
+              "description": "Effective seismic weight at the level.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "kN",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kN"
+              }
+            },
+            {
+              "name": "height",
+              "description": "Height of the level above the base.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 40
+        }
+      ],
+      "outputs": [
+        {
+          "name": "base_shear",
+          "description": "Seismic base shear.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "overturning_moment",
+          "description": "Overturning moment at the base.",
+          "unit": "kN*m",
+          "symbol": "M_0",
+          "symbol_latex": "M_{0}"
+        },
+        {
+          "name": "response_coefficient",
+          "description": "Seismic response coefficient.",
+          "unit": "1",
+          "symbol": "C_s",
+          "symbol_latex": "C_s"
+        },
+        {
+          "name": "seismic_weight",
+          "description": "Total effective seismic weight.",
+          "unit": "kN",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "force_height",
+          "description": "Height of the resultant lateral force.",
+          "unit": "m",
+          "symbol": "z_F",
+          "symbol_latex": "z_F"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "distribution_exponent",
+          "description": "Exponent k of the vertical distribution.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "coefficient_basic",
+          "description": "S_DS/(R/I_e).",
+          "unit": "1",
+          "symbol": "C_s0",
+          "symbol_latex": "C_{s0}"
+        },
+        {
+          "name": "coefficient_upper",
+          "description": "Upper limit from the period.",
+          "unit": "1",
+          "symbol": "C_s,max",
+          "symbol_latex": "C_{s,max}"
+        },
+        {
+          "name": "coefficient_lower",
+          "description": "Lower limit of Section 12.8.",
+          "unit": "1",
+          "symbol": "C_s,min",
+          "symbol_latex": "C_{s,min}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "C_s = S_DS/(R/I_e) ≤ S_D1/(T·R/I_e) for T ≤ T_L, or S_D1·T_L/(T²·R/I_e) for T > T_L",
+          "latex": "C_s = \\frac{S_{DS}}{R/I_e} \\le \\frac{S_{D1}}{T\\,(R/I_e)}\\ (T \\le T_L),\\quad \\frac{S_{D1}\\,T_L}{T^2\\,(R/I_e)}\\ (T > T_L)"
+        },
+        {
+          "text": "C_s ≥ max(0.044·S_DS·I_e, 0.01), and ≥ 0.5·S_1/(R/I_e) where S_1 ≥ 0.6",
+          "latex": "C_s \\ge \\max(0.044\\,S_{DS}\\,I_e,\\ 0.01),\\quad C_s \\ge \\frac{0.5\\,S_1}{R/I_e}\\ \\text{where}\\ S_1 \\ge 0.6"
+        },
+        {
+          "text": "V = C_s·W, W = Σ w_i",
+          "latex": "V = C_s W,\\quad W = \\sum w_i"
+        },
+        {
+          "text": "F_x = V·w_x·h_x^k/Σ w_i·h_i^k, k = 1 + (T − 0.5)/2 limited to 1…2",
+          "latex": "F_x = V\\,\\frac{w_x h_x^{k}}{\\sum w_i h_i^{k}},\\quad k = 1 + \\frac{T - 0.5}{2}\\ (1 \\le k \\le 2)"
+        },
+        {
+          "text": "M_0 = Σ F_x·h_x",
+          "latex": "M_0 = \\sum F_x h_x"
+        }
+      ],
+      "assumptions": [
+        "Strength-level earthquake forces; multiply by 0.7 for allowable stress design combinations.",
+        "The period comes from analysis of the vessel with its operating contents."
+      ],
+      "limitations": [
+        "The higher minimum coefficient and other rules of Chapter 15 for nonbuilding structures are not applied; R, I_e and the site accelerations are inputs taken from the standard.",
+        "Vertical earthquake effects, sloshing of liquid contents and anchorage design are separate."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASCE/SEI 7-16, Minimum Design Loads and Associated Criteria for Buildings and Other Structures, Section 12.8: equivalent lateral force procedure",
+          "license_status": "method_cited",
+          "note": "V = C_s·W with C_s = S_DS/(R/I_e), not more than S_D1/(T·R/I_e) for T ≤ T_L or S_D1·T_L/(T²·R/I_e) beyond, and not less than 0.044·S_DS·I_e ≥ 0.01 nor, where S_1 ≥ 0.6 g, 0.5·S_1/(R/I_e); the force at level x is C_vx·V with C_vx = w_x·h_x^k/Σ w_i·h_i^k, k = 1 up to T = 0.5 s, 2 from 2.5 s, linear between. The standard was not read. The equations (12.8-1 to 12.8-6, 12.8-11, 12.8-12) were read in a published worked example (SkyCiv, 'ASCE 7-16 seismic load calculation example', a five-storey frame with V = 577.159 kips), which is reproduced in the verification cases to six figures. Chapter 15 of the standard raises the minimum coefficient for nonbuilding structures not similar to buildings, such as vessels and stacks, and gives their R values; that chapter was not found in a readable public source, so its minimum is not applied here and a note says so whenever the minimum governs."
+        }
+      ],
+      "related": [
+        "mechanical/V-6305",
+        "mechanical/V-6304",
+        "mechanical/V-6101",
+        "mechanical/V-6104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-6401.yaml"
+      },
+      "name_zh": "地震载荷：等效侧力法（ASCE 7）",
+      "keywords": [
+        "seismic base shear",
+        "equivalent lateral force",
+        "ASCE 7 seismic",
+        "seismic response coefficient",
+        "earthquake load vessel",
+        "overturning moment",
+        "地震载荷",
+        "等效侧力法",
+        "底部剪力",
+        "地震弯矩",
+        "地震力"
+      ],
+      "group": "vessel-supports",
+      "slug": "v-6401-seismic-lateral-force",
+      "guidance": "Use this to get the earthquake base shear, the force at each mass level and the base overturning moment of a vessel or its supporting structure by ASCE 7, once the site accelerations, R, the importance factor and the period are known.",
+      "updated": "2026-12-17T17:50:54+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-6401-V1"
     },
     {
       "id": "mechanical/V-6502",
@@ -101728,7 +102159,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8312-tube-wall-pressure",
       "guidance": "Use this to confirm that a chosen exchanger tube gauge carries the tube-side pressure inside and the shell-side pressure outside after mill tolerance and corrosion, including thick tubes with Do/t below 10.",
-      "updated": "2026-12-17T17:42:05+00:00",
+      "updated": "2026-12-17T17:48:34+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -101907,7 +102338,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8313-u-bend-wall-thickness",
       "guidance": "Use this when choosing the tube gauge for the inner rows of a U-tube bundle: it gives the wall needed before bending so that the thinned outside of the bend still meets the straight-tube requirement.",
-      "updated": "2026-12-17T17:42:05+00:00",
+      "updated": "2026-12-17T17:48:34+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -106576,7 +107007,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9010-typical-overall-coefficients",
       "guidance": "Use this for a first estimate of the overall coefficient when sizing a shell and tube exchanger before any film coefficients are known: pick the fluid pair and take the typical range, then confirm with V-9008.",
-      "updated": "2026-12-17T17:42:05+00:00",
+      "updated": "2026-12-17T17:48:34+00:00",
       "changes": [
         {
           "version": "1.0.0",

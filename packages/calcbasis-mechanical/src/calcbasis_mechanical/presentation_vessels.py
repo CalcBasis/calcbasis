@@ -636,6 +636,14 @@ VESSEL_SYMBOLS = {
     "U_max": r"U_{max}",
     "A_max": r"A_{max}",
     "A_min": r"A_{min}",
+    "p_L": r"p_L",
+    "n_L": r"n_L",
+    "S_DS": r"S_{DS}",
+    "T_L": r"T_L",
+    "C_s0": r"C_{s0}",
+    "C_s,max": r"C_{s,max}",
+    "C_s,min": r"C_{s,min}",
+    "z_F": r"z_F",
 }
 
 _PMAX = r"t = t_n - c"
@@ -909,6 +917,17 @@ VESSELS = {
             r"\sigma_T \le 0.9\,R_{eL}\,\varphi\ \text{(hydraulic)},\qquad \sigma_T \le 0.8\,R_{eL}\,\varphi\ "
             r"\text{(pneumatic)}",
             r"p_{T,max} = \min\left(\frac{\sigma_{lim}\,m\,\delta_e}{D_i + \delta_e} - p_h\right)",
+        ],
+    },
+    "mechanical/V-1308": {
+        "group": "vessel-basics",
+        "slug": "v-1308-leak-test-pressure",
+        "guidance": (
+            "Use this when writing the test requirements of a GB/T 150 vessel: it tells whether the standard "
+            "calls for a leak test after the pressure test and gives the gas tightness test pressure."
+        ),
+        "formulas_latex": [
+            r"p_L = p",
         ],
     },
     "mechanical/V-1311": {
@@ -1889,6 +1908,24 @@ VESSELS = {
             r"L_1 = \frac{L_c}{p}\sqrt{(\pi D)^2 + p^2},\qquad L_{tot} = n\,L_1",
             r"m_s = L_{tot}\,h\,t\,\rho",
             r"k_w = \frac{C_{Ds}}{C_D},\qquad D_e = k_w\,D",
+        ],
+    },
+    "mechanical/V-6401": {
+        "group": "vessel-supports",
+        "slug": "v-6401-seismic-lateral-force",
+        "guidance": (
+            "Use this to get the earthquake base shear, the force at each mass level and the base overturning "
+            "moment of a vessel or its supporting structure by ASCE 7, once the site accelerations, R, the "
+            "importance factor and the period are known."
+        ),
+        "formulas_latex": [
+            r"C_s = \frac{S_{DS}}{R/I_e} \le \frac{S_{D1}}{T\,(R/I_e)}\ (T \le T_L),\quad "
+            r"\frac{S_{D1}\,T_L}{T^2\,(R/I_e)}\ (T > T_L)",
+            r"C_s \ge \max(0.044\,S_{DS}\,I_e,\ 0.01),\quad C_s \ge \frac{0.5\,S_1}{R/I_e}\ \text{where}\ S_1 "
+            r"\ge 0.6",
+            r"V = C_s W,\quad W = \sum w_i",
+            r"F_x = V\,\frac{w_x h_x^{k}}{\sum w_i h_i^{k}},\quad k = 1 + \frac{T - 0.5}{2}\ (1 \le k \le 2)",
+            r"M_0 = \sum F_x h_x",
         ],
     },
     "mechanical/V-6502": {

@@ -1,0 +1,56 @@
+calculation: mechanical/V-1308
+cases:
+  - id: V-1308-P1
+    title: Highly toxic medium
+    kind: published
+    source: >-
+      GB/T 150.1-2011 4.7.2 and 4.7.5: a vessel for a medium of high toxicity is leak tested after the
+      pressure test; the gas tightness test pressure equals the design pressure, 1.6 MPa.
+    inputs:
+      design_pressure: {value: 1.6, unit: MPa}
+      toxicity: high
+      slight_leakage: tolerated
+    expect:
+      no_warnings: true
+      results:
+        tightness_test_pressure: {value: 1.6, unit: MPa, rel_tol: 1.0e-6}
+        leak_test_required: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1308-V1
+    title: Moderate toxicity, slight leakage tolerated
+    kind: hand_calculation
+    source: >-
+      Neither condition of 4.7.2 applies, so the standard does not require a leak test; if one is specified
+      its gas tightness pressure is still the design pressure, 0.8 MPa.
+    inputs:
+      design_pressure: {value: 0.8, unit: MPa}
+      toxicity: moderate
+      slight_leakage: tolerated
+    expect:
+      warnings: [leak_test_not_required_by_code]
+      results:
+        tightness_test_pressure: {value: 0.8, unit: MPa, rel_tol: 1.0e-6}
+        leak_test_required: {value: 0, unit: "1", abs_tol: 1.0e-9}
+  - id: V-1308-B1
+    title: Harmless medium that may not leak
+    kind: boundary
+    source: >-
+      4.7.2 also covers vessels that may not leak even slightly, whatever the toxicity: required, at 2.5 MPa.
+    inputs:
+      design_pressure: {value: 2.5, unit: MPa}
+      toxicity: mild_or_none
+      slight_leakage: not_tolerated
+    expect:
+      no_warnings: true
+      results:
+        tightness_test_pressure: {value: 2.5, unit: MPa, rel_tol: 1.0e-6}
+        leak_test_required: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1308-R1
+    title: Zero design pressure
+    kind: reject
+    source: >-
+      The design pressure must be positive.
+    inputs:
+      design_pressure: {value: 0, unit: MPa}
+      toxicity: high
+      slight_leakage: tolerated
+    expect_error: out_of_scope
