@@ -533,10 +533,14 @@ def test_published_slugs_never_change():
         "mechanical/V-9011": "v-9011-fouling-allowance-excess-area",
         "mechanical/V-9012": "v-9012-tube-wall-temperature",
         "mechanical/V-9013": "v-9013-preliminary-exchanger-sizing",
+        "mechanical/V-9014": "v-9014-weighted-temperature-difference",
+        "mechanical/V-9016": "v-9016-natural-convection-coefficient",
+        "mechanical/V-9017": "v-9017-radiation-two-surfaces",
         "mechanical/V-7103": "v-7103-equivalent-stress-von-mises",
         "mechanical/V-9101": "v-9101-tube-side-velocity-passes",
         "mechanical/V-9301": "v-9301-film-condensation-nusselt",
         "mechanical/V-9402": "v-9402-fin-efficiency",
+        "mechanical/V-9601": "v-9601-double-pipe-annulus",
         "mechanical/V-9602": "v-9602-batch-heating-cooling-time",
         "mechanical/V-9102": "v-9102-tube-side-film-coefficient",
         "mechanical/V-9103": "v-9103-tube-side-pressure-drop",
@@ -547,6 +551,7 @@ def test_published_slugs_never_change():
         "mechanical/V-6001": "v-6001-saddle-reactions-moments",
         "mechanical/V-6305": "v-6305-vertical-vessel-period",
         "mechanical/V-8008": "v-8008-differential-expansion-force",
+        "mechanical/V-8112": "v-8112-tube-count-layout",
         "mechanical/V-8504": "v-8504-finned-tube-geometry",
     }
     slugs = {e["id"]: e["slug"] for e in _catalog()["calculations"]}
