@@ -25389,7 +25389,7 @@ Related: `mechanical/V-4006`, `mechanical/V-2002`, `mechanical/V-1004`
 
 **History**
 
-- 2026-12-17 · 1.0.1 · verification · The GB/T 150.3 rule was checked against clause 8.1.4 of the 2024 edition; the source note and clause number were updated. Results are unchanged.
+- 2026-12-17 · 1.0.1 · verification · The GB/T 150.3 rule was checked against clause 8.1.4 of the 2024 edition; the source note and clause number were updated. Results are unchanged. ([#246](https://github.com/CalcBasis/calcbasis/pull/246))
 - 2026-12-17 · 1.0.0 · added · First release. ([#230](https://github.com/CalcBasis/calcbasis/pull/230))
 
 ## mechanical/V-4002
@@ -25692,7 +25692,7 @@ Related: `mechanical/V-4001`, `mechanical/V-4006`, `mechanical/V-2007`, `mechani
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#246](https://github.com/CalcBasis/calcbasis/pull/246))
 
 ## mechanical/V-6001
 
