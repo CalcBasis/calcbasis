@@ -22,14 +22,18 @@ UG36 = Source(
     "heads. The code text was not read; the rule is restated from memory.",
 )
 GB150_3 = Source(
-    title="GB/T 150.3-2011 Pressure vessels, Part 3: Design, clause 6.1.3 (openings without additional reinforcement)",
+    title="GB/T 150.3-2024 Pressure vessels, Part 3: Design, clause 8.1.4 (openings without additional reinforcement)",
     license_status="method_cited",
-    note="No additional reinforcement is needed when the design pressure is at most 2.5 MPa, the nozzle outside "
-    "diameter is at most 89 mm, the nozzle wall is at least the tabulated minimum (3.5 mm for 25, 32 and 38 mm "
-    "outside diameter; 4.0 mm for 45 and 48; 5.0 mm for 57 and 65; 6.0 mm for 76 and 89), two adjacent openings "
-    "have centres no closer than the sum of their diameters (measured along the surface), in a group of three "
-    "or more any two centres are no closer than 2.5 times that sum, and the opening is not on a category A or B "
-    "weld. No public copy of the clause was found; it is restated from memory and the 2024 edition was not read.",
+    note="Read on 2026-12-17 in the 2024 edition (clause 8.1.4 and table 8-1) and restated here in our own "
+    "words; the conditions and wall thicknesses implemented agree with it. No additional reinforcement is "
+    "needed when the design pressure is at most 2.5 MPa, the nozzle is radial with an outside diameter of at "
+    "most 89 mm, the nozzle wall is at least the tabulated minimum (3.5 mm for 25, 32 and 38 mm outside "
+    "diameter; 4.0 mm for 45 and 48; 5.0 mm for 57 and 65; 6.0 mm for 76 and 89, for a corrosion allowance up "
+    "to 1 mm and thicker by the excess above that), two adjacent openings have centres no closer than the sum "
+    "of their diameters (measured along the surface), in a group of three or more any two centres are no "
+    "closer than 2.5 times that sum, and the opening is not on a category A or B weld. Above a specified "
+    "tensile strength of 540 MPa the nozzle weld should be full penetration. The 2011 edition (clause 6.1.3) "
+    "was not read.",
 )
 
 CODES = ("asme_viii_1", "gb_150_3")
@@ -110,10 +114,10 @@ register(
     Calculation(
         id=CALC_ID,
         name="Openings exempt from reinforcement calculation (UG-36(c)(3), GB/T 150.3)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Checks whether a small opening needs a reinforcement calculation by ASME VIII-1 UG-36(c)(3) or "
-            "GB/T 150.3 clause 6.1.3: size limit, nozzle wall, pressure limit and spacing to a neighbouring "
+            "GB/T 150.3-2024 clause 8.1.4: size limit, nozzle wall, pressure limit and spacing to a neighbouring "
             "opening."
         ),
         keywords=(

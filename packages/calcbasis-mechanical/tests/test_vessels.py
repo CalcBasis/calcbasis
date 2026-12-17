@@ -3897,3 +3897,54 @@ def test_vessels_batch_41_independent_checks():
     assert ecc["required_thickness"] == pytest.approx(
         max(con[k] for k in ("cone_thickness", "large_end_thickness", "small_end_thickness"))
     )
+
+
+def test_vessels_batch_42_independent_checks():
+    from calcbasis_mechanical.vessels.v4012_gb_opening_reinforcement import areas, diameter_limit
+
+    # limits of the equal-area method (8.1.2)
+    assert diameter_limit("cylinder", 1000.0) == 500.0 and diameter_limit("cylinder", 1500.0) == 520.0
+    assert diameter_limit("cylinder", 1800.0) == 600.0 and diameter_limit("cylinder", 4000.0) == 1000.0
+    assert diameter_limit("formed_head_or_sphere", 3000.0) == 1500.0 and diameter_limit("cone", 1200.0) == 400.0
+    # with f_r = 1, no excess in the nozzle and a wide plate, the metal removed d·δ is replaced by (B − d)(δ_e − δ):
+    # a shell twice as thick as required reinforces itself exactly when B = 2·d
+    a = areas(300.0, 10.0, 20.0, 20.0, 8.0, 5.0, 5.0, 100.0, 0.0, 0.0, 1.0)
+    assert a["effective_width"] == 600.0 and a["nozzle_excess_area"] == 0.0
+    assert a["shell_excess_area"] == pytest.approx(a["required_area"])
+    # a weaker nozzle (f_r < 1) raises the required area and lowers both available areas
+    b = areas(300.0, 10.0, 14.0, 16.0, 12.0, 10.0, 2.0, 100.0, 30.0, 1.0, 0.8)
+    c = areas(300.0, 10.0, 14.0, 16.0, 12.0, 10.0, 2.0, 100.0, 30.0, 1.0, 1.0)
+    assert b["required_area"] > c["required_area"]
+    assert b["shell_excess_area"] < c["shell_excess_area"] and b["nozzle_excess_area"] == pytest.approx(
+        0.8 * c["nozzle_excess_area"]
+    )
+    # heights are capped by √(d·δ_nt) and by the actual projection
+    assert c["outside_height"] == pytest.approx(60.0) and c["inside_height"] == 30.0
+    # external pressure needs half the area
+    common = dict(
+        shell_type="cylinder",
+        shell_inside_diameter="1200 mm",
+        opening_diameter="156 mm",
+        shell_required_thickness="8.2 mm",
+        shell_effective_thickness="10 mm",
+        shell_nominal_thickness="12 mm",
+        nozzle_nominal_thickness="8 mm",
+        nozzle_effective_thickness="6.5 mm",
+        nozzle_required_thickness="0.4 mm",
+        outside_projection="120 mm",
+        strength_ratio="0.9",
+    )
+    inside = _run("V-4012", loading="internal_pressure", **common)
+    outside = _run("V-4012", loading="external_pressure", **common)
+    assert outside["required_area"] == pytest.approx(0.5 * inside["required_area"])
+    assert outside["available_area"] == pytest.approx(inside["available_area"])
+    # V-4001: the GB rule still gives the table 8-1 walls
+    gb = _run(
+        "V-4001",
+        code="gb_150_3",
+        opening_diameter="57 mm",
+        design_pressure="1.6 MPa",
+        nozzle_wall_thickness="5 mm",
+        connection="welded",
+    )
+    assert gb["minimum_nozzle_wall"] == 5.0 and gb["exempt"] == 1.0

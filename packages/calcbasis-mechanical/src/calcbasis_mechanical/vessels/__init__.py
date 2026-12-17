@@ -85,6 +85,7 @@ from . import (  # noqa: F401
     v4002_nozzle_reinforcement,
     v4004_external_pressure_reinforcement,
     v4006_nozzle_neck_thickness,
+    v4012_gb_opening_reinforcement,
     v6001_saddle_moments,
     v6002_saddle_position,
     v6010_saddle_friction,

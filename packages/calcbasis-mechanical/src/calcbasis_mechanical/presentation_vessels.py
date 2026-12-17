@@ -721,6 +721,21 @@ VESSEL_SYMBOLS = {
     "W_p": r"W_p",
     "W_a": r"W_a",
     "L_G": r"L_G",
+    "d_op": r"d_{op}",
+    "δ_n": r"\delta_n",
+    "δ_et": r"\delta_{et}",
+    "δ_t": r"\delta_t",
+    "h_1a": r"h_{1a}",
+    "h_2a": r"h_{2a}",
+    "f_r": r"f_r",
+    "A_e": r"A_e",
+    "A_4,min": r"A_{4,min}",
+    "(A_e+A_4)/A": r"(A_e + A_4)/A",
+    "A_1": r"A_1",
+    "A_2": r"A_2",
+    "A_3": r"A_3",
+    "A_4": r"A_4",
+    "h_1": r"h_1",
 }
 
 _PMAX = r"t = t_n - c"
@@ -1993,6 +2008,24 @@ VESSELS = {
             r"0.875\,t_{std} + c",
             r"t_b = \min\left(t_{b3},\ \max(t_{b1},\ t_{b2})\right)",
             r"t_{UG45} = \max(t_a,\ t_b)",
+        ],
+    },
+    "mechanical/V-4012": {
+        "group": "vessel-openings",
+        "slug": "v-4012-gb-opening-reinforcement",
+        "guidance": (
+            "Use this to check a single nozzle opening of a GB/T 150 vessel by the equal-area method: it "
+            "gives the required area, the area available in shell, nozzle and welds, and how much pad or "
+            "extra metal is still needed."
+        ),
+        "formulas_latex": [
+            r"A = d_{op}\delta + 2\delta\,\delta_{et}(1 - f_r)\quad \text{(half of it under external "
+            r"pressure)}",
+            r"B = \max(2 d_{op},\ d_{op} + 2\delta_n + 2\delta_{nt}),\quad h_1, h_2 = "
+            r"\min\left(\sqrt{d_{op}\delta_{nt}},\ \text{actual projection}\right)",
+            r"A_1 = (B - d_{op})(\delta_e - \delta) - 2\delta_{et}(\delta_e - \delta)(1 - f_r)",
+            r"A_2 = 2 h_1(\delta_{et} - \delta_t) f_r + 2 h_2(\delta_{et} - C_2) f_r",
+            r"A_e = A_1 + A_2 + A_3,\quad A_4 \ge A - A_e",
         ],
     },
     "mechanical/V-6001": {

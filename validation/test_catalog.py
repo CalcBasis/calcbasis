@@ -268,6 +268,7 @@ def test_published_slugs_never_change():
         "mechanical/V-4002": "v-4002-nozzle-area-reinforcement",
         "mechanical/V-4004": "v-4004-external-pressure-reinforcement",
         "mechanical/V-4006": "v-4006-nozzle-neck-thickness",
+        "mechanical/V-4012": "v-4012-gb-opening-reinforcement",
         "mechanical/V-6002": "v-6002-saddle-position",
         "mechanical/V-6010": "v-6010-saddle-friction-force",
         "mechanical/V-6011": "v-6011-horizontal-vessel-wind-seismic",

@@ -117,9 +117,11 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-3301` 1.0.0 · added · First release. ([#229](https://github.com/CalcBasis/calcbasis/pull/229))
 - `mechanical/V-3305` 1.0.0 · added · First release. ([#217](https://github.com/CalcBasis/calcbasis/pull/217))
 - `mechanical/V-4001` 1.0.0 · added · First release. ([#230](https://github.com/CalcBasis/calcbasis/pull/230))
+- `mechanical/V-4001` 1.0.1 · verification · The GB/T 150.3 rule was checked against clause 8.1.4 of the 2024 edition; the source note and clause number were updated. Results are unchanged.
 - `mechanical/V-4002` 1.0.0 · added · First release. ([#238](https://github.com/CalcBasis/calcbasis/pull/238))
 - `mechanical/V-4004` 1.0.0 · added · First release. ([#238](https://github.com/CalcBasis/calcbasis/pull/238))
 - `mechanical/V-4006` 1.0.0 · added · First release. ([#229](https://github.com/CalcBasis/calcbasis/pull/229))
+- `mechanical/V-4012` 1.0.0 · added · First release.
 - `mechanical/V-6001` 1.0.0 · added · First release. ([#205](https://github.com/CalcBasis/calcbasis/pull/205))
 - `mechanical/V-6002` 1.0.0 · added · First release. ([#220](https://github.com/CalcBasis/calcbasis/pull/220))
 - `mechanical/V-6010` 1.0.0 · added · First release. ([#218](https://github.com/CalcBasis/calcbasis/pull/218))
