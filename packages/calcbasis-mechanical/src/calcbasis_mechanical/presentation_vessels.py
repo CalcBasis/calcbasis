@@ -137,6 +137,13 @@ VESSEL_SYMBOLS = {
     "L/L_c": r"L/L_c",
     "σ_cr": r"\sigma_{cr}",
     "p_cr": r"p_{cr}",
+    "ΔD": r"\Delta D",
+    "ΔL": r"\Delta L",
+    "ΔV/V": r"\Delta V/V",
+    "σ_max/σ_0": r"\sigma_{max}/\sigma_0",
+    "H/δ": r"H/\delta",
+    "ΔT_sub": r"\Delta T_{sub}",
+    "h_fg": r"h_{fg}",
 }
 
 _PMAX = r"t = t_n - c"
@@ -317,6 +324,23 @@ VESSELS = {
             r"\frac{E\,w}{R} \pm \nu\,\frac{6\,D\,|w''|}{t^2}",
         ],
     },
+    "mechanical/V-2015": {
+        "group": "vessel-shells",
+        "slug": "v-2015-radial-growth-volume",
+        "guidance": (
+            "Use this to find how much a shell grows under pressure: for clearances to platforms, insulation "
+            "and internals, for comparing a strain gauge or a diameter measurement during a pressure test "
+            "with the expected value, and for the extra liquid the shell takes up when pressurised."
+        ),
+        "formulas_latex": [
+            r"\text{cylinder: } \varepsilon_\theta = \frac{P R}{E\,t}\left(1-\frac{\nu}{2}\right),\qquad "
+            r"\varepsilon_x = \frac{P R\,(1-2\nu)}{2\,E\,t}",
+            r"\text{sphere: } \varepsilon = \frac{P R\,(1-\nu)}{2\,E\,t}",
+            r"\delta = \varepsilon_\theta R,\qquad \Delta D = 2\,\delta,\qquad \Delta L = \varepsilon_x L",
+            r"\frac{\Delta V}{V} = 2\,\varepsilon_\theta + \varepsilon_x \ \text{(cylinder)},\qquad "
+            r"3\,\varepsilon \ \text{(sphere)}",
+        ],
+    },
     "mechanical/V-2016": {
         "group": "vessel-shells",
         "slug": "v-2016-wall-thermal-stress",
@@ -474,6 +498,21 @@ VESSELS = {
             r"P_a = \frac{2\,S\,E\,t}{K\,D + 0.2\,t},\quad K = \frac{1}{6}\left[2 + \left(\frac{D}{2\,h}\right)^2\right]",
             r"P_a = \frac{2\,S\,E\,t}{L\,M + 0.2\,t},\quad M = \frac{1}{4}\left(3 + \sqrt{\frac{L}{r}}\right)",
             r"P_a = \frac{2\,S\,E\,t\cos\alpha}{D + 1.2\,t\cos\alpha}",
+        ],
+    },
+    "mechanical/V-2212": {
+        "group": "vessel-shells",
+        "slug": "v-2212-cone-development-mass",
+        "guidance": (
+            "Use this to lay out the plate for a conical head, a hopper bottom or a reducer between two shell "
+            "diameters: it gives the two radii and the angle of the flat sector, the width of plate it needs, "
+            "and the mass. Work with mid-thickness diameters."
+        ),
+        "formulas_latex": [
+            r"s = \sqrt{H^2 + \left(\frac{D_1 - D_2}{2}\right)^2},\qquad \tan\alpha = \frac{D_1 - D_2}{2\,H}",
+            r"R_1 = \frac{s\,D_1}{D_1 - D_2},\qquad R_2 = R_1 - s",
+            r"\theta = 360^\circ\,\frac{D_1/2}{R_1},\qquad c = 2\,R_1\sin\frac{\theta}{2}",
+            r"A = \frac{\pi\,(D_1 + D_2)\,s}{2},\qquad m = A\,t\,\rho",
         ],
     },
     "mechanical/V-2301": {
@@ -667,6 +706,36 @@ VESSELS = {
             r"I = \frac{\pi\,(D_o^4 - D_i^4)}{64}",
             r"E\,I\,y'' = M(x),\quad \omega^2 \text{ from the inertia load } m'\omega^2 y "
             r"\text{ by successive approximation}\quad\text{(stepped section)}",
+        ],
+    },
+    "mechanical/V-6308": {
+        "group": "vessel-supports",
+        "slug": "v-6308-tower-top-deflection",
+        "guidance": (
+            "Use this to check how far the top of a column sways under the design wind, against the limit in "
+            "the project specification, and to see how much a thicker lower course or skirt helps. Take the "
+            "load per metre of each section from the wind calculation."
+        ),
+        "formulas_latex": [
+            r"\delta = \sum_i \int \frac{M(z)\,(H - z)}{E\,I_i}\,dz",
+            r"M(z) = P\,(H - z) + \sum_i q_i\,l_i(z)\,a_i(z)",
+            r"I = \frac{\pi\left[D_o^4 - (D_o - 2\,t)^4\right]}{64}",
+            r"\text{one uniform section: } \delta = \frac{q\,H^4}{8\,E\,I} + \frac{P\,H^3}{3\,E\,I}",
+        ],
+    },
+    "mechanical/V-7015": {
+        "group": "vessel-stress",
+        "slug": "v-7015-thermal-shock-stress",
+        "guidance": (
+            "Use this to screen a sudden temperature change, such as cold liquid entering a hot vessel, "
+            "quenching, or steam admitted to a cold line: it gives the largest surface stress, first as the "
+            "upper bound and then reduced for the real heat transfer coefficient. Use the result in a fatigue "
+            "or brittle fracture assessment."
+        ),
+        "formulas_latex": [
+            r"\sigma_0 = \frac{E\,\alpha\,|\Delta T|}{1-\nu}",
+            r"Bi = \frac{h\,a}{k}",
+            r"\sigma_{max} = \frac{\sigma_0}{1.5 + 3.25/Bi - 0.5\,e^{-16/Bi}}",
         ],
     },
     "mechanical/V-7103": {
@@ -1148,6 +1217,21 @@ VESSELS = {
             r"\quad h = h_1\,N^{-1/6}\quad\text{(horizontal tubes)}",
             r"h'_{fg} = h_{fg} + 0.68\,c_p\,(T_{sat}-T_w)",
             r"\Gamma = \frac{q\,L}{h_{fg}},\qquad Re_f = \frac{4\,\Gamma}{\mu_l}\quad\text{(vertical)}",
+        ],
+    },
+    "mechanical/V-9310": {
+        "group": "exchanger-thermal",
+        "slug": "v-9310-steam-consumption-condensate",
+        "guidance": (
+            "Use this to size the steam supply, control valve and steam trap of a heater, reboiler, jacket or "
+            "coil: give the heat duty and the pressure in the steam space and it returns the steam flow and "
+            "the condensate flow. Use the pressure after the control valve, where the latent heat is larger "
+            "than at boiler pressure."
+        ),
+        "formulas_latex": [
+            r"q = x\,h_{fg} + (h_f - h_c)",
+            r"m_s = \frac{Q}{q}",
+            r"V_c = m_s\,v_c",
         ],
     },
     "mechanical/V-9402": {

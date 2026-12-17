@@ -1,0 +1,91 @@
+calculation: mechanical/V-2212
+cases:
+  - id: V-2212-V1
+    title: Reducer 2400 to 1200 mm, 20 degree half angle
+    kind: hand_calculation
+    source: >-
+      Slant length 600/sin 20 = 1754.28 mm, height 600/tan 20 = 1648.49 mm. Outer pattern radius 1754.28 x
+      2400/1200 = 3508.57 mm, inner 1754.28 mm, sector angle 360 x sin 20 = 123.127 degrees, chord 2 x 3508.57
+      x sin 61.564 = 6170.5 mm. Area pi x 1800 x 1754.28 = 9.9202 m2; 12 mm steel plate 9.9202 x 0.012 x 7850
+      = 934.49 kg.
+    inputs:
+      large_diameter: {value: 2400, unit: mm}
+      small_diameter: {value: 1200, unit: mm}
+      half_apex_angle: {value: 20, unit: deg}
+      thickness: {value: 12, unit: mm}
+      density: {value: 7850, unit: kg/m**3}
+    expect:
+      no_warnings: true
+      results:
+        pattern_outer_radius: {value: 3508.565, unit: mm, rel_tol: 1.0e-6}
+        pattern_inner_radius: {value: 1754.283, unit: mm, rel_tol: 1.0e-6}
+        pattern_angle: {value: 123.1273, unit: deg, rel_tol: 1.0e-6}
+        slant_length: {value: 1754.283, unit: mm, rel_tol: 1.0e-6}
+        pattern_chord: {value: 6170.489, unit: mm, rel_tol: 1.0e-6}
+        surface_area: {value: 9.920235, unit: m**2, rel_tol: 1.0e-6}
+        mass: {value: 934.4861, unit: kg, rel_tol: 1.0e-6}
+        half_apex_angle_used: {value: 20, unit: deg, rel_tol: 1.0e-6}
+        height_used: {value: 1648.486, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2212-V2
+    title: Half angle of 30 degrees unrolls to a half circle
+    kind: hand_calculation
+    source: >-
+      2000 to 1000 mm with alpha = 30 degrees: slant 500/sin 30 = 1000 mm, radii 2000 and 1000 mm, sector
+      angle 360 x 0.5 = 180 degrees, chord 4000 mm, height 866.03 mm, area pi x 1500 x 1000 = 4.7124 m2.
+    inputs:
+      large_diameter: {value: 2000, unit: mm}
+      small_diameter: {value: 1000, unit: mm}
+      half_apex_angle: {value: 30, unit: deg}
+    expect:
+      no_warnings: true
+      results:
+        pattern_outer_radius: {value: 2000, unit: mm, rel_tol: 1.0e-6}
+        pattern_inner_radius: {value: 1000, unit: mm, rel_tol: 1.0e-6}
+        pattern_angle: {value: 180, unit: deg, rel_tol: 1.0e-6}
+        slant_length: {value: 1000, unit: mm, rel_tol: 1.0e-6}
+        pattern_chord: {value: 4000, unit: mm, rel_tol: 1.0e-6}
+        surface_area: {value: 4.712389, unit: m**2, rel_tol: 1.0e-6}
+        half_apex_angle_used: {value: 30, unit: deg, rel_tol: 1.0e-6}
+        height_used: {value: 866.0254, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2212-B1
+    title: Full cone to the apex, 45 degrees
+    kind: boundary
+    source: >-
+      Small diameter zero: slant = outer radius = 1000 x sqrt 2 = 1414.21 mm, inner radius 0, sector angle 360
+      x sin 45 = 254.56 degrees (no chord above 180 degrees). A note says that 45 degrees is beyond the simple
+      cone rules.
+    inputs:
+      large_diameter: {value: 2000, unit: mm}
+      small_diameter: {value: 0, unit: mm}
+      half_apex_angle: {value: 45, unit: deg}
+    expect:
+      warnings: [steep_cone]
+      results:
+        pattern_outer_radius: {value: 1414.214, unit: mm, rel_tol: 1.0e-6}
+        pattern_inner_radius: {value: 0, unit: mm, abs_tol: 1.0e-9}
+        pattern_angle: {value: 254.5584, unit: deg, rel_tol: 1.0e-6}
+        slant_length: {value: 1414.214, unit: mm, rel_tol: 1.0e-6}
+        surface_area: {value: 4.442883, unit: m**2, rel_tol: 1.0e-6}
+        half_apex_angle_used: {value: 45, unit: deg, rel_tol: 1.0e-6}
+        height_used: {value: 1000, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2212-R1
+    title: Diameters interchanged
+    kind: reject
+    source: >-
+      The small diameter must be less than the large one.
+    inputs:
+      large_diameter: {value: 1000, unit: mm}
+      small_diameter: {value: 2000, unit: mm}
+      height: {value: 800, unit: mm}
+    expect_error: invalid_value
+  - id: V-2212-R2
+    title: Thickness without density
+    kind: reject
+    source: >-
+      The mass needs both; one alone is refused.
+    inputs:
+      large_diameter: {value: 2000, unit: mm}
+      small_diameter: {value: 1000, unit: mm}
+      height: {value: 800, unit: mm}
+      thickness: {value: 10, unit: mm}
+    expect_error: missing_input

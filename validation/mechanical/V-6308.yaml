@@ -1,0 +1,85 @@
+calculation: mechanical/V-6308
+cases:
+  - id: V-6308-V1
+    title: Uniform column 30 m, 2 m diameter, 12 mm
+    kind: hand_calculation
+    source: >-
+      I = pi/64 x (2.000^4 - 1.976^4) = 0.0370259 m4, E = 200 GPa, q = 2400 N/m. delta = q H^4/(8 E I) = 2400
+      x 810 000/(8 x 200e9 x 0.0370259) = 32.815 mm, which is H/914. Base moment 2400 x 30^2/2 = 1080 kN m.
+    inputs:
+      sections:
+        - {height: "30 m", outside_diameter: "2000 mm", thickness: "12 mm", lateral_load: "2400 N/m"}
+      elastic_modulus: {value: 200, unit: GPa}
+    expect:
+      no_warnings: true
+      results:
+        top_deflection: {value: 32.81483, unit: mm, rel_tol: 1.0e-6}
+        height_to_deflection: {value: 914.2207, unit: "1", rel_tol: 1.0e-6}
+        base_moment: {value: 1080, unit: kN*m, rel_tol: 1.0e-6}
+        total_height: {value: 30, unit: m, rel_tol: 1.0e-6}
+  - id: V-6308-V2
+    title: Force at the top only
+    kind: hand_calculation
+    source: >-
+      Same column with 20 kN at the top and no distributed load: delta = P H^3/(3 E I) = 20 000 x 27 000/(3 x
+      200e9 x 0.0370259) = 24.307 mm; base moment 600 kN m.
+    inputs:
+      sections:
+        - {height: "30 m", outside_diameter: "2000 mm", thickness: "12 mm", lateral_load: "0 N/m"}
+      elastic_modulus: {value: 200, unit: GPa}
+      top_force: {value: 20, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        top_deflection: {value: 24.30728, unit: mm, rel_tol: 1.0e-6}
+        height_to_deflection: {value: 1234.198, unit: "1", rel_tol: 1.0e-6}
+        base_moment: {value: 600, unit: kN*m, rel_tol: 1.0e-6}
+        total_height: {value: 30, unit: m, rel_tol: 1.0e-6}
+  - id: V-6308-V3
+    title: Stepped tower of three sections
+    kind: cross_check
+    source: >-
+      Sections of 10 m: 3000 x 16 mm with 2400 N/m, 3000 x 12 mm with 3000 N/m, 2600 x 10 mm with 2990 N/m
+      (the wind forces of mechanical/V-6304 case V1). Base moment 24 x 5 + 30 x 15 + 29.9 x 25 = 1317.5 kN m,
+      as there. The deflection 9.707 mm was checked by trapezoidal integration of M (H - z)/(E I) over 30 000
+      slices (unit tests).
+    inputs:
+      sections:
+        - {height: "10 m", outside_diameter: "3000 mm", thickness: "16 mm", lateral_load: "2400 N/m"}
+        - {height: "10 m", outside_diameter: "3000 mm", thickness: "12 mm", lateral_load: "3000 N/m"}
+        - {height: "10 m", outside_diameter: "2600 mm", thickness: "10 mm", lateral_load: "2990 N/m"}
+      elastic_modulus: {value: 200, unit: GPa}
+    expect:
+      no_warnings: true
+      results:
+        top_deflection: {value: 9.707253, unit: mm, rel_tol: 1.0e-6}
+        height_to_deflection: {value: 3090.473, unit: "1", rel_tol: 1.0e-6}
+        base_moment: {value: 1317.5, unit: kN*m, rel_tol: 1.0e-6}
+        total_height: {value: 30, unit: m, rel_tol: 1.0e-6}
+  - id: V-6308-B1
+    title: Slender column beyond the usual limit
+    kind: boundary
+    source: >-
+      40 m of 1200 x 8 mm under 1500 N/m deflects 451 mm, H/89, with a warning that H/200 is commonly the
+      limit.
+    inputs:
+      sections:
+        - {height: "40 m", outside_diameter: "1200 mm", thickness: "8 mm", lateral_load: "1500 N/m"}
+      elastic_modulus: {value: 200, unit: GPa}
+    expect:
+      warnings: [large_deflection]
+      results:
+        top_deflection: {value: 451.0379, unit: mm, rel_tol: 1.0e-6}
+        height_to_deflection: {value: 88.68434, unit: "1", rel_tol: 1.0e-6}
+        base_moment: {value: 1200, unit: kN*m, rel_tol: 1.0e-6}
+        total_height: {value: 40, unit: m, rel_tol: 1.0e-6}
+  - id: V-6308-R1
+    title: No load
+    kind: reject
+    source: >-
+      Without any lateral load or top force there is nothing to calculate.
+    inputs:
+      sections:
+        - {height: "30 m", outside_diameter: "2000 mm", thickness: "12 mm", lateral_load: "0 N/m"}
+      elastic_modulus: {value: 200, unit: GPa}
+    expect_error: invalid_value
