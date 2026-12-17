@@ -1,0 +1,200 @@
+calculation: mechanical/V-9205
+cases:
+  - id: V-9205-V1
+    title: 600 mm shell, 400 tubes of 19.05 mm on 25.4 mm triangular pitch, 25 % cut
+    kind: hand_calculation
+    source: >-
+      D_ctl = 580 - 19.05 = 560.95 mm. S_m = 250 x [20 + (560.95/25.4) x 6.35] = 40059 mm2. theta_ds = 2
+      acos(0.5) = 120 deg; theta_ctl = 2 acos(300/560.95) = 115.34 deg; F_w = (theta - sin theta)/2pi =
+      0.1765; F_c = 0.6469. S_tb = pi/4 x (19.85^2 - 19.05^2) x 400 x 0.8235 = 8051 mm2; S_sb = pi x 600 x 2 x
+      (1 - 1/3) = 2513 mm2. N_c = 300/(0.866 x 25.4) = 13.64; N_cw = 0.8/22.0 x (150 - 19.525) = 4.75.
+    inputs:
+      shell_diameter: {value: 600, unit: mm}
+      bundle_diameter: {value: 580, unit: mm}
+      tube_od: {value: 19.05, unit: mm}
+      tube_pitch: {value: 25.4, unit: mm}
+      baffle_cut: 0.25
+      baffle_spacing: {value: 250, unit: mm}
+      tube_count: 400
+      shell_baffle_clearance: {value: 4, unit: mm}
+      tube_hole_clearance: {value: 0.8, unit: mm}
+      pass_lane_width: {value: 0, unit: mm}
+      layout: triangular_30
+    expect:
+      no_warnings: true
+      results:
+        crossflow_area: {value: 40059.37, unit: mm**2, rel_tol: 1.0e-6}
+        crossflow_tube_fraction: {value: 0.6469187, unit: "1", rel_tol: 1.0e-6}
+        tube_baffle_leakage_area: {value: 8050.663, unit: mm**2, rel_tol: 1.0e-6}
+        shell_baffle_leakage_area: {value: 2513.274, unit: mm**2, rel_tol: 1.0e-6}
+        bypass_area_fraction: {value: 0.1248147, unit: "1", rel_tol: 1.0e-6}
+        window_flow_area: {value: 35149.38, unit: mm**2, rel_tol: 1.0e-6}
+        crossflow_rows: {value: 13.6382, unit: "1", rel_tol: 1.0e-6}
+        window_rows: {value: 4.745183, unit: "1", rel_tol: 1.0e-6}
+        window_tube_fraction: {value: 0.1765407, unit: "1", rel_tol: 1.0e-6}
+        baffle_cut_angle: {value: 120, unit: deg, rel_tol: 1.0e-6}
+        tube_field_cut_angle: {value: 115.3383, unit: deg, rel_tol: 1.0e-6}
+  - id: V-9205-V2
+    title: Same bundle on rotated square (45 degree) pitch
+    kind: hand_calculation
+    source: >-
+      Transverse pitch 1.414 x 25.4 = 35.92 mm; the two diagonal gaps 2 x 6.35 = 12.7 mm are less than the
+      transverse gap 16.87 mm and govern: S_m = 250 x [20 + (560.95/35.92) x 12.7] = 54581 mm2. Row spacing
+      17.96 mm: N_c = 16.70.
+    inputs:
+      shell_diameter: {value: 600, unit: mm}
+      bundle_diameter: {value: 580, unit: mm}
+      tube_od: {value: 19.05, unit: mm}
+      tube_pitch: {value: 25.4, unit: mm}
+      baffle_cut: 0.25
+      baffle_spacing: {value: 250, unit: mm}
+      tube_count: 400
+      shell_baffle_clearance: {value: 4, unit: mm}
+      tube_hole_clearance: {value: 0.8, unit: mm}
+      pass_lane_width: {value: 0, unit: mm}
+      layout: rotated_square_45
+    expect:
+      no_warnings: true
+      results:
+        crossflow_area: {value: 54581.44, unit: mm**2, rel_tol: 1.0e-6}
+        crossflow_tube_fraction: {value: 0.6469187, unit: "1", rel_tol: 1.0e-6}
+        tube_baffle_leakage_area: {value: 8050.663, unit: mm**2, rel_tol: 1.0e-6}
+        shell_baffle_leakage_area: {value: 2513.274, unit: mm**2, rel_tol: 1.0e-6}
+        bypass_area_fraction: {value: 0.09160622, unit: "1", rel_tol: 1.0e-6}
+        window_flow_area: {value: 35149.38, unit: mm**2, rel_tol: 1.0e-6}
+        crossflow_rows: {value: 16.70331, unit: "1", rel_tol: 1.0e-6}
+        window_rows: {value: 5.811638, unit: "1", rel_tol: 1.0e-6}
+        window_tube_fraction: {value: 0.1765407, unit: "1", rel_tol: 1.0e-6}
+        baffle_cut_angle: {value: 120, unit: deg, rel_tol: 1.0e-6}
+        tube_field_cut_angle: {value: 115.3383, unit: deg, rel_tol: 1.0e-6}
+  - id: V-9205-V3
+    title: Square pitch with a pass lane
+    kind: hand_calculation
+    source: >-
+      In-line rows: S_m = 250 x [20 + (560.95/25.4) x 6.35] as for 30 degrees; a 16 mm open pass lane adds to
+      the bypass: F_sbp = 250 x (20 + 16)/S_m = 0.2247. N_c = 300/25.4 = 11.81.
+    inputs:
+      shell_diameter: {value: 600, unit: mm}
+      bundle_diameter: {value: 580, unit: mm}
+      tube_od: {value: 19.05, unit: mm}
+      tube_pitch: {value: 25.4, unit: mm}
+      baffle_cut: 0.25
+      baffle_spacing: {value: 250, unit: mm}
+      tube_count: 400
+      shell_baffle_clearance: {value: 4, unit: mm}
+      tube_hole_clearance: {value: 0.8, unit: mm}
+      pass_lane_width: {value: 16, unit: mm}
+      layout: square_90
+    expect:
+      no_warnings: true
+      results:
+        crossflow_area: {value: 40059.37, unit: mm**2, rel_tol: 1.0e-6}
+        crossflow_tube_fraction: {value: 0.6469187, unit: "1", rel_tol: 1.0e-6}
+        tube_baffle_leakage_area: {value: 8050.663, unit: mm**2, rel_tol: 1.0e-6}
+        shell_baffle_leakage_area: {value: 2513.274, unit: mm**2, rel_tol: 1.0e-6}
+        bypass_area_fraction: {value: 0.2246665, unit: "1", rel_tol: 1.0e-6}
+        window_flow_area: {value: 35149.38, unit: mm**2, rel_tol: 1.0e-6}
+        crossflow_rows: {value: 11.81102, unit: "1", rel_tol: 1.0e-6}
+        window_rows: {value: 4.109449, unit: "1", rel_tol: 1.0e-6}
+        window_tube_fraction: {value: 0.1765407, unit: "1", rel_tol: 1.0e-6}
+        baffle_cut_angle: {value: 120, unit: deg, rel_tol: 1.0e-6}
+        tube_field_cut_angle: {value: 115.3383, unit: deg, rel_tol: 1.0e-6}
+  - id: V-9205-V4
+    title: Rotated triangular (60 degree) layout, 35 % cut
+    kind: hand_calculation
+    source: >-
+      Transverse pitch 1.732 x 25.4 = 43.99 mm with a gap of 24.94 mm, more than the two diagonal gaps (12.7
+      mm), which govern. Row spacing 12.7 mm. theta_ds = 2 acos(0.3) = 145.08 deg.
+    inputs:
+      shell_diameter: {value: 600, unit: mm}
+      bundle_diameter: {value: 580, unit: mm}
+      tube_od: {value: 19.05, unit: mm}
+      tube_pitch: {value: 25.4, unit: mm}
+      baffle_cut: 0.35
+      baffle_spacing: {value: 250, unit: mm}
+      tube_count: 400
+      shell_baffle_clearance: {value: 4, unit: mm}
+      tube_hole_clearance: {value: 0.8, unit: mm}
+      pass_lane_width: {value: 0, unit: mm}
+      layout: rotated_triangular_60
+    expect:
+      no_warnings: true
+      results:
+        crossflow_area: {value: 45483.08, unit: mm**2, rel_tol: 1.0e-6}
+        crossflow_tube_fraction: {value: 0.4014386, unit: "1", rel_tol: 1.0e-6}
+        tube_baffle_leakage_area: {value: 6850.678, unit: mm**2, rel_tol: 1.0e-6}
+        shell_baffle_leakage_area: {value: 2250.587, unit: mm**2, rel_tol: 1.0e-6}
+        bypass_area_fraction: {value: 0.109931, unit: "1", rel_tol: 1.0e-6}
+        window_flow_area: {value: 54072.22, unit: mm**2, rel_tol: 1.0e-6}
+        crossflow_rows: {value: 14.17323, unit: "1", rel_tol: 1.0e-6}
+        window_rows: {value: 11.99843, unit: "1", rel_tol: 1.0e-6}
+        window_tube_fraction: {value: 0.2992807, unit: "1", rel_tol: 1.0e-6}
+        baffle_cut_angle: {value: 145.0848, unit: deg, rel_tol: 1.0e-6}
+        tube_field_cut_angle: {value: 142.5672, unit: deg, rel_tol: 1.0e-6}
+  - id: V-9205-B1
+    title: No clearances
+    kind: boundary
+    source: >-
+      With zero clearances both leakage areas are zero; the other results are those of the first case.
+    inputs:
+      shell_diameter: {value: 600, unit: mm}
+      bundle_diameter: {value: 580, unit: mm}
+      tube_od: {value: 19.05, unit: mm}
+      tube_pitch: {value: 25.4, unit: mm}
+      baffle_cut: 0.25
+      baffle_spacing: {value: 250, unit: mm}
+      tube_count: 400
+      shell_baffle_clearance: {value: 0, unit: mm}
+      tube_hole_clearance: {value: 0, unit: mm}
+      pass_lane_width: {value: 0, unit: mm}
+      layout: triangular_30
+    expect:
+      no_warnings: true
+      results:
+        crossflow_area: {value: 40059.37, unit: mm**2, rel_tol: 1.0e-6}
+        crossflow_tube_fraction: {value: 0.6469187, unit: "1", rel_tol: 1.0e-6}
+        tube_baffle_leakage_area: {value: 0, unit: mm**2, abs_tol: 1.0e-9}
+        shell_baffle_leakage_area: {value: 0, unit: mm**2, abs_tol: 1.0e-9}
+        bypass_area_fraction: {value: 0.1248147, unit: "1", rel_tol: 1.0e-6}
+        window_flow_area: {value: 35149.38, unit: mm**2, rel_tol: 1.0e-6}
+        crossflow_rows: {value: 13.6382, unit: "1", rel_tol: 1.0e-6}
+        window_rows: {value: 4.745183, unit: "1", rel_tol: 1.0e-6}
+        window_tube_fraction: {value: 0.1765407, unit: "1", rel_tol: 1.0e-6}
+        baffle_cut_angle: {value: 120, unit: deg, rel_tol: 1.0e-6}
+        tube_field_cut_angle: {value: 115.3383, unit: deg, rel_tol: 1.0e-6}
+  - id: V-9205-R1
+    title: Baffle cut that does not reach the tubes
+    kind: reject
+    source: >-
+      A 12 % cut on a 600 mm shell ends 72 mm from the wall, outside a 400 mm bundle: no tubes in the window.
+    inputs:
+      shell_diameter: {value: 600, unit: mm}
+      bundle_diameter: {value: 400, unit: mm}
+      tube_od: {value: 19.05, unit: mm}
+      tube_pitch: {value: 25.4, unit: mm}
+      baffle_cut: 0.12
+      baffle_spacing: {value: 250, unit: mm}
+      tube_count: 150
+      shell_baffle_clearance: {value: 4, unit: mm}
+      tube_hole_clearance: {value: 0.8, unit: mm}
+      pass_lane_width: {value: 0, unit: mm}
+      layout: triangular_30
+    expect_error: out_of_scope
+  - id: V-9205-R2
+    title: Bundle larger than the shell
+    kind: reject
+    source: >-
+      The outer tube limit cannot exceed the shell diameter.
+    inputs:
+      shell_diameter: {value: 600, unit: mm}
+      bundle_diameter: {value: 620, unit: mm}
+      tube_od: {value: 19.05, unit: mm}
+      tube_pitch: {value: 25.4, unit: mm}
+      baffle_cut: 0.25
+      baffle_spacing: {value: 250, unit: mm}
+      tube_count: 400
+      shell_baffle_clearance: {value: 4, unit: mm}
+      tube_hole_clearance: {value: 0.8, unit: mm}
+      pass_lane_width: {value: 0, unit: mm}
+      layout: triangular_30
+    expect_error: out_of_scope

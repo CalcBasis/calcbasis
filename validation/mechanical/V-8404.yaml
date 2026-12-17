@@ -1,0 +1,115 @@
+calculation: mechanical/V-8404
+cases:
+  - id: V-8404-V1
+    title: 19.05 mm tube in oil, 40 Hz span, K = 3.0, velocity 0.9 m/s
+    kind: hand_calculation
+    source: >-
+      m.delta/(rho.d^2) = 1.2 x 0.1/(900 x 0.01905^2) = 0.3674; V_c = 3 x 40 x 0.01905 x sqrt(0.3674) = 1.386
+      m/s. 0.9/1.386 = 0.650.
+    inputs:
+      natural_frequency: {value: 40, unit: Hz}
+      tube_od: {value: 19.05, unit: mm}
+      mass_per_length: {value: 1.2, unit: kg/m}
+      log_decrement: 0.1
+      density: {value: 900, unit: kg/m**3}
+      instability_constant: 3.0
+      crossflow_velocity: {value: 0.9, unit: m/s}
+    expect:
+      no_warnings: true
+      results:
+        critical_velocity: {value: 1.385641, unit: m/s, rel_tol: 1.0e-6}
+        velocity_ratio: {value: 0.6495191, unit: "1", rel_tol: 1.0e-6}
+        mass_damping_parameter: {value: 0.3674081, unit: "1", rel_tol: 1.0e-6}
+        reduced_critical_velocity: {value: 1.818426, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8404-V2
+    title: Same span at 1.2 m/s, little margin
+    kind: hand_calculation
+    source: >-
+      1.2/1.386 = 0.866: stable by the formula but above 0.8, so a note asks for margin.
+    inputs:
+      natural_frequency: {value: 40, unit: Hz}
+      tube_od: {value: 19.05, unit: mm}
+      mass_per_length: {value: 1.2, unit: kg/m}
+      log_decrement: 0.1
+      density: {value: 900, unit: kg/m**3}
+      instability_constant: 3.0
+      crossflow_velocity: {value: 1.2, unit: m/s}
+    expect:
+      warnings: [little_margin]
+      results:
+        critical_velocity: {value: 1.385641, unit: m/s, rel_tol: 1.0e-6}
+        velocity_ratio: {value: 0.8660254, unit: "1", rel_tol: 1.0e-6}
+        mass_damping_parameter: {value: 0.3674081, unit: "1", rel_tol: 1.0e-6}
+        reduced_critical_velocity: {value: 1.818426, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8404-V3
+    title: Same span at 1.6 m/s, unstable
+    kind: hand_calculation
+    source: >-
+      1.6/1.386 = 1.155, above 1: the span is unstable.
+    inputs:
+      natural_frequency: {value: 40, unit: Hz}
+      tube_od: {value: 19.05, unit: mm}
+      mass_per_length: {value: 1.2, unit: kg/m}
+      log_decrement: 0.1
+      density: {value: 900, unit: kg/m**3}
+      instability_constant: 3.0
+      crossflow_velocity: {value: 1.6, unit: m/s}
+    expect:
+      warnings: [fluidelastic_instability]
+      results:
+        critical_velocity: {value: 1.385641, unit: m/s, rel_tol: 1.0e-6}
+        velocity_ratio: {value: 1.154701, unit: "1", rel_tol: 1.0e-6}
+        mass_damping_parameter: {value: 0.3674081, unit: "1", rel_tol: 1.0e-6}
+        reduced_critical_velocity: {value: 1.818426, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8404-V4
+    title: Gas service with a 25.4 mm tube, 60 Hz, 5 kg/m3, K = 4
+    kind: hand_calculation
+    source: >-
+      Parameter 0.6 x 0.03/(5 x 0.0254^2) = 5.580; V_c = 4 x 60 x 0.0254 x sqrt(5.580) = 14.40 m/s. Low
+      density gives a high critical velocity.
+    inputs:
+      natural_frequency: {value: 60, unit: Hz}
+      tube_od: {value: 25.4, unit: mm}
+      mass_per_length: {value: 0.6, unit: kg/m}
+      log_decrement: 0.03
+      density: {value: 5, unit: kg/m**3}
+      instability_constant: 4.0
+    expect:
+      no_warnings: true
+      results:
+        critical_velocity: {value: 14.4, unit: m/s, rel_tol: 1.0e-6}
+        mass_damping_parameter: {value: 5.580011, unit: "1", rel_tol: 1.0e-6}
+        reduced_critical_velocity: {value: 9.448819, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8404-B1
+    title: Velocity equal to the critical velocity
+    kind: boundary
+    source: >-
+      At exactly V_c = 1.385641 m/s the ratio is 1 and the span counts as unstable.
+    inputs:
+      natural_frequency: {value: 40, unit: Hz}
+      tube_od: {value: 19.05, unit: mm}
+      mass_per_length: {value: 1.2, unit: kg/m}
+      log_decrement: 0.1
+      density: {value: 900, unit: kg/m**3}
+      instability_constant: 3.0
+      crossflow_velocity: {value: 1.385640646055, unit: m/s}
+    expect:
+      warnings: [fluidelastic_instability]
+      results:
+        critical_velocity: {value: 1.385641, unit: m/s, rel_tol: 1.0e-6}
+        velocity_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        mass_damping_parameter: {value: 0.3674081, unit: "1", rel_tol: 1.0e-6}
+        reduced_critical_velocity: {value: 1.818426, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8404-R1
+    title: Constant outside the accepted range
+    kind: reject
+    source: >-
+      K = 20 is beyond any published instability constant.
+    inputs:
+      natural_frequency: {value: 40, unit: Hz}
+      tube_od: {value: 19.05, unit: mm}
+      mass_per_length: {value: 1.2, unit: kg/m}
+      log_decrement: 0.1
+      density: {value: 900, unit: kg/m**3}
+      instability_constant: 20.0
+    expect_error: out_of_scope

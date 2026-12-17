@@ -1,0 +1,124 @@
+calculation: mechanical/V-9406
+cases:
+  - id: V-9406-V1
+    title: Air cooler fan, 60 m3/s against 150 Pa, 1200 kW duty
+    kind: hand_calculation
+    source: >-
+      Air power 60 x 150 = 9000 W. Shaft 9/0.7 = 12.86 kW; motor input 12.86/0.9 = 14.29 kW. Air mass flow 60
+      x 1.15 = 69 kg/s; rise 1 200 000/(69 x 1006) = 17.29 K; outlet 35 + 17.29 = 52.29 degC.
+    inputs:
+      air_volume_flow: {value: 60, unit: m**3/s}
+      pressure_rise: {value: 150, unit: Pa}
+      fan_efficiency: 0.7
+      drive_efficiency: 0.9
+      air_density: {value: 1.15, unit: kg/m**3}
+      heat_duty: {value: 1200, unit: kW}
+      inlet_air_temperature: {value: 35, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        shaft_power: {value: 12.85714, unit: kW, rel_tol: 1.0e-6}
+        motor_input_power: {value: 14.28571, unit: kW, rel_tol: 1.0e-6}
+        air_temperature_rise: {value: 17.28758, unit: delta_degC, rel_tol: 1.0e-6}
+        outlet_air_temperature: {value: 52.28758, unit: degC, rel_tol: 1.0e-6}
+        air_power: {value: 9, unit: kW, rel_tol: 1.0e-6}
+        air_mass_flow: {value: 69, unit: kg/s, rel_tol: 1.0e-6}
+  - id: V-9406-V2
+    title: Same fan at 80 % speed
+    kind: hand_calculation
+    source: >-
+      Fan laws: flow 60 x 0.8 = 48 m3/s, pressure 150 x 0.64 = 96 Pa, shaft power 12.857 x 0.512 = 6.583 kW.
+    inputs:
+      air_volume_flow: {value: 60, unit: m**3/s}
+      pressure_rise: {value: 150, unit: Pa}
+      fan_efficiency: 0.7
+      drive_efficiency: 0.9
+      air_density: {value: 1.15, unit: kg/m**3}
+      speed_ratio: 0.8
+    expect:
+      no_warnings: true
+      results:
+        shaft_power: {value: 12.85714, unit: kW, rel_tol: 1.0e-6}
+        motor_input_power: {value: 14.28571, unit: kW, rel_tol: 1.0e-6}
+        scaled_volume_flow: {value: 48, unit: m**3/s, rel_tol: 1.0e-6}
+        scaled_pressure_rise: {value: 96, unit: Pa, rel_tol: 1.0e-6}
+        scaled_shaft_power: {value: 6.582857, unit: kW, rel_tol: 1.0e-6}
+        air_power: {value: 9, unit: kW, rel_tol: 1.0e-6}
+        air_mass_flow: {value: 69, unit: kg/s, rel_tol: 1.0e-6}
+  - id: V-9406-V3
+    title: Winter air 12 % denser at the same speed
+    kind: hand_calculation
+    source: >-
+      At the same speed the volume flow is unchanged; pressure and power rise with density: 150 x 1.12 = 168
+      Pa and 12.857 x 1.12 = 14.4 kW. Motors of air coolers are sized for the coldest air for this reason.
+    inputs:
+      air_volume_flow: {value: 60, unit: m**3/s}
+      pressure_rise: {value: 150, unit: Pa}
+      fan_efficiency: 0.7
+      drive_efficiency: 0.9
+      air_density: {value: 1.15, unit: kg/m**3}
+      density_ratio: 1.12
+    expect:
+      no_warnings: true
+      results:
+        shaft_power: {value: 12.85714, unit: kW, rel_tol: 1.0e-6}
+        motor_input_power: {value: 14.28571, unit: kW, rel_tol: 1.0e-6}
+        scaled_volume_flow: {value: 60, unit: m**3/s, rel_tol: 1.0e-6}
+        scaled_pressure_rise: {value: 168, unit: Pa, rel_tol: 1.0e-6}
+        scaled_shaft_power: {value: 14.4, unit: kW, rel_tol: 1.0e-6}
+        air_power: {value: 9, unit: kW, rel_tol: 1.0e-6}
+        air_mass_flow: {value: 69, unit: kg/s, rel_tol: 1.0e-6}
+  - id: V-9406-V4
+    title: Power only, small fan
+    kind: hand_calculation
+    source: >-
+      2.5 m3/s x 400 Pa = 1.0 kW air power; shaft 1.0/0.62 = 1.613 kW; motor 1.613/0.85 = 1.898 kW.
+    inputs:
+      air_volume_flow: {value: 2.5, unit: m**3/s}
+      pressure_rise: {value: 400, unit: Pa}
+      fan_efficiency: 0.62
+      drive_efficiency: 0.85
+      air_density: {value: 1.2, unit: kg/m**3}
+    expect:
+      no_warnings: true
+      results:
+        shaft_power: {value: 1.612903, unit: kW, rel_tol: 1.0e-6}
+        motor_input_power: {value: 1.897533, unit: kW, rel_tol: 1.0e-6}
+        air_power: {value: 1, unit: kW, rel_tol: 1.0e-6}
+        air_mass_flow: {value: 3, unit: kg/s, rel_tol: 1.0e-6}
+  - id: V-9406-B1
+    title: Ideal fan and drive, unchanged speed
+    kind: boundary
+    source: >-
+      With both efficiencies 1 the shaft and motor power equal the air power, 9 kW; a speed ratio of 1 changes
+      nothing.
+    inputs:
+      air_volume_flow: {value: 60, unit: m**3/s}
+      pressure_rise: {value: 150, unit: Pa}
+      fan_efficiency: 1.0
+      drive_efficiency: 1.0
+      air_density: {value: 1.15, unit: kg/m**3}
+      speed_ratio: 1.0
+    expect:
+      no_warnings: true
+      results:
+        shaft_power: {value: 9, unit: kW, rel_tol: 1.0e-6}
+        motor_input_power: {value: 9, unit: kW, rel_tol: 1.0e-6}
+        scaled_volume_flow: {value: 60, unit: m**3/s, rel_tol: 1.0e-6}
+        scaled_pressure_rise: {value: 150, unit: Pa, rel_tol: 1.0e-6}
+        scaled_shaft_power: {value: 9, unit: kW, rel_tol: 1.0e-6}
+        air_power: {value: 9, unit: kW, rel_tol: 1.0e-6}
+        air_mass_flow: {value: 69, unit: kg/s, rel_tol: 1.0e-6}
+  - id: V-9406-R1
+    title: Inlet temperature without a duty
+    kind: reject
+    source: >-
+      The outlet temperature cannot be found without the heat duty.
+    inputs:
+      air_volume_flow: {value: 60, unit: m**3/s}
+      pressure_rise: {value: 150, unit: Pa}
+      fan_efficiency: 0.7
+      drive_efficiency: 0.9
+      air_density: {value: 1.15, unit: kg/m**3}
+      inlet_air_temperature: {value: 35, unit: degC}
+    expect_error: missing_input
