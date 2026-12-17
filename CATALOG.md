@@ -27892,7 +27892,7 @@ Related: `mechanical/V-8008`, `mechanical/V-8401`, `mechanical/V-8314`
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#249](https://github.com/CalcBasis/calcbasis/pull/249))
 
 ## mechanical/V-8008
 
@@ -28097,7 +28097,7 @@ Related: `mechanical/V-9211`, `mechanical/V-9205`, `mechanical/V-8405`
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#249](https://github.com/CalcBasis/calcbasis/pull/249))
 
 ## mechanical/V-8308
 
@@ -28170,7 +28170,7 @@ Related: `mechanical/V-2302`, `mechanical/V-2301`, `mechanical/V-2311`
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#249](https://github.com/CalcBasis/calcbasis/pull/249))
 
 ## mechanical/V-8312
 
@@ -28292,7 +28292,7 @@ Related: `mechanical/V-8312`, `mechanical/V-8314`, `mechanical/V-8112`
 
 **History**
 
-- 2026-12-17 · 1.0.1 · verification · The formula was checked against GB/T 151-2026 clause 8.3.1.2, formula (8-11), and agrees. Results are unchanged.
+- 2026-12-17 · 1.0.1 · verification · The formula was checked against GB/T 151-2026 clause 8.3.1.2, formula (8-11), and agrees. Results are unchanged. ([#249](https://github.com/CalcBasis/calcbasis/pull/249))
 - 2026-12-17 · 1.0.0 · added · First release. ([#238](https://github.com/CalcBasis/calcbasis/pull/238))
 
 ## mechanical/V-8314
@@ -30722,7 +30722,7 @@ Related: `mechanical/V-9103`, `mechanical/V-9202`, `mechanical/V-9101`
 
 **History**
 
-- 2026-12-17 · 1.0.1 · verification · The momentum flux limits 2230 and 740 kg/(m·s²) were checked against GB/T 151-2026 clause 7.8.1.1 and agree. Results are unchanged.
+- 2026-12-17 · 1.0.1 · verification · The momentum flux limits 2230 and 740 kg/(m·s²) were checked against GB/T 151-2026 clause 7.8.1.1 and agree. Results are unchanged. ([#249](https://github.com/CalcBasis/calcbasis/pull/249))
 - 2026-12-17 · 1.0.0 · added · First release. ([#225](https://github.com/CalcBasis/calcbasis/pull/225))
 
 ## mechanical/V-9301
