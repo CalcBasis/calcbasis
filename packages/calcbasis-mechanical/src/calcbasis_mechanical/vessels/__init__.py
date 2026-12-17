@@ -81,6 +81,7 @@ from . import (  # noqa: F401
     v3106_gb_cone_external_pressure,
     v3201_stiffening_ring_section,
     v3301_axial_compression_allowable,
+    v3304_gb_axial_compression_allowable,
     v3305_axial_buckling,
     v4001_exempt_openings,
     v4002_nozzle_reinforcement,

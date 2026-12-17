@@ -456,18 +456,30 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-1001": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 236},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-17",
+            "kind": "change",
+            "summary": "Safety valve set pressure now follows GB/T 150.1-2024 annex B.4.8: a lowest set pressure by working pressure range (p_w + 0.05 MPa, 1.10·p_w or 1.07·p_w) replaces the 1.05 to 1.1 range of the 2011 edition; set_factor is optional; new output for the 21 % fire accumulation.",
+            "reason": "The 2024 edition, read on 2026-12-17, changed the rule; version 1.0.0 followed the 2011 edition.",
+            "effect_on_results": "With a given set_factor the set and design pressure are unchanged. The set pressure deviation is now 0.015 MPa for working pressures below 0.5 MPa and 3 % above, where it was the larger of the two. A set_factor below the new margin is flagged; the former warning for factors outside 1.05 to 1.1 is gone.",
+            "pr": 248,
+        },
     ],
     "mechanical/V-1004": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 230},
+        {"version": "1.0.1", "date": "2026-12-17", "kind": "verification", "summary": "The GB minimum thickness, written from memory before, was checked against GB/T 150.1-2024 clause 5.3.6.4 and agrees. Results are unchanged.", "pr": 248},
     ],
     "mechanical/V-1005": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 236},
+        {"version": "1.0.1", "date": "2026-12-17", "kind": "verification", "summary": "The GB joint efficiencies were checked against GB/T 150.1-2024 clause 5.5.2.2 and agree. Results are unchanged.", "pr": 248},
     ],
     "mechanical/V-1009": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 232},
     ],
     "mechanical/V-1010": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 224},
+        {"version": "1.0.1", "date": "2026-12-17", "kind": "verification", "summary": "The 1 mm floor for compressed air, steam and water, written from memory before, was checked against GB/T 150.1-2024 clause 5.3.6.3 and agrees. Results are unchanged.", "pr": 248},
     ],
     "mechanical/V-1016": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 241},
@@ -501,6 +513,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-1111": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 231},
+        {"version": "1.0.1", "date": "2026-12-17", "kind": "verification", "summary": "The safety factors and the cap of note 1 were checked against Table 1 of GB/T 150.1-2024 and agree. Results are unchanged.", "pr": 248},
     ],
     "mechanical/V-1118": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 241},
@@ -516,6 +529,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-1308": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 239},
+        {"version": "1.0.1", "date": "2026-12-17", "kind": "verification", "summary": "The leak test rules were checked against GB/T 150.1-2024 clause 5.7 and agree. Results are unchanged.", "pr": 248},
     ],
     "mechanical/V-1311": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 222},
@@ -619,6 +633,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-3301": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 229},
+    ],
+    "mechanical/V-3304": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 248},
     ],
     "mechanical/V-3305": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 217},
@@ -2468,6 +2485,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-1003": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 197},
+        {"version": "1.0.1", "date": "2026-12-17", "kind": "verification", "summary": "The thickness definitions and C = C1 + C2 were checked against GB/T 150.1-2024 (3.1.10 to 3.1.13, 5.3.6.1). Results are unchanged.", "pr": 248},
     ],
     "mechanical/V-1011": [
         {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
@@ -2495,6 +2513,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-1305": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 201},
+        {"version": "1.0.1", "date": "2026-12-17", "kind": "verification", "summary": "The test pressure factors and stress limits were checked against GB/T 150.1-2024 clause 5.6 and agree. Results are unchanged.", "pr": 248},
     ],
     "mechanical/V-1309": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 197},

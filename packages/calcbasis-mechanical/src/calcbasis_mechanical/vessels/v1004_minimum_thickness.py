@@ -1,4 +1,4 @@
-"""mechanical/V-1004 — code minimum thickness of shells and heads (ASME VIII-1 UG-16(b), GB/T 150.1 4.3.7)."""
+"""mechanical/V-1004 — code minimum thickness of shells and heads (ASME VIII-1 UG-16(b), GB/T 150.1 5.3.6.4)."""
 
 from __future__ import annotations
 
@@ -18,12 +18,12 @@ UG16 = Source(
     "values agree with the description in the Hexagon CodeCalc help page on UG-16(b).",
 )
 GB150 = Source(
-    title="GB/T 150.1-2011 Pressure vessels, Part 1: General requirements, clause 4.3.7 (minimum thickness after "
-    "forming)",
+    title="GB/T 150.1-2024 Pressure vessels, Part 1: General requirements, clause 5.3.6.4 (minimum thickness "
+    "after forming; 4.3.7 in the 2011 edition)",
     license_status="method_cited",
     note="Shells of carbon steel and low-alloy steel are at least 3 mm thick after forming, and shells of "
-    "high-alloy steel generally at least 2 mm, both exclusive of corrosion allowance. Restated from memory of "
-    "the 2011 edition; the 2024 edition was not read. EN 13445-3 is not covered.",
+    "high-alloy steel generally at least 2 mm, both exclusive of corrosion allowance. First restated from memory "
+    "of the 2011 edition; checked on 2026-12-17 against clause 5.3.6.4 of the 2024 edition, which reads the same. EN 13445-3 is not covered.",
 )
 
 MINIMUM = {
@@ -72,10 +72,10 @@ register(
     Calculation(
         id=CALC_ID,
         name="Minimum thickness of shells and heads (UG-16(b), GB/T 150.1)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Code minimum thickness of a shell or head after forming, exclusive of corrosion allowance, by ASME "
-            "VIII-1 UG-16(b) or GB/T 150.1 clause 4.3.7, compared with the calculated thickness and with a chosen "
+            "VIII-1 UG-16(b) or GB/T 150.1 clause 5.3.6.4, compared with the calculated thickness and with a chosen "
             "plate."
         ),
         keywords=(

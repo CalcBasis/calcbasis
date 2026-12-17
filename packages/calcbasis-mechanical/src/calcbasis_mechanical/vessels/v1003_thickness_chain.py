@@ -9,16 +9,16 @@ from calcbasis import CalcError, Calculation, Output, Param, Source, register
 CALC_ID = "mechanical/V-1003"
 
 DEFINITIONS = Source(
-    title="GB/T 150.1 Pressure vessels, Part 1: General requirements, clause 3 (thickness definitions) and 4.3.6 "
-    "(thickness additions); ASME Section VIII Division 1, UG-16 and UG-25; EN 13445-3, 5.2",
+    title="GB/T 150.1 Pressure vessels, Part 1: General requirements, clause 3 (thickness definitions) and 5.3.6 "
+    "(thickness additions; 4.3.6 in the 2011 edition); ASME Section VIII Division 1, UG-16 and UG-25; EN 13445-3, 5.2",
     license_status="method_cited",
     note="The chain of definitions is common to the vessel codes: required (calculation) thickness from the "
     "strength formula; design thickness = required thickness + corrosion allowance; nominal thickness = design "
     "thickness + plate undertolerance (+ forming allowance), rounded up to an available plate thickness; "
     "effective thickness = nominal thickness less corrosion allowance and undertolerance. Restated in own "
     "words. On 2026-12-17 the four definitions and C = C1 + C2 were checked against clauses 3.1.10 to 3.1.13 "
-    "and 4.3.6 of GB 150.1-2011 in the public copy at law.resource.org; the 2024 edition and the ASME and EN "
-    "clauses were not read. Taking the forming allowance off the effective thickness is this calculation's "
+    "and 4.3.6 of GB 150.1-2011 in the public copy at law.resource.org, and against clauses 3.1.10 to 3.1.13 "
+    "and 5.3.6.1 of GB/T 150.1-2024, which read the same; the ASME and EN clauses were not read. Taking the forming allowance off the effective thickness is this calculation's "
     "own, conservative, convention.",
     url="https://law.resource.org/pub/cn/ibr/gb.150.1.c.2011.pdf",
 )
@@ -62,7 +62,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Design, nominal and effective thickness of a vessel component",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "From the required thickness of a strength formula to the plate to order and back: design "
             "thickness with corrosion allowance, minimum nominal thickness with plate undertolerance and "

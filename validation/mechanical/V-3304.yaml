@@ -1,0 +1,232 @@
+calculation: mechanical/V-3304
+cases:
+  - id: V-3304-V1
+    title: Tower shell 2 m diameter, 12 mm thick, 20 m long
+    kind: hand_calculation
+    source: >-
+      Ro = 1012 mm, Ro/de = 84.3. sigma_cr = 191000 x 12/(1012 x sqrt(3 x (1 - 0.3^2))) = 1370.7 MPa; beta =
+      300/1370.7 = 0.2189; omega = 20000/sqrt(1012 x 12) = 181.489; omega_P = 173.492, omega_E = 424.967. beta
+      is between 0.2 and 1.2: sigma_acr = 1370.7 x (-0.020 + 1.124 x 0.2189 - 0.254 x 0.2189^2) = 293.11 MPa;
+      rho at omega_E is 0.207 + 0.602 x exp(-0.067 x 424.967) = 0.2070, and on the straight line rho = 0.2070
+      x (181.489 - 173.492)/(424.967 - 173.492) + 0.9 x (424.967 - 181.489)/(424.967 - 173.492) = 0.8780.
+      [sigma]cr = 293.11 x 0.8780/2.0 = 128.67 MPa, below [sigma]t = 170 MPa.
+    inputs:
+      outside_diameter: {value: 2024, unit: mm}
+      effective_thickness: {value: 12, unit: mm}
+      length: {value: 20000, unit: mm}
+      elastic_modulus: {value: 191000, unit: MPa}
+      yield_strength: {value: 300, unit: MPa}
+      allowable_stress: {value: 170, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        allowable_compressive_stress: {value: 128.6692, unit: MPa, rel_tol: 1.0e-6}
+        buckling_allowable_stress: {value: 128.6692, unit: MPa, rel_tol: 1.0e-6}
+        elastic_critical_stress: {value: 1370.733, unit: MPa, rel_tol: 1.0e-6}
+        plasticity_parameter: {value: 0.218861, unit: "1", rel_tol: 1.0e-6}
+        shape_parameter: {value: 181.4885, unit: "1", rel_tol: 1.0e-6}
+        ideal_critical_stress: {value: 293.1081, unit: MPa, rel_tol: 1.0e-6}
+        knock_down_factor: {value: 0.8779642, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3304-V2
+    title: Thick short shell in the plastic range
+    kind: hand_calculation
+    source: >-
+      Ro = 300 mm, Ro/de = 10.0. sigma_cr = 200000 x 30/(300 x sqrt(3 x (1 - 0.3^2))) = 12104.6 MPa; beta =
+      245/12104.6 = 0.0202; omega = 800/sqrt(300 x 30) = 8.433; omega_P = 26.508, omega_E = 64.931. beta is
+      not above 0.2: sigma_acr = ReL = 245 MPa and rho = 0.9. [sigma]cr = 245.00 x 0.9000/2.0 = 110.25 MPa,
+      below [sigma]t = 148 MPa.
+    inputs:
+      outside_diameter: {value: 600, unit: mm}
+      effective_thickness: {value: 30, unit: mm}
+      length: {value: 800, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      yield_strength: {value: 245, unit: MPa}
+      allowable_stress: {value: 148, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        allowable_compressive_stress: {value: 110.25, unit: MPa, rel_tol: 1.0e-6}
+        buckling_allowable_stress: {value: 110.25, unit: MPa, rel_tol: 1.0e-6}
+        elastic_critical_stress: {value: 12104.55, unit: MPa, rel_tol: 1.0e-6}
+        plasticity_parameter: {value: 0.02024032, unit: "1", rel_tol: 1.0e-6}
+        shape_parameter: {value: 8.43274, unit: "1", rel_tol: 1.0e-6}
+        ideal_critical_stress: {value: 245, unit: MPa, rel_tol: 1.0e-6}
+        knock_down_factor: {value: 0.9, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3304-V3
+    title: Thin large shell in the elastic range
+    kind: hand_calculation
+    source: >-
+      Ro = 3000 mm, Ro/de = 600.0. sigma_cr = 200000 x 5/(3000 x sqrt(3 x (1 - 0.3^2))) = 201.7 MPa; beta =
+      345/201.7 = 1.7101; omega = 6000/sqrt(3000 x 5) = 48.990; omega_P = 16.754, omega_E = 41.038. beta is
+      above 1.2: sigma_acr = 201.7 x (1.012 + 2.226 x exp(-48.990/2.220)) = 204.16 MPa; rho = 0.207 + 0.602 x
+      exp(-0.067 x 48.990) = 0.2296. [sigma]cr = 204.16 x 0.2296/2.0 = 23.44 MPa, below [sigma]t = 189 MPa.
+    inputs:
+      outside_diameter: {value: 6000, unit: mm}
+      effective_thickness: {value: 5, unit: mm}
+      length: {value: 6000, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      yield_strength: {value: 345, unit: MPa}
+      allowable_stress: {value: 189, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        allowable_compressive_stress: {value: 23.43794, unit: MPa, rel_tol: 1.0e-6}
+        buckling_allowable_stress: {value: 23.43794, unit: MPa, rel_tol: 1.0e-6}
+        elastic_critical_stress: {value: 201.7425, unit: MPa, rel_tol: 1.0e-6}
+        plasticity_parameter: {value: 1.710101, unit: "1", rel_tol: 1.0e-6}
+        shape_parameter: {value: 48.98979, unit: "1", rel_tol: 1.0e-6}
+        ideal_critical_stress: {value: 204.1634, unit: MPa, rel_tol: 1.0e-6}
+        knock_down_factor: {value: 0.2295998, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3304-V4
+    title: Skirt 3 m diameter, 16 mm thick, hot
+    kind: hand_calculation
+    source: >-
+      Ro = 1516 mm, Ro/de = 94.8. sigma_cr = 183000 x 16/(1516 x sqrt(3 x (1 - 0.3^2))) = 1168.9 MPa; beta =
+      220/1168.9 = 0.1882; omega = 5000/sqrt(1516 x 16) = 32.104; omega_P = 33.095, omega_E = 81.065. beta is
+      not above 0.2: sigma_acr = ReL = 220 MPa and rho = 0.9. [sigma]cr = 220.00 x 0.9000/2.0 = 99.00 MPa,
+      below [sigma]t = 131 MPa.
+    inputs:
+      outside_diameter: {value: 3032, unit: mm}
+      effective_thickness: {value: 16, unit: mm}
+      length: {value: 5000, unit: mm}
+      elastic_modulus: {value: 183000, unit: MPa}
+      yield_strength: {value: 220, unit: MPa}
+      allowable_stress: {value: 131, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        allowable_compressive_stress: {value: 99, unit: MPa, rel_tol: 1.0e-6}
+        buckling_allowable_stress: {value: 99, unit: MPa, rel_tol: 1.0e-6}
+        elastic_critical_stress: {value: 1168.935, unit: MPa, rel_tol: 1.0e-6}
+        plasticity_parameter: {value: 0.1882054, unit: "1", rel_tol: 1.0e-6}
+        shape_parameter: {value: 32.10409, unit: "1", rel_tol: 1.0e-6}
+        ideal_critical_stress: {value: 220, unit: MPa, rel_tol: 1.0e-6}
+        knock_down_factor: {value: 0.9, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3304-B1
+    title: Slenderness at the upper limit Ro/de = 800
+    kind: boundary
+    source: >-
+      Ro = 4000 mm, Ro/de = 800.0. sigma_cr = 200000 x 5/(4000 x sqrt(3 x (1 - 0.3^2))) = 151.3 MPa; beta =
+      345/151.3 = 2.2801; omega = 8000/sqrt(4000 x 5) = 56.569; omega_P = 16.754, omega_E = 41.038. beta is
+      above 1.2: sigma_acr = 151.3 x (1.012 + 2.226 x exp(-56.569/2.220)) = 153.12 MPa; rho = 0.207 + 0.602 x
+      exp(-0.067 x 56.569) = 0.2206. [sigma]cr = 153.12 x 0.2206/2.0 = 16.89 MPa, below [sigma]t = 189 MPa.
+    inputs:
+      outside_diameter: {value: 8000, unit: mm}
+      effective_thickness: {value: 5, unit: mm}
+      length: {value: 8000, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      yield_strength: {value: 345, unit: MPa}
+      allowable_stress: {value: 189, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        allowable_compressive_stress: {value: 16.88952, unit: MPa, rel_tol: 1.0e-6}
+        buckling_allowable_stress: {value: 16.88952, unit: MPa, rel_tol: 1.0e-6}
+        elastic_critical_stress: {value: 151.3069, unit: MPa, rel_tol: 1.0e-6}
+        plasticity_parameter: {value: 2.280134, unit: "1", rel_tol: 1.0e-6}
+        shape_parameter: {value: 56.56854, unit: "1", rel_tol: 1.0e-6}
+        ideal_critical_stress: {value: 153.1226, unit: MPa, rel_tol: 1.0e-6}
+        knock_down_factor: {value: 0.2206013, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3304-B2
+    title: Slenderness at the lower limit Ro/de = 5
+    kind: boundary
+    source: >-
+      Ro = 200 mm, Ro/de = 5.0. sigma_cr = 200000 x 40/(200 x sqrt(3 x (1 - 0.3^2))) = 24209.1 MPa; beta =
+      245/24209.1 = 0.0101; omega = 1000/sqrt(200 x 40) = 11.180; omega_P = 49.702, omega_E = 121.745. beta is
+      not above 0.2: sigma_acr = ReL = 245 MPa and rho = 0.9. [sigma]cr = 245.00 x 0.9000/2.0 = 110.25 MPa,
+      below [sigma]t = 148 MPa.
+    inputs:
+      outside_diameter: {value: 400, unit: mm}
+      effective_thickness: {value: 40, unit: mm}
+      length: {value: 1000, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      yield_strength: {value: 245, unit: MPa}
+      allowable_stress: {value: 148, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        allowable_compressive_stress: {value: 110.25, unit: MPa, rel_tol: 1.0e-6}
+        buckling_allowable_stress: {value: 110.25, unit: MPa, rel_tol: 1.0e-6}
+        elastic_critical_stress: {value: 24209.1, unit: MPa, rel_tol: 1.0e-6}
+        plasticity_parameter: {value: 0.01012016, unit: "1", rel_tol: 1.0e-6}
+        shape_parameter: {value: 11.18034, unit: "1", rel_tol: 1.0e-6}
+        ideal_critical_stress: {value: 245, unit: MPa, rel_tol: 1.0e-6}
+        knock_down_factor: {value: 0.9, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3304-B3
+    title: Allowable tensile stress below the buckling value
+    kind: boundary
+    source: >-
+      Ro = 300 mm, Ro/de = 10.0. sigma_cr = 200000 x 30/(300 x sqrt(3 x (1 - 0.3^2))) = 12104.6 MPa; beta =
+      245/12104.6 = 0.0202; omega = 800/sqrt(300 x 30) = 8.433; omega_P = 26.508, omega_E = 64.931. beta is
+      not above 0.2: sigma_acr = ReL = 245 MPa and rho = 0.9. [sigma]cr = 245.00 x 0.9000/2.0 = 110.25 MPa,
+      above [sigma]t = 100 MPa, which governs.
+    inputs:
+      outside_diameter: {value: 600, unit: mm}
+      effective_thickness: {value: 30, unit: mm}
+      length: {value: 800, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      yield_strength: {value: 245, unit: MPa}
+      allowable_stress: {value: 100, unit: MPa}
+    expect:
+      warnings: [tensile_allowable_governs]
+      results:
+        allowable_compressive_stress: {value: 100, unit: MPa, rel_tol: 1.0e-6}
+        buckling_allowable_stress: {value: 110.25, unit: MPa, rel_tol: 1.0e-6}
+        elastic_critical_stress: {value: 12104.55, unit: MPa, rel_tol: 1.0e-6}
+        plasticity_parameter: {value: 0.02024032, unit: "1", rel_tol: 1.0e-6}
+        shape_parameter: {value: 8.43274, unit: "1", rel_tol: 1.0e-6}
+        ideal_critical_stress: {value: 245, unit: MPa, rel_tol: 1.0e-6}
+        knock_down_factor: {value: 0.9, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3304-V5
+    title: Aluminium shell with Poisson's ratio 0.33
+    kind: hand_calculation
+    source: >-
+      Ro = 1000 mm, Ro/de = 100.0. sigma_cr = 70000 x 10/(1000 x sqrt(3 x (1 - 0.33^2))) = 428.1 MPa; beta =
+      110/428.1 = 0.2569; omega = 8000/sqrt(1000 x 10) = 80.000; omega_P = 70.582, omega_E = 172.891. beta is
+      between 0.2 and 1.2: sigma_acr = 428.1 x (-0.020 + 1.124 x 0.2569 - 0.254 x 0.2569^2) = 107.90 MPa; rho
+      at omega_E is 0.207 + 0.602 x exp(-0.067 x 172.891) = 0.2070, and on the straight line rho = 0.2070 x
+      (80.000 - 70.582)/(172.891 - 70.582) + 0.9 x (172.891 - 80.000)/(172.891 - 70.582) = 0.8362. [sigma]cr =
+      107.90 x 0.8362/2.0 = 45.11 MPa, below [sigma]t = 60 MPa.
+    inputs:
+      outside_diameter: {value: 2000, unit: mm}
+      effective_thickness: {value: 10, unit: mm}
+      length: {value: 8000, unit: mm}
+      elastic_modulus: {value: 70000, unit: MPa}
+      yield_strength: {value: 110, unit: MPa}
+      allowable_stress: {value: 60, unit: MPa}
+      poisson_ratio: {value: 0.33, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        allowable_compressive_stress: {value: 45.11291, unit: MPa, rel_tol: 1.0e-6}
+        buckling_allowable_stress: {value: 45.11291, unit: MPa, rel_tol: 1.0e-6}
+        elastic_critical_stress: {value: 428.1286, unit: MPa, rel_tol: 1.0e-6}
+        plasticity_parameter: {value: 0.2569322, unit: "1", rel_tol: 1.0e-6}
+        shape_parameter: {value: 80, unit: "1", rel_tol: 1.0e-6}
+        ideal_critical_stress: {value: 107.8987, unit: MPa, rel_tol: 1.0e-6}
+        knock_down_factor: {value: 0.8362083, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3304-R1
+    title: Shell thinner than Ro/de = 800
+    kind: reject
+    source: >-
+      Ro/de = 4500/5 = 900 is outside the range of the clause.
+    inputs:
+      outside_diameter: {value: 9000, unit: mm}
+      effective_thickness: {value: 5, unit: mm}
+      length: {value: 8000, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      yield_strength: {value: 345, unit: MPa}
+      allowable_stress: {value: 189, unit: MPa}
+    expect_error: out_of_scope
+  - id: V-3304-R2
+    title: Missing yield strength
+    kind: reject
+    source: >-
+      The yield strength at design temperature is needed.
+    inputs:
+      outside_diameter: {value: 2024, unit: mm}
+      effective_thickness: {value: 12, unit: mm}
+      length: {value: 20000, unit: mm}
+      elastic_modulus: {value: 191000, unit: MPa}
+      allowable_stress: {value: 170, unit: MPa}
+    expect_error: missing_input
