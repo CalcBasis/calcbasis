@@ -9,12 +9,43 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'hex-fastener' | 'head-marking' | 'thread-engagement' | 'interaction' | 'block-shear' | 'bolt-group' | 't-stub' | 'bolt-circle' | 'end-plate' | 'power-screw' | 'pipe-section' | 'pipe-run' | 'pipe-transition'
   | 'eccentric-joint' | 'gasket-flange' | 'pipe-bend' | 'pipe-blank' | 'moody-chart'
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
-  | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve';
+  | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
+  | 'i-section' | 'box-section' | 'column-buckling';
 export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
 
 const SN = 'The resistance curve of a welded detail on logarithmic axes. ';
 const joint = 'Section through the joint. Symbols match the input and output tables.';
 export const FIGURES: Record<string, FigureSpec> = {
+  'mechanical/G-1201': {
+    figure: 'i-section', title: 'Welded I section',
+    labels: { h: 'h', b: 'b', tf: 't_f', tw: 't_w' },
+    caption: 'Two equal flanges and a centred web. The depth is measured over both flanges. Bending about the x axis is strong-axis bending; the y axis is the weak axis.',
+  },
+  'mechanical/G-1202': {
+    figure: 'box-section', title: 'Rectangular hollow section',
+    labels: { h: 'h', b: 'b', t: 't', tw: 't_w', ro: 'r_o' },
+    caption: 'Depth and width are outside dimensions. A hollow section has one wall thickness and rounded corners; a box welded from plates has sharp corners and may have webs of a different thickness from the flanges.',
+  },
+  'mechanical/G-2101': {
+    figure: 'column-buckling', title: 'Column in axial compression',
+    labels: { Le: 'L_c', N: 'P_c' },
+    caption: 'The column bows sideways when it buckles. The effective length is the length of an equivalent pin-ended column: the distance between the points where the buckled shape has no curvature.',
+  },
+  'mechanical/G-2202': {
+    figure: 'column-buckling', title: 'Column in axial compression',
+    labels: { Le: 'L_cr', N: 'N_b,Rd' },
+    caption: 'The column bows sideways when it buckles. The buckling length is the length of an equivalent pin-ended column: the distance between the points where the buckled shape has no curvature.',
+  },
+  'mechanical/G-2302': {
+    figure: 'column-buckling', title: 'Column in axial compression',
+    labels: { Le: 'l_0', N: 'N' },
+    caption: 'The column bows sideways when it buckles. The effective length is the length of an equivalent pin-ended column: the distance between the points where the buckled shape has no curvature.',
+  },
+  'mechanical/G-2501': {
+    figure: 'column-buckling', title: 'Pin-ended column, K = 1',
+    labels: { L: 'L', Le: 'L_e', N: 'P_e' },
+    caption: 'For a column pinned at both ends the buckled shape is one half wave over the whole length, so the effective length equals the length. Other end conditions shorten or lengthen the half wave, and K is the ratio of the two.',
+  },
   'mechanical/B-01': {
     figure: 'thread-profile', title: 'Basic thread profile, half section',
     labels: { major: 'd', pitch_dia: 'd_2', minor: 'd_1', P: 'P' },

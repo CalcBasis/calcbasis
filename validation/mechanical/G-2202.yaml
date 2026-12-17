@@ -1,0 +1,120 @@
+calculation: mechanical/G-2202
+cases:
+  - id: G-2202-P1
+    title: Reduction factor at a slenderness of 1.0, curve b
+    kind: published
+    source: >-
+      The tabulated buckling curves of Eurocode 3 (ECCS curves; printed in most Eurocode 3 design manuals) give,
+      at a non-dimensional slenderness of 1.0: a0 0.7253, a 0.6656, b 0.5970, c 0.5399, d 0.4671. Quoted from
+      memory, not re-read. For S235 λ_1 = π sqrt(210,000/235) = 93.913, so L_cr = 9391.3 mm with i = 100 mm
+      gives a slenderness of 1.0. By hand for curve b: Φ = 0.5 x (1 + 0.34 x 0.8 + 1) = 1.136;
+      χ = 1/(1.136 + sqrt(1.136² - 1)) = 1/(1.136 + 0.5390) = 0.5970. N_b,Rd = 0.5970 x 10,000 x 235 = 1403.0 kN.
+    inputs:
+      yield_strength: {value: 235, unit: MPa}
+      buckling_length: {value: 9391.3, unit: mm}
+      radius_of_gyration: {value: 100, unit: mm}
+      area: {value: 10000, unit: mm**2}
+      buckling_curve: b
+    expect:
+      no_warnings: true
+      results:
+        slenderness: {value: 1.0, unit: "1", rel_tol: 1.0e-5}
+        reduction_factor: {value: 0.5970, unit: "1", rel_tol: 2.0e-4}
+        buckling_resistance: {value: 1403.0, unit: kN, rel_tol: 2.0e-4}
+        phi: {value: 1.136, unit: "1", rel_tol: 1.0e-5}
+  - id: G-2202-P2
+    title: Reduction factor at a slenderness of 1.0, curve a0
+    kind: published
+    source: "Same table: curve a0 at a slenderness of 1.0 gives 0.7253. Φ = 0.5 x (1 + 0.13 x 0.8 + 1) = 1.052."
+    inputs:
+      yield_strength: {value: 235, unit: MPa}
+      buckling_length: {value: 9391.3, unit: mm}
+      radius_of_gyration: {value: 100, unit: mm}
+      area: {value: 10000, unit: mm**2}
+      buckling_curve: a0
+    expect:
+      results:
+        reduction_factor: {value: 0.7253, unit: "1", rel_tol: 2.0e-4}
+  - id: G-2202-P3
+    title: Reduction factor at a slenderness of 1.0, curve d
+    kind: published
+    source: "Same table: curve d at a slenderness of 1.0 gives 0.4671. Φ = 0.5 x (1 + 0.76 x 0.8 + 1) = 1.304."
+    inputs:
+      yield_strength: {value: 235, unit: MPa}
+      buckling_length: {value: 9391.3, unit: mm}
+      radius_of_gyration: {value: 100, unit: mm}
+      area: {value: 10000, unit: mm**2}
+      buckling_curve: d
+    expect:
+      results:
+        reduction_factor: {value: 0.4671, unit: "1", rel_tol: 2.0e-4}
+  - id: G-2202-V1
+    title: S355 column, curve c, with the design force
+    kind: hand_calculation
+    source: >-
+      f_y = 355 MPa, L_cr = 3500 mm, i = 82.8 mm, A = 11,800 mm², curve c. λ_1 = π sqrt(210,000/355) = 76.409;
+      slenderness = (3500/82.8)/76.409 = 0.5532. Φ = 0.5 x (1 + 0.49 x 0.3532 + 0.5532²) = 0.7396;
+      χ = 1/(0.7396 + sqrt(0.7396² - 0.5532²)) = 0.8128. N_b,Rd = 0.8128 x 11,800 x 355/1.0 = 3404.6 kN.
+      With N_Ed = 2500 kN the utilization is 0.7343.
+    inputs:
+      yield_strength: {value: 355, unit: MPa}
+      buckling_length: {value: 3500, unit: mm}
+      radius_of_gyration: {value: 82.8, unit: mm}
+      area: {value: 11800, unit: mm**2}
+      buckling_curve: c
+      design_force: {value: 2500, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        slenderness: {value: 0.5532, unit: "1", rel_tol: 1.0e-4}
+        reduction_factor: {value: 0.8128, unit: "1", rel_tol: 1.0e-4}
+        buckling_resistance: {value: 3404.6, unit: kN, rel_tol: 1.0e-4}
+        utilization: {value: 0.7343, unit: "1", rel_tol: 1.0e-3}
+  - id: G-2202-V2
+    title: Class 4 section with an effective area
+    kind: hand_calculation
+    source: >-
+      f_y = 355 MPa, L_cr = 4000 mm, i = 50 mm, A = 5000 mm², A_eff = 4000 mm², curve b.
+      Slenderness = (80/76.409) x sqrt(0.8) = 0.9365. Φ = 0.5 x (1 + 0.34 x 0.7365 + 0.9365²) = 1.0637;
+      χ = 1/(1.0637 + sqrt(1.0637² - 0.9365²)) = 0.6377. N_b,Rd = 0.6377 x 4000 x 355 = 905.5 kN.
+    inputs:
+      yield_strength: {value: 355, unit: MPa}
+      buckling_length: {value: 4000, unit: mm}
+      radius_of_gyration: {value: 50, unit: mm}
+      area: {value: 5000, unit: mm**2}
+      effective_area: {value: 4000, unit: mm**2}
+      buckling_curve: b
+    expect:
+      results:
+        slenderness: {value: 0.9365, unit: "1", rel_tol: 1.0e-4}
+        reduction_factor: {value: 0.6377, unit: "1", rel_tol: 1.0e-4}
+        buckling_resistance: {value: 905.5, unit: kN, rel_tol: 1.0e-4}
+  - id: G-2202-B1
+    title: Stocky member on the plateau, where buckling may be ignored
+    kind: boundary
+    source: >-
+      For S355 a slenderness of 0.2 corresponds to L_cr/i = 0.2 x 76.409 = 15.28. With L_cr = 750 mm and
+      i = 50 mm the slenderness is 0.1963, below 0.2, so χ = 1 and N_b,Rd = A f_y = 5000 x 355 = 1775 kN.
+    inputs:
+      yield_strength: {value: 355, unit: MPa}
+      buckling_length: {value: 750, unit: mm}
+      radius_of_gyration: {value: 50, unit: mm}
+      area: {value: 5000, unit: mm**2}
+      buckling_curve: d
+    expect:
+      warnings: [buckling_may_be_ignored]
+      results:
+        reduction_factor: {value: 1.0, unit: "1", rel_tol: 1.0e-12}
+        buckling_resistance: {value: 1775, unit: kN, rel_tol: 1.0e-9}
+  - id: G-2202-R1
+    title: Effective area larger than the gross area
+    kind: reject
+    source: "The effective area of a class 4 section cannot exceed the gross area."
+    inputs:
+      yield_strength: {value: 355, unit: MPa}
+      buckling_length: {value: 4000, unit: mm}
+      radius_of_gyration: {value: 50, unit: mm}
+      area: {value: 4000, unit: mm**2}
+      effective_area: {value: 5000, unit: mm**2}
+      buckling_curve: b
+    expect_error: out_of_scope

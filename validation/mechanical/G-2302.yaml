@@ -1,0 +1,122 @@
+calculation: mechanical/G-2302
+cases:
+  - id: G-2302-P1
+    title: Q235, class b, slenderness 100
+    kind: published
+    source: >-
+      GB 50017 appendix D tabulates the stability factor against λ/ε_k. At λ/ε_k = 100 the tables give
+      0.638 (class a), 0.555 (class b), 0.463 (class c) and 0.394 (class d). Quoted from memory, not re-read.
+      For Q235 ε_k = 1, so λ = 100. By hand for class b: λ_n = (100/π) x sqrt(235/206,000) = 1.0751;
+      s = 0.965 + 0.300 x 1.0751 + 1.0751² = 2.4434; φ = (2.4434 - sqrt(2.4434² - 4 x 1.1558))/(2 x 1.1558)
+      = (2.4434 - 1.1605)/2.3117 = 0.5550. Capacity = 0.555 x 10,000 x 215 = 1193 kN.
+    inputs:
+      design_strength: {value: 215, unit: MPa}
+      yield_strength: {value: 235, unit: MPa}
+      effective_length: {value: 10000, unit: mm}
+      radius_of_gyration: {value: 100, unit: mm}
+      area: {value: 10000, unit: mm**2}
+      section_class: b
+    expect:
+      no_warnings: true
+      results:
+        stability_factor: {value: 0.555, unit: "1", rel_tol: 1.0e-3}
+        capacity: {value: 1193, unit: kN, rel_tol: 1.0e-3}
+        slenderness: {value: 100, unit: "1", rel_tol: 1.0e-9}
+        slenderness_over_epsilon: {value: 100, unit: "1", rel_tol: 1.0e-9}
+  - id: G-2302-P2
+    title: Q235, class a, slenderness 100
+    kind: published
+    source: "Same tables: class a at λ/ε_k = 100 gives 0.638."
+    inputs:
+      design_strength: {value: 215, unit: MPa}
+      yield_strength: {value: 235, unit: MPa}
+      effective_length: {value: 10000, unit: mm}
+      radius_of_gyration: {value: 100, unit: mm}
+      area: {value: 10000, unit: mm**2}
+      section_class: a
+    expect:
+      results:
+        stability_factor: {value: 0.638, unit: "1", rel_tol: 1.0e-3}
+  - id: G-2302-P3
+    title: Q235, class c, slenderness 100 (second set of coefficients)
+    kind: published
+    source: "Same tables: class c at λ/ε_k = 100 gives 0.463. λ_n = 1.0751 is above 1.05, so α_2 = 1.216, α_3 = 0.302."
+    inputs:
+      design_strength: {value: 215, unit: MPa}
+      yield_strength: {value: 235, unit: MPa}
+      effective_length: {value: 10000, unit: mm}
+      radius_of_gyration: {value: 100, unit: mm}
+      area: {value: 10000, unit: mm**2}
+      section_class: c
+    expect:
+      results:
+        stability_factor: {value: 0.463, unit: "1", rel_tol: 1.5e-3}
+  - id: G-2302-P4
+    title: Q235, class d, slenderness 100
+    kind: published
+    source: "Same tables: class d at λ/ε_k = 100 gives 0.394."
+    inputs:
+      design_strength: {value: 215, unit: MPa}
+      yield_strength: {value: 235, unit: MPa}
+      effective_length: {value: 10000, unit: mm}
+      radius_of_gyration: {value: 100, unit: mm}
+      area: {value: 10000, unit: mm**2}
+      section_class: d
+    expect:
+      results:
+        stability_factor: {value: 0.394, unit: "1", rel_tol: 1.5e-3}
+  - id: G-2302-V1
+    title: Q355 column, class b, with the axial force
+    kind: hand_calculation
+    source: >-
+      f = 305 MPa, f_y = 355 MPa, l_0 = 6000 mm, i = 75 mm, A = 8000 mm². λ = 80; λ/ε_k = 80 x sqrt(355/235)
+      = 98.33. λ_n = (80/π) x sqrt(355/206,000) = 1.0571. s = 0.965 + 0.300 x 1.0571 + 1.0571² = 2.3996;
+      φ = (2.3996 - sqrt(2.3996² - 4 x 1.1175))/(2 x 1.1175) = 0.5658. Capacity = 0.5658 x 8000 x 305
+      = 1380.6 kN. With N = 1500 kN: N/(φ A) = 331.4 MPa, above f; utilization 1.0865.
+    inputs:
+      design_strength: {value: 305, unit: MPa}
+      yield_strength: {value: 355, unit: MPa}
+      effective_length: {value: 6000, unit: mm}
+      radius_of_gyration: {value: 75, unit: mm}
+      area: {value: 8000, unit: mm**2}
+      section_class: b
+      axial_force: {value: 1500, unit: kN}
+    expect:
+      warnings: [stability_not_satisfied]
+      results:
+        stability_factor: {value: 0.5658, unit: "1", rel_tol: 1.0e-4}
+        capacity: {value: 1380.6, unit: kN, rel_tol: 1.0e-4}
+        stress: {value: 331.4, unit: MPa, rel_tol: 1.0e-4}
+        utilization: {value: 1.0865, unit: "1", rel_tol: 1.0e-4}
+        normalised_slenderness: {value: 1.0571, unit: "1", rel_tol: 1.0e-4}
+        slenderness_over_epsilon: {value: 98.33, unit: "1", rel_tol: 1.0e-4}
+  - id: G-2302-B1
+    title: Stocky member at the change of formula
+    kind: boundary
+    source: >-
+      Q235, class b, λ = 20: λ_n = (20/π) x sqrt(235/206,000) = 0.21502, just above the 0.215 at which the
+      formula changes. s = 0.965 + 0.300 x 0.21502 + 0.046234 = 1.07574; φ = (1.07574 - sqrt(1.157217
+      - 0.184935))/0.092468 = 0.9700. The appendix D table gives 0.970 for class b at λ/ε_k = 20 (quoted from
+      memory). The parabola of the stocky range, 1 - 0.65 x 0.215² = 0.9700, meets it there.
+    inputs:
+      design_strength: {value: 215, unit: MPa}
+      yield_strength: {value: 235, unit: MPa}
+      effective_length: {value: 2000, unit: mm}
+      radius_of_gyration: {value: 100, unit: mm}
+      area: {value: 10000, unit: mm**2}
+      section_class: b
+    expect:
+      results:
+        stability_factor: {value: 0.9700, unit: "1", rel_tol: 2.0e-4}
+        normalised_slenderness: {value: 0.21502, unit: "1", rel_tol: 1.0e-4}
+  - id: G-2302-R1
+    title: A section class that does not exist
+    kind: reject
+    inputs:
+      design_strength: {value: 215, unit: MPa}
+      yield_strength: {value: 235, unit: MPa}
+      effective_length: {value: 10000, unit: mm}
+      radius_of_gyration: {value: 100, unit: mm}
+      area: {value: 10000, unit: mm**2}
+      section_class: e
+    expect_error: invalid_value
