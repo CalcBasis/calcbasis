@@ -149,7 +149,7 @@
     }
   },
   "counts": {
-    "available": 496,
+    "available": 499,
     "hosted": 46,
     "planned": 0
   },
@@ -77225,6 +77225,183 @@
       "featured_case": "P-920-V2"
     },
     {
+      "id": "mechanical/V-1001",
+      "name": "Design pressure from working pressure and relief device (GB/T 150.1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Safety valve set pressure and the lowest design pressure for a given working pressure, with the set tolerance and the pressure reached at the allowed overpressure, or the external design pressure of a vacuum vessel with and without a vacuum relief device, by GB/T 150.1.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "case",
+          "description": "Vessel with a safety valve, or vacuum vessel with or without a safety control device.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "safety_valve",
+            "vacuum_with_relief",
+            "vacuum_without_relief"
+          ]
+        },
+        {
+          "name": "working_pressure",
+          "description": "Highest working pressure at the top of the vessel (safety valve case).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_w",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{w}"
+        },
+        {
+          "name": "set_factor",
+          "description": "Set pressure over working pressure (safety valve case); GB/T 150.1 gives 1.05 to 1.1 as usual.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "soft_min": 1.05,
+            "soft_max": 1.1,
+            "unit": "1",
+            "reason": "GB/T 150.1 B.4.7 gives 1.05 to 1.1 as the usual range"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "pressure_difference",
+          "description": "Largest difference between outside and inside pressure in normal operation (vacuum with relief).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\Delta p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_pressure",
+          "description": "Lowest design pressure (external for a vacuum vessel).",
+          "unit": "MPa",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "set_pressure",
+          "description": "Safety valve set pressure.",
+          "unit": "MPa",
+          "symbol": "p_z",
+          "symbol_latex": "p_{z}"
+        },
+        {
+          "name": "set_tolerance",
+          "description": "Allowed deviation of the set pressure, plus or minus.",
+          "unit": "MPa",
+          "symbol": "Δp_z",
+          "symbol_latex": "\\Delta p_z"
+        },
+        {
+          "name": "accumulated_pressure",
+          "description": "Pressure at the allowed overpressure with a single relief device, for a design pressure equal to the set pressure.",
+          "unit": "MPa",
+          "symbol": "p_max",
+          "symbol_latex": "p_{\\max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "p_z = k·p_w, p ≥ p_z",
+          "latex": "p_z = k\\,p_w,\\qquad p \\ge p_z"
+        },
+        {
+          "text": "Δp_z = max(0.03·p_z, 0.015 MPa); p_max = p + max(0.1·p, 0.02 MPa)",
+          "latex": "\\Delta p_z = \\max(0.03\\,p_z,\\ 0.015\\ \\text{MPa}),\\qquad p_{max} = p + \\max(0.1\\,p,\\ 0.02\\ \\text{MPa})"
+        },
+        {
+          "text": "p = min(1.25·Δp, 0.1 MPa) for a vacuum vessel with a relief device, 0.1 MPa without",
+          "latex": "p = \\min(1.25\\,\\Delta p,\\ 0.1\\ \\text{MPa})\\ \\text{(vacuum, with relief)},\\qquad p = 0.1\\ \\text{MPa}\\ \\text{(without)}"
+        }
+      ],
+      "assumptions": [
+        "The design pressure is taken equal to the set pressure, the lowest value the clause allows."
+      ],
+      "limitations": [
+        "Liquid static head, liquefied gases, rupture discs and multi-chamber vessels are not covered.",
+        "The design temperature is not derived here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.1-2011 Pressure vessels, Part 1: General requirements, 4.3.3 and Annex B (B.3.2.1, B.4.6, B.4.7)",
+          "license_status": "method_cited",
+          "note": "B.4.7: the set pressure of a safety valve is generally p_z = (1.05 to 1.1)·p_w and the design pressure is equal to or slightly above it, p ≥ p_z. B.4.6: the set pressure deviation is within ±3 % of the set pressure or ±0.015 MPa, whichever is larger. B.3.2.1: with a single relief device the overpressure is not more than 10 % of the design pressure or 20 kPa, whichever is larger. 4.3.3: a vacuum vessel is designed for external pressure, 1.25 times the largest pressure difference or 0.1 MPa, whichever is lower, with a safety control device such as a vacuum relief valve, and 0.1 MPa without one. Read in the public copy at law.resource.org (2011 edition; the 2024 edition was not read)."
+        }
+      ],
+      "related": [
+        "mechanical/V-1002",
+        "mechanical/V-1313",
+        "mechanical/V-1305",
+        "mechanical/V-3014"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-1001.yaml"
+      },
+      "name_zh": "设计压力的确定（工作压力、安全阀整定压力、真空容器）",
+      "keywords": [
+        "design pressure",
+        "set pressure",
+        "working pressure margin",
+        "vacuum vessel design pressure",
+        "overpressure limit",
+        "设计压力确定",
+        "安全阀整定压力",
+        "工作压力",
+        "真空容器设计压力"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1001-design-pressure-basis",
+      "guidance": "Use this at the start of a vessel design to GB/T 150 to turn the highest working pressure into a safety valve set pressure and a design pressure, or to get the external design pressure of a vacuum vessel with or without a vacuum relief valve.",
+      "updated": "2026-12-17T16:51:19+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 236,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/236"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-1001-V1"
+    },
+    {
       "id": "mechanical/V-1002",
       "name": "Static head and pressure at a vessel component",
       "version": "1.0.0",
@@ -77821,6 +77998,145 @@
         }
       ],
       "featured_case": "V-1004-V1"
+    },
+    {
+      "id": "mechanical/V-1005",
+      "name": "Weld joint efficiency by joint type and examination (ASME VIII-1, GB/T 150.1, PED)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Joint efficiency E (joint coefficient φ or z) for a welded joint from the joint type and the extent of examination, by ASME VIII-1 Table UW-12, GB/T 150.1 4.5.2 or Annex I of the Pressure Equipment Directive.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "code",
+          "description": "Design code.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "asme_viii_1",
+            "gb_150",
+            "ped"
+          ]
+        },
+        {
+          "name": "joint",
+          "description": "Joint type (UW-12 numbering; GB/T 150.1 has the two butt types; use 'any' for the directive).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "type_1_double_butt",
+            "type_2_single_butt_backing",
+            "type_3_single_butt_no_backing",
+            "type_4_double_fillet_lap",
+            "type_5_single_fillet_lap_plug",
+            "type_6_single_fillet_lap",
+            "any"
+          ]
+        },
+        {
+          "name": "examination",
+          "description": "Extent of examination: full, spot (partial or random), or none (visual only).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "full",
+            "spot",
+            "none"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "joint_efficiency",
+          "description": "Joint efficiency or joint coefficient.",
+          "unit": "1",
+          "symbol": "E",
+          "symbol_latex": "E"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "E from the table of the chosen code",
+          "latex": "E = E(\\text{code},\\ \\text{joint type},\\ \\text{examination})"
+        }
+      ],
+      "assumptions": [
+        "The joint is made and examined as the code requires for the efficiency taken."
+      ],
+      "limitations": [
+        "The UW-12(d) rule for seamless sections (1.00 or 0.85 by the examination of the adjoining joints) and the UW-11 rules on when full radiography is mandatory are not applied.",
+        "EN 13445 testing groups are not covered; the directive values are the legal maxima."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII Division 1, Table UW-12 (joint efficiencies)",
+          "license_status": "method_cited",
+          "note": "Type 1 (double-welded butt or equivalent) 1.00 / 0.85 / 0.70 for full, spot and no radiography; type 2 (single-welded butt with backing strip) 0.90 / 0.80 / 0.65; types 3 to 6 without radiography only: 0.60, 0.55, 0.50 and 0.45. The code table was not read; the values were checked against two public summaries (Engineers Edge and an API 510 study guide), which agree. The thickness and category limits of types 3 to 6 quoted in the notes come from the study guide only."
+        },
+        {
+          "title": "GB/T 150.1-2011 Pressure vessels, Part 1: General requirements, 4.5.2.2",
+          "license_status": "method_cited",
+          "note": "Double-sided butt joints and equivalent full-penetration butt joints: φ = 1.0 with full and 0.85 with partial non-destructive examination; single-sided butt joints with a backing strip along the whole root: 0.9 and 0.8. Read in the public copy at law.resource.org (2011 edition)."
+        },
+        {
+          "title": "Directive 2014/68/EU (Pressure Equipment Directive), Annex I, 7.2 (joint coefficients)",
+          "license_status": "public_domain",
+          "note": "1 for equipment whose destructive and non-destructive tests confirm that the whole series of joints shows no significant defects, 0.85 with random non-destructive testing and 0.7 with visual inspection only. Read at legislation.gov.uk."
+        }
+      ],
+      "related": [
+        "mechanical/V-2002",
+        "mechanical/V-2007",
+        "mechanical/V-2006",
+        "mechanical/V-1004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "published": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-1005.yaml"
+      },
+      "name_zh": "焊接接头系数（按接头型式和无损检测比例）",
+      "keywords": [
+        "joint efficiency",
+        "UW-12",
+        "radiography",
+        "weld joint coefficient",
+        "spot RT",
+        "焊接接头系数",
+        "焊缝系数",
+        "无损检测比例",
+        "射线检测"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1005-weld-joint-efficiency",
+      "guidance": "Use this to pick the joint efficiency that goes into the shell and head thickness formulas: choose the code, the joint type and how much of the weld is examined, and it returns E (or the coefficient the code calls φ or z).",
+      "updated": "2026-12-17T16:51:19+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 236,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/236"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-1005-P1"
     },
     {
       "id": "mechanical/V-1009",
@@ -82127,7 +82443,7 @@
       "group": "vessel-basics",
       "slug": "v-1307-test-stress-check",
       "guidance": "Use this before a pressure test at more than the standard test pressure, or when a tall vessel is tested full of water: list each cylinder and sphere with its liquid head in the test position, and it shows which one comes closest to the GB/T 150.1 test stress limit and the highest test pressure they all allow.",
-      "updated": "2026-12-17T14:16:25+00:00",
+      "updated": "2026-12-17T14:20:23+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -94623,6 +94939,214 @@
         }
       ],
       "featured_case": "V-6201-V1"
+    },
+    {
+      "id": "mechanical/V-6301",
+      "name": "Wind velocity pressure (ASCE 7-16)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Velocity pressure q_z at a height above ground by ASCE 7-16, from the basic wind speed, the exposure category, the topographic and directionality factors and the ground elevation.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "wind_speed",
+          "description": "Basic wind speed V (3-second gust at 10 m in exposure C, for the risk category).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "height",
+          "description": "Height above ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "exposure",
+          "description": "Exposure category.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "name": "directionality_factor",
+          "description": "Wind directionality factor K_d from the standard's table for the type of structure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "K_{d}"
+        },
+        {
+          "name": "topographic_factor",
+          "description": "Topographic factor K_zt.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_zt",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "flat terrain without hills, ridges or escarpments",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{zt}"
+        },
+        {
+          "name": "ground_elevation",
+          "description": "Ground elevation above sea level.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_e",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "sea level, K_e = 1, which the standard permits for all elevations",
+            "unit": "m"
+          },
+          "symbol_latex": "z_e"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "velocity_pressure",
+          "description": "Velocity pressure at the height.",
+          "unit": "Pa",
+          "symbol": "q_z",
+          "symbol_latex": "q_{z}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "exposure_coefficient",
+          "description": "Velocity pressure exposure coefficient.",
+          "unit": "1",
+          "symbol": "K_z",
+          "symbol_latex": "K_{z}"
+        },
+        {
+          "name": "elevation_factor",
+          "description": "Ground elevation factor.",
+          "unit": "1",
+          "symbol": "K_e",
+          "symbol_latex": "K_e"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "q_z = 0.613·K_z·K_zt·K_d·K_e·V²",
+          "latex": "q_z = 0.613\\,K_z K_{zt} K_d K_e V^2"
+        },
+        {
+          "text": "K_z = 2.01·(max(z, 4.6 m)/z_g)^(2/α)",
+          "latex": "K_z = 2.01\\left(\\frac{\\max(z,\\ 4.6\\ \\text{m})}{z_g}\\right)^{2/\\alpha}"
+        },
+        {
+          "text": "K_e = exp(−0.000119·z_e)",
+          "latex": "K_e = e^{-0.000119\\,z_e}"
+        }
+      ],
+      "assumptions": [
+        "The exposure category applies in the wind direction considered."
+      ],
+      "limitations": [
+        "Gust effect factor, force coefficients and the resulting forces on vessels and stacks are not included; mechanical/V-6304 sums section forces from a given pressure.",
+        "The directionality factor has no default because it depends on the type of structure."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASCE/SEI 7-16 Minimum Design Loads and Associated Criteria for Buildings and Other Structures, 26.9 to 26.10 (ground elevation factor, exposure coefficient, velocity pressure)",
+          "license_status": "method_cited",
+          "note": "q_z = 0.613·K_z·K_zt·K_d·K_e·V² (N/m², V in m/s); K_z = 2.01·(z/z_g)^(2/α) with z not below 4.6 m; α and z_g: 7.0 and 365.76 m (exposure B), 9.5 and 274.32 m (C), 11.5 and 213.36 m (D); K_e = exp(−0.000119·z_e) with the ground elevation z_e in metres. The standard was not read; the formulas, constants and a worked example (52 m/s, exposure C, 110 m elevation: K_z = 0.865 at 5 m, q = 1202.87 Pa) were taken from a public worked example by SkyCiv, reproduced in the verification cases."
+        }
+      ],
+      "related": [
+        "mechanical/V-6304",
+        "mechanical/V-6306",
+        "mechanical/V-6308",
+        "mechanical/V-6011"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-6301.yaml"
+      },
+      "name_zh": "ASCE 7 风载速度压（高度系数 Kz）",
+      "keywords": [
+        "ASCE 7 wind",
+        "velocity pressure",
+        "exposure coefficient Kz",
+        "basic wind speed",
+        "exposure category",
+        "ASCE 7 风载",
+        "速度压",
+        "风压高度系数",
+        "基本风速"
+      ],
+      "group": "vessel-supports",
+      "slug": "v-6301-asce-velocity-pressure",
+      "guidance": "Use this for the wind velocity pressure on a vessel, tower or stack designed to ASCE 7-16: give the basic wind speed, exposure category and height, and it returns the exposure coefficient and the velocity pressure to which gust and force coefficients are then applied.",
+      "updated": "2026-12-17T16:51:19+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 236,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/236"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-6301-V1"
     },
     {
       "id": "mechanical/V-6304",

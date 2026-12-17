@@ -3288,3 +3288,28 @@ def test_vessels_batch_31_independent_checks():
         "V-1307", test_pressure="2 MPa", test_medium="liquid", components=[{**course, "static_head": "150 kPa"}]
     )
     assert test["maximum_test_pressure"] - lower["maximum_test_pressure"] == pytest.approx(0.15)
+
+
+def test_vessels_batch_32_independent_checks():
+    # V-6301: published SkyCiv example values (K_z 0.865 / 0.914, q 1202.87 / 1271.01 Pa).
+    wind = dict(wind_speed="52 m/s", exposure="C", directionality_factor=0.85, ground_elevation="110 m")
+    low = _run("V-6301", height="5 m", **wind)
+    high = _run("V-6301", height="6.5 m", **wind)
+    assert low["exposure_coefficient"] == pytest.approx(0.865, abs=5e-4)
+    assert high["exposure_coefficient"] == pytest.approx(0.914, abs=5e-4)
+    assert low["velocity_pressure"] == pytest.approx(1202.87, rel=5e-4)
+    assert high["velocity_pressure"] == pytest.approx(1271.01, rel=5e-4)
+    # K_z rises with height and from exposure B to D at the same height.
+    values = [_run("V-6301", height="20 m", **{**wind, "exposure": e})["exposure_coefficient"] for e in "BCD"]
+    assert values == sorted(values)
+    # V-1005: efficiency never rises when less of the weld is examined.
+    from calcbasis_mechanical.vessels.v1005_joint_efficiency import TABLE
+
+    for joints in TABLE.values():
+        for row in joints.values():
+            ordered = [row[k] for k in ("full", "spot", "none") if k in row]
+            assert ordered == sorted(ordered, reverse=True)
+    # V-1001: design pressure of the vacuum case is continuous at the 0.08 MPa switch.
+    assert _run("V-1001", case="vacuum_with_relief", pressure_difference="0.08 MPa")[
+        "design_pressure"
+    ] == pytest.approx(0.1)

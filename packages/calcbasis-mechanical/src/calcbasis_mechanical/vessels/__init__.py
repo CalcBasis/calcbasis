@@ -1,9 +1,11 @@
 """Pressure vessels and heat exchangers (IDs V-1xxx to V-9xxx)."""
 
 from . import (  # noqa: F401
+    v1001_design_pressure,
     v1002_static_head,
     v1003_thickness_chain,
     v1004_minimum_thickness,
+    v1005_joint_efficiency,
     v1009_scope_asme_viii_1,
     v1010_corrosion_allowance,
     v1011_head_geometry,
@@ -74,6 +76,7 @@ from . import (  # noqa: F401
     v6107_base_ring_bearing,
     v6108_conical_skirt,
     v6201_leg_loads,
+    v6301_asce_velocity_pressure,
     v6304_wind_sections,
     v6305_natural_period,
     v6306_vortex_shedding,

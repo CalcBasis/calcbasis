@@ -1,0 +1,96 @@
+calculation: mechanical/V-1001
+cases:
+  - id: V-1001-V1
+    title: Working pressure 1.6 MPa, set factor 1.1
+    kind: hand_calculation
+    source: >-
+      p_z = 1.1 x 1.6 = 1.76 MPa, design pressure 1.76 MPa; tolerance max(0.03 x 1.76, 0.015) = 0.0528 MPa; at
+      10 % overpressure 1.936 MPa.
+    inputs:
+      case: safety_valve
+      working_pressure: {value: 1.6, unit: MPa}
+      set_factor: 1.1
+    expect:
+      no_warnings: true
+      results:
+        design_pressure: {value: 1.76, unit: MPa, rel_tol: 1.0e-6}
+        set_pressure: {value: 1.76, unit: MPa, rel_tol: 1.0e-6}
+        set_tolerance: {value: 0.0528, unit: MPa, rel_tol: 1.0e-6}
+        accumulated_pressure: {value: 1.936, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1001-V2
+    title: Low pressure, the absolute terms govern
+    kind: hand_calculation
+    source: >-
+      p_z = 1.05 x 0.1 = 0.105 MPa; tolerance max(0.00315, 0.015) = 0.015 MPa; overpressure max(0.0105, 0.02)
+      = 0.02 MPa gives 0.125 MPa.
+    inputs:
+      case: safety_valve
+      working_pressure: {value: 0.1, unit: MPa}
+      set_factor: 1.05
+    expect:
+      no_warnings: true
+      results:
+        design_pressure: {value: 0.105, unit: MPa, rel_tol: 1.0e-6}
+        set_pressure: {value: 0.105, unit: MPa, rel_tol: 1.0e-6}
+        set_tolerance: {value: 0.015, unit: MPa, rel_tol: 1.0e-6}
+        accumulated_pressure: {value: 0.125, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1001-V3
+    title: Vacuum vessel with a vacuum relief valve
+    kind: hand_calculation
+    source: >-
+      min(1.25 x 0.06, 0.1) = 0.075 MPa external.
+    inputs:
+      case: vacuum_with_relief
+      pressure_difference: {value: 0.06, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        design_pressure: {value: 0.075, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1001-V4
+    title: Vacuum vessel without a relief device
+    kind: hand_calculation
+    source: >-
+      Full vacuum: 0.1 MPa external.
+    inputs:
+      case: vacuum_without_relief
+    expect:
+      no_warnings: true
+      results:
+        design_pressure: {value: 0.1, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1001-B1
+    title: Relief set above 0.08 MPa difference
+    kind: boundary
+    source: >-
+      1.25 x 0.09 = 0.1125 MPa is above 0.1 MPa, so 0.1 MPa governs.
+    inputs:
+      case: vacuum_with_relief
+      pressure_difference: {value: 0.09, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        design_pressure: {value: 0.1, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1001-B2
+    title: Set factor above the usual range
+    kind: boundary
+    source: >-
+      p_z = 1.2 x 1.0 = 1.2 MPa; the factor is outside the usual 1.05 to 1.1 and is flagged.
+    inputs:
+      case: safety_valve
+      working_pressure: {value: 1, unit: MPa}
+      set_factor: 1.2
+    expect:
+      warnings: [outside_recommended_range]
+      results:
+        design_pressure: {value: 1.2, unit: MPa, rel_tol: 1.0e-6}
+        set_pressure: {value: 1.2, unit: MPa, rel_tol: 1.0e-6}
+        set_tolerance: {value: 0.036, unit: MPa, rel_tol: 1.0e-6}
+        accumulated_pressure: {value: 1.32, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1001-R1
+    title: Safety valve case without the working pressure
+    kind: reject
+    source: >-
+      The working pressure is needed.
+    inputs:
+      case: safety_valve
+      set_factor: 1.1
+    expect_error: missing_input

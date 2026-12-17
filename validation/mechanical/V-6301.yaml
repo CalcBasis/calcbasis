@@ -1,0 +1,80 @@
+calculation: mechanical/V-6301
+cases:
+  - id: V-6301-P1
+    title: SkyCiv example at 5 m, exposure C
+    kind: published
+    source: >-
+      SkyCiv ASCE 7-16 worked example (Cordova, Tennessee): V = 52 m/s, exposure C, K_d = 0.85, K_zt = 1, K_e
+      = 0.987 at 110 m; K_z = 0.865 and q = 1202.87 Pa at 5 m.
+    inputs:
+      height: {value: 5, unit: m}
+      wind_speed: {value: 52, unit: m/s}
+      exposure: C
+      directionality_factor: 0.85
+      ground_elevation: {value: 110, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        velocity_pressure: {value: 1202.905, unit: Pa, rel_tol: 0.002}
+        exposure_coefficient: {value: 0.8650282, unit: "1", rel_tol: 0.002}
+        elevation_factor: {value: 0.9869953, unit: "1", rel_tol: 0.002}
+  - id: V-6301-P2
+    title: Same example at 6.5 m
+    kind: published
+    source: >-
+      Same example: K_z = 0.914 and q_h = 1271.01 Pa at 6.5 m.
+    inputs:
+      height: {value: 6.5, unit: m}
+      wind_speed: {value: 52, unit: m/s}
+      exposure: C
+      directionality_factor: 0.85
+      ground_elevation: {value: 110, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        velocity_pressure: {value: 1271.217, unit: Pa, rel_tol: 0.002}
+        exposure_coefficient: {value: 0.9141519, unit: "1", rel_tol: 0.002}
+        elevation_factor: {value: 0.9869953, unit: "1", rel_tol: 0.002}
+  - id: V-6301-V1
+    title: Tower at 30 m in exposure B
+    kind: hand_calculation
+    source: >-
+      K_z = 2.01 x (30/365.76)^(2/7) = 0.9838; q = 0.613 x 0.9838 x 0.95 x 45^2 = 1160.11 Pa.
+    inputs:
+      wind_speed: {value: 45, unit: m/s}
+      height: {value: 30, unit: m}
+      exposure: B
+      directionality_factor: 0.95
+    expect:
+      no_warnings: true
+      results:
+        velocity_pressure: {value: 1160.107, unit: Pa, rel_tol: 1.0e-6}
+        exposure_coefficient: {value: 0.9837595, unit: "1", rel_tol: 1.0e-6}
+        elevation_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-6301-B1
+    title: Below 4.6 m the coefficient is constant
+    kind: boundary
+    source: >-
+      At 2 m K_z is taken at 4.6 m: 2.01 x (4.6/213.36)^(2/11.5) = 1.0313.
+    inputs:
+      wind_speed: {value: 45, unit: m/s}
+      height: {value: 2, unit: m}
+      exposure: D
+      directionality_factor: 0.95
+    expect:
+      no_warnings: true
+      results:
+        velocity_pressure: {value: 1216.198, unit: Pa, rel_tol: 1.0e-6}
+        exposure_coefficient: {value: 1.031324, unit: "1", rel_tol: 1.0e-6}
+        elevation_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-6301-R1
+    title: Directionality factor above 1
+    kind: reject
+    source: >-
+      K_d does not exceed 1.
+    inputs:
+      wind_speed: {value: 45, unit: m/s}
+      height: {value: 10, unit: m}
+      exposure: C
+      directionality_factor: 1.2
+    expect_error: out_of_scope
