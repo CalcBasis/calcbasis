@@ -644,6 +644,22 @@ VESSEL_SYMBOLS = {
     "C_s,max": r"C_{s,max}",
     "C_s,min": r"C_{s,min}",
     "z_F": r"z_F",
+    "b_max": r"b_{max}",
+    "e_max": r"e_{max}",
+    "ΔL_max": r"\Delta L_{max}",
+    "l_t": r"l_t",
+    "n_PWHT": r"n_{PWHT}",
+    "x_NDT": r"x_{NDT}",
+    "n_100": r"n_{100}",
+    "l_min": r"l_{min}",
+    "n_RT": r"n_{RT}",
+    "n_UT": r"n_{UT}",
+    "R_e/t": r"R_{e/t}",
+    "R_m/20": r"R_{m/20}",
+    "R_m/t": r"R_{m/t}",
+    "f_y": r"f_y",
+    "f_m": r"f_m",
+    "δ_s": r"\delta_s",
 }
 
 _PMAX = r"t = t_n - c"
@@ -808,6 +824,25 @@ VESSELS = {
             r"m_{pl} = A_p\,m_p,\qquad m_{la} = L_l\,m_l",
         ],
     },
+    "mechanical/V-1019": {
+        "group": "vessel-basics",
+        "slug": "v-1019-shell-fabrication-tolerances",
+        "guidance": (
+            "Use this in fabrication or inspection of a GB/T 150 vessel to get the allowed joint offset, "
+            "peaking, difference of diameters and straightness for a shell course, and to check measured "
+            "values against them."
+        ),
+        "formulas_latex": [
+            r"\text{A: } b \le \delta_s/4\ (\delta_s \le 12),\ 3\ \text{mm}\ (12 < \delta_s \le 50),\ "
+            r"\min(\delta_s/16,\ 10\ \text{mm})\ (\delta_s > 50)",
+            r"\text{B: } b \le \delta_s/4\ (\delta_s \le 20),\ 5\ \text{mm}\ (20 < \delta_s \le 40),\ "
+            r"\delta_s/8\ (40 < \delta_s \le 50),\ \min(\delta_s/8,\ 20\ \text{mm})\ (\delta_s > 50)",
+            r"E \le \min(\delta_s/10 + 2\ \text{mm},\ 5\ \text{mm}),\quad l_t = \max(D_i/6,\ 300\ \text{mm})",
+            r"e \le \min(0.01\,D_i + 0.02\,d,\ 25\ \text{mm})",
+            r"\Delta L \le L/1000;\quad \Delta L \le 0.5\,L/1000 + 15\ \text{mm}\ (\text{vertical},\ L > 30\ "
+            r"\text{m})",
+        ],
+    },
     "mechanical/V-1020": {
         "group": "vessel-basics",
         "slug": "v-1020-cold-forming-strain",
@@ -820,6 +855,32 @@ VESSELS = {
             r"\varepsilon_f = \frac{50\,t}{R_f}\left(1 - \frac{R_f}{R_o}\right)",
             r"\varepsilon_f = \frac{75\,t}{R_f}\left(1 - \frac{R_f}{R_o}\right)",
             r"\varepsilon_f = \frac{100\,r}{R}",
+        ],
+    },
+    "mechanical/V-1021": {
+        "group": "vessel-basics",
+        "slug": "v-1021-pwht-requirement",
+        "guidance": (
+            "Use this to decide whether a welded joint of a GB/T 150 vessel must be post-weld heat treated, "
+            "from the steel, the joint thickness and the service, before writing the fabrication "
+            "requirements."
+        ),
+        "formulas_latex": [
+            r"\text{PWHT if } \delta > \delta_{lim}(\text{steel, preheat, } T)\ \text{or stress corrosion or "
+            r"toxic medium}",
+        ],
+    },
+    "mechanical/V-1022": {
+        "group": "vessel-basics",
+        "slug": "v-1022-examination-extent",
+        "guidance": (
+            "Use this to decide between full and spot radiographic or ultrasonic examination of the butt "
+            "joints of a GB/T 150 vessel and to get the acceptance level, which also settles the joint "
+            "coefficient that may be used."
+        ),
+        "formulas_latex": [
+            r"x_{NDT} = 1\ \text{(any condition of 10.3.1)};\quad \text{otherwise } 0.2\ (0.5\ \text{low "
+            r"temperature}),\ l \ge 250\ \text{mm}",
         ],
     },
     "mechanical/V-1102": {
@@ -846,6 +907,23 @@ VESSELS = {
         "formulas_latex": [
             r"S = \min\left(\frac{S_T}{2.4},\ \frac{S_y}{1.5},\ \frac{S_y R_y}{1.5}\ \text{or}\ 0.9\,S_y R_y,"
             r"\ S_c,\ F_{avg}\,S_{Ravg},\ 0.8\,S_{Rmin}\right)",
+        ],
+    },
+    "mechanical/V-1107": {
+        "group": "vessel-basics",
+        "slug": "v-1107-european-design-stress",
+        "guidance": (
+            "Use this to get the nominal design stress f for an EN 13445 or PED calculation from the strength "
+            "values of the material standard, for ferritic, austenitic or cast steel or aluminium in normal "
+            "operation."
+        ),
+        "formulas_latex": [
+            r"f = \min\!\left(\tfrac{2}{3} R_{e/t},\ \tfrac{5}{12} R_{m/20}\right)\quad \text{(ferritic steel,"
+            r" aluminium alloys)}",
+            r"f = \tfrac{2}{3} R_{e/t}\ (A > 30\,\%);\quad f = \max\!\left[\tfrac{2}{3} R_{e/t},\ "
+            r"\min\!\left(\tfrac{5}{6} R_{e/t},\ \tfrac{1}{3} R_{m/t}\right)\right]\ (A > 35\,\%)",
+            r"f = \min\!\left(\tfrac{10}{19} R_{e/t},\ \tfrac{1}{3} R_{m/20}\right)\ \text{(cast steel)};\quad"
+            r" f = \tfrac{2}{3} R_{e/t}\ \text{(aluminium)}",
         ],
     },
     "mechanical/V-1111": {

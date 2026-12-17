@@ -1,0 +1,114 @@
+calculation: mechanical/V-1021
+cases:
+  - id: V-1021-P1
+    title: Q345R joint 36 mm thick
+    kind: published
+    source: >-
+      GB 150.4-2011 8.2.2 table: carbon steel, Q345R, Q370R: heat treatment above 32 mm (38 mm with preheat of
+      100 C or more). 36 > 32: required.
+    inputs:
+      preheat: below_100_degC
+      toxicity: moderate
+      stress_corrosion: none_noted
+      steel_group: carbon_q345r_q370r
+      joint_thickness: {value: 36, unit: mm}
+    expect:
+      warnings: [pwht_reasons]
+      results:
+        pwht_required: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        thickness_limit: {value: 32, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1021-P2
+    title: Same joint preheated to 100 C or more
+    kind: published
+    source: >-
+      With preheat the limit is 38 mm; 36 mm does not need heat treatment.
+    inputs:
+      preheat: 100_degC_or_more
+      toxicity: moderate
+      stress_corrosion: none_noted
+      steel_group: carbon_q345r_q370r
+      joint_thickness: {value: 36, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        pwht_required: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        thickness_limit: {value: 38, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1021-P3
+    title: 09MnNiDR at -50 C
+    kind: published
+    source: >-
+      15MnNiDR / 09MnNiDR group: above 20 mm for design temperatures not below -45 C, any thickness below -45
+      C. At -50 C a 12 mm joint is heat treated.
+    inputs:
+      preheat: below_100_degC
+      toxicity: moderate
+      stress_corrosion: none_noted
+      steel_group: 15mnnidr_09mnnidr
+      joint_thickness: {value: 12, unit: mm}
+      design_temperature: -50 degC
+    expect:
+      warnings: [pwht_reasons]
+      results:
+        pwht_required: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        thickness_limit: {value: 0, unit: mm, abs_tol: 1.0e-9}
+  - id: V-1021-V1
+    title: Thin carbon steel vessel for a highly toxic medium
+    kind: hand_calculation
+    source: >-
+      10 mm is below 32 mm, but 8.2.2 also requires heat treatment of carbon and low-alloy steel vessels
+      holding media of extreme or high toxicity.
+    inputs:
+      preheat: below_100_degC
+      toxicity: high
+      stress_corrosion: none_noted
+      steel_group: carbon_q345r_q370r
+      joint_thickness: {value: 10, unit: mm}
+    expect:
+      warnings: [pwht_reasons]
+      results:
+        pwht_required: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        thickness_limit: {value: 32, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1021-B1
+    title: Joint exactly at the 32 mm limit
+    kind: boundary
+    source: >-
+      The table says thicker than 32 mm; at exactly 32 mm no heat treatment is required.
+    inputs:
+      preheat: below_100_degC
+      toxicity: moderate
+      stress_corrosion: none_noted
+      steel_group: carbon_q345r_q370r
+      joint_thickness: {value: 32, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        pwht_required: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        thickness_limit: {value: 32, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1021-V2
+    title: Austenitic stainless steel
+    kind: hand_calculation
+    source: >-
+      8.2.4 and 8.2.5 leave austenitic and duplex stainless steels to the design documents: not required by
+      the standard, and no thickness limit is returned.
+    inputs:
+      preheat: below_100_degC
+      toxicity: moderate
+      stress_corrosion: none_noted
+      steel_group: austenitic_or_duplex_stainless
+      joint_thickness: {value: 40, unit: mm}
+    expect:
+      warnings: [stainless_by_design_documents]
+      results:
+        pwht_required: {value: 0, unit: "1", abs_tol: 1.0e-9}
+  - id: V-1021-R1
+    title: Low-temperature steel without design temperature
+    kind: reject
+    source: >-
+      20MnMoD needs the design temperature.
+    inputs:
+      preheat: below_100_degC
+      toxicity: moderate
+      stress_corrosion: none_noted
+      steel_group: 20mnmod
+      joint_thickness: {value: 16, unit: mm}
+    expect_error: missing_input
