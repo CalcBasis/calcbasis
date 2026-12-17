@@ -76,15 +76,15 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-2312` 1.0.0 · added · First release. ([#219](https://github.com/CalcBasis/calcbasis/pull/219))
 - `mechanical/V-2508` 1.0.0 · added · First release. ([#224](https://github.com/CalcBasis/calcbasis/pull/224))
 - `mechanical/V-2601` 1.0.0 · added · First release. ([#214](https://github.com/CalcBasis/calcbasis/pull/214))
-- `mechanical/V-3001` 1.0.0 · added · First release.
-- `mechanical/V-3003` 1.0.0 · added · First release.
+- `mechanical/V-3001` 1.0.0 · added · First release. ([#229](https://github.com/CalcBasis/calcbasis/pull/229))
+- `mechanical/V-3003` 1.0.0 · added · First release. ([#229](https://github.com/CalcBasis/calcbasis/pull/229))
 - `mechanical/V-3013` 1.0.0 · added · First release. ([#214](https://github.com/CalcBasis/calcbasis/pull/214))
 - `mechanical/V-3014` 1.0.0 · added · First release. ([#226](https://github.com/CalcBasis/calcbasis/pull/226))
-- `mechanical/V-3101` 1.0.0 · added · First release.
+- `mechanical/V-3101` 1.0.0 · added · First release. ([#229](https://github.com/CalcBasis/calcbasis/pull/229))
 - `mechanical/V-3201` 1.0.0 · added · First release. ([#205](https://github.com/CalcBasis/calcbasis/pull/205))
-- `mechanical/V-3301` 1.0.0 · added · First release.
+- `mechanical/V-3301` 1.0.0 · added · First release. ([#229](https://github.com/CalcBasis/calcbasis/pull/229))
 - `mechanical/V-3305` 1.0.0 · added · First release. ([#217](https://github.com/CalcBasis/calcbasis/pull/217))
-- `mechanical/V-4006` 1.0.0 · added · First release.
+- `mechanical/V-4006` 1.0.0 · added · First release. ([#229](https://github.com/CalcBasis/calcbasis/pull/229))
 - `mechanical/V-6001` 1.0.0 · added · First release. ([#205](https://github.com/CalcBasis/calcbasis/pull/205))
 - `mechanical/V-6002` 1.0.0 · added · First release. ([#220](https://github.com/CalcBasis/calcbasis/pull/220))
 - `mechanical/V-6010` 1.0.0 · added · First release. ([#218](https://github.com/CalcBasis/calcbasis/pull/218))
