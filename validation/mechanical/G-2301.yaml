@@ -1,0 +1,71 @@
+calculation: mechanical/G-2301
+cases:
+  - id: G-2301-V1
+    title: Q235 column section without holes
+    kind: hand_calculation
+    source: "σ = 800,000/5000 = 160 MPa; 160/215 = 0.744."
+    inputs:
+      axial_force: {value: 800, unit: kN}
+      area: {value: 5000, unit: mm**2}
+      design_strength: {value: 215, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        gross_stress: {value: 160, unit: MPa, rel_tol: 1.0e-9}
+        gross_utilization: {value: 0.74419, unit: "1", rel_tol: 1.0e-4}
+        utilization: {value: 0.74419, unit: "1", rel_tol: 1.0e-4}
+  - id: G-2301-V2
+    title: The same section with unfilled holes, gross section still governs
+    kind: hand_calculation
+    source: >-
+      Net section: 800,000/4400 = 181.8 MPa against 0.7 x 370 = 259 MPa, ratio 0.702. Gross section ratio
+      0.744 governs.
+    inputs:
+      axial_force: {value: 800, unit: kN}
+      area: {value: 5000, unit: mm**2}
+      design_strength: {value: 215, unit: MPa}
+      net_area: {value: 4400, unit: mm**2}
+      ultimate_strength: {value: 370, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        net_stress: {value: 181.818, unit: MPa, rel_tol: 1.0e-5}
+        net_utilization: {value: 0.70200, unit: "1", rel_tol: 1.0e-4}
+        utilization: {value: 0.74419, unit: "1", rel_tol: 1.0e-4}
+  - id: G-2301-V3
+    title: Large unfilled holes, net section governs and fails
+    kind: hand_calculation
+    source: "800,000/3000 = 266.7 MPa; 266.7/259 = 1.030, above 1."
+    inputs:
+      axial_force: {value: 800, unit: kN}
+      area: {value: 5000, unit: mm**2}
+      design_strength: {value: 215, unit: MPa}
+      net_area: {value: 3000, unit: mm**2}
+      ultimate_strength: {value: 370, unit: MPa}
+    expect:
+      warnings: [strength_exceeded]
+      results:
+        net_stress: {value: 266.667, unit: MPa, rel_tol: 1.0e-5}
+        utilization: {value: 1.0296, unit: "1", rel_tol: 1.0e-4}
+  - id: G-2301-B1
+    title: Exactly at the design strength
+    kind: boundary
+    source: "N = 215 x 5000 = 1075 kN gives a ratio of exactly 1, which passes without a warning."
+    inputs:
+      axial_force: {value: 1075, unit: kN}
+      area: {value: 5000, unit: mm**2}
+      design_strength: {value: 215, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        utilization: {value: 1.0, unit: "1", rel_tol: 1.0e-12}
+  - id: G-2301-R1
+    title: Net area larger than the gross area
+    kind: reject
+    inputs:
+      axial_force: {value: 800, unit: kN}
+      area: {value: 5000, unit: mm**2}
+      design_strength: {value: 215, unit: MPa}
+      net_area: {value: 5400, unit: mm**2}
+      ultimate_strength: {value: 370, unit: MPa}
+    expect_error: out_of_scope

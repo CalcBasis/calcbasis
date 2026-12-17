@@ -194,3 +194,78 @@ def test_squash_load_bounds_the_buckling_resistance():
             area="6000 mm**2", buckling_curve="b",
         )["buckling_resistance"]  # fmt: skip
         assert buckling <= squash + 1e-9
+
+
+def test_en_rolled_section_method_is_never_below_the_general_case():
+    base = {"section_modulus": "1307000 mm**3", "yield_strength": "355 MPa"}
+    for mcr in (60, 120, 250, 464, 900, 2500, 12000):
+        general = _run("G-3104", critical_moment=f"{mcr} kN*m", buckling_curve="b", **base)
+        rolled = _run("G-3105", critical_moment=f"{mcr} kN*m", buckling_curve="b", **base)
+        assert rolled["buckling_resistance"] >= general["buckling_resistance"] - 1e-9
+        assert rolled["reduction_factor"] <= min(1.0, 1.0 / rolled["slenderness"] ** 2) + 1e-12
+        with_kc = _run("G-3105", critical_moment=f"{mcr} kN*m", buckling_curve="b", kc=0.75, **base)
+        assert with_kc["buckling_resistance"] >= rolled["buckling_resistance"] - 1e-9
+        assert with_kc["reduction_factor_modified"] <= 1.0
+
+
+def test_en_ltb_resistance_never_exceeds_the_section_resistance():
+    section = _run("G-3101", section_class=1, yield_strength="355 MPa", plastic_modulus="1307000 mm**3")
+    for calc in ("G-3104", "G-3105"):
+        stocky = _run(
+            calc,
+            section_modulus="1307000 mm**3",
+            yield_strength="355 MPa",
+            critical_moment="1e6 kN*m",
+            buckling_curve="c",
+        )
+        assert stocky["buckling_resistance"] == pytest.approx(section["bending_resistance"])
+
+
+def test_gb_beam_stability_factor_falls_with_slenderness_and_is_continuous_at_0_6():
+    beam = {
+        "beta_b": 1.0,
+        "area": "10000 mm**2",
+        "depth": "600 mm",
+        "section_modulus_x": "2000000 mm**3",
+        "flange_thickness": "16 mm",
+        "yield_strength": "235 MPa",
+    }
+    previous = 1.0
+    for lam in range(40, 301, 10):
+        r = _run("G-3205", slenderness_y=lam, **beam)
+        assert r["stability_factor"] <= previous + 1e-12
+        assert r["stability_factor"] <= r["stability_factor_elastic"] + 1e-12 or r["stability_factor_elastic"] <= 0.6
+        previous = r["stability_factor"]
+    # 1.07 - 0.282/0.6 = 0.6: the inelastic correction joins the elastic formula without a step
+    assert 1.07 - 0.282 / 0.6 == pytest.approx(0.6)
+
+
+def test_gb_grades_and_aisc_classes_get_worse_as_the_plate_gets_thinner():
+    grades = [_grade(ratio) for ratio in (6, 8, 10, 12, 14, 18)]
+    assert grades == sorted(grades) and grades[0] == 1 and grades[-1] == 5
+    classes = []
+    for ratio in (5, 9, 15, 30):
+        r = api.run_calculation(
+            "mechanical/G-1402", {"element": "rolled_flange", "width_to_thickness": ratio, "yield_strength": "50 ksi"}
+        )
+        classes.append(r["results"]["element_class"]["value"])
+    assert classes == [0, 0, 1, 2]
+
+
+def _grade(ratio):
+    r = api.run_calculation(
+        "mechanical/G-1405", {"part": "h_flange", "width_to_thickness": ratio, "yield_strength": "355 MPa"}
+    )
+    return r["results"]["grade"]["value"]
+
+
+def test_en_curve_selection_feeds_the_column_check():
+    picked = _run(
+        "G-2203",
+        section_type="rolled_i",
+        steel_grade="S235_to_S420",
+        axis="z",
+        depth_to_width=1.0,
+        flange_thickness="19 mm",
+    )
+    assert picked["imperfection_factor"] == en.IMPERFECTION["c"]

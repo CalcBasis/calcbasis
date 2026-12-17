@@ -14,14 +14,14 @@ STEEL_GROUPS = {
     "steel-columns": {
         "name": "Steel members in tension and compression",
         "name_zh": "钢结构轴心受力构件",
-        "description": "Tension strength, cross-section compression resistance, effective lengths and the "
-        "column buckling checks of AISC 360, EN 1993-1-1 and GB 50017 for axially loaded steel members.",
+        "description": "Tension and compression strength of the cross-section, effective lengths, buckling "
+        "curve selection and the column buckling checks of AISC 360, EN 1993-1-1 and GB 50017.",
     },
     "steel-beams": {
         "name": "Steel beams: bending and lateral-torsional buckling",
         "name_zh": "钢结构受弯构件",
-        "description": "Flexural strength of steel beams with lateral-torsional buckling, and the moment "
-        "gradient factors that go with it.",
+        "description": "Bending strength of steel beam sections and lateral-torsional buckling to AISC 360, "
+        "EN 1993-1-1 and GB 50017, with the moment gradient and stability factors that go with them.",
     },
 }
 
@@ -29,6 +29,10 @@ STEEL_SYMBOLS = {
     "λ̄": r"\bar{\lambda}",
     "h/t_w": r"h/t_w",
     "c/t": r"c/t",
+    "b/t": r"b/t",
+    "h/b": r"h/b",
+    "λ̄_LT": r"\bar{\lambda}_{LT}",
+    "λ̄_LT,0": r"\bar{\lambda}_{LT,0}",
 }
 
 STEEL = {
@@ -316,6 +320,177 @@ STEEL = {
         ),
         "formulas_latex": [
             r"C_b = \frac{12.5\,M_{max}}{2.5\,M_{max} + 3\,M_A + 4\,M_B + 3\,M_C}",
+        ],
+    },
+    "mechanical/G-1402": {
+        "group": "steel-sections",
+        "slug": "g-1402-aisc-compact-section-limits",
+        "guidance": (
+            "Use this to find out whether a flange, web or wall of a steel beam is compact, noncompact or "
+            "slender to AISC 360. Pick the element type and give its width-to-thickness ratio and the yield "
+            "stress. Run it for the flange and for the web. If both are compact, a doubly symmetric I beam "
+            "follows section F2 (G-3001) and can reach the plastic moment; otherwise sections F3 to F8 apply "
+            "and the strength is lower. For members in axial compression use G-1401 instead."
+        ),
+        "formulas_latex": [
+            r"\text{rolled flange: } \lambda_p = 0.38\sqrt{\frac{E}{F_y}},\quad \lambda_r = 1.0\sqrt{\frac{E}{F_y}}",
+            r"\text{built-up flange: } \lambda_p = 0.38\sqrt{\frac{E}{F_y}},\quad \lambda_r = 0.95\sqrt{\frac{k_c E}{F_L}}",
+            r"k_c = \frac{4}{\sqrt{h/t_w}},\quad 0.35 \le k_c \le 0.76,\quad F_L = 0.7 F_y",
+            r"\text{angle leg: } 0.54\sqrt{\frac{E}{F_y}},\ 0.91\sqrt{\frac{E}{F_y}}",
+            r"\text{tee stem: } 0.84\sqrt{\frac{E}{F_y}},\ 1.52\sqrt{\frac{E}{F_y}}",
+            r"\text{I-shape web: } 3.76\sqrt{\frac{E}{F_y}},\ 5.70\sqrt{\frac{E}{F_y}}",
+            r"\text{HSS flange: } 1.12\sqrt{\frac{E}{F_y}},\ 1.40\sqrt{\frac{E}{F_y}}",
+            r"\text{box flange: } 1.12\sqrt{\frac{E}{F_y}},\ 1.49\sqrt{\frac{E}{F_y}}",
+            r"\text{HSS or box web: } 2.42\sqrt{\frac{E}{F_y}},\ 5.70\sqrt{\frac{E}{F_y}}",
+            r"\text{round HSS: } \lambda_p = 0.07\,\frac{E}{F_y},\quad \lambda_r = 0.31\,\frac{E}{F_y}",
+        ],
+    },
+    "mechanical/G-1405": {
+        "group": "steel-sections",
+        "slug": "g-1405-gb-width-thickness-grade",
+        "guidance": (
+            "Use this to grade a plate of a steel beam or beam-column to GB 50017 table 3.5.1. Pick the kind "
+            "of plate, give its width-to-thickness ratio and the nominal yield strength of the steel; for the "
+            "web of a beam-column also give the stress gradient α_0. Run it for each plate; the section takes "
+            "the worst grade. Grades S1 and S2 allow plastic design, S3 allows the plasticity factor γ, S4 is "
+            "elastic and S5 needs an effective section."
+        ),
+        "formulas_latex": [
+            r"\varepsilon_k = \sqrt{\frac{235}{f_y}}",
+            r"\text{H-section flange: } b/t \le 9\,\varepsilon_k,\ 11\,\varepsilon_k,\ 13\,\varepsilon_k,\ 15\,\varepsilon_k;\ 20 \text{ for S5}",
+            r"\text{beam web: } h_0/t_w \le 65\,\varepsilon_k,\ 72\,\varepsilon_k,\ 93\,\varepsilon_k,\ 124\,\varepsilon_k;\ 250 \text{ for S5}",
+            r"\text{beam-column web, S1: } h_0/t_w \le (33 + 13\,\alpha_0^{1.3})\,\varepsilon_k",
+            r"\text{beam-column web, S2: } h_0/t_w \le (38 + 13\,\alpha_0^{1.39})\,\varepsilon_k",
+            r"\text{beam-column web, S3: } h_0/t_w \le (40 + 18\,\alpha_0^{1.5})\,\varepsilon_k",
+            r"\text{beam-column web, S4: } h_0/t_w \le (45 + 25\,\alpha_0^{1.66})\,\varepsilon_k;\ 250 \text{ for S5}",
+            r"\text{box wall, beam-column: } b_0/t \le 30\,\varepsilon_k,\ 35\,\varepsilon_k,\ 40\,\varepsilon_k,\ 45\,\varepsilon_k",
+            r"\text{box flange, beam: } b_0/t \le 25\,\varepsilon_k,\ 32\,\varepsilon_k,\ 37\,\varepsilon_k,\ 42\,\varepsilon_k",
+            r"\text{tube: } D/t \le 50\,\varepsilon_k^2,\ 70\,\varepsilon_k^2,\ 90\,\varepsilon_k^2,\ 100\,\varepsilon_k^2",
+        ],
+    },
+    "mechanical/G-2203": {
+        "group": "steel-columns",
+        "slug": "g-2203-en-buckling-curve-selection",
+        "guidance": (
+            "Use this before a Eurocode 3 column check to pick the buckling curve. Choose the section type "
+            "and steel grade; for I and H sections also give the axis of buckling, the flange thickness and, "
+            "for rolled sections, the depth to width ratio. It returns the curve as a number (0 for a0 up to "
+            "4 for d) and its imperfection factor α. Use the curve in the buckling resistance G-2202, once "
+            "for each axis."
+        ),
+        "formulas_latex": [
+            r"\text{rolled I, } h/b > 1.2,\ t_f \le 40\ \text{mm: a (y-y), b (z-z)};\quad \text{S460: } a_0,\ a_0",
+            r"\text{rolled I, } h/b > 1.2,\ 40 < t_f \le 100\ \text{mm: b, c};\quad \text{S460: a, a}",
+            r"\text{rolled I, } h/b \le 1.2,\ t_f \le 100\ \text{mm: b, c};\quad \text{S460: a, a}",
+            r"\text{rolled I, } h/b \le 1.2,\ t_f > 100\ \text{mm: d, d};\quad \text{S460: c, c}",
+            r"\text{welded I: } t_f \le 40\ \text{mm: b (y-y), c (z-z)};\quad t_f > 40\ \text{mm: c, d}",
+            r"\text{hollow sections: hot finished a } (a_0 \text{ in S460}),\ \text{cold formed c}",
+            r"\text{welded box: b; c with thick welds}",
+            r"\text{channels, tees, solid sections: c};\quad \text{angles: b}",
+            r"\alpha = 0.13\ (a_0),\ 0.21\ (a),\ 0.34\ (b),\ 0.49\ (c),\ 0.76\ (d)",
+        ],
+    },
+    "mechanical/G-2301": {
+        "group": "steel-columns",
+        "slug": "g-2301-gb-compression-strength",
+        "guidance": (
+            "Use this for the section strength of an axially compressed member to GB 50017. Give the design "
+            "force, the gross area and the design strength of the steel. If the member has holes that are not "
+            "filled by bolts, add the net area and the tensile strength for the net-section check. Stability "
+            "(G-2302) is a separate check and usually governs for anything but a very short member."
+        ),
+        "formulas_latex": [
+            r"\sigma = \frac{N}{A} \le f",
+            r"\sigma_n = \frac{N}{A_n} \le 0.7\,f_u \quad \text{(sections with unfilled holes)}",
+        ],
+    },
+    "mechanical/G-3101": {
+        "group": "steel-beams",
+        "slug": "g-3101-en-bending-resistance",
+        "featured_case": "G-3101-V1",
+        "guidance": (
+            "Use this for the bending resistance of a steel cross-section to Eurocode 3. Give the class of "
+            "the section in bending (from G-1403), the yield strength and the section modulus that goes with "
+            "the class: plastic for class 1 and 2, elastic for class 3, effective for class 4. It assumes low "
+            "shear and no axial force. A beam without lateral restraint also needs the lateral-torsional "
+            "buckling check (G-3104 or G-3105)."
+        ),
+        "formulas_latex": [
+            r"\text{class 1 or 2: } M_{c,Rd} = \frac{W_{pl}\,f_y}{\gamma_{M0}}",
+            r"\text{class 3: } M_{c,Rd} = \frac{W_{el,min}\,f_y}{\gamma_{M0}}",
+            r"\text{class 4: } M_{c,Rd} = \frac{W_{eff,min}\,f_y}{\gamma_{M0}}",
+        ],
+    },
+    "mechanical/G-3104": {
+        "group": "steel-beams",
+        "slug": "g-3104-en-lateral-torsional-buckling",
+        "featured_case": "G-3104-V1",
+        "guidance": (
+            "Use this for the lateral-torsional buckling resistance of a steel beam to Eurocode 3 by the "
+            "general case, which applies to any cross-section. Give the section modulus for the class, the "
+            "yield strength, the elastic critical moment M_cr and the buckling curve from table 6.4. M_cr has "
+            "to come from a formula or software for the beam's loading and restraints. For rolled I and H "
+            "sections G-3105 normally gives a higher resistance."
+        ),
+        "formulas_latex": [
+            r"\bar{\lambda}_{LT} = \sqrt{\frac{W_y f_y}{M_{cr}}}",
+            r"\Phi_{LT} = 0.5\left[1 + \alpha_{LT}\left(\bar{\lambda}_{LT} - 0.2\right) + \bar{\lambda}_{LT}^2\right]",
+            r"\chi_{LT} = \frac{1}{\Phi_{LT} + \sqrt{\Phi_{LT}^2 - \bar{\lambda}_{LT}^2}} \le 1",
+            r"M_{b,Rd} = \frac{\chi_{LT}\,W_y\,f_y}{\gamma_{M1}}",
+            r"\alpha_{LT} = 0.21\ (a),\ 0.34\ (b),\ 0.49\ (c),\ 0.76\ (d)",
+        ],
+    },
+    "mechanical/G-3105": {
+        "group": "steel-beams",
+        "slug": "g-3105-en-ltb-rolled-sections",
+        "guidance": (
+            "Use this for the lateral-torsional buckling resistance of a rolled I or H beam, or a welded one "
+            "of similar proportions, to Eurocode 3 clause 6.3.2.3. Give the section modulus for the class, "
+            "the yield strength, M_cr and the curve from table 6.5. Add k_c from table 6.6 to take credit for "
+            "a moment that varies between restraints; the default 1.0 takes none. The plateau 0.4 and β = 0.75 "
+            "are the recommended values; check the National Annex."
+        ),
+        "formulas_latex": [
+            r"\bar{\lambda}_{LT} = \sqrt{\frac{W_y f_y}{M_{cr}}}",
+            r"\Phi_{LT} = 0.5\left[1 + \alpha_{LT}\left(\bar{\lambda}_{LT} - \bar{\lambda}_{LT,0}\right) + \beta\,\bar{\lambda}_{LT}^2\right]",
+            r"\chi_{LT} = \frac{1}{\Phi_{LT} + \sqrt{\Phi_{LT}^2 - \beta\,\bar{\lambda}_{LT}^2}},\quad \chi_{LT} \le 1,\quad \chi_{LT} \le \frac{1}{\bar{\lambda}_{LT}^2}",
+            r"f = 1 - 0.5\,(1 - k_c)\left[1 - 2\left(\bar{\lambda}_{LT} - 0.8\right)^2\right] \le 1",
+            r"\chi_{LT,mod} = \frac{\chi_{LT}}{f},\quad \chi_{LT,mod} \le 1,\quad \chi_{LT,mod} \le \frac{1}{\bar{\lambda}_{LT}^2}",
+            r"M_{b,Rd} = \frac{\chi_{LT,mod}\,W_y\,f_y}{\gamma_{M1}}",
+        ],
+    },
+    "mechanical/G-3201": {
+        "group": "steel-beams",
+        "slug": "g-3201-gb-bending-strength",
+        "guidance": (
+            "Use this for the bending strength of a beam section to GB 50017. Give the design moment, the net "
+            "section modulus and the design strength; add the weak-axis moment and modulus for biaxial "
+            "bending. The plasticity factors default to an I section of grade S1 to S3 (1.05 and 1.2). Set "
+            "them to 1.0 for grade S4 or S5 sections (see G-1405) and for beams that need a fatigue check, "
+            "and use 1.05 about both axes for a box section."
+        ),
+        "formulas_latex": [
+            r"\sigma = \frac{M_x}{\gamma_x W_{nx}} + \frac{M_y}{\gamma_y W_{ny}} \le f",
+            r"\text{I section, S1 to S3: } \gamma_x = 1.05,\ \gamma_y = 1.2;\quad \text{box section: } \gamma_x = \gamma_y = 1.05",
+            r"\text{S4 or S5, or fatigue check: } \gamma_x = \gamma_y = 1.0",
+        ],
+    },
+    "mechanical/G-3205": {
+        "group": "steel-beams",
+        "slug": "g-3205-gb-beam-stability-factor",
+        "featured_case": "G-3205-V2",
+        "guidance": (
+            "Use this for the overall stability of a simply supported welded I or rolled H beam to GB 50017. "
+            "Give β_b from table C.0.1 for the loading and lateral supports, the weak-axis slenderness "
+            "l_1/i_y of the unbraced length, the area, depth, strong-axis section modulus, compression flange "
+            "thickness and the yield strength. It applies the inelastic correction when φ_b is above 0.6. Add "
+            "the moment and the design strength to get the check of clause 6.2.2."
+        ),
+        "formulas_latex": [
+            r"\varphi_b = \beta_b\,\frac{4320}{\lambda_y^2}\,\frac{A h}{W_x}\left[\sqrt{1 + \left(\frac{\lambda_y t_1}{4.4 h}\right)^2} + \eta_b\right]\varepsilon_k^2",
+            r"\varepsilon_k^2 = \frac{235}{f_y}",
+            r"\varphi_b > 0.6: \quad \varphi_b' = 1.07 - \frac{0.282}{\varphi_b} \le 1.0",
+            r"\frac{M_x}{\varphi_b W_x f} \le 1.0",
         ],
     },
 }

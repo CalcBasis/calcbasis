@@ -1,0 +1,62 @@
+calculation: mechanical/G-3104
+cases:
+  - id: G-3104-V1
+    title: IPE 400 in S355 with M_cr = 400 kN·m, curve a
+    kind: hand_calculation
+    source: >-
+      W_pl,y·f_y = 1,307,000 x 355 = 464.0 kN·m. λ̄_LT = sqrt(464.0/400) = 1.0770. Φ = 0.5 x (1 + 0.21 x 0.877
+      + 1.1600) = 1.1721. χ = 1/(1.1721 + sqrt(1.1721² - 1.1600)) = 0.6118. M_b,Rd = 0.6118 x 464.0 = 283.9 kN·m.
+    inputs:
+      section_modulus: {value: 1307000, unit: mm**3}
+      yield_strength: {value: 355, unit: MPa}
+      critical_moment: {value: 400, unit: kN*m}
+      buckling_curve: a
+    expect:
+      no_warnings: true
+      results:
+        slenderness: {value: 1.0770, unit: "1", rel_tol: 1.0e-4}
+        reduction_factor: {value: 0.6118, unit: "1", rel_tol: 2.0e-4}
+        buckling_resistance: {value: 283.88, unit: kN*m, rel_tol: 1.0e-4}
+  - id: G-3104-V2
+    title: Slenderness of exactly 1 on curve b
+    kind: hand_calculation
+    source: >-
+      M_cr = W·f_y = 463.985 kN·m gives λ̄_LT = 1. Φ = 0.5 x (1 + 0.34 x 0.8 + 1) = 1.136;
+      χ = 1/(1.136 + sqrt(1.136² - 1)) = 0.5970, the value the column curve b gives at λ̄ = 1.
+      M_b,Rd = 277.0 kN·m; M_Ed = 300 kN·m fails.
+    inputs:
+      section_modulus: {value: 1307000, unit: mm**3}
+      yield_strength: {value: 355, unit: MPa}
+      critical_moment: {value: 463.985, unit: kN*m}
+      buckling_curve: b
+      design_moment: {value: 300, unit: kN*m}
+    expect:
+      warnings: [resistance_exceeded]
+      results:
+        slenderness: {value: 1.0, unit: "1", rel_tol: 1.0e-9}
+        reduction_factor: {value: 0.5970, unit: "1", rel_tol: 1.0e-4}
+        buckling_resistance: {value: 277.01, unit: kN*m, rel_tol: 1.0e-4}
+        utilization: {value: 1.0830, unit: "1", rel_tol: 1.0e-4}
+  - id: G-3104-B1
+    title: End of the plateau, slenderness 0.2
+    kind: boundary
+    source: "M_cr = 25 x W·f_y gives λ̄_LT = 0.2, where χ_LT is exactly 1 on every curve."
+    inputs:
+      section_modulus: {value: 1307000, unit: mm**3}
+      yield_strength: {value: 355, unit: MPa}
+      critical_moment: {value: 11599.625, unit: kN*m}
+      buckling_curve: a
+    expect:
+      results:
+        slenderness: {value: 0.2, unit: "1", rel_tol: 1.0e-9}
+        reduction_factor: {value: 1.0, unit: "1", rel_tol: 1.0e-9}
+        buckling_resistance: {value: 463.985, unit: kN*m, rel_tol: 1.0e-9}
+  - id: G-3104-R1
+    title: A curve that does not exist
+    kind: reject
+    inputs:
+      section_modulus: {value: 1307000, unit: mm**3}
+      yield_strength: {value: 355, unit: MPa}
+      critical_moment: {value: 463.985, unit: kN*m}
+      buckling_curve: e
+    expect_error: invalid_value

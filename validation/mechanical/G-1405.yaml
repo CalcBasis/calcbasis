@@ -1,0 +1,101 @@
+calculation: mechanical/G-1405
+cases:
+  - id: G-1405-V1
+    title: Flange of an H section in Q355
+    kind: hand_calculation
+    source: >-
+      ε_k = sqrt(235/355) = 0.8136. Flange limits 9, 11, 13, 15 times ε_k = 7.32, 8.95, 10.58, 12.20.
+      b/t = 10 is above S2 and within S3.
+    inputs:
+      part: h_flange
+      width_to_thickness: 10
+      yield_strength: {value: 355, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        grade: {value: 3, unit: "1", abs_tol: 1.0e-9}
+        epsilon_k: {value: 0.8136, unit: "1", rel_tol: 1.0e-4}
+        limit_s1: {value: 7.3226, unit: "1", rel_tol: 1.0e-4}
+        limit_s2: {value: 8.9498, unit: "1", rel_tol: 1.0e-4}
+        limit_s3: {value: 10.577, unit: "1", rel_tol: 1.0e-4}
+        limit_s4: {value: 12.204, unit: "1", rel_tol: 1.0e-4}
+  - id: G-1405-V2
+    title: Web of a beam-column with α_0 = 1, Q235
+    kind: hand_calculation
+    source: >-
+      With α_0 = 1 every power of α_0 is 1: limits 33 + 13 = 46, 38 + 13 = 51, 40 + 18 = 58, 45 + 25 = 70
+      (ε_k = 1). h_0/t_w = 50 is S2.
+    inputs:
+      part: h_web_beam_column
+      width_to_thickness: 50
+      yield_strength: {value: 235, unit: MPa}
+      stress_gradient: 1.0
+    expect:
+      no_warnings: true
+      results:
+        grade: {value: 2, unit: "1", abs_tol: 1.0e-9}
+        limit_s1: {value: 46, unit: "1", rel_tol: 1.0e-9}
+        limit_s2: {value: 51, unit: "1", rel_tol: 1.0e-9}
+        limit_s3: {value: 58, unit: "1", rel_tol: 1.0e-9}
+        limit_s4: {value: 70, unit: "1", rel_tol: 1.0e-9}
+  - id: G-1405-V3
+    title: Web of a beam in Q355, grade S4
+    kind: hand_calculation
+    source: "Beam web limits 65, 72, 93, 124 times 0.8136 = 52.89, 58.58, 75.67, 100.89. h_0/t_w = 80 is S4."
+    inputs:
+      part: h_web_beam
+      width_to_thickness: 80
+      yield_strength: {value: 355, unit: MPa}
+    expect:
+      warnings: [slender_grade]
+      results:
+        grade: {value: 4, unit: "1", abs_tol: 1.0e-9}
+        limit_s3: {value: 75.666, unit: "1", rel_tol: 1.0e-4}
+        limit_s4: {value: 100.888, unit: "1", rel_tol: 1.0e-4}
+  - id: G-1405-V4
+    title: Thin circular tube in Q355, grade S5
+    kind: hand_calculation
+    source: "Tube limits use ε_k² = 0.6620: 33.10, 46.34, 59.58, 66.20. D/t = 80 is above S4, so S5."
+    inputs:
+      part: tube
+      width_to_thickness: 80
+      yield_strength: {value: 355, unit: MPa}
+    expect:
+      warnings: [slender_grade]
+      results:
+        grade: {value: 5, unit: "1", abs_tol: 1.0e-9}
+        limit_s4: {value: 66.197, unit: "1", rel_tol: 1.0e-4}
+  - id: G-1405-B1
+    title: Uniform compression and pure bending ends of the web formula
+    kind: boundary
+    source: >-
+      α_0 = 0 gives 33, 38, 40, 45 (Q235). h_0/t_w = 40 sits exactly on the S3 limit and is S3. At α_0 = 2 the
+      formula gives 65.0, 72.1, 90.9 and 124.0, close to the beam web row of the table.
+    inputs:
+      part: h_web_beam_column
+      width_to_thickness: 40
+      yield_strength: {value: 235, unit: MPa}
+      stress_gradient: 0.0
+    expect:
+      no_warnings: true
+      results:
+        grade: {value: 3, unit: "1", abs_tol: 1.0e-9}
+        limit_s1: {value: 33, unit: "1", rel_tol: 1.0e-9}
+        limit_s4: {value: 45, unit: "1", rel_tol: 1.0e-9}
+  - id: G-1405-R1
+    title: Flange beyond the S5 limit
+    kind: reject
+    source: "b/t = 21 is above 20, the largest value of grade S5."
+    inputs:
+      part: h_flange
+      width_to_thickness: 21
+      yield_strength: {value: 355, unit: MPa}
+    expect_error: out_of_scope
+  - id: G-1405-R2
+    title: Beam-column web without the stress gradient
+    kind: reject
+    inputs:
+      part: h_web_beam_column
+      width_to_thickness: 60
+      yield_strength: {value: 355, unit: MPa}
+    expect_error: missing_input

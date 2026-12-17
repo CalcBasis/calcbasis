@@ -1,0 +1,87 @@
+calculation: mechanical/G-2203
+cases:
+  - id: G-2203-V1
+    title: Rolled beam section, h/b = 2, 16 mm flange, major axis
+    kind: hand_calculation
+    source: "Rolled I, h/b > 1.2, t_f ≤ 40 mm, S355: curve a about y-y (α = 0.21). About z-z it is curve b."
+    inputs:
+      section_type: rolled_i
+      steel_grade: S235_to_S420
+      axis: y
+      depth_to_width: 2.0
+      flange_thickness: {value: 16, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        curve_index: {value: 1, unit: "1", abs_tol: 1.0e-9}
+        imperfection_factor: {value: 0.21, unit: "1", rel_tol: 1.0e-12}
+  - id: G-2203-V2
+    title: Rolled column section, h/b = 1, 19 mm flange, minor axis
+    kind: hand_calculation
+    source: "Rolled H, h/b ≤ 1.2, t_f ≤ 100 mm, S355: curve c about z-z (α = 0.49)."
+    inputs:
+      section_type: rolled_i
+      steel_grade: S235_to_S420
+      axis: z
+      depth_to_width: 1.0
+      flange_thickness: {value: 19, unit: mm}
+    expect:
+      results:
+        curve_index: {value: 3, unit: "1", abs_tol: 1.0e-9}
+        imperfection_factor: {value: 0.49, unit: "1", rel_tol: 1.0e-12}
+  - id: G-2203-V3
+    title: Hot-finished hollow section in S460
+    kind: hand_calculation
+    source: "Hot-finished hollow sections use curve a, and a0 in S460 (α = 0.13)."
+    inputs:
+      section_type: hollow_hot_finished
+      steel_grade: S460
+    expect:
+      results:
+        curve_index: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        imperfection_factor: {value: 0.13, unit: "1", rel_tol: 1.0e-12}
+  - id: G-2203-V4
+    title: Welded I section with a 50 mm flange, minor axis
+    kind: hand_calculation
+    source: "Welded I, t_f > 40 mm: curve d about z-z (α = 0.76)."
+    inputs:
+      section_type: welded_i
+      steel_grade: S235_to_S420
+      axis: z
+      flange_thickness: {value: 50, unit: mm}
+    expect:
+      results:
+        curve_index: {value: 4, unit: "1", abs_tol: 1.0e-9}
+        imperfection_factor: {value: 0.76, unit: "1", rel_tol: 1.0e-12}
+  - id: G-2203-B1
+    title: Welded I section with a flange of exactly 40 mm
+    kind: boundary
+    source: "t_f = 40 mm is still in the thinner row: curve b about y-y."
+    inputs:
+      section_type: welded_i
+      steel_grade: S235_to_S420
+      axis: y
+      flange_thickness: {value: 40, unit: mm}
+    expect:
+      results:
+        curve_index: {value: 2, unit: "1", abs_tol: 1.0e-9}
+  - id: G-2203-R1
+    title: Rolled section outside the table
+    kind: reject
+    source: "h/b > 1.2 with a flange thicker than 100 mm has no row in table 6.2."
+    inputs:
+      section_type: rolled_i
+      steel_grade: S235_to_S420
+      axis: y
+      depth_to_width: 1.5
+      flange_thickness: {value: 110, unit: mm}
+    expect_error: out_of_scope
+  - id: G-2203-R2
+    title: I section without the axis
+    kind: reject
+    inputs:
+      section_type: rolled_i
+      steel_grade: S235_to_S420
+      depth_to_width: 1.5
+      flange_thickness: {value: 20, unit: mm}
+    expect_error: missing_input

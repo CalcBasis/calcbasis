@@ -1,0 +1,89 @@
+calculation: mechanical/G-3205
+cases:
+  - id: G-3205-V1
+    title: Welded I beam in Q235, λ_y = 120
+    kind: hand_calculation
+    source: >-
+      φ_b = 1.15 x (4320/120²) x (10,000 x 600/2,000,000) x sqrt(1 + (120 x 16/(4.4 x 600))²)
+      = 1.15 x 0.3 x 3 x 1.2365 = 1.2798. Above 0.6: φ_b' = 1.07 - 0.282/1.2798 = 0.8497.
+    inputs:
+      beta_b: 1.15
+      slenderness_y: 120
+      area: {value: 10000, unit: mm**2}
+      depth: {value: 600, unit: mm}
+      section_modulus_x: {value: 2000000, unit: mm**3}
+      flange_thickness: {value: 16, unit: mm}
+      yield_strength: {value: 235, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        stability_factor_elastic: {value: 1.2798, unit: "1", rel_tol: 1.0e-4}
+        stability_factor: {value: 0.8497, unit: "1", rel_tol: 1.0e-4}
+  - id: G-3205-V2
+    title: The same beam in Q355 with the stability check
+    kind: hand_calculation
+    source: >-
+      φ_b = 1.2798 x 235/355 = 0.8472; φ_b' = 1.07 - 0.282/0.8472 = 0.7371.
+      M_x/(φ_b·W_x·f) = 300e6/(0.7371 x 2,000,000 x 305) = 0.667.
+    inputs:
+      beta_b: 1.15
+      slenderness_y: 120
+      area: {value: 10000, unit: mm**2}
+      depth: {value: 600, unit: mm}
+      section_modulus_x: {value: 2000000, unit: mm**3}
+      flange_thickness: {value: 16, unit: mm}
+      yield_strength: {value: 355, unit: MPa}
+      moment_x: {value: 300, unit: kN*m}
+      design_strength: {value: 305, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        stability_factor_elastic: {value: 0.8472, unit: "1", rel_tol: 1.0e-4}
+        stability_factor: {value: 0.7371, unit: "1", rel_tol: 1.0e-4}
+        utilization: {value: 0.6672, unit: "1", rel_tol: 2.0e-4}
+  - id: G-3205-V3
+    title: Long unbraced length, elastic range
+    kind: hand_calculation
+    source: >-
+      λ_y = 250, Q355: φ_b = 1.15 x (4320/62,500) x 3 x sqrt(1 + (250 x 16/2640)²) x 235/355
+      = 0.23846 x 1.8155 x 0.66197 = 0.2866. Below 0.6, so it is used as it is.
+    inputs:
+      beta_b: 1.15
+      slenderness_y: 250
+      area: {value: 10000, unit: mm**2}
+      depth: {value: 600, unit: mm}
+      section_modulus_x: {value: 2000000, unit: mm**3}
+      flange_thickness: {value: 16, unit: mm}
+      yield_strength: {value: 355, unit: MPa}
+    expect:
+      results:
+        stability_factor_elastic: {value: 0.2866, unit: "1", rel_tol: 2.0e-4}
+        stability_factor: {value: 0.2866, unit: "1", rel_tol: 2.0e-4}
+  - id: G-3205-B1
+    title: Short unbraced length, factor capped at 1.0
+    kind: boundary
+    source: "λ_y = 40 gives φ_b = 9.58; φ_b' = 1.07 - 0.282/9.58 = 1.04, which is cut to 1.0."
+    inputs:
+      beta_b: 1.15
+      slenderness_y: 40
+      area: {value: 10000, unit: mm**2}
+      depth: {value: 600, unit: mm}
+      section_modulus_x: {value: 2000000, unit: mm**3}
+      flange_thickness: {value: 16, unit: mm}
+      yield_strength: {value: 235, unit: MPa}
+    expect:
+      results:
+        stability_factor: {value: 1.0, unit: "1", rel_tol: 1.0e-12}
+  - id: G-3205-R1
+    title: Moment without the design strength
+    kind: reject
+    inputs:
+      beta_b: 1.15
+      slenderness_y: 120
+      area: {value: 10000, unit: mm**2}
+      depth: {value: 600, unit: mm}
+      section_modulus_x: {value: 2000000, unit: mm**3}
+      flange_thickness: {value: 16, unit: mm}
+      yield_strength: {value: 235, unit: MPa}
+      moment_x: {value: 300, unit: kN*m}
+    expect_error: missing_input

@@ -37,6 +37,21 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { Lb: 'L_b' },
     caption: 'Between brace points the compression flange can bow sideways and the section twists. The unbraced length is the distance between points that stop the compression flange moving sideways or the section twisting.',
   },
+  'mechanical/G-3104': {
+    figure: 'beam-ltb', title: 'Beam between lateral restraints, seen from above',
+    labels: {},
+    caption: 'Between points of lateral restraint the compression flange can bow sideways while the section twists. The elastic critical moment M_cr measures how easily that happens for the beam\'s span, loading and restraints.',
+  },
+  'mechanical/G-3105': {
+    figure: 'beam-ltb', title: 'Beam between lateral restraints, seen from above',
+    labels: {},
+    caption: 'Between points of lateral restraint the compression flange can bow sideways while the section twists. A moment that falls away from its peak between the restraints is less severe than a uniform one; the factor k_c allows for that.',
+  },
+  'mechanical/G-3205': {
+    figure: 'beam-ltb', title: 'Beam between lateral restraints, seen from above',
+    labels: {},
+    caption: 'Between lateral supports the compression flange can bow sideways while the section twists. The slenderness λ_y is the distance between those supports over the weak-axis radius of gyration.',
+  },
   'mechanical/G-2101': {
     figure: 'column-buckling', title: 'Column in axial compression',
     labels: { Le: 'L_c', N: 'P_c' },

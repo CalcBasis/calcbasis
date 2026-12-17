@@ -70,12 +70,12 @@
     "steel-columns": {
       "name": "Steel members in tension and compression",
       "name_zh": "钢结构轴心受力构件",
-      "description": "Tension strength, cross-section compression resistance, effective lengths and the column buckling checks of AISC 360, EN 1993-1-1 and GB 50017 for axially loaded steel members."
+      "description": "Tension and compression strength of the cross-section, effective lengths, buckling curve selection and the column buckling checks of AISC 360, EN 1993-1-1 and GB 50017."
     },
     "steel-beams": {
       "name": "Steel beams: bending and lateral-torsional buckling",
       "name_zh": "钢结构受弯构件",
-      "description": "Flexural strength of steel beams with lateral-torsional buckling, and the moment gradient factors that go with it."
+      "description": "Bending strength of steel beam sections and lateral-torsional buckling to AISC 360, EN 1993-1-1 and GB 50017, with the moment gradient and stability factors that go with them."
     },
     "vessel-basics": {
       "name": "Vessel design data, geometry and testing",
@@ -94,7 +94,7 @@
     }
   },
   "counts": {
-    "available": 336,
+    "available": 345,
     "hosted": 46,
     "planned": 0
   },
@@ -16609,6 +16609,244 @@
       "featured_case": "G-1401-V1"
     },
     {
+      "id": "mechanical/G-1402",
+      "name": "Compact and noncompact limits λp, λr in flexure (AISC 360 B4.1b)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Limiting width-to-thickness ratios λ_p and λ_r of a compression element of a steel beam by AISC 360 table B4.1b, and whether the element is compact, noncompact or slender. It covers flanges of rolled and built-up I shapes, angle legs, flanges bent about the minor axis, tee stems, webs of doubly symmetric I shapes, flanges and webs of rectangular HSS and box sections, and round HSS. A beam whose flange and web are both compact can reach the plastic moment (section F2).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "element",
+          "description": "Type of element. rolled_flange: flanges of rolled I shapes, channels and tees (b/t, with b half the flange width of an I shape). built_up_flange: flanges of doubly symmetric built-up I shapes (needs web_slenderness). angle_leg: legs of single angles. minor_axis_flange: flanges of I shapes and channels bent about the minor axis. tee_stem: stems of tees (d/t). i_web: webs of doubly symmetric I shapes and channels (h/t_w). hss_flange: flanges of rectangular HSS (b/t). box_flange: flanges of box sections and cover plates between lines of fasteners or welds. hss_web: webs of rectangular HSS and boxes (h/t). round_hss: round HSS (D/t).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rolled_flange",
+            "built_up_flange",
+            "angle_leg",
+            "minor_axis_flange",
+            "tee_stem",
+            "i_web",
+            "hss_flange",
+            "box_flange",
+            "hss_web",
+            "round_hss"
+          ]
+        },
+        {
+          "name": "width_to_thickness",
+          "description": "Width-to-thickness ratio of the element as defined in section B4.1 (D/t for round HSS).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress, for example 50 ksi (345 MPa) for ASTM A992. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "Structural steels covered by the Specification have yield stresses of about 36 to 100 ksi."
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "web_slenderness",
+          "description": "h/t_w of the web, for a built-up flange only: it sets k_c = 4/√(h/t_w), kept between 0.35 and 0.76.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h/t_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "h/t_w"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 199947.96,
+            "reason": "29,000 ksi, the value AISC 360 states for steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "element_class",
+          "description": "0: compact; 1: noncompact; 2: slender.",
+          "unit": "1"
+        },
+        {
+          "name": "limit_compact",
+          "description": "Limit λ_p between compact and noncompact.",
+          "unit": "1",
+          "symbol": "λ_p",
+          "symbol_latex": "λ_{p}"
+        },
+        {
+          "name": "limit_noncompact",
+          "description": "Limit λ_r between noncompact and slender.",
+          "unit": "1",
+          "symbol": "λ_r",
+          "symbol_latex": "λ_{r}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "kc",
+          "description": "Factor k_c of a built-up flange.",
+          "unit": "1",
+          "symbol": "k_c",
+          "symbol_latex": "k_{c}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "flange of a rolled I shape, channel or tee: λ_p = 0.38·√(E/F_y), λ_r = 1.0·√(E/F_y)",
+          "latex": "\\text{rolled flange: } \\lambda_p = 0.38\\sqrt{\\frac{E}{F_y}},\\quad \\lambda_r = 1.0\\sqrt{\\frac{E}{F_y}}"
+        },
+        {
+          "text": "flange of a built-up I shape: λ_p = 0.38·√(E/F_y), λ_r = 0.95·√(k_c·E/F_L)",
+          "latex": "\\text{built-up flange: } \\lambda_p = 0.38\\sqrt{\\frac{E}{F_y}},\\quad \\lambda_r = 0.95\\sqrt{\\frac{k_c E}{F_L}}"
+        },
+        {
+          "text": "k_c = 4/√(h/t_w), 0.35 ≤ k_c ≤ 0.76, F_L = 0.7·F_y",
+          "latex": "k_c = \\frac{4}{\\sqrt{h/t_w}},\\quad 0.35 \\le k_c \\le 0.76,\\quad F_L = 0.7 F_y"
+        },
+        {
+          "text": "leg of a single angle: 0.54·√(E/F_y), 0.91·√(E/F_y)",
+          "latex": "\\text{angle leg: } 0.54\\sqrt{\\frac{E}{F_y}},\\ 0.91\\sqrt{\\frac{E}{F_y}}"
+        },
+        {
+          "text": "stem of a tee: 0.84·√(E/F_y), 1.52·√(E/F_y)",
+          "latex": "\\text{tee stem: } 0.84\\sqrt{\\frac{E}{F_y}},\\ 1.52\\sqrt{\\frac{E}{F_y}}"
+        },
+        {
+          "text": "web of a doubly symmetric I shape or channel: 3.76·√(E/F_y), 5.70·√(E/F_y)",
+          "latex": "\\text{I-shape web: } 3.76\\sqrt{\\frac{E}{F_y}},\\ 5.70\\sqrt{\\frac{E}{F_y}}"
+        },
+        {
+          "text": "flange of a rectangular HSS: 1.12·√(E/F_y), 1.40·√(E/F_y)",
+          "latex": "\\text{HSS flange: } 1.12\\sqrt{\\frac{E}{F_y}},\\ 1.40\\sqrt{\\frac{E}{F_y}}"
+        },
+        {
+          "text": "flange of a box: 1.12·√(E/F_y), 1.49·√(E/F_y)",
+          "latex": "\\text{box flange: } 1.12\\sqrt{\\frac{E}{F_y}},\\ 1.49\\sqrt{\\frac{E}{F_y}}"
+        },
+        {
+          "text": "web of a rectangular HSS or box: 2.42·√(E/F_y), 5.70·√(E/F_y)",
+          "latex": "\\text{HSS or box web: } 2.42\\sqrt{\\frac{E}{F_y}},\\ 5.70\\sqrt{\\frac{E}{F_y}}"
+        },
+        {
+          "text": "round HSS: λ_p = 0.07·E/F_y, λ_r = 0.31·E/F_y",
+          "latex": "\\text{round HSS: } \\lambda_p = 0.07\\,\\frac{E}{F_y},\\quad \\lambda_r = 0.31\\,\\frac{E}{F_y}"
+        }
+      ],
+      "assumptions": [
+        "For a built-up flange F_L = 0.7·F_y, which holds for major-axis bending of doubly symmetric shapes and of singly symmetric shapes with S_xt/S_xc ≥ 0.7."
+      ],
+      "limitations": [
+        "Webs of singly symmetric I shapes have limits that depend on the plastic and elastic neutral axes and are not covered.",
+        "Members in axial compression use table B4.1a (G-1401); seismic limits are in AISC 341."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, section B4.1 and table B4.1b (width-to-thickness ratios of compression elements, members subject to flexure)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "note": "Limiting ratios λ_p (compact to noncompact) and λ_r (noncompact to slender). Method cited; the table is not reproduced. Coefficients written from memory of the 2016 and 2022 editions."
+        }
+      ],
+      "related": [
+        "mechanical/G-1401",
+        "mechanical/G-3001",
+        "mechanical/G-1201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-1402.yaml"
+      },
+      "name_zh": "受弯构件板件宽厚比限值 λp、λr：厚实、非厚实、薄柔（AISC 360 表 B4.1b）",
+      "keywords": [
+        "AISC 360",
+        "table B4.1b",
+        "compact section",
+        "noncompact",
+        "slender element",
+        "width to thickness ratio",
+        "lambda p",
+        "lambda r",
+        "local buckling flexure",
+        "美标",
+        "宽厚比",
+        "受弯构件宽厚比",
+        "厚实截面",
+        "非厚实截面",
+        "薄柔截面",
+        "局部屈曲"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1402-aisc-compact-section-limits",
+      "guidance": "Use this to find out whether a flange, web or wall of a steel beam is compact, noncompact or slender to AISC 360. Pick the element type and give its width-to-thickness ratio and the yield stress. Run it for the flange and for the web. If both are compact, a doubly symmetric I beam follows section F2 (G-3001) and can reach the plastic moment; otherwise sections F3 to F8 apply and the strength is lower. For members in axial compression use G-1401 instead.",
+      "updated": "2026-12-17T04:32:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 200,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/200"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-1402-V1"
+    },
+    {
       "id": "mechanical/G-1403",
       "name": "Cross-section classification, classes 1 to 4 (EN 1993-1-1)",
       "version": "1.0.0",
@@ -16785,6 +17023,226 @@
         }
       ],
       "featured_case": "G-1403-V1"
+    },
+    {
+      "id": "mechanical/G-1405",
+      "name": "Width-to-thickness grade S1 to S5 (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Width-to-thickness grade S1 to S5 of a plate of a steel beam or beam-column by GB 50017 table 3.5.1, from its width-to-thickness ratio and the yield strength: flanges and webs of H sections, walls of box sections and circular tubes. It returns the grade and the limits of S1 to S4. The grade of the section is the worst grade of its plates; it decides whether plastic design, the plasticity factor γ or an effective section applies.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "part",
+          "description": "h_flange: outstand flange of an H section, beam or beam-column (b/t, b the free outstand). h_web_beam: web of an I-section beam (h_0/t_w). h_web_beam_column: web of an H-section beam-column (h_0/t_w, needs stress_gradient). box_wall_beam_column: wall of a box beam-column between the webs (b_0/t). box_flange_beam: flange of a box beam between the webs (b_0/t). tube: circular tube (D/t).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "h_flange",
+            "h_web_beam",
+            "h_web_beam_column",
+            "box_wall_beam_column",
+            "box_flange_beam",
+            "tube"
+          ]
+        },
+        {
+          "name": "width_to_thickness",
+          "description": "Width-to-thickness ratio of the plate, or D/t of a tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b/t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "b/t"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Nominal yield strength of the steel grade, for example 235 MPa for Q235 and 355 MPa for Q355. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 500.0,
+            "unit": "MPa",
+            "reason": "GB 50017 covers grades Q235 to Q460."
+          },
+          "symbol_latex": "f_{y}"
+        },
+        {
+          "name": "stress_gradient",
+          "description": "α_0 = (σ_max − σ_min)/σ_max over the web, compression positive: 0 for uniform compression, 2 for pure bending. Needed for the web of a beam-column only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha_{0}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "grade",
+          "description": "Grade of the plate: 1 to 5 for S1 to S5.",
+          "unit": "1"
+        },
+        {
+          "name": "epsilon_k",
+          "description": "Steel grade correction factor √(235/f_y).",
+          "unit": "1",
+          "symbol": "ε_k",
+          "symbol_latex": "ε_{k}"
+        },
+        {
+          "name": "limit_s1",
+          "description": "Largest ratio for S1.",
+          "unit": "1"
+        },
+        {
+          "name": "limit_s2",
+          "description": "Largest ratio for S2.",
+          "unit": "1"
+        },
+        {
+          "name": "limit_s3",
+          "description": "Largest ratio for S3.",
+          "unit": "1"
+        },
+        {
+          "name": "limit_s4",
+          "description": "Largest ratio for S4.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ε_k = √(235/f_y)",
+          "latex": "\\varepsilon_k = \\sqrt{\\frac{235}{f_y}}"
+        },
+        {
+          "text": "flange of an H section: b/t ≤ 9·ε_k, 11·ε_k, 13·ε_k, 15·ε_k for S1 to S4; 20 for S5",
+          "latex": "\\text{H-section flange: } b/t \\le 9\\,\\varepsilon_k,\\ 11\\,\\varepsilon_k,\\ 13\\,\\varepsilon_k,\\ 15\\,\\varepsilon_k;\\ 20 \\text{ for S5}"
+        },
+        {
+          "text": "web of an I-section beam: h_0/t_w ≤ 65·ε_k, 72·ε_k, 93·ε_k, 124·ε_k; 250 for S5",
+          "latex": "\\text{beam web: } h_0/t_w \\le 65\\,\\varepsilon_k,\\ 72\\,\\varepsilon_k,\\ 93\\,\\varepsilon_k,\\ 124\\,\\varepsilon_k;\\ 250 \\text{ for S5}"
+        },
+        {
+          "text": "web of an H-section beam-column, S1: h_0/t_w ≤ (33 + 13·α_0^1.3)·ε_k",
+          "latex": "\\text{beam-column web, S1: } h_0/t_w \\le (33 + 13\\,\\alpha_0^{1.3})\\,\\varepsilon_k"
+        },
+        {
+          "text": "web of an H-section beam-column, S2: h_0/t_w ≤ (38 + 13·α_0^1.39)·ε_k",
+          "latex": "\\text{beam-column web, S2: } h_0/t_w \\le (38 + 13\\,\\alpha_0^{1.39})\\,\\varepsilon_k"
+        },
+        {
+          "text": "web of an H-section beam-column, S3: h_0/t_w ≤ (40 + 18·α_0^1.5)·ε_k",
+          "latex": "\\text{beam-column web, S3: } h_0/t_w \\le (40 + 18\\,\\alpha_0^{1.5})\\,\\varepsilon_k"
+        },
+        {
+          "text": "web of an H-section beam-column, S4: h_0/t_w ≤ (45 + 25·α_0^1.66)·ε_k; 250 for S5",
+          "latex": "\\text{beam-column web, S4: } h_0/t_w \\le (45 + 25\\,\\alpha_0^{1.66})\\,\\varepsilon_k;\\ 250 \\text{ for S5}"
+        },
+        {
+          "text": "wall of a box beam-column: b_0/t ≤ 30·ε_k, 35·ε_k, 40·ε_k, 45·ε_k",
+          "latex": "\\text{box wall, beam-column: } b_0/t \\le 30\\,\\varepsilon_k,\\ 35\\,\\varepsilon_k,\\ 40\\,\\varepsilon_k,\\ 45\\,\\varepsilon_k"
+        },
+        {
+          "text": "flange of a box beam: b_0/t ≤ 25·ε_k, 32·ε_k, 37·ε_k, 42·ε_k",
+          "latex": "\\text{box flange, beam: } b_0/t \\le 25\\,\\varepsilon_k,\\ 32\\,\\varepsilon_k,\\ 37\\,\\varepsilon_k,\\ 42\\,\\varepsilon_k"
+        },
+        {
+          "text": "tube: D/t ≤ 50·ε_k², 70·ε_k², 90·ε_k², 100·ε_k²",
+          "latex": "\\text{tube: } D/t \\le 50\\,\\varepsilon_k^2,\\ 70\\,\\varepsilon_k^2,\\ 90\\,\\varepsilon_k^2,\\ 100\\,\\varepsilon_k^2"
+        }
+      ],
+      "assumptions": [
+        "Box walls and tubes above the S4 limit are returned as S5, for which the table gives no upper bound."
+      ],
+      "limitations": [
+        "It grades one plate; the section takes the worst grade of its plates.",
+        "Axially compressed members use the limits of clause 7.3.1, and seismic design has its own requirements."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "3.5.1 and table 3.5.1",
+          "note": "Width-to-thickness grades S1 to S5 of the plates of beams and of beam-columns, as multiples of the steel grade correction factor ε_k = √(235/f_y). Method cited; the table is not reproduced. Limits written from memory of the 2017 edition."
+        }
+      ],
+      "related": [
+        "mechanical/G-3201",
+        "mechanical/G-1403",
+        "mechanical/G-1402",
+        "mechanical/G-1201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-1405.yaml"
+      },
+      "name_zh": "截面板件宽厚比等级 S1 至 S5（GB 50017 表 3.5.1）",
+      "keywords": [
+        "GB 50017",
+        "table 3.5.1",
+        "width-to-thickness grade",
+        "S1 S2 S3 S4 S5",
+        "section grade",
+        "epsilon k",
+        "local buckling",
+        "国标",
+        "宽厚比等级",
+        "板件宽厚比等级",
+        "截面板件宽厚比",
+        "宽厚比",
+        "钢号修正系数",
+        "局部稳定"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1405-gb-width-thickness-grade",
+      "guidance": "Use this to grade a plate of a steel beam or beam-column to GB 50017 table 3.5.1. Pick the kind of plate, give its width-to-thickness ratio and the nominal yield strength of the steel; for the web of a beam-column also give the stress gradient α_0. Run it for each plate; the section takes the worst grade. Grades S1 and S2 allow plastic design, S3 allows the plasticity factor γ, S4 is elastic and S5 needs an effective section.",
+      "updated": "2026-12-17T04:32:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 200,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/200"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-1405-V1"
     },
     {
       "id": "mechanical/G-2002",
@@ -18031,6 +18489,400 @@
       "featured_case": "G-2202-V1"
     },
     {
+      "id": "mechanical/G-2203",
+      "name": "Buckling curve selection for columns (EN 1993-1-1 table 6.2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Buckling curve (a0, a, b, c or d) and imperfection factor α for flexural buckling of a steel column by EN 1993-1-1 table 6.2, from the type of cross-section, the axis of buckling, the depth to width ratio, the flange thickness and whether the steel is S460. It covers rolled and welded I sections, hot-finished and cold-formed hollow sections, welded boxes, channels, tees, solid sections and angles. The curve goes into the buckling resistance N_b,Rd (G-2202).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section_type",
+          "description": "rolled_i: rolled I or H section. welded_i: welded I or H section. hollow_hot_finished and hollow_cold_formed: circular, square or rectangular hollow sections. welded_box: welded box section in general. welded_box_thick_welds: welded box with weld throat a > 0.5·t_f, b/t_f < 30 and h/t_w < 30. channel_tee_solid: channels, tees and solid sections. angle: angles.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rolled_i",
+            "welded_i",
+            "hollow_hot_finished",
+            "hollow_cold_formed",
+            "welded_box",
+            "welded_box_thick_welds",
+            "channel_tee_solid",
+            "angle"
+          ]
+        },
+        {
+          "name": "steel_grade",
+          "description": "S235_to_S420: grades S235, S275, S355 and S420. S460: grade S460, which gets a more favourable curve for rolled and hot-finished sections. No default: it depends on the steel.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "S235_to_S420",
+            "S460"
+          ]
+        },
+        {
+          "name": "axis",
+          "description": "Axis about which the section buckles: y (major axis) or z (minor axis). Needed for I and H sections.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "y",
+            "z"
+          ]
+        },
+        {
+          "name": "depth_to_width",
+          "description": "h/b, overall depth over flange width. Needed for rolled I and H sections.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h/b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "h/b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness. Needed for I and H sections.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{f}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "curve_index",
+          "description": "Buckling curve: 0 for a0, 1 for a, 2 for b, 3 for c, 4 for d.",
+          "unit": "1"
+        },
+        {
+          "name": "imperfection_factor",
+          "description": "Imperfection factor of the curve.",
+          "unit": "1",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "rolled I, h/b > 1.2, t_f ≤ 40 mm: y-y a, z-z b;   S460: a0, a0",
+          "latex": "\\text{rolled I, } h/b > 1.2,\\ t_f \\le 40\\ \\text{mm: a (y-y), b (z-z)};\\quad \\text{S460: } a_0,\\ a_0"
+        },
+        {
+          "text": "rolled I, h/b > 1.2, 40 < t_f ≤ 100 mm: y-y b, z-z c;   S460: a, a",
+          "latex": "\\text{rolled I, } h/b > 1.2,\\ 40 < t_f \\le 100\\ \\text{mm: b, c};\\quad \\text{S460: a, a}"
+        },
+        {
+          "text": "rolled I, h/b ≤ 1.2, t_f ≤ 100 mm: y-y b, z-z c;   S460: a, a",
+          "latex": "\\text{rolled I, } h/b \\le 1.2,\\ t_f \\le 100\\ \\text{mm: b, c};\\quad \\text{S460: a, a}"
+        },
+        {
+          "text": "rolled I, h/b ≤ 1.2, t_f > 100 mm: d, d;   S460: c, c",
+          "latex": "\\text{rolled I, } h/b \\le 1.2,\\ t_f > 100\\ \\text{mm: d, d};\\quad \\text{S460: c, c}"
+        },
+        {
+          "text": "welded I, t_f ≤ 40 mm: y-y b, z-z c;   t_f > 40 mm: y-y c, z-z d",
+          "latex": "\\text{welded I: } t_f \\le 40\\ \\text{mm: b (y-y), c (z-z)};\\quad t_f > 40\\ \\text{mm: c, d}"
+        },
+        {
+          "text": "hollow sections: hot finished a (S460: a0); cold formed c",
+          "latex": "\\text{hollow sections: hot finished a } (a_0 \\text{ in S460}),\\ \\text{cold formed c}"
+        },
+        {
+          "text": "welded box: b in general; c with thick welds (a > 0.5·t_f, b/t_f < 30, h/t_w < 30)",
+          "latex": "\\text{welded box: b; c with thick welds}"
+        },
+        {
+          "text": "channels, tees and solid sections: c;   angles: b",
+          "latex": "\\text{channels, tees, solid sections: c};\\quad \\text{angles: b}"
+        },
+        {
+          "text": "α = 0.13 (a0), 0.21 (a), 0.34 (b), 0.49 (c), 0.76 (d)",
+          "latex": "\\alpha = 0.13\\ (a_0),\\ 0.21\\ (a),\\ 0.34\\ (b),\\ 0.49\\ (c),\\ 0.76\\ (d)"
+        }
+      ],
+      "assumptions": [
+        "The member is of uniform section and the table's section families apply as described."
+      ],
+      "limitations": [
+        "Flexural buckling only; lateral-torsional buckling has its own curve tables (6.4 and 6.5).",
+        "Rolled sections with h/b > 1.2 and flanges thicker than 100 mm are outside the table."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.3.1.2, tables 6.1 and 6.2 (2005 edition)",
+          "note": "Selection of the buckling curve by cross-section type, axis of buckling, flange thickness and steel grade, and the imperfection factor of each curve. Method cited; the table is not reproduced. Written from memory of the 2005 edition."
+        }
+      ],
+      "related": [
+        "mechanical/G-2202",
+        "mechanical/G-2201",
+        "mechanical/G-1403"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-2203.yaml"
+      },
+      "name_zh": "轴心受压构件屈曲曲线选用（EN 1993-1-1 表 6.2）",
+      "keywords": [
+        "EN 1993-1-1",
+        "Eurocode 3",
+        "buckling curve selection",
+        "table 6.2",
+        "imperfection factor alpha",
+        "curve a0 a b c d",
+        "column buckling",
+        "欧标",
+        "屈曲曲线",
+        "屈曲曲线选用",
+        "缺陷系数",
+        "压杆稳定",
+        "柱子曲线"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2203-en-buckling-curve-selection",
+      "guidance": "Use this before a Eurocode 3 column check to pick the buckling curve. Choose the section type and steel grade; for I and H sections also give the axis of buckling, the flange thickness and, for rolled sections, the depth to width ratio. It returns the curve as a number (0 for a0 up to 4 for d) and its imperfection factor α. Use the curve in the buckling resistance G-2202, once for each axis.",
+      "updated": "2026-12-17T04:32:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 200,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/200"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2203-V1"
+    },
+    {
+      "id": "mechanical/G-2301",
+      "name": "Axial compression strength of the cross-section (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Cross-section strength check of an axially compressed steel member by GB 50017 clause 7.1.2: the stress on the gross section N/A against the design strength f, and, where the member has holes that are not filled by bolts, the stress on the net section N/A_n against 0.7·f_u. Holes filled by bolts or rivets transmit compression and need no net-section check. Overall stability (clause 7.2.1) is a separate check and usually governs.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "axial_force",
+          "description": "Design axial compression N (load combination with partial factors).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "area",
+          "description": "Gross cross-sectional area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength f of the steel in compression for the grade and thickness, for example 215 MPa for Q235 and 305 MPa for Q355 up to 16 mm. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 150.0,
+            "soft_max": 500.0,
+            "unit": "MPa",
+            "reason": "Design strengths of the grades in GB 50017 (Q235 to Q460) lie in this range."
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "net_area",
+          "description": "Net area A_n at a section with unfilled holes. Optional: leave it out when there are no holes or every hole is filled by a bolt or rivet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_n",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{n}"
+        },
+        {
+          "name": "ultimate_strength",
+          "description": "Minimum tensile strength f_u of the steel, for example 370 MPa for Q235 and 470 MPa for Q355. Needed with net_area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{u}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Larger of the gross-section and net-section ratios.",
+          "unit": "1"
+        },
+        {
+          "name": "gross_stress",
+          "description": "Stress on the gross section N/A.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "gross_utilization",
+          "description": "σ/f.",
+          "unit": "1"
+        },
+        {
+          "name": "net_stress",
+          "description": "Stress on the net section N/A_n (when net_area is given).",
+          "unit": "MPa",
+          "symbol": "σ_n",
+          "symbol_latex": "\\sigma_{n}"
+        },
+        {
+          "name": "net_utilization",
+          "description": "σ_n/(0.7·f_u) (when net_area is given).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "σ = N/A ≤ f",
+          "latex": "\\sigma = \\frac{N}{A} \\le f"
+        },
+        {
+          "text": "σ_n = N/A_n ≤ 0.7·f_u   (sections with unfilled holes)",
+          "latex": "\\sigma_n = \\frac{N}{A_n} \\le 0.7\\,f_u \\quad \\text{(sections with unfilled holes)}"
+        }
+      ],
+      "assumptions": [
+        "Every plate of the cross-section is connected directly at the ends and splices, so the whole section carries the force."
+      ],
+      "limitations": [
+        "Strength of the cross-section only: overall stability (7.2.1) and local stability (7.3) are separate checks.",
+        "Members connected through part of the section need the effective net section factor of clause 7.1.3."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "7.1.2 (with 7.1.1)",
+          "note": "Section strength of an axially compressed member: gross-section check N/A ≤ f, and for members with unfilled holes a net-section check N/A_n ≤ 0.7·f_u at the holes. Method cited; text not reproduced. Written from memory of the 2017 edition."
+        }
+      ],
+      "related": [
+        "mechanical/G-2302",
+        "mechanical/G-2003",
+        "mechanical/G-2201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-2301.yaml"
+      },
+      "name_zh": "轴心受压构件截面强度（GB 50017）",
+      "keywords": [
+        "GB 50017",
+        "axial compression strength",
+        "section strength",
+        "gross section",
+        "net section",
+        "unfilled holes",
+        "国标",
+        "轴心受压",
+        "轴心受压强度",
+        "截面强度",
+        "毛截面",
+        "净截面",
+        "虚孔"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2301-gb-compression-strength",
+      "guidance": "Use this for the section strength of an axially compressed member to GB 50017. Give the design force, the gross area and the design strength of the steel. If the member has holes that are not filled by bolts, add the net area and the tensile strength for the net-section check. Stability (G-2302) is a separate check and usually governs for anything but a very short member.",
+      "updated": "2026-12-17T04:32:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 200,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/200"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2301-V1"
+    },
+    {
       "id": "mechanical/G-2302",
       "name": "Axial compression stability factor φ (GB 50017)",
       "version": "1.0.0",
@@ -18996,6 +19848,1276 @@
         }
       ],
       "featured_case": "G-3013-P1"
+    },
+    {
+      "id": "mechanical/G-3101",
+      "name": "Cross-section bending resistance M_c,Rd (EN 1993-1-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design resistance of a steel cross-section to bending about one principal axis by EN 1993-1-1 clause 6.2.5: the plastic resistance W_pl·f_y/γ_M0 for class 1 and 2 sections, the elastic resistance W_el,min·f_y/γ_M0 for class 3 and W_eff,min·f_y/γ_M0 for class 4. A beam that is not restrained along its compression flange must also be checked for lateral-torsional buckling.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section_class",
+          "description": "Class of the cross-section in bending: 1, 2, 3 or 4 (see G-1403). No default: it depends on the section.",
+          "kind": "quantity",
+          "required": true,
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 4.0,
+            "unit": "1"
+          }
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y for the steel grade and thickness, for example 355 MPa for S355 up to 40 mm. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "EN 1993-1-1 covers grades S235 to S460; EN 1993-1-12 extends it to S700."
+          },
+          "symbol_latex": "f_{y}"
+        },
+        {
+          "name": "plastic_modulus",
+          "description": "Plastic section modulus about the axis of bending. Needed for classes 1 and 2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_pl",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{\\mathrm{pl}}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Smallest elastic section modulus about the axis of bending. Needed for class 3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_el,min",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{\\mathrm{el},\\min}"
+        },
+        {
+          "name": "effective_modulus",
+          "description": "Smallest section modulus of the effective cross-section (EN 1993-1-5). Needed for class 4.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_eff,min",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{\\mathrm{eff},\\min}"
+        },
+        {
+          "name": "gamma_m0",
+          "description": "Partial factor γ_M0 for cross-section resistance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M0",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the value recommended by EN 1993-1-1; the National Annex may set another",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{M0}}"
+        },
+        {
+          "name": "design_moment",
+          "description": "Design bending moment M_Ed. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_Ed",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{Ed}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bending_resistance",
+          "description": "Design bending resistance of the cross-section.",
+          "unit": "kN*m",
+          "symbol": "M_c,Rd",
+          "symbol_latex": "M_{c,\\mathrm{Rd}}"
+        },
+        {
+          "name": "utilization",
+          "description": "M_Ed/M_c,Rd (when the moment is given).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "modulus_used",
+          "description": "Section modulus used for the class.",
+          "unit": "mm**3"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "class 1 or 2: M_c,Rd = W_pl·f_y/γ_M0",
+          "latex": "\\text{class 1 or 2: } M_{c,Rd} = \\frac{W_{pl}\\,f_y}{\\gamma_{M0}}"
+        },
+        {
+          "text": "class 3: M_c,Rd = W_el,min·f_y/γ_M0",
+          "latex": "\\text{class 3: } M_{c,Rd} = \\frac{W_{el,min}\\,f_y}{\\gamma_{M0}}"
+        },
+        {
+          "text": "class 4: M_c,Rd = W_eff,min·f_y/γ_M0",
+          "latex": "\\text{class 4: } M_{c,Rd} = \\frac{W_{eff,min}\\,f_y}{\\gamma_{M0}}"
+        }
+      ],
+      "assumptions": [
+        "Fastener holes in the tension flange satisfy clause 6.2.5(4), so they need no deduction.",
+        "The shear force is below half the plastic shear resistance, so it does not reduce the moment resistance."
+      ],
+      "limitations": [
+        "Bending about one axis without axial force; combined actions follow clauses 6.2.8 to 6.2.10.",
+        "Cross-section resistance only: lateral-torsional buckling (6.3.2) is a separate check."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.2.5 (2005 edition)",
+          "note": "M_c,Rd = W_pl·f_y/γ_M0 for class 1 and 2 cross-sections, W_el,min·f_y/γ_M0 for class 3 and W_eff,min·f_y/γ_M0 for class 4. Method cited; text not reproduced. Written from memory of the 2005 edition."
+        }
+      ],
+      "related": [
+        "mechanical/G-3104",
+        "mechanical/G-3105",
+        "mechanical/G-1403",
+        "mechanical/G-1201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-3101.yaml"
+      },
+      "name_zh": "截面受弯承载力 Mc,Rd（EN 1993-1-1）",
+      "keywords": [
+        "EN 1993-1-1",
+        "Eurocode 3",
+        "bending resistance",
+        "Mc,Rd",
+        "plastic moment resistance",
+        "elastic moment resistance",
+        "cross-section resistance",
+        "欧标",
+        "截面受弯承载力",
+        "受弯承载力",
+        "塑性弯矩",
+        "弹性弯矩"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3101-en-bending-resistance",
+      "guidance": "Use this for the bending resistance of a steel cross-section to Eurocode 3. Give the class of the section in bending (from G-1403), the yield strength and the section modulus that goes with the class: plastic for class 1 and 2, elastic for class 3, effective for class 4. It assumes low shear and no axial force. A beam without lateral restraint also needs the lateral-torsional buckling check (G-3104 or G-3105).",
+      "updated": "2026-12-17T04:32:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 200,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/200"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-3101-V1"
+    },
+    {
+      "id": "mechanical/G-3104",
+      "name": "Lateral-torsional buckling resistance, general case (EN 1993-1-1 6.3.2.2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design buckling resistance M_b,Rd of a laterally unrestrained steel beam by the general case of EN 1993-1-1 clause 6.3.2.2: the slenderness λ̄_LT = √(W_y·f_y/M_cr), the reduction factor χ_LT for the lateral-torsional buckling curve a, b, c or d, and M_b,Rd = χ_LT·W_y·f_y/γ_M1. The elastic critical moment M_cr is an input. For rolled and equivalent welded sections the method of clause 6.3.2.3 (G-3105) usually gives a higher resistance.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section_modulus",
+          "description": "Section modulus W_y about the major axis for the class of the section: W_pl,y for class 1 or 2, W_el,y for class 3, W_eff,y for class 4.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_y",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{y}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y for the steel grade and thickness. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "EN 1993-1-1 covers grades S235 to S460; EN 1993-1-12 extends it to S700."
+          },
+          "symbol_latex": "f_{y}"
+        },
+        {
+          "name": "critical_moment",
+          "description": "Elastic critical moment M_cr for lateral-torsional buckling, from the gross section, the loading, the moment distribution and the lateral restraints.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_cr",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{cr}}"
+        },
+        {
+          "name": "buckling_curve",
+          "description": "Lateral-torsional buckling curve from table 6.4. Rolled I sections: a for h/b ≤ 2, b for h/b > 2. Welded I sections: c for h/b ≤ 2, d for h/b > 2. Other cross-sections: d. No default: it depends on the section.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor γ_M1 for member instability.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the value recommended by EN 1993-1-1; the National Annex may set another",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{M1}}"
+        },
+        {
+          "name": "design_moment",
+          "description": "Design bending moment M_Ed, the largest in the segment. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_Ed",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{Ed}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "buckling_resistance",
+          "description": "Design lateral-torsional buckling resistance.",
+          "unit": "kN*m",
+          "symbol": "M_b,Rd",
+          "symbol_latex": "M_{b,\\mathrm{Rd}}"
+        },
+        {
+          "name": "reduction_factor",
+          "description": "Reduction factor for lateral-torsional buckling.",
+          "unit": "1",
+          "symbol": "χ_LT",
+          "symbol_latex": "χ_{\\mathrm{LT}}"
+        },
+        {
+          "name": "slenderness",
+          "description": "Non-dimensional slenderness √(W_y·f_y/M_cr).",
+          "unit": "1",
+          "symbol": "λ̄_LT",
+          "symbol_latex": "\\bar{\\lambda}_{LT}"
+        },
+        {
+          "name": "utilization",
+          "description": "M_Ed/M_b,Rd (when the moment is given).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "phi",
+          "description": "Auxiliary value Φ_LT.",
+          "unit": "1",
+          "symbol": "Φ_LT",
+          "symbol_latex": "\\Phi_{\\mathrm{LT}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "λ̄_LT = √(W_y·f_y/M_cr)",
+          "latex": "\\bar{\\lambda}_{LT} = \\sqrt{\\frac{W_y f_y}{M_{cr}}}"
+        },
+        {
+          "text": "Φ_LT = 0.5·(1 + α_LT·(λ̄_LT − 0.2) + λ̄_LT²)",
+          "latex": "\\Phi_{LT} = 0.5\\left[1 + \\alpha_{LT}\\left(\\bar{\\lambda}_{LT} - 0.2\\right) + \\bar{\\lambda}_{LT}^2\\right]"
+        },
+        {
+          "text": "χ_LT = 1/(Φ_LT + √(Φ_LT² − λ̄_LT²)) ≤ 1",
+          "latex": "\\chi_{LT} = \\frac{1}{\\Phi_{LT} + \\sqrt{\\Phi_{LT}^2 - \\bar{\\lambda}_{LT}^2}} \\le 1"
+        },
+        {
+          "text": "M_b,Rd = χ_LT·W_y·f_y/γ_M1",
+          "latex": "M_{b,Rd} = \\frac{\\chi_{LT}\\,W_y\\,f_y}{\\gamma_{M1}}"
+        },
+        {
+          "text": "α_LT = 0.21 (a), 0.34 (b), 0.49 (c), 0.76 (d)",
+          "latex": "\\alpha_{LT} = 0.21\\ (a),\\ 0.34\\ (b),\\ 0.49\\ (c),\\ 0.76\\ (d)"
+        }
+      ],
+      "assumptions": [
+        "Uniform member bent about its major axis, with the ends of the segment restrained against twist."
+      ],
+      "limitations": [
+        "M_cr is not calculated here.",
+        "Bending only: members with axial force follow clause 6.3.3."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.3.2.1 and 6.3.2.2, tables 6.3 and 6.4 (2005 edition)",
+          "note": "M_b,Rd = χ_LT·W_y·f_y/γ_M1 with χ_LT from the slenderness λ̄_LT = √(W_y·f_y/M_cr) and the imperfection factor of the lateral-torsional buckling curve (a 0.21, b 0.34, c 0.49, d 0.76). Method cited; text not reproduced. Written from memory of the 2005 edition; the 2022 edition uses a different formulation."
+        }
+      ],
+      "related": [
+        "mechanical/G-3105",
+        "mechanical/G-3101",
+        "mechanical/G-1403",
+        "mechanical/G-3001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-3104.yaml"
+      },
+      "name_zh": "梁侧扭屈曲承载力 Mb,Rd：一般情况（EN 1993-1-1 第 6.3.2.2 条）",
+      "keywords": [
+        "EN 1993-1-1",
+        "Eurocode 3",
+        "lateral-torsional buckling",
+        "LTB",
+        "Mb,Rd",
+        "chi LT",
+        "critical moment Mcr",
+        "unrestrained beam",
+        "欧标",
+        "侧扭屈曲",
+        "弯扭屈曲",
+        "梁整体稳定",
+        "整体稳定系数",
+        "临界弯矩"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3104-en-lateral-torsional-buckling",
+      "guidance": "Use this for the lateral-torsional buckling resistance of a steel beam to Eurocode 3 by the general case, which applies to any cross-section. Give the section modulus for the class, the yield strength, the elastic critical moment M_cr and the buckling curve from table 6.4. M_cr has to come from a formula or software for the beam's loading and restraints. For rolled I and H sections G-3105 normally gives a higher resistance.",
+      "updated": "2026-12-17T04:32:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 200,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/200"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-3104-V1"
+    },
+    {
+      "id": "mechanical/G-3105",
+      "name": "Lateral-torsional buckling, rolled and equivalent welded sections (EN 1993-1-1 6.3.2.3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design buckling resistance M_b,Rd of a laterally unrestrained beam of rolled or equivalent welded I section by EN 1993-1-1 clause 6.3.2.3: χ_LT with the plateau λ̄_LT,0 = 0.4 and β = 0.75, limited to 1 and to 1/λ̄_LT², and the modified factor χ_LT,mod = χ_LT/f that allows for the moment distribution between lateral restraints through the correction factor k_c. The elastic critical moment M_cr is an input.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section_modulus",
+          "description": "Section modulus W_y about the major axis for the class of the section: W_pl,y for class 1 or 2, W_el,y for class 3, W_eff,y for class 4.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_y",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{y}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y for the steel grade and thickness. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "EN 1993-1-1 covers grades S235 to S460; EN 1993-1-12 extends it to S700."
+          },
+          "symbol_latex": "f_{y}"
+        },
+        {
+          "name": "critical_moment",
+          "description": "Elastic critical moment M_cr for lateral-torsional buckling, from the gross section, the loading, the moment distribution and the lateral restraints.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_cr",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{cr}}"
+        },
+        {
+          "name": "buckling_curve",
+          "description": "Lateral-torsional buckling curve from table 6.5. Rolled I sections: b for h/b ≤ 2, c for h/b > 2. Welded I sections: c for h/b ≤ 2, d for h/b > 2. No default: it depends on the section.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor γ_M1 for member instability.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the value recommended by EN 1993-1-1; the National Annex may set another",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{M1}}"
+        },
+        {
+          "name": "design_moment",
+          "description": "Design bending moment M_Ed, the largest in the segment. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_Ed",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{Ed}}"
+        },
+        {
+          "name": "kc",
+          "description": "Correction factor k_c for the moment distribution between lateral restraints (table 6.6): 1.0 for uniform moment, 1/(1.33 − 0.33·ψ) for a linear diagram with end-moment ratio ψ, 0.94 for a uniformly loaded simple span, 0.86 for a central point load on a simple span.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "uniform moment, which gives f = 1 and no increase of χ_LT",
+            "unit": "1"
+          },
+          "symbol_latex": "k_{c}"
+        },
+        {
+          "name": "plateau",
+          "description": "Plateau length λ̄_LT,0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ̄_LT,0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.4,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.4,
+            "reason": "the maximum value EN 1993-1-1 recommends for rolled and equivalent welded sections; the National Annex may set a smaller one",
+            "unit": "1"
+          },
+          "symbol_latex": "\\bar{\\lambda}_{LT,0}"
+        },
+        {
+          "name": "beta",
+          "description": "Factor β.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.75,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.75,
+            "reason": "the minimum value EN 1993-1-1 recommends; the National Annex may set a larger one",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "buckling_resistance",
+          "description": "Design lateral-torsional buckling resistance.",
+          "unit": "kN*m",
+          "symbol": "M_b,Rd",
+          "symbol_latex": "M_{b,\\mathrm{Rd}}"
+        },
+        {
+          "name": "reduction_factor_modified",
+          "description": "Modified reduction factor χ_LT/f.",
+          "unit": "1",
+          "symbol": "χ_LT,mod",
+          "symbol_latex": "χ_{\\mathrm{LT},\\mathrm{mod}}"
+        },
+        {
+          "name": "reduction_factor",
+          "description": "Reduction factor before the modification.",
+          "unit": "1",
+          "symbol": "χ_LT",
+          "symbol_latex": "χ_{\\mathrm{LT}}"
+        },
+        {
+          "name": "slenderness",
+          "description": "Non-dimensional slenderness √(W_y·f_y/M_cr).",
+          "unit": "1",
+          "symbol": "λ̄_LT",
+          "symbol_latex": "\\bar{\\lambda}_{LT}"
+        },
+        {
+          "name": "utilization",
+          "description": "M_Ed/M_b,Rd (when the moment is given).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "factor_f",
+          "description": "Modification factor for the moment distribution.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "phi",
+          "description": "Auxiliary value Φ_LT.",
+          "unit": "1",
+          "symbol": "Φ_LT",
+          "symbol_latex": "\\Phi_{\\mathrm{LT}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "λ̄_LT = √(W_y·f_y/M_cr)",
+          "latex": "\\bar{\\lambda}_{LT} = \\sqrt{\\frac{W_y f_y}{M_{cr}}}"
+        },
+        {
+          "text": "Φ_LT = 0.5·(1 + α_LT·(λ̄_LT − λ̄_LT,0) + β·λ̄_LT²)",
+          "latex": "\\Phi_{LT} = 0.5\\left[1 + \\alpha_{LT}\\left(\\bar{\\lambda}_{LT} - \\bar{\\lambda}_{LT,0}\\right) + \\beta\\,\\bar{\\lambda}_{LT}^2\\right]"
+        },
+        {
+          "text": "χ_LT = 1/(Φ_LT + √(Φ_LT² − β·λ̄_LT²)),   χ_LT ≤ 1 and χ_LT ≤ 1/λ̄_LT²",
+          "latex": "\\chi_{LT} = \\frac{1}{\\Phi_{LT} + \\sqrt{\\Phi_{LT}^2 - \\beta\\,\\bar{\\lambda}_{LT}^2}},\\quad \\chi_{LT} \\le 1,\\quad \\chi_{LT} \\le \\frac{1}{\\bar{\\lambda}_{LT}^2}"
+        },
+        {
+          "text": "f = 1 − 0.5·(1 − k_c)·(1 − 2·(λ̄_LT − 0.8)²) ≤ 1",
+          "latex": "f = 1 - 0.5\\,(1 - k_c)\\left[1 - 2\\left(\\bar{\\lambda}_{LT} - 0.8\\right)^2\\right] \\le 1"
+        },
+        {
+          "text": "χ_LT,mod = χ_LT/f,   χ_LT,mod ≤ 1 and χ_LT,mod ≤ 1/λ̄_LT²",
+          "latex": "\\chi_{LT,mod} = \\frac{\\chi_{LT}}{f},\\quad \\chi_{LT,mod} \\le 1,\\quad \\chi_{LT,mod} \\le \\frac{1}{\\bar{\\lambda}_{LT}^2}"
+        },
+        {
+          "text": "M_b,Rd = χ_LT,mod·W_y·f_y/γ_M1",
+          "latex": "M_{b,Rd} = \\frac{\\chi_{LT,mod}\\,W_y\\,f_y}{\\gamma_{M1}}"
+        }
+      ],
+      "assumptions": [
+        "Uniform rolled or equivalent welded I section bent about its major axis, ends restrained against twist."
+      ],
+      "limitations": [
+        "M_cr is not calculated here.",
+        "Other cross-sections use the general case of clause 6.3.2.2 (G-3104)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.3.2.3, tables 6.5 and 6.6 (2005 edition)",
+          "note": "χ_LT for rolled sections and equivalent welded sections with the plateau λ̄_LT,0 (at most 0.4) and the factor β (at least 0.75), the limits χ_LT ≤ 1 and χ_LT ≤ 1/λ̄_LT², and the modification by the factor f for the moment distribution between restraints. Method cited; text not reproduced. Written from memory of the 2005 edition."
+        }
+      ],
+      "related": [
+        "mechanical/G-3104",
+        "mechanical/G-3101",
+        "mechanical/G-1403"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-3105.yaml"
+      },
+      "name_zh": "梁侧扭屈曲承载力：轧制与等效焊接截面（EN 1993-1-1 第 6.3.2.3 条）",
+      "keywords": [
+        "EN 1993-1-1",
+        "Eurocode 3",
+        "lateral-torsional buckling",
+        "rolled sections",
+        "equivalent welded sections",
+        "chi LT mod",
+        "kc factor",
+        "Mb,Rd",
+        "欧标",
+        "侧扭屈曲",
+        "轧制截面",
+        "梁整体稳定",
+        "整体稳定系数"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3105-en-ltb-rolled-sections",
+      "guidance": "Use this for the lateral-torsional buckling resistance of a rolled I or H beam, or a welded one of similar proportions, to Eurocode 3 clause 6.3.2.3. Give the section modulus for the class, the yield strength, M_cr and the curve from table 6.5. Add k_c from table 6.6 to take credit for a moment that varies between restraints; the default 1.0 takes none. The plateau 0.4 and β = 0.75 are the recommended values; check the National Annex.",
+      "updated": "2026-12-17T04:32:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 200,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/200"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-3105-V1"
+    },
+    {
+      "id": "mechanical/G-3201",
+      "name": "Bending strength with plasticity factors γx, γy (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bending strength check of a solid-web steel beam section by GB 50017 clause 6.1.1: the stress M_x/(γ_x·W_nx) + M_y/(γ_y·W_ny) against the design strength f, with the section plasticity factors γ_x and γ_y of table 8.1.1. For I sections γ_x = 1.05 and γ_y = 1.2; for box sections both are 1.05. Sections of width-to-thickness grade S4 or S5 and members that need a fatigue check use 1.0.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "moment_x",
+          "description": "Design bending moment about the x axis (the strong axis of an I section).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_x",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{x}"
+        },
+        {
+          "name": "net_section_modulus_x",
+          "description": "Net section modulus about the x axis (for grade S5, of the effective section).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_nx",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{\\mathrm{nx}}"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength f of the steel in bending for the grade and thickness, for example 215 MPa for Q235 and 305 MPa for Q355 up to 16 mm. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 150.0,
+            "soft_max": 500.0,
+            "unit": "MPa",
+            "reason": "Design strengths of the grades in GB 50017 (Q235 to Q460) lie in this range."
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "gamma_x",
+          "description": "Section plasticity factor about the x axis. Use 1.0 for grades S4 and S5 and for members that need a fatigue check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_x",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.2,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.05,
+            "reason": "I and box sections of grade S1 to S3 bent about the x axis (table 8.1.1)",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{x}"
+        },
+        {
+          "name": "moment_y",
+          "description": "Design bending moment about the y axis. Optional, with net_section_modulus_y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_y",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{y}"
+        },
+        {
+          "name": "net_section_modulus_y",
+          "description": "Net section modulus about the y axis. Needed with moment_y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_ny",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{\\mathrm{ny}}"
+        },
+        {
+          "name": "gamma_y",
+          "description": "Section plasticity factor about the y axis: 1.2 for I sections, 1.05 for box sections, 1.0 for grades S4 and S5 and for members that need a fatigue check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.2,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "I sections of grade S1 to S3 bent about the y axis (table 8.1.1); box sections use 1.05",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{y}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Bending stress over the design strength.",
+          "unit": "1"
+        },
+        {
+          "name": "stress",
+          "description": "Bending stress M_x/(γ_x·W_nx) + M_y/(γ_y·W_ny).",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stress_x",
+          "description": "Part from bending about the x axis.",
+          "unit": "MPa"
+        },
+        {
+          "name": "stress_y",
+          "description": "Part from bending about the y axis (when given).",
+          "unit": "MPa"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "σ = M_x/(γ_x·W_nx) + M_y/(γ_y·W_ny) ≤ f",
+          "latex": "\\sigma = \\frac{M_x}{\\gamma_x W_{nx}} + \\frac{M_y}{\\gamma_y W_{ny}} \\le f"
+        },
+        {
+          "text": "I section, grade S1 to S3: γ_x = 1.05, γ_y = 1.2;   box section: γ_x = γ_y = 1.05",
+          "latex": "\\text{I section, S1 to S3: } \\gamma_x = 1.05,\\ \\gamma_y = 1.2;\\quad \\text{box section: } \\gamma_x = \\gamma_y = 1.05"
+        },
+        {
+          "text": "grade S4 or S5, or a member needing a fatigue check: γ_x = γ_y = 1.0",
+          "latex": "\\text{S4 or S5, or fatigue check: } \\gamma_x = \\gamma_y = 1.0"
+        }
+      ],
+      "assumptions": [
+        "Solid-web member in bending in its principal planes, without axial force."
+      ],
+      "limitations": [
+        "Strength of the section only: shear (6.1.3), local compression (6.1.4), combined stress (6.1.5) and overall stability (6.2) are separate checks.",
+        "Other shapes have other γ values in table 8.1.1, for example 1.15 for circular tubes."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "6.1.1, 6.1.2 and table 8.1.1",
+          "note": "Bending strength M_x/(γ_x·W_nx) + M_y/(γ_y·W_ny) ≤ f with the section plasticity factors γ_x, γ_y (1.05 and 1.2 for I sections, 1.05 for box sections, 1.0 for grades S4 and S5 and for members needing a fatigue check). Method cited; text not reproduced. Written from memory of the 2017 edition."
+        }
+      ],
+      "related": [
+        "mechanical/G-3205",
+        "mechanical/G-1405",
+        "mechanical/G-1201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-3201.yaml"
+      },
+      "name_zh": "梁受弯强度与截面塑性发展系数 γx、γy（GB 50017）",
+      "keywords": [
+        "GB 50017",
+        "bending strength",
+        "plasticity factor",
+        "gamma x",
+        "beam section strength",
+        "biaxial bending",
+        "国标",
+        "受弯强度",
+        "抗弯强度",
+        "截面塑性发展系数",
+        "梁强度",
+        "双向受弯"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3201-gb-bending-strength",
+      "guidance": "Use this for the bending strength of a beam section to GB 50017. Give the design moment, the net section modulus and the design strength; add the weak-axis moment and modulus for biaxial bending. The plasticity factors default to an I section of grade S1 to S3 (1.05 and 1.2). Set them to 1.0 for grade S4 or S5 sections (see G-1405) and for beams that need a fatigue check, and use 1.05 about both axes for a box section.",
+      "updated": "2026-12-17T04:32:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 200,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/200"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-3201-V1"
+    },
+    {
+      "id": "mechanical/G-3205",
+      "name": "Overall stability factor φb of I-section beams (GB 50017 appendix C)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Overall (lateral-torsional) stability factor φ_b of a simply supported welded I-section or rolled H-section beam of uniform section by GB 50017 appendix C.0.1, from the slenderness about the weak axis, the section, the equivalent moment factor β_b and the asymmetry factor η_b. A value above 0.6 is replaced by φ_b' = 1.07 − 0.282/φ_b, at most 1.0, to allow for inelastic buckling. With the moment and the design strength it also returns the check M_x/(φ_b·W_x·f) of clause 6.2.2.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "beta_b",
+          "description": "Equivalent moment factor β_b from table C.0.1, by load type, point of load application, lateral supports in the span and ξ = l_1·t_1/(b_1·h). For example 1.15 for one lateral support at midspan under uniform load on the top flange, 1.20 with two or more equally spaced supports and load on the top flange. No default: it depends on the loading.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "β_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.6,
+            "soft_max": 2.3,
+            "unit": "1",
+            "reason": "Values of table C.0.1 lie between about 0.69 and 2.23."
+          },
+          "symbol_latex": "\\beta_{b}"
+        },
+        {
+          "name": "slenderness_y",
+          "description": "λ_y = l_1/i_y: distance between lateral supports of the compression flange over the radius of gyration about the weak axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{y}"
+        },
+        {
+          "name": "area",
+          "description": "Gross cross-sectional area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "depth",
+          "description": "Overall depth of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "section_modulus_x",
+          "description": "Gross section modulus about the strong axis for the compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_x",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{x}"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{1}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Nominal yield strength of the steel grade, for example 235 MPa for Q235 and 355 MPa for Q355. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 500.0,
+            "unit": "MPa",
+            "reason": "GB 50017 covers grades Q235 to Q460."
+          },
+          "symbol_latex": "f_{y}"
+        },
+        {
+          "name": "eta_b",
+          "description": "Asymmetry factor η_b: 0 for doubly symmetric sections; 0.8·(2·α_b − 1) with the larger flange in compression and 2·α_b − 1 with the larger flange in tension, α_b = I_1/(I_1 + I_2).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_b",
+          "unit": "1",
+          "range": {
+            "hard_min": -1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.8,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "doubly symmetric section",
+            "unit": "1"
+          },
+          "symbol_latex": "η_{b}"
+        },
+        {
+          "name": "moment_x",
+          "description": "Largest design bending moment about the strong axis. Optional, with design_strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_x",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{x}"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength f of the steel in bending. Needed with moment_x.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stability_factor",
+          "description": "Factor to use: φ_b, or φ_b' when φ_b > 0.6.",
+          "unit": "1",
+          "symbol": "φ_b",
+          "symbol_latex": "\\varphi_{b}"
+        },
+        {
+          "name": "stability_factor_elastic",
+          "description": "φ_b from the formula before the inelastic correction.",
+          "unit": "1"
+        },
+        {
+          "name": "utilization",
+          "description": "M_x/(φ_b·W_x·f) (when the moment is given).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "φ_b = β_b·(4320/λ_y²)·(A·h/W_x)·(√(1 + (λ_y·t_1/(4.4·h))²) + η_b)·ε_k²",
+          "latex": "\\varphi_b = \\beta_b\\,\\frac{4320}{\\lambda_y^2}\\,\\frac{A h}{W_x}\\left[\\sqrt{1 + \\left(\\frac{\\lambda_y t_1}{4.4 h}\\right)^2} + \\eta_b\\right]\\varepsilon_k^2"
+        },
+        {
+          "text": "ε_k² = 235/f_y",
+          "latex": "\\varepsilon_k^2 = \\frac{235}{f_y}"
+        },
+        {
+          "text": "φ_b > 0.6:   φ_b' = 1.07 − 0.282/φ_b ≤ 1.0",
+          "latex": "\\varphi_b > 0.6: \\quad \\varphi_b' = 1.07 - \\frac{0.282}{\\varphi_b} \\le 1.0"
+        },
+        {
+          "text": "M_x/(φ_b·W_x·f) ≤ 1.0",
+          "latex": "\\frac{M_x}{\\varphi_b W_x f} \\le 1.0"
+        }
+      ],
+      "assumptions": [
+        "Simply supported beam of uniform welded I or rolled H section, with the supports restrained against twist."
+      ],
+      "limitations": [
+        "β_b is taken from table C.0.1 by the user; rolled ordinary I beams, channels and cantilevers use other parts of appendix C.",
+        "The check is for bending about the strong axis only."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "6.2.2 and appendix C, C.0.1",
+          "note": "Overall stability factor of simply supported welded I-section and rolled H-section beams of uniform section, φ_b = β_b·(4320/λ_y²)·(A·h/W_x)·[√(1 + (λ_y·t_1/(4.4·h))²) + η_b]·ε_k², replaced by φ_b' = 1.07 − 0.282/φ_b ≤ 1.0 when φ_b > 0.6, and the check M_x/(φ_b·W_x·f) ≤ 1. Method cited; text not reproduced. Written from memory of the 2017 edition."
+        }
+      ],
+      "related": [
+        "mechanical/G-3201",
+        "mechanical/G-1405",
+        "mechanical/G-3104",
+        "mechanical/G-3001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-3205.yaml"
+      },
+      "name_zh": "梁整体稳定系数 φb：焊接工字形与轧制 H 型钢（GB 50017 附录 C）",
+      "keywords": [
+        "GB 50017",
+        "appendix C",
+        "overall stability factor",
+        "phi b",
+        "beam lateral-torsional buckling",
+        "beta b",
+        "国标",
+        "梁整体稳定",
+        "整体稳定系数",
+        "φb",
+        "侧扭屈曲",
+        "等效弯矩系数",
+        "受弯构件稳定"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3205-gb-beam-stability-factor",
+      "guidance": "Use this for the overall stability of a simply supported welded I or rolled H beam to GB 50017. Give β_b from table C.0.1 for the loading and lateral supports, the weak-axis slenderness l_1/i_y of the unbraced length, the area, depth, strong-axis section modulus, compression flange thickness and the yield strength. It applies the inelastic correction when φ_b is above 0.6. Add the moment and the design strength to get the check of clause 6.2.2.",
+      "updated": "2026-12-17T04:32:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 200,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/200"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-3205-V2"
     },
     {
       "id": "mechanical/P-101",

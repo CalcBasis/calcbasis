@@ -1,0 +1,72 @@
+calculation: mechanical/G-3101
+cases:
+  - id: G-3101-V1
+    title: IPE 400 in S355, class 1
+    kind: hand_calculation
+    source: >-
+      IPE 400: W_pl,y = 1307 cm³ (section tables, quoted from memory). M_c,Rd = 1,307,000 x 355/1.0 =
+      464.0 kN·m.
+    inputs:
+      section_class: 1
+      yield_strength: {value: 355, unit: MPa}
+      plastic_modulus: {value: 1307000, unit: mm**3}
+    expect:
+      no_warnings: true
+      results:
+        bending_resistance: {value: 463.985, unit: kN*m, rel_tol: 1.0e-9}
+  - id: G-3101-V2
+    title: The same section treated as class 3
+    kind: hand_calculation
+    source: "W_el,y = 1156 cm³: M_c,Rd = 1,156,000 x 355 = 410.4 kN·m; M_Ed = 300 kN·m gives 0.731."
+    inputs:
+      section_class: 3
+      yield_strength: {value: 355, unit: MPa}
+      elastic_modulus: {value: 1156000, unit: mm**3}
+      design_moment: {value: 300, unit: kN*m}
+    expect:
+      no_warnings: true
+      results:
+        bending_resistance: {value: 410.38, unit: kN*m, rel_tol: 1.0e-9}
+        utilization: {value: 0.73103, unit: "1", rel_tol: 1.0e-4}
+  - id: G-3101-V3
+    title: S275 and a moment above the resistance
+    kind: hand_calculation
+    source: "1,307,000 x 275 = 359.4 kN·m; 400/359.4 = 1.113."
+    inputs:
+      section_class: 1
+      yield_strength: {value: 275, unit: MPa}
+      plastic_modulus: {value: 1307000, unit: mm**3}
+      design_moment: {value: 400, unit: kN*m}
+    expect:
+      warnings: [resistance_exceeded]
+      results:
+        bending_resistance: {value: 359.425, unit: kN*m, rel_tol: 1.0e-9}
+        utilization: {value: 1.11289, unit: "1", rel_tol: 1.0e-4}
+  - id: G-3101-B1
+    title: Class 2 uses the plastic modulus like class 1
+    kind: boundary
+    source: "Class 2 is the last class that may use W_pl: the result equals case V1."
+    inputs:
+      section_class: 2
+      yield_strength: {value: 355, unit: MPa}
+      plastic_modulus: {value: 1307000, unit: mm**3}
+      elastic_modulus: {value: 1156000, unit: mm**3}
+    expect:
+      results:
+        bending_resistance: {value: 463.985, unit: kN*m, rel_tol: 1.0e-9}
+  - id: G-3101-R1
+    title: Class 3 without the elastic modulus
+    kind: reject
+    inputs:
+      section_class: 3
+      yield_strength: {value: 355, unit: MPa}
+      plastic_modulus: {value: 1307000, unit: mm**3}
+    expect_error: missing_input
+  - id: G-3101-R2
+    title: A class that is not a whole number
+    kind: reject
+    inputs:
+      section_class: 2.5
+      yield_strength: {value: 355, unit: MPa}
+      plastic_modulus: {value: 1307000, unit: mm**3}
+    expect_error: invalid_value

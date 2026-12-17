@@ -1,0 +1,79 @@
+calculation: mechanical/G-3105
+cases:
+  - id: G-3105-V1
+    title: Slenderness of exactly 1 on curve b, uniform moment
+    kind: hand_calculation
+    source: >-
+      λ̄_LT = 1. Φ = 0.5 x (1 + 0.34 x (1 - 0.4) + 0.75) = 0.977; χ = 1/(0.977 + sqrt(0.977² - 0.75)) = 0.6997.
+      k_c = 1 gives f = 1. M_b,Rd = 0.6997 x 463.985 = 324.6 kN·m, against 277.0 kN·m by the general case.
+    inputs:
+      section_modulus: {value: 1307000, unit: mm**3}
+      yield_strength: {value: 355, unit: MPa}
+      critical_moment: {value: 463.985, unit: kN*m}
+      buckling_curve: b
+    expect:
+      no_warnings: true
+      results:
+        reduction_factor: {value: 0.6997, unit: "1", rel_tol: 1.0e-4}
+        reduction_factor_modified: {value: 0.6997, unit: "1", rel_tol: 1.0e-4}
+        buckling_resistance: {value: 324.64, unit: kN*m, rel_tol: 1.0e-4}
+  - id: G-3105-V2
+    title: Uniformly loaded span, k_c = 0.94
+    kind: hand_calculation
+    source: >-
+      M_cr = 400 kN·m: λ̄_LT = 1.0770. Φ = 0.5 x (1 + 0.34 x 0.677 + 0.75 x 1.1600) = 1.0501; χ = 0.6525.
+      f = 1 - 0.5 x 0.06 x (1 - 2 x 0.277²) = 0.9746. χ_mod = 0.6525/0.9746 = 0.6696; M_b,Rd = 310.7 kN·m.
+    inputs:
+      section_modulus: {value: 1307000, unit: mm**3}
+      yield_strength: {value: 355, unit: MPa}
+      critical_moment: {value: 400, unit: kN*m}
+      buckling_curve: b
+      kc: 0.94
+    expect:
+      results:
+        reduction_factor: {value: 0.6525, unit: "1", rel_tol: 2.0e-4}
+        factor_f: {value: 0.9746, unit: "1", rel_tol: 1.0e-4}
+        reduction_factor_modified: {value: 0.6696, unit: "1", rel_tol: 2.0e-4}
+        buckling_resistance: {value: 310.66, unit: kN*m, rel_tol: 1.0e-4}
+  - id: G-3105-V3
+    title: Slender beam, slenderness 2, curve c
+    kind: hand_calculation
+    source: >-
+      M_cr = W·f_y/4 gives λ̄_LT = 2. Φ = 0.5 x (1 + 0.49 x 1.6 + 3) = 2.392; χ = 1/(2.392 + sqrt(2.392² - 3))
+      = 0.2474, below the cap 1/λ̄² = 0.25. With k_c = 0.6 the formula for f gives 1.376, which is cut to 1.
+    inputs:
+      section_modulus: {value: 1307000, unit: mm**3}
+      yield_strength: {value: 355, unit: MPa}
+      critical_moment: {value: 115.99625, unit: kN*m}
+      buckling_curve: c
+      kc: 0.6
+    expect:
+      results:
+        slenderness: {value: 2.0, unit: "1", rel_tol: 1.0e-9}
+        reduction_factor: {value: 0.2474, unit: "1", rel_tol: 2.0e-4}
+        factor_f: {value: 1.0, unit: "1", rel_tol: 1.0e-12}
+        buckling_resistance: {value: 114.80, unit: kN*m, rel_tol: 1.0e-4}
+  - id: G-3105-B1
+    title: End of the plateau, slenderness 0.4
+    kind: boundary
+    source: "M_cr = 6.25 x W·f_y gives λ̄_LT = 0.4, where χ_LT is exactly 1."
+    inputs:
+      section_modulus: {value: 1307000, unit: mm**3}
+      yield_strength: {value: 355, unit: MPa}
+      critical_moment: {value: 2899.90625, unit: kN*m}
+      buckling_curve: b
+    expect:
+      results:
+        reduction_factor: {value: 1.0, unit: "1", rel_tol: 1.0e-9}
+        buckling_resistance: {value: 463.985, unit: kN*m, rel_tol: 1.0e-9}
+  - id: G-3105-R1
+    title: Plateau longer than the code allows
+    kind: reject
+    source: "λ̄_LT,0 may not exceed 0.4."
+    inputs:
+      section_modulus: {value: 1307000, unit: mm**3}
+      yield_strength: {value: 355, unit: MPa}
+      critical_moment: {value: 463.985, unit: kN*m}
+      buckling_curve: b
+      plateau: 0.5
+    expect_error: out_of_scope
