@@ -3258,3 +3258,33 @@ def test_vessels_batch_30_independent_checks():
         assert both[f"thickness_{key}"] == pytest.approx(single["required_thickness"], rel=1e-12)
     values = [both[f"thickness_{key}"] for key in stresses]
     assert both["spread"] == pytest.approx((max(values) / min(values) - 1.0) * 100.0)
+
+
+def test_vessels_batch_31_independent_checks():
+    # V-1307: with no liquid head the highest test pressure of one cylinder is the GB/T 150.3 allowable
+    # pressure (V-2007) taken with 0.9 R_eL as the allowable stress.
+    course = {
+        "spherical": 0,
+        "inside_diameter": "1600 mm",
+        "effective_thickness": "12 mm",
+        "yield_strength": "345 MPa",
+        "joint_coefficient": 0.85,
+        "static_head": "0 kPa",
+    }
+    test = _run("V-1307", test_pressure="2 MPa", test_medium="liquid", components=[course])
+    shell = _run(
+        "V-2007",
+        shape="cylinder",
+        design_pressure="2 MPa",
+        inside_diameter="1600 mm",
+        allowable_stress=f"{0.9 * 345} MPa",
+        joint_efficiency=0.85,
+        corrosion_allowance="0 mm",
+        nominal_thickness="12 mm",
+    )
+    assert test["maximum_test_pressure"] == pytest.approx(shell["maximum_allowable_pressure"], rel=1e-12)
+    # A liquid head lowers the pressure allowed at the top by exactly that head.
+    lower = _run(
+        "V-1307", test_pressure="2 MPa", test_medium="liquid", components=[{**course, "static_head": "150 kPa"}]
+    )
+    assert test["maximum_test_pressure"] - lower["maximum_test_pressure"] == pytest.approx(0.15)

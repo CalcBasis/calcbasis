@@ -613,6 +613,7 @@ VESSEL_SYMBOLS = {
     "f_GB": r"[\sigma]^t_{\mathrm{GB}}",
     "f_AD": r"(K/S)_{\mathrm{AD}}",
     "f_PD": r"f_{\mathrm{PD}}",
+    "p_T,max": r"p_{T,max}",
 }
 
 _PMAX = r"t = t_n - c"
@@ -841,6 +842,23 @@ VESSELS = {
         "formulas_latex": [
             r"LSR = \frac{S_t}{S_d}",
             r"P_T = 1.1\,P_{MAWP}\,LSR",
+        ],
+    },
+    "mechanical/V-1307": {
+        "group": "vessel-basics",
+        "slug": "v-1307-test-stress-check",
+        "guidance": (
+            "Use this before a pressure test at more than the standard test pressure, or when a tall vessel "
+            "is tested full of water: list each cylinder and sphere with its liquid head in the test "
+            "position, and it shows which one comes closest to the GB/T 150.1 test stress limit and the "
+            "highest test pressure they all allow."
+        ),
+        "formulas_latex": [
+            r"\sigma_T = \frac{(p_T + p_h)(D_i + \delta_e)}{2\,\delta_e}\ \text{(cylinder)},\qquad \sigma_T = "
+            r"\frac{(p_T + p_h)(D_i + \delta_e)}{4\,\delta_e}\ \text{(sphere)}",
+            r"\sigma_T \le 0.9\,R_{eL}\,\varphi\ \text{(hydraulic)},\qquad \sigma_T \le 0.8\,R_{eL}\,\varphi\ "
+            r"\text{(pneumatic)}",
+            r"p_{T,max} = \min\left(\frac{\sigma_{lim}\,m\,\delta_e}{D_i + \delta_e} - p_h\right)",
         ],
     },
     "mechanical/V-1311": {

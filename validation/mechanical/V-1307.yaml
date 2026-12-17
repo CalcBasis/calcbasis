@@ -1,0 +1,121 @@
+calculation: mechanical/V-1307
+cases:
+  - id: V-1307-V1
+    title: Tower tested upright, bottom course governs
+    kind: hand_calculation
+    source: >-
+      Top course: 2.5 x 2016/(2 x 16) = 157.500 MPa. Bottom course with 200 kPa of water: 2.7 x 2014/(2 x 14)
+      = 194.207 MPa against 0.9 x 345 x 0.85 = 263.925 MPa, utilisation 0.7358. Highest test pressure 263.925
+      x 28/2014 - 0.2 = 3.4693 MPa.
+    inputs:
+      test_pressure: {value: 2.5, unit: MPa}
+      test_medium: liquid
+      components:
+        - {spherical: "0", inside_diameter: "2000 mm", effective_thickness: "16 mm", yield_strength: "345 MPa", joint_coefficient: "0.85", static_head: "0 kPa"}
+        - {spherical: "0", inside_diameter: "2000 mm", effective_thickness: "14 mm", yield_strength: "345 MPa", joint_coefficient: "0.85", static_head: "200 kPa"}
+    expect:
+      warnings: [governing_component]
+      results:
+        governing_stress: {value: 194.2071, unit: MPa, rel_tol: 1.0e-6}
+        stress_limit: {value: 263.925, unit: MPa, rel_tol: 1.0e-6}
+        stress_utilisation: {value: 0.7358422, unit: "1", rel_tol: 1.0e-6}
+        maximum_test_pressure: {value: 3.469265, unit: MPa, rel_tol: 1.0e-6}
+        governing_component: {value: 2, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1307-V2
+    title: Hemispherical head and cylinder, pneumatic test
+    kind: hand_calculation
+    source: >-
+      Head: 2.5 x 2008/(4 x 8) = 156.875 MPa; cylinder 157.500 MPa governs against 0.8 x 345 x 1 = 276 MPa,
+      utilisation 0.5707.
+    inputs:
+      test_pressure: {value: 2.5, unit: MPa}
+      test_medium: gas
+      components:
+        - {spherical: "1", inside_diameter: "2000 mm", effective_thickness: "8 mm", yield_strength: "345 MPa", joint_coefficient: "1", static_head: "0 kPa"}
+        - {spherical: "0", inside_diameter: "2000 mm", effective_thickness: "16 mm", yield_strength: "345 MPa", joint_coefficient: "1", static_head: "0 kPa"}
+    expect:
+      warnings: [governing_component]
+      results:
+        governing_stress: {value: 157.5, unit: MPa, rel_tol: 1.0e-6}
+        stress_limit: {value: 276, unit: MPa, rel_tol: 1.0e-6}
+        stress_utilisation: {value: 0.5706522, unit: "1", rel_tol: 1.0e-6}
+        maximum_test_pressure: {value: 4.380952, unit: MPa, rel_tol: 1.0e-6}
+        governing_component: {value: 2, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1307-V3
+    title: Test pressure above the limit
+    kind: hand_calculation
+    source: >-
+      3.5 x 2014/28 = 251.750 MPa is above 0.9 x 245 x 1 = 220.5 MPa, utilisation 1.1417.
+    inputs:
+      test_pressure: {value: 3.2, unit: MPa}
+      test_medium: liquid
+      components:
+        - {spherical: "0", inside_diameter: "2000 mm", effective_thickness: "14 mm", yield_strength: "245 MPa", joint_coefficient: "1", static_head: "300 kPa"}
+    expect:
+      warnings: [governing_component, test_stress_exceeds_limit]
+      results:
+        governing_stress: {value: 251.75, unit: MPa, rel_tol: 1.0e-6}
+        stress_limit: {value: 220.5, unit: MPa, rel_tol: 1.0e-6}
+        stress_utilisation: {value: 1.141723, unit: "1", rel_tol: 1.0e-6}
+        maximum_test_pressure: {value: 2.765541, unit: MPa, rel_tol: 1.0e-6}
+        governing_component: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1307-X1
+    title: Maximum test pressure fed back
+    kind: cross_check
+    source: >-
+      Testing case V1 at its own maximum test pressure brings the utilisation of the bottom course to exactly
+      1.
+    inputs:
+      test_pressure: {value: 3.469265143992, unit: MPa}
+      test_medium: liquid
+      components:
+        - {spherical: "0", inside_diameter: "2000 mm", effective_thickness: "16 mm", yield_strength: "345 MPa", joint_coefficient: "0.85", static_head: "0 kPa"}
+        - {spherical: "0", inside_diameter: "2000 mm", effective_thickness: "14 mm", yield_strength: "345 MPa", joint_coefficient: "0.85", static_head: "200 kPa"}
+    expect:
+      warnings: [governing_component]
+      results:
+        governing_stress: {value: 263.925, unit: MPa, rel_tol: 1.0e-6}
+        stress_limit: {value: 263.925, unit: MPa, rel_tol: 1.0e-6}
+        stress_utilisation: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        maximum_test_pressure: {value: 3.469265, unit: MPa, rel_tol: 1.0e-6}
+        governing_component: {value: 2, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1307-B1
+    title: No liquid head, single sphere
+    kind: boundary
+    source: >-
+      Sphere 10 m bore, 30 mm: 1.5 x 10030/(4 x 30) = 125.375 MPa against 0.8 x 345 = 276 MPa.
+    inputs:
+      test_pressure: {value: 1.5, unit: MPa}
+      test_medium: gas_liquid
+      components:
+        - {spherical: "1", inside_diameter: "10000 mm", effective_thickness: "30 mm", yield_strength: "345 MPa", joint_coefficient: "1", static_head: "0 kPa"}
+    expect:
+      warnings: [governing_component]
+      results:
+        governing_stress: {value: 125.375, unit: MPa, rel_tol: 1.0e-6}
+        stress_limit: {value: 276, unit: MPa, rel_tol: 1.0e-6}
+        stress_utilisation: {value: 0.4542572, unit: "1", rel_tol: 1.0e-6}
+        maximum_test_pressure: {value: 3.302094, unit: MPa, rel_tol: 1.0e-6}
+        governing_component: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1307-R1
+    title: Shape flag other than 0 or 1
+    kind: reject
+    source: >-
+      The spherical column takes 1 or 0.
+    inputs:
+      test_pressure: {value: 1.5, unit: MPa}
+      test_medium: liquid
+      components:
+        - {spherical: "0.5", inside_diameter: "2000 mm", effective_thickness: "16 mm", yield_strength: "345 MPa", joint_coefficient: "1", static_head: "0 kPa"}
+    expect_error: invalid_value
+  - id: V-1307-R2
+    title: Zero effective thickness
+    kind: reject
+    source: >-
+      A component needs a positive effective thickness.
+    inputs:
+      test_pressure: {value: 1.5, unit: MPa}
+      test_medium: liquid
+      components:
+        - {spherical: "0", inside_diameter: "2000 mm", effective_thickness: "0 mm", yield_strength: "345 MPa", joint_coefficient: "1", static_head: "0 kPa"}
+    expect_error: out_of_scope
