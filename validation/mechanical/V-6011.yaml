@@ -1,0 +1,136 @@
+calculation: mechanical/V-6011
+cases:
+  - id: V-6011-V1
+    title: 600 kN vessel, earthquake governs
+    kind: hand_calculation
+    source: >-
+      Wind across 1.2 x 0.8 x 3.2 x 12 = 36.86 kN, along 0.96 x pi x 3.2^2/4 = 7.72 kN; earthquake 0.15 x 600
+      = 90 kN governs both ways. Per saddle M_t = 90 x 2.0/2 = 90 kN m; edge loads 150 +/- 90/2.6 = 184.62 and
+      115.38 kN. Fixed saddle M_l = 180 kN m; saddle load change 90 x 2.0/7.5 = 24 kN.
+    inputs:
+      operating_weight: {value: 600, unit: kN}
+      effective_diameter: {value: 3.2, unit: m}
+      overall_length: {value: 12, unit: m}
+      centreline_height: {value: 2.0, unit: m}
+      saddle_spacing: {value: 7.5, unit: m}
+      saddle_base_width: {value: 2.6, unit: m}
+      wind_pressure: {value: 1200, unit: Pa}
+      shape_factor: 0.8
+      seismic_coefficient: 0.15
+    expect:
+      warnings: [governing_loads]
+      results:
+        transverse_force: {value: 90, unit: kN, rel_tol: 1.0e-6}
+        longitudinal_force: {value: 90, unit: kN, rel_tol: 1.0e-6}
+        saddle_overturning_moment: {value: 90, unit: kN*m, rel_tol: 1.0e-6}
+        minimum_edge_load: {value: 115.3846, unit: kN, rel_tol: 1.0e-6}
+        maximum_edge_load: {value: 184.6154, unit: kN, rel_tol: 1.0e-6}
+        fixed_saddle_moment: {value: 180, unit: kN*m, rel_tol: 1.0e-6}
+        longitudinal_load_change: {value: 24, unit: kN, rel_tol: 1.0e-6}
+        transverse_wind_force: {value: 36.864, unit: kN, rel_tol: 1.0e-6}
+        longitudinal_wind_force: {value: 7.720778, unit: kN, rel_tol: 1.0e-6}
+        seismic_force: {value: 90, unit: kN, rel_tol: 1.0e-6}
+  - id: V-6011-V2
+    title: Light vessel in a windy, low-seismic site
+    kind: hand_calculation
+    source: >-
+      Wind across 2.0 x 0.8 x 3.2 x 12 = 61.44 kN governs over the earthquake 0.05 x 150 = 7.5 kN; along the
+      vessel the wind is 12.87 kN and governs too. M_t = 61.44 x 2.0/2 = 61.44 kN m; edge loads 37.5 +/- 23.63
+      = 61.13 and 13.87 kN.
+    inputs:
+      operating_weight: {value: 150, unit: kN}
+      effective_diameter: {value: 3.2, unit: m}
+      overall_length: {value: 12, unit: m}
+      centreline_height: {value: 2.0, unit: m}
+      saddle_spacing: {value: 7.5, unit: m}
+      saddle_base_width: {value: 2.6, unit: m}
+      wind_pressure: {value: 2000, unit: Pa}
+      shape_factor: 0.8
+      seismic_coefficient: 0.05
+    expect:
+      warnings: [governing_loads]
+      results:
+        transverse_force: {value: 61.44, unit: kN, rel_tol: 1.0e-6}
+        longitudinal_force: {value: 12.86796, unit: kN, rel_tol: 1.0e-6}
+        saddle_overturning_moment: {value: 61.44, unit: kN*m, rel_tol: 1.0e-6}
+        minimum_edge_load: {value: 13.86923, unit: kN, rel_tol: 1.0e-6}
+        maximum_edge_load: {value: 61.13077, unit: kN, rel_tol: 1.0e-6}
+        fixed_saddle_moment: {value: 25.73593, unit: kN*m, rel_tol: 1.0e-6}
+        longitudinal_load_change: {value: 3.431457, unit: kN, rel_tol: 1.0e-6}
+        transverse_wind_force: {value: 61.44, unit: kN, rel_tol: 1.0e-6}
+        longitudinal_wind_force: {value: 12.86796, unit: kN, rel_tol: 1.0e-6}
+        seismic_force: {value: 7.5, unit: kN, rel_tol: 1.0e-6}
+  - id: V-6011-V3
+    title: High seismic coefficient lifts one side of the saddles
+    kind: hand_calculation
+    source: >-
+      F = 0.6 x 200 = 120 kN; M_t = 120 x 2.4/2 = 144 kN m; edge loads 50 +/- 144/2.6 = 105.38 and -5.38 kN,
+      so the anchor bolts on one side are in tension. M_l = 288 kN m, saddle load change 38.4 kN.
+    inputs:
+      operating_weight: {value: 200, unit: kN}
+      effective_diameter: {value: 3.2, unit: m}
+      overall_length: {value: 12, unit: m}
+      centreline_height: {value: 2.4, unit: m}
+      saddle_spacing: {value: 7.5, unit: m}
+      saddle_base_width: {value: 2.6, unit: m}
+      wind_pressure: {value: 1200, unit: Pa}
+      shape_factor: 0.8
+      seismic_coefficient: 0.6
+    expect:
+      warnings: [governing_loads, anchor_bolt_tension]
+      results:
+        transverse_force: {value: 120, unit: kN, rel_tol: 1.0e-6}
+        longitudinal_force: {value: 120, unit: kN, rel_tol: 1.0e-6}
+        saddle_overturning_moment: {value: 144, unit: kN*m, rel_tol: 1.0e-6}
+        minimum_edge_load: {value: -5.384615, unit: kN, rel_tol: 1.0e-6}
+        maximum_edge_load: {value: 105.3846, unit: kN, rel_tol: 1.0e-6}
+        fixed_saddle_moment: {value: 288, unit: kN*m, rel_tol: 1.0e-6}
+        longitudinal_load_change: {value: 38.4, unit: kN, rel_tol: 1.0e-6}
+        transverse_wind_force: {value: 36.864, unit: kN, rel_tol: 1.0e-6}
+        longitudinal_wind_force: {value: 7.720778, unit: kN, rel_tol: 1.0e-6}
+        seismic_force: {value: 120, unit: kN, rel_tol: 1.0e-6}
+  - id: V-6011-B1
+    title: Indoors, no wind and no earthquake
+    kind: boundary
+    source: >-
+      With zero wind pressure and zero seismic coefficient all forces are zero and each side of a saddle
+      carries W/4 = 150 kN.
+    inputs:
+      operating_weight: {value: 600, unit: kN}
+      effective_diameter: {value: 3.2, unit: m}
+      overall_length: {value: 12, unit: m}
+      centreline_height: {value: 2.0, unit: m}
+      saddle_spacing: {value: 7.5, unit: m}
+      saddle_base_width: {value: 2.6, unit: m}
+      wind_pressure: {value: 0, unit: Pa}
+      shape_factor: 0.8
+      seismic_coefficient: 0
+    expect:
+      warnings: [governing_loads]
+      results:
+        transverse_force: {value: 0, unit: kN, abs_tol: 1.0e-9}
+        longitudinal_force: {value: 0, unit: kN, abs_tol: 1.0e-9}
+        saddle_overturning_moment: {value: 0, unit: kN*m, abs_tol: 1.0e-9}
+        minimum_edge_load: {value: 150, unit: kN, rel_tol: 1.0e-6}
+        maximum_edge_load: {value: 150, unit: kN, rel_tol: 1.0e-6}
+        fixed_saddle_moment: {value: 0, unit: kN*m, abs_tol: 1.0e-9}
+        longitudinal_load_change: {value: 0, unit: kN, abs_tol: 1.0e-9}
+        transverse_wind_force: {value: 0, unit: kN, abs_tol: 1.0e-9}
+        longitudinal_wind_force: {value: 0, unit: kN, abs_tol: 1.0e-9}
+        seismic_force: {value: 0, unit: kN, abs_tol: 1.0e-9}
+  - id: V-6011-R1
+    title: Zero saddle spacing
+    kind: reject
+    source: >-
+      The saddle spacing must be positive.
+    inputs:
+      operating_weight: {value: 600, unit: kN}
+      effective_diameter: {value: 3.2, unit: m}
+      overall_length: {value: 12, unit: m}
+      centreline_height: {value: 2.0, unit: m}
+      saddle_spacing: {value: 0, unit: m}
+      saddle_base_width: {value: 2.6, unit: m}
+      wind_pressure: {value: 1200, unit: Pa}
+      shape_factor: 0.8
+      seismic_coefficient: 0.15
+    expect_error: out_of_scope

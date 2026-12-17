@@ -1,0 +1,84 @@
+calculation: mechanical/V-2012
+cases:
+  - id: V-2012-V1
+    title: NPS 8 schedule 40 pipe (8.18 mm) as a shell, 5.2 mm required, 1.5 mm corrosion
+    kind: hand_calculation
+    source: >-
+      Needed 5.2 + 1.5 = 6.7 mm. Smallest nominal wall 6.7/0.875 = 7.657 mm. The 8.18 mm pipe may be as thin
+      as 8.18 x 0.875 = 7.1575 mm, leaving 5.6575 mm after corrosion; ratio 7.1575/6.7 = 1.068.
+    inputs:
+      required_thickness: {value: 5.2, unit: mm}
+      corrosion_allowance: {value: 1.5, unit: mm}
+      undertolerance: 0.125
+      nominal_thickness: {value: 8.18, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        minimum_nominal_thickness: {value: 7.657143, unit: mm, rel_tol: 1.0e-6}
+        guaranteed_thickness: {value: 7.1575, unit: mm, rel_tol: 1.0e-6}
+        available_thickness: {value: 5.6575, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 1.068284, unit: "1", rel_tol: 1.0e-6}
+        required_plus_corrosion: {value: 6.7, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2012-V2
+    title: Pipe wall too thin once the under-tolerance is taken
+    kind: hand_calculation
+    source: >-
+      A 7.11 mm wall looks enough for 6.7 mm, but 7.11 x 0.875 = 6.221 mm is not: ratio 0.9285 and a note asks
+      for at least 7.657 mm nominal.
+    inputs:
+      required_thickness: {value: 5.2, unit: mm}
+      corrosion_allowance: {value: 1.5, unit: mm}
+      undertolerance: 0.125
+      nominal_thickness: {value: 7.11, unit: mm}
+    expect:
+      warnings: [pipe_wall_insufficient]
+      results:
+        minimum_nominal_thickness: {value: 7.657143, unit: mm, rel_tol: 1.0e-6}
+        guaranteed_thickness: {value: 6.22125, unit: mm, rel_tol: 1.0e-6}
+        available_thickness: {value: 4.72125, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 0.9285448, unit: "1", rel_tol: 1.0e-6}
+        required_plus_corrosion: {value: 6.7, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2012-V3
+    title: Nozzle neck without a chosen pipe
+    kind: hand_calculation
+    source: >-
+      3.4 mm required plus 3 mm corrosion = 6.4 mm; with 12.5 % under-tolerance order at least 6.4/0.875 =
+      7.314 mm.
+    inputs:
+      required_thickness: {value: 3.4, unit: mm}
+      corrosion_allowance: {value: 3, unit: mm}
+      undertolerance: 0.125
+    expect:
+      no_warnings: true
+      results:
+        minimum_nominal_thickness: {value: 7.314286, unit: mm, rel_tol: 1.0e-6}
+        required_plus_corrosion: {value: 6.4, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2012-B1
+    title: No under-tolerance and no corrosion
+    kind: boundary
+    source: >-
+      With u = 0 and c = 0 the nominal wall equals the required thickness, 6 mm; a 6 mm wall has a ratio of
+      exactly 1.
+    inputs:
+      required_thickness: {value: 6, unit: mm}
+      corrosion_allowance: {value: 0, unit: mm}
+      undertolerance: 0
+      nominal_thickness: {value: 6, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        minimum_nominal_thickness: {value: 6, unit: mm, rel_tol: 1.0e-6}
+        guaranteed_thickness: {value: 6, unit: mm, rel_tol: 1.0e-6}
+        available_thickness: {value: 6, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        required_plus_corrosion: {value: 6, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2012-R1
+    title: Under-tolerance above 30 %
+    kind: reject
+    source: >-
+      An under-tolerance of 0.5 is outside the range accepted.
+    inputs:
+      required_thickness: {value: 6, unit: mm}
+      corrosion_allowance: {value: 0, unit: mm}
+      undertolerance: 0.5
+    expect_error: out_of_scope

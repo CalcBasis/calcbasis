@@ -1,0 +1,109 @@
+calculation: mechanical/V-2013
+cases:
+  - id: V-2013-V1
+    title: ASME, 20 mm head to 12 mm shell, outside flush
+    kind: hand_calculation
+    source: >-
+      Difference 8 mm; the limit is min(12/4, 3.2) = 3 mm, so a taper is required. All the offset is on one
+      side: L = 3 x 8 = 24 mm.
+    inputs:
+      code: ASME_VIII_1
+      thicker_thickness: {value: 20, unit: mm}
+      thinner_thickness: {value: 12, unit: mm}
+      alignment: one_side_flush
+    expect:
+      warnings: [taper_required]
+      results:
+        taper_length: {value: 24, unit: mm, rel_tol: 1.0e-6}
+        thickness_difference: {value: 8, unit: mm, rel_tol: 1.0e-6}
+        difference_limit: {value: 3, unit: mm, rel_tol: 1.0e-6}
+        offset_per_side: {value: 8, unit: mm, rel_tol: 1.0e-6}
+        taper_length_if_made: {value: 24, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2013-V2
+    title: GB/T 150.4, 14 mm to 12 mm, centred
+    kind: hand_calculation
+    source: >-
+      Thinner plate above 10 mm: limit min(0.3 x 12, 5) = 3.6 mm; the difference of 2 mm needs no taper. If
+      one were made it would be 3 x 1 = 3 mm on each side.
+    inputs:
+      code: GB_150
+      thicker_thickness: {value: 14, unit: mm}
+      thinner_thickness: {value: 12, unit: mm}
+      alignment: centred
+    expect:
+      warnings: [taper_not_required]
+      results:
+        taper_length: {value: 0, unit: mm, abs_tol: 1.0e-9}
+        thickness_difference: {value: 2, unit: mm, rel_tol: 1.0e-6}
+        difference_limit: {value: 3.6, unit: mm, rel_tol: 1.0e-6}
+        offset_per_side: {value: 1, unit: mm, rel_tol: 1.0e-6}
+        taper_length_if_made: {value: 3, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2013-V3
+    title: GB/T 150.4, 30 mm to 20 mm, centred, 4 to 1 taper
+    kind: hand_calculation
+    source: >-
+      Limit min(0.3 x 20, 5) = 5 mm; difference 10 mm, taper required. Centred: 5 mm on each side, L = 4 x 5 =
+      20 mm.
+    inputs:
+      code: GB_150
+      thicker_thickness: {value: 30, unit: mm}
+      thinner_thickness: {value: 20, unit: mm}
+      alignment: centred
+      taper_ratio: 4
+    expect:
+      warnings: [taper_required]
+      results:
+        taper_length: {value: 20, unit: mm, rel_tol: 1.0e-6}
+        thickness_difference: {value: 10, unit: mm, rel_tol: 1.0e-6}
+        difference_limit: {value: 5, unit: mm, rel_tol: 1.0e-6}
+        offset_per_side: {value: 5, unit: mm, rel_tol: 1.0e-6}
+        taper_length_if_made: {value: 20, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2013-V4
+    title: GB/T 150.4, thin plates 12 mm to 8 mm
+    kind: hand_calculation
+    source: >-
+      Thinner plate not above 10 mm: limit 3 mm; difference 4 mm, taper required, L = 3 x 4 = 12 mm with one
+      side flush.
+    inputs:
+      code: GB_150
+      thicker_thickness: {value: 12, unit: mm}
+      thinner_thickness: {value: 8, unit: mm}
+      alignment: one_side_flush
+    expect:
+      warnings: [taper_required]
+      results:
+        taper_length: {value: 12, unit: mm, rel_tol: 1.0e-6}
+        thickness_difference: {value: 4, unit: mm, rel_tol: 1.0e-6}
+        difference_limit: {value: 3, unit: mm, rel_tol: 1.0e-6}
+        offset_per_side: {value: 4, unit: mm, rel_tol: 1.0e-6}
+        taper_length_if_made: {value: 12, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2013-B1
+    title: ASME, difference exactly at the limit
+    kind: boundary
+    source: >-
+      40 mm to 36.8 mm: the difference of 3.2 mm equals min(36.8/4, 3.2) = 3.2 mm and does not exceed it, so
+      no taper is required.
+    inputs:
+      code: ASME_VIII_1
+      thicker_thickness: {value: 40, unit: mm}
+      thinner_thickness: {value: 36.8, unit: mm}
+      alignment: one_side_flush
+    expect:
+      warnings: [taper_not_required]
+      results:
+        taper_length: {value: 0, unit: mm, abs_tol: 1.0e-9}
+        thickness_difference: {value: 3.2, unit: mm, rel_tol: 1.0e-6}
+        difference_limit: {value: 3.2, unit: mm, rel_tol: 1.0e-6}
+        offset_per_side: {value: 3.2, unit: mm, rel_tol: 1.0e-6}
+        taper_length_if_made: {value: 9.6, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2013-R1
+    title: Thicknesses swapped
+    kind: reject
+    source: >-
+      The thicker section must not be thinner than the thinner one.
+    inputs:
+      code: ASME_VIII_1
+      thicker_thickness: {value: 10, unit: mm}
+      thinner_thickness: {value: 12, unit: mm}
+      alignment: centred
+    expect_error: invalid_value

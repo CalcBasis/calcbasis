@@ -1,0 +1,109 @@
+calculation: mechanical/V-9211
+cases:
+  - id: V-9211-V1
+    title: 30 kg/s of oil through 6 in nozzles
+    kind: hand_calculation
+    source: >-
+      Area pi/4 x 0.154^2 = 0.01863 m2; v = 30/(850 x 0.01863) = 1.895 m/s; rho v2 = 3052 kg/(m s2). Inlet
+      loss 1.0 x 3052/2 = 1526 Pa, outlet 0.5 x 3052/2 = 763 Pa, together 2.289 kPa. The inlet momentum flux
+      is above 2230, so a note calls for impingement protection on the shell side.
+    inputs:
+      mass_flow: {value: 30, unit: kg/s}
+      inlet_diameter: {value: 154, unit: mm}
+      outlet_diameter: {value: 154, unit: mm}
+      inlet_density: {value: 850, unit: kg/m**3}
+      inlet_loss_coefficient: 1.0
+      outlet_loss_coefficient: 0.5
+    expect:
+      warnings: [impingement_protection]
+      results:
+        nozzle_pressure_drop: {value: 2.288876, unit: kPa, rel_tol: 1.0e-6}
+        inlet_pressure_drop: {value: 1.525917, unit: kPa, rel_tol: 1.0e-6}
+        outlet_pressure_drop: {value: 0.7629586, unit: kPa, rel_tol: 1.0e-6}
+        inlet_momentum_flux: {value: 3051.834, unit: kg/(m*s**2), rel_tol: 1.0e-6}
+        outlet_momentum_flux: {value: 3051.834, unit: kg/(m*s**2), rel_tol: 1.0e-6}
+        inlet_velocity: {value: 1.894833, unit: m/s, rel_tol: 1.0e-6}
+        outlet_velocity: {value: 1.894833, unit: m/s, rel_tol: 1.0e-6}
+  - id: V-9211-V2
+    title: Same flow through 8 in nozzles
+    kind: hand_calculation
+    source: >-
+      v = 30/(850 x 0.03227) = 1.094 m/s; rho v2 = 1017 kg/(m s2), between 740 and 2230: a note asks to check
+      the fluid. Loss 1.5 x 1017/2 = 0.763 kPa.
+    inputs:
+      mass_flow: {value: 30, unit: kg/s}
+      inlet_diameter: {value: 202.7, unit: mm}
+      outlet_diameter: {value: 202.7, unit: mm}
+      inlet_density: {value: 850, unit: kg/m**3}
+      inlet_loss_coefficient: 1.0
+      outlet_loss_coefficient: 0.5
+    expect:
+      warnings: [impingement_check]
+      results:
+        nozzle_pressure_drop: {value: 0.7625882, unit: kPa, rel_tol: 1.0e-6}
+        inlet_pressure_drop: {value: 0.5083921, unit: kPa, rel_tol: 1.0e-6}
+        outlet_pressure_drop: {value: 0.2541961, unit: kPa, rel_tol: 1.0e-6}
+        inlet_momentum_flux: {value: 1016.784, unit: kg/(m*s**2), rel_tol: 1.0e-6}
+        outlet_momentum_flux: {value: 1016.784, unit: kg/(m*s**2), rel_tol: 1.0e-6}
+        inlet_velocity: {value: 1.093717, unit: m/s, rel_tol: 1.0e-6}
+        outlet_velocity: {value: 1.093717, unit: m/s, rel_tol: 1.0e-6}
+  - id: V-9211-V3
+    title: Gas heated between the nozzles, larger outlet
+    kind: hand_calculation
+    source: >-
+      2 kg/s of gas: inlet 300 mm at 8 kg/m3, v = 3.537 m/s, rho v2 = 100.1; outlet 350 mm at 4 kg/m3, v =
+      5.197 m/s, rho v2 = 108.0 kg/(m s2). Loss 50.0 + 0.5 x 54.0 = 0.0770 kPa.
+    inputs:
+      mass_flow: {value: 2, unit: kg/s}
+      inlet_diameter: {value: 300, unit: mm}
+      outlet_diameter: {value: 350, unit: mm}
+      inlet_density: {value: 8, unit: kg/m**3}
+      outlet_density: {value: 4, unit: kg/m**3}
+      inlet_loss_coefficient: 1.0
+      outlet_loss_coefficient: 0.5
+    expect:
+      no_warnings: true
+      results:
+        nozzle_pressure_drop: {value: 0.07704288, unit: kPa, rel_tol: 1.0e-6}
+        inlet_pressure_drop: {value: 0.05003515, unit: kPa, rel_tol: 1.0e-6}
+        outlet_pressure_drop: {value: 0.02700773, unit: kPa, rel_tol: 1.0e-6}
+        inlet_momentum_flux: {value: 100.0703, unit: kg/(m*s**2), rel_tol: 1.0e-6}
+        outlet_momentum_flux: {value: 108.0309, unit: kg/(m*s**2), rel_tol: 1.0e-6}
+        inlet_velocity: {value: 3.536777, unit: m/s, rel_tol: 1.0e-6}
+        outlet_velocity: {value: 5.196896, unit: m/s, rel_tol: 1.0e-6}
+  - id: V-9211-B1
+    title: Loss coefficients of zero
+    kind: boundary
+    source: >-
+      With both coefficients zero the pressure loss is zero; velocity and momentum flux are still returned (1
+      kg/s of water in 100 mm nozzles, 0.1273 m/s).
+    inputs:
+      mass_flow: {value: 1, unit: kg/s}
+      inlet_diameter: {value: 100, unit: mm}
+      outlet_diameter: {value: 100, unit: mm}
+      inlet_density: {value: 1000, unit: kg/m**3}
+      inlet_loss_coefficient: 0
+      outlet_loss_coefficient: 0
+    expect:
+      no_warnings: true
+      results:
+        nozzle_pressure_drop: {value: 0, unit: kPa, abs_tol: 1.0e-9}
+        inlet_pressure_drop: {value: 0, unit: kPa, abs_tol: 1.0e-9}
+        outlet_pressure_drop: {value: 0, unit: kPa, abs_tol: 1.0e-9}
+        inlet_momentum_flux: {value: 16.21139, unit: kg/(m*s**2), rel_tol: 1.0e-6}
+        outlet_momentum_flux: {value: 16.21139, unit: kg/(m*s**2), rel_tol: 1.0e-6}
+        inlet_velocity: {value: 0.127324, unit: m/s, rel_tol: 1.0e-6}
+        outlet_velocity: {value: 0.127324, unit: m/s, rel_tol: 1.0e-6}
+  - id: V-9211-R1
+    title: Zero nozzle diameter
+    kind: reject
+    source: >-
+      The nozzle diameter must be positive.
+    inputs:
+      mass_flow: {value: 1, unit: kg/s}
+      inlet_diameter: {value: 0, unit: mm}
+      outlet_diameter: {value: 100, unit: mm}
+      inlet_density: {value: 1000, unit: kg/m**3}
+      inlet_loss_coefficient: 1
+      outlet_loss_coefficient: 0.5
+    expect_error: out_of_scope
