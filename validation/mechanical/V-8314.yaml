@@ -1,0 +1,88 @@
+calculation: mechanical/V-8314
+cases:
+  - id: V-8314-V1
+    title: Tube 3/4 in, 16 BWG, steel
+    kind: hand_calculation
+    source: >-
+      d_o = 19.05 mm, 16 BWG = 0.065 in = 1.651 mm, d_i = 15.748 mm (0.620 in). Flow area pi/4 x 15.748^2 =
+      194.778 mm2 (0.3019 in2), outside surface pi x 0.01905 = 0.059847 m2/m (0.1963 ft2/ft), metal area pi/4
+      x (19.05^2 - 15.748^2) = 90.2446 mm2, mass 90.2446e-6 x 7850 = 0.708420 kg/m, I = pi/64 x (19.05^4 -
+      15.748^4) = 3445.66 mm4, r = 6.17911 mm. The inch values are those of the usual tube data tables.
+    inputs:
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      bwg_gauge: "16"
+      metal_density: {value: 7850, unit: kg/m**3}
+    expect:
+      no_warnings: true
+      results:
+        inside_diameter: {value: 15.748, unit: mm, rel_tol: 1.0e-6}
+        flow_area: {value: 194.7784, unit: mm**2, rel_tol: 1.0e-6}
+        outside_surface_per_length: {value: 0.05984734, unit: m**2/m, rel_tol: 1.0e-6}
+        inside_surface_per_length: {value: 0.0494738, unit: m**2/m, rel_tol: 1.0e-6}
+        metal_area: {value: 90.2446, unit: mm**2, rel_tol: 1.0e-6}
+        mass_per_length: {value: 0.7084201, unit: kg/m, rel_tol: 1.0e-6}
+        moment_of_inertia: {value: 3445.663, unit: mm**4, rel_tol: 1.0e-6}
+        radius_of_gyration: {value: 6.179108, unit: mm, rel_tol: 1.0e-6}
+        diameter_ratio: {value: 1.209677, unit: "1", rel_tol: 1.0e-6}
+        wall_thickness_used: {value: 1.651, unit: mm, rel_tol: 1.0e-6}
+  - id: V-8314-V2
+    title: Metric tube 25 x 2.5
+    kind: hand_calculation
+    source: >-
+      d_i = 20 mm, flow area pi/4 x 400 = 314.159 mm2, outside surface 0.0785398 m2/m, inside 0.0628319 m2/m,
+      metal area pi/4 x (625 - 400) = 176.715 mm2, I = pi/64 x (390 625 - 160 000) = 11 320.8 mm4, r = 8.00391
+      mm. No density, so no mass.
+    inputs:
+      tube_outside_diameter: {value: 25, unit: mm}
+      wall_thickness: {value: 2.5, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        inside_diameter: {value: 20, unit: mm, rel_tol: 1.0e-6}
+        flow_area: {value: 314.1593, unit: mm**2, rel_tol: 1.0e-6}
+        outside_surface_per_length: {value: 0.07853982, unit: m**2/m, rel_tol: 1.0e-6}
+        inside_surface_per_length: {value: 0.06283185, unit: m**2/m, rel_tol: 1.0e-6}
+        metal_area: {value: 176.7146, unit: mm**2, rel_tol: 1.0e-6}
+        moment_of_inertia: {value: 11320.78, unit: mm**4, rel_tol: 1.0e-6}
+        radius_of_gyration: {value: 8.003905, unit: mm, rel_tol: 1.0e-6}
+        diameter_ratio: {value: 1.25, unit: "1", rel_tol: 1.0e-6}
+        wall_thickness_used: {value: 2.5, unit: mm, rel_tol: 1.0e-6}
+  - id: V-8314-B1
+    title: Thinnest gauge
+    kind: boundary
+    source: >-
+      24 BWG = 0.022 in = 0.5588 mm on a 12.7 mm tube: d_i = 11.5824 mm.
+    inputs:
+      tube_outside_diameter: {value: 12.7, unit: mm}
+      bwg_gauge: "24"
+    expect:
+      no_warnings: true
+      results:
+        inside_diameter: {value: 11.5824, unit: mm, rel_tol: 1.0e-6}
+        flow_area: {value: 105.3627, unit: mm**2, rel_tol: 1.0e-6}
+        outside_surface_per_length: {value: 0.03989823, unit: m**2/m, rel_tol: 1.0e-6}
+        inside_surface_per_length: {value: 0.03638718, unit: m**2/m, rel_tol: 1.0e-6}
+        metal_area: {value: 21.31414, unit: mm**2, rel_tol: 1.0e-6}
+        moment_of_inertia: {value: 393.5683, unit: mm**4, rel_tol: 1.0e-6}
+        radius_of_gyration: {value: 4.297107, unit: mm, rel_tol: 1.0e-6}
+        diameter_ratio: {value: 1.096491, unit: "1", rel_tol: 1.0e-6}
+        wall_thickness_used: {value: 0.5588, unit: mm, rel_tol: 1.0e-6}
+  - id: V-8314-R1
+    title: Wall and gauge both given
+    kind: reject
+    source: >-
+      The wall is described twice.
+    inputs:
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      bwg_gauge: "16"
+      wall_thickness: {value: 1.651, unit: mm}
+    expect_error: invalid_value
+  - id: V-8314-R2
+    title: Wall thicker than the radius
+    kind: reject
+    source: >-
+      A 10 mm wall does not fit a 19.05 mm tube.
+    inputs:
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      wall_thickness: {value: 10, unit: mm}
+    expect_error: invalid_value

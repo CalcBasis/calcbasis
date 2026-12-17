@@ -34,8 +34,9 @@ VESSEL_GROUPS = {
     "vessel-supports": {
         "name": "Vessel supports, wind and seismic loads",
         "name_zh": "容器支座、风载与地震",
-        "description": "Loads and moments from the supports of horizontal vessels on saddles, and the natural "
-        "period of vertical vessels and columns needed for wind and seismic loads.",
+        "description": "Loads and moments from the supports of horizontal vessels on saddles; for vertical "
+        "vessels and columns the natural period, the wind force and moment by sections, the skirt shell and the "
+        "anchor bolts.",
     },
     "vessel-stress": {
         "name": "Stress analysis of vessels",
@@ -46,8 +47,9 @@ VESSEL_GROUPS = {
     "exchanger-mechanical": {
         "name": "Heat exchanger mechanical design",
         "name_zh": "换热器机械设计",
-        "description": "Mechanical side of tubular exchangers: tube count and bundle diameter, the force "
-        "between shell and tubes from differential thermal expansion and the surface geometry of finned tubes.",
+        "description": "Mechanical side of tubular exchangers: tube count and bundle diameter, tube "
+        "characteristics, the natural frequency of tube spans, the force between shell and tubes from differential "
+        "thermal expansion and the surface geometry of finned tubes.",
     },
     "exchanger-thermal": {
         "name": "Heat exchanger thermal basics",
@@ -112,6 +114,12 @@ VESSEL_SYMBOLS = {
     "ℱ": r"\mathcal{F}",
     "P_t/d_o": r"P_t/d_o",
     "N_max": r"N_{max}",
+    "σ_t/(S_t·E)": r"\sigma_t/(S_t E)",
+    "σ_c/S_c": r"\sigma_c/S_c",
+    "σ_b/S_b": r"\sigma_b/S_b",
+    "d_o/d_i": r"d_o/d_i",
+    "m'": r"m'",
+    "λ²": r"\lambda^2",
 }
 
 _PMAX = r"t = t_n - c"
@@ -509,6 +517,49 @@ VESSELS = {
             r"V = Q\,\frac{L - 2A}{L + 4H/3}",
         ],
     },
+    "mechanical/V-6101": {
+        "group": "vessel-supports",
+        "slug": "v-6101-skirt-shell-thickness",
+        "guidance": (
+            "Use this for the skirt of a column or vertical vessel once the weight and the wind or seismic "
+            "moment at the base are known. Run it twice: with the smallest weight for the tension side and "
+            "with the largest for the compression side. The allowable stresses come from your design code."
+        ),
+        "formulas_latex": [
+            r"\sigma_t = \frac{4M}{\pi D^2 t} - \frac{W}{\pi D t},\qquad \sigma_c = \frac{4M}{\pi D^2 t} + "
+            r"\frac{W}{\pi D t},\qquad D = D_o - t,\quad W = m\,g",
+            r"t_r = \max\left[\frac{n_M - n_W}{S_t E},\ \frac{n_M + n_W}{S_c}\right],\qquad "
+            r"n_M = \frac{4M}{\pi D^2},\quad n_W = \frac{W}{\pi D}",
+        ],
+    },
+    "mechanical/V-6104": {
+        "group": "vessel-supports",
+        "slug": "v-6104-anchor-bolts-simplified",
+        "guidance": (
+            "Use this for a first sizing of the anchor bolts of a tower, column or vertical vessel: the "
+            "largest bolt tension from the overturning moment less the relief from the weight. Use the "
+            "smallest weight that can occur together with the moment. The base ring and the concrete need "
+            "the full method."
+        ),
+        "formulas_latex": [
+            r"T = \frac{4M}{N\,D_b} - \frac{W}{N},\qquad W = m\,g\quad (T \ge 0)",
+            r"A_{req} = \frac{T}{S_b},\qquad \sigma_b = \frac{T}{A_b}",
+        ],
+    },
+    "mechanical/V-6304": {
+        "group": "vessel-supports",
+        "slug": "v-6304-wind-force-sections",
+        "guidance": (
+            "Use this to turn the design wind pressures of your wind code into the shear and overturning "
+            "moment of a tower: list the height sections with their pressure and their effective diameter, "
+            "which includes insulation, ladders, platforms and piping. Ask for any elevation to design the "
+            "shell at that level."
+        ),
+        "formulas_latex": [
+            r"F_i = p_i\,D_{e,i}\,h_i\quad\text{at the mid-height of section } i",
+            r"V(z) = \sum F_i,\qquad M(z) = \sum F_i\,(z_i - z)\quad\text{(sections above } z\text{)}",
+        ],
+    },
     "mechanical/V-6305": {
         "group": "vessel-supports",
         "slug": "v-6305-vertical-vessel-period",
@@ -573,6 +624,36 @@ VESSELS = {
             r"N_{max} = \frac{0.78\,(D_b - d_o)^2}{C_1\,P_t^2},\qquad C_1 = 0.866 \text{ (triangular) or } 1 "
             r"\text{ (square)}",
             r"N_r = \frac{D_b}{P_t},\qquad D_s = D_b + c",
+        ],
+    },
+    "mechanical/V-8314": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8314-tube-characteristics",
+        "guidance": (
+            "Use this in place of a tube data table: enter the outside diameter and the wall thickness or "
+            "BWG gauge and read the bore, flow area, surface per metre, mass per metre and the section "
+            "properties needed for velocity, area and vibration calculations."
+        ),
+        "formulas_latex": [
+            r"d_i = d_o - 2s,\qquad A_i = \frac{\pi d_i^2}{4},\qquad A_m = \frac{\pi\,(d_o^2 - d_i^2)}{4}",
+            r"a_o = \pi d_o,\qquad a_i = \pi d_i,\qquad m' = \rho_m\,A_m",
+            r"I = \frac{\pi\,(d_o^4 - d_i^4)}{64},\qquad r = \sqrt{I/A_m}",
+        ],
+    },
+    "mechanical/V-8401": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8401-tube-natural-frequency",
+        "guidance": (
+            "Use this as the first step of a tube vibration check: the natural frequency of the longest "
+            "unsupported span, usually in the inlet, outlet or window region. Compare it with the vortex "
+            "shedding and buffeting frequencies and use it for the critical velocity of fluid-elastic "
+            "instability."
+        ),
+        "formulas_latex": [
+            r"f_0 = \frac{\lambda^2}{2\pi L^2}\sqrt{\frac{E\,I}{m_e}},\qquad \lambda^2 = 9.870,\ 15.42,\ 22.37",
+            r"m_e = \rho_m\frac{\pi\,(d_o^2 - d_i^2)}{4} + \rho_i\frac{\pi d_i^2}{4} + C_m\,\rho_o\frac{\pi d_o^2}{4}",
+            r"f_n = f_0\sqrt{1 + \frac{F}{F_{cr}}},\qquad F_{cr} = \frac{K^2 E\,I}{L^2},\quad K = \pi,\ 4.493,\ 2\pi",
+            r"I = \frac{\pi\,(d_o^4 - d_i^4)}{64}",
         ],
     },
     "mechanical/V-8504": {

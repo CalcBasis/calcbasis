@@ -1,0 +1,178 @@
+calculation: mechanical/V-8401
+cases:
+  - id: V-8401-V1
+    title: Span between two baffles
+    kind: hand_calculation
+    source: >-
+      Tube 19.05 x 2.11 mm: d_i = 14.83 mm, I = pi/64 x (19.05^4 - 14.83^4) = 4090.43 mm4, E I = 818.085 N m2.
+      Mass per metre: metal 7850 x 1.12291e-4 = 0.88149, water inside 995 x 1.72732e-4 = 0.17187, added 1.8 x
+      850 x 2.85023e-4 = 0.43608, total 1.48944 kg/m. f = 9.8696/(2 pi x 0.81) x sqrt(818.085/1.48944) =
+      1.93925 x 23.4361 = 45.4488 Hz.
+    inputs:
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      span_length: {value: 0.9, unit: m}
+      elastic_modulus: {value: 200000, unit: MPa}
+      metal_density: {value: 7850, unit: kg/m**3}
+      tube_fluid_density: {value: 995, unit: kg/m**3}
+      shell_fluid_density: {value: 850, unit: kg/m**3}
+      added_mass_coefficient: 1.8
+      end_condition: pinned_pinned
+    expect:
+      no_warnings: true
+      results:
+        natural_frequency: {value: 45.44884, unit: Hz, rel_tol: 1.0e-6}
+        frequency_without_axial_force: {value: 45.44884, unit: Hz, rel_tol: 1.0e-6}
+        effective_mass_per_length: {value: 1.489439, unit: kg/m, rel_tol: 1.0e-6}
+        axial_force_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        euler_load: {value: 9.968124, unit: kN, rel_tol: 1.0e-6}
+        moment_of_inertia: {value: 4090.427, unit: mm**4, rel_tol: 1.0e-6}
+        frequency_constant: {value: 9.869604, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8401-V2
+    title: Span from tubesheet to first baffle
+    kind: hand_calculation
+    source: >-
+      Same tube with one end fixed: lambda^2 = 3.926602^2 = 15.4182, f = 45.4488 x 15.4182/9.8696 = 70.9998
+      Hz.
+    inputs:
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      span_length: {value: 0.9, unit: m}
+      elastic_modulus: {value: 200000, unit: MPa}
+      metal_density: {value: 7850, unit: kg/m**3}
+      tube_fluid_density: {value: 995, unit: kg/m**3}
+      shell_fluid_density: {value: 850, unit: kg/m**3}
+      added_mass_coefficient: 1.8
+      end_condition: fixed_pinned
+    expect:
+      no_warnings: true
+      results:
+        natural_frequency: {value: 70.99975, unit: Hz, rel_tol: 1.0e-6}
+        frequency_without_axial_force: {value: 70.99975, unit: Hz, rel_tol: 1.0e-6}
+        effective_mass_per_length: {value: 1.489439, unit: kg/m, rel_tol: 1.0e-6}
+        axial_force_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        euler_load: {value: 20.39227, unit: kN, rel_tol: 1.0e-6}
+        moment_of_inertia: {value: 4090.427, unit: mm**4, rel_tol: 1.0e-6}
+        frequency_constant: {value: 15.4182, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8401-V3
+    title: Both ends fixed
+    kind: hand_calculation
+    source: >-
+      lambda^2 = 4.730041^2 = 22.3733, f = 45.4488 x 22.3733/9.8696 = 103.027 Hz.
+    inputs:
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      span_length: {value: 0.9, unit: m}
+      elastic_modulus: {value: 200000, unit: MPa}
+      metal_density: {value: 7850, unit: kg/m**3}
+      tube_fluid_density: {value: 995, unit: kg/m**3}
+      shell_fluid_density: {value: 850, unit: kg/m**3}
+      added_mass_coefficient: 1.8
+      end_condition: fixed_fixed
+    expect:
+      no_warnings: true
+      results:
+        natural_frequency: {value: 103.0274, unit: Hz, rel_tol: 1.0e-6}
+        frequency_without_axial_force: {value: 103.0274, unit: Hz, rel_tol: 1.0e-6}
+        effective_mass_per_length: {value: 1.489439, unit: kg/m, rel_tol: 1.0e-6}
+        axial_force_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        euler_load: {value: 39.87249, unit: kN, rel_tol: 1.0e-6}
+        moment_of_inertia: {value: 4090.427, unit: mm**4, rel_tol: 1.0e-6}
+        frequency_constant: {value: 22.37329, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8401-V4
+    title: Compressive force of 3 kN
+    kind: hand_calculation
+    source: >-
+      Euler load of the pinned span pi^2 x 818.085/0.81 = 9968.12 N. Factor sqrt(1 - 3000/9968.12) = 0.836087,
+      f = 45.4488 x 0.836087 = 37.9992 Hz.
+    inputs:
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      span_length: {value: 0.9, unit: m}
+      elastic_modulus: {value: 200000, unit: MPa}
+      metal_density: {value: 7850, unit: kg/m**3}
+      tube_fluid_density: {value: 995, unit: kg/m**3}
+      shell_fluid_density: {value: 850, unit: kg/m**3}
+      added_mass_coefficient: 1.8
+      end_condition: pinned_pinned
+      axial_force: -3 kN
+    expect:
+      no_warnings: true
+      results:
+        natural_frequency: {value: 37.99916, unit: Hz, rel_tol: 1.0e-6}
+        frequency_without_axial_force: {value: 45.44884, unit: Hz, rel_tol: 1.0e-6}
+        effective_mass_per_length: {value: 1.489439, unit: kg/m, rel_tol: 1.0e-6}
+        axial_force_factor: {value: 0.8360865, unit: "1", rel_tol: 1.0e-6}
+        euler_load: {value: 9.968124, unit: kN, rel_tol: 1.0e-6}
+        moment_of_inertia: {value: 4090.427, unit: mm**4, rel_tol: 1.0e-6}
+        frequency_constant: {value: 9.869604, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8401-B1
+    title: Compressive force close to buckling
+    kind: boundary
+    source: >-
+      9 kN is 90 % of the Euler load: the factor falls to sqrt(1 - 9000/9968.12) = 0.311644 and the frequency
+      to 14.164 Hz, with a warning.
+    inputs:
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      span_length: {value: 0.9, unit: m}
+      elastic_modulus: {value: 200000, unit: MPa}
+      metal_density: {value: 7850, unit: kg/m**3}
+      tube_fluid_density: {value: 995, unit: kg/m**3}
+      shell_fluid_density: {value: 850, unit: kg/m**3}
+      added_mass_coefficient: 1.8
+      end_condition: pinned_pinned
+      axial_force: -9 kN
+    expect:
+      warnings: [near_buckling]
+      results:
+        natural_frequency: {value: 14.16386, unit: Hz, rel_tol: 1.0e-6}
+        frequency_without_axial_force: {value: 45.44884, unit: Hz, rel_tol: 1.0e-6}
+        effective_mass_per_length: {value: 1.489439, unit: kg/m, rel_tol: 1.0e-6}
+        axial_force_factor: {value: 0.3116439, unit: "1", rel_tol: 1.0e-6}
+        euler_load: {value: 9.968124, unit: kN, rel_tol: 1.0e-6}
+        moment_of_inertia: {value: 4090.427, unit: mm**4, rel_tol: 1.0e-6}
+        frequency_constant: {value: 9.869604, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8401-B2
+    title: Empty tube in gas
+    kind: boundary
+    source: >-
+      Without fluid inside and with the shell-side density set to zero only the metal counts: m_e = 0.88149
+      kg/m and f = 1.93925 x sqrt(818.085/0.88149) = 59.078 Hz.
+    inputs:
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      span_length: {value: 0.9, unit: m}
+      elastic_modulus: {value: 200000, unit: MPa}
+      metal_density: {value: 7850, unit: kg/m**3}
+      tube_fluid_density: {value: 0, unit: kg/m**3}
+      shell_fluid_density: {value: 0, unit: kg/m**3}
+      added_mass_coefficient: 1.8
+      end_condition: pinned_pinned
+    expect:
+      no_warnings: true
+      results:
+        natural_frequency: {value: 59.0781, unit: Hz, rel_tol: 2.0e-6}
+        frequency_without_axial_force: {value: 59.0781, unit: Hz, rel_tol: 2.0e-6}
+        effective_mass_per_length: {value: 0.8814859, unit: kg/m, rel_tol: 2.0e-6}
+        axial_force_factor: {value: 1, unit: "1", rel_tol: 2.0e-6}
+        euler_load: {value: 9.968124, unit: kN, rel_tol: 2.0e-6}
+        moment_of_inertia: {value: 4090.427, unit: mm**4, rel_tol: 2.0e-6}
+        frequency_constant: {value: 9.869604, unit: "1", rel_tol: 2.0e-6}
+  - id: V-8401-R1
+    title: Compressive force above the buckling load
+    kind: reject
+    source: >-
+      12 kN exceeds the Euler load of 9.97 kN: the span buckles.
+    inputs:
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      span_length: {value: 0.9, unit: m}
+      elastic_modulus: {value: 200000, unit: MPa}
+      metal_density: {value: 7850, unit: kg/m**3}
+      tube_fluid_density: {value: 995, unit: kg/m**3}
+      shell_fluid_density: {value: 850, unit: kg/m**3}
+      added_mass_coefficient: 1.8
+      end_condition: pinned_pinned
+      axial_force: -12 kN
+    expect_error: out_of_scope
