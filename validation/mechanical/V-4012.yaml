@@ -1,0 +1,247 @@
+calculation: mechanical/V-4012
+cases:
+  - id: V-4012-V1
+    title: DN 400 nozzle in a 2 m shell without a pad
+    kind: hand_calculation
+    source: >-
+      A = 404 x 9.4 + 2 x 9.4 x 10 x (1 - 1.0) = 3797.6 mm2. B = max(2 x 404, 404 + 2 x 14 + 2 x 12) = 808 mm;
+      sqrt(404 x 12) = 69.63 mm, so h1 = 69.63 mm and h2 = 0.00 mm. A1 = (808 - 404) x (12 - 9.4) - 2 x 10 x
+      (12 - 9.4) x (1 - 1.0) = 1050.4 mm2. A2 = 2 x 69.63 x (10 - 1.9) x 1.0 = 1128.0 mm2. Ae = 1050.4 +
+      1128.0 + 64 = 2242.4 mm2; shortfall A - Ae = 1555.2 mm2.
+    inputs:
+      shell_type: cylinder
+      loading: internal_pressure
+      shell_inside_diameter: {value: 2000, unit: mm}
+      opening_diameter: {value: 404, unit: mm}
+      shell_required_thickness: {value: 9.4, unit: mm}
+      shell_effective_thickness: {value: 12, unit: mm}
+      shell_nominal_thickness: {value: 14, unit: mm}
+      nozzle_nominal_thickness: {value: 12, unit: mm}
+      nozzle_effective_thickness: {value: 10, unit: mm}
+      nozzle_required_thickness: {value: 1.9, unit: mm}
+      outside_projection: {value: 200, unit: mm}
+      strength_ratio: {value: 1.0, unit: "1"}
+      weld_area: {value: 64, unit: mm**2}
+    expect:
+      warnings: [reinforcement_insufficient]
+      results:
+        required_area: {value: 3797.6, unit: mm**2, rel_tol: 1.0e-6}
+        available_area: {value: 2242.367, unit: mm**2, rel_tol: 1.0e-6}
+        additional_area_needed: {value: 1555.233, unit: mm**2, rel_tol: 1.0e-6}
+        area_ratio: {value: 0.5904695, unit: "1", rel_tol: 1.0e-6}
+        shell_excess_area: {value: 1050.4, unit: mm**2, rel_tol: 1.0e-6}
+        nozzle_excess_area: {value: 1127.967, unit: mm**2, rel_tol: 1.0e-6}
+        effective_width: {value: 808, unit: mm, rel_tol: 1.0e-6}
+        outside_height: {value: 69.62758, unit: mm, rel_tol: 1.0e-6}
+        inside_height: {value: 0, unit: mm, abs_tol: 1.0e-9}
+  - id: V-4012-V2
+    title: The same nozzle with a 14 mm pad of 2800 mm2
+    kind: hand_calculation
+    source: >-
+      A = 404 x 9.4 + 2 x 9.4 x 10 x (1 - 1.0) = 3797.6 mm2. B = max(2 x 404, 404 + 2 x 14 + 2 x 12) = 808 mm;
+      sqrt(404 x 12) = 69.63 mm, so h1 = 69.63 mm and h2 = 0.00 mm. A1 = (808 - 404) x (12 - 9.4) - 2 x 10 x
+      (12 - 9.4) x (1 - 1.0) = 1050.4 mm2. A2 = 2 x 69.63 x (10 - 1.9) x 1.0 = 1128.0 mm2. Ae = 1050.4 +
+      1128.0 + 64 = 2242.4 mm2; shortfall A - Ae = 1555.2 mm2, covered by the pad area 2800 mm2. The pad
+      section inside the width B is, for example, (808 - 428 - 180) x 14 = 2800 mm2.
+    inputs:
+      shell_type: cylinder
+      loading: internal_pressure
+      shell_inside_diameter: {value: 2000, unit: mm}
+      opening_diameter: {value: 404, unit: mm}
+      shell_required_thickness: {value: 9.4, unit: mm}
+      shell_effective_thickness: {value: 12, unit: mm}
+      shell_nominal_thickness: {value: 14, unit: mm}
+      nozzle_nominal_thickness: {value: 12, unit: mm}
+      nozzle_effective_thickness: {value: 10, unit: mm}
+      nozzle_required_thickness: {value: 1.9, unit: mm}
+      outside_projection: {value: 200, unit: mm}
+      strength_ratio: {value: 1.0, unit: "1"}
+      weld_area: {value: 64, unit: mm**2}
+      added_area: {value: 2800, unit: mm**2}
+    expect:
+      no_warnings: true
+      results:
+        required_area: {value: 3797.6, unit: mm**2, rel_tol: 1.0e-6}
+        available_area: {value: 2242.367, unit: mm**2, rel_tol: 1.0e-6}
+        additional_area_needed: {value: 1555.233, unit: mm**2, rel_tol: 1.0e-6}
+        area_ratio: {value: 1.327777, unit: "1", rel_tol: 1.0e-6}
+        shell_excess_area: {value: 1050.4, unit: mm**2, rel_tol: 1.0e-6}
+        nozzle_excess_area: {value: 1127.967, unit: mm**2, rel_tol: 1.0e-6}
+        effective_width: {value: 808, unit: mm, rel_tol: 1.0e-6}
+        outside_height: {value: 69.62758, unit: mm, rel_tol: 1.0e-6}
+        inside_height: {value: 0, unit: mm, abs_tol: 1.0e-9}
+  - id: V-4012-V3
+    title: Nozzle through a head with an inside projection and a weaker nozzle material
+    kind: hand_calculation
+    source: >-
+      A = 208 x 7.6 + 2 x 7.6 x 8.5 x (1 - 0.85) = 1600.2 mm2. B = max(2 x 208, 208 + 2 x 12 + 2 x 10) = 416
+      mm; sqrt(208 x 10) = 45.61 mm, so h1 = 45.61 mm and h2 = 40.00 mm. A1 = (416 - 208) x (10 - 7.6) - 2 x
+      8.5 x (10 - 7.6) x (1 - 0.85) = 493.1 mm2. A2 = 2 x 45.61 x (8.5 - 1.1) x 0.85 + 2 x 40.00 x (8.5 - 1.5)
+      x 0.85 = 1049.7 mm2. Ae = 493.1 + 1049.7 + 64 = 1606.8 mm2, above A: no added reinforcement.
+    inputs:
+      shell_type: formed_head_or_sphere
+      loading: internal_pressure
+      shell_inside_diameter: {value: 1600, unit: mm}
+      opening_diameter: {value: 208, unit: mm}
+      shell_required_thickness: {value: 7.6, unit: mm}
+      shell_effective_thickness: {value: 10, unit: mm}
+      shell_nominal_thickness: {value: 12, unit: mm}
+      nozzle_nominal_thickness: {value: 10, unit: mm}
+      nozzle_effective_thickness: {value: 8.5, unit: mm}
+      nozzle_required_thickness: {value: 1.1, unit: mm}
+      outside_projection: {value: 150, unit: mm}
+      strength_ratio: {value: 0.85, unit: "1"}
+      inside_projection: {value: 40, unit: mm}
+      inside_allowance: {value: 1.5, unit: mm}
+      weld_area: {value: 64, unit: mm**2}
+    expect:
+      no_warnings: true
+      results:
+        required_area: {value: 1600.18, unit: mm**2, rel_tol: 1.0e-6}
+        available_area: {value: 1606.816, unit: mm**2, rel_tol: 1.0e-6}
+        additional_area_needed: {value: 0, unit: mm**2, abs_tol: 1.0e-9}
+        area_ratio: {value: 1.004147, unit: "1", rel_tol: 1.0e-6}
+        shell_excess_area: {value: 493.08, unit: mm**2, rel_tol: 1.0e-6}
+        nozzle_excess_area: {value: 1049.736, unit: mm**2, rel_tol: 1.0e-6}
+        effective_width: {value: 416, unit: mm, rel_tol: 1.0e-6}
+        outside_height: {value: 45.60702, unit: mm, rel_tol: 1.0e-6}
+        inside_height: {value: 40, unit: mm, rel_tol: 1.0e-6}
+  - id: V-4012-V4
+    title: Nozzle in a vacuum shell
+    kind: hand_calculation
+    source: >-
+      A = 156 x 8.2 + 2 x 8.2 x 6.5 x (1 - 1.0) = 1279.2 mm2, halved for external pressure: 639.6 mm2. B =
+      max(2 x 156, 156 + 2 x 12 + 2 x 8) = 312 mm; sqrt(156 x 8) = 35.33 mm, so h1 = 35.33 mm and h2 = 0.00
+      mm. A1 = (312 - 156) x (10 - 8.2) - 2 x 6.5 x (10 - 8.2) x (1 - 1.0) = 280.8 mm2. A2 = 2 x 35.33 x (6.5
+      - 0.4) x 1.0 = 431.0 mm2. Ae = 280.8 + 431.0 + 36 = 747.8 mm2, above A: no added reinforcement.
+    inputs:
+      shell_type: cylinder
+      loading: external_pressure
+      shell_inside_diameter: {value: 1200, unit: mm}
+      opening_diameter: {value: 156, unit: mm}
+      shell_required_thickness: {value: 8.2, unit: mm}
+      shell_effective_thickness: {value: 10, unit: mm}
+      shell_nominal_thickness: {value: 12, unit: mm}
+      nozzle_nominal_thickness: {value: 8, unit: mm}
+      nozzle_effective_thickness: {value: 6.5, unit: mm}
+      nozzle_required_thickness: {value: 0.4, unit: mm}
+      outside_projection: {value: 120, unit: mm}
+      strength_ratio: {value: 1.0, unit: "1"}
+      weld_area: {value: 36, unit: mm**2}
+    expect:
+      no_warnings: true
+      results:
+        required_area: {value: 639.6, unit: mm**2, rel_tol: 1.0e-6}
+        available_area: {value: 747.7899, unit: mm**2, rel_tol: 1.0e-6}
+        additional_area_needed: {value: 0, unit: mm**2, abs_tol: 1.0e-9}
+        area_ratio: {value: 1.169152, unit: "1", rel_tol: 1.0e-6}
+        shell_excess_area: {value: 280.8, unit: mm**2, rel_tol: 1.0e-6}
+        nozzle_excess_area: {value: 430.9899, unit: mm**2, rel_tol: 1.0e-6}
+        effective_width: {value: 312, unit: mm, rel_tol: 1.0e-6}
+        outside_height: {value: 35.32704, unit: mm, rel_tol: 1.0e-6}
+        inside_height: {value: 0, unit: mm, abs_tol: 1.0e-9}
+  - id: V-4012-B1
+    title: Opening at the limit of the method, half the diameter and 520 mm
+    kind: boundary
+    source: >-
+      Di = 1040 mm allows min(520, 520) = 520 mm. A = 520 x 6.0 + 2 x 6.0 x 10 x (1 - 1.0) = 3120.0 mm2. B =
+      max(2 x 520, 520 + 2 x 10 + 2 x 12) = 1040 mm; sqrt(520 x 12) = 78.99 mm, so h1 = 78.99 mm and h2 = 0.00
+      mm. A1 = (1040 - 520) x (8 - 6.0) - 2 x 10 x (8 - 6.0) x (1 - 1.0) = 1040.0 mm2. A2 = 2 x 78.99 x (10 -
+      3.0) x 1.0 = 1105.9 mm2. Ae = 1040.0 + 1105.9 + 0 = 2145.9 mm2; shortfall A - Ae = 974.1 mm2.
+    inputs:
+      shell_type: cylinder
+      loading: internal_pressure
+      shell_inside_diameter: {value: 1040, unit: mm}
+      opening_diameter: {value: 520, unit: mm}
+      shell_required_thickness: {value: 6.0, unit: mm}
+      shell_effective_thickness: {value: 8, unit: mm}
+      shell_nominal_thickness: {value: 10, unit: mm}
+      nozzle_nominal_thickness: {value: 12, unit: mm}
+      nozzle_effective_thickness: {value: 10, unit: mm}
+      nozzle_required_thickness: {value: 3.0, unit: mm}
+      outside_projection: {value: 150, unit: mm}
+      strength_ratio: {value: 1.0, unit: "1"}
+    expect:
+      warnings: [reinforcement_insufficient]
+      results:
+        required_area: {value: 3120, unit: mm**2, rel_tol: 1.0e-6}
+        available_area: {value: 2145.911, unit: mm**2, rel_tol: 1.0e-6}
+        additional_area_needed: {value: 974.0886, unit: mm**2, rel_tol: 1.0e-6}
+        area_ratio: {value: 0.6877921, unit: "1", rel_tol: 1.0e-6}
+        shell_excess_area: {value: 1040, unit: mm**2, rel_tol: 1.0e-6}
+        nozzle_excess_area: {value: 1105.911, unit: mm**2, rel_tol: 1.0e-6}
+        effective_width: {value: 1040, unit: mm, rel_tol: 1.0e-6}
+        outside_height: {value: 78.99367, unit: mm, rel_tol: 1.0e-6}
+        inside_height: {value: 0, unit: mm, abs_tol: 1.0e-9}
+  - id: V-4012-B2
+    title: Nozzle material much weaker than the shell
+    kind: boundary
+    source: >-
+      A = 204 x 9.4 + 2 x 9.4 x 6.5 x (1 - 0.7) = 1954.3 mm2. B = max(2 x 204, 204 + 2 x 14 + 2 x 8) = 408 mm;
+      sqrt(204 x 8) = 40.40 mm, so h1 = 40.40 mm and h2 = 0.00 mm. A1 = (408 - 204) x (12 - 9.4) - 2 x 6.5 x
+      (12 - 9.4) x (1 - 0.7) = 520.3 mm2. A2 = 2 x 40.40 x (6.5 - 0.9) x 0.7 = 316.7 mm2. Ae = 520.3 + 316.7 +
+      0 = 837.0 mm2; shortfall A - Ae = 1117.3 mm2. fr = 0.7 is below the 0.8 the standard asks for, so the
+      result carries a note.
+    inputs:
+      shell_type: cylinder
+      loading: internal_pressure
+      shell_inside_diameter: {value: 2000, unit: mm}
+      opening_diameter: {value: 204, unit: mm}
+      shell_required_thickness: {value: 9.4, unit: mm}
+      shell_effective_thickness: {value: 12, unit: mm}
+      shell_nominal_thickness: {value: 14, unit: mm}
+      nozzle_nominal_thickness: {value: 8, unit: mm}
+      nozzle_effective_thickness: {value: 6.5, unit: mm}
+      nozzle_required_thickness: {value: 0.9, unit: mm}
+      outside_projection: {value: 150, unit: mm}
+      strength_ratio: {value: 0.7, unit: "1"}
+    expect:
+      warnings: [reinforcement_insufficient, strength_ratio_below_range]
+      results:
+        required_area: {value: 1954.26, unit: mm**2, rel_tol: 1.0e-6}
+        available_area: {value: 836.9805, unit: mm**2, rel_tol: 1.0e-6}
+        additional_area_needed: {value: 1117.28, unit: mm**2, rel_tol: 1.0e-6}
+        area_ratio: {value: 0.4282851, unit: "1", rel_tol: 1.0e-6}
+        shell_excess_area: {value: 520.26, unit: mm**2, rel_tol: 1.0e-6}
+        nozzle_excess_area: {value: 316.7205, unit: mm**2, rel_tol: 1.0e-6}
+        effective_width: {value: 408, unit: mm, rel_tol: 1.0e-6}
+        outside_height: {value: 40.39802, unit: mm, rel_tol: 1.0e-6}
+        inside_height: {value: 0, unit: mm, abs_tol: 1.0e-9}
+  - id: V-4012-R1
+    title: Opening of 700 mm in a 2 m cylinder
+    kind: reject
+    source: >-
+      Above 1500 mm diameter the method covers openings up to Di/3 = 666.7 mm.
+    inputs:
+      shell_type: cylinder
+      loading: internal_pressure
+      shell_inside_diameter: {value: 2000, unit: mm}
+      opening_diameter: {value: 700, unit: mm}
+      shell_required_thickness: {value: 9.4, unit: mm}
+      shell_effective_thickness: {value: 12, unit: mm}
+      shell_nominal_thickness: {value: 14, unit: mm}
+      nozzle_nominal_thickness: {value: 12, unit: mm}
+      nozzle_effective_thickness: {value: 10, unit: mm}
+      nozzle_required_thickness: {value: 3, unit: mm}
+      outside_projection: {value: 200, unit: mm}
+      strength_ratio: {value: 1.0, unit: "1"}
+    expect_error: out_of_scope
+  - id: V-4012-R2
+    title: Effective thickness above nominal
+    kind: reject
+    source: >-
+      An effective thickness cannot exceed the nominal thickness.
+    inputs:
+      shell_type: cylinder
+      loading: internal_pressure
+      shell_inside_diameter: {value: 2000, unit: mm}
+      opening_diameter: {value: 404, unit: mm}
+      shell_required_thickness: {value: 9.4, unit: mm}
+      shell_effective_thickness: {value: 15, unit: mm}
+      shell_nominal_thickness: {value: 14, unit: mm}
+      nozzle_nominal_thickness: {value: 12, unit: mm}
+      nozzle_effective_thickness: {value: 10, unit: mm}
+      nozzle_required_thickness: {value: 1.9, unit: mm}
+      outside_projection: {value: 200, unit: mm}
+      strength_ratio: {value: 1.0, unit: "1"}
+    expect_error: out_of_scope

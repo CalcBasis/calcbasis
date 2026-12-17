@@ -622,6 +622,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-4001": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 230},
+        {"version": "1.0.1", "date": "2026-12-17", "kind": "verification", "summary": "The GB/T 150.3 rule was checked against clause 8.1.4 of the 2024 edition; the source note and clause number were updated. Results are unchanged.", "pr": 246},
     ],
     "mechanical/V-4002": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 238},
@@ -631,6 +632,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-4006": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 229},
+    ],
+    "mechanical/V-4012": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 246},
     ],
     "mechanical/V-6002": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 220},
