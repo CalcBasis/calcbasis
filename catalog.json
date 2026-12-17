@@ -149,7 +149,7 @@
     }
   },
   "counts": {
-    "available": 499,
+    "available": 500,
     "hosted": 46,
     "planned": 0
   },
@@ -77383,7 +77383,7 @@
       "group": "vessel-basics",
       "slug": "v-1001-design-pressure-basis",
       "guidance": "Use this at the start of a vessel design to GB/T 150 to turn the highest working pressure into a safety valve set pressure and a design pressure, or to get the external design pressure of a vacuum vessel with or without a vacuum relief valve.",
-      "updated": "2026-12-17T16:51:19+00:00",
+      "updated": "2026-12-17T16:57:01+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -78120,7 +78120,7 @@
       "group": "vessel-basics",
       "slug": "v-1005-weld-joint-efficiency",
       "guidance": "Use this to pick the joint efficiency that goes into the shell and head thickness formulas: choose the code, the joint type and how much of the weld is examined, and it returns E (or the coefficient the code calls φ or z).",
-      "updated": "2026-12-17T16:51:19+00:00",
+      "updated": "2026-12-17T16:57:01+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -95130,7 +95130,7 @@
       "group": "vessel-supports",
       "slug": "v-6301-asce-velocity-pressure",
       "guidance": "Use this for the wind velocity pressure on a vessel, tower or stack designed to ASCE 7-16: give the basic wind speed, exposure category and height, and it returns the exposure coefficient and the velocity pressure to which gust and force coefficients are then applied.",
-      "updated": "2026-12-17T16:51:19+00:00",
+      "updated": "2026-12-17T16:57:01+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -104936,6 +104936,142 @@
         }
       ],
       "featured_case": "V-9008-V1"
+    },
+    {
+      "id": "mechanical/V-9009",
+      "name": "Typical fouling resistances of common fluids",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Typical fouling resistance and fouling coefficient of a fluid for heat exchanger design, as the range given in Coulson and Richardson for nineteen common fluids.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "fluid",
+          "description": "Fluid.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "river_water",
+            "sea_water",
+            "cooling_tower_water",
+            "towns_water_soft",
+            "towns_water_hard",
+            "steam_condensate",
+            "steam_oil_free",
+            "steam_oil_traces",
+            "refrigerated_brine",
+            "air_industrial_gases",
+            "flue_gases",
+            "organic_vapours",
+            "organic_liquids",
+            "light_hydrocarbons",
+            "heavy_hydrocarbons",
+            "boiling_organics",
+            "condensing_organics",
+            "heat_transfer_fluids",
+            "aqueous_salt_solutions"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "fouling_resistance",
+          "description": "Fouling resistance at the dirty end of the typical range (the value to design with).",
+          "unit": "m**2*K/W",
+          "symbol": "R_f",
+          "symbol_latex": "R_f"
+        },
+        {
+          "name": "fouling_resistance_clean",
+          "description": "Fouling resistance at the clean end of the range.",
+          "unit": "m**2*K/W",
+          "symbol": "R_f,min",
+          "symbol_latex": "R_{f,min}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "fouling_coefficient",
+          "description": "Fouling coefficient at the dirty end of the range.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h_f",
+          "symbol_latex": "h_f"
+        },
+        {
+          "name": "fouling_coefficient_clean",
+          "description": "Fouling coefficient at the clean end of the range.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h_f,max",
+          "symbol_latex": "h_{f,max}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "R_f = 1/h_f",
+          "latex": "R_f = \\frac{1}{h_f}"
+        }
+      ],
+      "assumptions": [
+        "The fluid and service are ordinary; the table gives typical values for preliminary design."
+      ],
+      "limitations": [
+        "Fouling depends on velocity, temperature, water treatment and time; plant experience or the client's specification takes precedence.",
+        "This is not the TEMA table of fouling resistances."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Coulson and Richardson's Chemical Engineering, Volume 6 (Sinnott), chapter 12, table of typical fouling factors (coefficients)",
+          "license_status": "method_cited",
+          "note": "Typical fouling coefficients in W/(m²·K) for nineteen fluids, restated in this project's own table. The book was not read: the values were taken from the reproduction of the table in a public NPTEL course (Process Design of Heat Exchangers, module 1, lecture 2), which gives both the coefficient and the resistance; the two columns were checked against each other as reciprocals, and the one entry that does not match (oil-free steam, printed as 0.0025) is taken from the coefficient, 1/4000 = 0.00025 m²·K/W. These are typical ranges, not the TEMA RGP-T-2.4 table, which was not found in a readable public source."
+        }
+      ],
+      "related": [
+        "mechanical/V-9008",
+        "mechanical/V-9011",
+        "mechanical/V-9013",
+        "mechanical/V-9001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-9009.yaml"
+      },
+      "name_zh": "污垢热阻数据（常见流体典型值）",
+      "keywords": [
+        "fouling factor",
+        "fouling resistance",
+        "dirt factor",
+        "cooling water fouling",
+        "typical fouling coefficients",
+        "污垢热阻",
+        "污垢系数",
+        "结垢热阻",
+        "冷却水污垢"
+      ],
+      "group": "exchanger-thermal",
+      "slug": "v-9009-fouling-resistance-data",
+      "guidance": "Use this when you need a fouling resistance for the overall heat transfer coefficient and have no plant data or client specification: pick the fluid and take the typical range from Coulson and Richardson, designing with the dirty end.",
+      "updated": "2026-12-17T16:59:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-9009-V1"
     },
     {
       "id": "mechanical/V-9011",

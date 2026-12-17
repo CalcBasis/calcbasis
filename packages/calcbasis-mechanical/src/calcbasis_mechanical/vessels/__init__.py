@@ -117,6 +117,7 @@ from . import (  # noqa: F401
     v9006_effectiveness_ntu,
     v9007_tema_shell_effectiveness,
     v9008_overall_coefficient,
+    v9009_fouling_resistance_data,
     v9011_area_margin,
     v9012_wall_temperature,
     v9013_preliminary_sizing,

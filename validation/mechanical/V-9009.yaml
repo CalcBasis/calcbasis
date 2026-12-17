@@ -1,0 +1,82 @@
+calculation: mechanical/V-9009
+cases:
+  - id: V-9009-P1
+    title: Cooling tower water
+    kind: published
+    source: >-
+      NPTEL reproduction of the Coulson and Richardson table: cooling water (towers) 3000 to 6000 W/(m2 K),
+      0.0003 to 0.00017 m2 K/W.
+    inputs:
+      fluid: cooling_tower_water
+    expect:
+      no_warnings: true
+      results:
+        fouling_resistance: {value: 0.0003333333, unit: m**2*K/W, rel_tol: 1.0e-6}
+        fouling_resistance_clean: {value: 0.0001666667, unit: m**2*K/W, rel_tol: 1.0e-6}
+        fouling_coefficient: {value: 3000, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        fouling_coefficient_clean: {value: 6000, unit: W/(m**2*K), rel_tol: 1.0e-6}
+  - id: V-9009-P2
+    title: Sea water
+    kind: published
+    source: >-
+      Same table: sea water 1000 to 3000 W/(m2 K), 0.001 to 0.0003 m2 K/W.
+    inputs:
+      fluid: sea_water
+    expect:
+      no_warnings: true
+      results:
+        fouling_resistance: {value: 0.001, unit: m**2*K/W, rel_tol: 1.0e-6}
+        fouling_resistance_clean: {value: 0.0003333333, unit: m**2*K/W, rel_tol: 1.0e-6}
+        fouling_coefficient: {value: 1000, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        fouling_coefficient_clean: {value: 3000, unit: W/(m**2*K), rel_tol: 1.0e-6}
+  - id: V-9009-P3
+    title: Heavy hydrocarbons, single value
+    kind: published
+    source: >-
+      Same table: heavy hydrocarbons 2000 W/(m2 K), 0.0005 m2 K/W.
+    inputs:
+      fluid: heavy_hydrocarbons
+    expect:
+      no_warnings: true
+      results:
+        fouling_resistance: {value: 0.0005, unit: m**2*K/W, rel_tol: 1.0e-6}
+        fouling_resistance_clean: {value: 0.0005, unit: m**2*K/W, rel_tol: 1.0e-6}
+        fouling_coefficient: {value: 2000, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        fouling_coefficient_clean: {value: 2000, unit: W/(m**2*K), rel_tol: 1.0e-6}
+  - id: V-9009-V1
+    title: Oil-free steam from the coefficient
+    kind: hand_calculation
+    source: >-
+      1/4000 = 0.00025 and 1/10000 = 0.0001 m2 K/W; the reproduction prints 0.0025 for the first, which is not
+      the reciprocal of 4000.
+    inputs:
+      fluid: steam_oil_free
+    expect:
+      no_warnings: true
+      results:
+        fouling_resistance: {value: 0.00025, unit: m**2*K/W, rel_tol: 1.0e-6}
+        fouling_resistance_clean: {value: 0.0001, unit: m**2*K/W, rel_tol: 1.0e-6}
+        fouling_coefficient: {value: 4000, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        fouling_coefficient_clean: {value: 10000, unit: W/(m**2*K), rel_tol: 1.0e-6}
+  - id: V-9009-B1
+    title: Cleanest entry, river water upper coefficient
+    kind: boundary
+    source: >-
+      River water 3000 to 12000 W/(m2 K): 1/12000 = 0.0000833 m2 K/W at the clean end.
+    inputs:
+      fluid: river_water
+    expect:
+      no_warnings: true
+      results:
+        fouling_resistance: {value: 0.0003333333, unit: m**2*K/W, rel_tol: 1.0e-6}
+        fouling_resistance_clean: {value: 8.333333e-05, unit: m**2*K/W, rel_tol: 1.0e-6}
+        fouling_coefficient: {value: 3000, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        fouling_coefficient_clean: {value: 12000, unit: W/(m**2*K), rel_tol: 1.0e-6}
+  - id: V-9009-R1
+    title: Fluid not in the table
+    kind: reject
+    source: >-
+      Crude oil is not one of the nineteen fluids.
+    inputs:
+      fluid: crude_oil
+    expect_error: invalid_value
