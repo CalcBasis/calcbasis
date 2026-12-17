@@ -1,0 +1,103 @@
+calculation: mechanical/V-9404
+cases:
+  - id: V-9404-V1
+    title: Four rows of 16.4 mm tubes, state of the ht example
+    kind: hand_calculation
+    source: >-
+      Open fraction (31.3 - 16.4 - 2 x 4.1 x 1/3)/31.3 = 0.38871; a face velocity of 5.99862 m/s gives Vmax =
+      15.432 m/s and Re = 1.217 x 15.432 x 0.0164/1.8e-5 = 17 111. Surface ratio 4.5833. Kf = 4.567 x 17
+      111^-0.242 x 4.5833^0.504 x (31.3/16.4)^-0.376 x (27.1/16.4)^-0.546 = 0.5543, Ka = 1 + 0.38871^2 =
+      1.1511. Pressure drop (1.1511 + 4 x 0.5543) x 1.217 x 15.432^2/2 = 488.1 Pa. ht's documented
+      dP_ESDU_high_fin example gives 485.63 Pa for the same state with its slightly smaller area ratio 0.3658.
+    inputs:
+      root_diameter: {value: 16.4, unit: mm}
+      fin_height: {value: 4.1, unit: mm}
+      fin_thickness: {value: 1, unit: mm}
+      fin_pitch: {value: 3, unit: mm}
+      transverse_pitch: {value: 31.3, unit: mm}
+      longitudinal_pitch: {value: 27.1, unit: mm}
+      air_density: {value: 1.217, unit: kg/m**3}
+      air_viscosity: {value: 0.018, unit: mPa*s}
+      face_velocity: {value: 5.99862, unit: m/s}
+      tube_rows: 4
+    expect:
+      no_warnings: true
+      results:
+        pressure_drop: {value: 488.1311, unit: Pa, rel_tol: 1.0e-5}
+        maximum_velocity: {value: 15.43207, unit: m/s, rel_tol: 1.0e-5}
+        reynolds_number: {value: 17111.42, unit: "1", rel_tol: 1.0e-5}
+        row_loss_coefficient: {value: 0.5543338, unit: "1", rel_tol: 1.0e-5}
+        entry_exit_coefficient: {value: 1.151097, unit: "1", rel_tol: 1.0e-5}
+        area_ratio: {value: 4.583333, unit: "1", rel_tol: 1.0e-5}
+        contraction_ratio: {value: 0.3887114, unit: "1", rel_tol: 1.0e-5}
+  - id: V-9404-V2
+    title: Air cooler bundle, six rows at 3 m/s
+    kind: hand_calculation
+    source: >-
+      The bundle of V-9403 V1: Vmax = 6.169 m/s, Re = 9833, surface ratio 23.61. Kf = 4.567 x 9833^-0.242 x
+      23.61^0.504 x (60.33/25.4)^-0.376 x (52.07/25.4)^-0.546 = 1.186; Ka = 1 + 0.4863^2 = 1.2365; pressure
+      drop (1.2365 + 6 x 1.186) x 1.161 x 6.169^2/2 = 184.5 Pa.
+    inputs:
+      root_diameter: {value: 25.4, unit: mm}
+      fin_height: {value: 15.9, unit: mm}
+      fin_thickness: {value: 0.406, unit: mm}
+      fin_pitch: {value: 2.309, unit: mm}
+      transverse_pitch: {value: 60.33, unit: mm}
+      longitudinal_pitch: {value: 52.07, unit: mm}
+      air_density: {value: 1.161, unit: kg/m**3}
+      air_viscosity: {value: 0.0185, unit: mPa*s}
+      face_velocity: {value: 3, unit: m/s}
+      tube_rows: 6
+    expect:
+      no_warnings: true
+      results:
+        pressure_drop: {value: 184.4883, unit: Pa, rel_tol: 1.0e-6}
+        maximum_velocity: {value: 6.169029, unit: m/s, rel_tol: 1.0e-6}
+        reynolds_number: {value: 9833.566, unit: "1", rel_tol: 1.0e-6}
+        row_loss_coefficient: {value: 1.185734, unit: "1", rel_tol: 1.0e-6}
+        entry_exit_coefficient: {value: 1.236488, unit: "1", rel_tol: 1.0e-6}
+        area_ratio: {value: 23.61351, unit: "1", rel_tol: 1.0e-6}
+        contraction_ratio: {value: 0.4863002, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9404-B1
+    title: Low velocity, one row
+    kind: boundary
+    source: >-
+      1 m/s on the face gives Re about 3280, below 5000; the value is returned with a note.
+    inputs:
+      root_diameter: {value: 25.4, unit: mm}
+      fin_height: {value: 15.9, unit: mm}
+      fin_thickness: {value: 0.406, unit: mm}
+      fin_pitch: {value: 2.309, unit: mm}
+      transverse_pitch: {value: 60.33, unit: mm}
+      longitudinal_pitch: {value: 52.07, unit: mm}
+      air_density: {value: 1.161, unit: kg/m**3}
+      air_viscosity: {value: 0.0185, unit: mPa*s}
+      face_velocity: {value: 1, unit: m/s}
+      tube_rows: 1
+    expect:
+      warnings: [outside_correlation_range]
+      results:
+        pressure_drop: {value: 6.832201, unit: Pa, rel_tol: 1.0e-6}
+        maximum_velocity: {value: 2.056343, unit: m/s, rel_tol: 1.0e-6}
+        reynolds_number: {value: 3277.855, unit: "1", rel_tol: 1.0e-6}
+        row_loss_coefficient: {value: 1.546858, unit: "1", rel_tol: 1.0e-6}
+        entry_exit_coefficient: {value: 1.236488, unit: "1", rel_tol: 1.0e-6}
+        area_ratio: {value: 23.61351, unit: "1", rel_tol: 1.0e-6}
+        contraction_ratio: {value: 0.4863002, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9404-R1
+    title: No rows
+    kind: reject
+    source: >-
+      The number of rows must be at least 1.
+    inputs:
+      root_diameter: {value: 25.4, unit: mm}
+      fin_height: {value: 15.9, unit: mm}
+      fin_thickness: {value: 0.406, unit: mm}
+      fin_pitch: {value: 2.309, unit: mm}
+      transverse_pitch: {value: 60.33, unit: mm}
+      longitudinal_pitch: {value: 52.07, unit: mm}
+      air_density: {value: 1.161, unit: kg/m**3}
+      air_viscosity: {value: 0.0185, unit: mPa*s}
+      face_velocity: {value: 3, unit: m/s}
+      tube_rows: 0
+    expect_error: out_of_scope

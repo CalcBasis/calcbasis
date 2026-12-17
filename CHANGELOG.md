@@ -63,6 +63,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-2301` 1.0.0 · added · First release. ([#197](https://github.com/CalcBasis/calcbasis/pull/197))
 - `mechanical/V-2302` 1.0.0 · added · First release. ([#197](https://github.com/CalcBasis/calcbasis/pull/197))
 - `mechanical/V-2311` 1.0.0 · added · First release. ([#197](https://github.com/CalcBasis/calcbasis/pull/197))
+- `mechanical/V-2312` 1.0.0 · added · First release.
 - `mechanical/V-2601` 1.0.0 · added · First release. ([#214](https://github.com/CalcBasis/calcbasis/pull/214))
 - `mechanical/V-3013` 1.0.0 · added · First release. ([#214](https://github.com/CalcBasis/calcbasis/pull/214))
 - `mechanical/V-3201` 1.0.0 · added · First release. ([#205](https://github.com/CalcBasis/calcbasis/pull/205))
@@ -84,6 +85,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-8008` 1.0.0 · added · First release. ([#205](https://github.com/CalcBasis/calcbasis/pull/205))
 - `mechanical/V-8112` 1.0.0 · added · First release. ([#207](https://github.com/CalcBasis/calcbasis/pull/207))
 - `mechanical/V-8314` 1.0.0 · added · First release. ([#211](https://github.com/CalcBasis/calcbasis/pull/211))
+- `mechanical/V-8319` 1.0.0 · added · First release.
 - `mechanical/V-8401` 1.0.0 · added · First release. ([#211](https://github.com/CalcBasis/calcbasis/pull/211))
 - `mechanical/V-8504` 1.0.0 · added · First release. ([#205](https://github.com/CalcBasis/calcbasis/pull/205))
 - `mechanical/V-9001` 1.0.0 · added · First release. ([#201](https://github.com/CalcBasis/calcbasis/pull/201))
@@ -109,8 +111,11 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-9302` 1.0.0 · added · First release. ([#218](https://github.com/CalcBasis/calcbasis/pull/218))
 - `mechanical/V-9304` 1.0.0 · added · First release. ([#217](https://github.com/CalcBasis/calcbasis/pull/217))
 - `mechanical/V-9305` 1.0.0 · added · First release. ([#217](https://github.com/CalcBasis/calcbasis/pull/217))
+- `mechanical/V-9306` 1.0.0 · added · First release.
 - `mechanical/V-9310` 1.0.0 · added · First release. ([#216](https://github.com/CalcBasis/calcbasis/pull/216))
 - `mechanical/V-9402` 1.0.0 · added · First release. ([#203](https://github.com/CalcBasis/calcbasis/pull/203))
+- `mechanical/V-9403` 1.0.0 · added · First release.
+- `mechanical/V-9404` 1.0.0 · added · First release.
 - `mechanical/V-9501` 1.0.0 · added · First release. ([#218](https://github.com/CalcBasis/calcbasis/pull/218))
 - `mechanical/V-9502` 1.0.0 · added · First release. ([#218](https://github.com/CalcBasis/calcbasis/pull/218))
 - `mechanical/V-9601` 1.0.0 · added · First release. ([#207](https://github.com/CalcBasis/calcbasis/pull/207))

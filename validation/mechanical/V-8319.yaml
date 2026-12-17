@@ -1,0 +1,120 @@
+calculation: mechanical/V-8319
+cases:
+  - id: V-8319-V1
+    title: 610 mm shell, 300 tubes of 19.05 x 2.11 mm, 6 m
+    kind: hand_calculation
+    source: >-
+      Shell pi/4 x (0.61^2 - 0.59^2) x 6 x 7850 = 887.8 kg. Tubes 300 x pi/4 x (0.01905^2 - 0.01483^2) x 6 x
+      7850 = 1586.7 kg. Tube side 300 x pi/4 x 0.01483^2 x 6 = 0.3109 m3; shell side pi/4 x 0.59^2 x 6 - 300 x
+      pi/4 x 0.01905^2 x 6 = 1.6404 - 0.5130 = 1.1273 m3. With 900 kg of other parts: 3374.5 kg empty, 4812.7
+      kg full of water.
+    inputs:
+      shell_outside_diameter: {value: 610, unit: mm}
+      shell_thickness: {value: 10, unit: mm}
+      shell_length: {value: 6, unit: m}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      tube_count: 300
+      tube_length: {value: 6, unit: m}
+      shell_density: {value: 7850, unit: kg/m**3}
+      tube_density: {value: 7850, unit: kg/m**3}
+      other_parts_mass: {value: 900, unit: kg}
+    expect:
+      no_warnings: true
+      results:
+        empty_mass: {value: 3374.489, unit: kg, rel_tol: 1.0e-6}
+        flooded_mass: {value: 4812.747, unit: kg, rel_tol: 1.0e-6}
+        shell_mass: {value: 887.8141, unit: kg, rel_tol: 1.0e-6}
+        tube_mass: {value: 1586.675, unit: kg, rel_tol: 1.0e-6}
+        tube_side_volume: {value: 0.3109172, unit: m**3, rel_tol: 1.0e-6}
+        shell_side_volume: {value: 1.127341, unit: m**3, rel_tol: 1.0e-6}
+        heat_transfer_area: {value: 107.7252, unit: m**2, rel_tol: 1.0e-6}
+  - id: V-8319-V2
+    title: Titanium tubes, brine fill
+    kind: hand_calculation
+    source: >-
+      The same bundle in titanium (4510 kg/m3) weighs 1586.7 x 4510/7850 = 911.6 kg; filled with 1150 kg/m3
+      brine the contents are 1.4383 x 1150 = 1654 kg.
+    inputs:
+      shell_outside_diameter: {value: 610, unit: mm}
+      shell_thickness: {value: 10, unit: mm}
+      shell_length: {value: 6, unit: m}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      tube_count: 300
+      tube_length: {value: 6, unit: m}
+      shell_density: {value: 7850, unit: kg/m**3}
+      tube_density: {value: 4510, unit: kg/m**3}
+      other_parts_mass: {value: 900, unit: kg}
+      fill_density: {value: 1150, unit: kg/m**3}
+    expect:
+      no_warnings: true
+      results:
+        empty_mass: {value: 2699.394, unit: kg, rel_tol: 1.0e-6}
+        flooded_mass: {value: 4353.391, unit: kg, rel_tol: 1.0e-6}
+        shell_mass: {value: 887.8141, unit: kg, rel_tol: 1.0e-6}
+        tube_mass: {value: 911.58, unit: kg, rel_tol: 1.0e-6}
+        tube_side_volume: {value: 0.3109172, unit: m**3, rel_tol: 1.0e-6}
+        shell_side_volume: {value: 1.127341, unit: m**3, rel_tol: 1.0e-6}
+        heat_transfer_area: {value: 107.7252, unit: m**2, rel_tol: 1.0e-6}
+  - id: V-8319-B1
+    title: No allowance for other parts
+    kind: boundary
+    source: >-
+      With zero for the other parts only shell and tubes are counted, and a note says so.
+    inputs:
+      shell_outside_diameter: {value: 610, unit: mm}
+      shell_thickness: {value: 10, unit: mm}
+      shell_length: {value: 6, unit: m}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      tube_count: 300
+      tube_length: {value: 6, unit: m}
+      shell_density: {value: 7850, unit: kg/m**3}
+      tube_density: {value: 7850, unit: kg/m**3}
+      other_parts_mass: {value: 0, unit: kg}
+    expect:
+      warnings: [other_parts_not_included]
+      results:
+        empty_mass: {value: 2474.489, unit: kg, rel_tol: 1.0e-6}
+        flooded_mass: {value: 3912.747, unit: kg, rel_tol: 1.0e-6}
+        shell_mass: {value: 887.8141, unit: kg, rel_tol: 1.0e-6}
+        tube_mass: {value: 1586.675, unit: kg, rel_tol: 1.0e-6}
+        tube_side_volume: {value: 0.3109172, unit: m**3, rel_tol: 1.0e-6}
+        shell_side_volume: {value: 1.127341, unit: m**3, rel_tol: 1.0e-6}
+        heat_transfer_area: {value: 107.7252, unit: m**2, rel_tol: 1.0e-6}
+  - id: V-8319-R1
+    title: More tubes than fit
+    kind: reject
+    source: >-
+      900 tubes of 19.05 mm have a cross-section larger than 90.7 % of the shell bore, the densest packing of
+      circles.
+    inputs:
+      shell_outside_diameter: {value: 610, unit: mm}
+      shell_thickness: {value: 10, unit: mm}
+      shell_length: {value: 6, unit: m}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      tube_count: 900
+      tube_length: {value: 6, unit: m}
+      shell_density: {value: 7850, unit: kg/m**3}
+      tube_density: {value: 7850, unit: kg/m**3}
+      other_parts_mass: {value: 0, unit: kg}
+    expect_error: invalid_value
+  - id: V-8319-R2
+    title: Tube wall thicker than the radius
+    kind: reject
+    source: >-
+      A 10 mm wall on a 19.05 mm tube leaves no bore.
+    inputs:
+      shell_outside_diameter: {value: 610, unit: mm}
+      shell_thickness: {value: 10, unit: mm}
+      shell_length: {value: 6, unit: m}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 10, unit: mm}
+      tube_count: 300
+      tube_length: {value: 6, unit: m}
+      shell_density: {value: 7850, unit: kg/m**3}
+      tube_density: {value: 7850, unit: kg/m**3}
+      other_parts_mass: {value: 0, unit: kg}
+    expect_error: invalid_value
