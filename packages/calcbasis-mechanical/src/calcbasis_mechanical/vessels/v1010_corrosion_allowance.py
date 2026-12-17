@@ -7,14 +7,14 @@ from calcbasis import Calculation, Output, Param, Source, register
 CALC_ID = "mechanical/V-1010"
 
 DEFINITION = Source(
-    title="Definition of the corrosion allowance (rate times life); GB/T 150.1-2011, 4.3.6.2; ASME Section VIII "
+    title="Definition of the corrosion allowance (rate times life); GB/T 150.1-2024, 5.3.6.3; ASME Section VIII "
     "Division 1, UG-25",
     license_status="method_cited",
     note="Both codes leave the allowance to the designer: it is to cover the metal lost over the design life "
-    "on every surface in contact with the fluid or the weather. GB/T 150.1 4.3.6 (public 2011 copy) sets the "
+    "on every surface in contact with the fluid or the weather. GB/T 150.1 (4.3.6 in the public 2011 copy, 5.3.6 in the 2024 edition) sets the "
     "thickness addition as C = C1 + C2 with C2 the corrosion allowance fixed from the expected life and the "
-    "corrosion rate; its floor of 1 mm for carbon and low-alloy steel in compressed air, steam or water is "
-    "restated from memory. UG-25 was not read.",
+    "corrosion rate; its floor of 1 mm for carbon and low-alloy steel in compressed air, steam or water was "
+    "first restated from memory and was checked on 2026-12-17 against clause 5.3.6.3 c) of the 2024 edition. UG-25 was not read.",
 )
 
 
@@ -44,7 +44,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Corrosion allowance from corrosion rate and design life",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Metal to add to the required thickness so that a vessel still has it at the end of its design "
             "life: corrosion rate times life on the inside and, where it applies, the outside, with an optional "

@@ -7,13 +7,14 @@ from calcbasis import Calculation, Output, Param, Source, register
 CALC_ID = "mechanical/V-1308"
 
 GB150 = Source(
-    title="GB/T 150.1-2011 压力容器 第1部分：通用要求, 4.7 泄漏试验",
+    title="GB/T 150.1-2024 压力容器 第1部分：通用要求, 5.7 泄漏试验（2011 版 4.7）",
     license_status="method_cited",
     note="Clauses 4.7.1 to 4.7.5 were read in the public copy of the standard at law.resource.org: leak "
     "tests comprise the gas tightness test and ammonia, halogen and helium leak tests; vessels whose medium "
     "is of extreme or high toxicity, or which may not leak even slightly, are leak tested after passing the "
     "pressure test; the designer states the method and requirements; and the gas tightness test pressure "
-    "equals the design pressure. The 2024 edition was not read. HG/T 20584, named in some specifications "
+    "equals the design pressure. Checked on 2026-12-17 against clauses 5.7.1 to 5.7.5 of the 2024 edition, which "
+    "read the same; toxicity classes there follow GB/T 42594. HG/T 20584, named in some specifications "
     "for further detail, was not read and nothing from it is used.",
 )
 
@@ -36,7 +37,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Leak test requirement and gas tightness test pressure (GB/T 150.1)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Tells whether GB/T 150.1 requires a leak test after the pressure test, from the toxicity of the "
             "medium and whether slight leakage is tolerated, and gives the gas tightness test pressure, which "

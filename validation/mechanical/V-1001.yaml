@@ -4,8 +4,9 @@ cases:
     title: Working pressure 1.6 MPa, set factor 1.1
     kind: hand_calculation
     source: >-
-      p_z = 1.1 x 1.6 = 1.76 MPa, design pressure 1.76 MPa; tolerance max(0.03 x 1.76, 0.015) = 0.0528 MPa; at
-      10 % overpressure 1.936 MPa.
+      p_z = 1.1 x 1.6 = 1.76 MPa, design pressure 1.76 MPa; this meets the 10 % margin for working pressures
+      from 0.5 to below 10 MPa. Deviation 0.03 x 1.76 = 0.0528 MPa; at 10 % accumulation 1.936 MPa, at 21 % in
+      a fire 2.1296 MPa.
     inputs:
       case: safety_valve
       working_pressure: {value: 1.6, unit: MPa}
@@ -16,24 +17,25 @@ cases:
         design_pressure: {value: 1.76, unit: MPa, rel_tol: 1.0e-6}
         set_pressure: {value: 1.76, unit: MPa, rel_tol: 1.0e-6}
         set_tolerance: {value: 0.0528, unit: MPa, rel_tol: 1.0e-6}
+        accumulated_pressure_fire: {value: 2.1296, unit: MPa, rel_tol: 1.0e-6}
         accumulated_pressure: {value: 1.936, unit: MPa, rel_tol: 1.0e-6}
   - id: V-1001-V2
-    title: Low pressure, the absolute terms govern
+    title: Working pressure 0.3 MPa, lowest set pressure
     kind: hand_calculation
     source: >-
-      p_z = 1.05 x 0.1 = 0.105 MPa; tolerance max(0.00315, 0.015) = 0.015 MPa; overpressure max(0.0105, 0.02)
-      = 0.02 MPa gives 0.125 MPa.
+      Between 0.1 and 0.5 MPa the margin is at least 0.05 MPa: p_z = 0.3 + 0.05 = 0.35 MPa, deviation 0.015
+      MPa. Accumulation max(0.035, 0.02) = 0.035 MPa gives 0.385 MPa; in a fire 1.21 x 0.35 = 0.4235 MPa.
     inputs:
       case: safety_valve
-      working_pressure: {value: 0.1, unit: MPa}
-      set_factor: 1.05
+      working_pressure: {value: 0.3, unit: MPa}
     expect:
       no_warnings: true
       results:
-        design_pressure: {value: 0.105, unit: MPa, rel_tol: 1.0e-6}
-        set_pressure: {value: 0.105, unit: MPa, rel_tol: 1.0e-6}
+        design_pressure: {value: 0.35, unit: MPa, rel_tol: 1.0e-6}
+        set_pressure: {value: 0.35, unit: MPa, rel_tol: 1.0e-6}
         set_tolerance: {value: 0.015, unit: MPa, rel_tol: 1.0e-6}
-        accumulated_pressure: {value: 0.125, unit: MPa, rel_tol: 1.0e-6}
+        accumulated_pressure_fire: {value: 0.4235, unit: MPa, rel_tol: 1.0e-6}
+        accumulated_pressure: {value: 0.385, unit: MPa, rel_tol: 1.0e-6}
   - id: V-1001-V3
     title: Vacuum vessel with a vacuum relief valve
     kind: hand_calculation
@@ -57,6 +59,40 @@ cases:
       no_warnings: true
       results:
         design_pressure: {value: 0.1, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1001-V5
+    title: Working pressure 4 MPa, lowest set pressure
+    kind: hand_calculation
+    source: >-
+      From 0.5 to below 10 MPa the margin is at least 10 %: p_z = 1.10 x 4 = 4.4 MPa, deviation 0.03 x 4.4 =
+      0.132 MPa; 4.84 MPa at 10 % accumulation and 5.324 MPa in a fire.
+    inputs:
+      case: safety_valve
+      working_pressure: {value: 4, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        design_pressure: {value: 4.4, unit: MPa, rel_tol: 1.0e-6}
+        set_pressure: {value: 4.4, unit: MPa, rel_tol: 1.0e-6}
+        set_tolerance: {value: 0.132, unit: MPa, rel_tol: 1.0e-6}
+        accumulated_pressure_fire: {value: 5.324, unit: MPa, rel_tol: 1.0e-6}
+        accumulated_pressure: {value: 4.84, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1001-V6
+    title: Working pressure 16 MPa, lowest set pressure
+    kind: hand_calculation
+    source: >-
+      From 10 to below 35 MPa the margin is at least 7 %: p_z = 1.07 x 16 = 17.12 MPa, deviation 0.03 x 17.12
+      = 0.5136 MPa; 18.832 MPa at 10 % accumulation and 20.7152 MPa in a fire.
+    inputs:
+      case: safety_valve
+      working_pressure: {value: 16, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        design_pressure: {value: 17.12, unit: MPa, rel_tol: 1.0e-6}
+        set_pressure: {value: 17.12, unit: MPa, rel_tol: 1.0e-6}
+        set_tolerance: {value: 0.5136, unit: MPa, rel_tol: 1.0e-6}
+        accumulated_pressure_fire: {value: 20.7152, unit: MPa, rel_tol: 1.0e-6}
+        accumulated_pressure: {value: 18.832, unit: MPa, rel_tol: 1.0e-6}
   - id: V-1001-B1
     title: Relief set above 0.08 MPa difference
     kind: boundary
@@ -70,21 +106,57 @@ cases:
       results:
         design_pressure: {value: 0.1, unit: MPa, rel_tol: 1.0e-6}
   - id: V-1001-B2
-    title: Set factor above the usual range
+    title: Set factor 1.05, the 2011 practice, at 1 MPa
     kind: boundary
     source: >-
-      p_z = 1.2 x 1.0 = 1.2 MPa; the factor is outside the usual 1.05 to 1.1 and is flagged.
+      p_z = 1.05 x 1.0 = 1.05 MPa is below the 1.10 MPa that the 2024 edition asks for at this working
+      pressure, so the result carries a note. Deviation 0.03 x 1.05 = 0.0315 MPa.
     inputs:
       case: safety_valve
       working_pressure: {value: 1, unit: MPa}
-      set_factor: 1.2
+      set_factor: 1.05
     expect:
-      warnings: [outside_recommended_range]
+      warnings: [operating_margin_below_minimum]
       results:
-        design_pressure: {value: 1.2, unit: MPa, rel_tol: 1.0e-6}
-        set_pressure: {value: 1.2, unit: MPa, rel_tol: 1.0e-6}
-        set_tolerance: {value: 0.036, unit: MPa, rel_tol: 1.0e-6}
-        accumulated_pressure: {value: 1.32, unit: MPa, rel_tol: 1.0e-6}
+        design_pressure: {value: 1.05, unit: MPa, rel_tol: 1.0e-6}
+        set_pressure: {value: 1.05, unit: MPa, rel_tol: 1.0e-6}
+        set_tolerance: {value: 0.0315, unit: MPa, rel_tol: 1.0e-6}
+        accumulated_pressure_fire: {value: 1.2705, unit: MPa, rel_tol: 1.0e-6}
+        accumulated_pressure: {value: 1.155, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1001-B3
+    title: Working pressure exactly 0.5 MPa
+    kind: boundary
+    source: >-
+      0.5 MPa belongs to the 10 % range: p_z = 0.55 MPa (the 0.05 MPa rule would give the same), deviation
+      0.03 x 0.55 = 0.0165 MPa.
+    inputs:
+      case: safety_valve
+      working_pressure: {value: 0.5, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        design_pressure: {value: 0.55, unit: MPa, rel_tol: 1.0e-6}
+        set_pressure: {value: 0.55, unit: MPa, rel_tol: 1.0e-6}
+        set_tolerance: {value: 0.0165, unit: MPa, rel_tol: 1.0e-6}
+        accumulated_pressure_fire: {value: 0.6655, unit: MPa, rel_tol: 1.0e-6}
+        accumulated_pressure: {value: 0.605, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1001-B4
+    title: Working pressure 0.05 MPa with a chosen factor
+    kind: boundary
+    source: >-
+      Below 0.1 MPa annex B gives no margin or deviation; with the factor given p_z = 1.5 x 0.05 = 0.075 MPa
+      and the accumulation is 0.02 MPa, the larger of 10 % and 20 kPa.
+    inputs:
+      case: safety_valve
+      working_pressure: {value: 0.05, unit: MPa}
+      set_factor: 1.5
+    expect:
+      warnings: [outside_annex_b_tiers]
+      results:
+        design_pressure: {value: 0.075, unit: MPa, rel_tol: 1.0e-6}
+        set_pressure: {value: 0.075, unit: MPa, rel_tol: 1.0e-6}
+        accumulated_pressure_fire: {value: 0.09075, unit: MPa, rel_tol: 1.0e-6}
+        accumulated_pressure: {value: 0.095, unit: MPa, rel_tol: 1.0e-6}
   - id: V-1001-R1
     title: Safety valve case without the working pressure
     kind: reject
@@ -93,4 +165,13 @@ cases:
     inputs:
       case: safety_valve
       set_factor: 1.1
+    expect_error: missing_input
+  - id: V-1001-R2
+    title: Working pressure 0.05 MPa without a factor
+    kind: reject
+    source: >-
+      Annex B gives no margin below 0.1 MPa, so the factor has to be given.
+    inputs:
+      case: safety_valve
+      working_pressure: {value: 0.05, unit: MPa}
     expect_error: missing_input

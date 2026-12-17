@@ -16,11 +16,12 @@ UW12 = Source(
     "6 quoted in the notes come from the study guide only.",
 )
 GB150 = Source(
-    title="GB/T 150.1-2011 Pressure vessels, Part 1: General requirements, 4.5.2.2",
+    title="GB/T 150.1-2024 Pressure vessels, Part 1: General requirements, 5.5.2.2 (4.5.2.2 in the 2011 edition)",
     license_status="method_cited",
     note="Double-sided butt joints and equivalent full-penetration butt joints: φ = 1.0 with full and 0.85 with "
     "partial non-destructive examination; single-sided butt joints with a backing strip along the whole root: "
-    "0.9 and 0.8. Read in the public copy at law.resource.org (2011 edition).",
+    "0.9 and 0.8. Read in the public copy at law.resource.org (2011 edition) and checked on 2026-12-17 against "
+    "clause 5.5.2.2 of the 2024 edition, which gives the same four values.",
 )
 PED = Source(
     title="Directive 2014/68/EU (Pressure Equipment Directive), Annex I, 7.2 (joint coefficients)",
@@ -85,10 +86,10 @@ register(
     Calculation(
         id=CALC_ID,
         name="Weld joint efficiency by joint type and examination (ASME VIII-1, GB/T 150.1, PED)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Joint efficiency E (joint coefficient φ or z) for a welded joint from the joint type and the extent "
-            "of examination, by ASME VIII-1 Table UW-12, GB/T 150.1 4.5.2 or Annex I of the Pressure Equipment "
+            "of examination, by ASME VIII-1 Table UW-12, GB/T 150.1 5.5.2 or Annex I of the Pressure Equipment "
             "Directive."
         ),
         keywords=(

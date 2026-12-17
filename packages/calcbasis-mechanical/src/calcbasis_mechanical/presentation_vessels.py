@@ -752,6 +752,10 @@ VESSEL_SYMBOLS = {
     "L_1": r"L_1",
     "L_2": r"L_2",
     "L_3": r"L_3",
+    "[σ]_cr^t": r"[\sigma]_{cr}^t",
+    "σ_acr·ρ/n_ab": r"\sigma_{acr}\rho/n_{ab}",
+    "σ_acr": r"\sigma_{acr}",
+    "p_max,fire": r"p_{max,fire}",
 }
 
 _PMAX = r"t = t_n - c"
@@ -766,9 +770,10 @@ VESSELS = {
             "vacuum vessel with or without a vacuum relief valve."
         ),
         "formulas_latex": [
-            r"p_z = k\,p_w,\qquad p \ge p_z",
-            r"\Delta p_z = \max(0.03\,p_z,\ 0.015\ \text{MPa}),\qquad p_{max} = p + \max(0.1\,p,\ 0.02\ "
-            r"\text{MPa})",
+            r"p_z = k\,p_w\ \text{or the lowest value}\ p_w + 0.05\ \text{MPa},\ 1.10\,p_w,\ 1.07\,p_w\ "
+            r"\text{(by range of}\ p_w\text{)},\qquad p \ge p_z",
+            r"\Delta p_z = 0.015\ \text{MPa}\ (p_w < 0.5\ \text{MPa}),\ 0.03\,p_z\ \text{(above)};\qquad "
+            r"p_{max} = p + \max(0.1\,p,\ 0.02\ \text{MPa}),\ 1.21\,p\ \text{(fire)}",
             r"p = \min(1.25\,\Delta p,\ 0.1\ \text{MPa})\ \text{(vacuum, with relief)},\qquad p = 0.1\ "
             r"\text{MPa}\ \text{(without)}",
         ],
@@ -1951,6 +1956,26 @@ VESSELS = {
             r"A = \frac{0.125}{R_o/t}",
             r"B = \frac{A\,E}{2}\quad \text{(elastic range; otherwise from the chart)}",
             r"S_c = \min(S,\ B)",
+        ],
+    },
+    "mechanical/V-3304": {
+        "group": "vessel-external-pressure",
+        "slug": "v-3304-gb-axial-compression-allowable",
+        "guidance": (
+            "Use this for the axial compression check of a GB/T 150 cylinder, such as a tower shell or skirt "
+            "under weight, wind and earthquake: it gives the allowable compressive stress from the shell "
+            "geometry, the modulus and the yield strength at temperature."
+        ),
+        "formulas_latex": [
+            r"\sigma_{cr} = \dfrac{E^t\,\delta_e}{R_o\sqrt{3(1-\nu^2)}},\quad \beta = "
+            r"\dfrac{R_{eL}^t}{\sigma_{cr}},\quad \omega = \dfrac{L}{\sqrt{R_o\delta_e}}",
+            r"\sigma_{acr} = R_{eL}^t\ (\beta \le 0.2);\quad \sigma_{cr}(-0.020 + 1.124\beta - 0.254\beta^2)\ "
+            r"(0.2 < \beta \le 1.2);\quad \sigma_{cr}\left(1.012 + 2.226\,e^{-\omega/2.220}\right)\ (\beta > "
+            r"1.2)",
+            r"\rho = 0.9\ (\omega \le \omega_P);\quad \rho(\omega_E)\dfrac{\omega - \omega_P}{\omega_E - "
+            r"\omega_P} + 0.9\,\dfrac{\omega_E - \omega}{\omega_E - \omega_P}\ (\omega_P < \omega \le "
+            r"\omega_E);\quad 0.207 + 0.602\,e^{-0.067\omega}\ (\omega > \omega_E)",
+            r"[\sigma]_{cr}^t = \dfrac{\sigma_{acr}\,\rho}{2.0} \le [\sigma]^t",
         ],
     },
     "mechanical/V-3305": {

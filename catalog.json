@@ -149,7 +149,7 @@
     }
   },
   "counts": {
-    "available": 527,
+    "available": 528,
     "hosted": 46,
     "planned": 0
   },
@@ -77227,7 +77227,7 @@
     {
       "id": "mechanical/V-1001",
       "name": "Design pressure from working pressure and relief device (GB/T 150.1)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "Safety valve set pressure and the lowest design pressure for a given working pressure, with the set tolerance and the pressure reached at the allowed overpressure, or the external design pressure of a vacuum vessel with and without a vacuum relief device, by GB/T 150.1.",
@@ -77260,7 +77260,7 @@
         },
         {
           "name": "set_factor",
-          "description": "Set pressure over working pressure (safety valve case); GB/T 150.1 gives 1.05 to 1.1 as usual.",
+          "description": "Set pressure over working pressure (safety valve case). Leave out to use the lowest set pressure of annex B.4.8.",
           "kind": "quantity",
           "required": false,
           "symbol": "k",
@@ -77268,10 +77268,7 @@
           "range": {
             "hard_min": 1.0,
             "hard_min_exclusive": false,
-            "soft_min": 1.05,
-            "soft_max": 1.1,
-            "unit": "1",
-            "reason": "GB/T 150.1 B.4.7 gives 1.05 to 1.1 as the usual range"
+            "unit": "1"
           },
           "symbol_latex": "k"
         },
@@ -77313,6 +77310,13 @@
           "symbol_latex": "\\Delta p_z"
         },
         {
+          "name": "accumulated_pressure_fire",
+          "description": "Pressure at the 21 % accumulation allowed in a fire, for the same design pressure.",
+          "unit": "MPa",
+          "symbol": "p_max,fire",
+          "symbol_latex": "p_{max,fire}"
+        },
+        {
           "name": "accumulated_pressure",
           "description": "Pressure at the allowed overpressure with a single relief device, for a design pressure equal to the set pressure.",
           "unit": "MPa",
@@ -77323,12 +77327,12 @@
       "intermediates": [],
       "formulas": [
         {
-          "text": "p_z = k·p_w, p ≥ p_z",
-          "latex": "p_z = k\\,p_w,\\qquad p \\ge p_z"
+          "text": "p_z = k·p_w, or the lowest value: p_w + 0.05 MPa (0.1 ≤ p_w < 0.5 MPa), 1.10·p_w (0.5 ≤ p_w < 10 MPa), 1.07·p_w (10 ≤ p_w < 35 MPa); p ≥ p_z",
+          "latex": "p_z = k\\,p_w\\ \\text{or the lowest value}\\ p_w + 0.05\\ \\text{MPa},\\ 1.10\\,p_w,\\ 1.07\\,p_w\\ \\text{(by range of}\\ p_w\\text{)},\\qquad p \\ge p_z"
         },
         {
-          "text": "Δp_z = max(0.03·p_z, 0.015 MPa); p_max = p + max(0.1·p, 0.02 MPa)",
-          "latex": "\\Delta p_z = \\max(0.03\\,p_z,\\ 0.015\\ \\text{MPa}),\\qquad p_{max} = p + \\max(0.1\\,p,\\ 0.02\\ \\text{MPa})"
+          "text": "Δp_z = 0.015 MPa below 0.5 MPa working pressure, 0.03·p_z above; p_max = p + max(0.1·p, 0.02 MPa), 1.21·p in a fire",
+          "latex": "\\Delta p_z = 0.015\\ \\text{MPa}\\ (p_w < 0.5\\ \\text{MPa}),\\ 0.03\\,p_z\\ \\text{(above)};\\qquad p_{max} = p + \\max(0.1\\,p,\\ 0.02\\ \\text{MPa}),\\ 1.21\\,p\\ \\text{(fire)}"
         },
         {
           "text": "p = min(1.25·Δp, 0.1 MPa) for a vacuum vessel with a relief device, 0.1 MPa without",
@@ -77339,15 +77343,15 @@
         "The design pressure is taken equal to the set pressure, the lowest value the clause allows."
       ],
       "limitations": [
-        "Liquid static head, liquefied gases, rupture discs and multi-chamber vessels are not covered.",
+        "Liquid static head, liquefied gases, rupture discs, pilot-operated valves, several relief devices and multi-chamber vessels are not covered.",
         "The design temperature is not derived here."
       ],
       "applicability_checks": [],
       "sources": [
         {
-          "title": "GB/T 150.1-2011 Pressure vessels, Part 1: General requirements, 4.3.3 and Annex B (B.3.2.1, B.4.6, B.4.7)",
+          "title": "GB/T 150.1-2024 Pressure vessels, Part 1: General requirements, 5.3.3 and Annex B (B.3.3, B.4.8)",
           "license_status": "method_cited",
-          "note": "B.4.7: the set pressure of a safety valve is generally p_z = (1.05 to 1.1)·p_w and the design pressure is equal to or slightly above it, p ≥ p_z. B.4.6: the set pressure deviation is within ±3 % of the set pressure or ±0.015 MPa, whichever is larger. B.3.2.1: with a single relief device the overpressure is not more than 10 % of the design pressure or 20 kPa, whichever is larger. 4.3.3: a vacuum vessel is designed for external pressure, 1.25 times the largest pressure difference or 0.1 MPa, whichever is lower, with a safety control device such as a vacuum relief valve, and 0.1 MPa without one. Read in the public copy at law.resource.org (2011 edition; the 2024 edition was not read)."
+          "note": "Read on 2026-12-17 in the 2024 edition and restated here in our own words. B.4.8: with a conventional or balanced safety valve as the basic relief device the set pressure p_z leaves an operating margin above the working pressure p_w: at least 0.05 MPa for 0.1 MPa ≤ p_w < 0.5 MPa (set pressure deviation within ±0.015 MPa), at least 10 % of p_w for 0.5 MPa ≤ p_w < 10 MPa and at least 7 % of p_w for 10 MPa ≤ p_w < 35 MPa (deviation within ±3 %); toxic, explosive or very valuable contents may take a larger margin and a pilot-operated valve a smaller one; the design pressure is not below the set pressure, p ≥ p_z. B.3.3: with a single relief device the accumulated pressure may exceed the design pressure by 10 % or 20 kPa, whichever is larger, and by 21 % in a fire. 5.3.3: a vacuum vessel is designed for external pressure, 1.25 times the largest pressure difference or 0.1 MPa, whichever is lower, with a safety control device such as a vacuum relief valve, and 0.1 MPa without one. The 2011 edition (B.4.7, read in the public copy at law.resource.org) gave p_z = (1.05 to 1.1)·p_w and a deviation of ±3 % or ±0.015 MPa, whichever is larger; version 1.0.0 of this calculation followed it. The vacuum rule and the 10 %/20 kPa limit are the same in both editions."
         }
       ],
       "related": [
@@ -77357,14 +77361,14 @@
         "mechanical/V-3014"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 7,
+        "cases": 12,
         "by_kind": {
-          "boundary": 2,
-          "hand_calculation": 4,
-          "reject": 1
+          "boundary": 4,
+          "hand_calculation": 6,
+          "reject": 2
         },
         "file": "validation/mechanical/V-1001.yaml"
       },
@@ -77383,8 +77387,17 @@
       "group": "vessel-basics",
       "slug": "v-1001-design-pressure-basis",
       "guidance": "Use this at the start of a vessel design to GB/T 150 to turn the highest working pressure into a safety valve set pressure and a design pressure, or to get the external design pressure of a vacuum vessel with or without a vacuum relief valve.",
-      "updated": "2026-12-17T16:57:01+00:00",
+      "updated": "2026-12-17T20:44:55+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-17",
+          "kind": "change",
+          "summary": "Safety valve set pressure now follows GB/T 150.1-2024 annex B.4.8: a lowest set pressure by working pressure range (p_w + 0.05 MPa, 1.10·p_w or 1.07·p_w) replaces the 1.05 to 1.1 range of the 2011 edition; set_factor is optional; new output for the 21 % fire accumulation.",
+          "reason": "The 2024 edition, read on 2026-12-17, changed the rule; version 1.0.0 followed the 2011 edition.",
+          "effect_on_results": "With a given set_factor the set and design pressure are unchanged. The set pressure deviation is now 0.015 MPa for working pressures below 0.5 MPa and 3 % above, where it was the larger of the two. A set_factor below the new margin is flagged; the former warning for factors outside 1.05 to 1.1 is gone.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-17",
@@ -77563,7 +77576,7 @@
     {
       "id": "mechanical/V-1003",
       "name": "Design, nominal and effective thickness of a vessel component",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "From the required thickness of a strength formula to the plate to order and back: design thickness with corrosion allowance, minimum nominal thickness with plate undertolerance and forming allowance, rounding to an available plate, and the effective thickness left for the strength check.",
@@ -77721,15 +77734,15 @@
       "applicability_checks": [],
       "sources": [
         {
-          "title": "GB/T 150.1 Pressure vessels, Part 1: General requirements, clause 3 (thickness definitions) and 4.3.6 (thickness additions); ASME Section VIII Division 1, UG-16 and UG-25; EN 13445-3, 5.2",
+          "title": "GB/T 150.1 Pressure vessels, Part 1: General requirements, clause 3 (thickness definitions) and 5.3.6 (thickness additions; 4.3.6 in the 2011 edition); ASME Section VIII Division 1, UG-16 and UG-25; EN 13445-3, 5.2",
           "license_status": "method_cited",
           "url": "https://law.resource.org/pub/cn/ibr/gb.150.1.c.2011.pdf",
-          "note": "The chain of definitions is common to the vessel codes: required (calculation) thickness from the strength formula; design thickness = required thickness + corrosion allowance; nominal thickness = design thickness + plate undertolerance (+ forming allowance), rounded up to an available plate thickness; effective thickness = nominal thickness less corrosion allowance and undertolerance. Restated in own words. On 2026-12-17 the four definitions and C = C1 + C2 were checked against clauses 3.1.10 to 3.1.13 and 4.3.6 of GB 150.1-2011 in the public copy at law.resource.org; the 2024 edition and the ASME and EN clauses were not read. Taking the forming allowance off the effective thickness is this calculation's own, conservative, convention."
+          "note": "The chain of definitions is common to the vessel codes: required (calculation) thickness from the strength formula; design thickness = required thickness + corrosion allowance; nominal thickness = design thickness + plate undertolerance (+ forming allowance), rounded up to an available plate thickness; effective thickness = nominal thickness less corrosion allowance and undertolerance. Restated in own words. On 2026-12-17 the four definitions and C = C1 + C2 were checked against clauses 3.1.10 to 3.1.13 and 4.3.6 of GB 150.1-2011 in the public copy at law.resource.org, and against clauses 3.1.10 to 3.1.13 and 5.3.6.1 of GB/T 150.1-2024, which read the same; the ASME and EN clauses were not read. Taking the forming allowance off the effective thickness is this calculation's own, conservative, convention."
         }
       ],
       "related": [],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 5,
@@ -77760,8 +77773,15 @@
       "group": "vessel-basics",
       "slug": "v-1003-vessel-thickness-chain",
       "guidance": "Use this after a strength formula has given the required thickness, to find the plate to order, or to find what an existing plate leaves for the strength check. Give the corrosion allowance and the undertolerance of the plate standard; add a forming allowance for heads. Give a rounding step to pick the next plate thickness, or a nominal thickness to check.",
-      "updated": "2026-12-17T02:20:08+00:00",
+      "updated": "2026-12-17T20:44:55+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-17",
+          "kind": "verification",
+          "summary": "The thickness definitions and C = C1 + C2 were checked against GB/T 150.1-2024 (3.1.10 to 3.1.13, 5.3.6.1). Results are unchanged.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-17",
@@ -77781,10 +77801,10 @@
     {
       "id": "mechanical/V-1004",
       "name": "Minimum thickness of shells and heads (UG-16(b), GB/T 150.1)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
-      "summary": "Code minimum thickness of a shell or head after forming, exclusive of corrosion allowance, by ASME VIII-1 UG-16(b) or GB/T 150.1 clause 4.3.7, compared with the calculated thickness and with a chosen plate.",
+      "summary": "Code minimum thickness of a shell or head after forming, exclusive of corrosion allowance, by ASME VIII-1 UG-16(b) or GB/T 150.1 clause 5.3.6.4, compared with the calculated thickness and with a chosen plate.",
       "review_status": "community_verification",
       "inputs": [
         {
@@ -77945,9 +77965,9 @@
           "note": "After forming and whatever the formulas give, shells and heads are at least 1.5 mm (1/16 in) thick exclusive of corrosion allowance; 2.5 mm (3/32 in) for carbon and low-alloy steel in compressed air, steam or water service; 6 mm (1/4 in) for unfired steam boilers. The rule does not apply to the plates of plate exchangers, to the inner pipe of double-pipe exchangers or to exchanger tubes and pipes of NPS 6 and smaller. The code text was not read; the values are restated from memory, and the 1/16 in and 3/32 in values agree with the description in the Hexagon CodeCalc help page on UG-16(b)."
         },
         {
-          "title": "GB/T 150.1-2011 Pressure vessels, Part 1: General requirements, clause 4.3.7 (minimum thickness after forming)",
+          "title": "GB/T 150.1-2024 Pressure vessels, Part 1: General requirements, clause 5.3.6.4 (minimum thickness after forming; 4.3.7 in the 2011 edition)",
           "license_status": "method_cited",
-          "note": "Shells of carbon steel and low-alloy steel are at least 3 mm thick after forming, and shells of high-alloy steel generally at least 2 mm, both exclusive of corrosion allowance. Restated from memory of the 2011 edition; the 2024 edition was not read. EN 13445-3 is not covered."
+          "note": "Shells of carbon steel and low-alloy steel are at least 3 mm thick after forming, and shells of high-alloy steel generally at least 2 mm, both exclusive of corrosion allowance. First restated from memory of the 2011 edition; checked on 2026-12-17 against clause 5.3.6.4 of the 2024 edition, which reads the same. EN 13445-3 is not covered."
         }
       ],
       "related": [
@@ -77956,7 +77976,7 @@
         "mechanical/V-4006"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -77981,8 +78001,15 @@
       "group": "vessel-basics",
       "slug": "v-1004-minimum-shell-thickness",
       "guidance": "Use this when a low-pressure vessel calculates out very thin: it gives the code minimum thickness of shells and heads to ASME VIII-1 UG-16(b) or GB/T 150.1, adds corrosion allowance, and checks the plate you chose after tolerance and forming.",
-      "updated": "2026-12-17T12:40:44+00:00",
+      "updated": "2026-12-17T20:44:55+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-17",
+          "kind": "verification",
+          "summary": "The GB minimum thickness, written from memory before, was checked against GB/T 150.1-2024 clause 5.3.6.4 and agrees. Results are unchanged.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-17",
@@ -78002,10 +78029,10 @@
     {
       "id": "mechanical/V-1005",
       "name": "Weld joint efficiency by joint type and examination (ASME VIII-1, GB/T 150.1, PED)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
-      "summary": "Joint efficiency E (joint coefficient φ or z) for a welded joint from the joint type and the extent of examination, by ASME VIII-1 Table UW-12, GB/T 150.1 4.5.2 or Annex I of the Pressure Equipment Directive.",
+      "summary": "Joint efficiency E (joint coefficient φ or z) for a welded joint from the joint type and the extent of examination, by ASME VIII-1 Table UW-12, GB/T 150.1 5.5.2 or Annex I of the Pressure Equipment Directive.",
       "review_status": "community_verification",
       "inputs": [
         {
@@ -78077,9 +78104,9 @@
           "note": "Type 1 (double-welded butt or equivalent) 1.00 / 0.85 / 0.70 for full, spot and no radiography; type 2 (single-welded butt with backing strip) 0.90 / 0.80 / 0.65; types 3 to 6 without radiography only: 0.60, 0.55, 0.50 and 0.45. The code table was not read; the values were checked against two public summaries (Engineers Edge and an API 510 study guide), which agree. The thickness and category limits of types 3 to 6 quoted in the notes come from the study guide only."
         },
         {
-          "title": "GB/T 150.1-2011 Pressure vessels, Part 1: General requirements, 4.5.2.2",
+          "title": "GB/T 150.1-2024 Pressure vessels, Part 1: General requirements, 5.5.2.2 (4.5.2.2 in the 2011 edition)",
           "license_status": "method_cited",
-          "note": "Double-sided butt joints and equivalent full-penetration butt joints: φ = 1.0 with full and 0.85 with partial non-destructive examination; single-sided butt joints with a backing strip along the whole root: 0.9 and 0.8. Read in the public copy at law.resource.org (2011 edition)."
+          "note": "Double-sided butt joints and equivalent full-penetration butt joints: φ = 1.0 with full and 0.85 with partial non-destructive examination; single-sided butt joints with a backing strip along the whole root: 0.9 and 0.8. Read in the public copy at law.resource.org (2011 edition) and checked on 2026-12-17 against clause 5.5.2.2 of the 2024 edition, which gives the same four values."
         },
         {
           "title": "Directive 2014/68/EU (Pressure Equipment Directive), Annex I, 7.2 (joint coefficients)",
@@ -78094,7 +78121,7 @@
         "mechanical/V-1004"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 8,
@@ -78120,8 +78147,15 @@
       "group": "vessel-basics",
       "slug": "v-1005-weld-joint-efficiency",
       "guidance": "Use this to pick the joint efficiency that goes into the shell and head thickness formulas: choose the code, the joint type and how much of the weld is examined, and it returns E (or the coefficient the code calls φ or z).",
-      "updated": "2026-12-17T16:57:01+00:00",
+      "updated": "2026-12-17T20:44:55+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-17",
+          "kind": "verification",
+          "summary": "The GB joint efficiencies were checked against GB/T 150.1-2024 clause 5.5.2.2 and agree. Results are unchanged.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-17",
@@ -78328,7 +78362,7 @@
     {
       "id": "mechanical/V-1010",
       "name": "Corrosion allowance from corrosion rate and design life",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Metal to add to the required thickness so that a vessel still has it at the end of its design life: corrosion rate times life on the inside and, where it applies, the outside, with an optional minimum.",
@@ -78435,9 +78469,9 @@
       "applicability_checks": [],
       "sources": [
         {
-          "title": "Definition of the corrosion allowance (rate times life); GB/T 150.1-2011, 4.3.6.2; ASME Section VIII Division 1, UG-25",
+          "title": "Definition of the corrosion allowance (rate times life); GB/T 150.1-2024, 5.3.6.3; ASME Section VIII Division 1, UG-25",
           "license_status": "method_cited",
-          "note": "Both codes leave the allowance to the designer: it is to cover the metal lost over the design life on every surface in contact with the fluid or the weather. GB/T 150.1 4.3.6 (public 2011 copy) sets the thickness addition as C = C1 + C2 with C2 the corrosion allowance fixed from the expected life and the corrosion rate; its floor of 1 mm for carbon and low-alloy steel in compressed air, steam or water is restated from memory. UG-25 was not read."
+          "note": "Both codes leave the allowance to the designer: it is to cover the metal lost over the design life on every surface in contact with the fluid or the weather. GB/T 150.1 (4.3.6 in the public 2011 copy, 5.3.6 in the 2024 edition) sets the thickness addition as C = C1 + C2 with C2 the corrosion allowance fixed from the expected life and the corrosion rate; its floor of 1 mm for carbon and low-alloy steel in compressed air, steam or water was first restated from memory and was checked on 2026-12-17 against clause 5.3.6.3 c) of the 2024 edition. UG-25 was not read."
         }
       ],
       "related": [
@@ -78445,7 +78479,7 @@
         "mechanical/V-1314"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -78470,8 +78504,15 @@
       "group": "vessel-basics",
       "slug": "v-1010-corrosion-allowance-life",
       "guidance": "Use this at the start of a design to set the corrosion allowance: give the expected corrosion rate and the design life, and the rate on the outside if that surface corrodes too. A minimum from the code or the specification can be applied.",
-      "updated": "2026-12-17T10:57:33+00:00",
+      "updated": "2026-12-17T20:44:55+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-17",
+          "kind": "verification",
+          "summary": "The 1 mm floor for compressed air, steam and water, written from memory before, was checked against GB/T 150.1-2024 clause 5.3.6.3 and agrees. Results are unchanged.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-17",
@@ -82152,7 +82193,7 @@
     {
       "id": "mechanical/V-1111",
       "name": "Allowable stress from GB/T 150.1 safety factors",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Allowable stress to GB/T 150.1 Table 1 from the material strengths: tensile over 2.7 (3.0 for aluminium and copper), yield over 1.5 at room and design temperature, rupture strength over 1.5 and the creep limit, with the governing criterion named.",
@@ -82326,9 +82367,9 @@
       "applicability_checks": [],
       "sources": [
         {
-          "title": "GB/T 150.1-2011 Pressure vessels, Part 1: General requirements, clause 4.4 and Table 1 (basis of allowable stress for materials other than bolting)",
+          "title": "GB/T 150.1-2024 Pressure vessels, Part 1: General requirements, clause 5.4.1 and Table 1 (basis of allowable stress for materials other than bolting; clause 4.4 in the 2011 edition)",
           "license_status": "method_cited",
-          "note": "The allowable stress is the lowest of: R_m/2.7 (R_m/3.0 for aluminium, copper and their alloys); R_eL (or R_p0.2)/1.5; the yield or proof strength at design temperature over 1.5; and, for steels, titanium and nickel, the 100 000 h rupture strength R_D^t/1.5 and the 1 % in 100 000 h creep limit R_n^t/1.0. Note 1: for austenitic high-alloy steel below the creep range, where slight permanent deformation is acceptable, the allowable stress may be raised to 0.9·R_p0.2^t, not above R_p0.2/1.5; not for flanges and other parts where slight deformation causes leakage. Read from the public copy at law.resource.org (marked as the draft for approval); the cap in note 1 is garbled there and is given as remembered. Bolting (Table 2) and the 2024 edition are not covered."
+          "note": "The allowable stress is the lowest of: R_m/2.7 (R_m/3.0 for aluminium, copper and their alloys); R_eL (or R_p0.2)/1.5; the yield or proof strength at design temperature over 1.5; and, for steels, titanium and nickel, the 100 000 h rupture strength R_D^t/1.5 and the 1 % in 100 000 h creep limit R_n^t/1.0. Note 1: for austenitic high-alloy steel below the creep range, where slight permanent deformation is acceptable, the allowable stress may be raised to 0.9·R_p0.2^t, not above R_p0.2/1.5; not for flanges and other parts where slight deformation causes leakage. First read from the public copy of the 2011 edition at law.resource.org (marked as the draft for approval), where the cap in note 1 is garbled. Checked on 2026-12-17 against Table 1 of the 2024 edition: the factors are the same and the cap R_p0.2/1.5 is confirmed; the 2024 table lists zirconium with the factors of aluminium and copper, and lets R_p1.0 be used as the yield strength where GB/T 150.2 gives it. Bolting (Table 2) is not covered."
         }
       ],
       "related": [
@@ -82337,7 +82378,7 @@
         "mechanical/V-1004"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 8,
@@ -82362,8 +82403,15 @@
       "group": "vessel-basics",
       "slug": "v-1111-gb-allowable-stress",
       "guidance": "Use this to see how a GB/T 150 allowable stress is derived, or to estimate one for a material outside the tables: it applies tensile over 2.7, yield over 1.5 and the rupture and creep criteria of GB/T 150.1 Table 1, and names the one that governs.",
-      "updated": "2026-12-17T12:59:24+00:00",
+      "updated": "2026-12-17T20:44:55+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-17",
+          "kind": "verification",
+          "summary": "The safety factors and the cap of note 1 were checked against Table 1 of GB/T 150.1-2024 and agree. Results are unchanged.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-17",
@@ -82741,7 +82789,7 @@
       "group": "vessel-basics",
       "slug": "v-1208-gb-low-temperature-stress",
       "guidance": "Use this for a carbon or low-alloy steel part of a GB/T 150 vessel designed below −20 °C: it tells you whether the low-temperature low-stress condition applies and at which adjusted temperature the material is then chosen.",
-      "updated": "2026-12-17T20:36:53+00:00",
+      "updated": "2026-12-17T20:42:23+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -83426,10 +83474,10 @@
     {
       "id": "mechanical/V-1305",
       "name": "Pressure test of a vessel (GB/T 150.1): test pressure and stress check",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
-      "summary": "Minimum pressure test pressure of a vessel under internal pressure by GB/T 150.1 clause 4.6: 1.25·p·[σ]/[σ]t for a hydraulic test, 1.1·p·[σ]/[σ]t for a pneumatic or combined gas-liquid test, and the check of the membrane stress in the cylindrical shell at the test pressure against 0.9·φ·R_eL or 0.8·φ·R_eL.",
+      "summary": "Minimum pressure test pressure of a vessel under internal pressure by GB/T 150.1 clause 5.6: 1.25·p·[σ]/[σ]t for a hydraulic test, 1.1·p·[σ]/[σ]t for a pneumatic or combined gas-liquid test, and the check of the membrane stress in the cylindrical shell at the test pressure against 0.9·φ·R_eL or 0.8·φ·R_eL.",
       "review_status": "community_verification",
       "inputs": [
         {
@@ -83625,15 +83673,15 @@
       "limitations": [
         "The minimum pressure applies at the top of the vessel; for a vertical vessel tested lying down the liquid head of the upright position is added by the standard and is not added here.",
         "Test temperature, holding time, leak test and the conditions under which a pneumatic test is allowed are not covered.",
-        "Based on the 2011 edition; check the clause numbers and factors against GB/T 150.1-2024."
+        "Clause numbers quoted are those of the 2011 edition; the 2024 edition has the same rules in clause 5.6."
       ],
       "applicability_checks": [],
       "sources": [
         {
-          "title": "GB 150.1-2011 Pressure vessels, Part 1: General requirements, clause 4.6 (pressure test)",
+          "title": "GB/T 150.1-2024 Pressure vessels, Part 1: General requirements, clause 5.6 (pressure test; clause 4.6 of GB 150.1-2011)",
           "license_status": "method_cited",
           "url": "https://law.resource.org/pub/cn/ibr/gb.150.1.c.2011.pdf",
-          "note": "Clause 4.6.2.2: for a vessel under internal pressure the minimum test pressure is p_T = 1.25·p·[σ]/[σ]t for a hydraulic test (equation 5) and p_T = 1.1·p·[σ]/[σ]t for a pneumatic or a combined gas-liquid test (equation 6). The notes to the clause: where the nameplate gives a maximum allowable working pressure it replaces the design pressure p; where the main pressure parts are of different materials the smallest ratio [σ]/[σ]t is used; [σ]t is not taken lower than the allowable stress governed by tensile and yield strength. Clause 4.6.3: the stress in the parts is checked at the test pressure, and the general membrane stress is limited to 0.9·φ·R_eL in a hydraulic test and to 0.8·φ·R_eL in a pneumatic or combined test. These rules were read on 2026-12-17 in the public copy of the 2011 edition linked here. The clause gives no formula for the stress; the cylinder formula σ_T = p_T·(D_i + δ_e)/(2·δ_e) used here is the mean-diameter formula of the same standard, restated from general knowledge. GB/T 150.1-2024 has replaced the 2011 edition and was not read."
+          "note": "Clause 4.6.2.2: for a vessel under internal pressure the minimum test pressure is p_T = 1.25·p·[σ]/[σ]t for a hydraulic test (equation 5) and p_T = 1.1·p·[σ]/[σ]t for a pneumatic or a combined gas-liquid test (equation 6). The notes to the clause: where the nameplate gives a maximum allowable working pressure it replaces the design pressure p; where the main pressure parts are of different materials the smallest ratio [σ]/[σ]t is used; [σ]t is not taken lower than the allowable stress governed by tensile and yield strength. Clause 4.6.3: the stress in the parts is checked at the test pressure, and the general membrane stress is limited to 0.9·φ·R_eL in a hydraulic test and to 0.8·φ·R_eL in a pneumatic or combined test. These rules were read on 2026-12-17 in the public copy of the 2011 edition linked here. The clause gives no formula for the stress; the cylinder formula σ_T = p_T·(D_i + δ_e)/(2·δ_e) used here is the mean-diameter formula of the same standard, restated from general knowledge. On 2026-12-17 the same rules were checked against clause 5.6 of GB/T 150.1-2024: the test pressures are formulas (15) and (16) there with the same factors and notes, and clause 5.6.3 asks for the stress check, with the same 0.9 and 0.8 limits, where a test pressure above the minimum is used. Clause numbers in this note are those of the 2011 edition."
         }
       ],
       "related": [
@@ -83643,7 +83691,7 @@
         "mechanical/V-1003"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 6,
@@ -83673,8 +83721,15 @@
       "group": "vessel-basics",
       "slug": "v-1305-gb-pressure-test",
       "guidance": "Use this for the minimum hydraulic, pneumatic or combined test pressure of a vessel built to GB/T 150, and to check that the shell is not overstressed at that pressure. Give the design pressure and the allowable stresses of the governing material at test and design temperature. Add the shell diameter, effective thickness, yield strength and joint coefficient to get the stress check.",
-      "updated": "2026-12-17T05:05:26+00:00",
+      "updated": "2026-12-17T20:44:55+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-17",
+          "kind": "verification",
+          "summary": "The test pressure factors and stress limits were checked against GB/T 150.1-2024 clause 5.6 and agree. Results are unchanged.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-17",
@@ -83939,7 +83994,7 @@
     {
       "id": "mechanical/V-1308",
       "name": "Leak test requirement and gas tightness test pressure (GB/T 150.1)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Tells whether GB/T 150.1 requires a leak test after the pressure test, from the toxicity of the medium and whether slight leakage is tolerated, and gives the gas tightness test pressure, which equals the design pressure.",
@@ -84015,9 +84070,9 @@
       "applicability_checks": [],
       "sources": [
         {
-          "title": "GB/T 150.1-2011 压力容器 第1部分：通用要求, 4.7 泄漏试验",
+          "title": "GB/T 150.1-2024 压力容器 第1部分：通用要求, 5.7 泄漏试验（2011 版 4.7）",
           "license_status": "method_cited",
-          "note": "Clauses 4.7.1 to 4.7.5 were read in the public copy of the standard at law.resource.org: leak tests comprise the gas tightness test and ammonia, halogen and helium leak tests; vessels whose medium is of extreme or high toxicity, or which may not leak even slightly, are leak tested after passing the pressure test; the designer states the method and requirements; and the gas tightness test pressure equals the design pressure. The 2024 edition was not read. HG/T 20584, named in some specifications for further detail, was not read and nothing from it is used."
+          "note": "Clauses 4.7.1 to 4.7.5 were read in the public copy of the standard at law.resource.org: leak tests comprise the gas tightness test and ammonia, halogen and helium leak tests; vessels whose medium is of extreme or high toxicity, or which may not leak even slightly, are leak tested after passing the pressure test; the designer states the method and requirements; and the gas tightness test pressure equals the design pressure. Checked on 2026-12-17 against clauses 5.7.1 to 5.7.5 of the 2024 edition, which read the same; toxicity classes there follow GB/T 42594. HG/T 20584, named in some specifications for further detail, was not read and nothing from it is used."
         }
       ],
       "related": [
@@ -84026,7 +84081,7 @@
         "mechanical/V-1001"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 4,
@@ -84053,8 +84108,15 @@
       "group": "vessel-basics",
       "slug": "v-1308-leak-test-pressure",
       "guidance": "Use this when writing the test requirements of a GB/T 150 vessel: it tells whether the standard calls for a leak test after the pressure test and gives the gas tightness test pressure.",
-      "updated": "2026-12-17T18:08:19+00:00",
+      "updated": "2026-12-17T20:44:55+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-17",
+          "kind": "verification",
+          "summary": "The leak test rules were checked against GB/T 150.1-2024 clause 5.7 and agree. Results are unchanged.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-17",
@@ -96039,6 +96101,253 @@
       "featured_case": "V-3301-V1"
     },
     {
+      "id": "mechanical/V-3304",
+      "name": "Allowable axial compressive stress of a cylinder (GB/T 150.1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Gives the allowable axial compressive stress of a cylindrical shell by GB/T 150.1-2024 clause 5.4.5: elastic critical stress, plasticity and length classes, knock-down factor and a safety factor of 2, capped by the allowable tensile stress.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the cylinder (R_o is half of it).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "effective_thickness",
+          "description": "Effective thickness δ_e of the cylinder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_e"
+        },
+        {
+          "name": "length",
+          "description": "Length L of the cylinder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus E of the material at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E^t"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength R_eL of the material at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_eL^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{eL}^t"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable tensile stress [σ]t at design temperature, the upper limit of the result.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]^t"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio ν of the material.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "usual value for steel",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowable_compressive_stress",
+          "description": "Allowable axial compressive stress.",
+          "unit": "MPa",
+          "symbol": "[σ]_cr^t",
+          "symbol_latex": "[\\sigma]_{cr}^t"
+        },
+        {
+          "name": "buckling_allowable_stress",
+          "description": "σ_acr·ρ/2 before the cap at [σ]t.",
+          "unit": "MPa",
+          "symbol": "σ_acr·ρ/n_ab",
+          "symbol_latex": "\\sigma_{acr}\\rho/n_{ab}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "elastic_critical_stress",
+          "description": "Elastic critical stress σ_cr.",
+          "unit": "MPa",
+          "symbol": "σ_cr",
+          "symbol_latex": "\\sigma_{cr}"
+        },
+        {
+          "name": "plasticity_parameter",
+          "description": "β = R_eL/σ_cr.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "shape_parameter",
+          "description": "ω = L/√(R_o·δ_e).",
+          "unit": "1",
+          "symbol": "ω",
+          "symbol_latex": "ω"
+        },
+        {
+          "name": "ideal_critical_stress",
+          "description": "Critical stress σ_acr.",
+          "unit": "MPa",
+          "symbol": "σ_acr",
+          "symbol_latex": "\\sigma_{acr}"
+        },
+        {
+          "name": "knock_down_factor",
+          "description": "Knock-down factor ρ.",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "σ_cr = E·δ_e/(R_o·√(3(1 − ν²))); β = R_eL/σ_cr; ω = L/√(R_o·δ_e)",
+          "latex": "\\sigma_{cr} = \\dfrac{E^t\\,\\delta_e}{R_o\\sqrt{3(1-\\nu^2)}},\\quad \\beta = \\dfrac{R_{eL}^t}{\\sigma_{cr}},\\quad \\omega = \\dfrac{L}{\\sqrt{R_o\\delta_e}}"
+        },
+        {
+          "text": "σ_acr = R_eL (β ≤ 0.2); σ_cr(−0.020 + 1.124β − 0.254β²) (0.2 < β ≤ 1.2); σ_cr(1.012 + 2.226·e^(−ω/2.220)) (β > 1.2)",
+          "latex": "\\sigma_{acr} = R_{eL}^t\\ (\\beta \\le 0.2);\\quad \\sigma_{cr}(-0.020 + 1.124\\beta - 0.254\\beta^2)\\ (0.2 < \\beta \\le 1.2);\\quad \\sigma_{cr}\\left(1.012 + 2.226\\,e^{-\\omega/2.220}\\right)\\ (\\beta > 1.2)"
+        },
+        {
+          "text": "ρ = 0.9 (β ≤ 0.2); straight line from 0.9 at ω_P to ρ(ω_E) (0.2 < β ≤ 1.2); 0.207 + 0.602·e^(−0.067ω) (β > 1.2)",
+          "latex": "\\rho = 0.9\\ (\\omega \\le \\omega_P);\\quad \\rho(\\omega_E)\\dfrac{\\omega - \\omega_P}{\\omega_E - \\omega_P} + 0.9\\,\\dfrac{\\omega_E - \\omega}{\\omega_E - \\omega_P}\\ (\\omega_P < \\omega \\le \\omega_E);\\quad 0.207 + 0.602\\,e^{-0.067\\omega}\\ (\\omega > \\omega_E)"
+        },
+        {
+          "text": "[σ]cr = σ_acr·ρ/2.0, not above [σ]t",
+          "latex": "[\\sigma]_{cr}^t = \\dfrac{\\sigma_{acr}\\,\\rho}{2.0} \\le [\\sigma]^t"
+        }
+      ],
+      "assumptions": [
+        "Design temperature below the creep range of the material.",
+        "Fabrication tolerances of GB/T 150.4 are met."
+      ],
+      "limitations": [
+        "Column buckling of a long slender vessel as a whole is not checked.",
+        "The 1.2 factor for combinations with wind or earthquake is not applied."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.1-2024 Pressure vessels, Part 1: General requirements, clause 5.4.5 (allowable axial compressive stress of cylinders), formulas (3) to (14)",
+          "license_status": "method_cited",
+          "note": "Read on 2026-12-17 in the 2024 edition and restated here in our own words. The method applies below the creep range to cylinders with R_o/δ_e from 5 to 800. Elastic critical stress of the ideal cylinder σ_cr = E·δ_e/(R_o·√(3(1 − ν²))) (3); plasticity parameter β = R_eL/σ_cr (4); shape parameter ω = L/√(R_o·δ_e) (5) with the two class boundaries ω_E (6) and ω_P (7). Critical stress of the ideal cylinder: R_eL for β ≤ 0.2 (8); σ_cr(−0.020 + 1.124β − 0.254β²) for 0.2 < β ≤ 1.2 (9); σ_cr(1.012 + 2.226·e^(−ω/2.220)) for β > 1.2 (10). Knock-down factor ρ: 0.9 for ω ≤ ω_P (11); a straight line between 0.9 at ω_P and the value of (13) at ω_E for ω_P < ω ≤ ω_E (12); 0.207 + 0.602·e^(−0.067ω) for ω > ω_E (13). Allowable stress [σ]cr = σ_acr·ρ/2.0 (14), not above the allowable tensile stress (5.4.5.7). Substituting (3) into (6) and (7) shows that ω = ω_E is the same condition as β = 1.2 and ω = ω_P the same as β = 0.2, so the three ranges of β and the three ranges of ω always coincide; the unit tests check this and the continuity of ρ. As printed, formulas (9) and (10) do not meet exactly at β = 1.2 (0.963·σ_cr against at least 1.012·σ_cr); the printed formulas are used as they are. The 2011 edition gave the allowable compressive stress through the external-pressure B charts instead; that method is not reproduced. NB/T 47041 was not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-3301",
+        "mechanical/V-3305",
+        "mechanical/V-6101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-3304.yaml"
+      },
+      "name_zh": "国标圆筒许用轴向压缩应力（GB/T 150.1-2024 5.4.5）",
+      "keywords": [
+        "allowable compressive stress",
+        "axial compression",
+        "cylinder buckling",
+        "knock-down factor",
+        "skirt",
+        "tower shell",
+        "GB/T 150.1 5.4.5",
+        "许用轴向压缩应力",
+        "许用轴向压应力",
+        "轴向失稳",
+        "圆筒轴压稳定"
+      ],
+      "group": "vessel-external-pressure",
+      "slug": "v-3304-gb-axial-compression-allowable",
+      "guidance": "Use this for the axial compression check of a GB/T 150 cylinder, such as a tower shell or skirt under weight, wind and earthquake: it gives the allowable compressive stress from the shell geometry, the modulus and the yield strength at temperature.",
+      "updated": "2026-12-17T20:44:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-3304-V1"
+    },
+    {
       "id": "mechanical/V-3305",
       "name": "Axial buckling of a thin cylinder: classical stress and knockdown factor",
       "version": "1.0.0",
@@ -98352,7 +98661,7 @@
       "group": "vessel-openings",
       "slug": "v-4201-gb-ligament-efficiency",
       "guidance": "Use this when a cylinder is drilled with rows of tube holes: it gives the ligament efficiency that replaces the joint efficiency in the cylinder thickness formula, for longitudinal, diagonal, circumferential and staggered rows.",
-      "updated": "2026-12-17T20:36:53+00:00",
+      "updated": "2026-12-17T20:42:23+00:00",
       "changes": [
         {
           "version": "1.0.0",

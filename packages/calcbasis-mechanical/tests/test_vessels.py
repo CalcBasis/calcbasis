@@ -3992,3 +3992,57 @@ def test_vessels_batch_43_independent_checks():
     no = _run("V-1208", heat_treatment="as_welded", membrane_stress="46 MPa", **base)
     assert ok["selection_temperature"] == pytest.approx(-10.0) and aw["selection_temperature"] == pytest.approx(-20.0)
     assert no["low_stress_condition"] == 0.0 and no["selection_temperature"] == pytest.approx(-60.0)
+
+
+def test_vessels_batch_44_independent_checks():
+    from calcbasis_mechanical.vessels.v1001_design_pressure import margin_rule
+    from calcbasis_mechanical.vessels.v3304_gb_axial_compression_allowable import (
+        class_limits,
+        ideal_critical_stress,
+        knock_down,
+    )
+
+    # the class boundaries in ω are the same conditions as β = 0.2 and β = 1.2
+    e, nu, rel, length = 200000.0, 0.3, 300.0, 5000.0
+    k = math.sqrt(3.0 * (1.0 - nu**2))
+    for beta_target in (0.2, 1.2):
+        ratio = beta_target * e / (k * rel)  # R_o/δ_e that gives this β
+        t = 10.0
+        radius = ratio * t
+        sigma_cr = e * t / (radius * k)
+        assert rel / sigma_cr == pytest.approx(beta_target)
+        omega = length / math.sqrt(radius * t)
+        omega_p, omega_e = class_limits(length, radius, e, rel, nu)
+        assert omega == pytest.approx(omega_p if beta_target == 0.2 else omega_e)
+    # ρ is continuous at both boundaries and never above 0.9
+    assert knock_down(10.0, 10.0, 24.5) == 0.9
+    assert knock_down(10.0 + 1.0e-9, 10.0, 24.5) == pytest.approx(0.9)
+    at_e = 0.207 + 0.602 * math.exp(-0.067 * 24.5)
+    assert knock_down(24.5, 10.0, 24.5) == pytest.approx(at_e)
+    assert knock_down(24.5 + 1.0e-9, 10.0, 24.5) == pytest.approx(at_e)
+    assert knock_down(1.0e4, 10.0, 24.5) == pytest.approx(0.207)
+    # σ_acr: yield below β = 0.2, nearly continuous there (0.1946 against 0.2 of σ_cr)
+    assert ideal_critical_stress(1000.0, 0.2, 50.0, 200.0) == 200.0
+    assert ideal_critical_stress(1000.0, 0.2 + 1.0e-9, 50.0, 200.0) == pytest.approx(194.64, rel=1.0e-4)
+    assert ideal_critical_stress(100.0, 2.0, 1.0e3, 200.0) == pytest.approx(101.2)
+    # thicker wall never lowers the allowable stress
+    values = [
+        _run(
+            "V-3304",
+            outside_diameter="3000 mm",
+            effective_thickness=f"{t} mm",
+            length="6000 mm",
+            elastic_modulus="200000 MPa",
+            yield_strength="300 MPa",
+            allowable_stress="200 MPa",
+        )["allowable_compressive_stress"]
+        for t in (4, 6, 8, 12, 16, 24, 40)
+    ]
+    assert values == sorted(values)
+
+    # V-1001: the three margin rules of annex B.4.8 join without a gap at 0.5 MPa
+    assert margin_rule(0.5)[0] == pytest.approx(0.55) and margin_rule(0.4999999)[0] == pytest.approx(0.55)
+    assert margin_rule(10.0)[0] == pytest.approx(10.7) and margin_rule(9.999)[0] == pytest.approx(10.9989)
+    assert margin_rule(0.05) == (None, None) and margin_rule(35.0) == (None, None)
+    r = _run("V-1001", case="safety_valve", working_pressure="2 MPa")
+    assert r["design_pressure"] == pytest.approx(2.2) and r["set_tolerance"] == pytest.approx(0.066)

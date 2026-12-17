@@ -7,17 +7,19 @@ from calcbasis import CalcError, Calculation, Output, Param, Source, register
 CALC_ID = "mechanical/V-1111"
 
 TABLE_1 = Source(
-    title="GB/T 150.1-2011 Pressure vessels, Part 1: General requirements, clause 4.4 and Table 1 (basis of "
-    "allowable stress for materials other than bolting)",
+    title="GB/T 150.1-2024 Pressure vessels, Part 1: General requirements, clause 5.4.1 and Table 1 (basis of "
+    "allowable stress for materials other than bolting; clause 4.4 in the 2011 edition)",
     license_status="method_cited",
     note="The allowable stress is the lowest of: R_m/2.7 (R_m/3.0 for aluminium, copper and their alloys); "
     "R_eL (or R_p0.2)/1.5; the yield or proof strength at design temperature over 1.5; and, for steels, "
     "titanium and nickel, the 100 000 h rupture strength R_D^t/1.5 and the 1 % in 100 000 h creep limit "
     "R_n^t/1.0. Note 1: for austenitic high-alloy steel below the creep range, where slight permanent "
     "deformation is acceptable, the allowable stress may be raised to 0.9·R_p0.2^t, not above R_p0.2/1.5; "
-    "not for flanges and other parts where slight deformation causes leakage. Read from the public copy at "
-    "law.resource.org (marked as the draft for approval); the cap in note 1 is garbled there and is given as "
-    "remembered. Bolting (Table 2) and the 2024 edition are not covered.",
+    "not for flanges and other parts where slight deformation causes leakage. First read from the public copy of the 2011 "
+    "edition at law.resource.org (marked as the draft for approval), where the cap in note 1 is garbled. Checked "
+    "on 2026-12-17 against Table 1 of the 2024 edition: the factors are the same and the cap R_p0.2/1.5 is "
+    "confirmed; the 2024 table lists zirconium with the factors of aluminium and copper, and lets "
+    "R_p1.0 be used as the yield strength where GB/T 150.2 gives it. Bolting (Table 2) is not covered.",
 )
 
 MATERIALS = ("carbon_low_alloy_steel", "high_alloy_steel", "titanium", "nickel", "aluminium", "copper")
@@ -84,7 +86,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Allowable stress from GB/T 150.1 safety factors",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Allowable stress to GB/T 150.1 Table 1 from the material strengths: tensile over 2.7 (3.0 for "
             "aluminium and copper), yield over 1.5 at room and design temperature, rupture strength over 1.5 "

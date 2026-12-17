@@ -264,6 +264,7 @@ def test_published_slugs_never_change():
         "mechanical/V-3105": "v-3105-gb-head-external-pressure",
         "mechanical/V-3106": "v-3106-gb-cone-external-pressure",
         "mechanical/V-3301": "v-3301-axial-compression-allowable",
+        "mechanical/V-3304": "v-3304-gb-axial-compression-allowable",
         "mechanical/V-3305": "v-3305-axial-buckling-knockdown",
         "mechanical/V-4001": "v-4001-exempt-openings",
         "mechanical/V-4002": "v-4002-nozzle-area-reinforcement",

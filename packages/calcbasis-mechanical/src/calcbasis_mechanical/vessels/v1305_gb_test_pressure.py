@@ -10,7 +10,8 @@ MEDIA = ("liquid", "gas", "gas_liquid")
 FACTORS = {"liquid": (1.25, 0.9), "gas": (1.1, 0.8), "gas_liquid": (1.1, 0.8)}
 
 GB150 = Source(
-    title="GB 150.1-2011 Pressure vessels, Part 1: General requirements, clause 4.6 (pressure test)",
+    title="GB/T 150.1-2024 Pressure vessels, Part 1: General requirements, clause 5.6 (pressure test; clause 4.6 "
+    "of GB 150.1-2011)",
     license_status="method_cited",
     note="Clause 4.6.2.2: for a vessel under internal pressure the minimum test pressure is "
     "p_T = 1.25·p·[σ]/[σ]t for a hydraulic test (equation 5) and p_T = 1.1·p·[σ]/[σ]t for a pneumatic or a "
@@ -22,7 +23,10 @@ GB150 = Source(
     "0.8·φ·R_eL in a pneumatic or combined test. These rules were read on 2026-12-17 in the public copy of "
     "the 2011 edition linked here. The clause gives no formula for the stress; the cylinder formula "
     "σ_T = p_T·(D_i + δ_e)/(2·δ_e) used here is the mean-diameter formula of the same standard, restated "
-    "from general knowledge. GB/T 150.1-2024 has replaced the 2011 edition and was not read.",
+    "from general knowledge. On 2026-12-17 the same rules were checked against clause 5.6 of "
+    "GB/T 150.1-2024: the test pressures are formulas (15) and (16) there with the same factors and notes, and "
+    "clause 5.6.3 asks for the stress check, with the same 0.9 and 0.8 limits, where a test pressure above the "
+    "minimum is used. Clause numbers in this note are those of the 2011 edition.",
     url="https://law.resource.org/pub/cn/ibr/gb.150.1.c.2011.pdf",
 )
 
@@ -75,9 +79,9 @@ register(
     Calculation(
         id=CALC_ID,
         name="Pressure test of a vessel (GB/T 150.1): test pressure and stress check",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
-            "Minimum pressure test pressure of a vessel under internal pressure by GB/T 150.1 clause 4.6: "
+            "Minimum pressure test pressure of a vessel under internal pressure by GB/T 150.1 clause 5.6: "
             "1.25·p·[σ]/[σ]t for a hydraulic test, 1.1·p·[σ]/[σ]t for a pneumatic or combined gas-liquid test, "
             "and the check of the membrane stress in the cylindrical shell at the test pressure against "
             "0.9·φ·R_eL or 0.8·φ·R_eL."
@@ -204,7 +208,7 @@ register(
             "the liquid head of the upright position is added by the standard and is not added here.",
             "Test temperature, holding time, leak test and the conditions under which a pneumatic test is "
             "allowed are not covered.",
-            "Based on the 2011 edition; check the clause numbers and factors against GB/T 150.1-2024.",
+            "Clause numbers quoted are those of the 2011 edition; the 2024 edition has the same rules in clause 5.6.",
         ),
         sources=(GB150,),
         related=("mechanical/V-1301", "mechanical/V-1302", "mechanical/V-1002", "mechanical/V-1003"),
