@@ -1,0 +1,138 @@
+calculation: mechanical/V-6401
+cases:
+  - id: V-6401-P1
+    title: SkyCiv ASCE 7-16 example, five-storey frame
+    kind: published
+    source: >-
+      SkyCiv worked example: SDS = 0.708, SD1 = 0.402, R = 8, Ie = 1, T = 0.7792 s, TL = 16 s, W = 8948.203
+      kips. Printed: Cs = 0.0885 from 12.8-2, upper limit 0.0645, lower limit 0.0312, k = 1.1396, V = 577.159
+      kips (2567.33 kN), roof force 168.695 kips. The example rounds Cs to 0.0645 before multiplying;
+      unrounded, 0.402/(0.7792 x 8) = 0.064489 gives 577.063 kips (2566.90 kN), 0.02 % lower.
+    inputs:
+      sds: 0.708
+      sd1: 0.402
+      s1: 0.402
+      response_modification: 8
+      importance_factor: 1.0
+      period: {value: 0.7792, unit: s}
+      long_period: {value: 16, unit: s}
+      levels:
+        - {weight: "1878.951 kip", height: "15 ft"}
+        - {weight: "1878.951 kip", height: "30 ft"}
+        - {weight: "1878.951 kip", height: "45 ft"}
+        - {weight: "1878.951 kip", height: "60 ft"}
+        - {weight: "1432.401 kip", height: "75 ft"}
+    expect:
+      warnings: [level_forces]
+      results:
+        base_shear: {value: 2566.903, unit: kN, rel_tol: 1.0e-6}
+        overturning_moment: {value: 42535.9, unit: kN*m, rel_tol: 1.0e-6}
+        response_coefficient: {value: 0.06448922, unit: "1", rel_tol: 1.0e-6}
+        seismic_weight: {value: 39803.6, unit: kN, rel_tol: 1.0e-6}
+        force_height: {value: 16.5709, unit: m, rel_tol: 1.0e-6}
+        distribution_exponent: {value: 1.1396, unit: "1", rel_tol: 1.0e-6}
+        coefficient_basic: {value: 0.0885, unit: "1", rel_tol: 1.0e-6}
+        coefficient_upper: {value: 0.06448922, unit: "1", rel_tol: 1.0e-6}
+        coefficient_lower: {value: 0.031152, unit: "1", rel_tol: 1.0e-6}
+  - id: V-6401-V1
+    title: Single lumped mass, short period
+    kind: hand_calculation
+    source: >-
+      Cs = 1.0/(3/1.25) = 0.41667; upper limit 0.6/(0.4 x 2.4) = 0.625; lower limit 0.044 x 1.0 x 1.25 =
+      0.055. V = 0.41667 x 500 = 208.33 kN at 12 m: M = 2500 kN m.
+    inputs:
+      sds: 1.0
+      sd1: 0.6
+      s1: 0.5
+      response_modification: 3
+      importance_factor: 1.25
+      period: {value: 0.4, unit: s}
+      long_period: {value: 8, unit: s}
+      levels:
+        - {weight: "500 kN", height: "12 m"}
+    expect:
+      no_warnings: true
+      results:
+        base_shear: {value: 208.3333, unit: kN, rel_tol: 1.0e-6}
+        overturning_moment: {value: 2500, unit: kN*m, rel_tol: 1.0e-6}
+        response_coefficient: {value: 0.4166667, unit: "1", rel_tol: 1.0e-6}
+        seismic_weight: {value: 500, unit: kN, rel_tol: 1.0e-6}
+        force_height: {value: 12, unit: m, rel_tol: 1.0e-6}
+        distribution_exponent: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        coefficient_basic: {value: 0.4166667, unit: "1", rel_tol: 1.0e-6}
+        coefficient_upper: {value: 0.625, unit: "1", rel_tol: 1.0e-6}
+        coefficient_lower: {value: 0.055, unit: "1", rel_tol: 1.0e-6}
+  - id: V-6401-V2
+    title: Tall flexible tower beyond the long-period transition
+    kind: hand_calculation
+    source: >-
+      T = 5 s > TL = 4 s: upper limit 0.8 x 4/(25 x 2) = 0.0640, above the lower limit 0.044 x 1.2 = 0.0528; V
+      = 0.0640 x 500 = 32.00 kN. k = 2: forces 3.368, 13.474, 15.158 kN at 10, 20, 30 m; M = 757.89 kN m.
+    inputs:
+      sds: 1.2
+      sd1: 0.8
+      s1: 0.5
+      response_modification: 2
+      importance_factor: 1.0
+      period: {value: 5, unit: s}
+      long_period: {value: 4, unit: s}
+      levels:
+        - {weight: "200 kN", height: "10 m"}
+        - {weight: "200 kN", height: "20 m"}
+        - {weight: "100 kN", height: "30 m"}
+    expect:
+      warnings: [level_forces]
+      results:
+        base_shear: {value: 32, unit: kN, rel_tol: 1.0e-6}
+        overturning_moment: {value: 757.8947, unit: kN*m, rel_tol: 1.0e-6}
+        response_coefficient: {value: 0.064, unit: "1", rel_tol: 1.0e-6}
+        seismic_weight: {value: 500, unit: kN, rel_tol: 1.0e-6}
+        force_height: {value: 23.68421, unit: m, rel_tol: 1.0e-6}
+        distribution_exponent: {value: 2, unit: "1", rel_tol: 1.0e-6}
+        coefficient_basic: {value: 0.6, unit: "1", rel_tol: 1.0e-6}
+        coefficient_upper: {value: 0.064, unit: "1", rel_tol: 1.0e-6}
+        coefficient_lower: {value: 0.0528, unit: "1", rel_tol: 1.0e-6}
+  - id: V-6401-B1
+    title: Minimum coefficient governs near a fault
+    kind: boundary
+    source: >-
+      S1 = 0.6 brings in the second lower limit: 0.5 x 0.6/(3/1) = 0.1, above 0.044 x 1.0 = 0.044 and above
+      the period limit 0.6/(4 x 3) = 0.05. V = 0.1 x 1000 = 100 kN; k = 2 for T = 4 s.
+    inputs:
+      sds: 1.0
+      sd1: 0.6
+      s1: 0.6
+      response_modification: 3
+      importance_factor: 1.0
+      period: {value: 4, unit: s}
+      long_period: {value: 8, unit: s}
+      levels:
+        - {weight: "1000 kN", height: "20 m"}
+    expect:
+      warnings: [minimum_coefficient_governs]
+      results:
+        base_shear: {value: 100, unit: kN, rel_tol: 1.0e-6}
+        overturning_moment: {value: 2000, unit: kN*m, rel_tol: 1.0e-6}
+        response_coefficient: {value: 0.1, unit: "1", rel_tol: 1.0e-6}
+        seismic_weight: {value: 1000, unit: kN, rel_tol: 1.0e-6}
+        force_height: {value: 20, unit: m, rel_tol: 1.0e-6}
+        distribution_exponent: {value: 2, unit: "1", rel_tol: 1.0e-6}
+        coefficient_basic: {value: 0.3333333, unit: "1", rel_tol: 1.0e-6}
+        coefficient_upper: {value: 0.05, unit: "1", rel_tol: 1.0e-6}
+        coefficient_lower: {value: 0.1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-6401-R1
+    title: R below 1
+    kind: reject
+    source: >-
+      R = 0.5 is outside the range of the standard's tables.
+    inputs:
+      sds: 1.0
+      sd1: 0.6
+      s1: 0.5
+      response_modification: 0.5
+      importance_factor: 1.0
+      period: {value: 0.4, unit: s}
+      long_period: {value: 8, unit: s}
+      levels:
+        - {weight: "500 kN", height: "12 m"}
+    expect_error: out_of_scope
