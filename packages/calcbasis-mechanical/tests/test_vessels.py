@@ -3231,3 +3231,30 @@ def test_vessels_batch_29_independent_checks():
     # VIII-2 against the fully plastic thick-cylinder solution: P = S·ln(K).
     out = _run("V-2005", shape="cylinder", **{**base, "design_pressure": "40 MPa"})
     assert math.log(out["wall_ratio"]) * 140.0 == pytest.approx(40.0)
+
+
+def test_vessels_batch_30_independent_checks():
+    # V-2010: each code's column equals the code-specific calculation run on its own.
+    common = dict(design_pressure="2.4 MPa", inside_diameter="1800 mm", corrosion_allowance="1.5 mm")
+    stresses = {
+        "asme_div1": ("V-2002", 138.0),
+        "asme_div2": ("V-2005", 153.0),
+        "en13445": ("V-2006", 160.0),
+        "gb150": ("V-2007", 148.0),
+        "ad2000": ("V-2008", 158.0),
+        "pd5500": ("V-2009", 150.0),
+    }
+    both = _run(
+        "V-2010",
+        shape="cylinder",
+        joint_efficiency=0.85,
+        **common,
+        **{f"stress_{key}": f"{s} MPa" for key, (_calc, s) in stresses.items()},
+    )
+    for key, (calc, s) in stresses.items():
+        extra = {} if calc == "V-2002" else {"shape": "cylinder"}
+        joint = 1.0 if key == "pd5500" else 0.85
+        single = _run(calc, allowable_stress=f"{s} MPa", joint_efficiency=joint, **common, **extra)
+        assert both[f"thickness_{key}"] == pytest.approx(single["required_thickness"], rel=1e-12)
+    values = [both[f"thickness_{key}"] for key in stresses]
+    assert both["spread"] == pytest.approx((max(values) / min(values) - 1.0) * 100.0)

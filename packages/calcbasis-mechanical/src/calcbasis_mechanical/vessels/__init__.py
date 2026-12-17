@@ -36,6 +36,7 @@ from . import (  # noqa: F401
     v2007_gb_cylinder_sphere,
     v2008_ad_cylinder_sphere,
     v2009_pd5500_cylinder_sphere,
+    v2010_code_thickness_comparison,
     v2011_longitudinal_stress,
     v2012_pipe_shell_thickness,
     v2013_taper_length,

@@ -359,6 +359,7 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/V-2007",
         "mechanical/V-2008",
         "mechanical/V-2009",
+        "mechanical/V-2010",
         "mechanical/V-2011",
         "mechanical/V-2012",
         "mechanical/V-2013",

@@ -227,6 +227,7 @@ def test_published_slugs_never_change():
         "mechanical/V-2007": "v-2007-gb-shell-thickness",
         "mechanical/V-2008": "v-2008-ad2000-shell-thickness",
         "mechanical/V-2009": "v-2009-pd5500-shell-thickness",
+        "mechanical/V-2010": "v-2010-code-thickness-comparison",
         "mechanical/V-2011": "v-2011-shell-longitudinal-stress",
         "mechanical/V-2012": "v-2012-pipe-shell-undertolerance",
         "mechanical/V-2013": "v-2013-unequal-thickness-taper",
