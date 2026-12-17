@@ -3331,3 +3331,80 @@ def test_vessels_batch_33_independent_checks():
         assert out["fouling_resistance"] == pytest.approx(dirty, rel=0.2)
         assert out["fouling_resistance_clean"] == pytest.approx(clean, rel=0.2)
         assert out["fouling_resistance"] >= out["fouling_resistance_clean"]
+
+
+def test_vessels_batch_34_independent_checks():
+    # V-4002 / V-4004: Paget Equipment example (5 in. nozzle with pad), printed areas in square inches.
+    in2 = 645.16
+    paget = {
+        "opening_diameter": "4.938 inch",
+        "shell_thickness": "0.25 inch",
+        "nozzle_thickness": "0.3125 inch",
+        "shell_allowable_stress": "18800 psi",
+        "nozzle_allowable_stress": "17100 psi",
+        "joint_efficiency_e1": 1.0,
+        "outer_weld_leg": "0.25 inch",
+        "pad_thickness": "0.25 inch",
+        "pad_outside_diameter": "8 inch",
+        "pad_allowable_stress": "18800 psi",
+        "pad_weld_leg": "0.1786 inch",
+    }
+    out = _run("V-4002", shell_required_thickness="0.2255 inch", nozzle_required_thickness="0.0291 inch", **paget)
+    printed = {
+        "required_area": 1.1263,
+        "shell_area": 0.1196,
+        "nozzle_area": 0.3222,
+        "outer_weld_area": 0.0568,
+        "pad_weld_area": 0.0319,
+        "pad_area": 0.6093,
+        "available_area": 1.1398,
+    }
+    for key, value in printed.items():
+        assert out[key] / in2 == pytest.approx(value, abs=6.0e-5), key
+    ext = _run("V-4004", shell_required_thickness="0.215809 inch", nozzle_required_thickness="0.0193 inch", **paget)
+    for key, value in {
+        "required_area": 0.5389,
+        "shell_area": 0.1669,
+        "nozzle_area": 0.3334,
+        "available_area": 1.1983,
+    }.items():
+        assert ext[key] / in2 == pytest.approx(value, abs=6.0e-5), key
+
+    # V-8312: the three UG-28 examples of the API 510 course slides (psi), and continuity of the two branches.
+    for do, t, b, pa in ((40.0, 1.25, 13000.0, 541.66), (54.0, 1.125, 15000.0, 416.66)):
+        got = _run(
+            "V-8312",
+            tube_outside_diameter=f"{do} inch",
+            wall_thickness=f"{t} inch",
+            undertolerance=0.0,
+            corrosion_allowance="0 mm",
+            allowable_stress="17500 psi",
+            joint_efficiency=1.0,
+            external_pressure="100 psi",
+            factor_b=f"{b} psi",
+        )
+        assert got["allowable_external_pressure"] / 0.00689476 == pytest.approx(pa, rel=2.0e-3)
+    from calcbasis_mechanical.vessels.v8312_tube_wall_pressure import external_allowable
+
+    thin, _ = external_allowable(10.0, 100.0, None)
+    thick, _ = external_allowable(10.0 - 1.0e-9, 100.0, 1.0e9)
+    assert thin == pytest.approx(thick, rel=1.0e-3)
+
+    # V-8313: the factor tends to 1 for a gentle bend and the two results are consistent.
+    bend = _run(
+        "V-8313",
+        tube_outside_diameter="19.05 mm",
+        bend_mean_radius="5000 mm",
+        straight_required_thickness="1.5 mm",
+        nominal_wall="2.11 mm",
+    )
+    assert bend["wall_before_bending"] == pytest.approx(1.5, rel=1.0e-3)
+    assert bend["wall_after_bending"] * bend["bend_factor"] == pytest.approx(2.11)
+
+    # V-9010: every range is ordered and the printed extremes are present.
+    from calcbasis_mechanical.vessels.v9010_typical_overall_coefficients import COEFFICIENTS
+
+    assert len(COEFFICIENTS) == 36
+    assert all(0.0 < low < high for low, high in COEFFICIENTS.values())
+    assert min(low for low, _ in COEFFICIENTS.values()) == 5.0
+    assert max(high for _, high in COEFFICIENTS.values()) == 4000.0

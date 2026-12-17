@@ -1,0 +1,73 @@
+calculation: mechanical/V-9010
+cases:
+  - id: V-9010-P1
+    title: Water to water exchanger
+    kind: published
+    source: >-
+      Public reproduction of the Coulson and Richardson table: shell and tube exchangers, water to water, 800
+      to 1500 W/(m2 K).
+    inputs:
+      service: exchanger_water_water
+    expect:
+      no_warnings: true
+      results:
+        overall_coefficient_low: {value: 800, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        overall_coefficient_high: {value: 1500, unit: W/(m**2*K), rel_tol: 1.0e-6}
+  - id: V-9010-P2
+    title: Steam heating heavy oil, with a duty
+    kind: published
+    source: >-
+      Same table: heaters, steam to heavy oils, 60 to 450 W/(m2 K). For 500 kW and 60 K the area lies between
+      500000/(450 x 60) = 18.52 and 500000/(60 x 60) = 138.9 m2.
+    inputs:
+      service: heater_steam_heavy_oils
+      heat_duty: {value: 500, unit: kW}
+      mean_temperature_difference: {value: 60, unit: delta_degC}
+    expect:
+      no_warnings: true
+      results:
+        overall_coefficient_low: {value: 60, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        overall_coefficient_high: {value: 450, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        area_high: {value: 138.8889, unit: m**2, rel_tol: 1.0e-6}
+        area_low: {value: 18.51852, unit: m**2, rel_tol: 1.0e-6}
+  - id: V-9010-P3
+    title: Organic vapour condenser
+    kind: published
+    source: >-
+      Same table: condensers, organic vapours to water, 700 to 1000 W/(m2 K).
+    inputs:
+      service: condenser_organic_vapours_water
+    expect:
+      no_warnings: true
+      results:
+        overall_coefficient_low: {value: 700, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        overall_coefficient_high: {value: 1000, unit: W/(m**2*K), rel_tol: 1.0e-6}
+  - id: V-9010-B1
+    title: Lowest entry, gas to gas at 1 atm
+    kind: boundary
+    source: >-
+      Gases at 1 atm on both sides: 5 to 35 W/(m2 K), the lowest range in the table.
+    inputs:
+      service: exchanger_gases_1atm
+    expect:
+      no_warnings: true
+      results:
+        overall_coefficient_low: {value: 5, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        overall_coefficient_high: {value: 35, unit: W/(m**2*K), rel_tol: 1.0e-6}
+  - id: V-9010-R1
+    title: Service not in the table
+    kind: reject
+    source: >-
+      Air coolers are not in this table.
+    inputs:
+      service: air_cooler_water
+    expect_error: invalid_value
+  - id: V-9010-R2
+    title: Duty without temperature difference
+    kind: reject
+    source: >-
+      The area needs both the duty and the mean temperature difference.
+    inputs:
+      service: exchanger_water_water
+      heat_duty: {value: 500, unit: kW}
+    expect_error: missing_input
