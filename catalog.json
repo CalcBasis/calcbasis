@@ -417,7 +417,7 @@
       "group": "bolted-joints",
       "slug": "b-01-metric-thread-geometry",
       "guidance": "Start here for any ISO metric thread: it gives the pitch, pitch and root diameters and the tensile stress area that the other bolt calculations ask for. Give the pitch for a fine thread; without it the coarse pitch is used. For inch threads (UNC, UNF) use mechanical/B-15 instead.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -759,12 +759,16 @@
         "nut factor",
         "拧紧力矩",
         "预紧力",
-        "摩擦系数"
+        "摩擦系数",
+        "preload from torque",
+        "torque for a preload",
+        "拧多大扭矩",
+        "扭矩求预紧力"
       ],
       "group": "bolted-joints",
       "slug": "b-02-long-torque-preload",
       "guidance": "Use this when you know, or can estimate, the friction in the thread and under the head separately. It works in both directions: torque from preload or preload from torque, and it also returns the thread torque that the stress checks need. If all you have is a nut factor K, use mechanical/B-02-short. For the spread of preload that a torque wrench gives, go on to mechanical/B-03.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -959,12 +963,16 @@
         "bolt",
         "拧紧力矩",
         "预紧力",
-        "扭矩系数"
+        "扭矩系数",
+        "preload from torque",
+        "torque for a preload",
+        "拧多大扭矩",
+        "扭矩求预紧力"
       ],
       "group": "bolted-joints",
       "slug": "b-02-short-nut-factor-torque",
       "guidance": "The quick estimate T = K·F·d, for when a nut factor is known from tests or from experience with the same fasteners and lubrication. It hides the friction in one number, so the result is only as good as K. Use mechanical/B-02-long when the friction coefficients are known or when the thread torque is needed.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1365,7 +1373,7 @@
       "group": "bolted-joints",
       "slug": "b-03-preload-scatter",
       "guidance": "Use this to see how much the preload can vary when a joint is tightened by torque: it combines the friction range and the wrench tolerance into a lowest and a highest preload. Check clamping and slip with the lowest value and bolt stress with the highest. For a single nominal value mechanical/B-02-long is enough.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1692,12 +1700,16 @@
         "螺栓应力",
         "屈服",
         "安全系数",
-        "工作载荷"
+        "工作载荷",
+        "will the bolt break",
+        "bolt overload",
+        "螺栓拉断",
+        "螺栓强度"
       ],
       "group": "bolted-joints",
       "slug": "b-05-bolt-working-stress",
       "guidance": "Use this after the preload is known, to check the bolt under an external axial load: bolt force, tensile stress, safety against yield, and the stress during tightening when the thread torque is given. The share of the load taken by the bolt is an input; mechanical/B-04 calculates it. For shear loads use mechanical/B-12, and for tension with shear mechanical/B-18.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -2107,12 +2119,16 @@
         "thread pull-out",
         "螺纹脱扣",
         "旋合长度",
-        "螺纹剪切"
+        "螺纹剪切",
+        "how many threads engaged",
+        "tapped hole depth",
+        "拧入深度",
+        "螺纹深度"
       ],
       "group": "bolted-joints",
       "slug": "b-07-thread-stripping",
       "guidance": "Use this to check that the threads do not strip before the bolt breaks, and to find the engagement length needed, above all for screws in tapped holes in a weaker material such as aluminium or cast iron. It uses the thread shear areas; it does not include nut dilation or thread bending, so keep a margin on short engagements.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -2165,7 +2181,9 @@
         "alternating stress",
         "stress amplitude",
         "疲劳",
-        "应力幅"
+        "应力幅",
+        "fatigue life",
+        "疲劳寿命"
       ],
       "group": "bolted-joints",
       "slug": "b-08-bolt-fatigue",
@@ -2359,7 +2377,7 @@
       "group": "bolted-joints",
       "slug": "b-10-property-class-strength",
       "guidance": "Use this to turn a property class such as 8.8 or 10.9 into the nominal tensile and yield strength that the stress checks need. The values are the nominal ones encoded in the designation; where the exact minimum of ISO 898-1 or a proof load matters, take it from the standard or the supplier.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -3426,12 +3444,15 @@
         "通孔直径",
         "对边宽度",
         "垫圈尺寸",
-        "螺母高度"
+        "螺母高度",
+        "across flats",
+        "head height",
+        "头部尺寸"
       ],
       "group": "bolted-joints",
       "slug": "b-11-hex-fastener-dimensions",
       "guidance": "Use this to look up the dimensions of a standard metric hexagon bolt, nut, washer and clearance hole for M3 to M36. The bearing diameter and hole diameter it returns are inputs of mechanical/B-04, B-14 and B-17. For thread geometry and stress area use mechanical/B-01.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -3675,7 +3696,9 @@
         "剪切",
         "双剪",
         "孔壁承压",
-        "挤压应力"
+        "挤压应力",
+        "bolt shear capacity",
+        "螺栓受剪承载力"
       ],
       "group": "bolted-joints",
       "slug": "b-12-bolt-shear-bearing",
@@ -3731,7 +3754,11 @@
         "relaxation",
         "thermal",
         "预紧力损失",
-        "嵌入"
+        "嵌入",
+        "loosening",
+        "预紧力松弛",
+        "松掉",
+        "松动"
       ],
       "group": "bolted-joints",
       "slug": "b-13-preload-loss-in-service",
@@ -3982,7 +4009,7 @@
       "group": "bolted-joints",
       "slug": "b-15-unified-inch-thread",
       "guidance": "Use this for Unified inch threads (UNC, UNF, UNEF and constant-pitch series): pitch, pitch and minor diameters and the tensile stress area from the size and the threads per inch. For ISO metric threads use mechanical/B-01.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -4252,7 +4279,7 @@
       "group": "bolted-joints",
       "slug": "b-16-tightening-stress",
       "guidance": "Use this to find how highly a bolt is stressed while it is being tightened, when tension and thread torsion act together, and the largest preload that keeps it below a chosen share of the yield strength. Use it to set a target preload. For the bolt under the working load afterwards use mechanical/B-05.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -4614,12 +4641,15 @@
         "ellipse",
         "拉剪联合",
         "拉剪复合",
-        "相关公式"
+        "相关公式",
+        "tension and shear together",
+        "拉力和剪力同时作用",
+        "拉剪"
       ],
       "group": "bolted-joints",
       "slug": "b-18-tension-shear-interaction",
       "guidance": "Use this when one bolt carries tension and shear at the same time and you already have its two capacities. Choose the elliptical criterion for machine design or the linear one of EN 1993-1-8. For Eurocode work mechanical/B-19 calculates the resistances and the combined check in one step.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -5280,7 +5310,7 @@
       "group": "bolted-joints",
       "slug": "b-20-turn-angle-preload",
       "guidance": "Use this to estimate the preload gained by turning the nut through a given angle after the joint is snug, or the angle needed for a preload, while everything stays elastic. It needs the stiffness of the bolt and of the clamped parts. It does not cover tightening into the plastic range.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -5792,7 +5822,12 @@
         "VDI 2230",
         "8.8",
         "10.9",
-        "12.9"
+        "12.9",
+        "recommended tightening torque",
+        "torque table",
+        "拧多大扭矩",
+        "推荐拧紧力矩",
+        "扭矩表"
       ],
       "group": "bolted-joints",
       "slug": "b-202-assembly-preload-torque",
@@ -6645,7 +6680,7 @@
       "group": "bolted-joints",
       "slug": "b-23-aisc-bearing-tearout",
       "guidance": "Use this for the plate at one bolt hole to AISC 360, in LRFD or ASD: it returns the lower of bearing on the hole wall and tearout of the material towards the next hole or the edge. Enter the clear distance in the direction of the force. Run it for each bolt and add the results; the bolt itself is in mechanical/B-22. Block shear and the net section are not included.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -7222,7 +7257,7 @@
       "group": "bolted-joints",
       "slug": "b-25-eurocode-net-section",
       "guidance": "Use this for a plate or member in tension that is weakened by bolt holes, to Eurocode 3: it compares yielding of the gross section, fracture of the net section and block tearing of the bolt group, and returns the governing resistance. You supply the areas. Use it with mechanical/B-19 and B-21, which cover the bolt and the bearing at the holes.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -7521,7 +7556,7 @@
       "group": "bolted-joints",
       "slug": "b-26-aisc-tension-block-shear",
       "guidance": "Use this for a tension member or connecting plate at bolt holes to AISC 360, in LRFD or ASD: it compares tensile yielding, tensile rupture of the effective net section and block shear, and returns the governing strength. You supply the areas and the shear lag factor. Use it with mechanical/B-22 and B-23 for the bolts and the holes.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -7788,7 +7823,7 @@
       "group": "bolted-joints",
       "slug": "b-27-thread-stripping-nut-dilation",
       "guidance": "Use this after mechanical/B-07 when a nut or tapped hole must not strip and a realistic strength is needed: it applies the corrections for the nut widening under load and for thread bending, which usually lower the strip force. Give the two shear areas from B-07, the tensile strengths and the nut's width across flats. It was calibrated on steel bolts and nuts.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -9991,7 +10026,7 @@
       "group": "bolted-joints",
       "slug": "b-50-preload-from-elongation",
       "guidance": "Use this when preload is controlled or checked by measuring how much the bolt stretches: it turns a measured elongation into preload, or a target preload into the elongation to tighten to. Friction does not enter, so it is far more accurate than torque. It needs the shank and thread lengths inside the grip and holds only while the bolt is elastic.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -11847,7 +11882,7 @@
       "group": "bolted-joints",
       "slug": "b-55-gb50017-design-values",
       "guidance": "Use this to look up the design values a GB 50017 check needs: steel, weld and bolt design strengths by grade and thickness, the pretension of a high-strength bolt and the slip coefficient of the faying surface. Feed the results into mechanical/B-28, B-29, W-16 or W-24. The data were compared with a published copy of the standard.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -12068,7 +12103,7 @@
       "group": "bolted-joints",
       "slug": "b-56-iso898-property-data",
       "guidance": "Use this when a check needs the minimum values a bolt of a property class must reach: minimum tensile strength, minimum yield or 0.2 % proof strength, proof stress and proof load. For class 8.8 give the diameter, because the values change above 16 mm. For the nominal values encoded in the designation alone, mechanical/B-10 is enough.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -12529,7 +12564,7 @@
       "group": "bolted-joints",
       "slug": "b-58-embedding-guide-values",
       "guidance": "Use this to estimate the amount of embedding of a steel bolted joint from the surface roughness, the kind of load and the number of contact faces. Pass the result to mechanical/B-13 or B-14 for the preload loss. The guide values were compared with a published software handbook that reproduces them.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -12680,7 +12715,7 @@
       "group": "bolted-joints",
       "slug": "b-59-load-introduction-factor",
       "guidance": "Use this to pick the load introduction factor n for a single-bolt joint from its joint type (SV 1 to SV 6) and two geometry ratios. n is an input of mechanical/B-04, B-14 and B-32, where it scales the share of the working load carried by the bolt. The table was compared with the one published in the FVA-Workbench help.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -13388,7 +13423,7 @@
       "group": "bolted-joints",
       "slug": "b-700-bolt-group-properties",
       "guidance": "Use this to get the centroid and the sums Σx², Σy², Σxy and Σr² of a bolt pattern of identical bolts, with the moduli that turn a moment into the force on the farthest bolt. For the bolt forces under a load use mechanical/B-701 (in-plane) or B-702 (tension and bending).",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -13699,7 +13734,7 @@
       "group": "bolted-joints",
       "slug": "b-701-bolt-group-eccentric-shear",
       "guidance": "Use this for a bolted plate or bracket loaded in the plane of the bolts by a force that misses the centroid of the group: it finds the force on the most loaded bolt by the elastic method, for any layout. Then check that bolt with mechanical/B-12, B-19, B-22 or B-28. The hosted mechanical/B-31 gives the less conservative instantaneous-centre result.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -14012,7 +14047,7 @@
       "group": "bolted-joints",
       "slug": "b-702-bolt-group-tension-bending",
       "guidance": "Use this for a bolt group pulled along the bolt axes and bent about axes in its plane, when the bolts alone carry the load (plate turning about the bolt centroid, interface held closed or flexible supports). If the plate tips about an edge, use mechanical/B-703 or the hosted mechanical/B-34.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -14282,7 +14317,7 @@
       "group": "bolted-joints",
       "slug": "b-703-bracket-bolt-group",
       "guidance": "Use this for a bracket, angle or console bolted to a wall or column and loaded at a distance from the face: the bracket tips about its heel and the farthest bolt row takes the most tension, while the load is shared as shear. Check the most loaded bolt for tension and shear together with mechanical/B-18 or a code check.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -14577,7 +14612,7 @@
       "group": "bolted-joints",
       "slug": "b-704-clevis-pin",
       "guidance": "Use this for a pin joining an eye to a fork (clevis): shear, bending at mid-span and bearing on the plates. Bending often governs for long pins, so the gap and plate thicknesses matter. For the lug plate itself use mechanical/B-705.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -14859,7 +14894,7 @@
       "group": "bolted-joints",
       "slug": "b-705-lug-strength",
       "guidance": "Use this for a quick check of a pin-loaded lug, pad eye or eye plate pulled along its axis: net section, shear-out to the end, and bearing. It warns when the lug is too slender for nominal stresses; lifting devices and aerospace lugs need their code methods.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -16345,7 +16380,7 @@
       "group": "steel-sections",
       "slug": "g-1203-circular-hollow-section-properties",
       "guidance": "Use this for a round tube used as a column, brace or beam. Give the outside diameter and wall thickness. It returns the area, mass, second moment, elastic and plastic moduli, radius of gyration and torsion properties, plus the outside surface per metre and D/t for section classification. The formulas are exact, so it also serves for thick-walled tubes and bars with a bore. For pressure piping, with schedules and contents, use the pipe section calculation P-105.",
-      "updated": "2026-12-17T01:57:27+00:00",
+      "updated": "2026-12-17T04:01:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -16555,7 +16590,7 @@
       "group": "steel-sections",
       "slug": "g-1401-aisc-slender-element-limit",
       "guidance": "Use this before an AISC 360 column check to see whether a flange, web, leg or wall is slender in compression. Pick the element type, give its width-to-thickness ratio as the table defines it and the yield stress. If every element is at or below its limit the member has no slender elements and section E3 applies directly; if any is above, the strength must be reduced by section E7. For a built-up flange also give h/t_w of the web. Flexure has its own limits and is not covered.",
-      "updated": "2026-12-17T01:57:27+00:00",
+      "updated": "2026-12-17T04:01:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -16733,7 +16768,7 @@
       "group": "steel-sections",
       "slug": "g-1403-en-section-classification",
       "guidance": "Use this to classify a part of a steel cross-section to Eurocode 3. Pick the kind of part, give c/t (or d/t for a tube) and the yield strength. Run it for the flange and for the web; the section takes the worse class. Class 1 and 2 sections may use the plastic resistance, class 3 the elastic resistance, and class 4 needs effective widths. Webs under combined bending and compression and angles have other limits that this calculation does not cover.",
-      "updated": "2026-12-17T01:57:27+00:00",
+      "updated": "2026-12-17T04:01:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -16967,7 +17002,7 @@
       "group": "steel-columns",
       "slug": "g-2002-en-tension-resistance",
       "guidance": "Use this for a steel tie, hanger or brace in tension to Eurocode 3. Give the gross area and yield strength; for a bolted member also give the net area at the holes and the ultimate strength. It returns the yield resistance of the gross section, the fracture resistance of the net section and the smaller of the two, and warns when the net section governs. An angle connected by one leg needs the reduced net-section rule of EN 1993-1-8 instead.",
-      "updated": "2026-12-17T01:57:27+00:00",
+      "updated": "2026-12-17T04:01:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -17213,7 +17248,7 @@
       "group": "steel-columns",
       "slug": "g-2003-gb-tension-strength",
       "guidance": "Use this for a steel member in axial tension to GB 50017-2017. Give the gross area and the design strength f; for a member with holes also give the net area and the tensile strength f_u. For a friction-type high-strength bolted joint add the number of bolts on one side and the number in the first row, and the net-section force is reduced for the load already passed by friction. It returns the yielding and fracture capacities and the governing one.",
-      "updated": "2026-12-17T01:57:27+00:00",
+      "updated": "2026-12-17T04:01:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -17668,7 +17703,7 @@
       "group": "steel-columns",
       "slug": "g-2201-en-compression-resistance",
       "guidance": "Use this for the squash load of a steel cross-section to Eurocode 3: the area times the yield strength, or the effective area for a class 4 section. It is the upper bound of what a column can carry and the value used in interaction checks. A member of any real length must also pass the buckling check (G-2202), which usually gives the smaller resistance.",
-      "updated": "2026-12-17T01:57:27+00:00",
+      "updated": "2026-12-17T04:01:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -18813,7 +18848,7 @@
       "group": "steel-beams",
       "slug": "g-3001-aisc-beam-flexural-strength",
       "guidance": "Use this for the bending strength of a rolled W shape or other compact doubly symmetric I beam to AISC 360. Take Z_x, S_x, r_y, r_ts, J and h_o from the shape tables, give the unbraced length of the compression flange and whether the loads are LRFD or ASD. It returns L_p, L_r and the strength for yielding or lateral-torsional buckling. C_b defaults to 1.0, which is safe; get a larger value from G-3013 when the moment varies along the unbraced length. Check that flange and web are compact first; channels and noncompact shapes follow other sections.",
-      "updated": "2026-12-17T01:57:27+00:00",
+      "updated": "2026-12-17T04:01:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -18944,7 +18979,7 @@
       "group": "steel-beams",
       "slug": "g-3013-aisc-cb-factor",
       "guidance": "Use this to get C_b for an AISC 360 beam check. Take the unbraced segment between two brace points, read the bending moment at its quarter point, centre and three-quarter point, and give those with the largest moment anywhere in the segment. Signs do not matter. The result is 1.0 for uniform moment, about 1.14 for a uniformly loaded span braced only at its ends, and 1.67 for a moment at one end only. Feed it into the flexural strength calculation G-3001.",
-      "updated": "2026-12-17T01:57:27+00:00",
+      "updated": "2026-12-17T04:01:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -19414,7 +19449,7 @@
       "group": "pipe-data",
       "slug": "p-102-stainless-pipe-dimensions",
       "guidance": "Use this for stainless steel pipe ordered by schedule 5S, 10S, 40S or 80S. It returns the same quantities as mechanical/P-101; the mass uses the density you give, by default that of austenitic grades. Schedules without the S suffix are in mechanical/P-101.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -19599,7 +19634,7 @@
       "group": "pipe-data",
       "slug": "p-103-en-pipe-dimensions",
       "guidance": "Use this for European steel tube ordered by DN and wall thickness, such as DN 100 (114.3 mm) with a 3.6 mm wall. It gives the bore and mass and tells you when the wall is not in the standard series. For NPS and schedule use P-101; for any other diameter use P-105.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -20084,12 +20119,16 @@
         "惯性矩",
         "管道单重",
         "充水重量",
-        "流通面积"
+        "流通面积",
+        "weight per metre",
+        "pipe weight",
+        "每米重量",
+        "管道重量"
       ],
       "group": "pipe-data",
       "slug": "p-105-pipe-section-properties",
       "guidance": "Use this when a span, support load or stress check needs the section modulus, moment of inertia or weight per metre of a pipe. Give the fluid density to include the contents and the insulation thickness and density to include insulation. Take the diameter and wall from mechanical/P-101 or P-102 when you only know the nominal size.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -20236,7 +20275,7 @@
       "group": "pipe-data",
       "slug": "p-106-pipe-roughness",
       "guidance": "Use this to pick the absolute roughness for a friction factor calculation. Name the material; there is no default. The values are for new pipe, so raise them for old or corroded lines. For a material published as a range the upper end is returned, with the lower end as an intermediate.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -20489,7 +20528,7 @@
       "group": "pipe-data",
       "slug": "p-107-allowable-stress-basis",
       "guidance": "Use this to get the basic allowable stress S for a wall thickness or stress check when the code table is not at hand. Pick the pipe grade, or give the strengths of a custom material. Add the yield and tensile strength at temperature when you have them. Above the creep range, and for final design, read Table A-1 of the governing code edition.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -20664,7 +20703,7 @@
       "group": "pipe-data",
       "slug": "p-108-en13480-design-stress",
       "guidance": "Use this to get the EN 13480-3 design stress f of a material from the minimum proof and tensile strengths in its material standard, for use in P-206. It covers temperatures below the creep range; in the creep range the creep-rupture limit must be checked as well.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -21368,7 +21407,10 @@
         "A105 flange rating",
         "法兰压力温度额定值",
         "法兰磅级",
-        "法兰等级选择"
+        "法兰等级选择",
+        "pressure class",
+        "class 150 300 600",
+        "磅级"
       ],
       "group": "pipe-data",
       "slug": "p-113-flange-pressure-rating",
@@ -21695,7 +21737,9 @@
         "Class 4500",
         "阀门压力温度额定值",
         "阀门磅级",
-        "阀门压力等级"
+        "阀门压力等级",
+        "pressure class",
+        "磅级"
       ],
       "group": "pipe-data",
       "slug": "p-117-valve-pressure-rating",
@@ -22639,7 +22683,7 @@
       "group": "pipe-data",
       "slug": "p-122-water-properties",
       "guidance": "Use this to get the density and viscosity of water for a pressure-drop calculation, or its vapour pressure for an NPSH check, at a temperature from 0 to 150 °C. It is for liquid water near atmospheric or saturation pressure; it does not cover steam, sea water or glycol mixtures.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -23386,7 +23430,7 @@
       "group": "pipe-data",
       "slug": "p-125-viscosity-density-conversion",
       "guidance": "Use this to turn the viscosity and density figures on a data sheet into the units a pressure drop calculation needs: centipoise, centistokes, Saybolt seconds, specific gravity or API gravity. Give one viscosity form and one density form.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -23963,7 +24007,7 @@
       "group": "pipe-data",
       "slug": "p-128-fitting-resistance-data",
       "guidance": "Use this to look up the published resistance data of an elbow, tee or valve: the Crane equivalent length in diameters and the 2-K and 3-K coefficients. To get a resistance coefficient K for a given size and Reynolds number go straight to mechanical/P-309 (Crane) or P-310 (2-K, 3-K), which read this table themselves.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -24246,7 +24290,10 @@
         "直管壁厚",
         "内压壁厚",
         "腐蚀裕量",
-        "选壁厚号"
+        "选壁厚号",
+        "is the wall thick enough",
+        "壁厚够不够",
+        "壁厚校核"
       ],
       "group": "pressure-design",
       "slug": "p-201-b313-wall-thickness",
@@ -24502,12 +24549,14 @@
         "B31.3 pressure from thickness",
         "管道最大允许工作压力",
         "反算压力",
-        "管子承压能力"
+        "管子承压能力",
+        "how much pressure can the pipe take",
+        "管道能承受多大压力"
       ],
       "group": "pressure-design",
       "slug": "p-202-b313-allowable-pressure",
       "guidance": "Use this for the reverse of P-201: the highest internal pressure an existing pipe wall allows under ASME B31.3, after taking off the mill under-tolerance and the corrosion allowance. Typical uses are re-rating a line and checking a pipe class against a new design condition. Flanges and other components may limit the line to a lower pressure.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -24765,7 +24814,7 @@
       "group": "pressure-design",
       "slug": "p-203-b311-wall-thickness",
       "guidance": "Use this to size the wall of straight power piping (steam, feedwater, boiler external piping) for internal pressure to ASME B31.1. Give the outside diameter for pipe bought to nominal size, or the inside diameter for pipe bought to a minimum bore. The stress to enter is the tabulated S·E value at design temperature. For process piping use P-201.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -25009,7 +25058,7 @@
       "group": "pressure-design",
       "slug": "p-204-b314-pipeline-wall-thickness",
       "guidance": "Use this for the wall thickness or the internal design pressure of a liquid pipeline (crude oil, products, water, slurry) to ASME B31.4. Give the specified minimum yield strength of the line pipe grade and either the design pressure or the nominal wall. For gas pipelines use P-205; for plant piping use P-201.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -25258,7 +25307,7 @@
       "group": "pressure-design",
       "slug": "p-205-b318-gas-pipeline-pressure",
       "guidance": "Use this for the design pressure or the wall thickness of a steel gas transmission or distribution line to ASME B31.8. Choose the location class of the section; the design factor follows from it. For crossings, stations and fabricated assemblies give the lower design factor the code sets for them. For liquid pipelines use P-204.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -25491,7 +25540,7 @@
       "group": "pressure-design",
       "slug": "p-206-en13480-wall-thickness",
       "guidance": "Use this for the wall thickness of straight pipe designed to EN 13480-3 (European industrial piping, PED). You need the design stress f and the joint coefficient z. For ASME B31.3 use P-201, for the Chinese codes P-207.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -25731,7 +25780,7 @@
       "group": "pressure-design",
       "slug": "p-207-gb-wall-thickness",
       "guidance": "Use this for the wall thickness of straight pipe designed to GB/T 20801.3 or GB 50316 (Chinese industrial piping). The equation has the same form as ASME B31.3 (P-201); the inputs and the calculated, design and nominal thickness follow the Chinese terms.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -25891,12 +25940,14 @@
         "巴洛公式",
         "环向应力",
         "爆破压力",
-        "薄壁圆筒"
+        "薄壁圆筒",
+        "how much pressure can the pipe take",
+        "管道能承受多大压力"
       ],
       "group": "pressure-design",
       "slug": "p-208-barlow-formula",
       "guidance": "Use this for a quick hoop stress from pressure, or the pressure that brings the wall to a given stress: yield strength for a yield pressure, tensile strength for a burst estimate. Give either pressure or stress. It uses the outside diameter and no code factors; for a code wall thickness use P-201, and for thick walls use P-209.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -26160,7 +26211,7 @@
       "group": "pressure-design",
       "slug": "p-209-lame-thick-cylinder",
       "guidance": "Use this when the wall is too thick for the thin-wall formulas (roughly D/t below 10, or t at or above D/6): high-pressure tubing, hydraulic cylinders, heavy-wall pipe. It gives the elastic hoop, radial and axial stresses at the bore and the outside surface and the equivalent stress. It is elastic only: no autofrettage, no plastic collapse, no thermal stress.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -26694,7 +26745,7 @@
       "group": "pressure-design",
       "slug": "p-211-b313-bend-thickness",
       "guidance": "Use this for the wall a pipe bend or elbow needs after bending, to ASME B31.3. The inside of the bend (intrados) needs more wall than straight pipe and the outside (extrados) less. Compare the results with the thickness left after bending, since bending thins the extrados. Mitre bends are not covered.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -27274,7 +27325,7 @@
       "group": "pressure-design",
       "slug": "p-213-miter-bend-pressure",
       "guidance": "Use this to rate a fabricated miter (segmented) bend for internal pressure under B31.3. Give the cut angle, which is half the direction change at each joint, and for a multi-cut bend the centreline radius. Miters are usually rated well below the straight pipe.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -27768,7 +27819,7 @@
       "group": "pressure-design",
       "slug": "p-214-branch-reinforcement-area",
       "guidance": "Use this when a branch pipe is welded straight into a header without a tee or a reinforced outlet fitting. It tells you whether the opening needs a reinforcing pad and whether a given pad is enough. A ratio of 1 or more passes.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -28018,7 +28069,7 @@
       "group": "pressure-design",
       "slug": "p-217-b313-blank-thickness",
       "guidance": "Use this for the thickness of a permanent blank, spade or the solid half of a spectacle blind clamped between flanges, to ASME B31.3. Give the inside diameter of the gasket for raised or flat face flanges, or the gasket pitch diameter for ring joint flanges. A blank is wetted on both sides in some services; put the allowance for both sides into c.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -28801,7 +28852,7 @@
       "group": "pressure-design",
       "slug": "p-220-external-pressure-buckling",
       "guidance": "Use this to judge whether a thin-walled pipe or duct can stand vacuum or external pressure: large low-pressure lines, jacketed pipe, lines that can be steamed out and then cool. It gives the elastic collapse pressure, the effect of stiffener spacing and of ovality. For code design use the external pressure rules of the governing code; this is the physics behind them.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -29006,7 +29057,7 @@
       "group": "pressure-design",
       "slug": "p-222-flange-equivalent-pressure",
       "guidance": "Use this as a quick screen of whether pipe loads from a stress analysis could make a flanged joint leak. It is conservative: passing means the joint is fine, failing means look closer before changing the flange class.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -29293,7 +29344,7 @@
       "group": "pressure-design",
       "slug": "p-225-flange-bolt-torque",
       "guidance": "Use this for the assembly torque of flange bolts once the target bolt stress is chosen. Give the nut factor of the lubricant actually used; it has no default. Add the bolt count and gasket area to see the gasket stress. It does not check the flange or choose the bolt stress. For general bolted joints use B-02.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -29788,7 +29839,7 @@
       "group": "pressure-design",
       "slug": "p-227-b313-hydrotest-pressure",
       "guidance": "Use this for the minimum hydrostatic leak test pressure of an ASME B31.3 line, and the pneumatic test pressure if water cannot be used. Give the allowable stress at design temperature and at test temperature. Give the pipe size, wall and yield strength as well to have the test pressure reduced where it would take the pipe past yield. Check separately that flanges, valves and vessels in the test circuit can take the test pressure.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -30274,7 +30325,7 @@
       "group": "pressure-design",
       "slug": "p-229-code-test-pressure",
       "guidance": "Use this for the hydrostatic test pressure of piping to EN 13480, ASME B31.1, ASME B31.4 or GB/T 20801, or with a test factor from your own specification, and to check that the test does not overstress the pipe wall. For ASME B31.3 use P-227.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -30583,7 +30634,7 @@
       "group": "pressure-design",
       "slug": "p-230-test-pressure-temperature",
       "guidance": "Use this during the hold period of a hydrostatic test, to tell a pressure change caused by temperature from one that points to a leak. Give the pipe size, the test liquid properties and the temperature change; add the pressure change you measured and the section volume to see what volume of liquid the unexplained part corresponds to.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -30878,7 +30929,7 @@
       "group": "pressure-design",
       "slug": "p-231-fill-pressurizing-volume",
       "guidance": "Use this when planning a hydrostatic test: how much water fills the line, and how much more the test pump must add to reach test pressure. The litres per bar also show how a small leak or a temperature change will move the gauge. If the measured volume is well above the calculated one, air is trapped in the line.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -31146,7 +31197,7 @@
       "group": "pressure-design",
       "slug": "p-232-trapped-liquid-heating",
       "guidance": "Use this for a liquid-full section that can be closed at both ends and then warm up: sun on a blocked line, heat tracing, a hydrotest left overnight. It shows how fast the pressure climbs per degree, which is usually several bar, and so whether thermal relief is needed. P-911 gives the relief flow.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -32153,12 +32204,15 @@
         "Folias factor",
         "腐蚀缺陷剩余强度",
         "腐蚀管道评价",
-        "失效压力"
+        "失效压力",
+        "corroded pipe pressure",
+        "腐蚀后剩余强度",
+        "腐蚀管道能承受多大压力"
       ],
       "group": "pressure-design",
       "slug": "p-236-corroded-pipe-strength",
       "guidance": "Use this when an inspection finds a corrosion pit or patch in a pipeline and you need to know whether the line can stay at its operating pressure. Enter the deepest point and the axial length. The modified method is less conservative for long, shallow defects.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -32200,7 +32254,9 @@
         "river-bottom profile",
         "有效面积法",
         "腐蚀缺陷剩余强度",
-        "腐蚀管道评价"
+        "腐蚀管道评价",
+        "corroded pipe pressure",
+        "腐蚀后剩余强度"
       ],
       "group": "pressure-design",
       "slug": "p-237-effective-area-corrosion",
@@ -32432,7 +32488,7 @@
       "group": "pressure-design",
       "slug": "p-239-corrosion-remaining-life",
       "guidance": "Use this after a thickness survey to turn readings into a corrosion rate and the years left before the pipe reaches its minimum required thickness. Give the required thickness from P-201 or the owner's structural minimum. Half the remaining life is the usual basis for the next inspection date.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -32966,7 +33022,7 @@
       "group": "liquid-flow",
       "slug": "p-301-reynolds-number",
       "guidance": "Use this to find the Reynolds number and whether pipe flow is laminar or turbulent before choosing a friction formula. Give the kinematic viscosity, or the dynamic viscosity together with the density. Between 2000 and 4000 the regime is uncertain and a warning is returned.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -33177,12 +33233,16 @@
         "流量",
         "质量流量",
         "体积流量",
-        "管径"
+        "管径",
+        "pipe sizing",
+        "what pipe size",
+        "选管径",
+        "管径选择"
       ],
       "group": "liquid-flow",
       "slug": "p-302-flow-velocity-diameter",
       "guidance": "Use this to convert between flow rate, velocity and pipe bore. Give exactly two of the three and the third is returned. The flow can be a volume flow or a mass flow with the density. A bore solved for is exact; round up to a standard size with mechanical/P-101.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -33398,7 +33458,7 @@
       "group": "liquid-flow",
       "slug": "p-303-friction-factor",
       "guidance": "Use this for the Darcy friction factor from the Reynolds number and relative roughness. The default is the Colebrook equation; choose an explicit formula only to match another calculation. The result is the Darcy factor, four times the Fanning factor: check which one your pressure-drop formula uses.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -33664,12 +33724,15 @@
         "沿程阻力",
         "摩擦损失",
         "水头损失",
-        "达西公式"
+        "达西公式",
+        "pipe pressure drop",
+        "管道压降",
+        "沿程损失"
       ],
       "group": "liquid-flow",
       "slug": "p-304-darcy-weisbach-pressure-drop",
       "guidance": "Use this for the friction pressure drop of a liquid in a straight pipe when you know the flow. It works out the velocity, Reynolds number and friction factor itself. Roughness, density and viscosity must be given; there are no defaults. For fittings and elevation use mechanical/P-320.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -33906,7 +33969,7 @@
       "group": "liquid-flow",
       "slug": "p-305-flow-from-pressure-drop",
       "guidance": "Use this when the pressure drop is fixed (a head tank, a pump at a known duty, an allowable loss) and you need the flow a pipe will pass. The pressure drop must be the friction part in straight pipe only. No iteration is involved, so the answer is exact for the Colebrook equation.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -34132,12 +34195,13 @@
         "size a pipe",
         "管径计算",
         "管道选径",
-        "按压降定管径"
+        "按压降定管径",
+        "选管径"
       ],
       "group": "liquid-flow",
       "slug": "p-306-diameter-for-pressure-drop",
       "guidance": "Use this to size a line: it returns the smallest bore that passes the flow within the allowable friction pressure drop. The result is an exact bore, not a pipe size, so pick the next standard size above it (mechanical/P-101) and confirm with mechanical/P-304. Check the velocity against the limits for the service.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -34377,7 +34441,7 @@
       "group": "liquid-flow",
       "slug": "p-307-hazen-williams",
       "guidance": "Use this for water mains, irrigation and fire sprinkler piping where the Hazen-Williams formula is the convention. Give the C factor, or the pipe material for a typical value. It is valid for water near room temperature only; for anything else use mechanical/P-304.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -34589,7 +34653,7 @@
       "group": "liquid-flow",
       "slug": "p-308-manning-gravity-flow",
       "guidance": "Use this for drains, sewers and other sloping pipes that run under gravity, full or part full. Give the bore, the slope, the Manning n for the pipe material and the depth ratio. For a pipe under pressure use the Darcy-Weisbach calculation instead.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -34806,7 +34870,7 @@
       "group": "liquid-flow",
       "slug": "p-309-fitting-k-crane",
       "guidance": "Use this for the K of fittings and open valves in ordinary turbulent flow, the Crane way. Name the fitting or give its L/D, with the pipe bore and the number of fittings. Add the K values of all fittings in a line and pass the sum to mechanical/P-320. For viscous or laminar flow use mechanical/P-310 instead.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -35098,7 +35162,7 @@
       "group": "liquid-flow",
       "slug": "p-310-fitting-2k-3k",
       "guidance": "Use this for the K of fittings and open valves when the Reynolds number is low (viscous liquids, laminar flow) or the pipe is large, where a constant K is wrong. Choose the method explicitly: hooper_2k needs the inside diameter, darby_3k the nominal size in inches. Pass the result to mechanical/P-320.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -35298,12 +35362,16 @@
         "渐缩",
         "异径管阻力",
         "入口损失",
-        "出口损失"
+        "出口损失",
+        "sudden expansion",
+        "sudden contraction",
+        "突然扩大",
+        "突然缩小"
       ],
       "group": "liquid-flow",
       "slug": "p-311-enlargement-contraction-losses",
       "guidance": "Use this for the loss at a reducer, a sudden change of bore, a pipe entrance from a tank or an exit into one. For size changes give the smaller and larger bore; the direction of flow is set by the kind. Use k_small with the velocity in the smaller pipe and k_large with the velocity in the larger pipe, never both.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -35494,7 +35562,7 @@
       "group": "liquid-flow",
       "slug": "p-312-pipe-bend-resistance",
       "guidance": "Use this for the loss in a pipe bend whose radius or angle is not one of the standard fittings: 3D or 5D bends, 30° or 60° bends, return bends, coils, or a single mitre cut. For standard elbows P-309 is quicker; for laminar flow use P-310.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -35755,7 +35823,7 @@
       "group": "liquid-flow",
       "slug": "p-313-tee-flow-split",
       "guidance": "Use this when flow divides or combines in a tee or lateral and the split matters: headers, manifolds, bypasses, mixing junctions. It gives separate coefficients for the branch path and the run path, both on the velocity of the combined flow. When all the flow turns into the branch or passes straight through, the fixed tee values in P-309 are enough.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -35996,7 +36064,7 @@
       "group": "liquid-flow",
       "slug": "p-314-valve-cv-kv",
       "guidance": "Use this when a valve maker gives Cv or Kv and you need the other, the equivalent K for a pressure-drop calculation, or the liquid flow for a pressure drop (or the reverse). Give exactly one coefficient. It does not size control valves: there is no choked-flow or cavitation check.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -36293,7 +36361,7 @@
       "group": "liquid-flow",
       "slug": "p-315-control-valve-liquid",
       "guidance": "Use this to find the Kv or Cv a control valve needs at one operating point of a liquid service, including the check for choked flow from cavitation or flashing. Give the valve and pipe sizes when the valve is smaller than the line so the reducers are accounted for. Run it at minimum, normal and maximum flow and choose a valve whose rated Kv comfortably exceeds the largest result.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -36541,7 +36609,7 @@
       "group": "liquid-flow",
       "slug": "p-316-restriction-orifice",
       "guidance": "Use this to size a restriction orifice that takes a set pressure drop at a given liquid flow, or to find the drop of an existing plate: minimum-flow bypasses, flow balancing, pressure letdown. The result is the permanent loss, not the larger differential read across the plate. Check cavitation separately when the drop is a large part of the upstream pressure.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -36774,7 +36842,7 @@
       "group": "liquid-flow",
       "slug": "p-317-orifice-flow-meter",
       "guidance": "Use this to turn the differential pressure read across a metering orifice plate into a liquid flow, or to check the range of a plate before it is ordered. Choose the tapping arrangement that is actually installed. For a plate used only to drop pressure, P-316 is simpler; for gases use P-413.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -37026,7 +37094,7 @@
       "group": "liquid-flow",
       "slug": "p-318-venturi-nozzle-meter",
       "guidance": "Use this to work out the liquid flow through a venturi tube or flow nozzle from its measured differential pressure, or to check the differential a given flow will produce. Pick the meter type that matches the device; for a square-edged orifice plate use mechanical/P-317.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -37589,12 +37657,15 @@
         "管路阻力",
         "局部阻力",
         "伯努利方程",
-        "机械能衡算"
+        "机械能衡算",
+        "pipe pressure drop",
+        "管道压降",
+        "管路压降"
       ],
       "group": "liquid-flow",
       "slug": "p-320-line-pressure-drop",
       "guidance": "Use this for the pressure a pump or upstream vessel must supply to push a liquid through one line: pipe friction, fittings and the height difference together. Add up the K values of the fittings first and include K = 1 for discharge into a tank. Elevation is the outlet height minus the inlet height. For a line with several pipe sizes run each size separately.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -37844,7 +37915,7 @@
       "group": "liquid-flow",
       "slug": "p-321-series-parallel-pipes",
       "guidance": "Use this when a line changes size along its length, or when two or more pipes run side by side between the same points, such as a looped section or a bypass. It gives the total head loss and, for parallel pipes, how the flow divides. Take each friction factor from P-303 and rerun once with the factors for the reported branch flows.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -38066,7 +38137,7 @@
       "group": "liquid-flow",
       "slug": "p-322-system-head-curve",
       "guidance": "Use this to get the head a pump must deliver at a flow, from the static head and the friction head known at one flow. Run it at several flows to draw the system curve and compare it with the pump curve. Recalculate the friction head when the flow is far from the reference point.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -38351,7 +38422,7 @@
       "group": "liquid-flow",
       "slug": "p-324-hydraulic-diameter",
       "guidance": "Use this before a friction calculation for a rectangular duct, a jacket or annulus, or any other non-circular section running full. Put the hydraulic diameter into the Reynolds number and the pressure drop calculation, but take the velocity from the true flow area.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -38611,7 +38682,7 @@
       "group": "liquid-flow",
       "slug": "p-325-power-law-drop",
       "guidance": "Use this for liquids whose viscosity changes with shear rate and that have no yield stress: polymer solutions, many food products, fine suspensions. You need the power-law constants K and n from viscometer data. For ordinary liquids use P-304; for pastes with a yield stress this is not the right model.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -38870,7 +38941,7 @@
       "group": "liquid-flow",
       "slug": "p-326-bingham-plastic-drop",
       "guidance": "Use this for liquids and fine, non-settling slurries that do not flow until a yield stress is exceeded: drilling mud, mineral and sewage sludges, pastes. You need the yield stress and plastic viscosity from viscometer data. It also gives the pressure needed to restart a stopped line.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -39094,7 +39165,7 @@
       "group": "liquid-flow",
       "slug": "p-327-slurry-deposition-velocity",
       "guidance": "Use this to set the minimum velocity of a settling slurry line (sand, tailings, dredged material) so that solids do not settle into a bed. Read the Durand coefficient for the particle size and concentration, and design some margin above the result.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -39289,12 +39360,16 @@
         "line sizing",
         "推荐流速",
         "初选管径",
-        "经济流速"
+        "经济流速",
+        "pipe sizing",
+        "what pipe size",
+        "选管径",
+        "管径选择"
       ],
       "group": "liquid-flow",
       "slug": "p-328-recommended-pipe-velocity",
       "guidance": "Use this at the start of line sizing: pick the service to get the usual velocity range, add the flow at flowing conditions to get the range of inside diameters, then pick a standard pipe (P-101) and check the pressure drop (P-320). Rules of thumb only; project standards come first.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -39789,7 +39864,7 @@
       "group": "liquid-flow",
       "slug": "p-330-self-venting-flow",
       "guidance": "Use this for lines that drain by gravity with gas above the liquid: tank overflows, vessel drains, column side draws, condensate drains. A self-venting line runs partly full and lets gas pass back up, so it does not gulp or siphon. Give the flow to get the minimum bore, or add the bore to check an existing line.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -40014,7 +40089,7 @@
       "group": "liquid-flow",
       "slug": "p-331-tank-drain-time",
       "guidance": "Use this to estimate how long a vented vertical tank takes to drain by gravity through its outlet line. Give the tank diameter, the outlet bore, the start and end levels above the nozzle and the total loss coefficient of the drain line. Add the outlet drop when the pipe ends below the tank.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -40317,7 +40392,7 @@
       "group": "liquid-flow",
       "slug": "p-332-coil-pressure-drop",
       "guidance": "Use this for the pressure drop through a helical coil: heating and cooling coils, coiled heat-exchanger tubes, sample coolers and coiled instrument tubing. Give the tube bore, the mean coil diameter and the developed tube length. The coil can lose several times the pressure of a straight tube of the same length.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -40723,7 +40798,7 @@
       "group": "liquid-flow",
       "slug": "p-334-sprinkler-k-factor",
       "guidance": "Use this at the start of a fire sprinkler hydraulic calculation: the flow a sprinkler gives at a pressure, or the pressure the most remote sprinkler needs to deliver the design density over its coverage area. Take the K-factor from the sprinkler's listing.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -40936,7 +41011,7 @@
       "group": "liquid-flow",
       "slug": "p-335-liquid-orifice-leak",
       "guidance": "Use this to estimate how fast a liquid escapes through a hole in a pipe or tank, or drains through an opening. Give the hole size, the liquid density and the pressure difference or liquid level. It does not apply to liquids that flash on release.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -41410,12 +41485,14 @@
         "NPSH margin",
         "汽蚀余量",
         "有效汽蚀余量",
-        "泵吸入条件"
+        "泵吸入条件",
+        "cavitation",
+        "汽蚀"
       ],
       "group": "liquid-flow",
       "slug": "p-337-npsh-available",
       "guidance": "Use this to check that a pump will not cavitate. Give the vapour pressure of the liquid at pumping temperature, the height of the lowest liquid level above the pump (negative if the pump is above the liquid) and the friction loss of the suction line at the highest flow. Give the pump's NPSHr to get the margin. All pressures are absolute.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -41638,7 +41715,7 @@
       "group": "liquid-flow",
       "slug": "p-338-pump-head-power",
       "guidance": "Use this to turn a required pressure rise into pump head (or the reverse) and to get the hydraulic power, the shaft power and the electrical power of a pump. Give the flow, the liquid density, the pump efficiency from the curve and either head or differential pressure. Efficiencies are fractions, not percentages.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -41883,7 +41960,7 @@
       "group": "liquid-flow",
       "slug": "p-339-pump-affinity-laws",
       "guidance": "Use this to move a point of a pump curve to another speed (variable speed drive) or to a trimmed impeller. Give the known flow and head, and the two speeds, the two diameters or both. The result is the corresponding point on the new curve; the new operating point is where that curve crosses the system curve, which is at a different flow whenever the system has static head.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -42104,7 +42181,7 @@
       "group": "liquid-flow",
       "slug": "p-340-pump-specific-speed",
       "guidance": "Use this to classify a pump by impeller type and to judge its suction design. Give speed, flow and head at the best efficiency point; add NPSHr for the suction specific speed. State the units when you quote the result, because the metric and US values differ by a factor of about 52.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -42380,7 +42457,7 @@
       "group": "liquid-flow",
       "slug": "p-341-pump-operating-point",
       "guidance": "Use this to find the flow a pump will actually deliver in a system. Enter points read from the manufacturer's head-flow curve and describe the system by its static head and one friction point (P-322). Change the speed ratio to see a variable-speed pump. Then check NPSH with P-337 and power with P-338 at the reported flow.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -42630,7 +42707,7 @@
       "group": "liquid-flow",
       "slug": "p-342-pumps-series-parallel",
       "guidance": "Use this to see what a second or third identical pump adds. In parallel the gain in flow is always less than the number of pumps and can be small in a friction-dominated system; in series the pumps add head. The comparison with one pump running alone also shows whether a single pump would run off the end of its curve.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -42822,7 +42899,7 @@
       "group": "liquid-flow",
       "slug": "p-344-pump-minimum-flow",
       "guidance": "Use this to see how much a centrifugal pump heats the liquid at a given operating point, and to size a minimum-flow bypass on thermal grounds. Read head, efficiency and low-flow power from the pump curve. The maker's minimum stable flow is a separate, usually higher, limit.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -43028,7 +43105,7 @@
       "group": "liquid-flow",
       "slug": "p-345-pump-acceleration-head",
       "guidance": "Use this when checking NPSH for a plunger, piston or diaphragm pump. Each stroke has to speed up the liquid in the suction line, and that costs head on top of friction. Give the suction line length and velocity, the crank speed and the pump type; subtract the result from NPSH available.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -43474,7 +43551,7 @@
       "group": "gas-steam-flow",
       "slug": "p-401-gas-density-flow",
       "guidance": "Use this for the density of a gas at line conditions and to convert a gas flow between actual m³/h, normal or standard m³/h and kg/s. Pressure is absolute. Choose the reference condition the standard flow was stated at; there is no default because 0 °C, 15 °C, 20 °C and 60 °F are all in use. Give a compressibility factor for natural gas, carbon dioxide or any gas at high pressure.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -43701,7 +43778,7 @@
       "group": "gas-steam-flow",
       "slug": "p-402-gas-compressibility-factor",
       "guidance": "Use this for the compressibility factor Z of natural gas or another light hydrocarbon gas, to feed density, flow and pressure-drop calculations (P-401, P-405, P-409). Give the gas gravity, or the pseudo-critical pressure and temperature when you have a composition or the gas is sour. Not for steam, hydrogen, ammonia or refrigerants.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -43922,7 +43999,7 @@
       "group": "gas-steam-flow",
       "slug": "p-403-gas-viscosity",
       "guidance": "Use this for the viscosity of a gas when you need a Reynolds number or friction factor. Choose sutherland for air and other gases at low pressure, with a reference viscosity and constant from your data source; choose lee_gonzalez_eakin for natural gas at pipeline or wellhead pressure.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -44123,7 +44200,7 @@
       "group": "gas-steam-flow",
       "slug": "p-404-speed-of-sound",
       "guidance": "Use this for the speed of sound in a gas, to see how close a line velocity is to sonic, and for the pressure ratio at which a valve, orifice or nozzle chokes. A Mach number above about 0.3 means an incompressible pressure-drop calculation is no longer good enough.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -44478,7 +44555,7 @@
       "group": "gas-steam-flow",
       "slug": "p-405-isothermal-gas-flow",
       "guidance": "Use this for the pressure drop of a gas line when the drop is more than about 10 % of the inlet pressure, or to find the flow a gas line passes between two pressures: compressed air, nitrogen, fuel gas, vent lines. Pressures are absolute. For smaller drops P-304 or P-320 with the gas density is enough. Flows beyond the choking limit are refused.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -44875,7 +44952,7 @@
       "group": "gas-steam-flow",
       "slug": "p-406-adiabatic-gas-flow",
       "guidance": "Use this for gas lines that are short or insulated, such as vent, blowdown and relief discharge lines, where the gas speeds up and cools along the pipe. Give the mass flow to get the outlet pressure, or the outlet pressure to get the flow. When the result shows choked flow, the pressure at the pipe end is above the back pressure and the flow shown is the maximum.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -45163,7 +45240,7 @@
       "group": "gas-steam-flow",
       "slug": "p-407-net-expansion-factor",
       "guidance": "Use this for a quick estimate of gas flow through a short line, vent or blowdown when you have the total resistance coefficient K: it gives the net expansion factor Y, the flow, and whether the outlet is sonic. Pressures are absolute. When the friction factor should follow the Reynolds number use P-406; for a plain orifice or nozzle use P-408.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -45428,7 +45505,7 @@
       "group": "gas-steam-flow",
       "slug": "p-408-gas-nozzle-orifice-flow",
       "guidance": "Use this for the gas flow through a nozzle, a restriction orifice, a small hole or a leak between two pressures. It decides between subcritical and choked flow itself. Pressures are absolute and the discharge coefficient must be given: near 1 for a rounded nozzle, about 0.6 for a sharp edge. It is not a flow-meter or relief-valve sizing calculation.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -45823,7 +45900,7 @@
       "group": "gas-steam-flow",
       "slug": "p-409-gas-transmission-flow",
       "guidance": "Use this for long gas pipelines, kilometres rather than metres: capacity between two pressures, or the delivery pressure at a given flow. Choose the equation your company or code uses; the general equation with a calculated friction factor is the neutral choice. For plant piping and short lines use P-405 instead. Pressures are absolute and the flow is at the base conditions you choose.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -46650,7 +46727,7 @@
       "group": "gas-steam-flow",
       "slug": "p-412-control-valve-gas",
       "guidance": "Use this to find the Kv or Cv a control valve needs at one operating point of a gas, vapour or steam service, including the expansion factor and the check for choked flow. Give the valve and pipe sizes when the valve is smaller than the line. Run it at minimum, normal and maximum flow, and check noise and outlet velocity separately.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -46968,7 +47045,7 @@
       "group": "gas-steam-flow",
       "slug": "p-413-gas-orifice-flow",
       "guidance": "Use this for gas, vapour or steam flow through a metering orifice plate, or through a restriction orifice whose downstream pressure stays above about three quarters of the upstream pressure. Give the absolute upstream pressure. For a restriction orifice at a larger drop, compare with the critical flow from P-408.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -47252,12 +47329,13 @@
         "superheated steam pipe",
         "蒸汽管压降",
         "蒸汽流速",
-        "蒸汽管径"
+        "蒸汽管径",
+        "蒸汽管道选径"
       ],
       "group": "gas-steam-flow",
       "slug": "p-414-steam-pipe-sizing",
       "guidance": "Use this to check or pick the size of a steam main: it gives the velocity and the pressure drop for saturated or superheated steam, and the bore that would give a velocity you choose. Good while the drop is under about a tenth of the inlet pressure.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -47475,7 +47553,7 @@
       "group": "gas-steam-flow",
       "slug": "p-415-flash-steam",
       "guidance": "Use this to find how much flash steam comes off when hot condensate is discharged to a lower pressure, for sizing a flash vessel, a vent or a condensate return line. Pressures are absolute.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -47970,7 +48048,7 @@
       "group": "gas-steam-flow",
       "slug": "p-417-steam-condensate-load",
       "guidance": "Use this to find the condensate a steam main produces while it warms up from cold and once it is running, as the load for drain points and steam traps. Take the pipe mass from the pipe tables and the running heat loss from the bare or insulated pipe heat loss calculations.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -48293,7 +48371,7 @@
       "group": "gas-steam-flow",
       "slug": "p-419-vessel-blowdown-time",
       "guidance": "Use this to estimate how long a gas-filled vessel or isolated pipe section takes to vent down through an orifice or blowdown valve, or to size the orifice for a target time. Run both the isothermal and the adiabatic case: the real time lies between them, and the adiabatic case shows how cold the gas can get.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -48539,7 +48617,7 @@
       "group": "gas-steam-flow",
       "slug": "p-420-pipeline-line-pack",
       "guidance": "Use this to find how much gas a pipeline section holds, for inventory, blowdown or purge planning. Give the bore, length, end pressures, gas temperature and Z, and say which reference conditions the volume should be stated at. Run it at two pressure profiles to get usable line pack.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -48704,12 +48782,15 @@
         "isenthalpic expansion",
         "节流温降",
         "焦耳-汤姆逊效应",
-        "调压降温"
+        "调压降温",
+        "temperature drop on pressure reduction",
+        "减压温降",
+        "降压后温度"
       ],
       "group": "gas-steam-flow",
       "slug": "p-421-joule-thomson-cooling",
       "guidance": "Use this to estimate how cold a gas gets after a pressure-reducing valve, choke or leak: for hydrate and icing checks at gas regulating stations and for the minimum design temperature downstream. Give a Joule-Thomson coefficient for the gas from property data.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -49065,7 +49146,7 @@
       "group": "gas-steam-flow",
       "slug": "p-423-homogeneous-two-phase",
       "guidance": "Use this for a first estimate of two-phase pressure drop when gas and liquid are well mixed: high velocity, high pressure, flashing condensate or mist flow. It treats the mixture as one fluid. When the warning about slip appears, compare with P-424. For long lines where the quality changes, run it in segments.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -49415,7 +49496,7 @@
       "group": "gas-steam-flow",
       "slug": "p-424-lockhart-martinelli-drop",
       "guidance": "Use this for the friction pressure drop of gas-liquid flow in horizontal pipes when the phases do not move as one mixture: stratified, slug or annular flow at low to moderate pressure. lockhart_martinelli is the classical estimate; chisholm_b suits higher mass flux. Expect an uncertainty of 30 % or more and keep a margin.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -49760,7 +49841,7 @@
       "group": "gas-steam-flow",
       "slug": "p-425-friedel-msh-drop",
       "guidance": "Use this as a second opinion on the two-phase friction pressure drop beside Lockhart-Martinelli (mechanical/P-424). friedel is widely recommended for liquids of low viscosity, such as water-steam and refrigerants; muller_steinhagen_heck is a simple, robust interpolation that needs no surface tension. Run more than one method and keep a margin of 30 % or more.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -50251,7 +50332,7 @@
       "group": "gas-steam-flow",
       "slug": "p-429-void-fraction-slip",
       "guidance": "Use this to turn a quality (gas mass fraction) into the share of the pipe actually filled with gas, the liquid holdup and the in-situ density for static head or liquid inventory. Pick the slip model deliberately and compare with the homogeneous value that is always reported.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -50693,7 +50774,7 @@
       "group": "gas-steam-flow",
       "slug": "p-431-slug-flow-force",
       "guidance": "Use this to size supports and anchors on a two-phase line that can run in slug flow: it gives the force of a liquid slug on a bend and along a straight leg. Give the liquid density, the bore and the slug velocity (about the mixture velocity in steady slug flow). It does not tell you whether slugs form.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -50915,7 +50996,7 @@
       "group": "surge",
       "slug": "p-501-pressure-wave-speed",
       "guidance": "Use this to get the water hammer wave speed of a liquid line before estimating surge with P-502. Give the bulk modulus and density of the liquid, the pipe bore and wall, the modulus of the pipe material and how the pipe is restrained. Free gas in the liquid lowers the wave speed far below this result.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -51137,7 +51218,11 @@
         "水锤",
         "水击压力",
         "茹科夫斯基",
-        "关阀升压"
+        "关阀升压",
+        "valve slam",
+        "sudden valve closure",
+        "突然关阀",
+        "快速关阀"
       ],
       "group": "surge",
       "slug": "p-502-joukowsky-surge-pressure",
@@ -51864,7 +51949,7 @@
       "group": "surge",
       "slug": "p-505-surge-unbalanced-force",
       "guidance": "Use this to size restraints and check supports for water hammer. Give the surge pressure and the bore; add the leg length, wave speed and pressure rise time to allow for a wave front longer than the leg. Apply the design force along each straight leg in turn.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -52106,7 +52191,7 @@
       "group": "surge",
       "slug": "p-506-liquid-column-acceleration",
       "guidance": "Use this for slow changes of flow, where the liquid in the line moves as one mass: how long a gravity line takes to come up to speed after a valve opens, or how much head it takes to speed up or slow down the column over a given time. For fast valve closure use P-502 or P-503.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -52573,12 +52658,15 @@
         "linear expansion",
         "管道热膨胀量",
         "热伸长",
-        "线膨胀"
+        "线膨胀",
+        "how much does a pipe grow",
+        "pipe elongation",
+        "管道伸长量"
       ],
       "group": "pipe-stress",
       "slug": "p-601-pipe-thermal-expansion",
       "guidance": "Use this for how much a pipe run grows or shrinks between installation and operating temperature. Give the mean expansion coefficient of the material over that temperature range. The result feeds the leg and loop sizing in P-613 and P-614 and the screening rule in P-612.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -52794,7 +52882,7 @@
       "group": "pipe-stress",
       "slug": "p-602-restrained-thermal-stress",
       "guidance": "Use this to see the stress and anchor force when a straight pipe is held so it cannot expand: between two anchors, buried, or cast into a wall. Give the pipe size as well to get the force. The numbers are usually large enough to show that the line needs flexibility.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -52952,7 +53040,7 @@
       "group": "pipe-stress",
       "slug": "p-603-pressure-stress-end-thrust",
       "guidance": "Use this for the hoop and longitudinal stress that internal pressure puts in a pipe wall, and for the pressure end force that an anchor, a blind flange or the tie rods of an expansion joint must carry. For a code wall thickness use P-201; for thick walls use P-209.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -53471,7 +53559,7 @@
       "group": "pipe-stress",
       "slug": "p-605-b313-displacement-stress-range",
       "guidance": "Use this to turn the moment ranges from a flexibility analysis at one point (an elbow, a tee, an anchor) into the ASME B31.3 displacement stress range S_E. Take the stress intensification factors from P-607 and compare the result with S_A from P-604.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -53795,7 +53883,7 @@
       "group": "pipe-stress",
       "slug": "p-606-b313-sustained-stress",
       "guidance": "Use this for the ASME B31.3 sustained stress check at one point: pressure plus the bending moments from weight, compared with S_h. For wind, earthquake or relief loads choose the occasional case and give the combined moments; the limit is then 1.33 S_h. Take the stress intensification factors from P-607.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -54069,7 +54157,7 @@
       "group": "pipe-stress",
       "slug": "p-607-flexibility-sif-factors",
       "guidance": "Use this to get the stress intensification factors and the flexibility factor of an elbow, bend, mitre bend or tee for the stress checks in P-605 and P-606. Give the outside diameter and wall of the matching pipe and the dimension the component needs. The formulas are those of B31.3 Appendix D before the code referred to ASME B31J.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -54416,7 +54504,7 @@
       "group": "pipe-stress",
       "slug": "p-609-b311-stress-equations",
       "guidance": "Use this to check one point of a power piping system (boiler and steam lines under B31.1) once you have the moments from a stress analysis. It covers the sustained, occasional and thermal displacement checks in one go. For process piping under B31.3 use P-606 and P-605.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -54847,7 +54935,7 @@
       "group": "pipe-stress",
       "slug": "p-610-pipeline-stresses",
       "guidance": "Use this for cross-country oil and gas pipelines. Choose restrained for buried pipe, where temperature rise puts the pipe in compression, and unrestrained for above-ground runs free to expand. Each stress is compared with a fraction of the pipe's yield strength.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -55043,7 +55131,7 @@
       "group": "pipe-stress",
       "slug": "p-612-b313-flexibility-screening",
       "guidance": "Use this quick ASME B31.3 rule to see whether a simple line between two anchors, of one size and with no supports that restrain it, needs a formal flexibility analysis. Give the displacement to absorb, the developed pipe length and the straight distance between the anchors. It says nothing about anchor or nozzle loads.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -55257,7 +55345,7 @@
       "group": "pipe-stress",
       "slug": "p-613-guided-cantilever-method",
       "guidance": "Use this at layout stage for the length of pipe leg needed to take up a sideways movement by bending, for example the leg at right angles to a run that expands. Give the expansion from P-601 and the allowable stress range from P-604. With a leg length it returns the stress in that leg instead.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -55465,7 +55553,7 @@
       "group": "pipe-stress",
       "slug": "p-614-expansion-loop-sizing",
       "guidance": "Use this for a first size of an L-bend, Z-bend or U-loop that absorbs a known thermal expansion. Give the total expansion from P-601 and the allowable stress range from P-604. The result is a layout estimate on the safe side; confirm the final layout and the anchor loads with a flexibility analysis.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -55672,7 +55760,7 @@
       "group": "pipe-stress",
       "slug": "p-616-cold-spring-reactions",
       "guidance": "Use this to see how much cold spring reduces the load on anchors or equipment nozzles in a simple two-anchor system. You need the reaction range from a flexibility analysis without cold spring. Cold spring does not reduce the displacement stress range.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -55891,7 +55979,7 @@
       "group": "pipe-stress",
       "slug": "p-617-expansion-joint-forces",
       "guidance": "Use this for the load an untied bellows expansion joint puts on the main anchors. Take the effective area and spring rate from the bellows data sheet, and give the test pressure, which usually governs. Tied, hinged and gimbal joints do not load the anchors this way.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -56322,7 +56410,7 @@
       "group": "pipe-stress",
       "slug": "p-622-nozzle-load-check",
       "guidance": "Use this after a pipe stress analysis to check the loads on a steam turbine nozzle (NEMA SM 23) or a compressor nozzle (API 617, 1.85 times NEMA). Give the resultant force and moment at the flange. It also returns how much moment is still allowed with that force. Not for API 610 pumps.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -56612,7 +56700,7 @@
       "group": "pipe-stress",
       "slug": "p-626-pipe-wind-load",
       "guidance": "Use this for the sideways wind force on an exposed pipe, per metre and per span, for guide and support loads and the occasional-load stress check. Take the design wind speed, the code factors and the force coefficient from the wind code for the site.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -57077,7 +57165,7 @@
       "group": "pipe-stress",
       "slug": "p-628-span-natural-frequency",
       "guidance": "Use this to screen a straight pipe span for vibration: it gives the first bending natural frequency for the span, end condition and total weight per metre. Compare it with pump or compressor frequencies and keep it away from them. Runs with elbows or heavy valves vibrate at lower frequencies than this value.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -57271,7 +57359,7 @@
       "group": "pipe-stress",
       "slug": "p-629-vortex-shedding-check",
       "guidance": "Use this for exposed pipe spans, stacks and risers in wind or current, to see whether vortex shedding could match a natural frequency of the span. Get the natural frequency from P-628. It is a frequency screening only and gives no vibration amplitude.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -57811,7 +57899,7 @@
       "group": "pipe-supports",
       "slug": "p-701-allowable-pipe-span",
       "guidance": "Use this to space the supports of a straight horizontal pipe run. Give the total weight per metre (pipe, contents and insulation), the bending stress you allow for weight and the sag you accept. It returns the span by each limit and the smaller one. Put extra supports next to valves and other heavy items, which this does not include.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58239,7 +58327,7 @@
       "group": "pipe-supports",
       "slug": "p-703-span-deflection-slope",
       "guidance": "Use this to check the sag and weight stress of a pipe span of known length, and to find how much slope a line needs so that the sag between supports does not trap liquid. Give the total weight per metre. P-701 works the other way and gives the longest span for a stress and sag limit.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58482,7 +58570,7 @@
       "group": "pipe-supports",
       "slug": "p-704-support-load-distribution",
       "guidance": "Use this for the weight a single pipe support or hanger carries: half of each neighbouring span plus its share of a valve or other heavy item. It is a weight-only estimate for cold or mildly warm lines; hot lines with spring hangers need a stress analysis.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58685,7 +58773,7 @@
       "group": "pipe-supports",
       "slug": "p-705-spring-hanger-variability",
       "guidance": "Use this when a support point moves vertically with temperature and a rigid support would lift off or overload. It tells you whether a variable spring is acceptable or a constant support is needed, and gives the cold load to set the spring to.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58862,7 +58950,10 @@
         "MSS SP-58 rod load",
         "吊杆承载力",
         "吊架拉杆",
-        "螺纹吊杆载荷"
+        "螺纹吊杆载荷",
+        "hanger rod size",
+        "rod diameter",
+        "吊杆直径"
       ],
       "group": "pipe-supports",
       "slug": "p-706-hanger-rod-capacity",
@@ -59056,7 +59147,7 @@
       "group": "pipe-supports",
       "slug": "p-707-support-friction-force",
       "guidance": "Use this for the horizontal load a thermally moving pipe puts on a sliding support, shoe or pipe rack beam. Give the operating load on the support and the friction coefficient of the sliding pair; add the axial and lateral movements to split the force, and the shoe height for the moment.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -59324,7 +59415,7 @@
       "group": "pipe-supports",
       "slug": "p-708-expansion-joint-guides",
       "guidance": "Use this to space the alignment guides on a line with an untied axial bellows, so the pipe does not buckle under the pressure thrust. Check it at the test pressure, and also keep within the ordinary weight span.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -59531,7 +59622,7 @@
       "group": "pipe-supports",
       "slug": "p-709-riser-support-load",
       "guidance": "Use this to find the weight a riser clamp, base support or hanger on a vertical pipe run must carry, and the axial stress that weight puts in the pipe wall. Give the weight per metre (filled), the height and any valves or connected pipe hanging on the riser.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -59823,7 +59914,7 @@
       "group": "pipe-supports",
       "slug": "p-711-thrust-block-sizing",
       "guidance": "Use this for buried pipe with push-on or mechanical gasketed joints, to find the thrust at a bend, tee or dead end and the bearing area of the concrete block that carries it into the soil. Use the test pressure and the allowable bearing pressure from the geotechnical report.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -60322,7 +60413,7 @@
       "group": "pipe-supports",
       "slug": "p-713-buried-pipe-earth-load",
       "guidance": "Use this for the weight of soil a buried pipe carries. The prism load is the usual choice for flexible pipe; give the trench width and the friction product to also get the Marston trench loads for rigid and flexible pipe. Add live loads separately.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -60513,7 +60604,7 @@
       "group": "pipe-supports",
       "slug": "p-714-buried-pipe-live-load",
       "guidance": "Use this for the extra pressure a wheel or other concentrated surface load puts on a buried pipe. Take the wheel load and the impact factor from the governing highway or railway code. Feed the pressure into P-715 together with the soil pressure from P-713.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -61404,7 +61495,7 @@
       "group": "pipe-supports",
       "slug": "p-717-virtual-anchor-length",
       "guidance": "Use this where a buried line comes out of the ground or meets a flexible section, to find how far back the soil friction holds the pipe and how much the end moves with temperature and pressure. The friction coefficient is uncertain, so run a low and a high value.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -61664,7 +61755,7 @@
       "group": "pipe-supports",
       "slug": "p-719-buried-pipe-buoyancy",
       "guidance": "Use this to check that a buried pipe will not float when the ground is flooded, and to find the cover or extra weight needed. Check the empty pipe. Give the submerged unit weight of the backfill from the geotechnical report and the diameter over any coating.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -62053,12 +62144,13 @@
         "Churchill Bernstein",
         "裸管散热",
         "裸管热损失",
-        "表面换热系数"
+        "表面换热系数",
+        "不保温管道散热"
       ],
       "group": "insulation",
       "slug": "p-801-bare-pipe-heat-loss",
       "guidance": "Use this for the heat lost by an uninsulated horizontal pipe whose surface temperature you know, indoors or in wind. The emissivity of the surface must be given because radiation is often half the loss. For an insulated pipe use P-802.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -62430,7 +62522,7 @@
       "group": "insulation",
       "slug": "p-802-insulated-pipe-heat-loss",
       "guidance": "Use this for the heat loss per metre and the outer surface temperature of an insulated pipe, hot or cold, with one or two insulation layers. Give the conductivity at the mean insulation temperature and the emissivity of the outer finish. Fittings, supports and wet insulation lose extra heat that is not included.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -62724,7 +62816,7 @@
       "group": "insulation",
       "slug": "p-803-personnel-protection-insulation",
       "guidance": "Use this for the insulation thickness that keeps the outside of a hot pipe cool enough to touch, 60 °C unless you give another limit. Use the highest air temperature and still air. Bright metal cladding needs noticeably more thickness than a painted finish. Round the result up to a commercial thickness.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -63047,7 +63139,7 @@
       "group": "insulation",
       "slug": "p-804-condensation-control-thickness",
       "guidance": "Use this for chilled water, refrigerant and other cold lines that must not sweat. Give the humid design condition of the space (air temperature and relative humidity), the pipe temperature and the insulation conductivity. It returns the dew point and the thickness that keeps the outer surface above it; round up to a commercial thickness and keep the vapour barrier sealed.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -63356,7 +63448,7 @@
       "group": "insulation",
       "slug": "p-805-thickness-for-heat-loss",
       "guidance": "Use this to size insulation from a heat loss limit, given per metre of pipe or per square metre of surface as insulation standards do. Use the design wind speed. Compare with the burn-protection (P-803) and condensation (P-804) thicknesses and use the largest.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -63911,7 +64003,7 @@
       "group": "insulation",
       "slug": "p-807-critical-insulation-radius",
       "guidance": "Use this when insulating small tubing, tracing tube or wire, to see whether a thin layer would raise the heat loss instead of lowering it. Give the conductivity of the covering and the outside surface coefficient; add the tube diameter to get the thickness beyond which insulation starts to save heat.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -64258,7 +64350,7 @@
       "group": "insulation",
       "slug": "p-808-fluid-temperature-drop",
       "guidance": "Use this to find how much a liquid or gas cools (or a cold fluid warms) along an insulated line: arrival temperature at the end of a transfer line, or the insulation needed to hold a temperature. Give the mass flow and specific heat. Not for saturated steam, which condenses instead of cooling.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -64691,7 +64783,7 @@
       "group": "insulation",
       "slug": "p-809-cooling-freezing-time",
       "guidance": "Use this to find how long a shut-in line can stand before the liquid reaches a critical temperature or starts to freeze solid, for frost protection and for deciding whether tracing is needed. Use the lowest ambient temperature and the design wind. Small lines are the critical ones.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -65031,7 +65123,7 @@
       "group": "insulation",
       "slug": "p-810-heat-tracing-power",
       "guidance": "Use this for the watts per metre an electric heating cable must deliver to hold a line at temperature in the coldest design weather. Give the design wind speed and a safety factor, and the cable output at the maintain temperature to get the number of passes.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -65574,7 +65666,7 @@
       "group": "insulation",
       "slug": "p-812-buried-pipe-heat-loss",
       "guidance": "Use this for the steady heat loss of a single buried line, bare or insulated: district heating and chilled water mains, buried oil or process lines. Give the depth to the centreline, the soil conductivity (it varies several-fold with moisture) and the ground surface temperature.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -65855,7 +65947,7 @@
       "group": "insulation",
       "slug": "p-813-internal-convection-coefficient",
       "guidance": "Use this when the film inside the pipe matters to a heat transfer calculation: gases, viscous liquids, heat tracing, or heat exchange through the pipe wall. Give the fluid properties at the bulk temperature. For water and other thin liquids in insulated lines the inside film is usually negligible next to the insulation.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -66399,7 +66491,7 @@
       "group": "insulation",
       "slug": "p-815-solar-pipe-heating",
       "guidance": "Use this to estimate how hot a bare pipe gets when it stands in the sun with no flow, for the design temperature of sun-exposed lines and for deciding whether a blocked-in liquid line needs thermal relief. Give the site irradiance, the solar absorptivity and emissivity of the surface, the air temperature and the wind.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -66711,7 +66803,7 @@
       "group": "pressure-relief",
       "slug": "p-901-relief-valve-gas",
       "guidance": "Use this for the orifice area a relief valve needs to pass a known gas or vapour relieving rate. Give the absolute relieving pressure (set pressure plus overpressure plus atmospheric) and the gas properties at the inlet. It decides between critical and subcritical flow from the back pressure. Take the result to P-905 for the standard orifice. Use P-902 for steam.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -66923,7 +67015,7 @@
       "group": "pressure-relief",
       "slug": "p-902-relief-valve-steam",
       "guidance": "Use this for the orifice area of a relief valve on steam. Give the absolute relieving pressure. For superheated steam look up the superheat correction and enter it, otherwise the valve comes out too small. Take the result to P-905 for the standard orifice.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -67186,7 +67278,7 @@
       "group": "pressure-relief",
       "slug": "p-903-relief-valve-liquid",
       "guidance": "Use this for the orifice area of a relief valve on a liquid that does not flash. Give the relieving pressure and back pressure on the same basis. Add the viscosity for thick liquids to get the viscosity correction. Take the result to P-905 for the standard orifice. For blocked-in liquid heated from outside, get the rate from P-911 first.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -67375,7 +67467,7 @@
       "group": "pressure-relief",
       "slug": "p-905-relief-orifice-selection",
       "guidance": "Use this after P-901, P-902 or P-903 to turn a required area into a standard relief valve orifice letter (D to T). The letter is given in the note. If one valve is not enough, raise the number of valves. The purchased valve must still be checked against the maker's certified capacity.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -67738,7 +67830,7 @@
       "group": "pressure-relief",
       "slug": "p-906-iso4126-safety-valve",
       "guidance": "Use this to size a safety valve the ISO 4126 way, with the maker's certified derated coefficient K_dr and the actual flow area. Pressures are absolute. Choose gas, vapour by specific volume (steam) or liquid. For API 520 effective areas and orifice letters use P-901 to P-905 instead; do not mix the two systems.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -68065,7 +68157,7 @@
       "group": "pressure-relief",
       "slug": "p-907-gb-safety-valve",
       "guidance": "Use this to size a safety valve or bursting disc on a pressure vessel designed to Chinese standards, with the equations and constants of GB/T 150.1 Annex B. Pressures are absolute. For ISO 4126 use P-906, for API 520 use P-901 to P-905.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -68358,7 +68450,7 @@
       "group": "pressure-relief",
       "slug": "p-908-rupture-disk-sizing",
       "guidance": "Use this for a rupture disk that vents straight to atmosphere through a short, full-size pipe. Compare the area with the maker's minimum net flow area. For a disk in a longer line or feeding a header, the whole line must be sized by the flow resistance method instead.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -68530,7 +68622,7 @@
       "group": "pressure-relief",
       "slug": "p-909-fire-relief-load",
       "guidance": "Use this for the fire case of a vessel that holds liquid: the heat a pool fire puts into the wetted surface and the vapour rate the relief valve must pass. Give the wetted area up to 7.6 m above grade and say whether drainage and firefighting are adequate. Size the valve with P-901 using the relief rate.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -68724,7 +68816,7 @@
       "group": "pressure-relief",
       "slug": "p-910-fire-relief-gas-vessel",
       "guidance": "Use this for the fire case of a vessel with no liquid inside, such as a gas receiver or a vapour-filled drum. Then size the valve with P-901 at the relieving temperature. Remember that a relief valve alone does not protect a dry wall from overheating.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -68908,7 +69000,7 @@
       "group": "pressure-relief",
       "slug": "p-911-thermal-relief-rate",
       "guidance": "Use this for a pipe or vessel that can be blocked in full of liquid and then warmed by the sun, heat tracing or a hot stream. It gives the small volume rate that must be relieved to stop the pressure rising. Size the valve with P-903.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -69426,7 +69518,7 @@
       "group": "pressure-relief",
       "slug": "p-913-relief-inlet-loss",
       "guidance": "Use this to check the line between a vessel and its relief valve against the 3 % inlet loss rule. Use the valve's rated capacity, not the required rate, and add up the entrance, pipe friction and fittings into one resistance coefficient.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -70413,7 +70505,7 @@
       "group": "pressure-relief",
       "slug": "p-916-storage-tank-venting",
       "guidance": "Use this for the breathing of an atmospheric storage tank: how much air must flow out when it is filled or warms up, and in when it is emptied or cools down. Results are normal cubic metres of air per hour. Add the wetted area to get the emergency venting for fire. Size the breather valve from the maker's curves.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -71920,7 +72012,7 @@
       "group": "vessel-basics",
       "slug": "v-1003-vessel-thickness-chain",
       "guidance": "Use this after a strength formula has given the required thickness, to find the plate to order, or to find what an existing plate leaves for the strength check. Give the corrosion allowance and the undertolerance of the plate standard; add a forming allowance for heads. Give a rounding step to pick the next plate thickness, or a nominal thickness to check.",
-      "updated": "2026-12-17T02:21:11+00:00",
+      "updated": "2026-12-17T02:20:08+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -72852,7 +72944,7 @@
       "group": "vessel-basics",
       "slug": "v-1014-sphere-partial-volume",
       "guidance": "Use this for the contents of a storage sphere or spherical vessel at a given level, or for the level at which a required volume is reached. The level is measured from the lowest point inside. The wetted area is the surface in contact with the liquid, as used for heat input in a fire case.",
-      "updated": "2026-12-17T02:21:11+00:00",
+      "updated": "2026-12-17T02:20:08+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -73151,7 +73243,7 @@
       "group": "vessel-basics",
       "slug": "v-1015-shell-head-mass",
       "guidance": "Use this for the mass of one shell course, head or cone for a weight estimate, a lifting plan or a material order, and for the size of plate it is made from. Give inside dimensions and the nominal thickness. The head blank is a starting figure; the head maker adds the trimming allowance.",
-      "updated": "2026-12-17T02:21:11+00:00",
+      "updated": "2026-12-17T02:20:08+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -73295,7 +73387,9 @@
         "水压试验压力",
         "耐压试验",
         "液压试验",
-        "试验压力"
+        "试验压力",
+        "vessel hydrotest",
+        "容器水压试验"
       ],
       "group": "vessel-basics",
       "slug": "v-1301-hydrostatic-test-pressure",
@@ -73720,12 +73814,14 @@
         "最大允许工作压力",
         "最高允许工作压力",
         "元件 MAWP",
-        "腐蚀后"
+        "腐蚀后",
+        "vessel mawp",
+        "容器最大允许工作压力"
       ],
       "group": "vessel-basics",
       "slug": "v-1309-component-mawp",
       "guidance": "Use this to rate an existing or chosen component: what pressure at the top of the vessel does its thickness allow, corroded and at design temperature. Run it for each shell course and head; the lowest value, together with flanges and nozzles, is the MAWP of the vessel.",
-      "updated": "2026-12-17T02:21:11+00:00",
+      "updated": "2026-12-17T02:20:08+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -73966,7 +74062,7 @@
       "group": "vessel-basics",
       "slug": "v-1310-component-map-new-cold",
       "guidance": "Use this for the pressure a component allows when new and at ambient temperature, with its full thickness. The lowest value over the vessel is the MAP, which the code allows as the basis of the hydrostatic test instead of the MAWP. Enter the allowable stress at ambient temperature.",
-      "updated": "2026-12-17T02:21:11+00:00",
+      "updated": "2026-12-17T02:20:08+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -76136,7 +76232,7 @@
       "group": "vessel-flat-covers",
       "slug": "v-2301-flat-head-thickness",
       "guidance": "Use this for a circular flat head welded to or forged with the shell of a vessel designed to ASME VIII Division 1. Take the factor C and the diameter d from the sketch of Figure UG-34 that matches the attachment; there is no default. A flat head is several times thicker than a formed head for the same pressure, so it suits small diameters and low pressures.",
-      "updated": "2026-12-17T02:21:11+00:00",
+      "updated": "2026-12-17T02:20:08+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -76384,7 +76480,7 @@
       "group": "vessel-flat-covers",
       "slug": "v-2302-bolted-flat-cover",
       "guidance": "Use this for a blind flange or bolted flat cover of a vessel designed to ASME VIII Division 1. The bolts bend the cover about the gasket, so the bolt loads and the gasket moment arm from the flange design are needed. Both the operating condition and gasket seating are checked and the thicker result governs.",
-      "updated": "2026-12-17T02:21:11+00:00",
+      "updated": "2026-12-17T02:20:08+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -76623,7 +76719,7 @@
       "group": "vessel-flat-covers",
       "slug": "v-2311-circular-plate-bending",
       "guidance": "Use this for the deflection and bending stress of a round cover, diaphragm, base plate or window that is not sized by a code formula. Real edges lie between simply supported and clamped, so run both and take the worse. The theory holds while the deflection stays below about half the thickness.",
-      "updated": "2026-12-17T02:21:11+00:00",
+      "updated": "2026-12-17T02:20:08+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -76813,7 +76909,7 @@
       "group": "welds",
       "slug": "w-01-fillet-weld-throat",
       "guidance": "Start here for a fillet weld: it turns the leg size on the drawing into the throat thickness and the effective area that every strength check uses. Use it for equal and unequal legs. For several welds that act together use mechanical/W-02 and W-03.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -77074,7 +77170,7 @@
       "group": "welds",
       "slug": "w-02-weld-group-properties",
       "guidance": "Use this to get the centroid and the unit section properties of a weld pattern made of straight runs. It is the geometry step before a stress calculation and is useful when comparing layouts. mechanical/W-03 does the same step internally and goes on to the stress.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -77540,12 +77636,14 @@
         "焊缝应力",
         "焊缝组",
         "偏心载荷",
-        "组合应力"
+        "组合应力",
+        "fillet weld capacity",
+        "角焊缝承载力"
       ],
       "group": "welds",
       "slug": "w-03-weld-group-stress",
       "guidance": "Use this for a bracket or plate held by several fillet welds under a load that does not pass through their centroid: it finds the highest resultant stress in the group by the elastic method. To find the weld size for a given allowable stress use mechanical/W-06. It is a stress calculation, not a code check; for Eurocode use mechanical/W-04 or W-10.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -78105,7 +78203,7 @@
       "group": "welds",
       "slug": "w-05-butt-weld-stress",
       "guidance": "Use this for a butt weld under axial force, shear and in-plane bending: it returns the normal, shear and equivalent stress on the weld section. For a full-penetration weld the section is the plate section; for partial penetration give the actual throat. Fillet welds are in mechanical/W-01 to W-04.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -78491,12 +78589,14 @@
         "eccentric load",
         "焊脚尺寸",
         "所需焊缝尺寸",
-        "焊缝设计"
+        "焊缝设计",
+        "how big a weld",
+        "焊脚取多大"
       ],
       "group": "welds",
       "slug": "w-06-fillet-weld-sizing",
       "guidance": "Use this at the design stage, when the weld layout and the loads are known and the weld size is not: it returns the throat and leg size needed for an allowable stress. Check the chosen size afterwards with mechanical/W-03.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -78859,7 +78959,7 @@
       "group": "welds",
       "slug": "w-07-carbon-equivalent-preheat",
       "guidance": "Use this to judge how sensitive a steel is to hydrogen cracking and whether it needs preheating: it returns the common carbon equivalents from the chemical analysis and a preheat temperature by the CET method of EN 1011-2. The heat input it asks for comes from mechanical/W-14. It is for unalloyed and low-alloy steels only.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -78912,7 +79012,9 @@
         "stress range",
         "S-N curve",
         "焊缝疲劳",
-        "应力幅"
+        "应力幅",
+        "fatigue life",
+        "疲劳寿命"
       ],
       "group": "welds",
       "slug": "w-08-weld-fatigue-fat-class",
@@ -78958,7 +79060,9 @@
         "Miner",
         "cumulative damage",
         "累积损伤",
-        "载荷谱"
+        "载荷谱",
+        "fatigue life",
+        "疲劳寿命"
       ],
       "group": "welds",
       "slug": "w-09-weld-fatigue-spectrum",
@@ -79168,7 +79272,7 @@
       "group": "welds",
       "slug": "w-10-simplified-method",
       "guidance": "Use this for a quick fillet weld check or sizing to Eurocode 3 from the force per unit length, whatever its direction. It is the easiest of the two Eurocode methods and slightly conservative for welds loaded across their axis. When you have the stress components, mechanical/W-04 gives more resistance. For AISC use mechanical/W-11.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -79399,7 +79503,7 @@
       "group": "welds",
       "slug": "w-100-weld-group-shapes",
       "guidance": "Use this for the unit properties of a common weld group (box, C, L, H, two lines, circle) from its width and depth, without listing segments. Divide a moment by the unit modulus to get the force per unit length of weld. For other layouts use mechanical/W-02, for stresses W-03.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -79895,7 +79999,7 @@
       "group": "welds",
       "slug": "w-11-aisc-fillet-strength",
       "guidance": "Use this for a fillet weld designed to AISC 360 or AWS D1.1: available strength per unit length from the leg size and the electrode strength, in LRFD or ASD, with the increase for load across the weld axis. It does not check the base metal or the weld size limits. For Eurocode use mechanical/W-10 or W-04.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -80053,7 +80157,7 @@
       "group": "welds",
       "slug": "w-12-fillet-weld-rules",
       "guidance": "Use this next to a Eurocode strength check: it tells whether a fillet weld is large and long enough to count as load-carrying, and how much the resistance of a long lap joint has to be reduced. It checks detailing rules only; the strength itself is in mechanical/W-04 or W-10.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -80272,7 +80376,7 @@
       "group": "welds",
       "slug": "w-13-partial-penetration-groove",
       "guidance": "Use this for a groove weld that does not go through the full thickness, to AISC 360: it gives the effective throat from the groove depth and the weld metal strength per unit length in shear or in tension across the weld, in LRFD or ASD. Check the base metal next to the weld separately. For a full-penetration butt weld use mechanical/W-05.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -80558,7 +80662,7 @@
       "group": "welds",
       "slug": "w-14-heat-input-cooling-time",
       "guidance": "Use this when writing or checking a welding procedure: heat input from voltage, current and travel speed, and the cooling time from 800 to 500 °C, which governs the hardness and toughness of the heat-affected zone. The heat input is also an input of the preheat calculation, mechanical/W-07. It is for unalloyed and low-alloy steels.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -80840,12 +80944,14 @@
         "焊缝金属量",
         "焊材消耗",
         "熔敷金属",
-        "焊丝用量"
+        "焊丝用量",
+        "filler wire consumption",
+        "焊材用量"
       ],
       "group": "welds",
       "slug": "w-15-weld-metal-quantity",
       "guidance": "Use this for estimating: the cross-section, volume and mass of weld metal in a fillet or butt joint, and the filler to buy when the deposition efficiency is given. It is a geometric estimate for cost and planning, not a strength calculation.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -81079,7 +81185,7 @@
       "group": "welds",
       "slug": "w-16-gb50017-fillet-weld",
       "guidance": "Use this to check a right-angle fillet weld to the Chinese steel design standard GB 50017 when the force acts through the centroid of the welds: it combines the stress across and along the weld and compares it with the design strength of the fillet weld, which you take from the standard. For an eccentric load on a weld group, get the forces from mechanical/W-03 first.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -81365,7 +81471,7 @@
       "group": "welds",
       "slug": "w-17-circular-fillet-weld",
       "guidance": "Use this for a fillet weld that runs all round a shaft, pin, tube or boss: it gives the largest force per unit length under axial force, shear, bending and torsion, the throat stress, and the weld size needed for an allowable stress that you choose. It is an elastic machine-design method. For welds made of straight runs use mechanical/W-03.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -81628,7 +81734,7 @@
       "group": "welds",
       "slug": "w-18-beam-shear-flow",
       "guidance": "Use this for the welds that hold a built-up beam together, such as flange to web in a plate girder or a cover plate: it turns the beam shear force into the force per unit length on each weld, for continuous or intermittent welds, and sizes the weld for an allowable stress. You supply Q and I of the section. The force per segment also applies to bolts at that spacing.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -81834,7 +81940,7 @@
       "group": "welds",
       "slug": "w-19-skewed-fillet-throat",
       "guidance": "Use this when the two plates of a T-joint do not meet at 90°: it gives the effective throat of the fillet weld on the obtuse or the acute side from its leg size, or the leg needed for a required throat. Put the throat into a strength check such as mechanical/W-04 or W-11. For a square joint use mechanical/W-01.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -82066,7 +82172,7 @@
       "group": "welds",
       "slug": "w-20-plug-slot-weld",
       "guidance": "Use this for the shear strength of plug welds or slot welds in a lap joint under AISC 360, in LRFD or ASD. It takes the hole diameter or the slot size and the filler metal strength. These welds carry shear only, and the size and spacing rules of the specification still have to be checked by hand.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -82257,7 +82363,7 @@
       "group": "welds",
       "slug": "w-200-full-strength-fillet",
       "guidance": "Use this to size the two fillet welds of a T-joint so that they are as strong as the plate they hold, or to see what fraction of the plate strength a chosen leg size develops. Allowable stresses are yours; for code checks with the transverse strength bonus use mechanical/W-04, W-10 or W-11.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -82482,7 +82588,7 @@
       "group": "welds",
       "slug": "w-21-intermittent-fillet-pitch",
       "guidance": "Use this to lay out intermittent (stitch) fillet welds: it gives the largest spacing of the segments that still carries the force per unit length, or the utilization of a spacing you chose. Take the force from mechanical/W-18 or the joint loads and the strength per unit length from W-10, W-11 or W-16. Avoid intermittent welds under fatigue loading.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -82734,7 +82840,7 @@
       "group": "welds",
       "slug": "w-22-welding-time-cost",
       "guidance": "Use this to estimate how long a weld takes and what it costs: give the weld metal mass from mechanical/W-15, the deposition rate and operating factor of the process, and the prices of labour, filler and gas. Use it to compare weld sizes, joint preparations or processes. The rates are yours to supply; typical values vary widely between shops.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -82899,7 +83005,7 @@
       "group": "welds",
       "slug": "w-23-fat-detail-classes",
       "guidance": "Use this to find the fatigue class (FAT) of a common welded steel detail before a nominal stress fatigue check, then pass the class to mechanical/W-08 or W-09. It covers a selection of details only. The classes were compared with the 2008 IIW document; unwelded rolled material has an S-N slope of 5 instead of 3.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -83193,7 +83299,7 @@
       "group": "welds",
       "slug": "w-24-gb50017-butt-weld",
       "guidance": "Use this to check a full-penetration butt weld between plates under GB 50017: tension or compression, in-plane bending and shear, and their combination. It matters mainly for grade 3 welds and for welds made without run-off tabs, where the ends do not count. You supply the design strengths of the weld.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -83418,7 +83524,7 @@
       "group": "welds",
       "slug": "w-25-flare-groove-weld",
       "guidance": "Use this for the weld in the curved gap beside a round bar or the corner of a rectangular hollow section (flare bevel or flare V groove) under AISC 360: it gives the effective throat for the welding process and the shear strength per unit length. The wall of the hollow section often governs and must be checked separately.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -83650,7 +83756,7 @@
       "group": "welds",
       "slug": "w-26-arc-weld-properties",
       "guidance": "Use this when part of a weld follows a circular arc, for example a weld part-way round a tube or the rounded corners of a weld around a hollow section. It gives the length, centroid and unit-throat second moments of the arc, which you combine with straight segments by the parallel-axis rule. For a complete circle use mechanical/W-17.",
-      "updated": "2026-12-15T15:00:37+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -85568,7 +85674,11 @@
         "API 579",
         "fitness for service",
         "失效评定图",
-        "合于使用"
+        "合于使用",
+        "crack assessment",
+        "合于使用评价",
+        "缺陷评定",
+        "裂纹评定"
       ],
       "group": "welds",
       "slug": "w-660-failure-assessment-diagram",
@@ -85814,7 +85924,7 @@
       "group": "welds",
       "slug": "w-700-deposition-rate",
       "guidance": "Use this for a wire process (MIG/MAG, flux-cored, submerged arc): how many kilograms per hour the wire feed deposits, how big a bead it lays at a travel speed, or how fast to travel for a target area. The deposition efficiency is yours to give.",
-      "updated": "2026-12-15T15:05:42+00:00",
+      "updated": "2026-12-15T15:48:05+00:00",
       "changes": [
         {
           "version": "1.0.0",

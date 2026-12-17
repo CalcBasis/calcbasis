@@ -16,7 +16,8 @@ How a query is matched:
   summary, each with its own weight) times how rare it is in the catalog. A result that matches every
   part of the query ranks above one that matches only some.
 
-Every result says why it matched, its group, and related calculations.
+Every result says why it matched, its group, and up to three related calculations that are not
+already in the results.
 """
 
 from __future__ import annotations
@@ -32,18 +33,21 @@ from typing import Any
 W_ID = 8.0
 W_CODE = 6.0
 W_NAME = 4.0
-W_KEYWORD = 3.0
-W_GROUP = 1.5
+W_KEYWORD = 3.5
+W_GROUP = 2.0
 W_SOURCE = 1.0
 W_SUMMARY = 1.0
 W_CODE_WEAK = 2.0
 
 # Quality of a hit, multiplied by the field weight.
 Q_EXACT = 1.0
-Q_SYNONYM = 0.85
+Q_SYNONYM = 0.9
 Q_PREFIX = 0.7
 # A hit in these fields alone is a weak match: it is counted in total_matches, not in strong_matches.
 _WEAK_FIELDS = ("group:", "summary:")
+_PASSING_FIELDS = ("summary:", "source:")
+Q_BONUS = 0.35
+Q_SCATTERED = 0.5
 
 # Organisation prefixes that may be left out of a designation: "EN 1993-1-8" also matches "1993-1-8".
 _ORG_PREFIXES = frozenset(
@@ -59,7 +63,50 @@ _CJK = re.compile(r"[㐀-鿿]")
 _SEP = re.compile(r"[./\-_]")
 _STOP = frozenset(
     "a an and the of for to in on by with from at or as is are be per vs via into using use what how calc "
-    "calculation calculations calculate compute".split()
+    "calculation calculations calculate compute "
+    # Words of a question, not of its subject: "how much torque should I tighten an M20 bolt to".
+    "i my me we our you your it its this that these those do does did can could should would will shall "
+    "must need needs needed want wants get gets got have has there if when where which who why much many "
+    "some any so too than then also just only please help find tell give about take takes far apart big "
+    "am was were been being am't here out up".split()
+)
+
+# A number with its unit is a value of the problem, not something to search for: "200 Nm", "40 bar",
+# "5 m3/h", "50kN". Single letters that are also part of designations (L of API 5L, K of 2-K) are left out.
+_UNITS = (
+    "mm2 mm cm m2 m3 km m inches inch in ft nm kn mn n gpa mpa kpa pa barg bara bar psig psi ksi degc degf "
+    "deg c f kg g tonnes tonne tons ton t lbf lbs lb kip kw mw w kj j sec s min hr h ml gpm rpm hz percent "
+    "litres litre liters liter gallons gallon metres metre meters meter"
+)
+_QUANTITY = re.compile(
+    r"(?<![a-z0-9.\-_/])\d+(?:[.,]\d+)?\s*°?(?:"
+    + "|".join(sorted(_UNITS.split(), key=len, reverse=True))
+    + r"|%)(?:/[a-z]+\d?)?(?![a-z0-9])"
+)
+_CJK_UNITS = (
+    "牛米 牛顿米 千牛 牛顿 牛 兆帕 千帕 帕 公斤 千克 克 吨 毫米 厘米 米 公里 英寸 寸 摄氏度 度 立方米 立方 方 升 "
+    "千瓦 瓦 小时 分钟 秒 磅 级 个 根 条 层 号"
+)
+_CJK_QUANTITY = re.compile(
+    r"\d+(?:[.,]\d+)?\s*(?:" + "|".join(sorted(_CJK_UNITS.split(), key=len, reverse=True)) + r")(?:每[㐀-鿿]{1,2})?"
+)
+# How a question is phrased in Chinese. The first table keeps the meaning ("多厚" asks for a thickness);
+# the second is dropped.
+_CJK_REWRITE = (
+    ("多厚", "厚度"),
+    ("多重", "重量"),
+    ("多久", "时间"),
+    ("多长时间", "时间"),
+    ("多长", "长度"),
+    ("多深", "深度"),
+    ("多高", "高度"),
+    ("多粗", "管径"),
+    ("多远", "间距"),
+)
+_CJK_FILLER = re.compile(
+    "怎么算|怎么选|怎么取|怎么办|怎么|如何|是多少|有多大|多大的|多大|多少|够不够|会不会|要不要|能不能|可不可以|行不行|"
+    "是否|合适|一下|取多少|取多大|取多厚|帮我|请问|请|我想|想要|需要|应该|可以|这个|那个|什么|哪个|出来|还能|才不会|才能|能承受|承受|"
+    "计算|校核|验算|核算|[的了吗呢吧啊]"
 )
 
 
@@ -68,6 +115,21 @@ def _norm(text: str) -> str:
     text = text.replace("–", "-").replace("—", "-").replace("gb/t", "gbt").replace("jb/t", "jbt")
     text = text.replace("hg/t", "hgt").replace("sh/t", "sht").replace("nb/t", "nbt")
     return _GLUE.sub(r"\1", text)
+
+
+def strip_question(text: str, hints: Sequence[tuple[re.Pattern[str], str]] = ()) -> str:
+    """Normalise a query and take out what is not its subject: values with units and question words.
+
+    ``hints`` replace a size or designation by the word it implies ("M16" -> "bolt"); a pack gives them.
+    """
+    text = _norm(text)
+    for pattern, word in hints:
+        text = pattern.sub(f" {word} ", text)
+    text = _QUANTITY.sub(" ", text)
+    text = _CJK_QUANTITY.sub(" ", text)
+    for asked, meaning in _CJK_REWRITE:
+        text = text.replace(asked, f" {meaning} ")
+    return _CJK_FILLER.sub(" ", text)
 
 
 def stem(word: str) -> str:
@@ -197,7 +259,7 @@ def _field(name: str, weight: float, texts: Iterable[str]) -> _Field:
         if toks.cjk:
             cjk.append(toks.cjk)
     joined = " ".join(cjk)
-    return _Field(name, weight, set(words), joined, _bigrams(joined), tuple(words))
+    return _Field(name, weight, set(words), joined, _bigrams(joined), tuple(w for w in words if w not in _STOP))
 
 
 @dataclass
@@ -205,10 +267,16 @@ class _Unit:
     """One part of the query."""
 
     label: str  # as written in the query
-    kind: str  # "word", "code", "cjk", "phrase"
+    kind: str  # "word", "code", "cjk", "gram", "phrase", "bonus"
     alternatives: list[tuple[str, tuple[str, ...], str, float]]  # (label, words, cjk, quality)
     codes: set[str] = field(default_factory=set)
     corrected_from: str | None = None
+    uncited: bool = False  # a designation that no calculation cites
+
+    @property
+    def weight(self) -> float:
+        """How much the part counts when asking whether a result matches the whole query."""
+        return 0.5 if self.kind == "gram" else 1.0
 
 
 @dataclass
@@ -216,8 +284,15 @@ class SearchIndex:
     documents: list[Document]
     groups: Mapping[str, Mapping[str, str]]
     synonyms: Sequence[Sequence[str]]
+    hints: Sequence[tuple[str, str]] = ()  # (regular expression on the normalised query, word it implies)
 
     def __post_init__(self) -> None:
+        self._hints = [(re.compile(pattern), word) for pattern, word in self.hints]
+        self._known_codes: set[str] = set()
+        self._strong_codes: set[str] = set()
+        for doc in self.documents:
+            self._known_codes |= doc.codes.keys()
+            self._strong_codes |= {key for key, weight in doc.codes.items() if weight >= W_CODE}
         self.vocabulary: dict[str, int] = {}
         for doc in self.documents:
             seen: set[str] = set()
@@ -233,13 +308,14 @@ class SearchIndex:
         self._syn = [[(phrase, tokenize(phrase)) for phrase in group] for group in self.synonyms]
         self._latin_phrases = sorted(
             (
-                (len(ptoks.words), gi, phrase, tuple(ptoks.words))
+                (len(pwords), gi, phrase, pwords)
                 for gi, group in enumerate(self._syn)
                 for phrase, ptoks in group
-                if ptoks.words and not ptoks.cjk
+                if not ptoks.cjk and (pwords := tuple(w for w in ptoks.words if w not in _STOP))
             ),
             key=lambda item: (-item[0], item[1]),
         )
+        self._group_of = {id(group): gi for gi, group in enumerate(self._syn)}
         self._cjk_synonyms: dict[str, list[tuple[str, Tokens]]] = {}
         self.cjk_vocabulary: set[str] = set()
         for group in self._syn:
@@ -305,8 +381,29 @@ class SearchIndex:
                     best = key
         return best[2] if best else None
 
+    def _code_role(self, written: str, keys: set[str]) -> str:
+        """What a token with digits is.
+
+        "code": search for it. "uncited": a designation that no calculation cites in its name, keywords
+        or sources (searched for and reported). "value": a number of the problem, left out.
+        """
+        if written.replace(".", "").isdigit() and written.count(".") <= 1:
+            return "code" if keys & self._strong_codes else "value"
+        if keys & self._strong_codes or any(k.startswith(key + ".") for key in keys for k in self._strong_codes):
+            return "code"
+        prefix = re.match(r"^([a-z]+)[./\-_]?\d", written)
+        designation = "/" not in written and (
+            bool(prefix and prefix.group(1) in _ORG_PREFIXES)
+            or bool(re.search(r"\d{4}", written))
+            or bool(re.match(r"^[a-z]{1,4}\d+[.\-]\d+", written))  # B31.12
+            or (len(_SEP.findall(written)) >= 2 and not any(ch.isalpha() for ch in written))  # 1993-1-8
+        )
+        if designation:
+            return "uncited"
+        return "code" if keys & self._known_codes else "value"
+
     def parse(self, query: str) -> tuple[list[_Unit], list[dict[str, str]]]:
-        toks = tokenize(query)
+        toks = tokenize(strip_question(query, self._hints))
         corrections: list[dict[str, str]] = []
         words: list[str] = []
         fixed: dict[int, str] = {}
@@ -333,24 +430,46 @@ class SearchIndex:
                     used_groups.add(gi)
                     units.append(self._synonym_unit(self._syn[gi], phrase))
                     break
+        in_phrases = {alt[1][0] for unit in units for alt in unit.alternatives if len(alt[1]) == 1}
         for i, word in enumerate(words):
-            if i in covered:
+            if i in covered or word in in_phrases:  # said twice, or already part of a synonym group
                 continue
+            in_phrases.add(word)
             units.append(_Unit(word, "word", [(word, (word,), "", Q_EXACT)], corrected_from=fixed.get(i)))
         for run in toks.cjk.split():
             pieces = [run] if run in self._cjk_synonyms else self._segment(run)
             for piece in pieces:
                 group = self._cjk_synonyms.get(piece)
                 if group is not None:
+                    if self._group_of[id(group)] in used_groups:  # "M16 螺栓": the bolt is already there
+                        continue
+                    used_groups.add(self._group_of[id(group)])
                     units.append(self._synonym_unit(group, piece))
-                elif len(piece) >= 2:
+                elif len(piece) >= 2 and (piece in self.cjk_vocabulary or len(piece) == 2):
                     units.append(_Unit(piece, "cjk", [(piece, (), piece, Q_EXACT)]))
+                elif len(piece) > 2:
+                    # Text no known term covers ("弯曲后外侧减薄"): its two-character pieces that occur in the
+                    # catalog are searched one by one, each counting half, so that "减薄" still finds its
+                    # calculation. Pieces that occur nowhere are dropped.
+                    known = self._bigram_idf()
+                    for gram in dict.fromkeys(piece[i : i + 2] for i in range(len(piece) - 1)):
+                        if gram in known:
+                            units.append(_Unit(gram, "gram", [(gram, (), gram, Q_EXACT)]))
             if len(pieces) > 1:
                 units.append(_Unit(run, "bonus", [(run, (), run, Q_EXACT)]))
+        seen: set[tuple[str, str]] = set()  # the same Chinese term twice counts once
+        units = [
+            u
+            for u in units
+            if u.kind not in ("cjk", "gram") or ((u.label, "") not in seen and not seen.add((u.label, "")))
+        ]
         for written, keys in toks.code_groups:
             if any(keys & u.codes for u in units):
                 continue
-            units.append(_Unit(written.upper(), "code", [], codes=set(keys)))
+            role = self._code_role(written, keys)
+            if role == "value":
+                continue
+            units.append(_Unit(written.upper(), "code", [], codes=set(keys), uncited=role == "uncited"))
         return units, corrections
 
     # -- scoring ---------------------------------------------------------------------------------------
@@ -380,9 +499,13 @@ class SearchIndex:
             return 0.0
         if len(words) == 1:
             return self._word_hit(words[0], fld)
-        if all(w in fld.words for w in words):
+        if not all(w in fld.words for w in words):
+            return 0.0
+        # The words next to each other, in order, are the phrase; scattered over the field they are not.
+        n, seq = len(words), fld.sequence
+        if any(seq[i : i + n] == words for i in range(len(seq) - n + 1)):
             return Q_EXACT
-        return 0.0
+        return Q_SCATTERED
 
     def _unit_hit(self, unit: _Unit, doc: Document, idf: Mapping[str, float]) -> tuple[float, str]:
         """Best weighted hit of a query part in a document, and a short reason."""
@@ -441,27 +564,31 @@ class SearchIndex:
                 if score > 0:
                     hits[doc.id] = (score, reason)
             hits_per_unit.append(hits)
+        counted = sum(u.weight for u in units if u.kind != "bonus")
         for doc in docs:
-            total, reasons, matched = 0.0, [], 0
+            total, reasons, matched = 0.0, [], 0.0
             for unit, hits in zip(units, hits_per_unit, strict=True):
                 if doc.id in hits:
                     df = len(hits)
                     rarity = math.log(1.0 + n / df)
                     score, reason = hits[doc.id]
+                    if unit.kind == "bonus":  # the whole Chinese run, on top of its pieces
+                        total += Q_BONUS * score * rarity
+                        continue
                     total += score * rarity
                     reasons.append(reason)
-                    if unit.kind != "bonus":
-                        matched += 1
+                    # A term found only in the summary or the sources is half a match: those texts mention
+                    # many things in passing.
+                    matched += unit.weight * (0.5 if reason.startswith(_PASSING_FIELDS) else 1)
             if exact and doc.id == exact:
                 total += 100.0
                 reasons.insert(0, "id")
             if total <= 0:
                 continue
-            counted = [u for u in units if u.kind != "bonus"]
             if counted:
-                coverage = min(1.0, matched / len(counted))
+                coverage = min(1.0, matched / counted)
                 total *= 0.4 + 0.6 * coverage**2
-            if (not counted or matched == len(counted)) and not any(r.startswith(_WEAK_FIELDS) for r in reasons):
+            if (not counted or matched >= counted) and not any(r.startswith(_WEAK_FIELDS) for r in reasons):
                 strong += 1
             scored.append((total, doc, reasons))
         scored.sort(key=lambda item: (-round(item[0], 9), item[1].id))
@@ -513,8 +640,6 @@ class SearchIndex:
         offset = max(0, offset)
         top = scored[offset : offset + limit]
         shown = {doc.id for _, doc, _ in top}
-        matched_ids = [doc.id for _, doc, _ in scored]
-        rank = {calc_id: i for i, calc_id in enumerate(matched_ids)}
         items = []
         for score, doc, reasons in top:
             item = dict(doc.entry.summary_dict())
@@ -525,7 +650,9 @@ class SearchIndex:
             if units:
                 item["score"] = round(score, 2)
                 item["matched"] = reasons
-            item["related"] = self._related(doc, shown, rank)
+            related = self._related(doc, shown)
+            if related:
+                item["related"] = related
             items.append(item)
         groups: dict[str, int] = {}
         for _, doc, _ in scored:
@@ -539,30 +666,19 @@ class SearchIndex:
             "next_offset": offset + len(top) if offset + len(top) < len(scored) else None,
             "matches_by_group": dict(sorted(groups.items(), key=lambda kv: (-kv[1], kv[0]))),
             "spelling_corrections": corrections,
+            # Designations in the query that no calculation cites ("EN 13445"): the results follow others.
+            "standards_not_found": [u.label for u in units if u.uncited],
         }
 
-    def _related(self, doc: Document, shown: set[str], rank: Mapping[str, int]) -> list[dict[str, str]]:
+    def _related(self, doc: Document, shown: set[str]) -> list[dict[str, str]]:
+        """Up to three calculations the entry itself names as related and that are not already listed."""
         out: list[dict[str, str]] = []
-        seen = {doc.id}
-        for calc_id in doc.related:
+        for calc_id in dict.fromkeys(doc.related):
             other = self._by_id.get(calc_id)
-            if other and calc_id not in seen:
-                out.append({"id": calc_id, "name": other.entry.name, "why": "related"})
-                seen.add(calc_id)
-            if len(out) >= 5:
-                return out
-        if doc.group:
-            # Same group, also matching this query, not already in the results.
-            others = sorted(
-                (d for d in self.documents if d.group == doc.group and d.id in rank and d.id not in shown),
-                key=lambda d: rank[d.id],
-            )
-            for other in others:
-                if other.id not in seen:
-                    out.append({"id": other.id, "name": other.entry.name, "why": "same group, also matches"})
-                    seen.add(other.id)
-                if len(out) >= 5:
-                    break
+            if other and calc_id != doc.id and calc_id not in shown:
+                out.append({"id": calc_id, "name": other.entry.name})
+            if len(out) >= 3:
+                break
         return out
 
 
@@ -573,6 +689,7 @@ def build_index(
     extra_keywords: Mapping[str, Sequence[str]] | None = None,
     synonyms: Sequence[Sequence[str]] = (),
     names_zh: Mapping[str, str] | None = None,
+    hints: Sequence[tuple[str, str]] = (),
 ) -> SearchIndex:
     """Index calculations (or planned entries). ``calc_groups`` maps id to a key of ``groups``."""
     groups = groups or {}
@@ -607,4 +724,4 @@ def build_index(
         for i in range(2, len(parts) + 1):  # "b.02.long" is also found as "b.02"
             codes[".".join(parts[:i])] = W_ID
         documents.append(Document(calc_id, entry, group, tuple(getattr(entry, "related", ())), fields, codes, short_id))
-    return SearchIndex(documents, groups, synonyms)
+    return SearchIndex(documents, groups, synonyms, tuple(hints))
