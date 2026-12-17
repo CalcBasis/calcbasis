@@ -1,4 +1,4 @@
-"""mechanical/V-2007 — cylindrical and spherical shells under internal pressure, GB/T 150.3 chapter 3."""
+"""mechanical/V-2007 — cylindrical and spherical shells under internal pressure, GB/T 150.3-2024 chapter 5."""
 
 from __future__ import annotations
 
@@ -16,9 +16,9 @@ from .v2005_div2_cylinder_sphere import (
 CALC_ID = "mechanical/V-2007"
 
 SOURCE = Source(
-    title="GB/T 150.3-2011 Pressure vessels, Part 3: Design, chapter 3 (cylindrical and spherical shells under internal pressure)",
+    title="GB/T 150.3-2024 Pressure vessels, Part 3: Design, chapter 5 (cylindrical and spherical shells under internal pressure; chapter 3 of the 2011 edition)",
     license_status="method_cited",
-    note="Cylinder: δ = p_c·D_i/(2·[σ]^t·φ − p_c) or p_c·D_o/(2·[σ]^t·φ + p_c), valid for p_c not above 0.4·[σ]^t·φ; stress check σ^t = p_c·(D_i + δ_e)/(2·δ_e) ≤ [σ]^t·φ, [p_w] = 2·δ_e·[σ]^t·φ/(D_i + δ_e). Sphere: δ = p_c·D_i/(4·[σ]^t·φ − p_c) or p_c·D_o/(4·[σ]^t·φ + p_c), valid for p_c not above 0.6·[σ]^t·φ; [p_w] = 4·δ_e·[σ]^t·φ/(D_i + δ_e). No public copy of Part 3 was read, and the 2024 edition was not read. The inside-diameter thickness formulas were checked against a design article quoting GB/T 150.3 (pvdar.com), and the 0.4 and 0.6 limits and the stress conditions against the textbook chapter on internal-pressure cylinders and spheres of a GB 150 design guide; the outside-diameter forms and [p_w] follow from them by algebra with D_o = D_i + 2·δ.",
+    note="Cylinder: δ = p_c·D_i/(2·[σ]^t·φ − p_c) or p_c·D_o/(2·[σ]^t·φ + p_c), valid for p_c not above 0.4·[σ]^t·φ; stress check σ^t = p_c·(D_i + δ_e)/(2·δ_e) ≤ [σ]^t·φ, [p_w] = 2·δ_e·[σ]^t·φ/(D_i + δ_e). Sphere: δ = p_c·D_i/(4·[σ]^t·φ − p_c) or p_c·D_o/(4·[σ]^t·φ + p_c), valid for p_c not above 0.6·[σ]^t·φ; [p_w] = 4·δ_e·[σ]^t·φ/(D_i + δ_e). Checked on 2026-12-17 against the 2024 edition, where this is chapter 5 (clauses 5.3 and 5.4, formulas (5-1) to (5-15)): the thickness formulas on inside and outside diameter, the stress checks and [p_w] all agree. The 2024 edition gives the ranges as K = D_o/D_i ≤ 1.5 or p_c ≤ 0.4·[σ]^t·φ for cylinders and K ≤ 1.35 or p_c ≤ 0.6·[σ]^t·φ for spheres. The 2011 edition (chapter 3) was not read.",
 )
 
 STRESS = Param(
@@ -52,7 +52,7 @@ def _formula(v, ctx):
         raise CalcError(
             "out_of_scope",
             f"{CALC_ID}: p_c is above {0.6 if sphere else 0.4}·[σ]^t·φ = {limit:.2f} MPa, the limit of the formula.",
-            hint="Thick-walled shells are outside chapter 3; check the units of pressure and stress.",
+            hint="Thick-walled shells are outside this chapter; check the units of pressure and stress.",
         )
     required = linear_thickness(p, f, d, inside, m, a, CALC_ID)
     return finish({}, ctx, v, CALC_ID, required, d, inside, lambda t: linear_pressure(t, f, d, inside, m, a))
@@ -62,9 +62,9 @@ register(
     Calculation(
         id=CALC_ID,
         name="Cylindrical and spherical shells under internal pressure (GB/T 150.3)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
-            "Calculated thickness and maximum allowable working pressure of a cylindrical or spherical shell under internal pressure by GB/T 150.3 chapter 3; the pressure ratio equals the calculated stress over the allowable stress times the joint coefficient."
+            "Calculated thickness and maximum allowable working pressure of a cylindrical or spherical shell under internal pressure by GB/T 150.3-2024 chapter 5; the pressure ratio equals the calculated stress over the allowable stress times the joint coefficient."
         ),
         keywords=(
             "GB 150 cylinder",

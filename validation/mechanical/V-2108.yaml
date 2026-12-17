@@ -1,0 +1,195 @@
+calculation: mechanical/V-2108
+cases:
+  - id: V-2108-V1
+    title: Standard ellipsoidal head, 2 m diameter at 1.6 MPa
+    kind: hand_calculation
+    source: >-
+      K = (2 + 2.0^2)/6 = 1; strength thickness = 1 x 1.6 x 2000/(2 x 170 x 1.0 - 0.5 x 1.6) = 9.434 mm.
+      Buckling judgement at Di/de = 212: the limit of Di/(2 hi) is 1640 x 212^-1.414 + 1.48 = 2.322, above
+      2.0.
+    inputs:
+      head_shape: ellipsoidal
+      design_pressure: {value: 1.6, unit: MPa}
+      allowable_stress: {value: 170, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      inside_diameter: {value: 2000, unit: mm}
+      diameter_depth_ratio: {value: 2.0, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 9.433962, unit: mm, rel_tol: 1.0e-6}
+        strength_thickness: {value: 9.433962, unit: mm, rel_tol: 1.0e-6}
+        buckling_possible: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        shape_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2108-V2
+    title: The same head rated at 10 mm effective thickness
+    kind: hand_calculation
+    source: >-
+      K = (2 + 2.0^2)/6 = 1; strength thickness = 1 x 1.6 x 2000/(2 x 170 x 1.0 - 0.5 x 1.6) = 9.434 mm.
+      Buckling judgement at Di/de = 200: the limit of Di/(2 hi) is 1640 x 200^-1.414 + 1.48 = 2.395, above
+      2.0. [pw] = 2 x 170 x 1.0 x 10/(1 x 2000 + 0.5 x 10) = 1.6958 MPa.
+    inputs:
+      head_shape: ellipsoidal
+      design_pressure: {value: 1.6, unit: MPa}
+      allowable_stress: {value: 170, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      inside_diameter: {value: 2000, unit: mm}
+      diameter_depth_ratio: {value: 2.0, unit: "1"}
+      effective_thickness: {value: 10, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 9.433962, unit: mm, rel_tol: 1.0e-6}
+        maximum_allowable_pressure: {value: 1.695761, unit: MPa, rel_tol: 1.0e-6}
+        strength_thickness: {value: 9.433962, unit: mm, rel_tol: 1.0e-6}
+        buckling_possible: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        shape_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2108-V3
+    title: Thin 4 m torispherical head where buckling governs
+    kind: hand_calculation
+    source: >-
+      Ri/r = 10, M = (3 + sqrt(10))/4 = 1.5406; strength thickness = 1.5406 x 0.3 x 4000/(2 x 137 x 0.85 - 0.5
+      x 0.3) = 7.9428 mm. Buckling judgement at Di/de = 503.6: the limit of Ri/r is 4.6e5 x 503.6^-2.1 + 2.17
+      = 3.144, not above 10. Thickness against buckling = 4000 x [0.3/(120 x 205) x 1^1.32/0.1^0.47]^0.6 =
+      8.6252 mm.
+    inputs:
+      head_shape: torispherical
+      design_pressure: {value: 0.3, unit: MPa}
+      allowable_stress: {value: 137, unit: MPa}
+      joint_efficiency: {value: 0.85, unit: "1"}
+      inside_diameter: {value: 4000, unit: mm}
+      crown_radius: {value: 4000, unit: mm}
+      knuckle_radius: {value: 400, unit: mm}
+      yield_strength: {value: 205, unit: MPa}
+    expect:
+      warnings: [internal_pressure_buckling_possible]
+      results:
+        required_thickness: {value: 8.62525, unit: mm, rel_tol: 1.0e-6}
+        strength_thickness: {value: 7.942785, unit: mm, rel_tol: 1.0e-6}
+        buckling_thickness: {value: 8.62525, unit: mm, rel_tol: 1.0e-6}
+        empirical_buckling_thickness: {value: 12, unit: mm, rel_tol: 1.0e-6}
+        buckling_possible: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        shape_factor: {value: 1.540569, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2108-V4
+    title: The same head without a yield strength
+    kind: hand_calculation
+    source: >-
+      Ri/r = 10, M = (3 + sqrt(10))/4 = 1.5406; strength thickness = 1.5406 x 0.3 x 4000/(2 x 137 x 0.85 - 0.5
+      x 0.3) = 7.9428 mm. Buckling judgement at Di/de = 503.6: the limit of Ri/r is 4.6e5 x 503.6^-2.1 + 2.17
+      = 3.144, not above 10. Without a yield strength the empirical thickness 12 mm governs if larger.
+    inputs:
+      head_shape: torispherical
+      design_pressure: {value: 0.3, unit: MPa}
+      allowable_stress: {value: 137, unit: MPa}
+      joint_efficiency: {value: 0.85, unit: "1"}
+      inside_diameter: {value: 4000, unit: mm}
+      crown_radius: {value: 4000, unit: mm}
+      knuckle_radius: {value: 400, unit: mm}
+    expect:
+      warnings: [internal_pressure_buckling_possible]
+      results:
+        required_thickness: {value: 12, unit: mm, rel_tol: 1.0e-6}
+        strength_thickness: {value: 7.942785, unit: mm, rel_tol: 1.0e-6}
+        empirical_buckling_thickness: {value: 12, unit: mm, rel_tol: 1.0e-6}
+        buckling_possible: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        shape_factor: {value: 1.540569, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2108-V5
+    title: The same head rated at 10 mm effective thickness
+    kind: hand_calculation
+    source: >-
+      Ri/r = 10, M = (3 + sqrt(10))/4 = 1.5406; strength thickness = 1.5406 x 0.3 x 4000/(2 x 137 x 0.85 - 0.5
+      x 0.3) = 7.9428 mm. Buckling judgement at Di/de = 400: the limit of Ri/r is 4.6e5 x 400^-2.1 + 2.17 =
+      3.749, not above 10. Thickness against buckling = 4000 x [0.3/(120 x 205) x 1^1.32/0.1^0.47]^0.6 =
+      8.6252 mm. Buckling limit of pressure = 120 x 205 x (10/4000)^1.67 x 1^-1.32 x 0.1^0.47 = 0.37627 MPa.
+      Strength [pw] = 2 x 137 x 0.85 x 10/(1.5406 x 4000 + 0.5 x 10) = 0.37764 MPa.
+    inputs:
+      head_shape: torispherical
+      design_pressure: {value: 0.3, unit: MPa}
+      allowable_stress: {value: 137, unit: MPa}
+      joint_efficiency: {value: 0.85, unit: "1"}
+      inside_diameter: {value: 4000, unit: mm}
+      crown_radius: {value: 4000, unit: mm}
+      knuckle_radius: {value: 400, unit: mm}
+      yield_strength: {value: 205, unit: MPa}
+      effective_thickness: {value: 10, unit: mm}
+    expect:
+      warnings: [internal_pressure_buckling_possible]
+      results:
+        required_thickness: {value: 8.62525, unit: mm, rel_tol: 1.0e-6}
+        maximum_allowable_pressure: {value: 0.376266, unit: MPa, rel_tol: 1.0e-6}
+        strength_thickness: {value: 7.942785, unit: mm, rel_tol: 1.0e-6}
+        buckling_thickness: {value: 8.62525, unit: mm, rel_tol: 1.0e-6}
+        empirical_buckling_thickness: {value: 12, unit: mm, rel_tol: 1.0e-6}
+        buckling_pressure_limit: {value: 0.376266, unit: MPa, rel_tol: 1.0e-6}
+        buckling_possible: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        shape_factor: {value: 1.540569, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2108-B1
+    title: Shallowest ellipsoidal head covered by K
+    kind: boundary
+    source: >-
+      K = (2 + 2.6^2)/6 = 1.46; strength thickness = 1.46 x 2.5 x 1000/(2 x 150 x 1.0 - 0.5 x 2.5) = 12.218
+      mm. Buckling judgement at Di/de = 81.85: the limit of Di/(2 hi) is 1640 x 81.85^-1.414 + 1.48 = 4.715,
+      above 2.6.
+    inputs:
+      head_shape: ellipsoidal
+      design_pressure: {value: 2.5, unit: MPa}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      inside_diameter: {value: 1000, unit: mm}
+      diameter_depth_ratio: {value: 2.6, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 12.21757, unit: mm, rel_tol: 1.0e-6}
+        strength_thickness: {value: 12.21757, unit: mm, rel_tol: 1.0e-6}
+        buckling_possible: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        shape_factor: {value: 1.46, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2108-B2
+    title: Knuckle radius below 10 % of the diameter
+    kind: boundary
+    source: >-
+      Ri/r = 9.4737, M = (3 + sqrt(9.4737))/4 = 1.5195; strength thickness = 1.5195 x 2.0 x 1800/(2 x 150 x
+      1.0 - 0.5 x 2.0) = 18.295 mm. Buckling judgement at Di/de = 109.3: the limit of Ri/r is 4.6e5 x
+      109.3^-2.1 + 2.17 = 26.24, above 9.474. r = 190 mm is below 0.10 x 2000 = 200 mm, so the result carries
+      a note.
+    inputs:
+      head_shape: torispherical
+      design_pressure: {value: 2.0, unit: MPa}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      inside_diameter: {value: 2000, unit: mm}
+      crown_radius: {value: 1800, unit: mm}
+      knuckle_radius: {value: 190, unit: mm}
+    expect:
+      warnings: [knuckle_radius_below_minimum]
+      results:
+        required_thickness: {value: 18.29479, unit: mm, rel_tol: 1.0e-6}
+        strength_thickness: {value: 18.29479, unit: mm, rel_tol: 1.0e-6}
+        buckling_possible: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        shape_factor: {value: 1.519484, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2108-R1
+    title: Ellipsoidal head beyond the range of K
+    kind: reject
+    source: >-
+      Di/(2 hi) = 3 is beyond 2.6.
+    inputs:
+      head_shape: ellipsoidal
+      design_pressure: {value: 1.0, unit: MPa}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      inside_diameter: {value: 1000, unit: mm}
+      diameter_depth_ratio: {value: 3.0, unit: "1"}
+    expect_error: out_of_scope
+  - id: V-2108-R2
+    title: Torispherical head without the knuckle radius
+    kind: reject
+    source: >-
+      The knuckle radius has no default.
+    inputs:
+      head_shape: torispherical
+      design_pressure: {value: 1.0, unit: MPa}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      inside_diameter: {value: 1000, unit: mm}
+      crown_radius: {value: 1000, unit: mm}
+    expect_error: missing_input

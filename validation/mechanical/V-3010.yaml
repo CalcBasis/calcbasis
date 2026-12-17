@@ -1,0 +1,90 @@
+calculation: mechanical/V-3010
+cases:
+  - id: V-3010-V1
+    title: Vacuum sphere of 4 m diameter in the elastic range
+    kind: hand_calculation
+    source: >-
+      Ro/de = 2000/10 = 200; A = 0.125/200 = 0.000625; 2AE/3 = 83.333 MPa. No chart value: [p] = 83.333/200 =
+      0.416667 MPa, which equals 0.0833 E/(Ro/de)^2. pc/[p] = 0.1/0.416667 = 0.24.
+    inputs:
+      outside_radius: {value: 2000, unit: mm}
+      effective_thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      external_pressure: {value: 0.1, unit: MPa}
+    expect:
+      warnings: [elastic_range_assumed]
+      results:
+        allowable_external_pressure: {value: 0.4166667, unit: MPa, rel_tol: 1.0e-6}
+        factor_a: {value: 0.000625, unit: "1", rel_tol: 1.0e-6}
+        pressure_ratio: {value: 0.24, unit: "1", rel_tol: 1.0e-6}
+        elastic_pressure: {value: 0.4166667, unit: MPa, rel_tol: 1.0e-6}
+        radius_thickness_ratio: {value: 200, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3010-V2
+    title: Thick sphere with factor B read from the chart
+    kind: hand_calculation
+    source: >-
+      Ro/de = 1500/20 = 75; A = 0.125/75 = 0.00166667; 2AE/3 = 211.11 MPa. With the chart value B = 110 MPa,
+      [p] = 110/75 = 1.46667 MPa. pc/[p] = 0.8/1.46667 = 0.54545.
+    inputs:
+      outside_radius: {value: 1500, unit: mm}
+      effective_thickness: {value: 20, unit: mm}
+      elastic_modulus: {value: 190000, unit: MPa}
+      factor_b: {value: 110, unit: MPa}
+      external_pressure: {value: 0.8, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        allowable_external_pressure: {value: 1.466667, unit: MPa, rel_tol: 1.0e-6}
+        factor_a: {value: 0.001666667, unit: "1", rel_tol: 1.0e-6}
+        pressure_ratio: {value: 0.5454545, unit: "1", rel_tol: 1.0e-6}
+        elastic_pressure: {value: 2.814815, unit: MPa, rel_tol: 1.0e-6}
+        radius_thickness_ratio: {value: 75, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3010-B1
+    title: Calculation pressure above the allowable
+    kind: boundary
+    source: >-
+      Ro/de = 2000/10 = 200; A = 0.125/200 = 0.000625; 2AE/3 = 83.333 MPa. With the chart value B = 80 MPa,
+      [p] = 80/200 = 0.4 MPa. pc/[p] = 0.45/0.4 = 1.125. The pressure is above [p], so the result carries a
+      note.
+    inputs:
+      outside_radius: {value: 2000, unit: mm}
+      effective_thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      factor_b: {value: 80, unit: MPa}
+      external_pressure: {value: 0.45, unit: MPa}
+    expect:
+      warnings: [external_pressure_exceeds_allowable]
+      results:
+        allowable_external_pressure: {value: 0.4, unit: MPa, rel_tol: 1.0e-6}
+        factor_a: {value: 0.000625, unit: "1", rel_tol: 1.0e-6}
+        pressure_ratio: {value: 1.125, unit: "1", rel_tol: 1.0e-6}
+        elastic_pressure: {value: 0.4166667, unit: MPa, rel_tol: 1.0e-6}
+        radius_thickness_ratio: {value: 200, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3010-B2
+    title: A chart reading above the elastic line
+    kind: boundary
+    source: >-
+      Ro/de = 2000/10 = 200; A = 0.125/200 = 0.000625; 2AE/3 = 83.333 MPa. With the chart value B = 120 MPa,
+      [p] = 120/200 = 0.6 MPa. B cannot lie above 2AE/3, so the result carries a note.
+    inputs:
+      outside_radius: {value: 2000, unit: mm}
+      effective_thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      factor_b: {value: 120, unit: MPa}
+    expect:
+      warnings: [factor_b_above_elastic_line]
+      results:
+        allowable_external_pressure: {value: 0.6, unit: MPa, rel_tol: 1.0e-6}
+        factor_a: {value: 0.000625, unit: "1", rel_tol: 1.0e-6}
+        elastic_pressure: {value: 0.4166667, unit: MPa, rel_tol: 1.0e-6}
+        radius_thickness_ratio: {value: 200, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3010-R1
+    title: Zero thickness
+    kind: reject
+    source: >-
+      The effective thickness must be positive.
+    inputs:
+      outside_radius: {value: 2000, unit: mm}
+      effective_thickness: {value: 0, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+    expect_error: out_of_scope
