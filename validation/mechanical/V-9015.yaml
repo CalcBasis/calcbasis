@@ -1,0 +1,110 @@
+calculation: mechanical/V-9015
+cases:
+  - id: V-9015-V1
+    title: Oil cooled from 120 to 60 degC against a 50 degC wall
+    kind: hand_calculation
+    source: >-
+      Mean (120 + 60)/2 = 90 degC; film (90 + 50)/2 = 70 degC; caloric 60 + 0.4 x 60 = 84 degC. Viscosity
+      ratio 2/5 = 0.4: 0.4^0.14 = 0.8796 on the coefficient, 0.4^-0.14 = 1.1369 on turbulent friction,
+      0.4^-0.25 = 1.2574 on laminar friction.
+    inputs:
+      inlet_temperature: {value: 120, unit: degC}
+      outlet_temperature: {value: 60, unit: degC}
+      wall_temperature: {value: 50, unit: degC}
+      caloric_fraction: 0.4
+      bulk_viscosity: {value: 2, unit: mPa*s}
+      wall_viscosity: {value: 5, unit: mPa*s}
+    expect:
+      no_warnings: true
+      results:
+        mean_bulk_temperature: {value: 90, unit: degC, rel_tol: 1.0e-6}
+        film_temperature: {value: 70, unit: degC, rel_tol: 1.0e-6}
+        caloric_temperature: {value: 84, unit: degC, rel_tol: 1.0e-6}
+        heat_transfer_correction: {value: 0.8796064, unit: "1", rel_tol: 1.0e-6}
+        friction_correction_turbulent: {value: 1.136872, unit: "1", rel_tol: 1.0e-6}
+        friction_correction_laminar: {value: 1.257433, unit: "1", rel_tol: 1.0e-6}
+        viscosity_ratio: {value: 0.4, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9015-V2
+    title: Water heated from 20 to 60 degC, mean only
+    kind: hand_calculation
+    source: >-
+      With no wall temperature, caloric fraction or viscosities only the arithmetic mean is returned, (20 +
+      60)/2 = 40 degC.
+    inputs:
+      inlet_temperature: {value: 20, unit: degC}
+      outlet_temperature: {value: 60, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        mean_bulk_temperature: {value: 40, unit: degC, rel_tol: 1.0e-6}
+  - id: V-9015-V3
+    title: Oil heated by a hot wall
+    kind: hand_calculation
+    source: >-
+      Mean 60 degC, film (60 + 140)/2 = 100 degC. Ratio 12/3 = 4: 4^0.14 = 1.2142; the coefficient rises
+      because the oil at the wall is thinner. Friction factors fall to 4^-0.14 = 0.8236 and 4^-0.25 = 0.7071.
+    inputs:
+      inlet_temperature: {value: 40, unit: degC}
+      outlet_temperature: {value: 80, unit: degC}
+      wall_temperature: {value: 140, unit: degC}
+      bulk_viscosity: {value: 12, unit: mPa*s}
+      wall_viscosity: {value: 3, unit: mPa*s}
+    expect:
+      no_warnings: true
+      results:
+        mean_bulk_temperature: {value: 60, unit: degC, rel_tol: 1.0e-6}
+        film_temperature: {value: 100, unit: degC, rel_tol: 1.0e-6}
+        heat_transfer_correction: {value: 1.214195, unit: "1", rel_tol: 1.0e-6}
+        friction_correction_turbulent: {value: 0.823591, unit: "1", rel_tol: 1.0e-6}
+        friction_correction_laminar: {value: 0.7071068, unit: "1", rel_tol: 1.0e-6}
+        viscosity_ratio: {value: 4, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9015-V4
+    title: Very viscous oil at a cold wall
+    kind: hand_calculation
+    source: >-
+      Ratio 5/2000 = 0.0025, below the 0.004 usually quoted as the lower end of the data, so a note is given.
+      0.0025^0.14 = 0.4322.
+    inputs:
+      inlet_temperature: {value: 90, unit: degC}
+      outlet_temperature: {value: 70, unit: degC}
+      bulk_viscosity: {value: 5, unit: mPa*s}
+      wall_viscosity: {value: 2000, unit: mPa*s}
+    expect:
+      warnings: [viscosity_ratio_outside_data]
+      results:
+        mean_bulk_temperature: {value: 80, unit: degC, rel_tol: 1.0e-6}
+        heat_transfer_correction: {value: 0.4322267, unit: "1", rel_tol: 1.0e-6}
+        friction_correction_turbulent: {value: 2.313601, unit: "1", rel_tol: 1.0e-6}
+        friction_correction_laminar: {value: 4.472136, unit: "1", rel_tol: 1.0e-6}
+        viscosity_ratio: {value: 0.0025, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9015-B1
+    title: Equal viscosities and a caloric fraction of 0.5
+    kind: boundary
+    source: >-
+      With the same viscosity at the wall all three corrections are 1, and a caloric fraction of 0.5 gives the
+      mean, 100 degC.
+    inputs:
+      inlet_temperature: {value: 150, unit: degC}
+      outlet_temperature: {value: 50, unit: degC}
+      caloric_fraction: 0.5
+      bulk_viscosity: {value: 1, unit: mPa*s}
+      wall_viscosity: {value: 1, unit: mPa*s}
+    expect:
+      no_warnings: true
+      results:
+        mean_bulk_temperature: {value: 100, unit: degC, rel_tol: 1.0e-6}
+        caloric_temperature: {value: 100, unit: degC, rel_tol: 1.0e-6}
+        heat_transfer_correction: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        friction_correction_turbulent: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        friction_correction_laminar: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        viscosity_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9015-R1
+    title: Only one viscosity given
+    kind: reject
+    source: >-
+      The correction needs the viscosity at both temperatures.
+    inputs:
+      inlet_temperature: {value: 120, unit: degC}
+      outlet_temperature: {value: 60, unit: degC}
+      bulk_viscosity: {value: 2, unit: mPa*s}
+    expect_error: missing_input

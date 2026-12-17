@@ -1,0 +1,139 @@
+calculation: mechanical/V-9018
+cases:
+  - id: V-9018-V1
+    title: Steel plate, 20 mm characteristic length, heated in 200 degC air for 30 min
+    kind: hand_calculation
+    source: >-
+      Bi = 50 x 0.02/45 = 0.0222, below 0.1. Time constant 7850 x 480 x 0.02/50 = 1507.2 s. exp(-1800/1507.2)
+      = 0.3029; T = 200 - 180 x 0.3029 = 145.47 degC.
+    inputs:
+      characteristic_length: {value: 20, unit: mm}
+      heat_transfer_coefficient: {value: 50, unit: W/(m**2*K)}
+      conductivity: {value: 45, unit: W/(m*K)}
+      density: {value: 7850, unit: kg/m**3}
+      specific_heat: {value: 480, unit: J/(kg*K)}
+      initial_temperature: {value: 20, unit: degC}
+      ambient_temperature: {value: 200, unit: degC}
+      time: {value: 1800, unit: s}
+    expect:
+      no_warnings: true
+      results:
+        temperature: {value: 145.4734, unit: degC, rel_tol: 1.0e-6}
+        time_constant: {value: 1507.2, unit: s, rel_tol: 1.0e-6}
+        biot_number: {value: 0.02222222, unit: "1", rel_tol: 1.0e-6}
+        temperature_ratio: {value: 0.3029258, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9018-V2
+    title: Time for the same plate to reach 180 degC
+    kind: hand_calculation
+    source: >-
+      Ratio (180 - 200)/(20 - 200) = 1/9; t = 1507.2 x ln 9 = 3312 s.
+    inputs:
+      characteristic_length: {value: 20, unit: mm}
+      heat_transfer_coefficient: {value: 50, unit: W/(m**2*K)}
+      conductivity: {value: 45, unit: W/(m*K)}
+      density: {value: 7850, unit: kg/m**3}
+      specific_heat: {value: 480, unit: J/(kg*K)}
+      initial_temperature: {value: 20, unit: degC}
+      ambient_temperature: {value: 200, unit: degC}
+      target_temperature: {value: 180, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        time_to_target: {value: 3311.657, unit: s, rel_tol: 1.0e-6}
+        time_constant: {value: 1507.2, unit: s, rel_tol: 1.0e-6}
+        biot_number: {value: 0.02222222, unit: "1", rel_tol: 1.0e-6}
+        temperature_ratio: {value: 0.1111111, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9018-V3
+    title: Copper sphere 12.7 mm in diameter cooled from 150 degC in a 25 degC air stream
+    kind: hand_calculation
+    source: >-
+      For a sphere V/A = D/6 = 2.1167 mm. Time constant 8933 x 385 x 0.0021167/200 = 36.40 s; after one time
+      constant the ratio is exp(-1) = 0.3679 and T = 25 + 125 x 0.3679 = 70.98 degC.
+    inputs:
+      characteristic_length: {value: 2.1166667, unit: mm}
+      heat_transfer_coefficient: {value: 200, unit: W/(m**2*K)}
+      conductivity: {value: 401, unit: W/(m*K)}
+      density: {value: 8933, unit: kg/m**3}
+      specific_heat: {value: 385, unit: J/(kg*K)}
+      initial_temperature: {value: 150, unit: degC}
+      ambient_temperature: {value: 25, unit: degC}
+      time: {value: 36.398253, unit: s}
+    expect:
+      no_warnings: true
+      results:
+        temperature: {value: 70.98493, unit: degC, rel_tol: 1.0e-5}
+        time_constant: {value: 36.39825, unit: s, rel_tol: 1.0e-5}
+        biot_number: {value: 0.001055694, unit: "1", rel_tol: 1.0e-5}
+        temperature_ratio: {value: 0.3678794, unit: "1", rel_tol: 1.0e-5}
+  - id: V-9018-V4
+    title: Stainless slab in a quench bath, Biot number too high
+    kind: hand_calculation
+    source: >-
+      Bi = 1500 x 0.025/16 = 2.344, far above 0.1, so a note warns that the centre lags. The lumped answer is
+      still returned: time constant 7900 x 500 x 0.025/1500 = 65.83 s.
+    inputs:
+      characteristic_length: {value: 25, unit: mm}
+      heat_transfer_coefficient: {value: 1500, unit: W/(m**2*K)}
+      conductivity: {value: 16, unit: W/(m*K)}
+      density: {value: 7900, unit: kg/m**3}
+      specific_heat: {value: 500, unit: J/(kg*K)}
+      initial_temperature: {value: 900, unit: degC}
+      ambient_temperature: {value: 60, unit: degC}
+      time: {value: 60, unit: s}
+    expect:
+      warnings: [biot_above_limit]
+      results:
+        temperature: {value: 397.6499, unit: degC, rel_tol: 1.0e-6}
+        time_constant: {value: 65.83333, unit: s, rel_tol: 1.0e-6}
+        biot_number: {value: 2.34375, unit: "1", rel_tol: 1.0e-6}
+        temperature_ratio: {value: 0.4019641, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9018-B1
+    title: Time zero
+    kind: boundary
+    source: >-
+      At t = 0 the body is still at its initial temperature, 20 degC, and the ratio is 1.
+    inputs:
+      characteristic_length: {value: 20, unit: mm}
+      heat_transfer_coefficient: {value: 50, unit: W/(m**2*K)}
+      conductivity: {value: 45, unit: W/(m*K)}
+      density: {value: 7850, unit: kg/m**3}
+      specific_heat: {value: 480, unit: J/(kg*K)}
+      initial_temperature: {value: 20, unit: degC}
+      ambient_temperature: {value: 200, unit: degC}
+      time: {value: 0, unit: s}
+    expect:
+      no_warnings: true
+      results:
+        temperature: {value: 20, unit: degC, rel_tol: 1.0e-6}
+        time_constant: {value: 1507.2, unit: s, rel_tol: 1.0e-6}
+        biot_number: {value: 0.02222222, unit: "1", rel_tol: 1.0e-6}
+        temperature_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9018-R1
+    title: Target beyond the ambient temperature
+    kind: reject
+    source: >-
+      A body heated by 200 degC surroundings cannot reach 250 degC.
+    inputs:
+      characteristic_length: {value: 20, unit: mm}
+      heat_transfer_coefficient: {value: 50, unit: W/(m**2*K)}
+      conductivity: {value: 45, unit: W/(m*K)}
+      density: {value: 7850, unit: kg/m**3}
+      specific_heat: {value: 480, unit: J/(kg*K)}
+      initial_temperature: {value: 20, unit: degC}
+      ambient_temperature: {value: 200, unit: degC}
+      target_temperature: {value: 250, unit: degC}
+    expect_error: out_of_scope
+  - id: V-9018-R2
+    title: Neither time nor target
+    kind: reject
+    source: >-
+      One of the two is needed.
+    inputs:
+      characteristic_length: {value: 20, unit: mm}
+      heat_transfer_coefficient: {value: 50, unit: W/(m**2*K)}
+      conductivity: {value: 45, unit: W/(m*K)}
+      density: {value: 7850, unit: kg/m**3}
+      specific_heat: {value: 480, unit: J/(kg*K)}
+      initial_temperature: {value: 20, unit: degC}
+      ambient_temperature: {value: 200, unit: degC}
+    expect_error: missing_input

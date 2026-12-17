@@ -64,6 +64,7 @@ VESSEL_GROUPS = {
 }
 
 VESSEL_SYMBOLS = {
+    "Δh": r"\Delta h",
     "[σ]": r"[\sigma]",
     "[σ]^t": r"[\sigma]^t",
     "[σ]/[σ]^t": r"[\sigma]/[\sigma]^t",
@@ -402,6 +403,26 @@ VESSEL_SYMBOLS = {
     "ρv²_out": r"\rho v^2_{out}",
     "v_in": r"v_{in}",
     "v_out": r"v_{out}",
+    "p_atm": r"p_{atm}",
+    "p_min": r"p_{min}",
+    "p_e": r"p_e",
+    "p_e/p_atm": r"p_e/p_{atm}",
+    "A_s": r"A_s",
+    "F_μ": r"F_\mu",
+    "p_s": r"p_s",
+    "T_in": r"T_{in}",
+    "T_out": r"T_{out}",
+    "φ_h": r"\varphi_h",
+    "φ_f,t": r"\varphi_{f,t}",
+    "φ_f,l": r"\varphi_{f,l}",
+    "μ/μ_w": r"\mu/\mu_w",
+    "L_c": r"L_c",
+    "T_∞": r"T_\infty",
+    "T_t": r"T_t",
+    "ṁ_s": r"\dot m_s",
+    "ṁ_2": r"\dot m_2",
+    "ṁ_s/ṁ": r"\dot m_s/\dot m",
+    "T_sat": r"T_{sat}",
 }
 
 _PMAX = r"t = t_n - c"
@@ -1040,6 +1061,20 @@ VESSELS = {
             r"\sigma_{cr} = \frac{p_{cr}\,D}{2\,t},\qquad D = D_o - t",
         ],
     },
+    "mechanical/V-3014": {
+        "group": "vessel-external-pressure",
+        "slug": "v-3014-vacuum-design-condition",
+        "guidance": (
+            "Use this to decide what external pressure a vessel must be designed for: it gives the lowest "
+            "pressure inside after steam condenses in the closed vessel, or after liquid is drained with the "
+            "vent shut, and the difference to atmospheric pressure."
+        ),
+        "formulas_latex": [
+            r"p_{min} = p_{sat}(T)\quad \text{(steam condensing)}",
+            r"p_{min} = \frac{p_1\,V_1}{V_1 + \Delta V}\quad \text{(drain without vent)}",
+            r"p_e = p_{atm} - p_{min}",
+        ],
+    },
     "mechanical/V-3201": {
         "group": "vessel-external-pressure",
         "slug": "v-3201-stiffening-ring-section",
@@ -1499,6 +1534,20 @@ VESSELS = {
             r"m_e = m_s + m_t + m_x,\qquad m_f = m_e + (V_t + V_s)\,\rho_w",
         ],
     },
+    "mechanical/V-8320": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8320-bundle-pulling-force",
+        "guidance": (
+            "Use this for an exchanger with a removable bundle: it gives the force to design the pulling eyes "
+            "and the extractor for, as the larger of sliding friction and the multiple of the bundle weight "
+            "your specification asks for, and the bearing pressure under the skid bars."
+        ),
+        "formulas_latex": [
+            r"W = m\,g,\qquad F_\mu = \mu\,W",
+            r"F = \max\left(F_\mu,\ n\,W\right),\qquad F_e = \frac{F}{N}",
+            r"p_s = \frac{W}{A_s}",
+        ],
+    },
     "mechanical/V-8401": {
         "group": "exchanger-mechanical",
         "slug": "v-8401-tube-natural-frequency",
@@ -1757,6 +1806,22 @@ VESSELS = {
             r"U_m = \frac{Q}{A\,\Delta T_w}",
         ],
     },
+    "mechanical/V-9015": {
+        "group": "exchanger-thermal",
+        "slug": "v-9015-property-reference-temperature",
+        "guidance": (
+            "Use this before looking up fluid properties for a heat transfer calculation: it gives the mean, "
+            "film and caloric temperatures of a stream and the factors that correct the film coefficient and "
+            "the friction factor for the different viscosity at the wall."
+        ),
+        "formulas_latex": [
+            r"T_m = \frac{T_{in} + T_{out}}{2},\qquad T_f = \frac{T_m + T_w}{2},\qquad T_c = T_{out} + "
+            r"F_c\,(T_{in} - T_{out})",
+            r"\varphi_h = \left(\frac{\mu}{\mu_w}\right)^{0.14}",
+            r"\varphi_f = \left(\frac{\mu}{\mu_w}\right)^{-0.14}\ \text{(turbulent)},\qquad "
+            r"\left(\frac{\mu}{\mu_w}\right)^{-0.25}\ \text{(laminar)}",
+        ],
+    },
     "mechanical/V-9016": {
         "group": "exchanger-thermal",
         "slug": "v-9016-natural-convection-coefficient",
@@ -1794,6 +1859,20 @@ VESSELS = {
             r"\text{parallel plates: } F_{12} = 1,\ A_1 = A_2;\quad \text{enclosed body: } F_{12} = 1;\quad "
             r"\text{small body: } \mathcal{F} = \varepsilon_1",
             r"h_r = \mathcal{F}\,\sigma\,(T_1^2 + T_2^2)(T_1 + T_2)",
+        ],
+    },
+    "mechanical/V-9018": {
+        "group": "exchanger-thermal",
+        "slug": "v-9018-lumped-transient-conduction",
+        "guidance": (
+            "Use this to estimate how fast a wall, a flange or another metal part follows a change of fluid "
+            "temperature: it gives the temperature after a time or the time to reach a temperature, and the "
+            "Biot number that says whether treating the part as uniform is justified."
+        ),
+        "formulas_latex": [
+            r"Bi = \frac{h\,L_c}{k},\qquad \tau = \frac{\rho\,c\,L_c}{h}",
+            r"T = T_\infty + \left(T_0 - T_\infty\right) e^{-t/\tau}",
+            r"t_t = -\tau\,\ln\frac{T_t - T_\infty}{T_0 - T_\infty}",
         ],
     },
     "mechanical/V-9101": {
@@ -2241,6 +2320,20 @@ VESSELS = {
             r"h = \left(h_n^4 + h_f^4\right)^{1/4} + \varepsilon\,\sigma\,(T_s^2 + T_a^2)(T_s + T_a)",
             r"Q_b = 2\,D\,k_g\,(T - T_g)",
             r"Q = Q_w + Q_r + Q_b",
+        ],
+    },
+    "mechanical/V-9609": {
+        "group": "exchanger-thermal",
+        "slug": "v-9609-direct-steam-injection",
+        "guidance": (
+            "Use this when water or a water-like liquid is heated by blowing steam straight into it: it gives "
+            "the steam flow needed, the flow leaving with the condensate added, and how much the liquid is "
+            "diluted."
+        ),
+        "formulas_latex": [
+            r"Q = \dot m\,c_p\,(T_2 - T_1)",
+            r"\dot m_s = \frac{Q}{h_f + x\,h_{fg} - h_w(T_2)}",
+            r"\dot m_2 = \dot m + \dot m_s",
         ],
     },
 }

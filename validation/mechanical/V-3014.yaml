@@ -1,0 +1,90 @@
+calculation: mechanical/V-3014
+cases:
+  - id: V-3014-V1
+    title: Steam-filled vessel cooled to 30 degC with the vents shut
+    kind: published
+    source: >-
+      Steam tables give the saturation pressure of water at 30 degC as 4.247 kPa (IAPWS-IF97 saturation line).
+      External pressure 101.325 - 4.247 = 97.08 kPa, 95.8 % of full vacuum, so a note says to design for full
+      vacuum.
+    inputs:
+      case: steam_condensing
+      cooled_temperature: {value: 30, unit: degC}
+    expect:
+      warnings: [design_for_full_vacuum]
+      results:
+        external_design_pressure: {value: 97.07831, unit: kPa, rel_tol: 1.0e-4}
+        minimum_internal_pressure: {value: 4.246688, unit: kPa, rel_tol: 1.0e-4}
+        vacuum_fraction: {value: 0.9580884, unit: "1", rel_tol: 1.0e-4}
+  - id: V-3014-V2
+    title: Draining 3 m3 of liquid from a vessel with 2 m3 of gas and no vent
+    kind: hand_calculation
+    source: >-
+      Boyle's law at constant temperature: 101.325 x 2/(2 + 3) = 40.53 kPa absolute. External pressure 101.325
+      - 40.53 = 60.795 kPa, a fraction 0.6 of the atmosphere.
+    inputs:
+      case: drain_without_vent
+      initial_pressure: {value: 101.325, unit: kPa}
+      initial_gas_volume: {value: 2, unit: m**3}
+      liquid_removed: {value: 3, unit: m**3}
+    expect:
+      no_warnings: true
+      results:
+        external_design_pressure: {value: 60.795, unit: kPa, rel_tol: 1.0e-6}
+        minimum_internal_pressure: {value: 40.53, unit: kPa, rel_tol: 1.0e-6}
+        vacuum_fraction: {value: 0.6, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3014-V3
+    title: Full vacuum at a site 1500 m above sea level
+    kind: hand_calculation
+    source: >-
+      With a perfect vacuum inside the external pressure is the local atmosphere, 84.5 kPa; the fraction is 1.
+    inputs:
+      case: full_vacuum
+      atmospheric_pressure: {value: 84.5, unit: kPa}
+    expect:
+      no_warnings: true
+      results:
+        external_design_pressure: {value: 84.5, unit: kPa, rel_tol: 1.0e-6}
+        minimum_internal_pressure: {value: 0, unit: kPa, abs_tol: 1.0e-9}
+        vacuum_fraction: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3014-V4
+    title: Blanketed vessel that stays above atmospheric while draining
+    kind: hand_calculation
+    source: >-
+      300 x 4/(4 + 2) = 200 kPa absolute, still above 101.325 kPa: no external pressure, and a note says so.
+    inputs:
+      case: drain_without_vent
+      initial_pressure: {value: 300, unit: kPa}
+      initial_gas_volume: {value: 4, unit: m**3}
+      liquid_removed: {value: 2, unit: m**3}
+    expect:
+      warnings: [no_vacuum]
+      results:
+        external_design_pressure: {value: 0, unit: kPa, abs_tol: 1.0e-9}
+        minimum_internal_pressure: {value: 200, unit: kPa, rel_tol: 1.0e-6}
+        vacuum_fraction: {value: 0, unit: "1", abs_tol: 1.0e-9}
+  - id: V-3014-B1
+    title: Nothing drained
+    kind: boundary
+    source: >-
+      With no liquid removed the gas keeps its pressure: 101.325 kPa inside, external pressure 0. The no-
+      vacuum note appears because the pressure does not fall below the atmosphere.
+    inputs:
+      case: drain_without_vent
+      initial_pressure: {value: 101.325, unit: kPa}
+      initial_gas_volume: {value: 2, unit: m**3}
+      liquid_removed: {value: 0, unit: m**3}
+    expect:
+      warnings: [no_vacuum]
+      results:
+        external_design_pressure: {value: 0, unit: kPa, abs_tol: 1.0e-9}
+        minimum_internal_pressure: {value: 101.325, unit: kPa, rel_tol: 1.0e-6}
+        vacuum_fraction: {value: 0, unit: "1", abs_tol: 1.0e-9}
+  - id: V-3014-R1
+    title: Condensing case without the cooled temperature
+    kind: reject
+    source: >-
+      The steam-condensing case needs the temperature the vessel cools to.
+    inputs:
+      case: steam_condensing
+    expect_error: missing_input

@@ -1,0 +1,117 @@
+calculation: mechanical/V-9609
+cases:
+  - id: V-9609-V1
+    title: Heating 2 kg/s of water from 20 to 80 degC with dry saturated steam at 400 kPa
+    kind: published
+    source: >-
+      Steam tables at 400 kPa absolute: saturation 143.6 degC, hg = 2738.1 kJ/kg; water at 80 degC has h =
+      335.3 kJ/kg at this pressure. Heat given up 2738.1 - 335.3 = 2402.8 kJ/kg. Duty 2 x 4.18 x 60 = 501.6
+      kW; steam 501.6/2402.8 = 0.2088 kg/s = 751.5 kg/h; outlet 2.2088 kg/s.
+    inputs:
+      liquid_flow: {value: 2, unit: kg/s}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      inlet_temperature: {value: 20, unit: degC}
+      outlet_temperature: {value: 80, unit: degC}
+      steam_pressure: {value: 400, unit: kPa}
+      dryness_fraction: 1.0
+    expect:
+      no_warnings: true
+      results:
+        steam_flow: {value: 751.5147, unit: kg/h, rel_tol: 2.0e-4}
+        heat_duty: {value: 501.6, unit: kW, rel_tol: 2.0e-4}
+        outlet_flow: {value: 2.208754, unit: kg/s, rel_tol: 2.0e-4}
+        dilution: {value: 0.104377, unit: "1", rel_tol: 2.0e-4}
+        heat_per_mass: {value: 2402.827, unit: kJ/kg, rel_tol: 2.0e-4}
+        steam_saturation_temperature: {value: 143.6125, unit: degC, rel_tol: 2.0e-4}
+  - id: V-9609-V2
+    title: Same duty with steam of 95 % dryness
+    kind: published
+    source: >-
+      Steam tables at 400 kPa: hf = 604.7, hfg = 2133.4 kJ/kg, so wet steam carries 604.7 + 0.95 x 2133.4 =
+      2631.4 kJ/kg and gives up 2631.4 - 335.3 = 2296.1 kJ/kg. Steam 501.6/2296.1 = 0.2185 kg/s = 786.4 kg/h.
+    inputs:
+      liquid_flow: {value: 2, unit: kg/s}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      inlet_temperature: {value: 20, unit: degC}
+      outlet_temperature: {value: 80, unit: degC}
+      steam_pressure: {value: 400, unit: kPa}
+      dryness_fraction: 0.95
+    expect:
+      no_warnings: true
+      results:
+        steam_flow: {value: 786.4258, unit: kg/h, rel_tol: 2.0e-4}
+        heat_duty: {value: 501.6, unit: kW, rel_tol: 2.0e-4}
+        outlet_flow: {value: 2.218452, unit: kg/s, rel_tol: 2.0e-4}
+        dilution: {value: 0.1092258, unit: "1", rel_tol: 2.0e-4}
+        heat_per_mass: {value: 2296.161, unit: kJ/kg, rel_tol: 2.0e-4}
+        steam_saturation_temperature: {value: 143.6125, unit: degC, rel_tol: 2.0e-4}
+  - id: V-9609-V3
+    title: Process liquor heated from 60 to 95 degC with 200 kPa steam
+    kind: cross_check
+    source: >-
+      Steam tables at 200 kPa: saturation 120.2 degC, hg = 2706.2 kJ/kg; water at 95 degC about 398.1 kJ/kg.
+      Heat about 2308.1 kJ/kg; duty 5 x 3.6 x 35 = 630 kW; steam about 0.273 kg/s (983 kg/h).
+    inputs:
+      liquid_flow: {value: 5, unit: kg/s}
+      specific_heat: {value: 3600, unit: J/(kg*K)}
+      inlet_temperature: {value: 60, unit: degC}
+      outlet_temperature: {value: 95, unit: degC}
+      steam_pressure: {value: 200, unit: kPa}
+      dryness_fraction: 1.0
+    expect:
+      no_warnings: true
+      results:
+        steam_flow: {value: 982.6116, unit: kg/h, rel_tol: 5.0e-4}
+        heat_duty: {value: 630, unit: kW, rel_tol: 5.0e-4}
+        outlet_flow: {value: 5.272948, unit: kg/s, rel_tol: 5.0e-4}
+        dilution: {value: 0.05458953, unit: "1", rel_tol: 5.0e-4}
+        heat_per_mass: {value: 2308.135, unit: kJ/kg, rel_tol: 5.0e-4}
+        steam_saturation_temperature: {value: 120.2115, unit: degC, rel_tol: 5.0e-4}
+  - id: V-9609-B1
+    title: Driest and wettest steam accepted
+    kind: boundary
+    source: >-
+      At the lower limit of dryness, 0.5, the steam at 400 kPa carries 604.7 + 0.5 x 2133.4 = 1671.4 kJ/kg and
+      gives up 1336.1 kJ/kg, so 501.6 kW needs 0.3754 kg/s.
+    inputs:
+      liquid_flow: {value: 2, unit: kg/s}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      inlet_temperature: {value: 20, unit: degC}
+      outlet_temperature: {value: 80, unit: degC}
+      steam_pressure: {value: 400, unit: kPa}
+      dryness_fraction: 0.5
+    expect:
+      no_warnings: true
+      results:
+        steam_flow: {value: 1351.454, unit: kg/h, rel_tol: 2.0e-4}
+        heat_duty: {value: 501.6, unit: kW, rel_tol: 2.0e-4}
+        outlet_flow: {value: 2.375404, unit: kg/s, rel_tol: 2.0e-4}
+        dilution: {value: 0.187702, unit: "1", rel_tol: 2.0e-4}
+        heat_per_mass: {value: 1336.161, unit: kJ/kg, rel_tol: 2.0e-4}
+        steam_saturation_temperature: {value: 143.6125, unit: degC, rel_tol: 2.0e-4}
+  - id: V-9609-R1
+    title: Final temperature above the steam saturation temperature
+    kind: reject
+    source: >-
+      Steam at 150 kPa condenses at 111.4 degC and cannot heat the liquid to 130 degC.
+    inputs:
+      liquid_flow: {value: 2, unit: kg/s}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      inlet_temperature: {value: 20, unit: degC}
+      outlet_temperature: {value: 130, unit: degC}
+      steam_pressure: {value: 150, unit: kPa}
+      dryness_fraction: 1.0
+    expect_error: out_of_scope
+  - id: V-9609-R2
+    title: Final temperature below the initial
+    kind: reject
+    source: >-
+      Steam injection only heats.
+    inputs:
+      liquid_flow: {value: 2, unit: kg/s}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      inlet_temperature: {value: 80, unit: degC}
+      outlet_temperature: {value: 20, unit: degC}
+      steam_pressure: {value: 400, unit: kPa}
+      dryness_fraction: 1.0
+    expect_error: invalid_value
