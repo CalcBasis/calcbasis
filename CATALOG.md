@@ -27568,7 +27568,7 @@ Related: `mechanical/V-9008`, `mechanical/V-9011`, `mechanical/V-9013`, `mechani
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#237](https://github.com/CalcBasis/calcbasis/pull/237))
 
 ## mechanical/V-9011
 

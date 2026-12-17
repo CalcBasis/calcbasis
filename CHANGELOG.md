@@ -151,7 +151,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-9006` 1.0.0 · added · First release. ([#201](https://github.com/CalcBasis/calcbasis/pull/201))
 - `mechanical/V-9007` 1.0.0 · added · First release. ([#225](https://github.com/CalcBasis/calcbasis/pull/225))
 - `mechanical/V-9008` 1.0.0 · added · First release. ([#201](https://github.com/CalcBasis/calcbasis/pull/201))
-- `mechanical/V-9009` 1.0.0 · added · First release.
+- `mechanical/V-9009` 1.0.0 · added · First release. ([#237](https://github.com/CalcBasis/calcbasis/pull/237))
 - `mechanical/V-9011` 1.0.0 · added · First release. ([#201](https://github.com/CalcBasis/calcbasis/pull/201))
 - `mechanical/V-9012` 1.0.0 · added · First release. ([#202](https://github.com/CalcBasis/calcbasis/pull/202))
 - `mechanical/V-9013` 1.0.0 · added · First release. ([#202](https://github.com/CalcBasis/calcbasis/pull/202))
