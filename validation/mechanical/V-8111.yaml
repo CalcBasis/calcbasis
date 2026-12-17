@@ -1,0 +1,134 @@
+calculation: mechanical/V-8111
+cases:
+  - id: V-8111-V1
+    title: 19 mm tubes expanded, water service
+    kind: hand_calculation
+    source: >-
+      Expanded joints, other media, d = 19 mm: minimum 0.75 x 19 = 14.25 mm. Nominal thickness not less than
+      max(0, 14.25) + 0 + 0 = 14.25 mm.
+    inputs:
+      tube_outside_diameter: {value: 19, unit: mm}
+      tube_joint: expanded
+      service: other
+    expect:
+      no_warnings: true
+      results:
+        minimum_thickness: {value: 14.25, unit: mm, rel_tol: 1.0e-6}
+        nominal_thickness: {value: 14.25, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 0.75, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8111-V2
+    title: 25 mm tubes expanded, calculated thickness 48 mm with allowances
+    kind: hand_calculation
+    source: >-
+      Expanded joints, other media, d = 25 mm: minimum 0.75 x 25 = 18.75 mm. Nominal thickness not less than
+      max(48, 18.75) + 3 + 6 = 57 mm.
+    inputs:
+      tube_outside_diameter: {value: 25, unit: mm}
+      tube_joint: expanded
+      service: other
+      calculated_thickness: {value: 48, unit: mm}
+      shell_side_allowance: {value: 3, unit: mm}
+      tube_side_allowance: {value: 6, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        minimum_thickness: {value: 18.75, unit: mm, rel_tol: 1.0e-6}
+        nominal_thickness: {value: 57, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 0.75, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8111-V3
+    title: 32 mm tubes expanded in toxic service
+    kind: hand_calculation
+    source: >-
+      Expanded joints, explosive or highly toxic medium: minimum equal to the tube diameter, 32 mm. Nominal
+      thickness not less than max(20, 32) + 2 + 5 = 39 mm.
+    inputs:
+      tube_outside_diameter: {value: 32, unit: mm}
+      tube_joint: expanded
+      service: explosive_or_highly_toxic
+      calculated_thickness: {value: 20, unit: mm}
+      shell_side_allowance: {value: 2, unit: mm}
+      tube_side_allowance: {value: 5, unit: mm}
+    expect:
+      warnings: [minimum_thickness_governs]
+      results:
+        minimum_thickness: {value: 32, unit: mm, rel_tol: 1.0e-6}
+        nominal_thickness: {value: 39, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8111-V4
+    title: Welded joints, thin calculated tubesheet
+    kind: hand_calculation
+    source: >-
+      Welded tube joints: minimum 12 mm. Nominal thickness not less than max(9, 12) + 1.5 + 4 = 17.5 mm.
+    inputs:
+      tube_outside_diameter: {value: 19, unit: mm}
+      tube_joint: welded
+      calculated_thickness: {value: 9, unit: mm}
+      shell_side_allowance: {value: 1.5, unit: mm}
+      tube_side_allowance: {value: 4, unit: mm}
+    expect:
+      warnings: [minimum_thickness_governs]
+      results:
+        minimum_thickness: {value: 12, unit: mm, rel_tol: 1.0e-6}
+        nominal_thickness: {value: 17.5, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 0.6315789, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8111-V5
+    title: 38 mm tubes expanded
+    kind: hand_calculation
+    source: >-
+      Expanded joints, other media, d = 38 mm: minimum 0.7 x 38 = 26.6 mm. Nominal thickness not less than
+      max(40, 26.6) + 0 + 5 = 45 mm.
+    inputs:
+      tube_outside_diameter: {value: 38, unit: mm}
+      tube_joint: expanded
+      service: other
+      calculated_thickness: {value: 40, unit: mm}
+      shell_side_allowance: {value: 0, unit: mm}
+      tube_side_allowance: {value: 5, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        minimum_thickness: {value: 26.6, unit: mm, rel_tol: 1.0e-6}
+        nominal_thickness: {value: 45, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 0.7, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8111-B1
+    title: Tube diameter exactly 25 mm uses 0.75
+    kind: boundary
+    source: >-
+      Expanded joints, other media, d = 25 mm: minimum 0.75 x 25 = 18.75 mm. Nominal thickness not less than
+      max(0, 18.75) + 0 + 0 = 18.75 mm.
+    inputs:
+      tube_outside_diameter: {value: 25, unit: mm}
+      tube_joint: expanded
+      service: other
+    expect:
+      no_warnings: true
+      results:
+        minimum_thickness: {value: 18.75, unit: mm, rel_tol: 1.0e-6}
+        nominal_thickness: {value: 18.75, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 0.75, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8111-B2
+    title: Tube diameter exactly 50 mm uses 0.65
+    kind: boundary
+    source: >-
+      Expanded joints, other media, d = 50 mm: minimum 0.65 x 50 = 32.5 mm. Nominal thickness not less than
+      max(0, 32.5) + 0 + 0 = 32.5 mm.
+    inputs:
+      tube_outside_diameter: {value: 50, unit: mm}
+      tube_joint: expanded
+      service: other
+    expect:
+      no_warnings: true
+      results:
+        minimum_thickness: {value: 32.5, unit: mm, rel_tol: 1.0e-6}
+        nominal_thickness: {value: 32.5, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 0.65, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8111-R1
+    title: Expanded joints without the service
+    kind: reject
+    source: >-
+      For expanded joints the minimum depends on whether the medium is explosive or highly toxic; that input
+      is missing.
+    inputs:
+      tube_outside_diameter: {value: 19, unit: mm}
+      tube_joint: expanded
+    expect_error: missing_input

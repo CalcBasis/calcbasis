@@ -149,7 +149,7 @@
     }
   },
   "counts": {
-    "available": 534,
+    "available": 536,
     "hosted": 46,
     "planned": 0
   },
@@ -35449,7 +35449,7 @@
             "hard_min_exclusive": true,
             "unit": "kPa"
           },
-          "symbol_latex": "p_{t}"
+          "symbol_latex": "p_t"
         },
         {
           "name": "volume",
@@ -50996,7 +50996,7 @@
           "description": "Absolute pressure at the throat.",
           "unit": "kPa",
           "symbol": "p_t",
-          "symbol_latex": "p_{t}"
+          "symbol_latex": "p_t"
         },
         {
           "name": "throat_velocity",
@@ -61440,7 +61440,7 @@
             "hard_min_exclusive": false,
             "unit": "kPa"
           },
-          "symbol_latex": "p_{t}"
+          "symbol_latex": "p_t"
         }
       ],
       "outputs": [
@@ -70795,7 +70795,7 @@
             "unit": "W/(m*K)",
             "reason": "Published conductances lie roughly between a few tenths of a W/(m·K) for bare tracers with poor contact and some tens for cemented or channel tracers."
           },
-          "symbol_latex": "C_{t}"
+          "symbol_latex": "C_t"
         },
         {
           "name": "number_of_tracers",
@@ -78562,7 +78562,7 @@
     {
       "id": "mechanical/V-1011",
       "name": "Vessel head volume, surface area and depth",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Inside volume, inside surface area and depth of a vessel head: hemispherical, ellipsoidal of any depth, torispherical from its crown and knuckle radii, conical (to the apex or truncated) or flat, with an optional straight flange.",
@@ -78745,7 +78745,7 @@
           "title": "Solid geometry of bodies of revolution: spherical cap, spheroid, torus segment and cone frustum",
           "license_status": "public_domain",
           "url": "https://github.com/CalebBell/fluids",
-          "note": "Volumes by integrating the cross-section π·ρ² along the axis, areas by integrating 2·π·ρ along the meridian; the closed forms are standard results. On 2026-12-16 the volumes, areas and depths were compared with the open-source fluids library (C. Bell, MIT licence), functions V_vertical_ellipsoidal, V_vertical_torispherical, SA_ellipsoidal_head, SA_torispheroidal and a_torispherical; they agree to rounding."
+          "note": "Volumes by integrating the cross-section π·ρ² along the axis, areas by integrating 2·π·ρ along the meridian; the closed forms are standard results. On 2026-12-16 the volumes, areas and depths were compared with the open-source fluids library (C. Bell, MIT licence), functions V_vertical_ellipsoidal, V_vertical_torispherical, SA_ellipsoidal_head, SA_torispheroidal and a_torispherical; they agree to rounding. On 2026-12-17 the inside area and volume of hemispherical and 2:1 ellipsoidal heads with a straight flange were also compared with formulas (A.1), (A.2), (A.8) and (A.9) of annex A of GB/T 25198-2023 (Heads for pressure vessels); they agree to rounding. The depth given here is without the straight flange, where the annex adds it."
         }
       ],
       "related": [
@@ -78755,7 +78755,7 @@
         "mechanical/V-2102"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
         "cases": 9,
@@ -78785,8 +78785,21 @@
       "group": "vessel-basics",
       "slug": "v-1011-vessel-head-volume",
       "guidance": "Use this for the capacity of one head, the plate area to line, clad or paint, or the depth a torispherical head adds to the vessel. Give inside dimensions. For a standard 2:1 ellipsoidal head the depth is a quarter of the diameter; for a torispherical head give the crown and knuckle radii and the depth follows.",
-      "updated": "2026-12-17T01:51:38+00:00",
+      "updated": "2026-12-17T21:50:24+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-17",
+          "kind": "verification",
+          "summary": "Area and volume of hemispherical and 2:1 ellipsoidal heads were checked against annex A of GB/T 25198-2023 and agree. Results are unchanged.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 251,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/251"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-16",
@@ -82623,7 +82636,7 @@
       "group": "vessel-basics",
       "slug": "v-1115-gb-clad-plate-allowable",
       "guidance": "Use this when a GB/T 150 vessel is made of clad plate and the cladding is to be counted in the strength: it gives the allowable stress to use with the total thickness of base and cladding.",
-      "updated": "2026-12-17T21:22:17+00:00",
+      "updated": "2026-12-17T21:29:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -107106,6 +107119,198 @@
       "featured_case": "V-8008-V1"
     },
     {
+      "id": "mechanical/V-8111",
+      "name": "Minimum and nominal tubesheet thickness (GB/T 151)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Gives the minimum tubesheet thickness of GB/T 151-2026 clause 8.4.2 from the tube diameter, the kind of tube joint and the service, and the smallest nominal thickness of clause 8.4.3.1 once the calculated thickness, corrosion allowances and groove depths are added.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "tube_outside_diameter",
+          "description": "Tube outside diameter d.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "tube_joint",
+          "description": "Tube-to-tubesheet joint: expanded, or welded.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "expanded",
+            "welded"
+          ]
+        },
+        {
+          "name": "service",
+          "description": "Medium (expanded joints): explosive or of extreme or high toxicity, or other.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "explosive_or_highly_toxic",
+            "other"
+          ]
+        },
+        {
+          "name": "calculated_thickness",
+          "description": "Calculated tubesheet thickness from the tubesheet design, if known.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "shell_side_allowance",
+          "description": "Larger of the shell-side corrosion allowance and the groove depth on the shell side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "C_s"
+        },
+        {
+          "name": "tube_side_allowance",
+          "description": "Larger of the tube-side corrosion allowance and the depth of the pass partition groove.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "C_t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_thickness",
+          "description": "Minimum tubesheet thickness without corrosion allowance.",
+          "unit": "mm",
+          "symbol": "δ_min",
+          "symbol_latex": "\\delta_{min}"
+        },
+        {
+          "name": "nominal_thickness",
+          "description": "Smallest nominal thickness before rounding up.",
+          "unit": "mm",
+          "symbol": "δ_n",
+          "symbol_latex": "\\delta_n"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "thickness_ratio",
+          "description": "Minimum thickness over tube diameter.",
+          "unit": "1",
+          "symbol": "δ_min/d",
+          "symbol_latex": "\\delta_{min}/d"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "δ_min = d (expanded, explosive or highly toxic media); 0.75·d (d ≤ 25 mm), 0.70·d (25 < d < 50 mm), 0.65·d (d ≥ 50 mm) (expanded, other media)",
+          "latex": "\\delta_{min} = d\\ \\text{(expanded, explosive or highly toxic media)};\\quad 0.75d\\ (d \\le 25),\\ 0.70d\\ (25 < d < 50),\\ 0.65d\\ (d \\ge 50\\ \\mathrm{mm})\\ \\text{(expanded, other media)}"
+        },
+        {
+          "text": "δ_min = 12 mm (welded)",
+          "latex": "\\delta_{min} = 12\\ \\mathrm{mm}\\ \\text{(welded)}"
+        },
+        {
+          "text": "δ_n ≥ max(δ, δ_min) + C_s + C_t",
+          "latex": "\\delta_n \\ge \\max(\\delta,\\ \\delta_{min}) + C_s + C_t"
+        }
+      ],
+      "assumptions": [
+        "Allowances left out are taken as zero.",
+        "Without a calculated thickness the nominal thickness is built on the minimum alone."
+      ],
+      "limitations": [
+        "The strength calculation of the tubesheet is not done here.",
+        "The minimum cladding thickness of clause 8.4.2.3 and the special cases of annexes P and Q are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 151-2026 Heat exchangers, clauses 8.4.2 (minimum tubesheet thickness) and 8.4.3 (nominal and effective tubesheet thickness)",
+          "license_status": "method_cited",
+          "note": "Read on 2026-12-17 in the 2026 edition and restated here in our own words. 8.4.2.1, tubes expanded into the tubesheet, minimum thickness without corrosion allowance: not less than the tube outside diameter d for explosive media and media of extreme or high toxicity; otherwise 0.75·d for d up to 25 mm, 0.70·d for d between 25 and 50 mm and 0.65·d for d of 50 mm and above. 8.4.2.2, tubes welded to the tubesheet: as design and fabrication need, and not less than 12 mm. 8.4.2.3, clad tubesheets: cladding at least 3 mm when the tubes are welded to it and preferably at least 10 mm when the tubes are only strength-expanded. 8.4.3.1: the nominal thickness is not less than the sum of the larger of the calculated and the minimum thickness, the larger of the shell-side corrosion allowance and the depth of grooves on that side, and the larger of the tube-side corrosion allowance and the depth of the pass partition groove. Annexes P and Q, which set other minimums for tubesheets meeting special requirements, were not read. TEMA RCB-7 was not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-8315",
+        "mechanical/V-8112",
+        "mechanical/V-8314"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-8111.yaml"
+      },
+      "name_zh": "管板最小厚度与名义厚度（GB/T 151-2026 8.4.2、8.4.3）",
+      "keywords": [
+        "tubesheet minimum thickness",
+        "tube sheet thickness",
+        "expanded tube joint",
+        "tubesheet nominal thickness",
+        "pass partition groove",
+        "GB/T 151 8.4.2",
+        "管板最小厚度",
+        "管板名义厚度",
+        "胀接",
+        "管板厚度"
+      ],
+      "group": "exchanger-mechanical",
+      "slug": "v-8111-gb-tubesheet-minimum-thickness",
+      "guidance": "Use this before or after the tubesheet strength calculation of a GB/T 151 exchanger: it gives the minimum tubesheet thickness for the tube diameter and the kind of tube joint, and the smallest nominal thickness once corrosion allowances and groove depths are added.",
+      "updated": "2026-12-17T21:50:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 251,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/251"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-8111-V1"
+    },
+    {
       "id": "mechanical/V-8112",
       "name": "Tube count and bundle diameter of a shell-and-tube exchanger",
       "version": "1.0.0",
@@ -107510,7 +107715,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8306-gb-pass-partition-thickness",
       "guidance": "Use this to size the pass partition plate of an exchanger channel for the pressure difference between tube passes, with the dimension factor B read from table 8-2 of GB/T 151 for the edge conditions.",
-      "updated": "2026-12-17T21:22:17+00:00",
+      "updated": "2026-12-17T21:29:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -108980,6 +109185,277 @@
       "featured_case": "V-8314-V1"
     },
     {
+      "id": "mechanical/V-8315",
+      "name": "Tube joint pull-out load of U-tube exchangers (GB/T 151)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Gives the axial stress in the tubes of a U-tube exchanger for shell-side pressure, tube-side pressure and both, the pull-out load on the tube-to-tubesheet joint and the allowable pull-out load for the kind of joint, by GB/T 151-2026 clauses 8.4.4.3 and 8.4.7.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shell_pressure",
+          "description": "Shell-side design pressure p_s.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_s",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_s"
+        },
+        {
+          "name": "tube_pressure",
+          "description": "Tube-side design pressure p_t.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_t"
+        },
+        {
+          "name": "tube_outside_diameter",
+          "description": "Tube outside diameter d.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "tube_wall_thickness",
+          "description": "Tube wall thickness δ_t.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_t"
+        },
+        {
+          "name": "tube_joint",
+          "description": "Kind of tube-to-tubesheet joint.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "expanded_ungrooved",
+            "expanded_single_groove_or_flared",
+            "expanded_multi_groove",
+            "expanded_grooved_nonferrous",
+            "strength_welded",
+            "strength_welded_pullout_tested"
+          ]
+        },
+        {
+          "name": "joint_length",
+          "description": "Expanded length or weld leg l of the joint (welded and ungrooved expanded joints).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "tubesheet_allowable_stress",
+          "description": "Allowable stress of the tubesheet, or of its cladding, at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_r^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_r^t"
+        },
+        {
+          "name": "tube_allowable_stress",
+          "description": "Allowable stress of the tube at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_t^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_t^t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "governing_stress",
+          "description": "Largest absolute tube axial stress of the three cases.",
+          "unit": "MPa",
+          "symbol": "|σ_t|",
+          "symbol_latex": "|\\sigma_t|"
+        },
+        {
+          "name": "pullout_load",
+          "description": "Pull-out load on the joint.",
+          "unit": "MPa",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "allowable_pullout_load",
+          "description": "Allowable pull-out load.",
+          "unit": "MPa",
+          "symbol": "[q]",
+          "symbol_latex": "[q]"
+        },
+        {
+          "name": "pullout_utilisation",
+          "description": "Joint load over the allowable pull-out load.",
+          "unit": "1",
+          "symbol": "q/[q]",
+          "symbol_latex": "q/[q]"
+        },
+        {
+          "name": "stress_shell_pressure_only",
+          "description": "Tube stress, shell-side pressure alone.",
+          "unit": "MPa",
+          "symbol": "σ_t,s",
+          "symbol_latex": "\\sigma_{t,s}"
+        },
+        {
+          "name": "stress_tube_pressure_only",
+          "description": "Tube stress, tube-side pressure alone.",
+          "unit": "MPa",
+          "symbol": "σ_t,t",
+          "symbol_latex": "\\sigma_{t,t}"
+        },
+        {
+          "name": "stress_both_pressures",
+          "description": "Tube stress, both pressures.",
+          "unit": "MPa",
+          "symbol": "σ_t,st",
+          "symbol_latex": "\\sigma_{t,st}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "tube_metal_area",
+          "description": "Metal cross-section of one tube.",
+          "unit": "mm**2",
+          "symbol": "a",
+          "symbol_latex": "a"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "a = π·δ_t·(d − δ_t)",
+          "latex": "a = \\pi\\,\\delta_t\\,(d - \\delta_t)"
+        },
+        {
+          "text": "σ_t = −(p_s − p_t)·π·d²/(4a) − p_t, for p_t = 0, for p_s = 0 and for both",
+          "latex": "\\sigma_t = -(p_s - p_t)\\dfrac{\\pi d^2}{4a} - p_t\\quad (p_t = 0;\\ p_s = 0;\\ \\text{both})"
+        },
+        {
+          "text": "q = |σ_t|·a/(π·d·l) ≤ [q] (welded and ungrooved expanded joints); |σ_t| ≤ [q] (grooved expanded joints)",
+          "latex": "q = \\dfrac{|\\sigma_t|\\,a}{\\pi d\\,l} \\le [q]\\ \\text{(welded, ungrooved expanded)};\\quad |\\sigma_t| \\le [q]\\ \\text{(grooved expanded)}"
+        },
+        {
+          "text": "[q] = 0.5, 0.6 or 0.7 times min([σ]r, [σ]t) by kind of joint; 2 MPa for ungrooved expansion",
+          "latex": "[q] = (0.5,\\ 0.6\\ \\text{or}\\ 0.7)\\cdot\\min([\\sigma]_r^t,\\ [\\sigma]_t^t)\\ \\text{by kind of joint};\\quad 2\\ \\mathrm{MPa}\\ \\text{(ungrooved expansion)}"
+        }
+      ],
+      "assumptions": [
+        "U-tube exchanger: the tubes carry only the pressure load on their own ends.",
+        "Tension is positive; the largest absolute value of the three cases is checked."
+      ],
+      "limitations": [
+        "Floating-head, stuffing-box and fixed-tubesheet exchangers use other tube stress formulas and are not covered.",
+        "Duplex steel tubes expanded into non-duplex tubesheets and internal-bore welded joints are not covered.",
+        "Expansion length and groove details of the joint are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 151-2026 Heat exchangers, clause 8.4.4.3 e) and f) (tube axial stress and pull-out load of U-tube exchangers), formulas (8-20) to (8-22), and clause 8.4.7 (allowable pull-out load), tables 8-12 and 8-13",
+          "license_status": "method_cited",
+          "note": "Read on 2026-12-17 in the 2026 edition and restated here in our own words. Metal area of one tube a = π·δ_t·(d − δ_t) (8-21). Tube axial stress of a U-tube exchanger σ_t = −(p_s − p_t)·π·d²/(4a) − p_t (8-20), for three cases: shell-side design pressure alone, tube-side design pressure alone, and both together; |σ_t| is within the allowable stress of the tube. Pull-out load of a welded or ungrooved expanded joint q = σ_t·a/(π·d·l) (8-22), |q| within [q]; for grooved strength-expanded joints the tube stress itself is compared with [q]. Allowable pull-out load (8.4.7): strength expansion of steel tubes, 0.5 times the smaller of the allowable stresses of tubesheet (or its cladding) and tube at design temperature with one groove or a flared tube end and 0.6 times with two or more grooves; grooved non-ferrous tubes 0.5 times; ungrooved expansion 2 MPa; strength welds 0.6 times, or 0.7 times when verified by a pull-out test. The expansion table does not cover duplex steel tubes in non-duplex tubesheets. Substituting (8-21) into (8-20) shows that tube-side pressure alone stresses the tube by p_t times its bore area over its metal area; the unit tests check this. The joint length l is defined in clauses 7.6.1 and 7.6.2 (expanded length, or weld leg), which were not read in detail, so l is an input. Internal-bore welded joints, and the tube stresses of floating-head and fixed-tubesheet exchangers (other formulas of clause 8.4), are not covered. TEMA RCB-7 was not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-8111",
+        "mechanical/V-8007",
+        "mechanical/V-8312"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-8315.yaml"
+      },
+      "name_zh": "U 形管换热管拉脱力校核（GB/T 151-2026 8.4.4.3、8.4.7）",
+      "keywords": [
+        "tube pull-out",
+        "tubesheet joint load",
+        "strength weld",
+        "U-tube exchanger",
+        "expanded joint strength",
+        "allowable pull-out load",
+        "GB/T 151 8.4.7",
+        "拉脱力",
+        "许用拉脱力",
+        "换热管拉脱",
+        "胀接",
+        "强度焊",
+        "U 形管"
+      ],
+      "group": "exchanger-mechanical",
+      "slug": "v-8315-gb-tube-pullout-load",
+      "guidance": "Use this for a U-tube exchanger to check the tube-to-tubesheet joint: it gives the axial stress in the tubes from shell-side and tube-side pressure, the pull-out load on the joint and the allowable pull-out load for an expanded or welded joint.",
+      "updated": "2026-12-17T21:50:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 251,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/251"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-8315-V1"
+    },
+    {
       "id": "mechanical/V-8316",
       "name": "Mean metal temperatures of shell and tubes",
       "version": "1.0.0",
@@ -109479,7 +109955,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8317-gb-longitudinal-baffle-thickness",
       "guidance": "Use this for the longitudinal baffle of a two-pass shell: it gives the minimum thickness by the way the baffle is sealed to the shell and the thickness needed for the pressure difference between the two shell passes.",
-      "updated": "2026-12-17T21:22:17+00:00",
+      "updated": "2026-12-17T21:29:28+00:00",
       "changes": [
         {
           "version": "1.0.0",

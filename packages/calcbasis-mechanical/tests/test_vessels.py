@@ -4159,3 +4159,53 @@ def test_vessels_batch_46_independent_checks():
     assert 137.0 < r["allowable_stress"] < 189.0
     assert r["allowable_stress"] * r["total_thickness"] == pytest.approx(189.0 * 20.0 + 137.0 * 3.0)
     assert r["equivalent_base_thickness"] * 189.0 == pytest.approx(189.0 * 20.0 + 137.0 * 3.0)
+
+
+def test_vessels_batch_47_independent_checks():
+    from calcbasis_mechanical.vessels.v8111_gb_tubesheet_minimum_thickness import expanded_factor
+    from calcbasis_mechanical.vessels.v8315_gb_tube_pullout_load import (
+        allowable_pullout,
+        tube_metal_area,
+        tube_stress,
+    )
+
+    # V-8111: the three diameter ranges and the hazardous-service rule
+    assert [expanded_factor(d, "other") for d in (19.0, 25.0, 25.01, 49.99, 50.0, 57.0)] == [
+        0.75,
+        0.75,
+        0.70,
+        0.70,
+        0.65,
+        0.65,
+    ]
+    assert expanded_factor(57.0, "explosive_or_highly_toxic") == 1.0
+    r = _run(
+        "V-8111",
+        tube_outside_diameter="25 mm",
+        tube_joint="expanded",
+        service="other",
+        calculated_thickness="48 mm",
+        shell_side_allowance="3 mm",
+        tube_side_allowance="6 mm",
+    )
+    assert r["minimum_thickness"] == pytest.approx(18.75) and r["nominal_thickness"] == pytest.approx(57.0)
+
+    # V-8315: the metal area is the ring between outside and bore; tube pressure alone loads the tube by
+    # p_t times bore area over metal area, shell pressure alone by p_s times the full end area
+    d, wall = 25.0, 2.5
+    area = tube_metal_area(d, wall)
+    bore = math.pi * (d - 2.0 * wall) ** 2 / 4.0
+    assert area == pytest.approx(math.pi * d**2 / 4.0 - bore)
+    assert tube_stress(0.0, 1.6, d, area) == pytest.approx(1.6 * bore / area)
+    assert tube_stress(2.5, 0.0, d, area) == pytest.approx(-2.5 * (math.pi * d**2 / 4.0) / area)
+    # the combined case is the sum of the two single cases
+    assert tube_stress(2.5, 1.6, d, area) == pytest.approx(
+        tube_stress(2.5, 0.0, d, area) + tube_stress(0.0, 1.6, d, area)
+    )
+    # equal pressures leave a hydrostatic compression equal to the pressure
+    assert tube_stress(3.0, 3.0, d, area) == pytest.approx(-3.0)
+    assert allowable_pullout("expanded_ungrooved", 147.0, 131.0) == 2.0
+    assert allowable_pullout("expanded_single_groove_or_flared", 147.0, 131.0) == pytest.approx(65.5)
+    assert allowable_pullout("expanded_multi_groove", 120.0, 131.0) == pytest.approx(72.0)
+    assert allowable_pullout("strength_welded", 147.0, 131.0) == pytest.approx(78.6)
+    assert allowable_pullout("strength_welded_pullout_tested", 147.0, 131.0) == pytest.approx(91.7)

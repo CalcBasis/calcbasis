@@ -17,7 +17,10 @@ GEOMETRY = Source(
     "meridian; the closed forms are standard results. On 2026-12-16 the volumes, areas and depths were "
     "compared with the open-source fluids library (C. Bell, MIT licence), functions "
     "V_vertical_ellipsoidal, V_vertical_torispherical, SA_ellipsoidal_head, SA_torispheroidal and "
-    "a_torispherical; they agree to rounding.",
+    "a_torispherical; they agree to rounding. On 2026-12-17 the inside area and volume of hemispherical "
+    "and 2:1 ellipsoidal heads with a straight flange were also compared with formulas (A.1), (A.2), (A.8) "
+    "and (A.9) of annex A of GB/T 25198-2023 (Heads for pressure vessels); they agree to rounding. The "
+    "depth given here is without the straight flange, where the annex adds it.",
     url="https://github.com/CalebBell/fluids",
 )
 
@@ -219,7 +222,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Vessel head volume, surface area and depth",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Inside volume, inside surface area and depth of a vessel head: hemispherical, ellipsoidal of any "
             "depth, torispherical from its crown and knuckle radii, conical (to the apex or truncated) or flat, "
