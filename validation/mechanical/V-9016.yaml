@@ -1,0 +1,200 @@
+calculation: mechanical/V-9016
+cases:
+  - id: V-9016-V1
+    title: Vertical plate, documented example of the ht library
+    kind: published
+    source: >-
+      Documentation of the open-source ht library, Nu_vertical_plate_Churchill(Pr = 0.69, Gr = 2.63e9) =
+      147.16185. The inputs are chosen to give these numbers: nu = 2e-5 m2/s, Pr = 1000 x 2e-5/0.0289855 =
+      0.69, L = 1 m, 50 K and beta = 0.00214548 1/K give Gr = 9.80665 x 0.00214548 x 50 x 1/(2e-5)^2 = 2.63e9.
+      h = 147.16185 x 0.0289855/1 = 4.26556 W/(m2 K).
+    inputs:
+      geometry: vertical_plate
+      characteristic_length: {value: 1000, unit: mm}
+      surface_temperature: {value: 70, unit: degC}
+      fluid_temperature: {value: 20, unit: degC}
+      density: {value: 1.0, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.02, unit: mPa*s}
+      specific_heat: {value: 1000, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.028985507246376815, unit: W/(m*K)}
+      expansion_coefficient: {value: 0.002145482912105561, unit: 1/K}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 4.265561, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        heat_flux: {value: 213.278, unit: W/m**2, rel_tol: 1.0e-6}
+        nusselt_number: {value: 147.1619, unit: "1", rel_tol: 1.0e-6}
+        rayleigh_number: {value: 1.8147e+09, unit: "1", rel_tol: 1.0e-6}
+        grashof_number: {value: 2.63e+09, unit: "1", rel_tol: 1.0e-6}
+        prandtl_number: {value: 0.69, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9016-V2
+    title: Horizontal cylinder, documented example of the ht library
+    kind: published
+    source: >-
+      Documentation of the open-source ht library, Nu_horizontal_cylinder_Churchill_Chu(Pr = 0.69, Gr =
+      2.63e9) = 139.13494, with the same contrived inputs as case V1 and the diameter of 1 m as length. h =
+      4.03290 W/(m2 K).
+    inputs:
+      geometry: horizontal_cylinder
+      characteristic_length: {value: 1000, unit: mm}
+      surface_temperature: {value: 70, unit: degC}
+      fluid_temperature: {value: 20, unit: degC}
+      density: {value: 1.0, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.02, unit: mPa*s}
+      specific_heat: {value: 1000, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.028985507246376815, unit: W/(m*K)}
+      expansion_coefficient: {value: 0.002145482912105561, unit: 1/K}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 4.032897, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        heat_flux: {value: 201.6448, unit: W/m**2, rel_tol: 1.0e-6}
+        nusselt_number: {value: 139.1349, unit: "1", rel_tol: 1.0e-6}
+        rayleigh_number: {value: 1.8147e+09, unit: "1", rel_tol: 1.0e-6}
+        grashof_number: {value: 2.63e+09, unit: "1", rel_tol: 1.0e-6}
+        prandtl_number: {value: 0.69, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9016-V3
+    title: Sphere, documented example of the ht library
+    kind: published
+    source: >-
+      Documentation of the open-source ht library, Nu_sphere_Churchill(Pr = 0.7, Gr = 1e7) = 25.670869. Inputs
+      chosen to give these numbers: nu = 2e-5 m2/s, k = 0.0285714 W/(m K), diameter 0.1 m, 100 K and beta =
+      0.00407886 1/K. h = 25.670869 x 0.0285714/0.1 = 7.33453 W/(m2 K).
+    inputs:
+      geometry: sphere
+      characteristic_length: {value: 100, unit: mm}
+      surface_temperature: {value: 120, unit: degC}
+      fluid_temperature: {value: 20, unit: degC}
+      density: {value: 1.0, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.02, unit: mPa*s}
+      specific_heat: {value: 1000, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.028571428571428574, unit: W/(m*K)}
+      expansion_coefficient: {value: 0.004078864851911713, unit: 1/K}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 7.334534, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        heat_flux: {value: 733.4534, unit: W/m**2, rel_tol: 1.0e-6}
+        nusselt_number: {value: 25.67087, unit: "1", rel_tol: 1.0e-6}
+        rayleigh_number: {value: 7000000, unit: "1", rel_tol: 1.0e-6}
+        grashof_number: {value: 1e+07, unit: "1", rel_tol: 1.0e-6}
+        prandtl_number: {value: 0.7, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9016-V4
+    title: Hot square plate of 1 m facing up in air
+    kind: hand_calculation
+    source: >-
+      Plate 1 m x 1 m at 60 degC in air of 20 degC; L = area/perimeter = 0.25 m. Air at the film temperature
+      40 degC, rho = 1.127 kg/m3, mu = 1.907e-5 Pa s, c_p = 1007 J/(kg K), k = 0.02662 W/(m K), beta =
+      1/313.15 K. nu = 1.69210e-5 m2/s, Pr = 0.721393, Gr = 9.80665 x 0.00319336 x 40 x 0.25^3/nu^2 =
+      6.83588e7, Ra = 4.93136e7, above 1e7, so Nu = 0.15 x Ra^(1/3) = 55.0064 and h = 55.0064 x 0.02662/0.25 =
+      5.85709 W/(m2 K); flux 234.283 W/m2.
+    inputs:
+      geometry: horizontal_plate_up
+      characteristic_length: {value: 250, unit: mm}
+      surface_temperature: {value: 60, unit: degC}
+      fluid_temperature: {value: 20, unit: degC}
+      density: {value: 1.127, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.01907, unit: mPa*s}
+      specific_heat: {value: 1007, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.02662, unit: W/(m*K)}
+      expansion_coefficient: {value: 0.003193358, unit: 1/K}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 5.857086, unit: W/(m**2*K), rel_tol: 2.0e-6}
+        heat_flux: {value: 234.2834, unit: W/m**2, rel_tol: 2.0e-6}
+        nusselt_number: {value: 55.00644, unit: "1", rel_tol: 2.0e-6}
+        rayleigh_number: {value: 4.931362e+07, unit: "1", rel_tol: 2.0e-6}
+        grashof_number: {value: 6.835885e+07, unit: "1", rel_tol: 2.0e-6}
+        prandtl_number: {value: 0.7213933, unit: "1", rel_tol: 2.0e-6}
+  - id: V-9016-B1
+    title: The same hot plate facing down
+    kind: boundary
+    source: >-
+      The warm layer is trapped under the plate: Nu = 0.27 x Ra^(1/4) = 0.27 x 83.7996 = 22.6259 with Ra =
+      4.93136e7 as in case V4, h = 2.40920 W/(m2 K), with the trapped-layer warning.
+    inputs:
+      geometry: horizontal_plate_down
+      characteristic_length: {value: 250, unit: mm}
+      surface_temperature: {value: 60, unit: degC}
+      fluid_temperature: {value: 20, unit: degC}
+      density: {value: 1.127, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.01907, unit: mPa*s}
+      specific_heat: {value: 1007, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.02662, unit: W/(m*K)}
+      expansion_coefficient: {value: 0.003193358, unit: 1/K}
+    expect:
+      warnings: [trapped_layer]
+      results:
+        heat_transfer_coefficient: {value: 2.409204, unit: W/(m**2*K), rel_tol: 2.0e-6}
+        heat_flux: {value: 96.36815, unit: W/m**2, rel_tol: 2.0e-6}
+        nusselt_number: {value: 22.62588, unit: "1", rel_tol: 2.0e-6}
+        rayleigh_number: {value: 4.931362e+07, unit: "1", rel_tol: 2.0e-6}
+        grashof_number: {value: 6.835885e+07, unit: "1", rel_tol: 2.0e-6}
+        prandtl_number: {value: 0.7213933, unit: "1", rel_tol: 2.0e-6}
+  - id: V-9016-B2
+    title: Cold plate facing down behaves like a hot plate facing up
+    kind: boundary
+    source: >-
+      Surface at 20 degC under air of 60 degC with the same film properties: the cooled layer falls away
+      freely, so the result equals case V4, 5.85709 W/(m2 K), without warning.
+    inputs:
+      geometry: horizontal_plate_down
+      characteristic_length: {value: 250, unit: mm}
+      surface_temperature: {value: 20, unit: degC}
+      fluid_temperature: {value: 60, unit: degC}
+      density: {value: 1.127, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.01907, unit: mPa*s}
+      specific_heat: {value: 1007, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.02662, unit: W/(m*K)}
+      expansion_coefficient: {value: 0.003193358, unit: 1/K}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 5.857086, unit: W/(m**2*K), rel_tol: 2.0e-6}
+        heat_flux: {value: 234.2834, unit: W/m**2, rel_tol: 2.0e-6}
+        nusselt_number: {value: 55.00644, unit: "1", rel_tol: 2.0e-6}
+        rayleigh_number: {value: 4.931362e+07, unit: "1", rel_tol: 2.0e-6}
+        grashof_number: {value: 6.835885e+07, unit: "1", rel_tol: 2.0e-6}
+        prandtl_number: {value: 0.7213933, unit: "1", rel_tol: 2.0e-6}
+  - id: V-9016-B3
+    title: Very large horizontal cylinder, Rayleigh number above the range
+    kind: boundary
+    source: >-
+      A cylinder of 30 m diameter with the air properties of case V4 gives Ra = 8.52e13, above 1e12: the
+      Churchill-Chu value (h about 4.11 W/(m2 K)) is returned as an extrapolation with a warning.
+    inputs:
+      geometry: horizontal_cylinder
+      characteristic_length: {value: 30000, unit: mm}
+      surface_temperature: {value: 60, unit: degC}
+      fluid_temperature: {value: 20, unit: degC}
+      density: {value: 1.127, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.01907, unit: mPa*s}
+      specific_heat: {value: 1007, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.02662, unit: W/(m*K)}
+      expansion_coefficient: {value: 0.003193358, unit: 1/K}
+    expect:
+      warnings: [rayleigh_outside_range]
+      results:
+        heat_transfer_coefficient: {value: 4.112555, unit: W/(m**2*K), rel_tol: 2.0e-6}
+        heat_flux: {value: 164.5022, unit: W/m**2, rel_tol: 2.0e-6}
+        nusselt_number: {value: 4634.735, unit: "1", rel_tol: 2.0e-6}
+        rayleigh_number: {value: 8.521393e+13, unit: "1", rel_tol: 2.0e-6}
+        grashof_number: {value: 1.181241e+14, unit: "1", rel_tol: 2.0e-6}
+        prandtl_number: {value: 0.7213933, unit: "1", rel_tol: 2.0e-6}
+  - id: V-9016-R1
+    title: Surface and fluid at the same temperature
+    kind: reject
+    source: >-
+      Without a temperature difference there is no natural convection.
+    inputs:
+      geometry: vertical_plate
+      characteristic_length: {value: 1000, unit: mm}
+      surface_temperature: {value: 20, unit: degC}
+      fluid_temperature: {value: 20, unit: degC}
+      density: {value: 1.127, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.01907, unit: mPa*s}
+      specific_heat: {value: 1007, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.02662, unit: W/(m*K)}
+      expansion_coefficient: {value: 0.003193358, unit: 1/K}
+    expect_error: out_of_scope

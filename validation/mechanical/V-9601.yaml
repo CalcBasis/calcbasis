@@ -1,0 +1,160 @@
+calculation: mechanical/V-9601
+cases:
+  - id: V-9601-V1
+    title: Water in the annulus of four hairpins, Kern's equivalent diameter
+    kind: hand_calculation
+    source: >-
+      Inner pipe 42.2 mm outside, outer pipe 62.7 mm bore: A_a = pi/4 x (0.0627^2 - 0.0422^2) = 1.68896e-3 m2,
+      G = 1.2/A_a = 710.497 kg/(m2 s), v = 0.714067 m/s. D_e = (0.0627^2 - 0.0422^2)/0.0422 = 50.9585 mm, D_h
+      = 20.5 mm. Re = 710.497 x 0.0509585/0.0008 = 45 257, Pr = 5.43740. Gnielinski with f = (0.79 ln Re -
+      1.64)^-2 gives Nu = 271.523 (checked with turbulent_Gnielinski of the ht library), times 1 +
+      (0.0509585/6)^(2/3) = 282.826, h_o = 282.826 x 0.615/0.0509585 = 3413.32 W/(m2 K). Friction: Re_h = 18
+      206, Churchill f = 0.0310187 (fluids library), head 995 x 0.714067^2/2 = 253.671 Pa, path 2 x 6 x 4 = 48
+      m: 0.0310187 x 48/0.0205 x 253.671 = 18.4239 kPa; returns 4 x 253.671 Pa = 1.01468 kPa; total 19.4386
+      kPa. Surface pi x 0.0422 x 48 = 6.36361 m2.
+    inputs:
+      mass_flow: {value: 1.2, unit: kg/s}
+      inner_pipe_outside_diameter: {value: 42.2, unit: mm}
+      outer_pipe_inside_diameter: {value: 62.7, unit: mm}
+      leg_length: {value: 6, unit: m}
+      hairpins: 4
+      density: {value: 995, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.8, unit: mPa*s}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.615, unit: W/(m*K)}
+      roughness: {value: 0.046, unit: mm}
+      return_loss_coefficient: 1
+      heat_transfer_diameter: heated_perimeter
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 3413.323, unit: W/(m**2*K), rel_tol: 2.0e-6}
+        pressure_drop: {value: 19.43863, unit: kPa, rel_tol: 2.0e-6}
+        friction_pressure_drop: {value: 18.42394, unit: kPa, rel_tol: 2.0e-6}
+        return_pressure_drop: {value: 1.014684, unit: kPa, rel_tol: 2.0e-6}
+        velocity: {value: 0.714067, unit: m/s, rel_tol: 2.0e-6}
+        reynolds_number: {value: 45257.33, unit: "1", rel_tol: 2.0e-6}
+        nusselt_number: {value: 282.8259, unit: "1", rel_tol: 2.0e-6}
+        surface_area: {value: 6.36361, unit: m**2, rel_tol: 2.0e-6}
+        reynolds_hydraulic: {value: 18206.48, unit: "1", rel_tol: 2.0e-6}
+        prandtl_number: {value: 5.437398, unit: "1", rel_tol: 2.0e-6}
+        heat_transfer_diameter_value: {value: 50.95853, unit: mm, rel_tol: 2.0e-6}
+        hydraulic_diameter: {value: 20.5, unit: mm, rel_tol: 2.0e-6}
+        flow_area: {value: 1688.959, unit: mm**2, rel_tol: 2.0e-6}
+        friction_factor: {value: 0.03101875, unit: "1", rel_tol: 2.0e-6}
+  - id: V-9601-V2
+    title: Same hairpins in two parallel banks, hydraulic diameter
+    kind: hand_calculation
+    source: >-
+      Half the flow in each bank, two hairpins in series: G = 355.248 kg/(m2 s), Re = Re_h = 9103.24 on 20.5
+      mm. Gnielinski with the entry factor gives Nu = 67.7112 and h_o = 67.7112 x 0.615/0.0205 = 2031.33 W/(m2
+      K), flagged as transitional. f = 0.0352894, head 63.4178 Pa, path 24 m: friction 2.62007 kPa, returns 2
+      x 63.4178 Pa = 0.126836 kPa, total 2.74690 kPa.
+    inputs:
+      mass_flow: {value: 1.2, unit: kg/s}
+      inner_pipe_outside_diameter: {value: 42.2, unit: mm}
+      outer_pipe_inside_diameter: {value: 62.7, unit: mm}
+      leg_length: {value: 6, unit: m}
+      hairpins: 4
+      density: {value: 995, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.8, unit: mPa*s}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.615, unit: W/(m*K)}
+      roughness: {value: 0.046, unit: mm}
+      return_loss_coefficient: 1
+      heat_transfer_diameter: hydraulic
+      parallel_streams: 2
+    expect:
+      warnings: [transitional_flow]
+      results:
+        heat_transfer_coefficient: {value: 2031.335, unit: W/(m**2*K), rel_tol: 2.0e-6}
+        pressure_drop: {value: 2.746902, unit: kPa, rel_tol: 2.0e-6}
+        friction_pressure_drop: {value: 2.620067, unit: kPa, rel_tol: 2.0e-6}
+        return_pressure_drop: {value: 0.1268355, unit: kPa, rel_tol: 2.0e-6}
+        velocity: {value: 0.3570335, unit: m/s, rel_tol: 2.0e-6}
+        reynolds_number: {value: 9103.238, unit: "1", rel_tol: 2.0e-6}
+        nusselt_number: {value: 67.71116, unit: "1", rel_tol: 2.0e-6}
+        surface_area: {value: 6.36361, unit: m**2, rel_tol: 2.0e-6}
+        reynolds_hydraulic: {value: 9103.238, unit: "1", rel_tol: 2.0e-6}
+        prandtl_number: {value: 5.437398, unit: "1", rel_tol: 2.0e-6}
+        heat_transfer_diameter_value: {value: 20.5, unit: mm, rel_tol: 2.0e-6}
+        hydraulic_diameter: {value: 20.5, unit: mm, rel_tol: 2.0e-6}
+        flow_area: {value: 1688.959, unit: mm**2, rel_tol: 2.0e-6}
+        friction_factor: {value: 0.03528938, unit: "1", rel_tol: 2.0e-6}
+  - id: V-9601-B1
+    title: Viscous oil in laminar flow
+    kind: boundary
+    source: >-
+      Oil of 40 mPa s gives Re below 2300 on either diameter: Hausen's relation is used with the equivalent
+      diameter and the friction factor is 64/Re; both carry a warning because an annulus differs from a tube
+      in laminar flow.
+    inputs:
+      mass_flow: {value: 1.2, unit: kg/s}
+      inner_pipe_outside_diameter: {value: 42.2, unit: mm}
+      outer_pipe_inside_diameter: {value: 62.7, unit: mm}
+      leg_length: {value: 6, unit: m}
+      hairpins: 4
+      density: {value: 870, unit: kg/m**3}
+      dynamic_viscosity: {value: 40, unit: mPa*s}
+      specific_heat: {value: 2000, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.13, unit: W/(m*K)}
+      roughness: {value: 0.046, unit: mm}
+      return_loss_coefficient: 1
+      heat_transfer_diameter: hydraulic
+      wall_viscosity: {value: 60, unit: mPa*s}
+    expect:
+      warnings: [laminar_flow, laminar_friction]
+      results:
+        heat_transfer_coefficient: {value: 92.40984, unit: W/(m**2*K), rel_tol: 2.0e-6}
+        pressure_drop: {value: 133.2928, unit: kPa, rel_tol: 2.0e-6}
+        friction_pressure_drop: {value: 132.1323, unit: kPa, rel_tol: 2.0e-6}
+        return_pressure_drop: {value: 1.160472, unit: kPa, rel_tol: 2.0e-6}
+        velocity: {value: 0.8166628, unit: m/s, rel_tol: 2.0e-6}
+        reynolds_number: {value: 364.1295, unit: "1", rel_tol: 2.0e-6}
+        nusselt_number: {value: 14.57232, unit: "1", rel_tol: 2.0e-6}
+        surface_area: {value: 6.36361, unit: m**2, rel_tol: 2.0e-6}
+        reynolds_hydraulic: {value: 364.1295, unit: "1", rel_tol: 2.0e-6}
+        prandtl_number: {value: 615.3846, unit: "1", rel_tol: 2.0e-6}
+        heat_transfer_diameter_value: {value: 20.5, unit: mm, rel_tol: 2.0e-6}
+        hydraulic_diameter: {value: 20.5, unit: mm, rel_tol: 2.0e-6}
+        flow_area: {value: 1688.959, unit: mm**2, rel_tol: 2.0e-6}
+        friction_factor: {value: 0.1757616, unit: "1", rel_tol: 2.0e-6}
+  - id: V-9601-R1
+    title: Outer pipe smaller than the inner pipe
+    kind: reject
+    source: >-
+      The diameters are swapped.
+    inputs:
+      mass_flow: {value: 1.2, unit: kg/s}
+      inner_pipe_outside_diameter: {value: 62.7, unit: mm}
+      outer_pipe_inside_diameter: {value: 42.2, unit: mm}
+      leg_length: {value: 6, unit: m}
+      hairpins: 4
+      density: {value: 995, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.8, unit: mPa*s}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.615, unit: W/(m*K)}
+      roughness: {value: 0.046, unit: mm}
+      return_loss_coefficient: 1
+      heat_transfer_diameter: hydraulic
+    expect_error: invalid_value
+  - id: V-9601-R2
+    title: More parallel banks than hairpins
+    kind: reject
+    source: >-
+      Six parallel streams cannot be formed from four hairpins.
+    inputs:
+      mass_flow: {value: 1.2, unit: kg/s}
+      inner_pipe_outside_diameter: {value: 42.2, unit: mm}
+      outer_pipe_inside_diameter: {value: 62.7, unit: mm}
+      leg_length: {value: 6, unit: m}
+      hairpins: 4
+      density: {value: 995, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.8, unit: mPa*s}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.615, unit: W/(m*K)}
+      roughness: {value: 0.046, unit: mm}
+      return_loss_coefficient: 1
+      heat_transfer_diameter: hydraulic
+      parallel_streams: 6
+    expect_error: invalid_value

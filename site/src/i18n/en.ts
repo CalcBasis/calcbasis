@@ -5,7 +5,7 @@ export default {
     description:
       'CalcBasis is an open-source engineering calculation engine with an MCP server. Results carry units, validity checks and cited sources. Early development.',
   },
-  nav: { calculations: 'Calculations', search: 'Search calculations', searchShort: 'Search', checks: 'Checks', connect: 'Connect', errata: 'Errata', changelog: 'Changelog', notes: 'Notes', about: 'About', github: 'GitHub' },
+  nav: { calculations: 'Calculations', search: 'Search calculations', searchShort: 'Search', checks: 'Checks', connect: 'Connect', errata: 'Errata', changelog: 'Changelog', notes: 'Notes', about: 'About', github: 'GitHub', toTop: 'Back to top' },
   hero: {
     status: 'Status: early development · no release yet',
     title: 'Engineering calculations an AI agent can show its work for.',
@@ -50,14 +50,21 @@ export default {
     ],
   },
   scope: {
-    title: 'Starting with mechanical engineering and manufacturing',
+    title: 'What it covers',
     link: (n: number, name: string) => `${n} calculations: ${name}`,
     total: (n: number, name: string) => `All ${n} calculations →`,
+    /** Link under a card whose area is still being built. */
+    soFar: (n: number) => `${n} calculations so far →`,
     all: (n: number) => `Browse all ${n} calculations`,
+    inProgress: 'In progress',
+    /** A card with `inProgress` is an area still being built: it shows the tag and the number of calculations the catalog holds today. `planned` is listed, without links, until the catalog has a first group for the area. */
     items: [
-      { icon: 'bolt', title: 'Threaded fasteners', text: 'Thread geometry, torque–preload and bolt stress are implemented and run against verification cases. Not released yet.', group: 'bolted-joints' },
-      { icon: 'weld', title: 'Welds', text: 'Fillet and butt weld strength, weld groups and preheat are implemented and run against verification cases. Not released yet.', group: 'welds' },
-      { icon: 'pipe', title: 'Piping', text: 'Pipe data, flow and pressure drop, and pressure design, added one group at a time and run against verification cases. Not released yet.', idPrefix: 'P-' },
+      { icon: 'bolt', title: 'Threaded fasteners', text: 'Thread geometry, torque–preload, joint stiffness, bolt stress and fatigue, each run against verification cases.', group: 'bolted-joints' },
+      { icon: 'weld', title: 'Welds', text: 'Fillet and butt weld strength, weld groups, fatigue and preheat, each run against verification cases.', group: 'welds' },
+      { icon: 'pipe', title: 'Piping', text: 'Pipe data, pressure design, flow and pressure drop, surge, pipe stress, supports, insulation and pressure relief.', idPrefix: 'P-' },
+      { icon: 'vessel', title: 'Pressure vessels and heat exchangers', text: 'Shells, heads and covers under pressure, supports, and the thermal design of heat exchangers. New groups are added as they pass their verification cases.', idPrefix: 'V-', inProgress: true, planned: [] },
+      { icon: 'steel', title: 'Structural steel', text: 'Section properties and classification, columns and beams. Connections and further member checks follow.', idPrefix: 'G-', inProgress: true, planned: [] },
+      { icon: 'load', title: 'Loads', text: 'Wind, snow, seismic and imposed loads for buildings and equipment. The first calculations are being checked and are not in the catalog yet.', idPrefix: 'L-', inProgress: true, planned: ['Wind pressure and exposure', 'Snow loads', 'Seismic loads', 'Imposed loads', 'Return period and probability'] },
     ],
   },
   use: {

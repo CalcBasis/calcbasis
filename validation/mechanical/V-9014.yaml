@@ -1,0 +1,80 @@
+calculation: mechanical/V-9014
+cases:
+  - id: V-9014-V1
+    title: Condenser with desuperheating and subcooling
+    kind: hand_calculation
+    source: >-
+      Vapour enters at 150 degC, condenses at 100 degC and leaves subcooled at 40 degC; water 20 to 60 degC in
+      counterflow, 75 kW/K. Zones: desuperheating 300 kW (water 56 to 60), condensing 2400 kW (24 to 56),
+      subcooling 300 kW (20 to 24). Log mean differences (90 - 44)/ln(90/44) = 64.2799 K, (76 - 44)/ln(76/44)
+      = 58.5498 K, (76 - 20)/ln(76/20) = 41.9475 K. Surfaces 300 000/(150 x 64.2799) = 31.1139, 2 400 000/(900
+      x 58.5498) = 45.5453, 300 000/(400 x 41.9475) = 17.8795, total 94.5387 m2. Weighted difference
+      3000/(300/64.2799 + 2400/58.5498 + 300/41.9475) = 56.8078 K (a single log mean over the ends would give
+      46.54 K); U_m = 3 000 000/(94.5387 x 56.8078) = 558.604 W/(m2 K).
+    inputs:
+      zones:
+        - {duty: "300 kW", hot_inlet_temperature: "150 degC", hot_outlet_temperature: "100 degC", cold_inlet_temperature: "56 degC", cold_outlet_temperature: "60 degC", overall_coefficient: "150 W/(m**2*K)"}
+        - {duty: "2400 kW", hot_inlet_temperature: "100 degC", hot_outlet_temperature: "100 degC", cold_inlet_temperature: "24 degC", cold_outlet_temperature: "56 degC", overall_coefficient: "900 W/(m**2*K)"}
+        - {duty: "300 kW", hot_inlet_temperature: "100 degC", hot_outlet_temperature: "40 degC", cold_inlet_temperature: "20 degC", cold_outlet_temperature: "24 degC", overall_coefficient: "400 W/(m**2*K)"}
+    expect:
+      warnings: [zone_values]
+      results:
+        weighted_temperature_difference: {value: 56.80779, unit: K, rel_tol: 1.0e-6}
+        total_area: {value: 94.5387, unit: m**2, rel_tol: 1.0e-6}
+        total_duty: {value: 3000, unit: kW, rel_tol: 1.0e-6}
+        mean_overall_coefficient: {value: 558.6036, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        smallest_zone_difference: {value: 41.94753, unit: K, rel_tol: 1.0e-6}
+  - id: V-9014-V2
+    title: One zone is the plain log mean difference
+    kind: hand_calculation
+    source: >-
+      Only the condensing zone of case V1: 58.5498 K and 2 400 000/(900 x 58.5498) = 45.5453 m2.
+    inputs:
+      zones:
+        - {duty: "2400 kW", hot_inlet_temperature: "100 degC", hot_outlet_temperature: "100 degC", cold_inlet_temperature: "24 degC", cold_outlet_temperature: "56 degC", overall_coefficient: "900 W/(m**2*K)"}
+    expect:
+      no_warnings: true
+      results:
+        weighted_temperature_difference: {value: 58.54975, unit: K, rel_tol: 1.0e-6}
+        total_area: {value: 45.54531, unit: m**2, rel_tol: 1.0e-6}
+        total_duty: {value: 2400, unit: kW, rel_tol: 1.0e-6}
+        mean_overall_coefficient: {value: 900, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        smallest_zone_difference: {value: 58.54975, unit: K, rel_tol: 1.0e-6}
+  - id: V-9014-B1
+    title: Zone with equal differences at both ends
+    kind: boundary
+    source: >-
+      Hot 80 to 60 degC against cold 40 to 60 degC: both end differences are 20 K, the log mean is 20 K (limit
+      of the formula); 500 kW at 500 W/(m2 K) need 50 m2. Second zone 60 to 50 against 30 to 40: again 20 K,
+      250 kW, 25 m2.
+    inputs:
+      zones:
+        - {duty: "500 kW", hot_inlet_temperature: "80 degC", hot_outlet_temperature: "60 degC", cold_inlet_temperature: "40 degC", cold_outlet_temperature: "60 degC", overall_coefficient: "500 W/(m**2*K)"}
+        - {duty: "250 kW", hot_inlet_temperature: "60 degC", hot_outlet_temperature: "50 degC", cold_inlet_temperature: "30 degC", cold_outlet_temperature: "40 degC", overall_coefficient: "500 W/(m**2*K)"}
+    expect:
+      warnings: [zone_values]
+      results:
+        weighted_temperature_difference: {value: 20, unit: K, rel_tol: 1.0e-6}
+        total_area: {value: 75, unit: m**2, rel_tol: 1.0e-6}
+        total_duty: {value: 750, unit: kW, rel_tol: 1.0e-6}
+        mean_overall_coefficient: {value: 500, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        smallest_zone_difference: {value: 20, unit: K, rel_tol: 1.0e-6}
+  - id: V-9014-R1
+    title: Temperature cross inside a zone
+    kind: reject
+    source: >-
+      In the second zone the cold stream would leave at 105 degC against a hot stream entering at 100 degC.
+    inputs:
+      zones:
+        - {duty: "300 kW", hot_inlet_temperature: "150 degC", hot_outlet_temperature: "100 degC", cold_inlet_temperature: "56 degC", cold_outlet_temperature: "60 degC", overall_coefficient: "150 W/(m**2*K)"}
+        - {duty: "2400 kW", hot_inlet_temperature: "100 degC", hot_outlet_temperature: "100 degC", cold_inlet_temperature: "24 degC", cold_outlet_temperature: "105 degC", overall_coefficient: "900 W/(m**2*K)"}
+    expect_error: out_of_scope
+  - id: V-9014-R2
+    title: Hot stream entered backwards
+    kind: reject
+    source: >-
+      The hot stream cannot leave a zone warmer than it enters.
+    inputs:
+      zones:
+        - {duty: "300 kW", hot_inlet_temperature: "100 degC", hot_outlet_temperature: "150 degC", cold_inlet_temperature: "20 degC", cold_outlet_temperature: "60 degC", overall_coefficient: "150 W/(m**2*K)"}
+    expect_error: invalid_value

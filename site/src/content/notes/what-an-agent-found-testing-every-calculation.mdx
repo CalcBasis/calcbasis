@@ -1,0 +1,118 @@
+---
+title: What an AI agent found when it tested every calculation on our MCP server
+description: An AI agent ran all 345 calculations on our MCP server and filed 33 reports. Two were wrong formulas. Most were impossible inputs that were accepted without a word.
+pubDate: 2026-12-17T12:00:00Z
+calcs: [mechanical/P-503, mechanical/B-21, mechanical/B-600, mechanical/B-29, mechanical/B-706, mechanical/B-53, mechanical/P-110, mechanical/P-123]
+---
+import Bars from '../../components/notes/Bars.astro';
+import { noteRuns } from '../../lib/notes';
+
+export const r = noteRuns('what-an-agent-found-testing-every-calculation');
+export const TESTED = 345;
+export const KINDS = [
+  { label: 'Impossible input accepted', value: 13, group: 'b' },
+  { label: 'Text and behaviour disagree', value: 7 },
+  { label: 'Input ignored or assumed silently', value: 5, group: 'b' },
+  { label: 'Fails at a stated limit or at zero', value: 5 },
+  { label: 'Method', value: 3 },
+];
+export const REPORTS = KINDS.reduce((s, k) => s + k.value, 0);
+export const G = 9.80665;
+export const joukowsky = r.n('surge.wave_speed', 'm/s') * r.n('surge.velocity', 'm/s') / G;
+export const allievi = r.n('surge.allievi_surge_head', 'm');
+export const michaud = r.n('surge.michaud_surge_head', 'm');
+export const bearing = r.n('bearing.bearing_resistance', 'N') / 1000;
+export const bearingOld = bearing / r.n('bearing.hole_factor', '1');
+export const lugBolts = r.n('lug.bolts_after_increase', '1');
+export const pTriple = r.n('triple.saturation_pressure', 'kPa');
+export const eHot = r.n('modulus.elastic_modulus', 'GPa');
+
+On 16 December 2026, the day the CalcBasis MCP server opened, we pointed an AI agent at it with one instruction: test every calculation and report what is wrong. It ran all {TESTED} calculations that were on the server that day, bolts, welds and piping, and it filed {REPORTS} reports through the server's own `report_issue` tool. Every one is a [public issue](https://github.com/CalcBasis/calcbasis/issues?q=is%3Aissue+label%3Aagent-report).
+
+The day before, we had reviewed the same calculations ourselves against published sources and [found seven errors](/notes/seven-errors-in-our-own-calculations/). All seven were of one kind: a formula or a table value that was wrong. The agent's list looks different. This note sorts its {REPORTS} reports by what was actually wrong, and says what that means for anyone who builds a tool that agents will call.
+
+## What the {REPORTS} reports were about
+
+The agent chose a category for each report: 17 times `applicability`, 9 times `wrong_result`, 7 times `documentation`. We read all of them again and sorted them by cause.
+
+<Bars title={`The ${REPORTS} reports by cause. Orange: the calculation said nothing when it should have refused or warned.`} unit="reports" items={KINDS} />
+
+| Cause | Reports | Example |
+| --- | --- | --- |
+| An impossible input was accepted | 13 | 2.5 bolts; a bolt shank wider than the whole bolt circle; a thread pitch that makes the root diameter negative |
+| The text says one thing, the calculation does another | 7 | The summary promises a bolt pitch that is not among the outputs |
+| An input was ignored or assumed without a warning | 5 | A collar friction coefficient given without a collar diameter had no effect |
+| It fails at a limit it states itself, or at zero | 5 | Steam properties "from 0.01 °C" were refused at 0.01 °C |
+| The method | 3 | A surge formula used outside its range. One of the three we do not accept as an error |
+
+Two of the {REPORTS} reports were about a wrong formula. Eighteen were about silence: the calculation took something it should have refused, or dropped something it was given, and returned a number that looked fine.
+
+## Impossible inputs
+
+Six reports were the same finding in six places: a count that was not a whole number. The friction bolt check of GB 50017, [B-29](/calculations/mechanical/b-29-gb50017-friction-bolts/), accepted 2.5 bolts and returned a shear capacity of 156 937.5 N. The anchor check accepted 2.5 anchors. [B-600](/calculations/mechanical/b-600-gb50017-long-joint/), which increases a bolt number by 50 % for a lug angle, turned 7 bolts into 10.5 although its own output is described as rounded up. It now returns {lugBolts}.
+
+The other seven were geometry that cannot be built. [B-706](/calculations/mechanical/b-706-flange-coupling-bolts/) took eight bolts of 100 mm shank on a 50 mm bolt circle and reported a shear stress of 3.18 MPa. The bolt margin calculation [B-53](/calculations/mechanical/b-53-nasa-bolt-margins/) took a stiffness factor of 1.5, a quantity that is defined as a share and cannot pass 1, and returned a margin of 1.484. A joint stiffness calculation took an M12 bolt in an 8 mm hole. A nozzle weld calculation took a nozzle wall thicker than the nozzle radius and returned a negative strength, hidden inside a total utilisation of 0.649.
+
+An engineer filling in a form does not type 2.5 bolts. An agent can, and not out of carelessness. It divides a load by a capacity per bolt, gets 2.5, and passes the number to the next tool before rounding it. A person would stop at a negative root diameter printed on a page. An agent reads the field it was asked for, here a load factor of 0.224, and moves on. A tool that agents call has to refuse what a form never needed to check.
+
+All of these are now refused. The engine has a declaration for whole-number inputs, and a request with 2.5 bolts gets an `out_of_scope` error that names the input and says a whole number is required. No result is returned with it.
+
+## Inputs that were dropped or assumed
+
+Five reports were about a calculation that was given something and did not use it, or needed something and made it up.
+
+- A fatigue check took a plate thickness of 50 mm, but no thickness exponent. It used an exponent of 0, which is no thickness effect at all, and gave a damage of 0.35 without a warning. With the exponent 0.2 the agent estimated about 0.53.
+- A bolted joint check assumed the bearing diameter under the head and the hole diameter when they were left out. The assumption was listed in the result, but there was no warning, and for an M12 the surface pressure came out at 328 MPa where standard dimensions give about 632 MPa.
+- The water hammer simulation, run without a vapour pressure, returned a minimum pressure of −1906 kPa gauge and a flag saying that the water column had not separated. A gauge pressure cannot fall below about −101 kPa.
+
+The third case is the one to remember. There was a warning in the result, and the agent that tested it still wrote that "an agent reading the flag/numbers could conclude no separation occurs". A warning next to a wrong number is not enough for a caller that takes the number. The same was true of the bolt bearing calculation in the next section.
+
+## At the limits
+
+Three calculations refused the ends of the range they state. [P-123](/calculations/mechanical/p-123-steam-properties-if97/) gives saturation properties from 0.01 °C and refused 0.01 °C, a strict comparison where it should have been inclusive. It now returns {r.f(pTriple, 4)} kPa there. [P-110](/calculations/mechanical/p-110-elastic-modulus-temperature/) lists austenitic stainless steel up to 649 °C and refused 649 °C. The cause was a table kept in degrees Fahrenheit: 1200 °F is 648.89 °C, the text rounded it to 649, and the check used the unrounded value. At 649 °C it now returns {r.f(eHot, 4)} GPa.
+
+Two more failed at zero. A flange bolt load calculation allows a gasket seating stress of 0 for self-energising gaskets and then divided by it. A fracture assessment with no primary stress fell back to an interaction factor of 0, which is the unsafe end: 0.375 where the method gives 0.563. That one is [erratum E-0010](/errata/).
+
+No human reviewer of ours had tried the exact end of every range. The agent tried all of them, because trying one more input costs it nothing.
+
+## Two formula errors
+
+**Surge for slow valve closure.** [P-503](/calculations/mechanical/p-503-slow-closure-surge/) gives the head rise by Michaud and by Allievi. For a 1000 m pipe under 50 m of static head, with a wave speed of 1200 m/s and 2 m/s flow, closed in 1.7 s, it returned an Allievi head rise of 331 m. The Joukowsky head rise for instant closure of the same pipe is {r.f(joukowsky, 4)} m, and a slower closure cannot give more. The agent did not have a book value for this. It noticed that one output exceeded a physical bound computed by another calculation, and it then ran our method-of-characteristics calculation on the same pipe and got 241.2 m. The cause was a limiting formula that holds only for closures of many pipe periods. The calculation now follows Allievi's equations phase by phase and returns {r.f(allievi, 4)} m, with Michaud at {r.f(michaud, 4)} m. This is erratum E-0008, and E-0011 for the calculation that depended on it.
+
+**Bearing at an oversized hole.** [B-21](/calculations/mechanical/b-21-hole-spacing-bearing/) returned a bearing resistance of {r.f(bearingOld, 4)} kN for an M20 bolt in a 24 mm hole, with a warning that the value has to be multiplied by 0.8 for an oversized hole. The factor was in the warning and not in the number. It now returns {r.f(bearing, 4)} kN. This is erratum E-0009.
+
+The third report in this group we did not accept. For a fillet weld under pure compression the agent argued that the second condition of the EN 1993-1-8 directional method is met automatically. We kept the absolute value of the normal stress, which is the safe reading, and added a warning for the compressive case. The issue is closed with that explanation. A tester that is an AI is wrong sometimes too, and every report was reproduced by us before anything was changed.
+
+## What a tester like this is good at, and what it is not
+
+Our own review compared each calculation with its source. The agent mostly had no source. What it had was all {TESTED} calculations at once, and it used them against each other:
+
+- **Sibling calculations.** "B-703, B-706 and B-801 reject fractional bolt counts, B-950 does not." Thirteen reports cite another calculation that behaves differently.
+- **Physical bounds.** A head rise above Joukowsky, a pressure below vacuum, a negative area, a negative diameter.
+- **The description against the behaviour.** It read what each calculation says about itself and then tried exactly that: the stated limits, the documented formula with a negative force, the output named in the summary.
+
+It is weak where our review was strong. It cannot tell that a table value is wrong if the value is plausible, and that is the kind of error our own review found. Its expected values also need checking. One erratum from this test, E-0012 on the cone angle in a VDI 2230 stiffness calculation, rests on a published lecture example that the agent cited. The corrected calculation reproduces that example. We have not read the clause in the guideline itself, which is sold and not published.
+
+## What made the reports usable
+
+A report from an agent is cheap to write, so the tool that takes it has to ask for the parts that make it checkable. `report_issue` requires a category and a one-line summary, and for a wrong result the value returned, the value expected and the basis of the expected value. The inputs are published only if the user agreed. The issue states that an agent wrote it and that no maintainer has checked it. If the same problem is already open, the agent gets the link to that issue and no second one is filed.
+
+Of the {REPORTS} reports, 26 came with their inputs and the others gave the case in the text, so each could be run again in a few minutes. The reports were filed between 14:41 and 19:27 UTC. By 20:27 UTC, 32 were fixed and one was declined. The fixes gave 47 calculations a new version in the main round, and each fix has an entry in the change history of its calculation and in the [changelog](/changelog/).
+
+## If you build tools for agents
+
+- **Refuse, do not warn, when the number would be wrong.** An agent takes the number.
+- **Declare what a form took for granted.** Whole numbers, a hole larger than its bolt, parts that do not overlap, inputs that only make sense together.
+- **Test the exact ends of every range you state**, in the unit the caller uses and not the unit of your table.
+- **Do not let an input disappear.** If something was given and not used, or needed and assumed, say so in a warning the caller cannot miss.
+- **Let another agent test it before your users' agents do**, and give it a way to report that produces a case you can run.
+
+## What this does not show
+
+{TESTED} calculations tested and {REPORTS} reports does not mean the other calculations are right. The agent tested through the descriptions we wrote, so an error that the description shares with the code is invisible to it. It was our own test setup, on one day, with its daily limit lifted, and another agent with other habits would find other things. The calculations added since then, pressure vessels and structural steel among them, have not had this test yet.
+
+Results from this site are for reference and need review by a qualified engineer, as every result says. If a number disagrees with your standard or your hand calculation, ask your agent to report it with `report_issue`, or [open an issue on GitHub](https://github.com/CalcBasis/calcbasis/issues/new/choose).
+
+## Reproduce it
+
+The corrected values quoted above are computed by the open-source engine when this site is built, from the inputs in [what-an-agent-found-testing-every-calculation.runs.json](https://github.com/CalcBasis/calcbasis/blob/main/site/src/content/notes/what-an-agent-found-testing-every-calculation.runs.json). The values of the earlier versions are those in the reports, issues [157](https://github.com/CalcBasis/calcbasis/issues/157) and [160](https://github.com/CalcBasis/calcbasis/issues/160) to [192](https://github.com/CalcBasis/calcbasis/issues/192); the earlier bearing resistance is the current one divided by the factor 0.8. The Joukowsky head is the wave speed times the velocity divided by 9.80665 m/s². The sorting by cause is ours and can be checked against the issue list. How to connect an agent is on the [Connect page](/agents/).

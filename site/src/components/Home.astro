@@ -12,7 +12,8 @@ interface Props { locale: Locale }
 const s = t(Astro.props.locale);
 const letters = ['A', 'B', 'C', 'D', 'E'];
 const caseCount = calculations.reduce((n, c) => n + (generatedFor(c)?.cases?.length ?? 0), 0);
-const areaCount = s.scope.items.filter((item) => cardGroups(item).length > 0).length;
+const areaCount = s.scope.items.length;
+const growing = s.scope.items.filter((item) => 'inProgress' in item && item.inProgress).length;
 ---
 <section class="hero">
   <div class="hero-copy">
@@ -26,7 +27,7 @@ const areaCount = s.scope.items.filter((item) => cardGroups(item).length > 0).le
     <ul class="stats hero-stats">
       <li><b>{calculations.length}</b><span>calculations</span></li>
       <li><b>{caseCount.toLocaleString('en-US')}</b><span>verification cases in CI</span></li>
-      <li><b>{areaCount}</b><span>areas: bolts, welds, piping</span></li>
+      <li><b>{areaCount}</b><span>{growing > 0 ? `areas, ${growing} in progress` : 'areas'}</span></li>
     </ul>
     <div class="hero-call">
       <span class="label">What an agent sends over MCP</span>
@@ -63,21 +64,25 @@ const areaCount = s.scope.items.filter((item) => cardGroups(item).length > 0).le
       const gs = cardGroups(item);
       const calcs = gs.flatMap((g) => inGroup('mechanical', g));
       const many = gs.length > 1;
+      const inProgress = 'inProgress' in item && item.inProgress;
+      const planned = 'planned' in item ? item.planned : [];
       const links = many
         ? gs.map((g) => ({ href: groupUrl('mechanical', g), text: groups[g].name, n: inGroup('mechanical', g).length }))
         : calcs.filter((c) => calcUrl(c)).slice(0, 6).map((c) => ({ href: calcUrl(c)!, text: c.name, id: shortId(c) }));
       return (
         <li>
           <div class="area-head">
-            <ScopeIcon name={item.icon} /><h3>{item.title}</h3><p>{item.text}</p>
+            <div class="area-top"><ScopeIcon name={item.icon} />{inProgress && <span class="area-tag">{s.scope.inProgress}</span>}</div>
+            <h3>{item.title}</h3><p>{item.text}</p>
           </div>
           <div class="area-links">
-            <span class="label">{many ? `${gs.length} groups` : 'Some of the calculations'}</span>
+            <span class="label">{gs.length === 0 ? 'Being built' : many ? `${gs.length} groups` : 'Some of the calculations'}</span>
             <ul>
               {links.map((l) => <li><a href={l.href}>{'id' in l && <span class="mono small ink">{l.id}</span>} {l.text}</a>{'n' in l && <span class="small"> {l.n}</span>}</li>)}
+              {gs.length === 0 && planned.map((p) => <li class="planned">{p}</li>)}
             </ul>
           </div>
-          {gs.length > 0 && <p class="card-link"><a href={many ? `/calculations/mechanical/` : groupUrl('mechanical', gs[0])}>{s.scope.total(calcs.length, item.title)}</a></p>}
+          {gs.length > 0 && <p class="card-link"><a href={many ? `/calculations/mechanical/` : groupUrl('mechanical', gs[0])}>{inProgress ? s.scope.soFar(calcs.length) : s.scope.total(calcs.length, item.title)}</a></p>}
         </li>
       );
     })}
