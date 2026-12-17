@@ -1,0 +1,60 @@
+calculation: mechanical/V-7018
+cases:
+  - id: V-7018-V1
+    title: 100 000 h at 550 degC, equivalent at 570 degC, C = 20
+    kind: hand_calculation
+    source: >-
+      P = 823.15 x (20 + log 100 000) = 823.15 x 25 = 20578.8, or 20.579 in thousands. At 570 degC (843.15 K):
+      log t = 20578.8/843.15 - 20 = 4.4070, t = 25526 h, 0.255 of the time at 550 degC.
+    inputs:
+      temperature: {value: 550, unit: degC}
+      time: {value: 100000, unit: h}
+      constant: 20
+      second_temperature: {value: 570, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        larson_miller_parameter: {value: 20.57875, unit: "1", rel_tol: 1.0e-6}
+        equivalent_time: {value: 25526.17, unit: h, rel_tol: 1.0e-6}
+        life_factor: {value: 0.2552617, unit: "1", rel_tol: 1.0e-6}
+  - id: V-7018-V2
+    title: Test of 1000 h at 700 degC against service at 600 degC
+    kind: hand_calculation
+    source: >-
+      P = 973.15 x 23 = 22382.5. At 600 degC (873.15 K): log t = 5.6341, t = 4.307e+05 h.
+    inputs:
+      temperature: {value: 700, unit: degC}
+      time: {value: 1000, unit: h}
+      constant: 20
+      second_temperature: {value: 600, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        larson_miller_parameter: {value: 22.38245, unit: "1", rel_tol: 1.0e-6}
+        equivalent_time: {value: 430666.2, unit: h, rel_tol: 1.0e-6}
+        life_factor: {value: 430.6662, unit: "1", rel_tol: 1.0e-6}
+  - id: V-7018-B1
+    title: Parameter only, C = 17
+    kind: boundary
+    source: >-
+      Without a second temperature only the parameter is returned: 873.15 x (17 + log 10 000) = 873.15 x 21 =
+      18 336, or 18.336.
+    inputs:
+      temperature: {value: 600, unit: degC}
+      time: {value: 10000, unit: h}
+      constant: 17
+    expect:
+      no_warnings: true
+      results:
+        larson_miller_parameter: {value: 18.33615, unit: "1", rel_tol: 1.0e-6}
+  - id: V-7018-R1
+    title: Second temperature far below the creep range
+    kind: reject
+    source: >-
+      At 300 degC the equivalent time is beyond 1e12 hours; the relation does not apply.
+    inputs:
+      temperature: {value: 550, unit: degC}
+      time: {value: 100000, unit: h}
+      constant: 20
+      second_temperature: {value: 300, unit: degC}
+    expect_error: out_of_scope

@@ -1,0 +1,73 @@
+calculation: mechanical/V-6306
+cases:
+  - id: V-6306-V1
+    title: Column 2.4 m diameter, first mode 0.8 Hz, design wind 30 m/s
+    kind: hand_calculation
+    source: >-
+      V_c = 0.8 x 2.4/0.2 = 9.6 m/s, 0.32 of the design wind speed, so resonance can occur. At 30 m/s vortices
+      shed at 0.2 x 30/2.4 = 2.5 Hz. Re = 9.6 x 2.4/1.5e-5 = 1.54e6, in the transition range.
+    inputs:
+      natural_frequency: {value: 0.8, unit: Hz}
+      diameter: {value: 2.4, unit: m}
+      design_wind_speed: {value: 30, unit: m/s}
+    expect:
+      warnings: [resonance_within_wind_range, transition_reynolds_range]
+      results:
+        critical_wind_speed: {value: 9.6, unit: m/s, rel_tol: 1.0e-6}
+        speed_ratio: {value: 0.32, unit: "1", rel_tol: 1.0e-6}
+        shedding_frequency: {value: 2.5, unit: Hz, rel_tol: 1.0e-6}
+        reynolds_number: {value: 1536000, unit: "1", rel_tol: 1.0e-6}
+  - id: V-6306-V2
+    title: Stiff column, 3 Hz
+    kind: hand_calculation
+    source: >-
+      V_c = 3 x 2.4/0.2 = 36 m/s, 1.2 times the design wind speed: outside the wind range but within 25 % of
+      it.
+    inputs:
+      natural_frequency: {value: 3, unit: Hz}
+      diameter: {value: 2.4, unit: m}
+      design_wind_speed: {value: 30, unit: m/s}
+    expect:
+      warnings: [close_to_wind_range]
+      results:
+        critical_wind_speed: {value: 36, unit: m/s, rel_tol: 1.0e-6}
+        speed_ratio: {value: 1.2, unit: "1", rel_tol: 1.0e-6}
+        shedding_frequency: {value: 2.5, unit: Hz, rel_tol: 1.0e-6}
+        reynolds_number: {value: 5760000, unit: "1", rel_tol: 1.0e-6}
+  - id: V-6306-V3
+    title: Strouhal number 0.18, no wind speed given
+    kind: hand_calculation
+    source: >-
+      V_c = 5 x 1.0/0.18 = 27.78 m/s; Re = 1.85e6.
+    inputs:
+      natural_frequency: {value: 5, unit: Hz}
+      diameter: {value: 1.0, unit: m}
+      strouhal_number: 0.18
+    expect:
+      warnings: [transition_reynolds_range]
+      results:
+        critical_wind_speed: {value: 27.77778, unit: m/s, rel_tol: 1.0e-6}
+        reynolds_number: {value: 1851852, unit: "1", rel_tol: 1.0e-6}
+  - id: V-6306-B1
+    title: Small pipe stack below the transition range
+    kind: boundary
+    source: >-
+      V_c = 2 x 0.3/0.2 = 3 m/s; Re = 60 000, below the transition range, where shedding is regular.
+    inputs:
+      natural_frequency: {value: 2, unit: Hz}
+      diameter: {value: 0.3, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        critical_wind_speed: {value: 3, unit: m/s, rel_tol: 1.0e-6}
+        reynolds_number: {value: 60000, unit: "1", rel_tol: 1.0e-6}
+  - id: V-6306-R1
+    title: Strouhal number out of range
+    kind: reject
+    source: >-
+      A Strouhal number of 0.5 is not that of a circular cylinder.
+    inputs:
+      natural_frequency: {value: 2, unit: Hz}
+      diameter: {value: 0.3, unit: m}
+      strouhal_number: 0.5
+    expect_error: out_of_scope
