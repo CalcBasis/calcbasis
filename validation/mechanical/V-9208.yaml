@@ -1,0 +1,159 @@
+calculation: mechanical/V-9208
+cases:
+  - id: V-9208-V1
+    title: 15 baffles, equal spacing
+    kind: hand_calculation
+    source: >-
+      r_lm = 9500/40000 = 0.2375, r_s = 0.2632, p = 0.6105: R_l = exp(-1.33 x 1.2632 x 0.4157) = 0.4974. R_b =
+      exp(-0.555 x (1 - (1/7)^(1/3))) = 0.7673. G_w = 30/sqrt(0.04 x 0.03) = 866.0 kg/m2s; one window (2 +
+      2.4) x 866.0^2/1700 = 1941 Pa. Crossflow 14 x 900 x 0.7673 x 0.4974 = 4808 Pa; windows 15 x 1941 x
+      0.4974 = 14482 Pa; ends 900 x (1 + 4/14) x 0.7673 x 2 = 1776 Pa; total 21.07 kPa.
+    inputs:
+      ideal_crossflow_pressure_drop: {value: 900, unit: Pa}
+      mass_flow: {value: 30, unit: kg/s}
+      density: {value: 850, unit: kg/m**3}
+      reynolds_number: 20000
+      crossflow_area: {value: 40000, unit: mm**2}
+      window_flow_area: {value: 30000, unit: mm**2}
+      crossflow_rows: 14
+      window_rows: 4
+      baffle_count: 15
+      shell_baffle_leakage_area: {value: 2500, unit: mm**2}
+      tube_baffle_leakage_area: {value: 7000, unit: mm**2}
+      bypass_area_fraction: 0.15
+      sealing_strip_pairs: 1
+      baffle_spacing: {value: 250, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        shell_side_pressure_drop: {value: 21.06605, unit: kPa, rel_tol: 1.0e-6}
+        crossflow_pressure_drop: {value: 4.808462, unit: kPa, rel_tol: 1.0e-6}
+        window_pressure_drop: {value: 14.48182, unit: kPa, rel_tol: 1.0e-6}
+        end_zone_pressure_drop: {value: 1.775766, unit: kPa, rel_tol: 1.0e-6}
+        leakage_factor: {value: 0.4973555, unit: "1", rel_tol: 1.0e-6}
+        bypass_factor: {value: 0.7673062, unit: "1", rel_tol: 1.0e-6}
+        end_spacing_factor: {value: 2, unit: "1", rel_tol: 1.0e-6}
+        window_mass_velocity: {value: 866.0254, unit: kg/(m**2*s), rel_tol: 1.0e-6}
+        window_share: {value: 0.6874484, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9208-V2
+    title: Wider inlet and outlet spacing
+    kind: hand_calculation
+    source: >-
+      With 350 mm end spacing R_s = 2 x (250/350)^1.8 = 1.0914 instead of 2, so the end zones fall to 900 x
+      1.2857 x 0.7673 x 1.0914 = 969 Pa; the rest is unchanged.
+    inputs:
+      ideal_crossflow_pressure_drop: {value: 900, unit: Pa}
+      mass_flow: {value: 30, unit: kg/s}
+      density: {value: 850, unit: kg/m**3}
+      reynolds_number: 20000
+      crossflow_area: {value: 40000, unit: mm**2}
+      window_flow_area: {value: 30000, unit: mm**2}
+      crossflow_rows: 14
+      window_rows: 4
+      baffle_count: 15
+      shell_baffle_leakage_area: {value: 2500, unit: mm**2}
+      tube_baffle_leakage_area: {value: 7000, unit: mm**2}
+      bypass_area_fraction: 0.15
+      sealing_strip_pairs: 1
+      baffle_spacing: {value: 250, unit: mm}
+      inlet_spacing: {value: 350, unit: mm}
+      outlet_spacing: {value: 350, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        shell_side_pressure_drop: {value: 20.25935, unit: kPa, rel_tol: 1.0e-6}
+        crossflow_pressure_drop: {value: 4.808462, unit: kPa, rel_tol: 1.0e-6}
+        window_pressure_drop: {value: 14.48182, unit: kPa, rel_tol: 1.0e-6}
+        end_zone_pressure_drop: {value: 0.9690702, unit: kPa, rel_tol: 1.0e-6}
+        leakage_factor: {value: 0.4973555, unit: "1", rel_tol: 1.0e-6}
+        bypass_factor: {value: 0.7673062, unit: "1", rel_tol: 1.0e-6}
+        end_spacing_factor: {value: 1.091439, unit: "1", rel_tol: 1.0e-6}
+        window_mass_velocity: {value: 866.0254, unit: kg/(m**2*s), rel_tol: 1.0e-6}
+        window_share: {value: 0.7148215, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9208-V3
+    title: Sealing strips on half the rows
+    kind: hand_calculation
+    source: >-
+      With 7 pairs of strips on 14 rows N_ss/N_c = 0.5 and R_b = 1: crossflow and end zone pressure drops rise
+      by 1/0.7673.
+    inputs:
+      ideal_crossflow_pressure_drop: {value: 900, unit: Pa}
+      mass_flow: {value: 30, unit: kg/s}
+      density: {value: 850, unit: kg/m**3}
+      reynolds_number: 20000
+      crossflow_area: {value: 40000, unit: mm**2}
+      window_flow_area: {value: 30000, unit: mm**2}
+      crossflow_rows: 14
+      window_rows: 4
+      baffle_count: 15
+      shell_baffle_leakage_area: {value: 2500, unit: mm**2}
+      tube_baffle_leakage_area: {value: 7000, unit: mm**2}
+      bypass_area_fraction: 0.15
+      sealing_strip_pairs: 7
+      baffle_spacing: {value: 250, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        shell_side_pressure_drop: {value: 23.06279, unit: kPa, rel_tol: 1.0e-6}
+        crossflow_pressure_drop: {value: 6.266679, unit: kPa, rel_tol: 1.0e-6}
+        window_pressure_drop: {value: 14.48182, unit: kPa, rel_tol: 1.0e-6}
+        end_zone_pressure_drop: {value: 2.314286, unit: kPa, rel_tol: 1.0e-6}
+        leakage_factor: {value: 0.4973555, unit: "1", rel_tol: 1.0e-6}
+        bypass_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        end_spacing_factor: {value: 2, unit: "1", rel_tol: 1.0e-6}
+        window_mass_velocity: {value: 866.0254, unit: kg/(m**2*s), rel_tol: 1.0e-6}
+        window_share: {value: 0.6279303, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9208-B1
+    title: No leakage and no bypass
+    kind: boundary
+    source: >-
+      With zero leakage areas and no bypass R_l = R_b = 1: crossflow 14 x 900 = 12600 Pa, windows 15 x 1941 =
+      29118 Pa, ends 900 x 1.2857 x 2 = 2314 Pa.
+    inputs:
+      ideal_crossflow_pressure_drop: {value: 900, unit: Pa}
+      mass_flow: {value: 30, unit: kg/s}
+      density: {value: 850, unit: kg/m**3}
+      reynolds_number: 20000
+      crossflow_area: {value: 40000, unit: mm**2}
+      window_flow_area: {value: 30000, unit: mm**2}
+      crossflow_rows: 14
+      window_rows: 4
+      baffle_count: 15
+      shell_baffle_leakage_area: {value: 0, unit: mm**2}
+      tube_baffle_leakage_area: {value: 0, unit: mm**2}
+      bypass_area_fraction: 0.0
+      sealing_strip_pairs: 1
+      baffle_spacing: {value: 250, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        shell_side_pressure_drop: {value: 44.03193, unit: kPa, rel_tol: 1.0e-6}
+        crossflow_pressure_drop: {value: 12.6, unit: kPa, rel_tol: 1.0e-6}
+        window_pressure_drop: {value: 29.11765, unit: kPa, rel_tol: 1.0e-6}
+        end_zone_pressure_drop: {value: 2.314286, unit: kPa, rel_tol: 1.0e-6}
+        leakage_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        bypass_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        end_spacing_factor: {value: 2, unit: "1", rel_tol: 1.0e-6}
+        window_mass_velocity: {value: 866.0254, unit: kg/(m**2*s), rel_tol: 1.0e-6}
+        window_share: {value: 0.6612848, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9208-R1
+    title: Laminar flow
+    kind: reject
+    source: >-
+      Below a Reynolds number of 100 the window formula used here does not apply.
+    inputs:
+      ideal_crossflow_pressure_drop: {value: 900, unit: Pa}
+      mass_flow: {value: 30, unit: kg/s}
+      density: {value: 850, unit: kg/m**3}
+      reynolds_number: 50
+      crossflow_area: {value: 40000, unit: mm**2}
+      window_flow_area: {value: 30000, unit: mm**2}
+      crossflow_rows: 14
+      window_rows: 4
+      baffle_count: 15
+      shell_baffle_leakage_area: {value: 2500, unit: mm**2}
+      tube_baffle_leakage_area: {value: 7000, unit: mm**2}
+      bypass_area_fraction: 0.15
+      sealing_strip_pairs: 1
+      baffle_spacing: {value: 250, unit: mm}
+    expect_error: out_of_scope

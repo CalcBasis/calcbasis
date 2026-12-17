@@ -2786,3 +2786,111 @@ def test_vessels_batch_23_independent_checks():
     assert r["surface_efficiency"] == pytest.approx((primary + r["fin_efficiency"] * fin) / (primary + fin))
     ml = math.sqrt(2 * 300 / (170 * 0.00025)) * 0.003875
     assert r["fin_efficiency"] == pytest.approx(math.tanh(ml) / ml)
+
+
+def test_vessels_batch_24_independent_checks():
+    # V-8404: Connors' relation is dimensionally a velocity; doubling the frequency doubles V_c, and
+    # four times the damping doubles it too.
+    base = dict(tube_od="25.4 mm", mass_per_length="1.5 kg/m", density="1000 kg/m**3", instability_constant=3.3)
+    a = _run("V-8404", natural_frequency="30 Hz", log_decrement=0.05, **base)
+    assert a["critical_velocity"] == pytest.approx(3.3 * 30 * 0.0254 * math.sqrt(1.5 * 0.05 / (1000 * 0.0254**2)))
+    b = _run("V-8404", natural_frequency="60 Hz", log_decrement=0.05, **base)
+    c = _run("V-8404", natural_frequency="30 Hz", log_decrement=0.2, **base)
+    assert b["critical_velocity"] == pytest.approx(2 * a["critical_velocity"])
+    assert c["critical_velocity"] == pytest.approx(2 * a["critical_velocity"])
+
+    # V-8405: resonant first-mode response of a pinned span by modal analysis.
+    # Modal force 2FL/π, modal mass mL/2, magnification π/δ.
+    velocity, d, mass, fn, delta, rho, cl = 2.0, 0.02, 1.1, 35.0, 0.08, 950.0, 0.09
+    r = _run(
+        "V-8405",
+        crossflow_velocity="2 m/s",
+        tube_od="20 mm",
+        strouhal_number=0.25,
+        natural_frequency="35 Hz",
+        lift_coefficient=cl,
+        density="950 kg/m**3",
+        log_decrement=delta,
+        mass_per_length="1.1 kg/m",
+    )
+    force, span = 0.5 * cl * rho * velocity**2 * d, 1.0
+    modal_force, modal_mass = 2 * force * span / math.pi, mass * span / 2
+    static = modal_force / (modal_mass * (2 * math.pi * fn) ** 2)
+    assert r["resonant_amplitude"] == pytest.approx(static * math.pi / delta * 1000, rel=1e-9)
+    assert r["vortex_frequency"] == pytest.approx(25.0)
+
+    # V-9205: circle-segment results against numerical integration over the chord position.
+    r = _run(
+        "V-9205",
+        shell_diameter="800 mm",
+        bundle_diameter="770 mm",
+        tube_od="25 mm",
+        tube_pitch="32 mm",
+        layout="square_90",
+        baffle_cut=0.3,
+        baffle_spacing="300 mm",
+        tube_count=420,
+        shell_baffle_clearance="5 mm",
+        tube_hole_clearance="0.8 mm",
+        pass_lane_width="0 mm",
+    )
+
+    def beyond_chord(diameter: float, distance: float) -> float:
+        """Area of the circle beyond a chord at the given distance from the centre (midpoint rule)."""
+        radius, steps = diameter / 2, 200000
+        width = (radius - distance) / steps
+        return sum(2 * math.sqrt(radius**2 - (distance + (i + 0.5) * width) ** 2) * width for i in range(steps))
+
+    chord = 800 * (0.5 - 0.3)
+    window_fraction = beyond_chord(745.0, chord) / (math.pi / 4 * 745.0**2)
+    assert r["window_tube_fraction"] == pytest.approx(window_fraction, rel=1e-6)
+    assert r["crossflow_tube_fraction"] == pytest.approx(1 - 2 * window_fraction, rel=1e-6)
+    gross = beyond_chord(800.0, chord)
+    assert r["window_flow_area"] == pytest.approx(gross - 420 * window_fraction * math.pi / 4 * 25**2, rel=1e-6)
+    assert r["crossflow_area"] == pytest.approx(300 * (30 + 745 / 32 * 7))
+    # Shell leakage: annular gap over the arc that the baffle covers.
+    covered = 1 - math.acos(1 - 0.6) / math.pi
+    assert r["shell_baffle_leakage_area"] == pytest.approx(math.pi * 800 * 2.5 * covered)
+
+    # V-9208: limits and proportions.
+    base = dict(
+        ideal_crossflow_pressure_drop="500 Pa",
+        mass_flow="20 kg/s",
+        density="1000 kg/m**3",
+        reynolds_number=1.0e4,
+        crossflow_area="50000 mm**2",
+        window_flow_area="50000 mm**2",
+        crossflow_rows=10,
+        window_rows=5,
+        baffle_count=9,
+        bypass_area_fraction=0.0,
+        sealing_strip_pairs=0,
+        baffle_spacing="200 mm",
+    )
+    tight = _run("V-9208", shell_baffle_leakage_area="0 mm**2", tube_baffle_leakage_area="0 mm**2", **base)
+    assert tight["crossflow_pressure_drop"] == pytest.approx(8 * 0.5)
+    assert tight["window_pressure_drop"] == pytest.approx(9 * (2 + 3) * 400.0**2 / 2000 / 1000)
+    assert tight["end_zone_pressure_drop"] == pytest.approx(0.5 * 1.5 * 2)
+    leaky = _run("V-9208", shell_baffle_leakage_area="3000 mm**2", tube_baffle_leakage_area="6000 mm**2", **base)
+    r_l = math.exp(-1.33 * (1 + 1 / 3) * 0.18 ** (0.8 - 0.15 * (1 + 1 / 3)))
+    assert leaky["leakage_factor"] == pytest.approx(r_l)
+    assert leaky["crossflow_pressure_drop"] == pytest.approx(tight["crossflow_pressure_drop"] * r_l)
+    assert leaky["window_pressure_drop"] == pytest.approx(tight["window_pressure_drop"] * r_l)
+    assert leaky["end_zone_pressure_drop"] == pytest.approx(tight["end_zone_pressure_drop"])
+
+    # V-9406: energy balance of the air and the cube law.
+    r = _run(
+        "V-9406",
+        air_volume_flow="40 m**3/s",
+        pressure_rise="200 Pa",
+        fan_efficiency=0.75,
+        drive_efficiency=0.92,
+        air_density="1.1 kg/m**3",
+        heat_duty="800 kW",
+        inlet_air_temperature="30 degC",
+        speed_ratio=0.5,
+    )
+    assert r["air_mass_flow"] * 1006.0 * r["air_temperature_rise"] == pytest.approx(800e3)
+    assert r["motor_input_power"] * 0.92 * 0.75 == pytest.approx(40 * 200 / 1000)
+    assert r["scaled_shaft_power"] == pytest.approx(r["shaft_power"] / 8)
+    assert r["scaled_volume_flow"] * r["scaled_pressure_rise"] / 0.75 / 1000 == pytest.approx(r["scaled_shaft_power"])

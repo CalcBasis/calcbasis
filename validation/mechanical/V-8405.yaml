@@ -1,0 +1,95 @@
+calculation: mechanical/V-8405
+cases:
+  - id: V-8405-V1
+    title: Shedding frequency and resonant amplitude of a 19.05 mm tube in oil
+    kind: hand_calculation
+    source: >-
+      f_vs = 0.3 x 1.2/0.01905 = 18.90 Hz, 0.472 of the 40 Hz natural frequency. Amplitude at resonance 0.07 x
+      900 x 0.01905 x 1.44/(2 pi^2 x 0.1 x 1600 x 1.2) = 0.000456 m = 0.456 mm, 0.0239 of the diameter, above
+      2 %.
+    inputs:
+      crossflow_velocity: {value: 1.2, unit: m/s}
+      tube_od: {value: 19.05, unit: mm}
+      strouhal_number: 0.3
+      natural_frequency: {value: 40, unit: Hz}
+      lift_coefficient: 0.07
+      density: {value: 900, unit: kg/m**3}
+      log_decrement: 0.1
+      mass_per_length: {value: 1.2, unit: kg/m}
+    expect:
+      warnings: [amplitude_above_limit]
+      results:
+        vortex_frequency: {value: 18.89764, unit: Hz, rel_tol: 1.0e-6}
+        frequency_ratio: {value: 0.4724409, unit: "1", rel_tol: 1.0e-6}
+        resonant_amplitude: {value: 0.4560023, unit: mm, rel_tol: 1.0e-6}
+        amplitude_ratio: {value: 0.02393713, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8405-V2
+    title: Frequency only
+    kind: hand_calculation
+    source: >-
+      Without a natural frequency only f_vs = 18.90 Hz is returned.
+    inputs:
+      crossflow_velocity: {value: 1.2, unit: m/s}
+      tube_od: {value: 19.05, unit: mm}
+      strouhal_number: 0.3
+    expect:
+      no_warnings: true
+      results:
+        vortex_frequency: {value: 18.89764, unit: Hz, rel_tol: 1.0e-6}
+  - id: V-8405-V3
+    title: Shedding close to the natural frequency
+    kind: hand_calculation
+    source: >-
+      18.90/20 = 0.945, within 20 % of the natural frequency: lock-in.
+    inputs:
+      crossflow_velocity: {value: 1.2, unit: m/s}
+      tube_od: {value: 19.05, unit: mm}
+      strouhal_number: 0.3
+      natural_frequency: {value: 20, unit: Hz}
+    expect:
+      warnings: [vortex_resonance]
+      results:
+        vortex_frequency: {value: 18.89764, unit: Hz, rel_tol: 1.0e-6}
+        frequency_ratio: {value: 0.9448819, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8405-V4
+    title: Shedding between half and 0.8 of the natural frequency
+    kind: hand_calculation
+    source: >-
+      18.90/30 = 0.630: outside the resonance band but above the usual target of 0.5.
+    inputs:
+      crossflow_velocity: {value: 1.2, unit: m/s}
+      tube_od: {value: 19.05, unit: mm}
+      strouhal_number: 0.3
+      natural_frequency: {value: 30, unit: Hz}
+    expect:
+      warnings: [frequency_margin_small]
+      results:
+        vortex_frequency: {value: 18.89764, unit: Hz, rel_tol: 1.0e-6}
+        frequency_ratio: {value: 0.6299213, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8405-B1
+    title: Shedding frequency equal to the natural frequency
+    kind: boundary
+    source: >-
+      With S.V/d = 0.2 x 2/0.02 = 20 Hz and a 20 Hz span the ratio is exactly 1.
+    inputs:
+      crossflow_velocity: {value: 2, unit: m/s}
+      tube_od: {value: 20, unit: mm}
+      strouhal_number: 0.2
+      natural_frequency: {value: 20, unit: Hz}
+    expect:
+      warnings: [vortex_resonance]
+      results:
+        vortex_frequency: {value: 20, unit: Hz, rel_tol: 1.0e-6}
+        frequency_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8405-R1
+    title: Amplitude inputs incomplete
+    kind: reject
+    source: >-
+      A lift coefficient without density, damping and mass cannot give an amplitude.
+    inputs:
+      crossflow_velocity: {value: 1.2, unit: m/s}
+      tube_od: {value: 19.05, unit: mm}
+      strouhal_number: 0.3
+      natural_frequency: {value: 40, unit: Hz}
+      lift_coefficient: 0.07
+    expect_error: missing_input

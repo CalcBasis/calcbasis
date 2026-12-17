@@ -456,6 +456,43 @@ VESSEL_SYMBOLS = {
     "η_o": r"\eta_o",
     "m·l": r"m\,l",
     "n_f": r"n_f",
+    "m_δ": r"m_\delta",
+    "V_r": r"V_r",
+    "V/V_c": r"V/V_c",
+    "f_vs": r"f_{vs}",
+    "f_vs/f_n": r"f_{vs}/f_n",
+    "y/d": r"y/d",
+    "C_L": r"C_L",
+    "D_otl": r"D_{otl}",
+    "D_t": r"D_t",
+    "L_tp": r"L_{tp}",
+    "B_c": r"B_c",
+    "L_sb": r"L_{sb}",
+    "L_tb": r"L_{tb}",
+    "L_pl": r"L_{pl}",
+    "N_cw": r"N_{cw}",
+    "θ_ds": r"\theta_{ds}",
+    "θ_ctl": r"\theta_{ctl}",
+    "F_w": r"F_w",
+    "S_w": r"S_w",
+    "Δp_bi": r"\Delta p_{bi}",
+    "Δp_s": r"\Delta p_s",
+    "Δp_w": r"\Delta p_w",
+    "Δp_e": r"\Delta p_e",
+    "Δp_w/Δp_s": r"\Delta p_w/\Delta p_s",
+    "G_w": r"G_w",
+    "R_l": r"R_l",
+    "R_b": r"R_b",
+    "R_s": r"R_s",
+    "Q_v": r"Q_v",
+    "η_d": r"\eta_d",
+    "r_ρ": r"r_\rho",
+    "P_s": r"P_s",
+    "P_m": r"P_m",
+    "ΔT_a": r"\Delta T_a",
+    "Q_v2": r"Q_{v2}",
+    "Δp_2": r"\Delta p_2",
+    "P_a": r"P_a",
 }
 
 _PMAX = r"t = t_n - c"
@@ -1629,6 +1666,31 @@ VESSELS = {
             r"I = \frac{\pi\,(d_o^4 - d_i^4)}{64}",
         ],
     },
+    "mechanical/V-8404": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8404-fluidelastic-instability-velocity",
+        "guidance": (
+            "Use this in a tube vibration check: it gives the crossflow velocity above which the tubes of a "
+            "span become unstable and compares your shell-side velocity with it. Run it for every unsupported "
+            "span."
+        ),
+        "formulas_latex": [
+            r"V_c = K\,f_n\,d\,\sqrt{\frac{m\,\delta}{\rho\,d^2}}",
+        ],
+    },
+    "mechanical/V-8405": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8405-tube-vortex-shedding",
+        "guidance": (
+            "Use this in a tube vibration check: it gives the vortex shedding frequency for your crossflow "
+            "velocity, tells you how close it is to the tube natural frequency, and estimates the amplitude "
+            "if the tube locks in."
+        ),
+        "formulas_latex": [
+            r"f_{vs} = \frac{S\,V}{d}",
+            r"y = \frac{C_L\,\rho\,d\,V^2}{2\pi^2\,\delta\,f_n^2\,m}",
+        ],
+    },
     "mechanical/V-8407": {
         "group": "exchanger-mechanical",
         "slug": "v-8407-acoustic-resonance-frequency",
@@ -2071,6 +2133,27 @@ VESSELS = {
             r"Re_{max} = \frac{\rho\,V_{max}\,d_o}{\mu},\qquad V_{max} = V\,\frac{S_T}{S_T - d_o}",
         ],
     },
+    "mechanical/V-9205": {
+        "group": "exchanger-thermal",
+        "slug": "v-9205-shell-side-geometry",
+        "guidance": (
+            "Use this to get the shell-side areas of a baffled bundle from its drawing dimensions: the "
+            "crossflow, window, leakage and bypass areas and the tube rows crossed, which the Bell-Delaware "
+            "factors and pressure drop need as inputs."
+        ),
+        "formulas_latex": [
+            r"D_{ctl} = D_{otl} - D_t,\qquad \theta_{ds} = 2\arccos(1 - 2B_c),\qquad \theta_{ctl} = "
+            r"2\arccos\frac{D_s\,(1 - 2B_c)}{D_{ctl}}",
+            r"S_m = L_{bc}\left[(D_s - D_{otl}) + \frac{D_{ctl}}{X_t}\,g\right]",
+            r"F_w = \frac{\theta_{ctl} - \sin\theta_{ctl}}{2\pi},\qquad F_c = 1 - 2F_w",
+            r"S_{tb} = \frac{\pi}{4}\left[(D_t + L_{tb})^2 - D_t^2\right]N_t\,(1 - F_w),\qquad S_{sb} = \pi "
+            r"D_s\,\frac{L_{sb}}{2}\left(1 - \frac{\theta_{ds}}{2\pi}\right)",
+            r"F_{sbp} = \frac{L_{bc}\left[(D_s - D_{otl}) + L_{pl}\right]}{S_m}",
+            r"S_w = \frac{\pi}{4}D_s^2\,\frac{\theta_{ds} - \sin\theta_{ds}}{2\pi} - N_t\,F_w\,\frac{\pi}{4}D_t^2",
+            r"N_c = \frac{D_s\,(1 - 2B_c)}{X_l},\qquad N_{cw} = \frac{0.8}{X_l}\left[D_s B_c - \frac{D_s - "
+            r"D_{ctl}}{2}\right]",
+        ],
+    },
     "mechanical/V-9207": {
         "group": "exchanger-thermal",
         "slug": "v-9207-bell-delaware-corrections",
@@ -2090,6 +2173,25 @@ VESSELS = {
             r" + L_{bo}/L_{bc}},\qquad n = 0.6\ (1/3 \text{ for } Re < 100)",
             r"J_r = \left(\frac{10}{N_{ct}}\right)^{0.18}\ (Re < 20),\qquad J_r = 1\ (Re > 100),\qquad J_r \ge 0.4",
             r"h_s = h_{id}\,J_c\,J_l\,J_b\,J_s\,J_r",
+        ],
+    },
+    "mechanical/V-9208": {
+        "group": "exchanger-thermal",
+        "slug": "v-9208-bell-delaware-pressure-drop",
+        "guidance": (
+            "Use this for the shell-side pressure drop of a baffled exchanger once you have the pressure drop "
+            "of an ideal tube bank section: it adds the crossflow sections, the windows and the end zones "
+            "with their leakage and bypass corrections and shows where the pressure drop is spent."
+        ),
+        "formulas_latex": [
+            r"R_l = \exp\left[-1.33\,(1 + r_s)\,r_{lm}^{\,p}\right],\qquad p = 0.8 - 0.15\,(1 + r_s)",
+            r"R_b = \exp\left\{-3.7\,F_{sbp}\left[1 - \left(\frac{2N_{ss}}{N_c}\right)^{1/3}\right]\right\}",
+            r"R_s = \left(\frac{L_{bc}}{L_{bi}}\right)^{1.8} + \left(\frac{L_{bc}}{L_{bo}}\right)^{1.8}",
+            r"\Delta p_c = (N_b - 1)\,\Delta p_{bi}\,R_b\,R_l",
+            r"\Delta p_w = N_b\,(2 + 0.6\,N_{cw})\,\frac{G_w^2}{2\rho}\,R_l,\qquad G_w = \frac{\dot "
+            r"m}{\sqrt{S_m\,S_w}}",
+            r"\Delta p_e = \Delta p_{bi}\left(1 + \frac{N_{cw}}{N_c}\right)R_b\,R_s",
+            r"\Delta p_s = \Delta p_c + \Delta p_w + \Delta p_e",
         ],
     },
     "mechanical/V-9211": {
@@ -2277,6 +2379,20 @@ VESSELS = {
             r"4.567\,Re^{-0.242}\left(\frac{A}{A_o}\right)^{0.504}\left(\frac{P_t}{d_r}\right)^{-0.376}\left(\frac{P_l}{d_r}\right)^{-0.546}",
             r"K_a = 1 + \sigma^2",
             r"\Delta p = \left(K_a + N_r K_f\right)\frac{\rho\,V_{max}^2}{2}",
+        ],
+    },
+    "mechanical/V-9406": {
+        "group": "exchanger-thermal",
+        "slug": "v-9406-air-cooler-fan-power",
+        "guidance": (
+            "Use this for the fans of an air cooler: it gives the shaft and motor power for the air flow and "
+            "pressure rise, the temperature rise of the air for the duty, and what a change of fan speed or "
+            "air density does to flow, pressure and power."
+        ),
+        "formulas_latex": [
+            r"P_a = Q_v\,\Delta p,\qquad P_s = \frac{P_a}{\eta_f},\qquad P_m = \frac{P_s}{\eta_d}",
+            r"\Delta T_a = \frac{Q}{\rho\,Q_v\,c_p},\qquad T_2 = T_1 + \Delta T_a",
+            r"Q_{v2} = Q_v\,n,\qquad \Delta p_2 = \Delta p\,n^2\,r_\rho,\qquad P_{s2} = P_s\,n^3\,r_\rho",
         ],
     },
     "mechanical/V-9501": {
