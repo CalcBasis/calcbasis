@@ -62,6 +62,16 @@
       "name_zh": "安全泄放",
       "description": "Relief valve sizing for gas, steam and liquid in the form of API 520, standard orifice selection, and relief loads for the fire case and thermal expansion."
     },
+    "steel-sections": {
+      "name": "Steel materials and section properties",
+      "name_zh": "钢材与截面性质",
+      "description": "Material constants of structural steel by design code, and the geometric properties of welded and hollow sections that member checks start from."
+    },
+    "steel-columns": {
+      "name": "Steel members in tension and compression",
+      "name_zh": "钢结构轴心受力构件",
+      "description": "Effective lengths and the column buckling checks of AISC 360, EN 1993-1-1 and GB 50017 for steel members in axial compression."
+    },
     "vessel-basics": {
       "name": "Vessel design data, geometry and testing",
       "name_zh": "容器设计基础、几何与试验",
@@ -74,7 +84,7 @@
     }
   },
   "counts": {
-    "available": 313,
+    "available": 320,
     "hosted": 46,
     "planned": 0
   },
@@ -15339,6 +15349,1848 @@
           "references": []
         }
       ]
+    },
+    {
+      "id": "mechanical/G-1107",
+      "name": "Physical constants of structural steel by design code",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Modulus of elasticity, shear modulus, Poisson's ratio, density and coefficient of thermal expansion of structural carbon steel as AISC 360, EN 1993-1-1 and GB 50017 take them in design. The three codes use slightly different moduli (about 200, 210 and 206 GPa), which matters when a buckling or deflection result is compared across codes. Room-temperature values; they do not apply to stainless steel or to elevated temperature.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "standard",
+          "description": "Design code whose values are wanted. No default: use the values of the code the design follows.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "AISC_360",
+            "EN_1993_1_1",
+            "GB_50017"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "unit": "MPa",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "Shear modulus as the code states it.",
+          "unit": "MPa",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio.",
+          "unit": "1",
+          "symbol": "ν",
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "density",
+          "description": "Density.",
+          "unit": "kg/m**3",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "thermal_expansion",
+          "description": "Coefficient of linear thermal expansion.",
+          "unit": "1/K",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "shear_modulus_isotropic",
+          "description": "E / (2 · (1 + ν)), for comparison with the stated shear modulus.",
+          "unit": "MPa"
+        },
+        {
+          "name": "unit_weight",
+          "description": "Weight per unit volume, ρ · g.",
+          "unit": "kN/m**3",
+          "symbol": "γ",
+          "symbol_latex": "\\gamma"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "E, G, ν, ρ, α = values of the chosen code",
+          "latex": "E,\\ G,\\ \\nu,\\ \\rho,\\ \\alpha = \\text{values of the chosen code}"
+        },
+        {
+          "text": "G_iso = E / (2 · (1 + ν))",
+          "latex": "G_{iso} = \\frac{E}{2\\,(1 + \\nu)}"
+        },
+        {
+          "text": "γ = ρ · g",
+          "latex": "\\gamma = \\rho\\, g"
+        }
+      ],
+      "assumptions": [
+        "Structural carbon and low-alloy steel at room temperature."
+      ],
+      "limitations": [
+        "Not for stainless steel, cast iron or aluminium, and not for elevated temperature or fire design.",
+        "The values are written from memory of the three codes and have not been compared with their text."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "note": "Modulus of elasticity and shear modulus of steel as used throughout the Specification. Values written here from memory and not compared with the current edition."
+        },
+        {
+          "title": "EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "3.2.6 (2005 edition)",
+          "note": "Design values of material coefficients. Written here from memory and not compared with the text."
+        },
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures",
+          "license_status": "method_cited",
+          "publisher": "MOHURD",
+          "section": "chapter 4, physical properties of steel",
+          "note": "Written here from memory and not compared with the text."
+        }
+      ],
+      "related": [
+        "mechanical/G-2101",
+        "mechanical/G-2202",
+        "mechanical/G-2302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-1107.yaml"
+      },
+      "name_zh": "钢材物理常数（弹性模量、剪切模量、泊松比、密度、线膨胀系数）各规范取值",
+      "keywords": [
+        "steel modulus of elasticity",
+        "Young's modulus steel",
+        "shear modulus",
+        "Poisson ratio",
+        "steel density",
+        "thermal expansion steel",
+        "29000 ksi",
+        "210000 MPa",
+        "206000",
+        "钢材弹性模量",
+        "剪切模量",
+        "泊松比",
+        "钢材密度",
+        "线膨胀系数",
+        "物理性能"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1107-steel-physical-constants",
+      "guidance": "Use this to pick up the modulus of elasticity, shear modulus, Poisson's ratio, density and thermal expansion that a design code assumes for structural steel, before a buckling, deflection or thermal calculation. Choose the code the design follows: AISC 360 works with 29,000 ksi (about 200 GPa), EN 1993-1-1 with 210 GPa and GB 50017 with 206 GPa. The values are for carbon and low-alloy structural steel at room temperature, not for stainless steel or fire design.",
+      "updated": "2026-12-17T01:43:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 194,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/194"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-1107-V1"
+    },
+    {
+      "id": "mechanical/G-1201",
+      "name": "Welded I and H section properties",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Geometric properties of a doubly symmetric I or H section built from three plates: area and mass, second moments of area, elastic and plastic section moduli and radii of gyration about both axes, the St Venant torsion constant and the warping constant. Use it for welded plate girders and columns, or as a first estimate for a rolled shape; the root fillets of rolled shapes are not included, so tabulated values of rolled sections are a few percent larger.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "depth",
+          "description": "Overall depth over both flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of each flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of each flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{f}"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "area",
+          "description": "Cross-sectional area.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "mass_per_length",
+          "description": "Mass per metre at 7850 kg/m³.",
+          "unit": "kg/m",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "moment_of_inertia_x",
+          "description": "Second moment of area about the strong axis.",
+          "unit": "mm**4",
+          "symbol": "I_x",
+          "symbol_latex": "I_{x}"
+        },
+        {
+          "name": "moment_of_inertia_y",
+          "description": "Second moment of area about the weak axis.",
+          "unit": "mm**4",
+          "symbol": "I_y",
+          "symbol_latex": "I_{y}"
+        },
+        {
+          "name": "elastic_modulus_x",
+          "description": "Elastic section modulus, strong axis.",
+          "unit": "mm**3",
+          "symbol": "W_x",
+          "symbol_latex": "W_{x}"
+        },
+        {
+          "name": "elastic_modulus_y",
+          "description": "Elastic section modulus, weak axis.",
+          "unit": "mm**3",
+          "symbol": "W_y",
+          "symbol_latex": "W_{y}"
+        },
+        {
+          "name": "plastic_modulus_x",
+          "description": "Plastic section modulus, strong axis.",
+          "unit": "mm**3",
+          "symbol": "W_pl,x",
+          "symbol_latex": "W_{\\mathrm{pl},x}"
+        },
+        {
+          "name": "plastic_modulus_y",
+          "description": "Plastic section modulus, weak axis.",
+          "unit": "mm**3",
+          "symbol": "W_pl,y",
+          "symbol_latex": "W_{\\mathrm{pl},y}"
+        },
+        {
+          "name": "radius_of_gyration_x",
+          "description": "Radius of gyration, strong axis.",
+          "unit": "mm",
+          "symbol": "i_x",
+          "symbol_latex": "i_{x}"
+        },
+        {
+          "name": "radius_of_gyration_y",
+          "description": "Radius of gyration, weak axis.",
+          "unit": "mm",
+          "symbol": "i_y",
+          "symbol_latex": "i_{y}"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "St Venant torsion constant.",
+          "unit": "mm**4",
+          "symbol": "I_t",
+          "symbol_latex": "I_{t}"
+        },
+        {
+          "name": "warping_constant",
+          "description": "Warping constant.",
+          "unit": "mm**6",
+          "symbol": "I_w",
+          "symbol_latex": "I_{w}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "web_clear_depth",
+          "description": "Depth of the web between the flanges, h − 2·t_f.",
+          "unit": "mm",
+          "symbol": "h_w",
+          "symbol_latex": "h_{w}"
+        },
+        {
+          "name": "flange_centre_distance",
+          "description": "Distance between the flange centre lines, h − t_f.",
+          "unit": "mm",
+          "symbol": "h_0",
+          "symbol_latex": "h_{0}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "h_w = h − 2·t_f;   h_0 = h − t_f",
+          "latex": "h_w = h - 2\\,t_f \\qquad h_0 = h - t_f"
+        },
+        {
+          "text": "A = 2·b·t_f + h_w·t_w",
+          "latex": "A = 2\\,b\\,t_f + h_w\\,t_w"
+        },
+        {
+          "text": "I_x = (b·h³ − (b − t_w)·h_w³)/12",
+          "latex": "I_x = \\frac{b\\,h^3 - (b - t_w)\\,h_w^3}{12}"
+        },
+        {
+          "text": "I_y = (2·t_f·b³ + h_w·t_w³)/12",
+          "latex": "I_y = \\frac{2\\,t_f\\,b^3 + h_w\\,t_w^3}{12}"
+        },
+        {
+          "text": "W_x = I_x/(h/2);   W_y = I_y/(b/2)",
+          "latex": "W_x = \\frac{I_x}{h/2} \\qquad W_y = \\frac{I_y}{b/2}"
+        },
+        {
+          "text": "W_pl,x = b·t_f·h_0 + t_w·h_w²/4",
+          "latex": "W_{pl,x} = b\\,t_f\\,h_0 + \\frac{t_w\\,h_w^2}{4}"
+        },
+        {
+          "text": "W_pl,y = t_f·b²/2 + h_w·t_w²/4",
+          "latex": "W_{pl,y} = \\frac{t_f\\,b^2}{2} + \\frac{h_w\\,t_w^2}{4}"
+        },
+        {
+          "text": "i_x = √(I_x/A);   i_y = √(I_y/A)",
+          "latex": "i_x = \\sqrt{\\frac{I_x}{A}} \\qquad i_y = \\sqrt{\\frac{I_y}{A}}"
+        },
+        {
+          "text": "I_t = (2·b·t_f³ + h_0·t_w³)/3",
+          "latex": "I_t = \\frac{2\\,b\\,t_f^3 + h_0\\,t_w^3}{3}"
+        },
+        {
+          "text": "I_w = t_f·b³·h_0²/24",
+          "latex": "I_w = \\frac{t_f\\,b^3\\,h_0^2}{24}"
+        }
+      ],
+      "assumptions": [
+        "Two equal flanges and a centred web, all rectangular plates; welds and root fillets are ignored.",
+        "The torsion and warping constants treat the plates as thin."
+      ],
+      "limitations": [
+        "Doubly symmetric sections only: unequal flanges, tapered flanges and channels are not covered.",
+        "Gross properties: no deduction for holes and no effective widths for slender plates."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Section properties of thin-walled open sections (strength of materials; Vlasov torsion theory)",
+          "license_status": "public_domain",
+          "note": "Area and second moments by subtraction of rectangles; plastic moduli from the equal-area axis; St Venant constant as the sum of b·t³/3 over the three plates; warping constant of a doubly symmetric I section, I_w = t_f·b³·h_0²/24."
+        }
+      ],
+      "related": [
+        "mechanical/G-1202",
+        "mechanical/G-2101",
+        "mechanical/G-2202",
+        "mechanical/G-2302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-1201.yaml"
+      },
+      "name_zh": "焊接工字形与 H 形截面性质",
+      "keywords": [
+        "I section properties",
+        "H section",
+        "welded plate girder",
+        "moment of inertia",
+        "second moment of area",
+        "section modulus",
+        "plastic modulus",
+        "radius of gyration",
+        "torsion constant",
+        "warping constant",
+        "工字形截面",
+        "H形截面",
+        "截面特性",
+        "惯性矩",
+        "截面模量",
+        "塑性截面模量",
+        "回转半径",
+        "扭转常数",
+        "翘曲常数"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1201-welded-i-section-properties",
+      "guidance": "Use this for a doubly symmetric I or H section made of three plates: a welded plate girder or column, or a first estimate of a rolled shape. Give the overall depth, flange width and the two thicknesses. It returns everything a member check needs: area, second moments, elastic and plastic moduli, radii of gyration, torsion constant and warping constant. Root fillets are not included, so a rolled section's tabulated values are a few percent higher; for unequal flanges use a calculation for monosymmetric sections.",
+      "updated": "2026-12-17T01:43:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 194,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/194"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-1201-V1"
+    },
+    {
+      "id": "mechanical/G-1202",
+      "name": "Box and rectangular hollow section properties",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Geometric properties of a rectangular box: area and mass, second moments of area, elastic and plastic section moduli and radii of gyration about both axes, and the torsion constant. It covers a welded box with different flange and web plates (sharp corners) and a square or rectangular hollow section with a uniform wall and rounded corners. With the corner radii of the product standard it reproduces the tabulated properties of structural hollow sections.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "depth",
+          "description": "Outside depth.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "width",
+          "description": "Outside width.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the two walls of length b (the flanges), and of all four walls of a hollow section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the two walls of length h (the webs). Optional: left out, it equals flange_thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "outer_corner_radius",
+          "description": "Outside corner radius. EN 10210-2 calculates hot-finished sections with 1.5·t; cold-formed sections have 2·t to 3·t.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "sharp corners, as in a box welded from four plates",
+            "unit": "mm"
+          },
+          "symbol_latex": "r_{o}"
+        },
+        {
+          "name": "inner_corner_radius",
+          "description": "Inside corner radius. Optional: left out, the corner is concentric (r_o − t, not below 0). EN 10210-2 calculates with 1.0·t.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_{i}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "area",
+          "description": "Cross-sectional area.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "mass_per_length",
+          "description": "Mass per metre at 7850 kg/m³.",
+          "unit": "kg/m",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "moment_of_inertia_x",
+          "description": "Second moment of area about the axis parallel to b.",
+          "unit": "mm**4",
+          "symbol": "I_x",
+          "symbol_latex": "I_{x}"
+        },
+        {
+          "name": "moment_of_inertia_y",
+          "description": "Second moment of area about the axis parallel to h.",
+          "unit": "mm**4",
+          "symbol": "I_y",
+          "symbol_latex": "I_{y}"
+        },
+        {
+          "name": "elastic_modulus_x",
+          "description": "Elastic section modulus about x.",
+          "unit": "mm**3",
+          "symbol": "W_x",
+          "symbol_latex": "W_{x}"
+        },
+        {
+          "name": "elastic_modulus_y",
+          "description": "Elastic section modulus about y.",
+          "unit": "mm**3",
+          "symbol": "W_y",
+          "symbol_latex": "W_{y}"
+        },
+        {
+          "name": "plastic_modulus_x",
+          "description": "Plastic section modulus about x.",
+          "unit": "mm**3",
+          "symbol": "W_pl,x",
+          "symbol_latex": "W_{\\mathrm{pl},x}"
+        },
+        {
+          "name": "plastic_modulus_y",
+          "description": "Plastic section modulus about y.",
+          "unit": "mm**3",
+          "symbol": "W_pl,y",
+          "symbol_latex": "W_{\\mathrm{pl},y}"
+        },
+        {
+          "name": "radius_of_gyration_x",
+          "description": "Radius of gyration about x.",
+          "unit": "mm",
+          "symbol": "i_x",
+          "symbol_latex": "i_{x}"
+        },
+        {
+          "name": "radius_of_gyration_y",
+          "description": "Radius of gyration about y.",
+          "unit": "mm",
+          "symbol": "i_y",
+          "symbol_latex": "i_{y}"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "St Venant torsion constant.",
+          "unit": "mm**4",
+          "symbol": "I_t",
+          "symbol_latex": "I_{t}"
+        },
+        {
+          "name": "torsion_modulus",
+          "description": "Torsional modulus 2·A_m·t_min: torque divided by it is the Bredt shear stress in the thinner wall.",
+          "unit": "mm**3",
+          "symbol": "W_t",
+          "symbol_latex": "W_{t}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "enclosed_area",
+          "description": "Area enclosed by the wall mid-line.",
+          "unit": "mm**2",
+          "symbol": "A_m",
+          "symbol_latex": "A_{m}"
+        },
+        {
+          "name": "midline_perimeter",
+          "description": "Length of the wall mid-line.",
+          "unit": "mm",
+          "symbol": "p",
+          "symbol_latex": "p"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = A_out − A_in,   with A(b, h, r) = b·h − (4 − π)·r²",
+          "latex": "A = A_{out} - A_{in}, \\qquad A(b, h, r) = b\\,h - (4 - \\pi)\\,r^2"
+        },
+        {
+          "text": "I_x = I_out − I_in,   with I(b, h, r) = b·h³/12 − 4·(I_square − I_quarter circle) about the centroid",
+          "latex": "I_x = I_{out} - I_{in}, \\qquad I(b, h, r) = \\frac{b\\,h^3}{12} - 4\\,\\left(I_{\\square} - I_{\\frown}\\right)"
+        },
+        {
+          "text": "W_x = I_x/(h/2);   W_y = I_y/(b/2)",
+          "latex": "W_x = \\frac{I_x}{h/2} \\qquad W_y = \\frac{I_y}{b/2}"
+        },
+        {
+          "text": "W_pl,x = S_out − S_in,   with S(b, h, r) = b·h²/4 − 4·(r²·y_sq − (π·r²/4)·y_qc)",
+          "latex": "W_{pl,x} = S_{out} - S_{in}, \\qquad S(b, h, r) = \\frac{b\\,h^2}{4} - 4\\,\\left(r^2\\,y_{\\square} - \\frac{\\pi r^2}{4}\\,y_{\\frown}\\right)"
+        },
+        {
+          "text": "i_x = √(I_x/A);   i_y = √(I_y/A)",
+          "latex": "i_x = \\sqrt{\\frac{I_x}{A}} \\qquad i_y = \\sqrt{\\frac{I_y}{A}}"
+        },
+        {
+          "text": "r_c = (r_o + r_i)/2;   A_m = (b − t_w)·(h − t) − (4 − π)·r_c²;   p = 2·((b − t_w) + (h − t)) − 2·(4 − π)·r_c",
+          "latex": "r_c = \\frac{r_o + r_i}{2} \\qquad A_m = (b - t_w)(h - t) - (4 - \\pi)\\,r_c^2 \\qquad p = 2\\,\\left((b - t_w) + (h - t)\\right) - 2\\,(4 - \\pi)\\,r_c"
+        },
+        {
+          "text": "I_t = 4·A_m²/∮(ds/t) + Σ s·t³/3",
+          "latex": "I_t = \\frac{4\\,A_m^2}{\\oint \\mathrm{d}s / t} + \\sum \\frac{s\\,t^3}{3}"
+        },
+        {
+          "text": "W_t = 2·A_m·t_min",
+          "latex": "W_t = 2\\,A_m\\,t_{min}"
+        }
+      ],
+      "assumptions": [
+        "Outline symmetric about both axes; all four corners alike.",
+        "The torsion constant treats the wall as thin and takes the mid-line corner as an arc of the mean radius."
+      ],
+      "limitations": [
+        "Corner radii are handled only for a uniform wall.",
+        "Gross properties: no effective widths for slender walls, and no warping or distortion of the box."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Section properties of closed thin-walled sections (strength of materials; Bredt's formula)",
+          "license_status": "public_domain",
+          "note": "A rectangle with rounded corners is a rectangle less four corner pieces, each a square of side r less a quarter circle. Area, second moments and plastic moduli follow exactly by subtraction of the inner outline from the outer one. Torsion constant = Bredt term 4·A_m²/∮(ds/t) plus the wall term Σ s·t³/3."
+        },
+        {
+          "title": "EN 10210-2, Hot finished structural hollow sections — Tolerances, dimensions and sectional properties",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "note": "For a uniform wall the torsion constant used here is the same expression as the formula the standard gives for its tables (I_t = t³·p/3 + 2·K·A_h with K = 2·A_h·t/p). The standard's nominal corner radii are 1.5·t outside and 1.0·t inside. Recalled from memory, not compared with the text."
+        }
+      ],
+      "related": [
+        "mechanical/G-1201",
+        "mechanical/P-105",
+        "mechanical/G-2101",
+        "mechanical/G-2202"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-1202.yaml"
+      },
+      "name_zh": "箱形与矩形管截面性质（含圆角）",
+      "keywords": [
+        "box section properties",
+        "rectangular hollow section",
+        "square hollow section",
+        "RHS",
+        "SHS",
+        "HSS",
+        "welded box girder",
+        "corner radius",
+        "torsion constant Bredt",
+        "moment of inertia",
+        "plastic modulus",
+        "箱形截面",
+        "矩形管",
+        "方管",
+        "方矩管",
+        "截面特性",
+        "惯性矩",
+        "截面模量",
+        "扭转常数",
+        "圆角"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1202-box-hollow-section-properties",
+      "guidance": "Use this for a rectangular box. For a box welded from four plates give the flange and web thickness and leave the corner radius at zero. For a square or rectangular hollow section give one wall thickness and the corner radii: EN 10210-2 calculates hot-finished sections with 1.5 t outside and 1.0 t inside, and with those radii the result matches the section tables. The torsion constant is the closed-section (Bredt) value, which is why a box is so much stiffer in torsion than an I section of the same size.",
+      "updated": "2026-12-17T01:43:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 194,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/194"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-1202-P2"
+    },
+    {
+      "id": "mechanical/G-2101",
+      "name": "Column flexural buckling strength (AISC 360 E3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Compressive strength of a steel column for flexural buckling by AISC 360 section E3: the elastic buckling stress F_e from the slenderness L_c/r, the critical stress F_cr on the inelastic or the elastic branch of the column curve, the nominal strength F_cr·A_g and the available strength for LRFD (φ_c = 0.90) or ASD (Ω_c = 1.67). It applies to members without slender elements; check the governing axis by running it with the larger L_c/r. Torsional and flexural-torsional buckling are not covered.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress, for example 50 ksi (345 MPa) for ASTM A992. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "Structural steels covered by the Specification have yield stresses of about 36 to 100 ksi."
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "effective_length",
+          "description": "Effective length L_c = K·L about the axis considered.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{c}"
+        },
+        {
+          "name": "radius_of_gyration",
+          "description": "Radius of gyration about the same axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "gross_area",
+          "description": "Gross area of the member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_g",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{g}"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: φ_c·P_n with φ_c = 0.90, to compare with factored loads. ASD: P_n/Ω_c with Ω_c = 1.67, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 199947.96,
+            "reason": "29,000 ksi, the value AISC 360 states for steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "required_strength",
+          "description": "Required axial compressive strength on the same basis (P_u for LRFD, P_a for ASD). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{r}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "φ_c·P_n (LRFD) or P_n/Ω_c (ASD).",
+          "unit": "kN",
+          "symbol": "P_c",
+          "symbol_latex": "P_{c}"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "Nominal compressive strength F_cr·A_g.",
+          "unit": "kN",
+          "symbol": "P_n",
+          "symbol_latex": "P_{n}"
+        },
+        {
+          "name": "critical_stress",
+          "description": "Critical stress.",
+          "unit": "MPa",
+          "symbol": "F_cr",
+          "symbol_latex": "F_{\\mathrm{cr}}"
+        },
+        {
+          "name": "elastic_buckling_stress",
+          "description": "Elastic buckling stress.",
+          "unit": "MPa",
+          "symbol": "F_e",
+          "symbol_latex": "F_{e}"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness L_c/r.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "λ"
+        },
+        {
+          "name": "utilization",
+          "description": "required_strength / available strength (when the load is given).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "slenderness_limit",
+          "description": "4.71·√(E/F_y), the slenderness at which the curve changes branch.",
+          "unit": "1"
+        },
+        {
+          "name": "inelastic_branch",
+          "description": "1 when the inelastic branch governs, 0 for the elastic branch.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "λ = L_c/r",
+          "latex": "\\lambda = \\frac{L_c}{r}"
+        },
+        {
+          "text": "F_e = π²·E/λ²",
+          "latex": "F_e = \\frac{\\pi^2 E}{\\lambda^2}"
+        },
+        {
+          "text": "F_cr = 0.658^(F_y/F_e)·F_y   when λ ≤ 4.71·√(E/F_y) (F_y/F_e ≤ 2.25)",
+          "latex": "F_{cr} = 0.658^{F_y/F_e}\\,F_y \\quad \\text{when } \\lambda \\le 4.71\\sqrt{E/F_y}"
+        },
+        {
+          "text": "F_cr = 0.877·F_e   otherwise",
+          "latex": "F_{cr} = 0.877\\,F_e \\quad \\text{otherwise}"
+        },
+        {
+          "text": "P_n = F_cr·A_g",
+          "latex": "P_n = F_{cr}\\,A_g"
+        },
+        {
+          "text": "LRFD: φ_c·P_n with φ_c = 0.90;   ASD: P_n/Ω_c with Ω_c = 1.67",
+          "latex": "\\text{LRFD: } \\phi_c P_n,\\ \\phi_c = 0.90 \\qquad \\text{ASD: } P_n/\\Omega_c,\\ \\Omega_c = 1.67"
+        }
+      ],
+      "assumptions": [
+        "All elements of the cross section are nonslender, so the full gross area is effective.",
+        "Flexural buckling about the axis whose L_c and r are given governs."
+      ],
+      "limitations": [
+        "No torsional or flexural-torsional buckling (section E4), no single angles (E5), built-up members (E6) or slender elements (E7).",
+        "One axis per run: the axis with the larger L_c/r governs."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, section E3 (flexural buckling of members without slender elements)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "note": "Critical stress F_cr from the elastic buckling stress F_e, with the inelastic branch 0.658^(F_y/F_e) and the elastic branch 0.877·F_e; φ_c = 0.90, Ω_c = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions, which state the same equations."
+        }
+      ],
+      "related": [
+        "mechanical/G-2501",
+        "mechanical/G-2202",
+        "mechanical/G-2302",
+        "mechanical/G-1201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-2101.yaml"
+      },
+      "name_zh": "轴心受压构件弯曲屈曲强度（AISC 360 E3）",
+      "keywords": [
+        "AISC 360",
+        "E3",
+        "column buckling",
+        "flexural buckling",
+        "compressive strength",
+        "critical stress Fcr",
+        "KL/r",
+        "slenderness",
+        "LRFD",
+        "ASD",
+        "美标",
+        "轴心受压",
+        "受压构件",
+        "柱稳定",
+        "弯曲屈曲",
+        "长细比",
+        "临界应力"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2101-aisc-column-buckling",
+      "guidance": "Use this for the compressive strength of a steel column or brace to AISC 360 when flexural buckling governs: W shapes, HSS and other doubly symmetric members without slender elements. Give the yield stress, the effective length K·L and radius of gyration for the axis checked, the gross area and whether the loads are LRFD or ASD. Run it for each axis; the larger slenderness governs. It does not cover torsional or flexural-torsional buckling, single angles or slender elements, which have their own sections of chapter E.",
+      "updated": "2026-12-17T01:43:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 194,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/194"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2101-P1"
+    },
+    {
+      "id": "mechanical/G-2202",
+      "name": "Flexural buckling resistance N_b,Rd (EN 1993-1-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design buckling resistance of a uniform steel member in axial compression by EN 1993-1-1 clause 6.3.1: the non-dimensional slenderness from the buckling length and radius of gyration, the reduction factor χ for the chosen buckling curve (a0, a, b, c or d) and N_b,Rd = χ·A·f_y/γ_M1. For a class 4 section give the effective area as well. Check each axis with its own buckling length and curve; torsional and torsional-flexural buckling are not covered.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y for the steel grade and thickness, for example 355 MPa for S355 up to 40 mm (EN 1993-1-1 table 3.1). No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "EN 1993-1-1 covers grades S235 to S460; EN 1993-1-12 extends it to S700."
+          },
+          "symbol_latex": "f_{y}"
+        },
+        {
+          "name": "buckling_length",
+          "description": "Buckling length L_cr in the plane considered.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_cr",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{\\mathrm{cr}}"
+        },
+        {
+          "name": "radius_of_gyration",
+          "description": "Radius of gyration of the gross section about the axis of buckling.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "i"
+        },
+        {
+          "name": "area",
+          "description": "Gross cross-sectional area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "buckling_curve",
+          "description": "Buckling curve from EN 1993-1-1 table 6.2 for the section type, axis, thickness and grade. No default: it depends on the section.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "a0",
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        {
+          "name": "effective_area",
+          "description": "Effective area A_eff of a class 4 section. Optional: left out, the section is taken as class 1, 2 or 3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_eff",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{eff}}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "design value for steel in EN 1993-1-1 clause 3.2.6",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor γ_M1 for member instability.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "recommended value of EN 1993-1-1 for buildings; the National Annex may set another",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{M1}}"
+        },
+        {
+          "name": "design_force",
+          "description": "Design axial compression N_Ed. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{\\mathrm{Ed}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "buckling_resistance",
+          "description": "Design buckling resistance.",
+          "unit": "kN",
+          "symbol": "N_b,Rd",
+          "symbol_latex": "N_{b,\\mathrm{Rd}}"
+        },
+        {
+          "name": "reduction_factor",
+          "description": "Reduction factor for flexural buckling.",
+          "unit": "1",
+          "symbol": "χ",
+          "symbol_latex": "χ"
+        },
+        {
+          "name": "slenderness",
+          "description": "Non-dimensional slenderness.",
+          "unit": "1",
+          "symbol": "λ̄",
+          "symbol_latex": "\\bar{\\lambda}"
+        },
+        {
+          "name": "critical_force",
+          "description": "Elastic critical force of the gross section.",
+          "unit": "kN",
+          "symbol": "N_cr",
+          "symbol_latex": "N_{\\mathrm{cr}}"
+        },
+        {
+          "name": "utilization",
+          "description": "N_Ed / N_b,Rd (when the force is given).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "geometric_slenderness",
+          "description": "L_cr / i.",
+          "unit": "1"
+        },
+        {
+          "name": "reference_slenderness",
+          "description": "λ_1 = π·√(E/f_y).",
+          "unit": "1",
+          "symbol": "λ_1",
+          "symbol_latex": "λ_{1}"
+        },
+        {
+          "name": "phi",
+          "description": "Intermediate value Φ.",
+          "unit": "1",
+          "symbol": "Φ",
+          "symbol_latex": "\\Phi"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "λ_1 = π·√(E/f_y)",
+          "latex": "\\lambda_1 = \\pi\\sqrt{\\frac{E}{f_y}}"
+        },
+        {
+          "text": "λ̄ = (L_cr/i)/λ_1 · √(A_eff/A)",
+          "latex": "\\bar{\\lambda} = \\frac{L_{cr}/i}{\\lambda_1}\\sqrt{\\frac{A_{eff}}{A}}"
+        },
+        {
+          "text": "Φ = 0.5·(1 + α·(λ̄ − 0.2) + λ̄²)",
+          "latex": "\\Phi = 0.5\\left(1 + \\alpha\\,(\\bar{\\lambda} - 0.2) + \\bar{\\lambda}^2\\right)"
+        },
+        {
+          "text": "χ = 1/(Φ + √(Φ² − λ̄²)) ≤ 1;   χ = 1 for λ̄ ≤ 0.2",
+          "latex": "\\chi = \\frac{1}{\\Phi + \\sqrt{\\Phi^2 - \\bar{\\lambda}^2}} \\le 1"
+        },
+        {
+          "text": "N_b,Rd = χ·A_eff·f_y/γ_M1",
+          "latex": "N_{b,Rd} = \\frac{\\chi\\,A_{eff}\\,f_y}{\\gamma_{M1}}"
+        },
+        {
+          "text": "N_cr = π²·E·A/(L_cr/i)²",
+          "latex": "N_{cr} = \\frac{\\pi^2 E A}{(L_{cr}/i)^2}"
+        }
+      ],
+      "assumptions": [
+        "Uniform member in constant axial compression; A_eff = A for classes 1 to 3.",
+        "Flexural buckling in the plane whose buckling length and radius of gyration are given."
+      ],
+      "limitations": [
+        "No torsional or torsional-flexural buckling, and no shift of the centroid of a class 4 section.",
+        "The buckling curve is an input; it is not selected from the section type here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.3.1 (2005 edition)",
+          "note": "Reduction factor χ for flexural buckling from the non-dimensional slenderness and the imperfection factor of the buckling curve (a0 0.13, a 0.21, b 0.34, c 0.49, d 0.76). Method cited; text not reproduced. Written from memory of the 2005 edition; clause numbers differ in the 2022 edition."
+        }
+      ],
+      "related": [
+        "mechanical/G-2501",
+        "mechanical/G-2101",
+        "mechanical/G-2302",
+        "mechanical/G-1201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-2202.yaml"
+      },
+      "name_zh": "轴心受压构件弯曲屈曲承载力 Nb,Rd（EN 1993-1-1）",
+      "keywords": [
+        "EN 1993-1-1",
+        "Eurocode 3",
+        "flexural buckling",
+        "buckling resistance",
+        "Nb,Rd",
+        "buckling curve",
+        "reduction factor chi",
+        "non-dimensional slenderness",
+        "column buckling",
+        "欧标",
+        "欧洲规范",
+        "轴心受压",
+        "受压构件",
+        "弯曲屈曲",
+        "屈曲曲线",
+        "稳定系数",
+        "柱稳定"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2202-en-flexural-buckling",
+      "guidance": "Use this for the buckling resistance of a steel column or strut to Eurocode 3. Give the yield strength, the buckling length and radius of gyration for the plane checked, the area and the buckling curve, which EN 1993-1-1 table 6.2 assigns by section type, axis, flange thickness and grade (for example curve b for a rolled H section about the major axis with h/b up to 1.2). Run it for each axis with its own curve. For a class 4 section also give the effective area. The partial factor defaults to 1.0; some National Annexes use another value.",
+      "updated": "2026-12-17T01:43:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 194,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/194"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2202-V1"
+    },
+    {
+      "id": "mechanical/G-2302",
+      "name": "Axial compression stability factor φ (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Overall stability of a solid-web steel member in axial compression by GB 50017-2017 clause 7.2.1: the slenderness λ = l_0/i, the stability factor φ for section class a, b, c or d from the expressions of appendix D, the capacity φ·A·f and, with the axial force, the check N/(φ·A·f) ≤ 1. The slenderness is that for flexural buckling about the axis given; for torsional or flexural-torsional buckling enter the equivalent slenderness of clause 7.2.2 through the effective length.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_strength",
+          "description": "Design value f of the steel strength in tension, compression and bending for the grade and thickness group, for example 215 MPa for Q235 up to 16 mm or 305 MPa for Q355 up to 16 mm (GB 50017 table 4.4.1). No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y of the steel, for example 235 MPa for Q235 or 355 MPa for Q355. It sets the normalised slenderness. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 500.0,
+            "unit": "MPa",
+            "reason": "GB 50017 covers grades Q235 to Q460."
+          },
+          "symbol_latex": "f_{y}"
+        },
+        {
+          "name": "effective_length",
+          "description": "Effective length l_0 about the axis considered.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{0}"
+        },
+        {
+          "name": "radius_of_gyration",
+          "description": "Radius of gyration about the same axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "i"
+        },
+        {
+          "name": "area",
+          "description": "Gross cross-sectional area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "section_class",
+          "description": "Section class a, b, c or d from GB 50017 tables 7.2.1-1 and 7.2.1-2 for the section type, axis and plate thickness. No default: it depends on the section.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "value for steel in GB 50017 chapter 4",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "axial_force",
+          "description": "Design axial compression N. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stability_factor",
+          "description": "Stability factor of the axially compressed member.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "capacity",
+          "description": "Axial force at which N/(φ·A·f) = 1.",
+          "unit": "kN",
+          "symbol": "N_max",
+          "symbol_latex": "N_{\\max}"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness l_0/i.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "λ"
+        },
+        {
+          "name": "utilization",
+          "description": "N/(φ·A·f) (when the force is given); must not exceed 1.",
+          "unit": "1"
+        },
+        {
+          "name": "stress",
+          "description": "N/(φ·A) (when the force is given), to compare with f.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "normalised_slenderness",
+          "description": "λ_n = (λ/π)·√(f_y/E).",
+          "unit": "1",
+          "symbol": "λ_n",
+          "symbol_latex": "λ_{n}"
+        },
+        {
+          "name": "slenderness_over_epsilon",
+          "description": "λ/ε_k with ε_k = √(235/f_y), the argument of the appendix D tables.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "λ = l_0/i",
+          "latex": "\\lambda = \\frac{l_0}{i}"
+        },
+        {
+          "text": "λ_n = (λ/π)·√(f_y/E)",
+          "latex": "\\lambda_n = \\frac{\\lambda}{\\pi}\\sqrt{\\frac{f_y}{E}}"
+        },
+        {
+          "text": "φ = 1 − α_1·λ_n²   for λ_n ≤ 0.215",
+          "latex": "\\varphi = 1 - \\alpha_1\\,\\lambda_n^2 \\quad (\\lambda_n \\le 0.215)"
+        },
+        {
+          "text": "φ = ((α_2 + α_3·λ_n + λ_n²) − √((α_2 + α_3·λ_n + λ_n²)² − 4·λ_n²))/(2·λ_n²)   for λ_n > 0.215",
+          "latex": "\\varphi = \\frac{(\\alpha_2 + \\alpha_3\\lambda_n + \\lambda_n^2) - \\sqrt{(\\alpha_2 + \\alpha_3\\lambda_n + \\lambda_n^2)^2 - 4\\lambda_n^2}}{2\\,\\lambda_n^2} \\quad (\\lambda_n > 0.215)"
+        },
+        {
+          "text": "N_max = φ·A·f",
+          "latex": "N_{max} = \\varphi\\,A\\,f"
+        },
+        {
+          "text": "N/(φ·A·f) ≤ 1",
+          "latex": "\\frac{N}{\\varphi\\,A\\,f} \\le 1"
+        }
+      ],
+      "assumptions": [
+        "Solid-web member in uniform axial compression; plate width-to-thickness ratios meet clause 7.3.1, so the gross area is effective.",
+        "The slenderness given is the governing one for the axis and buckling mode considered."
+      ],
+      "limitations": [
+        "The section class and any equivalent slenderness for torsional or flexural-torsional buckling are inputs; they are not derived here.",
+        "No strength check of the net section (clause 7.1) and no laced or battened members (clause 7.2.3)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures",
+          "license_status": "method_cited",
+          "publisher": "MOHURD",
+          "section": "7.2.1 and appendix D",
+          "note": "Stability check N/(φ·A·f) ≤ 1 with the stability factor φ of section classes a, b, c and d from the closed-form expressions behind the appendix D tables. Method cited; text and tables not reproduced. Coefficients written from memory; the results agree with the tabulated φ values recalled for λ/ε_k = 100."
+        }
+      ],
+      "related": [
+        "mechanical/G-2501",
+        "mechanical/G-2101",
+        "mechanical/G-2202",
+        "mechanical/G-1201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-2302.yaml"
+      },
+      "name_zh": "轴心受压构件整体稳定与稳定系数 φ（GB 50017）",
+      "keywords": [
+        "GB 50017",
+        "axial compression stability",
+        "stability factor phi",
+        "column buckling",
+        "slenderness ratio",
+        "section class a b c d",
+        "Q235",
+        "Q355",
+        "国标",
+        "钢结构设计标准",
+        "轴心受压",
+        "整体稳定",
+        "稳定系数",
+        "轴压稳定",
+        "长细比",
+        "受压构件",
+        "柱稳定"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2302-gb-axial-stability",
+      "guidance": "Use this for the overall stability of an axially compressed steel member to GB 50017-2017. Give the design strength f and the yield strength of the steel, the effective length and radius of gyration for the axis checked, the area and the section class a, b, c or d from the code's classification tables. It returns the stability factor φ, the capacity φ·A·f and, with the axial force, the ratio N/(φ·A·f), which must not exceed 1. Run it for each axis. For singly symmetric sections the code replaces the slenderness with an equivalent one; enter that through the effective length.",
+      "updated": "2026-12-17T01:43:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 194,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/194"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2302-V1"
+    },
+    {
+      "id": "mechanical/G-2501",
+      "name": "Effective length factor K for ideal end conditions",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective length factor K of a column for the six textbook combinations of end restraint, as the theoretical value and as the larger value recommended for design where a fixed end is never perfectly rigid. With the column length it returns the effective length K·L, and with E and I the Euler buckling load π²·E·I/(K·L)². For columns in frames, where K depends on the stiffness of the connected beams, use an alignment-chart or code method instead.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "end_conditions",
+          "description": "Restraint at the two ends. fixed: rotation and translation prevented; pinned: translation prevented, rotation free; sway_guided: rotation prevented, sideways translation free; free: nothing prevented.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "fixed_fixed",
+            "fixed_pinned",
+            "fixed_sway_guided",
+            "pinned_pinned",
+            "fixed_free",
+            "pinned_sway_guided"
+          ]
+        },
+        {
+          "name": "k_basis",
+          "description": "recommended: design value that allows for imperfect fixity; theoretical: ideal restraint.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "recommended",
+            "theoretical"
+          ],
+          "default": {
+            "value": "recommended",
+            "reason": "a real fixed end is never fully rigid, so design uses the larger recommended K"
+          }
+        },
+        {
+          "name": "length",
+          "description": "Column length between the ends. Optional; needed for the effective length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity. Optional; with moment_of_inertia it gives the Euler load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "moment_of_inertia",
+          "description": "Second moment of area about the axis of buckling. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "k_used",
+          "description": "Effective length factor on the chosen basis.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "k_theoretical",
+          "description": "Theoretical K for ideal restraint.",
+          "unit": "1"
+        },
+        {
+          "name": "k_recommended",
+          "description": "Recommended design K.",
+          "unit": "1"
+        },
+        {
+          "name": "effective_length",
+          "description": "K · L (when the length is given).",
+          "unit": "mm",
+          "symbol": "L_e",
+          "symbol_latex": "L_{e}"
+        },
+        {
+          "name": "euler_load",
+          "description": "Elastic buckling load (when L, E and I are given).",
+          "unit": "kN",
+          "symbol": "P_e",
+          "symbol_latex": "P_{e}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "K = tabulated value for the end conditions (theoretical or recommended)",
+          "latex": "K = \\text{tabulated value for the end conditions}"
+        },
+        {
+          "text": "L_e = K·L",
+          "latex": "L_e = K\\,L"
+        },
+        {
+          "text": "P_e = π²·E·I/(K·L)²",
+          "latex": "P_e = \\frac{\\pi^2 E I}{(K L)^2}"
+        }
+      ],
+      "assumptions": [
+        "Straight prismatic column, constant axial force, restraint only at the two ends.",
+        "The Euler load is elastic: no residual stress, crookedness or yielding."
+      ],
+      "limitations": [
+        "Isolated column with idealised ends; not for columns whose restraint comes from frame members.",
+        "The Euler load is not a design strength. Use the column curve of the design code with K·L."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Euler buckling of an elastic column with ideal end conditions (Euler, 1744)",
+          "license_status": "public_domain",
+          "note": "P_e = π²·E·I/(K·L)². The theoretical K is the ratio of the half wavelength of the buckled shape to the column length; the 0.7 of the fixed-pinned case is the rounded root 0.6992 of tan x = x."
+        },
+        {
+          "title": "ANSI/AISC 360, Commentary to Appendix 7, table of approximate values of the effective length factor K",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "note": "Recommended design values where ideal conditions are approximated (0.65, 0.80, 1.2, 1.0, 2.1, 2.0), after the Structural Stability Research Council. Recalled from memory, not compared with the text."
+        }
+      ],
+      "related": [
+        "mechanical/G-2101",
+        "mechanical/G-2202",
+        "mechanical/G-2302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-2501.yaml"
+      },
+      "name_zh": "理想端部约束的计算长度系数 K 与欧拉临界力",
+      "keywords": [
+        "effective length factor",
+        "K factor",
+        "buckling length",
+        "Euler load",
+        "column end conditions",
+        "fixed pinned",
+        "cantilever column",
+        "计算长度系数",
+        "计算长度",
+        "欧拉临界力",
+        "压杆稳定",
+        "端部约束",
+        "悬臂柱"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2501-effective-length-factor",
+      "guidance": "Use this to turn the end restraint of an isolated column into an effective length. Pick one of the six textbook cases; it returns the theoretical K and the larger value recommended for design, because a real fixed end is never perfectly rigid. With the length it gives K·L, and with E and I the Euler load. Feed K·L into the column check of the design code. For a column in a frame, where the restraint comes from the beams, this table is only a starting point.",
+      "updated": "2026-12-17T01:43:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 194,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/194"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2501-V2"
     },
     {
       "id": "mechanical/P-101",

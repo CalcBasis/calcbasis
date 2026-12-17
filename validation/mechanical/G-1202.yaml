@@ -1,0 +1,106 @@
+calculation: mechanical/G-1202
+cases:
+  - id: G-1202-P1
+    title: Hot-finished square hollow section 100 x 100 x 5
+    kind: published
+    source: >-
+      Section tables to EN 10210-2, as reproduced in manufacturers' catalogues and in the SCI "Blue Book", for
+      SHS 100 x 100 x 5: A = 18.7 cm², I = 279 cm⁴, W_el = 55.9 cm³, W_pl = 66.4 cm³, i = 3.86 cm,
+      I_t = 439 cm⁴, mass 14.7 kg/m. The standard calculates with corner radii 1.5 t outside and 1.0 t inside.
+      Tabulated values quoted from memory, not re-read from the tables; they are given to three figures.
+    inputs:
+      depth: {value: 100, unit: mm}
+      width: {value: 100, unit: mm}
+      flange_thickness: {value: 5, unit: mm}
+      outer_corner_radius: {value: 7.5, unit: mm}
+      inner_corner_radius: {value: 5, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        area: {value: 18.7, unit: cm**2, rel_tol: 3.0e-3}
+        mass_per_length: {value: 14.7, unit: kg/m, rel_tol: 3.0e-3}
+        moment_of_inertia_x: {value: 279, unit: cm**4, rel_tol: 3.0e-3}
+        elastic_modulus_x: {value: 55.9, unit: cm**3, rel_tol: 3.0e-3}
+        plastic_modulus_x: {value: 66.4, unit: cm**3, rel_tol: 3.0e-3}
+        radius_of_gyration_x: {value: 3.86, unit: cm, rel_tol: 3.0e-3}
+        torsion_constant: {value: 439, unit: cm**4, rel_tol: 3.0e-3}
+  - id: G-1202-P2
+    title: Hot-finished rectangular hollow section 200 x 100 x 8
+    kind: published
+    source: >-
+      Section tables to EN 10210-2 for RHS 200 x 100 x 8: A = 44.8 cm², I_y = 2234 cm⁴ (major axis),
+      I_z = 739 cm⁴, W_el = 223 and 148 cm³, W_pl = 282 and 172 cm³, I_t = 1804 cm⁴. Corner radii 12 mm outside
+      and 8 mm inside. Tabulated values quoted from memory, not re-read from the tables.
+    inputs:
+      depth: {value: 200, unit: mm}
+      width: {value: 100, unit: mm}
+      flange_thickness: {value: 8, unit: mm}
+      outer_corner_radius: {value: 12, unit: mm}
+      inner_corner_radius: {value: 8, unit: mm}
+    expect:
+      results:
+        area: {value: 44.8, unit: cm**2, rel_tol: 3.0e-3}
+        moment_of_inertia_x: {value: 2234, unit: cm**4, rel_tol: 1.0e-3}
+        moment_of_inertia_y: {value: 739, unit: cm**4, rel_tol: 1.0e-3}
+        elastic_modulus_x: {value: 223, unit: cm**3, rel_tol: 3.0e-3}
+        elastic_modulus_y: {value: 148, unit: cm**3, rel_tol: 3.0e-3}
+        plastic_modulus_x: {value: 282, unit: cm**3, rel_tol: 3.0e-3}
+        plastic_modulus_y: {value: 172, unit: cm**3, rel_tol: 3.0e-3}
+        torsion_constant: {value: 1804, unit: cm**4, rel_tol: 1.0e-3}
+  - id: G-1202-V1
+    title: Welded box 400 x 300 with 20 mm flanges and 10 mm webs
+    kind: hand_calculation
+    source: >-
+      By the parallel-axis theorem. A = 2 x 300 x 20 + 2 x 360 x 10 = 19,200 mm².
+      I_x = 2 x (300 x 20³/12 + 6000 x 190²) + 2 x 10 x 360³/12 = 433,600,000 + 77,760,000 = 511,360,000 mm⁴.
+      I_y = 2 x 20 x 300³/12 + 2 x (360 x 10³/12 + 3600 x 145²) = 90,000,000 + 151,440,000 = 241,440,000 mm⁴.
+      W_pl,x = 2 x 6000 x 190 + 4 x (180 x 10) x 90 = 2,928,000 mm³.
+      W_pl,y = 4 x (150 x 20) x 75 + 2 x 3600 x 145 = 1,944,000 mm³.
+      Mid-line 290 x 380 mm: A_m = 110,200 mm²; ∮ds/t = 2 x 290/20 + 2 x 380/10 = 105;
+      Bredt term = 4 x 110,200²/105 = 462,630,095 mm⁴; wall term = (2 x 290 x 8000 + 2 x 380 x 1000)/3
+      = 1,800,000 mm⁴; I_t = 464,430,095 mm⁴. W_t = 2 x 110,200 x 10 = 2,204,000 mm³.
+    inputs:
+      depth: {value: 400, unit: mm}
+      width: {value: 300, unit: mm}
+      flange_thickness: {value: 20, unit: mm}
+      web_thickness: {value: 10, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        area: {value: 19200, unit: mm**2, rel_tol: 1.0e-9}
+        moment_of_inertia_x: {value: 511360000, unit: mm**4, rel_tol: 1.0e-9}
+        moment_of_inertia_y: {value: 241440000, unit: mm**4, rel_tol: 1.0e-9}
+        plastic_modulus_x: {value: 2928000, unit: mm**3, rel_tol: 1.0e-9}
+        plastic_modulus_y: {value: 1944000, unit: mm**3, rel_tol: 1.0e-9}
+        torsion_constant: {value: 464430095, unit: mm**4, rel_tol: 1.0e-8}
+        torsion_modulus: {value: 2204000, unit: mm**3, rel_tol: 1.0e-9}
+  - id: G-1202-B1
+    title: Corner radius of half the side, which is a round tube
+    kind: boundary
+    source: >-
+      A 100 x 100 x 5 section with r_o = 50 and r_i = 45 mm is a tube of 100 mm outside and 90 mm inside
+      diameter. A = π(50² - 45²) = 1492.26 mm²; I = π(50⁴ - 45⁴)/4 = 1,688,115 mm⁴;
+      W_pl = (100³ - 90³)/6 = 45,166.7 mm³.
+    inputs:
+      depth: {value: 100, unit: mm}
+      width: {value: 100, unit: mm}
+      flange_thickness: {value: 5, unit: mm}
+      outer_corner_radius: {value: 50, unit: mm}
+      inner_corner_radius: {value: 45, unit: mm}
+    expect:
+      results:
+        area: {value: 1492.26, unit: mm**2, rel_tol: 1.0e-5}
+        moment_of_inertia_x: {value: 1688115, unit: mm**4, rel_tol: 1.0e-5}
+        moment_of_inertia_y: {value: 1688115, unit: mm**4, rel_tol: 1.0e-5}
+        plastic_modulus_x: {value: 45166.7, unit: mm**3, rel_tol: 1.0e-5}
+  - id: G-1202-R1
+    title: Corner radius with unequal flange and web thickness
+    kind: reject
+    source: "Corner radii are handled only for a uniform wall."
+    inputs:
+      depth: {value: 400, unit: mm}
+      width: {value: 300, unit: mm}
+      flange_thickness: {value: 20, unit: mm}
+      web_thickness: {value: 10, unit: mm}
+      outer_corner_radius: {value: 15, unit: mm}
+    expect_error: out_of_scope

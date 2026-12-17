@@ -1,0 +1,62 @@
+calculation: mechanical/G-2501
+cases:
+  - id: G-2501-V1
+    title: Pin-ended column, Euler load
+    kind: hand_calculation
+    source: >-
+      K = 1.0 on both bases. L = 3000 mm, E = 210,000 MPa, I = 8356 cm⁴ = 8.356 x 10⁷ mm⁴.
+      P_e = π² x 210,000 x 8.356 x 10⁷/3000² = 1.7319 x 10¹⁴/9 x 10⁶ = 19,243 kN.
+    inputs:
+      end_conditions: pinned_pinned
+      length: {value: 3000, unit: mm}
+      elastic_modulus: {value: 210000, unit: MPa}
+      moment_of_inertia: {value: 8356, unit: cm**4}
+    expect:
+      no_warnings: true
+      results:
+        k_used: {value: 1.0, unit: "1", rel_tol: 1.0e-9}
+        effective_length: {value: 3000, unit: mm, rel_tol: 1.0e-9}
+        euler_load: {value: 19243, unit: kN, rel_tol: 1.0e-4}
+  - id: G-2501-V2
+    title: Cantilever column with the recommended design value
+    kind: hand_calculation
+    source: >-
+      Fixed at the base and free at the top: theoretical K = 2.0, recommended 2.1. L_e = 2.1 x 3000 = 6300 mm.
+      P_e = 19,243/2.1² = 4363.5 kN for the section of case V1.
+    inputs:
+      end_conditions: fixed_free
+      length: {value: 3, unit: m}
+      elastic_modulus: {value: 210, unit: GPa}
+      moment_of_inertia: {value: 8356, unit: cm**4}
+    expect:
+      warnings: [sway_column]
+      results:
+        k_theoretical: {value: 2.0, unit: "1", rel_tol: 1.0e-9}
+        k_recommended: {value: 2.1, unit: "1", rel_tol: 1.0e-9}
+        effective_length: {value: 6300, unit: mm, rel_tol: 1.0e-9}
+        euler_load: {value: 4363.5, unit: kN, rel_tol: 1.0e-4}
+  - id: G-2501-B1
+    title: Fixed-pinned column on the theoretical basis
+    kind: boundary
+    source: >-
+      The buckling condition tan(x) = x has its first root at x = 4.4934, so K = π/4.4934 = 0.6992, which the
+      table rounds to 0.7; the recommended design value is 0.80.
+      With L = 3000 mm and the section of case V1, P_e = 19,243/0.7² = 39,272 kN.
+    inputs:
+      end_conditions: fixed_pinned
+      k_basis: theoretical
+      length: {value: 3000, unit: mm}
+      elastic_modulus: {value: 210000, unit: MPa}
+      moment_of_inertia: {value: 8356, unit: cm**4}
+    expect:
+      results:
+        k_used: {value: 0.7, unit: "1", rel_tol: 1.0e-9}
+        k_recommended: {value: 0.8, unit: "1", rel_tol: 1.0e-9}
+        effective_length: {value: 2100, unit: mm, rel_tol: 1.0e-9}
+        euler_load: {value: 39272, unit: kN, rel_tol: 1.0e-4}
+  - id: G-2501-R1
+    title: End conditions that are not in the table
+    kind: reject
+    inputs:
+      end_conditions: spring_supported
+    expect_error: invalid_value

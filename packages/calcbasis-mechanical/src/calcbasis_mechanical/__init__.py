@@ -2,7 +2,7 @@
 
 from calcbasis.registry import default_registry as _registry
 
-from . import piping, planned, threaded, vessels, welds  # noqa: F401  (import registers the calculations)
+from . import piping, planned, steel, threaded, vessels, welds  # noqa: F401  (import registers the calculations)
 from .changes import CATALOG_CHANGES  # noqa: F401  (read by calcbasis.catalog)
 from .names_zh import NAMES_ZH
 from .presentation import CATALOG_PRESENTATION  # noqa: F401  (read by calcbasis.catalog)

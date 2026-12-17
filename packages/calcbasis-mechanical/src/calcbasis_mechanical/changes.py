@@ -1035,6 +1035,27 @@ CATALOG_CHANGES = {
             "reported_by": "A test of the hosted service by an AI agent",
         },
     ],
+    "mechanical/G-1107": [
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 194},
+    ],
+    "mechanical/G-1201": [
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 194},
+    ],
+    "mechanical/G-1202": [
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 194},
+    ],
+    "mechanical/G-2101": [
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 194},
+    ],
+    "mechanical/G-2202": [
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 194},
+    ],
+    "mechanical/G-2302": [
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 194},
+    ],
+    "mechanical/G-2501": [
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 194},
+    ],
     "mechanical/P-101": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 47},
         {

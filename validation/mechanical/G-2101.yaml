@@ -1,0 +1,127 @@
+calculation: mechanical/G-2101
+cases:
+  - id: G-2101-P1
+    title: W14x132 column, 30 ft effective length, ASTM A992
+    kind: published
+    source: >-
+      AISC Design Examples (free companion to the Steel Construction Manual), example E.1, and Manual table 4-1:
+      W14x132, F_y = 50 ksi, L_c = 30 ft about the weak axis, r_y = 3.76 in., A_g = 38.8 in². The available
+      strengths are φ_c P_n = 893 kips (LRFD) and P_n/Ω_c = 594 kips (ASD). Quoted from memory, not re-read.
+      By hand: L_c/r = 360/3.76 = 95.74; F_e = π² x 29,000/95.74² = 31.22 ksi; F_cr = 0.658^(50/31.22) x 50
+      = 25.58 ksi; P_n = 25.58 x 38.8 = 992.5 kips; 0.90 x 992.5 = 893 kips.
+    inputs:
+      yield_strength: {value: 50, unit: ksi}
+      effective_length: {value: 30, unit: ft}
+      radius_of_gyration: {value: 3.76, unit: in}
+      gross_area: {value: 38.8, unit: in**2}
+      design_basis: LRFD
+    expect:
+      no_warnings: true
+      results:
+        available_strength: {value: 893, unit: kip, rel_tol: 1.0e-3}
+        critical_stress: {value: 25.58, unit: ksi, rel_tol: 1.0e-3}
+        elastic_buckling_stress: {value: 31.22, unit: ksi, rel_tol: 1.0e-3}
+        slenderness: {value: 95.74, unit: "1", rel_tol: 1.0e-4}
+  - id: G-2101-P2
+    title: The same column by ASD
+    kind: published
+    source: >-
+      Same example and table: P_n/Ω_c = 992.5/1.67 = 594 kips. Quoted from memory, not re-read.
+    inputs:
+      yield_strength: {value: 50, unit: ksi}
+      effective_length: {value: 30, unit: ft}
+      radius_of_gyration: {value: 3.76, unit: in}
+      gross_area: {value: 38.8, unit: in**2}
+      design_basis: ASD
+    expect:
+      results:
+        available_strength: {value: 594, unit: kip, rel_tol: 1.0e-3}
+  - id: G-2101-V1
+    title: Inelastic branch in SI units
+    kind: hand_calculation
+    source: >-
+      F_y = 345 MPa, E = 200,000 MPa, L_c = 4000 mm, r = 50 mm, A_g = 10,000 mm². L_c/r = 80, below
+      4.71 x sqrt(200,000/345) = 113.4. F_e = π² x 200,000/80² = 308.43 MPa. F_cr = 0.658^(345/308.43) x 345
+      = 0.658^1.1186 x 345 = 216.02 MPa. P_n = 2160.2 kN; φ_c P_n = 1944.2 kN. With P_u = 1500 kN the
+      utilization is 0.7715.
+    inputs:
+      yield_strength: {value: 345, unit: MPa}
+      elastic_modulus: {value: 200000, unit: MPa}
+      effective_length: {value: 4000, unit: mm}
+      radius_of_gyration: {value: 50, unit: mm}
+      gross_area: {value: 10000, unit: mm**2}
+      design_basis: LRFD
+      required_strength: {value: 1500, unit: kN}
+    expect:
+      no_warnings: true
+      results:
+        elastic_buckling_stress: {value: 308.43, unit: MPa, rel_tol: 1.0e-4}
+        critical_stress: {value: 216.02, unit: MPa, rel_tol: 1.0e-4}
+        nominal_strength: {value: 2160.2, unit: kN, rel_tol: 1.0e-4}
+        available_strength: {value: 1944.2, unit: kN, rel_tol: 1.0e-4}
+        utilization: {value: 0.7715, unit: "1", rel_tol: 1.0e-3}
+        inelastic_branch: {value: 1, unit: "1", abs_tol: 1.0e-9}
+  - id: G-2101-V2
+    title: Elastic branch
+    kind: hand_calculation
+    source: >-
+      Same steel, L_c/r = 7500/50 = 150, above 113.4. F_e = π² x 200,000/150² = 87.730 MPa.
+      F_cr = 0.877 x 87.730 = 76.939 MPa. P_n = 769.39 kN; ASD: 769.39/1.67 = 460.71 kN.
+    inputs:
+      yield_strength: {value: 345, unit: MPa}
+      elastic_modulus: {value: 200000, unit: MPa}
+      effective_length: {value: 7500, unit: mm}
+      radius_of_gyration: {value: 50, unit: mm}
+      gross_area: {value: 10000, unit: mm**2}
+      design_basis: ASD
+    expect:
+      results:
+        critical_stress: {value: 76.939, unit: MPa, rel_tol: 1.0e-4}
+        available_strength: {value: 460.71, unit: kN, rel_tol: 1.0e-4}
+        inelastic_branch: {value: 0, unit: "1", abs_tol: 1.0e-9}
+  - id: G-2101-B1
+    title: Just past the change of branch
+    kind: boundary
+    source: >-
+      At F_y/F_e = 2.25 the two branches nearly meet: 0.658^2.25 = 0.3900 against 0.877/2.25 = 0.3898 of F_y.
+      For F_y = 345 MPa and E = 200,000 MPa that is at L_c/r = 113.46. At L_c/r = 113.5 the elastic branch
+      applies: F_e = π² x 200,000/113.5² = 153.23 MPa, F_cr = 0.877 x 153.23 = 134.38 MPa, within 0.1 % of
+      the inelastic value 0.390 x 345 = 134.5 MPa.
+    inputs:
+      yield_strength: {value: 345, unit: MPa}
+      elastic_modulus: {value: 200000, unit: MPa}
+      effective_length: {value: 5675, unit: mm}
+      radius_of_gyration: {value: 50, unit: mm}
+      gross_area: {value: 10000, unit: mm**2}
+      design_basis: LRFD
+    expect:
+      results:
+        critical_stress: {value: 134.38, unit: MPa, rel_tol: 2.0e-4}
+        inelastic_branch: {value: 0, unit: "1", abs_tol: 1.0e-9}
+  - id: G-2101-B2
+    title: Very slender member
+    kind: boundary
+    source: >-
+      L_c/r = 12,500/50 = 250. F_e = π² x 200,000/250² = 31.583 MPa; F_cr = 0.877 x 31.583 = 27.698 MPa.
+      The slenderness is above the 200 that the Specification suggests as a maximum, so a warning is given.
+    inputs:
+      yield_strength: {value: 345, unit: MPa}
+      elastic_modulus: {value: 200000, unit: MPa}
+      effective_length: {value: 12500, unit: mm}
+      radius_of_gyration: {value: 50, unit: mm}
+      gross_area: {value: 10000, unit: mm**2}
+      design_basis: LRFD
+    expect:
+      warnings: [slenderness_above_200]
+      results:
+        critical_stress: {value: 27.698, unit: MPa, rel_tol: 1.0e-4}
+  - id: G-2101-R1
+    title: Zero radius of gyration
+    kind: reject
+    inputs:
+      yield_strength: {value: 345, unit: MPa}
+      effective_length: {value: 4000, unit: mm}
+      radius_of_gyration: {value: 0, unit: mm}
+      gross_area: {value: 10000, unit: mm**2}
+      design_basis: LRFD
+    expect_error: out_of_scope
