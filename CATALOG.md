@@ -20532,7 +20532,7 @@ Related: `mechanical/V-1002`, `mechanical/V-1313`, `mechanical/V-1305`, `mechani
 
 **History**
 
-- 2026-12-17 · 1.1.0 · change · Safety valve set pressure now follows GB/T 150.1-2024 annex B.4.8: a lowest set pressure by working pressure range (p_w + 0.05 MPa, 1.10·p_w or 1.07·p_w) replaces the 1.05 to 1.1 range of the 2011 edition; set_factor is optional; new output for the 21 % fire accumulation.
+- 2026-12-17 · 1.1.0 · change · Safety valve set pressure now follows GB/T 150.1-2024 annex B.4.8: a lowest set pressure by working pressure range (p_w + 0.05 MPa, 1.10·p_w or 1.07·p_w) replaces the 1.05 to 1.1 range of the 2011 edition; set_factor is optional; new output for the 21 % fire accumulation. ([#248](https://github.com/CalcBasis/calcbasis/pull/248))
 - 2026-12-17 · 1.0.0 · added · First release. ([#236](https://github.com/CalcBasis/calcbasis/pull/236))
 
 ## mechanical/V-1002
@@ -20645,7 +20645,7 @@ When to use: Use this after a strength formula has given the required thickness,
 
 **History**
 
-- 2026-12-17 · 1.0.1 · verification · The thickness definitions and C = C1 + C2 were checked against GB/T 150.1-2024 (3.1.10 to 3.1.13, 5.3.6.1). Results are unchanged.
+- 2026-12-17 · 1.0.1 · verification · The thickness definitions and C = C1 + C2 were checked against GB/T 150.1-2024 (3.1.10 to 3.1.13, 5.3.6.1). Results are unchanged. ([#248](https://github.com/CalcBasis/calcbasis/pull/248))
 - 2026-12-17 · 1.0.0 · added · First release. ([#197](https://github.com/CalcBasis/calcbasis/pull/197))
 
 ## mechanical/V-1004
@@ -20705,7 +20705,7 @@ Related: `mechanical/V-1003`, `mechanical/V-2002`, `mechanical/V-4006`
 
 **History**
 
-- 2026-12-17 · 1.0.1 · verification · The GB minimum thickness, written from memory before, was checked against GB/T 150.1-2024 clause 5.3.6.4 and agrees. Results are unchanged.
+- 2026-12-17 · 1.0.1 · verification · The GB minimum thickness, written from memory before, was checked against GB/T 150.1-2024 clause 5.3.6.4 and agrees. Results are unchanged. ([#248](https://github.com/CalcBasis/calcbasis/pull/248))
 - 2026-12-17 · 1.0.0 · added · First release. ([#230](https://github.com/CalcBasis/calcbasis/pull/230))
 
 ## mechanical/V-1005
@@ -20757,7 +20757,7 @@ Related: `mechanical/V-2002`, `mechanical/V-2007`, `mechanical/V-2006`, `mechani
 
 **History**
 
-- 2026-12-17 · 1.0.1 · verification · The GB joint efficiencies were checked against GB/T 150.1-2024 clause 5.5.2.2 and agree. Results are unchanged.
+- 2026-12-17 · 1.0.1 · verification · The GB joint efficiencies were checked against GB/T 150.1-2024 clause 5.5.2.2 and agree. Results are unchanged. ([#248](https://github.com/CalcBasis/calcbasis/pull/248))
 - 2026-12-17 · 1.0.0 · added · First release. ([#236](https://github.com/CalcBasis/calcbasis/pull/236))
 
 ## mechanical/V-1009
@@ -20866,7 +20866,7 @@ Related: `mechanical/V-1003`, `mechanical/V-1314`
 
 **History**
 
-- 2026-12-17 · 1.0.1 · verification · The 1 mm floor for compressed air, steam and water, written from memory before, was checked against GB/T 150.1-2024 clause 5.3.6.3 and agrees. Results are unchanged.
+- 2026-12-17 · 1.0.1 · verification · The 1 mm floor for compressed air, steam and water, written from memory before, was checked against GB/T 150.1-2024 clause 5.3.6.3 and agrees. Results are unchanged. ([#248](https://github.com/CalcBasis/calcbasis/pull/248))
 - 2026-12-17 · 1.0.0 · added · First release. ([#224](https://github.com/CalcBasis/calcbasis/pull/224))
 
 ## mechanical/V-1011
@@ -21834,7 +21834,7 @@ Related: `mechanical/V-1102`, `mechanical/V-1305`, `mechanical/V-1004`
 
 **History**
 
-- 2026-12-17 · 1.0.1 · verification · The safety factors and the cap of note 1 were checked against Table 1 of GB/T 150.1-2024 and agree. Results are unchanged.
+- 2026-12-17 · 1.0.1 · verification · The safety factors and the cap of note 1 were checked against Table 1 of GB/T 150.1-2024 and agree. Results are unchanged. ([#248](https://github.com/CalcBasis/calcbasis/pull/248))
 - 2026-12-17 · 1.0.0 · added · First release. ([#231](https://github.com/CalcBasis/calcbasis/pull/231))
 
 ## mechanical/V-1118
@@ -22229,7 +22229,7 @@ Related: `mechanical/V-1301`, `mechanical/V-1302`, `mechanical/V-1002`, `mechani
 
 **History**
 
-- 2026-12-17 · 1.0.1 · verification · The test pressure factors and stress limits were checked against GB/T 150.1-2024 clause 5.6 and agree. Results are unchanged.
+- 2026-12-17 · 1.0.1 · verification · The test pressure factors and stress limits were checked against GB/T 150.1-2024 clause 5.6 and agree. Results are unchanged. ([#248](https://github.com/CalcBasis/calcbasis/pull/248))
 - 2026-12-17 · 1.0.0 · added · First release. ([#201](https://github.com/CalcBasis/calcbasis/pull/201))
 
 ## mechanical/V-1307
@@ -22337,7 +22337,7 @@ Related: `mechanical/V-1305`, `mechanical/V-1307`, `mechanical/V-1001`
 
 **History**
 
-- 2026-12-17 · 1.0.1 · verification · The leak test rules were checked against GB/T 150.1-2024 clause 5.7 and agree. Results are unchanged.
+- 2026-12-17 · 1.0.1 · verification · The leak test rules were checked against GB/T 150.1-2024 clause 5.7 and agree. Results are unchanged. ([#248](https://github.com/CalcBasis/calcbasis/pull/248))
 - 2026-12-17 · 1.0.0 · added · First release. ([#239](https://github.com/CalcBasis/calcbasis/pull/239))
 
 ## mechanical/V-1309
@@ -25388,7 +25388,7 @@ Related: `mechanical/V-3301`, `mechanical/V-3305`, `mechanical/V-6101`
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#248](https://github.com/CalcBasis/calcbasis/pull/248))
 
 ## mechanical/V-3305
 

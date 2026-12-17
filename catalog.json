@@ -77387,7 +77387,7 @@
       "group": "vessel-basics",
       "slug": "v-1001-design-pressure-basis",
       "guidance": "Use this at the start of a vessel design to GB/T 150 to turn the highest working pressure into a safety valve set pressure and a design pressure, or to get the external design pressure of a vacuum vessel with or without a vacuum relief valve.",
-      "updated": "2026-12-17T20:44:55+00:00",
+      "updated": "2026-12-17T20:49:49+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -77396,7 +77396,13 @@
           "summary": "Safety valve set pressure now follows GB/T 150.1-2024 annex B.4.8: a lowest set pressure by working pressure range (p_w + 0.05 MPa, 1.10·p_w or 1.07·p_w) replaces the 1.05 to 1.1 range of the 2011 edition; set_factor is optional; new output for the 21 % fire accumulation.",
           "reason": "The 2024 edition, read on 2026-12-17, changed the rule; version 1.0.0 followed the 2011 edition.",
           "effect_on_results": "With a given set_factor the set and design pressure are unchanged. The set pressure deviation is now 0.015 MPa for working pressures below 0.5 MPa and 3 % above, where it was the larger of the two. A set_factor below the new margin is flagged; the former warning for factors outside 1.05 to 1.1 is gone.",
-          "references": []
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 248,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/248"
+            }
+          ]
         },
         {
           "version": "1.0.0",
@@ -77773,14 +77779,20 @@
       "group": "vessel-basics",
       "slug": "v-1003-vessel-thickness-chain",
       "guidance": "Use this after a strength formula has given the required thickness, to find the plate to order, or to find what an existing plate leaves for the strength check. Give the corrosion allowance and the undertolerance of the plate standard; add a forming allowance for heads. Give a rounding step to pick the next plate thickness, or a nominal thickness to check.",
-      "updated": "2026-12-17T20:44:55+00:00",
+      "updated": "2026-12-17T20:49:49+00:00",
       "changes": [
         {
           "version": "1.0.1",
           "date": "2026-12-17",
           "kind": "verification",
           "summary": "The thickness definitions and C = C1 + C2 were checked against GB/T 150.1-2024 (3.1.10 to 3.1.13, 5.3.6.1). Results are unchanged.",
-          "references": []
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 248,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/248"
+            }
+          ]
         },
         {
           "version": "1.0.0",
@@ -78001,14 +78013,20 @@
       "group": "vessel-basics",
       "slug": "v-1004-minimum-shell-thickness",
       "guidance": "Use this when a low-pressure vessel calculates out very thin: it gives the code minimum thickness of shells and heads to ASME VIII-1 UG-16(b) or GB/T 150.1, adds corrosion allowance, and checks the plate you chose after tolerance and forming.",
-      "updated": "2026-12-17T20:44:55+00:00",
+      "updated": "2026-12-17T20:49:49+00:00",
       "changes": [
         {
           "version": "1.0.1",
           "date": "2026-12-17",
           "kind": "verification",
           "summary": "The GB minimum thickness, written from memory before, was checked against GB/T 150.1-2024 clause 5.3.6.4 and agrees. Results are unchanged.",
-          "references": []
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 248,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/248"
+            }
+          ]
         },
         {
           "version": "1.0.0",
@@ -78147,14 +78165,20 @@
       "group": "vessel-basics",
       "slug": "v-1005-weld-joint-efficiency",
       "guidance": "Use this to pick the joint efficiency that goes into the shell and head thickness formulas: choose the code, the joint type and how much of the weld is examined, and it returns E (or the coefficient the code calls φ or z).",
-      "updated": "2026-12-17T20:44:55+00:00",
+      "updated": "2026-12-17T20:49:49+00:00",
       "changes": [
         {
           "version": "1.0.1",
           "date": "2026-12-17",
           "kind": "verification",
           "summary": "The GB joint efficiencies were checked against GB/T 150.1-2024 clause 5.5.2.2 and agree. Results are unchanged.",
-          "references": []
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 248,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/248"
+            }
+          ]
         },
         {
           "version": "1.0.0",
@@ -78504,14 +78528,20 @@
       "group": "vessel-basics",
       "slug": "v-1010-corrosion-allowance-life",
       "guidance": "Use this at the start of a design to set the corrosion allowance: give the expected corrosion rate and the design life, and the rate on the outside if that surface corrodes too. A minimum from the code or the specification can be applied.",
-      "updated": "2026-12-17T20:44:55+00:00",
+      "updated": "2026-12-17T20:49:49+00:00",
       "changes": [
         {
           "version": "1.0.1",
           "date": "2026-12-17",
           "kind": "verification",
           "summary": "The 1 mm floor for compressed air, steam and water, written from memory before, was checked against GB/T 150.1-2024 clause 5.3.6.3 and agrees. Results are unchanged.",
-          "references": []
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 248,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/248"
+            }
+          ]
         },
         {
           "version": "1.0.0",
@@ -82403,14 +82433,20 @@
       "group": "vessel-basics",
       "slug": "v-1111-gb-allowable-stress",
       "guidance": "Use this to see how a GB/T 150 allowable stress is derived, or to estimate one for a material outside the tables: it applies tensile over 2.7, yield over 1.5 and the rupture and creep criteria of GB/T 150.1 Table 1, and names the one that governs.",
-      "updated": "2026-12-17T20:44:55+00:00",
+      "updated": "2026-12-17T20:49:49+00:00",
       "changes": [
         {
           "version": "1.0.1",
           "date": "2026-12-17",
           "kind": "verification",
           "summary": "The safety factors and the cap of note 1 were checked against Table 1 of GB/T 150.1-2024 and agree. Results are unchanged.",
-          "references": []
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 248,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/248"
+            }
+          ]
         },
         {
           "version": "1.0.0",
@@ -83721,14 +83757,20 @@
       "group": "vessel-basics",
       "slug": "v-1305-gb-pressure-test",
       "guidance": "Use this for the minimum hydraulic, pneumatic or combined test pressure of a vessel built to GB/T 150, and to check that the shell is not overstressed at that pressure. Give the design pressure and the allowable stresses of the governing material at test and design temperature. Add the shell diameter, effective thickness, yield strength and joint coefficient to get the stress check.",
-      "updated": "2026-12-17T20:44:55+00:00",
+      "updated": "2026-12-17T20:49:49+00:00",
       "changes": [
         {
           "version": "1.0.1",
           "date": "2026-12-17",
           "kind": "verification",
           "summary": "The test pressure factors and stress limits were checked against GB/T 150.1-2024 clause 5.6 and agree. Results are unchanged.",
-          "references": []
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 248,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/248"
+            }
+          ]
         },
         {
           "version": "1.0.0",
@@ -84108,14 +84150,20 @@
       "group": "vessel-basics",
       "slug": "v-1308-leak-test-pressure",
       "guidance": "Use this when writing the test requirements of a GB/T 150 vessel: it tells whether the standard calls for a leak test after the pressure test and gives the gas tightness test pressure.",
-      "updated": "2026-12-17T20:44:55+00:00",
+      "updated": "2026-12-17T20:49:49+00:00",
       "changes": [
         {
           "version": "1.0.1",
           "date": "2026-12-17",
           "kind": "verification",
           "summary": "The leak test rules were checked against GB/T 150.1-2024 clause 5.7 and agree. Results are unchanged.",
-          "references": []
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 248,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/248"
+            }
+          ]
         },
         {
           "version": "1.0.0",
@@ -96335,14 +96383,20 @@
       "group": "vessel-external-pressure",
       "slug": "v-3304-gb-axial-compression-allowable",
       "guidance": "Use this for the axial compression check of a GB/T 150 cylinder, such as a tower shell or skirt under weight, wind and earthquake: it gives the allowable compressive stress from the shell geometry, the modulus and the yield strength at temperature.",
-      "updated": "2026-12-17T20:44:55+00:00",
+      "updated": "2026-12-17T20:49:49+00:00",
       "changes": [
         {
           "version": "1.0.0",
           "date": "2026-12-17",
           "kind": "added",
           "summary": "First release.",
-          "references": []
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 248,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/248"
+            }
+          ]
         }
       ],
       "featured_case": "V-3304-V1"
