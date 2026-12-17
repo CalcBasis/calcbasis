@@ -1,0 +1,119 @@
+calculation: mechanical/V-7101
+cases:
+  - id: V-7101-V1
+    title: All four categories within limits
+    kind: hand_calculation
+    source: >-
+      S = 138, S_y = 220 MPa: P_m 120/138 = 0.870; S_PL = 207: P_L 190/207 = 0.918, P_L+P_b 200/207 = 0.966;
+      S_PS = max(414, 440) = 440: 430/440 = 0.977 governs.
+    inputs:
+      allowable_stress: {value: 138, unit: MPa}
+      yield_strength: {value: 220, unit: MPa}
+      general_membrane: {value: 120, unit: MPa}
+      local_membrane: {value: 190, unit: MPa}
+      membrane_plus_bending: {value: 200, unit: MPa}
+      primary_plus_secondary: {value: 430, unit: MPa}
+      secondary_limit_basis: larger_of_3_s_and_2_yield
+    expect:
+      no_warnings: true
+      results:
+        governing_ratio: {value: 0.9772727, unit: "1", rel_tol: 1.0e-6}
+        membrane_ratio: {value: 0.8695652, unit: "1", rel_tol: 1.0e-6}
+        local_ratio: {value: 0.9178744, unit: "1", rel_tol: 1.0e-6}
+        bending_ratio: {value: 0.9661836, unit: "1", rel_tol: 1.0e-6}
+        secondary_ratio: {value: 0.9772727, unit: "1", rel_tol: 1.0e-6}
+        membrane_limit: {value: 138, unit: MPa, rel_tol: 1.0e-6}
+        local_limit: {value: 207, unit: MPa, rel_tol: 1.0e-6}
+        secondary_limit: {value: 440, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-7101-V2
+    title: Same stresses on the 3 S basis
+    kind: hand_calculation
+    source: >-
+      With S_PS = 3 x 138 = 414 MPa the range of 430 MPa gives 1.039: exceeded.
+    inputs:
+      allowable_stress: {value: 138, unit: MPa}
+      general_membrane: {value: 120, unit: MPa}
+      local_membrane: {value: 190, unit: MPa}
+      membrane_plus_bending: {value: 200, unit: MPa}
+      primary_plus_secondary: {value: 430, unit: MPa}
+    expect:
+      warnings: [limit_exceeded]
+      results:
+        governing_ratio: {value: 1.038647, unit: "1", rel_tol: 1.0e-6}
+        membrane_ratio: {value: 0.8695652, unit: "1", rel_tol: 1.0e-6}
+        local_ratio: {value: 0.9178744, unit: "1", rel_tol: 1.0e-6}
+        bending_ratio: {value: 0.9661836, unit: "1", rel_tol: 1.0e-6}
+        secondary_ratio: {value: 1.038647, unit: "1", rel_tol: 1.0e-6}
+        membrane_limit: {value: 138, unit: MPa, rel_tol: 1.0e-6}
+        local_limit: {value: 207, unit: MPa, rel_tol: 1.0e-6}
+        secondary_limit: {value: 414, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-7101-V3
+    title: Local membrane limit raised to yield
+    kind: hand_calculation
+    source: >-
+      S = 115, S_y = 205 MPa (austenitic): S_PL = max(172.5, 205) = 205 MPa; P_L = 195 MPa gives 0.951.
+    inputs:
+      allowable_stress: {value: 115, unit: MPa}
+      yield_strength: {value: 205, unit: MPa}
+      local_membrane: {value: 195, unit: MPa}
+      local_limit_basis: larger_of_1_5_s_and_yield
+    expect:
+      no_warnings: true
+      results:
+        governing_ratio: {value: 0.9512195, unit: "1", rel_tol: 1.0e-6}
+        local_ratio: {value: 0.9512195, unit: "1", rel_tol: 1.0e-6}
+        membrane_limit: {value: 115, unit: MPa, rel_tol: 1.0e-6}
+        local_limit: {value: 205, unit: MPa, rel_tol: 1.0e-6}
+        secondary_limit: {value: 345, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-7101-V4
+    title: Membrane only
+    kind: hand_calculation
+    source: >-
+      P_m = 150 MPa against S = 138 MPa: 1.087, exceeded.
+    inputs:
+      allowable_stress: {value: 138, unit: MPa}
+      general_membrane: {value: 150, unit: MPa}
+    expect:
+      warnings: [limit_exceeded]
+      results:
+        governing_ratio: {value: 1.086957, unit: "1", rel_tol: 1.0e-6}
+        membrane_ratio: {value: 1.086957, unit: "1", rel_tol: 1.0e-6}
+        membrane_limit: {value: 138, unit: MPa, rel_tol: 1.0e-6}
+        local_limit: {value: 207, unit: MPa, rel_tol: 1.0e-6}
+        secondary_limit: {value: 414, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-7101-B1
+    title: Exactly at the limits
+    kind: boundary
+    source: >-
+      P_m = S = 100 MPa and P_L + P_b = 150 MPa: both ratios are 1 and no limit is exceeded.
+    inputs:
+      allowable_stress: {value: 100, unit: MPa}
+      general_membrane: {value: 100, unit: MPa}
+      membrane_plus_bending: {value: 150, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        governing_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        membrane_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        bending_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        membrane_limit: {value: 100, unit: MPa, rel_tol: 1.0e-6}
+        local_limit: {value: 150, unit: MPa, rel_tol: 1.0e-6}
+        secondary_limit: {value: 300, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-7101-R1
+    title: No stress given
+    kind: reject
+    source: >-
+      At least one stress is needed.
+    inputs:
+      allowable_stress: {value: 138, unit: MPa}
+    expect_error: missing_input
+  - id: V-7101-R2
+    title: Yield basis without the yield strength
+    kind: reject
+    source: >-
+      The 2 S_y basis needs S_y.
+    inputs:
+      allowable_stress: {value: 138, unit: MPa}
+      primary_plus_secondary: {value: 400, unit: MPa}
+      secondary_limit_basis: larger_of_3_s_and_2_yield
+    expect_error: missing_input

@@ -1,0 +1,103 @@
+calculation: mechanical/V-9407
+cases:
+  - id: V-9407-V1
+    title: Recirculation for +5 C inlet at -30 C ambient
+    kind: hand_calculation
+    source: >-
+      Exhaust 5 + 25 = 30 C; x = (5 + 30)/(30 + 30) = 0.5833. Wall: resistances 1/700 air and 1/400 inside;
+      T_w = 5 + 45 x (1/700)/(1/700 + 1/400) = 5 + 45 x 0.3636 = 21.36 C, 3.64 K below a 25 C pour point.
+      Without recirculation: -30 + 80 x 0.3636 = -0.91 C.
+    inputs:
+      ambient_temperature: -30 degC
+      inlet_air_temperature: {value: 5, unit: degC}
+      air_temperature_rise: {value: 25, unit: delta_degC}
+      process_temperature: {value: 50, unit: degC}
+      inside_coefficient: {value: 400, unit: W/(m**2*K)}
+      air_coefficient: {value: 700, unit: W/(m**2*K)}
+      critical_temperature: {value: 25, unit: degC}
+    expect:
+      warnings: [wall_below_critical_temperature]
+      results:
+        recirculation_fraction: {value: 0.5833333, unit: "1", rel_tol: 1.0e-6}
+        wall_temperature: {value: 21.36364, unit: degC, rel_tol: 1.0e-6}
+        wall_margin: {value: -3.636364, unit: delta_degC, rel_tol: 1.0e-6}
+        exhaust_temperature: {value: 30, unit: degC, rel_tol: 1.0e-6}
+        fresh_air_fraction: {value: 0.4166667, unit: "1", rel_tol: 1.0e-6}
+        wall_temperature_without_recirculation: {value: -0.9090909, unit: degC, rel_tol: 1.0e-6}
+  - id: V-9407-V2
+    title: Mixing balance only
+    kind: hand_calculation
+    source: >-
+      Ambient -20 C, wanted 10 C, rise 30 K: exhaust 40 C; x = 30/60 = 0.5.
+    inputs:
+      ambient_temperature: -20 degC
+      inlet_air_temperature: {value: 10, unit: degC}
+      air_temperature_rise: {value: 30, unit: delta_degC}
+    expect:
+      no_warnings: true
+      results:
+        recirculation_fraction: {value: 0.5, unit: "1", rel_tol: 1.0e-6}
+        exhaust_temperature: {value: 40, unit: degC, rel_tol: 1.0e-6}
+        fresh_air_fraction: {value: 0.5, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9407-V3
+    title: Fouled thick tube keeps the wall warmer than the air-side balance alone
+    kind: hand_calculation
+    source: >-
+      R_inside = (1/1500 + 0.0002) x 1.25 = 0.0010833; R_air = 1/600 = 0.0016667; share 0.6061. T_w = 15 + (70
+      - 15) x 0.6061 = 48.33 C; margin over 40 C is 8.33 K.
+    inputs:
+      ambient_temperature: -25 degC
+      inlet_air_temperature: {value: 15, unit: degC}
+      air_temperature_rise: {value: 20, unit: delta_degC}
+      process_temperature: {value: 70, unit: degC}
+      inside_coefficient: {value: 1500, unit: W/(m**2*K)}
+      air_coefficient: {value: 600, unit: W/(m**2*K)}
+      inside_fouling: {value: 0.0002, unit: m**2*K/W}
+      area_ratio: 1.25
+      critical_temperature: {value: 40, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        recirculation_fraction: {value: 0.6666667, unit: "1", rel_tol: 1.0e-6}
+        wall_temperature: {value: 48.33333, unit: degC, rel_tol: 1.0e-6}
+        wall_margin: {value: 8.333333, unit: delta_degC, rel_tol: 1.0e-6}
+        exhaust_temperature: {value: 35, unit: degC, rel_tol: 1.0e-6}
+        fresh_air_fraction: {value: 0.3333333, unit: "1", rel_tol: 1.0e-6}
+        wall_temperature_without_recirculation: {value: 32.57576, unit: degC, rel_tol: 1.0e-6}
+  - id: V-9407-B1
+    title: No recirculation needed
+    kind: boundary
+    source: >-
+      When the wanted inlet temperature equals ambient the fraction is zero.
+    inputs:
+      ambient_temperature: {value: 0, unit: degC}
+      inlet_air_temperature: {value: 0, unit: degC}
+      air_temperature_rise: {value: 20, unit: delta_degC}
+    expect:
+      no_warnings: true
+      results:
+        recirculation_fraction: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        exhaust_temperature: {value: 20, unit: degC, rel_tol: 1.0e-6}
+        fresh_air_fraction: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9407-R1
+    title: Inlet colder than ambient
+    kind: reject
+    source: >-
+      Mixing with exhaust cannot cool the air.
+    inputs:
+      ambient_temperature: {value: 0, unit: degC}
+      inlet_air_temperature: -5 degC
+      air_temperature_rise: {value: 20, unit: delta_degC}
+    expect_error: out_of_scope
+  - id: V-9407-R2
+    title: Wall check with one coefficient missing
+    kind: reject
+    source: >-
+      Both film coefficients are needed.
+    inputs:
+      ambient_temperature: -30 degC
+      inlet_air_temperature: {value: 5, unit: degC}
+      air_temperature_rise: {value: 25, unit: delta_degC}
+      process_temperature: {value: 50, unit: degC}
+      inside_coefficient: {value: 400, unit: W/(m**2*K)}
+    expect_error: missing_input

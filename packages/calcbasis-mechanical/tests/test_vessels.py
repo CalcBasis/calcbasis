@@ -3058,3 +3058,69 @@ def test_vessels_batch_26_independent_checks():
     scale = (nu**2 / 9.80665) ** (1.0 / 3.0)
     expected = (4.0 / 3.0) ** (1.0 / 3.0) * below["film_reynolds"] ** (-1.0 / 3.0) * 0.679 / scale
     assert below["nusselt_film_coefficient"] == pytest.approx(expected, rel=1e-3)
+
+
+def test_vessels_batch_27_independent_checks():
+    # V-1020: bending geometry. Outer fibre strain = (R_f + t/2)/R_f - 1 for flat plate, in percent.
+    out = _run("V-1020", shape="cylinder", thickness="30 mm", final_radius="600 mm")
+    assert out["forming_strain"] == pytest.approx(100.0 * ((600.0 + 15.0) / 600.0 - 1.0))
+    # Pre-curved plate: change of curvature times half thickness.
+    out = _run("V-1020", shape="cylinder", thickness="30 mm", final_radius="600 mm", original_radius="1500 mm")
+    assert out["forming_strain"] == pytest.approx(100.0 * 15.0 * (1.0 / 600.0 - 1.0 / 1500.0))
+
+    # V-1111 and V-1102 give the same hot-yield criterion (both two thirds); the tensile factors differ.
+    gb = _run(
+        "V-1111",
+        material="carbon_low_alloy_steel",
+        tensile_strength="485 MPa",
+        yield_strength="260 MPa",
+        yield_at_temperature="200 MPa",
+    )
+    asme = _run(
+        "V-1102",
+        tensile_strength="485 MPa",
+        yield_strength="260 MPa",
+        yield_at_temperature="200 MPa",
+        material_class="general",
+    )
+    assert gb["hot_yield_criterion"] == pytest.approx(asme["hot_yield_criterion"])
+    assert gb["tensile_criterion"] / asme["tensile_criterion"] == pytest.approx(3.5 / 2.7)
+
+    # V-7101: the governing ratio is the largest of the individual ratios.
+    out = _run(
+        "V-7101",
+        allowable_stress="120 MPa",
+        general_membrane="90 MPa",
+        local_membrane="150 MPa",
+        membrane_plus_bending="170 MPa",
+        primary_plus_secondary="300 MPa",
+    )
+    assert out["governing_ratio"] == pytest.approx(max(90 / 120, 150 / 180, 170 / 180, 300 / 360))
+
+    # V-9407: mixing the fractions reproduces the wanted inlet temperature; heat flux is the same on both sides.
+    out = _run(
+        "V-9407",
+        ambient_temperature="-18 degC",
+        inlet_air_temperature="7 degC",
+        air_temperature_rise="22 delta_degC",
+        process_temperature="65 degC",
+        inside_coefficient="900 W/(m**2*K)",
+        air_coefficient="500 W/(m**2*K)",
+        inside_fouling="0.0003 m**2*K/W",
+        area_ratio=1.2,
+    )
+    x = out["recirculation_fraction"]
+    assert (1.0 - x) * -18.0 + x * out["exhaust_temperature"] == pytest.approx(7.0)
+    wall = out["wall_temperature"]
+    flux_air = 500.0 * (wall - 7.0)
+    flux_inside = (65.0 - wall) / ((1.0 / 900.0 + 0.0003) * 1.2)
+    assert flux_air == pytest.approx(flux_inside)
+
+    # V-9608: doubling the heated length halves the surface load and the sheath temperature rise.
+    base = {"power": "20 kW", "element_count": 6, "element_diameter": "10 mm"}
+    more = {"film_coefficient": "800 W/(m**2*K)", "fluid_temperature": "50 degC"}
+    one = _run("V-9608", heated_length="1 m", **base, **more)
+    two = _run("V-9608", heated_length="2 m", **base, **more)
+    assert one["surface_load"] == pytest.approx(2.0 * two["surface_load"])
+    assert one["sheath_temperature_rise"] == pytest.approx(2.0 * two["sheath_temperature_rise"])
+    assert one["surface_load"] == pytest.approx(20000.0 / (6 * math.pi * 0.010 * 1.0))

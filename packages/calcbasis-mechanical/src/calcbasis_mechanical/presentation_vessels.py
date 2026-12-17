@@ -547,6 +547,39 @@ VESSEL_SYMBOLS = {
     "N_t": r"N_t",
     "k_w": r"k_w",
     "C_Ds": r"C_{Ds}",
+    "ε_lim": r"\varepsilon_{lim}",
+    "ε_f": r"\varepsilon_f",
+    "ε_f/ε_lim": r"\varepsilon_f/\varepsilon_{lim}",
+    "R_lim": r"R_{lim}",
+    "R_f": r"R_f",
+    "R_eL": r"R_{eL}",
+    "R_eL^t": r"R_{eL}^t",
+    "R_D^t": r"R_D^t",
+    "R_n^t": r"R_n^t",
+    "[σ]^t/R_m": r"[\sigma]^t/R_m",
+    "R_m": r"R_m",
+    "P_L+P_b": r"P_L + P_b",
+    "P_L+P_b+Q": r"P_L + P_b + Q",
+    "P_m/S": r"P_m/S",
+    "P_L/S_PL": r"P_L/S_{PL}",
+    "(P_L+P_b)/S_PL": r"(P_L + P_b)/S_{PL}",
+    "(P_L+P_b+Q)/S_PS": r"(P_L + P_b + Q)/S_{PS}",
+    "S_PL": r"S_{PL}",
+    "S_PS": r"S_{PS}",
+    "T_amb": r"T_{amb}",
+    "T_mix": r"T_{mix}",
+    "ΔT_air": r"\Delta T_{air}",
+    "T_cr": r"T_{cr}",
+    "1-x": r"1 - x",
+    "T_w0": r"T_{w0}",
+    "h_a": r"h_a",
+    "r_fi": r"r_{fi}",
+    "A_o/A_i": r"A_o/A_i",
+    "q_a": r"q_a",
+    "T_lim": r"T_{lim}",
+    "T_s": r"T_s",
+    "q/q_a": r"q/q_a",
+    "L_req": r"L_{req}",
 }
 
 _PMAX = r"t = t_n - c"
@@ -668,6 +701,20 @@ VESSELS = {
             r"m_{pl} = A_p\,m_p,\qquad m_{la} = L_l\,m_l",
         ],
     },
+    "mechanical/V-1020": {
+        "group": "vessel-basics",
+        "slug": "v-1020-cold-forming-strain",
+        "guidance": (
+            "Use this when rolling a thick shell course, pressing a head or bending pipe cold: it gives the "
+            "extreme fibre elongation by the ASME VIII-1 formulas and compares it with the strain above which "
+            "heat treatment after forming has to be considered."
+        ),
+        "formulas_latex": [
+            r"\varepsilon_f = \frac{50\,t}{R_f}\left(1 - \frac{R_f}{R_o}\right)",
+            r"\varepsilon_f = \frac{75\,t}{R_f}\left(1 - \frac{R_f}{R_o}\right)",
+            r"\varepsilon_f = \frac{100\,r}{R}",
+        ],
+    },
     "mechanical/V-1102": {
         "group": "vessel-basics",
         "slug": "v-1102-allowable-stress-criteria",
@@ -679,6 +726,19 @@ VESSELS = {
         "formulas_latex": [
             r"S = \min\left(\frac{S_T}{3.5},\ \frac{1.1\,S_T R_T}{3.5},\ \frac{2 S_y}{3},\ \frac{2 S_y "
             r"R_y}{3}\ \text{or}\ 0.9\,S_y R_y,\ S_c,\ F_{avg}\,S_{Ravg},\ 0.8\,S_{Rmin}\right)",
+        ],
+    },
+    "mechanical/V-1111": {
+        "group": "vessel-basics",
+        "slug": "v-1111-gb-allowable-stress",
+        "guidance": (
+            "Use this to see how a GB/T 150 allowable stress is derived, or to estimate one for a material "
+            "outside the tables: it applies tensile over 2.7, yield over 1.5 and the rupture and creep "
+            "criteria of GB/T 150.1 Table 1, and names the one that governs."
+        ),
+        "formulas_latex": [
+            r"[\sigma]^t = \min\left(\frac{R_m}{2.7},\ \frac{R_{eL}}{1.5},\ \frac{R_{eL}^t}{1.5}\ \text{or}\ "
+            r"0.9\,R_{p0.2}^t,\ \frac{R_D^t}{1.5},\ \frac{R_n^t}{1.0}\right)",
         ],
     },
     "mechanical/V-1211": {
@@ -1673,6 +1733,21 @@ VESSELS = {
             r"t_2 = 10^{\,1000\,P/T_2 - C}",
         ],
     },
+    "mechanical/V-7101": {
+        "group": "vessel-stress",
+        "slug": "v-7101-stress-category-limits",
+        "guidance": (
+            "Use this after a finite element stress linearization to check the results against the ASME "
+            "VIII-2 elastic analysis limits: general membrane against S, local membrane and membrane plus "
+            "bending against 1.5 S, and the primary plus secondary range against 3 S."
+        ),
+        "formulas_latex": [
+            r"P_m \le S",
+            r"P_L \le S_{PL},\qquad P_L + P_b \le S_{PL},\qquad S_{PL} = 1.5\,S\ \left(\text{or}\ "
+            r"\max(1.5\,S,\ S_y)\right)",
+            r"P_L + P_b + Q \le S_{PS},\qquad S_{PS} = 3\,S\ \left(\text{or}\ \max(3\,S,\ 2\,S_y)\right)",
+        ],
+    },
     "mechanical/V-7102": {
         "group": "vessel-stress",
         "slug": "v-7102-stress-linearization",
@@ -2592,6 +2667,20 @@ VESSELS = {
             r"Q_{v2} = Q_v\,n,\qquad \Delta p_2 = \Delta p\,n^2\,r_\rho,\qquad P_{s2} = P_s\,n^3\,r_\rho",
         ],
     },
+    "mechanical/V-9407": {
+        "group": "exchanger-thermal",
+        "slug": "v-9407-air-cooler-recirculation",
+        "guidance": (
+            "Use this for an air cooler that must not freeze or wax up in winter: it gives the share of warm "
+            "exhaust air to recirculate for a chosen bundle inlet temperature, and the tube wall temperature "
+            "at the cold end against the pour or freezing point."
+        ),
+        "formulas_latex": [
+            r"T_{out} = T_{mix} + \Delta T_{air}",
+            r"x = \frac{T_{mix} - T_{amb}}{T_{out} - T_{amb}}",
+            r"T_w = T_{mix} + (T_p - T_{mix})\,\frac{1/h_a}{1/h_a + \left(1/h_i + r_{fi}\right) A_o/A_i}",
+        ],
+    },
     "mechanical/V-9501": {
         "group": "exchanger-thermal",
         "slug": "v-9501-plate-exchanger-coefficient",
@@ -2751,6 +2840,20 @@ VESSELS = {
             r"h = \left(h_n^4 + h_f^4\right)^{1/4} + \varepsilon\,\sigma\,(T_s^2 + T_a^2)(T_s + T_a)",
             r"Q_b = 2\,D\,k_g\,(T - T_g)",
             r"Q = Q_w + Q_r + Q_b",
+        ],
+    },
+    "mechanical/V-9608": {
+        "group": "exchanger-thermal",
+        "slug": "v-9608-electric-heater-load",
+        "guidance": (
+            "Use this when sizing an electric immersion or circulation heater: it gives the surface load of "
+            "the elements, the heated length needed to stay within the load the maker allows for your fluid, "
+            "and the sheath temperature from the film coefficient."
+        ),
+        "formulas_latex": [
+            r"A = n\,\pi\,d\,L,\qquad q = \frac{P}{A}",
+            r"L_{req} = L\,\frac{q}{q_a}",
+            r"T_s = T_f + \frac{q}{h}",
         ],
     },
     "mechanical/V-9609": {
