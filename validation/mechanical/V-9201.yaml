@@ -1,0 +1,103 @@
+calculation: mechanical/V-9201
+cases:
+  - id: V-9201-V1
+    title: Water in a 584 mm shell, square pitch
+    kind: hand_calculation
+    source: >-
+      a_s = 0.584 x (25.4 - 19) x 0.1524/25.4 = 0.0224256 m2, G_s = 11/0.0224256 = 490.5108 kg/(m2 s); D_e = 4
+      x 25.4^2/(pi x 19) - 19 = 24.23385 mm; Re = 490.5108 x 0.02423385/0.000803 = 14803.2; Pr = 4180 x
+      0.000803/0.615 = 5.457789. Nu = 0.36 x 14803.2^0.55 x 5.457789^(1/3) = 0.36 x 196.6507 x 1.760647 =
+      124.6437; h = 124.6437 x 0.615/0.02423385 = 3163.17 W/(m2 K).
+    inputs:
+      mass_flow: {value: 11, unit: kg/s}
+      shell_inside_diameter: {value: 584, unit: mm}
+      baffle_spacing: {value: 152.4, unit: mm}
+      tube_outside_diameter: {value: 19, unit: mm}
+      tube_pitch: {value: 25.4, unit: mm}
+      dynamic_viscosity: {value: 0.803, unit: mPa*s}
+      tube_layout: square
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.615, unit: W/(m*K)}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 3163.173, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        nusselt_number: {value: 124.6437, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 14803.2, unit: "1", rel_tol: 1.0e-6}
+        prandtl_number: {value: 5.457789, unit: "1", rel_tol: 1.0e-6}
+        mass_velocity: {value: 490.5108, unit: kg/(m**2*s), rel_tol: 1.0e-6}
+        crossflow_area: {value: 0.0224256, unit: m**2, rel_tol: 1.0e-6}
+        equivalent_diameter: {value: 24.23385, unit: mm, rel_tol: 1.0e-6}
+        viscosity_correction: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9201-V2
+    title: Triangular pitch with wall viscosity
+    kind: hand_calculation
+    source: >-
+      Same shell with triangular pitch: D_e = 2 sqrt(3) x 25.4^2/(pi x 19) - 19 = 18.44162 mm, Re = 11265.0;
+      with a wall viscosity of 0.657 mPa s the correction is (0.803/0.657)^0.14 = 1.028492. Nu = 0.36 x
+      11265.0^0.55 x 1.760647 x 1.028492 = 110.3134; h = 3678.79 W/(m2 K).
+    inputs:
+      mass_flow: {value: 11, unit: kg/s}
+      shell_inside_diameter: {value: 584, unit: mm}
+      baffle_spacing: {value: 152.4, unit: mm}
+      tube_outside_diameter: {value: 19, unit: mm}
+      tube_pitch: {value: 25.4, unit: mm}
+      dynamic_viscosity: {value: 0.803, unit: mPa*s}
+      tube_layout: triangular
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.615, unit: W/(m*K)}
+      wall_viscosity: {value: 0.657, unit: mPa*s}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 3678.786, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        nusselt_number: {value: 110.3134, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 11265.02, unit: "1", rel_tol: 1.0e-6}
+        prandtl_number: {value: 5.457789, unit: "1", rel_tol: 1.0e-6}
+        mass_velocity: {value: 490.5108, unit: kg/(m**2*s), rel_tol: 1.0e-6}
+        crossflow_area: {value: 0.0224256, unit: m**2, rel_tol: 1.0e-6}
+        equivalent_diameter: {value: 18.44162, unit: mm, rel_tol: 1.0e-6}
+        viscosity_correction: {value: 1.028492, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9201-B1
+    title: Low flow and close baffles
+    kind: boundary
+    source: >-
+      0.2 kg/s with baffles 60 mm apart: Re = 683.6, below 2000, and a spacing of 0.10 shell diameters, below
+      0.2; the value is returned with two warnings.
+    inputs:
+      mass_flow: {value: 0.2, unit: kg/s}
+      shell_inside_diameter: {value: 584, unit: mm}
+      baffle_spacing: {value: 60, unit: mm}
+      tube_outside_diameter: {value: 19, unit: mm}
+      tube_pitch: {value: 25.4, unit: mm}
+      dynamic_viscosity: {value: 0.803, unit: mPa*s}
+      tube_layout: square
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.615, unit: W/(m*K)}
+    expect:
+      warnings: [baffle_spacing_unusual, reynolds_outside_range]
+      results:
+        heat_transfer_coefficient: {value: 582.8838, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        nusselt_number: {value: 22.96833, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 683.6386, unit: "1", rel_tol: 1.0e-6}
+        prandtl_number: {value: 5.457789, unit: "1", rel_tol: 1.0e-6}
+        mass_velocity: {value: 22.65268, unit: kg/(m**2*s), rel_tol: 1.0e-6}
+        crossflow_area: {value: 0.008828976, unit: m**2, rel_tol: 1.0e-6}
+        equivalent_diameter: {value: 24.23385, unit: mm, rel_tol: 1.0e-6}
+        viscosity_correction: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9201-R1
+    title: Pitch equal to the tube diameter
+    kind: reject
+    source: >-
+      A pitch of 19 mm leaves no gap between 19 mm tubes.
+    inputs:
+      mass_flow: {value: 11, unit: kg/s}
+      shell_inside_diameter: {value: 584, unit: mm}
+      baffle_spacing: {value: 152.4, unit: mm}
+      tube_outside_diameter: {value: 19, unit: mm}
+      tube_pitch: {value: 19, unit: mm}
+      dynamic_viscosity: {value: 0.803, unit: mPa*s}
+      tube_layout: square
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.615, unit: W/(m*K)}
+    expect_error: invalid_value

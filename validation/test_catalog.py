@@ -535,6 +535,11 @@ def test_published_slugs_never_change():
         "mechanical/V-9301": "v-9301-film-condensation-nusselt",
         "mechanical/V-9402": "v-9402-fin-efficiency",
         "mechanical/V-9602": "v-9602-batch-heating-cooling-time",
+        "mechanical/V-9102": "v-9102-tube-side-film-coefficient",
+        "mechanical/V-9103": "v-9103-tube-side-pressure-drop",
+        "mechanical/V-9201": "v-9201-kern-shell-side-coefficient",
+        "mechanical/V-9202": "v-9202-kern-shell-pressure-drop",
+        "mechanical/V-9203": "v-9203-tube-bank-crossflow-zukauskas",
     }
     slugs = {e["id"]: e["slug"] for e in _catalog()["calculations"]}
     for calc_id, slug in frozen.items():

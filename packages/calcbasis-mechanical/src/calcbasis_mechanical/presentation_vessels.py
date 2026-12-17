@@ -37,8 +37,9 @@ VESSEL_GROUPS = {
         "description": "The heat balance of the two streams, the log mean temperature difference and its "
         "correction factor for multi-pass exchangers, the effectiveness-NTU method, the overall heat transfer "
         "coefficient from films, fouling and tube wall, the tube wall temperature, the fouling allowance as excess "
-        "area, a first estimate of area and number of tubes, the velocity in the tubes, film condensation, fin "
-        "efficiency and the time to heat or cool a batch.",
+        "area, a first estimate of area and number of tubes, the velocity, film coefficient and pressure drop in "
+        "the tubes, the shell side by Kern's method, crossflow over tube banks, film condensation, fin efficiency "
+        "and the time to heat or cool a batch.",
     },
 }
 
@@ -71,6 +72,17 @@ VESSEL_SYMBOLS = {
     "τ_yz": r"\tau_{yz}",
     "τ_zx": r"\tau_{zx}",
     "ε_m": r"\varepsilon_m",
+    "ΔP_t": r"\Delta P_t",
+    "ΔP_f": r"\Delta P_f",
+    "ΔP_r": r"\Delta P_r",
+    "ΔP_n": r"\Delta P_n",
+    "ΔP_s": r"\Delta P_s",
+    "μ_w": r"\mu_w",
+    "h_io": r"h_{io}",
+    "Nu_ST": r"Nu_{ST}",
+    "Re_max": r"Re_{max}",
+    "V_max": r"V_{max}",
+    "Pr_w": r"Pr_w",
 }
 
 _PMAX = r"t = t_n - c"
@@ -656,6 +668,90 @@ VESSELS = {
             r"a_p = \frac{N_t}{N_p}\,\frac{\pi\,d_i^2}{4},\qquad d_i = d_o - 2s",
             r"G = \frac{\dot m}{a_p},\qquad v = \frac{G}{\rho}",
             r"Re = \frac{G\,d_i}{\mu}",
+        ],
+    },
+    "mechanical/V-9102": {
+        "group": "exchanger-thermal",
+        "slug": "v-9102-tube-side-film-coefficient",
+        "guidance": (
+            "Use this for the film coefficient inside the tubes of a shell-and-tube or double-pipe exchanger "
+            "once the tube count and passes are chosen. It covers turbulent, transitional and laminar flow "
+            "and corrects for the viscosity at the wall. The result, referred to the outside surface, goes "
+            "into the overall coefficient."
+        ),
+        "formulas_latex": [
+            r"Re = \frac{G\,d_i}{\mu},\qquad G = \frac{\dot m\,N_p}{N_t\,\pi d_i^2/4},\qquad Pr = \frac{c_p\,\mu}{k}",
+            r"Nu = \frac{(f/8)(Re-1000)\,Pr}{1 + 12.7\sqrt{f/8}\,(Pr^{2/3}-1)}"
+            r"\left[1 + \left(\frac{d_i}{L}\right)^{2/3}\right]\varphi,\quad f = (0.790\ln Re - 1.64)^{-2}"
+            r"\quad (Re \ge 2300)",
+            r"Nu = \left[3.66 + \frac{0.0668\,Gz}{1 + 0.04\,Gz^{2/3}}\right]\varphi,\quad "
+            r"Gz = Re\,Pr\,\frac{d_i}{L}\quad (Re < 2300)",
+            r"\varphi = \left(\frac{\mu}{\mu_w}\right)^{0.14}",
+            r"h_i = \frac{Nu\,k}{d_i},\qquad h_{io} = h_i\,\frac{d_i}{d_o}",
+        ],
+    },
+    "mechanical/V-9103": {
+        "group": "exchanger-thermal",
+        "slug": "v-9103-tube-side-pressure-drop",
+        "guidance": (
+            "Use this to check the tube-side pressure drop of a shell-and-tube exchanger against the "
+            "allowed value: friction in the tubes, the losses in the headers at each pass and the nozzles. "
+            "The header losses are entered as velocity heads per pass, since the design texts differ; with "
+            "many passes they can be most of the total."
+        ),
+        "formulas_latex": [
+            r"\Delta P_f = f\,\frac{N_p\,L}{d_i}\,\frac{\rho v^2}{2}\,\frac{1}{\varphi},\quad "
+            r"\varphi = \left(\frac{\mu}{\mu_w}\right)^m,\quad m = 0.14\ \text{turbulent},\ 0.25\ \text{laminar}",
+            r"\Delta P_r = K_r\,N_p\,\frac{\rho v^2}{2}",
+            r"\Delta P_n = K_n\,\frac{\rho v_n^2}{2}",
+            r"\Delta P_t = \Delta P_f + \Delta P_r + \Delta P_n",
+        ],
+    },
+    "mechanical/V-9201": {
+        "group": "exchanger-thermal",
+        "slug": "v-9201-kern-shell-side-coefficient",
+        "guidance": (
+            "Use this for a first estimate of the shell-side film coefficient of a baffled shell-and-tube "
+            "exchanger with 25 % cut segmental baffles. Kern's method is quick but ignores leakage and "
+            "bypass streams, so treat the result as approximate and check the final design with a "
+            "stream-analysis method."
+        ),
+        "formulas_latex": [
+            r"a_s = \frac{D_s\,(P_t - d_o)\,B}{P_t},\qquad G_s = \frac{\dot m}{a_s}",
+            r"D_e = \frac{4P_t^2}{\pi d_o} - d_o\ \text{(square)},\qquad "
+            r"D_e = \frac{2\sqrt{3}\,P_t^2}{\pi d_o} - d_o\ \text{(triangular)}",
+            r"Re = \frac{G_s\,D_e}{\mu},\qquad Pr = \frac{c_p\,\mu}{k}",
+            r"h_o = 0.36\,\frac{k}{D_e}\,Re^{0.55}\,Pr^{1/3}\left(\frac{\mu}{\mu_w}\right)^{0.14}",
+        ],
+    },
+    "mechanical/V-9202": {
+        "group": "exchanger-thermal",
+        "slug": "v-9202-kern-shell-pressure-drop",
+        "guidance": (
+            "Use this for a first estimate of the shell-side pressure drop of a baffled shell-and-tube "
+            "exchanger, to see how baffle spacing and tube pitch trade pressure drop against the film "
+            "coefficient. Kern's method tends to overestimate the pressure drop; nozzle losses are extra."
+        ),
+        "formulas_latex": [
+            r"\Delta P_s = \frac{f\,G_s^2\,(N_b+1)\,D_s}{2\,\rho\,D_e\,\varphi},\qquad "
+            r"\varphi = \left(\frac{\mu}{\mu_w}\right)^{0.14}",
+            r"f = \exp(0.576 - 0.19\ln Re),\qquad Re = \frac{G_s\,D_e}{\mu}",
+            r"G_s = \frac{\dot m}{a_s},\qquad a_s = \frac{D_s\,(P_t - d_o)\,B}{P_t}",
+        ],
+    },
+    "mechanical/V-9203": {
+        "group": "exchanger-thermal",
+        "slug": "v-9203-tube-bank-crossflow-zukauskas",
+        "guidance": (
+            "Use this for a gas or liquid flowing across a bank of plain tubes in a duct, as in economisers, "
+            "air heaters and tubular coolers: it gives the mean film coefficient on the tubes for aligned "
+            "or staggered rows. For the shell side of a baffled exchanger use Kern's method instead."
+        ),
+        "formulas_latex": [
+            r"Nu = C_2\,C\,Re_{max}^{\,m}\,Pr^{0.36}\left(\frac{Pr}{Pr_w}\right)^{0.25},\qquad h = \frac{Nu\,k}{d_o}",
+            r"Re_{max} = \frac{\rho\,V_{max}\,d_o}{\mu},\qquad V_{max} = V\,\frac{S_T}{S_T - d_o}",
+            r"V_{max} = V\,\frac{S_T}{2\,(S_D - d_o)}\ \text{ when }\ "
+            r"S_D = \sqrt{S_L^2 + (S_T/2)^2} < \frac{S_T + d_o}{2}\quad\text{(staggered)}",
         ],
     },
     "mechanical/V-9301": {
