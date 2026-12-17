@@ -1,0 +1,100 @@
+calculation: mechanical/V-1004
+cases:
+  - id: V-1004-V1
+    title: Low-pressure ASME vessel where the code minimum governs
+    kind: hand_calculation
+    source: >-
+      The formulas give 0.8 mm, below the 1.5 mm general minimum of UG-16(b), so t = 1.5 + 3 = 4.5 mm. A 6 mm
+      plate gives 6/4.5 = 1.333.
+    inputs:
+      rule: asme_general
+      corrosion_allowance: {value: 3, unit: mm}
+      calculated_thickness: {value: 0.8, unit: mm}
+      nominal_thickness: {value: 6, unit: mm}
+    expect:
+      warnings: [code_minimum_governs]
+      results:
+        required_thickness: {value: 4.5, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 1.333333, unit: "1", rel_tol: 1.0e-6}
+        minimum_thickness: {value: 1.5, unit: mm, rel_tol: 1.0e-6}
+        minimum_with_corrosion: {value: 4.5, unit: mm, rel_tol: 1.0e-6}
+        available_thickness: {value: 6, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1004-V2
+    title: Carbon steel air receiver
+    kind: hand_calculation
+    source: >-
+      Compressed air service in carbon steel: minimum 2.5 mm. Calculated 4.2 mm governs: t = 4.2 + 1.5 = 5.7
+      mm. A 6 mm plate with 0.3 mm under-tolerance gives 5.7 mm, ratio 1.0.
+    inputs:
+      rule: asme_air_steam_water_carbon_steel
+      corrosion_allowance: {value: 1.5, unit: mm}
+      calculated_thickness: {value: 4.2, unit: mm}
+      nominal_thickness: {value: 6, unit: mm}
+      undertolerance: {value: 0.3, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 5.7, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        minimum_thickness: {value: 2.5, unit: mm, rel_tol: 1.0e-6}
+        minimum_with_corrosion: {value: 4, unit: mm, rel_tol: 1.0e-6}
+        available_thickness: {value: 5.7, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1004-V3
+    title: Unfired steam boiler
+    kind: hand_calculation
+    source: >-
+      Minimum 6 mm; calculated 3.5 mm is less, so t = 6 + 1 = 7 mm.
+    inputs:
+      rule: asme_unfired_steam_boiler
+      corrosion_allowance: {value: 1, unit: mm}
+      calculated_thickness: {value: 3.5, unit: mm}
+    expect:
+      warnings: [code_minimum_governs]
+      results:
+        required_thickness: {value: 7, unit: mm, rel_tol: 1.0e-6}
+        minimum_thickness: {value: 6, unit: mm, rel_tol: 1.0e-6}
+        minimum_with_corrosion: {value: 7, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1004-V4
+    title: GB carbon steel vessel with a pressed head
+    kind: hand_calculation
+    source: >-
+      GB/T 150.1 minimum 3 mm for carbon steel: t = 3 + 2 = 5 mm. A 6 mm plate less 0.3 mm tolerance and 0.9
+      mm forming thinning leaves 4.8 mm, ratio 0.96: too thin.
+    inputs:
+      rule: gb_carbon_low_alloy_steel
+      corrosion_allowance: {value: 2, unit: mm}
+      calculated_thickness: {value: 1.9, unit: mm}
+      nominal_thickness: {value: 6, unit: mm}
+      undertolerance: {value: 0.3, unit: mm}
+      forming_allowance: {value: 0.9, unit: mm}
+    expect:
+      warnings: [code_minimum_governs, plate_too_thin]
+      results:
+        required_thickness: {value: 5, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 0.96, unit: "1", rel_tol: 1.0e-6}
+        minimum_thickness: {value: 3, unit: mm, rel_tol: 1.0e-6}
+        minimum_with_corrosion: {value: 5, unit: mm, rel_tol: 1.0e-6}
+        available_thickness: {value: 4.8, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1004-B1
+    title: GB high-alloy steel, no corrosion, no calculated thickness
+    kind: boundary
+    source: >-
+      With only the rule given the result is the code minimum itself: 2 mm.
+    inputs:
+      rule: gb_high_alloy_steel
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 2, unit: mm, rel_tol: 1.0e-6}
+        minimum_thickness: {value: 2, unit: mm, rel_tol: 1.0e-6}
+        minimum_with_corrosion: {value: 2, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1004-R1
+    title: Negative corrosion allowance
+    kind: reject
+    source: >-
+      A corrosion allowance cannot be negative.
+    inputs:
+      rule: asme_general
+      corrosion_allowance: -1 mm
+    expect_error: out_of_scope

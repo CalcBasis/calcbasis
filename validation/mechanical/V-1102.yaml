@@ -1,0 +1,126 @@
+calculation: mechanical/V-1102
+cases:
+  - id: V-1102-V1
+    title: Carbon steel plate at room temperature
+    kind: hand_calculation
+    source: >-
+      S_T = 485 MPa, S_y = 260 MPa: 485/3.5 = 138.57 MPa; 2/3 x 260 = 173.33 MPa. Tensile governs: S = 138.57
+      MPa, the familiar 138 MPa (20 ksi) of a 70 ksi plate.
+    inputs:
+      tensile_strength: {value: 485, unit: MPa}
+      yield_strength: {value: 260, unit: MPa}
+      material_class: general
+    expect:
+      warnings: [governing_criterion]
+      results:
+        allowable_stress: {value: 138.5714, unit: MPa, rel_tol: 1.0e-6}
+        ratio_to_tensile: {value: 0.2857143, unit: "1", rel_tol: 1.0e-6}
+        tensile_criterion: {value: 138.5714, unit: MPa, rel_tol: 1.0e-6}
+        yield_criterion: {value: 173.3333, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1102-V2
+    title: Austenitic stainless steel at temperature, two-thirds basis
+    kind: hand_calculation
+    source: >-
+      S_T = 515, S_y = 205, at temperature 440 and 130 MPa: 515/3.5 = 147.14; 1.1 x 440/3.5 = 138.29; 2/3 x
+      205 = 136.67; 2/3 x 130 = 86.67 MPa governs.
+    inputs:
+      tensile_strength: {value: 515, unit: MPa}
+      yield_strength: {value: 205, unit: MPa}
+      tensile_at_temperature: {value: 440, unit: MPa}
+      yield_at_temperature: {value: 130, unit: MPa}
+      material_class: austenitic_or_nickel
+    expect:
+      warnings: [governing_criterion]
+      results:
+        allowable_stress: {value: 86.66667, unit: MPa, rel_tol: 1.0e-6}
+        ratio_to_tensile: {value: 0.1682848, unit: "1", rel_tol: 1.0e-6}
+        hot_tensile_criterion: {value: 138.2857, unit: MPa, rel_tol: 1.0e-6}
+        hot_yield_criterion: {value: 86.66667, unit: MPa, rel_tol: 1.0e-6}
+        tensile_criterion: {value: 147.1429, unit: MPa, rel_tol: 1.0e-6}
+        yield_criterion: {value: 136.6667, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1102-V3
+    title: Same steel on the 0.9 yield basis
+    kind: hand_calculation
+    source: >-
+      0.9 x 130 = 117 MPa replaces 86.67 MPa and still governs (below 2/3 x 205 = 136.67 MPa).
+    inputs:
+      tensile_strength: {value: 515, unit: MPa}
+      yield_strength: {value: 205, unit: MPa}
+      tensile_at_temperature: {value: 440, unit: MPa}
+      yield_at_temperature: {value: 130, unit: MPa}
+      material_class: austenitic_or_nickel
+      yield_basis: nine_tenths
+    expect:
+      warnings: [higher_deformation_values, governing_criterion]
+      results:
+        allowable_stress: {value: 117, unit: MPa, rel_tol: 1.0e-6}
+        ratio_to_tensile: {value: 0.2271845, unit: "1", rel_tol: 1.0e-6}
+        hot_tensile_criterion: {value: 138.2857, unit: MPa, rel_tol: 1.0e-6}
+        hot_yield_criterion: {value: 117, unit: MPa, rel_tol: 1.0e-6}
+        tensile_criterion: {value: 147.1429, unit: MPa, rel_tol: 1.0e-6}
+        yield_criterion: {value: 136.6667, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1102-V4
+    title: Low-alloy steel in the creep range
+    kind: hand_calculation
+    source: >-
+      Time-independent: 415/3.5 = 118.57; 1.1 x 380/3.5 = 119.43; 2/3 x 205 = 136.67; 2/3 x 150 = 100 MPa.
+      Creep: S_c = 60; 0.67 x 70 = 46.9; 0.8 x 55 = 44 MPa governs.
+    inputs:
+      tensile_strength: {value: 415, unit: MPa}
+      yield_strength: {value: 205, unit: MPa}
+      tensile_at_temperature: {value: 380, unit: MPa}
+      yield_at_temperature: {value: 150, unit: MPa}
+      material_class: general
+      creep_rate_stress: {value: 60, unit: MPa}
+      average_rupture_stress: {value: 70, unit: MPa}
+      minimum_rupture_stress: {value: 55, unit: MPa}
+    expect:
+      warnings: [governing_criterion, creep_governs]
+      results:
+        allowable_stress: {value: 44, unit: MPa, rel_tol: 1.0e-6}
+        ratio_to_tensile: {value: 0.1060241, unit: "1", rel_tol: 1.0e-6}
+        hot_tensile_criterion: {value: 119.4286, unit: MPa, rel_tol: 1.0e-6}
+        hot_yield_criterion: {value: 100, unit: MPa, rel_tol: 1.0e-6}
+        tensile_criterion: {value: 118.5714, unit: MPa, rel_tol: 1.0e-6}
+        yield_criterion: {value: 136.6667, unit: MPa, rel_tol: 1.0e-6}
+        creep_rate_criterion: {value: 60, unit: MPa, rel_tol: 1.0e-6}
+        average_rupture_criterion: {value: 46.9, unit: MPa, rel_tol: 1.0e-6}
+        minimum_rupture_criterion: {value: 44, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1102-B1
+    title: Yield equal to tensile
+    kind: boundary
+    source: >-
+      With S_y = S_T = 350 MPa the tensile criterion 350/3.5 = 100 MPa governs over 233.3 MPa.
+    inputs:
+      tensile_strength: {value: 350, unit: MPa}
+      yield_strength: {value: 350, unit: MPa}
+      material_class: general
+    expect:
+      warnings: [governing_criterion]
+      results:
+        allowable_stress: {value: 100, unit: MPa, rel_tol: 1.0e-6}
+        ratio_to_tensile: {value: 0.2857143, unit: "1", rel_tol: 1.0e-6}
+        tensile_criterion: {value: 100, unit: MPa, rel_tol: 1.0e-6}
+        yield_criterion: {value: 233.3333, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1102-R1
+    title: 0.9 yield basis for carbon steel
+    kind: reject
+    source: >-
+      The higher-deformation basis is only for austenitic stainless steels and nickel alloys.
+    inputs:
+      tensile_strength: {value: 485, unit: MPa}
+      yield_strength: {value: 260, unit: MPa}
+      yield_at_temperature: {value: 220, unit: MPa}
+      material_class: general
+      yield_basis: nine_tenths
+    expect_error: out_of_scope
+  - id: V-1102-R2
+    title: Yield above tensile
+    kind: reject
+    source: >-
+      The yield strength cannot exceed the tensile strength.
+    inputs:
+      tensile_strength: {value: 400, unit: MPa}
+      yield_strength: {value: 450, unit: MPa}
+      material_class: general
+    expect_error: out_of_scope
