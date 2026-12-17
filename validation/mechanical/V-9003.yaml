@@ -1,0 +1,139 @@
+calculation: mechanical/V-9003
+cases:
+  - id: V-9003-V1
+    title: One shell pass, ht library example
+    kind: published
+    source: >-
+      Documentation of the open-source ht library: F_LMTD_Fakheri(Tci=15, Tco=85, Thi=130, Tho=110, shells=1)
+      = 0.9438358829645933. P = 70/115 = 0.608696, R = 20/70 = 0.285714; counterflow LMTD = (95 -
+      45)/ln(95/45) = 66.91520 K.
+    inputs:
+      hot_inlet_temperature: {value: 130, unit: degC}
+      hot_outlet_temperature: {value: 110, unit: degC}
+      cold_inlet_temperature: {value: 15, unit: degC}
+      cold_outlet_temperature: {value: 85, unit: degC}
+      shell_passes: 1
+    expect:
+      no_warnings: true
+      results:
+        correction_factor: {value: 0.9438359, unit: "1", rel_tol: 1.0e-6}
+        corrected_temperature_difference: {value: 63.15697, unit: delta_degC, rel_tol: 1.0e-6}
+        counterflow_lmtd: {value: 66.9152, unit: delta_degC, rel_tol: 1.0e-6}
+        temperature_effectiveness: {value: 0.6086957, unit: "1", rel_tol: 1.0e-6}
+        capacity_rate_ratio: {value: 0.2857143, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9003-V2
+    title: Two shell passes
+    kind: cross_check
+    source: >-
+      Same temperatures with two shells: ht F_LMTD_Fakheri(..., shells=2) = 0.9867396343760975 (run on
+      2026-12-17).
+    inputs:
+      hot_inlet_temperature: {value: 130, unit: degC}
+      hot_outlet_temperature: {value: 110, unit: degC}
+      cold_inlet_temperature: {value: 15, unit: degC}
+      cold_outlet_temperature: {value: 85, unit: degC}
+      shell_passes: 2
+    expect:
+      no_warnings: true
+      results:
+        correction_factor: {value: 0.9867396, unit: "1", rel_tol: 1.0e-6}
+        corrected_temperature_difference: {value: 66.02788, unit: delta_degC, rel_tol: 1.0e-6}
+        counterflow_lmtd: {value: 66.9152, unit: delta_degC, rel_tol: 1.0e-6}
+        temperature_effectiveness: {value: 0.6086957, unit: "1", rel_tol: 1.0e-6}
+        capacity_rate_ratio: {value: 0.2857143, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9003-V3
+    title: R = 1 in a 2-4 exchanger
+    kind: cross_check
+    source: >-
+      150 to 90 degC against 30 to 90 degC: P = 0.5, R = 1, the limiting form of the formula. ht
+      F_LMTD_Fakheri with two shells gives 0.9568453972970874 (run on 2026-12-17). P_1 = 0.5/(2 - 0.5) =
+      0.333333.
+    inputs:
+      hot_inlet_temperature: {value: 150, unit: degC}
+      hot_outlet_temperature: {value: 90, unit: degC}
+      cold_inlet_temperature: {value: 30, unit: degC}
+      cold_outlet_temperature: {value: 90, unit: degC}
+      shell_passes: 2
+    expect:
+      no_warnings: true
+      results:
+        correction_factor: {value: 0.9568454, unit: "1", rel_tol: 1.0e-6}
+        corrected_temperature_difference: {value: 57.41072, unit: delta_degC, rel_tol: 1.0e-6}
+        counterflow_lmtd: {value: 60, unit: delta_degC, rel_tol: 1.0e-6}
+        temperature_effectiveness: {value: 0.5, unit: "1", rel_tol: 1.0e-6}
+        capacity_rate_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9003-V4
+    title: R = 1 by hand, one shell
+    kind: hand_calculation
+    source: >-
+      150 to 100 degC against 30 to 80 degC: P = 50/120 = 0.416667, R = 1, P_1 = P. F = 1.414214 x
+      0.416667/0.583333 / ln[(2 - 0.416667 x 0.585786)/(2 - 0.416667 x 3.414214)] =
+      1.010153/ln(1.755922/0.577411) = 1.010153/1.112195 = 0.908251. LMTD = 70 K (equal differences).
+    inputs:
+      hot_inlet_temperature: {value: 150, unit: degC}
+      hot_outlet_temperature: {value: 100, unit: degC}
+      cold_inlet_temperature: {value: 30, unit: degC}
+      cold_outlet_temperature: {value: 80, unit: degC}
+      shell_passes: 1
+    expect:
+      no_warnings: true
+      results:
+        correction_factor: {value: 0.9082511, unit: "1", rel_tol: 1.0e-5}
+        corrected_temperature_difference: {value: 63.57758, unit: delta_degC, rel_tol: 1.0e-5}
+        counterflow_lmtd: {value: 70, unit: delta_degC, rel_tol: 1.0e-5}
+        temperature_effectiveness: {value: 0.4166667, unit: "1", rel_tol: 1.0e-5}
+        capacity_rate_ratio: {value: 1, unit: "1", rel_tol: 1.0e-5}
+  - id: V-9003-B1
+    title: Temperature cross in one shell, very low F
+    kind: boundary
+    source: >-
+      150 to 80 degC against 30 to 100 degC, one shell: P = 0.583333, R = 1, close to the limit P = 2/(2 +
+      1.414214) = 0.585786 of one shell. F = 0.374396 (ht F_LMTD_Fakheri gives 0.3743965, run on 2026-12-17),
+      far below 0.75; a warning suggests another shell. LMTD = 50 K.
+    inputs:
+      hot_inlet_temperature: {value: 150, unit: degC}
+      hot_outlet_temperature: {value: 80, unit: degC}
+      cold_inlet_temperature: {value: 30, unit: degC}
+      cold_outlet_temperature: {value: 100, unit: degC}
+      shell_passes: 1
+    expect:
+      warnings: [low_correction_factor]
+      results:
+        correction_factor: {value: 0.3743965, unit: "1", rel_tol: 1.0e-5}
+        corrected_temperature_difference: {value: 18.71982, unit: delta_degC, rel_tol: 1.0e-5}
+        counterflow_lmtd: {value: 50, unit: delta_degC, rel_tol: 1.0e-5}
+        temperature_effectiveness: {value: 0.5833333, unit: "1", rel_tol: 1.0e-5}
+        capacity_rate_ratio: {value: 1, unit: "1", rel_tol: 1.0e-5}
+  - id: V-9003-B2
+    title: Condensing stream
+    kind: boundary
+    source: >-
+      With the hot stream isothermal R = 0 and F = 1 for any number of passes; LMTD = (100 - 40)/ln(100/40) =
+      65.48141 K.
+    inputs:
+      hot_inlet_temperature: {value: 120, unit: degC}
+      hot_outlet_temperature: {value: 120, unit: degC}
+      cold_inlet_temperature: {value: 20, unit: degC}
+      cold_outlet_temperature: {value: 80, unit: degC}
+      shell_passes: 1
+    expect:
+      no_warnings: true
+      results:
+        correction_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        corrected_temperature_difference: {value: 65.4814, unit: delta_degC, rel_tol: 1.0e-6}
+        counterflow_lmtd: {value: 65.4814, unit: delta_degC, rel_tol: 1.0e-6}
+        temperature_effectiveness: {value: 0.6, unit: "1", rel_tol: 1.0e-6}
+        capacity_rate_ratio: {value: 0, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9003-R1
+    title: Temperatures not reachable in one shell
+    kind: reject
+    source: >-
+      150 to 75 degC against 30 to 105 degC: P = 0.625 with R = 1 is beyond the limit P = 0.585786 of one
+      shell with two tube passes, whatever its area.
+    inputs:
+      hot_inlet_temperature: {value: 150, unit: degC}
+      hot_outlet_temperature: {value: 75, unit: degC}
+      cold_inlet_temperature: {value: 30, unit: degC}
+      cold_outlet_temperature: {value: 105, unit: degC}
+      shell_passes: 1
+    expect_error: out_of_scope

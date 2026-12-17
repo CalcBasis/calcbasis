@@ -390,3 +390,159 @@ def test_sphere_volume_and_mass_consistency():
     assert tori["mass"] == pytest.approx(hemi["mass"], rel=1e-9)
     flanged = _run("V-1015", component="hemispherical", **common, straight_flange="100 mm")
     assert flanged["mass"] - hemi["mass"] == pytest.approx(math.pi * 2.010 * 0.1 * 0.010 * 7850, rel=1e-9)
+
+
+TEMPS = {
+    "hot_inlet_temperature": "150 degC",
+    "hot_outlet_temperature": "95 degC",
+    "cold_inlet_temperature": "30 degC",
+    "cold_outlet_temperature": "80 degC",
+}
+
+
+def test_gb_test_pressure_factors():
+    common = {"design_pressure": "1 MPa", "allowable_stress_test": "189 MPa", "allowable_stress_design": "170 MPa"}
+    liquid = _run("V-1305", test_medium="liquid", **common)
+    gas = _run("V-1305", test_medium="gas", **common)
+    both = _run("V-1305", test_medium="gas_liquid", **common)
+    assert liquid["test_pressure"] / gas["test_pressure"] == pytest.approx(1.25 / 1.1)
+    assert both["test_pressure"] == gas["test_pressure"]
+    assert "test_stress" not in liquid
+    shell = {"inside_diameter": "1000 mm", "effective_thickness": "8 mm", "yield_strength": "345 MPa"}
+    checked = _run("V-1305", test_medium="gas", joint_coefficient=1, **shell, **common)
+    assert checked["test_stress"] == pytest.approx(checked["test_pressure"] * 1008 / 16)
+    assert checked["stress_limit"] == pytest.approx(0.8 * 345)
+
+
+def test_lmtd_matches_numerical_integration_of_the_exchanger():
+    """March along a counterflow exchanger and compare Q/(UA) with the log mean difference."""
+    lmtd = _run("V-9002", flow_arrangement="counterflow", **TEMPS)["log_mean_temperature_difference"]
+    c_hot, c_cold = 1000.0, 1100.0  # W/K, chosen so that the duties agree: 1000·55 = 1100·50
+    steps, ua = 20000, 55000.0 / lmtd
+    hot, cold = 150.0, 80.0  # hot inlet end
+    for _ in range(steps):
+        dq = ua / steps * (hot - cold)
+        hot -= dq / c_hot
+        cold -= dq / c_cold
+    assert hot == pytest.approx(95.0, abs=2e-3)
+    assert cold == pytest.approx(30.0, abs=2e-3)
+
+
+def test_correction_factor_agrees_with_effectiveness_ntu():
+    """Q = UA·F·ΔT_lm and Q = ε·C_min·ΔT_max must describe the same shell-and-tube exchanger."""
+    for shells in (1, 2, 3):
+        f = _run("V-9003", shell_passes=shells, **TEMPS)
+        c_hot, c_cold = 1000.0, 1100.0
+        ua = 55000.0 / f["corrected_temperature_difference"]
+        e = _run(
+            "V-9006",
+            flow_arrangement="shell_and_tube",
+            shell_passes=shells,
+            hot_capacity_rate=f"{c_hot} W/K",
+            cold_capacity_rate=f"{c_cold} W/K",
+            overall_conductance=f"{ua} W/K",
+            hot_inlet_temperature="150 degC",
+            cold_inlet_temperature="30 degC",
+        )
+        assert e["heat_duty"] == pytest.approx(55.0, rel=1e-9)
+        assert e["hot_outlet_temperature"] == pytest.approx(95.0, rel=1e-9)
+        assert e["cold_outlet_temperature"] == pytest.approx(80.0, rel=1e-9)
+
+
+@pytest.mark.parametrize(
+    "arrangement",
+    [
+        "counterflow",
+        "parallel_flow",
+        "shell_and_tube",
+        "crossflow_unmixed",
+        "crossflow_hot_mixed",
+        "crossflow_cold_mixed",
+    ],
+)
+def test_effectiveness_rating_and_sizing_are_inverse(arrangement):
+    common = {
+        "flow_arrangement": arrangement,
+        "hot_capacity_rate": "800 W/K",
+        "cold_capacity_rate": "1300 W/K",
+        "shell_passes": 2,
+    }
+    rated = _run("V-9006", overall_conductance="1200 W/K", **common)
+    sized = _run("V-9006", effectiveness=rated["effectiveness_result"], **common)
+    assert sized["overall_conductance_result"] == pytest.approx(1200.0, rel=1e-8)
+    assert 0.0 < rated["effectiveness_result"] < rated["effectiveness_limit"] <= 1.0
+    # A stream with a very large capacity rate (condensing or boiling) gives 1 − exp(−NTU) in every arrangement.
+    isothermal = _run("V-9006", overall_conductance="1200 W/K", **{**common, "cold_capacity_rate": "1e12 W/K"})
+    assert isothermal["effectiveness_result"] == pytest.approx(1.0 - math.exp(-1.5), rel=1e-6)
+    # C_r = 1 is the limit of the general expressions.
+    near = _run("V-9006", overall_conductance="1200 W/K", **{**common, "cold_capacity_rate": "800.0008 W/K"})
+    equal = _run("V-9006", overall_conductance="1200 W/K", **{**common, "cold_capacity_rate": "800 W/K"})
+    assert equal["effectiveness_result"] == pytest.approx(near["effectiveness_result"], rel=1e-6)
+
+
+def test_crossflow_mixed_side_follows_the_stream_not_the_size():
+    base = {"overall_conductance": "1500 W/K", "hot_capacity_rate": "800 W/K", "cold_capacity_rate": "1300 W/K"}
+    swapped = {"overall_conductance": "1500 W/K", "hot_capacity_rate": "1300 W/K", "cold_capacity_rate": "800 W/K"}
+    hot_mixed = _run("V-9006", flow_arrangement="crossflow_hot_mixed", **base)
+    cold_mixed = _run("V-9006", flow_arrangement="crossflow_cold_mixed", **swapped)
+    assert hot_mixed["effectiveness_result"] == pytest.approx(cold_mixed["effectiveness_result"])
+    other = _run("V-9006", flow_arrangement="crossflow_cold_mixed", **base)
+    assert other["effectiveness_result"] != pytest.approx(hot_mixed["effectiveness_result"], rel=1e-4)
+
+
+def test_overall_coefficient_and_fouling_allowance_agree():
+    tube = {
+        "outside_coefficient": "1500 W/(m**2*K)",
+        "inside_coefficient": "4000 W/(m**2*K)",
+        "tube_outside_diameter": "25 mm",
+        "tube_wall_thickness": "2 mm",
+        "wall_conductivity": "16 W/(m*K)",
+        "outside_fouling_resistance": "0.0002 m**2*K/W",
+        "inside_fouling_resistance": "0.0003 m**2*K/W",
+    }
+    u = _run("V-9008", **tube)
+    assert u["overall_coefficient_inside"] * 21 == pytest.approx(u["overall_coefficient"] * 25)
+    margin = _run(
+        "V-9011",
+        clean_coefficient=f"{u['clean_coefficient']} W/(m**2*K)",
+        fouling_resistance=f"{u['fouling_resistance_total']} m**2*K/W",
+    )
+    assert margin["service_coefficient_result"] == pytest.approx(u["overall_coefficient"])
+    back = _run(
+        "V-9011",
+        clean_coefficient=f"{u['clean_coefficient']} W/(m**2*K)",
+        excess_area=margin["excess_area_result"],
+    )
+    assert back["fouling_resistance_result"] == pytest.approx(u["fouling_resistance_total"])
+
+
+def test_heat_duty_balances_between_the_two_sides():
+    hot = _run(
+        "V-9001",
+        stream="cooled",
+        mass_flow="2 kg/s",
+        specific_heat="2200 J/(kg*K)",
+        inlet_temperature="150 degC",
+        outlet_temperature="95 degC",
+    )
+    cold = _run(
+        "V-9001",
+        stream="heated",
+        mass_flow="1.5 kg/s",
+        specific_heat="4180 J/(kg*K)",
+        inlet_temperature="30 degC",
+        heat_duty=f"{hot['heat_duty_result']} kW",
+    )
+    assert cold["outlet_temperature_result"] == pytest.approx(30 + 2 * 2200 * 55 / (1.5 * 4180))
+    partial = _run(
+        "V-9001",
+        stream="heated",
+        mass_flow="1 kg/s",
+        specific_heat="4200 J/(kg*K)",
+        inlet_temperature="100 degC",
+        heat_duty="1000 kW",
+        latent_heat="2257 kJ/kg",
+        phase_change_fraction=0.4,
+    )
+    assert partial["latent_duty"] == pytest.approx(902.8)
+    assert partial["outlet_temperature_result"] == pytest.approx(100 + 97.2e3 / 4200)

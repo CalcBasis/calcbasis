@@ -10,6 +10,7 @@ from . import (  # noqa: F401
     v1015_component_mass,
     v1301_hydrostatic_test_pressure,
     v1302_pneumatic_test_pressure,
+    v1305_gb_test_pressure,
     v1309_component_mawp,
     v1310_component_map,
     v2001_membrane_stress,
@@ -23,4 +24,10 @@ from . import (  # noqa: F401
     v2301_flat_head,
     v2302_bolted_flat_cover,
     v2311_circular_plate,
+    v9001_heat_duty,
+    v9002_lmtd,
+    v9003_lmtd_correction,
+    v9006_effectiveness_ntu,
+    v9008_overall_coefficient,
+    v9011_area_margin,
 )

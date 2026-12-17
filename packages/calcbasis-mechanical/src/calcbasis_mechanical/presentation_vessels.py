@@ -9,8 +9,8 @@ VESSEL_GROUPS = {
         "name_zh": "容器设计基础、几何与试验",
         "description": "The pressure each component sees with the liquid head, the volume and surface of heads, "
         "the liquid volume of a partly filled vessel or sphere, the mass of shells and heads, the chain from "
-        "required to nominal thickness, the hydrostatic and pneumatic test pressures and the pressure rating "
-        "of a component.",
+        "required to nominal thickness, the hydrostatic and pneumatic test pressures by ASME VIII and GB/T 150 "
+        "and the pressure rating of a component.",
     },
     "vessel-shells": {
         "name": "Pressure vessel shells and heads",
@@ -25,6 +25,30 @@ VESSEL_GROUPS = {
         "description": "Thickness of welded and bolted flat heads and covers by the pressure vessel codes, and "
         "the plate theory for circular plates under pressure or a central force.",
     },
+    "exchanger-thermal": {
+        "name": "Heat exchanger thermal basics",
+        "name_zh": "换热器传热基础",
+        "description": "The heat balance of the two streams, the log mean temperature difference and its "
+        "correction factor for multi-pass exchangers, the effectiveness-NTU method, the overall heat transfer "
+        "coefficient from films, fouling and tube wall, and the fouling allowance as excess area.",
+    },
+}
+
+VESSEL_SYMBOLS = {
+    "[σ]": r"[\sigma]",
+    "[σ]^t": r"[\sigma]^t",
+    "[σ]/[σ]^t": r"[\sigma]/[\sigma]^t",
+    "σ_T/σ_lim": r"\sigma_T/\sigma_{lim}",
+    "ΔT_lm": r"\Delta T_{lm}",
+    "ΔT_am": r"\Delta T_{am}",
+    "ΔT_1": r"\Delta T_1",
+    "ΔT_2": r"\Delta T_2",
+    "T_h1": r"T_{h1}",
+    "T_h2": r"T_{h2}",
+    "T_c1": r"T_{c1}",
+    "T_c2": r"T_{c2}",
+    "ε_∞": r"\varepsilon_{\infty}",
+    "UA": r"UA",
 }
 
 _PMAX = r"t = t_n - c"
@@ -372,6 +396,130 @@ VESSELS = {
             r"w = \frac{(5 + \nu)\,q\,a^4}{64\,(1 + \nu)\,D},\quad \sigma_c = \frac{3\,(3 + \nu)\,q\,a^2}{8\,t^2}",
             r"w = \frac{W\,a^2}{16\,\pi\,D},\quad \sigma_e = \frac{3\,W}{2\,\pi\,t^2}",
             r"w = \frac{(3 + \nu)\,W\,a^2}{16\,\pi\,(1 + \nu)\,D}",
+        ],
+    },
+    "mechanical/V-1305": {
+        "group": "vessel-basics",
+        "slug": "v-1305-gb-pressure-test",
+        "guidance": (
+            "Use this for the minimum hydraulic, pneumatic or combined test pressure of a vessel built to "
+            "GB/T 150, and to check that the shell is not overstressed at that pressure. Give the design "
+            "pressure and the allowable stresses of the governing material at test and design temperature. "
+            "Add the shell diameter, effective thickness, yield strength and joint coefficient to get the "
+            "stress check."
+        ),
+        "formulas_latex": [
+            r"p_T = \eta\,p\,\frac{[\sigma]}{[\sigma]^t},\quad \eta = 1.25\ \text{or}\ 1.1",
+            r"\sigma_T = \frac{(p_T + p_h)\,(D_i + \delta_e)}{2\,\delta_e}",
+            r"\sigma_T \le 0.9\,\varphi\,R_{eL}\ \text{(liquid)},\quad \sigma_T \le 0.8\,\varphi\,R_{eL}\ \text{(gas)}",
+        ],
+    },
+    "mechanical/V-9001": {
+        "group": "exchanger-thermal",
+        "slug": "v-9001-stream-heat-duty",
+        "guidance": (
+            "Use this first when sizing or checking a heat exchanger: the heat one stream takes up or gives "
+            "off from its flow, specific heat and temperatures, or the outlet temperature it reaches for a "
+            "known duty. Run it for the hot and the cold side; the two duties must agree. For a stream that "
+            "condenses or boils add the latent heat and the fraction that changes phase."
+        ),
+        "formulas_latex": [
+            r"Q = \dot{m}\,c_p\,|T_2 - T_1| + \dot{m}\,x\,h_{fg}",
+            r"T_2 = T_1 \pm \frac{Q - \dot{m}\,x\,h_{fg}}{\dot{m}\,c_p}",
+            r"C = \dot{m}\,c_p",
+        ],
+    },
+    "mechanical/V-9002": {
+        "group": "exchanger-thermal",
+        "slug": "v-9002-log-mean-temperature-difference",
+        "guidance": (
+            "Use this for the driving temperature difference of a heat exchanger when all four inlet and "
+            "outlet temperatures are known. Counterflow gives the largest value for given temperatures. "
+            "For shell-and-tube exchangers with several tube passes, multiply the counterflow value by the "
+            "correction factor F."
+        ),
+        "formulas_latex": [
+            r"\Delta T_{lm} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)}",
+            r"\Delta T_1 = T_{h1} - T_{c2},\quad \Delta T_2 = T_{h2} - T_{c1}",
+            r"\Delta T_1 = T_{h1} - T_{c1},\quad \Delta T_2 = T_{h2} - T_{c2}",
+        ],
+    },
+    "mechanical/V-9003": {
+        "group": "exchanger-thermal",
+        "slug": "v-9003-lmtd-correction-factor",
+        "guidance": (
+            "Use this for a shell-and-tube exchanger with two or more tube passes: it gives the factor F "
+            "that reduces the counterflow log mean temperature difference, in place of reading the F chart. "
+            "Start with one shell pass; if F is below about 0.75 to 0.8, or no result is possible, raise the "
+            "number of shells in series."
+        ),
+        "formulas_latex": [
+            r"P = \frac{T_{c2} - T_{c1}}{T_{h1} - T_{c1}},\quad R = \frac{T_{h1} - T_{h2}}{T_{c2} - T_{c1}},\quad "
+            r"S = \sqrt{R^2 + 1}",
+            r"W = \left(\frac{1 - P\,R}{1 - P}\right)^{1/N},\quad P_1 = \frac{W - 1}{W - R};\qquad "
+            r"P_1 = \frac{P}{N - (N - 1)\,P}\ \ (R = 1)",
+            r"F = \frac{S\,\ln\dfrac{1 - P_1}{1 - R\,P_1}}"
+            r"{(R - 1)\,\ln\dfrac{2 - P_1\,(R + 1 - S)}{2 - P_1\,(R + 1 + S)}}",
+            r"F = \frac{\sqrt{2}\,P_1}{(1 - P_1)\,\ln\dfrac{2 - P_1\,(2 - \sqrt{2})}{2 - P_1\,(2 + \sqrt{2})}}"
+            r"\ \ (R = 1)",
+            r"\Delta T_m = F\,\Delta T_{lm}",
+        ],
+    },
+    "mechanical/V-9006": {
+        "group": "exchanger-thermal",
+        "slug": "v-9006-effectiveness-ntu-method",
+        "guidance": (
+            "Use this when the outlet temperatures are not known: give the UA of an existing exchanger and "
+            "the heat capacity rates of the two streams to get its effectiveness, the duty and both outlet "
+            "temperatures. Or give the effectiveness you need and get the NTU and UA to provide. The heat "
+            "capacity rate is mass flow times specific heat."
+        ),
+        "formulas_latex": [
+            r"NTU = \frac{UA}{C_{min}},\quad C_r = \frac{C_{min}}{C_{max}},\quad "
+            r"Q = \varepsilon\,C_{min}\,(T_{h1} - T_{c1})",
+            r"\varepsilon = \frac{1 - e^{-NTU\,(1 - C_r)}}{1 - C_r\,e^{-NTU\,(1 - C_r)}};\qquad "
+            r"\varepsilon = \frac{NTU}{1 + NTU}\ \ (C_r = 1)",
+            r"\varepsilon = \frac{1 - e^{-NTU\,(1 + C_r)}}{1 + C_r}",
+            r"\varepsilon_1 = 2\left[1 + C_r + S\,\frac{1 + e^{-NTU_1 S}}{1 - e^{-NTU_1 S}}\right]^{-1},\quad "
+            r"S = \sqrt{1 + C_r^2},\quad NTU_1 = \frac{NTU}{n}",
+            r"\varepsilon = \frac{G - 1}{G - C_r},\quad G = \left(\frac{1 - \varepsilon_1 C_r}{1 - \varepsilon_1}"
+            r"\right)^n;\qquad \varepsilon = \frac{n\,\varepsilon_1}{1 + (n - 1)\,\varepsilon_1}\ \ (C_r = 1)",
+            r"\varepsilon = 1 - \exp\left[\frac{NTU^{0.22}}{C_r}\left(e^{-C_r\,NTU^{0.78}} - 1\right)\right]",
+            r"\varepsilon = \frac{1}{C_r}\left\{1 - \exp\left[-C_r\left(1 - e^{-NTU}\right)\right]\right\}",
+            r"\varepsilon = 1 - \exp\left[-\frac{1}{C_r}\left(1 - e^{-C_r\,NTU}\right)\right]",
+            r"\varepsilon = 1 - e^{-NTU}\ \ (C_r = 0)",
+        ],
+    },
+    "mechanical/V-9008": {
+        "group": "exchanger-thermal",
+        "slug": "v-9008-overall-heat-transfer-coefficient",
+        "guidance": (
+            "Use this to combine the film coefficients on the two sides of a tube, the fouling resistances "
+            "and the tube wall into the overall coefficient U used in Q = U·A·ΔT. The result is on the "
+            "outside tube surface, the usual basis for shell-and-tube exchangers. It also shows which "
+            "resistance controls."
+        ),
+        "formulas_latex": [
+            r"\frac{1}{U_o} = \frac{1}{h_o} + R_{fo} + \frac{d_o\,\ln(d_o/d_i)}{2\,k} + "
+            r"\frac{d_o}{d_i}\left(R_{fi} + \frac{1}{h_i}\right)",
+            r"\frac{1}{U_c} = \frac{1}{h_o} + \frac{d_o\,\ln(d_o/d_i)}{2\,k} + \frac{d_o}{d_i\,h_i}",
+            r"U_i = U_o\,\frac{d_o}{d_i},\quad d_i = d_o - 2\,s",
+        ],
+    },
+    "mechanical/V-9011": {
+        "group": "exchanger-thermal",
+        "slug": "v-9011-fouling-allowance-excess-area",
+        "guidance": (
+            "Use this to compare fouling allowances stated in different ways. Give the clean overall "
+            "coefficient and one of: fouling resistance, fouled coefficient, cleanliness factor or percent "
+            "excess area; the other three are returned. Excess area is the fairest measure: the same "
+            "fouling resistance costs far more area on a high coefficient than on a low one."
+        ),
+        "formulas_latex": [
+            r"\frac{1}{U_d} = \frac{1}{U_c} + R_f",
+            r"CF = \frac{U_d}{U_c}",
+            r"OS = \frac{U_c}{U_d} - 1 = U_c\,R_f",
+            r"OD = \frac{U_d}{U_{req}} - 1",
         ],
     },
 }

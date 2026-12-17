@@ -1,0 +1,114 @@
+calculation: mechanical/V-9001
+cases:
+  - id: V-9001-V1
+    title: Oil heated from 15 to 85 degC
+    kind: published
+    source: >-
+      Holman, Heat Transfer, example 10-8, as reproduced in the documentation of the open-source ht library
+      (effectiveness_NTU_method): 1.45 kg/s at 1900 J/(kg K) heated from 15 to 85 degC takes up Q = 192 850 W.
+      By hand 1.45 x 1900 x 70 = 192 850 W; C = 2755 W/K.
+    inputs:
+      stream: heated
+      mass_flow: {value: 1.45, unit: kg/s}
+      specific_heat: {value: 1900, unit: J/(kg*K)}
+      inlet_temperature: {value: 15, unit: degC}
+      outlet_temperature: {value: 85, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        heat_duty_result: {value: 192.85, unit: kW, rel_tol: 1.0e-6}
+        outlet_temperature_result: {value: 85, unit: degC, rel_tol: 1.0e-6}
+        sensible_duty: {value: 192.85, unit: kW, rel_tol: 1.0e-6}
+        latent_duty: {value: 0, unit: kW, rel_tol: 1.0e-6}
+        heat_capacity_rate: {value: 2755, unit: W/K, rel_tol: 1.0e-6}
+  - id: V-9001-V2
+    title: Outlet temperature of the hot side for the same duty
+    kind: published
+    source: >-
+      Same example: the hot stream, 5.2 kg/s at 1860 J/(kg K) entering at 130 degC, gives off 192 850 W and
+      leaves at 110.0610 degC (ht documentation: Tho = 110.06100082712986). By hand 130 - 192850/(5.2 x 1860)
+      = 110.0610.
+    inputs:
+      stream: cooled
+      mass_flow: {value: 5.2, unit: kg/s}
+      specific_heat: {value: 1860, unit: J/(kg*K)}
+      inlet_temperature: {value: 130, unit: degC}
+      heat_duty: {value: 192.85, unit: kW}
+    expect:
+      no_warnings: true
+      results:
+        heat_duty_result: {value: 192.85, unit: kW, rel_tol: 1.0e-6}
+        outlet_temperature_result: {value: 110.061, unit: degC, rel_tol: 1.0e-6}
+        sensible_duty: {value: 192.85, unit: kW, rel_tol: 1.0e-6}
+        latent_duty: {value: 0, unit: kW, rel_tol: 1.0e-6}
+        heat_capacity_rate: {value: 9672, unit: W/K, rel_tol: 1.0e-6}
+  - id: V-9001-V3
+    title: Steam condensing at constant temperature
+    kind: hand_calculation
+    source: >-
+      0.5 kg/s of steam condensing completely with h_fg = 2015 kJ/kg and no temperature change: Q = 0.5 x 2015
+      = 1007.5 kW, all latent.
+    inputs:
+      stream: cooled
+      mass_flow: {value: 0.5, unit: kg/s}
+      specific_heat: {value: 4300, unit: J/(kg*K)}
+      inlet_temperature: {value: 179.9, unit: degC}
+      outlet_temperature: {value: 179.9, unit: degC}
+      latent_heat: {value: 2015, unit: kJ/kg}
+      phase_change_fraction: 1
+    expect:
+      no_warnings: true
+      results:
+        heat_duty_result: {value: 1007.5, unit: kW, rel_tol: 1.0e-6}
+        outlet_temperature_result: {value: 179.9, unit: degC, rel_tol: 1.0e-6}
+        sensible_duty: {value: 0, unit: kW, rel_tol: 1.0e-6}
+        latent_duty: {value: 1007.5, unit: kW, rel_tol: 1.0e-6}
+        heat_capacity_rate: {value: 2150, unit: W/K, rel_tol: 1.0e-6}
+  - id: V-9001-B1
+    title: Condensing and subcooling in one exchanger
+    kind: boundary
+    source: >-
+      Q = 0.5 x 4300 x (179.9 - 120) + 0.5 x 2015 000 = 128 785 + 1 007 500 = 1 136 285 W. A warning says that
+      one log mean temperature difference does not describe an exchanger with both a phase change and a
+      temperature change.
+    inputs:
+      stream: cooled
+      mass_flow: {value: 0.5, unit: kg/s}
+      specific_heat: {value: 4300, unit: J/(kg*K)}
+      inlet_temperature: {value: 179.9, unit: degC}
+      outlet_temperature: {value: 120, unit: degC}
+      latent_heat: {value: 2015, unit: kJ/kg}
+      phase_change_fraction: 1
+    expect:
+      warnings: [sensible_and_latent]
+      results:
+        heat_duty_result: {value: 1136.285, unit: kW, rel_tol: 1.0e-6}
+        outlet_temperature_result: {value: 120, unit: degC, rel_tol: 1.0e-6}
+        sensible_duty: {value: 128.785, unit: kW, rel_tol: 1.0e-6}
+        latent_duty: {value: 1007.5, unit: kW, rel_tol: 1.0e-6}
+        heat_capacity_rate: {value: 2150, unit: W/K, rel_tol: 1.0e-6}
+  - id: V-9001-R1
+    title: Both outlet temperature and duty given
+    kind: reject
+    source: >-
+      Either the outlet temperature or the duty is the unknown; giving both over-determines the balance.
+    inputs:
+      stream: heated
+      mass_flow: {value: 1.45, unit: kg/s}
+      specific_heat: {value: 1900, unit: J/(kg*K)}
+      inlet_temperature: {value: 15, unit: degC}
+      outlet_temperature: {value: 85, unit: degC}
+      heat_duty: {value: 100, unit: kW}
+    expect_error: invalid_value
+  - id: V-9001-R2
+    title: Heated stream that cools down
+    kind: reject
+    source: >-
+      A stream given as heated cannot leave colder than it enters.
+    inputs:
+      stream: heated
+      mass_flow: {value: 1.45, unit: kg/s}
+      specific_heat: {value: 1900, unit: J/(kg*K)}
+      inlet_temperature: {value: 85, unit: degC}
+      outlet_temperature: {value: 15, unit: degC}
+    expect_error: invalid_value

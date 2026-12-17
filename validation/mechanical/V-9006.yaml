@@ -1,0 +1,175 @@
+calculation: mechanical/V-9006
+cases:
+  - id: V-9006-V1
+    title: Counterflow at NTU 5, C_r 0.7
+    kind: published
+    source: >-
+      Documentation of the open-source ht library, effectiveness_from_NTU(NTU=5, Cr=0.7): 0.9206703686051108
+      for counterflow. Here C_min = 700 W/K and UA = 3500 W/K give NTU = 5.
+    inputs:
+      hot_capacity_rate: {value: 700, unit: W/K}
+      cold_capacity_rate: {value: 1000, unit: W/K}
+      overall_conductance: {value: 3500, unit: W/K}
+      flow_arrangement: counterflow
+    expect:
+      no_warnings: true
+      results:
+        effectiveness_result: {value: 0.9206704, unit: "1", rel_tol: 1.0e-6}
+        number_of_transfer_units: {value: 5, unit: "1", rel_tol: 1.0e-6}
+        capacity_ratio: {value: 0.7, unit: "1", rel_tol: 1.0e-6}
+        overall_conductance_result: {value: 3500, unit: W/K, rel_tol: 1.0e-6}
+        effectiveness_limit: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9006-V2
+    title: Parallel flow at NTU 5, C_r 0.7
+    kind: published
+    source: >-
+      Documentation of the open-source ht library, effectiveness_from_NTU(NTU=5, Cr=0.7, subtype='parallel'):
+      0.5881156068417585. By hand (1 - exp(-8.5))/1.7 = 0.588116. The result is at the limit of parallel flow,
+      1/(1 + C_r) = 0.588235, so a warning is given.
+    inputs:
+      hot_capacity_rate: {value: 700, unit: W/K}
+      cold_capacity_rate: {value: 1000, unit: W/K}
+      overall_conductance: {value: 3500, unit: W/K}
+      flow_arrangement: parallel_flow
+    expect:
+      warnings: [near_effectiveness_limit]
+      results:
+        effectiveness_result: {value: 0.5881156, unit: "1", rel_tol: 1.0e-6}
+        number_of_transfer_units: {value: 5, unit: "1", rel_tol: 1.0e-6}
+        capacity_ratio: {value: 0.7, unit: "1", rel_tol: 1.0e-6}
+        overall_conductance_result: {value: 3500, unit: W/K, rel_tol: 1.0e-6}
+        effectiveness_limit: {value: 0.5882353, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9006-V3
+    title: One shell, two tube passes
+    kind: published
+    source: >-
+      Documentation of the open-source ht library, effectiveness_from_NTU(NTU=5, Cr=0.7, subtype='S&T'):
+      0.6834977044311439. The limit of one shell at C_r = 0.7 is 2/(1.7 + 1.220656) = 0.684778, so a warning
+      is given.
+    inputs:
+      hot_capacity_rate: {value: 700, unit: W/K}
+      cold_capacity_rate: {value: 1000, unit: W/K}
+      overall_conductance: {value: 3500, unit: W/K}
+      flow_arrangement: shell_and_tube
+      shell_passes: 1
+    expect:
+      warnings: [near_effectiveness_limit]
+      results:
+        effectiveness_result: {value: 0.6834977, unit: "1", rel_tol: 1.0e-6}
+        number_of_transfer_units: {value: 5, unit: "1", rel_tol: 1.0e-6}
+        capacity_ratio: {value: 0.7, unit: "1", rel_tol: 1.0e-6}
+        overall_conductance_result: {value: 3500, unit: W/K, rel_tol: 1.0e-6}
+        effectiveness_limit: {value: 0.6847778, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9006-V4
+    title: Crossflow, both fluids unmixed
+    kind: cross_check
+    source: >-
+      ht effectiveness_from_NTU(5, 0.7, subtype='crossflow approximate') = 0.8444804481910532, the same
+      approximation; the exact series (subtype='crossflow') gives 0.844482179974855 (run on 2026-12-17).
+    inputs:
+      hot_capacity_rate: {value: 700, unit: W/K}
+      cold_capacity_rate: {value: 1000, unit: W/K}
+      overall_conductance: {value: 3500, unit: W/K}
+      flow_arrangement: crossflow_unmixed
+    expect:
+      no_warnings: true
+      results:
+        effectiveness_result: {value: 0.8444804, unit: "1", rel_tol: 1.0e-6}
+        number_of_transfer_units: {value: 5, unit: "1", rel_tol: 1.0e-6}
+        capacity_ratio: {value: 0.7, unit: "1", rel_tol: 1.0e-6}
+        overall_conductance_result: {value: 3500, unit: W/K, rel_tol: 1.0e-6}
+        effectiveness_limit: {value: 0.9985407, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9006-V5
+    title: Sizing a crossflow exchanger, Holman examples 10-8 and 10-9
+    kind: published
+    source: >-
+      Holman, Heat Transfer, examples 10-8 and 10-9 as reproduced in the documentation of the open-source ht
+      library (effectiveness_NTU_method, subtype 'crossflow, mixed Cmax'): hot stream 9672 W/K (mixed)
+      entering at 130 degC, cold stream 2755 W/K entering at 15 degC and leaving at 85 degC; effectiveness
+      70/115 = 0.608696, NTU = 1.104084, UA = 3041.751 W/K, Q = 192 850 W, hot outlet 110.0610 degC.
+    inputs:
+      flow_arrangement: crossflow_hot_mixed
+      hot_capacity_rate: {value: 9672, unit: W/K}
+      cold_capacity_rate: {value: 2755, unit: W/K}
+      effectiveness: 0.6086956521739131
+      hot_inlet_temperature: {value: 130, unit: degC}
+      cold_inlet_temperature: {value: 15, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        effectiveness_result: {value: 0.6086957, unit: "1", rel_tol: 1.0e-6}
+        number_of_transfer_units: {value: 1.104084, unit: "1", rel_tol: 1.0e-6}
+        capacity_ratio: {value: 0.2848428, unit: "1", rel_tol: 1.0e-6}
+        overall_conductance_result: {value: 3041.751, unit: W/K, rel_tol: 1.0e-6}
+        heat_duty: {value: 192.85, unit: kW, rel_tol: 1.0e-6}
+        hot_outlet_temperature: {value: 110.061, unit: degC, rel_tol: 1.0e-6}
+        cold_outlet_temperature: {value: 85, unit: degC, rel_tol: 1.0e-6}
+        effectiveness_limit: {value: 0.8701906, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9006-V6
+    title: Balanced counterflow by hand
+    kind: hand_calculation
+    source: >-
+      C_r = 1 and NTU = 2000/1000 = 2: effectiveness = 2/3 = 0.666667. Q = 0.666667 x 1000 x (90 - 30) = 40
+      000 W; outlets 90 - 40 = 50 degC and 30 + 40 = 70 degC.
+    inputs:
+      flow_arrangement: counterflow
+      hot_capacity_rate: {value: 1000, unit: W/K}
+      cold_capacity_rate: {value: 1000, unit: W/K}
+      overall_conductance: {value: 2000, unit: W/K}
+      hot_inlet_temperature: {value: 90, unit: degC}
+      cold_inlet_temperature: {value: 30, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        effectiveness_result: {value: 0.6666667, unit: "1", rel_tol: 1.0e-6}
+        number_of_transfer_units: {value: 2, unit: "1", rel_tol: 1.0e-6}
+        capacity_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        overall_conductance_result: {value: 2000, unit: W/K, rel_tol: 1.0e-6}
+        heat_duty: {value: 40, unit: kW, rel_tol: 1.0e-6}
+        hot_outlet_temperature: {value: 50, unit: degC, rel_tol: 1.0e-6}
+        cold_outlet_temperature: {value: 70, unit: degC, rel_tol: 1.0e-6}
+        effectiveness_limit: {value: 0.999001, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9006-B1
+    title: Twenty shells approach counterflow
+    kind: boundary
+    source: >-
+      With 20 shells, the most this calculation accepts, at NTU = 5 and C_r = 0.7 the effectiveness is
+      0.919643, against 0.920670 for counterflow and 0.920506 for fifty shells in the ht documentation (ht
+      with n_shell_tube=20 gives 0.9196431, run on 2026-12-17).
+    inputs:
+      hot_capacity_rate: {value: 700, unit: W/K}
+      cold_capacity_rate: {value: 1000, unit: W/K}
+      overall_conductance: {value: 3500, unit: W/K}
+      flow_arrangement: shell_and_tube
+      shell_passes: 20
+    expect:
+      no_warnings: true
+      results:
+        effectiveness_result: {value: 0.9196431, unit: "1", rel_tol: 1.0e-6}
+        number_of_transfer_units: {value: 5, unit: "1", rel_tol: 1.0e-6}
+        capacity_ratio: {value: 0.7, unit: "1", rel_tol: 1.0e-6}
+        overall_conductance_result: {value: 3500, unit: W/K, rel_tol: 1.0e-6}
+        effectiveness_limit: {value: 0.9999869, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9006-R1
+    title: Effectiveness beyond the limit of parallel flow
+    kind: reject
+    source: >-
+      Parallel flow at C_r = 0.7 cannot exceed 1/(1 + 0.7) = 0.588235; an effectiveness of 0.7 has no
+      solution.
+    inputs:
+      flow_arrangement: parallel_flow
+      hot_capacity_rate: {value: 700, unit: W/K}
+      cold_capacity_rate: {value: 1000, unit: W/K}
+      effectiveness: 0.7
+    expect_error: out_of_scope
+  - id: V-9006-R2
+    title: Shell-and-tube without the number of shell passes
+    kind: reject
+    source: >-
+      The number of shell passes has no default.
+    inputs:
+      hot_capacity_rate: {value: 700, unit: W/K}
+      cold_capacity_rate: {value: 1000, unit: W/K}
+      overall_conductance: {value: 3500, unit: W/K}
+      flow_arrangement: shell_and_tube
+    expect_error: missing_input
