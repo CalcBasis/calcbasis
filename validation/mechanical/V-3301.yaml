@@ -1,0 +1,94 @@
+calculation: mechanical/V-3301
+cases:
+  - id: V-3301-V1
+    title: Skirt 3 m in diameter, 12 mm, elastic value
+    kind: hand_calculation
+    source: >-
+      R_o/t = 1500/12 = 125; A = 0.001; elastic B = 0.001 x 200000/2 = 100 MPa, below S = 138 MPa: allowable
+      100 MPa. A stress of 60 MPa uses 0.6 of it.
+    inputs:
+      outside_radius: {value: 1500, unit: mm}
+      thickness: {value: 12, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      allowable_stress: {value: 138, unit: MPa}
+      compressive_stress: {value: 60, unit: MPa}
+    expect:
+      warnings: [elastic_range_assumed]
+      results:
+        allowable_compressive_stress: {value: 100, unit: MPa, rel_tol: 1.0e-6}
+        utilisation: {value: 0.6, unit: "1", rel_tol: 1.0e-6}
+        factor_a: {value: 0.001, unit: "1", rel_tol: 1.0e-6}
+        factor_b_used: {value: 100, unit: MPa, rel_tol: 1.0e-6}
+        buckling_governs: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        radius_thickness_ratio: {value: 125, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3301-V2
+    title: Thick shell where the tensile allowable governs
+    kind: hand_calculation
+    source: >-
+      R_o/t = 500/25 = 20; A = 0.00625; with B = 120 MPa read from the chart the allowable is min(110, 120) =
+      110 MPa.
+    inputs:
+      outside_radius: {value: 500, unit: mm}
+      thickness: {value: 25, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      allowable_stress: {value: 110, unit: MPa}
+      factor_b: {value: 120, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        allowable_compressive_stress: {value: 110, unit: MPa, rel_tol: 1.0e-6}
+        factor_a: {value: 0.00625, unit: "1", rel_tol: 1.0e-6}
+        factor_b_used: {value: 120, unit: MPa, rel_tol: 1.0e-6}
+        buckling_governs: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        radius_thickness_ratio: {value: 20, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3301-V3
+    title: Chart value below the elastic line, stress too high
+    kind: hand_calculation
+    source: >-
+      R_o/t = 125, A = 0.001; a chart reading of B = 85 MPa (below the elastic 100 MPa) governs. 95 MPa
+      exceeds it: utilisation 1.118.
+    inputs:
+      outside_radius: {value: 1500, unit: mm}
+      thickness: {value: 12, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      allowable_stress: {value: 138, unit: MPa}
+      factor_b: {value: 85, unit: MPa}
+      compressive_stress: {value: 95, unit: MPa}
+    expect:
+      warnings: [compression_above_allowable]
+      results:
+        allowable_compressive_stress: {value: 85, unit: MPa, rel_tol: 1.0e-6}
+        utilisation: {value: 1.117647, unit: "1", rel_tol: 1.0e-6}
+        factor_a: {value: 0.001, unit: "1", rel_tol: 1.0e-6}
+        factor_b_used: {value: 85, unit: MPa, rel_tol: 1.0e-6}
+        buckling_governs: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        radius_thickness_ratio: {value: 125, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3301-B1
+    title: B equal to S
+    kind: boundary
+    source: >-
+      With B = S = 100 MPa either value is the allowable, 100 MPa, and buckling is not counted as governing.
+    inputs:
+      outside_radius: {value: 1500, unit: mm}
+      thickness: {value: 12, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      allowable_stress: {value: 100, unit: MPa}
+      factor_b: {value: 100, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        allowable_compressive_stress: {value: 100, unit: MPa, rel_tol: 1.0e-6}
+        factor_a: {value: 0.001, unit: "1", rel_tol: 1.0e-6}
+        factor_b_used: {value: 100, unit: MPa, rel_tol: 1.0e-6}
+        buckling_governs: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        radius_thickness_ratio: {value: 125, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3301-R1
+    title: Missing allowable stress
+    kind: reject
+    source: >-
+      S is a required code value with no default.
+    inputs:
+      outside_radius: {value: 1500, unit: mm}
+      thickness: {value: 12, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+    expect_error: missing_input

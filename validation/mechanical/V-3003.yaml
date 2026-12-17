@@ -1,0 +1,113 @@
+calculation: mechanical/V-3003
+cases:
+  - id: V-3003-V1
+    title: Published head example used as a sphere, R_o/t = 339, B = 5097 psi
+    kind: published
+    source: >-
+      Pressure Vessel Engineering's sample external pressure calculation (2011) for a radius R_o = 48.142 in
+      and t = 0.142 in gives A = 0.125/(R_o/t) = 0.0004 (0.000369 unrounded), reads B = 5097 psi and gets P_a
+      = B/(R_o/t) = 15.0 psi. In SI: 1222.8 mm, 3.607 mm, B = 35.14 MPa, P_a = 0.1037 MPa (15.03 psi).
+    inputs:
+      outside_radius: {value: 1222.8, unit: mm}
+      thickness: {value: 3.607, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      factor_b: {value: 35.14, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        allowable_external_pressure: {value: 0.1036555, unit: MPa, rel_tol: 1.0e-5}
+        factor_a: {value: 0.0003687234, unit: "1", rel_tol: 1.0e-5}
+        classical_buckling_pressure: {value: 2.112721, unit: MPa, rel_tol: 1.0e-5}
+        elastic_pressure: {value: 0.1087656, unit: MPa, rel_tol: 1.0e-5}
+        margin_on_classical: {value: 20.38213, unit: "1", rel_tol: 1.0e-5}
+        radius_thickness_ratio: {value: 339.0075, unit: "1", rel_tol: 1.0e-5}
+  - id: V-3003-V2
+    title: Thin sphere in the elastic range
+    kind: hand_calculation
+    source: >-
+      R_o/t = 1500/10 = 150. A = 0.125/150 = 0.000833. Elastic: P_a = 0.0625 x 200000/150^2 = 0.5556 MPa.
+      Classical pressure with the mean radius 1495 mm: 2 x 200000 x (10/1495)^2/sqrt(3 x 0.91) = 10.83 MPa,
+      19.5 times the allowable.
+    inputs:
+      outside_radius: {value: 1500, unit: mm}
+      thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+    expect:
+      warnings: [elastic_range_assumed]
+      results:
+        allowable_external_pressure: {value: 0.5555556, unit: MPa, rel_tol: 1.0e-6}
+        factor_a: {value: 0.0008333333, unit: "1", rel_tol: 1.0e-6}
+        classical_buckling_pressure: {value: 10.83169, unit: MPa, rel_tol: 1.0e-6}
+        elastic_pressure: {value: 0.5555556, unit: MPa, rel_tol: 1.0e-6}
+        margin_on_classical: {value: 19.49704, unit: "1", rel_tol: 1.0e-6}
+        radius_thickness_ratio: {value: 150, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3003-V3
+    title: Thicker sphere with a chart reading
+    kind: hand_calculation
+    source: >-
+      R_o/t = 1000/25 = 40; A = 0.003125, beyond the elastic range of carbon steel, so B is read from the
+      chart: with B = 95 MPa, P_a = 95/40 = 2.375 MPa (the elastic formula would give 7.8 MPa and does not
+      apply).
+    inputs:
+      outside_radius: {value: 1000, unit: mm}
+      thickness: {value: 25, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      factor_b: {value: 95, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        allowable_external_pressure: {value: 2.375, unit: MPa, rel_tol: 1.0e-6}
+        factor_a: {value: 0.003125, unit: "1", rel_tol: 1.0e-6}
+        classical_buckling_pressure: {value: 155.1617, unit: MPa, rel_tol: 1.0e-6}
+        elastic_pressure: {value: 7.8125, unit: MPa, rel_tol: 1.0e-6}
+        margin_on_classical: {value: 65.33123, unit: "1", rel_tol: 1.0e-6}
+        radius_thickness_ratio: {value: 40, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3003-V4
+    title: Chart reading above the elastic line
+    kind: hand_calculation
+    source: >-
+      With R_o/t = 150, A.E/2 = 83.3 MPa; a B of 100 MPa cannot be right for that A and a note says so. The
+      pressure returned is still B/(R_o/t) = 0.6667 MPa.
+    inputs:
+      outside_radius: {value: 1500, unit: mm}
+      thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      factor_b: {value: 100, unit: MPa}
+    expect:
+      warnings: [factor_b_above_elastic_line]
+      results:
+        allowable_external_pressure: {value: 0.6666667, unit: MPa, rel_tol: 1.0e-6}
+        factor_a: {value: 0.0008333333, unit: "1", rel_tol: 1.0e-6}
+        classical_buckling_pressure: {value: 10.83169, unit: MPa, rel_tol: 1.0e-6}
+        elastic_pressure: {value: 0.5555556, unit: MPa, rel_tol: 1.0e-6}
+        margin_on_classical: {value: 16.24754, unit: "1", rel_tol: 1.0e-6}
+        radius_thickness_ratio: {value: 150, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3003-B1
+    title: B exactly on the elastic line
+    kind: boundary
+    source: >-
+      With B = A.E/2 = 83.3333 MPa the chart form and the elastic formula coincide: 0.5556 MPa.
+    inputs:
+      outside_radius: {value: 1500, unit: mm}
+      thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      factor_b: {value: 83.33333333, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        allowable_external_pressure: {value: 0.5555556, unit: MPa, rel_tol: 1.0e-6}
+        factor_a: {value: 0.0008333333, unit: "1", rel_tol: 1.0e-6}
+        classical_buckling_pressure: {value: 10.83169, unit: MPa, rel_tol: 1.0e-6}
+        elastic_pressure: {value: 0.5555556, unit: MPa, rel_tol: 1.0e-6}
+        margin_on_classical: {value: 19.49704, unit: "1", rel_tol: 1.0e-6}
+        radius_thickness_ratio: {value: 150, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3003-R1
+    title: Zero thickness
+    kind: reject
+    source: >-
+      A shell needs a thickness.
+    inputs:
+      outside_radius: {value: 1500, unit: mm}
+      thickness: {value: 0, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+    expect_error: out_of_scope
