@@ -1,0 +1,114 @@
+calculation: mechanical/G-1402
+cases:
+  - id: G-1402-P1
+    title: Flange of a W18x50, ASTM A992
+    kind: published
+    source: >-
+      For F_y = 50 ksi the flange limits of rolled I shapes are widely tabulated as λ_p = 9.15 and λ_r = 24.1
+      (0.38 and 1.0 times sqrt(29,000/50) = 24.08). W18x50 has b_f/2t_f = 6.57: compact. Values quoted from
+      memory, not re-read.
+    inputs:
+      element: rolled_flange
+      width_to_thickness: 6.57
+      yield_strength: {value: 50, unit: ksi}
+    expect:
+      no_warnings: true
+      results:
+        element_class: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        limit_compact: {value: 9.15, unit: "1", rel_tol: 1.0e-3}
+        limit_noncompact: {value: 24.1, unit: "1", rel_tol: 1.0e-3}
+  - id: G-1402-P2
+    title: Web of a W18x50, ASTM A992
+    kind: published
+    source: >-
+      Web limits for F_y = 50 ksi: λ_p = 3.76 x 24.08 = 90.6 and λ_r = 5.70 x 24.08 = 137, the tabulated
+      values. W18x50 has h/t_w = 45.2: compact. Values quoted from memory, not re-read.
+    inputs:
+      element: i_web
+      width_to_thickness: 45.2
+      yield_strength: {value: 50, unit: ksi}
+    expect:
+      no_warnings: true
+      results:
+        element_class: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        limit_compact: {value: 90.6, unit: "1", rel_tol: 1.0e-3}
+        limit_noncompact: {value: 137.3, unit: "1", rel_tol: 1.0e-3}
+  - id: G-1402-V1
+    title: Built-up flange with a slender-ish web
+    kind: hand_calculation
+    source: >-
+      h/t_w = 100: k_c = 4/sqrt(100) = 0.40. λ_r = 0.95 x sqrt(0.40 x 29,000/(0.7 x 50)) = 0.95 x 18.205 =
+      17.29; λ_p = 9.15. b/t = 12 is noncompact.
+    inputs:
+      element: built_up_flange
+      width_to_thickness: 12
+      yield_strength: {value: 50, unit: ksi}
+      web_slenderness: 100
+    expect:
+      warnings: [noncompact_element]
+      results:
+        element_class: {value: 1, unit: "1", abs_tol: 1.0e-9}
+        limit_noncompact: {value: 17.295, unit: "1", rel_tol: 1.0e-4}
+        kc: {value: 0.40, unit: "1", rel_tol: 1.0e-9}
+  - id: G-1402-V2
+    title: Flange of a rectangular HSS
+    kind: hand_calculation
+    source: "λ_p = 1.12 x 24.08 = 26.97, λ_r = 1.40 x 24.08 = 33.72. b/t = 31.5 is noncompact."
+    inputs:
+      element: hss_flange
+      width_to_thickness: 31.5
+      yield_strength: {value: 50, unit: ksi}
+    expect:
+      warnings: [noncompact_element]
+      results:
+        limit_compact: {value: 26.973, unit: "1", rel_tol: 1.0e-4}
+        limit_noncompact: {value: 33.716, unit: "1", rel_tol: 1.0e-4}
+  - id: G-1402-V3
+    title: Round HSS
+    kind: hand_calculation
+    source: >-
+      Round HSS, F_y = 46 ksi: λ_p = 0.07 x 29,000/46 = 44.13, λ_r = 0.31 x 29,000/46 = 195.4; D/t = 50 is
+      noncompact.
+    inputs:
+      element: round_hss
+      width_to_thickness: 50
+      yield_strength: {value: 46, unit: ksi}
+    expect:
+      warnings: [noncompact_element]
+      results:
+        limit_compact: {value: 44.130, unit: "1", rel_tol: 1.0e-4}
+        limit_noncompact: {value: 195.43, unit: "1", rel_tol: 1.0e-4}
+  - id: G-1402-V4
+    title: Slender tee stem
+    kind: hand_calculation
+    source: "λ_r = 1.52 x 24.08 = 36.61; d/t = 40 is slender."
+    inputs:
+      element: tee_stem
+      width_to_thickness: 40
+      yield_strength: {value: 50, unit: ksi}
+    expect:
+      warnings: [slender_element]
+      results:
+        element_class: {value: 2, unit: "1", abs_tol: 1.0e-9}
+        limit_noncompact: {value: 36.606, unit: "1", rel_tol: 1.0e-4}
+  - id: G-1402-B1
+    title: Just inside the compact limit
+    kind: boundary
+    source: "b/t = 9.15 against λ_p = 9.1516: compact, without a warning."
+    inputs:
+      element: rolled_flange
+      width_to_thickness: 9.15
+      yield_strength: {value: 50, unit: ksi}
+      elastic_modulus: {value: 29000, unit: ksi}
+    expect:
+      no_warnings: true
+      results:
+        element_class: {value: 0, unit: "1", abs_tol: 1.0e-9}
+  - id: G-1402-R1
+    title: Built-up flange without the web slenderness
+    kind: reject
+    inputs:
+      element: built_up_flange
+      width_to_thickness: 12
+      yield_strength: {value: 50, unit: ksi}
+    expect_error: missing_input
