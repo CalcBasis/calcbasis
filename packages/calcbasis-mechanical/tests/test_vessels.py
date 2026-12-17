@@ -2894,3 +2894,95 @@ def test_vessels_batch_24_independent_checks():
     assert r["motor_input_power"] * 0.92 * 0.75 == pytest.approx(40 * 200 / 1000)
     assert r["scaled_shaft_power"] == pytest.approx(r["shaft_power"] / 8)
     assert r["scaled_volume_flow"] * r["scaled_pressure_rise"] / 0.75 / 1000 == pytest.approx(r["scaled_shaft_power"])
+
+
+def test_vessels_batch_25_independent_checks():
+    # V-3001: a third of each head depth is added, nothing at a ring.
+    r = _run(
+        "V-3001",
+        straight_length="4000 mm",
+        end_1="head",
+        end_2="line_of_support",
+        head_depth_1="450 mm",
+        outside_diameter="1800 mm",
+        thickness="10 mm",
+    )
+    assert r["design_length"] == pytest.approx(4150.0)
+    assert r["length_diameter_ratio"] == pytest.approx(4150.0 / 1800.0)
+    assert r["diameter_thickness_ratio"] == pytest.approx(180.0)
+
+    # V-3003: the elastic formula is the chart form with B = A·E/2, and the published sample (psi, inches)
+    # by Pressure Vessel Engineering: R_o/t = 48.142/0.142, B = 5097 psi, P_a = 15.0 psi.
+    psi = 0.00689475729
+    r = _run(
+        "V-3003",
+        outside_radius=f"{48.142 * 25.4} mm",
+        thickness=f"{0.142 * 25.4} mm",
+        elastic_modulus="200000 MPa",
+        factor_b=f"{5097 * psi} MPa",
+    )
+    assert r["allowable_external_pressure"] / psi == pytest.approx(15.0, abs=0.05)
+    elastic = _run("V-3003", outside_radius="2000 mm", thickness="8 mm", elastic_modulus="195000 MPa")
+    on_line = _run(
+        "V-3003",
+        outside_radius="2000 mm",
+        thickness="8 mm",
+        elastic_modulus="195000 MPa",
+        factor_b=f"{elastic['factor_a'] * 195000 / 2} MPa",
+    )
+    assert on_line["allowable_external_pressure"] == pytest.approx(elastic["allowable_external_pressure"])
+    # Classical sphere: critical membrane stress p·R/(2t) = E·t/(R·√(3(1−ν²))).
+    mean = 2000 - 4
+    stress = elastic["classical_buckling_pressure"] * mean / (2 * 8)
+    assert stress == pytest.approx(195000 * 8 / (mean * math.sqrt(3 * (1 - 0.09))))
+
+    # V-3101: published ellipsoidal sample: K_o = 0.895, R_o = 42.973 in, t = 0.127 in, B = 5107 psi, 15.1 psi.
+    r = _run(
+        "V-3101",
+        head_shape="ellipsoidal",
+        thickness=f"{0.127 * 25.4} mm",
+        elastic_modulus="200000 MPa",
+        outside_diameter="1219.2 mm",
+        outside_height=f"{1219.2 / (2 * 1.9895)} mm",
+        factor_b=f"{5107 * psi} MPa",
+    )
+    assert r["k_factor"] == pytest.approx(0.895, abs=5e-4)
+    assert r["equivalent_radius"] / 25.4 == pytest.approx(42.973, abs=0.01)
+    assert r["allowable_external_pressure"] / psi == pytest.approx(15.1, abs=0.05)
+    # A hemispherical head is the sphere of V-3003.
+    head = _run(
+        "V-3101", head_shape="hemispherical", thickness="8 mm", elastic_modulus="195000 MPa", outside_diameter="4000 mm"
+    )
+    assert head["allowable_external_pressure"] == pytest.approx(elastic["allowable_external_pressure"])
+
+    # V-3301: the elastic allowable is 0.0625·E·t/R_o and never exceeds S.
+    r = _run(
+        "V-3301", outside_radius="2000 mm", thickness="10 mm", elastic_modulus="200000 MPa", allowable_stress="150 MPa"
+    )
+    assert r["allowable_compressive_stress"] == pytest.approx(0.0625 * 200000 * 10 / 2000)
+    r = _run(
+        "V-3301", outside_radius="400 mm", thickness="10 mm", elastic_modulus="200000 MPa", allowable_stress="150 MPa"
+    )
+    assert r["allowable_compressive_stress"] == pytest.approx(150.0)
+    assert r["buckling_governs"] == 0.0
+
+    # V-4006: brute-force the rule for a grid of inputs.
+    for neck, shell, ext, std, ca in (
+        (0.5, 6.0, None, 5.49, 1.5),
+        (7.0, 3.0, 4.0, 3.91, 0.0),
+        (0.2, 0.8, 0.5, 9.53, 3.0),
+    ):
+        kwargs = dict(
+            opening_kind="nozzle",
+            neck_required_thickness=f"{neck} mm",
+            corrosion_allowance=f"{ca} mm",
+            shell_required_thickness_internal=f"{shell} mm",
+            standard_wall_thickness=f"{std} mm",
+        )
+        if ext is not None:
+            kwargs["shell_required_thickness_external"] = f"{ext} mm"
+        r = _run("V-4006", **kwargs)
+        t_b1 = max(shell, 1.5) + ca
+        t_b2 = max(ext, 1.5) + ca if ext is not None else 0.0
+        expected = max(neck + ca, min(0.875 * std + ca, max(t_b1, t_b2)))
+        assert r["minimum_neck_thickness"] == pytest.approx(expected)

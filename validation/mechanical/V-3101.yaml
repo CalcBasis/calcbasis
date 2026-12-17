@@ -1,0 +1,137 @@
+calculation: mechanical/V-3101
+cases:
+  - id: V-3101-V1
+    title: Published 2 to 1 ellipsoidal head, 48 in diameter
+    kind: published
+    source: >-
+      Pressure Vessel Engineering's sample (2011): D_o = 48 in, K_o = 0.895 interpolated from the code table,
+      R_o = 0.895 x 48 = 42.973 in, t = 0.127 in, B = 5107 psi, P_a = 15.1 psi. In SI with an outside height
+      of 306.4 mm (D_o/2h_o = 1.99): K_o = 0.8953, R_o = 1091.6 mm, B = 35.21 MPa, P_a = 0.1041 MPa (15.09
+      psi).
+    inputs:
+      head_shape: ellipsoidal
+      thickness: {value: 3.226, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      outside_diameter: {value: 1219.2, unit: mm}
+      outside_height: {value: 306.4, unit: mm}
+      factor_b: {value: 35.21, unit: MPa}
+    expect:
+      warnings: [check_as_internal_pressure]
+      results:
+        allowable_external_pressure: {value: 0.1040607, unit: MPa, rel_tol: 1.0e-5}
+        factor_a: {value: 0.0003694288, unit: "1", rel_tol: 1.0e-5}
+        equivalent_radius: {value: 1091.55, unit: mm, rel_tol: 1.0e-5}
+        k_factor: {value: 0.8953003, unit: "1", rel_tol: 1.0e-5}
+        internal_check_pressure: {value: 0.1737814, unit: MPa, rel_tol: 1.0e-5}
+        elastic_pressure: {value: 0.1091821, unit: MPa, rel_tol: 1.0e-5}
+        axis_ratio: {value: 1.989556, unit: "1", rel_tol: 1.0e-5}
+        radius_thickness_ratio: {value: 338.3602, unit: "1", rel_tol: 1.0e-5}
+  - id: V-3101-V2
+    title: Published torispherical head, crown radius 48 in
+    kind: published
+    source: >-
+      Same source: R_o = L + t = 48.142 in, t = 0.142 in, B = 5097 psi, P_a = 15.0 psi. In SI: 1222.8 mm,
+      3.607 mm, 35.14 MPa, 0.1037 MPa.
+    inputs:
+      head_shape: torispherical
+      thickness: {value: 3.607, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      outside_crown_radius: {value: 1222.8, unit: mm}
+      factor_b: {value: 35.14, unit: MPa}
+    expect:
+      warnings: [check_as_internal_pressure]
+      results:
+        allowable_external_pressure: {value: 0.1036555, unit: MPa, rel_tol: 1.0e-5}
+        factor_a: {value: 0.0003687234, unit: "1", rel_tol: 1.0e-5}
+        equivalent_radius: {value: 1222.8, unit: mm, rel_tol: 1.0e-5}
+        internal_check_pressure: {value: 0.1731047, unit: MPa, rel_tol: 1.0e-5}
+        elastic_pressure: {value: 0.1087656, unit: MPa, rel_tol: 1.0e-5}
+        radius_thickness_ratio: {value: 339.0075, unit: "1", rel_tol: 1.0e-5}
+  - id: V-3101-V3
+    title: Hemispherical head in the elastic range
+    kind: hand_calculation
+    source: >-
+      R_o = 2000/2 = 1000 mm, R_o/t = 125: P_a = 0.0625 x 200000/125^2 = 0.8 MPa. No 1.67 check for a
+      hemisphere.
+    inputs:
+      head_shape: hemispherical
+      thickness: {value: 8, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      outside_diameter: {value: 2000, unit: mm}
+    expect:
+      warnings: [elastic_range_assumed]
+      results:
+        allowable_external_pressure: {value: 0.8, unit: MPa, rel_tol: 1.0e-6}
+        factor_a: {value: 0.001, unit: "1", rel_tol: 1.0e-6}
+        equivalent_radius: {value: 1000, unit: mm, rel_tol: 1.0e-6}
+        elastic_pressure: {value: 0.8, unit: MPa, rel_tol: 1.0e-6}
+        radius_thickness_ratio: {value: 125, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3101-V4
+    title: Exactly 2 to 1 ellipsoidal head, elastic
+    kind: hand_calculation
+    source: >-
+      D_o/2h_o = 2: K_o = 0.90, R_o = 0.9 x 2000 = 1800 mm, R_o/t = 150: P_a = 0.0625 x 200000/150^2 = 0.5556
+      MPa; 1.67 x 0.5556 = 0.928 MPa for the internal pressure check.
+    inputs:
+      head_shape: ellipsoidal
+      thickness: {value: 12, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      outside_diameter: {value: 2000, unit: mm}
+      outside_height: {value: 500, unit: mm}
+    expect:
+      warnings: [check_as_internal_pressure, elastic_range_assumed]
+      results:
+        allowable_external_pressure: {value: 0.5555556, unit: MPa, rel_tol: 1.0e-6}
+        factor_a: {value: 0.0008333333, unit: "1", rel_tol: 1.0e-6}
+        equivalent_radius: {value: 1800, unit: mm, rel_tol: 1.0e-6}
+        k_factor: {value: 0.9, unit: "1", rel_tol: 1.0e-6}
+        internal_check_pressure: {value: 0.9277778, unit: MPa, rel_tol: 1.0e-6}
+        elastic_pressure: {value: 0.5555556, unit: MPa, rel_tol: 1.0e-6}
+        axis_ratio: {value: 2, unit: "1", rel_tol: 1.0e-6}
+        radius_thickness_ratio: {value: 150, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3101-B1
+    title: Ellipsoidal head as deep as a hemisphere
+    kind: boundary
+    source: >-
+      At D_o/2h_o = 1 the table gives K_o = 0.50, the hemisphere: R_o = 1000 mm.
+    inputs:
+      head_shape: ellipsoidal
+      thickness: {value: 8, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      outside_diameter: {value: 2000, unit: mm}
+      outside_height: {value: 1000, unit: mm}
+      factor_b: {value: 50, unit: MPa}
+    expect:
+      warnings: [check_as_internal_pressure]
+      results:
+        allowable_external_pressure: {value: 0.4, unit: MPa, rel_tol: 1.0e-6}
+        factor_a: {value: 0.001, unit: "1", rel_tol: 1.0e-6}
+        equivalent_radius: {value: 1000, unit: mm, rel_tol: 1.0e-6}
+        k_factor: {value: 0.5, unit: "1", rel_tol: 1.0e-6}
+        internal_check_pressure: {value: 0.668, unit: MPa, rel_tol: 1.0e-6}
+        elastic_pressure: {value: 0.8, unit: MPa, rel_tol: 1.0e-6}
+        axis_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        radius_thickness_ratio: {value: 125, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3101-R1
+    title: Head shallower than the table
+    kind: reject
+    source: >-
+      D_o/2h_o = 4 is beyond the tabulated range of 1.0 to 3.0.
+    inputs:
+      head_shape: ellipsoidal
+      thickness: {value: 8, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      outside_diameter: {value: 2000, unit: mm}
+      outside_height: {value: 250, unit: mm}
+    expect_error: out_of_scope
+  - id: V-3101-R2
+    title: Torispherical head without its crown radius
+    kind: reject
+    source: >-
+      The crown radius is the equivalent radius.
+    inputs:
+      head_shape: torispherical
+      thickness: {value: 8, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      outside_diameter: {value: 2000, unit: mm}
+    expect_error: missing_input

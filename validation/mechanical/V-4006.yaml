@@ -1,0 +1,125 @@
+calculation: mechanical/V-4006
+cases:
+  - id: V-4006-V1
+    title: NPS 4 nozzle on a shell needing 9.2 mm, 3 mm corrosion
+    kind: hand_calculation
+    source: >-
+      t_a = 0.8 + 3 = 3.8 mm. t_b1 = 9.2 + 3 = 12.2 mm; t_b3 = 0.875 x 6.02 + 3 = 8.27 mm; t_b = min(8.27,
+      12.2) = 8.27 mm. Minimum max(3.8, 8.27) = 8.27 mm. Schedule 80 (8.56 mm) gives 8.56 x 0.875 = 7.49 mm:
+      not enough.
+    inputs:
+      opening_kind: nozzle
+      neck_required_thickness: {value: 0.8, unit: mm}
+      corrosion_allowance: {value: 3, unit: mm}
+      shell_required_thickness_internal: {value: 9.2, unit: mm}
+      standard_wall_thickness: {value: 6.02, unit: mm}
+      nominal_thickness: {value: 8.56, unit: mm}
+    expect:
+      warnings: [neck_too_thin]
+      results:
+        minimum_neck_thickness: {value: 8.2675, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 0.9059571, unit: "1", rel_tol: 1.0e-6}
+        available_thickness: {value: 7.49, unit: mm, rel_tol: 1.0e-6}
+        neck_pressure_thickness: {value: 3.8, unit: mm, rel_tol: 1.0e-6}
+        shell_based_thickness: {value: 8.2675, unit: mm, rel_tol: 1.0e-6}
+        shell_internal_thickness: {value: 12.2, unit: mm, rel_tol: 1.0e-6}
+        standard_wall_limit: {value: 8.2675, unit: mm, rel_tol: 1.0e-6}
+  - id: V-4006-V2
+    title: Same nozzle in schedule 120
+    kind: hand_calculation
+    source: >-
+      11.13 mm x 0.875 = 9.74 mm against 8.27 mm required: ratio 1.178.
+    inputs:
+      opening_kind: nozzle
+      neck_required_thickness: {value: 0.8, unit: mm}
+      corrosion_allowance: {value: 3, unit: mm}
+      shell_required_thickness_internal: {value: 9.2, unit: mm}
+      standard_wall_thickness: {value: 6.02, unit: mm}
+      nominal_thickness: {value: 11.13, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        minimum_neck_thickness: {value: 8.2675, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 1.177956, unit: "1", rel_tol: 1.0e-6}
+        available_thickness: {value: 9.73875, unit: mm, rel_tol: 1.0e-6}
+        neck_pressure_thickness: {value: 3.8, unit: mm, rel_tol: 1.0e-6}
+        shell_based_thickness: {value: 8.2675, unit: mm, rel_tol: 1.0e-6}
+        shell_internal_thickness: {value: 12.2, unit: mm, rel_tol: 1.0e-6}
+        standard_wall_limit: {value: 8.2675, unit: mm, rel_tol: 1.0e-6}
+  - id: V-4006-V3
+    title: Thin shell, the shell-based value governs below the standard wall
+    kind: hand_calculation
+    source: >-
+      Shell needs 2.4 mm: t_b1 = 2.4 + 1.5 = 3.9 mm; external pressure equivalent needs 1.1 mm, raised to the
+      1.5 mm minimum: t_b2 = 3.0 mm. t_b3 = 0.875 x 7.11 + 1.5 = 7.72 mm. t_b = min(7.72, 3.9) = 3.9 mm; t_a =
+      0.5 + 1.5 = 2.0 mm; minimum 3.9 mm.
+    inputs:
+      opening_kind: nozzle
+      neck_required_thickness: {value: 0.5, unit: mm}
+      corrosion_allowance: {value: 1.5, unit: mm}
+      shell_required_thickness_internal: {value: 2.4, unit: mm}
+      shell_required_thickness_external: {value: 1.1, unit: mm}
+      standard_wall_thickness: {value: 7.11, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        minimum_neck_thickness: {value: 3.9, unit: mm, rel_tol: 1.0e-6}
+        neck_pressure_thickness: {value: 2, unit: mm, rel_tol: 1.0e-6}
+        shell_based_thickness: {value: 3.9, unit: mm, rel_tol: 1.0e-6}
+        shell_internal_thickness: {value: 3.9, unit: mm, rel_tol: 1.0e-6}
+        shell_external_thickness: {value: 3, unit: mm, rel_tol: 1.0e-6}
+        standard_wall_limit: {value: 7.72125, unit: mm, rel_tol: 1.0e-6}
+  - id: V-4006-V4
+    title: Manway neck, access opening
+    kind: hand_calculation
+    source: >-
+      For an access opening only t_a applies: 4.2 + 3 = 7.2 mm. A 10 mm plate neck (no under-tolerance) has a
+      ratio of 1.389.
+    inputs:
+      opening_kind: access_or_inspection_opening
+      neck_required_thickness: {value: 4.2, unit: mm}
+      corrosion_allowance: {value: 3, unit: mm}
+      nominal_thickness: {value: 10, unit: mm}
+      undertolerance: 0
+    expect:
+      no_warnings: true
+      results:
+        minimum_neck_thickness: {value: 7.2, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 1.388889, unit: "1", rel_tol: 1.0e-6}
+        available_thickness: {value: 10, unit: mm, rel_tol: 1.0e-6}
+        neck_pressure_thickness: {value: 7.2, unit: mm, rel_tol: 1.0e-6}
+  - id: V-4006-B1
+    title: High-pressure neck where t_a governs
+    kind: boundary
+    source: >-
+      t_a = 9 + 0 = 9 mm exceeds t_b = min(0.875 x 6.02, 30) = 5.27 mm, so the pressure thickness of the neck
+      governs; a forged neck of exactly 9 mm has a ratio of 1.
+    inputs:
+      opening_kind: nozzle
+      neck_required_thickness: {value: 9, unit: mm}
+      corrosion_allowance: {value: 0, unit: mm}
+      shell_required_thickness_internal: {value: 30, unit: mm}
+      standard_wall_thickness: {value: 6.02, unit: mm}
+      nominal_thickness: {value: 9, unit: mm}
+      undertolerance: 0
+    expect:
+      no_warnings: true
+      results:
+        minimum_neck_thickness: {value: 9, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        available_thickness: {value: 9, unit: mm, rel_tol: 1.0e-6}
+        neck_pressure_thickness: {value: 9, unit: mm, rel_tol: 1.0e-6}
+        shell_based_thickness: {value: 5.2675, unit: mm, rel_tol: 1.0e-6}
+        shell_internal_thickness: {value: 30, unit: mm, rel_tol: 1.0e-6}
+        standard_wall_limit: {value: 5.2675, unit: mm, rel_tol: 1.0e-6}
+  - id: V-4006-R1
+    title: Nozzle without the standard wall thickness
+    kind: reject
+    source: >-
+      The cap t_b3 needs the standard wall of the pipe size.
+    inputs:
+      opening_kind: nozzle
+      neck_required_thickness: {value: 0.8, unit: mm}
+      corrosion_allowance: {value: 3, unit: mm}
+      shell_required_thickness_internal: {value: 9.2, unit: mm}
+    expect_error: missing_input

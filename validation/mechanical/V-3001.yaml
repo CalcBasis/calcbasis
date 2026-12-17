@@ -1,0 +1,102 @@
+calculation: mechanical/V-3001
+cases:
+  - id: V-3001-V1
+    title: Vessel with two 2 to 1 ellipsoidal heads and no rings
+    kind: hand_calculation
+    source: >-
+      6000 mm between tangent lines plus a third of each 500 mm head depth: 6000 + 166.7 + 166.7 = 6333.3 mm.
+      L/D_o = 6333.3/2000 = 3.167; D_o/t = 2000/12 = 166.7.
+    inputs:
+      straight_length: {value: 6000, unit: mm}
+      end_1: head
+      end_2: head
+      head_depth_1: {value: 500, unit: mm}
+      head_depth_2: {value: 500, unit: mm}
+      outside_diameter: {value: 2000, unit: mm}
+      thickness: {value: 12, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        design_length: {value: 6333.333, unit: mm, rel_tol: 1.0e-6}
+        length_diameter_ratio: {value: 3.166667, unit: "1", rel_tol: 1.0e-6}
+        diameter_thickness_ratio: {value: 166.6667, unit: "1", rel_tol: 1.0e-6}
+        head_allowance: {value: 333.3333, unit: mm, rel_tol: 1.0e-6}
+  - id: V-3001-V2
+    title: Span between a head and the first stiffening ring
+    kind: hand_calculation
+    source: >-
+      2500 mm from the tangent line to the ring centre plus a third of the 600 mm hemispherical-type head
+      depth: 2700 mm. Nothing is added at the ring.
+    inputs:
+      straight_length: {value: 2500, unit: mm}
+      end_1: head
+      end_2: line_of_support
+      head_depth_1: {value: 600, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        design_length: {value: 2700, unit: mm, rel_tol: 1.0e-6}
+        head_allowance: {value: 200, unit: mm, rel_tol: 1.0e-6}
+  - id: V-3001-V3
+    title: Span between two rings
+    kind: hand_calculation
+    source: >-
+      Between two lines of support the length is the ring spacing itself, 1800 mm; L/D_o = 1800/2400 = 0.75.
+    inputs:
+      straight_length: {value: 1800, unit: mm}
+      end_1: line_of_support
+      end_2: line_of_support
+      outside_diameter: {value: 2400, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        design_length: {value: 1800, unit: mm, rel_tol: 1.0e-6}
+        length_diameter_ratio: {value: 0.75, unit: "1", rel_tol: 1.0e-6}
+        head_allowance: {value: 0, unit: mm, abs_tol: 1.0e-9}
+  - id: V-3001-V4
+    title: Thick small cylinder
+    kind: hand_calculation
+    source: >-
+      400 mm plus 2 x 25/3 = 416.7 mm; D_o/t = 100/12 = 8.33 is below 10, where the code uses another
+      procedure: a note says so.
+    inputs:
+      straight_length: {value: 400, unit: mm}
+      end_1: head
+      end_2: head
+      head_depth_1: {value: 25, unit: mm}
+      head_depth_2: {value: 25, unit: mm}
+      outside_diameter: {value: 100, unit: mm}
+      thickness: {value: 12, unit: mm}
+    expect:
+      warnings: [thick_cylinder]
+      results:
+        design_length: {value: 416.6667, unit: mm, rel_tol: 1.0e-6}
+        length_diameter_ratio: {value: 4.166667, unit: "1", rel_tol: 1.0e-6}
+        diameter_thickness_ratio: {value: 8.333333, unit: "1", rel_tol: 1.0e-6}
+        head_allowance: {value: 16.66667, unit: mm, rel_tol: 1.0e-6}
+  - id: V-3001-B1
+    title: Flat ends, zero head depth
+    kind: boundary
+    source: >-
+      A head of zero depth (a flat cover) adds nothing: L = 3000 mm.
+    inputs:
+      straight_length: {value: 3000, unit: mm}
+      end_1: head
+      end_2: head
+      head_depth_1: {value: 0, unit: mm}
+      head_depth_2: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        design_length: {value: 3000, unit: mm, rel_tol: 1.0e-6}
+        head_allowance: {value: 0, unit: mm, abs_tol: 1.0e-9}
+  - id: V-3001-R1
+    title: Head without its depth
+    kind: reject
+    source: >-
+      An end that is a head needs the head depth.
+    inputs:
+      straight_length: {value: 3000, unit: mm}
+      end_1: head
+      end_2: line_of_support
+    expect_error: missing_input

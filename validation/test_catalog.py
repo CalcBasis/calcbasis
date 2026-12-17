@@ -118,6 +118,7 @@ def test_schema_2_fields_for_the_website():
         "vessel-external-pressure",
         "vessel-supports",
         "exchanger-mechanical",
+        "vessel-openings",
     }
     entries = {e["id"]: e for e in built["calculations"]}
     slugs = [e["slug"] for e in entries.values()]
@@ -225,9 +226,14 @@ def test_published_slugs_never_change():
         "mechanical/V-2312": "v-2312-rectangular-plate-bending",
         "mechanical/V-2508": "v-2508-jacket-differential-expansion",
         "mechanical/V-2601": "v-2601-thick-cylinder-burst",
+        "mechanical/V-3001": "v-3001-external-pressure-length",
+        "mechanical/V-3003": "v-3003-sphere-external-pressure",
         "mechanical/V-3013": "v-3013-cylinder-elastic-buckling",
         "mechanical/V-3014": "v-3014-vacuum-design-condition",
+        "mechanical/V-3101": "v-3101-head-external-pressure",
+        "mechanical/V-3301": "v-3301-axial-compression-allowable",
         "mechanical/V-3305": "v-3305-axial-buckling-knockdown",
+        "mechanical/V-4006": "v-4006-nozzle-neck-thickness",
         "mechanical/V-6002": "v-6002-saddle-position",
         "mechanical/V-6010": "v-6010-saddle-friction-force",
         "mechanical/V-6011": "v-6011-horizontal-vessel-wind-seismic",

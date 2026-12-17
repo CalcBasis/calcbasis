@@ -120,7 +120,12 @@
     "vessel-external-pressure": {
       "name": "External pressure and stiffening rings",
       "name_zh": "外压与加强圈",
-      "description": "Vessels under vacuum or external pressure: the section properties of stiffening rings acting with the shell."
+      "description": "Vessels under vacuum or external pressure: the vacuum design condition, the unsupported length, elastic buckling of cylinders, spheres and formed heads by ASME VIII, the allowable axial compressive stress and the section properties of stiffening rings acting with the shell."
+    },
+    "vessel-openings": {
+      "name": "Openings and nozzles",
+      "name_zh": "开孔与接管",
+      "description": "Openings in pressure vessels and the nozzles attached to them: the minimum thickness of nozzle necks by the pressure vessel codes."
     },
     "vessel-supports": {
       "name": "Vessel supports, wind and seismic loads",
@@ -144,7 +149,7 @@
     }
   },
   "counts": {
-    "available": 469,
+    "available": 474,
     "hosted": 46,
     "planned": 0
   },
@@ -86724,6 +86729,423 @@
       "featured_case": "V-2601-V1"
     },
     {
+      "id": "mechanical/V-3001",
+      "name": "Design length for external pressure",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Unsupported length L of a cylinder for the external pressure charts: the straight length between two lines of support plus one third of the depth of each head at its ends, with L/D_o and D_o/t for entering the charts.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "straight_length",
+          "description": "Length of cylinder between the two ends considered: tangent line to tangent line, tangent line to the centre of a ring, or ring centre to ring centre.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_s"
+        },
+        {
+          "name": "end_1",
+          "description": "What ends the span at the first end.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "head",
+            "line_of_support"
+          ]
+        },
+        {
+          "name": "end_2",
+          "description": "What ends the span at the second end.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "head",
+            "line_of_support"
+          ]
+        },
+        {
+          "name": "head_depth_1",
+          "description": "Depth of the head at end 1 from its tangent line (if a head).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{1}"
+        },
+        {
+          "name": "head_depth_2",
+          "description": "Depth of the head at end 2 from its tangent line (if a head).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{2}"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the cylinder (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "thickness",
+          "description": "Cylinder thickness less corrosion (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_length",
+          "description": "Unsupported length for the external pressure calculation.",
+          "unit": "mm",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "length_diameter_ratio",
+          "description": "L/D_o for the chart.",
+          "unit": "1",
+          "symbol": "L/D_o",
+          "symbol_latex": "L/D_o"
+        },
+        {
+          "name": "diameter_thickness_ratio",
+          "description": "D_o/t for the chart.",
+          "unit": "1",
+          "symbol": "D_o/t",
+          "symbol_latex": "D_o/t"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "head_allowance",
+          "description": "Length added for the heads.",
+          "unit": "mm",
+          "symbol": "ΔL",
+          "symbol_latex": "\\Delta L"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "L = L_s + h_1/3 + h_2/3 (a third of the depth of each head; nothing at a ring or other line of support)",
+          "latex": "L = L_s + \\frac{h_1}{3} + \\frac{h_2}{3}"
+        }
+      ],
+      "assumptions": [
+        "Rings, jacket closures and cone junctions used as ends qualify as lines of support under the code."
+      ],
+      "limitations": [
+        "With several rings the governing span is the longest one: run each span.",
+        "Conical sections have their own equivalent length rules, not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII, Division 1, UG-28(b): design length L of a cylinder under external pressure (the same convention in GB/T 150.3 and EN 13445-3)",
+          "license_status": "method_cited",
+          "note": "The unsupported length runs between lines of support: a stiffening ring, a jacket closure, a cone-to-cylinder junction that qualifies as a line of support, or a head. A formed head does not support the shell at its tangent line but one third of its depth further on, so each head adds a third of its depth to the length. The rule is restated from memory; the code texts were not read. Whether a cone junction or a ring qualifies as a line of support is a separate code check."
+        }
+      ],
+      "related": [
+        "mechanical/V-3013",
+        "mechanical/V-3201",
+        "mechanical/V-3014",
+        "mechanical/V-1011"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-3001.yaml"
+      },
+      "name_zh": "外压计算长度的确定（封头深度三分之一、加强圈）",
+      "keywords": [
+        "external pressure",
+        "design length",
+        "unsupported length",
+        "line of support",
+        "stiffening ring spacing",
+        "外压计算长度",
+        "外压圆筒",
+        "加强圈间距",
+        "封头深度三分之一"
+      ],
+      "group": "vessel-external-pressure",
+      "slug": "v-3001-external-pressure-length",
+      "guidance": "Use this before an external pressure or vacuum check of a cylinder: it gives the unsupported length between heads or stiffening rings, adding a third of each head depth, and the L/D_o and D_o/t ratios for the charts.",
+      "updated": "2026-12-17T12:08:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-3001-V1"
+    },
+    {
+      "id": "mechanical/V-3003",
+      "name": "Spherical shell under external pressure (ASME VIII-1 UG-28(d))",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Factor A and the allowable external pressure of a spherical shell or hemispherical head by the ASME VIII-1 rule, from the chart factor B or, in the elastic range, from 0.0625·E/(R_o/t)², with the classical buckling pressure for comparison.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_radius",
+          "description": "Outside radius of the sphere in the corroded condition.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "R_o"
+        },
+        {
+          "name": "thickness",
+          "description": "Minimum thickness, less corrosion allowance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity at the design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 1000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "factor_b",
+          "description": "Factor B read from the external pressure chart of the material at A and the design temperature (optional; without it the elastic formula is used).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio, for the classical pressure only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.49,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "steel",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowable_external_pressure",
+          "description": "Maximum allowable external pressure.",
+          "unit": "MPa",
+          "symbol": "P_a",
+          "symbol_latex": "P_a"
+        },
+        {
+          "name": "factor_a",
+          "description": "Factor A for the material chart.",
+          "unit": "1",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "classical_buckling_pressure",
+          "description": "Theoretical buckling pressure of a perfect sphere.",
+          "unit": "MPa",
+          "symbol": "p_cr",
+          "symbol_latex": "p_{cr}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "elastic_pressure",
+          "description": "0.0625·E/(R_o/t)², the elastic-range value.",
+          "unit": "MPa",
+          "symbol": "P_a,e",
+          "symbol_latex": "P_{a,e}"
+        },
+        {
+          "name": "margin_on_classical",
+          "description": "Classical pressure over the allowable.",
+          "unit": "1",
+          "symbol": "p_cr/P_a",
+          "symbol_latex": "p_{cr}/P_a"
+        },
+        {
+          "name": "radius_thickness_ratio",
+          "description": "R_o/t.",
+          "unit": "1",
+          "symbol": "R_o/t",
+          "symbol_latex": "R_o/t"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = 0.125/(R_o/t)",
+          "latex": "A = \\frac{0.125}{R_o/t}"
+        },
+        {
+          "text": "P_a = B/(R_o/t), B from the material chart at A",
+          "latex": "P_a = \\frac{B}{R_o/t}"
+        },
+        {
+          "text": "P_a = 0.0625·E/(R_o/t)² in the elastic range",
+          "latex": "P_a = \\frac{0.0625\\,E}{(R_o/t)^2}\\quad \\text{(elastic range)}"
+        },
+        {
+          "text": "p_cr = 2·E·(t/R)²/√(3·(1 − ν²)), R the mean radius",
+          "latex": "p_{cr} = \\frac{2E}{\\sqrt{3\\,(1 - \\nu^2)}}\\left(\\frac{t}{R}\\right)^2"
+        }
+      ],
+      "assumptions": [
+        "Complete sphere or hemispherical head within the code's out-of-roundness tolerance."
+      ],
+      "limitations": [
+        "The material charts of Section II, Part D are not included; B is an input.",
+        "Local loads, supports and openings are separate checks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII, Division 1, UG-28(d): spherical shells under external pressure",
+          "license_status": "method_cited",
+          "note": "The rule: factor A = 0.125/(R_o/t); with A enter the external pressure chart of the material (Section II, Part D) for factor B; the allowable pressure is P_a = B/(R_o/t). Where A falls to the left of the material line (elastic range) P_a = 0.0625·E/(R_o/t)², which is the same thing with B = A·E/2. The code text was not read; the rule is restated from memory. A published sample calculation by Pressure Vessel Engineering (external pressure calculations, 2011) uses A = 0.125/(R_o/t) and P_a = B/(R_o/t) for heads and is reproduced in the verification cases. The material chart is not included here: B is an input, and without it the elastic formula is used and a note says so."
+        },
+        {
+          "title": "Classical buckling pressure of a complete sphere (Zoelly 1915; Timoshenko and Gere, Theory of Elastic Stability)",
+          "license_status": "public_domain_theory",
+          "note": "p_cr = 2·E·(t/R)²/√(3·(1 − ν²)), about 1.21·E·(t/R)² for steel. Real shells buckle far below it; the code's elastic rule is about 1/19 of it. Given for comparison only; formula from memory."
+        }
+      ],
+      "related": [
+        "mechanical/V-3101",
+        "mechanical/V-3013",
+        "mechanical/V-3014",
+        "mechanical/V-2003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-3003.yaml"
+      },
+      "name_zh": "外压球壳许用压力（ASME VIII-1 UG-28(d)）",
+      "keywords": [
+        "external pressure",
+        "spherical shell",
+        "UG-28",
+        "factor A",
+        "factor B",
+        "vacuum",
+        "外压球壳",
+        "许用外压",
+        "系数A",
+        "系数B",
+        "真空"
+      ],
+      "group": "vessel-external-pressure",
+      "slug": "v-3003-sphere-external-pressure",
+      "guidance": "Use this for a sphere or hemispherical head under vacuum or external pressure to ASME VIII-1: it gives factor A for the material chart and the allowable external pressure from your chart reading B, or from the elastic formula when the shell is thin.",
+      "updated": "2026-12-17T12:08:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-3003-V2"
+    },
+    {
       "id": "mechanical/V-3013",
       "name": "Elastic buckling of short and long cylinders under external pressure",
       "version": "1.0.0",
@@ -87193,6 +87615,250 @@
       "featured_case": "V-3014-V2"
     },
     {
+      "id": "mechanical/V-3101",
+      "name": "Formed heads under external pressure (ASME VIII-1 UG-33)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Allowable external pressure of a hemispherical, ellipsoidal or torispherical head by the ASME VIII-1 rule: the equivalent spherical radius (K_o·D_o for ellipsoidal heads), factor A, and the pressure from the chart factor B or the elastic formula.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "head_shape",
+          "description": "Shape of the head.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "hemispherical",
+            "ellipsoidal",
+            "torispherical"
+          ]
+        },
+        {
+          "name": "thickness",
+          "description": "Minimum thickness, less corrosion allowance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity at the design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 1000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the head skirt (hemispherical and ellipsoidal).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "outside_height",
+          "description": "Outside height of an ellipsoidal head; D_o/4 for a 2:1 head.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_o"
+        },
+        {
+          "name": "outside_crown_radius",
+          "description": "Outside crown radius of a torispherical head.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "R_c"
+        },
+        {
+          "name": "factor_b",
+          "description": "Factor B read from the external pressure chart of the material at A and the design temperature (optional; without it the elastic formula is used).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "B"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowable_external_pressure",
+          "description": "Maximum allowable external pressure.",
+          "unit": "MPa",
+          "symbol": "P_a",
+          "symbol_latex": "P_a"
+        },
+        {
+          "name": "factor_a",
+          "description": "Factor A for the material chart.",
+          "unit": "1",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "equivalent_radius",
+          "description": "Equivalent outside spherical radius.",
+          "unit": "mm",
+          "symbol": "R_o",
+          "symbol_latex": "R_o"
+        },
+        {
+          "name": "k_factor",
+          "description": "K_o of an ellipsoidal head.",
+          "unit": "1",
+          "symbol": "K_o",
+          "symbol_latex": "K_o"
+        },
+        {
+          "name": "internal_check_pressure",
+          "description": "1.67 times the allowable external pressure.",
+          "unit": "MPa",
+          "symbol": "1.67·P_a",
+          "symbol_latex": "1.67\\,P_a"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "elastic_pressure",
+          "description": "0.0625·E/(R_o/t)².",
+          "unit": "MPa",
+          "symbol": "P_a,e",
+          "symbol_latex": "P_{a,e}"
+        },
+        {
+          "name": "axis_ratio",
+          "description": "D_o/(2·h_o).",
+          "unit": "1",
+          "symbol": "D_o/2h_o",
+          "symbol_latex": "D_o/2h_o"
+        },
+        {
+          "name": "radius_thickness_ratio",
+          "description": "R_o/t.",
+          "unit": "1",
+          "symbol": "R_o/t",
+          "symbol_latex": "R_o/t"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "R_o = D_o/2 (hemispherical), K_o·D_o (ellipsoidal), outside crown radius (torispherical)",
+          "latex": "R_o = \\frac{D_o}{2}\\ \\text{(hemispherical)},\\qquad R_o = K_o\\,D_o\\ \\text{(ellipsoidal)},\\qquad R_o = R_c\\ \\text{(torispherical)}"
+        },
+        {
+          "text": "A = 0.125/(R_o/t)",
+          "latex": "A = \\frac{0.125}{R_o/t}"
+        },
+        {
+          "text": "P_a = B/(R_o/t), or 0.0625·E/(R_o/t)² in the elastic range",
+          "latex": "P_a = \\frac{B}{R_o/t}\\quad \\text{or}\\quad P_a = \\frac{0.0625\\,E}{(R_o/t)^2}"
+        }
+      ],
+      "assumptions": [
+        "Pressure on the convex side; head within the code's shape tolerance."
+      ],
+      "limitations": [
+        "The material charts are not included; B is an input.",
+        "The additional check as for internal pressure at 1.67 times the external pressure is not made here.",
+        "Conical heads are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII, Division 1, UG-33: formed heads, pressure on convex side",
+          "license_status": "method_cited",
+          "note": "A head under external pressure is treated as a sphere of an equivalent outside radius: half the outside diameter for a hemispherical head, K_o·D_o for an ellipsoidal head (K_o depends on D_o/(2·h_o); 0.90 for a 2:1 head) and the outside crown radius for a torispherical head; then A = 0.125/(R_o/t) and P_a = B/(R_o/t) as for a sphere. The code text was not read. The K_o values (0.50 at a ratio of 1.0 to 1.36 at 3.0) are restated from memory in our own tabulation; a published sample calculation by Pressure Vessel Engineering (2011) shows K_o = 0.895 for a head just under 2:1 and R_o = L + t for a torispherical head, both of which this calculation reproduces. The code also requires ellipsoidal and torispherical heads to be checked as for internal pressure at 1.67 times the external pressure; that check is made with V-2101 or V-2102 and is stated in a note."
+        }
+      ],
+      "related": [
+        "mechanical/V-3003",
+        "mechanical/V-2101",
+        "mechanical/V-2102",
+        "mechanical/V-3014"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-3101.yaml"
+      },
+      "name_zh": "外压凸形封头（椭圆、碟形、半球；ASME VIII-1 UG-33）",
+      "keywords": [
+        "external pressure",
+        "ellipsoidal head",
+        "torispherical head",
+        "hemispherical head",
+        "UG-33",
+        "vacuum",
+        "外压封头",
+        "椭圆封头",
+        "碟形封头",
+        "半球封头",
+        "许用外压"
+      ],
+      "group": "vessel-external-pressure",
+      "slug": "v-3101-head-external-pressure",
+      "guidance": "Use this for a dished head with pressure on its convex side to ASME VIII-1: it converts an ellipsoidal or torispherical head into an equivalent sphere, gives factor A for the material chart and the allowable external pressure.",
+      "updated": "2026-12-17T12:08:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-3101-V3"
+    },
+    {
       "id": "mechanical/V-3201",
       "name": "Stiffening ring section properties with the effective width of shell",
       "version": "1.0.0",
@@ -87479,6 +88145,221 @@
       "featured_case": "V-3201-V1"
     },
     {
+      "id": "mechanical/V-3301",
+      "name": "Allowable axial compressive stress of a cylinder (ASME VIII-1 UG-23(b))",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Maximum allowable longitudinal compressive stress of a cylindrical shell or skirt: the smaller of the allowable tensile stress and factor B at A = 0.125/(R_o/t), with the elastic value 0.0625·E·t/R_o when no chart reading is given.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_radius",
+          "description": "Outside radius of the cylinder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "R_o"
+        },
+        {
+          "name": "thickness",
+          "description": "Minimum thickness, less corrosion allowance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity at the design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 1000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable tensile stress of the material at the design temperature. A code value; no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "factor_b",
+          "description": "Factor B read from the external pressure chart of the material at A and the design temperature (optional; without it the elastic formula is used).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "compressive_stress",
+          "description": "Longitudinal compressive stress to check (optional), for example from V-2011 or V-6101.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_c"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowable_compressive_stress",
+          "description": "Smaller of S and B.",
+          "unit": "MPa",
+          "symbol": "S_c",
+          "symbol_latex": "S_c"
+        },
+        {
+          "name": "utilisation",
+          "description": "Compressive stress over the allowable.",
+          "unit": "1",
+          "symbol": "σ_c/S_c",
+          "symbol_latex": "\\sigma_c/S_c"
+        },
+        {
+          "name": "factor_a",
+          "description": "Factor A for the material chart.",
+          "unit": "1",
+          "symbol": "A",
+          "symbol_latex": "A"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "factor_b_used",
+          "description": "Factor B used (input or elastic).",
+          "unit": "MPa",
+          "symbol": "B",
+          "symbol_latex": "B"
+        },
+        {
+          "name": "buckling_governs",
+          "description": "1 if B is below S, else 0.",
+          "unit": "1",
+          "symbol": "i_B",
+          "symbol_latex": "i_B"
+        },
+        {
+          "name": "radius_thickness_ratio",
+          "description": "R_o/t.",
+          "unit": "1",
+          "symbol": "R_o/t",
+          "symbol_latex": "R_o/t"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = 0.125/(R_o/t)",
+          "latex": "A = \\frac{0.125}{R_o/t}"
+        },
+        {
+          "text": "B from the material chart at A; B = A·E/2 in the elastic range",
+          "latex": "B = \\frac{A\\,E}{2}\\quad \\text{(elastic range; otherwise from the chart)}"
+        },
+        {
+          "text": "S_c = min(S, B)",
+          "latex": "S_c = \\min(S,\\ B)"
+        }
+      ],
+      "assumptions": [
+        "Cylinder within the code's fabrication tolerances; stress uniform or from bending as a beam."
+      ],
+      "limitations": [
+        "The material charts are not included; B is an input.",
+        "Occasional load increases (wind, earthquake) allowed by the code are not applied here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII, Division 1, UG-23(b): maximum allowable longitudinal compressive stress",
+          "license_status": "method_cited",
+          "note": "The allowable longitudinal compressive stress of a cylinder is the smaller of the allowable tensile stress S and factor B, found with A = 0.125/(R_o/t) from the external pressure chart of the material; in the elastic range B = A·E/2 = 0.0625·E·t/R_o. The code text was not read; the rule is restated from memory. The classical buckling stress of a perfect cylinder in axial compression, 0.605·E·t/R for ν = 0.3, is about ten times the elastic B. The material chart is not included: B is an input, and without it the elastic value is used and a note says so."
+        }
+      ],
+      "related": [
+        "mechanical/V-3305",
+        "mechanical/V-6101",
+        "mechanical/V-2011",
+        "mechanical/V-3003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-3301.yaml"
+      },
+      "name_zh": "圆筒许用轴向压应力（B 值法，ASME VIII-1 UG-23(b)）",
+      "keywords": [
+        "allowable compressive stress",
+        "axial compression",
+        "UG-23",
+        "factor B",
+        "skirt buckling",
+        "许用轴向压应力",
+        "轴向压缩",
+        "B值法",
+        "裙座稳定"
+      ],
+      "group": "vessel-external-pressure",
+      "slug": "v-3301-axial-compression-allowable",
+      "guidance": "Use this to get the allowable compressive stress for a shell or skirt under weight and bending to ASME VIII-1: the smaller of the tensile allowable and factor B, which you read from the material chart at the factor A given here.",
+      "updated": "2026-12-17T12:08:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-3301-V1"
+    },
+    {
       "id": "mechanical/V-3305",
       "name": "Axial buckling of a thin cylinder: classical stress and knockdown factor",
       "version": "1.0.0",
@@ -87761,6 +88642,266 @@
         }
       ],
       "featured_case": "V-3305-V1"
+    },
+    {
+      "id": "mechanical/V-4006",
+      "name": "Minimum nozzle neck thickness (ASME VIII-1 UG-45)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Minimum thickness of a nozzle neck by ASME VIII-1 UG-45: the larger of the thickness for pressure and loads and the shell-based value, the latter capped by the standard wall of the pipe size less 12.5 %, with a check of a chosen neck.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "opening_kind",
+          "description": "Nozzle, or an opening used only for access or inspection.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "nozzle",
+            "access_or_inspection_opening"
+          ]
+        },
+        {
+          "name": "neck_required_thickness",
+          "description": "Thickness the neck needs for pressure and other loads, without corrosion allowance (for example V-2002 on the neck).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_rn",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{rn}"
+        },
+        {
+          "name": "corrosion_allowance",
+          "description": "Corrosion allowance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "shell_required_thickness_internal",
+          "description": "Required thickness of the shell or head at the nozzle for internal pressure with E = 1, without corrosion allowance (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "shell_required_thickness_external",
+          "description": "Thickness of the shell or head for the external pressure used as an internal pressure with E = 1, without corrosion allowance (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_re",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{re}"
+        },
+        {
+          "name": "standard_wall_thickness",
+          "description": "Nominal standard-weight wall thickness of the nozzle's pipe size (nozzles only).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_std",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{std}"
+        },
+        {
+          "name": "nominal_thickness",
+          "description": "Nominal thickness of the chosen neck (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{n}"
+        },
+        {
+          "name": "undertolerance",
+          "description": "Mill under-tolerance of the chosen neck as a fraction (0.125 for most pipe; 0 for plate or forging).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "u",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.3,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.125,
+            "reason": "12.5 % under-tolerance of pipe to ASME B36.10M product specifications",
+            "unit": "1"
+          },
+          "symbol_latex": "u"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_neck_thickness",
+          "description": "Minimum neck thickness including corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_UG45",
+          "symbol_latex": "t_{UG45}"
+        },
+        {
+          "name": "thickness_ratio",
+          "description": "Available thickness over the minimum.",
+          "unit": "1",
+          "symbol": "t_av/t_UG45",
+          "symbol_latex": "t_{av}/t_{UG45}"
+        },
+        {
+          "name": "available_thickness",
+          "description": "Chosen neck after the mill tolerance.",
+          "unit": "mm",
+          "symbol": "t_av",
+          "symbol_latex": "t_{av}"
+        },
+        {
+          "name": "neck_pressure_thickness",
+          "description": "Thickness for pressure and loads plus corrosion.",
+          "unit": "mm",
+          "symbol": "t_a",
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "shell_based_thickness",
+          "description": "Shell-based value.",
+          "unit": "mm",
+          "symbol": "t_b",
+          "symbol_latex": "t_b"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "shell_internal_thickness",
+          "description": "From the shell under internal pressure.",
+          "unit": "mm",
+          "symbol": "t_b1",
+          "symbol_latex": "t_{b1}"
+        },
+        {
+          "name": "shell_external_thickness",
+          "description": "From the shell under external pressure.",
+          "unit": "mm",
+          "symbol": "t_b2",
+          "symbol_latex": "t_{b2}"
+        },
+        {
+          "name": "standard_wall_limit",
+          "description": "Standard wall less 12.5 % plus corrosion.",
+          "unit": "mm",
+          "symbol": "t_b3",
+          "symbol_latex": "t_{b3}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "t_a = t_rn + c",
+          "latex": "t_a = t_{rn} + c"
+        },
+        {
+          "text": "t_b1 = max(t_r, 1.5 mm) + c, t_b2 = max(t_re, 1.5 mm) + c, t_b3 = 0.875·t_std + c",
+          "latex": "t_{b1} = \\max(t_r,\\ 1.5) + c,\\qquad t_{b2} = \\max(t_{re},\\ 1.5) + c,\\qquad t_{b3} = 0.875\\,t_{std} + c"
+        },
+        {
+          "text": "t_b = min(t_b3, max(t_b1, t_b2))",
+          "latex": "t_b = \\min\\left(t_{b3},\\ \\max(t_{b1},\\ t_{b2})\\right)"
+        },
+        {
+          "text": "t_UG45 = max(t_a, t_b); t_a alone for access and inspection openings",
+          "latex": "t_{UG45} = \\max(t_a,\\ t_b)"
+        }
+      ],
+      "assumptions": [
+        "The required thicknesses come from the code formulas for the neck and for the shell or head."
+      ],
+      "limitations": [
+        "Reinforcement of the opening and weld sizes are separate checks.",
+        "Standard-weight wall is 9.53 mm for NPS 12 and larger, so the cap stops growing with size."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII, Division 1, UG-45: nozzle neck thickness",
+          "license_status": "method_cited",
+          "note": "The neck must be at least t_UG-45 = max(t_a, t_b). t_a is the thickness the neck needs for pressure and the other loadings, plus corrosion allowance. t_b = min(t_b3, max(t_b1, t_b2)): t_b1 is the thickness required for internal pressure of the shell or head where the nozzle is attached, taken with a joint efficiency of 1, plus corrosion allowance and not less than the general minimum of UG-16(b) (1.5 mm); t_b2 is the same for external pressure used as an equivalent internal pressure; t_b3 is the Table UG-45 value, which is the standard wall thickness of the pipe size less the 12.5 % mill tolerance, plus corrosion allowance. For access and inspection openings only t_a applies. The code text was not read; the rule is restated from memory. The table is not reproduced: the standard wall thickness of the pipe size is an input (P-101 gives it)."
+        }
+      ],
+      "related": [
+        "mechanical/V-2002",
+        "mechanical/V-2012",
+        "mechanical/P-101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-4006.yaml"
+      },
+      "name_zh": "接管颈部最小厚度（ASME VIII-1 UG-45）",
+      "keywords": [
+        "nozzle neck thickness",
+        "UG-45",
+        "minimum nozzle thickness",
+        "standard wall",
+        "pipe schedule",
+        "接管颈部最小厚度",
+        "接管壁厚",
+        "标准壁厚"
+      ],
+      "group": "vessel-openings",
+      "slug": "v-4006-nozzle-neck-thickness",
+      "guidance": "Use this to choose the wall thickness of a nozzle neck to ASME VIII-1: it applies the UG-45 rule that the neck must be at least as thick as the shell requires, capped at standard-weight pipe less 12.5 percent, and checks the pipe you picked.",
+      "updated": "2026-12-17T12:08:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-4006-V1"
     },
     {
       "id": "mechanical/V-6001",
@@ -95635,7 +96776,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8404-fluidelastic-instability-velocity",
       "guidance": "Use this in a tube vibration check: it gives the crossflow velocity above which the tubes of a span become unstable and compares your shell-side velocity with it. Run it for every unsupported span.",
-      "updated": "2026-12-17T11:58:54+00:00",
+      "updated": "2026-12-17T12:03:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -95867,7 +97008,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8405-tube-vortex-shedding",
       "guidance": "Use this in a tube vibration check: it gives the vortex shedding frequency for your crossflow velocity, tells you how close it is to the tube natural frequency, and estimates the amplitude if the tube locks in.",
-      "updated": "2026-12-17T11:58:54+00:00",
+      "updated": "2026-12-17T12:03:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -102903,7 +104044,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9205-shell-side-geometry",
       "guidance": "Use this to get the shell-side areas of a baffled bundle from its drawing dimensions: the crossflow, window, leakage and bypass areas and the tube rows crossed, which the Bell-Delaware factors and pressure drop need as inputs.",
-      "updated": "2026-12-17T11:58:54+00:00",
+      "updated": "2026-12-17T12:03:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -103687,7 +104828,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9208-bell-delaware-pressure-drop",
       "guidance": "Use this for the shell-side pressure drop of a baffled exchanger once you have the pressure drop of an ideal tube bank section: it adds the crossflow sections, the windows and the end zones with their leakage and bypass corrections and shows where the pressure drop is spent.",
-      "updated": "2026-12-17T11:58:54+00:00",
+      "updated": "2026-12-17T12:03:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -107361,7 +108502,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9406-air-cooler-fan-power",
       "guidance": "Use this for the fans of an air cooler: it gives the shaft and motor power for the air flow and pressure rise, the temperature rise of the air for the duty, and what a change of fan speed or air density does to flow, pressure and power.",
-      "updated": "2026-12-17T11:58:54+00:00",
+      "updated": "2026-12-17T12:03:22+00:00",
       "changes": [
         {
           "version": "1.0.0",

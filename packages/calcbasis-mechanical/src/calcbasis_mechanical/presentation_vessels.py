@@ -28,8 +28,15 @@ VESSEL_GROUPS = {
     "vessel-external-pressure": {
         "name": "External pressure and stiffening rings",
         "name_zh": "外压与加强圈",
-        "description": "Vessels under vacuum or external pressure: the section properties of stiffening rings "
-        "acting with the shell.",
+        "description": "Vessels under vacuum or external pressure: the vacuum design condition, the unsupported "
+        "length, elastic buckling of cylinders, spheres and formed heads by ASME VIII, the allowable axial "
+        "compressive stress and the section properties of stiffening rings acting with the shell.",
+    },
+    "vessel-openings": {
+        "name": "Openings and nozzles",
+        "name_zh": "开孔与接管",
+        "description": "Openings in pressure vessels and the nozzles attached to them: the minimum thickness of "
+        "nozzle necks by the pressure vessel codes.",
     },
     "vessel-supports": {
         "name": "Vessel supports, wind and seismic loads",
@@ -493,6 +500,26 @@ VESSEL_SYMBOLS = {
     "Q_v2": r"Q_{v2}",
     "Δp_2": r"\Delta p_2",
     "P_a": r"P_a",
+    "L/D_o": r"L/D_o",
+    "D_o/t": r"D_o/t",
+    "R_o": r"R_o",
+    "P_a,e": r"P_{a,e}",
+    "p_cr/P_a": r"p_{cr}/P_a",
+    "R_o/t": r"R_o/t",
+    "K_o": r"K_o",
+    "1.67·P_a": r"1.67\,P_a",
+    "D_o/2h_o": r"D_o/2h_o",
+    "R_c": r"R_c",
+    "i_B": r"i_B",
+    "t_rn": r"t_{rn}",
+    "t_re": r"t_{re}",
+    "t_std": r"t_{std}",
+    "t_UG45": r"t_{UG45}",
+    "t_av/t_UG45": r"t_{av}/t_{UG45}",
+    "t_av": r"t_{av}",
+    "t_b1": r"t_{b1}",
+    "t_b2": r"t_{b2}",
+    "t_b3": r"t_{b3}",
 }
 
 _PMAX = r"t = t_n - c"
@@ -1113,6 +1140,33 @@ VESSELS = {
             r"\text{Turner: } \sigma_u\ln K,\qquad \text{Nadai: } \frac{2}{\sqrt{3}}\,\sigma_u\ln K",
         ],
     },
+    "mechanical/V-3001": {
+        "group": "vessel-external-pressure",
+        "slug": "v-3001-external-pressure-length",
+        "guidance": (
+            "Use this before an external pressure or vacuum check of a cylinder: it gives the unsupported "
+            "length between heads or stiffening rings, adding a third of each head depth, and the L/D_o and "
+            "D_o/t ratios for the charts."
+        ),
+        "formulas_latex": [
+            r"L = L_s + \frac{h_1}{3} + \frac{h_2}{3}",
+        ],
+    },
+    "mechanical/V-3003": {
+        "group": "vessel-external-pressure",
+        "slug": "v-3003-sphere-external-pressure",
+        "guidance": (
+            "Use this for a sphere or hemispherical head under vacuum or external pressure to ASME VIII-1: it "
+            "gives factor A for the material chart and the allowable external pressure from your chart "
+            "reading B, or from the elastic formula when the shell is thin."
+        ),
+        "formulas_latex": [
+            r"A = \frac{0.125}{R_o/t}",
+            r"P_a = \frac{B}{R_o/t}",
+            r"P_a = \frac{0.0625\,E}{(R_o/t)^2}\quad \text{(elastic range)}",
+            r"p_{cr} = \frac{2E}{\sqrt{3\,(1 - \nu^2)}}\left(\frac{t}{R}\right)^2",
+        ],
+    },
     "mechanical/V-3013": {
         "group": "vessel-external-pressure",
         "slug": "v-3013-cylinder-elastic-buckling",
@@ -1145,6 +1199,21 @@ VESSELS = {
             r"p_e = p_{atm} - p_{min}",
         ],
     },
+    "mechanical/V-3101": {
+        "group": "vessel-external-pressure",
+        "slug": "v-3101-head-external-pressure",
+        "guidance": (
+            "Use this for a dished head with pressure on its convex side to ASME VIII-1: it converts an "
+            "ellipsoidal or torispherical head into an equivalent sphere, gives factor A for the material "
+            "chart and the allowable external pressure."
+        ),
+        "formulas_latex": [
+            r"R_o = \frac{D_o}{2}\ \text{(hemispherical)},\qquad R_o = K_o\,D_o\ \text{(ellipsoidal)},\qquad "
+            r"R_o = R_c\ \text{(torispherical)}",
+            r"A = \frac{0.125}{R_o/t}",
+            r"P_a = \frac{B}{R_o/t}\quad \text{or}\quad P_a = \frac{0.0625\,E}{(R_o/t)^2}",
+        ],
+    },
     "mechanical/V-3201": {
         "group": "vessel-external-pressure",
         "slug": "v-3201-stiffening-ring-section",
@@ -1159,6 +1228,20 @@ VESSELS = {
             r"e = c + \frac{t}{2},\qquad \bar{y} = \frac{A_r\,e}{A_r + L_e\,t}",
             r"I_c = I_r + A_r\,(e-\bar{y})^2 + \frac{L_e\,t^3}{12} + L_e\,t\,\bar{y}^2",
             r"A_r = b\,h,\qquad I_r = \frac{b\,h^3}{12},\qquad c = \frac{h}{2}\quad\text{(flat bar)}",
+        ],
+    },
+    "mechanical/V-3301": {
+        "group": "vessel-external-pressure",
+        "slug": "v-3301-axial-compression-allowable",
+        "guidance": (
+            "Use this to get the allowable compressive stress for a shell or skirt under weight and bending "
+            "to ASME VIII-1: the smaller of the tensile allowable and factor B, which you read from the "
+            "material chart at the factor A given here."
+        ),
+        "formulas_latex": [
+            r"A = \frac{0.125}{R_o/t}",
+            r"B = \frac{A\,E}{2}\quad \text{(elastic range; otherwise from the chart)}",
+            r"S_c = \min(S,\ B)",
         ],
     },
     "mechanical/V-3305": {
@@ -1176,6 +1259,22 @@ VESSELS = {
             r"\text{(axial)},\quad 1 - 0.731\left(1 - e^{-\phi}\right)\ \text{(bending)}",
             r"\sigma_{cr} = \gamma\,\sigma_{cl}",
             r"F_{cr} = 2\pi\,r\,t\,\sigma_{cr},\qquad M_{cr} = \pi\,r^2\,t\,\sigma_{cr}",
+        ],
+    },
+    "mechanical/V-4006": {
+        "group": "vessel-openings",
+        "slug": "v-4006-nozzle-neck-thickness",
+        "guidance": (
+            "Use this to choose the wall thickness of a nozzle neck to ASME VIII-1: it applies the UG-45 rule "
+            "that the neck must be at least as thick as the shell requires, capped at standard-weight pipe "
+            "less 12.5 percent, and checks the pipe you picked."
+        ),
+        "formulas_latex": [
+            r"t_a = t_{rn} + c",
+            r"t_{b1} = \max(t_r,\ 1.5) + c,\qquad t_{b2} = \max(t_{re},\ 1.5) + c,\qquad t_{b3} = "
+            r"0.875\,t_{std} + c",
+            r"t_b = \min\left(t_{b3},\ \max(t_{b1},\ t_{b2})\right)",
+            r"t_{UG45} = \max(t_a,\ t_b)",
         ],
     },
     "mechanical/V-6001": {
