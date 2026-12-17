@@ -149,7 +149,7 @@
     }
   },
   "counts": {
-    "available": 522,
+    "available": 524,
     "hosted": 46,
     "planned": 0
   },
@@ -62386,7 +62386,7 @@
             "hard_min_exclusive": true,
             "unit": "kN"
           },
-          "symbol_latex": "W_{p}"
+          "symbol_latex": "W_p"
         }
       ],
       "outputs": [
@@ -65608,7 +65608,7 @@
             "hard_min_exclusive": false,
             "unit": "kN/m"
           },
-          "symbol_latex": "W_{p}"
+          "symbol_latex": "W_p"
         },
         {
           "name": "contents_weight",
@@ -65868,7 +65868,7 @@
           "description": "Soil prism load per unit length of pipe.",
           "unit": "kN/m",
           "symbol": "W_p",
-          "symbol_latex": "W_{p}"
+          "symbol_latex": "W_p"
         },
         {
           "name": "prism_pressure",
@@ -90724,7 +90724,7 @@
       "group": "vessel-shells",
       "slug": "v-2207-gb-conical-shell",
       "guidance": "Use this to size a cone or reducer of a GB/T 150 vessel for internal pressure: the cone itself, a large end with a knuckle, and the thicker sections at the large and small junctions once Q is read from the standard.",
-      "updated": "2026-12-17T19:49:31+00:00",
+      "updated": "2026-12-17T19:57:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -90741,6 +90741,289 @@
         }
       ],
       "featured_case": "V-2207-V1"
+    },
+    {
+      "id": "mechanical/V-2211",
+      "name": "Eccentric conical shell under internal pressure (GB/T 150.3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Angles and thickness of an eccentric cone between two cylinders with parallel axes by GB/T 150.3-2024 clause 7.7: the largest angle from the geometry, then the cone and both junctions as a concentric cone of that half apex angle.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Calculation pressure p_c.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{c}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress [σ]^t at the design temperature (the lowest of cone and cylinders).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]^t"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Welded joint efficiency φ.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "large_end_diameter",
+          "description": "Inside diameter D_iL of the large cylinder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_iL",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{iL}"
+        },
+        {
+          "name": "small_end_diameter",
+          "description": "Inside diameter D_is of the small cylinder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_is",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{is}"
+        },
+        {
+          "name": "axis_offset",
+          "description": "Distance L between the two parallel axes (0 for a concentric cone).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "axial_length",
+          "description": "Axial length of the cone.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "factor_q1",
+          "description": "Q_1 read from figure 7-14 at α_1, where the large end needs it (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 7.0,
+            "unit": "1"
+          },
+          "symbol_latex": "Q_1"
+        },
+        {
+          "name": "factor_q2",
+          "description": "Q_2 read from figure 7-16 at α_1, where the small end needs it (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 7.0,
+            "unit": "1"
+          },
+          "symbol_latex": "Q_2"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_thickness",
+          "description": "Calculation thickness of the eccentric cone.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "maximum_angle",
+          "description": "Largest angle between cone and cylinder.",
+          "unit": "deg",
+          "symbol": "α_1",
+          "symbol_latex": "\\alpha_1"
+        },
+        {
+          "name": "minimum_angle",
+          "description": "Smallest angle between cone and cylinder.",
+          "unit": "deg",
+          "symbol": "α_2",
+          "symbol_latex": "\\alpha_2"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "cone_thickness",
+          "description": "Cone by formula (7-14) at α_1.",
+          "unit": "mm",
+          "symbol": "δ_c",
+          "symbol_latex": "\\delta_c"
+        },
+        {
+          "name": "large_end_thickness",
+          "description": "Large-end junction.",
+          "unit": "mm",
+          "symbol": "δ_rL",
+          "symbol_latex": "\\delta_{rL}"
+        },
+        {
+          "name": "small_end_thickness",
+          "description": "Small-end junction.",
+          "unit": "mm",
+          "symbol": "δ_rs",
+          "symbol_latex": "\\delta_{rs}"
+        },
+        {
+          "name": "shortest_meridian",
+          "description": "Length of the shortest meridian of the cone.",
+          "unit": "mm",
+          "symbol": "l_min",
+          "symbol_latex": "l_{min}"
+        },
+        {
+          "name": "large_chart_abscissa",
+          "description": "Abscissa for figures 7-13 and 7-14.",
+          "unit": "1",
+          "symbol": "x_1",
+          "symbol_latex": "x_1"
+        },
+        {
+          "name": "small_chart_abscissa",
+          "description": "Abscissa for figures 7-15 and 7-16.",
+          "unit": "1",
+          "symbol": "x_2",
+          "symbol_latex": "x_2"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "tan α_1 = [ (D_iL − D_is)/2 + L ] / H, tan α_2 = [ (D_iL − D_is)/2 − L ] / H",
+          "latex": "\\tan\\alpha_1 = \\dfrac{(D_{iL} - D_{is})/2 + L}{H},\\quad \\tan\\alpha_2 = \\dfrac{(D_{iL} - D_{is})/2 - L}{H}"
+        },
+        {
+          "text": "δ = max(δ_c, δ_rL, δ_rs) of a concentric cone with half apex angle α_1",
+          "latex": "\\delta = \\max(\\delta_c,\\ \\delta_{rL},\\ \\delta_{rs})\\ \\text{at}\\ \\alpha = \\alpha_1"
+        }
+      ],
+      "assumptions": [
+        "Straight cone without knuckles between two cylinders with parallel axes.",
+        "Internal pressure only; no added axial force or moment."
+      ],
+      "limitations": [
+        "Q_1 and Q_2 and the judgement whether a junction needs a thicker section come from figures of the standard that are not included.",
+        "The largest angle is limited to 45°; external pressure is not covered.",
+        "The result is a calculation thickness: add corrosion allowance and tolerances."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024 Pressure vessels, Part 3: Design, clause 7.7 (eccentric conical shells)",
+          "license_status": "method_cited",
+          "note": "Read on 2026-12-17 in the 2024 edition and restated here in our own words. An eccentric cone joins two cylinders with parallel axes; the distance between the axes is not above half the difference of the inside diameters, and under internal pressure the largest angle α_1 between cone and cylinder is not above 45° (7.7.1). The thickness is the largest of the cone, the large end and the small end found by the rules for a concentric cone without knuckles (7.6.3, 7.6.4.1, 7.6.4.2) with the half apex angle taken as α_1 (7.7.3). Above 30° both junctions need ground, fully examined full-penetration welds, and at 45° every meridian is at least 5·√(D_iL·δ_n) long with D_iL/D_is of at least 1.2. The angles are computed here from the two diameters, the offset and the axial length of the cone, which is plain geometry and not part of the clause. Q_1 and Q_2 come from the figures of clause 7.6, which are not reproduced. External pressure (7.7.4) is not included. The ASME and EN rules for eccentric cones were not used."
+        }
+      ],
+      "related": [
+        "mechanical/V-2207",
+        "mechanical/V-2212",
+        "mechanical/V-2201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-2211.yaml"
+      },
+      "name_zh": "国标偏心锥壳内压计算（夹角与厚度，GB/T 150.3-2024）",
+      "keywords": [
+        "eccentric cone",
+        "eccentric reducer",
+        "GB/T 150.3",
+        "offset cone",
+        "flat-sided reducer",
+        "偏心锥壳",
+        "偏心异径段",
+        "偏心大小头",
+        "国标偏心锥壳"
+      ],
+      "group": "vessel-shells",
+      "slug": "v-2211-gb-eccentric-cone",
+      "guidance": "Use this for an eccentric reducer between two parallel cylinders of a GB/T 150 vessel: it finds the largest angle from the offset and length and sizes the cone and both junctions at that angle.",
+      "updated": "2026-12-17T20:02:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 245,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/245"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-2211-V1"
     },
     {
       "id": "mechanical/V-2212",
@@ -91452,6 +91735,382 @@
         }
       ],
       "featured_case": "V-2302-V1"
+    },
+    {
+      "id": "mechanical/V-2308",
+      "name": "Flat cover thickness with structural factor K (GB/T 150.3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Thickness of a circular or non-circular flat cover by GB/T 150.3-2024 clause 7.9: the structural factor K of the welded, locked or bolted attachment, the shape factor Z of non-circular covers, and the operating and gasket seating cases of a cover bolted with a gasket.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Calculation pressure p_c.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{c}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress [σ]^t of the cover at the design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]^t"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Welded joint efficiency φ of the cover (1 for a cover without welds).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "shape",
+          "description": "Circular or non-circular cover.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "circular",
+            "non_circular"
+          ]
+        },
+        {
+          "name": "attachment",
+          "description": "Attachment by the sketch number of table 7-9, or table_7_10 with K given.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "flanged_knuckle_1",
+            "fillet_welded_2_3",
+            "fillet_welded_4_5",
+            "locked_butt_6",
+            "locked_butt_thick_shell_7a",
+            "locked_butt_7b",
+            "bolted_full_face_8",
+            "bolted_gasket_9_10",
+            "table_7_10"
+          ]
+        },
+        {
+          "name": "calculation_diameter",
+          "description": "Calculation diameter D_c of a circular cover.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_c"
+        },
+        {
+          "name": "short_span",
+          "description": "Short span a of a non-circular cover.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "long_span",
+          "description": "Long span b of a non-circular cover.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "shell_required_thickness",
+          "description": "Required thickness δ of the cylinder (sketches 2 to 6).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "shell_effective_thickness",
+          "description": "Effective thickness δ_e of the cylinder (2 to 6).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_e"
+        },
+        {
+          "name": "operating_bolt_load",
+          "description": "Bolt design load W in operation (sketches 9, 10).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_p",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "W_p"
+        },
+        {
+          "name": "seating_bolt_load",
+          "description": "Bolt design load W at gasket seating (sketches 9, 10).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_a",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "W_a"
+        },
+        {
+          "name": "gasket_moment_arm",
+          "description": "Radial distance L_G from bolt circle to gasket reaction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_G",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_G"
+        },
+        {
+          "name": "ambient_allowable_stress",
+          "description": "Allowable stress of the cover at ambient temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]"
+        },
+        {
+          "name": "bolt_perimeter",
+          "description": "Perimeter L through the bolt centres of a non-circular cover.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "factor_k",
+          "description": "K read from figure 7-23 or 7-24 (attachment table_7_10).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_thickness",
+          "description": "Calculation thickness of the cover.",
+          "unit": "mm",
+          "symbol": "δ_p",
+          "symbol_latex": "\\delta_p"
+        },
+        {
+          "name": "structural_factor",
+          "description": "Structural factor K (operating case for sketches 9, 10).",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "shape_factor",
+          "description": "Shape factor Z of a non-circular cover.",
+          "unit": "1",
+          "symbol": "Z",
+          "symbol_latex": "Z"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "operating_thickness",
+          "description": "Thickness for the operating case.",
+          "unit": "mm",
+          "symbol": "δ_p,op",
+          "symbol_latex": "\\delta_{p,op}"
+        },
+        {
+          "name": "seating_thickness",
+          "description": "Thickness for gasket seating.",
+          "unit": "mm",
+          "symbol": "δ_p,a",
+          "symbol_latex": "\\delta_{p,a}"
+        },
+        {
+          "name": "seating_factor",
+          "description": "K at gasket seating.",
+          "unit": "1",
+          "symbol": "K_a",
+          "symbol_latex": "K_a"
+        },
+        {
+          "name": "thickness_ratio",
+          "description": "m = δ/δ_e of the cylinder.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "δ_p = D_c·√( K·p_c / ([σ]^t·φ) )",
+          "latex": "\\delta_p = D_c\\sqrt{\\dfrac{K p_c}{[\\sigma]^t\\phi}}"
+        },
+        {
+          "text": "non-circular: δ_p = a·√( K·Z·p_c / ([σ]^t·φ) ), Z = 3.4 − 2.4·a/b ≤ 2.5",
+          "latex": "\\delta_p = a\\sqrt{\\dfrac{K Z p_c}{[\\sigma]^t\\phi}},\\quad Z = 3.4 - 2.4\\,\\dfrac{a}{b} \\le 2.5"
+        },
+        {
+          "text": "bolted with gasket: K = 0.3 + 1.78·W·L_G / (p_c·D_c³) in operation, 1.78·W·L_G / (p_c·D_c³) at seating",
+          "latex": "K = 0.3 + \\dfrac{1.78\\,W L_G}{p_c D_c^3}\\ \\text{(operation)},\\quad K = \\dfrac{1.78\\,W L_G}{p_c D_c^3}\\ \\text{(seating)}"
+        },
+        {
+          "text": "non-circular bolted: K = 0.3·Z + 6·W·L_G / (p_c·L·a²) in operation, 6·W·L_G / (p_c·L·a²) at seating",
+          "latex": "K = 0.3 Z + \\dfrac{6\\,W L_G}{p_c L a^2}\\ \\text{(operation)},\\quad K = \\dfrac{6\\,W L_G}{p_c L a^2}\\ \\text{(seating)}"
+        }
+      ],
+      "assumptions": [
+        "Cover without openings, or with openings that are fully reinforced.",
+        "The weld sizes and proportions shown with each sketch of the table are met."
+      ],
+      "limitations": [
+        "K of table 7-10 comes from figures of the standard that are not included.",
+        "Bolt loads are inputs; stiffened covers are not covered.",
+        "The result is a calculation thickness: add corrosion allowance and tolerances."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024 Pressure vessels, Part 3: Design, clause 7.9 (flat covers), 7.9.3 and 7.9.4",
+          "license_status": "method_cited",
+          "note": "Read on 2026-12-17 in the 2024 edition and restated here in our own words. Circular cover: δ_p = D_c·√(K·p_c/([σ]^t·φ)), formula (7-40). Non-circular cover: δ_p = a·√(K·Z·p_c/([σ]^t·φ)) with Z = 3.4 − 2.4·a/b, not above 2.5, formula (7-41); with a bolted gasket joint δ_p = a·√(K·p_c/([σ]^t·φ)), formula (7-42), where K already contains Z. The structural factor K follows table 7-9 by the number of the sketch: 1, cover with a knuckle and straight flange, 0.145 (circular only, up to 0.6 MPa, flange length at least 1.1·√(D_c·δ_ep), knuckle radius at least 3·δ_ep); 2 and 3, fillet or combined welds, 0.4·m with m = δ/δ_e of the cylinder and not below 0.3 (0.4 when non-circular); 4 and 5, 0.44·m and not below 0.3 (0.44 when non-circular); 6, locked butt weld, 0.4·m and not below 0.3; 7, locked butt weld, 0.4 where the cylinder is thickened to at least 1.25·δ over 2·√(D_c·δ_e), otherwise 0.5 (6 and 7 circular only); 8, cover bolted with a full-face joint, 0.25; 9 and 10, bolted with a gasket inside the bolt circle, 0.3 + 1.78·W·L_G/(p_c·D_c³) in operation and 1.78·W·L_G/(p_c·D_c³) at gasket seating (non-circular: 0.3·Z + 6·W·L_G/(p_c·L·a²) and 6·W·L_G/(p_c·L·a²)), the larger thickness governing, with the allowable stress at ambient temperature for seating. The weld sizes that go with each sketch are in the table and are not checked here. For the plastic-design joints of table 7-10, K is read from figures 7-23 and 7-24, which are not reproduced: K is then an input. Bolt loads W come from the flange chapter (chapter 9). Stiffened covers (7.9.5) are not included. The 2011 edition (clause 5.9) was not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-2301",
+        "mechanical/V-2302",
+        "mechanical/V-2311"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-2308.yaml"
+      },
+      "name_zh": "国标平盖厚度（结构特征系数 K，圆形与非圆形，GB/T 150.3-2024）",
+      "keywords": [
+        "flat cover",
+        "flat head GB 150",
+        "GB/T 150.3",
+        "structural factor K",
+        "bolted flat cover",
+        "blind cover thickness",
+        "non-circular flat cover",
+        "国标平盖",
+        "平盖厚度",
+        "结构特征系数",
+        "非圆形平盖",
+        "螺栓连接平盖"
+      ],
+      "group": "vessel-flat-covers",
+      "slug": "v-2308-gb-flat-cover",
+      "guidance": "Use this to size a welded or bolted flat cover of a GB/T 150 vessel, circular or not, from the structural factor K of its attachment; for a cover bolted with a gasket it checks operation and gasket seating.",
+      "updated": "2026-12-17T20:02:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 245,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/245"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-2308-V1"
     },
     {
       "id": "mechanical/V-2311",
@@ -94638,7 +95297,7 @@
       "group": "vessel-external-pressure",
       "slug": "v-3106-gb-cone-external-pressure",
       "guidance": "Use this to check a cone of a GB/T 150 vessel under vacuum or jacket pressure: it gives the equivalent length and thickness for reading factor A and the allowable external pressure from factor B.",
-      "updated": "2026-12-17T19:49:31+00:00",
+      "updated": "2026-12-17T19:57:09+00:00",
       "changes": [
         {
           "version": "1.0.0",

@@ -1,0 +1,148 @@
+calculation: mechanical/V-2211
+cases:
+  - id: V-2211-V1
+    title: Flat-sided reducer 1600 to 1000 mm, 900 mm long
+    kind: hand_calculation
+    source: >-
+      tan a1 = (300 + 300)/900 so a1 = 33.690 deg; tan a2 = (300 - 300)/900 so a2 = 0.000 deg. Cone at a1: 1.0
+      x 1600/(2 x 150 - 1.0)/cos a1 = 6.4313 mm. Large end: Q x d = 1.6 x 5.3512 = 8.5619 mm, not below the
+      cone or 0.0015 x 1600: 8.5619 mm. small end: Q x d = 2.4 x 3.3445 = 8.0268 mm, not below the cone or
+      0.0015 x 1000: 8.0268 mm. Governing thickness 8.5619 mm. Q1 and Q2 are the reader's chart values at a1.
+    inputs:
+      design_pressure: {value: 1.0, unit: MPa}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      large_end_diameter: {value: 1600, unit: mm}
+      small_end_diameter: {value: 1000, unit: mm}
+      axis_offset: {value: 300, unit: mm}
+      axial_length: {value: 900, unit: mm}
+      factor_q1: {value: 1.6, unit: "1"}
+      factor_q2: {value: 2.4, unit: "1"}
+    expect:
+      warnings: [large_end_weld_requirements, small_end_weld_requirements]
+      results:
+        required_thickness: {value: 8.561873, unit: mm, rel_tol: 1.0e-6}
+        maximum_angle: {value: 33.69007, unit: deg, rel_tol: 1.0e-6}
+        minimum_angle: {value: 0, unit: deg, abs_tol: 1.0e-9}
+        cone_thickness: {value: 6.431307, unit: mm, rel_tol: 1.0e-6}
+        large_end_thickness: {value: 8.561873, unit: mm, rel_tol: 1.0e-6}
+        small_end_thickness: {value: 8.026756, unit: mm, rel_tol: 1.0e-6}
+        shortest_meridian: {value: 900, unit: mm, rel_tol: 1.0e-6}
+        large_chart_abscissa: {value: 0.006666667, unit: "1", rel_tol: 1.0e-6}
+        small_chart_abscissa: {value: 0.006666667, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2211-V2
+    title: Partly offset reducer 2000 to 1400 mm
+    kind: hand_calculation
+    source: >-
+      tan a1 = (300 + 150)/1200 so a1 = 20.556 deg; tan a2 = (300 - 150)/1200 so a2 = 7.125 deg. Cone at a1:
+      0.6 x 2000/(2 x 116.45 - 0.6)/cos a1 = 5.5170 mm. Large end: Q x d = 1.3 x 5.1657 = 6.7155 mm, not below
+      the cone or 0.0015 x 2000: 6.7155 mm. small end: Q x d = 2.0 x 3.6160 = 7.2320 mm, not below the cone or
+      0.0015 x 1400: 7.2320 mm. Governing thickness 7.2320 mm.
+    inputs:
+      design_pressure: {value: 0.6, unit: MPa}
+      allowable_stress: {value: 137, unit: MPa}
+      joint_efficiency: {value: 0.85, unit: "1"}
+      large_end_diameter: {value: 2000, unit: mm}
+      small_end_diameter: {value: 1400, unit: mm}
+      axis_offset: {value: 150, unit: mm}
+      axial_length: {value: 1200, unit: mm}
+      factor_q1: {value: 1.3, unit: "1"}
+      factor_q2: {value: 2.0, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 7.232028, unit: mm, rel_tol: 1.0e-6}
+        maximum_angle: {value: 20.55605, unit: deg, rel_tol: 1.0e-6}
+        minimum_angle: {value: 7.125016, unit: deg, rel_tol: 1.0e-6}
+        cone_thickness: {value: 5.517006, unit: mm, rel_tol: 1.0e-6}
+        large_end_thickness: {value: 6.715454, unit: mm, rel_tol: 1.0e-6}
+        small_end_thickness: {value: 7.232028, unit: mm, rel_tol: 1.0e-6}
+        shortest_meridian: {value: 1209.339, unit: mm, rel_tol: 1.0e-6}
+        large_chart_abscissa: {value: 0.005152426, unit: "1", rel_tol: 1.0e-6}
+        small_chart_abscissa: {value: 0.005152426, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2211-B1
+    title: Zero offset, a concentric cone
+    kind: boundary
+    source: >-
+      tan a1 = (300 + 0)/900 so a1 = 18.435 deg; tan a2 = (300 - 0)/900 so a2 = 18.435 deg. Cone at a1: 1.0 x
+      1600/(2 x 150 - 1.0)/cos a1 = 5.6406 mm. Large end: Q x d = 1.2 x 5.3512 = 6.4214 mm, not below the cone
+      or 0.0015 x 1600: 6.4214 mm. small end: Q x d = 1.8 x 3.3445 = 6.0201 mm, not below the cone or 0.0015 x
+      1000: 6.0201 mm. Governing thickness 6.4214 mm. With no offset both angles are equal and the result is
+      that of the concentric cone.
+    inputs:
+      design_pressure: {value: 1.0, unit: MPa}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      large_end_diameter: {value: 1600, unit: mm}
+      small_end_diameter: {value: 1000, unit: mm}
+      axis_offset: {value: 0, unit: mm}
+      axial_length: {value: 900, unit: mm}
+      factor_q1: {value: 1.2, unit: "1"}
+      factor_q2: {value: 1.8, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 6.421405, unit: mm, rel_tol: 1.0e-6}
+        maximum_angle: {value: 18.43495, unit: deg, rel_tol: 1.0e-6}
+        minimum_angle: {value: 18.43495, unit: deg, rel_tol: 1.0e-6}
+        cone_thickness: {value: 5.640629, unit: mm, rel_tol: 1.0e-6}
+        large_end_thickness: {value: 6.421405, unit: mm, rel_tol: 1.0e-6}
+        small_end_thickness: {value: 6.020067, unit: mm, rel_tol: 1.0e-6}
+        shortest_meridian: {value: 948.6833, unit: mm, rel_tol: 1.0e-6}
+        large_chart_abscissa: {value: 0.006666667, unit: "1", rel_tol: 1.0e-6}
+        small_chart_abscissa: {value: 0.006666667, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2211-B2
+    title: Without Q1 and Q2
+    kind: boundary
+    source: >-
+      tan a1 = (300 + 300)/900 so a1 = 33.690 deg; tan a2 = (300 - 300)/900 so a2 = 0.000 deg. Cone at a1: 1.0
+      x 1600/(2 x 150 - 1.0)/cos a1 = 6.4313 mm. Governing thickness 6.4313 mm. The junctions are not judged
+      without the chart values, so the result carries notes.
+    inputs:
+      design_pressure: {value: 1.0, unit: MPa}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      large_end_diameter: {value: 1600, unit: mm}
+      small_end_diameter: {value: 1000, unit: mm}
+      axis_offset: {value: 300, unit: mm}
+      axial_length: {value: 900, unit: mm}
+    expect:
+      warnings: [large_end_reinforcement_required, large_end_weld_requirements, small_end_reinforcement_not_judged, small_end_weld_requirements]
+      results:
+        required_thickness: {value: 6.431307, unit: mm, rel_tol: 1.0e-6}
+        maximum_angle: {value: 33.69007, unit: deg, rel_tol: 1.0e-6}
+        minimum_angle: {value: 0, unit: deg, abs_tol: 1.0e-9}
+        cone_thickness: {value: 6.431307, unit: mm, rel_tol: 1.0e-6}
+        large_end_thickness: {value: 6.431307, unit: mm, rel_tol: 1.0e-6}
+        shortest_meridian: {value: 900, unit: mm, rel_tol: 1.0e-6}
+        large_chart_abscissa: {value: 0.006666667, unit: "1", rel_tol: 1.0e-6}
+        small_chart_abscissa: {value: 0.006666667, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2211-R1
+    title: Offset above half the diameter difference
+    kind: reject
+    source: >-
+      (1600 - 1000)/2 = 300 mm is the largest offset; 350 mm would put the small cylinder outside the large
+      one.
+    inputs:
+      design_pressure: {value: 1.0, unit: MPa}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      large_end_diameter: {value: 1600, unit: mm}
+      small_end_diameter: {value: 1000, unit: mm}
+      axis_offset: {value: 350, unit: mm}
+      axial_length: {value: 900, unit: mm}
+    expect_error: out_of_scope
+  - id: V-2211-R2
+    title: Steep side above 45 degrees
+    kind: reject
+    source: >-
+      tan a1 = 600/500 gives 50.2 degrees, above the 45 degrees allowed under internal pressure.
+    inputs:
+      design_pressure: {value: 1.0, unit: MPa}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      large_end_diameter: {value: 1600, unit: mm}
+      small_end_diameter: {value: 1000, unit: mm}
+      axis_offset: {value: 300, unit: mm}
+      axial_length: {value: 500, unit: mm}
+    expect_error: out_of_scope
