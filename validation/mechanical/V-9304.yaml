@@ -1,0 +1,137 @@
+calculation: mechanical/V-9304
+cases:
+  - id: V-9304-P1
+    title: Rohsenow, water at 1 atm on oxidised aluminium
+    kind: published
+    source: >-
+      Documentation of the ht library, function Rohsenow (water at 1 atm, excess temperature 4.9 K, Csf =
+      0.011, n = 1.26) gives h = 3723.655 W/(m2 K). Read 2026-12-17.
+    inputs:
+      liquid_density: {value: 957.854, unit: kg/m**3}
+      vapour_density: {value: 0.595593, unit: kg/m**3}
+      liquid_viscosity: {value: 0.279, unit: mPa*s}
+      liquid_conductivity: {value: 0.680, unit: W/(m*K)}
+      liquid_specific_heat: {value: 4217, unit: J/(kg*K)}
+      latent_heat: {value: 2257, unit: kJ/kg}
+      surface_tension: {value: 58.9, unit: mN/m}
+      surface_fluid_coefficient: 0.011
+      prandtl_exponent: 1.26
+      method: rohsenow
+      wall_superheat: {value: 4.9, unit: delta_degC}
+    expect:
+      warnings: [check_critical_heat_flux]
+      results:
+        heat_transfer_coefficient: {value: 3723.655, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        heat_flux: {value: 18.24591, unit: kW/m**2, rel_tol: 1.0e-6}
+        wall_superheat_result: {value: 4.9, unit: delta_degC, rel_tol: 1.0e-6}
+        liquid_prandtl_number: {value: 1.73021, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9304-P2
+    title: Mostinski, water at 1 atm
+    kind: published
+    source: >-
+      Documentation of the ht library, function Montinsky (P = 101 325 Pa, Pc = 22 048 321 Pa, excess
+      temperature 4.3 K) gives h = 1185.051 W/(m2 K). Read 2026-12-17.
+    inputs:
+      pressure: {value: 101.325, unit: kPa}
+      critical_pressure: {value: 22048.321, unit: kPa}
+      method: mostinski
+      wall_superheat: {value: 4.3, unit: delta_degC}
+    expect:
+      warnings: [check_critical_heat_flux]
+      results:
+        heat_transfer_coefficient: {value: 1185.051, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        heat_flux: {value: 5.095719, unit: kW/m**2, rel_tol: 1.0e-6}
+        wall_superheat_result: {value: 4.3, unit: delta_degC, rel_tol: 1.0e-6}
+        reduced_pressure: {value: 0.004595588, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9304-P3
+    title: Cooper, water at 1 atm
+    kind: published
+    source: >-
+      Documentation of the ht library, function Cooper (same state, MW = 18.02, roughness 1 micrometre, excess
+      temperature 4.3 K) gives h = 1558.144 W/(m2 K). Read 2026-12-17.
+    inputs:
+      pressure: {value: 101.325, unit: kPa}
+      critical_pressure: {value: 22048.321, unit: kPa}
+      method: cooper
+      wall_superheat: {value: 4.3, unit: delta_degC}
+      molar_mass: {value: 18.02, unit: g/mol}
+    expect:
+      warnings: [check_critical_heat_flux]
+      results:
+        heat_transfer_coefficient: {value: 1558.144, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        heat_flux: {value: 6.700017, unit: kW/m**2, rel_tol: 1.0e-6}
+        wall_superheat_result: {value: 4.3, unit: delta_degC, rel_tol: 1.0e-6}
+        reduced_pressure: {value: 0.004595588, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9304-V1
+    title: Cooper from the heat flux
+    kind: hand_calculation
+    source: >-
+      Pr = 0.0045956; with Rp = 1 the exponent is 0.12: 55 x 0.0045956^0.12 x (2.33766)^-0.55 / sqrt(18.02) x
+      20 000^0.67 = 55 x 0.52420 x 0.62686 x 0.23557 x 761.4 = 3242 W/(m2 K), wall superheat 20 000/3242 =
+      6.17 K.
+    inputs:
+      pressure: {value: 101.325, unit: kPa}
+      critical_pressure: {value: 22048.321, unit: kPa}
+      method: cooper
+      heat_flux: {value: 20, unit: kW/m**2}
+      molar_mass: {value: 18.02, unit: g/mol}
+    expect:
+      warnings: [check_critical_heat_flux]
+      results:
+        heat_transfer_coefficient: {value: 3242.102, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        heat_flux: {value: 20, unit: kW/m**2, rel_tol: 1.0e-6}
+        wall_superheat_result: {value: 6.168837, unit: delta_degC, rel_tol: 1.0e-6}
+        reduced_pressure: {value: 0.004595588, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9304-B1
+    title: Cooper below its reduced pressure range
+    kind: boundary
+    source: >-
+      At 10 kPa water has Pr = 0.00045, below Cooper's lower limit of 0.001; the value is returned with a
+      note.
+    inputs:
+      method: cooper
+      heat_flux: {value: 20, unit: kW/m**2}
+      molar_mass: {value: 18.02, unit: g/mol}
+      pressure: {value: 10, unit: kPa}
+      critical_pressure: {value: 22064, unit: kPa}
+    expect:
+      warnings: [check_critical_heat_flux, outside_correlation_range]
+      results:
+        heat_transfer_coefficient: {value: 2016.552, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        heat_flux: {value: 20, unit: kW/m**2, rel_tol: 1.0e-6}
+        wall_superheat_result: {value: 9.91792, unit: delta_degC, rel_tol: 1.0e-6}
+        reduced_pressure: {value: 0.000453227, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9304-R1
+    title: Superheat and heat flux together
+    kind: reject
+    source: >-
+      One of the two is the unknown.
+    inputs:
+      pressure: {value: 101.325, unit: kPa}
+      critical_pressure: {value: 22048.321, unit: kPa}
+      method: mostinski
+      wall_superheat: {value: 4.3, unit: delta_degC}
+      heat_flux: {value: 5, unit: kW/m**2}
+    expect_error: invalid_value
+  - id: V-9304-R2
+    title: Rohsenow without liquid properties
+    kind: reject
+    source: >-
+      The Rohsenow correlation needs the liquid properties and its two constants.
+    inputs:
+      pressure: {value: 101.325, unit: kPa}
+      critical_pressure: {value: 22048.321, unit: kPa}
+      method: rohsenow
+      wall_superheat: {value: 4.3, unit: delta_degC}
+    expect_error: missing_input
+  - id: V-9304-R3
+    title: Pressure above critical
+    kind: reject
+    source: >-
+      There is no boiling above the critical pressure.
+    inputs:
+      method: mostinski
+      wall_superheat: {value: 4.3, unit: delta_degC}
+      pressure: {value: 23000, unit: kPa}
+      critical_pressure: {value: 22064, unit: kPa}
+    expect_error: out_of_scope

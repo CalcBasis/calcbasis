@@ -144,6 +144,28 @@ VESSEL_SYMBOLS = {
     "H/δ": r"H/\delta",
     "ΔT_sub": r"\Delta T_{sub}",
     "h_fg": r"h_{fg}",
+    "σ_x/σ_cr": r"\sigma_x/\sigma_{cr}",
+    "σ_cl": r"\sigma_{cl}",
+    "F_cr": r"F_{cr}",
+    "M_cr": r"M_{cr}",
+    "σ_x": r"\sigma_x",
+    "f_c/f_c,all": r"f_c/f_{c,all}",
+    "f_c,all": r"f_{c,all}",
+    "f_min": r"f_{min}",
+    "t_b": r"t_b",
+    "Q_max": r"Q_{max}",
+    "Q_min": r"Q_{min}",
+    "Q_M": r"Q_M",
+    "M_leg": r"M_{leg}",
+    "ΔT_e": r"\Delta T_e",
+    "C_sf": r"C_{sf}",
+    "Pr_l": r"Pr_l",
+    "q_max": r"q_{max}",
+    "q/q_max": r"q/q_{max}",
+    "q_b": r"q_b",
+    "φ_b": r"\phi_b",
+    "ψ_b": r"\psi_b",
+    "R'": r"R'",
 }
 
 _PMAX = r"t = t_n - c"
@@ -632,6 +654,23 @@ VESSELS = {
             r"A_r = b\,h,\qquad I_r = \frac{b\,h^3}{12},\qquad c = \frac{h}{2}\quad\text{(flat bar)}",
         ],
     },
+    "mechanical/V-3305": {
+        "group": "vessel-external-pressure",
+        "slug": "v-3305-axial-buckling-knockdown",
+        "guidance": (
+            "Use this to see how close a thin cylinder is to buckling under axial load or bending: a tall "
+            "column under wind, a skirt, a silo or tank wall, or a duct. It gives the textbook buckling "
+            "stress and the much lower value that allows for imperfect shape. Apply your code's safety factor "
+            "to the result."
+        ),
+        "formulas_latex": [
+            r"\sigma_{cl} = \frac{E\,t}{r\sqrt{3\,(1-\nu^2)}}",
+            r"\phi = \frac{1}{16}\sqrt{\frac{r}{t}},\qquad \gamma = 1 - 0.901\left(1 - e^{-\phi}\right)\ "
+            r"\text{(axial)},\quad 1 - 0.731\left(1 - e^{-\phi}\right)\ \text{(bending)}",
+            r"\sigma_{cr} = \gamma\,\sigma_{cl}",
+            r"F_{cr} = 2\pi\,r\,t\,\sigma_{cr},\qquad M_{cr} = \pi\,r^2\,t\,\sigma_{cr}",
+        ],
+    },
     "mechanical/V-6001": {
         "group": "vessel-supports",
         "slug": "v-6001-saddle-reactions-moments",
@@ -675,6 +714,36 @@ VESSELS = {
         "formulas_latex": [
             r"T = \frac{4M}{N\,D_b} - \frac{W}{N},\qquad W = m\,g\quad (T \ge 0)",
             r"A_{req} = \frac{T}{S_b},\qquad \sigma_b = \frac{T}{A_b}",
+        ],
+    },
+    "mechanical/V-6107": {
+        "group": "vessel-supports",
+        "slug": "v-6107-base-ring-bearing",
+        "guidance": (
+            "Use this to size the base ring of a skirt: it gives the largest pressure on the concrete from "
+            "the weight and the wind or earthquake moment, to compare with the allowable bearing stress, and "
+            "the plate thickness a base ring without gussets needs. Run it with the heaviest load case."
+        ),
+        "formulas_latex": [
+            r"A = \frac{\pi\,(D_o^2 - D_i^2)}{4},\qquad Z = \frac{\pi\,(D_o^4 - D_i^4)}{32\,D_o}",
+            r"f_c = \frac{W}{A} + \frac{M}{Z},\qquad f_{min} = \frac{W}{A} - \frac{M}{Z},\qquad W = m\,g",
+            r"t_b = l\,\sqrt{\frac{3\,f_c}{S}}",
+        ],
+    },
+    "mechanical/V-6201": {
+        "group": "vessel-supports",
+        "slug": "v-6201-leg-support-loads",
+        "guidance": (
+            "Use this for a small vertical vessel on legs: it shares the weight and the wind or earthquake "
+            "moment among the legs and returns the largest compression, the uplift on the opposite leg, and "
+            "the shear and bending moment each leg takes. Check compression with the operating mass and "
+            "uplift with the empty mass."
+        ),
+        "formulas_latex": [
+            r"M = F\,H",
+            r"Q_{max} = \frac{W}{N} + \frac{4\,M}{N\,D},\qquad Q_{min} = \frac{W}{N} - "
+            r"\frac{4\,M}{N\,D},\qquad W = m\,g",
+            r"V = \frac{F}{N},\qquad M_{leg} = \frac{F\,L}{N}",
         ],
     },
     "mechanical/V-6304": {
@@ -1217,6 +1286,43 @@ VESSELS = {
             r"\quad h = h_1\,N^{-1/6}\quad\text{(horizontal tubes)}",
             r"h'_{fg} = h_{fg} + 0.68\,c_p\,(T_{sat}-T_w)",
             r"\Gamma = \frac{q\,L}{h_{fg}},\qquad Re_f = \frac{4\,\Gamma}{\mu_l}\quad\text{(vertical)}",
+        ],
+    },
+    "mechanical/V-9304": {
+        "group": "exchanger-thermal",
+        "slug": "v-9304-nucleate-pool-boiling",
+        "guidance": (
+            "Use this to estimate the boiling coefficient on the outside of a tube or a heated surface in a "
+            "kettle reboiler, evaporator or boiler: give the wall superheat or the heat flux and one of three "
+            "correlations. Compare two methods, since they scatter widely, and check the heat flux against "
+            "the critical value."
+        ),
+        "formulas_latex": [
+            r"\text{Rohsenow: } q = "
+            r"\mu_l\,h_{fg}\sqrt{\frac{g\,(\rho_l-\rho_v)}{\sigma}}\left[\frac{c_p\,\Delta "
+            r"T_e}{C_{sf}\,h_{fg}\,Pr_l^{\,n}}\right]^3",
+            r"\text{Mostinski: } h = 0.00417\,P_c^{0.69}\,q^{0.7}\left(1.8\,P_r^{0.17} + 4\,P_r^{1.2} + "
+            r"10\,P_r^{10}\right)",
+            r"\text{Cooper: } h = 55\,P_r^{\,0.12 - 0.2\log_{10} R_p}\left(-\log_{10} P_r\right)^{-0.55} "
+            r"M^{-0.5}\,q^{0.67}",
+            r"h = \frac{q}{\Delta T_e}",
+        ],
+    },
+    "mechanical/V-9305": {
+        "group": "exchanger-thermal",
+        "slug": "v-9305-critical-heat-flux",
+        "guidance": (
+            "Use this to find the heat flux at which nucleate boiling breaks down and a vapour film covers "
+            "the surface, for a plate, a single horizontal tube or a kettle reboiler bundle. Keep the design "
+            "heat flux well below it; the calculation returns the ratio when you give the operating heat "
+            "flux."
+        ),
+        "formulas_latex": [
+            r"q_{max} = K\,h_{fg}\sqrt{\rho_v}\left[\sigma\,g\,(\rho_l-\rho_v)\right]^{1/4}",
+            r"R' = \frac{D_o}{2}\sqrt{\frac{g\,(\rho_l-\rho_v)}{\sigma}},\qquad K = 0.118\ (R' > 1.17),\quad "
+            r"0.123\,R'^{-1/4}\ \text{otherwise}",
+            r"\text{Mostinski: } q_{max} = 367\,P_c\,P_r^{0.35}\,(1-P_r)^{0.9}",
+            r"\psi_b = \frac{D_b}{N\,D_o},\qquad \phi_b = \min(3.1\,\psi_b,\ 1),\qquad q_b = \phi_b\,q_{max}",
         ],
     },
     "mechanical/V-9310": {

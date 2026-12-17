@@ -1753,3 +1753,132 @@ def test_steam_consumption_uses_steam_table_latent_heat():
     assert out["latent_heat"] == pytest.approx(2133.8, rel=5e-4)
     wet = _run("V-9310", heat_duty="500 kW", steam_pressure="400 kPa", dryness_fraction=0.9)
     assert wet["steam_flow"] == pytest.approx(out["steam_flow"] / 0.9)
+
+
+def test_axial_buckling_knockdown_limits_and_cases():
+    from calcbasis_mechanical.vessels.v3305_axial_buckling import knockdown
+
+    assert knockdown(1e-9) == pytest.approx(1.0, abs=1e-4)
+    axial = [knockdown(x) for x in (50, 100, 300, 1000, 1499)]
+    assert axial == sorted(axial, reverse=True) and axial[-1] > 0.15
+    for x in (50, 300, 1400):
+        assert knockdown(x, "bending") > knockdown(x)
+    a = _run("V-3305", load_case="axial_compression", mean_radius="800 mm", thickness="4 mm", elastic_modulus="70 GPa")
+    b = _run("V-3305", load_case="bending", mean_radius="800 mm", thickness="4 mm", elastic_modulus="70 GPa")
+    assert a["classical_stress"] == pytest.approx(b["classical_stress"])
+    assert a["classical_stress"] == pytest.approx(0.6052 * 70e3 * 4 / 800, rel=1e-3)
+    # A uniform stress σ on a thin ring gives the force 2πrtσ; a linearly varying one with the same peak gives πr²tσ.
+    assert b["buckling_moment"] * 1e6 / (a["buckling_force"] * 1e3) == pytest.approx(
+        800 / 2 * b["knockdown_factor"] / a["knockdown_factor"]
+    )
+
+
+def test_base_ring_bearing_integrates_to_the_loads():
+    out = _run(
+        "V-6107",
+        mass="90000 kg",
+        overturning_moment="250 kN*m",
+        ring_outside_diameter="3000 mm",
+        ring_inside_diameter="2600 mm",
+    )
+    # Integrate the linear pressure over the ring numerically: it must return the weight and the moment.
+    n, m = 720, 40
+    force = moment = 0.0
+    mean, amp = out["weight_pressure"], out["moment_pressure"]
+    for i in range(n):
+        theta = 2 * math.pi * (i + 0.5) / n
+        for j in range(m):
+            r = 1300 + 200 * (j + 0.5) / m
+            p = mean + amp * r * math.cos(theta) / 1500
+            da = r * (2 * math.pi / n) * (200 / m)
+            force += p * da
+            moment += p * da * r * math.cos(theta)
+    assert force == pytest.approx(90000 * 9.80665, rel=1e-6)
+    assert moment == pytest.approx(250e6, rel=1e-4)
+    assert out["bearing_stress"] == pytest.approx(mean + amp)
+
+
+def test_leg_loads_match_a_rigid_body_solution_in_the_worst_direction():
+    for count in (3, 4, 6, 8):
+        out = _run(
+            "V-6201", mass="6000 kg", leg_count=count, leg_circle_diameter="1800 mm", overturning_moment="25 kN*m"
+        )
+        # Rigid vessel on equal springs: leg load = W/N + M·x_i/Σx²; scan the direction of the moment.
+        worst = least = None
+        for k in range(720):
+            phi = 2 * math.pi * k / 720
+            xs = [900 * math.cos(2 * math.pi * i / count - phi) for i in range(count)]
+            sxx = sum(x * x for x in xs)
+            loads = [6000 * 9.80665 / count + 25e6 * x / sxx for x in xs]
+            worst = max(loads) if worst is None else max(worst, max(loads))
+            least = min(loads) if least is None else min(least, min(loads))
+        assert out["maximum_leg_load"] * 1e3 == pytest.approx(worst, rel=1e-9)
+        assert out["minimum_leg_load"] * 1e3 == pytest.approx(least, rel=1e-9)
+
+
+def test_nucleate_boiling_is_consistent_between_superheat_and_flux():
+    water = dict(pressure="500 kPa", critical_pressure="22064 kPa", molar_mass="18.015 g/mol")
+    for method in ("mostinski", "cooper"):
+        a = _run("V-9304", method=method, wall_superheat="8 delta_degC", **water)
+        b = _run("V-9304", method=method, heat_flux=f"{a['heat_flux']} kW/m**2", **water)
+        assert b["wall_superheat_result"] == pytest.approx(8.0)
+        assert b["heat_transfer_coefficient"] == pytest.approx(a["heat_transfer_coefficient"])
+        assert a["heat_flux"] * 1e3 == pytest.approx(a["heat_transfer_coefficient"] * 8.0)
+    props = dict(
+        liquid_density="958 kg/m**3",
+        vapour_density="0.6 kg/m**3",
+        liquid_viscosity="0.28 mPa*s",
+        liquid_conductivity="0.68 W/(m*K)",
+        liquid_specific_heat="4217 J/(kg*K)",
+        latent_heat="2257 kJ/kg",
+        surface_tension="58.9 mN/m",
+        surface_fluid_coefficient=0.013,
+        prandtl_exponent=1.0,
+    )
+    a = _run("V-9304", method="rohsenow", wall_superheat="10 delta_degC", **props)
+    b = _run("V-9304", method="rohsenow", wall_superheat="20 delta_degC", **props)
+    assert b["heat_flux"] == pytest.approx(8 * a["heat_flux"])  # cube law
+    c = _run("V-9304", method="rohsenow", heat_flux=f"{a['heat_flux']} kW/m**2", **props)
+    assert c["wall_superheat_result"] == pytest.approx(10.0)
+    # A rougher surface boils better in Cooper's correlation.
+    rough = _run("V-9304", method="cooper", wall_superheat="8 delta_degC", surface_roughness="5 um", **water)
+    smooth = _run("V-9304", method="cooper", wall_superheat="8 delta_degC", **water)
+    assert rough["heat_transfer_coefficient"] > smooth["heat_transfer_coefficient"]
+
+
+def test_critical_heat_flux_constants_and_bundle_factor():
+    from calcbasis_mechanical.vessels.v9305_critical_heat_flux import cylinder_constant
+
+    # The two branches of the cylinder constant meet near R' = 1.17 (0.123·1.17^-0.25 = 0.1183).
+    assert cylinder_constant(1.17) == pytest.approx(0.118, rel=0.01)
+    assert cylinder_constant(0.2) > cylinder_constant(1.0) > 0.118
+    water = dict(
+        latent_heat="2257 kJ/kg",
+        liquid_density="957.9 kg/m**3",
+        vapour_density="0.5956 kg/m**3",
+        surface_tension="58.9 mN/m",
+    )
+    plate = _run("V-9305", method="zuber", zuber_constant=0.149, **water)
+    # Water at 1 atm: the well-known peak heat flux of about 1.26 MW/m² with the flat-plate constant.
+    assert plate["critical_heat_flux"] == pytest.approx(1260, rel=0.02)
+    tube = _run("V-9305", method="horizontal_tube", tube_outside_diameter="25 mm", **water)
+    assert tube["critical_heat_flux"] == pytest.approx(plate["critical_heat_flux"] * 0.118 / 0.149)
+    small = _run(
+        "V-9305",
+        method="horizontal_tube",
+        tube_outside_diameter="25 mm",
+        bundle_diameter="300 mm",
+        tube_count=30,
+        **water,
+    )
+    large = _run(
+        "V-9305",
+        method="horizontal_tube",
+        tube_outside_diameter="25 mm",
+        bundle_diameter="1200 mm",
+        tube_count=900,
+        **water,
+    )
+    assert small["bundle_factor"] == 1.0
+    assert large["bundle_factor"] == pytest.approx(3.1 * 1200 / (900 * 25))
+    assert large["bundle_critical_heat_flux"] == pytest.approx(tube["critical_heat_flux"] * large["bundle_factor"])

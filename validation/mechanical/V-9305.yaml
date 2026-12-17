@@ -1,0 +1,168 @@
+calculation: mechanical/V-9305
+cases:
+  - id: V-9305-P1
+    title: Hydrodynamic formula with K = 0.149
+    kind: published
+    source: >-
+      Documentation of the ht library, function Zuber (sigma = 8.2e-3 N/m, Hvap = 272 kJ/kg, rhol = 567, rhog
+      = 18.09 kg/m3, K = 0.149; the example is attributed there to Serth) gives 444 307.2 W/m2. Read
+      2026-12-17.
+    inputs:
+      latent_heat: {value: 272, unit: kJ/kg}
+      liquid_density: {value: 567, unit: kg/m**3}
+      vapour_density: {value: 18.09, unit: kg/m**3}
+      surface_tension: {value: 8.2, unit: mN/m}
+      method: zuber
+      zuber_constant: 0.149
+    expect:
+      no_warnings: true
+      results:
+        critical_heat_flux: {value: 444.3072, unit: kW/m**2, rel_tol: 1.0e-6}
+        flux_constant: {value: 0.149, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9305-P2
+    title: Horizontal 12.7 mm tube
+    kind: published
+    source: >-
+      Documentation of the ht library, function Serth_HEDH (D = 0.0127 m, same fluid) gives 351 867.5 W/m2; R'
+      = 5.14 is above 1.17, so K = 0.118. Read 2026-12-17.
+    inputs:
+      latent_heat: {value: 272, unit: kJ/kg}
+      liquid_density: {value: 567, unit: kg/m**3}
+      vapour_density: {value: 18.09, unit: kg/m**3}
+      surface_tension: {value: 8.2, unit: mN/m}
+      method: horizontal_tube
+      tube_outside_diameter: {value: 12.7, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        critical_heat_flux: {value: 351.8675, unit: kW/m**2, rel_tol: 1.0e-6}
+        flux_constant: {value: 0.118, unit: "1", rel_tol: 1.0e-6}
+        dimensionless_radius: {value: 5.144909, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9305-P3
+    title: Mostinski from the reduced pressure
+    kind: published
+    source: >-
+      Documentation of the ht library, function HEDH_Montinsky (P = 310.3 kPa, Pc = 2550 kPa) gives 398 405.7
+      W/m2. Read 2026-12-17.
+    inputs:
+      method: mostinski
+      pressure: {value: 310.3, unit: kPa}
+      critical_pressure: {value: 2550, unit: kPa}
+    expect:
+      no_warnings: true
+      results:
+        critical_heat_flux: {value: 398.4057, unit: kW/m**2, rel_tol: 1.0e-6}
+        reduced_pressure: {value: 0.1216863, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9305-V1
+    title: Kettle bundle of 250 tubes
+    kind: hand_calculation
+    source: >-
+      Single 25.4 mm tube as in P2, 351.87 kW/m2. psi_b = 600/(250 x 25.4) = 0.094488, phi_b = 3.1 x 0.094488
+      = 0.29291, bundle limit 103.07 kW/m2. An operating flux of 60 kW/m2 is 58 % of it.
+    inputs:
+      latent_heat: {value: 272, unit: kJ/kg}
+      liquid_density: {value: 567, unit: kg/m**3}
+      vapour_density: {value: 18.09, unit: kg/m**3}
+      surface_tension: {value: 8.2, unit: mN/m}
+      method: horizontal_tube
+      tube_outside_diameter: {value: 25.4, unit: mm}
+      bundle_diameter: {value: 600, unit: mm}
+      tube_count: 250
+      heat_flux: {value: 60, unit: kW/m**2}
+    expect:
+      no_warnings: true
+      results:
+        critical_heat_flux: {value: 351.8675, unit: kW/m**2, rel_tol: 1.0e-6}
+        bundle_critical_heat_flux: {value: 103.0667, unit: kW/m**2, rel_tol: 1.0e-6}
+        bundle_factor: {value: 0.2929134, unit: "1", rel_tol: 1.0e-6}
+        flux_ratio: {value: 0.5821473, unit: "1", rel_tol: 1.0e-6}
+        flux_constant: {value: 0.118, unit: "1", rel_tol: 1.0e-6}
+        dimensionless_radius: {value: 10.28982, unit: "1", rel_tol: 1.0e-6}
+        bundle_geometry_factor: {value: 0.09448819, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9305-B1
+    title: Small tube in water, small bundle, flux near the limit
+    kind: boundary
+    source: >-
+      A 2 mm tube in water at 1 atm has R' = 0.001 x sqrt(9.80665 x 957.26/0.0589) = 0.3992, below 1.17, so K
+      = 0.123 x 0.3992^-0.25 = 0.15474. Seven tubes in a 20 mm bundle give 3.1 psi_b above 1, so no bundle
+      reduction. The operating flux of 1300 kW/m2 is between 70 % and 100 % of the limit.
+    inputs:
+      latent_heat: {value: 2257, unit: kJ/kg}
+      liquid_density: {value: 957.854, unit: kg/m**3}
+      vapour_density: {value: 0.595593, unit: kg/m**3}
+      surface_tension: {value: 58.9, unit: mN/m}
+      method: horizontal_tube
+      tube_outside_diameter: {value: 2, unit: mm}
+      bundle_diameter: {value: 20, unit: mm}
+      tube_count: 7
+      heat_flux: {value: 1300, unit: kW/m**2}
+    expect:
+      warnings: [little_margin]
+      results:
+        critical_heat_flux: {value: 1306.994, unit: kW/m**2, rel_tol: 1.0e-6}
+        bundle_critical_heat_flux: {value: 1306.994, unit: kW/m**2, rel_tol: 1.0e-6}
+        bundle_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        flux_ratio: {value: 0.9946492, unit: "1", rel_tol: 1.0e-6}
+        flux_constant: {value: 0.1547394, unit: "1", rel_tol: 1.0e-6}
+        dimensionless_radius: {value: 0.3992246, unit: "1", rel_tol: 1.0e-6}
+        bundle_geometry_factor: {value: 1.428571, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9305-B2
+    title: Operating flux above the limit
+    kind: boundary
+    source: >-
+      Water at 1 atm with Zuber's own constant 0.131 gives about 1107 kW/m2; 1500 kW/m2 is beyond it.
+    inputs:
+      latent_heat: {value: 2257, unit: kJ/kg}
+      liquid_density: {value: 957.854, unit: kg/m**3}
+      vapour_density: {value: 0.595593, unit: kg/m**3}
+      surface_tension: {value: 58.9, unit: mN/m}
+      method: zuber
+      zuber_constant: 0.131
+      heat_flux: {value: 1500, unit: kW/m**2}
+    expect:
+      warnings: [above_critical_heat_flux]
+      results:
+        critical_heat_flux: {value: 1106.481, unit: kW/m**2, rel_tol: 1.0e-6}
+        flux_ratio: {value: 1.355649, unit: "1", rel_tol: 1.0e-6}
+        flux_constant: {value: 0.131, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9305-R1
+    title: Wire of 0.5 mm
+    kind: reject
+    source: >-
+      R' = 0.0998 is below 0.12, where the hydrodynamic theory does not apply.
+    inputs:
+      latent_heat: {value: 2257, unit: kJ/kg}
+      liquid_density: {value: 957.854, unit: kg/m**3}
+      vapour_density: {value: 0.595593, unit: kg/m**3}
+      surface_tension: {value: 58.9, unit: mN/m}
+      method: horizontal_tube
+      tube_outside_diameter: {value: 0.5, unit: mm}
+    expect_error: out_of_scope
+  - id: V-9305-R2
+    title: Bundle correction on a chosen plate constant
+    kind: reject
+    source: >-
+      The bundle factor multiplies a single-tube value.
+    inputs:
+      latent_heat: {value: 272, unit: kJ/kg}
+      liquid_density: {value: 567, unit: kg/m**3}
+      vapour_density: {value: 18.09, unit: kg/m**3}
+      surface_tension: {value: 8.2, unit: mN/m}
+      method: zuber
+      zuber_constant: 0.149
+      tube_outside_diameter: {value: 25.4, unit: mm}
+      bundle_diameter: {value: 600, unit: mm}
+      tube_count: 250
+    expect_error: invalid_value
+  - id: V-9305-R3
+    title: Hydrodynamic formula without a constant
+    kind: reject
+    source: >-
+      The constant has no default.
+    inputs:
+      latent_heat: {value: 272, unit: kJ/kg}
+      liquid_density: {value: 567, unit: kg/m**3}
+      vapour_density: {value: 18.09, unit: kg/m**3}
+      surface_tension: {value: 8.2, unit: mN/m}
+      method: zuber
+    expect_error: missing_input
