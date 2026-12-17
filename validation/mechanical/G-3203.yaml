@@ -1,0 +1,142 @@
+calculation: mechanical/G-3203
+cases:
+- id: G-3203-V1
+  title: Web edge at an intermediate support, no local load
+  kind: hand_calculation
+  source: sqrt(180² + 3 x 60²) = sqrt(32,400 + 10,800) = 207.8 MPa; β_1 = 1.1; 207.8/(1.1 x 215) = 0.879.
+  inputs:
+    normal_stress:
+      value: 180
+      unit: MPa
+    shear_stress:
+      value: 60
+      unit: MPa
+    design_strength:
+      value: 215
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.878842
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_stress:
+        value: 207.846
+        unit: MPa
+        rel_tol: 1.0e-05
+      beta_1:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-3203-V2
+  title: Compressive bending stress with a local compressive stress
+  kind: hand_calculation
+  source: 'σ = -150, σ_c = -80 (same sign): sqrt(22,500 + 6,400 - 12,000 + 3 x 50²) = sqrt(24,400) = 156.2 MPa;
+    β_1 = 1.1; ratio 0.660.'
+  inputs:
+    normal_stress:
+      value: -150
+      unit: MPa
+    shear_stress:
+      value: 50
+      unit: MPa
+    design_strength:
+      value: 215
+      unit: MPa
+    local_stress:
+      value: -80
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.660486
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_stress:
+        value: 156.205
+        unit: MPa
+        rel_tol: 1.0e-05
+      beta_1:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-3203-V3
+  title: Tensile bending stress with a local compressive stress
+  kind: hand_calculation
+  source: 'σ = +150, σ_c = -80 (opposite signs): sqrt(22,500 + 6,400 + 12,000 + 7,500) = sqrt(48,400) = 220.0 MPa;
+    β_1 = 1.2; 220/(1.2 x 215) = 0.853.'
+  inputs:
+    normal_stress:
+      value: 150
+      unit: MPa
+    shear_stress:
+      value: 50
+      unit: MPa
+    design_strength:
+      value: 215
+      unit: MPa
+    local_stress:
+      value: -80
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.852713
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_stress:
+        value: 220.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      beta_1:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-3203-B1
+  title: Pure shear
+  kind: boundary
+  source: 'With only shear the equivalent stress is sqrt(3) x τ: 1.7321 x 140 = 242.5 MPa; 242.5/(1.1 x 215) = 1.025,
+    which fails.'
+  inputs:
+    normal_stress:
+      value: 0
+      unit: MPa
+    shear_stress:
+      value: 140
+      unit: MPa
+    design_strength:
+      value: 215
+      unit: MPa
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      utilization:
+        value: 1.02532
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_stress:
+        value: 242.487
+        unit: MPa
+        rel_tol: 1.0e-05
+      beta_1:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-3203-R1
+  title: Negative shear stress
+  kind: reject
+  inputs:
+    normal_stress:
+      value: 100
+      unit: MPa
+    shear_stress:
+      value: -10
+      unit: MPa
+    design_strength:
+      value: 215
+      unit: MPa
+  expect_error: out_of_scope

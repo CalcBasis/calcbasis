@@ -1,0 +1,134 @@
+calculation: mechanical/G-4111
+cases:
+- id: G-4111-V1
+  title: Bending and shear stress at a web-flange junction, S355
+  kind: hand_calculation
+  source: sqrt(250² + 3 x 100²) = sqrt(92,500) = 304.1 MPa; 304.1/355 = 0.857.
+  inputs:
+    longitudinal_stress:
+      value: 250
+      unit: MPa
+    yield_strength:
+      value: 355
+      unit: MPa
+    shear_stress:
+      value: 100
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.856727
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_stress:
+        value: 304.138
+        unit: MPa
+        rel_tol: 1.0e-05
+      criterion:
+        value: 0.733981
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4111-V2
+  title: Longitudinal tension with transverse compression
+  kind: hand_calculation
+  source: sqrt(200² + 100² + 200 x 100 + 3 x 50²) = sqrt(77,500) = 278.4 MPa; 278.4/355 = 0.784.
+  inputs:
+    longitudinal_stress:
+      value: 200
+      unit: MPa
+    yield_strength:
+      value: 355
+      unit: MPa
+    transverse_stress:
+      value: -100
+      unit: MPa
+    shear_stress:
+      value: 50
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.784192
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_stress:
+        value: 278.388
+        unit: MPa
+        rel_tol: 1.0e-05
+      criterion:
+        value: 0.614957
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4111-V3
+  title: Above yield
+  kind: hand_calculation
+  source: sqrt(300² + 3 x 130²) = sqrt(140,700) = 375.1 MPa; 375.1/355 = 1.057.
+  inputs:
+    longitudinal_stress:
+      value: 300
+      unit: MPa
+    yield_strength:
+      value: 355
+      unit: MPa
+    shear_stress:
+      value: 130
+      unit: MPa
+  expect:
+    warnings:
+    - yield_exceeded
+    results:
+      utilization:
+        value: 1.05662
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_stress:
+        value: 375.1
+        unit: MPa
+        rel_tol: 1.0e-05
+      criterion:
+        value: 1.11645
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4111-B1
+  title: Equal biaxial tension
+  kind: boundary
+  source: 'With σ_x = σ_z and no shear the von Mises stress equals σ_x: 355 MPa in S355 is exactly at yield.'
+  inputs:
+    longitudinal_stress:
+      value: 355
+      unit: MPa
+    yield_strength:
+      value: 355
+      unit: MPa
+    transverse_stress:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_stress:
+        value: 355.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      criterion:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4111-R1
+  title: Partial factor below 1
+  kind: reject
+  inputs:
+    longitudinal_stress:
+      value: 250
+      unit: MPa
+    yield_strength:
+      value: 355
+      unit: MPa
+    gamma_m0: 0.9
+  expect_error: out_of_scope

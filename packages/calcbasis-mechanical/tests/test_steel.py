@@ -269,3 +269,88 @@ def test_en_curve_selection_feeds_the_column_check():
         flange_thickness="19 mm",
     )
     assert picked["imperfection_factor"] == en.IMPERFECTION["c"]
+
+
+def test_aisc_interaction_equations_meet_at_one_fifth_and_grow_with_each_term():
+    def value(axial, moment):
+        r = _run(
+            "G-4001",
+            required_axial=f"{axial} kN",
+            available_axial="1000 kN",
+            required_moment_x=f"{moment} kN*m",
+            available_moment_x="100 kN*m",
+        )
+        return r["interaction"]
+
+    # 0.2 + (8/9)·m = 0.1 + m at m = 0.9: the two equations meet where the interaction value is 1.0
+    assert value(199.999, 90) == pytest.approx(value(200.001, 90), abs=1e-5)
+    assert value(0, 50) == pytest.approx(0.5)
+    assert value(600, 0) == pytest.approx(0.6)
+    assert value(300, 50) < value(400, 50) < value(400, 60)
+
+
+def test_en_shear_reduction_starts_at_half_the_shear_resistance_and_is_continuous():
+    section = {
+        "shear_resistance": "875 kN",
+        "plastic_modulus": "1307000 mm**3",
+        "web_depth": "373 mm",
+        "web_thickness": "8.6 mm",
+        "yield_strength": "355 MPa",
+    }
+    previous = None
+    for shear in (0, 200, 437.5, 438, 500, 650, 800, 875):
+        r = _run("G-3103", design_shear=f"{shear} kN", **section)
+        if shear <= 437.5:
+            assert r["bending_resistance"] == pytest.approx(r["unreduced_resistance"])
+        if previous is not None:
+            assert r["bending_resistance"] <= previous + 1e-9
+        previous = r["bending_resistance"]
+    just_above = _run("G-3103", design_shear="438 kN", **section)
+    assert just_above["bending_resistance"] == pytest.approx(just_above["unreduced_resistance"], rel=1e-5)
+
+
+def test_gb_and_en_equivalent_stress_agree_on_the_von_mises_value():
+    gb = _run(
+        "G-3203", normal_stress="150 MPa", shear_stress="50 MPa", design_strength="215 MPa", local_stress="-80 MPa"
+    )
+    eu = _run(
+        "G-4111",
+        longitudinal_stress="150 MPa",
+        yield_strength="355 MPa",
+        transverse_stress="-80 MPa",
+        shear_stress="50 MPa",
+    )
+    assert gb["equivalent_stress"] == pytest.approx(eu["equivalent_stress"])
+
+
+def test_gb_beam_column_reduces_to_the_column_and_beam_checks():
+    base = {
+        "area": "8000 mm**2",
+        "stability_factor_x": 0.8,
+        "slenderness_x": 60,
+        "section_modulus_1x": "1100000 mm**3",
+        "design_strength": "215 MPa",
+    }
+    small_axial = _run("G-4202", axial_force="0.001 kN", moment_x="100 kN*m", **base)
+    beam = _run("G-3201", moment_x="100 kN*m", net_section_modulus_x="1100000 mm**3", design_strength="215 MPa")
+    assert small_axial["utilization"] == pytest.approx(beam["utilization"], rel=1e-5)
+    low = _run("G-4202", axial_force="300 kN", moment_x="100 kN*m", **base)
+    high = _run("G-4202", axial_force="600 kN", moment_x="100 kN*m", **base)
+    assert high["bending_term"] > low["bending_term"]
+
+
+def test_aisc_web_shear_coefficient_falls_with_slenderness():
+    previous = 1.0
+    for ratio in (40, 60, 80, 120, 200):
+        r = _run(
+            "G-3401",
+            section="other",
+            yield_strength="50 ksi",
+            depth="1000 mm",
+            web_thickness="10 mm",
+            web_slenderness=ratio,
+            design_basis="LRFD",
+        )
+        assert r["cv1"] <= previous
+        previous = r["cv1"]
+    assert previous < 0.5

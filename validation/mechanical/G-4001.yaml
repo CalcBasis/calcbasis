@@ -1,0 +1,173 @@
+calculation: mechanical/G-4001
+cases:
+- id: G-4001-V1
+  title: Beam-column with P_r/P_c = 0.5
+  kind: hand_calculation
+  source: 'P_r/P_c = 400/800 = 0.5 ≥ 0.2: H1-1a. 0.5 + (8/9) x (120/300) = 0.5 + 0.3556 = 0.856.'
+  inputs:
+    required_axial:
+      value: 400
+      unit: kip
+    available_axial:
+      value: 800
+      unit: kip
+    required_moment_x:
+      value: 120
+      unit: kip*ft
+    available_moment_x:
+      value: 300
+      unit: kip*ft
+  expect:
+    no_warnings: true
+    results:
+      interaction:
+        value: 0.855556
+        unit: '1'
+        rel_tol: 1.0e-05
+      equation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4001-V2
+  title: Small axial force, biaxial bending
+  kind: hand_calculation
+  source: 'P_r/P_c = 80/800 = 0.1 < 0.2: H1-1b. 0.05 + (200/300 + 20/100) = 0.05 + 0.8667 = 0.917.'
+  inputs:
+    required_axial:
+      value: 80
+      unit: kip
+    available_axial:
+      value: 800
+      unit: kip
+    required_moment_x:
+      value: 200
+      unit: kip*ft
+    available_moment_x:
+      value: 300
+      unit: kip*ft
+    required_moment_y:
+      value: 20
+      unit: kip*ft
+    available_moment_y:
+      value: 100
+      unit: kip*ft
+  expect:
+    no_warnings: true
+    results:
+      interaction:
+        value: 0.916667
+        unit: '1'
+        rel_tol: 1.0e-05
+      equation:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio:
+        value: 0.866667
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4001-V3
+  title: Interaction above 1
+  kind: hand_calculation
+  source: 0.5 + (8/9) x (200/300) = 1.093, which fails.
+  inputs:
+    required_axial:
+      value: 400
+      unit: kip
+    available_axial:
+      value: 800
+      unit: kip
+    required_moment_x:
+      value: 200
+      unit: kip*ft
+    available_moment_x:
+      value: 300
+      unit: kip*ft
+  expect:
+    warnings:
+    - interaction_exceeded
+    results:
+      interaction:
+        value: 1.09259
+        unit: '1'
+        rel_tol: 1.0e-05
+      equation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4001-B1
+  title: P_r/P_c exactly 0.2
+  kind: boundary
+  source: 'At 0.2 equation H1-1a applies: 0.2 + (8/9) x 0.9 = 1.000. H1-1b gives the same value there, 0.1 + 0.9.'
+  inputs:
+    required_axial:
+      value: 160
+      unit: kN
+    available_axial:
+      value: 800
+      unit: kN
+    required_moment_x:
+      value: 270
+      unit: kN*m
+    available_moment_x:
+      value: 300
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      interaction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      equation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4001-R1
+  title: Minor-axis moment without its available strength
+  kind: reject
+  inputs:
+    required_axial:
+      value: 80
+      unit: kip
+    available_axial:
+      value: 800
+      unit: kip
+    required_moment_x:
+      value: 200
+      unit: kip*ft
+    available_moment_x:
+      value: 300
+      unit: kip*ft
+    required_moment_y:
+      value: 20
+      unit: kip*ft
+  expect_error: missing_input

@@ -20,8 +20,14 @@ STEEL_GROUPS = {
     "steel-beams": {
         "name": "Steel beams: bending and lateral-torsional buckling",
         "name_zh": "钢结构受弯构件",
-        "description": "Bending strength of steel beam sections and lateral-torsional buckling to AISC 360, "
-        "EN 1993-1-1 and GB 50017, with the moment gradient and stability factors that go with them.",
+        "description": "Bending and shear strength of steel beam sections and lateral-torsional buckling to "
+        "AISC 360, EN 1993-1-1 and GB 50017, with the moment gradient and stability factors that go with them.",
+    },
+    "steel-combined": {
+        "name": "Steel members under combined forces",
+        "name_zh": "钢结构拉弯与压弯构件",
+        "description": "Axial force with bending and combined stress checks: the interaction equations of "
+        "AISC 360, the beam-column strength and stability checks of GB 50017 and the yield criterion of EN 1993-1-1.",
     },
 }
 
@@ -33,6 +39,8 @@ STEEL_SYMBOLS = {
     "h/b": r"h/b",
     "λ̄_LT": r"\bar{\lambda}_{LT}",
     "λ̄_LT,0": r"\bar{\lambda}_{LT,0}",
+    "a/h": r"a/h",
+    "N'_Ex": r"N'_{Ex}",
 }
 
 STEEL = {
@@ -491,6 +499,143 @@ STEEL = {
             r"\varepsilon_k^2 = \frac{235}{f_y}",
             r"\varphi_b > 0.6: \quad \varphi_b' = 1.07 - \frac{0.282}{\varphi_b} \le 1.0",
             r"\frac{M_x}{\varphi_b W_x f} \le 1.0",
+        ],
+    },
+    "mechanical/G-3103": {
+        "group": "steel-beams",
+        "slug": "g-3103-en-bending-shear-interaction",
+        "guidance": (
+            "Use this when a Eurocode 3 beam section carries a large shear together with its bending moment, "
+            "typically at an internal support or under a point load. Give the design shear, the plastic shear "
+            "resistance from G-3406, the plastic modulus and the web dimensions. Up to half the shear "
+            "resistance nothing changes; above it the web's share of the bending resistance is reduced. It is "
+            "for class 1 and 2 I sections with equal flanges bent about the major axis."
+        ),
+        "formulas_latex": [
+            r"V_{Ed} \le 0.5\,V_{pl,Rd}: \quad \rho = 0",
+            r"V_{Ed} > 0.5\,V_{pl,Rd}: \quad \rho = \left(\frac{2 V_{Ed}}{V_{pl,Rd}} - 1\right)^2",
+            r"M_{y,V,Rd} = \left(W_{pl,y} - \frac{\rho A_w^2}{4 t_w}\right)\frac{f_y}{\gamma_{M0}} \le M_{y,c,Rd},\quad A_w = h_w t_w",
+        ],
+    },
+    "mechanical/G-3202": {
+        "group": "steel-beams",
+        "slug": "g-3202-gb-shear-strength",
+        "guidance": (
+            "Use this for the shear stress in the web of a beam to GB 50017. Give the design shear, the first "
+            "moment of area S about the neutral axis of the part of the section beyond the level checked, the "
+            "second moment of area, the web thickness and the shear design strength f_v. The stress is "
+            "largest at the neutral axis. Slender webs also need the local stability checks of section 6.3."
+        ),
+        "formulas_latex": [
+            r"\tau = \frac{V S}{I\,t_w} \le f_v",
+        ],
+    },
+    "mechanical/G-3203": {
+        "group": "steel-beams",
+        "slug": "g-3203-gb-equivalent-stress",
+        "guidance": (
+            "Use this at a point of a beam web where bending stress, shear stress and local compressive "
+            "stress are large together: the edge of the web at an intermediate support, at a change of "
+            "section or under a concentrated load. Give the three stresses at that point, with tension "
+            "positive, and the design strength. The check allows 1.1 times f, or 1.2 times f when the bending "
+            "and local stresses have opposite signs."
+        ),
+        "formulas_latex": [
+            r"\sigma_{eq} = \sqrt{\sigma^2 + \sigma_c^2 - \sigma\,\sigma_c + 3\,\tau^2} \le \beta_1 f",
+            r"\beta_1 = 1.2 \text{ when } \sigma \text{ and } \sigma_c \text{ have opposite signs};\quad \beta_1 = 1.1 \text{ otherwise}",
+        ],
+    },
+    "mechanical/G-3401": {
+        "group": "steel-beams",
+        "slug": "g-3401-aisc-web-shear-strength",
+        "featured_case": "G-3401-P1",
+        "guidance": (
+            "Use this for the shear strength of a W shape, channel or plate girder web to AISC 360 without "
+            "tension field action. Give the yield stress, the depth, the web thickness and h/t_w, say whether "
+            "it is a rolled I shape, and choose LRFD or ASD. For plate girders add a/h if there are "
+            "transverse stiffeners. A warning tells you when web shear buckling lowers the strength."
+        ),
+        "formulas_latex": [
+            r"V_n = 0.6\,F_y\,A_w\,C_{v1},\quad A_w = d\,t_w",
+            r"\text{rolled I shape, } h/t_w \le 2.24\sqrt{\frac{E}{F_y}}: \quad C_{v1} = 1.0,\ \phi_v = 1.00,\ \Omega_v = 1.50",
+            r"\text{otherwise } \phi_v = 0.90,\ \Omega_v = 1.67: \quad h/t_w \le 1.10\sqrt{\frac{k_v E}{F_y}}: \ C_{v1} = 1.0",
+            r"h/t_w > 1.10\sqrt{\frac{k_v E}{F_y}}: \quad C_{v1} = \frac{1.10\sqrt{k_v E/F_y}}{h/t_w}",
+            r"k_v = 5.34 \text{ (no stiffeners or } a/h > 3\text{)};\quad k_v = 5 + \frac{5}{(a/h)^2}",
+        ],
+    },
+    "mechanical/G-3406": {
+        "group": "steel-beams",
+        "slug": "g-3406-en-shear-resistance",
+        "guidance": (
+            "Use this for the shear resistance of a steel section to Eurocode 3. Give the shear area A_v from "
+            "the section tables (or from the rules in the clause) and the yield strength. Add the design "
+            "shear to get the utilization; a warning appears when the shear is above half the resistance, "
+            "because the bending resistance then has to be reduced (G-3103). Slender webs need a shear "
+            "buckling check to EN 1993-1-5 instead."
+        ),
+        "formulas_latex": [
+            r"V_{pl,Rd} = \frac{A_v\,(f_y/\sqrt{3})}{\gamma_{M0}}",
+        ],
+    },
+    "mechanical/G-4001": {
+        "group": "steel-combined",
+        "slug": "g-4001-aisc-combined-axial-flexure",
+        "featured_case": "G-4001-V1",
+        "guidance": (
+            "Use this for a beam-column or a tension member with bending to AISC 360. Give the required and "
+            "available axial strengths and the required and available flexural strengths about one or both "
+            "axes, all on the same LRFD or ASD basis. The available strengths come from the column check "
+            "(G-2101) and the beam check (G-3001); the required moments must include second-order effects. "
+            "A result of 1.0 or less passes."
+        ),
+        "formulas_latex": [
+            r"\frac{P_r}{P_c} \ge 0.2: \quad \frac{P_r}{P_c} + \frac{8}{9}\left(\frac{M_{rx}}{M_{cx}} + \frac{M_{ry}}{M_{cy}}\right) \le 1.0",
+            r"\frac{P_r}{P_c} < 0.2: \quad \frac{P_r}{2 P_c} + \left(\frac{M_{rx}}{M_{cx}} + \frac{M_{ry}}{M_{cy}}\right) \le 1.0",
+        ],
+    },
+    "mechanical/G-4111": {
+        "group": "steel-combined",
+        "slug": "g-4111-en-von-mises-check",
+        "guidance": (
+            "Use this for an elastic stress check at one point of a steel section to Eurocode 3, for example "
+            "where a web meets a flange under bending and shear, or under a patch load. Give the longitudinal, "
+            "transverse and shear stresses at the point and the yield strength. It is always allowed and "
+            "always safe, but for class 1 and 2 sections the plastic interaction rules usually give more."
+        ),
+        "formulas_latex": [
+            r"\left(\frac{\sigma_x}{f_{yd}}\right)^2 + \left(\frac{\sigma_z}{f_{yd}}\right)^2 - \frac{\sigma_x}{f_{yd}}\,\frac{\sigma_z}{f_{yd}} + 3\left(\frac{\tau}{f_{yd}}\right)^2 \le 1,\quad f_{yd} = \frac{f_y}{\gamma_{M0}}",
+            r"\sigma_{eq} = \sqrt{\sigma_x^2 + \sigma_z^2 - \sigma_x \sigma_z + 3\,\tau^2} \le \frac{f_y}{\gamma_{M0}}",
+        ],
+    },
+    "mechanical/G-4201": {
+        "group": "steel-combined",
+        "slug": "g-4201-gb-combined-section-strength",
+        "guidance": (
+            "Use this for the section strength of a member with axial force and bending to GB 50017. Give the "
+            "axial force, the net area, the moment and net section modulus about the x axis and the design "
+            "strength; add the y-axis moment and modulus for biaxial bending. The plasticity factors default "
+            "to an I section of grade S1 to S3. A member in compression also needs the stability checks "
+            "(G-4202 in the plane of bending)."
+        ),
+        "formulas_latex": [
+            r"\sigma = \frac{N}{A_n} + \frac{M_x}{\gamma_x W_{nx}} + \frac{M_y}{\gamma_y W_{ny}} \le f",
+            r"\text{I section, S1 to S3: } \gamma_x = 1.05,\ \gamma_y = 1.2;\quad \text{box section: } \gamma_x = \gamma_y = 1.05",
+        ],
+    },
+    "mechanical/G-4202": {
+        "group": "steel-combined",
+        "slug": "g-4202-gb-in-plane-stability",
+        "featured_case": "G-4202-V1",
+        "guidance": (
+            "Use this for the stability of a beam-column in its plane of bending to GB 50017. Give the axial "
+            "compression, the largest moment, the gross area, the stability factor φ_x from G-2302, the "
+            "slenderness λ_x, the section modulus for the compression fibre and the design strength. β_mx "
+            "defaults to 1.0, the safe value for uniform moment; use 0.6 + 0.4·M_2/M_1 for end moments "
+            "without transverse load. Out-of-plane stability is a separate check."
+        ),
+        "formulas_latex": [
+            r"\frac{N}{\varphi_x A f} + \frac{\beta_{mx} M_x}{\gamma_x W_{1x}\left(1 - 0.8\,\frac{N}{N'_{Ex}}\right) f} \le 1.0",
+            r"N'_{Ex} = \frac{\pi^2 E A}{1.1\,\lambda_x^2}",
         ],
     },
 }

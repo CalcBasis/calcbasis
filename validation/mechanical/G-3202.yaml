@@ -1,0 +1,117 @@
+calculation: mechanical/G-3202
+cases:
+- id: G-3202-V1
+  title: Welded I beam in Q235 at the neutral axis
+  kind: hand_calculation
+  source: τ = 300,000 x 1,200,000/(4.0e8 x 10) = 90.0 MPa; 90/125 = 0.72.
+  inputs:
+    shear_force:
+      value: 300
+      unit: kN
+    first_moment:
+      value: 1200000
+      unit: mm**3
+    moment_of_inertia:
+      value: 400000000
+      unit: mm**4
+    web_thickness:
+      value: 10
+      unit: mm
+    shear_design_strength:
+      value: 125
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.72
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 90.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-3202-V2
+  title: The same web in Q355 under a larger shear
+  kind: hand_calculation
+  source: τ = 600,000 x 1,200,000/(4.0e8 x 10) = 180 MPa; 180/175 = 1.029, which fails.
+  inputs:
+    shear_force:
+      value: 600
+      unit: kN
+    first_moment:
+      value: 1200000
+      unit: mm**3
+    moment_of_inertia:
+      value: 400000000
+      unit: mm**4
+    web_thickness:
+      value: 10
+      unit: mm
+    shear_design_strength:
+      value: 175
+      unit: MPa
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      utilization:
+        value: 1.02857
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 180.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-3202-B1
+  title: Rectangular section, peak stress 1.5 times the mean
+  kind: boundary
+  source: 'A 20 x 300 mm plate: S = 20 x 150 x 75 = 225,000 mm³, I = 20 x 300³/12 = 4.5e7 mm⁴. τ = 100,000 x 225,000/(4.5e7
+    x 20) = 25.0 MPa = 1.5 x V/A.'
+  inputs:
+    shear_force:
+      value: 100
+      unit: kN
+    first_moment:
+      value: 225000
+      unit: mm**3
+    moment_of_inertia:
+      value: 45000000
+      unit: mm**4
+    web_thickness:
+      value: 20
+      unit: mm
+    shear_design_strength:
+      value: 125
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 25.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-3202-R1
+  title: Zero web thickness
+  kind: reject
+  inputs:
+    shear_force:
+      value: 100
+      unit: kN
+    first_moment:
+      value: 225000
+      unit: mm**3
+    moment_of_inertia:
+      value: 45000000
+      unit: mm**4
+    web_thickness:
+      value: 0
+      unit: mm
+    shear_design_strength:
+      value: 125
+      unit: MPa
+  expect_error: out_of_scope
