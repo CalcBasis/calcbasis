@@ -1,0 +1,202 @@
+calculation: mechanical/V-2308
+cases:
+  - id: V-2308-V1
+    title: Welded circular cover on a 600 mm shell, sketch 2
+    kind: hand_calculation
+    source: >-
+      m = 3.2/8 = 0.4, so K = 0.4 x 0.4 = 0.16, raised to the minimum 0.3. dp = 600 x sqrt(0.3 x 1.0/(150 x
+      1.0)) = 26.833 mm.
+    inputs:
+      design_pressure: {value: 1.0, unit: MPa}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      shape: circular
+      attachment: fillet_welded_2_3
+      calculation_diameter: {value: 600, unit: mm}
+      shell_required_thickness: {value: 3.2, unit: mm}
+      shell_effective_thickness: {value: 8, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 26.83282, unit: mm, rel_tol: 1.0e-6}
+        structural_factor: {value: 0.3, unit: "1", rel_tol: 1.0e-6}
+        thickness_ratio: {value: 0.4, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2308-V2
+    title: Welded cover on a shell with little spare thickness, sketch 4
+    kind: hand_calculation
+    source: >-
+      m = 7.6/8 = 0.95, K = 0.44 x 0.95 = 0.418. dp = 500 x sqrt(0.418 x 2.5/(170 x 1.0)) = 39.202 mm.
+    inputs:
+      design_pressure: {value: 2.5, unit: MPa}
+      allowable_stress: {value: 170, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      shape: circular
+      attachment: fillet_welded_4_5
+      calculation_diameter: {value: 500, unit: mm}
+      shell_required_thickness: {value: 7.6, unit: mm}
+      shell_effective_thickness: {value: 8, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 39.20159, unit: mm, rel_tol: 1.0e-6}
+        structural_factor: {value: 0.418, unit: "1", rel_tol: 1.0e-6}
+        thickness_ratio: {value: 0.95, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2308-V3
+    title: Blind cover bolted with a gasket, 700 mm gasket circle
+    kind: hand_calculation
+    source: >-
+      Operation: K = 0.3 + 1.78 x 520000 x 30/(1.6 x 700^3) = 0.35060, dp = 700 x sqrt(0.35060 x 1.6/147) =
+      43.242 mm. Seating: K = 1.78 x 610000 x 30/(1.6 x 700^3) = 0.05935, dp = 700 x sqrt(0.05935 x 1.6/170) =
+      16.545 mm with the ambient allowable stress. Operation governs.
+    inputs:
+      design_pressure: {value: 1.6, unit: MPa}
+      allowable_stress: {value: 147, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      shape: circular
+      attachment: bolted_gasket_9_10
+      calculation_diameter: {value: 700, unit: mm}
+      operating_bolt_load: {value: 520000, unit: N}
+      seating_bolt_load: {value: 610000, unit: N}
+      gasket_moment_arm: {value: 30, unit: mm}
+      ambient_allowable_stress: {value: 170, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 43.24181, unit: mm, rel_tol: 1.0e-6}
+        structural_factor: {value: 0.3505977, unit: "1", rel_tol: 1.0e-6}
+        operating_thickness: {value: 43.24181, unit: mm, rel_tol: 1.0e-6}
+        seating_thickness: {value: 16.54482, unit: mm, rel_tol: 1.0e-6}
+        seating_factor: {value: 0.05935496, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2308-V4
+    title: Rectangular welded cover 400 x 700 mm, sketch 2
+    kind: hand_calculation
+    source: >-
+      Z = 3.4 - 2.4 x 400/700 = 2.02857; K = 0.4 for a non-circular cover. dp = 400 x sqrt(0.4 x 2.02857 x
+      0.6/(137 x 0.85)) = 25.864 mm.
+    inputs:
+      design_pressure: {value: 0.6, unit: MPa}
+      allowable_stress: {value: 137, unit: MPa}
+      joint_efficiency: {value: 0.85, unit: "1"}
+      shape: non_circular
+      attachment: fillet_welded_2_3
+      short_span: {value: 400, unit: mm}
+      long_span: {value: 700, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 25.86372, unit: mm, rel_tol: 1.0e-6}
+        structural_factor: {value: 0.4, unit: "1", rel_tol: 1.0e-6}
+        shape_factor: {value: 2.028571, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2308-V5
+    title: Rectangular cover bolted with a gasket
+    kind: hand_calculation
+    source: >-
+      Z = 2.02857. Operation: K = 0.3 x 2.02857 + 6 x 300000 x 25/(0.6 x 2400 x 400^2) = 0.80388, dp = 400 x
+      sqrt(0.80388 x 0.6/137) = 23.734 mm. Seating: K = 6 x 380000 x 25/(0.6 x 2400 x 400^2) = 0.24740, dp =
+      400 x sqrt(0.24740 x 0.6/150) = 12.583 mm.
+    inputs:
+      design_pressure: {value: 0.6, unit: MPa}
+      allowable_stress: {value: 137, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      shape: non_circular
+      attachment: bolted_gasket_9_10
+      short_span: {value: 400, unit: mm}
+      long_span: {value: 700, unit: mm}
+      operating_bolt_load: {value: 300000, unit: N}
+      seating_bolt_load: {value: 380000, unit: N}
+      gasket_moment_arm: {value: 25, unit: mm}
+      ambient_allowable_stress: {value: 150, unit: MPa}
+      bolt_perimeter: {value: 2400, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 23.73406, unit: mm, rel_tol: 1.0e-6}
+        structural_factor: {value: 0.8038839, unit: "1", rel_tol: 1.0e-6}
+        shape_factor: {value: 2.028571, unit: "1", rel_tol: 1.0e-6}
+        operating_thickness: {value: 23.73406, unit: mm, rel_tol: 1.0e-6}
+        seating_thickness: {value: 12.58306, unit: mm, rel_tol: 1.0e-6}
+        seating_factor: {value: 0.2473958, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2308-V6
+    title: Plastic-design joint of table 7-10 with K = 0.2 from the chart
+    kind: hand_calculation
+    source: >-
+      dp = 800 x sqrt(0.2 x 4.0/(170 x 1.0)) = 54.88 mm; K is the reader's chart value.
+    inputs:
+      design_pressure: {value: 4.0, unit: MPa}
+      allowable_stress: {value: 170, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      shape: circular
+      attachment: table_7_10
+      calculation_diameter: {value: 800, unit: mm}
+      factor_k: {value: 0.2, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 54.87955, unit: mm, rel_tol: 1.0e-6}
+        structural_factor: {value: 0.2, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2308-B1
+    title: Long narrow cover where Z reaches its cap
+    kind: boundary
+    source: >-
+      a/b = 200/800 = 0.25 gives 3.4 - 0.6 = 2.8, capped at Z = 2.5. Full-face bolted cover, K = 0.25: dp =
+      200 x sqrt(0.25 x 2.5 x 1.0/150) = 12.910 mm.
+    inputs:
+      design_pressure: {value: 1.0, unit: MPa}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      shape: non_circular
+      attachment: bolted_full_face_8
+      short_span: {value: 200, unit: mm}
+      long_span: {value: 800, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 12.90994, unit: mm, rel_tol: 1.0e-6}
+        structural_factor: {value: 0.25, unit: "1", rel_tol: 1.0e-6}
+        shape_factor: {value: 2.5, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2308-B2
+    title: Flanged cover with a knuckle above 0.6 MPa
+    kind: boundary
+    source: >-
+      K = 0.145: dp = 1000 x sqrt(0.145 x 0.8/150) = 27.809 mm. Sketch 1 is limited to 0.6 MPa, so the result
+      carries a note.
+    inputs:
+      design_pressure: {value: 0.8, unit: MPa}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      shape: circular
+      attachment: flanged_knuckle_1
+      calculation_diameter: {value: 1000, unit: mm}
+    expect:
+      warnings: [pressure_above_sketch_limit]
+      results:
+        required_thickness: {value: 27.80887, unit: mm, rel_tol: 1.0e-6}
+        structural_factor: {value: 0.145, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2308-R1
+    title: Locked butt joint on a rectangular cover
+    kind: reject
+    source: >-
+      Sketches 6 and 7 are for circular covers only.
+    inputs:
+      design_pressure: {value: 1.0, unit: MPa}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      shape: non_circular
+      attachment: locked_butt_7b
+      short_span: {value: 400, unit: mm}
+      long_span: {value: 700, unit: mm}
+    expect_error: out_of_scope
+  - id: V-2308-R2
+    title: Bolted cover without bolt loads
+    kind: reject
+    source: >-
+      The bolt loads come from the flange design and have no default.
+    inputs:
+      design_pressure: {value: 1.0, unit: MPa}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      shape: circular
+      attachment: bolted_gasket_9_10
+      calculation_diameter: {value: 700, unit: mm}
+      gasket_moment_arm: {value: 30, unit: mm}
+    expect_error: missing_input

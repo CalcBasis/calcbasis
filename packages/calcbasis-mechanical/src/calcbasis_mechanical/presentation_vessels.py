@@ -713,6 +713,14 @@ VESSEL_SYMBOLS = {
     "D_L": r"D_L",
     "D_s": r"D_s",
     "L_x": r"L_x",
+    "α_1": r"\alpha_1",
+    "α_2": r"\alpha_2",
+    "δ_p": r"\delta_p",
+    "δ_p,op": r"\delta_{p,op}",
+    "δ_p,a": r"\delta_{p,a}",
+    "W_p": r"W_p",
+    "W_a": r"W_a",
+    "L_G": r"L_G",
 }
 
 _PMAX = r"t = t_n - c"
@@ -1582,6 +1590,20 @@ VESSELS = {
             r"L_1 = \sqrt{\dfrac{2 D_i \delta_r}{\cos\alpha}},\quad L = \sqrt{2 D_i \delta_r}",
         ],
     },
+    "mechanical/V-2211": {
+        "group": "vessel-shells",
+        "slug": "v-2211-gb-eccentric-cone",
+        "guidance": (
+            "Use this for an eccentric reducer between two parallel cylinders of a GB/T 150 vessel: it finds "
+            "the largest angle from the offset and length and sizes the cone and both junctions at that "
+            "angle."
+        ),
+        "formulas_latex": [
+            r"\tan\alpha_1 = \dfrac{(D_{iL} - D_{is})/2 + L}{H},\quad \tan\alpha_2 = \dfrac{(D_{iL} - "
+            r"D_{is})/2 - L}{H}",
+            r"\delta = \max(\delta_c,\ \delta_{rL},\ \delta_{rs})\ \text{at}\ \alpha = \alpha_1",
+        ],
+    },
     "mechanical/V-2212": {
         "group": "vessel-shells",
         "slug": "v-2212-cone-development-mass",
@@ -1625,6 +1647,23 @@ VESSELS = {
             r"t_o = d\sqrt{\frac{0.3\,P}{S\,E} + \frac{1.9\,W_o\,h_G}{S\,E\,d^3}}",
             r"t_g = d\sqrt{\frac{1.9\,W_g\,h_G}{S_a\,E\,d^3}}",
             r"t = \max(t_o,\ t_g),\quad t_m = t + c",
+        ],
+    },
+    "mechanical/V-2308": {
+        "group": "vessel-flat-covers",
+        "slug": "v-2308-gb-flat-cover",
+        "guidance": (
+            "Use this to size a welded or bolted flat cover of a GB/T 150 vessel, circular or not, from the "
+            "structural factor K of its attachment; for a cover bolted with a gasket it checks operation and "
+            "gasket seating."
+        ),
+        "formulas_latex": [
+            r"\delta_p = D_c\sqrt{\dfrac{K p_c}{[\sigma]^t\phi}}",
+            r"\delta_p = a\sqrt{\dfrac{K Z p_c}{[\sigma]^t\phi}},\quad Z = 3.4 - 2.4\,\dfrac{a}{b} \le 2.5",
+            r"K = 0.3 + \dfrac{1.78\,W L_G}{p_c D_c^3}\ \text{(operation)},\quad K = \dfrac{1.78\,W L_G}{p_c "
+            r"D_c^3}\ \text{(seating)}",
+            r"K = 0.3 Z + \dfrac{6\,W L_G}{p_c L a^2}\ \text{(operation)},\quad K = \dfrac{6\,W L_G}{p_c L "
+            r"a^2}\ \text{(seating)}",
         ],
     },
     "mechanical/V-2311": {

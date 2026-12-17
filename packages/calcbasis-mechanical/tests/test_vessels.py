@@ -3820,3 +3820,80 @@ def test_vessels_batch_40_independent_checks():
     assert cone["allowable_external_pressure"] == pytest.approx(
         2 * 0.0012 * 2.0e5 / 3 / (2020.0 / (10.0 * math.cos(alpha)))
     )
+
+
+def test_vessels_batch_41_independent_checks():
+    from calcbasis_mechanical.vessels.v2211_gb_eccentric_cone import angles
+    from calcbasis_mechanical.vessels.v2308_gb_flat_cover import shape_factor
+
+    # V-2308: the bolted cover is the ASME form of V-2302 with 1.78 in place of 1.9
+    gb = _run(
+        "V-2308",
+        design_pressure="1.6 MPa",
+        allowable_stress="147 MPa",
+        joint_efficiency="1",
+        shape="circular",
+        attachment="bolted_gasket_9_10",
+        calculation_diameter="700 mm",
+        operating_bolt_load="520000 N",
+        seating_bolt_load="610000 N",
+        gasket_moment_arm="30 mm",
+        ambient_allowable_stress="170 MPa",
+    )
+    by_hand = 700.0 * math.sqrt(0.3 * 1.6 / 147.0 + 1.78 * 520000.0 * 30.0 / (147.0 * 700.0**3))
+    assert gb["operating_thickness"] == pytest.approx(by_hand)
+    # seating does not depend on the pressure
+    assert gb["seating_thickness"] == pytest.approx(700.0 * math.sqrt(1.78 * 610000.0 * 30.0 / (170.0 * 700.0**3)))
+    # a square cover has Z = 1, and the cap of 2.5 starts at a/b = 0.375
+    assert shape_factor(500.0, 500.0) == pytest.approx(1.0)
+    assert shape_factor(375.0, 1000.0) == pytest.approx(2.5) and shape_factor(100.0, 1000.0) == 2.5
+    # a circular cover with K = 0.3 is the clamped-edge plate of V-2311 type: thickness scales with √p and D
+    one = _run(
+        "V-2308",
+        design_pressure="1 MPa",
+        allowable_stress="150 MPa",
+        joint_efficiency="1",
+        shape="circular",
+        attachment="locked_butt_7b",
+        calculation_diameter="600 mm",
+    )
+    four = _run(
+        "V-2308",
+        design_pressure="4 MPa",
+        allowable_stress="150 MPa",
+        joint_efficiency="1",
+        shape="circular",
+        attachment="locked_butt_7b",
+        calculation_diameter="1200 mm",
+    )
+    assert one["required_thickness"] == pytest.approx(600.0 * math.sqrt(0.5 / 150.0))
+    assert four["required_thickness"] == pytest.approx(4.0 * one["required_thickness"])
+    # V-2211: one side parallel to the axis at the largest offset; zero offset is the concentric cone of V-2207
+    steep, flat = angles(1600.0, 1000.0, 300.0, 900.0)
+    assert flat == pytest.approx(0.0, abs=1e-12) and math.tan(steep) == pytest.approx(600.0 / 900.0)
+    common = dict(
+        design_pressure="1 MPa", allowable_stress="150 MPa", joint_efficiency="1", factor_q1="1.2", factor_q2="1.8"
+    )
+    ecc = _run(
+        "V-2211",
+        large_end_diameter="1600 mm",
+        small_end_diameter="1000 mm",
+        axis_offset="0 mm",
+        axial_length="900 mm",
+        **common,
+    )
+    con = _run(
+        "V-2207",
+        half_apex_angle=f"{math.degrees(math.atan(300.0 / 900.0))} deg",
+        large_end_diameter="1600 mm",
+        large_end="plain",
+        small_end_diameter="1000 mm",
+        small_end="plain",
+        **common,
+    )
+    assert ecc["cone_thickness"] == pytest.approx(con["cone_thickness"])
+    assert ecc["large_end_thickness"] == pytest.approx(con["large_end_thickness"])
+    assert ecc["small_end_thickness"] == pytest.approx(con["small_end_thickness"])
+    assert ecc["required_thickness"] == pytest.approx(
+        max(con[k] for k in ("cone_thickness", "large_end_thickness", "small_end_thickness"))
+    )
