@@ -1,0 +1,101 @@
+calculation: mechanical/V-9310
+cases:
+  - id: V-9310-V1
+    title: 500 kW with dry steam at 400 kPa
+    kind: hand_calculation
+    source: >-
+      IAPWS-IF97 at 400 kPa absolute: saturation at 143.61 degC, h_fg = 2738.06 - 604.72 = 2133.33 kJ/kg
+      (steam tables give 2133.8). Steam flow 500/2133.33 = 0.23438 kg/s = 843.75 kg/h. Condensate at 0.0010836
+      m3/kg: 914.3 L/h.
+    inputs:
+      heat_duty: {value: 500, unit: kW}
+      steam_pressure: {value: 400, unit: kPa}
+      dryness_fraction: 1
+    expect:
+      no_warnings: true
+      results:
+        steam_flow: {value: 843.7501, unit: kg/h, rel_tol: 1.0e-6}
+        condensate_volume_flow: {value: 914.2529, unit: L/h, rel_tol: 1.0e-6}
+        saturation_temperature: {value: 143.6125, unit: degC, rel_tol: 1.0e-6}
+        latent_heat: {value: 2133.333, unit: kJ/kg, rel_tol: 1.0e-6}
+        heat_per_mass: {value: 2133.333, unit: kJ/kg, rel_tol: 1.0e-6}
+        condensate_temperature: {value: 143.6125, unit: degC, rel_tol: 1.0e-6}
+  - id: V-9310-V2
+    title: Wet steam and subcooled condensate
+    kind: hand_calculation
+    source: >-
+      Dryness 0.95 and condensate leaving 20 K below saturation (123.61 degC, liquid enthalpy 519.28 kJ/kg):
+      heat per kilogram 0.95 x 2133.33 + (604.72 - 519.28) = 2112.11 kJ/kg; steam flow 500 x 3600/2112.11 =
+      852.23 kg/h.
+    inputs:
+      heat_duty: {value: 500, unit: kW}
+      steam_pressure: {value: 400, unit: kPa}
+      dryness_fraction: 0.95
+      condensate_subcooling: {value: 20, unit: delta_degC}
+    expect:
+      no_warnings: true
+      results:
+        steam_flow: {value: 852.2267, unit: kg/h, rel_tol: 1.0e-6}
+        condensate_volume_flow: {value: 906.3773, unit: L/h, rel_tol: 1.0e-6}
+        saturation_temperature: {value: 143.6125, unit: degC, rel_tol: 1.0e-6}
+        latent_heat: {value: 2133.333, unit: kJ/kg, rel_tol: 1.0e-6}
+        heat_per_mass: {value: 2112.114, unit: kJ/kg, rel_tol: 1.0e-6}
+        condensate_temperature: {value: 123.6125, unit: degC, rel_tol: 1.0e-6}
+  - id: V-9310-V3
+    title: Reboiler on 1100 kPa steam
+    kind: hand_calculation
+    source: >-
+      At 1100 kPa: 184.07 degC, h_fg = 2780.67 - 781.20 = 1999.47 kJ/kg. With x = 0.97 the heat per kilogram
+      is 1939.49 kJ/kg and 1200 kW need 1200 x 3600/1939.49 = 2227.4 kg/h.
+    inputs:
+      heat_duty: {value: 1200, unit: kW}
+      steam_pressure: {value: 1100, unit: kPa}
+      dryness_fraction: 0.97
+    expect:
+      no_warnings: true
+      results:
+        steam_flow: {value: 2227.395, unit: kg/h, rel_tol: 1.0e-6}
+        condensate_volume_flow: {value: 2523.62, unit: L/h, rel_tol: 1.0e-6}
+        saturation_temperature: {value: 184.0697, unit: degC, rel_tol: 1.0e-6}
+        latent_heat: {value: 1999.469, unit: kJ/kg, rel_tol: 1.0e-6}
+        heat_per_mass: {value: 1939.485, unit: kJ/kg, rel_tol: 1.0e-6}
+        condensate_temperature: {value: 184.0697, unit: degC, rel_tol: 1.0e-6}
+  - id: V-9310-B1
+    title: Atmospheric steam of low dryness
+    kind: boundary
+    source: >-
+      At 101.325 kPa (99.97 degC, h_fg = 2256.5 kJ/kg) with x = 0.85: 1918.06 kJ/kg, 187.69 kg/h for 100 kW,
+      with a warning about wet steam.
+    inputs:
+      heat_duty: {value: 100, unit: kW}
+      steam_pressure: {value: 101.325, unit: kPa}
+      dryness_fraction: 0.85
+    expect:
+      warnings: [wet_steam]
+      results:
+        steam_flow: {value: 187.6897, unit: kg/h, rel_tol: 1.0e-6}
+        condensate_volume_flow: {value: 195.8421, unit: L/h, rel_tol: 1.0e-6}
+        saturation_temperature: {value: 99.9743, unit: degC, rel_tol: 1.0e-6}
+        latent_heat: {value: 2256.541, unit: kJ/kg, rel_tol: 1.0e-6}
+        heat_per_mass: {value: 1918.06, unit: kJ/kg, rel_tol: 1.0e-6}
+        condensate_temperature: {value: 99.9743, unit: degC, rel_tol: 1.0e-6}
+  - id: V-9310-R1
+    title: Pressure above the saturation range
+    kind: reject
+    source: >-
+      20 MPa is above the 16.53 MPa to which the saturation properties are covered.
+    inputs:
+      heat_duty: {value: 100, unit: kW}
+      steam_pressure: {value: 20000, unit: kPa}
+      dryness_fraction: 1
+    expect_error: out_of_scope
+  - id: V-9310-R2
+    title: Dryness fraction of 0.3
+    kind: reject
+    source: >-
+      Below 0.5 the fluid is mostly water; the input is outside the hard range.
+    inputs:
+      heat_duty: {value: 100, unit: kW}
+      steam_pressure: {value: 400, unit: kPa}
+      dryness_fraction: 0.3
+    expect_error: out_of_scope

@@ -1,0 +1,100 @@
+calculation: mechanical/V-7015
+cases:
+  - id: V-7015-V1
+    title: Cold shock of 100 K, upper bound
+    kind: hand_calculation
+    source: >-
+      sigma_0 = 200 000 x 12e-6 x 100/0.7 = 342.86 MPa, tensile at the cooled surface. Without heat transfer
+      data this upper bound is returned, with a note.
+    inputs:
+      elastic_modulus: {value: 200, unit: GPa}
+      expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      temperature_step: -100 delta_degC
+    expect:
+      warnings: [stress_sign, upper_bound_only]
+      results:
+        surface_stress: {value: 342.8571, unit: MPa, rel_tol: 1.0e-6}
+        restrained_stress: {value: 342.8571, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-7015-V2
+    title: Same shock through a water film, 30 mm carbon steel
+    kind: hand_calculation
+    source: >-
+      h = 5000 W/(m2 K), k = 45 W/(m K), a = 30 mm: Bi = 5000 x 0.03/45 = 3.3333. Fraction 1/(1.5 +
+      3.25/3.3333 - 0.5 x exp(-4.8)) = 1/(1.5 + 0.975 - 0.00411) = 0.40471; surface stress 0.40471 x 342.86 =
+      138.76 MPa.
+    inputs:
+      elastic_modulus: {value: 200, unit: GPa}
+      expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      temperature_step: -100 delta_degC
+      heat_transfer_coefficient: {value: 5000, unit: W/(m**2*K)}
+      thermal_conductivity: {value: 45, unit: W/(m*K)}
+      characteristic_thickness: {value: 30, unit: mm}
+    expect:
+      warnings: [stress_sign]
+      results:
+        surface_stress: {value: 138.7588, unit: MPa, rel_tol: 1.0e-6}
+        restrained_stress: {value: 342.8571, unit: MPa, rel_tol: 1.0e-6}
+        stress_fraction: {value: 0.4047133, unit: "1", rel_tol: 1.0e-6}
+        biot_number: {value: 3.333333, unit: "1", rel_tol: 1.0e-6}
+  - id: V-7015-B1
+    title: Gas heating a thin stainless wall
+    kind: boundary
+    source: >-
+      Hot gas, +150 K, h = 50 W/(m2 K), k = 16 W/(m K), a = 10 mm: Bi = 0.03125, far below 0.1. The wall heats
+      almost uniformly; the fraction is 0.0095 and the stress 6.3 MPa (compressive at the surface), with a
+      note that the fit was not checked this low.
+    inputs:
+      temperature_step: {value: 150, unit: delta_degC}
+      elastic_modulus: {value: 195, unit: GPa}
+      expansion_coefficient: {value: 16.0e-6, unit: 1/K}
+      heat_transfer_coefficient: {value: 50, unit: W/(m**2*K)}
+      thermal_conductivity: {value: 16, unit: W/(m*K)}
+      characteristic_thickness: {value: 10, unit: mm}
+    expect:
+      warnings: [low_biot_number, stress_sign]
+      results:
+        surface_stress: {value: 6.33717, unit: MPa, rel_tol: 1.0e-6}
+        restrained_stress: {value: 668.5714, unit: MPa, rel_tol: 1.0e-6}
+        stress_fraction: {value: 0.009478673, unit: "1", rel_tol: 1.0e-6}
+        biot_number: {value: 0.03125, unit: "1", rel_tol: 1.0e-6}
+  - id: V-7015-B2
+    title: Boiling water on a thick stainless wall
+    kind: boundary
+    source: >-
+      h = 20 000 W/(m2 K), k = 16 W/(m K), a = 50 mm: Bi = 62.5, above the checked range; the fraction 0.858
+      approaches the upper bound.
+    inputs:
+      elastic_modulus: {value: 200, unit: GPa}
+      expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      temperature_step: -100 delta_degC
+      heat_transfer_coefficient: {value: 20000, unit: W/(m**2*K)}
+      thermal_conductivity: {value: 16, unit: W/(m*K)}
+      characteristic_thickness: {value: 50, unit: mm}
+    expect:
+      warnings: [high_biot_number, stress_sign]
+      results:
+        surface_stress: {value: 294.3159, unit: MPa, rel_tol: 1.0e-6}
+        restrained_stress: {value: 342.8571, unit: MPa, rel_tol: 1.0e-6}
+        stress_fraction: {value: 0.8584214, unit: "1", rel_tol: 1.0e-6}
+        biot_number: {value: 62.5, unit: "1", rel_tol: 1.0e-6}
+  - id: V-7015-R1
+    title: Heat transfer coefficient alone
+    kind: reject
+    source: >-
+      The Biot number needs the coefficient, the conductivity and the thickness together.
+    inputs:
+      elastic_modulus: {value: 200, unit: GPa}
+      expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      temperature_step: -100 delta_degC
+      heat_transfer_coefficient: {value: 5000, unit: W/(m**2*K)}
+    expect_error: missing_input
+  - id: V-7015-R2
+    title: No temperature change
+    kind: reject
+    source: >-
+      A step of zero is refused.
+    inputs:
+      elastic_modulus: {value: 200, unit: GPa}
+      expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      temperature_step: {value: 0, unit: delta_degC}
+    expect_error: invalid_value

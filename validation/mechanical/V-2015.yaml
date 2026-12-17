@@ -1,0 +1,97 @@
+calculation: mechanical/V-2015
+cases:
+  - id: V-2015-V1
+    title: Cylinder 2 m diameter, 10 mm wall, 2 MPa
+    kind: hand_calculation
+    source: >-
+      P R/(E t) = 2 x 1000/(200 000 x 10) = 0.001. Hoop strain 0.001 x (1 - 0.15) = 0.00085, radial growth
+      0.85 mm; axial strain 0.001 x 0.4/2 = 0.0002, so 10 m grow by 2.0 mm. Volume strain 2 x 0.00085 + 0.0002
+      = 0.0019; inside volume pi x 0.995^2 x 10 = 31.103 m3, increase 59.09 L.
+    inputs:
+      pressure: {value: 2, unit: MPa}
+      mean_radius: {value: 1000, unit: mm}
+      thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      shape: cylinder
+      length: {value: 10, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        radial_growth: {value: 0.85, unit: mm, rel_tol: 1.0e-6}
+        diameter_growth: {value: 1.7, unit: mm, rel_tol: 1.0e-6}
+        volume_increase: {value: 59.09485, unit: L, rel_tol: 1.0e-6}
+        length_growth: {value: 2, unit: mm, rel_tol: 1.0e-6}
+        volume_strain: {value: 0.0019, unit: "1", rel_tol: 1.0e-6}
+        circumferential_strain: {value: 0.00085, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2015-V2
+    title: Sphere of the same radius and wall
+    kind: hand_calculation
+    source: >-
+      Strain 0.001 x 0.7/2 = 0.00035 in every direction: radial growth 0.35 mm, volume strain 0.00105; inside
+      volume 4/3 pi x 0.995^3 = 4.1263 m3, increase 4.333 L.
+    inputs:
+      pressure: {value: 2, unit: MPa}
+      mean_radius: {value: 1000, unit: mm}
+      thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      shape: sphere
+    expect:
+      no_warnings: true
+      results:
+        radial_growth: {value: 0.35, unit: mm, rel_tol: 1.0e-6}
+        diameter_growth: {value: 0.7, unit: mm, rel_tol: 1.0e-6}
+        volume_increase: {value: 4.332586, unit: L, rel_tol: 1.0e-6}
+        volume_strain: {value: 0.00105, unit: "1", rel_tol: 1.0e-6}
+        circumferential_strain: {value: 0.00035, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2015-B1
+    title: Incompressible material, no length given
+    kind: boundary
+    source: >-
+      With nu = 0.5 the closed cylinder does not change length (axial strain zero) and the hoop strain is
+      0.00075; without a length only the strains and the growth of radius and diameter are returned.
+    inputs:
+      pressure: {value: 2, unit: MPa}
+      mean_radius: {value: 1000, unit: mm}
+      thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      shape: cylinder
+      poisson_ratio: 0.5
+    expect:
+      no_warnings: true
+      results:
+        radial_growth: {value: 0.75, unit: mm, rel_tol: 1.0e-6}
+        diameter_growth: {value: 1.5, unit: mm, rel_tol: 1.0e-6}
+        volume_strain: {value: 0.0015, unit: "1", rel_tol: 1.0e-6}
+        circumferential_strain: {value: 0.00075, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2015-B2
+    title: Thick shell
+    kind: boundary
+    source: >-
+      R/t = 8 at 20 MPa: the thin-shell hoop strain 20 x 80/(200 000 x 10) x 0.85 = 0.00068 is returned with a
+      warning that the bore of a thick cylinder grows more.
+    inputs:
+      pressure: {value: 20, unit: MPa}
+      mean_radius: {value: 80, unit: mm}
+      thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      shape: cylinder
+    expect:
+      warnings: [thick_shell]
+      results:
+        radial_growth: {value: 0.0544, unit: mm, rel_tol: 1.0e-6}
+        diameter_growth: {value: 0.1088, unit: mm, rel_tol: 1.0e-6}
+        volume_strain: {value: 0.00152, unit: "1", rel_tol: 1.0e-6}
+        circumferential_strain: {value: 0.00068, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2015-R1
+    title: Length given for a sphere
+    kind: reject
+    source: >-
+      A sphere has no length; the input is refused rather than ignored.
+    inputs:
+      pressure: {value: 2, unit: MPa}
+      mean_radius: {value: 1000, unit: mm}
+      thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      shape: sphere
+      length: {value: 3, unit: m}
+    expect_error: invalid_value

@@ -1623,3 +1623,133 @@ def test_shell_of_revolution_radii_and_equilibrium():
     there = _run("V-2001", shape="cone", radius="600 mm", **cone)
     assert here["circumferential_stress"] == pytest.approx(there["circumferential_stress"])
     assert here["meridional_stress"] == pytest.approx(there["meridional_stress"])
+
+
+def test_pressure_dilation_matches_edge_bending_growths():
+    # The free growths used in the junction analysis of V-2014 are the radial growths of V-2015.
+    common = {"pressure": "2 MPa", "mean_radius": "1000 mm", "thickness": "10 mm", "elastic_modulus": "200 GPa"}
+    cylinder = _run("V-2015", shape="cylinder", length="10 m", **common)
+    sphere = _run("V-2015", shape="sphere", **common)
+    assert cylinder["radial_growth"] == pytest.approx(2 * 1000**2 * (1 - 0.15) / (2e5 * 10))
+    assert sphere["radial_growth"] == pytest.approx(2 * 1000**2 * 0.7 / (2 * 2e5 * 10))
+    joint = _run("V-2014", junction="hemispherical_head", **common)
+    assert joint["junction_displacement"] == pytest.approx((cylinder["radial_growth"] + sphere["radial_growth"]) / 2)
+    # Volume strain of the cylinder from the deformed dimensions, to first order.
+    r, length = 995.0, 10000.0
+    grown = math.pi * (r * (1 + cylinder["circumferential_strain"])) ** 2 * (length + cylinder["length_growth"])
+    assert grown / (math.pi * r**2 * length) - 1 == pytest.approx(cylinder["volume_strain"], rel=1e-3)
+
+
+def test_cone_development_arc_lengths_and_area():
+    out = _run(
+        "V-2212",
+        large_diameter="2400 mm",
+        small_diameter="1200 mm",
+        height="1500 mm",
+        thickness="12 mm",
+        density="7850 kg/m**3",
+    )
+    theta = math.radians(out["pattern_angle"])
+    # The two arcs of the pattern are the two circumferences, and the sector area is the cone area.
+    assert out["pattern_outer_radius"] * theta == pytest.approx(math.pi * 2400)
+    assert out["pattern_inner_radius"] * theta == pytest.approx(math.pi * 1200)
+    sector = theta / 2 * (out["pattern_outer_radius"] ** 2 - out["pattern_inner_radius"] ** 2) / 1e6
+    assert out["surface_area"] == pytest.approx(sector)
+    assert out["mass"] == pytest.approx(sector * 0.012 * 7850)
+    assert out["pattern_angle"] == pytest.approx(360 * math.sin(math.radians(out["half_apex_angle_used"])))
+
+
+def test_tower_deflection_uniform_and_stepped():
+    def row(height, diameter, wall, load):
+        return {
+            "height": f"{height} m",
+            "outside_diameter": f"{diameter} mm",
+            "thickness": f"{wall} mm",
+            "lateral_load": f"{load} N/m",
+        }
+
+    def inertia(diameter, wall):
+        return math.pi / 64 * (diameter**4 - (diameter - 2 * wall) ** 4) / 1e12
+
+    e_mod = 200e9
+    both = _run("V-6308", sections=[row(30, 2000, 12, 2400)], elastic_modulus="200 GPa", top_force="20 kN")
+    i_one = inertia(2000, 12)
+    expected = 2400 * 30**4 / (8 * e_mod * i_one) + 20e3 * 30**3 / (3 * e_mod * i_one)
+    assert both["top_deflection"] == pytest.approx(expected * 1e3)
+    # Splitting a uniform column into sections changes nothing.
+    split = _run(
+        "V-6308",
+        sections=[row(7, 2000, 12, 2400), row(11, 2000, 12, 2400), row(12, 2000, 12, 2400)],
+        elastic_modulus="200 GPa",
+        top_force="20 kN",
+    )
+    assert split["top_deflection"] == pytest.approx(both["top_deflection"])
+    # Stepped tower against trapezoidal integration of M·(H − z)/(E·I).
+    data = [(10, 3000, 16, 2400), (10, 3000, 12, 3000), (10, 2600, 10, 2990)]
+    stepped = _run("V-6308", sections=[row(*d) for d in data], elastic_modulus="200 GPa")
+    n, total = 30000, 30.0
+    dz = total / n
+    loads = [0.0] * n  # load per slice, N/m
+    stiffness = [0.0] * n
+    for k in range(n):
+        z = (k + 0.5) * dz
+        _, diameter, wall, load = data[min(int(z // 10), 2)]
+        loads[k], stiffness[k] = load, e_mod * inertia(diameter, wall)
+    shear = moment = deflection = 0.0
+    moments = [0.0] * n
+    for k in range(n - 1, -1, -1):  # from the top down: moment at mid-slice
+        moment += shear * dz / 2 + loads[k] * dz * dz / 8
+        moments[k] = moment
+        moment += shear * dz / 2 + loads[k] * dz * 3 * dz / 8
+        shear += loads[k] * dz
+    for k in range(n):
+        deflection += moments[k] * (total - (k + 0.5) * dz) / stiffness[k] * dz
+    assert stepped["top_deflection"] == pytest.approx(deflection * 1e3, rel=1e-5)
+    assert stepped["base_moment"] == pytest.approx(1317.5)
+
+
+def test_thermal_shock_fraction_limits_and_numerical_check():
+    from calcbasis_mechanical.vessels.v7015_thermal_shock import reduction
+
+    assert reduction(1e6) == pytest.approx(1.0, abs=1e-4)
+    assert reduction(0.01) == pytest.approx(0.01 / 3.25, rel=0.01)
+    values = [reduction(b) for b in (0.2, 0.5, 1, 2, 5, 10, 20, 50)]
+    assert values == sorted(values)
+
+    # Explicit finite differences for a plate of half-thickness 1 with convection at the surface: the
+    # normalised surface stress is T_surface − T_mean, and its largest value over time is compared.
+    def peak(biot, n=40):
+        dx = 1.0 / n
+        dt = 0.2 * dx * dx
+        temp = [0.0] * (n + 1)
+        best = 0.0
+        for step in range(int(3.0 / dt)):
+            new = temp[:]
+            for i in range(1, n):
+                new[i] = temp[i] + dt / dx**2 * (temp[i + 1] - 2 * temp[i] + temp[i - 1])
+            new[0] = temp[0] + dt / dx**2 * 2 * (temp[1] - temp[0])
+            new[n] = temp[n] + dt / dx**2 * 2 * (temp[n - 1] - temp[n] + dx * biot * (1 - temp[n]))
+            temp = new
+            mean = (sum(temp) - 0.5 * (temp[0] + temp[n])) * dx
+            stress = temp[n] - mean
+            if stress > best:
+                best = stress
+            elif stress < 0.98 * best and step > 50:
+                break
+        return best
+
+    for biot in (0.5, 2.0, 10.0):
+        assert reduction(biot) == pytest.approx(peak(biot), rel=0.06)
+
+
+def test_steam_consumption_uses_steam_table_latent_heat():
+    out = _run("V-9310", heat_duty="500 kW", steam_pressure="400 kPa", dryness_fraction=1)
+    table = _values(api.run_calculation("mechanical/P-123", {"pressure": "400 kPa", "quality": 0}))
+    assert out["latent_heat"] == pytest.approx(table["evaporation_enthalpy"])
+    assert out["saturation_temperature"] == pytest.approx(table["saturation_temperature"])
+    assert out["steam_flow"] == pytest.approx(500 * 3600 / table["evaporation_enthalpy"])
+    assert out["condensate_volume_flow"] == pytest.approx(out["steam_flow"] * table["liquid_specific_volume"] * 1000)
+    # Published steam tables: h_fg = 2133.8 kJ/kg at 4 bar absolute.
+    assert out["latent_heat"] == pytest.approx(2133.8, rel=5e-4)
+    wet = _run("V-9310", heat_duty="500 kW", steam_pressure="400 kPa", dryness_fraction=0.9)
+    assert wet["steam_flow"] == pytest.approx(out["steam_flow"] / 0.9)
