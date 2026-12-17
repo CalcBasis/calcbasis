@@ -30,7 +30,7 @@ const text = `# CalcBasis
 
 Every result carries units, a validity check, and the standard or reference method it comes from. Every method ships with verification cases that run in CI, and mistakes are logged in a public errata.
 
-The first scope is mechanical engineering and manufacturing: threaded fasteners and bolted joints, welds, and piping (pipe data, pressure design, liquid and gas flow, surge, pipe stress, supports, insulation and pressure relief), and pressure vessels (shells and heads under internal pressure). There are ${calculations.length} calculations. Every open-source calculation has a page with formulas, inputs, limits, sources, a worked example computed by the engine and the list of verification cases. Formulas, sources and verification cases are public so that anyone can check them and report errors.
+The first scope is mechanical engineering and manufacturing: threaded fasteners and bolted joints, welds, and piping (pipe data, pressure design, liquid and gas flow, surge, pipe stress, supports, insulation and pressure relief), and pressure vessels (shells and heads under internal pressure), and loads on structures (return periods, wind pressure to ASCE 7, EN 1991-1-4 and GB 50009). There are ${calculations.length} calculations. Every open-source calculation has a page with formulas, inputs, limits, sources, a worked example computed by the engine and the list of verification cases. Formulas, sources and verification cases are public so that anyone can check them and report errors.
 
 Results are for reference only and must be reviewed by a qualified engineer.
 

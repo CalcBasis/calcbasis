@@ -11,7 +11,8 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
-  | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'flat-cover' | 'exchanger-temps';
+  | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'flat-cover' | 'exchanger-temps'
+  | 'wind-profile';
 export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
 
 const SN = 'The resistance curve of a welded detail on logarithmic axes. ';
@@ -906,6 +907,31 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'flat-cover', title: 'Section through the circular plate',
     labels: { a: 'a', t: 't', P: 'q', W: 'W' },
     caption: 'A plate of radius a under uniform pressure q or a central force W. The edge is either free to rotate (simply supported, as drawn) or fixed (clamped).',
+  },
+  'mechanical/L-2006': {
+    figure: 'wind-profile', title: 'Wind profile and the height z',
+    labels: { z: 'z', q: 'K_z' },
+    caption: 'Wind speed grows with height above the ground, faster over open terrain than over a city. K_z scales the velocity pressure from the reference height of 33 ft in Exposure C to the height z and exposure of the site.',
+  },
+  'mechanical/L-2007': {
+    figure: 'wind-profile', title: 'Velocity pressure at a height',
+    labels: { q: 'q_z', V: 'V' },
+    caption: 'The basic wind speed V is a gust speed at 33 ft over open terrain. The exposure coefficient moves it to the height and terrain of the site, and the velocity pressure q_z is what that wind exerts when it is brought to rest.',
+  },
+  'mechanical/L-3005': {
+    figure: 'wind-profile', title: 'Peak velocity pressure at the height z',
+    labels: { z: 'z', q: 'q_p', V: 'v_m' },
+    caption: 'The mean wind velocity v_m follows a logarithmic profile set by the roughness of the terrain. The peak velocity pressure q_p adds the effect of gusts, which is larger near the ground and over rough terrain.',
+  },
+  'mechanical/L-4003': {
+    figure: 'wind-profile', title: 'Wind profile and the height z',
+    labels: { z: 'z', q: 'μ_z' },
+    caption: 'Wind speed grows with height above the ground. μ_z is the ratio of the wind pressure at the height z over the terrain of the site to the basic wind pressure, which is defined at 10 m over open flat country.',
+  },
+  'mechanical/L-4005': {
+    figure: 'wind-profile', title: 'Wind load on a surface at the height z',
+    labels: { z: 'z', q: 'w_k' },
+    caption: 'The wind load w_k acts normal to the surface. It is the basic wind pressure scaled for the height, the shape of the building and the dynamic response of the structure.',
   },
   'mechanical/V-9002': {
     figure: 'exchanger-temps', title: 'Stream temperatures along a counterflow exchanger',
