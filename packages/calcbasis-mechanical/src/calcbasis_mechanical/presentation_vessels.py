@@ -423,6 +423,39 @@ VESSEL_SYMBOLS = {
     "ṁ_2": r"\dot m_2",
     "ṁ_s/ṁ": r"\dot m_s/\dot m",
     "T_sat": r"T_{sat}",
+    "σ_c,allow": r"\sigma_{c,allow}",
+    "σ_c/σ_c,allow": r"\sigma_c/\sigma_{c,allow}",
+    "N_s": r"N_s",
+    "1/cos α": r"1/\cos\alpha",
+    "T_s1": r"T_{s1}",
+    "T_s2": r"T_{s2}",
+    "T_t1": r"T_{t1}",
+    "T_t2": r"T_{t2}",
+    "T_tm": r"T_{tm}",
+    "T_sm": r"T_{sm}",
+    "ΔT_st": r"\Delta T_{st}",
+    "R_fo": r"R_{fo}",
+    "R_fi": r"R_{fi}",
+    "x_t": r"x_t",
+    "f_a1": r"f_{a1}",
+    "f_a2": r"f_{a2}",
+    "f_a3": r"f_{a3}",
+    "f_e/f_a": r"f_e/f_a",
+    "f_e": r"f_e",
+    "c_0": r"c_0",
+    "F_sbp": r"F_{sbp}",
+    "S_sb": r"S_{sb}",
+    "S_tb": r"S_{tb}",
+    "N_ss": r"N_{ss}",
+    "L_bc": r"L_{bc}",
+    "L_bi": r"L_{bi}",
+    "L_bo": r"L_{bo}",
+    "N_ct": r"N_{ct}",
+    "h_id": r"h_{id}",
+    "r_lm": r"r_{lm}",
+    "η_o": r"\eta_o",
+    "m·l": r"m\,l",
+    "n_f": r"n_f",
 }
 
 _PMAX = r"t = t_n - c"
@@ -1212,6 +1245,22 @@ VESSELS = {
             r"t_b = l\,\sqrt{\frac{3\,f_c}{S}}",
         ],
     },
+    "mechanical/V-6108": {
+        "group": "vessel-supports",
+        "slug": "v-6108-conical-skirt-stress",
+        "guidance": (
+            "Use this for a flared skirt under a column: it gives the compressive and tensile stress at a "
+            "section of the cone, the thickness for your allowable buckling stress, and the horizontal thrust "
+            "that the junction with the vessel or the base ring must carry."
+        ),
+        "formulas_latex": [
+            r"N_s = \frac{1}{\cos\alpha}\left[\frac{W}{\pi D} + \frac{4M}{\pi D^2}\right]",
+            r"\sigma_c = \frac{N_s}{t},\qquad \sigma_t = \frac{1}{t\cos\alpha}\left[\frac{4M}{\pi D^2} - "
+            r"\frac{W}{\pi D}\right]",
+            r"t_r = \frac{N_s}{\sigma_{c,allow}}",
+            r"H = \left[\frac{W}{\pi D} + \frac{4M}{\pi D^2}\right]\tan\alpha,\qquad Q = \frac{H\,D}{2}",
+        ],
+    },
     "mechanical/V-6201": {
         "group": "vessel-supports",
         "slug": "v-6201-leg-support-loads",
@@ -1519,6 +1568,22 @@ VESSELS = {
             r"I = \frac{\pi\,(d_o^4 - d_i^4)}{64},\qquad r = \sqrt{I/A_m}",
         ],
     },
+    "mechanical/V-8316": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8316-mean-metal-temperatures",
+        "guidance": (
+            "Use this before the tubesheet or expansion joint design of a fixed tubesheet exchanger: it gives "
+            "the mean metal temperature of the tubes and of the shell from the stream temperatures and the "
+            "film and fouling resistances."
+        ),
+        "formulas_latex": [
+            r"\text{smaller-range stream at its arithmetic mean; the other } \Delta T_m \text{ away}",
+            r"x_t = \frac{\frac{d_o}{d_i}\left(\frac{1}{h_i} + R_{fi}\right) + "
+            r"\frac{R_w}{2}}{\frac{d_o}{d_i}\left(\frac{1}{h_i} + R_{fi}\right) + R_w + R_{fo} + "
+            r"\frac{1}{h_o}}",
+            r"T_{tm} = T_t + x_t\,(T_s - T_t),\qquad T_{sm} = T_s",
+        ],
+    },
     "mechanical/V-8319": {
         "group": "exchanger-mechanical",
         "slug": "v-8319-exchanger-mass-estimate",
@@ -1562,6 +1627,22 @@ VESSELS = {
             r"m_e = \rho_m\frac{\pi\,(d_o^2 - d_i^2)}{4} + \rho_i\frac{\pi d_i^2}{4} + C_m\,\rho_o\frac{\pi d_o^2}{4}",
             r"f_n = f_0\sqrt{1 + \frac{F}{F_{cr}}},\qquad F_{cr} = \frac{K^2 E\,I}{L^2},\quad K = \pi,\ 4.493,\ 2\pi",
             r"I = \frac{\pi\,(d_o^4 - d_i^4)}{64}",
+        ],
+    },
+    "mechanical/V-8407": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8407-acoustic-resonance-frequency",
+        "guidance": (
+            "Use this for an exchanger or air heater with gas on the shell side: it gives the acoustic "
+            "frequencies of the gas across the shell and tells you whether a vortex shedding frequency is "
+            "close enough to one of them to cause loud resonance."
+        ),
+        "formulas_latex": [
+            r"c = \sqrt{\frac{\gamma P}{\rho}}",
+            r"\sigma = 0.9069\left(\frac{d}{p}\right)^2 \text{ or } 0.7854\left(\frac{d}{p}\right)^2,\qquad "
+            r"c_e = \frac{c}{\sqrt{1 + \sigma}}",
+            r"f_{an} = \frac{n\,c_e}{2w},\qquad n = 1, 2, 3",
+            r"0.8 \le \frac{f_e}{f_{an}} \le 1.2 \;\Rightarrow\; \text{resonance possible}",
         ],
     },
     "mechanical/V-8504": {
@@ -1990,6 +2071,27 @@ VESSELS = {
             r"Re_{max} = \frac{\rho\,V_{max}\,d_o}{\mu},\qquad V_{max} = V\,\frac{S_T}{S_T - d_o}",
         ],
     },
+    "mechanical/V-9207": {
+        "group": "exchanger-thermal",
+        "slug": "v-9207-bell-delaware-corrections",
+        "guidance": (
+            "Use this to turn an ideal tube bank coefficient into the real shell-side coefficient of a "
+            "baffled exchanger: it gives the five Bell-Delaware factors and shows which one (leakage, bypass, "
+            "baffle cut, end spacing or laminar flow) costs the most."
+        ),
+        "formulas_latex": [
+            r"J_c = 0.55 + 0.72\,F_c",
+            r"J_l = 0.44\,(1 - r_s) + \left[1 - 0.44\,(1 - r_s)\right]e^{-2.2\,r_{lm}},\qquad r_{lm} = "
+            r"\frac{S_{sb} + S_{tb}}{S_m},\quad r_s = \frac{S_{sb}}{S_{sb} + S_{tb}}",
+            r"J_b = \exp\left\{-C\,F_{sbp}\left[1 - "
+            r"\left(\frac{2N_{ss}}{N_c}\right)^{1/3}\right]\right\},\qquad C = 1.25\ (1.35 \text{ for } Re < "
+            r"100)",
+            r"J_s = \frac{(N_b - 1) + (L_{bi}/L_{bc})^{1-n} + (L_{bo}/L_{bc})^{1-n}}{(N_b - 1) + L_{bi}/L_{bc}"
+            r" + L_{bo}/L_{bc}},\qquad n = 0.6\ (1/3 \text{ for } Re < 100)",
+            r"J_r = \left(\frac{10}{N_{ct}}\right)^{0.18}\ (Re < 20),\qquad J_r = 1\ (Re > 100),\qquad J_r \ge 0.4",
+            r"h_s = h_{id}\,J_c\,J_l\,J_b\,J_s\,J_r",
+        ],
+    },
     "mechanical/V-9211": {
         "group": "exchanger-thermal",
         "slug": "v-9211-nozzle-pressure-drop",
@@ -2222,6 +2324,22 @@ VESSELS = {
             r"A = \frac{Q}{U\,F\,\Delta T_{lm}}",
             r"N_e = \left\lceil A/a_p \right\rceil,\qquad N = N_e + 2,\qquad N_c = \frac{N - 1}{2}",
             r"A_i = (N - 2)\,a_p",
+        ],
+    },
+    "mechanical/V-9505": {
+        "group": "exchanger-thermal",
+        "slug": "v-9505-plate-fin-geometry",
+        "guidance": (
+            "Use this for a brazed plate-fin exchanger layer: from fin pitch, fin height and fin thickness it "
+            "gives the hydraulic diameter and the area per volume, and with a film coefficient the fin "
+            "efficiency and the overall surface efficiency."
+        ),
+        "formulas_latex": [
+            r"d_h = \frac{4\,(p - t)(b - t)}{2\,(p - t) + 2\,(b - t)}",
+            r"\beta = \frac{2\,(p - t) + 2\,(b - t)}{p\,b},\qquad \sigma = \frac{(p - t)(b - t)}{p\,b},\qquad "
+            r"\frac{A_f}{A} = \frac{b - t}{(p - t) + (b - t)}",
+            r"\eta_f = \frac{\tanh(m\,l)}{m\,l},\qquad m = \sqrt{\frac{2h}{k\,t}},\qquad l = \frac{b - t}{2}",
+            r"\eta_o = 1 - \frac{A_f}{A}\,(1 - \eta_f)",
         ],
     },
     "mechanical/V-9601": {

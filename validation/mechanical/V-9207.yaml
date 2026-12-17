@@ -1,0 +1,173 @@
+calculation: mechanical/V-9207
+cases:
+  - id: V-9207-V1
+    title: Turbulent flow, inputs of the ht library documentation examples
+    kind: published
+    source: >-
+      The ht library documents, for its 'HEDH' closed forms, baffle_leakage_Bell(1, 3, 8) = 0.55302,
+      bundle_bypassing_Bell(0.5, 5, 25) = 0.84832 and unequal_baffle_spacing_Bell(16, 0.1, 0.15, 0.15) =
+      0.96401; J_c = 0.55 + 0.72 x 0.82 = 1.1404. Product 1.1404 x 0.55302 x 0.84832 x 0.96401 = 0.5158.
+    inputs:
+      crossflow_tube_fraction: 0.82
+      shell_baffle_leakage_area: {value: 1000, unit: mm**2}
+      tube_baffle_leakage_area: {value: 3000, unit: mm**2}
+      crossflow_area: {value: 8000, unit: mm**2}
+      bypass_area_fraction: 0.5
+      sealing_strip_pairs: 5
+      crossflow_rows: 25
+      baffle_count: 16
+      baffle_spacing: {value: 100, unit: mm}
+      inlet_spacing: {value: 150, unit: mm}
+      outlet_spacing: {value: 150, unit: mm}
+      reynolds_number: 20000
+      ideal_coefficient: {value: 1500, unit: W/(m**2*K)}
+    expect:
+      no_warnings: true
+      results:
+        total_correction: {value: 0.5157535, unit: "1", rel_tol: 1.0e-5}
+        shell_side_coefficient: {value: 773.6302, unit: W/(m**2*K), rel_tol: 1.0e-5}
+        baffle_cut_factor: {value: 1.1404, unit: "1", rel_tol: 1.0e-5}
+        leakage_factor: {value: 0.5530236, unit: "1", rel_tol: 1.0e-5}
+        bypass_factor: {value: 0.8483211, unit: "1", rel_tol: 1.0e-5}
+        spacing_factor: {value: 0.9640088, unit: "1", rel_tol: 1.0e-5}
+        laminar_factor: {value: 1, unit: "1", rel_tol: 1.0e-5}
+        leakage_area_ratio: {value: 0.5, unit: "1", rel_tol: 1.0e-5}
+        shell_leakage_share: {value: 0.25, unit: "1", rel_tol: 1.0e-5}
+  - id: V-9207-V2
+    title: Same bundle in laminar flow at Re = 30
+    kind: published
+    source: >-
+      ht documents laminar_correction_Bell(30, 80) = 0.72680. Below Re = 100 the bypass constant is 1.35 (J_b
+      = exp(-1.35 x 0.5 x (1 - 0.4^(1/3))) = 0.8372) and the spacing exponent 1/3 (J_s = 0.9789). The product
+      falls to 0.376 and a note names leakage as the largest loss.
+    inputs:
+      crossflow_tube_fraction: 0.82
+      shell_baffle_leakage_area: {value: 1000, unit: mm**2}
+      tube_baffle_leakage_area: {value: 3000, unit: mm**2}
+      crossflow_area: {value: 8000, unit: mm**2}
+      bypass_area_fraction: 0.5
+      sealing_strip_pairs: 5
+      crossflow_rows: 25
+      baffle_count: 16
+      baffle_spacing: {value: 100, unit: mm}
+      inlet_spacing: {value: 150, unit: mm}
+      outlet_spacing: {value: 150, unit: mm}
+      reynolds_number: 30
+      total_rows_crossed: 80
+      ideal_coefficient: {value: 1500, unit: W/(m**2*K)}
+    expect:
+      warnings: [low_total_correction]
+      results:
+        total_correction: {value: 0.375675, unit: "1", rel_tol: 1.0e-5}
+        shell_side_coefficient: {value: 563.5125, unit: W/(m**2*K), rel_tol: 1.0e-5}
+        baffle_cut_factor: {value: 1.1404, unit: "1", rel_tol: 1.0e-5}
+        leakage_factor: {value: 0.5530236, unit: "1", rel_tol: 1.0e-5}
+        bypass_factor: {value: 0.8372306, unit: "1", rel_tol: 1.0e-5}
+        spacing_factor: {value: 0.9789301, unit: "1", rel_tol: 1.0e-5}
+        laminar_factor: {value: 0.7267995, unit: "1", rel_tol: 1.0e-5}
+        leakage_area_ratio: {value: 0.5, unit: "1", rel_tol: 1.0e-5}
+        shell_leakage_share: {value: 0.25, unit: "1", rel_tol: 1.0e-5}
+  - id: V-9207-V3
+    title: Well sealed bundle
+    kind: hand_calculation
+    source: >-
+      r_lm = (2000 + 5000)/40000 = 0.175, r_s = 2/7: J_l = 0.3143 + 0.6857 x exp(-0.385) = 0.7809. Two pairs
+      of strips on 12 rows: J_b = exp(-1.25 x 0.2 x (1 - (1/3)^(1/3))) = 0.9262. Equal spacing: J_s = 1. J_c =
+      0.55 + 0.72 x 0.6 = 0.982.
+    inputs:
+      crossflow_tube_fraction: 0.6
+      shell_baffle_leakage_area: {value: 2000, unit: mm**2}
+      tube_baffle_leakage_area: {value: 5000, unit: mm**2}
+      crossflow_area: {value: 40000, unit: mm**2}
+      bypass_area_fraction: 0.2
+      sealing_strip_pairs: 2
+      crossflow_rows: 12
+      baffle_count: 10
+      baffle_spacing: {value: 300, unit: mm}
+      reynolds_number: 5000
+    expect:
+      no_warnings: true
+      results:
+        total_correction: {value: 0.7102368, unit: "1", rel_tol: 1.0e-6}
+        baffle_cut_factor: {value: 0.982, unit: "1", rel_tol: 1.0e-6}
+        leakage_factor: {value: 0.7808804, unit: "1", rel_tol: 1.0e-6}
+        bypass_factor: {value: 0.926205, unit: "1", rel_tol: 1.0e-6}
+        spacing_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        laminar_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        leakage_area_ratio: {value: 0.175, unit: "1", rel_tol: 1.0e-6}
+        shell_leakage_share: {value: 0.2857143, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9207-V4
+    title: Enough sealing strips to stop the bypass
+    kind: hand_calculation
+    source: >-
+      With 6 pairs of strips on 12 rows N_ss/N_c = 0.5 and J_b = 1; the other factors are those of the
+      previous case.
+    inputs:
+      crossflow_tube_fraction: 0.6
+      shell_baffle_leakage_area: {value: 2000, unit: mm**2}
+      tube_baffle_leakage_area: {value: 5000, unit: mm**2}
+      crossflow_area: {value: 40000, unit: mm**2}
+      bypass_area_fraction: 0.2
+      sealing_strip_pairs: 6
+      crossflow_rows: 12
+      baffle_count: 10
+      baffle_spacing: {value: 300, unit: mm}
+      reynolds_number: 5000
+    expect:
+      no_warnings: true
+      results:
+        total_correction: {value: 0.7668246, unit: "1", rel_tol: 1.0e-6}
+        baffle_cut_factor: {value: 0.982, unit: "1", rel_tol: 1.0e-6}
+        leakage_factor: {value: 0.7808804, unit: "1", rel_tol: 1.0e-6}
+        bypass_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        spacing_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        laminar_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        leakage_area_ratio: {value: 0.175, unit: "1", rel_tol: 1.0e-6}
+        shell_leakage_share: {value: 0.2857143, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9207-B1
+    title: No leakage, no bypass, equal spacing
+    kind: boundary
+    source: >-
+      With zero leakage areas and no bypass every factor except the baffle cut one is 1; J = J_c = 0.55 + 0.72
+      x 0.625 = 1.0.
+    inputs:
+      crossflow_tube_fraction: 0.625
+      shell_baffle_leakage_area: {value: 0, unit: mm**2}
+      tube_baffle_leakage_area: {value: 0, unit: mm**2}
+      crossflow_area: {value: 40000, unit: mm**2}
+      bypass_area_fraction: 0.0
+      sealing_strip_pairs: 0
+      crossflow_rows: 12
+      baffle_count: 10
+      baffle_spacing: {value: 300, unit: mm}
+      reynolds_number: 5000
+    expect:
+      no_warnings: true
+      results:
+        total_correction: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        baffle_cut_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        leakage_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        bypass_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        spacing_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        laminar_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        leakage_area_ratio: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        shell_leakage_share: {value: 0, unit: "1", abs_tol: 1.0e-9}
+  - id: V-9207-R1
+    title: Laminar flow without the total rows crossed
+    kind: reject
+    source: >-
+      Below Re = 100 the laminar factor needs the rows crossed.
+    inputs:
+      crossflow_tube_fraction: 0.82
+      shell_baffle_leakage_area: {value: 1000, unit: mm**2}
+      tube_baffle_leakage_area: {value: 3000, unit: mm**2}
+      crossflow_area: {value: 8000, unit: mm**2}
+      bypass_area_fraction: 0.5
+      sealing_strip_pairs: 5
+      crossflow_rows: 25
+      baffle_count: 16
+      baffle_spacing: {value: 100, unit: mm}
+      inlet_spacing: {value: 150, unit: mm}
+      outlet_spacing: {value: 150, unit: mm}
+      reynolds_number: 30
+    expect_error: missing_input

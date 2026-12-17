@@ -1,0 +1,100 @@
+calculation: mechanical/V-9505
+cases:
+  - id: V-9505-V1
+    title: Plain fin, 6.35 mm high, 11.1 fins per inch, 0.152 mm, aluminium, h = 100
+    kind: cross_check
+    source: >-
+      Passage 2.136 x 6.198 mm: area 13.239 mm2, perimeter 16.668 mm, d_h = 3.177 mm; beta = 16.668/(2.288 x
+      6.35) = 1147 m2/m3; fin share 6.198/8.334 = 0.7437. Kays and London catalogue this surface (11.1) with
+      3.08 mm, 1204 m2/m3 and 0.756 (as remembered), a few percent off because real fins have rounded corners.
+      m = sqrt(2 x 100/(180 x 0.000152)) = 85.50 1/m, m.l = 85.50 x 0.003099 = 0.2650, eta_f = 0.9772, eta_o =
+      1 - 0.7437 x 0.0228 = 0.9831.
+    inputs:
+      fin_pitch: {value: 2.288, unit: mm}
+      plate_spacing: {value: 6.35, unit: mm}
+      fin_thickness: {value: 0.152, unit: mm}
+      fin_conductivity: {value: 180, unit: W/(m*K)}
+      heat_transfer_coefficient: {value: 100, unit: W/(m**2*K)}
+    expect:
+      no_warnings: true
+      results:
+        hydraulic_diameter: {value: 3.177089, unit: mm, rel_tol: 1.0e-6}
+        area_density: {value: 1147.239, unit: 1/m, rel_tol: 1.0e-6}
+        surface_efficiency: {value: 0.9830718, unit: "1", rel_tol: 1.0e-6}
+        fin_efficiency: {value: 0.9772379, unit: "1", rel_tol: 1.0e-6}
+        free_flow_ratio: {value: 0.9112196, unit: "1", rel_tol: 1.0e-6}
+        fin_area_fraction: {value: 0.7437005, unit: "1", rel_tol: 1.0e-6}
+        fins_per_metre: {value: 437.0629, unit: 1/m, rel_tol: 1.0e-6}
+        fin_parameter: {value: 0.2649589, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9505-V2
+    title: Tall fin with a high liquid-side coefficient
+    kind: hand_calculation
+    source: >-
+      m = sqrt(2 x 2000/(180 x 0.0003)) = 272.2 1/m; l = 4.6 mm; m.l = 1.2520; eta_f = tanh/1.2520 = 0.6780.
+      Fin share 9.2/(1.4 + 9.2) = 0.8679; eta_o = 0.7205.
+    inputs:
+      fin_pitch: {value: 1.7, unit: mm}
+      plate_spacing: {value: 9.5, unit: mm}
+      fin_thickness: {value: 0.3, unit: mm}
+      fin_conductivity: {value: 180, unit: W/(m*K)}
+      heat_transfer_coefficient: {value: 2000, unit: W/(m**2*K)}
+    expect:
+      no_warnings: true
+      results:
+        hydraulic_diameter: {value: 2.430189, unit: mm, rel_tol: 1.0e-6}
+        area_density: {value: 1312.693, unit: 1/m, rel_tol: 1.0e-6}
+        surface_efficiency: {value: 0.7205303, unit: "1", rel_tol: 1.0e-6}
+        fin_efficiency: {value: 0.6780023, unit: "1", rel_tol: 1.0e-6}
+        free_flow_ratio: {value: 0.7975232, unit: "1", rel_tol: 1.0e-6}
+        fin_area_fraction: {value: 0.8679245, unit: "1", rel_tol: 1.0e-6}
+        fins_per_metre: {value: 588.2353, unit: 1/m, rel_tol: 1.0e-6}
+        fin_parameter: {value: 1.251961, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9505-V3
+    title: Geometry only
+    kind: hand_calculation
+    source: >-
+      Without a coefficient only the geometry is returned: passage 2.8 x 4.8 mm, d_h = 4 x 13.44/15.2 = 3.537
+      mm, beta = 15.2/(3 x 5) x 1000 = 1013 m2/m3, sigma = 13.44/15 = 0.896.
+    inputs:
+      fin_pitch: {value: 3, unit: mm}
+      plate_spacing: {value: 5, unit: mm}
+      fin_thickness: {value: 0.2, unit: mm}
+      fin_conductivity: {value: 180, unit: W/(m*K)}
+    expect:
+      no_warnings: true
+      results:
+        hydraulic_diameter: {value: 3.536842, unit: mm, rel_tol: 1.0e-6}
+        area_density: {value: 1013.333, unit: 1/m, rel_tol: 1.0e-6}
+        free_flow_ratio: {value: 0.896, unit: "1", rel_tol: 1.0e-6}
+        fin_area_fraction: {value: 0.6315789, unit: "1", rel_tol: 1.0e-6}
+        fins_per_metre: {value: 333.3333, unit: 1/m, rel_tol: 1.0e-6}
+  - id: V-9505-B1
+    title: Square passage
+    kind: boundary
+    source: >-
+      With p - t = b - t = 2 mm the hydraulic diameter equals the side, 2 mm, and the fin carries half the
+      area.
+    inputs:
+      fin_pitch: {value: 2.2, unit: mm}
+      plate_spacing: {value: 2.2, unit: mm}
+      fin_thickness: {value: 0.2, unit: mm}
+      fin_conductivity: {value: 180, unit: W/(m*K)}
+    expect:
+      no_warnings: true
+      results:
+        hydraulic_diameter: {value: 2, unit: mm, rel_tol: 1.0e-6}
+        area_density: {value: 1652.893, unit: 1/m, rel_tol: 1.0e-6}
+        free_flow_ratio: {value: 0.8264463, unit: "1", rel_tol: 1.0e-6}
+        fin_area_fraction: {value: 0.5, unit: "1", rel_tol: 1.0e-6}
+        fins_per_metre: {value: 454.5455, unit: 1/m, rel_tol: 1.0e-6}
+  - id: V-9505-R1
+    title: Fin thicker than the pitch
+    kind: reject
+    source: >-
+      A 3 mm fin leaves no passage in a 2 mm pitch.
+    inputs:
+      fin_pitch: {value: 2, unit: mm}
+      plate_spacing: {value: 6, unit: mm}
+      fin_thickness: {value: 3, unit: mm}
+      fin_conductivity: {value: 180, unit: W/(m*K)}
+    expect_error: out_of_scope

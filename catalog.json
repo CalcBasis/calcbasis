@@ -144,7 +144,7 @@
     }
   },
   "counts": {
-    "available": 459,
+    "available": 464,
     "hosted": 46,
     "planned": 0
   },
@@ -4875,7 +4875,7 @@
             "reason": "One friction surface, the lower resistance.",
             "unit": "1"
           },
-          "symbol_latex": "n_{f}"
+          "symbol_latex": "n_f"
         },
         {
           "name": "hole_factor",
@@ -8283,7 +8283,7 @@
             "reason": "One friction plane, the lower capacity.",
             "unit": "1"
           },
-          "symbol_latex": "n_{f}"
+          "symbol_latex": "n_f"
         },
         {
           "name": "bolts",
@@ -10677,7 +10677,7 @@
             "reason": "A single fastener: the full variation, as required for separation-critical joints.",
             "unit": "1"
           },
-          "symbol_latex": "n_{f}"
+          "symbol_latex": "n_f"
         },
         {
           "name": "running_torque_min",
@@ -30969,7 +30969,7 @@
             "hard_min_exclusive": false,
             "unit": "mm"
           },
-          "symbol_latex": "c_{0}"
+          "symbol_latex": "c_0"
         },
         {
           "name": "negative_tolerance",
@@ -47649,7 +47649,7 @@
           "description": "Specific speed with rpm, US gal/min and ft.",
           "unit": "1",
           "symbol": "N_s",
-          "symbol_latex": "N_{s}"
+          "symbol_latex": "N_s"
         },
         {
           "name": "specific_speed_metric",
@@ -47670,7 +47670,7 @@
           "description": "Suction specific speed with rpm, US gal/min and ft.",
           "unit": "1",
           "symbol": "N_ss",
-          "symbol_latex": "N_{\\mathrm{ss}}"
+          "symbol_latex": "N_{ss}"
         },
         {
           "name": "suction_specific_speed_metric",
@@ -62619,7 +62619,7 @@
             "hard_min_exclusive": true,
             "unit": "Hz"
           },
-          "symbol_latex": "f_{e}"
+          "symbol_latex": "f_e"
         }
       ],
       "outputs": [
@@ -71623,7 +71623,7 @@
             "reason": "No flanges unless given.",
             "unit": "1"
           },
-          "symbol_latex": "n_{f}"
+          "symbol_latex": "n_f"
         },
         {
           "name": "flange_equivalent_length",
@@ -87174,7 +87174,7 @@
       "group": "vessel-external-pressure",
       "slug": "v-3014-vacuum-design-condition",
       "guidance": "Use this to decide what external pressure a vessel must be designed for: it gives the lowest pressure inside after steam condenses in the closed vessel, or after liquid is drained with the vent shut, and the difference to atmospheric pressure.",
-      "updated": "2026-12-17T11:28:54+00:00",
+      "updated": "2026-12-17T11:34:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -89490,6 +89490,241 @@
         }
       ],
       "featured_case": "V-6107-V1"
+    },
+    {
+      "id": "mechanical/V-6108",
+      "name": "Conical skirt stresses under weight and overturning moment",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Meridional compressive and tensile stress at a section of a flared (conical) skirt, the thickness needed for an allowable compressive stress, and the horizontal thrust and ring force the junction has to take because the load path is inclined.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "weight",
+          "description": "Weight carried at the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "moment",
+          "description": "Overturning moment at the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "mean_diameter",
+          "description": "Mean diameter of the cone at the section (top or bottom of the skirt).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "thickness",
+          "description": "Skirt thickness at the section, less corrosion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "half_apex_angle",
+          "description": "Angle between the skirt and the vessel axis (0 for a cylindrical skirt).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "soft_max": 15.0,
+            "unit": "deg",
+            "reason": "flared skirts are usually kept to about 15° or less; steeper cones need a check of the junction as a cone-cylinder transition."
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "allowable_compressive_stress",
+          "description": "Allowable compressive (buckling) stress of the skirt (optional). A code value; no default.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_c,allow",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{c,allow}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "compressive_stress",
+          "description": "Largest meridional compressive stress (leeward side).",
+          "unit": "MPa",
+          "symbol": "σ_c",
+          "symbol_latex": "\\sigma_c"
+        },
+        {
+          "name": "tensile_stress",
+          "description": "Meridional stress on the windward side, tension positive.",
+          "unit": "MPa",
+          "symbol": "σ_t",
+          "symbol_latex": "\\sigma_t"
+        },
+        {
+          "name": "required_thickness",
+          "description": "Thickness for the allowable compressive stress.",
+          "unit": "mm",
+          "symbol": "t_r",
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "utilisation",
+          "description": "Compressive stress over the allowable.",
+          "unit": "1",
+          "symbol": "σ_c/σ_c,allow",
+          "symbol_latex": "\\sigma_c/\\sigma_{c,allow}"
+        },
+        {
+          "name": "radial_thrust",
+          "description": "Horizontal force per length of circumference at the junction.",
+          "unit": "N/mm",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "ring_force",
+          "description": "Hoop force a ring at the junction would carry, H·D/2.",
+          "unit": "kN",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "meridional_force",
+          "description": "Largest meridional force per length.",
+          "unit": "N/mm",
+          "symbol": "N_s",
+          "symbol_latex": "N_s"
+        },
+        {
+          "name": "cone_factor",
+          "description": "1/cos α.",
+          "unit": "1",
+          "symbol": "1/cos α",
+          "symbol_latex": "1/\\cos\\alpha"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "N_s = [W/(π·D) + 4·M/(π·D²)]/cos α",
+          "latex": "N_s = \\frac{1}{\\cos\\alpha}\\left[\\frac{W}{\\pi D} + \\frac{4M}{\\pi D^2}\\right]"
+        },
+        {
+          "text": "σ_c = N_s/t, σ_t = [4·M/(π·D²) − W/(π·D)]/(t·cos α)",
+          "latex": "\\sigma_c = \\frac{N_s}{t},\\qquad \\sigma_t = \\frac{1}{t\\cos\\alpha}\\left[\\frac{4M}{\\pi D^2} - \\frac{W}{\\pi D}\\right]"
+        },
+        {
+          "text": "t_r = N_s/σ_c,allow",
+          "latex": "t_r = \\frac{N_s}{\\sigma_{c,allow}}"
+        },
+        {
+          "text": "H = [W/(π·D) + 4·M/(π·D²)]·tan α, Q = H·D/2",
+          "latex": "H = \\left[\\frac{W}{\\pi D} + \\frac{4M}{\\pi D^2}\\right]\\tan\\alpha,\\qquad Q = \\frac{H\\,D}{2}"
+        }
+      ],
+      "assumptions": [
+        "Thin shell; membrane forces only, no local bending at the junctions.",
+        "The ring force is compressive at the wide end and tensile at the narrow end for a load pushing down."
+      ],
+      "limitations": [
+        "Run it at the top and at the bottom of the skirt; the smaller diameter usually governs.",
+        "Buckling of the cone, the skirt-to-vessel weld and the base ring are separate checks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Membrane forces in a conical shell under axial load and bending moment (shell statics), as applied to flared skirts in the vessel design texts (Bednar; Moss) and in NB/T 47041",
+          "license_status": "public_domain_theory",
+          "note": "At a section of mean diameter D the vertical load per length of circumference is W/(π·D) ± 4·M/(π·D²), as for a cylindrical skirt (V-6101). In a cone of half apex angle α the meridional force has to carry it along the slope, so force and stress are larger by 1/cos α; the horizontal component, the vertical force times tan α, has to be taken by hoop action or a ring at each end of the cone. This is elementary statics, restated from first principles. The texts and NB/T 47041 were not read; the limit of about 15° usually quoted for flared skirts is from memory. Allowable stresses are code values and inputs."
+        }
+      ],
+      "related": [
+        "mechanical/V-6101",
+        "mechanical/V-6104",
+        "mechanical/V-6107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-6108.yaml"
+      },
+      "name_zh": "锥形裙座的应力与水平推力",
+      "keywords": [
+        "conical skirt",
+        "flared skirt",
+        "skirt support",
+        "overturning moment",
+        "radial thrust",
+        "锥形裙座",
+        "裙座",
+        "倾覆力矩",
+        "水平推力"
+      ],
+      "group": "vessel-supports",
+      "slug": "v-6108-conical-skirt-stress",
+      "guidance": "Use this for a flared skirt under a column: it gives the compressive and tensile stress at a section of the cone, the thickness for your allowable buckling stress, and the horizontal thrust that the junction with the vessel or the base ring must carry.",
+      "updated": "2026-12-17T11:37:15+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-6108-V1"
     },
     {
       "id": "mechanical/V-6201",
@@ -94084,6 +94319,316 @@
       "featured_case": "V-8314-V1"
     },
     {
+      "id": "mechanical/V-8316",
+      "name": "Mean metal temperatures of shell and tubes",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mean metal temperature of the tubes and of the shell of a shell-and-tube exchanger from the terminal temperatures, the mean temperature difference and the film, fouling and wall resistances: the temperatures needed for the differential expansion of a fixed tubesheet unit.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shell_inlet_temperature",
+          "description": "Shell-side inlet temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_s1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{s1}"
+        },
+        {
+          "name": "shell_outlet_temperature",
+          "description": "Shell-side outlet temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_s2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{s2}"
+        },
+        {
+          "name": "tube_inlet_temperature",
+          "description": "Tube-side inlet temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_t1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{t1}"
+        },
+        {
+          "name": "tube_outlet_temperature",
+          "description": "Tube-side outlet temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_t2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{t2}"
+        },
+        {
+          "name": "mean_temperature_difference",
+          "description": "Corrected mean temperature difference F·LMTD between the streams (V-9002, V-9003).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ΔT_m",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta T_m"
+        },
+        {
+          "name": "outside_coefficient",
+          "description": "Shell-side film coefficient.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_o",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h_o"
+        },
+        {
+          "name": "inside_coefficient",
+          "description": "Tube-side film coefficient, on the inside surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_i",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h_{i}"
+        },
+        {
+          "name": "outside_fouling_resistance",
+          "description": "Shell-side fouling resistance (0 for a clean start-up case).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_fo",
+          "unit": "m**2*K/W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**2*K/W"
+          },
+          "symbol_latex": "R_{fo}"
+        },
+        {
+          "name": "inside_fouling_resistance",
+          "description": "Tube-side fouling resistance, on the inside surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_fi",
+          "unit": "m**2*K/W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**2*K/W"
+          },
+          "symbol_latex": "R_{fi}"
+        },
+        {
+          "name": "wall_resistance",
+          "description": "Tube wall resistance referred to the outside surface (V-9008).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_w",
+          "unit": "m**2*K/W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**2*K/W"
+          },
+          "symbol_latex": "R_{w}"
+        },
+        {
+          "name": "tube_od",
+          "description": "Tube outside diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "tube_id",
+          "description": "Tube inside diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{i}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tube_metal_temperature",
+          "description": "Mean mid-wall temperature of the tubes.",
+          "unit": "degC",
+          "symbol": "T_tm",
+          "symbol_latex": "T_{tm}"
+        },
+        {
+          "name": "shell_metal_temperature",
+          "description": "Mean metal temperature of an insulated shell.",
+          "unit": "degC",
+          "symbol": "T_sm",
+          "symbol_latex": "T_{sm}"
+        },
+        {
+          "name": "metal_temperature_difference",
+          "description": "Shell metal minus tube metal temperature.",
+          "unit": "delta_degC",
+          "symbol": "ΔT_st",
+          "symbol_latex": "\\Delta T_{st}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "shell_fluid_mean_temperature",
+          "description": "Mean shell-side fluid temperature.",
+          "unit": "degC",
+          "symbol": "T_s",
+          "symbol_latex": "T_{s}"
+        },
+        {
+          "name": "tube_fluid_mean_temperature",
+          "description": "Mean tube-side fluid temperature.",
+          "unit": "degC",
+          "symbol": "T_t",
+          "symbol_latex": "T_t"
+        },
+        {
+          "name": "tube_side_resistance_share",
+          "description": "Share of the resistance between the tube fluid and mid-wall.",
+          "unit": "1",
+          "symbol": "x_t",
+          "symbol_latex": "x_t"
+        },
+        {
+          "name": "overall_coefficient",
+          "description": "Overall coefficient on the outside surface.",
+          "unit": "W/(m**2*K)",
+          "symbol": "U",
+          "symbol_latex": "U"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "mean fluid temperatures: arithmetic mean of the stream with the smaller change; the other ΔT_m away",
+          "latex": "\\text{smaller-range stream at its arithmetic mean; the other } \\Delta T_m \\text{ away}"
+        },
+        {
+          "text": "x_t = [(d_o/d_i)·(1/h_i + R_fi) + R_w/2]/[(d_o/d_i)·(1/h_i + R_fi) + R_w + R_fo + 1/h_o]",
+          "latex": "x_t = \\frac{\\frac{d_o}{d_i}\\left(\\frac{1}{h_i} + R_{fi}\\right) + \\frac{R_w}{2}}{\\frac{d_o}{d_i}\\left(\\frac{1}{h_i} + R_{fi}\\right) + R_w + R_{fo} + \\frac{1}{h_o}}"
+        },
+        {
+          "text": "T_tm = T_t + x_t·(T_s − T_t), T_sm = T_s",
+          "latex": "T_{tm} = T_t + x_t\\,(T_s - T_t),\\qquad T_{sm} = T_s"
+        }
+      ],
+      "assumptions": [
+        "Shell insulated or losing no significant heat, so its metal follows the shell-side fluid.",
+        "Coefficients constant along the exchanger."
+      ],
+      "limitations": [
+        "Start-up, shut-down, loss of one stream and steam-out give other metal temperatures and often govern the tubesheet design; run each case with its own temperatures and coefficients.",
+        "An uninsulated shell in cold weather runs cooler than the fluid."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Mean metal temperatures from the series of thermal resistances (heat transfer theory), the approach of the TEMA Standards, section 7, T-4",
+          "license_status": "public_domain_theory",
+          "note": "With no heat loss an insulated shell runs at the mean temperature of the shell-side fluid. The tube wall lies between the two fluids in proportion to the resistances: its mid-wall temperature is the tube-side temperature plus the share (inside film + inside fouling + half the wall) of the total resistance times the difference, all resistances referred to the outside surface. For the mean fluid temperatures along the exchanger, the stream with the smaller temperature change is taken at its arithmetic mean and the other is placed the mean temperature difference away from it, so the two are consistent with the heat transferred. This is the series-resistance result restated from first principles; TEMA T-4 was not read and may differ in detail. The result feeds the differential expansion check (V-8008)."
+        }
+      ],
+      "related": [
+        "mechanical/V-8008",
+        "mechanical/V-9012",
+        "mechanical/V-9008"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-8316.yaml"
+      },
+      "name_zh": "壳体与换热管的平均金属温度",
+      "keywords": [
+        "mean metal temperature",
+        "tube wall temperature",
+        "shell metal temperature",
+        "fixed tubesheet",
+        "differential expansion",
+        "平均金属温度",
+        "管壁温度",
+        "壳体壁温",
+        "固定管板",
+        "热膨胀差"
+      ],
+      "group": "exchanger-mechanical",
+      "slug": "v-8316-mean-metal-temperatures",
+      "guidance": "Use this before the tubesheet or expansion joint design of a fixed tubesheet exchanger: it gives the mean metal temperature of the tubes and of the shell from the stream temperatures and the film and fouling resistances.",
+      "updated": "2026-12-17T11:37:15+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-8316-V1"
+    },
+    {
       "id": "mechanical/V-8319",
       "name": "Shell-and-tube exchanger mass estimate",
       "version": "1.0.0",
@@ -94575,7 +95120,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8320-bundle-pulling-force",
       "guidance": "Use this for an exchanger with a removable bundle: it gives the force to design the pulling eyes and the extractor for, as the larger of sliding friction and the multiple of the bundle weight your specification asks for, and the bearing pressure under the skid bars.",
-      "updated": "2026-12-17T11:28:54+00:00",
+      "updated": "2026-12-17T11:34:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -94874,6 +95419,278 @@
         }
       ],
       "featured_case": "V-8401-V1"
+    },
+    {
+      "id": "mechanical/V-8407",
+      "name": "Acoustic resonance frequencies of a tube bundle in gas",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "First three acoustic natural frequencies of the gas across the shell of a tubular exchanger, with the speed of sound reduced for the tubes, and a check whether a vortex shedding or buffeting frequency falls within 20 % of one of them.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shell_diameter",
+          "description": "Width of the gas space across the flow and the tube axis (the shell inside diameter, or the width between de-tuning baffles).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "tube_od",
+          "description": "Tube outside diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "tube_pitch",
+          "description": "Tube centre distance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "layout",
+          "description": "Tube layout (rotated layouts have the same solidity).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "triangular",
+            "square"
+          ]
+        },
+        {
+          "name": "speed_of_sound",
+          "description": "Speed of sound in the shell-side gas (optional, instead of the three gas properties).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "specific_heat_ratio",
+          "description": "Ratio of specific heats of the gas (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.7,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "pressure",
+          "description": "Absolute shell-side pressure (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "density",
+          "description": "Gas density at that pressure (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "excitation_frequency",
+          "description": "Vortex shedding or turbulent buffeting frequency to compare (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_e",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "f_e"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "acoustic_frequency_1",
+          "description": "First acoustic frequency across the shell.",
+          "unit": "Hz",
+          "symbol": "f_a1",
+          "symbol_latex": "f_{a1}"
+        },
+        {
+          "name": "acoustic_frequency_2",
+          "description": "Second acoustic frequency.",
+          "unit": "Hz",
+          "symbol": "f_a2",
+          "symbol_latex": "f_{a2}"
+        },
+        {
+          "name": "acoustic_frequency_3",
+          "description": "Third acoustic frequency.",
+          "unit": "Hz",
+          "symbol": "f_a3",
+          "symbol_latex": "f_{a3}"
+        },
+        {
+          "name": "frequency_ratio",
+          "description": "Excitation frequency over the nearest acoustic frequency.",
+          "unit": "1",
+          "symbol": "f_e/f_a",
+          "symbol_latex": "f_e/f_a"
+        },
+        {
+          "name": "effective_speed_of_sound",
+          "description": "Speed of sound reduced for the tubes.",
+          "unit": "m/s",
+          "symbol": "c_e",
+          "symbol_latex": "c_e"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "nearest_mode",
+          "description": "Acoustic mode nearest the excitation frequency.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "speed_of_sound_used",
+          "description": "Speed of sound in the gas alone.",
+          "unit": "m/s",
+          "symbol": "c_0",
+          "symbol_latex": "c_0"
+        },
+        {
+          "name": "solidity",
+          "description": "Fraction of the volume taken by tubes.",
+          "unit": "1",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "c = √(γ·P/ρ)",
+          "latex": "c = \\sqrt{\\frac{\\gamma P}{\\rho}}"
+        },
+        {
+          "text": "σ = 0.9069·(d/p)² (triangular), 0.7854·(d/p)² (square); c_e = c/√(1 + σ)",
+          "latex": "\\sigma = 0.9069\\left(\\frac{d}{p}\\right)^2 \\text{ or } 0.7854\\left(\\frac{d}{p}\\right)^2,\\qquad c_e = \\frac{c}{\\sqrt{1 + \\sigma}}"
+        },
+        {
+          "text": "f_an = n·c_e/(2·w), n = 1, 2, 3",
+          "latex": "f_{an} = \\frac{n\\,c_e}{2w},\\qquad n = 1, 2, 3"
+        },
+        {
+          "text": "resonance possible when 0.8 ≤ f_e/f_an ≤ 1.2",
+          "latex": "0.8 \\le \\frac{f_e}{f_{an}} \\le 1.2 \\;\\Rightarrow\\; \\text{resonance possible}"
+        }
+      ],
+      "assumptions": [
+        "Gas on the shell side; standing waves across the full width given."
+      ],
+      "limitations": [
+        "Liquids do not show this resonance in practice.",
+        "The check is on frequency only; whether the sound is actually excited also depends on the flow velocity and the bundle geometry."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Acoustic resonance of gas in tube bundles: standing waves across the shell (R. D. Blevins, Flow-Induced Vibration; TEMA Standards, section 6, V-12.3)",
+          "license_status": "method_cited",
+          "note": "Standing waves across the flow and the tube axis have the frequencies f_n = n·c_e/(2·w), with w the width of the chamber (the shell diameter). The tubes slow the waves: Parker's correction, as given by Blevins, is c_e = c/√(1 + σ) with σ the fraction of the volume taken by tubes, 0.9069·(d/p)² for triangular and 0.7854·(d/p)² for square pitch (geometry). The speed of sound in a gas is √(γ·p/ρ). Resonance is to be expected when a vortex shedding or turbulent buffeting frequency lies within about 20 % of an acoustic frequency. All of this is restated from memory; neither book nor TEMA was read, and TEMA's additional amplitude conditions are not included."
+        }
+      ],
+      "related": [
+        "mechanical/V-8401",
+        "mechanical/V-6306",
+        "mechanical/V-9203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-8407.yaml"
+      },
+      "name_zh": "声共振（声学固有频率与判据）",
+      "keywords": [
+        "acoustic resonance",
+        "acoustic natural frequency",
+        "standing wave",
+        "flow-induced vibration",
+        "speed of sound",
+        "de-tuning baffle",
+        "声共振",
+        "声学固有频率",
+        "驻波",
+        "流致振动",
+        "声速"
+      ],
+      "group": "exchanger-mechanical",
+      "slug": "v-8407-acoustic-resonance-frequency",
+      "guidance": "Use this for an exchanger or air heater with gas on the shell side: it gives the acoustic frequencies of the gas across the shell and tells you whether a vortex shedding frequency is close enough to one of them to cause loud resonance.",
+      "updated": "2026-12-17T11:37:15+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-8407-V1"
     },
     {
       "id": "mechanical/V-8504",
@@ -96984,7 +97801,7 @@
             "unit": "m**2*K/W",
             "reason": "design fouling resistances are mostly between 0.0001 and 0.001 m²·K/W; check the unit."
           },
-          "symbol_latex": "R_{\\mathrm{fo}}"
+          "symbol_latex": "R_{fo}"
         },
         {
           "name": "inside_fouling_resistance",
@@ -97000,7 +97817,7 @@
             "unit": "m**2*K/W",
             "reason": "design fouling resistances are mostly between 0.0001 and 0.001 m²·K/W; check the unit."
           },
-          "symbol_latex": "R_{\\mathrm{fi}}"
+          "symbol_latex": "R_{fi}"
         }
       ],
       "outputs": [
@@ -97495,7 +98312,7 @@
             "unit": "m**2*K/W",
             "reason": "design fouling resistances are mostly between 0.0001 and 0.001 m²·K/W; check the unit."
           },
-          "symbol_latex": "R_{\\mathrm{fo}}"
+          "symbol_latex": "R_{fo}"
         },
         {
           "name": "inside_fouling_resistance",
@@ -97511,7 +98328,7 @@
             "unit": "m**2*K/W",
             "reason": "design fouling resistances are mostly between 0.0001 and 0.001 m²·K/W; check the unit."
           },
-          "symbol_latex": "R_{\\mathrm{fi}}"
+          "symbol_latex": "R_{fi}"
         }
       ],
       "outputs": [
@@ -98343,7 +99160,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9015-property-reference-temperature",
       "guidance": "Use this before looking up fluid properties for a heat transfer calculation: it gives the mean, film and caloric temperatures of a stream and the factors that correct the film coefficient and the friction factor for the different viscosity at the wall.",
-      "updated": "2026-12-17T11:28:54+00:00",
+      "updated": "2026-12-17T11:34:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -99135,7 +99952,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9018-lumped-transient-conduction",
       "guidance": "Use this to estimate how fast a wall, a flange or another metal part follows a change of fluid temperature: it gives the temperature after a time or the time to reach a temperature, and the Biot number that says whether treating the part as uniform is justified.",
-      "updated": "2026-12-17T11:28:54+00:00",
+      "updated": "2026-12-17T11:34:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -101285,6 +102102,377 @@
         }
       ],
       "featured_case": "V-9204-V1"
+    },
+    {
+      "id": "mechanical/V-9207",
+      "name": "Bell-Delaware correction factors for the shell-side coefficient",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "The five Bell-Delaware factors that reduce the ideal tube bank coefficient to the real shell-side coefficient of a segmentally baffled exchanger: baffle cut, baffle leakage, bundle bypass, unequal end spacing and laminar flow, with their product.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "crossflow_tube_fraction",
+          "description": "Fraction of the tubes between the baffle tips (in pure crossflow).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "F_c"
+        },
+        {
+          "name": "shell_baffle_leakage_area",
+          "description": "Leakage area between the shell and one baffle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_sb",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "S_{sb}"
+        },
+        {
+          "name": "tube_baffle_leakage_area",
+          "description": "Leakage area between the tubes and one baffle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_tb",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "S_{tb}"
+        },
+        {
+          "name": "crossflow_area",
+          "description": "Crossflow area at the shell centre line in one baffle space.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_m",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "S_{m}"
+        },
+        {
+          "name": "bypass_area_fraction",
+          "description": "Bundle-to-shell (and pass lane) bypass area over the crossflow area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_sbp",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "F_{sbp}"
+        },
+        {
+          "name": "sealing_strip_pairs",
+          "description": "Pairs of sealing strips in one baffle space (0 if none).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_ss",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_{ss}"
+        },
+        {
+          "name": "crossflow_rows",
+          "description": "Tube rows crossed between the baffle tips.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500.0,
+            "unit": "1"
+          },
+          "symbol_latex": "N_c"
+        },
+        {
+          "name": "baffle_count",
+          "description": "Number of baffles.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_{b}"
+        },
+        {
+          "name": "baffle_spacing",
+          "description": "Central baffle spacing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_bc",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{bc}"
+        },
+        {
+          "name": "inlet_spacing",
+          "description": "Inlet baffle spacing (optional, default the central spacing).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_bi",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{bi}"
+        },
+        {
+          "name": "outlet_spacing",
+          "description": "Outlet baffle spacing (optional, default the central spacing).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_bo",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{bo}"
+        },
+        {
+          "name": "reynolds_number",
+          "description": "Shell-side Reynolds number on the tube outside diameter and the crossflow area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Re",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10000000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{Re}"
+        },
+        {
+          "name": "total_rows_crossed",
+          "description": "Tube rows crossed in the whole exchanger; needed only at a Reynolds number of 100 or less.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_ct",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "N_{ct}"
+        },
+        {
+          "name": "ideal_coefficient",
+          "description": "Ideal tube bank coefficient (optional), for example from V-9203.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_id",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h_{id}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "total_correction",
+          "description": "Product of the five factors.",
+          "unit": "1",
+          "symbol": "J",
+          "symbol_latex": "J"
+        },
+        {
+          "name": "shell_side_coefficient",
+          "description": "Ideal coefficient times the product.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h_s",
+          "symbol_latex": "h_s"
+        },
+        {
+          "name": "baffle_cut_factor",
+          "description": "Baffle cut (window) factor.",
+          "unit": "1",
+          "symbol": "J_c",
+          "symbol_latex": "J_{c}"
+        },
+        {
+          "name": "leakage_factor",
+          "description": "Baffle leakage factor.",
+          "unit": "1",
+          "symbol": "J_l",
+          "symbol_latex": "J_{l}"
+        },
+        {
+          "name": "bypass_factor",
+          "description": "Bundle bypass factor.",
+          "unit": "1",
+          "symbol": "J_b",
+          "symbol_latex": "J_{b}"
+        },
+        {
+          "name": "spacing_factor",
+          "description": "Unequal end spacing factor.",
+          "unit": "1",
+          "symbol": "J_s",
+          "symbol_latex": "J_{s}"
+        },
+        {
+          "name": "laminar_factor",
+          "description": "Laminar flow factor.",
+          "unit": "1",
+          "symbol": "J_r",
+          "symbol_latex": "J_{r}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "leakage_area_ratio",
+          "description": "Both leakage areas over the crossflow area.",
+          "unit": "1",
+          "symbol": "r_lm",
+          "symbol_latex": "r_{lm}"
+        },
+        {
+          "name": "shell_leakage_share",
+          "description": "Shell-to-baffle share of the leakage area.",
+          "unit": "1",
+          "symbol": "r_s",
+          "symbol_latex": "r_{s}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "J_c = 0.55 + 0.72·F_c",
+          "latex": "J_c = 0.55 + 0.72\\,F_c"
+        },
+        {
+          "text": "J_l = 0.44·(1 − r_s) + [1 − 0.44·(1 − r_s)]·exp(−2.2·r_lm), r_lm = (S_sb + S_tb)/S_m, r_s = S_sb/(S_sb + S_tb)",
+          "latex": "J_l = 0.44\\,(1 - r_s) + \\left[1 - 0.44\\,(1 - r_s)\\right]e^{-2.2\\,r_{lm}},\\qquad r_{lm} = \\frac{S_{sb} + S_{tb}}{S_m},\\quad r_s = \\frac{S_{sb}}{S_{sb} + S_{tb}}"
+        },
+        {
+          "text": "J_b = exp(−C·F_sbp·[1 − (2·N_ss/N_c)^(1/3)]), C = 1.25 (1.35 below Re = 100); J_b = 1 for N_ss/N_c ≥ 0.5",
+          "latex": "J_b = \\exp\\left\\{-C\\,F_{sbp}\\left[1 - \\left(\\frac{2N_{ss}}{N_c}\\right)^{1/3}\\right]\\right\\},\\qquad C = 1.25\\ (1.35 \\text{ for } Re < 100)"
+        },
+        {
+          "text": "J_s = [(N_b − 1) + (L_bi/L_bc)^(1−n) + (L_bo/L_bc)^(1−n)]/[(N_b − 1) + L_bi/L_bc + L_bo/L_bc], n = 0.6 (1/3 below Re = 100)",
+          "latex": "J_s = \\frac{(N_b - 1) + (L_{bi}/L_{bc})^{1-n} + (L_{bo}/L_{bc})^{1-n}}{(N_b - 1) + L_{bi}/L_{bc} + L_{bo}/L_{bc}},\\qquad n = 0.6\\ (1/3 \\text{ for } Re < 100)"
+        },
+        {
+          "text": "J_r = (10/N_ct)^0.18 below Re = 20, 1 above Re = 100, linear between; not less than 0.4",
+          "latex": "J_r = \\left(\\frac{10}{N_{ct}}\\right)^{0.18}\\ (Re < 20),\\qquad J_r = 1\\ (Re > 100),\\qquad J_r \\ge 0.4"
+        },
+        {
+          "text": "h_s = h_id·J_c·J_l·J_b·J_s·J_r",
+          "latex": "h_s = h_{id}\\,J_c\\,J_l\\,J_b\\,J_s\\,J_r"
+        }
+      ],
+      "assumptions": [
+        "Single segmental baffles; the areas and fractions come from the bundle layout.",
+        "Flow is treated as laminar below a Reynolds number of 100 for the bypass and spacing exponents."
+      ],
+      "limitations": [
+        "The geometry (areas, tube fraction, rows) is not calculated here.",
+        "Not for double segmental, no-tubes-in-window, rod or helical baffles."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Bell-Delaware method for the shell side of baffled shell-and-tube exchangers (K. J. Bell, University of Delaware Engineering Experiment Station Bulletin 5, 1963; J. Taborek, Heat Exchanger Design Handbook, section 3.3)",
+          "license_status": "method_cited",
+          "note": "The shell-side coefficient is the ideal tube bank coefficient times five factors: J_c for the baffle cut (tubes in the windows), J_l for leakage through the baffle clearances, J_b for flow bypassing the bundle, J_s for wider inlet and outlet baffle spacing and J_r for the adverse temperature gradient in laminar flow. The curve fits used here are the closed forms attributed to Taborek. They were written from memory and then compared with the same forms in the open-source ht library (method 'HEDH' of baffle_correction_Bell, baffle_leakage_Bell and bundle_bypassing_Bell, and unequal_baffle_spacing_Bell, laminar_correction_Bell), with which the unit test agrees. The bulletin and the handbook were not read. The areas and fractions are inputs; V-9205 of this list (shell-side geometry) is not yet available."
+        }
+      ],
+      "related": [
+        "mechanical/V-9203",
+        "mechanical/V-9201",
+        "mechanical/V-9008"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-9207.yaml"
+      },
+      "name_zh": "Bell-Delaware 传热修正系数",
+      "keywords": [
+        "Bell-Delaware",
+        "shell side correction factors",
+        "baffle leakage",
+        "bundle bypass",
+        "sealing strips",
+        "baffle cut",
+        "贝尔-特拉华法",
+        "壳程修正系数",
+        "折流板泄漏",
+        "旁路",
+        "密封条"
+      ],
+      "group": "exchanger-thermal",
+      "slug": "v-9207-bell-delaware-corrections",
+      "guidance": "Use this to turn an ideal tube bank coefficient into the real shell-side coefficient of a baffled exchanger: it gives the five Bell-Delaware factors and shows which one (leakage, bypass, baffle cut, end spacing or laminar flow) costs the most.",
+      "updated": "2026-12-17T11:37:15+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-9207-V3"
     },
     {
       "id": "mechanical/V-9211",
@@ -103925,7 +105113,7 @@
           "description": "Efficiency of the whole finned surface (with fin_area_fraction).",
           "unit": "1",
           "symbol": "η_o",
-          "symbol_latex": "η_{o}"
+          "symbol_latex": "\\eta_o"
         }
       ],
       "intermediates": [
@@ -105616,6 +106804,226 @@
         }
       ],
       "featured_case": "V-9503-V1"
+    },
+    {
+      "id": "mechanical/V-9505",
+      "name": "Plate-fin passage geometry and surface efficiency",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Hydraulic diameter, heat transfer area per volume, free-flow ratio and fin area fraction of a plain rectangular plate-fin passage, and the fin and overall surface efficiency for a given film coefficient.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "fin_pitch",
+          "description": "Distance between fin centres (25.4 mm over fins per inch).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "plate_spacing",
+          "description": "Clear distance between the parting sheets (fin height).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "fin_thickness",
+          "description": "Fin metal thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "fin_conductivity",
+          "description": "Thermal conductivity of the fin (about 170 to 190 W/(m·K) for aluminium alloy 3003). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "heat_transfer_coefficient",
+          "description": "Film coefficient on the surface (optional; gives the efficiencies).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hydraulic_diameter",
+          "description": "Four times the flow area over the wetted perimeter.",
+          "unit": "mm",
+          "symbol": "d_h",
+          "symbol_latex": "d_h"
+        },
+        {
+          "name": "area_density",
+          "description": "Heat transfer area per volume between the plates.",
+          "unit": "1/m",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "surface_efficiency",
+          "description": "Overall efficiency of primary plus fin surface.",
+          "unit": "1",
+          "symbol": "η_o",
+          "symbol_latex": "\\eta_o"
+        },
+        {
+          "name": "fin_efficiency",
+          "description": "Efficiency of the fin alone.",
+          "unit": "1",
+          "symbol": "η_f",
+          "symbol_latex": "\\eta_f"
+        },
+        {
+          "name": "free_flow_ratio",
+          "description": "Flow area over the frontal area of the layer.",
+          "unit": "1",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "fin_area_fraction",
+          "description": "Fin (secondary) area over the total area.",
+          "unit": "1",
+          "symbol": "A_f/A",
+          "symbol_latex": "A_f/A"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "fins_per_metre",
+          "description": "Fin density.",
+          "unit": "1/m",
+          "symbol": "n_f",
+          "symbol_latex": "n_f"
+        },
+        {
+          "name": "fin_parameter",
+          "description": "m·l of the fin.",
+          "unit": "1",
+          "symbol": "m·l",
+          "symbol_latex": "m\\,l"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "d_h = 4·(p − t)·(b − t)/[2·(p − t) + 2·(b − t)]",
+          "latex": "d_h = \\frac{4\\,(p - t)(b - t)}{2\\,(p - t) + 2\\,(b - t)}"
+        },
+        {
+          "text": "β = [2·(p − t) + 2·(b − t)]/(p·b), σ = (p − t)·(b − t)/(p·b), A_f/A = (b − t)/[(p − t) + (b − t)]",
+          "latex": "\\beta = \\frac{2\\,(p - t) + 2\\,(b - t)}{p\\,b},\\qquad \\sigma = \\frac{(p - t)(b - t)}{p\\,b},\\qquad \\frac{A_f}{A} = \\frac{b - t}{(p - t) + (b - t)}"
+        },
+        {
+          "text": "η_f = tanh(m·l)/(m·l), m = √(2·h/(k·t)), l = (b − t)/2",
+          "latex": "\\eta_f = \\frac{\\tanh(m\\,l)}{m\\,l},\\qquad m = \\sqrt{\\frac{2h}{k\\,t}},\\qquad l = \\frac{b - t}{2}"
+        },
+        {
+          "text": "η_o = 1 − (A_f/A)·(1 − η_f)",
+          "latex": "\\eta_o = 1 - \\frac{A_f}{A}\\,(1 - \\eta_f)"
+        }
+      ],
+      "assumptions": [
+        "Plain fins of rectangular section with square corners; both parting sheets at the same temperature."
+      ],
+      "limitations": [
+        "Serrated, perforated and louvred fins have the same basic geometry but more edge area; use the maker's surface data for them.",
+        "The area density is per volume between the plates of this layer, not of the whole core."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Plate-fin surface geometry and extended surface efficiency (W. M. Kays and A. L. London, Compact Heat Exchangers; ALPEMA Standards for brazed aluminium plate-fin heat exchangers)",
+          "license_status": "public_domain_theory",
+          "note": "For an idealised rectangular fin passage (fin pitch p, plate spacing b, fin thickness t) the flow area of one passage is (p − t)·(b − t) and its wetted perimeter 2·(p − t) + 2·(b − t); the hydraulic diameter is four times the area over the perimeter. The fin is heated from both plates, so it is a straight fin of length (b − t)/2 with an adiabatic tip: η_f = tanh(m·l)/(m·l), m = √(2·h/(k·t)), and the surface efficiency is η_o = 1 − (A_f/A)·(1 − η_f). This is geometry and the standard fin solution, restated from memory. Real fins have rounded corners, so catalogued surfaces differ by a few percent: for the plain fin surface 11.1 of Kays and London (6.35 mm, 11.1 fins per inch, 0.152 mm) this passage gives 3.18 mm and 1147 m²/m³ against the catalogued 3.08 mm and 1204 m²/m³ as remembered; the book was not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-9402",
+        "mechanical/V-8504",
+        "mechanical/V-9501"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-9505.yaml"
+      },
+      "name_zh": "板翅式通道几何与表面效率",
+      "keywords": [
+        "plate-fin heat exchanger",
+        "hydraulic diameter",
+        "area density",
+        "surface efficiency",
+        "secondary surface",
+        "brazed aluminium",
+        "板翅式换热器",
+        "水力直径",
+        "翅片效率",
+        "二次表面",
+        "表面效率"
+      ],
+      "group": "exchanger-thermal",
+      "slug": "v-9505-plate-fin-geometry",
+      "guidance": "Use this for a brazed plate-fin exchanger layer: from fin pitch, fin height and fin thickness it gives the hydraulic diameter and the area per volume, and with a film coefficient the fin efficiency and the overall surface efficiency.",
+      "updated": "2026-12-17T11:37:15+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-9505-V2"
     },
     {
       "id": "mechanical/V-9601",
@@ -107748,7 +109156,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9609-direct-steam-injection",
       "guidance": "Use this when water or a water-like liquid is heated by blowing steam straight into it: it gives the steam flow needed, the flow leaving with the condensate added, and how much the liquid is diluted.",
-      "updated": "2026-12-17T11:28:54+00:00",
+      "updated": "2026-12-17T11:34:15+00:00",
       "changes": [
         {
           "version": "1.0.0",

@@ -1,0 +1,170 @@
+calculation: mechanical/V-8316
+cases:
+  - id: V-8316-V1
+    title: Hot oil in the shell 150 to 90 degC, cooling water in the tubes 30 to 50 degC
+    kind: hand_calculation
+    source: >-
+      The water changes least, so it is taken at (30 + 50)/2 = 40 degC and the shell fluid 78 K above, 118
+      degC. Tube-side resistance on the outside area 1.2846 x (1/4000 + 0.0002) = 0.000578; total 0.002068
+      m2K/W. Share to mid-wall (0.000578 + 0.00002)/0.002068 = 0.2892. Tube metal 40 + 0.2892 x 78 = 62.56
+      degC; shell 118 degC.
+    inputs:
+      shell_inlet_temperature: {value: 150, unit: degC}
+      shell_outlet_temperature: {value: 90, unit: degC}
+      tube_inlet_temperature: {value: 30, unit: degC}
+      tube_outlet_temperature: {value: 50, unit: degC}
+      mean_temperature_difference: {value: 78, unit: delta_degC}
+      outside_coefficient: {value: 800, unit: W/(m**2*K)}
+      inside_coefficient: {value: 4000, unit: W/(m**2*K)}
+      outside_fouling_resistance: {value: 0.0002, unit: m**2*K/W}
+      inside_fouling_resistance: {value: 0.0002, unit: m**2*K/W}
+      wall_resistance: {value: 0.00004, unit: m**2*K/W}
+      tube_od: {value: 19.05, unit: mm}
+      tube_id: {value: 14.83, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        tube_metal_temperature: {value: 62.5565, unit: degC, rel_tol: 1.0e-6}
+        shell_metal_temperature: {value: 118, unit: degC, rel_tol: 1.0e-6}
+        metal_temperature_difference: {value: 55.4435, unit: delta_degC, rel_tol: 1.0e-6}
+        shell_fluid_mean_temperature: {value: 118, unit: degC, rel_tol: 1.0e-6}
+        tube_fluid_mean_temperature: {value: 40, unit: degC, rel_tol: 1.0e-6}
+        tube_side_resistance_share: {value: 0.2891859, unit: "1", rel_tol: 1.0e-6}
+        overall_coefficient: {value: 483.547, unit: W/(m**2*K), rel_tol: 1.0e-6}
+  - id: V-8316-V2
+    title: Same exchanger clean
+    kind: hand_calculation
+    source: >-
+      With both fouling resistances zero the water film is a smaller share of the total and the tubes run
+      cooler.
+    inputs:
+      shell_inlet_temperature: {value: 150, unit: degC}
+      shell_outlet_temperature: {value: 90, unit: degC}
+      tube_inlet_temperature: {value: 30, unit: degC}
+      tube_outlet_temperature: {value: 50, unit: degC}
+      mean_temperature_difference: {value: 78, unit: delta_degC}
+      outside_coefficient: {value: 800, unit: W/(m**2*K)}
+      inside_coefficient: {value: 4000, unit: W/(m**2*K)}
+      outside_fouling_resistance: {value: 0, unit: m**2*K/W}
+      inside_fouling_resistance: {value: 0, unit: m**2*K/W}
+      wall_resistance: {value: 0.00004, unit: m**2*K/W}
+      tube_od: {value: 19.05, unit: mm}
+      tube_id: {value: 14.83, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        tube_metal_temperature: {value: 56.51557, unit: degC, rel_tol: 1.0e-6}
+        shell_metal_temperature: {value: 118, unit: degC, rel_tol: 1.0e-6}
+        metal_temperature_difference: {value: 61.48443, unit: delta_degC, rel_tol: 1.0e-6}
+        shell_fluid_mean_temperature: {value: 118, unit: degC, rel_tol: 1.0e-6}
+        tube_fluid_mean_temperature: {value: 40, unit: degC, rel_tol: 1.0e-6}
+        tube_side_resistance_share: {value: 0.2117381, unit: "1", rel_tol: 1.0e-6}
+        overall_coefficient: {value: 620.6787, unit: W/(m**2*K), rel_tol: 1.0e-6}
+  - id: V-8316-V3
+    title: Steam at 180 degC in the shell heating oil in the tubes from 60 to 140 degC
+    kind: hand_calculation
+    source: >-
+      The condensing steam does not change temperature, so the shell is at 180 degC and the oil is taken 71.5
+      K below, 108.5 degC. With a poor oil film (500) against a steam film of 8000 W/m2K the tube metal sits
+      close to the steam.
+    inputs:
+      shell_inlet_temperature: {value: 180, unit: degC}
+      shell_outlet_temperature: {value: 180, unit: degC}
+      tube_inlet_temperature: {value: 60, unit: degC}
+      tube_outlet_temperature: {value: 140, unit: degC}
+      mean_temperature_difference: {value: 71.5, unit: delta_degC}
+      outside_coefficient: {value: 8000, unit: W/(m**2*K)}
+      inside_coefficient: {value: 500, unit: W/(m**2*K)}
+      outside_fouling_resistance: {value: 0, unit: m**2*K/W}
+      inside_fouling_resistance: {value: 0.0004, unit: m**2*K/W}
+      wall_resistance: {value: 0.00004, unit: m**2*K/W}
+      tube_od: {value: 25.4, unit: mm}
+      tube_id: {value: 21.18, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        tube_metal_temperature: {value: 176.5932, unit: degC, rel_tol: 1.0e-6}
+        shell_metal_temperature: {value: 180, unit: degC, rel_tol: 1.0e-6}
+        metal_temperature_difference: {value: 3.40679, unit: delta_degC, rel_tol: 1.0e-6}
+        shell_fluid_mean_temperature: {value: 180, unit: degC, rel_tol: 1.0e-6}
+        tube_fluid_mean_temperature: {value: 108.5, unit: degC, rel_tol: 1.0e-6}
+        tube_side_resistance_share: {value: 0.9523526, unit: "1", rel_tol: 1.0e-6}
+        overall_coefficient: {value: 328.6029, unit: W/(m**2*K), rel_tol: 1.0e-6}
+  - id: V-8316-V4
+    title: Cold fluid in the shell
+    kind: hand_calculation
+    source: >-
+      Chilled brine in the shell (-5 to 5 degC) cools a process stream in the tubes from 60 to 20 degC. The
+      brine has the smaller change: 0 degC, and the tube fluid 28 K above it; the metal temperature difference
+      comes out negative, the shell being colder than the tubes.
+    inputs:
+      shell_inlet_temperature: -5 degC
+      shell_outlet_temperature: {value: 5, unit: degC}
+      tube_inlet_temperature: {value: 60, unit: degC}
+      tube_outlet_temperature: {value: 20, unit: degC}
+      mean_temperature_difference: {value: 28, unit: delta_degC}
+      outside_coefficient: {value: 800, unit: W/(m**2*K)}
+      inside_coefficient: {value: 4000, unit: W/(m**2*K)}
+      outside_fouling_resistance: {value: 0.0002, unit: m**2*K/W}
+      inside_fouling_resistance: {value: 0.0002, unit: m**2*K/W}
+      wall_resistance: {value: 0.00004, unit: m**2*K/W}
+      tube_od: {value: 19.05, unit: mm}
+      tube_id: {value: 14.83, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        tube_metal_temperature: {value: 19.90279, unit: degC, rel_tol: 1.0e-6}
+        shell_metal_temperature: {value: 0, unit: degC, abs_tol: 1.0e-9}
+        metal_temperature_difference: {value: -19.90279, unit: delta_degC, rel_tol: 1.0e-6}
+        shell_fluid_mean_temperature: {value: 0, unit: degC, abs_tol: 1.0e-9}
+        tube_fluid_mean_temperature: {value: 28, unit: degC, rel_tol: 1.0e-6}
+        tube_side_resistance_share: {value: 0.2891859, unit: "1", rel_tol: 1.0e-6}
+        overall_coefficient: {value: 483.547, unit: W/(m**2*K), rel_tol: 1.0e-6}
+  - id: V-8316-B1
+    title: Equal temperature change in both streams
+    kind: boundary
+    source: >-
+      When both streams change by 40 K the shell side is taken at its arithmetic mean (100 degC) and the tube
+      side 30 K below.
+    inputs:
+      shell_inlet_temperature: {value: 120, unit: degC}
+      shell_outlet_temperature: {value: 80, unit: degC}
+      tube_inlet_temperature: {value: 50, unit: degC}
+      tube_outlet_temperature: {value: 90, unit: degC}
+      mean_temperature_difference: {value: 30, unit: delta_degC}
+      outside_coefficient: {value: 800, unit: W/(m**2*K)}
+      inside_coefficient: {value: 4000, unit: W/(m**2*K)}
+      outside_fouling_resistance: {value: 0.0002, unit: m**2*K/W}
+      inside_fouling_resistance: {value: 0.0002, unit: m**2*K/W}
+      wall_resistance: {value: 0.00004, unit: m**2*K/W}
+      tube_od: {value: 19.05, unit: mm}
+      tube_id: {value: 14.83, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        tube_metal_temperature: {value: 78.67558, unit: degC, rel_tol: 1.0e-6}
+        shell_metal_temperature: {value: 100, unit: degC, rel_tol: 1.0e-6}
+        metal_temperature_difference: {value: 21.32442, unit: delta_degC, rel_tol: 1.0e-6}
+        shell_fluid_mean_temperature: {value: 100, unit: degC, rel_tol: 1.0e-6}
+        tube_fluid_mean_temperature: {value: 70, unit: degC, rel_tol: 1.0e-6}
+        tube_side_resistance_share: {value: 0.2891859, unit: "1", rel_tol: 1.0e-6}
+        overall_coefficient: {value: 483.547, unit: W/(m**2*K), rel_tol: 1.0e-6}
+  - id: V-8316-R1
+    title: Both streams cooling
+    kind: reject
+    source: >-
+      One stream has to give up the heat the other takes.
+    inputs:
+      shell_inlet_temperature: {value: 150, unit: degC}
+      shell_outlet_temperature: {value: 90, unit: degC}
+      tube_inlet_temperature: {value: 50, unit: degC}
+      tube_outlet_temperature: {value: 30, unit: degC}
+      mean_temperature_difference: {value: 78, unit: delta_degC}
+      outside_coefficient: {value: 800, unit: W/(m**2*K)}
+      inside_coefficient: {value: 4000, unit: W/(m**2*K)}
+      outside_fouling_resistance: {value: 0.0002, unit: m**2*K/W}
+      inside_fouling_resistance: {value: 0.0002, unit: m**2*K/W}
+      wall_resistance: {value: 0.00004, unit: m**2*K/W}
+      tube_od: {value: 19.05, unit: mm}
+      tube_id: {value: 14.83, unit: mm}
+    expect_error: invalid_value

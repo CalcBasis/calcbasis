@@ -2685,3 +2685,104 @@ def test_vessels_batch_22_independent_checks():
         dryness_fraction=0.9,
     )
     assert r["heat_per_mass"] - wet["heat_per_mass"] == pytest.approx(0.1 * 2133.4, rel=5e-4)
+
+
+def test_vessels_batch_23_independent_checks():
+    # V-6108: at zero angle the cone gives the cylindrical skirt stresses of V-6101's formula.
+    common = dict(weight="600 kN", moment="1800 kN*m", mean_diameter="2500 mm", thickness="12 mm")
+    flat = _run("V-6108", half_apex_angle="0 deg", **common)
+    axial = 600e3 / (math.pi * 2500 * 12)
+    bending = 4 * 1800e6 / (math.pi * 2500**2 * 12)
+    assert flat["compressive_stress"] == pytest.approx(axial + bending)
+    assert flat["tensile_stress"] == pytest.approx(bending - axial)
+    cone = _run("V-6108", half_apex_angle="12 deg", **common)
+    # Vertical equilibrium: the vertical component of the meridional force is unchanged by the angle.
+    assert cone["meridional_force"] * math.cos(math.radians(12)) == pytest.approx(flat["meridional_force"])
+    assert cone["radial_thrust"] == pytest.approx(cone["meridional_force"] * math.sin(math.radians(12)))
+
+    # V-8316: the heat flux through each resistance is the same on both sides of the mid-wall.
+    r = _run(
+        "V-8316",
+        shell_inlet_temperature="200 degC",
+        shell_outlet_temperature="120 degC",
+        tube_inlet_temperature="40 degC",
+        tube_outlet_temperature="70 degC",
+        mean_temperature_difference="100 delta_degC",
+        outside_coefficient="600 W/(m**2*K)",
+        inside_coefficient="3000 W/(m**2*K)",
+        outside_fouling_resistance="0.0003 m**2*K/W",
+        inside_fouling_resistance="0.0002 m**2*K/W",
+        wall_resistance="0.00005 m**2*K/W",
+        tube_od="25 mm",
+        tube_id="20 mm",
+    )
+    assert r["tube_fluid_mean_temperature"] == pytest.approx(55.0)
+    assert r["shell_fluid_mean_temperature"] == pytest.approx(155.0)
+    inner = 1.25 * (1 / 3000 + 0.0002) + 0.000025
+    outer = 0.000025 + 0.0003 + 1 / 600
+    flux_in = (r["tube_metal_temperature"] - 55.0) / inner
+    flux_out = (155.0 - r["tube_metal_temperature"]) / outer
+    assert flux_in == pytest.approx(flux_out)
+    assert flux_in == pytest.approx(r["overall_coefficient"] * 100.0)
+
+    # V-8407: an empty duct (vanishing tubes) gives the open-duct half-wave frequency c/(2w).
+    r = _run(
+        "V-8407",
+        shell_diameter="2000 mm",
+        tube_od="0.001 mm",
+        tube_pitch="100 mm",
+        layout="square",
+        specific_heat_ratio=1.4,
+        pressure="101.325 kPa",
+        density="1.2041 kg/m**3",
+    )
+    assert r["speed_of_sound_used"] == pytest.approx(343.2, rel=1e-3)
+    assert r["acoustic_frequency_1"] == pytest.approx(r["speed_of_sound_used"] / 4.0, rel=1e-6)
+    assert r["acoustic_frequency_3"] == pytest.approx(3 * r["acoustic_frequency_1"])
+
+    # V-9207: values of the open-source ht library ('HEDH' closed forms), computed separately.
+    base = dict(
+        crossflow_tube_fraction=0.6,
+        shell_baffle_leakage_area="2000 mm**2",
+        tube_baffle_leakage_area="5000 mm**2",
+        crossflow_area="40000 mm**2",
+        bypass_area_fraction=0.2,
+        sealing_strip_pairs=2,
+        crossflow_rows=12,
+        baffle_count=10,
+        baffle_spacing="300 mm",
+        inlet_spacing="450 mm",
+        outlet_spacing="400 mm",
+    )
+    r = _run("V-9207", reynolds_number=5000, **base)
+    assert r["baffle_cut_factor"] == pytest.approx(0.982)
+    assert r["leakage_factor"] == pytest.approx(0.7808804362545745)
+    assert r["bypass_factor"] == pytest.approx(0.9262050047566578)
+    assert r["spacing_factor"] == pytest.approx(0.9547634508144398)
+    assert r["laminar_factor"] == 1.0
+    r = _run("V-9207", reynolds_number=60, total_rows_crossed=40, **base)
+    assert r["bypass_factor"] == pytest.approx(0.9205421804705711)
+    assert r["spacing_factor"] == pytest.approx(0.9736719232951443)
+    assert r["laminar_factor"] == pytest.approx(0.8895822898302499)
+    assert _run("V-9207", reynolds_number=10, total_rows_crossed=40, **base)["laminar_factor"] == pytest.approx(
+        0.7791645796604999
+    )
+    assert _run("V-9207", reynolds_number=10, total_rows_crossed=5000, **base)["laminar_factor"] == pytest.approx(0.4)
+
+    # V-9505: area bookkeeping. Per metre of passage the primary and fin areas add up to the wetted perimeter.
+    r = _run(
+        "V-9505",
+        fin_pitch="2.5 mm",
+        plate_spacing="8 mm",
+        fin_thickness="0.25 mm",
+        fin_conductivity="170 W/(m*K)",
+        heat_transfer_coefficient="300 W/(m**2*K)",
+    )
+    primary, fin = 2 * 2.25, 2 * 7.75
+    assert r["fin_area_fraction"] == pytest.approx(fin / (primary + fin))
+    assert r["hydraulic_diameter"] == pytest.approx(4 * 2.25 * 7.75 / (primary + fin))
+    assert r["area_density"] == pytest.approx((primary + fin) / (2.5 * 8) * 1000)
+    # Effective area: primary at full temperature difference plus fin area times its efficiency.
+    assert r["surface_efficiency"] == pytest.approx((primary + r["fin_efficiency"] * fin) / (primary + fin))
+    ml = math.sqrt(2 * 300 / (170 * 0.00025)) * 0.003875
+    assert r["fin_efficiency"] == pytest.approx(math.tanh(ml) / ml)
