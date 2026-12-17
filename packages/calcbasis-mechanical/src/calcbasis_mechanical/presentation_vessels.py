@@ -8,8 +8,9 @@ VESSEL_GROUPS = {
         "name": "Vessel design data, geometry and testing",
         "name_zh": "容器设计基础、几何与试验",
         "description": "The pressure each component sees with the liquid head, the volume and surface of heads, "
-        "the liquid volume of a partly filled horizontal or vertical vessel, and the hydrostatic and pneumatic "
-        "test pressures.",
+        "the liquid volume of a partly filled vessel or sphere, the mass of shells and heads, the chain from "
+        "required to nominal thickness, the hydrostatic and pneumatic test pressures and the pressure rating "
+        "of a component.",
     },
     "vessel-shells": {
         "name": "Pressure vessel shells and heads",
@@ -17,6 +18,12 @@ VESSEL_GROUPS = {
         "description": "Thickness of cylindrical, spherical and conical shells and of formed heads under "
         "internal pressure by the pressure vessel codes, the pressure an existing thickness allows, and the "
         "membrane theory behind the formulas.",
+    },
+    "vessel-flat-covers": {
+        "name": "Flat heads, covers and plates",
+        "name_zh": "平盖与平板",
+        "description": "Thickness of welded and bolted flat heads and covers by the pressure vessel codes, and "
+        "the plate theory for circular plates under pressure or a central force.",
     },
 }
 
@@ -237,6 +244,134 @@ VESSELS = {
             r"t = \frac{P\,D_o}{2\cos\alpha\,(S\,E + 0.4\,P)}",
             r"t_m = t + c",
             r"P_{\max} = \frac{2\,S\,E\,t\cos\alpha}{D + 1.2\,t\cos\alpha},\quad " + _PMAX,
+        ],
+    },
+    "mechanical/V-1003": {
+        "group": "vessel-basics",
+        "slug": "v-1003-vessel-thickness-chain",
+        "guidance": (
+            "Use this after a strength formula has given the required thickness, to find the plate to order, "
+            "or to find what an existing plate leaves for the strength check. Give the corrosion allowance "
+            "and the undertolerance of the plate standard; add a forming allowance for heads. Give a rounding "
+            "step to pick the next plate thickness, or a nominal thickness to check."
+        ),
+        "formulas_latex": [
+            r"\delta_d = \delta + C_2",
+            r"\delta_{min} = \delta_d + C_1 + C_3",
+            r"\delta_n = \Delta\left\lceil\frac{\delta_{min}}{\Delta}\right\rceil",
+            r"\delta_e = \delta_n - C_1 - C_2 - C_3",
+        ],
+    },
+    "mechanical/V-1014": {
+        "group": "vessel-basics",
+        "slug": "v-1014-sphere-partial-volume",
+        "guidance": (
+            "Use this for the contents of a storage sphere or spherical vessel at a given level, or for the "
+            "level at which a required volume is reached. The level is measured from the lowest point inside. "
+            "The wetted area is the surface in contact with the liquid, as used for heat input in a fire case."
+        ),
+        "formulas_latex": [
+            r"V = \frac{\pi\,h^2\,(3\,R - h)}{3},\quad R = \frac{D}{2}",
+            r"V_t = \tfrac{4}{3}\,\pi\,R^3,\quad f = \frac{V}{V_t}",
+            r"A_w = 2\,\pi\,R\,h",
+        ],
+    },
+    "mechanical/V-1015": {
+        "group": "vessel-basics",
+        "slug": "v-1015-shell-head-mass",
+        "guidance": (
+            "Use this for the mass of one shell course, head or cone for a weight estimate, a lifting plan "
+            "or a material order, and for the size of plate it is made from. Give inside dimensions and the "
+            "nominal thickness. The head blank is a starting figure; the head maker adds the trimming "
+            "allowance."
+        ),
+        "formulas_latex": [
+            r"m = \rho\,t\,A_m",
+            r"A_m = \pi\,(D + t)\,L,\quad l_d = \pi\,(D + t)",
+            r"D_b = \sqrt{\frac{4\,A_m}{\pi}}",
+            r"A_m = \pi\,(R_m + r_m)\,s,\quad R_s = \frac{R_m}{\sin\alpha},\ r_s = \frac{r_m}{\sin\alpha},\ "
+            r"\theta = 360^\circ\sin\alpha",
+        ],
+    },
+    "mechanical/V-1309": {
+        "group": "vessel-basics",
+        "slug": "v-1309-component-mawp",
+        "guidance": (
+            "Use this to rate an existing or chosen component: what pressure at the top of the vessel does "
+            "its thickness allow, corroded and at design temperature. Run it for each shell course and head; "
+            "the lowest value, together with flanges and nozzles, is the MAWP of the vessel."
+        ),
+        "formulas_latex": [
+            r"P_a = \frac{S\,E\,t}{R + 0.6\,t}",
+            r"P_a = \frac{2\,S\,E\,t}{R + 0.2\,t}",
+            r"P_a = \frac{2\,S\,E\,t}{K\,D + 0.2\,t},\quad K = \frac{1}{6}\left[2 + \left(\frac{D}{2\,h}\right)^2\right]",
+            r"P_a = \frac{2\,S\,E\,t}{L\,M + 0.2\,t},\quad M = \frac{1}{4}\left(3 + \sqrt{\frac{L}{r}}\right)",
+            r"P_a = \frac{2\,S\,E\,t\cos\alpha}{D + 1.2\,t\cos\alpha}",
+            r"t = t_n - c,\quad P_{MAWP} = P_a - P_s",
+        ],
+    },
+    "mechanical/V-1310": {
+        "group": "vessel-basics",
+        "slug": "v-1310-component-map-new-cold",
+        "guidance": (
+            "Use this for the pressure a component allows when new and at ambient temperature, with its full "
+            "thickness. The lowest value over the vessel is the MAP, which the code allows as the basis of "
+            "the hydrostatic test instead of the MAWP. Enter the allowable stress at ambient temperature."
+        ),
+        "formulas_latex": [
+            r"P_a = \frac{S\,E\,t}{R + 0.6\,t}",
+            r"P_a = \frac{2\,S\,E\,t}{R + 0.2\,t}",
+            r"P_a = \frac{2\,S\,E\,t}{K\,D + 0.2\,t},\quad K = \frac{1}{6}\left[2 + \left(\frac{D}{2\,h}\right)^2\right]",
+            r"P_a = \frac{2\,S\,E\,t}{L\,M + 0.2\,t},\quad M = \frac{1}{4}\left(3 + \sqrt{\frac{L}{r}}\right)",
+            r"P_a = \frac{2\,S\,E\,t\cos\alpha}{D + 1.2\,t\cos\alpha}",
+        ],
+    },
+    "mechanical/V-2301": {
+        "group": "vessel-flat-covers",
+        "slug": "v-2301-flat-head-thickness",
+        "guidance": (
+            "Use this for a circular flat head welded to or forged with the shell of a vessel designed to "
+            "ASME VIII Division 1. Take the factor C and the diameter d from the sketch of Figure UG-34 that "
+            "matches the attachment; there is no default. A flat head is several times thicker than a formed "
+            "head for the same pressure, so it suits small diameters and low pressures."
+        ),
+        "formulas_latex": [
+            r"t = d\sqrt{\frac{C\,P}{S\,E}}",
+            r"t_m = t + c",
+            r"P_{\max} = \frac{S\,E}{C}\left(\frac{t}{d}\right)^2,\quad t = t_n - c",
+        ],
+    },
+    "mechanical/V-2302": {
+        "group": "vessel-flat-covers",
+        "slug": "v-2302-bolted-flat-cover",
+        "guidance": (
+            "Use this for a blind flange or bolted flat cover of a vessel designed to ASME VIII Division 1. "
+            "The bolts bend the cover about the gasket, so the bolt loads and the gasket moment arm from the "
+            "flange design are needed. Both the operating condition and gasket seating are checked and the "
+            "thicker result governs."
+        ),
+        "formulas_latex": [
+            r"t_o = d\sqrt{\frac{0.3\,P}{S\,E} + \frac{1.9\,W_o\,h_G}{S\,E\,d^3}}",
+            r"t_g = d\sqrt{\frac{1.9\,W_g\,h_G}{S_a\,E\,d^3}}",
+            r"t = \max(t_o,\ t_g),\quad t_m = t + c",
+        ],
+    },
+    "mechanical/V-2311": {
+        "group": "vessel-flat-covers",
+        "slug": "v-2311-circular-plate-bending",
+        "guidance": (
+            "Use this for the deflection and bending stress of a round cover, diaphragm, base plate or "
+            "window that is not sized by a code formula. Real edges lie between simply supported and "
+            "clamped, so run both and take the worse. The theory holds while the deflection stays below "
+            "about half the thickness."
+        ),
+        "formulas_latex": [
+            r"D = \frac{E\,t^3}{12\,(1 - \nu^2)}",
+            r"w = \frac{q\,a^4}{64\,D},\quad \sigma_e = \frac{3\,q\,a^2}{4\,t^2},\quad "
+            r"\sigma_c = \frac{3\,(1 + \nu)\,q\,a^2}{8\,t^2}",
+            r"w = \frac{(5 + \nu)\,q\,a^4}{64\,(1 + \nu)\,D},\quad \sigma_c = \frac{3\,(3 + \nu)\,q\,a^2}{8\,t^2}",
+            r"w = \frac{W\,a^2}{16\,\pi\,D},\quad \sigma_e = \frac{3\,W}{2\,\pi\,t^2}",
+            r"w = \frac{(3 + \nu)\,W\,a^2}{16\,\pi\,(1 + \nu)\,D}",
         ],
     },
 }

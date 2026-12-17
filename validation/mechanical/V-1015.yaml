@@ -1,0 +1,107 @@
+calculation: mechanical/V-1015
+cases:
+  - id: V-1015-V1
+    title: Shell course 2000 x 10 x 3000
+    kind: hand_calculation
+    source: >-
+      Mean diameter 2010 mm. Area π x 2.010 x 3.000 = 18.9438 m²; mass 18.9438 x 0.010 x 7850 = 1487.09 kg.
+      Plate length π x 2010 = 6314.60 mm.
+    inputs:
+      component: cylinder
+      inside_diameter: {value: 2000, unit: mm}
+      thickness: {value: 10, unit: mm}
+      density: {value: 7850, unit: kg/m**3}
+      length: {value: 3000, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        mass: {value: 1487.089, unit: kg, rel_tol: 1.0e-5}
+        mid_surface_area: {value: 18.9438, unit: m**2, rel_tol: 1.0e-5}
+        developed_length: {value: 6314.601, unit: mm, rel_tol: 1.0e-5}
+  - id: V-1015-V2
+    title: Hemispherical head
+    kind: hand_calculation
+    source: >-
+      Mid-surface radius 1005 mm. Area 2·π·1.005² = 6.346174 m²; mass 6.346174 x 0.010 x 7850 = 498.175 kg.
+      Equal-area blank √(4 x 6.346174/π) = 2.842569 m, which is √8 times the mid radius.
+    inputs:
+      component: hemispherical
+      inside_diameter: {value: 2000, unit: mm}
+      thickness: {value: 10, unit: mm}
+      density: {value: 7850, unit: kg/m**3}
+    expect:
+      no_warnings: true
+      results:
+        mass: {value: 498.1747, unit: kg, rel_tol: 1.0e-5}
+        mid_surface_area: {value: 6.346174, unit: m**2, rel_tol: 1.0e-5}
+        blank_diameter: {value: 2842.569, unit: mm, rel_tol: 1.0e-5}
+  - id: V-1015-V3
+    title: Cone frustum, 30° half angle
+    kind: hand_calculation
+    source: >-
+      Mid-surface radii 1005 and 255 mm, slant length 750/sin 30° = 1500 mm. Area π x 1260 x 1500 = 5.937610
+      m²; mass 466.102 kg. The sector has radii 1005/0.5 = 2010 mm and 255/0.5 = 510 mm and an angle of 360° x
+      0.5 = 180°.
+    inputs:
+      component: conical
+      inside_diameter: {value: 2000, unit: mm}
+      thickness: {value: 10, unit: mm}
+      density: {value: 7850, unit: kg/m**3}
+      half_apex_angle: {value: 30, unit: deg}
+      small_diameter: {value: 500, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        mass: {value: 466.1024, unit: kg, rel_tol: 1.0e-5}
+        mid_surface_area: {value: 5.93761, unit: m**2, rel_tol: 1.0e-5}
+        developed_outer_radius: {value: 2010, unit: mm, rel_tol: 1.0e-5}
+        developed_inner_radius: {value: 510, unit: mm, rel_tol: 1.0e-5}
+        developed_sector_angle: {value: 180, unit: deg, rel_tol: 1.0e-5}
+  - id: V-1015-C1
+    title: Torispherical head against the fluids library
+    kind: cross_check
+    source: >-
+      Mid-surface of a 2000 mm head with L = 2000, r = 200, t = 10 has D = 2010, L = 2005, r = 205 mm.
+      fluids.geometry.SA_torispheroidal(D=2.010, f=2.005/2.010, k=0.205/2.010) = 4.012359 m² (C. Bell, MIT
+      licence); mass 4.012359 x 0.010 x 7850 = 314.970 kg.
+    inputs:
+      component: torispherical
+      inside_diameter: {value: 2000, unit: mm}
+      thickness: {value: 10, unit: mm}
+      density: {value: 7850, unit: kg/m**3}
+      crown_radius: {value: 2000, unit: mm}
+      knuckle_radius: {value: 200, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        mass: {value: 314.9702, unit: kg, rel_tol: 1.0e-5}
+        mid_surface_area: {value: 4.012359, unit: m**2, rel_tol: 1.0e-5}
+  - id: V-1015-B1
+    title: Cone to its apex
+    kind: boundary
+    source: >-
+      With no small diameter the sector is a full half disc of radius 2010 mm and inner radius 0; its area π x
+      1005 x 2010 = 6.346174 m² equals that of the hemisphere on the same diameter.
+    inputs:
+      component: conical
+      inside_diameter: {value: 2000, unit: mm}
+      thickness: {value: 10, unit: mm}
+      density: {value: 7850, unit: kg/m**3}
+      half_apex_angle: {value: 30, unit: deg}
+    expect:
+      no_warnings: true
+      results:
+        mid_surface_area: {value: 6.346174, unit: m**2, rel_tol: 1.0e-5}
+        developed_inner_radius: {value: 0, unit: mm, rel_tol: 1.0e-5}
+        developed_sector_angle: {value: 180, unit: deg, rel_tol: 1.0e-5}
+  - id: V-1015-R1
+    title: Cylinder without length
+    kind: reject
+    source: >-
+      A shell course needs its length.
+    inputs:
+      component: cylinder
+      inside_diameter: {value: 2000, unit: mm}
+      thickness: {value: 10, unit: mm}
+      density: {value: 7850, unit: kg/m**3}
+    expect_error: missing_input

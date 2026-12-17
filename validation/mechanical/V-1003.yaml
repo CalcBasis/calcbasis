@@ -1,0 +1,83 @@
+calculation: mechanical/V-1003
+cases:
+  - id: V-1003-V1
+    title: Choosing the plate, 2 mm steps
+    kind: hand_calculation
+    source: >-
+      Definitions of GB 150.1-2011, 3.1.10 to 3.1.13. Design thickness 7.2 + 2 = 9.2 mm; with 0.3 mm
+      undertolerance the plate must be at least 9.5 mm; the next 2 mm step is 10 mm. Effective thickness 10 −
+      0.3 − 2 = 7.7 mm, 0.5 mm above the required 7.2 mm.
+    inputs:
+      required_thickness: {value: 7.2, unit: mm}
+      corrosion_allowance: {value: 2, unit: mm}
+      plate_undertolerance: {value: 0.3, unit: mm}
+      rounding_increment: {value: 2, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        design_thickness: {value: 9.2, unit: mm, rel_tol: 1.0e-5}
+        minimum_nominal_thickness: {value: 9.5, unit: mm, rel_tol: 1.0e-5}
+        nominal_thickness_result: {value: 10, unit: mm, rel_tol: 1.0e-5}
+        effective_thickness: {value: 7.7, unit: mm, rel_tol: 1.0e-5}
+        thickness_margin: {value: 0.5, unit: mm, rel_tol: 1.0e-5}
+  - id: V-1003-V2
+    title: Checking a head plate with forming allowance
+    kind: hand_calculation
+    source: >-
+      Minimum nominal 7.2 + 2 + 0.3 + 1.5 = 11.0 mm. A 12 mm plate leaves 12 − 0.3 − 2 − 1.5 = 8.2 mm, a
+      margin of 1.0 mm.
+    inputs:
+      required_thickness: {value: 7.2, unit: mm}
+      corrosion_allowance: {value: 2, unit: mm}
+      plate_undertolerance: {value: 0.3, unit: mm}
+      forming_allowance: {value: 1.5, unit: mm}
+      nominal_thickness: {value: 12, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        minimum_nominal_thickness: {value: 11, unit: mm, rel_tol: 1.0e-5}
+        effective_thickness: {value: 8.2, unit: mm, rel_tol: 1.0e-5}
+        thickness_margin: {value: 1, unit: mm, rel_tol: 1.0e-5}
+  - id: V-1003-B1
+    title: Plate one size too thin
+    kind: boundary
+    source: >-
+      A 9 mm plate leaves 9 − 0.3 − 2 = 6.7 mm, 0.5 mm less than required; the result is returned with a
+      warning.
+    inputs:
+      required_thickness: {value: 7.2, unit: mm}
+      corrosion_allowance: {value: 2, unit: mm}
+      plate_undertolerance: {value: 0.3, unit: mm}
+      nominal_thickness: {value: 9, unit: mm}
+    expect:
+      warnings: [nominal_too_thin]
+      results:
+        effective_thickness: {value: 6.7, unit: mm, rel_tol: 1.0e-5}
+        thickness_margin: {value: -0.5, unit: mm, rel_tol: 1.0e-5}
+  - id: V-1003-B2
+    title: No additions, minimum already on a plate size
+    kind: boundary
+    source: >-
+      With no allowance and no undertolerance the 8 mm required thickness is itself a 2 mm step, and nothing
+      is rounded.
+    inputs:
+      required_thickness: {value: 8, unit: mm}
+      corrosion_allowance: {value: 0, unit: mm}
+      plate_undertolerance: {value: 0, unit: mm}
+      rounding_increment: {value: 2, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        nominal_thickness_result: {value: 8, unit: mm, rel_tol: 1.0e-5}
+        effective_thickness: {value: 8, unit: mm, rel_tol: 1.0e-5}
+  - id: V-1003-R1
+    title: Additions larger than the plate
+    kind: reject
+    source: >-
+      A 2 mm plate cannot carry 2.3 mm of additions.
+    inputs:
+      required_thickness: {value: 7.2, unit: mm}
+      corrosion_allowance: {value: 2, unit: mm}
+      plate_undertolerance: {value: 0.3, unit: mm}
+      nominal_thickness: {value: 2, unit: mm}
+    expect_error: invalid_value
