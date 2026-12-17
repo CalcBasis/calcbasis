@@ -736,6 +736,22 @@ VESSEL_SYMBOLS = {
     "A_3": r"A_3",
     "A_4": r"A_4",
     "h_1": r"h_1",
+    "T_dm": r"T_{dm}",
+    "T_d": r"T_d",
+    "[p_w]": r"[p_w]",
+    "[σ]_p": r"[\sigma]_p",
+    "[σ]_g": r"[\sigma]_g",
+    "θ_s": r"\theta_s",
+    "v_d": r"v_d",
+    "v_1": r"v_1",
+    "S_1": r"S_1",
+    "S_2": r"S_2",
+    "S_3": r"S_3",
+    "d_c": r"d_c",
+    "LS": r"LS",
+    "L_1": r"L_1",
+    "L_2": r"L_2",
+    "L_3": r"L_3",
 }
 
 _PMAX = r"t = t_n - c"
@@ -1038,6 +1054,21 @@ VESSELS = {
         ),
         "formulas_latex": [
             r"t_{min} = t_n - c_1,\quad t_{max} = t_n + c_{+}",
+        ],
+    },
+    "mechanical/V-1208": {
+        "group": "vessel-basics",
+        "slug": "v-1208-gb-low-temperature-stress",
+        "guidance": (
+            "Use this for a carbon or low-alloy steel part of a GB/T 150 vessel designed below −20 °C: it "
+            "tells you whether the low-temperature low-stress condition applies and at which adjusted "
+            "temperature the material is then chosen."
+        ),
+        "formulas_latex": [
+            r"\sigma \le 50\ \text{MPa and}\ \sigma/[\sigma] \le 0.25\ \text{(membrane-governed)};\quad "
+            r"p_c/[p_w] \le 0.25\ \text{(other parts)}",
+            r"T_{dm} = T_d + 50\ ^\circ\text{C (post-weld heat treated)},\quad T_d + 40\ ^\circ\text{C (as "
+            r"welded)}",
         ],
     },
     "mechanical/V-1211": {
@@ -2026,6 +2057,23 @@ VESSELS = {
             r"A_1 = (B - d_{op})(\delta_e - \delta) - 2\delta_{et}(\delta_e - \delta)(1 - f_r)",
             r"A_2 = 2 h_1(\delta_{et} - \delta_t) f_r + 2 h_2(\delta_{et} - C_2) f_r",
             r"A_e = A_1 + A_2 + A_3,\quad A_4 \ge A - A_e",
+        ],
+    },
+    "mechanical/V-4201": {
+        "group": "vessel-openings",
+        "slug": "v-4201-gb-ligament-efficiency",
+        "guidance": (
+            "Use this when a cylinder is drilled with rows of tube holes: it gives the ligament efficiency "
+            "that replaces the joint efficiency in the cylinder thickness formula, for longitudinal, "
+            "diagonal, circumferential and staggered rows."
+        ),
+        "formulas_latex": [
+            r"v_1 = \dfrac{S_1 - d_{op}}{S_1}\quad\text{or}\quad \dfrac{S_2 - n\,d_{op}}{S_2}",
+            r"v_2 = \dfrac{\sec^2\theta + 1 - \dfrac{\sec\theta}{S_3/d_{op}}\sqrt{3 + \sec^2\theta}}{1.5 + "
+            r"0.5\sec^2\theta}",
+            r"v_3 = \dfrac{J + 0.25 - (1 - v_1)\sqrt{0.75 + J}}{0.375 + 0.5J},\quad J = "
+            r"\left(\dfrac{S_3}{S_1}\right)^2",
+            r"v = \min(v_1, v_2, v_3)\quad (\times 1.25\ \text{over a length of one inside radius})",
         ],
     },
     "mechanical/V-6001": {

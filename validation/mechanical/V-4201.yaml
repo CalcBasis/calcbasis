@@ -1,0 +1,179 @@
+calculation: mechanical/V-4201
+cases:
+  - id: V-4201-V1
+    title: 51 mm tube holes at 102 mm pitch along the axis
+    kind: hand_calculation
+    source: >-
+      v1 = (102 - 51)/102 = 0.5000.
+    inputs:
+      arrangement: longitudinal_uniform
+      hole_diameter: {value: 51, unit: mm}
+      longitudinal_pitch: {value: 102, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        ligament_efficiency: {value: 0.5, unit: "1", rel_tol: 1.0e-6}
+        longitudinal_efficiency: {value: 0.5, unit: "1", rel_tol: 1.0e-6}
+  - id: V-4201-V2
+    title: Three 51 mm holes repeating every 300 mm
+    kind: hand_calculation
+    source: >-
+      v1 = (300 - 3 x 51)/300 = 0.4900.
+    inputs:
+      arrangement: longitudinal_group
+      hole_diameter: {value: 51, unit: mm}
+      group_length: {value: 300, unit: mm}
+      hole_count: {value: 3, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        ligament_efficiency: {value: 0.49, unit: "1", rel_tol: 1.0e-6}
+        longitudinal_efficiency: {value: 0.49, unit: "1", rel_tol: 1.0e-6}
+  - id: V-4201-V3
+    title: Single diagonal row at 60 degrees to the axis, pitch two diameters
+    kind: hand_calculation
+    source: >-
+      sec 60 = 2 and S3/dop = 102/51 = 2, so v2 = [4 + 1 - (2/2) x sqrt(3 + 4)]/(1.5 + 0.5 x 4) = (5 -
+      2.6458)/3.5 = 0.6726.
+    inputs:
+      arrangement: diagonal_row
+      hole_diameter: {value: 51, unit: mm}
+      diagonal_pitch: {value: 102, unit: mm}
+      diagonal_angle: {value: 60, unit: deg}
+    expect:
+      no_warnings: true
+      results:
+        ligament_efficiency: {value: 0.6726425, unit: "1", rel_tol: 1.0e-6}
+        diagonal_efficiency: {value: 0.6726425, unit: "1", rel_tol: 1.0e-6}
+  - id: V-4201-V4
+    title: Staggered pattern, 120 mm axial pitch and 90 mm diagonal pitch
+    kind: hand_calculation
+    source: >-
+      v1 = (120 - 51)/120 = 0.5750. J = (90/120)^2 = 0.5625; v3 = [0.5625 + 0.25 - (1 - 0.5750) x sqrt(0.75 +
+      0.5625)]/(0.375 + 0.5 x 0.5625) = 0.4962. The diagonal ligament governs: v = 0.4962. The diagonal lies
+      at acos(120/(2 x 90)) = 48.19 degrees to the axis.
+    inputs:
+      arrangement: staggered
+      hole_diameter: {value: 51, unit: mm}
+      longitudinal_pitch: {value: 120, unit: mm}
+      diagonal_pitch: {value: 90, unit: mm}
+    expect:
+      warnings: [diagonal_ligament_governs]
+      results:
+        ligament_efficiency: {value: 0.4961544, unit: "1", rel_tol: 1.0e-6}
+        longitudinal_efficiency: {value: 0.575, unit: "1", rel_tol: 1.0e-6}
+        diagonal_efficiency: {value: 0.4961544, unit: "1", rel_tol: 1.0e-6}
+        diagonal_angle_used: {value: 48.18969, unit: deg, rel_tol: 1.0e-6}
+  - id: V-4201-V5
+    title: Staggered pattern with rows far apart
+    kind: hand_calculation
+    source: >-
+      v1 = (120 - 51)/120 = 0.5750. J = (150/120)^2 = 1.5625; v3 = 1.0086, limited to 1 and above v1, so the
+      longitudinal ligament governs: v = 0.5750.
+    inputs:
+      arrangement: staggered
+      hole_diameter: {value: 51, unit: mm}
+      longitudinal_pitch: {value: 120, unit: mm}
+      diagonal_pitch: {value: 150, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        ligament_efficiency: {value: 0.575, unit: "1", rel_tol: 1.0e-6}
+        longitudinal_efficiency: {value: 0.575, unit: "1", rel_tol: 1.0e-6}
+        diagonal_efficiency: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        diagonal_angle_used: {value: 66.42182, unit: deg, rel_tol: 1.0e-6}
+  - id: V-4201-B1
+    title: Circumferential row, 90 degrees
+    kind: boundary
+    source: >-
+      At 90 degrees the formula tends to 2(1 - dop/S3) = 2 x (1 - 51/102) = 1.0000: the hoop ligament carries
+      only the axial stress, half the hoop stress.
+    inputs:
+      arrangement: diagonal_row
+      hole_diameter: {value: 51, unit: mm}
+      diagonal_pitch: {value: 102, unit: mm}
+      diagonal_angle: {value: 90, unit: deg}
+    expect:
+      no_warnings: true
+      results:
+        ligament_efficiency: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        diagonal_efficiency: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-4201-B2
+    title: Row along the axis rated as a diagonal row at 0 degrees
+    kind: boundary
+    source: >-
+      At 0 degrees v2 = (2 - 2 x dop/S3)/2 = 1 - 51/102 = 0.5000, the same as formula (8-13).
+    inputs:
+      arrangement: diagonal_row
+      hole_diameter: {value: 51, unit: mm}
+      diagonal_pitch: {value: 102, unit: mm}
+      diagonal_angle: {value: 0, unit: deg}
+    expect:
+      no_warnings: true
+      results:
+        ligament_efficiency: {value: 0.5, unit: "1", rel_tol: 1.0e-6}
+        diagonal_efficiency: {value: 0.5, unit: "1", rel_tol: 1.0e-6}
+  - id: V-4201-B3
+    title: Irregular row rated over a length of one inside radius
+    kind: boundary
+    source: >-
+      Least efficiency of a 600 mm length with 5 holes: (600 - 5 x 51)/600 = 0.5750; times 1.25 = 0.7188.
+    inputs:
+      arrangement: longitudinal_group
+      hole_diameter: {value: 51, unit: mm}
+      group_length: {value: 600, unit: mm}
+      hole_count: {value: 5, unit: "1"}
+      irregular_basis: inside_radius_length
+    expect:
+      no_warnings: true
+      results:
+        ligament_efficiency: {value: 0.71875, unit: "1", rel_tol: 1.0e-6}
+        longitudinal_efficiency: {value: 0.575, unit: "1", rel_tol: 1.0e-6}
+  - id: V-4201-B4
+    title: Wide circumferential row that does not govern
+    kind: boundary
+    source: >-
+      2 x (1 - 51/204) = 1.5, so the row does not weaken the shell below the plain plate: the efficiency is
+      limited to 1.
+    inputs:
+      arrangement: diagonal_row
+      hole_diameter: {value: 51, unit: mm}
+      diagonal_pitch: {value: 204, unit: mm}
+      diagonal_angle: {value: 90, unit: deg}
+    expect:
+      warnings: [row_not_governing]
+      results:
+        ligament_efficiency: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        diagonal_efficiency: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-4201-R1
+    title: Diagonal pitch closer than 1.2 diameters
+    kind: reject
+    source: >-
+      S3/dop = 60/51 = 1.18 is outside the range of figure 8-9, where the standard does not allow the formula.
+    inputs:
+      arrangement: diagonal_row
+      hole_diameter: {value: 51, unit: mm}
+      diagonal_pitch: {value: 60, unit: mm}
+      diagonal_angle: {value: 45, unit: deg}
+    expect_error: out_of_scope
+  - id: V-4201-R2
+    title: Holes that leave no ligament
+    kind: reject
+    source: >-
+      6 x 51 = 306 mm of holes in a 300 mm length.
+    inputs:
+      arrangement: longitudinal_group
+      hole_diameter: {value: 51, unit: mm}
+      group_length: {value: 300, unit: mm}
+      hole_count: {value: 6, unit: "1"}
+    expect_error: out_of_scope
+  - id: V-4201-R3
+    title: Staggered pattern without the diagonal pitch
+    kind: reject
+    source: >-
+      A staggered pattern needs both pitches.
+    inputs:
+      arrangement: staggered
+      hole_diameter: {value: 51, unit: mm}
+      longitudinal_pitch: {value: 120, unit: mm}
+    expect_error: missing_input
