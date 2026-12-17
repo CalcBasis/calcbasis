@@ -756,6 +756,23 @@ VESSEL_SYMBOLS = {
     "σ_acr·ρ/n_ab": r"\sigma_{acr}\rho/n_{ab}",
     "σ_acr": r"\sigma_{acr}",
     "p_max,fire": r"p_{max,fire}",
+    "ρv²": r"\rho v^2",
+    "ρv²_s": r"\rho v^2_s",
+    "ρv²_t": r"\rho v^2_t",
+    "L_p,min": r"L_{p,min}",
+    "A_t": r"A_t",
+    "σ_st": r"\sigma_{st}",
+    "l_cr": r"l_{cr}",
+    "C_r": r"C_r",
+    "[σ]_t^t": r"[\sigma]_t^t",
+    "δ_p,Y": r"\delta_{p,Y}",
+    "[Y]": r"[Y]",
+    "δ_ep": r"\delta_{ep}",
+    "[σ]_b^t": r"[\sigma]_b^t",
+    "K_op": r"K_{op}",
+    "D_G": r"D_G",
+    "D_b": r"D_b",
+    "p_c": r"p_c",
 }
 
 _PMAX = r"t = t_n - c"
@@ -2586,6 +2603,24 @@ VESSELS = {
             r"\sigma_b = -\sigma_c\,\frac{t_c}{t_b}",
         ],
     },
+    "mechanical/V-8007": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8007-gb-tube-stability-stress",
+        "guidance": (
+            "Use this when the tubes of a fixed-tubesheet or floating-head exchanger go into axial "
+            "compression: it gives the allowable compressive stress of a plain tube from its section, the "
+            "unsupported spans between tubesheets and baffles, the modulus and the yield strength."
+        ),
+        "formulas_latex": [
+            r"C_r = \pi\sqrt{\dfrac{2E^t}{R_{eL}^t}},\quad i = 0.25\sqrt{d^2 + (d - 2\delta_t)^2}",
+            r"l_{cr} = \dfrac{L}{2}\ \text{(no baffles)};\quad l_{cr} = \max\left(\dfrac{a}{\sqrt{2}},\ "
+            r"c\right)\ \text{(baffled)}",
+            r"[\sigma]_{cr}^t = \dfrac{\pi^2 E^t}{1.5\,(l_{cr}/i)^2}\ \left(C_r \le "
+            r"\dfrac{l_{cr}}{i}\right);\quad [\sigma]_{cr}^t = \dfrac{R_{eL}^t}{1.5}\left(1 - "
+            r"\dfrac{l_{cr}/i}{2C_r}\right)\ \left(C_r > \dfrac{l_{cr}}{i}\right)",
+            r"[\sigma]_{cr}^t \le [\sigma]_t^t",
+        ],
+    },
     "mechanical/V-8008": {
         "group": "exchanger-mechanical",
         "slug": "v-8008-differential-expansion-force",
@@ -2617,6 +2652,44 @@ VESSELS = {
             r"N_{max} = \frac{0.78\,(D_b - d_o)^2}{C_1\,P_t^2},\qquad C_1 = 0.866 \text{ (triangular) or } 1 "
             r"\text{ (square)}",
             r"N_r = \frac{D_b}{P_t},\qquad D_s = D_b + c",
+        ],
+    },
+    "mechanical/V-8307": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8307-gb-impingement-entrance-area",
+        "guidance": (
+            "Use this at a shell-side nozzle of a shell-and-tube exchanger: it tells from the nozzle momentum "
+            "flux whether an impingement plate or rods are required, gives the smallest plate size, and "
+            "checks the shell and bundle entrance or exit areas against the momentum flux limit."
+        ),
+        "formulas_latex": [
+            r"\rho v^2 > 2230\ \text{(non-erosive single phase)}\ \text{or}\ 740\ \text{(erosive or boiling "
+            r"liquid)}\ \mathrm{kg/(m\,s^2)}:\ \text{protection required}",
+            r"L_p \ge \max(d_i + 50\ \mathrm{mm},\ 1.2\,d_i)",
+            r"A_s = \pi d_i h + F_1\,\dfrac{\pi d_i^2}{4}\,\dfrac{S - d}{F_2 S}",
+            r"A_t = B_s (D_i - D_L) + (B_s K - A_p)\,\dfrac{S - d}{F_2 S} + A_L",
+            r"\rho v^2\ \text{through}\ A_s\ \text{and}\ A_t \le 5950\ \mathrm{kg/(m\,s^2)}",
+        ],
+    },
+    "mechanical/V-8308": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8308-gb-channel-cover-thickness",
+        "guidance": (
+            "Use this for the bolted flat cover of an exchanger channel: it gives the thickness for the "
+            "operating and bolt-up cases, the thickness that limits the deflection when the channel has a "
+            "pass partition, and the centre deflection of a chosen thickness."
+        ),
+        "formulas_latex": [
+            r"L_G = \dfrac{D_b - D_G}{2},\quad K_{op} = 0.3 + \dfrac{1.78\,W_p L_G}{p_c D_G^3},\quad K_a = "
+            r"\dfrac{1.78\,W_a L_G}{p_c D_G^3}",
+            r"\delta_p = \max\left(D_G\sqrt{\dfrac{K_{op}\,p_c}{[\sigma]^t\phi}},\ "
+            r"D_G\sqrt{\dfrac{K_a\,p_c}{[\sigma]\phi}}\right)",
+            r"\delta_p \ge D_G\left[\dfrac{D_G}{E^t [Y]}\left(0.0435\,p_c + \dfrac{0.5\,[\sigma]_b^t A_b "
+            r"L_G}{D_G^3}\right)\right]^{1/3}\ \text{(with a partition)}",
+            r"[Y] = 0.8\ \mathrm{mm}\ (DN \le 600);\quad \dfrac{DN}{800}\ \mathrm{mm} \le 2.0\ \mathrm{mm}\ "
+            r"(DN > 600)",
+            r"y = \dfrac{D_G}{E^t \delta_{ep}^3}\left[0.0435\,D_G^3 p_c + 0.25\,[\sigma]_b^t A_b (D_b - "
+            r"D_G)\right]",
         ],
     },
     "mechanical/V-8312": {

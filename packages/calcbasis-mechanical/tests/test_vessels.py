@@ -4046,3 +4046,69 @@ def test_vessels_batch_44_independent_checks():
     assert margin_rule(0.05) == (None, None) and margin_rule(35.0) == (None, None)
     r = _run("V-1001", case="safety_valve", working_pressure="2 MPa")
     assert r["design_pressure"] == pytest.approx(2.2) and r["set_tolerance"] == pytest.approx(0.066)
+
+
+def test_vessels_batch_45_independent_checks():
+    from calcbasis_mechanical.vessels.v8007_gb_tube_stability_stress import radius_of_gyration, stability_stress
+    from calcbasis_mechanical.vessels.v8307_gb_impingement_entrance_area import (
+        bundle_entrance_area,
+        shell_entrance_area,
+    )
+    from calcbasis_mechanical.vessels.v8308_gb_channel_cover_thickness import (
+        allowable_deflection,
+        deflection,
+        deflection_thickness,
+    )
+
+    # V-8007: i equals √(I/A) of the tube section; the two formulas meet at R_eL/3 when l_cr/i = C_r
+    d, t = 25.0, 2.5
+    inertia = math.pi * (d**4 - (d - 2 * t) ** 4) / 64.0
+    area = math.pi * (d**2 - (d - 2 * t) ** 2) / 4.0
+    assert radius_of_gyration(d, t) == pytest.approx(math.sqrt(inertia / area))
+    e, rel = 195000.0, 205.0
+    c_r = math.pi * math.sqrt(2.0 * e / rel)
+    assert stability_stress(c_r, e, rel) == pytest.approx(rel / 3.0)
+    assert stability_stress(c_r * (1.0 - 1.0e-9), e, rel) == pytest.approx(rel / 3.0)
+    # elastic branch is the Euler stress over 1.5; short tubes tend to R_eL/1.5
+    assert stability_stress(200.0, e, rel) == pytest.approx(math.pi**2 * e / 200.0**2 / 1.5)
+    assert stability_stress(1.0e-9, e, rel) == pytest.approx(rel / 1.5)
+    values = [stability_stress(x, e, rel) for x in range(10, 400, 10)]
+    assert values == sorted(values, reverse=True)
+    # an interior span governs over a shorter end span only when it exceeds end/√2
+    common = dict(
+        tube_outside_diameter="25 mm",
+        tube_wall_thickness="2.5 mm",
+        support="baffled",
+        elastic_modulus="195000 MPa",
+        yield_strength="205 MPa",
+        allowable_stress="137 MPa",
+    )
+    assert _run("V-8007", end_span="1000 mm", baffle_span="700 mm", **common)["buckling_length"] == pytest.approx(
+        1000.0 / math.sqrt(2.0)
+    )
+    assert _run("V-8007", end_span="1000 mm", baffle_span="720 mm", **common)["buckling_length"] == pytest.approx(720.0)
+
+    # V-8308: formula (8-5) is formula (8-6) solved for the thickness at y = [Y]
+    args = (640.0, 715.0, 1.6, 191000.0, 196.0, 4698.0)
+    for limit in (0.8, 1.25, 2.0):
+        thickness = deflection_thickness(*args, limit)
+        assert deflection(*args, thickness) == pytest.approx(limit)
+    assert allowable_deflection(600.0) == 0.8
+    assert allowable_deflection(640.0) == pytest.approx(0.8) and allowable_deflection(1000.0) == pytest.approx(1.25)
+    assert allowable_deflection(1600.0) == 2.0 and allowable_deflection(2400.0) == 2.0
+    # deflection falls with the cube of the thickness
+    assert deflection(*args, 40.0) / deflection(*args, 80.0) == pytest.approx(8.0)
+
+    # V-8307: with a plate nothing flows through the bundle under the nozzle; without one the term is the
+    # nozzle bore area times the open fraction of the tube field
+    bore, pitch, tube = 203.0, 32.0, 25.0
+    assert shell_entrance_area(bore, 60.0, pitch, tube, 1.0, True) == pytest.approx(math.pi * bore * 60.0)
+    extra = shell_entrance_area(bore, 60.0, pitch, tube, 0.866, False) - math.pi * bore * 60.0
+    assert extra == pytest.approx(math.pi * bore**2 / 4.0 * (pitch - tube) / (0.866 * pitch))
+    # a plate as large as B_s·K leaves only the gap between bundle and shell
+    assert bundle_entrance_area(400.0, 800.0, 760.0, 200.0, 80000.0, pitch, tube, 1.0) == pytest.approx(400.0 * 40.0)
+    # momentum flux scales with the square of the flow
+    base = dict(fluid_kind="non_erosive_single_phase", density="995 kg/m**3", nozzle_inside_diameter="203 mm")
+    one = _run("V-8307", mass_flow="30 kg/s", impingement_plate="none", **base)["nozzle_momentum_flux"]
+    two = _run("V-8307", mass_flow="60 kg/s", impingement_plate="none", **base)["nozzle_momentum_flux"]
+    assert two / one == pytest.approx(4.0)

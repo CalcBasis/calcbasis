@@ -165,10 +165,14 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-7104` 1.0.0 · added · First release. ([#232](https://github.com/CalcBasis/calcbasis/pull/232))
 - `mechanical/V-7109` 1.0.0 · added · First release. ([#214](https://github.com/CalcBasis/calcbasis/pull/214))
 - `mechanical/V-7110` 1.0.0 · added · First release. ([#224](https://github.com/CalcBasis/calcbasis/pull/224))
+- `mechanical/V-8007` 1.0.0 · added · First release.
 - `mechanical/V-8008` 1.0.0 · added · First release. ([#205](https://github.com/CalcBasis/calcbasis/pull/205))
 - `mechanical/V-8112` 1.0.0 · added · First release. ([#207](https://github.com/CalcBasis/calcbasis/pull/207))
+- `mechanical/V-8307` 1.0.0 · added · First release.
+- `mechanical/V-8308` 1.0.0 · added · First release.
 - `mechanical/V-8312` 1.0.0 · added · First release. ([#238](https://github.com/CalcBasis/calcbasis/pull/238))
 - `mechanical/V-8313` 1.0.0 · added · First release. ([#238](https://github.com/CalcBasis/calcbasis/pull/238))
+- `mechanical/V-8313` 1.0.1 · verification · The formula was checked against GB/T 151-2026 clause 8.3.1.2, formula (8-11), and agrees. Results are unchanged.
 - `mechanical/V-8314` 1.0.0 · added · First release. ([#211](https://github.com/CalcBasis/calcbasis/pull/211))
 - `mechanical/V-8316` 1.0.0 · added · First release. ([#227](https://github.com/CalcBasis/calcbasis/pull/227))
 - `mechanical/V-8319` 1.0.0 · added · First release. ([#219](https://github.com/CalcBasis/calcbasis/pull/219))
@@ -207,6 +211,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-9207` 1.0.0 · added · First release. ([#227](https://github.com/CalcBasis/calcbasis/pull/227))
 - `mechanical/V-9208` 1.0.0 · added · First release. ([#228](https://github.com/CalcBasis/calcbasis/pull/228))
 - `mechanical/V-9211` 1.0.0 · added · First release. ([#225](https://github.com/CalcBasis/calcbasis/pull/225))
+- `mechanical/V-9211` 1.0.1 · verification · The momentum flux limits 2230 and 740 kg/(m·s²) were checked against GB/T 151-2026 clause 7.8.1.1 and agree. Results are unchanged.
 - `mechanical/V-9301` 1.0.0 · added · First release. ([#203](https://github.com/CalcBasis/calcbasis/pull/203))
 - `mechanical/V-9302` 1.0.0 · added · First release. ([#218](https://github.com/CalcBasis/calcbasis/pull/218))
 - `mechanical/V-9304` 1.0.0 · added · First release. ([#217](https://github.com/CalcBasis/calcbasis/pull/217))

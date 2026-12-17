@@ -16,7 +16,9 @@ TEMA = Source(
     "for U-bent exchanger tubes (Zhejiang Guanyu, tubingchina.com), and the same expression is quoted from "
     "vessel software output in an Eng-Tips thread. The same page states that thinning in the bend should not "
     "exceed a nominal 17 % of the original wall for materials that do not work-harden much, and flattening "
-    "10 % of the outside diameter.",
+    "10 % of the outside diameter. On 2026-12-17 the formula was also checked against GB/T 151-2026 clause "
+    "8.3.1.2, formula (8-11), which gives the minimum thickness before bending as the straight-tube thickness "
+    "times (1 + d/(4R)); it agrees.",
 )
 
 
@@ -45,7 +47,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="U-bend tube wall thickness before bending (TEMA)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Minimum tube wall before bending a U-tube so that the thinned outer side of the bend still has the "
             "wall a straight tube needs, by the TEMA rule t0 = t1·(1 + do/4R), with a check of a chosen gauge."

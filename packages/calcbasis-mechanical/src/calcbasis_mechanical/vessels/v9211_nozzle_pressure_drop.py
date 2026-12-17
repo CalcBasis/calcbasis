@@ -18,7 +18,10 @@ VELOCITY_HEADS = Source(
     "TEMA limits on the momentum flux ρv² in the inlet nozzle, above which an impingement plate is required, "
     "are restated from memory in SI units: 2230 kg/(m·s²) (1500 lb/(ft·s²)) for non-abrasive single-phase "
     "fluids, 740 kg/(m·s²) (500 lb/(ft·s²)) for other liquids including a liquid at its boiling point; "
-    "gases, vapours and two-phase mixtures always need protection. TEMA was not read.",
+    "gases, vapours and two-phase mixtures always need protection. TEMA was not read. On 2026-12-17 the two "
+    "limits were checked against GB/T 151-2026 clause 7.8.1.1, which gives the same 2230 and 740 kg/(m·s²); "
+    "that clause requires protection regardless of ρv² for erosive gases, vapours and gas-liquid mixtures. "
+    "V-8307 applies the GB/T 151 rule with the fluid kind as an input.",
 )
 
 
@@ -71,7 +74,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Exchanger nozzle pressure drop and ρv²",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Velocity, momentum flux ρv² and pressure loss in the inlet and outlet nozzles of one side of a "
             "heat exchanger, by velocity heads, with the momentum-flux limits for impingement protection."
