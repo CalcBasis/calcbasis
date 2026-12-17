@@ -1,0 +1,138 @@
+---
+title: What a small model has to get right to check one pipe
+description: One routine pipe check is 60 arithmetic operations and nine table values by hand. What an agent on a small model must get right, with and without a tool.
+pubDate: 2026-12-17T09:00:00Z
+calcs: [mechanical/P-101, mechanical/P-107, mechanical/P-126, mechanical/P-201, mechanical/P-122, mechanical/P-106, mechanical/P-320]
+---
+import Tex from '../../components/notes/Tex.astro';
+import { noteRuns } from '../../lib/notes';
+
+export const r = noteRuns('what-a-small-model-has-to-get-right');
+export const OPS = 60;
+export const TABLE = 9;
+export const all = (p, n) => r.f(Math.pow(p, n) * 100, 2);
+export const SIZES = { tools: 8272, instructions: 864, searchWide: 79884, searchNarrow: 27701, describe: 37330, run: 22077 };
+export const wide = SIZES.tools + SIZES.instructions + SIZES.searchWide + SIZES.describe + SIZES.run;
+export const narrow = SIZES.tools + SIZES.instructions + SIZES.searchNarrow + SIZES.describe + SIZES.run;
+export const tokens = (chars) => r.f(chars / 4, 2);
+
+An agent does not have to run on the largest model. Open-source agents such as [Hermes Agent](https://hermes-agent.nousresearch.com/docs/) from Nous Research can use a model served on the user's own computer, and people choose small models because they are cheap to run all day. A small model has two limits that matter for engineering work. It makes more mistakes in long chains of steps, and it has less room to keep a long calculation in view.
+
+This note takes one ordinary task and counts what has to go right. It then counts what changes when the arithmetic and the tables are handed to a calculation tool, and what that costs in context. We did not run a small model for this note, and we say below what that leaves open.
+
+## The task
+
+A hot water line in NPS 6 schedule 40 seamless pipe, ASTM A106 Grade B.
+
+- Is the wall thick enough for 4 MPa at 150 °C under ASME B31.3, with 1.5 mm corrosion allowance and a 12.5 % mill tolerance?
+- What is the pressure drop for 100 m³/h of water at 120 °C through 200 m of pipe, with fittings that add up to K = 12 and an outlet 10 m above the inlet?
+
+Any piping engineer does this in a few minutes with a pipe table, a stress table and a calculator. The answers, from the engine that builds this site: the smallest nominal wall is {r.q('wall.minimum_nominal_thickness')} against the {r.q('pipe.wall_thickness', 4)} of schedule 40, so the wall is sufficient, and the pressure drop is {r.q('drop.total_pressure_drop')}, of which {r.q('drop.static_drop')} is the lift.
+
+## Counted by hand
+
+A model without tools has to do what the engineer does, without the tables and without the calculator.
+
+First it has to know nine numbers that come from tables and cannot be derived:
+
+| Value | From | Engine value |
+| --- | --- | --- |
+| Outside diameter of NPS 6 | ASME B36.10M | {r.q('pipe.outside_diameter', 4)} |
+| Wall of schedule 40 | ASME B36.10M | {r.q('pipe.wall_thickness', 4)} |
+| Allowable stress of A106 Grade B at 150 °C | B31.3 stress basis | {r.q('stress.allowable_stress', 4)} |
+| Quality factor E, seamless pipe | B31.3 | {r.f(r.n('factors.quality_factor'))} |
+| Weld strength reduction factor W | B31.3 | {r.f(r.n('factors.weld_strength_reduction'))} |
+| Coefficient Y, ferritic steel | B31.3 | {r.f(r.n('factors.coefficient_y'))} |
+| Density of water at 120 °C | property correlation | {r.q('water.density', 4)} |
+| Viscosity of water at 120 °C | property correlation | {r.q('water.dynamic_viscosity')} |
+| Roughness of new steel pipe | Moody data | {r.q('roughness.roughness')} |
+
+Then it has to do the arithmetic. We wrote the hand calculation as a script in which every addition, subtraction, multiplication, division, power, root and logarithm is counted once:
+
+| Part | Operations |
+| --- | --- |
+| Inside diameter | 2 |
+| Wall thickness: pressure design thickness, allowance, mill tolerance | 10 |
+| Velocity, with the flow converted from m³/h | 6 |
+| Reynolds number and relative roughness | 5 |
+| Friction factor from the Colebrook equation, 3 iterations starting from 0.02 | 25 |
+| Friction, fittings and static pressure drop, and their sum | 12 |
+| **Total** | **{OPS}** |
+
+The Colebrook equation is the largest part, because the friction factor appears on both sides and has to be found by repetition:
+
+<Tex block f="\frac{1}{\sqrt{f}} = -2\,\log_{10}\!\left(\frac{\varepsilon/d}{3.7} + \frac{2.51}{Re\,\sqrt{f}}\right)" />
+
+That makes {OPS + TABLE} things to get right: {OPS} operations and {TABLE} remembered values. None of them is hard. The difficulty is that the answer is right only if all of them are.
+
+## What a chain of {OPS + TABLE} steps does to a small error rate
+
+If each step is right with the same probability and the steps fail independently, the chance that all of them are right is that probability raised to the number of steps.
+
+| Each step right | All {TABLE} table values right | All {OPS + TABLE} steps right |
+| --- | --- | --- |
+| 99.9 % | {all(0.999, TABLE)} % | {all(0.999, OPS + TABLE)} % |
+| 99 % | {all(0.99, TABLE)} % | {all(0.99, OPS + TABLE)} % |
+| 98 % | {all(0.98, TABLE)} % | {all(0.98, OPS + TABLE)} % |
+| 95 % | {all(0.95, TABLE)} % | {all(0.95, OPS + TABLE)} % |
+
+This is arithmetic about a chain, not a measurement of any model. Real errors are not independent and not all steps are equally hard. But the direction agrees with what has been measured. A [study published in 2026](https://arxiv.org/abs/2605.00817) gave language models written arithmetic procedures of 5 to 95 steps, with no tools, and reports that average first-answer accuracy fell from 63 % at 5 steps to 20 % at 95 steps.
+
+A wrong step in this task does not look wrong. A wall of 6.02 mm instead of {r.f(r.n('pipe.wall_thickness', 'mm'), 4)} mm is the NPS 4 value, an allowable stress of 118 MPa is a real value from a different code, and a friction factor of 0.018 is plausible for steel pipe. The result reads like an engineering answer either way.
+
+## The same task with a calculation tool
+
+With the CalcBasis MCP server the model makes seven calls, one for each of [P-101](/calculations/mechanical/p-101-steel-pipe-dimensions/), [P-107](/calculations/mechanical/p-107-allowable-stress-basis/), [P-126](/calculations/mechanical/p-126-b313-design-factors/), [P-201](/calculations/mechanical/p-201-b313-wall-thickness/), [P-122](/calculations/mechanical/p-122-water-properties/), [P-106](/calculations/mechanical/p-106-pipe-roughness/) and [P-320](/calculations/mechanical/p-320-line-pressure-drop/). What it has to get right changes:
+
+| | By hand | With the tool |
+| --- | --- | --- |
+| Arithmetic operations done by the model | {OPS} | 0 |
+| Table values recalled from memory | {TABLE} | 0 |
+| Values copied from one result into the next call | 0 | {TABLE} |
+| Calculations to choose and call | 0 | 7 |
+
+The nine table values are still there, but they are now copied from a result the model has just read, not recalled. The Colebrook iteration happens in the engine.
+
+The model can still make mistakes: pick the wrong calculation, copy a number wrongly, or describe the task wrongly. The difference is that some of these mistakes are now refused, where a slip in hand arithmetic passes silently. Three refusals from this task, as the engine words them:
+
+- A material written as `a106_b`: *Input "material" must be one of: a106_grade_a, a106_grade_b, a106_grade_c, …* (This one is ours. It is the name we guessed while preparing this note.)
+- The corrosion allowance left out: *mechanical/P-201 is missing required input(s): allowances.* The hint adds that there is no default and that 0 has to be stated if there is none.
+- A pressure given in mm: *Input "design_pressure" was given in "mm", which is not compatible with "MPa".*
+
+Results also carry warnings the model did not ask for. For water at 120 °C the engine notes that the vapour pressure is {r.q('water.vapour_pressure', 4)}, above atmospheric pressure, so the water is liquid only if the line pressure stays higher. For the pipe table it notes that the wall is nominal and that pressure design has to subtract the mill tolerance.
+
+A tool does not catch a wrong number that is plausible. If the model passes 200 m as 20 m, the engine computes the pressure drop of a 20 m line. The inputs are returned with every result so that a reviewer can see them, but someone has to look.
+
+## What it costs in context
+
+A tool is not free for a small model. Everything a tool returns is text the model has to read, and it takes room. The Hermes Agent guide for local models says the agent [needs at least 64,000 tokens of context](https://hermes-agent.nousresearch.com/docs/guides/local-ollama-setup) for work with tools, so room is limited.
+
+We measured what our own server returns for this task, in characters of JSON:
+
+| | Characters |
+| --- | --- |
+| Tool list and server instructions, once per session | {r.f(SIZES.tools + SIZES.instructions, 4)} |
+| 7 searches at the default of 10 results | {r.f(SIZES.searchWide, 5)} |
+| 7 searches limited to 3 results | {r.f(SIZES.searchNarrow, 5)} |
+| 7 calls of describe_calculation | {r.f(SIZES.describe, 5)} |
+| 7 calls of run_calculation | {r.f(SIZES.run, 5)} |
+
+With default searches the task returns about {r.f(wide, 3)} characters. At a rough four characters per token that is about {tokens(wide)} tokens, more than half of a 64,000-token window. With searches limited to three results it is about {r.f(narrow, 2)} characters, or about {tokens(narrow)} tokens. JSON usually needs more tokens per character than prose, so the real figures are somewhat higher.
+
+That is more than we would like. Most of it is description: every search result carries a summary, and every result repeats formulas, assumptions and sources so that it can be checked on its own. For an agent with a small window, three things reduce it today:
+
+- **Pass `limit` to search.** Three results were enough to find the right calculation in all seven searches of this task.
+- **Search less.** The description of one calculation names the ones that supply its inputs. P-320 points to P-101, P-122 and P-106; P-201 points to P-126 and P-101.
+- **Do not keep old results.** After a number has been copied into the next call, the earlier result is no longer needed in the window. An agent that compresses its history can drop it.
+
+## What this does not show
+
+We counted steps and characters. We did not measure how often a particular small model gets this task wrong by hand, or how often it calls the tools correctly. Both depend on the model and on how it is run, and calling tools is itself something small models do less reliably than large ones. The table of probabilities is an illustration of how errors accumulate in a chain, with assumed rates.
+
+If you run an agent on a small model and try this task both ways, we would like to see the result, including the cases where the tool did not help. [Open an issue on GitHub](https://github.com/CalcBasis/calcbasis/issues/new/choose) or use the server's `report_issue` tool.
+
+Results from this site are for reference and need review by a qualified engineer, as every result says. That holds whichever model asked for them.
+
+## Reproduce it
+
+The engine values in this note are computed when the site is built, from the inputs in [what-a-small-model-has-to-get-right.runs.json](https://github.com/CalcBasis/calcbasis/blob/main/site/src/content/notes/what-a-small-model-has-to-get-right.runs.json). The count of operations and the sizes of the answers come from [note_small_models.py](https://github.com/CalcBasis/calcbasis/blob/main/site/scripts/note_small_models.py), which also checks that the hand calculation agrees with the engine to four digits. The size of the tool list is that of the `tools` array returned by the server's `tools/list`, {r.f(SIZES.tools, 4)} characters, plus {SIZES.instructions} characters of instructions. Sizes were measured on 17 December 2026 and change as descriptions are edited. How to connect an agent is on the [Connect page](/agents/).
