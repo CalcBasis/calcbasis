@@ -315,6 +315,34 @@ VESSEL_SYMBOLS = {
     "V_c/V": r"V_c/V",
     "f_s": r"f_s",
     "t_2/t_1": r"t_2/t_1",
+    "P_set": r"P_{set}",
+    "P_max": r"P_{max}",
+    "ΔP_acc": r"\Delta P_{acc}",
+    "P_s1": r"P_{s1}",
+    "P_s2": r"P_{s2}",
+    "P_max/P_set − 1": r"P_{max}/P_{set} - 1",
+    "a_l": r"a_l",
+    "a_t": r"a_t",
+    "a_v": r"a_v",
+    "F_l": r"F_l",
+    "F_t": r"F_t",
+    "R_max": r"R_{max}",
+    "R_min": r"R_{min}",
+    "E_max": r"E_{max}",
+    "E_min": r"E_{min}",
+    "M_r/M_o": r"M_r/M_o",
+    "n_r": r"n_r",
+    "Δσ_ref": r"\Delta\sigma_{ref}",
+    "N_ref": r"N_{ref}",
+    "Δσ_max": r"\Delta\sigma_{max}",
+    "Δσ_eq": r"\Delta\sigma_{eq}",
+    "ΔQ": r"\Delta Q",
+    "S_Q": r"S_Q",
+    "ΔQ/S_Q": r"\Delta Q/S_Q",
+    "σ_m + σ_b": r"\sigma_m + \sigma_b",
+    "σ_m − σ_b": r"\sigma_m - \sigma_b",
+    "σ_F1": r"\sigma_{F1}",
+    "σ_F2": r"\sigma_{F2}",
 }
 
 _PMAX = r"t = t_n - c"
@@ -449,6 +477,20 @@ VESSELS = {
         ),
         "formulas_latex": [
             r"MAWP = \min_i\left(MAWP_i - p_{h,i}\right)",
+        ],
+    },
+    "mechanical/V-1313": {
+        "group": "vessel-basics",
+        "slug": "v-1313-overpressure-set-limits",
+        "guidance": (
+            "Use this when setting relief devices on a vessel built to ASME rules: from the MAWP it gives the "
+            "highest pressure allowed during relief and the highest set pressures for a single device, "
+            "several devices or the fire case, and the overpressure left for a device at your set pressure."
+        ),
+        "formulas_latex": [
+            r"P_{max} = MAWP + \max\left(a\,MAWP,\ \Delta P_{min}\right),\qquad a = 0.10,\ 0.16,\ 0.21",
+            r"\Delta P_{min} = 3\ \text{psi (single)},\ 4\ \text{psi (multiple)}",
+            r"P_{s1} = MAWP,\qquad P_{s2} = 1.05\,MAWP\ \text{(multiple)},\ 1.10\,MAWP\ \text{(fire)}",
         ],
     },
     "mechanical/V-1314": {
@@ -1101,6 +1143,50 @@ VESSELS = {
             r"\sigma_b = \frac{M_{max}}{Z},\qquad Z = \frac{\pi\,(D_o^4 - D_i^4)}{32\,D_o}",
         ],
     },
+    "mechanical/V-6604": {
+        "group": "vessel-supports",
+        "slug": "v-6604-transport-saddle-loads",
+        "guidance": (
+            "Use this when a horizontal vessel travels by road, rail or sea on two saddles: with the "
+            "acceleration factors from the carrier it gives the forces the lashings must hold, the highest "
+            "and lowest saddle loads and whether a saddle or one side of its base lifts."
+        ),
+        "formulas_latex": [
+            r"F_l = a_l\,W,\qquad F_t = a_t\,W,\qquad W = m\,g",
+            r"R_{max} = \frac{W\,(1 + a_v)}{2} + \frac{F_l\,h}{L},\qquad R_{min} = \frac{W\,(1 - a_v)}{2} - "
+            r"\frac{F_l\,h}{L}",
+            r"E = \frac{W\,(1 \pm a_v)}{4} \pm \frac{F_t\,h}{2\,b}",
+            r"\frac{M_r}{M_o} = \frac{W\,(1 - a_v)\,b}{2\,F_t\,h}",
+        ],
+    },
+    "mechanical/V-7012": {
+        "group": "vessel-stress",
+        "slug": "v-7012-rainflow-cycle-counting",
+        "guidance": (
+            "Use this when the stress at a point does not cycle at one constant range: give the sequence of "
+            "peaks and valleys and it counts the cycles by the rainflow method, lists them, and reduces them "
+            "to an equivalent range and, with one point of an S-N line, a damage sum."
+        ),
+        "formulas_latex": [
+            r"\Delta\sigma_{eq} = \left(\frac{\sum n_i\,\Delta\sigma_i^{\,m}}{\sum n_i}\right)^{1/m}",
+            r"D = \frac{n_r \sum n_i\,\Delta\sigma_i^{\,m}}{N_{ref}\,\Delta\sigma_{ref}^{\,m}}",
+        ],
+    },
+    "mechanical/V-7013": {
+        "group": "vessel-stress",
+        "slug": "v-7013-thermal-ratchet-limit",
+        "guidance": (
+            "Use this for a shell that sees a temperature difference through its wall on every start-up or "
+            "shutdown while under pressure: it gives the largest thermal stress range that will not make the "
+            "wall grow a little with every cycle, and how much of it your range uses."
+        ),
+        "formulas_latex": [
+            r"X = \frac{P_m}{S_y},\qquad S_Q = Y\,S_y",
+            r"\text{linear:}\quad Y = \frac{1}{X}\ (X < 0.5),\qquad Y = 4\,(1 - X)\ (0.5 \le X \le 1)",
+            r"\text{parabolic:}\quad Y = \frac{1}{0.1224 + 0.9944\,X^2}\ (X < 0.615),\qquad Y = 5.2\,(1 - X)\ "
+            r"(0.615 \le X \le 1)",
+        ],
+    },
     "mechanical/V-7015": {
         "group": "vessel-stress",
         "slug": "v-7015-thermal-shock-stress",
@@ -1127,6 +1213,20 @@ VESSELS = {
         "formulas_latex": [
             r"P = \frac{T_1\left(C + \log_{10} t_1\right)}{1000}",
             r"t_2 = 10^{\,1000\,P/T_2 - C}",
+        ],
+    },
+    "mechanical/V-7102": {
+        "group": "vessel-stress",
+        "slug": "v-7102-stress-linearization",
+        "guidance": (
+            "Use this on finite element results: give one stress component at points along a line through the "
+            "wall and it splits it into the membrane, bending and peak parts that design-by-analysis limits "
+            "are written for. Repeat for each component, then combine them."
+        ),
+        "formulas_latex": [
+            r"\sigma_m = \frac{1}{t}\int_0^t \sigma\,dx",
+            r"\sigma_b = \frac{6}{t^2}\int_0^t \sigma\left(\frac{t}{2} - x\right)dx",
+            r"\sigma_F = \sigma_{surface} - \left(\sigma_m \pm \sigma_b\right)",
         ],
     },
     "mechanical/V-7103": {

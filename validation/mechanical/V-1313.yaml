@@ -1,0 +1,102 @@
+calculation: mechanical/V-1313
+cases:
+  - id: V-1313-V1
+    title: Single relief valve set at the MAWP of 1.0 MPa
+    kind: hand_calculation
+    source: >-
+      One device: accumulation 10 % of 1.0 MPa = 0.1 MPa (above the 3 psi floor of 0.0207 MPa), so the
+      pressure may reach 1.1 MPa. The device may be set no higher than the MAWP; set at 1.0 MPa it has 1.1/1.0
+      - 1 = 10 % overpressure to reach full lift. The percentages are as widely quoted from UG-125 and UG-134;
+      the code text itself was not read.
+    inputs:
+      mawp: {value: 1.0, unit: MPa}
+      case: single_device
+      set_pressure: {value: 1.0, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        maximum_relieving_pressure: {value: 1.1, unit: MPa, rel_tol: 1.0e-6}
+        allowable_accumulation: {value: 0.1, unit: MPa, rel_tol: 1.0e-6}
+        first_device_set_limit: {value: 1, unit: MPa, rel_tol: 1.0e-6}
+        additional_device_set_limit: {value: 1, unit: MPa, rel_tol: 1.0e-6}
+        allowable_overpressure: {value: 0.1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1313-V2
+    title: Second valve of a multiple installation set at 105 %
+    kind: hand_calculation
+    source: >-
+      Multiple devices: accumulation 16 % = 0.16 MPa, so 1.16 MPa during relief. The first device is set at or
+      below 1.0 MPa, the others up to 1.05 MPa. A valve set at 1.05 MPa has 1.16/1.05 - 1 = 10.48 %
+      overpressure.
+    inputs:
+      mawp: {value: 1.0, unit: MPa}
+      case: multiple_devices
+      set_pressure: {value: 1.05, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        maximum_relieving_pressure: {value: 1.16, unit: MPa, rel_tol: 1.0e-6}
+        allowable_accumulation: {value: 0.16, unit: MPa, rel_tol: 1.0e-6}
+        first_device_set_limit: {value: 1, unit: MPa, rel_tol: 1.0e-6}
+        additional_device_set_limit: {value: 1.05, unit: MPa, rel_tol: 1.0e-6}
+        allowable_overpressure: {value: 0.1047619, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1313-V3
+    title: Fire case
+    kind: hand_calculation
+    source: >-
+      External fire: accumulation 21 % = 0.21 MPa, 1.21 MPa during relief; supplemental fire devices may be
+      set up to 1.10 MPa. A valve set at the MAWP has 21 % overpressure.
+    inputs:
+      mawp: {value: 1.0, unit: MPa}
+      case: fire
+      set_pressure: {value: 1.0, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        maximum_relieving_pressure: {value: 1.21, unit: MPa, rel_tol: 1.0e-6}
+        allowable_accumulation: {value: 0.21, unit: MPa, rel_tol: 1.0e-6}
+        first_device_set_limit: {value: 1, unit: MPa, rel_tol: 1.0e-6}
+        additional_device_set_limit: {value: 1.1, unit: MPa, rel_tol: 1.0e-6}
+        allowable_overpressure: {value: 0.21, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1313-V4
+    title: Set pressure above the limit
+    kind: hand_calculation
+    source: >-
+      A single device set at 1.05 MPa on a 1.0 MPa vessel is above the limit of 1.0 MPa; the note says so. The
+      overpressure left would be 1.1/1.05 - 1 = 4.76 %.
+    inputs:
+      mawp: {value: 1.0, unit: MPa}
+      case: single_device
+      set_pressure: {value: 1.05, unit: MPa}
+    expect:
+      warnings: [set_pressure_above_limit]
+      results:
+        maximum_relieving_pressure: {value: 1.1, unit: MPa, rel_tol: 1.0e-6}
+        allowable_accumulation: {value: 0.1, unit: MPa, rel_tol: 1.0e-6}
+        first_device_set_limit: {value: 1, unit: MPa, rel_tol: 1.0e-6}
+        additional_device_set_limit: {value: 1, unit: MPa, rel_tol: 1.0e-6}
+        allowable_overpressure: {value: 0.04761905, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1313-B1
+    title: Low pressure vessel where the 3 psi floor governs
+    kind: boundary
+    source: >-
+      At a MAWP of 0.1 MPa, 10 % is 0.01 MPa but the floor is 3 psi = 3 x 6.894757 kPa = 20.684 kPa, so the
+      pressure may reach 0.12068 MPa.
+    inputs:
+      mawp: {value: 0.1, unit: MPa}
+      case: single_device
+    expect:
+      warnings: [minimum_accumulation_governs]
+      results:
+        maximum_relieving_pressure: {value: 0.1206843, unit: MPa, rel_tol: 1.0e-6}
+        allowable_accumulation: {value: 0.02068427, unit: MPa, rel_tol: 1.0e-6}
+        first_device_set_limit: {value: 0.1, unit: MPa, rel_tol: 1.0e-6}
+        additional_device_set_limit: {value: 0.1, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1313-R1
+    title: MAWP of zero
+    kind: reject
+    source: >-
+      The MAWP must be positive.
+    inputs:
+      mawp: {value: 0, unit: MPa}
+      case: single_device
+    expect_error: out_of_scope

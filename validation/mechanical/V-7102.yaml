@@ -1,0 +1,115 @@
+calculation: mechanical/V-7102
+cases:
+  - id: V-7102-V1
+    title: Three points 100, 40, 20 MPa across 20 mm
+    kind: hand_calculation
+    source: >-
+      Membrane: (10 x 70 + 10 x 30)/20 = 50 MPa. Integral of stress times (t/2 - x): first piece, stress 100 -
+      6x and lever 10 - x, gives 10000 - 8000 + 2000 = 4000; second piece, stress 60 - 2x, gives 6000 - 12000
+      + 4666.67 = -1333.33; sum 2666.67 MPa mm2 and bending 6 x 2666.67/400 = 40 MPa. Membrane plus bending 90
+      and 10 MPa; peaks 100 - 90 = 10 and 20 - 10 = 10 MPa. Three points only, so a note is given.
+    inputs:
+      points:
+        - {position: "0 mm", stress: "100 MPa"}
+        - {position: "10 mm", stress: "40 MPa"}
+        - {position: "20 mm", stress: "20 MPa"}
+    expect:
+      warnings: [few_points]
+      results:
+        membrane_stress: {value: 50, unit: MPa, rel_tol: 1.0e-6}
+        bending_stress: {value: 40, unit: MPa, rel_tol: 1.0e-6}
+        membrane_plus_bending_first: {value: 90, unit: MPa, rel_tol: 1.0e-6}
+        membrane_plus_bending_last: {value: 10, unit: MPa, rel_tol: 1.0e-6}
+        peak_stress_first: {value: 10, unit: MPa, rel_tol: 1.0e-6}
+        peak_stress_last: {value: 10, unit: MPa, rel_tol: 1.0e-6}
+        thickness: {value: 20, unit: mm, rel_tol: 1.0e-6}
+  - id: V-7102-V2
+    title: Straight line from 100 to 20 MPa
+    kind: hand_calculation
+    source: >-
+      A linear distribution has no peak: membrane (100 + 20)/2 = 60 MPa, bending (100 - 20)/2 = 40 MPa, and
+      the membrane plus bending equals the surface stresses, 100 and 20 MPa.
+    inputs:
+      points:
+        - {position: "0 mm", stress: "100 MPa"}
+        - {position: "20 mm", stress: "20 MPa"}
+    expect:
+      warnings: [few_points]
+      results:
+        membrane_stress: {value: 60, unit: MPa, rel_tol: 1.0e-6}
+        bending_stress: {value: 40, unit: MPa, rel_tol: 1.0e-6}
+        membrane_plus_bending_first: {value: 100, unit: MPa, rel_tol: 1.0e-6}
+        membrane_plus_bending_last: {value: 20, unit: MPa, rel_tol: 1.0e-6}
+        peak_stress_first: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+        peak_stress_last: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+        thickness: {value: 20, unit: mm, rel_tol: 1.0e-6}
+  - id: V-7102-V3
+    title: Five points on a parabola 100 x (1 - x/t)^2
+    kind: hand_calculation
+    source: >-
+      Stresses 100, 56.25, 25, 6.25 and 0 MPa at 0, 5, 10, 15 and 20 mm. Trapezoids give the membrane (78.125
+      + 40.625 + 15.625 + 3.125) x 5/20 = 34.3750 MPa. The moment integral of the four straight pieces, summed
+      numerically in an independent script, is 3333.33 MPa mm2, bending 50.0000 MPa. Peaks 15.6250 MPa at the
+      first surface and 15.6250 MPa at the other. (The exact parabola has membrane 33.33 and bending 50 MPa;
+      the difference is the straight-line interpolation.)
+    inputs:
+      points:
+        - {position: "0 mm", stress: "100.0 MPa"}
+        - {position: "5 mm", stress: "56.25 MPa"}
+        - {position: "10 mm", stress: "25.0 MPa"}
+        - {position: "15 mm", stress: "6.25 MPa"}
+        - {position: "20 mm", stress: "0.0 MPa"}
+    expect:
+      no_warnings: true
+      results:
+        membrane_stress: {value: 34.375, unit: MPa, rel_tol: 1.0e-6}
+        bending_stress: {value: 50, unit: MPa, rel_tol: 1.0e-6}
+        membrane_plus_bending_first: {value: 84.375, unit: MPa, rel_tol: 1.0e-6}
+        membrane_plus_bending_last: {value: -15.625, unit: MPa, rel_tol: 1.0e-6}
+        peak_stress_first: {value: 15.625, unit: MPa, rel_tol: 1.0e-6}
+        peak_stress_last: {value: 15.625, unit: MPa, rel_tol: 1.0e-6}
+        thickness: {value: 20, unit: mm, rel_tol: 1.0e-6}
+  - id: V-7102-B1
+    title: Uniform stress
+    kind: boundary
+    source: >-
+      A constant 80 MPa is all membrane: bending and both peaks are zero.
+    inputs:
+      points:
+        - {position: "0 mm", stress: "80 MPa"}
+        - {position: "5 mm", stress: "80 MPa"}
+        - {position: "10 mm", stress: "80 MPa"}
+        - {position: "15 mm", stress: "80 MPa"}
+        - {position: "20 mm", stress: "80 MPa"}
+    expect:
+      no_warnings: true
+      results:
+        membrane_stress: {value: 80, unit: MPa, rel_tol: 1.0e-6}
+        bending_stress: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+        membrane_plus_bending_first: {value: 80, unit: MPa, rel_tol: 1.0e-6}
+        membrane_plus_bending_last: {value: 80, unit: MPa, rel_tol: 1.0e-6}
+        peak_stress_first: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+        peak_stress_last: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+        thickness: {value: 20, unit: mm, rel_tol: 1.0e-6}
+  - id: V-7102-R1
+    title: First point not at the surface
+    kind: reject
+    source: >-
+      The first position must be 0.
+    inputs:
+      points:
+        - {position: "2 mm", stress: "100 MPa"}
+        - {position: "20 mm", stress: "20 MPa"}
+    expect_error: invalid_value
+  - id: V-7102-R2
+    title: Positions out of order
+    kind: reject
+    source: >-
+      Positions must increase from row to row.
+    inputs:
+      points:
+        - {position: "0 mm", stress: "100 MPa"}
+        - {position: "10 mm", stress: "40 MPa"}
+        - {position: "10 mm", stress: "30 MPa"}
+        - {position: "20 mm", stress: "20 MPa"}
+    expect_error: invalid_value
