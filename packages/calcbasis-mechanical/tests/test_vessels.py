@@ -3574,3 +3574,111 @@ def test_vessels_batch_37_independent_checks():
     )
     assert back["allowable_pressure"] == pytest.approx(0.8)
     assert back["maximum_pitch"] == pytest.approx(240.0)
+
+
+def _air_cooler_cells(rows, passes, ntu, r, n=600):
+    """Outside-stream effectiveness of a tube bundle from the heat balance of n cells along each row.
+
+    The outside stream (capacity rate 1, inlet 0) crosses rows 1..rows; the tube stream (capacity rate 1/r,
+    inlet 1) enters the rows the outside stream leaves by, is mixed between passes and reverses direction.
+    """
+    per = rows // passes
+    c = 1.0 / r / per
+    a = -math.expm1(-ntu / rows) / n
+    inlet = [1.0] * passes
+    for _ in range(500):
+        air = [0.0] * n
+        new = [1.0] + [0.0] * (passes - 1)
+        for row in range(rows):
+            ps = passes - 1 - row // per
+            t = inlet[ps]
+            for i in range(n) if ps % 2 == 0 else reversed(range(n)):
+                mean = (t + a * air[i] / (2 * c)) / (1 + a / (2 * c))
+                q = a * (mean - air[i])
+                air[i] += q * n
+                t -= q / c
+            if ps + 1 < passes:
+                new[ps + 1] += t / per
+        if max(abs(x - y) for x, y in zip(new, inlet, strict=True)) < 1e-13:
+            break
+        inlet = new
+    return sum(air) / n
+
+
+def test_vessels_batch_38_independent_checks():
+    from calcbasis_mechanical.vessels.v9004_crossflow_correction import crossflow_factor
+    from calcbasis_mechanical.vessels.v9405_air_cooler_correction import ARRANGEMENTS, row_effectiveness, row_factor
+    from calcbasis_mechanical.vessels.v9504_offset_strip_fin import factors
+
+    # V-9405: every closed form against the cell-by-cell heat balance.
+    for name, (rows, passes) in ARRANGEMENTS.items():
+        for ntu, r in ((0.5, 0.5), (1.5, 1.0), (3.0, 2.0), (2.0, 0.2)):
+            assert row_effectiveness(name, ntu, r) == pytest.approx(
+                _air_cooler_cells(rows, passes, ntu, r), rel=2e-6
+            ), (
+                name,
+                ntu,
+                r,
+            )
+    # value documented by the ht library for two rows in two passes
+    assert row_effectiveness("two_rows_two_passes_counterflow", 2.0, 0.5) == pytest.approx(0.7523072855817072)
+    # one row is crossflow with the tube stream mixed (V-9004); more rows move towards both unmixed
+    p, r = 25.0 / 90.0, 2.4
+    one = row_factor("one_row", p, r)[0]
+    assert one == pytest.approx(crossflow_factor("hot_mixed", p, r), rel=1e-9)
+    four = row_factor("four_rows_one_pass", p, r)[0]
+    assert one < row_factor("two_rows_one_pass", p, r)[0] < four < crossflow_factor("both_unmixed", p, r)
+    assert four < row_factor("four_rows_two_passes_counterflow", p, r)[0]
+    assert (
+        row_factor("four_rows_two_passes_counterflow", p, r)[0]
+        < row_factor("four_rows_four_passes_counterflow", p, r)[0]
+    )
+    # the tube stream may be the cold one: same P and R give the same factor
+    hot = _run(
+        "V-9405",
+        hot_inlet_temperature="120 degC",
+        hot_outlet_temperature="60 degC",
+        cold_inlet_temperature="30 degC",
+        cold_outlet_temperature="55 degC",
+        tube_side_stream="hot",
+        arrangement="three_rows_one_pass",
+    )
+    cold = _run(
+        "V-9405",
+        hot_inlet_temperature="120 degC",
+        hot_outlet_temperature="95 degC",
+        cold_inlet_temperature="30 degC",
+        cold_outlet_temperature="90 degC",
+        tube_side_stream="cold",
+        arrangement="three_rows_one_pass",
+    )
+    assert cold["correction_factor"] == pytest.approx(hot["correction_factor"])
+
+    # V-9504: limits of the two correlations. At low Re the brackets tend to 1 (laminar power laws); at high
+    # Re the exponents combine to Re^(-0.5403 + 0.134) and Re^(-0.7422 + 0.4429).
+    j1, f1 = factors(10.0, 0.25, 0.03, 0.07)
+    j2, f2 = factors(20.0, 0.25, 0.03, 0.07)
+    assert math.log(j2 / j1) / math.log(2.0) == pytest.approx(-0.5403, abs=2e-3)
+    assert math.log(f2 / f1) / math.log(2.0) == pytest.approx(-0.7422, abs=2e-3)
+    j1, f1 = factors(1.0e7, 0.25, 0.03, 0.07)
+    j2, f2 = factors(2.0e7, 0.25, 0.03, 0.07)
+    assert math.log(j2 / j1) / math.log(2.0) == pytest.approx(-0.4063, abs=2e-3)
+    assert math.log(f2 / f1) / math.log(2.0) == pytest.approx(-0.2993, abs=2e-3)
+    # film coefficient and pressure gradient follow from j and f
+    out = _run(
+        "V-9504",
+        fin_spacing="1.5 mm",
+        fin_height="6.2 mm",
+        fin_thickness="0.1 mm",
+        strip_length="3.2 mm",
+        mass_velocity="10 kg/(m**2*s)",
+        dynamic_viscosity="0.0185 mPa*s",
+        specific_heat="1007 J/(kg*K)",
+        prandtl_number=0.71,
+        density="1.1 kg/m**3",
+    )
+    assert out["heat_transfer_coefficient"] == pytest.approx(out["colburn_factor"] * 10 * 1007 / 0.71 ** (2 / 3))
+    assert out["pressure_gradient"] == pytest.approx(
+        4 * out["friction_factor"] / (out["hydraulic_diameter"] / 1000) * 10**2 / (2 * 1.1)
+    )
+    assert 0.2 < out["colburn_factor"] / out["friction_factor"] < 0.35

@@ -1,0 +1,126 @@
+calculation: mechanical/V-9504
+cases:
+  - id: V-9504-V1
+    title: Air through a 6.3 mm high serrated fin at 10 kg/m2s
+    kind: hand_calculation
+    source: >-
+      Dh = 4 x 1.5 x 6.2 x 3.2/[2 x (1.5 x 3.2 + 6.2 x 3.2 + 0.1 x 6.2) + 0.1 x 1.5] = 2.3493 mm; Re = 10 x
+      0.002349/1.850e-05 = 1269.9; alpha = 0.24194, delta = 0.03125, gamma = 0.06667. j = 0.012204 x 1.08837 =
+      0.013283; f = 0.044395 x 1.08727 = 0.048270. h = 0.013283 x 10 x 1007/0.71^(2/3) = 168.06 W/m2K; dP/L =
+      2 x 0.048270 x 10^2/(1.1 x 0.002349) = 3735.7 Pa/m.
+    inputs:
+      fin_spacing: {value: 1.5, unit: mm}
+      fin_height: {value: 6.2, unit: mm}
+      fin_thickness: {value: 0.1, unit: mm}
+      strip_length: {value: 3.2, unit: mm}
+      mass_velocity: {value: 10, unit: kg/(m**2*s)}
+      dynamic_viscosity: {value: 0.0185, unit: mPa*s}
+      specific_heat: {value: 1007, unit: J/(kg*K)}
+      prandtl_number: {value: 0.71, unit: "1"}
+      density: {value: 1.1, unit: kg/m**3}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 168.0626, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        pressure_gradient: {value: 3735.692, unit: Pa/m, rel_tol: 1.0e-6}
+        colburn_factor: {value: 0.01328252, unit: "1", rel_tol: 1.0e-6}
+        friction_factor: {value: 0.04826983, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 1269.902, unit: "1", rel_tol: 1.0e-6}
+        hydraulic_diameter: {value: 2.349319, unit: mm, rel_tol: 1.0e-6}
+  - id: V-9504-V2
+    title: Compressed air at 45 kg/m2s, upper part of the range
+    kind: hand_calculation
+    source: >-
+      Dh = 4 x 1.2 x 4.6 x 3.0/[2 x (1.2 x 3.0 + 4.6 x 3.0 + 0.15 x 4.6) + 0.15 x 1.2] = 1.8218 mm; Re = 45 x
+      0.001822/2.000e-05 = 4099.0; alpha = 0.26087, delta = 0.05000, gamma = 0.12500. j = 0.006585 x 1.18030 =
+      0.007773; f = 0.017918 x 2.10598 = 0.037734. h = 0.007773 x 45 x 1010/0.7^(2/3) = 448.10 W/m2K; dP/L = 2
+      x 0.037734 x 45^2/(2.5 x 0.001822) = 33554.5 Pa/m.
+    inputs:
+      fin_spacing: {value: 1.2, unit: mm}
+      fin_height: {value: 4.6, unit: mm}
+      fin_thickness: {value: 0.15, unit: mm}
+      strip_length: {value: 3.0, unit: mm}
+      mass_velocity: {value: 45, unit: kg/(m**2*s)}
+      dynamic_viscosity: {value: 0.02, unit: mPa*s}
+      specific_heat: {value: 1010, unit: J/(kg*K)}
+      prandtl_number: {value: 0.7, unit: "1"}
+      density: {value: 2.5, unit: kg/m**3}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 448.103, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        pressure_gradient: {value: 33554.53, unit: Pa/m, rel_tol: 1.0e-6}
+        colburn_factor: {value: 0.007772773, unit: "1", rel_tol: 1.0e-6}
+        friction_factor: {value: 0.03773397, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 4099.01, unit: "1", rel_tol: 1.0e-6}
+        hydraulic_diameter: {value: 1.821782, unit: mm, rel_tol: 1.0e-6}
+  - id: V-9504-V3
+    title: Water through the same fin
+    kind: hand_calculation
+    source: >-
+      Dh = 4 x 1.5 x 6.2 x 3.2/[2 x (1.5 x 3.2 + 6.2 x 3.2 + 0.1 x 6.2) + 0.1 x 1.5] = 2.3493 mm; Re = 300 x
+      0.002349/8.000e-04 = 881.0; alpha = 0.24194, delta = 0.03125, gamma = 0.06667. j = 0.014870 x 1.06149 =
+      0.015784; f = 0.058237 x 1.02331 = 0.059594. h = 0.015784 x 300 x 4180/5.5^(2/3) = 6352.43 W/m2K; dP/L =
+      2 x 0.059594 x 300^2/(995 x 0.002349) = 4588.9 Pa/m.
+    inputs:
+      fin_spacing: {value: 1.5, unit: mm}
+      fin_height: {value: 6.2, unit: mm}
+      fin_thickness: {value: 0.1, unit: mm}
+      strip_length: {value: 3.2, unit: mm}
+      mass_velocity: {value: 300, unit: kg/(m**2*s)}
+      dynamic_viscosity: {value: 0.8, unit: mPa*s}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      prandtl_number: {value: 5.5, unit: "1"}
+      density: {value: 995, unit: kg/m**3}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 6352.428, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        pressure_gradient: {value: 4588.929, unit: Pa/m, rel_tol: 1.0e-6}
+        colburn_factor: {value: 0.01578401, unit: "1", rel_tol: 1.0e-6}
+        friction_factor: {value: 0.05959418, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 880.9947, unit: "1", rel_tol: 1.0e-6}
+        hydraulic_diameter: {value: 2.349319, unit: mm, rel_tol: 1.0e-6}
+  - id: V-9504-B1
+    title: Very low mass velocity, below the range of the data
+    kind: boundary
+    source: >-
+      Dh = 4 x 1.5 x 6.2 x 3.2/[2 x (1.5 x 3.2 + 6.2 x 3.2 + 0.1 x 6.2) + 0.1 x 1.5] = 2.3493 mm; Re = 0.8 x
+      0.002349/1.850e-05 = 101.6; alpha = 0.24194, delta = 0.03125, gamma = 0.06667. j = 0.047771 x 1.00443 =
+      0.047982; f = 0.289376 x 1.00000 = 0.289377. h = 0.047982 x 0.8 x 1007/0.71^(2/3) = 48.57 W/m2K; dP/L =
+      2 x 0.289377 x 0.8^2/(1.1 x 0.002349) = 143.3 Pa/m. Re is below 120, so the result carries a note.
+    inputs:
+      fin_spacing: {value: 1.5, unit: mm}
+      fin_height: {value: 6.2, unit: mm}
+      fin_thickness: {value: 0.1, unit: mm}
+      strip_length: {value: 3.2, unit: mm}
+      mass_velocity: {value: 0.8, unit: kg/(m**2*s)}
+      dynamic_viscosity: {value: 0.0185, unit: mPa*s}
+      specific_heat: {value: 1007, unit: J/(kg*K)}
+      prandtl_number: {value: 0.71, unit: "1"}
+      density: {value: 1.1, unit: kg/m**3}
+    expect:
+      warnings: [reynolds_outside_correlation]
+      results:
+        heat_transfer_coefficient: {value: 48.5693, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        pressure_gradient: {value: 143.3307, unit: Pa/m, rel_tol: 1.0e-6}
+        colburn_factor: {value: 0.04798232, unit: "1", rel_tol: 1.0e-6}
+        friction_factor: {value: 0.289377, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 101.5922, unit: "1", rel_tol: 1.0e-6}
+        hydraulic_diameter: {value: 2.349319, unit: mm, rel_tol: 1.0e-6}
+  - id: V-9504-R1
+    title: Fin thickness of zero
+    kind: reject
+    source: >-
+      The correlation needs a real fin thickness (gamma = t/s appears with a negative power).
+    inputs:
+      fin_spacing: {value: 1.5, unit: mm}
+      fin_height: {value: 6.2, unit: mm}
+      fin_thickness: {value: 0, unit: mm}
+      strip_length: {value: 3.2, unit: mm}
+      mass_velocity: {value: 10, unit: kg/(m**2*s)}
+      dynamic_viscosity: {value: 0.0185, unit: mPa*s}
+      specific_heat: {value: 1007, unit: J/(kg*K)}
+      prandtl_number: {value: 0.71, unit: "1"}
+      density: {value: 1.1, unit: kg/m**3}
+    expect_error: out_of_scope
