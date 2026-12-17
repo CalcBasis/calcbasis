@@ -2148,3 +2148,82 @@ def test_air_side_geometry_and_scaling():
     blocked = 25.4 + 2 * 15.9 * 0.406 / 2.309
     assert tight["maximum_velocity"] == pytest.approx(3 * 100 / (2 * (math.hypot(30, 50) - blocked)))
     assert tight["maximum_velocity"] > 3 * 100 / (100 - blocked)
+
+
+def test_batch_16_weights_saddles_tube_bank_agitated_vessel():
+    # V-1017: the three cases share the installed parts.
+    parts = [{"mass": "8000 kg", "elevation": "4000 mm"}, {"mass": "1500 kg", "elevation": "1000 mm"}]
+    weights = _run(
+        "V-1017",
+        parts=parts,
+        operating_contents_mass="6000 kg",
+        operating_contents_elevation="3000 mm",
+        test_liquid_mass="20000 kg",
+        test_liquid_elevation="4200 mm",
+    )
+    assert weights["operating_mass"] - weights["empty_mass"] == pytest.approx(6000)
+    assert weights["test_centre_of_gravity"] == pytest.approx((8000 * 4000 + 1500 * 1000 + 20000 * 4200) / 29500)
+    assert weights["empty_weight"] == pytest.approx(9500 * 9.80665 / 1e3)
+    # V-6002: at the balanced distance V-6001 returns equal moments; a plain beam balances at 0.2071 L.
+    vessel = dict(total_mass="60000 kg", tangent_length="12 m", shell_diameter="2400 mm", head_depth="600 mm")
+    place = _run("V-6002", **vessel)
+    check = _run("V-6001", saddle_distance=f"{place['balanced_distance']} m", **vessel)
+    assert check["moment_at_saddle"] == pytest.approx(check["moment_at_midspan"], rel=1e-9)
+    assert check["moment_at_saddle"] == pytest.approx(place["balanced_moment"], rel=1e-9)
+    near = _run("V-6001", saddle_distance="0.6 m", **vessel)
+    assert near["moment_at_midspan"] == pytest.approx(place["stiffened_midspan_moment"])
+    beam = _run("V-6002", total_mass="1000 kg", tangent_length="12 m", shell_diameter="10 mm", head_depth="0 mm")
+    assert beam["balanced_ratio"] == pytest.approx((math.sqrt(2) - 1) / 2, rel=1e-5)
+    # V-9204: the loss is proportional to the number of rows; V_max agrees with V-9203.
+    bank = dict(
+        approach_velocity="6 m/s",
+        tube_outside_diameter="16.4 mm",
+        transverse_pitch="31.3 mm",
+        longitudinal_pitch="34.3 mm",
+        arrangement="staggered",
+        density="1.217 kg/m**3",
+        dynamic_viscosity="0.01802 mPa*s",
+    )
+    seven = _run("V-9204", tube_rows=7, **bank)
+    fourteen = _run("V-9204", tube_rows=14, **bank)
+    assert fourteen["pressure_drop"] == pytest.approx(2 * seven["pressure_drop"])
+    assert seven["pressure_drop"] == pytest.approx(seven["velocity_heads"] * 1.217 * seven["maximum_velocity"] ** 2 / 2)
+    heat = _run("V-9203", tube_rows=7, specific_heat="1007 J/(kg*K)", thermal_conductivity="0.0253 W/(m*K)", **bank)
+    assert heat["maximum_velocity"] == pytest.approx(seven["maximum_velocity"])
+    assert heat["reynolds_number"] == pytest.approx(seven["reynolds_number"])
+    # The digitised Zukauskas charts (ht.dP_Zukauskas) give 235.2 Pa for this bank; Jakob is within 6 %.
+    assert seven["pressure_drop"] == pytest.approx(235.2, rel=0.06)
+    # V-9603: h scales with N^(2/3) inside one range; the anchor changes constants at Re 300.
+    stirred = dict(
+        impeller_diameter="600 mm",
+        vessel_diameter="1800 mm",
+        density="1000 kg/m**3",
+        dynamic_viscosity="1 mPa*s",
+        specific_heat="4180 J/(kg*K)",
+        thermal_conductivity="0.6 W/(m*K)",
+    )
+    slow = _run("V-9603", impeller="paddle", speed="20 rpm", **stirred)
+    fast = _run("V-9603", impeller="paddle", speed="40 rpm", **stirred)
+    assert fast["heat_transfer_coefficient"] / slow["heat_transfer_coefficient"] == pytest.approx(2 ** (2 / 3))
+    assert slow["reynolds_number"] == pytest.approx(1000 * (20 / 60) * 0.36 / 1e-3)
+    thick = dict(stirred, impeller_diameter="1700 mm", dynamic_viscosity="5000 mPa*s")
+    assert _run("V-9603", impeller="anchor", speed="30 rpm", **thick)["reynolds_exponent"] == 0.5
+    assert _run("V-9603", impeller="anchor", speed="60 rpm", **thick)["reynolds_exponent"] == pytest.approx(2 / 3)
+    # V-9605: outside coefficient is 0.87/0.36·Re^(0.62 − 2/3) times the paddle wall coefficient.
+    coil = _run(
+        "V-9605",
+        speed="40 rpm",
+        coil_mass_flow="2 kg/s",
+        coil_tube_inside_diameter="40 mm",
+        coil_diameter="1400 mm",
+        coil_fluid_viscosity="0.8 mPa*s",
+        coil_fluid_specific_heat="4180 J/(kg*K)",
+        coil_fluid_conductivity="0.62 W/(m*K)",
+        **stirred,
+    )
+    ratio = 0.87 / 0.36 * fast["reynolds_number"] ** (0.62 - 2 / 3)
+    assert coil["outside_coefficient"] == pytest.approx(ratio * fast["heat_transfer_coefficient"])
+    assert coil["inside_coefficient"] == pytest.approx(1.1 * coil["straight_tube_coefficient"])
+    # Schmidt's correlation for the same coil (ht.helical_turbulent_Nu_Schmidt) gives 6267 W/(m²·K).
+    assert coil["inside_coefficient"] == pytest.approx(6267.2, rel=0.08)
+    assert coil["critical_reynolds_number"] == pytest.approx(6359.577443831724)

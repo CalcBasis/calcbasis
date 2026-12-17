@@ -1,0 +1,97 @@
+calculation: mechanical/V-1017
+cases:
+  - id: V-1017-V1
+    title: Vertical vessel, 9.5 t empty, 6 t of liquid, 20 t of test water
+    kind: hand_calculation
+    source: >-
+      Empty 8000 + 1500 = 9500 kg, 93.16 kN, centre of gravity (8000 x 4000 + 1500 x 1000)/9500 = 3526 mm.
+      Operating 15 500 kg, 152.0 kN, (33.5e6 + 6000 x 3000)/15 500 = 3323 mm. Test 29 500 kg, 289.3 kN,
+      (33.5e6 + 20 000 x 4200)/29 500 = 3983 mm. Test over empty 3.105.
+    inputs:
+      parts:
+        - {mass: "8000 kg", elevation: "4000 mm"}
+        - {mass: "1500 kg", elevation: "1000 mm"}
+      operating_contents_mass: {value: 6000, unit: kg}
+      operating_contents_elevation: {value: 3000, unit: mm}
+      test_liquid_mass: {value: 20000, unit: kg}
+      test_liquid_elevation: {value: 4200, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        empty_mass: {value: 9500, unit: kg, rel_tol: 1.0e-6}
+        operating_mass: {value: 15500, unit: kg, rel_tol: 1.0e-6}
+        test_mass: {value: 29500, unit: kg, rel_tol: 1.0e-6}
+        empty_weight: {value: 93.16317, unit: kN, rel_tol: 1.0e-6}
+        operating_weight: {value: 152.0031, unit: kN, rel_tol: 1.0e-6}
+        test_weight: {value: 289.2962, unit: kN, rel_tol: 1.0e-6}
+        empty_centre_of_gravity: {value: 3526.316, unit: mm, rel_tol: 1.0e-6}
+        operating_centre_of_gravity: {value: 3322.581, unit: mm, rel_tol: 1.0e-6}
+        test_centre_of_gravity: {value: 3983.051, unit: mm, rel_tol: 1.0e-6}
+        test_to_empty_ratio: {value: 3.105263, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1017-V2
+    title: Reactor with catalyst heavier than the test water
+    kind: hand_calculation
+    source: >-
+      Empty 9500 kg. Operating 9500 + 30 000 = 39 500 kg, 387.4 kN, centre of gravity (33.5e6 + 30 000 x
+      3500)/39 500 = 3506 mm. Test 29 500 kg, less than operating, so the note says the operating case
+      governs.
+    inputs:
+      parts:
+        - {mass: "8000 kg", elevation: "4000 mm"}
+        - {mass: "1500 kg", elevation: "1000 mm"}
+      operating_contents_mass: {value: 30000, unit: kg}
+      operating_contents_elevation: {value: 3500, unit: mm}
+      test_liquid_mass: {value: 20000, unit: kg}
+      test_liquid_elevation: {value: 4200, unit: mm}
+    expect:
+      warnings: [test_lighter_than_operating]
+      results:
+        empty_mass: {value: 9500, unit: kg, rel_tol: 1.0e-6}
+        operating_mass: {value: 39500, unit: kg, rel_tol: 1.0e-6}
+        test_mass: {value: 29500, unit: kg, rel_tol: 1.0e-6}
+        empty_weight: {value: 93.16317, unit: kN, rel_tol: 1.0e-6}
+        operating_weight: {value: 387.3627, unit: kN, rel_tol: 1.0e-6}
+        test_weight: {value: 289.2962, unit: kN, rel_tol: 1.0e-6}
+        empty_centre_of_gravity: {value: 3526.316, unit: mm, rel_tol: 1.0e-6}
+        operating_centre_of_gravity: {value: 3506.329, unit: mm, rel_tol: 1.0e-6}
+        test_centre_of_gravity: {value: 3983.051, unit: mm, rel_tol: 1.0e-6}
+        test_to_empty_ratio: {value: 3.105263, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1017-B1
+    title: Gas service, no liquid and no test water
+    kind: boundary
+    source: >-
+      With no contents the three cases are the same: 9500 kg at 3526 mm.
+    inputs:
+      parts:
+        - {mass: "8000 kg", elevation: "4000 mm"}
+        - {mass: "1500 kg", elevation: "1000 mm"}
+      operating_contents_mass: {value: 0, unit: kg}
+      operating_contents_elevation: {value: 0, unit: mm}
+      test_liquid_mass: {value: 0, unit: kg}
+      test_liquid_elevation: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        empty_mass: {value: 9500, unit: kg, rel_tol: 1.0e-6}
+        operating_mass: {value: 9500, unit: kg, rel_tol: 1.0e-6}
+        test_mass: {value: 9500, unit: kg, rel_tol: 1.0e-6}
+        empty_weight: {value: 93.16317, unit: kN, rel_tol: 1.0e-6}
+        operating_weight: {value: 93.16317, unit: kN, rel_tol: 1.0e-6}
+        test_weight: {value: 93.16317, unit: kN, rel_tol: 1.0e-6}
+        empty_centre_of_gravity: {value: 3526.316, unit: mm, rel_tol: 1.0e-6}
+        operating_centre_of_gravity: {value: 3526.316, unit: mm, rel_tol: 1.0e-6}
+        test_centre_of_gravity: {value: 3526.316, unit: mm, rel_tol: 1.0e-6}
+        test_to_empty_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1017-R1
+    title: All parts without mass
+    kind: reject
+    source: >-
+      The installed parts must have some mass.
+    inputs:
+      parts:
+        - {mass: "0 kg", elevation: "4000 mm"}
+      operating_contents_mass: {value: 6000, unit: kg}
+      operating_contents_elevation: {value: 3000, unit: mm}
+      test_liquid_mass: {value: 20000, unit: kg}
+      test_liquid_elevation: {value: 4200, unit: mm}
+    expect_error: invalid_value

@@ -1,0 +1,79 @@
+calculation: mechanical/V-6002
+cases:
+  - id: V-6002-V1
+    title: 12 m vessel, 2.4 m diameter, 2:1 heads, 60 t
+    kind: hand_calculation
+    source: >-
+      With the closed forms of V-6001 (Q = 294.2 kN, R = 1.2 m, H = 0.6 m) the saddle moment M1 and the mid-
+      span moment M2 are both 154.96 kN.m at A = 2.328 m (0.194 L): M2 = (294.2 x 12/4) x [(1 + 2 x
+      1.08/144)/1.0667 - 4 x 0.194] = 882.6 x 0.1756 = 155.0 kN.m. With the saddles at R/2 = 0.6 m V-6001
+      gives M1 = 6.9 and M2 = 663.3 kN.m, 4.28 times the balanced moment.
+    inputs:
+      total_mass: {value: 60000, unit: kg}
+      tangent_length: {value: 12, unit: m}
+      shell_diameter: {value: 2400, unit: mm}
+      head_depth: {value: 600, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        balanced_distance: {value: 2.327979, unit: m, rel_tol: 1.0e-6}
+        balanced_ratio: {value: 0.1939982, unit: "1", rel_tol: 1.0e-6}
+        balanced_moment: {value: 154.9574, unit: kN*m, rel_tol: 1.0e-6}
+        stiffened_distance: {value: 0.6, unit: m, rel_tol: 1.0e-6}
+        stiffened_saddle_moment: {value: 6.895301, unit: kN*m, rel_tol: 1.0e-6}
+        stiffened_midspan_moment: {value: 663.3279, unit: kN*m, rel_tol: 1.0e-6}
+        midspan_moment_ratio: {value: 4.280712, unit: "1", rel_tol: 1.0e-6}
+  - id: V-6002-V2
+    title: Slender pipe-like vessel with flat ends
+    kind: hand_calculation
+    source: >-
+      With a negligible diameter and flat ends the model is a uniform beam with two overhangs, balanced when
+      the overhang is (sqrt(2) - 1)/2 = 0.2071 of the length: A = 2.4853 m, moment w A^2/2 = 0.81722 x
+      2.4853^2/2 = 2.5238 kN.m for 1000 kg over 12 m. This is beyond 0.2 L, so the note appears.
+    inputs:
+      total_mass: {value: 1000, unit: kg}
+      tangent_length: {value: 12, unit: m}
+      shell_diameter: {value: 10, unit: mm}
+      head_depth: {value: 0, unit: mm}
+    expect:
+      warnings: [balanced_beyond_usual_limit]
+      results:
+        balanced_distance: {value: 2.485283, unit: m, rel_tol: 1.0e-4}
+        balanced_ratio: {value: 0.2071069, unit: "1", rel_tol: 1.0e-4}
+        balanced_moment: {value: 2.523831, unit: kN*m, rel_tol: 1.0e-4}
+        stiffened_distance: {value: 0.0025, unit: m, rel_tol: 1.0e-4}
+        stiffened_saddle_moment: {value: -2.553815e-06, unit: kN*m, rel_tol: 1.0e-4}
+        stiffened_midspan_moment: {value: 14.69772, unit: kN*m, rel_tol: 1.0e-4}
+        midspan_moment_ratio: {value: 5.823577, unit: "1", rel_tol: 1.0e-4}
+  - id: V-6002-B1
+    title: Hemispherical heads
+    kind: boundary
+    source: >-
+      Deep heads (H = R) carry more of the weight beyond the tangent lines, which moves the balanced position
+      towards the heads compared with case V1.
+    inputs:
+      total_mass: {value: 60000, unit: kg}
+      tangent_length: {value: 12, unit: m}
+      shell_diameter: {value: 2400, unit: mm}
+      head_depth: {value: 1200, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        balanced_distance: {value: 2.082975, unit: m, rel_tol: 1.0e-6}
+        balanced_ratio: {value: 0.1735812, unit: "1", rel_tol: 1.0e-6}
+        balanced_moment: {value: 165.9533, unit: kN*m, rel_tol: 1.0e-6}
+        stiffened_distance: {value: 0.6, unit: m, rel_tol: 1.0e-6}
+        stiffened_saddle_moment: {value: 28.55466, unit: kN*m, rel_tol: 1.0e-6}
+        stiffened_midspan_moment: {value: 602.2437, unit: kN*m, rel_tol: 1.0e-6}
+        midspan_moment_ratio: {value: 3.628996, unit: "1", rel_tol: 1.0e-6}
+  - id: V-6002-R1
+    title: Vessel shorter than its radius
+    kind: reject
+    source: >-
+      A 1 m long shell of 2.4 m diameter is not a beam on two saddles.
+    inputs:
+      total_mass: {value: 60000, unit: kg}
+      tangent_length: {value: 1, unit: m}
+      shell_diameter: {value: 2400, unit: mm}
+      head_depth: {value: 600, unit: mm}
+    expect_error: out_of_scope

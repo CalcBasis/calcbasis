@@ -230,6 +230,34 @@ VESSEL_SYMBOLS = {
     "N_r": r"N_r",
     "K_f": r"K_f",
     "K_a": r"K_a",
+    "m_c": r"m_c",
+    "z_c": r"z_c",
+    "m_w": r"m_w",
+    "z_w": r"z_w",
+    "m_o": r"m_o",
+    "W_e": r"W_e",
+    "W_o": r"W_o",
+    "W_t": r"W_t",
+    "z_e": r"z_e",
+    "z_o": r"z_o",
+    "z_t": r"z_t",
+    "m_t/m_e": r"m_t/m_e",
+    "A_b/L": r"A_b/L",
+    "M_b": r"M_b",
+    "A_h": r"A_h",
+    "M_2/M_b": r"M_2/M_b",
+    "f′": r"f'",
+    "D_a": r"D_a",
+    "D_T": r"D_T",
+    "ṁ_c": r"\dot m_c",
+    "D_c": r"D_c",
+    "μ_c": r"\mu_c",
+    "c_pc": r"c_{pc}",
+    "k_c": r"k_c",
+    "h_s": r"h_s",
+    "F_c": r"F_c",
+    "Re_c": r"Re_c",
+    "Re_crit": r"Re_{crit}",
 }
 
 _PMAX = r"t = t_n - c"
@@ -295,6 +323,21 @@ VESSELS = {
             r"V(z) = \frac{\pi\,z}{3}\left(R_d^2 + R_d\,\rho + \rho^2\right),\quad \rho = R_d + z\tan\alpha",
             r"V = V_{bottom} + \pi\,R^2\,(z - a)",
             r"V = V_{bottom} + \pi\,R^2\,L_t + V_{top}(z - a - L_t),\quad f = \frac{V}{V_t}",
+        ],
+    },
+    "mechanical/V-1017": {
+        "group": "vessel-basics",
+        "slug": "v-1017-vessel-weight-cases",
+        "guidance": (
+            "Use this to put the three weights every vessel data sheet asks for side by side: empty, "
+            "operating and full of water for the hydrostatic test, each with its centre of gravity. The "
+            "results feed the support, foundation, lifting and seismic calculations."
+        ),
+        "formulas_latex": [
+            r"m_e = \sum m_i,\qquad m_o = m_e + m_c,\qquad m_t = m_e + m_w",
+            r"z_e = \frac{\sum m_i z_i}{m_e},\qquad z_o = \frac{\sum m_i z_i + m_c z_c}{m_o},\qquad z_t = "
+            r"\frac{\sum m_i z_i + m_w z_w}{m_t}",
+            r"W = m\,g",
         ],
     },
     "mechanical/V-1301": {
@@ -765,6 +808,20 @@ VESSELS = {
             r"M_1 = Q\,A\left[1 - \frac{1 - \dfrac{A}{L} + \dfrac{R^2 - H^2}{2AL}}{1 + \dfrac{4H}{3L}}\right]",
             r"M_2 = \frac{Q\,L}{4}\left[\frac{1 + \dfrac{2\,(R^2 - H^2)}{L^2}}{1 + \dfrac{4H}{3L}} - \frac{4A}{L}\right]",
             r"V = Q\,\frac{L - 2A}{L + 4H/3}",
+        ],
+    },
+    "mechanical/V-6002": {
+        "group": "vessel-supports",
+        "slug": "v-6002-saddle-position",
+        "guidance": (
+            "Use this when laying out a horizontal vessel to decide how far from the heads the two saddles "
+            "go: it gives the position with equal moments over the saddles and at mid-span, and the moments "
+            "with the saddles tucked in close to the heads, which is the usual choice for thin-walled "
+            "vessels."
+        ),
+        "formulas_latex": [
+            r"M_1(A_b) = M_2(A_b)",
+            r"A_h = \frac{R}{2}",
         ],
     },
     "mechanical/V-6010": {
@@ -1412,6 +1469,22 @@ VESSELS = {
             r"S_D = \sqrt{S_L^2 + (S_T/2)^2} < \frac{S_T + d_o}{2}\quad\text{(staggered)}",
         ],
     },
+    "mechanical/V-9204": {
+        "group": "exchanger-thermal",
+        "slug": "v-9204-tube-bank-pressure-drop",
+        "guidance": (
+            "Use this for the pressure a gas or liquid loses crossing a bank of plain tubes, as in "
+            "economisers, air heaters and tube coils in ducts. Give the approach velocity, the pitches and "
+            "the number of rows; allow a margin, since published correlations differ."
+        ),
+        "formulas_latex": [
+            r"\Delta p = 4\,f'\,N_L\,\frac{\rho\,V_{max}^2}{2}\left(\frac{\mu_w}{\mu}\right)^{0.14}",
+            r"f' = \left[0.25 + \frac{0.118}{\left((S_T - d_o)/d_o\right)^{1.08}}\right] Re_{max}^{-0.16}",
+            r"f' = \left[0.044 + \frac{0.08\,S_L/d_o}{\left((S_T - d_o)/d_o\right)^{0.43 + "
+            r"1.13\,d_o/S_L}}\right] Re_{max}^{-0.15}",
+            r"Re_{max} = \frac{\rho\,V_{max}\,d_o}{\mu},\qquad V_{max} = V\,\frac{S_T}{S_T - d_o}",
+        ],
+    },
     "mechanical/V-9301": {
         "group": "exchanger-thermal",
         "slug": "v-9301-film-condensation-nusselt",
@@ -1639,6 +1712,36 @@ VESSELS = {
             r"t = \frac{M\,c_p\,K}{C_m\,(K-1)}\,\ln\frac{T_m - T_1}{T_m - T_2},\quad "
             r"K = e^{U A/C_m}\quad\text{(medium with flow)}",
             r"Q = M\,c_p\,|T_2 - T_1|",
+        ],
+    },
+    "mechanical/V-9603": {
+        "group": "exchanger-thermal",
+        "slug": "v-9603-agitated-vessel-coefficient",
+        "guidance": (
+            "Use this for the liquid side of a jacketed stirred vessel or reactor: pick the impeller type, "
+            "give its diameter and speed and the liquid properties. Combine the result with the jacket side "
+            "and the wall to get the overall coefficient, then the heating or cooling time."
+        ),
+        "formulas_latex": [
+            r"Nu = \frac{h\,D_T}{k} = a\,Re^{b}\,Pr^{1/3}\left(\frac{\mu}{\mu_w}\right)^{m}",
+            r"Re = \frac{\rho\,N\,D_a^2}{\mu},\qquad Pr = \frac{c_p\,\mu}{k}",
+        ],
+    },
+    "mechanical/V-9605": {
+        "group": "exchanger-thermal",
+        "slug": "v-9605-vessel-coil-coefficients",
+        "guidance": (
+            "Use this for a helical cooling or heating coil inside a stirred vessel: it gives the film "
+            "coefficient on the outside of the coil from the paddle speed and the coefficient inside the coil "
+            "with the curvature factor. Combine the two with the tube wall and fouling for the overall "
+            "coefficient."
+        ),
+        "formulas_latex": [
+            r"\frac{h_o\,D_T}{k} = 0.87\,Re^{0.62}\,Pr^{1/3}\left(\frac{\mu}{\mu_w}\right)^{0.14},\qquad Re = "
+            r"\frac{\rho\,N\,D_a^2}{\mu}",
+            r"h_i = 0.027\,Re_c^{0.8}\,Pr_c^{1/3}\,\frac{k_c}{d_i}\left(1 + 3.5\,\frac{d_i}{D_c}\right),\qquad"
+            r" Re_c = \frac{4\,\dot m_c}{\pi\,d_i\,\mu_c}",
+            r"Re_{crit} = 2100\left(1 + 12\sqrt{d_i/D_c}\right)",
         ],
     },
 }

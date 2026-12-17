@@ -1,0 +1,136 @@
+calculation: mechanical/V-9603
+cases:
+  - id: V-9603-V1
+    title: Paddle 0.6 m at 45 rpm in a 1.8 m vessel of water
+    kind: hand_calculation
+    source: >-
+      Re = 1000 x 0.75 x 0.6^2/0.001 = 270000; Pr = 4180 x 0.001/0.6 = 6.9667. Nu = 0.36 x Re^(2/3) x Pr^(1/3)
+      = 0.36 x 4177.4 x 1.9099 = 2872.2; h = 2872.2 x 0.6/1.8 = 957.4 W/(m2.K).
+    inputs:
+      impeller: paddle
+      impeller_diameter: {value: 600, unit: mm}
+      vessel_diameter: {value: 1800, unit: mm}
+      speed: {value: 45, unit: rpm}
+      density: {value: 1000, unit: kg/m**3}
+      dynamic_viscosity: {value: 1, unit: mPa*s}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.6, unit: W/(m*K)}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 957.4118, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        nusselt_number: {value: 2872.235, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 270000, unit: "1", rel_tol: 1.0e-6}
+        prandtl_number: {value: 6.966667, unit: "1", rel_tol: 1.0e-6}
+        correlation_constant: {value: 0.36, unit: "1", rel_tol: 1.0e-6}
+        reynolds_exponent: {value: 0.6666667, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9603-V2
+    title: Flat-blade turbine with baffles, same duty
+    kind: hand_calculation
+    source: >-
+      Same Re and Pr as case V1 with a = 0.74: Nu = 5904.0, h = 1968.0 W/(m2.K).
+    inputs:
+      impeller: flat_blade_turbine_baffled
+      impeller_diameter: {value: 600, unit: mm}
+      vessel_diameter: {value: 1800, unit: mm}
+      speed: {value: 45, unit: rpm}
+      density: {value: 1000, unit: kg/m**3}
+      dynamic_viscosity: {value: 1, unit: mPa*s}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.6, unit: W/(m*K)}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 1968.013, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        nusselt_number: {value: 5904.039, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 270000, unit: "1", rel_tol: 1.0e-6}
+        prandtl_number: {value: 6.966667, unit: "1", rel_tol: 1.0e-6}
+        correlation_constant: {value: 0.74, unit: "1", rel_tol: 1.0e-6}
+        reynolds_exponent: {value: 0.6666667, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9603-V3
+    title: Anchor in a viscous liquid being cooled, 5000 mPa.s
+    kind: hand_calculation
+    source: >-
+      Re = 1000 x 0.5 x 1.7^2/5 = 289, in the lower anchor range: Nu = 1.0 x Re^0.5 x Pr^(1/3) x
+      (5000/8000)^0.18 = 17.00 x 32.659 x 0.9189 = 510.2 with Pr = 34833; h = 170.1 W/(m2.K).
+    inputs:
+      impeller: anchor
+      impeller_diameter: {value: 1700, unit: mm}
+      vessel_diameter: {value: 1800, unit: mm}
+      speed: {value: 30, unit: rpm}
+      density: {value: 1000, unit: kg/m**3}
+      dynamic_viscosity: {value: 5000, unit: mPa*s}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.6, unit: W/(m*K)}
+      wall_viscosity: {value: 8000, unit: mPa*s}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 170.053, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        nusselt_number: {value: 510.1591, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 289, unit: "1", rel_tol: 1.0e-6}
+        prandtl_number: {value: 34833.33, unit: "1", rel_tol: 1.0e-6}
+        correlation_constant: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        reynolds_exponent: {value: 0.5, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9603-V4
+    title: Anchor at 500 mPa.s, upper range
+    kind: hand_calculation
+    source: >-
+      Re = 2890, above 300: Nu = 0.36 x Re^(2/3) x Pr^(1/3) = 0.36 x 202.89 x 15.159 = 1107.2; h = 369.1
+      W/(m2.K).
+    inputs:
+      impeller: anchor
+      impeller_diameter: {value: 1700, unit: mm}
+      vessel_diameter: {value: 1800, unit: mm}
+      speed: {value: 30, unit: rpm}
+      density: {value: 1000, unit: kg/m**3}
+      dynamic_viscosity: {value: 500, unit: mPa*s}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.6, unit: W/(m*K)}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 369.0723, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        nusselt_number: {value: 1107.217, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 2890, unit: "1", rel_tol: 1.0e-6}
+        prandtl_number: {value: 3483.333, unit: "1", rel_tol: 1.0e-6}
+        correlation_constant: {value: 0.36, unit: "1", rel_tol: 1.0e-6}
+        reynolds_exponent: {value: 0.6666667, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9603-B1
+    title: Paddle at 90 rpm, above the Reynolds range
+    kind: boundary
+    source: >-
+      Re = 540 000 is above 300 000; the paddle constants are still used and a note says so.
+    inputs:
+      impeller: paddle
+      impeller_diameter: {value: 600, unit: mm}
+      vessel_diameter: {value: 1800, unit: mm}
+      speed: {value: 90, unit: rpm}
+      density: {value: 1000, unit: kg/m**3}
+      dynamic_viscosity: {value: 1, unit: mPa*s}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.6, unit: W/(m*K)}
+    expect:
+      warnings: [reynolds_outside_range]
+      results:
+        heat_transfer_coefficient: {value: 1519.796, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        nusselt_number: {value: 4559.389, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 540000, unit: "1", rel_tol: 1.0e-6}
+        prandtl_number: {value: 6.966667, unit: "1", rel_tol: 1.0e-6}
+        correlation_constant: {value: 0.36, unit: "1", rel_tol: 1.0e-6}
+        reynolds_exponent: {value: 0.6666667, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9603-R1
+    title: Impeller as large as the vessel
+    kind: reject
+    source: >-
+      The impeller must be smaller than the vessel.
+    inputs:
+      impeller: paddle
+      impeller_diameter: {value: 1800, unit: mm}
+      vessel_diameter: {value: 1800, unit: mm}
+      speed: {value: 45, unit: rpm}
+      density: {value: 1000, unit: kg/m**3}
+      dynamic_viscosity: {value: 1, unit: mPa*s}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.6, unit: W/(m*K)}
+    expect_error: invalid_value
