@@ -942,6 +942,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { D: 'd_o', t: 's' },
     caption: 'The flow area of one tube is that of its bore, the outside diameter less twice the wall thickness. The tubes of one pass are in parallel; each further pass sends the same flow through fewer tubes.',
   },
+  'mechanical/V-9102': {
+    figure: 'pipe-section', title: 'Tube cross section',
+    labels: { D: 'd_o', t: 's' },
+    caption: 'The film coefficient acts on the inside surface of the tube. Referred to the outside surface, on which the overall coefficient is based, it is smaller by the ratio of the inside to the outside diameter.',
+  },
+  'mechanical/V-9103': {
+    figure: 'pipe-section', title: 'Tube cross section',
+    labels: { D: 'd_o', t: 's' },
+    caption: 'The friction loss is that of the bore over the length of all passes. At each pass the fluid also leaves the tubes, turns in the header and enters the next tubes, which is allowed for by a number of velocity heads.',
+  },
   'mechanical/V-9012': {
     figure: 'pipe-section', title: 'Tube cross section',
     labels: { D: 'd_o', t: 's' },

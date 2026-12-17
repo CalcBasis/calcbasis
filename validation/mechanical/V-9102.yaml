@@ -1,0 +1,188 @@
+calculation: mechanical/V-9102
+cases:
+  - id: V-9102-V1
+    title: Water, turbulent, without entry or viscosity correction
+    kind: hand_calculation
+    source: >-
+      30 kg/s in 200 tubes 19.05 x 2.11 mm, two passes: G = 1736.797 kg/(m2 s), Re = 1736.797 x 0.01483/0.0008
+      = 32195.9, Pr = 4180 x 0.0008/0.61 = 5.481967, f = (0.790 ln Re - 1.64)^-2 = 0.02323851. Nu = (f/8)(Re -
+      1000) Pr / [1 + 12.7 sqrt(f/8)(Pr^(2/3) - 1)] = 496.7661/2.443593 = 203.2933; h = 203.2933 x
+      0.61/0.01483 = 8362.03 W/(m2 K), on the outside surface 8362.03 x 14.83/19.05 = 6509.66. The open-source
+      ht library gives turbulent_Gnielinski = 203.29335 and turbulent_Sieder_Tate = 192.27205 for these Re and
+      Pr (run on 2026-12-17).
+    inputs:
+      mass_flow: {value: 30, unit: kg/s}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      tube_count: 200
+      tube_passes: 2
+      dynamic_viscosity: {value: 0.8, unit: mPa*s}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.61, unit: W/(m*K)}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 8362.031, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        coefficient_outside_basis: {value: 6509.655, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        nusselt_number: {value: 203.2933, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 32195.88, unit: "1", rel_tol: 1.0e-6}
+        prandtl_number: {value: 5.481967, unit: "1", rel_tol: 1.0e-6}
+        nusselt_sieder_tate: {value: 192.272, unit: "1", rel_tol: 1.0e-6}
+        mass_velocity: {value: 1736.797, unit: kg/(m**2*s), rel_tol: 1.0e-6}
+        viscosity_correction: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        entry_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        friction_factor: {value: 0.02323851, unit: "1", rel_tol: 1.0e-6}
+        inside_diameter: {value: 14.83, unit: mm, rel_tol: 1.0e-6}
+  - id: V-9102-V2
+    title: Water with entry factor and wall viscosity
+    kind: hand_calculation
+    source: >-
+      As before with 5 m tubes and a wall viscosity of 0.6 mPa s: entry factor 1 + (0.01483/5)^(2/3) =
+      1.020643, viscosity correction (0.8/0.6)^0.14 = 1.041098; Nu = 203.2933 x 1.020643 x 1.041098 =
+      216.0173, h = 8885.41 W/(m2 K). Sieder-Tate comparison 192.2720 x 1.041098 = 200.1739 (ht
+      turbulent_Sieder_Tate with mu and mu_w: 200.17396).
+    inputs:
+      mass_flow: {value: 30, unit: kg/s}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      tube_count: 200
+      tube_passes: 2
+      dynamic_viscosity: {value: 0.8, unit: mPa*s}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.61, unit: W/(m*K)}
+      tube_length: {value: 5, unit: m}
+      wall_viscosity: {value: 0.6, unit: mPa*s}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 8885.405, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        coefficient_outside_basis: {value: 6917.09, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        nusselt_number: {value: 216.0173, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 32195.88, unit: "1", rel_tol: 1.0e-6}
+        prandtl_number: {value: 5.481967, unit: "1", rel_tol: 1.0e-6}
+        nusselt_sieder_tate: {value: 200.1739, unit: "1", rel_tol: 1.0e-6}
+        mass_velocity: {value: 1736.797, unit: kg/(m**2*s), rel_tol: 1.0e-6}
+        viscosity_correction: {value: 1.041098, unit: "1", rel_tol: 1.0e-6}
+        entry_factor: {value: 1.020643, unit: "1", rel_tol: 1.0e-6}
+        friction_factor: {value: 0.02323851, unit: "1", rel_tol: 1.0e-6}
+        inside_diameter: {value: 14.83, unit: mm, rel_tol: 1.0e-6}
+  - id: V-9102-V3
+    title: Viscous oil, laminar, against ht
+    kind: cross_check
+    source: >-
+      2 kg/s of oil in 60 tubes 25.4 x 2.77 mm, two passes, 4 m long: Re = 284.9367, Pr = 230.7692, Gz = Re Pr
+      d/L = 326.4717. Hausen: 3.66 + 0.0668 x 326.4717/(1 + 0.04 x 47.41295) = 3.66 + 7.529146 = 11.18915. ht
+      laminar_entry_thermal_Hausen(Re, Pr, L=4, Di=0.01986) = 11.189146 and laminar_entry_Seider_Tate =
+      12.807414 (run on 2026-12-17).
+    inputs:
+      mass_flow: {value: 2, unit: kg/s}
+      tube_outside_diameter: {value: 25.4, unit: mm}
+      tube_wall_thickness: {value: 2.77, unit: mm}
+      tube_count: 60
+      tube_passes: 2
+      dynamic_viscosity: {value: 15, unit: mPa*s}
+      specific_heat: {value: 2000, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.13, unit: W/(m*K)}
+      tube_length: {value: 4, unit: m}
+    expect:
+      warnings: [laminar_flow]
+      results:
+        heat_transfer_coefficient: {value: 73.24214, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        coefficient_outside_basis: {value: 57.26728, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        nusselt_number: {value: 11.18915, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 284.9367, unit: "1", rel_tol: 1.0e-6}
+        prandtl_number: {value: 230.7692, unit: "1", rel_tol: 1.0e-6}
+        nusselt_sieder_tate: {value: 12.80741, unit: "1", rel_tol: 1.0e-6}
+        mass_velocity: {value: 215.209, unit: kg/(m**2*s), rel_tol: 1.0e-6}
+        viscosity_correction: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        graetz_number: {value: 326.4717, unit: "1", rel_tol: 1.0e-6}
+        inside_diameter: {value: 19.86, unit: mm, rel_tol: 1.0e-6}
+  - id: V-9102-V4
+    title: Oil being cooled, wall viscosity doubled
+    kind: hand_calculation
+    source: >-
+      As before with a wall viscosity of 30 mPa s: correction (15/30)^0.14 = 0.9075192; Nu = 11.18915 x
+      0.9075192 = 10.15436, h = 10.15436 x 0.13/0.01986 = 66.4687 W/(m2 K).
+    inputs:
+      mass_flow: {value: 2, unit: kg/s}
+      tube_outside_diameter: {value: 25.4, unit: mm}
+      tube_wall_thickness: {value: 2.77, unit: mm}
+      tube_count: 60
+      tube_passes: 2
+      dynamic_viscosity: {value: 15, unit: mPa*s}
+      specific_heat: {value: 2000, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.13, unit: W/(m*K)}
+      tube_length: {value: 4, unit: m}
+      wall_viscosity: {value: 30, unit: mPa*s}
+    expect:
+      warnings: [laminar_flow]
+      results:
+        heat_transfer_coefficient: {value: 66.46865, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        coefficient_outside_basis: {value: 51.97116, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        nusselt_number: {value: 10.15436, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 284.9367, unit: "1", rel_tol: 1.0e-6}
+        prandtl_number: {value: 230.7692, unit: "1", rel_tol: 1.0e-6}
+        nusselt_sieder_tate: {value: 11.62297, unit: "1", rel_tol: 1.0e-6}
+        mass_velocity: {value: 215.209, unit: kg/(m**2*s), rel_tol: 1.0e-6}
+        viscosity_correction: {value: 0.9075192, unit: "1", rel_tol: 1.0e-6}
+        graetz_number: {value: 326.4717, unit: "1", rel_tol: 1.0e-6}
+        inside_diameter: {value: 19.86, unit: mm, rel_tol: 1.0e-6}
+  - id: V-9102-B1
+    title: Transition range
+    kind: boundary
+    source: >-
+      The same oil at 40 kg/s: Re = 5698.7, between 2300 and 10 000; Gnielinski's relation is used with a
+      warning, and no Sieder-Tate comparison value is given.
+    inputs:
+      mass_flow: {value: 40, unit: kg/s}
+      tube_outside_diameter: {value: 25.4, unit: mm}
+      tube_wall_thickness: {value: 2.77, unit: mm}
+      tube_count: 60
+      tube_passes: 2
+      dynamic_viscosity: {value: 15, unit: mPa*s}
+      specific_heat: {value: 2000, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.13, unit: W/(m*K)}
+      tube_length: {value: 4, unit: m}
+    expect:
+      warnings: [transitional_flow]
+      results:
+        heat_transfer_coefficient: {value: 1036.699, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        coefficient_outside_basis: {value: 810.5847, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        nusselt_number: {value: 158.3758, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 5698.734, unit: "1", rel_tol: 1.0e-6}
+        prandtl_number: {value: 230.7692, unit: "1", rel_tol: 1.0e-6}
+        mass_velocity: {value: 4304.179, unit: kg/(m**2*s), rel_tol: 1.0e-6}
+        viscosity_correction: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        entry_factor: {value: 1.029104, unit: "1", rel_tol: 1.0e-6}
+        friction_factor: {value: 0.03709745, unit: "1", rel_tol: 1.0e-6}
+        inside_diameter: {value: 19.86, unit: mm, rel_tol: 1.0e-6}
+  - id: V-9102-R1
+    title: Laminar flow without tube length
+    kind: reject
+    source: >-
+      In laminar flow the coefficient depends on the length of a pass, which is missing.
+    inputs:
+      mass_flow: {value: 2, unit: kg/s}
+      tube_outside_diameter: {value: 25.4, unit: mm}
+      tube_wall_thickness: {value: 2.77, unit: mm}
+      tube_count: 60
+      tube_passes: 2
+      dynamic_viscosity: {value: 15, unit: mPa*s}
+      specific_heat: {value: 2000, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.13, unit: W/(m*K)}
+    expect_error: missing_input
+  - id: V-9102-R2
+    title: Wall thickness leaves no bore
+    kind: reject
+    source: >-
+      Twice 9.6 mm is more than the outside diameter of 19.05 mm.
+    inputs:
+      mass_flow: {value: 30, unit: kg/s}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 9.6, unit: mm}
+      tube_count: 200
+      tube_passes: 2
+      dynamic_viscosity: {value: 0.8, unit: mPa*s}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.61, unit: W/(m*K)}
+    expect_error: invalid_value

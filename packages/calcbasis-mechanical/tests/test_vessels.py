@@ -795,3 +795,137 @@ def test_batch_time_against_numerical_integration(capacity):
     assert v["time"] * 3600.0 == pytest.approx(time, abs=1.0)
     assert v["initial_heat_rate"] * 1e3 == pytest.approx(rate(t1))
     assert v["final_heat_rate"] * 1e3 == pytest.approx(rate(t2))
+
+
+TUBE_SIDE = {
+    "mass_flow": "30 kg/s",
+    "tube_outside_diameter": "19.05 mm",
+    "tube_wall_thickness": "2.11 mm",
+    "tube_count": 200,
+    "tube_passes": 2,
+    "dynamic_viscosity": "0.8 mPa*s",
+}
+
+
+def test_tube_side_coefficient_is_consistent_with_the_velocity_calculation():
+    h = _run("V-9102", specific_heat="4180 J/(kg*K)", thermal_conductivity="0.61 W/(m*K)", **TUBE_SIDE)
+    vel = _run("V-9101", density="995 kg/m**3", **TUBE_SIDE)
+    assert h["reynolds_number"] == pytest.approx(vel["reynolds_number"])
+    assert h["mass_velocity"] == pytest.approx(vel["mass_velocity"])
+    assert h["coefficient_outside_basis"] == pytest.approx(h["heat_transfer_coefficient"] * 14.83 / 19.05)
+    # Gnielinski and Sieder-Tate agree within about 10 % for water in fully turbulent flow.
+    assert h["nusselt_sieder_tate"] == pytest.approx(h["nusselt_number"], rel=0.10)
+
+
+def test_laminar_tube_coefficient_tends_to_the_developed_value_for_a_long_tube():
+    oil = {
+        "mass_flow": "0.2 kg/s",
+        "tube_outside_diameter": "25.4 mm",
+        "tube_wall_thickness": "2.77 mm",
+        "tube_count": 60,
+        "tube_passes": 2,
+        "dynamic_viscosity": "15 mPa*s",
+        "specific_heat": "2000 J/(kg*K)",
+        "thermal_conductivity": "0.13 W/(m*K)",
+    }
+    long_tube = _run("V-9102", tube_length="5000 m", **oil)
+    assert long_tube["nusselt_number"] == pytest.approx(3.66, rel=0.01)
+    short = _run("V-9102", tube_length="2 m", **oil)
+    assert short["nusselt_number"] > long_tube["nusselt_number"]
+
+
+def test_tube_side_pressure_drop_parts_and_pass_scaling():
+    common = {**TUBE_SIDE, "density": "995 kg/m**3", "tube_length": "5 m", "roughness": "0.046 mm"}
+    two = _run("V-9103", return_loss_coefficient=2.5, **common)
+    assert two["pressure_drop"] == pytest.approx(two["friction_pressure_drop"] + two["return_pressure_drop"])
+    assert two["return_pressure_drop"] == pytest.approx(2.5 * 2 * two["velocity_head"])
+    # The straight-tube part equals the pipe pressure drop of P-304 for one tube over both passes.
+    bore = math.pi / 4 * 0.01483**2
+    pipe = _run(
+        "P-304",
+        inside_diameter="14.83 mm",
+        length="10 m",
+        volumetric_flow=f"{30 / 995 / 100 * 3600} m**3/h",
+        density="995 kg/m**3",
+        dynamic_viscosity="0.8 mPa*s",
+        roughness="0.046 mm",
+        method="churchill",
+    )
+    assert two["velocity"] == pytest.approx(30 / 995 / 100 / bore)
+    assert two["friction_pressure_drop"] == pytest.approx(pipe["pressure_drop"], rel=1e-6)
+    # Twice the passes: twice the velocity, so the return losses rise eightfold.
+    four = _run("V-9103", return_loss_coefficient=2.5, **{**common, "tube_passes": 4})
+    assert four["return_pressure_drop"] == pytest.approx(8 * two["return_pressure_drop"])
+
+
+KERN_SHELL = {
+    "mass_flow": "11 kg/s",
+    "shell_inside_diameter": "584 mm",
+    "baffle_spacing": "152.4 mm",
+    "tube_outside_diameter": "19 mm",
+    "tube_pitch": "25.4 mm",
+    "dynamic_viscosity": "0.803 mPa*s",
+}
+
+
+def test_kern_equivalent_diameter_is_four_times_free_area_over_wetted_perimeter():
+    d, p = 19.0, 25.4
+    square = _run("V-9202", tube_layout="square", density="995 kg/m**3", baffle_count=22, **KERN_SHELL)
+    assert square["equivalent_diameter"] == pytest.approx(4 * (p * p - math.pi * d * d / 4) / (math.pi * d))
+    tri = _run("V-9202", tube_layout="triangular", density="995 kg/m**3", baffle_count=22, **KERN_SHELL)
+    free = 0.5 * p * p * math.sqrt(3) / 2 - math.pi * d * d / 8  # triangle less half a tube
+    assert tri["equivalent_diameter"] == pytest.approx(4 * free / (math.pi * d / 2))
+    # Same flow area for both layouts; the smaller equivalent diameter gives the higher pressure drop.
+    assert tri["crossflow_area"] == pytest.approx(square["crossflow_area"])
+    assert tri["pressure_drop"] > square["pressure_drop"]
+
+
+def test_kern_coefficient_and_pressure_drop_share_the_flow_and_scale_with_baffles():
+    h = _run(
+        "V-9201",
+        tube_layout="square",
+        specific_heat="4180 J/(kg*K)",
+        thermal_conductivity="0.615 W/(m*K)",
+        **KERN_SHELL,
+    )
+    dp = _run("V-9202", tube_layout="square", density="995 kg/m**3", baffle_count=22, **KERN_SHELL)
+    assert h["reynolds_number"] == pytest.approx(dp["reynolds_number"])
+    more = _run("V-9202", tube_layout="square", density="995 kg/m**3", baffle_count=45, **KERN_SHELL)
+    assert more["pressure_drop"] == pytest.approx(2 * dp["pressure_drop"])
+    # Half the baffle spacing: twice the mass velocity, coefficient up by 2^0.55.
+    close = _run(
+        "V-9201",
+        tube_layout="square",
+        specific_heat="4180 J/(kg*K)",
+        thermal_conductivity="0.615 W/(m*K)",
+        **{**KERN_SHELL, "baffle_spacing": "76.2 mm"},
+    )
+    assert close["heat_transfer_coefficient"] == pytest.approx(h["heat_transfer_coefficient"] * 2**0.55)
+
+
+def test_tube_bank_row_factor_and_velocity():
+    from calcbasis_mechanical.vessels.v9203_tube_bank_crossflow import maximum_velocity_ratio, row_factor
+
+    assert row_factor(1, "staggered") == 0.64
+    assert row_factor(6, "aligned") == pytest.approx(0.935)
+    assert row_factor(18, "staggered") == pytest.approx(0.995)
+    assert row_factor(40, "aligned") == 1.0
+    values = [row_factor(n, "staggered") for n in range(1, 25)]
+    assert values == sorted(values)
+    # Equilateral layout with pitch 1.25 d: the transverse gap governs.
+    ratio, diagonal = maximum_velocity_ratio(1.0, 1.25, 1.25 * math.sqrt(3) / 2, "staggered")
+    assert not diagonal
+    assert ratio == pytest.approx(5.0)
+    air = {
+        "approach_velocity": "6 m/s",
+        "tube_outside_diameter": "16.4 mm",
+        "transverse_pitch": "31.3 mm",
+        "longitudinal_pitch": "34.3 mm",
+        "density": "1.217 kg/m**3",
+        "dynamic_viscosity": "0.018036 mPa*s",
+        "specific_heat": "995.95 J/(kg*K)",
+        "thermal_conductivity": "0.0253 W/(m*K)",
+    }
+    deep = _run("V-9203", arrangement="staggered", tube_rows=20, **air)
+    few = _run("V-9203", arrangement="staggered", tube_rows=3, **air)
+    assert few["heat_transfer_coefficient"] == pytest.approx(0.84 * deep["heat_transfer_coefficient"])

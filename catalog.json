@@ -100,11 +100,11 @@
     "exchanger-thermal": {
       "name": "Heat exchanger thermal basics",
       "name_zh": "换热器传热基础",
-      "description": "The heat balance of the two streams, the log mean temperature difference and its correction factor for multi-pass exchangers, the effectiveness-NTU method, the overall heat transfer coefficient from films, fouling and tube wall, the tube wall temperature, the fouling allowance as excess area, a first estimate of area and number of tubes, the velocity in the tubes, film condensation, fin efficiency and the time to heat or cool a batch."
+      "description": "The heat balance of the two streams, the log mean temperature difference and its correction factor for multi-pass exchangers, the effectiveness-NTU method, the overall heat transfer coefficient from films, fouling and tube wall, the tube wall temperature, the fouling allowance as excess area, a first estimate of area and number of tubes, the velocity, film coefficient and pressure drop in the tubes, the shell side by Kern's method, crossflow over tube banks, film condensation, fin efficiency and the time to heat or cool a batch."
     }
   },
   "counts": {
-    "available": 362,
+    "available": 367,
     "hosted": 46,
     "planned": 0
   },
@@ -79498,7 +79498,7 @@
       "group": "vessel-stress",
       "slug": "v-7103-equivalent-stress-von-mises",
       "guidance": "Use this to turn the stress components at a point into one value to compare with an allowable or yield stress: von Mises for the European and current ASME design-by-analysis rules, Tresca (stress intensity) for the older ASME rules and GB/T 4732. For a shell under pressure enter the hoop, axial and radial stresses; leave the shear stresses out when the axes are principal axes.",
-      "updated": "2026-12-17T05:46:20+00:00",
+      "updated": "2026-12-17T05:52:20+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -82212,7 +82212,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9101-tube-side-velocity-passes",
       "guidance": "Use this to check the velocity in the tubes of a shell-and-tube exchanger for a chosen number of tubes and tube passes, or to find how many passes bring the velocity up to a target. Liquids in steel tubes usually run at about 1 to 2.5 m/s; the Reynolds number tells whether the flow is turbulent, which the usual film coefficient correlations need.",
-      "updated": "2026-12-17T05:46:20+00:00",
+      "updated": "2026-12-17T05:52:20+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -82229,6 +82229,1592 @@
         }
       ],
       "featured_case": "V-9101-V1"
+    },
+    {
+      "id": "mechanical/V-9102",
+      "name": "Tube-side film coefficient (laminar, transitional and turbulent)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat transfer coefficient inside the tubes of a tubular exchanger from the flow, the bundle and the fluid properties: Gnielinski with the entry factor for Re from 2300, Hausen for laminar flow, the Sieder-Tate viscosity correction, and the Sieder-Tate value for comparison.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass_flow",
+          "description": "Mass flow on the tube side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ṁ",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "tube_outside_diameter",
+          "description": "Outside diameter of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "tube_wall_thickness",
+          "description": "Wall thickness of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "tube_count",
+          "description": "Total number of tubes in the bundle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_{t}"
+        },
+        {
+          "name": "tube_passes",
+          "description": "Number of tube passes (1, 2, 4, 6 ...). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 16.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_{p}"
+        },
+        {
+          "name": "tube_length",
+          "description": "Length of one tube pass (optional in turbulent flow, where it gives the entry factor; needed in laminar flow).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "dynamic_viscosity",
+          "description": "Dynamic viscosity of the fluid at its mean (bulk) temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat capacity of the fluid at constant pressure (water about 4180 J/(kg·K), light oils about 2000, air about 1005). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_p",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 100.0,
+            "soft_max": 15000.0,
+            "unit": "J/(kg*K)",
+            "reason": "fluids lie between about 400 and 14 300 J/(kg·K) (hydrogen); check the unit."
+          },
+          "symbol_latex": "c_{p}"
+        },
+        {
+          "name": "thermal_conductivity",
+          "description": "Thermal conductivity of the fluid at its mean temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "wall_viscosity",
+          "description": "Dynamic viscosity of the fluid at the wall temperature (optional; gives the viscosity correction).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_w",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat_transfer_coefficient",
+          "description": "Film coefficient on the inside surface.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h_i",
+          "symbol_latex": "h_{i}"
+        },
+        {
+          "name": "coefficient_outside_basis",
+          "description": "The same coefficient referred to the outside surface, h_i·d_i/d_o.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h_io",
+          "symbol_latex": "h_{io}"
+        },
+        {
+          "name": "nusselt_number",
+          "description": "Nusselt number on the inside diameter.",
+          "unit": "1",
+          "symbol": "Nu",
+          "symbol_latex": "Nu"
+        },
+        {
+          "name": "reynolds_number",
+          "description": "Reynolds number in the tubes.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "\\mathrm{Re}"
+        },
+        {
+          "name": "prandtl_number",
+          "description": "Prandtl number of the fluid.",
+          "unit": "1",
+          "symbol": "Pr",
+          "symbol_latex": "Pr"
+        },
+        {
+          "name": "nusselt_sieder_tate",
+          "description": "Sieder-Tate Nusselt number for comparison (turbulent from Re 10 000, or laminar entry).",
+          "unit": "1",
+          "symbol": "Nu_ST",
+          "symbol_latex": "Nu_{ST}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "mass_velocity",
+          "description": "Mass flow per unit flow area.",
+          "unit": "kg/(m**2*s)",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "viscosity_correction",
+          "description": "(μ/μ_w)^0.14.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "entry_factor",
+          "description": "1 + (d_i/L)^(2/3) (Re from 2300).",
+          "unit": "1",
+          "symbol": "K_L",
+          "symbol_latex": "K_{L}"
+        },
+        {
+          "name": "friction_factor",
+          "description": "Smooth-tube friction factor in Gnielinski.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "graetz_number",
+          "description": "Re·Pr·d_i/L (laminar).",
+          "unit": "1",
+          "symbol": "Gz",
+          "symbol_latex": "\\mathrm{Gz}"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the tubes.",
+          "unit": "mm",
+          "symbol": "d_i",
+          "symbol_latex": "d_{i}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Re = G·d_i/μ, G = ṁ·N_p/(N_t·π·d_i²/4), Pr = c_p·μ/k",
+          "latex": "Re = \\frac{G\\,d_i}{\\mu},\\qquad G = \\frac{\\dot m\\,N_p}{N_t\\,\\pi d_i^2/4},\\qquad Pr = \\frac{c_p\\,\\mu}{k}"
+        },
+        {
+          "text": "Nu = (f/8)·(Re − 1000)·Pr/[1 + 12.7·√(f/8)·(Pr^(2/3) − 1)]·[1 + (d_i/L)^(2/3)]·φ, f = (0.790·ln Re − 1.64)^(−2)   (Re ≥ 2300)",
+          "latex": "Nu = \\frac{(f/8)(Re-1000)\\,Pr}{1 + 12.7\\sqrt{f/8}\\,(Pr^{2/3}-1)}\\left[1 + \\left(\\frac{d_i}{L}\\right)^{2/3}\\right]\\varphi,\\quad f = (0.790\\ln Re - 1.64)^{-2}\\quad (Re \\ge 2300)"
+        },
+        {
+          "text": "Nu = [3.66 + 0.0668·Gz/(1 + 0.04·Gz^(2/3))]·φ, Gz = Re·Pr·d_i/L   (Re < 2300)",
+          "latex": "Nu = \\left[3.66 + \\frac{0.0668\\,Gz}{1 + 0.04\\,Gz^{2/3}}\\right]\\varphi,\\quad Gz = Re\\,Pr\\,\\frac{d_i}{L}\\quad (Re < 2300)"
+        },
+        {
+          "text": "φ = (μ/μ_w)^0.14",
+          "latex": "\\varphi = \\left(\\frac{\\mu}{\\mu_w}\\right)^{0.14}"
+        },
+        {
+          "text": "h_i = Nu·k/d_i, h_io = h_i·d_i/d_o",
+          "latex": "h_i = \\frac{Nu\\,k}{d_i},\\qquad h_{io} = h_i\\,\\frac{d_i}{d_o}"
+        }
+      ],
+      "assumptions": [
+        "Single-phase flow divided equally over the tubes of a pass; properties at the mean bulk temperature, the wall viscosity at the mean wall temperature.",
+        "Smooth tubes. Laminar value for constant wall temperature with the temperature profile starting at the inlet of each pass."
+      ],
+      "limitations": [
+        "Between Re 2300 and 10 000 the result is uncertain; exchangers are best designed outside this range.",
+        "No natural convection in laminar flow, no boiling or condensation, no enhanced tubes or inserts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Gnielinski (1976) correlation for transitional and turbulent flow in tubes, with the entry-length factor",
+          "license_status": "method_cited",
+          "url": "https://ht.readthedocs.io/en/release/ht.conv_internal.html",
+          "note": "Nu = (f/8)·(Re − 1000)·Pr/(1 + 12.7·√(f/8)·(Pr^(2/3) − 1)) with f = (0.790·ln Re − 1.64)⁻², stated for 2300 ≤ Re ≤ 5·10⁶ and 0.5 < Pr ≤ 2000; the mean value over a tube of length L is higher by the factor 1 + (d_i/L)^(2/3). The correlation was compared with the open-source ht library (turbulent_Gnielinski) on 2026-12-17. The entry factor is restated from memory of the usual presentation (VDI Heat Atlas); the same factor is in Hausen's relation in the ht documentation. The paper and the Atlas were not read."
+        },
+        {
+          "title": "Hausen's relation for laminar flow in a tube with a developing temperature profile, constant wall temperature",
+          "license_status": "method_cited",
+          "url": "https://ht.readthedocs.io/en/release/ht.conv_internal.html",
+          "note": "Nu = 3.66 + 0.0668·Gz/(1 + 0.04·Gz^(2/3)) with Gz = Re·Pr·d_i/L; it tends to 3.66 for a long tube. Formula as in the documentation of the ht library (laminar_entry_thermal_Hausen), read on 2026-12-17; Hausen's paper was not read."
+        },
+        {
+          "title": "Sieder, E. N., and Tate, G. E., Heat transfer and pressure drop of liquids in tubes, Industrial and Engineering Chemistry 28 (1936), 1429-1435",
+          "license_status": "method_cited",
+          "url": "https://ht.readthedocs.io/en/release/ht.conv_internal.html",
+          "note": "Viscosity correction (μ/μ_w)^0.14 for the change of viscosity between bulk and wall; turbulent relation Nu = 0.027·Re^0.8·Pr^(1/3)·(μ/μ_w)^0.14 (for Re above 10 000); laminar entry relation Nu = 1.86·(Re·Pr·d_i/L)^(1/3)·(μ/μ_w)^0.14. Both are given here as comparison values. Formulas as in the documentation of the ht library (turbulent_Sieder_Tate, laminar_entry_Seider_Tate), read on 2026-12-17; the paper was not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-9101",
+        "mechanical/V-9103",
+        "mechanical/V-9008",
+        "mechanical/P-813"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-9102.yaml"
+      },
+      "name_zh": "管程膜系数（层流、过渡流、湍流）",
+      "keywords": [
+        "tube side heat transfer coefficient",
+        "tube side film coefficient",
+        "Gnielinski",
+        "Sieder-Tate",
+        "Hausen",
+        "inside coefficient",
+        "Nusselt number tube",
+        "管程膜系数",
+        "管内传热系数",
+        "管程给热系数",
+        "管内对流换热",
+        "粘度修正"
+      ],
+      "group": "exchanger-thermal",
+      "slug": "v-9102-tube-side-film-coefficient",
+      "guidance": "Use this for the film coefficient inside the tubes of a shell-and-tube or double-pipe exchanger once the tube count and passes are chosen. It covers turbulent, transitional and laminar flow and corrects for the viscosity at the wall. The result, referred to the outside surface, goes into the overall coefficient.",
+      "updated": "2026-12-17T06:10:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-9102-V1"
+    },
+    {
+      "id": "mechanical/V-9103",
+      "name": "Tube-side pressure drop (tubes, return losses and nozzles)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure drop on the tube side of a shell-and-tube exchanger: friction in the tubes over all passes with the wall viscosity correction, the header and return losses as velocity heads per pass, and the nozzle losses.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass_flow",
+          "description": "Mass flow on the tube side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ṁ",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "density",
+          "description": "Density of the tube-side fluid at its mean temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "dynamic_viscosity",
+          "description": "Dynamic viscosity of the fluid at its mean (bulk) temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "tube_outside_diameter",
+          "description": "Outside diameter of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "tube_wall_thickness",
+          "description": "Wall thickness of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "tube_count",
+          "description": "Total number of tubes in the bundle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_{t}"
+        },
+        {
+          "name": "tube_passes",
+          "description": "Number of tube passes (1, 2, 4, 6 ...). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 16.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_{p}"
+        },
+        {
+          "name": "tube_length",
+          "description": "Length of one tube pass.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "roughness",
+          "description": "Absolute roughness of the pipe wall. No default: it depends on material and condition (mechanical/P-106; new commercial steel is 0.046 mm). Use 0 for a smooth pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "ε"
+        },
+        {
+          "name": "return_loss_coefficient",
+          "description": "Velocity heads lost per pass in the headers (entrance, exit and turn-round), on the tube velocity. No default, the design texts differ: 4 (Kern), 2.5 (Coulson and Richardson), 0.9 for one pass and 1.6 for several (other design notes).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 4.0,
+            "unit": "1"
+          },
+          "symbol_latex": "K_{r}"
+        },
+        {
+          "name": "wall_viscosity",
+          "description": "Dynamic viscosity of the fluid at the wall temperature (optional; gives the viscosity correction).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_w",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_w"
+        },
+        {
+          "name": "nozzle_inside_diameter",
+          "description": "Inside diameter of the tube-side nozzles (optional; with nozzle_loss_coefficient).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{n}"
+        },
+        {
+          "name": "nozzle_loss_coefficient",
+          "description": "Velocity heads lost in the inlet and outlet nozzle together, on the nozzle velocity (optional). No default; about 1.5 to 2 is commonly used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "K_{n}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure_drop",
+          "description": "Total tube-side pressure drop.",
+          "unit": "kPa",
+          "symbol": "ΔP_t",
+          "symbol_latex": "\\Delta P_t"
+        },
+        {
+          "name": "friction_pressure_drop",
+          "description": "Friction in the straight tubes of all passes.",
+          "unit": "kPa",
+          "symbol": "ΔP_f",
+          "symbol_latex": "\\Delta P_f"
+        },
+        {
+          "name": "return_pressure_drop",
+          "description": "Header and return losses of all passes.",
+          "unit": "kPa",
+          "symbol": "ΔP_r",
+          "symbol_latex": "\\Delta P_r"
+        },
+        {
+          "name": "nozzle_pressure_drop",
+          "description": "Loss in the two nozzles (when given).",
+          "unit": "kPa",
+          "symbol": "ΔP_n",
+          "symbol_latex": "\\Delta P_n"
+        },
+        {
+          "name": "velocity",
+          "description": "Mean velocity in the tubes.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "reynolds_number",
+          "description": "Reynolds number in the tubes.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "\\mathrm{Re}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "friction_factor",
+          "description": "Darcy friction factor.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "velocity_head",
+          "description": "ρ·v²/2 in the tubes.",
+          "unit": "kPa",
+          "symbol": "p_v",
+          "symbol_latex": "p_{v}"
+        },
+        {
+          "name": "viscosity_correction",
+          "description": "(μ/μ_w)^m.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "nozzle_velocity",
+          "description": "Velocity in the nozzles.",
+          "unit": "m/s",
+          "symbol": "v_n",
+          "symbol_latex": "v_{n}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ΔP_f = f·(N_p·L/d_i)·(ρ·v²/2)/φ, φ = (μ/μ_w)^m, m = 0.14 turbulent, 0.25 laminar",
+          "latex": "\\Delta P_f = f\\,\\frac{N_p\\,L}{d_i}\\,\\frac{\\rho v^2}{2}\\,\\frac{1}{\\varphi},\\quad \\varphi = \\left(\\frac{\\mu}{\\mu_w}\\right)^m,\\quad m = 0.14\\ \\text{turbulent},\\ 0.25\\ \\text{laminar}"
+        },
+        {
+          "text": "ΔP_r = K_r·N_p·ρ·v²/2",
+          "latex": "\\Delta P_r = K_r\\,N_p\\,\\frac{\\rho v^2}{2}"
+        },
+        {
+          "text": "ΔP_n = K_n·ρ·v_n²/2",
+          "latex": "\\Delta P_n = K_n\\,\\frac{\\rho v_n^2}{2}"
+        },
+        {
+          "text": "ΔP_t = ΔP_f + ΔP_r + ΔP_n",
+          "latex": "\\Delta P_t = \\Delta P_f + \\Delta P_r + \\Delta P_n"
+        }
+      ],
+      "assumptions": [
+        "Incompressible single-phase flow divided equally over the tubes of a pass; properties at the mean temperature.",
+        "The friction factor is the Darcy factor from Churchill's equation with the given roughness."
+      ],
+      "limitations": [
+        "The header losses are an allowance, not a calculation; with few long tubes they matter little, with many passes of short tubes they dominate and the result is only as good as the allowance.",
+        "No static head, no two-phase flow, no gas expansion along the tubes."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Tube-side pressure drop of shell-and-tube exchangers as built up in the design texts (Kern, Process Heat Transfer, 1950; Coulson and Richardson's Chemical Engineering, volume 6; Serth, Process Heat Transfer)",
+          "license_status": "method_cited",
+          "url": "https://powderprocess.net/Tools_html/Thermodynamics/Shell_Tube_Pressure_Drop_Tube_Side.html",
+          "note": "Friction in the straight tubes by the Darcy-Weisbach equation over the length of all passes, divided by the viscosity correction (μ/μ_w)^0.14 in turbulent and (μ/μ_w)^0.25 in laminar flow; plus a number of velocity heads per pass for the turn-round in the headers and the tube entrance and exit; plus velocity heads in the nozzles. The texts differ in the header allowance: Kern uses 4 velocity heads per pass, Coulson and Richardson 2.5 (both restated from memory); two public design notes read on 2026-12-17 (University of Oklahoma S&T HEX design note; powderprocess.net tube-side page) give 0.9 for one pass and 1.6 per pass for several. The value is therefore an input without a default. The viscosity exponents were read on the powderprocess.net page. The books were not read for this entry."
+        },
+        {
+          "title": "Churchill (1977) friction factor for all flow regimes, as in mechanical/P-303",
+          "license_status": "method_cited",
+          "note": "One expression from laminar (64/Re) through the transition to rough turbulent flow; see mechanical/P-303 for the formula and its check."
+        }
+      ],
+      "related": [
+        "mechanical/V-9101",
+        "mechanical/V-9102",
+        "mechanical/P-304",
+        "mechanical/P-303"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-9103.yaml"
+      },
+      "name_zh": "管程压降（直管、回弯与接管）",
+      "keywords": [
+        "tube side pressure drop",
+        "return loss",
+        "velocity heads per pass",
+        "heat exchanger pressure drop",
+        "nozzle pressure drop",
+        "管程压降",
+        "管程阻力",
+        "回弯阻力",
+        "管箱压降",
+        "换热器压降"
+      ],
+      "group": "exchanger-thermal",
+      "slug": "v-9103-tube-side-pressure-drop",
+      "guidance": "Use this to check the tube-side pressure drop of a shell-and-tube exchanger against the allowed value: friction in the tubes, the losses in the headers at each pass and the nozzles. The header losses are entered as velocity heads per pass, since the design texts differ; with many passes they can be most of the total.",
+      "updated": "2026-12-17T06:10:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-9103-V1"
+    },
+    {
+      "id": "mechanical/V-9201",
+      "name": "Shell-side film coefficient by Kern's method",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat transfer coefficient on the shell side of a baffled shell-and-tube exchanger by Kern's equivalent-diameter method, from the shell diameter, baffle spacing, tube size, pitch and layout.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass_flow",
+          "description": "Mass flow on the shell side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ṁ",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "shell_inside_diameter",
+          "description": "Inside diameter of the shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{s}"
+        },
+        {
+          "name": "baffle_spacing",
+          "description": "Centre-to-centre spacing of the baffles.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "tube_outside_diameter",
+          "description": "Outside diameter of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "tube_pitch",
+          "description": "Centre-to-centre distance of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "P_{t}"
+        },
+        {
+          "name": "tube_layout",
+          "description": "square (also rotated square) or triangular tube layout.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "square",
+            "triangular"
+          ]
+        },
+        {
+          "name": "dynamic_viscosity",
+          "description": "Dynamic viscosity of the fluid at its mean (bulk) temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat capacity of the fluid at constant pressure (water about 4180 J/(kg·K), light oils about 2000, air about 1005). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_p",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 100.0,
+            "soft_max": 15000.0,
+            "unit": "J/(kg*K)",
+            "reason": "fluids lie between about 400 and 14 300 J/(kg·K) (hydrogen); check the unit."
+          },
+          "symbol_latex": "c_{p}"
+        },
+        {
+          "name": "thermal_conductivity",
+          "description": "Thermal conductivity of the fluid at its mean temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "wall_viscosity",
+          "description": "Dynamic viscosity of the fluid at the wall temperature (optional; gives the viscosity correction).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_w",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat_transfer_coefficient",
+          "description": "Shell-side film coefficient.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h_o",
+          "symbol_latex": "h_{o}"
+        },
+        {
+          "name": "nusselt_number",
+          "description": "Nusselt number on the equivalent diameter.",
+          "unit": "1",
+          "symbol": "Nu",
+          "symbol_latex": "Nu"
+        },
+        {
+          "name": "reynolds_number",
+          "description": "Shell-side Reynolds number on the equivalent diameter.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "\\mathrm{Re}"
+        },
+        {
+          "name": "prandtl_number",
+          "description": "Prandtl number of the fluid.",
+          "unit": "1",
+          "symbol": "Pr",
+          "symbol_latex": "Pr"
+        },
+        {
+          "name": "mass_velocity",
+          "description": "Mass velocity through the crossflow area.",
+          "unit": "kg/(m**2*s)",
+          "symbol": "G_s",
+          "symbol_latex": "G_{s}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "crossflow_area",
+          "description": "Crossflow area at the shell centre line.",
+          "unit": "m**2",
+          "symbol": "a_s",
+          "symbol_latex": "a_{s}"
+        },
+        {
+          "name": "equivalent_diameter",
+          "description": "Equivalent diameter of the tube layout.",
+          "unit": "mm",
+          "symbol": "D_e",
+          "symbol_latex": "D_{e}"
+        },
+        {
+          "name": "viscosity_correction",
+          "description": "(μ/μ_w)^0.14.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "a_s = D_s·(P_t − d_o)·B/P_t, G_s = ṁ/a_s",
+          "latex": "a_s = \\frac{D_s\\,(P_t - d_o)\\,B}{P_t},\\qquad G_s = \\frac{\\dot m}{a_s}"
+        },
+        {
+          "text": "D_e = 4·P_t²/(π·d_o) − d_o (square), D_e = 2·√3·P_t²/(π·d_o) − d_o (triangular)",
+          "latex": "D_e = \\frac{4P_t^2}{\\pi d_o} - d_o\\ \\text{(square)},\\qquad D_e = \\frac{2\\sqrt{3}\\,P_t^2}{\\pi d_o} - d_o\\ \\text{(triangular)}"
+        },
+        {
+          "text": "Re = G_s·D_e/μ, Pr = c_p·μ/k",
+          "latex": "Re = \\frac{G_s\\,D_e}{\\mu},\\qquad Pr = \\frac{c_p\\,\\mu}{k}"
+        },
+        {
+          "text": "h_o = 0.36·(k/D_e)·Re^0.55·Pr^(1/3)·(μ/μ_w)^0.14",
+          "latex": "h_o = 0.36\\,\\frac{k}{D_e}\\,Re^{0.55}\\,Pr^{1/3}\\left(\\frac{\\mu}{\\mu_w}\\right)^{0.14}"
+        }
+      ],
+      "assumptions": [
+        "Single segmental baffles with a cut of about 25 %; single-phase flow; properties at the mean shell-side temperature.",
+        "All the flow is taken to cross the bundle at the shell centre line."
+      ],
+      "limitations": [
+        "Kern's method ignores the leakage and bypass streams around the baffles and the bundle. It is a first estimate that can be well off, usually on the high side for the coefficient; the Bell-Delaware method corrects for these streams.",
+        "Not for finned tubes, baffle cuts far from 25 %, or shells without baffles."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Kern, D. Q., Process Heat Transfer, McGraw-Hill, 1950, chapter 7: shell-side film coefficient by the equivalent diameter",
+          "license_status": "method_cited",
+          "url": "https://www.ou.edu/class/che-design/Design&Safety-2018/S&T-HEX-Design-Kern-Model.pdf",
+          "note": "Crossflow area at the shell centre line a_s = D_s·(P_t − d_o)·B/P_t, mass velocity G_s = ṁ/a_s, equivalent diameter D_e = 4·P_t²/(π·d_o) − d_o for square and 3.46·P_t²/(π·d_o) − d_o for triangular pitch, Nu = 0.36·Re^0.55·Pr^(1/3)·(μ/μ_w)^0.14 for segmental baffles cut 25 %, Re from 2000 to 10⁶. The equations (area, equivalent diameters, Nusselt relation without the viscosity term) were read on 2026-12-17 in a public design note of the University of Oklahoma (S&T HEX design, Kern model); the viscosity term, the Reynolds range and the baffle cut are restated from memory. Kern's book was not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-9202",
+        "mechanical/V-9102",
+        "mechanical/V-9008",
+        "mechanical/V-9203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-9201.yaml"
+      },
+      "name_zh": "壳程膜系数（Kern 法）",
+      "keywords": [
+        "shell side heat transfer coefficient",
+        "Kern method",
+        "shell side film coefficient",
+        "equivalent diameter",
+        "baffle spacing",
+        "壳程膜系数",
+        "壳程传热系数",
+        "壳程给热系数",
+        "Kern 法",
+        "当量直径",
+        "折流板间距"
+      ],
+      "group": "exchanger-thermal",
+      "slug": "v-9201-kern-shell-side-coefficient",
+      "guidance": "Use this for a first estimate of the shell-side film coefficient of a baffled shell-and-tube exchanger with 25 % cut segmental baffles. Kern's method is quick but ignores leakage and bypass streams, so treat the result as approximate and check the final design with a stream-analysis method.",
+      "updated": "2026-12-17T06:10:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-9201-V1"
+    },
+    {
+      "id": "mechanical/V-9202",
+      "name": "Shell-side pressure drop by Kern's method",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure drop on the shell side of a baffled shell-and-tube exchanger by Kern's method, from the mass velocity through the bundle, the number of baffles, the shell diameter and the equivalent diameter of the tube layout.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass_flow",
+          "description": "Mass flow on the shell side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ṁ",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "density",
+          "description": "Density of the shell-side fluid at its mean temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "dynamic_viscosity",
+          "description": "Dynamic viscosity of the fluid at its mean (bulk) temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "shell_inside_diameter",
+          "description": "Inside diameter of the shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{s}"
+        },
+        {
+          "name": "baffle_spacing",
+          "description": "Centre-to-centre spacing of the baffles.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "baffle_count",
+          "description": "Number of baffles; the fluid crosses the bundle one time more.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_{b}"
+        },
+        {
+          "name": "tube_outside_diameter",
+          "description": "Outside diameter of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "tube_pitch",
+          "description": "Centre-to-centre distance of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "P_{t}"
+        },
+        {
+          "name": "tube_layout",
+          "description": "square (also rotated square) or triangular tube layout.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "square",
+            "triangular"
+          ]
+        },
+        {
+          "name": "wall_viscosity",
+          "description": "Dynamic viscosity of the fluid at the wall temperature (optional; gives the viscosity correction).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_w",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure_drop",
+          "description": "Shell-side pressure drop across the bundle.",
+          "unit": "kPa",
+          "symbol": "ΔP_s",
+          "symbol_latex": "\\Delta P_s"
+        },
+        {
+          "name": "friction_factor",
+          "description": "Kern's shell-side friction factor.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "reynolds_number",
+          "description": "Shell-side Reynolds number on the equivalent diameter.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "\\mathrm{Re}"
+        },
+        {
+          "name": "mass_velocity",
+          "description": "Mass velocity through the crossflow area.",
+          "unit": "kg/(m**2*s)",
+          "symbol": "G_s",
+          "symbol_latex": "G_{s}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "velocity",
+          "description": "Velocity through the crossflow area.",
+          "unit": "m/s",
+          "symbol": "v_s",
+          "symbol_latex": "v_{s}"
+        },
+        {
+          "name": "shell_crossings",
+          "description": "Number of bundle crossings, N_b + 1.",
+          "unit": "1",
+          "symbol": "N_c",
+          "symbol_latex": "N_{c}"
+        },
+        {
+          "name": "crossflow_area",
+          "description": "Crossflow area at the shell centre line.",
+          "unit": "m**2",
+          "symbol": "a_s",
+          "symbol_latex": "a_{s}"
+        },
+        {
+          "name": "equivalent_diameter",
+          "description": "Equivalent diameter of the tube layout.",
+          "unit": "mm",
+          "symbol": "D_e",
+          "symbol_latex": "D_{e}"
+        },
+        {
+          "name": "viscosity_correction",
+          "description": "(μ/μ_w)^0.14.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ΔP_s = f·G_s²·(N_b + 1)·D_s/(2·ρ·D_e·φ), φ = (μ/μ_w)^0.14",
+          "latex": "\\Delta P_s = \\frac{f\\,G_s^2\\,(N_b+1)\\,D_s}{2\\,\\rho\\,D_e\\,\\varphi},\\qquad \\varphi = \\left(\\frac{\\mu}{\\mu_w}\\right)^{0.14}"
+        },
+        {
+          "text": "f = exp(0.576 − 0.19·ln Re), Re = G_s·D_e/μ",
+          "latex": "f = \\exp(0.576 - 0.19\\ln Re),\\qquad Re = \\frac{G_s\\,D_e}{\\mu}"
+        },
+        {
+          "text": "G_s = ṁ/a_s, a_s = D_s·(P_t − d_o)·B/P_t",
+          "latex": "G_s = \\frac{\\dot m}{a_s},\\qquad a_s = \\frac{D_s\\,(P_t - d_o)\\,B}{P_t}"
+        }
+      ],
+      "assumptions": [
+        "Single segmental baffles with a cut of about 25 %, equally spaced; single-phase incompressible flow; properties at the mean shell-side temperature.",
+        "Nozzle losses are not included."
+      ],
+      "limitations": [
+        "Kern's method ignores leakage and bypass streams and usually gives a pressure drop that is too high, at times by a factor of two or more; use it as a first estimate or an upper bound.",
+        "Not for finned tubes, double-segmental or no-tubes-in-window baffles."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Kern, D. Q., Process Heat Transfer, McGraw-Hill, 1950, chapter 7: shell-side pressure drop; friction factor in the form given by Kakaç and Liu, Heat Exchangers: Selection, Rating and Thermal Design",
+          "license_status": "method_cited",
+          "url": "https://ht.readthedocs.io/en/release/ht.conv_tube_bank.html",
+          "note": "ΔP_s = f·G_s²·(N_b + 1)·D_s/(2·ρ·D_e·(μ/μ_w)^0.14) with f = exp(0.576 − 0.19·ln Re) for Re from 400 to 10⁶, the area and equivalent diameter as in mechanical/V-9201. The fit of f is restated from memory. Checked on 2026-12-17: a public design note of the University of Oklahoma gives the same pressure-drop equation with f = 1.728·Re^(−0.188), within 2 % of this fit; Kern's own friction curve as digitised in the open-source ht library (Kern_f_Re) lies within about 10 % of the fit between Re 400 and 10⁶. The books were not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-9201",
+        "mechanical/V-9103",
+        "mechanical/V-9203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-9202.yaml"
+      },
+      "name_zh": "壳程压降（Kern 法）",
+      "keywords": [
+        "shell side pressure drop",
+        "Kern method",
+        "baffle pressure drop",
+        "shell side friction factor",
+        "number of baffles",
+        "壳程压降",
+        "壳程阻力",
+        "Kern 法",
+        "折流板数",
+        "壳程摩擦系数"
+      ],
+      "group": "exchanger-thermal",
+      "slug": "v-9202-kern-shell-pressure-drop",
+      "guidance": "Use this for a first estimate of the shell-side pressure drop of a baffled shell-and-tube exchanger, to see how baffle spacing and tube pitch trade pressure drop against the film coefficient. Kern's method tends to overestimate the pressure drop; nozzle losses are extra.",
+      "updated": "2026-12-17T06:10:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-9202-V2"
+    },
+    {
+      "id": "mechanical/V-9203",
+      "name": "Heat transfer in crossflow over a tube bank (Zukauskas)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mean heat transfer coefficient of a fluid flowing across a bank of plain tubes, aligned or staggered, by Zukauskas's correlation, with the velocity in the narrowest cross section and the correction for fewer than 20 rows.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "approach_velocity",
+          "description": "Velocity of the fluid ahead of the bank, on the empty duct cross section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "tube_outside_diameter",
+          "description": "Outside diameter of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "transverse_pitch",
+          "description": "Tube spacing across the flow, centre to centre.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_T",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "S_{T}"
+        },
+        {
+          "name": "longitudinal_pitch",
+          "description": "Row spacing along the flow, centre to centre.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "S_{L}"
+        },
+        {
+          "name": "arrangement",
+          "description": "aligned (in-line) or staggered rows.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "aligned",
+            "staggered"
+          ]
+        },
+        {
+          "name": "tube_rows",
+          "description": "Number of tube rows along the flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_{L}"
+        },
+        {
+          "name": "density",
+          "description": "Density of the fluid at its mean temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "dynamic_viscosity",
+          "description": "Dynamic viscosity of the fluid at its mean (bulk) temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat capacity of the fluid at constant pressure (water about 4180 J/(kg·K), light oils about 2000, air about 1005). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_p",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 100.0,
+            "soft_max": 15000.0,
+            "unit": "J/(kg*K)",
+            "reason": "fluids lie between about 400 and 14 300 J/(kg·K) (hydrogen); check the unit."
+          },
+          "symbol_latex": "c_{p}"
+        },
+        {
+          "name": "thermal_conductivity",
+          "description": "Thermal conductivity of the fluid at its mean temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "prandtl_wall",
+          "description": "Prandtl number of the fluid at the tube wall temperature (optional; gives the (Pr/Pr_w)^0.25 correction).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Pr_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "Pr_w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat_transfer_coefficient",
+          "description": "Mean film coefficient on the tubes.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "nusselt_number",
+          "description": "Mean Nusselt number on the tube diameter.",
+          "unit": "1",
+          "symbol": "Nu",
+          "symbol_latex": "Nu"
+        },
+        {
+          "name": "reynolds_number",
+          "description": "Reynolds number with the maximum velocity.",
+          "unit": "1",
+          "symbol": "Re_max",
+          "symbol_latex": "Re_{max}"
+        },
+        {
+          "name": "maximum_velocity",
+          "description": "Velocity in the narrowest cross section.",
+          "unit": "m/s",
+          "symbol": "V_max",
+          "symbol_latex": "V_{max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "prandtl_number",
+          "description": "Prandtl number of the fluid.",
+          "unit": "1",
+          "symbol": "Pr",
+          "symbol_latex": "Pr"
+        },
+        {
+          "name": "row_factor",
+          "description": "Correction for fewer than 20 rows.",
+          "unit": "1",
+          "symbol": "C_2",
+          "symbol_latex": "C_{2}"
+        },
+        {
+          "name": "correlation_constant",
+          "description": "Constant C of the correlation.",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "reynolds_exponent",
+          "description": "Exponent m of the correlation.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Nu = C_2·C·Re_max^m·Pr^0.36·(Pr/Pr_w)^0.25, h = Nu·k/d_o",
+          "latex": "Nu = C_2\\,C\\,Re_{max}^{\\,m}\\,Pr^{0.36}\\left(\\frac{Pr}{Pr_w}\\right)^{0.25},\\qquad h = \\frac{Nu\\,k}{d_o}"
+        },
+        {
+          "text": "Re_max = ρ·V_max·d_o/μ, V_max = V·S_T/(S_T − d_o)",
+          "latex": "Re_{max} = \\frac{\\rho\\,V_{max}\\,d_o}{\\mu},\\qquad V_{max} = V\\,\\frac{S_T}{S_T - d_o}"
+        },
+        {
+          "text": "V_max = V·S_T/[2·(S_D − d_o)] when S_D = √[S_L² + (S_T/2)²] < (S_T + d_o)/2   (staggered)",
+          "latex": "V_{max} = V\\,\\frac{S_T}{2\\,(S_D - d_o)}\\ \\text{ when }\\ S_D = \\sqrt{S_L^2 + (S_T/2)^2} < \\frac{S_T + d_o}{2}\\quad\\text{(staggered)}"
+        }
+      ],
+      "assumptions": [
+        "Plain round tubes, flow at right angles to the tubes, uniform approach velocity.",
+        "Properties at the mean of the fluid inlet and outlet temperatures."
+      ],
+      "limitations": [
+        "Between Re 100 and 1000 the single-cylinder relation is used, which is an approximation.",
+        "No finned tubes, no baffled shell (see mechanical/V-9201), no pressure drop.",
+        "The heat exchanged must be found with the log mean temperature difference between tube wall and fluid, as the fluid temperature changes through the bank."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Zukauskas, A., Heat transfer from tubes in crossflow, Advances in Heat Transfer 8 (1972), 93-160; constants as tabulated in Incropera, DeWitt, Bergman and Lavine, Fundamentals of Heat and Mass Transfer, section 7.6",
+          "license_status": "method_cited",
+          "url": "https://alinbobolea.github.io/docs/htcie/correlations/tube_banks.html",
+          "note": "Nu = C_2·C·Re_max^m·Pr^0.36·(Pr/Pr_w)^0.25 with Re_max on the tube diameter and the velocity in the narrowest cross section. C and m: 0.80 and 0.40 (aligned) or 0.90 and 0.40 (staggered) for Re 20 to 100; 0.27 and 0.63 (aligned) or 0.35·(S_T/S_L)^0.2 and 0.60 (staggered, S_T/S_L below 2; 0.40 from 2) for Re 1000 to 2·10⁵; 0.021 and 0.84 (aligned) or 0.022 and 0.84 (staggered) up to 2·10⁶; between 100 and 1000 the bank is treated as a single cylinder, here with Zukauskas's cylinder relation 0.51·Re^0.5·Pr^0.37 (Pr^0.36 above Pr 10). Valid for Pr 0.7 to 500. The constants were read on 2026-12-17 on a public page that restates the Incropera table (alinbobolea.github.io, htcie, tube banks); the cylinder constants were compared with the ht library (Nu_cylinder_Zukauskas). The row factors C_2 are restated from memory of the same textbook table and were compared with the factors digitised from Zukauskas's graph in the ht library: within 3.5 %. The paper and the book were not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-9201",
+        "mechanical/V-9402",
+        "mechanical/V-9004",
+        "mechanical/P-801"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-9203.yaml"
+      },
+      "name_zh": "横掠管束的传热（Zukauskas）",
+      "keywords": [
+        "tube bank",
+        "tube bundle crossflow",
+        "Zukauskas",
+        "staggered tubes",
+        "in-line tubes",
+        "crossflow heat transfer",
+        "横掠管束",
+        "管束换热",
+        "叉排",
+        "顺排",
+        "管排修正"
+      ],
+      "group": "exchanger-thermal",
+      "slug": "v-9203-tube-bank-crossflow-zukauskas",
+      "guidance": "Use this for a gas or liquid flowing across a bank of plain tubes in a duct, as in economisers, air heaters and tubular coolers: it gives the mean film coefficient on the tubes for aligned or staggered rows. For the shell side of a baffled exchanger use Kern's method instead.",
+      "updated": "2026-12-17T06:10:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-9203-V1"
     },
     {
       "id": "mechanical/V-9301",
@@ -82529,7 +84115,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9301-film-condensation-nusselt",
       "guidance": "Use this for the condensing film coefficient of a pure vapour on a vertical wall or tube, or on the outside of horizontal tubes in a bundle, for a first design of a condenser. It is the laminar film theory; it does not cover vapour with non-condensable gas, high vapour velocity or condensation inside horizontal tubes.",
-      "updated": "2026-12-17T05:46:20+00:00",
+      "updated": "2026-12-17T05:52:20+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -82790,7 +84376,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9402-fin-efficiency",
       "guidance": "Use this for finned tubes, air coolers and other extended surfaces: the fin efficiency of a straight fin, a pin or an annular fin on a tube, and with the share of fin area the efficiency of the whole finned surface that goes into the overall coefficient. The annular fin uses Schmidt's approximation, good to a few percent.",
-      "updated": "2026-12-17T05:46:20+00:00",
+      "updated": "2026-12-17T05:52:20+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -83062,7 +84648,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9602-batch-heating-cooling-time",
       "guidance": "Use this for the time to heat or cool the contents of a stirred vessel through a jacket or coil: with condensing steam or another medium at constant temperature, or with a medium that flows through and changes temperature (give its heat capacity rate). It also gives the heat rate at the start and the end, which sets the peak demand on the utility.",
-      "updated": "2026-12-17T05:46:20+00:00",
+      "updated": "2026-12-17T05:52:20+00:00",
       "changes": [
         {
           "version": "1.0.0",

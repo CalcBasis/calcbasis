@@ -1,0 +1,108 @@
+calculation: mechanical/V-9202
+cases:
+  - id: V-9202-V1
+    title: Example of the ht documentation, square pitch
+    kind: cross_check
+    source: >-
+      The documentation of the open-source ht library gives dP_Kern(m=11, rho=995, mu=0.000803, mu_w=0.000657,
+      DShell=0.584, LSpacing=0.1524, pitch=0.0254, Do=0.019, NBaffles=22) = 18980.59 Pa and names Peters,
+      Timmerhaus and West, Plant Design and Economics for Chemical Engineers, as the origin of the example
+      (read in the ht documentation on 2026-12-17; the book was not read). ht reads the friction factor from
+      Kern's digitised curve; with the fit used here, f = exp(0.576 - 0.19 ln 14803.2) = 0.2869367, the result
+      is 0.2869367 x 490.5108^2 x 23 x 0.584/(2 x 995 x 0.02423385 x 1.028492) = 18695.9 Pa, 1.5 % lower.
+    inputs:
+      mass_flow: {value: 11, unit: kg/s}
+      shell_inside_diameter: {value: 584, unit: mm}
+      baffle_spacing: {value: 152.4, unit: mm}
+      tube_outside_diameter: {value: 19, unit: mm}
+      tube_pitch: {value: 25.4, unit: mm}
+      dynamic_viscosity: {value: 0.803, unit: mPa*s}
+      tube_layout: square
+      density: {value: 995, unit: kg/m**3}
+      baffle_count: 22
+      wall_viscosity: {value: 0.657, unit: mPa*s}
+    expect:
+      no_warnings: true
+      results:
+        pressure_drop: {value: 18.69594, unit: kPa, rel_tol: 1.0e-5}
+        friction_factor: {value: 0.2869367, unit: "1", rel_tol: 1.0e-5}
+        reynolds_number: {value: 14803.2, unit: "1", rel_tol: 1.0e-5}
+        mass_velocity: {value: 490.5108, unit: kg/(m**2*s), rel_tol: 1.0e-5}
+        velocity: {value: 0.4929757, unit: m/s, rel_tol: 1.0e-5}
+        shell_crossings: {value: 23, unit: "1", rel_tol: 1.0e-5}
+        crossflow_area: {value: 0.0224256, unit: m**2, rel_tol: 1.0e-5}
+        equivalent_diameter: {value: 24.23385, unit: mm, rel_tol: 1.0e-5}
+        viscosity_correction: {value: 1.028492, unit: "1", rel_tol: 1.0e-5}
+  - id: V-9202-V2
+    title: Triangular pitch, by hand
+    kind: hand_calculation
+    source: >-
+      Same shell with triangular pitch and no wall viscosity: D_e = 18.44162 mm, Re = 11265.0, f = exp(0.576 -
+      0.19 ln 11265.0) = 0.3022209; pressure drop 0.3022209 x 490.5108^2 x 23 x 0.584/(2 x 995 x 0.01844162) =
+      26614.0 Pa.
+    inputs:
+      mass_flow: {value: 11, unit: kg/s}
+      shell_inside_diameter: {value: 584, unit: mm}
+      baffle_spacing: {value: 152.4, unit: mm}
+      tube_outside_diameter: {value: 19, unit: mm}
+      tube_pitch: {value: 25.4, unit: mm}
+      dynamic_viscosity: {value: 0.803, unit: mPa*s}
+      tube_layout: triangular
+      density: {value: 995, unit: kg/m**3}
+      baffle_count: 22
+    expect:
+      no_warnings: true
+      results:
+        pressure_drop: {value: 26.61402, unit: kPa, rel_tol: 1.0e-5}
+        friction_factor: {value: 0.3022209, unit: "1", rel_tol: 1.0e-5}
+        reynolds_number: {value: 11265.02, unit: "1", rel_tol: 1.0e-5}
+        mass_velocity: {value: 490.5108, unit: kg/(m**2*s), rel_tol: 1.0e-5}
+        velocity: {value: 0.4929757, unit: m/s, rel_tol: 1.0e-5}
+        shell_crossings: {value: 23, unit: "1", rel_tol: 1.0e-5}
+        crossflow_area: {value: 0.0224256, unit: m**2, rel_tol: 1.0e-5}
+        equivalent_diameter: {value: 18.44162, unit: mm, rel_tol: 1.0e-5}
+        viscosity_correction: {value: 1, unit: "1", rel_tol: 1.0e-5}
+  - id: V-9202-B1
+    title: No baffles, one crossing, very low flow
+    kind: boundary
+    source: >-
+      0.05 kg/s and no baffle, spacing equal to the shell diameter: Re = 17.6 is below 400, the end of the
+      friction factor fit, and the value is returned with a warning.
+    inputs:
+      mass_flow: {value: 0.05, unit: kg/s}
+      shell_inside_diameter: {value: 584, unit: mm}
+      baffle_spacing: {value: 584, unit: mm}
+      tube_outside_diameter: {value: 19, unit: mm}
+      tube_pitch: {value: 25.4, unit: mm}
+      dynamic_viscosity: {value: 0.803, unit: mPa*s}
+      tube_layout: square
+      density: {value: 995, unit: kg/m**3}
+      baffle_count: 0
+    expect:
+      warnings: [reynolds_outside_range]
+      results:
+        pressure_drop: {value: 4.230883e-06, unit: kPa, rel_tol: 1.0e-6}
+        friction_factor: {value: 1.032043, unit: "1", rel_tol: 1.0e-6}
+        reynolds_number: {value: 17.55921, unit: "1", rel_tol: 1.0e-6}
+        mass_velocity: {value: 0.5818326, unit: kg/(m**2*s), rel_tol: 1.0e-6}
+        velocity: {value: 0.0005847564, unit: m/s, rel_tol: 1.0e-6}
+        shell_crossings: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        crossflow_area: {value: 0.08593537, unit: m**2, rel_tol: 1.0e-6}
+        equivalent_diameter: {value: 24.23385, unit: mm, rel_tol: 1.0e-6}
+        viscosity_correction: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9202-R1
+    title: Pitch below the tube diameter
+    kind: reject
+    source: >-
+      A pitch of 18 mm is less than the tube diameter of 19 mm.
+    inputs:
+      mass_flow: {value: 11, unit: kg/s}
+      shell_inside_diameter: {value: 584, unit: mm}
+      baffle_spacing: {value: 152.4, unit: mm}
+      tube_outside_diameter: {value: 19, unit: mm}
+      tube_pitch: {value: 18, unit: mm}
+      dynamic_viscosity: {value: 0.803, unit: mPa*s}
+      tube_layout: square
+      density: {value: 995, unit: kg/m**3}
+      baffle_count: 22
+    expect_error: invalid_value

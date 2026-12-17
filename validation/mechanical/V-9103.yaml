@@ -1,0 +1,160 @@
+calculation: mechanical/V-9103
+cases:
+  - id: V-9103-V1
+    title: Water, two passes, 2.5 velocity heads per pass
+    kind: hand_calculation
+    source: >-
+      v = 1.745525 m/s, velocity head 995 x 1.745525^2/2 = 1515.81 Pa, Re = 32195.9, relative roughness
+      0.046/14.83 = 0.0031018. Churchill's equation gives f = 0.0303029 (the fluids library gives 0.030302897
+      with Method='Churchill_1977', run on 2026-12-17). Friction: 0.0303029 x (2 x 5/0.01483) x 1515.81 =
+      30973.4 Pa; returns: 2.5 x 2 x 1515.81 = 7579.06 Pa; total 38.5524 kPa.
+    inputs:
+      mass_flow: {value: 30, unit: kg/s}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      tube_count: 200
+      tube_passes: 2
+      density: {value: 995, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.8, unit: mPa*s}
+      tube_length: {value: 5, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      return_loss_coefficient: 2.5
+    expect:
+      no_warnings: true
+      results:
+        pressure_drop: {value: 38.5524, unit: kPa, rel_tol: 1.0e-6}
+        friction_pressure_drop: {value: 30.97334, unit: kPa, rel_tol: 1.0e-6}
+        return_pressure_drop: {value: 7.579055, unit: kPa, rel_tol: 1.0e-6}
+        velocity: {value: 1.745525, unit: m/s, rel_tol: 1.0e-6}
+        reynolds_number: {value: 32195.88, unit: "1", rel_tol: 1.0e-6}
+        friction_factor: {value: 0.0303029, unit: "1", rel_tol: 1.0e-6}
+        velocity_head: {value: 1.515811, unit: kPa, rel_tol: 1.0e-6}
+        viscosity_correction: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9103-V2
+    title: With nozzles, wall viscosity and Kern's four heads
+    kind: hand_calculation
+    source: >-
+      As before with 4 heads per pass, wall viscosity 0.6 mPa s and 150 mm nozzles with 1.5 heads: friction
+      30973.4/1.041098 = 29750.7 Pa; returns 4 x 2 x 1515.81 = 12126.5 Pa; nozzle velocity 30/(995 x pi/4 x
+      0.15^2) = 1.706184 m/s, loss 1.5 x 995 x 1.706184^2/2 = 2172.38 Pa; total 44.0495 kPa.
+    inputs:
+      mass_flow: {value: 30, unit: kg/s}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      tube_count: 200
+      tube_passes: 2
+      density: {value: 995, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.8, unit: mPa*s}
+      tube_length: {value: 5, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      return_loss_coefficient: 4
+      nozzle_inside_diameter: {value: 150, unit: mm}
+      nozzle_loss_coefficient: 1.5
+      wall_viscosity: {value: 0.6, unit: mPa*s}
+    expect:
+      no_warnings: true
+      results:
+        pressure_drop: {value: 44.04953, unit: kPa, rel_tol: 1.0e-6}
+        friction_pressure_drop: {value: 29.75066, unit: kPa, rel_tol: 1.0e-6}
+        return_pressure_drop: {value: 12.12649, unit: kPa, rel_tol: 1.0e-6}
+        nozzle_pressure_drop: {value: 2.17238, unit: kPa, rel_tol: 1.0e-6}
+        velocity: {value: 1.745525, unit: m/s, rel_tol: 1.0e-6}
+        reynolds_number: {value: 32195.88, unit: "1", rel_tol: 1.0e-6}
+        friction_factor: {value: 0.0303029, unit: "1", rel_tol: 1.0e-6}
+        velocity_head: {value: 1.515811, unit: kPa, rel_tol: 1.0e-6}
+        viscosity_correction: {value: 1.041098, unit: "1", rel_tol: 1.0e-6}
+        nozzle_velocity: {value: 1.706184, unit: m/s, rel_tol: 1.0e-6}
+  - id: V-9103-V3
+    title: Viscous oil, laminar, being cooled
+    kind: hand_calculation
+    source: >-
+      2 kg/s of oil (850 kg/m3, 15 mPa s, 30 mPa s at the wall) in 60 smooth tubes 25.4 x 2.77 mm, two passes
+      of 4 m: v = 0.253187 m/s, Re = 284.94, f = 64/Re = 0.2246113, head 27.2441 Pa, laminar correction
+      (15/30)^0.25 = 0.8408964. Friction 0.2246113 x (8/0.01986) x 27.2441/0.8408964 = 2931.38 Pa; returns 2.5
+      x 2 x 27.2441 = 136.22 Pa; total 3.0676 kPa.
+    inputs:
+      mass_flow: {value: 2, unit: kg/s}
+      tube_outside_diameter: {value: 25.4, unit: mm}
+      tube_wall_thickness: {value: 2.77, unit: mm}
+      tube_count: 60
+      tube_passes: 2
+      density: {value: 850, unit: kg/m**3}
+      dynamic_viscosity: {value: 15, unit: mPa*s}
+      tube_length: {value: 4, unit: m}
+      roughness: {value: 0, unit: mm}
+      return_loss_coefficient: 2.5
+      wall_viscosity: {value: 30, unit: mPa*s}
+    expect:
+      no_warnings: true
+      results:
+        pressure_drop: {value: 3.067597, unit: kPa, rel_tol: 1.0e-6}
+        friction_pressure_drop: {value: 2.931377, unit: kPa, rel_tol: 1.0e-6}
+        return_pressure_drop: {value: 0.1362203, unit: kPa, rel_tol: 1.0e-6}
+        velocity: {value: 0.253187, unit: m/s, rel_tol: 1.0e-6}
+        reynolds_number: {value: 284.9367, unit: "1", rel_tol: 1.0e-6}
+        friction_factor: {value: 0.2246113, unit: "1", rel_tol: 1.0e-6}
+        velocity_head: {value: 0.02724406, unit: kPa, rel_tol: 1.0e-6}
+        viscosity_correction: {value: 0.8408964, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9103-B1
+    title: Eight passes of short tubes
+    kind: boundary
+    source: >-
+      0.5 m tubes in eight passes at 6.98 m/s: the header losses (4 x 8 heads = 776 kPa) are more than four
+      times the tube friction, and a warning says that the result rests on the chosen allowance.
+    inputs:
+      mass_flow: {value: 30, unit: kg/s}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      tube_count: 200
+      tube_passes: 8
+      density: {value: 995, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.8, unit: mPa*s}
+      tube_length: {value: 0.5, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      return_loss_coefficient: 4
+    expect:
+      warnings: [return_losses_dominate]
+      results:
+        pressure_drop: {value: 956.8486, unit: kPa, rel_tol: 1.0e-6}
+        friction_pressure_drop: {value: 180.7533, unit: kPa, rel_tol: 1.0e-6}
+        return_pressure_drop: {value: 776.0953, unit: kPa, rel_tol: 1.0e-6}
+        velocity: {value: 6.982099, unit: m/s, rel_tol: 1.0e-6}
+        reynolds_number: {value: 128783.5, unit: "1", rel_tol: 1.0e-6}
+        friction_factor: {value: 0.02763137, unit: "1", rel_tol: 1.0e-6}
+        velocity_head: {value: 24.25298, unit: kPa, rel_tol: 1.0e-6}
+        viscosity_correction: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9103-R1
+    title: Nozzle diameter without its loss coefficient
+    kind: reject
+    source: >-
+      The nozzle loss needs both the diameter and the number of velocity heads.
+    inputs:
+      mass_flow: {value: 30, unit: kg/s}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      tube_count: 200
+      tube_passes: 2
+      density: {value: 995, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.8, unit: mPa*s}
+      tube_length: {value: 5, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      return_loss_coefficient: 2.5
+      nozzle_inside_diameter: {value: 150, unit: mm}
+    expect_error: missing_input
+  - id: V-9103-R2
+    title: More passes than tubes
+    kind: reject
+    source: >-
+      Four passes cannot be made from three tubes.
+    inputs:
+      mass_flow: {value: 30, unit: kg/s}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      tube_count: 3
+      tube_passes: 4
+      density: {value: 995, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.8, unit: mPa*s}
+      tube_length: {value: 5, unit: m}
+      roughness: {value: 0.046, unit: mm}
+      return_loss_coefficient: 2.5
+    expect_error: invalid_value
