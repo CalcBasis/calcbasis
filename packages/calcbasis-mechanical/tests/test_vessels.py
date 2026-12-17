@@ -3313,3 +3313,21 @@ def test_vessels_batch_32_independent_checks():
     assert _run("V-1001", case="vacuum_with_relief", pressure_difference="0.08 MPa")[
         "design_pressure"
     ] == pytest.approx(0.1)
+
+
+def test_vessels_batch_33_independent_checks():
+    # V-9009: resistances printed in the public reproduction of the table (rounded there to two digits).
+    printed = {
+        "river_water": (0.0003, 0.0001),
+        "sea_water": (0.001, 0.0003),
+        "cooling_tower_water": (0.0003, 0.00017),
+        "towns_water_hard": (0.001, 0.0005),
+        "steam_condensate": (0.00067, 0.0002),
+        "flue_gases": (0.0005, 0.0002),
+        "boiling_organics": (0.0004, 0.0004),
+    }
+    for fluid, (dirty, clean) in printed.items():
+        out = _run("V-9009", fluid=fluid)
+        assert out["fouling_resistance"] == pytest.approx(dirty, rel=0.2)
+        assert out["fouling_resistance_clean"] == pytest.approx(clean, rel=0.2)
+        assert out["fouling_resistance"] >= out["fouling_resistance_clean"]

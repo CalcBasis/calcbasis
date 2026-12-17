@@ -616,6 +616,8 @@ VESSEL_SYMBOLS = {
     "p_T,max": r"p_{T,max}",
     "Δp_z": r"\Delta p_z",
     "K_zt": r"K_{zt}",
+    "R_f,min": r"R_{f,min}",
+    "h_f,max": r"h_{f,max}",
 }
 
 _PMAX = r"t = t_n - c"
@@ -2346,6 +2348,18 @@ VESSELS = {
             r"\frac{d_o}{d_i}\left(R_{fi} + \frac{1}{h_i}\right)",
             r"\frac{1}{U_c} = \frac{1}{h_o} + \frac{d_o\,\ln(d_o/d_i)}{2\,k} + \frac{d_o}{d_i\,h_i}",
             r"U_i = U_o\,\frac{d_o}{d_i},\quad d_i = d_o - 2\,s",
+        ],
+    },
+    "mechanical/V-9009": {
+        "group": "exchanger-thermal",
+        "slug": "v-9009-fouling-resistance-data",
+        "guidance": (
+            "Use this when you need a fouling resistance for the overall heat transfer coefficient and have "
+            "no plant data or client specification: pick the fluid and take the typical range from Coulson "
+            "and Richardson, designing with the dirty end."
+        ),
+        "formulas_latex": [
+            r"R_f = \frac{1}{h_f}",
         ],
     },
     "mechanical/V-9011": {

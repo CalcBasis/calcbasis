@@ -282,6 +282,7 @@ def test_published_slugs_never_change():
         "mechanical/V-8405": "v-8405-tube-vortex-shedding",
         "mechanical/V-8407": "v-8407-acoustic-resonance-frequency",
         "mechanical/V-9007": "v-9007-tema-shell-effectiveness",
+        "mechanical/V-9009": "v-9009-fouling-resistance-data",
         "mechanical/V-9015": "v-9015-property-reference-temperature",
         "mechanical/V-9018": "v-9018-lumped-transient-conduction",
         "mechanical/V-9204": "v-9204-tube-bank-pressure-drop",
