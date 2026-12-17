@@ -149,7 +149,7 @@
     }
   },
   "counts": {
-    "available": 511,
+    "available": 514,
     "hosted": 46,
     "planned": 0
   },
@@ -30508,7 +30508,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{n}"
+          "symbol_latex": "t_n"
         },
         {
           "name": "design_factor",
@@ -30538,7 +30538,7 @@
           "description": "Nominal wall thickness: t + A, or as given.",
           "unit": "mm",
           "symbol": "t_n",
-          "symbol_latex": "t_{n}"
+          "symbol_latex": "t_n"
         },
         {
           "name": "design_pressure",
@@ -31285,7 +31285,7 @@
           "description": "Smallest nominal thickness (名义厚度) that keeps the design thickness at the negative tolerance.",
           "unit": "mm",
           "symbol": "t_n",
-          "symbol_latex": "t_{n}"
+          "symbol_latex": "t_n"
         }
       ],
       "intermediates": [],
@@ -45516,7 +45516,7 @@
             "hard_min_exclusive": false,
             "unit": "m"
           },
-          "symbol_latex": "h_{2}"
+          "symbol_latex": "h_2"
         },
         {
           "name": "resistance_coefficient",
@@ -56499,7 +56499,7 @@
           "description": "Restraint factor.",
           "unit": "1",
           "symbol": "c_1",
-          "symbol_latex": "c_{1}"
+          "symbol_latex": "c_1"
         },
         {
           "name": "diameter_to_thickness",
@@ -56711,7 +56711,7 @@
           "description": "Operating pressure plus the surge that applies: the full Joukowsky surge for a closure within the pipe period (or when no closure time is given), otherwise the reduced slow-closure estimate.",
           "unit": "kPa",
           "symbol": "p_max",
-          "symbol_latex": "p_{\\max}"
+          "symbol_latex": "p_{max}"
         },
         {
           "name": "peak_pressure_rapid_closure",
@@ -77317,7 +77317,7 @@
           "description": "Pressure at the allowed overpressure with a single relief device, for a design pressure equal to the set pressure.",
           "unit": "MPa",
           "symbol": "p_max",
-          "symbol_latex": "p_{\\max}"
+          "symbol_latex": "p_{max}"
         }
       ],
       "intermediates": [],
@@ -77840,7 +77840,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{n}"
+          "symbol_latex": "t_n"
         },
         {
           "name": "undertolerance",
@@ -77859,7 +77859,7 @@
             "reason": "plate ordered so that the under-tolerance needs no deduction",
             "unit": "mm"
           },
-          "symbol_latex": "c_{1}"
+          "symbol_latex": "c_1"
         },
         {
           "name": "forming_allowance",
@@ -79720,6 +79720,215 @@
       "featured_case": "V-1015-V1"
     },
     {
+      "id": "mechanical/V-1016",
+      "name": "Dimensions of DIN dished heads (Klöpper and Korbbogen)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Crown and knuckle radius, inside depth, heights, volume and inside area of a standard German dished head from its outside diameter, wall thickness and straight flange: Klöpper form to DIN 28011 and Korbbogen form to DIN 28013.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "head_type",
+          "description": "Form of the head.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "klopper_din_28011",
+            "korbbogen_din_28013"
+          ]
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the head.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_a"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness of the head.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "straight_flange",
+          "description": "Height of the cylindrical straight flange. Give 0 for the dished part alone; no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{1}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "inside_depth",
+          "description": "Inside depth of the dished part.",
+          "unit": "mm",
+          "symbol": "h_2",
+          "symbol_latex": "h_2"
+        },
+        {
+          "name": "inside_height",
+          "description": "Inside height including the straight flange.",
+          "unit": "mm",
+          "symbol": "h_3",
+          "symbol_latex": "h_3"
+        },
+        {
+          "name": "overall_height",
+          "description": "Overall height including the wall.",
+          "unit": "mm",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "volume",
+          "description": "Inside volume including the straight flange.",
+          "unit": "m**3",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "inside_area",
+          "description": "Inside surface area including the straight flange.",
+          "unit": "m**2",
+          "symbol": "A_i",
+          "symbol_latex": "A_i"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "crown_radius",
+          "description": "Inside crown radius.",
+          "unit": "mm",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "knuckle_radius",
+          "description": "Inside knuckle radius.",
+          "unit": "mm",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter.",
+          "unit": "mm",
+          "symbol": "D_i",
+          "symbol_latex": "D_{i}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Klöpper: R = D_a, r = 0.1·D_a; Korbbogen: R = 0.8·D_a, r = 0.154·D_a",
+          "latex": "\\text{Kl\\\"opper: } R = D_a,\\ r = 0.1\\,D_a;\\quad \\text{Korbbogen: } R = 0.8\\,D_a,\\ r = 0.154\\,D_a"
+        },
+        {
+          "text": "h_2 = R − √[(R − r)² − (D_a/2 − s − r)²]",
+          "latex": "h_2 = R - \\sqrt{(R - r)^2 - (D_a/2 - s - r)^2}"
+        },
+        {
+          "text": "h_3 = h_1 + h_2, H = h_3 + s",
+          "latex": "h_3 = h_1 + h_2,\\quad H = h_3 + s"
+        }
+      ],
+      "assumptions": [
+        "The crown and knuckle radii are those of the inside surface, as the head makers' data give them."
+      ],
+      "limitations": [
+        "Dimensions only; the wall thickness for pressure comes from the head formulas of the design code.",
+        "The preferred sizes, tolerances and blank diameters of the standards are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "DIN 28011 (torispherical heads, Klöpper form) and DIN 28013 (semi-ellipsoidal heads, Korbbogen form)",
+          "license_status": "method_cited",
+          "note": "Klöpper: crown radius equal to the outside diameter D_a and knuckle radius 0.1·D_a; Korbbogen: crown radius 0.8·D_a and knuckle radius 0.154·D_a. The standards were not read. The Klöpper proportions, its depth formula h_2 = 0.1935·D_a − 0.455·s and the minimum straight flange of 3.5·s were read on a head maker's public data page (Jünger, juenger.com), and the Korbbogen proportions on an inspection body's page (CIS, cis-inspector.com). Depth, volume and area are computed here from the geometry of the two arcs taken on the inside surface; the unit tests compare the depth with the maker's formula and the volume with its approximation 0.1·(D_a − 2·s)³. The Chinese series of GB/T 25198 (EHA, EHB, THA, DHA) was not found in a readable public source and is not included."
+        },
+        {
+          "title": "Solid geometry of a torispherical head (spherical cap joined to a torus segment)",
+          "license_status": "public_domain",
+          "note": "The same body of revolution as in V-1011, whose volumes and areas were compared with the fluids library."
+        }
+      ],
+      "related": [
+        "mechanical/V-1011",
+        "mechanical/V-2102",
+        "mechanical/V-1015",
+        "mechanical/V-1012"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-1016.yaml"
+      },
+      "name_zh": "DIN 标准封头尺寸：Klöpper 碟形（DIN 28011）与 Korbbogen（DIN 28013）",
+      "keywords": [
+        "Klöpper head",
+        "Korbbogen head",
+        "DIN 28011",
+        "DIN 28013",
+        "dished head dimensions",
+        "head depth and volume",
+        "封头标准尺寸",
+        "碟形封头尺寸",
+        "克罗伯封头",
+        "封头深度",
+        "封头容积"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1016-din-head-dimensions",
+      "guidance": "Use this to get the depth, heights, volume and inside area of a standard German Klöpper or Korbbogen head from its outside diameter and wall, for layout drawings, volume and nozzle elevation work.",
+      "updated": "2026-12-17T18:55:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 241,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/241"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-1016-V1"
+    },
+    {
       "id": "mechanical/V-1017",
       "name": "Vessel empty, operating and test weight with centres of gravity",
       "version": "1.0.0",
@@ -80542,7 +80751,7 @@
       "group": "vessel-basics",
       "slug": "v-1019-shell-fabrication-tolerances",
       "guidance": "Use this in fabrication or inspection of a GB/T 150 vessel to get the allowed joint offset, peaking, difference of diameters and straightness for a shell course, and to check measured values against them.",
-      "updated": "2026-12-17T18:32:28+00:00",
+      "updated": "2026-12-17T18:39:12+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -80933,7 +81142,7 @@
       "group": "vessel-basics",
       "slug": "v-1021-pwht-requirement",
       "guidance": "Use this to decide whether a welded joint of a GB/T 150 vessel must be post-weld heat treated, from the steel, the joint thickness and the service, before writing the fabrication requirements.",
-      "updated": "2026-12-17T18:32:28+00:00",
+      "updated": "2026-12-17T18:39:12+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -81179,7 +81388,7 @@
       "group": "vessel-basics",
       "slug": "v-1022-examination-extent",
       "guidance": "Use this to decide between full and spot radiographic or ultrasonic examination of the butt joints of a GB/T 150 vessel and to get the acceptance level, which also settles the joint coefficient that may be used.",
-      "updated": "2026-12-17T18:32:28+00:00",
+      "updated": "2026-12-17T18:39:12+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -81922,7 +82131,7 @@
       "group": "vessel-basics",
       "slug": "v-1107-european-design-stress",
       "guidance": "Use this to get the nominal design stress f for an EN 13445 or PED calculation from the strength values of the material standard, for ferritic, austenitic or cast steel or aluminium in normal operation.",
-      "updated": "2026-12-17T18:32:28+00:00",
+      "updated": "2026-12-17T18:39:12+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -82170,6 +82379,169 @@
         }
       ],
       "featured_case": "V-1111-V1"
+    },
+    {
+      "id": "mechanical/V-1118",
+      "name": "Thickness tolerances of hot-rolled steel plate (EN 10029)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Lower and upper thickness limits of a hot-rolled steel plate by EN 10029 tolerance class A, B, C or D, the smallest and largest thickness that may be delivered, and the largest thickness difference within one plate.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "nominal_thickness",
+          "description": "Nominal (ordered) plate thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 250.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_n"
+        },
+        {
+          "name": "tolerance_class",
+          "description": "Tolerance class ordered: A, B (fixed minus 0.3 mm), C (no minus) or D (symmetrical).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "name": "plate_width",
+          "description": "Plate width, for the thickness difference within the plate (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 600.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5500.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_thickness",
+          "description": "Smallest thickness that may be delivered.",
+          "unit": "mm",
+          "symbol": "t_min",
+          "symbol_latex": "t_{min}"
+        },
+        {
+          "name": "maximum_thickness",
+          "description": "Largest thickness that may be delivered.",
+          "unit": "mm",
+          "symbol": "t_max",
+          "symbol_latex": "t_{max}"
+        },
+        {
+          "name": "lower_tolerance",
+          "description": "Minus tolerance on the nominal thickness.",
+          "unit": "mm",
+          "symbol": "c_1",
+          "symbol_latex": "c_1"
+        },
+        {
+          "name": "upper_tolerance",
+          "description": "Plus tolerance on the nominal thickness.",
+          "unit": "mm",
+          "symbol": "c_+",
+          "symbol_latex": "c_{+}"
+        },
+        {
+          "name": "thickness_difference",
+          "description": "Largest thickness difference within one plate.",
+          "unit": "mm",
+          "symbol": "Δt",
+          "symbol_latex": "\\Delta t"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t_min = t_n − c_1, t_max = t_n + c_+   (c_1, c_+ from the table by thickness range and class)",
+          "latex": "t_{min} = t_n - c_1,\\quad t_{max} = t_n + c_{+}"
+        }
+      ],
+      "assumptions": [
+        "The class is the one agreed in the order; the standard itself has no default class."
+      ],
+      "limitations": [
+        "Hot-rolled plate of 3 mm to 250 mm only; strip, sheet and clad plate follow other standards.",
+        "EN 10029 only; GB/T 709 and ASME SA-20 are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 10029, Hot-rolled steel plates 3 mm thick or above: tolerances on dimensions and shape",
+          "license_status": "method_cited",
+          "note": "Lower and upper limits on the nominal thickness for classes A, B, C and D in eight thickness ranges from 3 mm to 250 mm, and the largest thickness difference within one plate by plate width, restated in this project's own table. The standard was not read: the values were taken from a supplier's public reproduction of its tables (Zhejiang Guanyu, tubingchina.com), which does not say which edition it follows. Each range is taken to include its lower bound. GB/T 709 and ASME SA-20 tolerances were not read and are not included."
+        }
+      ],
+      "related": [
+        "mechanical/V-1003",
+        "mechanical/V-2012",
+        "mechanical/V-1004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-1118.yaml"
+      },
+      "name_zh": "钢板厚度允许偏差（EN 10029 A~D 级）",
+      "keywords": [
+        "plate thickness tolerance",
+        "EN 10029",
+        "plate under-tolerance",
+        "class B plate",
+        "minimum plate thickness",
+        "mill tolerance plate",
+        "钢板厚度偏差",
+        "钢板负偏差",
+        "厚度公差",
+        "钢板厚度允许偏差"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1118-plate-thickness-tolerance",
+      "guidance": "Use this to get the minus and plus thickness tolerance of an EN 10029 plate for the class ordered, so that the minus tolerance can be taken into the thickness chain of a shell or head.",
+      "updated": "2026-12-17T18:55:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 241,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/241"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-1118-V1"
     },
     {
       "id": "mechanical/V-1211",
@@ -83531,7 +83903,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{n}"
+          "symbol_latex": "t_n"
         },
         {
           "name": "allowable_stress",
@@ -83813,7 +84185,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{n}"
+          "symbol_latex": "t_n"
         },
         {
           "name": "allowable_stress",
@@ -84914,7 +85286,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{n}"
+          "symbol_latex": "t_n"
         }
       ],
       "outputs": [
@@ -85159,7 +85531,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{n}"
+          "symbol_latex": "t_n"
         }
       ],
       "outputs": [
@@ -85409,7 +85781,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{n}"
+          "symbol_latex": "t_n"
         }
       ],
       "outputs": [
@@ -85664,7 +86036,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{n}"
+          "symbol_latex": "t_n"
         }
       ],
       "outputs": [
@@ -85902,7 +86274,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{n}"
+          "symbol_latex": "t_n"
         }
       ],
       "outputs": [
@@ -86141,7 +86513,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{n}"
+          "symbol_latex": "t_n"
         }
       ],
       "outputs": [
@@ -86380,7 +86752,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{n}"
+          "symbol_latex": "t_n"
         }
       ],
       "outputs": [
@@ -86623,7 +86995,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{n}"
+          "symbol_latex": "t_n"
         }
       ],
       "outputs": [
@@ -86975,7 +87347,7 @@
           "description": "Largest required thickness among the codes compared.",
           "unit": "mm",
           "symbol": "t_max",
-          "symbol_latex": "t_{\\max}"
+          "symbol_latex": "t_{max}"
         },
         {
           "name": "spread",
@@ -88606,7 +88978,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{n}"
+          "symbol_latex": "t_n"
         }
       ],
       "outputs": [
@@ -88845,7 +89217,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{n}"
+          "symbol_latex": "t_n"
         },
         {
           "name": "skirt_outside_diameter",
@@ -89090,7 +89462,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{n}"
+          "symbol_latex": "t_n"
         }
       ],
       "outputs": [
@@ -89331,7 +89703,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{n}"
+          "symbol_latex": "t_n"
         }
       ],
       "outputs": [
@@ -89806,7 +90178,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{n}"
+          "symbol_latex": "t_n"
         }
       ],
       "outputs": [
@@ -90682,6 +91054,198 @@
       "featured_case": "V-2312-V1"
     },
     {
+      "id": "mechanical/V-2406",
+      "name": "Stayed flat plate thickness and stay pitch (ASME VIII-1 UG-47)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Required thickness of a flat plate braced by stays at a given pitch, by ASME VIII-1 UG-47, with the factor C for the way the stays are attached; for a chosen plate, the allowable pressure and the largest pitch.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "stay_pitch",
+          "description": "Largest pitch between the centres of adjacent stays (horizontal, vertical or diagonal rows).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "design_pressure",
+          "description": "Design pressure on the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress of the plate at the design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "stay_attachment",
+          "description": "How the stays are attached: welded, or screwed through with riveted ends (C = 2.1 up to 11 mm plate, 2.2 above); screwed with nuts, no washers (2.5); headed stays (2.8); nuts inside and outside with outside washers (3.2).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "welded_or_screwed_with_riveted_ends",
+            "screwed_with_nuts_no_washers",
+            "headed_stays",
+            "nuts_inside_and_outside_with_washers"
+          ]
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the chosen plate, corroded (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_thickness",
+          "description": "Required plate thickness, before corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_r",
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "allowable_pressure",
+          "description": "Pressure the chosen plate allows at this pitch.",
+          "unit": "MPa",
+          "symbol": "P_max",
+          "symbol_latex": "P_{max}"
+        },
+        {
+          "name": "maximum_pitch",
+          "description": "Largest pitch for the chosen plate at the design pressure.",
+          "unit": "mm",
+          "symbol": "p_max",
+          "symbol_latex": "p_{max}"
+        },
+        {
+          "name": "thickness_ratio",
+          "description": "Chosen thickness over the required one.",
+          "unit": "1",
+          "symbol": "t/t_r",
+          "symbol_latex": "t/t_r"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stay_factor",
+          "description": "Factor C used for the required thickness.",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "t_r = p·√(P/(S·C))",
+          "latex": "t_r = p\\,\\sqrt{\\dfrac{P}{S\\,C}}"
+        },
+        {
+          "text": "P_max = t²·S·C/p², p_max = t·√(S·C/P)",
+          "latex": "P_{max} = \\dfrac{t^2\\,S\\,C}{p^2},\\quad p_{max} = t\\,\\sqrt{\\dfrac{S\\,C}{P}}"
+        }
+      ],
+      "assumptions": [
+        "Stays of equal size on a regular pattern; the plate is flat between them."
+      ],
+      "limitations": [
+        "The stays themselves, their welds and the pitch limits of the code are separate checks.",
+        "Headed stays count only with heads at least 1.3 stay diameters; washers only at 0.4·p diameter and plate thickness."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII, Division 1, UG-47: braced and stayed surfaces (the same rule as Section I, PG-46)",
+          "license_status": "method_cited",
+          "note": "t = p·√(P/(S·C)) with C depending on how the stays are attached. The code text was not read. The formula for UG-47 was read in an Eng-Tips discussion of its derivation (thread 204070: t = pitch·√(P/S/C), with 3.2 ≈ 32/(3·(3 + ν)) from the centre stress of a simply supported circular plate and the lower factors as added margin); the five values of C and their conditions, and the 8 mm (5/16 in.) minimum plate thickness, were read in a public study page on PG-46 of Section I (powerengineering101.com), and a published summary of UG-47 (Pressure Vessels: The ASME Code Simplified, as excerpted by GlobalSpec) gives the same symbols and the same minimum thickness. The pitch limits of the code are not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/V-2301",
+        "mechanical/V-2311",
+        "mechanical/V-2508"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-2406.yaml"
+      },
+      "name_zh": "拉撑平板厚度与拉撑间距（ASME VIII-1 UG-47）",
+      "keywords": [
+        "stayed flat plate",
+        "staybolt pitch",
+        "UG-47",
+        "braced surface",
+        "stayed jacket",
+        "拉撑平板",
+        "拉撑间距",
+        "拉杆间距",
+        "拉撑结构"
+      ],
+      "group": "vessel-flat-covers",
+      "slug": "v-2406-stayed-flat-plate",
+      "guidance": "Use this for a flat wall held by stays or staybolts, such as a stayed jacket or a flat-sided vessel, to size the plate for a stay pitch or to find the largest pitch for a chosen plate.",
+      "updated": "2026-12-17T18:55:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 241,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/241"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-2406-V1"
+    },
+    {
       "id": "mechanical/V-2508",
       "name": "Jacketed shell: axial force and stress from differential expansion",
       "version": "1.0.0",
@@ -91316,7 +91880,7 @@
             "hard_min_exclusive": false,
             "unit": "mm"
           },
-          "symbol_latex": "h_{2}"
+          "symbol_latex": "h_2"
         },
         {
           "name": "outside_diameter",
@@ -93544,7 +94108,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{n}"
+          "symbol_latex": "t_n"
         },
         {
           "name": "nozzle_required_thickness",
@@ -93980,7 +94544,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{n}"
+          "symbol_latex": "t_n"
         },
         {
           "name": "nozzle_required_thickness",
@@ -94431,7 +94995,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{n}"
+          "symbol_latex": "t_n"
         },
         {
           "name": "undertolerance",
@@ -102809,7 +103373,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{n}"
+          "symbol_latex": "t_n"
         },
         {
           "name": "undertolerance",
@@ -103139,7 +103703,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{n}"
+          "symbol_latex": "t_n"
         }
       ],
       "outputs": [
@@ -126766,7 +127330,7 @@
           "description": "Largest pitch that carries the force.",
           "unit": "mm",
           "symbol": "p_max",
-          "symbol_latex": "p_{\\max}"
+          "symbol_latex": "p_{max}"
         },
         {
           "name": "utilization",
