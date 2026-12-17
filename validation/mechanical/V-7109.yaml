@@ -1,0 +1,204 @@
+calculation: mechanical/V-7109
+cases:
+  - id: V-7109-V1
+    title: Crown of a 2:1 ellipsoidal head
+    kind: hand_calculation
+    source: >-
+      a = 1000 mm, b = 500 mm, P = 1 MPa, t = 10 mm. At the crown both radii are a^2/b = 2000 mm and both
+      stresses are P a^2/(2 b t) = 100 MPa.
+    inputs:
+      pressure: {value: 1, unit: MPa}
+      thickness: {value: 10, unit: mm}
+      shape: ellipsoid
+      semi_major_axis: {value: 1000, unit: mm}
+      semi_minor_axis: {value: 500, unit: mm}
+      distance_from_axis: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        meridional_stress: {value: 100, unit: MPa, rel_tol: 1.0e-6}
+        circumferential_stress: {value: 100, unit: MPa, rel_tol: 1.0e-6}
+        equivalent_stress: {value: 100, unit: MPa, rel_tol: 1.0e-6}
+        stress_intensity: {value: 100, unit: MPa, rel_tol: 1.0e-6}
+        circumferential_radius: {value: 2000, unit: mm, rel_tol: 1.0e-6}
+        meridional_radius: {value: 2000, unit: mm, rel_tol: 1.0e-6}
+  - id: V-7109-V2
+    title: Equator of a 2:1 ellipsoidal head
+    kind: hand_calculation
+    source: >-
+      At the equator r_theta = a = 1000 mm and r_phi = b^2/a = 250 mm: meridional P a/(2 t) = 50 MPa, hoop P
+      a/t x (1 - a^2/(2 b^2)) = 100 x (1 - 2) = -100 MPa, compressive, with a warning.
+    inputs:
+      pressure: {value: 1, unit: MPa}
+      thickness: {value: 10, unit: mm}
+      shape: ellipsoid
+      semi_major_axis: {value: 1000, unit: mm}
+      semi_minor_axis: {value: 500, unit: mm}
+      distance_from_axis: {value: 1000, unit: mm}
+    expect:
+      warnings: [compressive_hoop_stress]
+      results:
+        meridional_stress: {value: 50, unit: MPa, rel_tol: 1.0e-6}
+        circumferential_stress: {value: -100, unit: MPa, rel_tol: 1.0e-6}
+        equivalent_stress: {value: 132.2876, unit: MPa, rel_tol: 1.0e-6}
+        stress_intensity: {value: 150, unit: MPa, rel_tol: 1.0e-6}
+        circumferential_radius: {value: 1000, unit: mm, rel_tol: 1.0e-6}
+        meridional_radius: {value: 250, unit: mm, rel_tol: 1.0e-6}
+  - id: V-7109-V3
+    title: Ellipsoidal head at 600 mm from the axis
+    kind: hand_calculation
+    source: >-
+      r_theta = sqrt(1e12 - 360 000 x 750 000)/500 = 1708.80 mm, r_phi = 1708.80^3 x 250 000/1e12 = 1247.43
+      mm. Meridional 1708.80/20 = 85.440 MPa, hoop 170.880 x (1 - 1708.80/2494.85) = 53.839 MPa.
+    inputs:
+      pressure: {value: 1, unit: MPa}
+      thickness: {value: 10, unit: mm}
+      shape: ellipsoid
+      semi_major_axis: {value: 1000, unit: mm}
+      semi_minor_axis: {value: 500, unit: mm}
+      distance_from_axis: {value: 600, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        meridional_stress: {value: 85.44004, unit: MPa, rel_tol: 1.0e-6}
+        circumferential_stress: {value: 53.83893, unit: MPa, rel_tol: 1.0e-6}
+        equivalent_stress: {value: 74.82399, unit: MPa, rel_tol: 1.0e-6}
+        stress_intensity: {value: 85.44004, unit: MPa, rel_tol: 1.0e-6}
+        circumferential_radius: {value: 1708.801, unit: mm, rel_tol: 1.0e-6}
+        meridional_radius: {value: 1247.425, unit: mm, rel_tol: 1.0e-6}
+  - id: V-7109-V4
+    title: Knuckle of a torispherical head
+    kind: hand_calculation
+    source: >-
+      L = 2000 mm, r_k = 200 mm, D = 2000 mm, point at x = 950 mm. The knuckle centre is 800 mm from the axis
+      and the crown ends at 2000 x 800/1800 = 888.9 mm, so the point is in the knuckle: sin phi = 150/200 =
+      0.75, r_theta = 950/0.75 = 1266.67 mm. Meridional 63.333 MPa, hoop 126.667 x (1 - 1266.67/400) = -274.44
+      MPa.
+    inputs:
+      pressure: {value: 1, unit: MPa}
+      thickness: {value: 10, unit: mm}
+      shape: torispherical
+      crown_radius: {value: 2000, unit: mm}
+      knuckle_radius: {value: 200, unit: mm}
+      diameter: {value: 2000, unit: mm}
+      distance_from_axis: {value: 950, unit: mm}
+    expect:
+      warnings: [compressive_hoop_stress, knuckle_bending, torispherical_region]
+      results:
+        meridional_stress: {value: 63.33333, unit: MPa, rel_tol: 1.0e-6}
+        circumferential_stress: {value: -274.4444, unit: MPa, rel_tol: 1.0e-6}
+        equivalent_stress: {value: 310.9861, unit: MPa, rel_tol: 1.0e-6}
+        stress_intensity: {value: 337.7778, unit: MPa, rel_tol: 1.0e-6}
+        circumferential_radius: {value: 1266.667, unit: mm, rel_tol: 1.0e-6}
+        meridional_radius: {value: 200, unit: mm, rel_tol: 1.0e-6}
+  - id: V-7109-V5
+    title: Inside of a torus
+    kind: hand_calculation
+    source: >-
+      Bend radius 300 mm, tube radius 100 mm, at x = 200 mm (inside of the bend): stress around the tube P
+      r/(2 t) x (x + R_0)/x = 5 x 500/200 = 12.5 MPa, which is P r/(2 t) x (2 R_0 - r)/(R_0 - r); stress along
+      the bend P r/(2 t) = 5 MPa. Check 12.5/100 + 5/(-200) = 0.1 = P/t.
+    inputs:
+      pressure: {value: 1, unit: MPa}
+      thickness: {value: 10, unit: mm}
+      shape: torus
+      bend_radius: {value: 300, unit: mm}
+      tube_radius: {value: 100, unit: mm}
+      distance_from_axis: {value: 200, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        meridional_stress: {value: 12.5, unit: MPa, rel_tol: 1.0e-6}
+        circumferential_stress: {value: 5, unit: MPa, rel_tol: 1.0e-6}
+        equivalent_stress: {value: 10.89725, unit: MPa, rel_tol: 1.0e-6}
+        stress_intensity: {value: 12.5, unit: MPa, rel_tol: 1.0e-6}
+        circumferential_radius: {value: -200, unit: mm, rel_tol: 1.0e-6}
+        meridional_radius: {value: 100, unit: mm, rel_tol: 1.0e-6}
+  - id: V-7109-V6
+    title: Cone of 30 degrees half angle
+    kind: hand_calculation
+    source: >-
+      At 500 mm from the axis r_theta = 500/cos 30 = 577.35 mm: hoop 57.735 MPa, meridional 28.868 MPa.
+    inputs:
+      pressure: {value: 1, unit: MPa}
+      thickness: {value: 10, unit: mm}
+      shape: cone
+      half_apex_angle: {value: 30, unit: deg}
+      distance_from_axis: {value: 500, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        meridional_stress: {value: 28.86751, unit: MPa, rel_tol: 1.0e-6}
+        circumferential_stress: {value: 57.73503, unit: MPa, rel_tol: 1.0e-6}
+        equivalent_stress: {value: 50, unit: MPa, rel_tol: 1.0e-6}
+        stress_intensity: {value: 57.73503, unit: MPa, rel_tol: 1.0e-6}
+        circumferential_radius: {value: 577.3503, unit: mm, rel_tol: 1.0e-6}
+  - id: V-7109-B1
+    title: Crown circle of a torus
+    kind: boundary
+    source: >-
+      At x = R_0 the stress around the tube is P r/t = 10 MPa, that of a straight tube; r_theta is infinite
+      and is left out.
+    inputs:
+      pressure: {value: 1, unit: MPa}
+      thickness: {value: 10, unit: mm}
+      shape: torus
+      bend_radius: {value: 300, unit: mm}
+      tube_radius: {value: 100, unit: mm}
+      distance_from_axis: {value: 300, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        meridional_stress: {value: 10, unit: MPa, rel_tol: 1.0e-6}
+        circumferential_stress: {value: 5, unit: MPa, rel_tol: 1.0e-6}
+        equivalent_stress: {value: 8.660254, unit: MPa, rel_tol: 1.0e-6}
+        stress_intensity: {value: 10, unit: MPa, rel_tol: 1.0e-6}
+        meridional_radius: {value: 100, unit: mm, rel_tol: 1.0e-6}
+  - id: V-7109-B2
+    title: Torispherical head just inside the crown
+    kind: boundary
+    source: >-
+      At x = 888.8 mm, just inside the junction circle at 888.9 mm, the point is still on the sphere: both
+      stresses P L/(2 t) = 100 MPa. Just outside, the hoop stress jumps to about -800 MPa, the known
+      discontinuity of the membrane solution.
+    inputs:
+      pressure: {value: 1, unit: MPa}
+      thickness: {value: 10, unit: mm}
+      shape: torispherical
+      crown_radius: {value: 2000, unit: mm}
+      knuckle_radius: {value: 200, unit: mm}
+      diameter: {value: 2000, unit: mm}
+      distance_from_axis: {value: 888.8, unit: mm}
+    expect:
+      warnings: [torispherical_region]
+      results:
+        meridional_stress: {value: 100, unit: MPa, rel_tol: 1.0e-6}
+        circumferential_stress: {value: 100, unit: MPa, rel_tol: 1.0e-6}
+        equivalent_stress: {value: 100, unit: MPa, rel_tol: 1.0e-6}
+        stress_intensity: {value: 100, unit: MPa, rel_tol: 1.0e-6}
+        circumferential_radius: {value: 2000, unit: mm, rel_tol: 1.0e-6}
+        meridional_radius: {value: 2000, unit: mm, rel_tol: 1.0e-6}
+  - id: V-7109-R1
+    title: Cone without its angle
+    kind: reject
+    source: >-
+      A cone needs half_apex_angle.
+    inputs:
+      pressure: {value: 1, unit: MPa}
+      thickness: {value: 10, unit: mm}
+      shape: cone
+      distance_from_axis: {value: 500, unit: mm}
+    expect_error: missing_input
+  - id: V-7109-R2
+    title: Point outside the torus
+    kind: reject
+    source: >-
+      450 mm lies outside the torus, which spans 200 to 400 mm from the axis.
+    inputs:
+      pressure: {value: 1, unit: MPa}
+      thickness: {value: 10, unit: mm}
+      shape: torus
+      bend_radius: {value: 300, unit: mm}
+      tube_radius: {value: 100, unit: mm}
+      distance_from_axis: {value: 450, unit: mm}
+    expect_error: invalid_value

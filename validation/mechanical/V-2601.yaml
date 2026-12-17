@@ -1,0 +1,89 @@
+calculation: mechanical/V-2601
+cases:
+  - id: V-2601-V1
+    title: Cylinder 300 by 200 mm, yield 400, tensile 600 MPa
+    kind: hand_calculation
+    source: >-
+      K = 1.5, ln K = 0.405465. First yield 400 x 1.25/(1.73205 x 2.25) = 128.30 MPa (Tresca 400 x 1.25/4.5 =
+      111.11); full plastic 1.154701 x 400 x 0.405465 = 187.28 MPa (Tresca 162.19). Faupel 187.28 x (2 -
+      400/600) = 249.70 MPa. Svensson with n = 0.15: 0.25/0.377 = 0.66313, (e/0.15)^0.15 = 1.54428, so 600 x
+      1.02407 x 0.405465 = 249.13 MPa. Turner 600 x 0.405465 = 243.28 MPa, Nadai 280.91 MPa.
+    inputs:
+      outside_diameter: {value: 300, unit: mm}
+      inside_diameter: {value: 200, unit: mm}
+      yield_strength: {value: 400, unit: MPa}
+      tensile_strength: {value: 600, unit: MPa}
+      strain_hardening_exponent: 0.15
+    expect:
+      no_warnings: true
+      results:
+        first_yield_pressure: {value: 128.3001, unit: MPa, rel_tol: 1.0e-6}
+        full_plastic_pressure: {value: 187.2763, unit: MPa, rel_tol: 1.0e-6}
+        burst_pressure_faupel: {value: 249.7017, unit: MPa, rel_tol: 1.0e-6}
+        burst_pressure_svensson: {value: 249.1345, unit: MPa, rel_tol: 1.0e-6}
+        burst_pressure_turner: {value: 243.2791, unit: MPa, rel_tol: 1.0e-6}
+        burst_pressure_nadai: {value: 280.9145, unit: MPa, rel_tol: 1.0e-6}
+        first_yield_pressure_tresca: {value: 111.1111, unit: MPa, rel_tol: 1.0e-6}
+        full_plastic_pressure_tresca: {value: 162.186, unit: MPa, rel_tol: 1.0e-6}
+        diameter_ratio: {value: 1.5, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2601-V2
+    title: Yield strength only
+    kind: hand_calculation
+    source: >-
+      Without the tensile strength only the yield and full-plastic pressures of case V1 are returned.
+    inputs:
+      outside_diameter: {value: 300, unit: mm}
+      inside_diameter: {value: 200, unit: mm}
+      yield_strength: {value: 400, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        first_yield_pressure: {value: 128.3001, unit: MPa, rel_tol: 1.0e-6}
+        full_plastic_pressure: {value: 187.2763, unit: MPa, rel_tol: 1.0e-6}
+        first_yield_pressure_tresca: {value: 111.1111, unit: MPa, rel_tol: 1.0e-6}
+        full_plastic_pressure_tresca: {value: 162.186, unit: MPa, rel_tol: 1.0e-6}
+        diameter_ratio: {value: 1.5, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2601-B1
+    title: Thin wall, K = 1.05
+    kind: boundary
+    source: >-
+      210 by 200 mm, yield 250, tensile 420 MPa: first yield 250 x 0.1025/(1.73205 x 1.1025) = 13.419 MPa,
+      full plastic 1.154701 x 250 x 0.048790 = 14.085 MPa, close to each other as in any thin shell; Faupel
+      14.085 x (2 - 250/420) = 19.785 MPa. A note points to the thin-shell formulas.
+    inputs:
+      outside_diameter: {value: 210, unit: mm}
+      inside_diameter: {value: 200, unit: mm}
+      yield_strength: {value: 250, unit: MPa}
+      tensile_strength: {value: 420, unit: MPa}
+    expect:
+      warnings: [thin_wall]
+      results:
+        first_yield_pressure: {value: 13.41914, unit: MPa, rel_tol: 1.0e-6}
+        full_plastic_pressure: {value: 14.08451, unit: MPa, rel_tol: 1.0e-6}
+        burst_pressure_faupel: {value: 19.78538, unit: MPa, rel_tol: 1.0e-6}
+        burst_pressure_turner: {value: 20.49187, unit: MPa, rel_tol: 1.0e-6}
+        burst_pressure_nadai: {value: 23.66197, unit: MPa, rel_tol: 1.0e-6}
+        first_yield_pressure_tresca: {value: 11.62132, unit: MPa, rel_tol: 1.0e-6}
+        full_plastic_pressure_tresca: {value: 12.19754, unit: MPa, rel_tol: 1.0e-6}
+        diameter_ratio: {value: 1.05, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2601-R1
+    title: Diameters interchanged
+    kind: reject
+    source: >-
+      The outside diameter must exceed the inside diameter.
+    inputs:
+      outside_diameter: {value: 200, unit: mm}
+      inside_diameter: {value: 300, unit: mm}
+      yield_strength: {value: 400, unit: MPa}
+    expect_error: invalid_value
+  - id: V-2601-R2
+    title: Hardening exponent without tensile strength
+    kind: reject
+    source: >-
+      The Svensson formula needs the tensile strength.
+    inputs:
+      outside_diameter: {value: 300, unit: mm}
+      inside_diameter: {value: 200, unit: mm}
+      yield_strength: {value: 400, unit: MPa}
+      strain_hardening_exponent: 0.15
+    expect_error: missing_input

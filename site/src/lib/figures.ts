@@ -883,6 +883,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { D: 'D_o', d: 'D', t: 't' },
     caption: 'In a thick shell the stress is highest at the bore and falls towards the outside, so the wall is sized from the ratio of the outside to the inside radius.',
   },
+  'mechanical/V-2016': {
+    figure: 'pipe-section', title: 'Cross section of the wall',
+    labels: { d: 'D_i', t: 't' },
+    caption: 'Heat flows radially through the wall. The hotter surface is held back by the colder one and goes into compression; the colder surface goes into tension.',
+  },
   'mechanical/V-2101': {
     figure: 'vessel-head', title: 'Ellipsoidal head on a shell',
     labels: { D: 'D', Do: 'D_o', h: 'h', t: 't', P: 'P' },
@@ -917,6 +922,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'flat-cover', title: 'Section through the circular plate',
     labels: { a: 'a', t: 't', P: 'q', W: 'W' },
     caption: 'A plate of radius a under uniform pressure q or a central force W. The edge is either free to rotate (simply supported, as drawn) or fixed (clamped).',
+  },
+  'mechanical/V-2601': {
+    figure: 'pipe-section', title: 'Cross section of a thick cylinder',
+    labels: { D: 'D_o', d: 'D_i' },
+    caption: 'Yielding starts at the bore and spreads outward as the pressure rises; when it reaches the outside the whole wall is plastic. Only the ratio of the two diameters matters.',
+  },
+  'mechanical/V-3013': {
+    figure: 'pipe-section', title: 'Cross section of the shell',
+    labels: { D: 'D_o', t: 't' },
+    caption: 'Under external pressure the round section buckles into lobes: two for a long cylinder, more the closer the supports are.',
   },
   'mechanical/L-2006': {
     figure: 'wind-profile', title: 'Wind profile and the height z',

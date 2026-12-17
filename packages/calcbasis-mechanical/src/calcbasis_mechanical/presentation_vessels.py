@@ -120,6 +120,23 @@ VESSEL_SYMBOLS = {
     "d_o/d_i": r"d_o/d_i",
     "m'": r"m'",
     "λ²": r"\lambda^2",
+    "σ_x2": r"\sigma_{x2}",
+    "σ_θ2": r"\sigma_{\theta 2}",
+    "K_x": r"K_x",
+    "K_θ": r"K_\theta",
+    "l_d": r"l_d",
+    "σ_thin": r"\sigma_{thin}",
+    "p_b,S": r"p_{b,S}",
+    "p_b,T": r"p_{b,T}",
+    "p_b,N": r"p_{b,N}",
+    "p_y,T": r"p_{y,T}",
+    "p_c,T": r"p_{c,T}",
+    "p_long": r"p_{long}",
+    "p_WT": r"p_{WT}",
+    "p_vM": r"p_{vM}",
+    "L/L_c": r"L/L_c",
+    "σ_cr": r"\sigma_{cr}",
+    "p_cr": r"p_{cr}",
 }
 
 _PMAX = r"t = t_n - c"
@@ -278,6 +295,44 @@ VESSELS = {
             r"P_{\max} = S\,E\,\frac{Z - 1}{Z + 1},\ Z = \left(\frac{R_o}{R}\right)^2 \quad\text{or}\quad "
             r"P_{\max} = 2\,S\,E\,\frac{Y - 1}{Y + 2},\ Y = \left(\frac{R_o}{R}\right)^3",
             r"t_m = t + c",
+        ],
+    },
+    "mechanical/V-2014": {
+        "group": "vessel-shells",
+        "slug": "v-2014-edge-bending-discontinuity",
+        "guidance": (
+            "Use this to estimate the local bending stresses where a cylinder meets a hemispherical head or a "
+            "thicker or thinner course, and how far from the junction they reach. Use it to place welds, "
+            "nozzles and attachments outside the affected zone and to supply the secondary stress for a "
+            "stress categorisation. It is shell theory, not a code check."
+        ),
+        "formulas_latex": [
+            r"\beta = \frac{[3\,(1-\nu^2)]^{1/4}}{\sqrt{R\,t}},\qquad D = \frac{E\,t^3}{12\,(1-\nu^2)},\qquad "
+            r"l_d = \frac{\pi}{\beta}",
+            r"w_i(x) = e^{-\beta_i x}\left(A_i\cos\beta_i x + B_i\sin\beta_i x\right)",
+            r"\delta_{cyl} = \frac{P R^2}{E\,t}\left(1-\frac{\nu}{2}\right),\qquad \delta_{sph} = \frac{P "
+            r"R^2\,(1-\nu)}{2\,E\,t}",
+            r"A_i,\ B_i:\ \text{equal } w,\ w',\ D\,w'',\ D\,w''' \text{ at the junction}",
+            r"\sigma_x = \sigma_{x,m} \pm \frac{6\,D\,|w''|}{t^2},\qquad \sigma_\theta = \sigma_{\theta,m} + "
+            r"\frac{E\,w}{R} \pm \nu\,\frac{6\,D\,|w''|}{t^2}",
+        ],
+    },
+    "mechanical/V-2016": {
+        "group": "vessel-shells",
+        "slug": "v-2016-wall-thermal-stress",
+        "guidance": (
+            "Use this when heat flows steadily through a vessel or pipe wall, as in a heated or jacketed "
+            "vessel, a furnace tube or a cryogenic line: it gives the thermal stress at both surfaces from "
+            "the two metal surface temperatures. Add it to the pressure stress as a secondary stress. For "
+            "start-up and thermal shock the transient stress is higher."
+        ),
+        "formulas_latex": [
+            r"\sigma_{thin} = \frac{E\,\alpha\,(T_i - T_o)}{2\,(1-\nu)},\qquad K = \frac{D_i + 2\,t}{D_i}",
+            r"\text{cylinder: } \sigma_i = \frac{\sigma_{thin}}{\ln K}\left[1 - \frac{2K^2\ln "
+            r"K}{K^2-1}\right],\quad \sigma_o = \frac{\sigma_{thin}}{\ln K}\left[1 - \frac{2\ln "
+            r"K}{K^2-1}\right]",
+            r"\text{sphere: } \sigma_i = -\sigma_{thin}\,\frac{K\,(K-1)(1+2K)}{K^3-1},\quad \sigma_o = "
+            r"\sigma_{thin}\,\frac{(K-1)(2+K)}{K^3-1}",
         ],
     },
     "mechanical/V-2101": {
@@ -485,6 +540,43 @@ VESSELS = {
             r"\sigma_T \le 0.9\,\varphi\,R_{eL}\ \text{(liquid)},\quad \sigma_T \le 0.8\,\varphi\,R_{eL}\ \text{(gas)}",
         ],
     },
+    "mechanical/V-2601": {
+        "group": "vessel-shells",
+        "slug": "v-2601-thick-cylinder-burst",
+        "guidance": (
+            "Use this for high-pressure cylinders, tubing and test rigs to see how far the working or test "
+            "pressure is from first yield, from full plasticity and from bursting, and to plan a burst test "
+            "or an autofrettage pressure. The results are failure pressures with no margin; a design pressure "
+            "comes from a code."
+        ),
+        "formulas_latex": [
+            r"K = \frac{D_o}{D_i}",
+            r"p_y = \frac{\sigma_y\,(K^2-1)}{\sqrt{3}\,K^2},\qquad \text{Tresca: } "
+            r"\frac{\sigma_y\,(K^2-1)}{2\,K^2}",
+            r"p_c = \frac{2}{\sqrt{3}}\,\sigma_y\ln K,\qquad \text{Tresca: } \sigma_y\ln K",
+            r"\text{Faupel: } p_b = \frac{2}{\sqrt{3}}\,\sigma_y\ln K\left(2 - \frac{\sigma_y}{\sigma_u}\right)",
+            r"\text{Svensson: } p_b = \sigma_u\,\frac{0.25}{n + 0.227}\left(\frac{e}{n}\right)^{n}\ln K",
+            r"\text{Turner: } \sigma_u\ln K,\qquad \text{Nadai: } \frac{2}{\sqrt{3}}\,\sigma_u\ln K",
+        ],
+    },
+    "mechanical/V-3013": {
+        "group": "vessel-external-pressure",
+        "slug": "v-3013-cylinder-elastic-buckling",
+        "guidance": (
+            "Use this to understand a vacuum or external-pressure design before going to the code charts: "
+            "whether the shell behaves as a long or a short cylinder, what the theoretical buckling pressure "
+            "is, and how much closer stiffening rings would raise it. Divide by the code factor, or use the "
+            "code procedure, for an allowable pressure."
+        ),
+        "formulas_latex": [
+            r"p_{long} = \frac{2\,E}{1-\nu^2}\left(\frac{t}{D}\right)^3",
+            r"p_{WT} = \frac{2.42\,E\,(t/D)^{2.5}}{(1-\nu^2)^{0.75}\left[L/D - 0.45\,(t/D)^{0.5}\right]}",
+            r"L_c = 1.21\,(1-\nu^2)^{1/4}\,D\,\sqrt{D/t}",
+            r"p_{vM} = \min_n \frac{E\,t/R}{n^2 - 1 + Z^2/2}\left\{\frac{1}{(n^2/Z^2+1)^2} + "
+            r"\frac{t^2\,(n^2-1+Z^2)^2}{12\,R^2\,(1-\nu^2)}\right\},\quad Z = \frac{\pi R}{L}",
+            r"\sigma_{cr} = \frac{p_{cr}\,D}{2\,t},\qquad D = D_o - t",
+        ],
+    },
     "mechanical/V-3201": {
         "group": "vessel-external-pressure",
         "slug": "v-3201-stiffening-ring-section",
@@ -591,6 +683,28 @@ VESSELS = {
             r"- \sigma_z\sigma_x + 3\,(\tau_{xy}^2 + \tau_{yz}^2 + \tau_{zx}^2)}",
             r"\sigma_1 \ge \sigma_2 \ge \sigma_3:\ \text{eigenvalues of the stress tensor}",
             r"S = \sigma_1 - \sigma_3,\qquad \tau_{max} = \frac{S}{2}",
+        ],
+    },
+    "mechanical/V-7109": {
+        "group": "vessel-stress",
+        "slug": "v-7109-shell-revolution-membrane",
+        "guidance": (
+            "Use this to see how the membrane stress varies over a head or a toroidal shell: where an "
+            "ellipsoidal or torispherical head goes into hoop compression, how much higher the stress is on "
+            "the inside of a bend or toroidal vessel, or the stress at a given section of a cone. It is the "
+            "theory behind the head formulas of the codes, not a code check."
+        ),
+        "formulas_latex": [
+            r"\sigma_\varphi = \frac{P\,r_\theta}{2\,t},\qquad \sigma_\theta = \frac{P\,r_\theta}{t}\left(1 - "
+            r"\frac{r_\theta}{2\,r_\varphi}\right)",
+            r"\text{ellipsoid: } r_\theta = \frac{\sqrt{a^4 - x^2\,(a^2-b^2)}}{b},\qquad r_\varphi = "
+            r"\frac{r_\theta^3\,b^2}{a^4}",
+            r"\text{torispherical: crown } r_\theta = r_\varphi = L \text{ for } x \le \frac{L\,(D/2 - r_k)}{L"
+            r" - r_k};\quad \text{knuckle } r_\varphi = r_k,\ r_\theta = \frac{x\,r_k}{x - D/2 + r_k}",
+            r"\text{torus: } \sigma_\varphi = \frac{P\,r}{2\,t}\,\frac{x + R_0}{x},\qquad \sigma_\theta = "
+            r"\frac{P\,r}{2\,t}",
+            r"\text{cone: } r_\theta = \frac{x}{\cos\alpha},\qquad r_\varphi = \infty",
+            r"\sigma_e = \sqrt{\sigma_\theta^2 - \sigma_\theta\,\sigma_\varphi + \sigma_\varphi^2}",
         ],
     },
     "mechanical/V-8008": {

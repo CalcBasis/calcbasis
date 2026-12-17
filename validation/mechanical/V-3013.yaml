@@ -1,0 +1,114 @@
+calculation: mechanical/V-3013
+cases:
+  - id: V-3013-V1
+    title: Shell 2000 by 10 mm, rings 2 m apart
+    kind: hand_calculation
+    source: >-
+      Mean D = 1990 mm, t/D = 0.0050251. Long cylinder 2 x 200 000/0.91 x 0.0050251^3 = 0.055778 MPa. Critical
+      length 1.21 x 0.91^0.25 x 1990 x sqrt(199) = 33 176 mm. Windenburg-Trilling at L = 2000 mm: 2.42 x 200
+      000 x 1.79006e-6/(0.931711 x (1.005025 - 0.0319)) = 0.95557 MPa; von Mises gives 0.94370 MPa with 6
+      lobes, which governs. Hoop stress at buckling 0.94370 x 1990/20 = 93.90 MPa.
+    inputs:
+      outside_diameter: {value: 2000, unit: mm}
+      thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      unsupported_length: {value: 2, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        critical_pressure: {value: 0.9437002, unit: MPa, rel_tol: 1.0e-6}
+        critical_length: {value: 33.1761, unit: m, rel_tol: 1.0e-6}
+        long_cylinder_pressure: {value: 0.05577754, unit: MPa, rel_tol: 1.0e-6}
+        short_cylinder_pressure: {value: 0.9555706, unit: MPa, rel_tol: 1.0e-6}
+        von_mises_pressure: {value: 0.9437002, unit: MPa, rel_tol: 1.0e-6}
+        buckling_lobes: {value: 6, unit: "1", rel_tol: 1.0e-6}
+        hoop_stress_at_buckling: {value: 93.89817, unit: MPa, rel_tol: 1.0e-6}
+        length_ratio: {value: 0.06028436, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3013-V2
+    title: Same shell, 12 m between supports
+    kind: hand_calculation
+    source: >-
+      L/D = 6.03015: Windenburg-Trilling 2.42 x 200 000 x 1.79006e-6/(0.931711 x 5.998251) = 0.15503 MPa,
+      below the von Mises value 0.16465 MPa (3 lobes), so it governs.
+    inputs:
+      outside_diameter: {value: 2000, unit: mm}
+      thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      unsupported_length: {value: 12, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        critical_pressure: {value: 0.1550269, unit: MPa, rel_tol: 1.0e-6}
+        critical_length: {value: 33.1761, unit: m, rel_tol: 1.0e-6}
+        long_cylinder_pressure: {value: 0.05577754, unit: MPa, rel_tol: 1.0e-6}
+        short_cylinder_pressure: {value: 0.1550269, unit: MPa, rel_tol: 1.0e-6}
+        von_mises_pressure: {value: 0.1646451, unit: MPa, rel_tol: 1.0e-6}
+        buckling_lobes: {value: 3, unit: "1", rel_tol: 1.0e-6}
+        hoop_stress_at_buckling: {value: 15.42517, unit: MPa, rel_tol: 1.0e-6}
+        length_ratio: {value: 0.3617062, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3013-B1
+    title: Longer than the critical length
+    kind: boundary
+    source: >-
+      40 m exceeds the critical length 33.18 m: the long-cylinder pressure 0.055778 MPa applies, in two lobes,
+      and the supports no longer help.
+    inputs:
+      outside_diameter: {value: 2000, unit: mm}
+      thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      unsupported_length: {value: 40, unit: m}
+    expect:
+      warnings: [long_cylinder]
+      results:
+        critical_pressure: {value: 0.05577754, unit: MPa, rel_tol: 1.0e-6}
+        critical_length: {value: 33.1761, unit: m, rel_tol: 1.0e-6}
+        long_cylinder_pressure: {value: 0.05577754, unit: MPa, rel_tol: 1.0e-6}
+        von_mises_pressure: {value: 0.05750335, unit: MPa, rel_tol: 1.0e-6}
+        buckling_lobes: {value: 2, unit: "1", rel_tol: 1.0e-6}
+        hoop_stress_at_buckling: {value: 5.549865, unit: MPa, rel_tol: 1.0e-6}
+        length_ratio: {value: 1.205687, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3013-B2
+    title: Closely spaced rings, buckling above yield
+    kind: boundary
+    source: >-
+      Rings 0.5 m apart raise the elastic value to 4.23 MPa, a hoop stress of 421 MPa, well above half the
+      yield strength of 250 MPa: the elastic value is not reached, and a warning says so.
+    inputs:
+      outside_diameter: {value: 2000, unit: mm}
+      thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      unsupported_length: {value: 0.5, unit: m}
+      yield_strength: {value: 250, unit: MPa}
+    expect:
+      warnings: [inelastic_buckling]
+      results:
+        critical_pressure: {value: 4.230653, unit: MPa, rel_tol: 1.0e-6}
+        critical_length: {value: 33.1761, unit: m, rel_tol: 1.0e-6}
+        long_cylinder_pressure: {value: 0.05577754, unit: MPa, rel_tol: 1.0e-6}
+        short_cylinder_pressure: {value: 4.23917, unit: MPa, rel_tol: 1.0e-6}
+        von_mises_pressure: {value: 4.230653, unit: MPa, rel_tol: 1.0e-6}
+        buckling_lobes: {value: 11, unit: "1", rel_tol: 1.0e-6}
+        hoop_stress_at_buckling: {value: 420.95, unit: MPa, rel_tol: 1.0e-6}
+        length_ratio: {value: 0.01507109, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3013-R1
+    title: Thick wall
+    kind: reject
+    source: >-
+      D_o/t = 8 is outside elastic shell buckling.
+    inputs:
+      outside_diameter: {value: 200, unit: mm}
+      thickness: {value: 25, unit: mm}
+      unsupported_length: {value: 2, unit: m}
+      elastic_modulus: {value: 200, unit: GPa}
+    expect_error: out_of_scope
+  - id: V-3013-R2
+    title: Length shorter than the edge zone
+    kind: reject
+    source: >-
+      50 mm between supports is below 1.5 sqrt(R t) = 150 mm.
+    inputs:
+      outside_diameter: {value: 2000, unit: mm}
+      thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      unsupported_length: {value: 0.05, unit: m}
+    expect_error: out_of_scope

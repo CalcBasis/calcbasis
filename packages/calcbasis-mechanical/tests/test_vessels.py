@@ -1408,3 +1408,218 @@ def test_tube_frequency_eigenvalues_and_scaling():
     pulled = _run("V-8401", span_length="0.9 m", axial_force=f"{3 * long['euler_load']} kN", **base)
     assert pulled["natural_frequency"] == pytest.approx(2 * long["natural_frequency"])
     assert long["frequency_constant"] == pytest.approx(math.pi**2)
+
+
+def test_edge_bending_hemisphere_classical_values():
+    out = _run(
+        "V-2014",
+        junction="hemispherical_head",
+        pressure="2 MPa",
+        mean_radius="1000 mm",
+        thickness="10 mm",
+        elastic_modulus="200 GPa",
+    )
+    beta = (3 * 0.91) ** 0.25 / math.sqrt(1000 * 10)
+    assert out["edge_shear"] == pytest.approx(2 / (8 * beta))
+    assert out["edge_moment"] == pytest.approx(0.0, abs=1e-9)
+    # Timoshenko's factors for a cylinder with hemispherical ends, nu = 0.3.
+    assert out["meridional_stress_factor"] == pytest.approx(1.293, abs=5e-4)
+    assert out["circumferential_stress_factor"] == pytest.approx(1.032, abs=1e-3)
+    # The largest bending moment of an edge shear is 0.3224·Q/β.
+    bending = 6 * 0.3224 * out["edge_shear"] / beta / 10**2
+    assert out["meridional_stress_shell"] - 100.0 == pytest.approx(bending, rel=1e-3)
+
+
+def test_edge_bending_thickness_step_matches_edge_coefficients():
+    # Independent solution with the edge coefficients of a semi-infinite cylinder:
+    # w = (Q + β·M)/(2·β³·D), θ = (Q + 2·β·M)/(2·β²·D).
+    nu, radius, p, e_mod, t1, t2 = 0.3, 1000.0, 2.0, 2e5, 10.0, 20.0
+
+    def shell(t):
+        return (3 * (1 - nu**2)) ** 0.25 / math.sqrt(radius * t), e_mod * t**3 / (12 * (1 - nu**2))
+
+    (b1, d1), (b2, d2) = shell(t1), shell(t2)
+    gap = p * radius**2 * (1 - nu / 2) / e_mod * (1 / t2 - 1 / t1)
+    a11 = -1 / (2 * b1**3 * d1) - 1 / (2 * b2**3 * d2)
+    a12 = 1 / (2 * b1**2 * d1) - 1 / (2 * b2**2 * d2)
+    a21 = 1 / (2 * b1**2 * d1) - 1 / (2 * b2**2 * d2)
+    a22 = -1 / (b1 * d1) - 1 / (b2 * d2)
+    det = a11 * a22 - a12 * a21
+    shear, moment = gap * a22 / det, -a21 * gap / det
+    out = _run(
+        "V-2014",
+        junction="thickness_change",
+        pressure="2 MPa",
+        mean_radius="1000 mm",
+        thickness="10 mm",
+        adjoining_thickness="20 mm",
+        elastic_modulus="200 GPa",
+    )
+    assert out["edge_shear"] == pytest.approx(abs(shear))
+    assert out["edge_moment"] == pytest.approx(abs(moment))
+    # The junction moves between the two free growths, nearer to the stiffer shell.
+    assert 0.425 < out["junction_displacement"] < 0.85
+
+
+def _mean_temperature(a, b, t_in, t_out, power):
+    # Simpson mean of the steady temperature weighted with r (cylinder, power 1) or r² (sphere, power 2).
+    def temperature(r):
+        if power == 1:
+            return t_out + (t_in - t_out) * math.log(b / r) / math.log(b / a)
+        return t_out + (t_in - t_out) * a * (b - r) / (r * (b - a))
+
+    n = 2000
+    h = (b - a) / n
+    num = den = 0.0
+    for i in range(n + 1):
+        r = a + i * h
+        weight = (1 if i in (0, n) else 4 if i % 2 else 2) * r**power
+        num += weight * temperature(r)
+        den += weight
+    return num / den
+
+
+@pytest.mark.parametrize(("shape", "power"), [("cylinder", 1), ("sphere", 2)])
+@pytest.mark.parametrize("wall", [20.0, 150.0, 400.0])
+def test_wall_thermal_stress_equals_mean_minus_surface_temperature(shape, power, wall):
+    # With stress-free surfaces the tangential surface stress of a free hollow cylinder or sphere is
+    # E·α·(T_mean − T_surface)/(1 − ν); the mean is taken over the cross-section or the volume.
+    a, t_in, t_out, e_mod, alpha, nu = 400.0, 260.0, 180.0, 190e3, 13e-6, 0.3
+    out = _run(
+        "V-2016",
+        shape=shape,
+        inside_diameter=f"{2 * a} mm",
+        thickness=f"{wall} mm",
+        inside_temperature=f"{t_in} degC",
+        outside_temperature=f"{t_out} degC",
+        elastic_modulus="190 GPa",
+        expansion_coefficient="13.0e-6 1/K",
+    )
+    mean = _mean_temperature(a, a + wall, t_in, t_out, power)
+    scale = e_mod * alpha / (1 - nu)
+    assert out["inside_surface_stress"] == pytest.approx(scale * (mean - t_in), rel=1e-6)
+    assert out["outside_surface_stress"] == pytest.approx(scale * (mean - t_out), rel=1e-6)
+    assert out["inside_surface_stress"] < 0 < out["outside_surface_stress"]
+
+
+def test_thick_cylinder_limit_pressures_order_and_thin_limit():
+    out = _run(
+        "V-2601",
+        outside_diameter="300 mm",
+        inside_diameter="200 mm",
+        yield_strength="400 MPa",
+        tensile_strength="600 MPa",
+        strain_hardening_exponent=0.15,
+    )
+    assert out["first_yield_pressure"] < out["full_plastic_pressure"] < out["burst_pressure_faupel"]
+    assert out["full_plastic_pressure"] < out["burst_pressure_faupel"] < out["burst_pressure_nadai"]
+    assert out["burst_pressure_turner"] < out["burst_pressure_svensson"] < out["burst_pressure_nadai"]
+    # Yield strength equal to tensile strength: Faupel reduces to the full-plastic (Nadai) pressure.
+    flat = _run(
+        "V-2601",
+        outside_diameter="300 mm",
+        inside_diameter="200 mm",
+        yield_strength="500 MPa",
+        tensile_strength="500 MPa",
+    )
+    assert flat["burst_pressure_faupel"] == pytest.approx(flat["full_plastic_pressure"])
+    assert flat["burst_pressure_nadai"] == pytest.approx(flat["full_plastic_pressure"])
+    # Thin wall: the Tresca collapse pressure tends to σ_y·t/R_mean.
+    thin = _run("V-2601", outside_diameter="1010 mm", inside_diameter="1000 mm", yield_strength="300 MPa")
+    assert thin["full_plastic_pressure_tresca"] == pytest.approx(300 * 5 / 502.5, rel=1e-4)
+
+
+def test_cylinder_buckling_formulas_agree():
+    from calcbasis_mechanical.piping.p220_external_pressure_buckling import long_tube, von_mises
+    from calcbasis_mechanical.vessels.v3013_cylinder_elastic_buckling import critical_length, windenburg_trilling
+
+    e_mod, nu, d = 2e5, 0.3, 1000.0
+    worst = 0.0
+    for ratio in (50, 100, 200, 500, 1000):
+        t = d / ratio
+        l_c = critical_length(nu, t, d)
+        # At the critical length the short-cylinder formula meets the long-cylinder pressure.
+        assert windenburg_trilling(e_mod, nu, t, d, l_c) == pytest.approx(long_tube(e_mod, nu, t, d / 2), rel=0.02)
+        for l_over_d in (0.3, 0.5, 1, 2, 4, 8):
+            length = l_over_d * d
+            if length < l_c:
+                p_vm = von_mises(e_mod, nu, t, d / 2, length)[0]
+                worst = max(worst, abs(windenburg_trilling(e_mod, nu, t, d, length) / p_vm - 1))
+    assert worst < 0.16
+    out = _run(
+        "V-3013", outside_diameter="2000 mm", thickness="10 mm", unsupported_length="2 m", elastic_modulus="200 GPa"
+    )
+    assert out["critical_pressure"] == pytest.approx(min(out["short_cylinder_pressure"], out["von_mises_pressure"]))
+    assert out["short_cylinder_pressure"] == pytest.approx(out["von_mises_pressure"], rel=0.05)
+
+
+def test_shell_of_revolution_radii_and_equilibrium():
+    from calcbasis_mechanical.vessels.v7109_revolution_shell_membrane import radii, stresses
+
+    blank = dict.fromkeys(
+        (
+            "semi_major_axis",
+            "semi_minor_axis",
+            "crown_radius",
+            "knuckle_radius",
+            "diameter",
+            "bend_radius",
+            "tube_radius",
+            "half_apex_angle",
+        )
+    )
+    a, b = 1000.0, 400.0
+    for x in (100.0, 500.0, 900.0):
+        v = {**blank, "shape": "ellipsoid", "distance_from_axis": x, "semi_major_axis": a, "semi_minor_axis": b}
+        r_theta, r_phi, _ = radii(v)
+        # Curvature of the profile z(x) = b·√(1 − x²/a²) by central differences.
+        h = 1e-2
+        z = [b * math.sqrt(1 - (x + k * h) ** 2 / a**2) for k in (-1, 0, 1)]
+        slope, second = (z[2] - z[0]) / (2 * h), (z[2] - 2 * z[1] + z[0]) / h**2
+        assert r_phi == pytest.approx((1 + slope**2) ** 1.5 / abs(second), rel=1e-4)
+        assert r_theta == pytest.approx(x * math.sqrt(1 + slope**2) / abs(slope), rel=1e-6)
+    p, t = 1.5, 12.0
+    points = [
+        {"shape": "ellipsoid", "distance_from_axis": 700.0, "semi_major_axis": a, "semi_minor_axis": b},
+        {
+            "shape": "torispherical",
+            "distance_from_axis": 960.0,
+            "crown_radius": 2000.0,
+            "knuckle_radius": 200.0,
+            "diameter": 2000.0,
+        },
+        {"shape": "torus", "distance_from_axis": 230.0, "bend_radius": 300.0, "tube_radius": 100.0},
+        {"shape": "torus", "distance_from_axis": 380.0, "bend_radius": 300.0, "tube_radius": 100.0},
+    ]
+    for point in points:
+        meridional, hoop, r_theta, r_phi, _ = stresses(p, t, {**blank, **point})
+        assert meridional / r_phi + hoop / r_theta == pytest.approx(p / t)
+    # A torus of very large bend radius is a straight tube.
+    straight = _run(
+        "V-7109",
+        shape="torus",
+        pressure="1 MPa",
+        thickness="5 mm",
+        distance_from_axis="1000050 mm",
+        bend_radius="1000000 mm",
+        tube_radius="100 mm",
+    )
+    assert straight["meridional_stress"] == pytest.approx(20.0, rel=1e-4)
+    assert straight["circumferential_stress"] == pytest.approx(10.0)
+    # An ellipsoid with equal semi-axes is a sphere, and V-7109 agrees with V-2001 for a cone.
+    ball = _run(
+        "V-7109",
+        shape="ellipsoid",
+        pressure="1 MPa",
+        thickness="10 mm",
+        distance_from_axis="300 mm",
+        semi_major_axis="800 mm",
+        semi_minor_axis="800 mm",
+    )
+    assert ball["meridional_stress"] == pytest.approx(40.0)
+    assert ball["circumferential_stress"] == pytest.approx(40.0)
+    cone = {"pressure": "1 MPa", "thickness": "10 mm", "half_apex_angle": "25 deg"}
+    here = _run("V-7109", shape="cone", distance_from_axis="600 mm", **cone)
+    there = _run("V-2001", shape="cone", radius="600 mm", **cone)
+    assert here["circumferential_stress"] == pytest.approx(there["circumferential_stress"])
+    assert here["meridional_stress"] == pytest.approx(there["meridional_stress"])
