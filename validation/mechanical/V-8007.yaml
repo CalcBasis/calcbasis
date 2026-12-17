@@ -1,0 +1,179 @@
+calculation: mechanical/V-8007
+cases:
+  - id: V-8007-V1
+    title: 19 x 2 carbon steel tube, baffled, 600 mm baffle span
+    kind: hand_calculation
+    source: >-
+      End span 900 mm, baffle span 600 mm: l_cr = max(900/sqrt(2) = 636.4, 600) = 636.4 mm. i = 0.25 x
+      sqrt(19^2 + 15^2) = 6.0519 mm, l_cr/i = 105.16; C_r = pi x sqrt(2 x 191000/196) = 138.69. C_r is above
+      l_cr/i, formula (8-15): (196/1.5) x (1 - 105.16/(2 x 138.69)) = 81.13 MPa, below [sigma]t = 131 MPa.
+    inputs:
+      tube_outside_diameter: {value: 19, unit: mm}
+      tube_wall_thickness: {value: 2, unit: mm}
+      support: baffled
+      end_span: {value: 900, unit: mm}
+      baffle_span: {value: 600, unit: mm}
+      elastic_modulus: {value: 191000, unit: MPa}
+      yield_strength: {value: 196, unit: MPa}
+      allowable_stress: {value: 131, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        allowable_compressive_stress: {value: 81.13077, unit: MPa, rel_tol: 1.0e-6}
+        stability_stress: {value: 81.13077, unit: MPa, rel_tol: 1.0e-6}
+        buckling_length: {value: 636.3961, unit: mm, rel_tol: 1.0e-6}
+        radius_of_gyration: {value: 6.051859, unit: mm, rel_tol: 1.0e-6}
+        slenderness: {value: 105.1571, unit: "1", rel_tol: 1.0e-6}
+        limit_slenderness: {value: 138.6927, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8007-V2
+    title: 25 x 2.5 tube, long unsupported span in the elastic range
+    kind: hand_calculation
+    source: >-
+      End span 1200 mm, baffle span 1500 mm: l_cr = max(1200/sqrt(2) = 848.5, 1500) = 1500.0 mm. i = 0.25 x
+      sqrt(25^2 + 20^2) = 8.0039 mm, l_cr/i = 187.41; C_r = pi x sqrt(2 x 195000/205) = 137.03. C_r is not
+      above l_cr/i, formula (8-14): pi^2 x 195000/(1.5 x 187.41^2) = 36.53 MPa, below [sigma]t = 137 MPa.
+    inputs:
+      tube_outside_diameter: {value: 25, unit: mm}
+      tube_wall_thickness: {value: 2.5, unit: mm}
+      support: baffled
+      end_span: {value: 1200, unit: mm}
+      baffle_span: {value: 1500, unit: mm}
+      elastic_modulus: {value: 195000, unit: MPa}
+      yield_strength: {value: 205, unit: MPa}
+      allowable_stress: {value: 137, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        allowable_compressive_stress: {value: 36.53124, unit: MPa, rel_tol: 1.0e-6}
+        stability_stress: {value: 36.53124, unit: MPa, rel_tol: 1.0e-6}
+        buckling_length: {value: 1500, unit: mm, rel_tol: 1.0e-6}
+        radius_of_gyration: {value: 8.003905, unit: mm, rel_tol: 1.0e-6}
+        slenderness: {value: 187.4085, unit: "1", rel_tol: 1.0e-6}
+        limit_slenderness: {value: 137.0267, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8007-V3
+    title: 19 x 2 tube without baffles, 3 m between tubesheets
+    kind: hand_calculation
+    source: >-
+      No baffles: l_cr = 3000/2 = 1500 mm. i = 0.25 x sqrt(19^2 + 15^2) = 6.0519 mm, l_cr/i = 247.86; C_r = pi
+      x sqrt(2 x 191000/196) = 138.69. C_r is not above l_cr/i, formula (8-14): pi^2 x 191000/(1.5 x 247.86^2)
+      = 20.46 MPa, below [sigma]t = 131 MPa.
+    inputs:
+      tube_outside_diameter: {value: 19, unit: mm}
+      tube_wall_thickness: {value: 2, unit: mm}
+      support: no_baffles
+      tubesheet_span: {value: 3000, unit: mm}
+      elastic_modulus: {value: 191000, unit: MPa}
+      yield_strength: {value: 196, unit: MPa}
+      allowable_stress: {value: 131, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        allowable_compressive_stress: {value: 20.45677, unit: MPa, rel_tol: 1.0e-6}
+        stability_stress: {value: 20.45677, unit: MPa, rel_tol: 1.0e-6}
+        buckling_length: {value: 1500, unit: mm, rel_tol: 1.0e-6}
+        radius_of_gyration: {value: 6.051859, unit: mm, rel_tol: 1.0e-6}
+        slenderness: {value: 247.8577, unit: "1", rel_tol: 1.0e-6}
+        limit_slenderness: {value: 138.6927, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8007-V4
+    title: End spans only
+    kind: hand_calculation
+    source: >-
+      End span 800 mm: l_cr = max(800/sqrt(2) = 565.7) = 565.7 mm. i = 0.25 x sqrt(25^2 + 21^2) = 8.1624 mm,
+      l_cr/i = 69.30; C_r = pi x sqrt(2 x 186000/180) = 142.82. C_r is above l_cr/i, formula (8-15): (180/1.5)
+      x (1 - 69.30/(2 x 142.82)) = 90.88 MPa, below [sigma]t = 120 MPa.
+    inputs:
+      tube_outside_diameter: {value: 25, unit: mm}
+      tube_wall_thickness: {value: 2, unit: mm}
+      support: baffled
+      end_span: {value: 800, unit: mm}
+      elastic_modulus: {value: 186000, unit: MPa}
+      yield_strength: {value: 180, unit: MPa}
+      allowable_stress: {value: 120, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        allowable_compressive_stress: {value: 90.88461, unit: MPa, rel_tol: 1.0e-6}
+        stability_stress: {value: 90.88461, unit: MPa, rel_tol: 1.0e-6}
+        buckling_length: {value: 565.6854, unit: mm, rel_tol: 1.0e-6}
+        radius_of_gyration: {value: 8.162414, unit: mm, rel_tol: 1.0e-6}
+        slenderness: {value: 69.30369, unit: "1", rel_tol: 1.0e-6}
+        limit_slenderness: {value: 142.8187, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8007-B1
+    title: Short span where the allowable stress of the tube governs
+    kind: boundary
+    source: >-
+      End span 200 mm, baffle span 120 mm: l_cr = max(200/sqrt(2) = 141.4, 120) = 141.4 mm. i = 0.25 x
+      sqrt(25^2 + 20^2) = 8.0039 mm, l_cr/i = 17.67; C_r = pi x sqrt(2 x 195000/205) = 137.03. C_r is above
+      l_cr/i, formula (8-15): (205/1.5) x (1 - 17.67/(2 x 137.03)) = 127.86 MPa, above [sigma]t = 120 MPa,
+      which governs.
+    inputs:
+      tube_outside_diameter: {value: 25, unit: mm}
+      tube_wall_thickness: {value: 2.5, unit: mm}
+      support: baffled
+      end_span: {value: 200, unit: mm}
+      baffle_span: {value: 120, unit: mm}
+      elastic_modulus: {value: 195000, unit: MPa}
+      yield_strength: {value: 205, unit: MPa}
+      allowable_stress: {value: 120, unit: MPa}
+    expect:
+      warnings: [tensile_allowable_governs]
+      results:
+        allowable_compressive_stress: {value: 120, unit: MPa, rel_tol: 1.0e-6}
+        stability_stress: {value: 127.8554, unit: MPa, rel_tol: 1.0e-6}
+        buckling_length: {value: 141.4214, unit: mm, rel_tol: 1.0e-6}
+        radius_of_gyration: {value: 8.003905, unit: mm, rel_tol: 1.0e-6}
+        slenderness: {value: 17.66904, unit: "1", rel_tol: 1.0e-6}
+        limit_slenderness: {value: 137.0267, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8007-B2
+    title: Slenderness equal to C_r, both formulas give ReL/3
+    kind: boundary
+    source: >-
+      End span 1272.248058 mm: l_cr = max(1272.248058/sqrt(2) = 899.6) = 899.6 mm. i = 0.25 x sqrt(20^2 +
+      16^2) = 6.4031 mm, l_cr/i = 140.50; C_r = pi x sqrt(2 x 200000/200) = 140.50. C_r is above l_cr/i,
+      formula (8-15): (200/1.5) x (1 - 140.50/(2 x 140.50)) = 66.67 MPa, below [sigma]t = 133 MPa.
+    inputs:
+      tube_outside_diameter: {value: 20, unit: mm}
+      tube_wall_thickness: {value: 2, unit: mm}
+      support: baffled
+      end_span: {value: 1272.248058, unit: mm}
+      elastic_modulus: {value: 200000, unit: MPa}
+      yield_strength: {value: 200, unit: MPa}
+      allowable_stress: {value: 133, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        allowable_compressive_stress: {value: 66.66667, unit: MPa, rel_tol: 1.0e-6}
+        stability_stress: {value: 66.66667, unit: MPa, rel_tol: 1.0e-6}
+        buckling_length: {value: 899.6152, unit: mm, rel_tol: 1.0e-6}
+        radius_of_gyration: {value: 6.403124, unit: mm, rel_tol: 1.0e-6}
+        slenderness: {value: 140.4963, unit: "1", rel_tol: 1.0e-6}
+        limit_slenderness: {value: 140.4963, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8007-R1
+    title: Wall thicker than half the diameter
+    kind: reject
+    source: >-
+      Twice the wall, 20 mm, is above the 19 mm outside diameter, so there is no tube bore and the calculation
+      is refused.
+    inputs:
+      tube_outside_diameter: {value: 19, unit: mm}
+      tube_wall_thickness: {value: 10, unit: mm}
+      support: baffled
+      end_span: {value: 900, unit: mm}
+      elastic_modulus: {value: 191000, unit: MPa}
+      yield_strength: {value: 196, unit: MPa}
+      allowable_stress: {value: 131, unit: MPa}
+    expect_error: invalid_value
+  - id: V-8007-R2
+    title: Baffled bundle without the end span
+    kind: reject
+    source: >-
+      A baffled bundle needs the tubesheet-to-baffle span to find the buckling length of figure 8-2; it is
+      missing.
+    inputs:
+      tube_outside_diameter: {value: 19, unit: mm}
+      tube_wall_thickness: {value: 2, unit: mm}
+      support: baffled
+      elastic_modulus: {value: 191000, unit: MPa}
+      yield_strength: {value: 196, unit: MPa}
+      allowable_stress: {value: 131, unit: MPa}
+    expect_error: missing_input

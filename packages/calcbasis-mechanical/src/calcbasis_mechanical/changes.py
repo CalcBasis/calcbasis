@@ -737,11 +737,21 @@ CATALOG_CHANGES = {
     "mechanical/V-7110": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 224},
     ],
+    "mechanical/V-8007": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 249},
+    ],
+    "mechanical/V-8307": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 249},
+    ],
+    "mechanical/V-8308": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 249},
+    ],
     "mechanical/V-8312": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 238},
     ],
     "mechanical/V-8313": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 238},
+        {"version": "1.0.1", "date": "2026-12-17", "kind": "verification", "summary": "The formula was checked against GB/T 151-2026 clause 8.3.1.2, formula (8-11), and agrees. Results are unchanged.", "pr": 249},
     ],
     "mechanical/V-8316": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 227},
@@ -790,6 +800,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-9211": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 225},
+        {"version": "1.0.1", "date": "2026-12-17", "kind": "verification", "summary": "The momentum flux limits 2230 and 740 kg/(m·s²) were checked against GB/T 151-2026 clause 7.8.1.1 and agree. Results are unchanged.", "pr": 249},
     ],
     "mechanical/V-9302": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 218},

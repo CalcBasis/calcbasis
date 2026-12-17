@@ -1,0 +1,268 @@
+calculation: mechanical/V-8308
+cases:
+  - id: V-8308-V1
+    title: DN 600 cover without partition, operating case governs
+    kind: hand_calculation
+    source: >-
+      L_G = (715 - 640)/2 = 37.5 mm. Operating: K = 0.3 + 1.78 x 640000 x 37.5/(1.6 x 640^3) = 0.4019,
+      thickness = 640 x sqrt(0.4019 x 1.6/(147 x 1.0)) = 42.33 mm. Bolt-up: K = 1.78 x 560000 x 37.5/(1.6 x
+      640^3) = 0.0891, thickness = 640 x sqrt(0.0891 x 1.6/(170 x 1.0)) = 18.54 mm. The calculated thickness
+      is the largest, 42.33 mm.
+    inputs:
+      gasket_reaction_diameter: {value: 640, unit: mm}
+      bolt_circle_diameter: {value: 715, unit: mm}
+      design_pressure: {value: 1.6, unit: MPa}
+      operating_bolt_load: {value: 640000, unit: N}
+      boltup_bolt_load: {value: 560000, unit: N}
+      allowable_stress: {value: 147, unit: MPa}
+      allowable_stress_ambient: {value: 170, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      pass_partition: none
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 42.32672, unit: mm, rel_tol: 1.0e-6}
+        operating_thickness: {value: 42.32672, unit: mm, rel_tol: 1.0e-6}
+        boltup_thickness: {value: 18.53554, unit: mm, rel_tol: 1.0e-6}
+        operating_factor: {value: 0.4018524, unit: "1", rel_tol: 1.0e-6}
+        boltup_factor: {value: 0.08912086, unit: "1", rel_tol: 1.0e-6}
+        moment_arm: {value: 37.5, unit: mm, rel_tol: 1.0e-6}
+  - id: V-8308-V2
+    title: DN 600 cover with pass partition, deflection governs
+    kind: hand_calculation
+    source: >-
+      L_G = (715 - 640)/2 = 37.5 mm. Operating: K = 0.3 + 1.78 x 700000 x 37.5/(1.6 x 640^3) = 0.4114,
+      thickness = 640 x sqrt(0.4114 x 1.6/(147 x 1.0)) = 42.83 mm. Bolt-up: K = 1.78 x 620000 x 37.5/(1.6 x
+      640^3) = 0.0987, thickness = 640 x sqrt(0.0987 x 1.6/(170 x 1.0)) = 19.50 mm. Pass partition, DN 600:
+      [Y] = 0.8 mm; formula (8-5): 640 x [(640/(191000 x 0.8)) x (0.0435 x 1.6 + 0.5 x 196 x 4698.0 x
+      37.5/640^3)]^(1/3) = 52.98 mm. The calculated thickness is the largest, 52.98 mm.
+    inputs:
+      gasket_reaction_diameter: {value: 640, unit: mm}
+      bolt_circle_diameter: {value: 715, unit: mm}
+      design_pressure: {value: 1.6, unit: MPa}
+      operating_bolt_load: {value: 700000, unit: N}
+      boltup_bolt_load: {value: 620000, unit: N}
+      allowable_stress: {value: 147, unit: MPa}
+      allowable_stress_ambient: {value: 170, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      pass_partition: with_partition
+      nominal_diameter: {value: 600, unit: mm}
+      elastic_modulus: {value: 191000, unit: MPa}
+      bolt_allowable_stress: {value: 196, unit: MPa}
+      bolt_area: {value: 4698.0, unit: mm**2}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 52.98309, unit: mm, rel_tol: 1.0e-6}
+        operating_thickness: {value: 42.82664, unit: mm, rel_tol: 1.0e-6}
+        boltup_thickness: {value: 19.50325, unit: mm, rel_tol: 1.0e-6}
+        deflection_thickness: {value: 52.98309, unit: mm, rel_tol: 1.0e-6}
+        allowable_deflection: {value: 0.8, unit: mm, rel_tol: 1.0e-6}
+        operating_factor: {value: 0.4114011, unit: "1", rel_tol: 1.0e-6}
+        boltup_factor: {value: 0.09866953, unit: "1", rel_tol: 1.0e-6}
+        moment_arm: {value: 37.5, unit: mm, rel_tol: 1.0e-6}
+  - id: V-8308-V3
+    title: DN 1000 cover with partition and a chosen thickness
+    kind: hand_calculation
+    source: >-
+      L_G = (1140 - 1045)/2 = 47.5 mm. Operating: K = 0.3 + 1.78 x 1150000 x 47.5/(1.0 x 1045^3) = 0.3852,
+      thickness = 1045 x sqrt(0.3852 x 1.0/(147 x 1.0)) = 53.49 mm. Bolt-up: K = 1.78 x 1000000 x 47.5/(1.0 x
+      1045^3) = 0.0741, thickness = 1045 x sqrt(0.0741 x 1.0/(170 x 1.0)) = 21.82 mm. Pass partition, DN 1000:
+      [Y] = 1.25 mm; formula (8-5): 1045 x [(1045/(191000 x 1.25)) x (0.0435 x 1.0 + 0.5 x 196 x 8456.4 x
+      47.5/1045^3)]^(1/3) = 73.03 mm. The calculated thickness is the largest, 73.03 mm. Deflection of a 95 mm
+      cover: (1045/(191000 x 95^3)) x (0.0435 x 1045^3 x 1.0 + 0.25 x 196 x 8456.4 x (1140 - 1045)) = 0.568
+      mm.
+    inputs:
+      gasket_reaction_diameter: {value: 1045, unit: mm}
+      bolt_circle_diameter: {value: 1140, unit: mm}
+      design_pressure: {value: 1.0, unit: MPa}
+      operating_bolt_load: {value: 1150000, unit: N}
+      boltup_bolt_load: {value: 1000000, unit: N}
+      allowable_stress: {value: 147, unit: MPa}
+      allowable_stress_ambient: {value: 170, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      pass_partition: with_partition
+      nominal_diameter: {value: 1000, unit: mm}
+      elastic_modulus: {value: 191000, unit: MPa}
+      bolt_allowable_stress: {value: 196, unit: MPa}
+      bolt_area: {value: 8456.4, unit: mm**2}
+      effective_thickness: {value: 95, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 73.03475, unit: mm, rel_tol: 1.0e-6}
+        operating_thickness: {value: 53.49378, unit: mm, rel_tol: 1.0e-6}
+        boltup_thickness: {value: 21.81595, unit: mm, rel_tol: 1.0e-6}
+        deflection_thickness: {value: 73.03475, unit: mm, rel_tol: 1.0e-6}
+        allowable_deflection: {value: 1.25, unit: mm, rel_tol: 1.0e-6}
+        centre_deflection: {value: 0.5679732, unit: mm, rel_tol: 1.0e-6}
+        operating_factor: {value: 0.3852045, unit: "1", rel_tol: 1.0e-6}
+        boltup_factor: {value: 0.07409088, unit: "1", rel_tol: 1.0e-6}
+        moment_arm: {value: 47.5, unit: mm, rel_tol: 1.0e-6}
+  - id: V-8308-V4
+    title: Low pressure cover where bolt-up governs
+    kind: hand_calculation
+    source: >-
+      L_G = (495 - 440)/2 = 27.5 mm. Operating: K = 0.3 + 1.78 x 90000 x 27.5/(0.25 x 440^3) = 0.5069,
+      thickness = 440 x sqrt(0.5069 x 0.25/(137 x 1.0)) = 13.38 mm. Bolt-up: K = 1.78 x 420000 x 27.5/(0.25 x
+      440^3) = 0.9654, thickness = 440 x sqrt(0.9654 x 0.25/(137 x 1.0)) = 18.47 mm. The calculated thickness
+      is the largest, 18.47 mm.
+    inputs:
+      gasket_reaction_diameter: {value: 440, unit: mm}
+      bolt_circle_diameter: {value: 495, unit: mm}
+      design_pressure: {value: 0.25, unit: MPa}
+      operating_bolt_load: {value: 90000, unit: N}
+      boltup_bolt_load: {value: 420000, unit: N}
+      allowable_stress: {value: 137, unit: MPa}
+      allowable_stress_ambient: {value: 137, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      pass_partition: none
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 18.46777, unit: mm, rel_tol: 1.0e-6}
+        operating_thickness: {value: 13.38168, unit: mm, rel_tol: 1.0e-6}
+        boltup_thickness: {value: 18.46777, unit: mm, rel_tol: 1.0e-6}
+        operating_factor: {value: 0.5068698, unit: "1", rel_tol: 1.0e-6}
+        boltup_factor: {value: 0.9653926, unit: "1", rel_tol: 1.0e-6}
+        moment_arm: {value: 27.5, unit: mm, rel_tol: 1.0e-6}
+  - id: V-8308-V5
+    title: Deflection of a cover without partition
+    kind: hand_calculation
+    source: >-
+      L_G = (715 - 640)/2 = 37.5 mm. Operating: K = 0.3 + 1.78 x 640000 x 37.5/(1.6 x 640^3) = 0.4019,
+      thickness = 640 x sqrt(0.4019 x 1.6/(147 x 1.0)) = 42.33 mm. Bolt-up: K = 1.78 x 560000 x 37.5/(1.6 x
+      640^3) = 0.0891, thickness = 640 x sqrt(0.0891 x 1.6/(170 x 1.0)) = 18.54 mm. The calculated thickness
+      is the largest, 42.33 mm. Deflection of a 60 mm cover: (640/(191000 x 60^3)) x (0.0435 x 640^3 x 1.6 +
+      0.25 x 196 x 4698.0 x (715 - 640)) = 0.551 mm.
+    inputs:
+      gasket_reaction_diameter: {value: 640, unit: mm}
+      bolt_circle_diameter: {value: 715, unit: mm}
+      design_pressure: {value: 1.6, unit: MPa}
+      operating_bolt_load: {value: 640000, unit: N}
+      boltup_bolt_load: {value: 560000, unit: N}
+      allowable_stress: {value: 147, unit: MPa}
+      allowable_stress_ambient: {value: 170, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      pass_partition: none
+      elastic_modulus: {value: 191000, unit: MPa}
+      bolt_allowable_stress: {value: 196, unit: MPa}
+      bolt_area: {value: 4698.0, unit: mm**2}
+      effective_thickness: {value: 60, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 42.32672, unit: mm, rel_tol: 1.0e-6}
+        operating_thickness: {value: 42.32672, unit: mm, rel_tol: 1.0e-6}
+        boltup_thickness: {value: 18.53554, unit: mm, rel_tol: 1.0e-6}
+        centre_deflection: {value: 0.5508687, unit: mm, rel_tol: 1.0e-6}
+        operating_factor: {value: 0.4018524, unit: "1", rel_tol: 1.0e-6}
+        boltup_factor: {value: 0.08912086, unit: "1", rel_tol: 1.0e-6}
+        moment_arm: {value: 37.5, unit: mm, rel_tol: 1.0e-6}
+  - id: V-8308-B1
+    title: DN 1600 and above, allowable deflection capped at 2.0 mm
+    kind: boundary
+    source: >-
+      L_G = (1960 - 1850)/2 = 55 mm. Operating: K = 0.3 + 1.78 x 2400000 x 55/(0.6 x 1850^3) = 0.3618,
+      thickness = 1850 x sqrt(0.3618 x 0.6/(147 x 1.0)) = 71.10 mm. Bolt-up: K = 1.78 x 2100000 x 55/(0.6 x
+      1850^3) = 0.0541, thickness = 1850 x sqrt(0.0541 x 0.6/(170 x 1.0)) = 25.57 mm. Pass partition, DN 1800:
+      [Y] = 2 mm; formula (8-5): 1850 x [(1850/(191000 x 2)) x (0.0435 x 0.6 + 0.5 x 196 x 16000.0 x
+      55/1850^3)]^(1/3) = 106.79 mm. The calculated thickness is the largest, 106.79 mm.
+    inputs:
+      gasket_reaction_diameter: {value: 1850, unit: mm}
+      bolt_circle_diameter: {value: 1960, unit: mm}
+      design_pressure: {value: 0.6, unit: MPa}
+      operating_bolt_load: {value: 2400000, unit: N}
+      boltup_bolt_load: {value: 2100000, unit: N}
+      allowable_stress: {value: 147, unit: MPa}
+      allowable_stress_ambient: {value: 170, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      pass_partition: with_partition
+      nominal_diameter: {value: 1800, unit: mm}
+      elastic_modulus: {value: 191000, unit: MPa}
+      bolt_allowable_stress: {value: 196, unit: MPa}
+      bolt_area: {value: 16000.0, unit: mm**2}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 106.7938, unit: mm, rel_tol: 1.0e-6}
+        operating_thickness: {value: 71.09711, unit: mm, rel_tol: 1.0e-6}
+        boltup_thickness: {value: 25.56764, unit: mm, rel_tol: 1.0e-6}
+        deflection_thickness: {value: 106.7938, unit: mm, rel_tol: 1.0e-6}
+        allowable_deflection: {value: 2, unit: mm, rel_tol: 1.0e-6}
+        operating_factor: {value: 0.3618483, unit: "1", rel_tol: 1.0e-6}
+        boltup_factor: {value: 0.05411723, unit: "1", rel_tol: 1.0e-6}
+        moment_arm: {value: 55, unit: mm, rel_tol: 1.0e-6}
+  - id: V-8308-B2
+    title: Chosen thickness below the calculated thickness, deflection above [Y]
+    kind: boundary
+    source: >-
+      L_G = (715 - 640)/2 = 37.5 mm. Operating: K = 0.3 + 1.78 x 700000 x 37.5/(1.6 x 640^3) = 0.4114,
+      thickness = 640 x sqrt(0.4114 x 1.6/(147 x 1.0)) = 42.83 mm. Bolt-up: K = 1.78 x 620000 x 37.5/(1.6 x
+      640^3) = 0.0987, thickness = 640 x sqrt(0.0987 x 1.6/(170 x 1.0)) = 19.50 mm. Pass partition, DN 600:
+      [Y] = 0.8 mm; formula (8-5): 640 x [(640/(191000 x 0.8)) x (0.0435 x 1.6 + 0.5 x 196 x 4698.0 x
+      37.5/640^3)]^(1/3) = 52.98 mm. The calculated thickness is the largest, 52.98 mm. Deflection of a 45 mm
+      cover: (640/(191000 x 45^3)) x (0.0435 x 640^3 x 1.6 + 0.25 x 196 x 4698.0 x (715 - 640)) = 1.306 mm.
+    inputs:
+      gasket_reaction_diameter: {value: 640, unit: mm}
+      bolt_circle_diameter: {value: 715, unit: mm}
+      design_pressure: {value: 1.6, unit: MPa}
+      operating_bolt_load: {value: 700000, unit: N}
+      boltup_bolt_load: {value: 620000, unit: N}
+      allowable_stress: {value: 147, unit: MPa}
+      allowable_stress_ambient: {value: 170, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      pass_partition: with_partition
+      nominal_diameter: {value: 600, unit: mm}
+      elastic_modulus: {value: 191000, unit: MPa}
+      bolt_allowable_stress: {value: 196, unit: MPa}
+      bolt_area: {value: 4698.0, unit: mm**2}
+      effective_thickness: {value: 45, unit: mm}
+    expect:
+      warnings: [deflection_above_allowable, thickness_below_required]
+      results:
+        required_thickness: {value: 52.98309, unit: mm, rel_tol: 1.0e-6}
+        operating_thickness: {value: 42.82664, unit: mm, rel_tol: 1.0e-6}
+        boltup_thickness: {value: 19.50325, unit: mm, rel_tol: 1.0e-6}
+        deflection_thickness: {value: 52.98309, unit: mm, rel_tol: 1.0e-6}
+        allowable_deflection: {value: 0.8, unit: mm, rel_tol: 1.0e-6}
+        centre_deflection: {value: 1.305763, unit: mm, rel_tol: 1.0e-6}
+        operating_factor: {value: 0.4114011, unit: "1", rel_tol: 1.0e-6}
+        boltup_factor: {value: 0.09866953, unit: "1", rel_tol: 1.0e-6}
+        moment_arm: {value: 37.5, unit: mm, rel_tol: 1.0e-6}
+  - id: V-8308-R1
+    title: Bolt circle inside the gasket reaction diameter
+    kind: reject
+    source: >-
+      The bolt circle, 600 mm, is smaller than the gasket reaction diameter, 640 mm, so the moment arm would
+      be negative and the calculation is refused.
+    inputs:
+      gasket_reaction_diameter: {value: 640, unit: mm}
+      bolt_circle_diameter: {value: 600, unit: mm}
+      design_pressure: {value: 1.6, unit: MPa}
+      operating_bolt_load: {value: 640000, unit: N}
+      boltup_bolt_load: {value: 560000, unit: N}
+      allowable_stress: {value: 147, unit: MPa}
+      allowable_stress_ambient: {value: 170, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      pass_partition: none
+    expect_error: invalid_value
+  - id: V-8308-R2
+    title: Pass partition without the nominal diameter
+    kind: reject
+    source: >-
+      With a pass partition the allowable deflection depends on DN, which is missing.
+    inputs:
+      gasket_reaction_diameter: {value: 640, unit: mm}
+      bolt_circle_diameter: {value: 715, unit: mm}
+      design_pressure: {value: 1.6, unit: MPa}
+      operating_bolt_load: {value: 700000, unit: N}
+      boltup_bolt_load: {value: 620000, unit: N}
+      allowable_stress: {value: 147, unit: MPa}
+      allowable_stress_ambient: {value: 170, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      pass_partition: with_partition
+      elastic_modulus: {value: 191000, unit: MPa}
+      bolt_allowable_stress: {value: 196, unit: MPa}
+      bolt_area: {value: 4698.0, unit: mm**2}
+    expect_error: missing_input
