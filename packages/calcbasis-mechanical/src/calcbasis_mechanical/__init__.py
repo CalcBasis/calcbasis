@@ -6,7 +6,7 @@ from . import piping, planned, steel, threaded, vessels, welds  # noqa: F401  (i
 from .changes import CATALOG_CHANGES  # noqa: F401  (read by calcbasis.catalog)
 from .names_zh import NAMES_ZH
 from .presentation import CATALOG_PRESENTATION  # noqa: F401  (read by calcbasis.catalog)
-from .search_terms import EXTRA_KEYWORDS, SYNONYMS
+from .search_terms import EXTRA_KEYWORDS, QUERY_HINTS, SYNONYMS
 
 _registry.add_search_terms(
     groups=CATALOG_PRESENTATION["groups"],
@@ -14,6 +14,7 @@ _registry.add_search_terms(
     keywords=EXTRA_KEYWORDS,
     synonyms=SYNONYMS,
     names_zh=NAMES_ZH,
+    query_hints=QUERY_HINTS,
 )
 
 __version__ = "0.1.0.dev0"

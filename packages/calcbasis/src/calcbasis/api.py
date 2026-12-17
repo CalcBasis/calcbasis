@@ -37,7 +37,7 @@ def _safe(fn: Callable[[], dict[str, Any]]) -> dict[str, Any]:
 
 # Bump when the behaviour of the API changes without any calculation id or version changing, so that
 # the fingerprint below still tells a new build from the one it replaces.
-API_REVISION = 6
+API_REVISION = 7
 
 
 def catalog_fingerprint(registry: Registry | None = None) -> str:
@@ -65,7 +65,7 @@ def ping(registry: Registry | None = None) -> dict[str, Any]:
 
 def search_calculations(
     query: str = "",
-    limit: int = 10,
+    limit: int = 5,
     pack: str | None = None,
     group: str | None = None,
     standard: str | None = None,
@@ -99,6 +99,17 @@ def search_calculations(
             **({"next_offset": found["next_offset"]} if more else {}),
             "matches_by_group": found["matches_by_group"],
             **({"spelling_corrections": found["spelling_corrections"]} if found["spelling_corrections"] else {}),
+            **(
+                {
+                    "standards_not_found": found["standards_not_found"],
+                    "standards_note": "No calculation cites "
+                    + ", ".join(found["standards_not_found"])
+                    + ". The results follow other standards: check the sources of a calculation in "
+                    "describe_calculation before using it for that standard.",
+                }
+                if found.get("standards_not_found")
+                else {}
+            ),
             "total_available": len(reg.ids()),
             "next_step": "Call describe_calculation with an id before run_calculation."
             + (

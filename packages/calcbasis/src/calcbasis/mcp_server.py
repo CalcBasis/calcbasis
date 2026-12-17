@@ -61,18 +61,23 @@ def create_server():
 
     @server.tool(
         description=(
-            "Find engineering calculations by keywords, a standard or an id, in English or Chinese, for example "
-            "'bolt preload torque', 'ASME B31.3 wall thickness' or '螺栓预紧力'. Ranked: name, keyword and standard "
-            "matches count most; one-letter typos and common synonyms (water hammer = surge) are handled. Each "
-            "result says why it matched, its group and related calculations. Narrow a long list with group or "
-            "standard. Always start here, then call describe_calculation before run_calculation. An empty query "
-            "lists everything."
+            "Find engineering calculations by keywords, a plain question, a standard or an id, in English or "
+            "Chinese, for example 'bolt preload torque', 'how much torque for an M16 bolt', 'ASME B31.3 wall "
+            "thickness' or '螺栓拧多大扭矩'. Name the thing and what you want to know about it; values such as "
+            "'200 Nm' or '40 bar' are ignored, so leave them for run_calculation. Typos and common synonyms (water "
+            "hammer = surge) are handled. Returns the 5 best matches by default, best first, each with a summary "
+            "of what it computes and why it matched: read the summaries and pick the one that fits, the first is "
+            "not always it. standards_not_found lists standards in the query that no calculation covers. Narrow "
+            "with group or standard, or read on with offset = next_offset. Always start here, then call "
+            "describe_calculation before run_calculation. An empty query lists everything."
         ),
         annotations=read_only,
     )
     def search_calculations(
-        query: Annotated[str, Field(description="Keywords describing the engineering problem.")] = "",
-        limit: Annotated[int, Field(description="Maximum number of results.", ge=1, le=50)] = 10,
+        query: Annotated[
+            str, Field(description="Keywords or a short question describing the engineering problem.")
+        ] = "",
+        limit: Annotated[int, Field(description="Maximum number of results.", ge=1, le=50)] = 5,
         group: Annotated[
             str | None,
             Field(
