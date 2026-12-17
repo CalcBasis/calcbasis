@@ -1,0 +1,119 @@
+calculation: mechanical/V-3201
+cases:
+  - id: V-3201-V1
+    title: Flat bar 120 x 16 on a 2000 mm shell
+    kind: hand_calculation
+    source: >-
+      L_e = 1.10 x sqrt(2000 x 12) = 170.4113 mm, shell strip 170.4113 x 12 = 2044.935 mm2. Ring: A_r = 16 x
+      120 = 1920 mm2, I_r = 16 x 120^3/12 = 2 304 000 mm4, centroid 60 + 6 = 66 mm from the shell mid-surface.
+      Neutral axis 1920 x 66/(1920 + 2044.935) = 31.96017 mm. I_c = 2 304 000 + 1920 x (66 - 31.96017)^2 +
+      170.4113 x 12^3/12 + 2044.935 x 31.96017^2 = 2 304 000 + 2 224 723 + 24 539 + 2 088 804 = 6 642 067 mm4.
+    inputs:
+      shell_outside_diameter: {value: 2000, unit: mm}
+      shell_thickness: {value: 12, unit: mm}
+      ring_height: {value: 120, unit: mm}
+      ring_thickness: {value: 16, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        combined_moment_of_inertia: {value: 6642067, unit: mm**4, rel_tol: 1.0e-6}
+        ring_moment_of_inertia_result: {value: 2304000, unit: mm**4, rel_tol: 1.0e-6}
+        combined_area: {value: 3964.935, unit: mm**2, rel_tol: 1.0e-6}
+        neutral_axis_offset: {value: 31.96017, unit: mm, rel_tol: 1.0e-6}
+        effective_width_used: {value: 170.4113, unit: mm, rel_tol: 1.0e-6}
+        ring_area_used: {value: 1920, unit: mm**2, rel_tol: 1.0e-6}
+        ring_centroid_from_midsurface: {value: 66, unit: mm, rel_tol: 1.0e-6}
+        inertia_ratio: {value: 2.882841, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3201-V2
+    title: Same ring entered by its section values
+    kind: hand_calculation
+    source: >-
+      Area 1920 mm2, moment of inertia 2 304 000 mm4 and centroid 60 mm from the shell surface describe the
+      same flat bar; the result is the same 6 642 067 mm4.
+    inputs:
+      shell_outside_diameter: {value: 2000, unit: mm}
+      shell_thickness: {value: 12, unit: mm}
+      ring_area: {value: 1920, unit: mm**2}
+      ring_moment_of_inertia: {value: 2304000, unit: mm**4}
+      ring_centroid_distance: {value: 60, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        combined_moment_of_inertia: {value: 6642067, unit: mm**4, rel_tol: 1.0e-6}
+        ring_moment_of_inertia_result: {value: 2304000, unit: mm**4, rel_tol: 1.0e-6}
+        combined_area: {value: 3964.935, unit: mm**2, rel_tol: 1.0e-6}
+        neutral_axis_offset: {value: 31.96017, unit: mm, rel_tol: 1.0e-6}
+        effective_width_used: {value: 170.4113, unit: mm, rel_tol: 1.0e-6}
+        ring_area_used: {value: 1920, unit: mm**2, rel_tol: 1.0e-6}
+        ring_centroid_from_midsurface: {value: 66, unit: mm, rel_tol: 1.0e-6}
+        inertia_ratio: {value: 2.882841, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3201-B1
+    title: Rings closer together than the effective width
+    kind: boundary
+    source: >-
+      Rings 100 mm apart: the strip is limited to 100 mm, area 1200 mm2; neutral axis 1920 x 66/3120 =
+      40.61538 mm; I_c = 2 304 000 + 1920 x 25.38462^2 + 100 x 144 + 1200 x 40.61538^2 = 5 535 138 mm4.
+    inputs:
+      shell_outside_diameter: {value: 2000, unit: mm}
+      shell_thickness: {value: 12, unit: mm}
+      ring_height: {value: 120, unit: mm}
+      ring_thickness: {value: 16, unit: mm}
+      ring_spacing: {value: 100, unit: mm}
+    expect:
+      warnings: [width_limited_by_spacing]
+      results:
+        combined_moment_of_inertia: {value: 5535138, unit: mm**4, rel_tol: 1.0e-6}
+        ring_moment_of_inertia_result: {value: 2304000, unit: mm**4, rel_tol: 1.0e-6}
+        combined_area: {value: 3120, unit: mm**2, rel_tol: 1.0e-6}
+        neutral_axis_offset: {value: 40.61538, unit: mm, rel_tol: 1.0e-6}
+        effective_width_used: {value: 100, unit: mm, rel_tol: 1.0e-6}
+        ring_area_used: {value: 1920, unit: mm**2, rel_tol: 1.0e-6}
+        ring_centroid_from_midsurface: {value: 66, unit: mm, rel_tol: 1.0e-6}
+        inertia_ratio: {value: 2.402404, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3201-B2
+    title: Effective width above the code limit
+    kind: boundary
+    source: >-
+      A width of 300 mm is given, more than 1.10 x sqrt(D_o t) = 170.4 mm; it is used as given, with a
+      warning.
+    inputs:
+      shell_outside_diameter: {value: 2000, unit: mm}
+      shell_thickness: {value: 12, unit: mm}
+      ring_height: {value: 120, unit: mm}
+      ring_thickness: {value: 16, unit: mm}
+      effective_width: {value: 300, unit: mm}
+    expect:
+      warnings: [width_above_code_limit]
+      results:
+        combined_moment_of_inertia: {value: 7801670, unit: mm**4, rel_tol: 1.0e-6}
+        ring_moment_of_inertia_result: {value: 2304000, unit: mm**4, rel_tol: 1.0e-6}
+        combined_area: {value: 5520, unit: mm**2, rel_tol: 1.0e-6}
+        neutral_axis_offset: {value: 22.95652, unit: mm, rel_tol: 1.0e-6}
+        effective_width_used: {value: 300, unit: mm, rel_tol: 1.0e-6}
+        ring_area_used: {value: 1920, unit: mm**2, rel_tol: 1.0e-6}
+        ring_centroid_from_midsurface: {value: 66, unit: mm, rel_tol: 1.0e-6}
+        inertia_ratio: {value: 3.386141, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3201-R1
+    title: Flat bar with only one dimension
+    kind: reject
+    source: >-
+      The bar needs both its height and its thickness.
+    inputs:
+      shell_outside_diameter: {value: 2000, unit: mm}
+      shell_thickness: {value: 12, unit: mm}
+      ring_height: {value: 120, unit: mm}
+    expect_error: invalid_value
+  - id: V-3201-R2
+    title: Ring described twice
+    kind: reject
+    source: >-
+      Flat-bar dimensions and section values are given together.
+    inputs:
+      shell_outside_diameter: {value: 2000, unit: mm}
+      shell_thickness: {value: 12, unit: mm}
+      ring_height: {value: 120, unit: mm}
+      ring_thickness: {value: 16, unit: mm}
+      ring_area: {value: 1920, unit: mm**2}
+      ring_moment_of_inertia: {value: 2304000, unit: mm**4}
+      ring_centroid_distance: {value: 60, unit: mm}
+    expect_error: invalid_value

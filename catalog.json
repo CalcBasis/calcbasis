@@ -92,10 +92,25 @@
       "name_zh": "平盖与平板",
       "description": "Thickness of welded and bolted flat heads and covers by the pressure vessel codes, and the plate theory for circular plates under pressure or a central force."
     },
+    "vessel-external-pressure": {
+      "name": "External pressure and stiffening rings",
+      "name_zh": "外压与加强圈",
+      "description": "Vessels under vacuum or external pressure: the section properties of stiffening rings acting with the shell."
+    },
+    "vessel-supports": {
+      "name": "Vessel supports, wind and seismic loads",
+      "name_zh": "容器支座、风载与地震",
+      "description": "Loads and moments from the supports of horizontal vessels on saddles, and the natural period of vertical vessels and columns needed for wind and seismic loads."
+    },
     "vessel-stress": {
       "name": "Stress analysis of vessels",
       "name_zh": "容器应力分析",
       "description": "Equivalent stress by von Mises and Tresca and the principal stresses at a point, as used by the design-by-analysis rules of the pressure vessel codes."
+    },
+    "exchanger-mechanical": {
+      "name": "Heat exchanger mechanical design",
+      "name_zh": "换热器机械设计",
+      "description": "Mechanical side of tubular exchangers: the force between shell and tubes from differential thermal expansion and the surface geometry of finned tubes."
     },
     "exchanger-thermal": {
       "name": "Heat exchanger thermal basics",
@@ -104,7 +119,7 @@
     }
   },
   "counts": {
-    "available": 367,
+    "available": 372,
     "hosted": 46,
     "planned": 0
   },
@@ -79315,6 +79330,742 @@
       "featured_case": "V-2311-V1"
     },
     {
+      "id": "mechanical/V-3201",
+      "name": "Stiffening ring section properties with the effective width of shell",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Area, neutral axis and second moment of area of a stiffening ring acting together with the effective width of shell, 1.10·√(D_o·t), for a flat-bar ring or any section given by its area, moment of inertia and centroid.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shell_outside_diameter",
+          "description": "Outside diameter of the shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "shell_thickness",
+          "description": "Shell thickness that acts with the ring (nominal less corrosion allowance).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "ring_height",
+          "description": "Flat bar: height of the bar, measured radially from the shell surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "ring_thickness",
+          "description": "Flat bar: thickness of the bar, measured along the shell.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "ring_area",
+          "description": "Any section: cross-sectional area of the ring.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_r",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{r}"
+        },
+        {
+          "name": "ring_moment_of_inertia",
+          "description": "Any section: second moment of area of the ring about its own centroidal axis parallel to the shell surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_r",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{r}"
+        },
+        {
+          "name": "ring_centroid_distance",
+          "description": "Any section: distance of the ring centroid from the shell surface it is attached to.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "effective_width",
+          "description": "Width of shell acting with the ring (optional; without it 1.10·√(D_o·t) is used).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{e}"
+        },
+        {
+          "name": "ring_spacing",
+          "description": "Centre-to-centre spacing of the rings (optional; limits the width).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{s}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "combined_moment_of_inertia",
+          "description": "Second moment of area of ring and shell strip about their common neutral axis.",
+          "unit": "mm**4",
+          "symbol": "I_c",
+          "symbol_latex": "I_{c}"
+        },
+        {
+          "name": "ring_moment_of_inertia_result",
+          "description": "Second moment of area of the ring alone.",
+          "unit": "mm**4",
+          "symbol": "I_r",
+          "symbol_latex": "I_{r}"
+        },
+        {
+          "name": "combined_area",
+          "description": "Area of ring and shell strip.",
+          "unit": "mm**2",
+          "symbol": "A_c",
+          "symbol_latex": "A_{c}"
+        },
+        {
+          "name": "neutral_axis_offset",
+          "description": "Distance of the common neutral axis from the shell mid-surface, towards the ring.",
+          "unit": "mm",
+          "symbol": "ȳ",
+          "symbol_latex": "\\bar{y}"
+        },
+        {
+          "name": "effective_width_used",
+          "description": "Width of shell taken as acting with the ring.",
+          "unit": "mm",
+          "symbol": "L_e",
+          "symbol_latex": "L_{e}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "ring_area_used",
+          "description": "Area of the ring.",
+          "unit": "mm**2",
+          "symbol": "A_r",
+          "symbol_latex": "A_{r}"
+        },
+        {
+          "name": "ring_centroid_from_midsurface",
+          "description": "Ring centroid from the shell mid-surface.",
+          "unit": "mm",
+          "symbol": "e",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "inertia_ratio",
+          "description": "Combined over ring-alone moment of inertia.",
+          "unit": "1",
+          "symbol": "I_c/I_r",
+          "symbol_latex": "I_c/I_r"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "L_e = 1.10·√(D_o·t)",
+          "latex": "L_e = 1.10\\sqrt{D_o\\,t}"
+        },
+        {
+          "text": "e = c + t/2, ȳ = A_r·e/(A_r + L_e·t)",
+          "latex": "e = c + \\frac{t}{2},\\qquad \\bar{y} = \\frac{A_r\\,e}{A_r + L_e\\,t}"
+        },
+        {
+          "text": "I_c = I_r + A_r·(e − ȳ)² + L_e·t³/12 + L_e·t·ȳ²",
+          "latex": "I_c = I_r + A_r\\,(e-\\bar{y})^2 + \\frac{L_e\\,t^3}{12} + L_e\\,t\\,\\bar{y}^2"
+        },
+        {
+          "text": "A_r = b·h, I_r = b·h³/12, c = h/2   (flat bar)",
+          "latex": "A_r = b\\,h,\\qquad I_r = \\frac{b\\,h^3}{12},\\qquad c = \\frac{h}{2}\\quad\\text{(flat bar)}"
+        }
+      ],
+      "assumptions": [
+        "The ring is welded to the shell so that both bend together; the result is the same for a ring inside or outside the shell.",
+        "The shell strip is treated as a flat rectangle; its curvature is neglected."
+      ],
+      "limitations": [
+        "This gives the section properties only. Whether the ring is stiff enough for the external pressure (required moment of inertia) is a separate check by the code.",
+        "EN 13445-3 uses a different effective length of shell; give it as effective_width."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Parallel-axis theorem for the composite section of a stiffening ring and a strip of shell",
+          "license_status": "public_domain",
+          "note": "Area, centroid and second moment of area of two parts about their common neutral axis parallel to the shell surface: I = I_r + A_r·(e − ȳ)² + I_s + A_s·ȳ², with ȳ = A_r·e/(A_r + A_s) measured from the mid-surface of the shell. In every text on strength of materials."
+        },
+        {
+          "title": "Width of shell acting with a stiffening ring: ASME BPVC Section VIII Division 1, UG-29 (definition of the combined moment of inertia); GB/T 150.3, external pressure stiffening rings",
+          "license_status": "method_cited",
+          "url": "https://eng-tips.com/threads/calculating-the-combined-ring-shell-section-i.426123",
+          "note": "ASME takes a width of shell of not more than 1.10·√(D_o·t_s) as acting with the ring, half on each side of the ring centroid, with no overlap between neighbouring rings; GB/T 150.3 uses 0.55·√(D_o·δ_e) on each side, which is the same width. The expression 1.10·√(D_o·t_s) with the nominal (corroded) shell thickness was confirmed on 2026-12-17 in a public engineering forum thread quoting UG-29 (eng-tips.com, thread 426123); the half-each-side and no-overlap conditions and the GB/T 150 form are restated from memory. Neither code was read."
+        }
+      ],
+      "related": [
+        "mechanical/V-2311"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-3201.yaml"
+      },
+      "name_zh": "加强圈与壳体有效宽度的组合截面性质",
+      "keywords": [
+        "stiffening ring",
+        "combined moment of inertia",
+        "effective shell width",
+        "ring shell section",
+        "vacuum ring",
+        "external pressure stiffener",
+        "加强圈",
+        "组合截面惯性矩",
+        "壳体有效宽度",
+        "外压加强圈",
+        "组合惯性矩"
+      ],
+      "group": "vessel-external-pressure",
+      "slug": "v-3201-stiffening-ring-section",
+      "guidance": "Use this when sizing a stiffening ring for a vessel under vacuum or external pressure: it gives the moment of inertia of the ring together with the strip of shell that acts with it, which the codes compare with the required moment of inertia. Enter a flat bar by its height and thickness, or any rolled section by its area, moment of inertia and centroid.",
+      "updated": "2026-12-17T06:44:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 205,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/205"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-3201-V1"
+    },
+    {
+      "id": "mechanical/V-6001",
+      "name": "Horizontal vessel on two saddles: reactions and bending moments",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Load per saddle, longitudinal bending moment over the saddles and at mid-span, and the shear at the saddle of a horizontal vessel on two saddles, by the beam model of Zick's analysis with the heads allowed for.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "total_mass",
+          "description": "Mass of the vessel with its contents (operating, or full of water for the test case).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "tangent_length",
+          "description": "Length of the shell between the tangent lines of the heads.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "saddle_distance",
+          "description": "Distance from the tangent line to the centre of the nearer saddle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "shell_diameter",
+          "description": "Mean diameter of the shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "head_depth",
+          "description": "Depth of the head from the tangent line (a quarter of the diameter for a 2:1 ellipsoidal head, half the diameter for a hemisphere, 0 for a flat end).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "shell_thickness",
+          "description": "Shell thickness (optional; gives the bending stress at mid-span).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "saddle_reaction",
+          "description": "Load on each saddle.",
+          "unit": "kN",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "moment_at_saddle",
+          "description": "Bending moment over the saddle (tension at the top).",
+          "unit": "kN*m",
+          "symbol": "M_1",
+          "symbol_latex": "M_{1}"
+        },
+        {
+          "name": "moment_at_midspan",
+          "description": "Bending moment at mid-span (tension at the bottom).",
+          "unit": "kN*m",
+          "symbol": "M_2",
+          "symbol_latex": "M_{2}"
+        },
+        {
+          "name": "shear_at_saddle",
+          "description": "Shear force in the shell just inboard of the saddle.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "midspan_bending_stress",
+          "description": "Longitudinal bending stress at mid-span, M_2/(π·R²·t) (with the thickness).",
+          "unit": "MPa",
+          "symbol": "σ_b",
+          "symbol_latex": "\\sigma_{b}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "equivalent_load",
+          "description": "Weight per length of the equivalent beam.",
+          "unit": "kN/m",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "equivalent_length",
+          "description": "L + 4H/3.",
+          "unit": "m",
+          "symbol": "L_e",
+          "symbol_latex": "L_{e}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Q = m·g/2, w = 2·Q/(L + 4·H/3)",
+          "latex": "Q = \\frac{m\\,g}{2},\\qquad w = \\frac{2Q}{L + 4H/3}"
+        },
+        {
+          "text": "M_1 = Q·A·[1 − (1 − A/L + (R² − H²)/(2·A·L))/(1 + 4·H/(3·L))]",
+          "latex": "M_1 = Q\\,A\\left[1 - \\frac{1 - \\dfrac{A}{L} + \\dfrac{R^2 - H^2}{2AL}}{1 + \\dfrac{4H}{3L}}\\right]"
+        },
+        {
+          "text": "M_2 = (Q·L/4)·[(1 + 2·(R² − H²)/L²)/(1 + 4·H/(3·L)) − 4·A/L]",
+          "latex": "M_2 = \\frac{Q\\,L}{4}\\left[\\frac{1 + \\dfrac{2\\,(R^2 - H^2)}{L^2}}{1 + \\dfrac{4H}{3L}} - \\frac{4A}{L}\\right]"
+        },
+        {
+          "text": "V = Q·(L − 2·A)/(L + 4·H/3)",
+          "latex": "V = Q\\,\\frac{L - 2A}{L + 4H/3}"
+        }
+      ],
+      "assumptions": [
+        "Two saddles placed symmetrically; the weight of vessel and contents spread evenly over the equivalent length; saddle reactions taken as point loads.",
+        "R is the shell radius D/2."
+      ],
+      "limitations": [
+        "Moments and reactions only. The stresses at the saddle (reduced effective section, tangential shear, circumferential bending at the horn, ring compression) need the full Zick analysis and are not part of this calculation.",
+        "No wind, seismic or piping loads, no more than two saddles, no heavy local masses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Zick, L. P., Stresses in large horizontal cylindrical pressure vessels on two saddle supports, Welding Journal Research Supplement, September 1951; beam statics",
+          "license_status": "method_cited",
+          "url": "https://www.slideshare.net/slideshow/zick/54858497",
+          "note": "The vessel is a beam of equivalent length L + 4H/3 carrying its weight 2Q as a uniform load w; each head hangs on the shell end with its weight (2H/3)·w acting 3H/8 beyond the tangent line, and the liquid pressure on the head adds an end couple w·R²/4 of opposite sense. Statics then give the moment over the saddle M_1 = Q·A·[1 − (1 − A/L + (R² − H²)/(2·A·L))/(1 + 4H/(3L))] and at mid-span M_2 = (Q·L/4)·[(1 + 2·(R² − H²)/L²)/(1 + 4H/(3L)) − 4A/L]. The equivalent length was read on 2026-12-17 in a public copy of the paper (slideshare.net/slideshow/zick/54858497), whose text does not show the equations; the head model and the two closed forms are restated from memory, and the unit tests check that the closed forms equal the statics of that model. The paper's equations were not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-1012",
+        "mechanical/V-1015"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-6001.yaml"
+      },
+      "name_zh": "卧式容器双鞍座的反力与弯矩",
+      "keywords": [
+        "saddle support",
+        "horizontal vessel",
+        "Zick analysis",
+        "bending moment at saddle",
+        "saddle reaction",
+        "longitudinal bending",
+        "鞍座",
+        "卧式容器",
+        "鞍座反力",
+        "跨中弯矩",
+        "鞍座处弯矩",
+        "卧罐"
+      ],
+      "group": "vessel-supports",
+      "slug": "v-6001-saddle-reactions-moments",
+      "guidance": "Use this for a horizontal vessel or tank on two saddles: the load on each saddle and the bending moments in the shell over the saddles and at mid-span, to place the saddles and to check the longitudinal stress. Run it for the operating weight and for the vessel full of water. The local stresses at the saddle need the full Zick analysis.",
+      "updated": "2026-12-17T06:44:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 205,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/205"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-6001-V1"
+    },
+    {
+      "id": "mechanical/V-6305",
+      "name": "Natural period of a vertical vessel (uniform or stepped)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Fundamental period and frequency of a vertical vessel, column or stack fixed at its base, from the height, diameter, thickness and mass of each section, for wind and seismic load calculations.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "sections",
+          "description": "Sections of constant diameter, thickness and mass per length, listed from the base upwards.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "length",
+              "description": "Height of the section.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              }
+            },
+            {
+              "name": "outside_diameter",
+              "description": "Outside diameter of the shell or skirt.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              }
+            },
+            {
+              "name": "thickness",
+              "description": "Shell thickness (corroded for the operating case).",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              }
+            },
+            {
+              "name": "mass",
+              "description": "Mass of the section with everything it carries: shell, internals, contents, insulation, platforms.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "kg",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kg"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 20
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of the shell material at its temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 50000.0,
+            "soft_max": 220000.0,
+            "unit": "MPa",
+            "reason": "Metals lie between about 70 000 MPa (aluminium) and 210 000 MPa (steel)."
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "natural_period",
+          "description": "Period of the first bending mode.",
+          "unit": "s",
+          "symbol": "T_1",
+          "symbol_latex": "T_{1}"
+        },
+        {
+          "name": "natural_frequency",
+          "description": "Frequency of the first bending mode.",
+          "unit": "Hz",
+          "symbol": "f_1",
+          "symbol_latex": "f_{1}"
+        },
+        {
+          "name": "total_height",
+          "description": "Height of all sections.",
+          "unit": "m",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "total_mass",
+          "description": "Mass of all sections.",
+          "unit": "kg",
+          "symbol": "m",
+          "symbol_latex": "m"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "angular_frequency",
+          "description": "Angular frequency.",
+          "unit": "rad/s",
+          "symbol": "ω",
+          "symbol_latex": "ω"
+        },
+        {
+          "name": "slenderness",
+          "description": "Height over the largest diameter.",
+          "unit": "1",
+          "symbol": "H/D",
+          "symbol_latex": "H/D"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "T_1 = 2·π/ω, f_1 = 1/T_1",
+          "latex": "T_1 = \\frac{2\\pi}{\\omega},\\qquad f_1 = \\frac{1}{T_1}"
+        },
+        {
+          "text": "ω = 3.5160·√[E·I/(m'·H⁴)]   (uniform section, m' = m/H)",
+          "latex": "\\omega = 3.5160\\sqrt{\\frac{E\\,I}{m'\\,H^4}}\\quad\\text{(uniform section, } m' = m/H\\text{)}"
+        },
+        {
+          "text": "I = π·(D_o⁴ − D_i⁴)/64",
+          "latex": "I = \\frac{\\pi\\,(D_o^4 - D_i^4)}{64}"
+        },
+        {
+          "text": "E·I·y'' = M(x), ω² from the inertia load m'·ω²·y by successive approximation   (stepped section)",
+          "latex": "E\\,I\\,y'' = M(x),\\quad \\omega^2 \\text{ from the inertia load } m'\\omega^2 y \\text{ by successive approximation}\\quad\\text{(stepped section)}"
+        }
+      ],
+      "assumptions": [
+        "Bending beam fixed rigidly at the base; the mass of each section spread evenly over its height.",
+        "Linear elastic material with one modulus for all sections."
+      ],
+      "limitations": [
+        "No shear deformation, no rotation of the foundation, no guyed or braced columns; all of these lengthen or change the period.",
+        "Conical transitions must be replaced by a few short cylindrical sections."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Fundamental bending mode of a cantilever beam with distributed mass: Euler-Bernoulli beam theory, Rayleigh's quotient with successive approximation of the mode shape (Stodola's method)",
+          "license_status": "public_domain",
+          "note": "For a uniform cantilever the first natural frequency is ω = 3.5160·√(E·I/(m'·H⁴)), that is T = 1.787·H²·√(m'/(E·I)), with m' the mass per length; found in every vibration text. For sections that change over the height the mode shape is found by repeating: load the beam with the inertia forces of the current shape, compute the deflection, normalise; the ratio of the two shapes converges to ω². The tower codes (for example NB/T 47041) give closed forms of the same theory, which were not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-1015"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-6305.yaml"
+      },
+      "name_zh": "立式容器自振周期（等截面与变截面）",
+      "keywords": [
+        "natural period",
+        "natural frequency",
+        "tower vibration",
+        "fundamental period",
+        "column period",
+        "cantilever frequency",
+        "自振周期",
+        "基本自振周期",
+        "塔器",
+        "固有频率",
+        "塔式容器"
+      ],
+      "group": "vessel-supports",
+      "slug": "v-6305-vertical-vessel-period",
+      "guidance": "Use this for the fundamental period of a tower, column, vertical vessel on a skirt or a steel stack, which the wind (gust and vortex shedding) and seismic calculations need. List the sections from the base upwards with the mass each carries; one row is enough for a uniform vessel.",
+      "updated": "2026-12-17T06:44:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 205,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/205"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-6305-V1"
+    },
+    {
       "id": "mechanical/V-7103",
       "name": "Equivalent stress (von Mises, Tresca) and principal stresses",
       "version": "1.0.0",
@@ -79515,6 +80266,674 @@
         }
       ],
       "featured_case": "V-7103-V1"
+    },
+    {
+      "id": "mechanical/V-8008",
+      "name": "Axial force from differential thermal expansion of shell and tubes (fixed tubesheets)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Axial force, shell stress and tube stress in a fixed-tubesheet exchanger without expansion joint when shell and tubes run at different metal temperatures or are of different materials.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shell_outside_diameter",
+          "description": "Outside diameter of the shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "shell_thickness",
+          "description": "Shell thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{s}"
+        },
+        {
+          "name": "tube_outside_diameter",
+          "description": "Outside diameter of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "tube_wall_thickness",
+          "description": "Wall thickness of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{t}"
+        },
+        {
+          "name": "tube_count",
+          "description": "Number of tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_{t}"
+        },
+        {
+          "name": "tube_length",
+          "description": "Length of the tubes between the tubesheets.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "shell_temperature",
+          "description": "Mean metal temperature of the shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 1500.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{s}"
+        },
+        {
+          "name": "tube_temperature",
+          "description": "Mean metal temperature of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_t",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 1500.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{t}"
+        },
+        {
+          "name": "assembly_temperature",
+          "description": "Temperature at which the exchanger is free of stress.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 1500.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{0}"
+        },
+        {
+          "name": "shell_expansion_coefficient",
+          "description": "Mean expansion coefficient of the shell material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α_s",
+          "unit": "1/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 5e-06,
+            "soft_max": 3e-05,
+            "unit": "1/K",
+            "reason": "Mean expansion coefficients of metals lie between about 8e-6 and 24e-6 per kelvin."
+          },
+          "symbol_latex": "\\alpha_{s}"
+        },
+        {
+          "name": "tube_expansion_coefficient",
+          "description": "Mean expansion coefficient of the tube material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α_t",
+          "unit": "1/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 5e-06,
+            "soft_max": 3e-05,
+            "unit": "1/K",
+            "reason": "Mean expansion coefficients of metals lie between about 8e-6 and 24e-6 per kelvin."
+          },
+          "symbol_latex": "\\alpha_{t}"
+        },
+        {
+          "name": "shell_modulus",
+          "description": "Modulus of elasticity of the shell material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_s",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{s}"
+        },
+        {
+          "name": "tube_modulus",
+          "description": "Modulus of elasticity of the tube material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{t}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "axial_force",
+          "description": "Force between shell and bundle; positive when the tubes are compressed and the shell is pulled.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "shell_stress",
+          "description": "Axial stress in the shell (tension positive).",
+          "unit": "MPa",
+          "symbol": "σ_s",
+          "symbol_latex": "\\sigma_{s}"
+        },
+        {
+          "name": "tube_stress",
+          "description": "Axial stress in the tubes (tension positive).",
+          "unit": "MPa",
+          "symbol": "σ_t",
+          "symbol_latex": "\\sigma_{t}"
+        },
+        {
+          "name": "force_per_tube",
+          "description": "Load carried by each tube and its tubesheet joints.",
+          "unit": "kN",
+          "symbol": "F_1",
+          "symbol_latex": "F_{1}"
+        },
+        {
+          "name": "free_differential_expansion",
+          "description": "Free growth of the tubes less that of the shell.",
+          "unit": "mm",
+          "symbol": "Δ",
+          "symbol_latex": "\\Delta"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "common_elongation",
+          "description": "Elongation both parts end up with.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "shell_metal_area",
+          "description": "Metal cross section of the shell.",
+          "unit": "mm**2",
+          "symbol": "A_s",
+          "symbol_latex": "A_{s}"
+        },
+        {
+          "name": "tube_metal_area",
+          "description": "Metal cross section of all tubes.",
+          "unit": "mm**2",
+          "symbol": "A_t",
+          "symbol_latex": "A_{t}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F = [α_t·(T_t − T_0) − α_s·(T_s − T_0)]/[1/(E_s·A_s) + 1/(E_t·A_t)]",
+          "latex": "F = \\frac{\\alpha_t\\,(T_t - T_0) - \\alpha_s\\,(T_s - T_0)}{\\dfrac{1}{E_s A_s} + \\dfrac{1}{E_t A_t}}"
+        },
+        {
+          "text": "σ_s = F/A_s, σ_t = −F/A_t",
+          "latex": "\\sigma_s = \\frac{F}{A_s},\\qquad \\sigma_t = -\\frac{F}{A_t}"
+        },
+        {
+          "text": "A_s = π·(D_o² − (D_o − 2·t_s)²)/4, A_t = N_t·π·(d_o² − (d_o − 2·t_t)²)/4",
+          "latex": "A_s = \\frac{\\pi}{4}\\left[D_o^2 - (D_o - 2t_s)^2\\right],\\qquad A_t = N_t\\,\\frac{\\pi}{4}\\left[d_o^2 - (d_o - 2t_t)^2\\right]"
+        },
+        {
+          "text": "Δ = [α_t·(T_t − T_0) − α_s·(T_s − T_0)]·L",
+          "latex": "\\Delta = \\left[\\alpha_t\\,(T_t - T_0) - \\alpha_s\\,(T_s - T_0)\\right] L"
+        }
+      ],
+      "assumptions": [
+        "Rigid tubesheets, so that shell and all tubes take the same elongation; elastic behaviour; uniform metal temperatures along the length.",
+        "Thermal load only: the axial forces from shell-side and tube-side pressure are not included."
+      ],
+      "limitations": [
+        "Real tubesheets bend, which relieves the outer tubes and loads them unevenly; the code tubesheet rules (ASME UHX, GB/T 151, EN 13445-3 chapter 13) account for this and for pressure.",
+        "The result shows whether the thermal load is large enough to look at an expansion joint; it is not a code check."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Compatibility of two bars joined at both ends: thermal stress in a fixed-tubesheet exchanger without expansion joint (strength of materials)",
+          "license_status": "public_domain",
+          "note": "Shell and tube bundle are two parallel bars of length L joined by the tubesheets. Their free thermal strains ε_s = α_s·ΔT_s and ε_t = α_t·ΔT_t differ; equal final length and equilibrium give the force F = (ε_t − ε_s)/[1/(E_s·A_s) + 1/(E_t·A_t)], compressive in the part that wants to grow more. Elementary statically indeterminate bar problem found in every text on strength of materials."
+        }
+      ],
+      "related": [
+        "mechanical/P-602",
+        "mechanical/V-9012"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-8008.yaml"
+      },
+      "name_zh": "壳体与换热管热膨胀差引起的轴向力（固定管板）",
+      "keywords": [
+        "differential thermal expansion",
+        "fixed tubesheet",
+        "shell and tube expansion",
+        "thermal stress exchanger",
+        "expansion joint needed",
+        "tube axial stress",
+        "热膨胀差",
+        "固定管板",
+        "温差应力",
+        "膨胀节",
+        "换热管轴向力",
+        "管壳温差"
+      ],
+      "group": "exchanger-mechanical",
+      "slug": "v-8008-differential-expansion-force",
+      "guidance": "Use this for a fixed-tubesheet exchanger to see how large the thermal load between shell and tubes is when they run at different metal temperatures or are made of different materials, and so whether an expansion joint, a floating head or U-tubes should be considered. It treats the tubesheets as rigid and leaves the pressure loads out.",
+      "updated": "2026-12-17T06:44:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 205,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/205"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-8008-V1"
+    },
+    {
+      "id": "mechanical/V-8504",
+      "name": "Finned tube geometry: fin area, area ratio and face area",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Fin, root and total outside surface per metre of a tube with annular fins, the finned-area ratio, the share of fin area, and for a bundle the total surface, the face area and the free-flow fraction.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "root_diameter",
+          "description": "Outside diameter of the tube under the fins (root diameter).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{r}"
+        },
+        {
+          "name": "fin_outside_diameter",
+          "description": "Diameter over the fin tips.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{f}"
+        },
+        {
+          "name": "fin_thickness",
+          "description": "Thickness of a fin (mean, if it tapers).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "fins_per_metre",
+          "description": "Number of fins per metre of tube (fins per inch times 39.37).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 100.0,
+            "soft_max": 1500.0,
+            "unit": "1/m",
+            "reason": "Finned tubes for gases usually have about 200 to 450 fins per metre; low-fin tubes up to about 1500."
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "tube_inside_diameter",
+          "description": "Inside diameter of the tube (optional; gives the area ratio to the inside surface).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{i}"
+        },
+        {
+          "name": "transverse_pitch",
+          "description": "Centre-to-centre spacing of the tubes in a row (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_T",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "S_{T}"
+        },
+        {
+          "name": "tube_length",
+          "description": "Finned length of a tube (optional; with tubes_per_row and tube_rows).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "tubes_per_row",
+          "description": "Tubes in one row across the flow (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_{w}"
+        },
+        {
+          "name": "tube_rows",
+          "description": "Number of rows along the flow (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_{L}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "total_area_per_length",
+          "description": "Outside surface per metre of tube, fins and root.",
+          "unit": "m**2/m",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "fin_area_per_length",
+          "description": "Fin surface per metre of tube.",
+          "unit": "m**2/m",
+          "symbol": "A_f",
+          "symbol_latex": "A_{f}"
+        },
+        {
+          "name": "root_area_per_length",
+          "description": "Bare tube surface between the fins per metre.",
+          "unit": "m**2/m",
+          "symbol": "A_r",
+          "symbol_latex": "A_{r}"
+        },
+        {
+          "name": "area_ratio",
+          "description": "Total outside surface over the surface of the bare tube.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "fin_area_fraction",
+          "description": "Share of the fins in the total outside surface.",
+          "unit": "1",
+          "symbol": "A_f/A",
+          "symbol_latex": "A_f/A"
+        },
+        {
+          "name": "outside_to_inside_area_ratio",
+          "description": "Total outside surface over the inside surface (with the inside diameter).",
+          "unit": "1",
+          "symbol": "A/A_i",
+          "symbol_latex": "A/A_i"
+        },
+        {
+          "name": "bundle_area",
+          "description": "Total outside surface of the bundle.",
+          "unit": "m**2",
+          "symbol": "A_b",
+          "symbol_latex": "A_{b}"
+        },
+        {
+          "name": "face_area",
+          "description": "Face area of the bundle, width times length.",
+          "unit": "m**2",
+          "symbol": "A_fr",
+          "symbol_latex": "A_{\\mathrm{fr}}"
+        },
+        {
+          "name": "free_flow_fraction",
+          "description": "Smallest free-flow area over the face area.",
+          "unit": "1",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "fin_height",
+          "description": "Height of the fins.",
+          "unit": "mm",
+          "symbol": "h_f",
+          "symbol_latex": "h_{f}"
+        },
+        {
+          "name": "fin_spacing",
+          "description": "Clear gap between fins.",
+          "unit": "mm",
+          "symbol": "s_f",
+          "symbol_latex": "s_{f}"
+        },
+        {
+          "name": "bare_area_per_length",
+          "description": "Surface of the bare tube per metre.",
+          "unit": "m**2/m",
+          "symbol": "A_0",
+          "symbol_latex": "A_{0}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A_f = n·[π·(d_f² − d_r²)/2 + π·d_f·t]",
+          "latex": "A_f = n\\left[\\frac{\\pi\\,(d_f^2 - d_r^2)}{2} + \\pi\\,d_f\\,t\\right]"
+        },
+        {
+          "text": "A_r = π·d_r·(1 − n·t), A = A_f + A_r",
+          "latex": "A_r = \\pi\\,d_r\\,(1 - n\\,t),\\qquad A = A_f + A_r"
+        },
+        {
+          "text": "β = A/(π·d_r)",
+          "latex": "\\beta = \\frac{A}{\\pi\\,d_r}"
+        },
+        {
+          "text": "σ = [S_T − d_r − n·t·(d_f − d_r)]/S_T",
+          "latex": "\\sigma = \\frac{S_T - d_r - n\\,t\\,(d_f - d_r)}{S_T}"
+        },
+        {
+          "text": "A_b = A·L·N_w·N_L, A_fr = N_w·S_T·L",
+          "latex": "A_b = A\\,L\\,N_w\\,N_L,\\qquad A_{fr} = N_w\\,S_T\\,L"
+        }
+      ],
+      "assumptions": [
+        "Annular fins of constant thickness at right angles to the tube; a helical fin is treated as separate discs.",
+        "The face width is taken as the number of tubes in a row times the pitch."
+      ],
+      "limitations": [
+        "Not for plate fins common to several tubes, longitudinal fins or studs.",
+        "Geometry only: the fin efficiency is in mechanical/V-9402, which takes the share of fin area from here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Geometry of a round tube with annular fins of uniform thickness",
+          "license_status": "public_domain",
+          "note": "Per metre of tube with n fins of thickness t and outside diameter d_f on a root diameter d_r: fin surface A_f = n·[π·(d_f² − d_r²)/2 + π·d_f·t] (both sides and the tip), bare root surface between the fins A_r = π·d_r·(1 − n·t), total A = A_f + A_r. The free-flow fraction of the face is the gap between neighbouring tubes less the projected fin area: σ = [S_T − d_r − n·t·(d_f − d_r)]/S_T. Plain mensuration; the terms used by air-cooler specifications such as API 661 (finned-area ratio, face area) follow from it. The standard was not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-9402",
+        "mechanical/V-9203",
+        "mechanical/V-9008"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-8504.yaml"
+      },
+      "name_zh": "翅片管几何参数（翅片面积、翅化比、迎风面积）",
+      "keywords": [
+        "finned tube area",
+        "fin area ratio",
+        "extended surface area",
+        "air cooler bundle",
+        "face area",
+        "fins per metre",
+        "翅片管",
+        "翅化比",
+        "翅片面积",
+        "迎风面积",
+        "空冷器管束",
+        "肋化系数"
+      ],
+      "group": "exchanger-mechanical",
+      "slug": "v-8504-finned-tube-geometry",
+      "guidance": "Use this for finned tubes of air coolers, economisers and gas heaters: the outside surface per metre, the finned-area ratio and the share of fin area needed for the fin efficiency, and for a bundle the total surface, the face area and the free-flow fraction for the air velocity.",
+      "updated": "2026-12-17T06:44:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 205,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/205"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-8504-V1"
     },
     {
       "id": "mechanical/V-9001",
@@ -82562,7 +83981,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9102-tube-side-film-coefficient",
       "guidance": "Use this for the film coefficient inside the tubes of a shell-and-tube or double-pipe exchanger once the tube count and passes are chosen. It covers turbulent, transitional and laminar flow and corrects for the viscosity at the wall. The result, referred to the outside surface, goes into the overall coefficient.",
-      "updated": "2026-12-17T06:17:17+00:00",
+      "updated": "2026-12-17T06:23:54+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -82925,7 +84344,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9103-tube-side-pressure-drop",
       "guidance": "Use this to check the tube-side pressure drop of a shell-and-tube exchanger against the allowed value: friction in the tubes, the losses in the headers at each pass and the nozzles. The header losses are entered as velocity heads per pass, since the design texts differ; with many passes they can be most of the total.",
-      "updated": "2026-12-17T06:17:17+00:00",
+      "updated": "2026-12-17T06:23:54+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -83222,7 +84641,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9201-kern-shell-side-coefficient",
       "guidance": "Use this for a first estimate of the shell-side film coefficient of a baffled shell-and-tube exchanger with 25 % cut segmental baffles. Kern's method is quick but ignores leakage and bypass streams, so treat the result as approximate and check the final design with a stream-analysis method.",
-      "updated": "2026-12-17T06:17:17+00:00",
+      "updated": "2026-12-17T06:23:54+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -83519,7 +84938,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9202-kern-shell-pressure-drop",
       "guidance": "Use this for a first estimate of the shell-side pressure drop of a baffled shell-and-tube exchanger, to see how baffle spacing and tube pitch trade pressure drop against the film coefficient. Kern's method tends to overestimate the pressure drop; nozzle losses are extra.",
-      "updated": "2026-12-17T06:17:17+00:00",
+      "updated": "2026-12-17T06:23:54+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -83828,7 +85247,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9203-tube-bank-crossflow-zukauskas",
       "guidance": "Use this for a gas or liquid flowing across a bank of plain tubes in a duct, as in economisers, air heaters and tubular coolers: it gives the mean film coefficient on the tubes for aligned or staggered rows. For the shell side of a baffled exchanger use Kern's method instead.",
-      "updated": "2026-12-17T06:17:17+00:00",
+      "updated": "2026-12-17T06:23:54+00:00",
       "changes": [
         {
           "version": "1.0.0",

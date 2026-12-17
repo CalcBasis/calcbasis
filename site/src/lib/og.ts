@@ -57,7 +57,7 @@ const grid = `data:image/svg+xml;base64,${Buffer.from(
 ).toString('base64')}`;
 
 /** Glyphs the fonts do not have, written out. Anything else that is missing stops the build (see render). */
-export const ogText = (s: string) => s.replace(/⊥/g, 'perp').replace(/∥/g, 'par').replace(/[̄  ]/g, (m) => (m === '̄' ? '' : ' ')).replace(/x̄/g, 'x').replace(/→/g, 'to');
+export const ogText = (s: string) => s.replace(/⊥/g, 'perp').replace(/∥/g, 'par').replace(/[̄  ]/g, (m) => (m === '̄' ? '' : ' ')).replace(/x̄/g, 'x').replace(/→/g, 'to').replace(/⁴/g, '^4');
 
 /** "F_w,Rd = 1 039 N/mm" with the part after the underscore set as a real subscript. */
 function withSubscripts(text: string, size: number): Node[] {

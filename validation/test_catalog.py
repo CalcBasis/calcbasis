@@ -110,6 +110,9 @@ def test_schema_2_fields_for_the_website():
         "vessel-flat-covers",
         "exchanger-thermal",
         "vessel-stress",
+        "vessel-external-pressure",
+        "vessel-supports",
+        "exchanger-mechanical",
     }
     entries = {e["id"]: e for e in built["calculations"]}
     slugs = [e["slug"] for e in entries.values()]
@@ -540,6 +543,11 @@ def test_published_slugs_never_change():
         "mechanical/V-9201": "v-9201-kern-shell-side-coefficient",
         "mechanical/V-9202": "v-9202-kern-shell-pressure-drop",
         "mechanical/V-9203": "v-9203-tube-bank-crossflow-zukauskas",
+        "mechanical/V-3201": "v-3201-stiffening-ring-section",
+        "mechanical/V-6001": "v-6001-saddle-reactions-moments",
+        "mechanical/V-6305": "v-6305-vertical-vessel-period",
+        "mechanical/V-8008": "v-8008-differential-expansion-force",
+        "mechanical/V-8504": "v-8504-finned-tube-geometry",
     }
     slugs = {e["id"]: e["slug"] for e in _catalog()["calculations"]}
     for calc_id, slug in frozen.items():
