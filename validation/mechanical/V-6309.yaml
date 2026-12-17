@@ -1,0 +1,117 @@
+calculation: mechanical/V-6309
+cases:
+  - id: V-6309-V1
+    title: 2 m column, 60 m tall, standard proportions
+    kind: hand_calculation
+    source: >-
+      h = 0.1 x 2 = 0.2 m; p = 5 x 2 = 10 m; top third = 20 m, so 2 turns. One turn develops to sqrt((pi x
+      2)^2 + 10^2) = 11.8101 m: 23.6202 m per strake, 70.8606 m for three. In 6 mm steel: 70.861 x 0.2 x 0.006
+      x 7850 = 667.5 kg.
+    inputs:
+      outside_diameter: {value: 2, unit: m}
+      height: {value: 60, unit: m}
+      strake_thickness: {value: 6, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        strake_height: {value: 0.2, unit: m, rel_tol: 1.0e-6}
+        strake_pitch: {value: 10, unit: m, rel_tol: 1.0e-6}
+        strake_length_total: {value: 70.86059, unit: m, rel_tol: 1.0e-6}
+        covered_length: {value: 20, unit: m, rel_tol: 1.0e-6}
+        strake_length_each: {value: 23.6202, unit: m, rel_tol: 1.0e-6}
+        turns: {value: 2, unit: "1", rel_tol: 1.0e-6}
+        helix_angle: {value: 57.85809, unit: deg, rel_tol: 1.0e-6}
+        strake_mass: {value: 667.5067, unit: kg, rel_tol: 1.0e-6}
+  - id: V-6309-V2
+    title: Stack with wind force increase
+    kind: hand_calculation
+    source: >-
+      D = 1.2 m: h = 0.12 m, p = 6 m, covered 15 m (2.5 turns). Drag 1.3 against 0.65 doubles the force on the
+      straked length: equivalent diameter 2.4 m.
+    inputs:
+      outside_diameter: {value: 1.2, unit: m}
+      height: {value: 45, unit: m}
+      straked_drag_coefficient: 1.3
+      bare_drag_coefficient: 0.65
+    expect:
+      no_warnings: true
+      results:
+        strake_height: {value: 0.12, unit: m, rel_tol: 1.0e-6}
+        strake_pitch: {value: 6, unit: m, rel_tol: 1.0e-6}
+        strake_length_total: {value: 53.14544, unit: m, rel_tol: 1.0e-6}
+        covered_length: {value: 15, unit: m, rel_tol: 1.0e-6}
+        strake_length_each: {value: 17.71515, unit: m, rel_tol: 1.0e-6}
+        turns: {value: 2.5, unit: "1", rel_tol: 1.0e-6}
+        helix_angle: {value: 57.85809, unit: deg, rel_tol: 1.0e-6}
+        section_force_ratio: {value: 2, unit: "1", rel_tol: 1.0e-6}
+        equivalent_diameter: {value: 2.4, unit: m, rel_tol: 1.0e-6}
+  - id: V-6309-V3
+    title: Taller strakes at a longer pitch over the top half
+    kind: hand_calculation
+    source: >-
+      h = 0.12 x 3 = 0.36 m; p = 8 x 3 = 24 m; covered 40 m, 1.667 turns; helix angle atan(24/(pi x 3)) =
+      68.56 degrees.
+    inputs:
+      outside_diameter: {value: 3, unit: m}
+      height: {value: 80, unit: m}
+      height_ratio: 0.12
+      pitch_ratio: 8.0
+      covered_fraction: 0.5
+    expect:
+      no_warnings: true
+      results:
+        strake_height: {value: 0.36, unit: m, rel_tol: 1.0e-6}
+        strake_pitch: {value: 24, unit: m, rel_tol: 1.0e-6}
+        strake_length_total: {value: 128.9211, unit: m, rel_tol: 1.0e-6}
+        covered_length: {value: 40, unit: m, rel_tol: 1.0e-6}
+        strake_length_each: {value: 42.97371, unit: m, rel_tol: 1.0e-6}
+        turns: {value: 1.666667, unit: "1", rel_tol: 1.0e-6}
+        helix_angle: {value: 68.56011, unit: deg, rel_tol: 1.0e-6}
+  - id: V-6309-V4
+    title: Short covered length
+    kind: hand_calculation
+    source: >-
+      D = 4 m, H = 30 m: pitch 20 m but only 10 m covered, half a turn: a note says so.
+    inputs:
+      outside_diameter: {value: 4, unit: m}
+      height: {value: 30, unit: m}
+    expect:
+      warnings: [less_than_one_turn]
+      results:
+        strake_height: {value: 0.4, unit: m, rel_tol: 1.0e-6}
+        strake_pitch: {value: 20, unit: m, rel_tol: 1.0e-6}
+        strake_length_total: {value: 35.43029, unit: m, rel_tol: 1.0e-6}
+        covered_length: {value: 10, unit: m, rel_tol: 1.0e-6}
+        strake_length_each: {value: 11.8101, unit: m, rel_tol: 1.0e-6}
+        turns: {value: 0.5, unit: "1", rel_tol: 1.0e-6}
+        helix_angle: {value: 57.85809, unit: deg, rel_tol: 1.0e-6}
+  - id: V-6309-B1
+    title: Whole height covered with a single strake
+    kind: boundary
+    source: >-
+      f = 1 and one start: L_c = H = 20 m, 4 turns at p = 5 m, one strake only.
+    inputs:
+      outside_diameter: {value: 1, unit: m}
+      height: {value: 20, unit: m}
+      covered_fraction: 1.0
+      starts: 1
+    expect:
+      no_warnings: true
+      results:
+        strake_height: {value: 0.1, unit: m, rel_tol: 1.0e-6}
+        strake_pitch: {value: 5, unit: m, rel_tol: 1.0e-6}
+        strake_length_total: {value: 23.6202, unit: m, rel_tol: 1.0e-6}
+        covered_length: {value: 20, unit: m, rel_tol: 1.0e-6}
+        strake_length_each: {value: 23.6202, unit: m, rel_tol: 1.0e-6}
+        turns: {value: 4, unit: "1", rel_tol: 1.0e-6}
+        helix_angle: {value: 57.85809, unit: deg, rel_tol: 1.0e-6}
+  - id: V-6309-R1
+    title: Only one drag coefficient
+    kind: reject
+    source: >-
+      The force ratio needs both drag coefficients.
+    inputs:
+      outside_diameter: {value: 2, unit: m}
+      height: {value: 60, unit: m}
+      straked_drag_coefficient: 1.3
+    expect_error: missing_input

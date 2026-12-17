@@ -2986,3 +2986,75 @@ def test_vessels_batch_25_independent_checks():
         t_b2 = max(ext, 1.5) + ca if ext is not None else 0.0
         expected = max(neck + ca, min(0.875 * std + ca, max(t_b1, t_b2)))
         assert r["minimum_neck_thickness"] == pytest.approx(expected)
+
+
+def test_vessels_batch_26_independent_checks():
+    # V-1004: every rule returns its own minimum, and corrosion is added on top.
+    for rule, minimum in (
+        ("asme_general", 1.5),
+        ("asme_air_steam_water_carbon_steel", 2.5),
+        ("asme_unfired_steam_boiler", 6.0),
+        ("gb_carbon_low_alloy_steel", 3.0),
+        ("gb_high_alloy_steel", 2.0),
+    ):
+        out = _run("V-1004", rule=rule, corrosion_allowance="1 mm")
+        assert out["required_thickness"] == pytest.approx(minimum + 1.0)
+
+    # V-1102: the 0.9 basis never exceeds two thirds of the room-temperature yield.
+    out = _run(
+        "V-1102",
+        tensile_strength="515 MPa",
+        yield_strength="205 MPa",
+        yield_at_temperature="200 MPa",
+        material_class="austenitic_or_nickel",
+        yield_basis="nine_tenths",
+    )
+    assert out["allowable_stress"] == pytest.approx(2.0 * 205.0 / 3.0)
+
+    # V-4001: the cluster factor on a cylinder runs from 2.5 along the axis to 1 around the circumference.
+    def spacing(angle):
+        return _run(
+            "V-4001",
+            code="asme_viii_1",
+            opening_diameter="40 mm",
+            shell_required_thickness="8 mm",
+            neighbour_diameter="60 mm",
+            centre_distance="500 mm",
+            grouping="cluster_of_three_or_more",
+            angle_to_axis=f"{angle} deg",
+        )["minimum_spacing"]
+
+    assert spacing(0) == pytest.approx(250.0)
+    assert spacing(60) == pytest.approx(175.0)
+    assert spacing(90) == pytest.approx(100.0)
+
+    # V-6309: the developed strake length equals a numerically integrated helix.
+    out = _run("V-6309", outside_diameter="2.5 m", height="50 m", pitch_ratio=6.0, covered_fraction=0.4)
+    radius, pitch, covered, steps = 1.25, 15.0, 20.0, 20000
+    length, previous = 0.0, (radius, 0.0, 0.0)
+    for i in range(1, steps + 1):
+        z = covered * i / steps
+        phi = 2.0 * math.pi * z / pitch
+        point = (radius * math.cos(phi), radius * math.sin(phi), z)
+        length += math.dist(previous, point)
+        previous = point
+    assert out["strake_length_each"] == pytest.approx(length, rel=1e-6)
+
+    # V-9309: the two Chun-Seban expressions meet at the quoted transition within 1 %.
+    water = {
+        "tube_count": 100,
+        "tube_id": "45 mm",
+        "density": "958 kg/m**3",
+        "viscosity": "0.000282 Pa*s",
+        "conductivity": "0.679 W/(m*K)",
+        "specific_heat": "4216 J/(kg*K)",
+    }
+    below = _run("V-9309", mass_flow="3.19 kg/s", **water)
+    above = _run("V-9309", mass_flow="3.20 kg/s", **water)
+    assert below["film_reynolds"] < below["transition_reynolds"] < above["film_reynolds"]
+    assert above["film_coefficient"] == pytest.approx(below["film_coefficient"], rel=0.01)
+    # Nusselt's smooth film: h = k/δ·(4/3) averaged, i.e. h* = (4/3)^(1/3)·Re^(-1/3).
+    nu = 0.000282 / 958.0
+    scale = (nu**2 / 9.80665) ** (1.0 / 3.0)
+    expected = (4.0 / 3.0) ** (1.0 / 3.0) * below["film_reynolds"] ** (-1.0 / 3.0) * 0.679 / scale
+    assert below["nusselt_film_coefficient"] == pytest.approx(expected, rel=1e-3)

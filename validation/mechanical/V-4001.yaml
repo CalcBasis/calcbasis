@@ -1,0 +1,139 @@
+calculation: mechanical/V-4001
+cases:
+  - id: V-4001-V1
+    title: ASME, 60 mm welded nozzle in a thin shell
+    kind: hand_calculation
+    source: >-
+      Required shell thickness 8 mm is not above 10 mm, so the limit is 89 mm: 60/89 = 0.674, exempt.
+    inputs:
+      code: asme_viii_1
+      opening_diameter: {value: 60, unit: mm}
+      shell_required_thickness: {value: 8, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        exempt: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        diameter_ratio: {value: 0.6741573, unit: "1", rel_tol: 1.0e-6}
+        diameter_limit: {value: 89, unit: mm, rel_tol: 1.0e-6}
+  - id: V-4001-V2
+    title: ASME, 89 mm opening in a thicker shell
+    kind: hand_calculation
+    source: >-
+      Required thickness 12 mm is above 10 mm, so the limit drops to 60 mm: 89/60 = 1.483, not exempt.
+    inputs:
+      code: asme_viii_1
+      opening_diameter: {value: 89, unit: mm}
+      shell_required_thickness: {value: 12, unit: mm}
+    expect:
+      warnings: [reinforcement_calculation_needed]
+      results:
+        exempt: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        diameter_ratio: {value: 1.483333, unit: "1", rel_tol: 1.0e-6}
+        diameter_limit: {value: 60, unit: mm, rel_tol: 1.0e-6}
+  - id: V-4001-V3
+    title: ASME cluster on a cylinder, in line with the axis
+    kind: hand_calculation
+    source: >-
+      Two 50 mm openings of a cluster along the axis (theta = 0): L_min = (1 + 1.5) x 100 = 250 mm. A 200 mm
+      spacing gives 0.8: not exempt.
+    inputs:
+      code: asme_viii_1
+      opening_diameter: {value: 50, unit: mm}
+      shell_required_thickness: {value: 9, unit: mm}
+      neighbour_diameter: {value: 50, unit: mm}
+      centre_distance: {value: 200, unit: mm}
+      grouping: cluster_of_three_or_more
+      angle_to_axis: {value: 0, unit: deg}
+    expect:
+      warnings: [reinforcement_calculation_needed]
+      results:
+        exempt: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        diameter_ratio: {value: 0.5617978, unit: "1", rel_tol: 1.0e-6}
+        diameter_limit: {value: 89, unit: mm, rel_tol: 1.0e-6}
+        minimum_spacing: {value: 250, unit: mm, rel_tol: 1.0e-6}
+        spacing_ratio: {value: 0.8, unit: "1", rel_tol: 1.0e-6}
+  - id: V-4001-V4
+    title: ASME cluster, circumferential neighbours
+    kind: hand_calculation
+    source: >-
+      At theta = 90 degrees the factor is 1: L_min = 100 mm (to 1e-14); 200 mm gives a ratio of 2, exempt.
+    inputs:
+      code: asme_viii_1
+      opening_diameter: {value: 50, unit: mm}
+      shell_required_thickness: {value: 9, unit: mm}
+      neighbour_diameter: {value: 50, unit: mm}
+      centre_distance: {value: 200, unit: mm}
+      grouping: cluster_of_three_or_more
+      angle_to_axis: {value: 90, unit: deg}
+    expect:
+      no_warnings: true
+      results:
+        exempt: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        diameter_ratio: {value: 0.5617978, unit: "1", rel_tol: 1.0e-6}
+        diameter_limit: {value: 89, unit: mm, rel_tol: 1.0e-6}
+        minimum_spacing: {value: 100, unit: mm, rel_tol: 1.0e-6}
+        spacing_ratio: {value: 2, unit: "1", rel_tol: 1.0e-6}
+  - id: V-4001-V5
+    title: GB, group of nozzles
+    kind: hand_calculation
+    source: >-
+      57 mm nozzle with a 5 mm wall at 1.6 MPa: wall minimum 5.0 mm, 57/89 = 0.640. In a group of three, L_min
+      = 2.5 x (57 + 45) = 255 mm; 300 mm gives 1.176. Exempt.
+    inputs:
+      code: gb_150_3
+      opening_diameter: {value: 57, unit: mm}
+      design_pressure: {value: 1.6, unit: MPa}
+      nozzle_wall_thickness: {value: 5, unit: mm}
+      neighbour_diameter: {value: 45, unit: mm}
+      centre_distance: {value: 300, unit: mm}
+      grouping: cluster_of_three_or_more
+    expect:
+      no_warnings: true
+      results:
+        exempt: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        diameter_ratio: {value: 0.6404494, unit: "1", rel_tol: 1.0e-6}
+        diameter_limit: {value: 89, unit: mm, rel_tol: 1.0e-6}
+        minimum_spacing: {value: 255, unit: mm, rel_tol: 1.0e-6}
+        spacing_ratio: {value: 1.176471, unit: "1", rel_tol: 1.0e-6}
+        minimum_nozzle_wall: {value: 5, unit: mm, rel_tol: 1.0e-6}
+  - id: V-4001-V6
+    title: GB, pressure above 2.5 MPa and thin nozzle
+    kind: hand_calculation
+    source: >-
+      At 4 MPa the exemption does not apply, and a 76 mm nozzle needs a 6 mm wall where 4.5 mm is given.
+    inputs:
+      code: gb_150_3
+      opening_diameter: {value: 76, unit: mm}
+      design_pressure: {value: 4, unit: MPa}
+      nozzle_wall_thickness: {value: 4.5, unit: mm}
+    expect:
+      warnings: [reinforcement_calculation_needed]
+      results:
+        exempt: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        diameter_ratio: {value: 0.8539326, unit: "1", rel_tol: 1.0e-6}
+        diameter_limit: {value: 89, unit: mm, rel_tol: 1.0e-6}
+        minimum_nozzle_wall: {value: 6, unit: mm, rel_tol: 1.0e-6}
+  - id: V-4001-B1
+    title: ASME, exactly at both limits
+    kind: boundary
+    source: >-
+      An 89 mm opening in a shell needing exactly 10 mm is still exempt: ratio 1.
+    inputs:
+      code: asme_viii_1
+      opening_diameter: {value: 89, unit: mm}
+      shell_required_thickness: {value: 10, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        exempt: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        diameter_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        diameter_limit: {value: 89, unit: mm, rel_tol: 1.0e-6}
+  - id: V-4001-R1
+    title: Welded ASME connection without the shell thickness
+    kind: reject
+    source: >-
+      The 10 mm threshold needs the required shell thickness.
+    inputs:
+      code: asme_viii_1
+      opening_diameter: {value: 60, unit: mm}
+    expect_error: missing_input

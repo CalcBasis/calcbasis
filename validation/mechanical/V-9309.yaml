@@ -1,0 +1,169 @@
+calculation: mechanical/V-9309
+cases:
+  - id: V-9309-V1
+    title: Water at 100 C, wavy-laminar film
+    kind: hand_calculation
+    source: >-
+      Perimeter 100 x pi x 0.045 = 14.1372 m; Gamma = 2/14.1372 = 0.14147 kg/(m s); Re = 4 Gamma/mu = 2006.7;
+      Pr = 1.7510; transition at 5800 Pr^-1.06 = 3203, so wavy-laminar. (nu^2/g)^(1/3) = 2.0674e-05 m; h =
+      0.822 x 2006.7^-0.22 x 0.679/2.0674e-05 = 5067.3 W/(m2 K). Gamma_min = 0.07211 kg/(m s) for sigma =
+      0.0589 N/m and 45 degrees.
+    inputs:
+      mass_flow: {value: 2, unit: kg/s}
+      tube_count: 100
+      tube_id: {value: 45, unit: mm}
+      surface_tension: {value: 0.0589, unit: N/m}
+      contact_angle: {value: 45, unit: deg}
+      density: {value: 958, unit: kg/m**3}
+      viscosity: {value: 0.000282, unit: Pa*s}
+      conductivity: {value: 0.679, unit: W/(m*K)}
+      specific_heat: {value: 4216, unit: J/(kg*K)}
+    expect:
+      warnings: [film_regime]
+      results:
+        film_coefficient: {value: 5067.349, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        wetting_rate: {value: 0.1414711, unit: kg/(m*s), rel_tol: 1.0e-6}
+        film_reynolds: {value: 2006.682, unit: "1", rel_tol: 1.0e-6}
+        wetting_ratio: {value: 1.961857, unit: "1", rel_tol: 1.0e-6}
+        minimum_wetting_rate: {value: 0.07211079, unit: kg/(m*s), rel_tol: 1.0e-6}
+        bottom_wetting_rate: {value: 0.1414711, unit: kg/(m*s), rel_tol: 1.0e-6}
+        prandtl_number: {value: 1.750975, unit: "1", rel_tol: 1.0e-6}
+        transition_reynolds: {value: 3202.958, unit: "1", rel_tol: 1.0e-6}
+        nusselt_film_coefficient: {value: 2864.315, unit: W/(m**2*K), rel_tol: 1.0e-6}
+  - id: V-9309-V2
+    title: Higher feed, turbulent film, 80 % evaporated
+    kind: hand_calculation
+    source: >-
+      Gamma = 0.56588 kg/(m s), Re = 8026.7, above the transition: h = 0.0038 x Re^0.4 x Pr^0.65 x
+      k/(nu^2/g)^(1/3) = 6549.2 W/(m2 K). At the bottom 20 % is left: 0.11318 kg/(m s), 1.569 times the
+      minimum.
+    inputs:
+      mass_flow: {value: 8, unit: kg/s}
+      tube_count: 100
+      tube_id: {value: 45, unit: mm}
+      evaporated_fraction: 0.8
+      surface_tension: {value: 0.0589, unit: N/m}
+      contact_angle: {value: 45, unit: deg}
+      density: {value: 958, unit: kg/m**3}
+      viscosity: {value: 0.000282, unit: Pa*s}
+      conductivity: {value: 0.679, unit: W/(m*K)}
+      specific_heat: {value: 4216, unit: J/(kg*K)}
+    expect:
+      warnings: [film_regime]
+      results:
+        film_coefficient: {value: 6549.154, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        wetting_rate: {value: 0.5658842, unit: kg/(m*s), rel_tol: 1.0e-6}
+        film_reynolds: {value: 8026.727, unit: "1", rel_tol: 1.0e-6}
+        wetting_ratio: {value: 1.569486, unit: "1", rel_tol: 1.0e-6}
+        minimum_wetting_rate: {value: 0.07211079, unit: kg/(m*s), rel_tol: 1.0e-6}
+        bottom_wetting_rate: {value: 0.1131768, unit: kg/(m*s), rel_tol: 1.0e-6}
+        prandtl_number: {value: 1.750975, unit: "1", rel_tol: 1.0e-6}
+        transition_reynolds: {value: 3202.958, unit: "1", rel_tol: 1.0e-6}
+        nusselt_film_coefficient: {value: 1804.405, unit: W/(m**2*K), rel_tol: 1.0e-6}
+  - id: V-9309-V3
+    title: Film breaks down at the bottom
+    kind: hand_calculation
+    source: >-
+      With 2 kg/s and 70 % evaporated the bottom carries 0.04244 kg/(m s), below the minimum 0.07211: dry
+      patches.
+    inputs:
+      mass_flow: {value: 2, unit: kg/s}
+      tube_count: 100
+      tube_id: {value: 45, unit: mm}
+      evaporated_fraction: 0.7
+      surface_tension: {value: 0.0589, unit: N/m}
+      contact_angle: {value: 45, unit: deg}
+      density: {value: 958, unit: kg/m**3}
+      viscosity: {value: 0.000282, unit: Pa*s}
+      conductivity: {value: 0.679, unit: W/(m*K)}
+      specific_heat: {value: 4216, unit: J/(kg*K)}
+    expect:
+      warnings: [film_regime, film_breakdown]
+      results:
+        film_coefficient: {value: 5067.349, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        wetting_rate: {value: 0.1414711, unit: kg/(m*s), rel_tol: 1.0e-6}
+        film_reynolds: {value: 2006.682, unit: "1", rel_tol: 1.0e-6}
+        wetting_ratio: {value: 0.5885571, unit: "1", rel_tol: 1.0e-6}
+        minimum_wetting_rate: {value: 0.07211079, unit: kg/(m*s), rel_tol: 1.0e-6}
+        bottom_wetting_rate: {value: 0.04244132, unit: kg/(m*s), rel_tol: 1.0e-6}
+        prandtl_number: {value: 1.750975, unit: "1", rel_tol: 1.0e-6}
+        transition_reynolds: {value: 3202.958, unit: "1", rel_tol: 1.0e-6}
+        nusselt_film_coefficient: {value: 2864.315, unit: W/(m**2*K), rel_tol: 1.0e-6}
+  - id: V-9309-X1
+    title: Continuity of the two regimes near the transition
+    kind: cross_check
+    source: >-
+      The wavy-laminar and turbulent expressions cross at Re = 5838 Pr^-1.05, within 1 % of the quoted
+      transition 5800 Pr^-1.06; just above the transition the turbulent value is used and differs from the
+      wavy value by less than 1 %.
+    inputs:
+      mass_flow: {value: 3.2, unit: kg/s}
+      tube_count: 100
+      tube_id: {value: 45, unit: mm}
+      density: {value: 958, unit: kg/m**3}
+      viscosity: {value: 0.000282, unit: Pa*s}
+      conductivity: {value: 0.679, unit: W/(m*K)}
+      specific_heat: {value: 4216, unit: J/(kg*K)}
+    expect:
+      warnings: [film_regime]
+      results:
+        film_coefficient: {value: 4539.512, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        wetting_rate: {value: 0.2263537, unit: kg/(m*s), rel_tol: 1.0e-6}
+        film_reynolds: {value: 3210.691, unit: "1", rel_tol: 1.0e-6}
+        bottom_wetting_rate: {value: 0.2263537, unit: kg/(m*s), rel_tol: 1.0e-6}
+        prandtl_number: {value: 1.750975, unit: "1", rel_tol: 1.0e-6}
+        transition_reynolds: {value: 3202.958, unit: "1", rel_tol: 1.0e-6}
+        nusselt_film_coefficient: {value: 2448.955, unit: W/(m**2*K), rel_tol: 1.0e-6}
+  - id: V-9309-B1
+    title: Single tube without the wetting check
+    kind: boundary
+    source: >-
+      One 50 mm tube with 0.05 kg/s; no surface tension given, so only the coefficient and the wetting rate
+      are returned.
+    inputs:
+      mass_flow: {value: 0.05, unit: kg/s}
+      tube_count: 1
+      tube_id: {value: 50, unit: mm}
+      density: {value: 958, unit: kg/m**3}
+      viscosity: {value: 0.000282, unit: Pa*s}
+      conductivity: {value: 0.679, unit: W/(m*K)}
+      specific_heat: {value: 4216, unit: J/(kg*K)}
+    expect:
+      warnings: [film_regime]
+      results:
+        film_coefficient: {value: 5202.765, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        wetting_rate: {value: 0.3183099, unit: kg/(m*s), rel_tol: 1.0e-6}
+        film_reynolds: {value: 4515.034, unit: "1", rel_tol: 1.0e-6}
+        bottom_wetting_rate: {value: 0.3183099, unit: kg/(m*s), rel_tol: 1.0e-6}
+        prandtl_number: {value: 1.750975, unit: "1", rel_tol: 1.0e-6}
+        transition_reynolds: {value: 3202.958, unit: "1", rel_tol: 1.0e-6}
+        nusselt_film_coefficient: {value: 2185.882, unit: W/(m**2*K), rel_tol: 1.0e-6}
+  - id: V-9309-R1
+    title: Film Reynolds number below 30
+    kind: reject
+    source: >-
+      So little liquid that the film does not form.
+    inputs:
+      mass_flow: {value: 0.001, unit: kg/s}
+      tube_count: 10
+      tube_id: {value: 45, unit: mm}
+      density: {value: 958, unit: kg/m**3}
+      viscosity: {value: 0.000282, unit: Pa*s}
+      conductivity: {value: 0.679, unit: W/(m*K)}
+      specific_heat: {value: 4216, unit: J/(kg*K)}
+    expect_error: out_of_scope
+  - id: V-9309-R2
+    title: Surface tension without contact angle
+    kind: reject
+    source: >-
+      The wetting criterion needs both.
+    inputs:
+      mass_flow: {value: 2, unit: kg/s}
+      tube_count: 100
+      tube_id: {value: 45, unit: mm}
+      surface_tension: {value: 0.0589, unit: N/m}
+      density: {value: 958, unit: kg/m**3}
+      viscosity: {value: 0.000282, unit: Pa*s}
+      conductivity: {value: 0.679, unit: W/(m*K)}
+      specific_heat: {value: 4216, unit: J/(kg*K)}
+    expect_error: missing_input

@@ -520,6 +520,33 @@ VESSEL_SYMBOLS = {
     "t_b1": r"t_{b1}",
     "t_b2": r"t_{b2}",
     "t_b3": r"t_{b3}",
+    "t_min+c": r"t_{min} + c",
+    "t_av/t": r"t_{av}/t",
+    "c_f": r"c_f",
+    "S_T R_T": r"S_T R_T",
+    "S_y R_y": r"S_y R_y",
+    "S_Ravg": r"S_{Ravg}",
+    "S_Rmin": r"S_{Rmin}",
+    "S/S_T": r"S/S_T",
+    "F_avg": r"F_{avg}",
+    "d/d_lim": r"d/d_{lim}",
+    "d_lim": r"d_{lim}",
+    "L_min": r"L_{min}",
+    "L/L_min": r"L/L_{min}",
+    "δ_nt": r"\delta_{nt}",
+    "δ_min": r"\delta_{min}",
+    "exempt": r"\text{exempt}",
+    "Γ_b/Γ_min": r"\Gamma_b/\Gamma_{min}",
+    "Γ_min": r"\Gamma_{min}",
+    "Γ_b": r"\Gamma_b",
+    "Re_t": r"Re_t",
+    "h_Nu": r"h_{Nu}",
+    "h/D": r"h/D",
+    "p/D": r"p/D",
+    "L_tot": r"L_{tot}",
+    "N_t": r"N_t",
+    "k_w": r"k_w",
+    "C_Ds": r"C_{Ds}",
 }
 
 _PMAX = r"t = t_n - c"
@@ -537,6 +564,19 @@ VESSELS = {
         "formulas_latex": [
             r"P_s = \rho\,g\,h",
             r"P_c = P_{top} + P_s",
+        ],
+    },
+    "mechanical/V-1004": {
+        "group": "vessel-basics",
+        "slug": "v-1004-minimum-shell-thickness",
+        "guidance": (
+            "Use this when a low-pressure vessel calculates out very thin: it gives the code minimum "
+            "thickness of shells and heads to ASME VIII-1 UG-16(b) or GB/T 150.1, adds corrosion allowance, "
+            "and checks the plate you chose after tolerance and forming."
+        ),
+        "formulas_latex": [
+            r"t = \max(t_r,\ t_{min}) + c",
+            r"t_{av} = t_n - c_1 - c_f",
         ],
     },
     "mechanical/V-1010": {
@@ -626,6 +666,19 @@ VESSELS = {
             r"m_i = \rho_i\left\{\frac{\pi}{4}\left[(D + 2s)^2 - D^2\right] L + A_h\,s\right\}",
             r"m_c = \rho_c\,s_c\left[\pi\,(D + 2s)\,L + A_h\left(\frac{D + 2s}{D}\right)^2\right]",
             r"m_{pl} = A_p\,m_p,\qquad m_{la} = L_l\,m_l",
+        ],
+    },
+    "mechanical/V-1102": {
+        "group": "vessel-basics",
+        "slug": "v-1102-allowable-stress-criteria",
+        "guidance": (
+            "Use this to see where an ASME VIII-1 allowable stress comes from, or to estimate one for a "
+            "material not in the tables: it applies tensile over 3.5, two thirds of yield and the creep and "
+            "rupture criteria, and names the one that governs."
+        ),
+        "formulas_latex": [
+            r"S = \min\left(\frac{S_T}{3.5},\ \frac{1.1\,S_T R_T}{3.5},\ \frac{2 S_y}{3},\ \frac{2 S_y "
+            r"R_y}{3}\ \text{or}\ 0.9\,S_y R_y,\ S_c,\ F_{avg}\,S_{Ravg},\ 0.8\,S_{Rmin}\right)",
         ],
     },
     "mechanical/V-1211": {
@@ -1261,6 +1314,21 @@ VESSELS = {
             r"F_{cr} = 2\pi\,r\,t\,\sigma_{cr},\qquad M_{cr} = \pi\,r^2\,t\,\sigma_{cr}",
         ],
     },
+    "mechanical/V-4001": {
+        "group": "vessel-openings",
+        "slug": "v-4001-exempt-openings",
+        "guidance": (
+            "Use this for a small nozzle to find out whether a reinforcement calculation is needed at all: it "
+            "checks the opening size, nozzle wall, pressure limit and spacing to the next opening against "
+            "ASME VIII-1 UG-36(c)(3) or GB/T 150.3."
+        ),
+        "formulas_latex": [
+            r"d_{lim} = 89\ \text{mm}\ (t_r \le 10\ \text{mm}),\qquad d_{lim} = 60\ \text{mm}\ \text{otherwise}",
+            r"L_{min} = d + d_2,\qquad L_{min} = (1 + 1.5\cos\theta)(d + d_2)\ \text{or}\ 2.5\,(d + d_2)\ "
+            r"\text{in a cluster}",
+            r"p \le 2.5\ \text{MPa},\qquad d \le 89\ \text{mm},\qquad L_{min} = d + d_2\ \text{or}\ 2.5\,(d + d_2)",
+        ],
+    },
     "mechanical/V-4006": {
         "group": "vessel-openings",
         "slug": "v-4006-nozzle-neck-thickness",
@@ -1471,6 +1539,21 @@ VESSELS = {
             r"M(z) = P\,(H - z) + \sum_i q_i\,l_i(z)\,a_i(z)",
             r"I = \frac{\pi\left[D_o^4 - (D_o - 2\,t)^4\right]}{64}",
             r"\text{one uniform section: } \delta = \frac{q\,H^4}{8\,E\,I} + \frac{P\,H^3}{3\,E\,I}",
+        ],
+    },
+    "mechanical/V-6309": {
+        "group": "vessel-supports",
+        "slug": "v-6309-helical-strakes-sizing",
+        "guidance": (
+            "Use this when a tall column or stack needs helical strakes against vortex shedding: it gives the "
+            "strake height, pitch and covered length from the usual proportions, the length and mass of plate "
+            "to order, and the extra wind force on the straked part."
+        ),
+        "formulas_latex": [
+            r"h = \left(\frac{h}{D}\right) D,\qquad p = \left(\frac{p}{D}\right) D,\qquad L_c = f\,H",
+            r"L_1 = \frac{L_c}{p}\sqrt{(\pi D)^2 + p^2},\qquad L_{tot} = n\,L_1",
+            r"m_s = L_{tot}\,h\,t\,\rho",
+            r"k_w = \frac{C_{Ds}}{C_D},\qquad D_e = k_w\,D",
         ],
     },
     "mechanical/V-6502": {
@@ -2397,6 +2480,21 @@ VESSELS = {
             r"h_{nb} = \frac{0.00122\,k_l^{0.79}\,c_p^{0.45}\,\rho_l^{0.49}\,\Delta T_e^{0.24}\,\Delta "
             r"P_{sat}^{0.75}}{\sigma^{0.5}\,\mu_l^{0.29}\,h_{fg}^{0.24}\,\rho_v^{0.24}}",
             r"S = 0.9622 - 0.5822\,\arctan\!\left(\frac{Re_l\,F^{1.25}}{61\,800}\right)",
+        ],
+    },
+    "mechanical/V-9309": {
+        "group": "exchanger-thermal",
+        "slug": "v-9309-falling-film-evaporation",
+        "guidance": (
+            "Use this for a falling-film evaporator with the liquid running down inside vertical tubes: it "
+            "gives the film heat transfer coefficient by Chun and Seban, the wetting rate per tube perimeter, "
+            "and whether the film at the bottom stays above the minimum wetting rate."
+        ),
+        "formulas_latex": [
+            r"\Gamma = \frac{m}{N\,\pi\,d_i},\qquad Re = \frac{4\,\Gamma}{\mu},\qquad Pr = \frac{c_p\,\mu}{k}",
+            r"h = 0.822\,Re^{-0.22}\,k\left(\frac{g}{\nu^2}\right)^{1/3}\quad (Re < 5800\,Pr^{-1.06})",
+            r"h = 0.0038\,Re^{0.4}\,Pr^{0.65}\,k\left(\frac{g}{\nu^2}\right)^{1/3}",
+            r"\Gamma_{min} = 1.69\left(\frac{\mu\,\rho}{g}\right)^{1/5}\left[\sigma\,(1 - \cos\theta)\right]^{3/5}",
         ],
     },
     "mechanical/V-9310": {

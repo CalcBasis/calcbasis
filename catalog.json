@@ -149,7 +149,7 @@
     }
   },
   "counts": {
-    "available": 474,
+    "available": 479,
     "hosted": 46,
     "planned": 0
   },
@@ -8065,7 +8065,7 @@
             "hard_min_exclusive": false,
             "unit": "N"
           },
-          "symbol_latex": "N_{t}"
+          "symbol_latex": "N_t"
         }
       ],
       "outputs": [
@@ -8337,7 +8337,7 @@
             "hard_min_exclusive": false,
             "unit": "N"
           },
-          "symbol_latex": "N_{t}"
+          "symbol_latex": "N_t"
         }
       ],
       "outputs": [
@@ -77490,7 +77490,7 @@
           "description": "Smallest nominal thickness that covers the design thickness, the undertolerance and the forming allowance, before rounding.",
           "unit": "mm",
           "symbol": "δ_min",
-          "symbol_latex": "\\delta_{\\min}"
+          "symbol_latex": "\\delta_{min}"
         },
         {
           "name": "nominal_thickness_result",
@@ -77600,6 +77600,221 @@
         }
       ],
       "featured_case": "V-1003-V1"
+    },
+    {
+      "id": "mechanical/V-1004",
+      "name": "Minimum thickness of shells and heads (UG-16(b), GB/T 150.1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Code minimum thickness of a shell or head after forming, exclusive of corrosion allowance, by ASME VIII-1 UG-16(b) or GB/T 150.1 clause 4.3.7, compared with the calculated thickness and with a chosen plate.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "rule",
+          "description": "Code and service: ASME general, ASME carbon or low-alloy steel in compressed air, steam or water service, ASME unfired steam boiler, GB carbon or low-alloy steel, GB high-alloy steel.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "asme_general",
+            "asme_air_steam_water_carbon_steel",
+            "asme_unfired_steam_boiler",
+            "gb_carbon_low_alloy_steel",
+            "gb_high_alloy_steel"
+          ]
+        },
+        {
+          "name": "corrosion_allowance",
+          "description": "Corrosion allowance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "calculated_thickness",
+          "description": "Thickness required by the design formulas, without corrosion allowance (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "nominal_thickness",
+          "description": "Nominal thickness of the chosen plate (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{n}"
+        },
+        {
+          "name": "undertolerance",
+          "description": "Mill under-tolerance of the plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "plate ordered so that the under-tolerance needs no deduction",
+            "unit": "mm"
+          },
+          "symbol_latex": "c_{1}"
+        },
+        {
+          "name": "forming_allowance",
+          "description": "Thinning in forming.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "rolled cylinders thin negligibly; enter the thinning for pressed or spun heads",
+            "unit": "mm"
+          },
+          "symbol_latex": "c_f"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_thickness",
+          "description": "Required thickness after forming, including corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "thickness_ratio",
+          "description": "Available thickness over the required thickness.",
+          "unit": "1",
+          "symbol": "t_av/t",
+          "symbol_latex": "t_{av}/t"
+        },
+        {
+          "name": "minimum_thickness",
+          "description": "Code minimum without corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_min",
+          "symbol_latex": "t_{min}"
+        },
+        {
+          "name": "minimum_with_corrosion",
+          "description": "Code minimum plus corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_min+c",
+          "symbol_latex": "t_{min} + c"
+        },
+        {
+          "name": "available_thickness",
+          "description": "Chosen plate after tolerance and forming.",
+          "unit": "mm",
+          "symbol": "t_av",
+          "symbol_latex": "t_{av}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t = max(t_r, t_min) + c",
+          "latex": "t = \\max(t_r,\\ t_{min}) + c"
+        },
+        {
+          "text": "t_av = t_n - c_1 - c_f",
+          "latex": "t_{av} = t_n - c_1 - c_f"
+        }
+      ],
+      "assumptions": [
+        "The component is a shell or head to which the general minimum applies."
+      ],
+      "limitations": [
+        "Plate exchanger plates, the inner pipe of double-pipe exchangers and exchanger tubes are outside the ASME minimum.",
+        "Stiffness for handling, transport and erection often asks for more than the code minimum; that is a separate judgement.",
+        "EN 13445-3 is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII, Division 1, UG-16(b): minimum thickness of pressure-retaining components",
+          "license_status": "method_cited",
+          "note": "After forming and whatever the formulas give, shells and heads are at least 1.5 mm (1/16 in) thick exclusive of corrosion allowance; 2.5 mm (3/32 in) for carbon and low-alloy steel in compressed air, steam or water service; 6 mm (1/4 in) for unfired steam boilers. The rule does not apply to the plates of plate exchangers, to the inner pipe of double-pipe exchangers or to exchanger tubes and pipes of NPS 6 and smaller. The code text was not read; the values are restated from memory, and the 1/16 in and 3/32 in values agree with the description in the Hexagon CodeCalc help page on UG-16(b)."
+        },
+        {
+          "title": "GB/T 150.1-2011 Pressure vessels, Part 1: General requirements, clause 4.3.7 (minimum thickness after forming)",
+          "license_status": "method_cited",
+          "note": "Shells of carbon steel and low-alloy steel are at least 3 mm thick after forming, and shells of high-alloy steel generally at least 2 mm, both exclusive of corrosion allowance. Restated from memory of the 2011 edition; the 2024 edition was not read. EN 13445-3 is not covered."
+        }
+      ],
+      "related": [
+        "mechanical/V-1003",
+        "mechanical/V-2002",
+        "mechanical/V-4006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-1004.yaml"
+      },
+      "name_zh": "壳体与封头的最小厚度限值（UG-16(b)、GB/T 150.1）",
+      "keywords": [
+        "minimum thickness",
+        "UG-16",
+        "minimum wall",
+        "thickness after forming",
+        "GB/T 150.1",
+        "最小厚度",
+        "壳体最小厚度",
+        "成形后厚度"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1004-minimum-shell-thickness",
+      "guidance": "Use this when a low-pressure vessel calculates out very thin: it gives the code minimum thickness of shells and heads to ASME VIII-1 UG-16(b) or GB/T 150.1, adds corrosion allowance, and checks the plate you chose after tolerance and forming.",
+      "updated": "2026-12-17T12:28:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-1004-V1"
     },
     {
       "id": "mechanical/V-1010",
@@ -79550,6 +79765,290 @@
         }
       ],
       "featured_case": "V-1018-V1"
+    },
+    {
+      "id": "mechanical/V-1102",
+      "name": "Allowable stress from strength criteria (ASME II-D Appendix 1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Allowable stress for ASME VIII-1 construction from the criteria of Section II-D Appendix 1: tensile strength over 3.5, two thirds of yield (or 0.9 for austenitic steels at temperature) and the creep and rupture criteria, with the governing one named.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "tensile_strength",
+          "description": "Specified minimum tensile strength at room temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_T",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{T}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield strength at room temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{y}"
+        },
+        {
+          "name": "tensile_at_temperature",
+          "description": "Tensile strength at temperature, S_T·R_T (optional; leave out at room temperature).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_T R_T",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_T R_T"
+        },
+        {
+          "name": "yield_at_temperature",
+          "description": "Yield strength at temperature, S_y·R_y (optional; leave out at room temperature).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_y R_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_y R_y"
+        },
+        {
+          "name": "material_class",
+          "description": "General ferrous or non-ferrous material, or austenitic stainless steel or nickel alloy.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "general",
+            "austenitic_or_nickel"
+          ]
+        },
+        {
+          "name": "yield_basis",
+          "description": "Fraction of the yield strength at temperature: two thirds, or 0.9 (austenitic steels and nickel alloys only).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "two_thirds",
+            "nine_tenths"
+          ],
+          "default": {
+            "value": "two_thirds",
+            "reason": "the two-thirds basis suits every part, including flanges"
+          }
+        },
+        {
+          "name": "creep_rate_stress",
+          "description": "Average stress for a creep rate of 0.01 % per 1000 h (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_c"
+        },
+        {
+          "name": "average_rupture_stress",
+          "description": "Average stress to cause rupture in 100 000 h (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_Ravg",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{Ravg}"
+        },
+        {
+          "name": "minimum_rupture_stress",
+          "description": "Minimum stress to cause rupture in 100 000 h (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_Rmin",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{Rmin}"
+        },
+        {
+          "name": "rupture_factor",
+          "description": "Factor on the average rupture stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_avg",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.67,
+            "reason": "F_avg = 0.67 at 815 °C and below",
+            "unit": "1"
+          },
+          "symbol_latex": "F_{avg}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress, the lowest criterion.",
+          "unit": "MPa",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "ratio_to_tensile",
+          "description": "Allowable stress over the room-temperature tensile strength.",
+          "unit": "1",
+          "symbol": "S/S_T",
+          "symbol_latex": "S/S_T"
+        },
+        {
+          "name": "hot_tensile_criterion",
+          "description": "1.1/3.5 of the tensile strength at temperature.",
+          "unit": "MPa",
+          "symbol": "S_3",
+          "symbol_latex": "S_{3}"
+        },
+        {
+          "name": "hot_yield_criterion",
+          "description": "Two thirds (or 0.9) of the yield strength at temperature.",
+          "unit": "MPa",
+          "symbol": "S_4",
+          "symbol_latex": "S_{4}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "tensile_criterion",
+          "description": "S_T/3.5.",
+          "unit": "MPa",
+          "symbol": "S_1",
+          "symbol_latex": "S_{1}"
+        },
+        {
+          "name": "yield_criterion",
+          "description": "Two thirds of S_y.",
+          "unit": "MPa",
+          "symbol": "S_2",
+          "symbol_latex": "S_{2}"
+        },
+        {
+          "name": "creep_rate_criterion",
+          "description": "Creep-rate stress.",
+          "unit": "MPa",
+          "symbol": "S_5",
+          "symbol_latex": "S_{5}"
+        },
+        {
+          "name": "average_rupture_criterion",
+          "description": "F_avg times average rupture stress.",
+          "unit": "MPa",
+          "symbol": "S_6",
+          "symbol_latex": "S_{6}"
+        },
+        {
+          "name": "minimum_rupture_criterion",
+          "description": "0.8 times minimum rupture stress.",
+          "unit": "MPa",
+          "symbol": "S_7",
+          "symbol_latex": "S_{7}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "S = min(S_T/3.5, 1.1·S_T·R_T/3.5, 2·S_y/3, 2·S_y·R_y/3 or 0.9·S_y·R_y, S_c, F_avg·S_Ravg, 0.8·S_Rmin)",
+          "latex": "S = \\min\\left(\\frac{S_T}{3.5},\\ \\frac{1.1\\,S_T R_T}{3.5},\\ \\frac{2 S_y}{3},\\ \\frac{2 S_y R_y}{3}\\ \\text{or}\\ 0.9\\,S_y R_y,\\ S_c,\\ F_{avg}\\,S_{Ravg},\\ 0.8\\,S_{Rmin}\\right)"
+        }
+      ],
+      "assumptions": [
+        "The strengths at temperature come from the material's trend curves or from tests reduced the same way."
+      ],
+      "limitations": [
+        "Bolting, cast iron and the Division 2 basis (tensile over 2.4) follow other tables and are not covered.",
+        "Published table values are rounded and, for welded pipe and tube, include a 0.85 factor; use the tables for design and this calculation to see which criterion governs."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section II, Part D, Mandatory Appendix 1: basis for establishing stress values in Tables 1A and 1B",
+          "license_status": "method_cited",
+          "note": "For wrought or cast ferrous and non-ferrous materials other than bolting, the allowable stress is the lowest of: S_T/3.5; (1.1/3.5)·S_T·R_T; (2/3)·S_y; (2/3)·S_y·R_y, or 0.9·S_y·R_y for austenitic stainless steels and nickel alloys where slightly more deformation is acceptable (never above (2/3)·S_y); and, in the creep range, 100 % of the average stress for a creep rate of 0.01 % per 1000 h, F_avg times the average stress for rupture in 100 000 h (F_avg = 0.67 up to 815 °C) and 80 % of the minimum stress for rupture in 100 000 h. S_T·R_T and S_y·R_y are the tensile and yield strength at temperature from the trend curves. The appendix was not read; the criteria are restated from memory. The published table values also carry rounding and weld factors for welded pipe and tube (0.85), which are not applied here."
+        }
+      ],
+      "related": [
+        "mechanical/P-107",
+        "mechanical/V-2002",
+        "mechanical/V-7018"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-1102.yaml"
+      },
+      "name_zh": "ASME 许用应力的确定准则（抗拉 3.5、屈服 1.5、蠕变与持久）",
+      "keywords": [
+        "allowable stress",
+        "ASME II-D",
+        "Appendix 1",
+        "tensile over 3.5",
+        "two thirds yield",
+        "creep rupture criteria",
+        "许用应力准则",
+        "许用应力",
+        "安全系数"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1102-allowable-stress-criteria",
+      "guidance": "Use this to see where an ASME VIII-1 allowable stress comes from, or to estimate one for a material not in the tables: it applies tensile over 3.5, two thirds of yield and the creep and rupture criteria, and names the one that governs.",
+      "updated": "2026-12-17T12:28:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-1102-V1"
     },
     {
       "id": "mechanical/V-1211",
@@ -86914,7 +87413,7 @@
       "group": "vessel-external-pressure",
       "slug": "v-3001-external-pressure-length",
       "guidance": "Use this before an external pressure or vacuum check of a cylinder: it gives the unsupported length between heads or stiffening rings, adding a third of each head depth, and the L/D_o and D_o/t ratios for the charts.",
-      "updated": "2026-12-17T12:15:43+00:00",
+      "updated": "2026-12-17T12:21:16+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -87139,7 +87638,7 @@
       "group": "vessel-external-pressure",
       "slug": "v-3003-sphere-external-pressure",
       "guidance": "Use this for a sphere or hemispherical head under vacuum or external pressure to ASME VIII-1: it gives factor A for the material chart and the allowable external pressure from your chart reading B, or from the elastic formula when the shell is thin.",
-      "updated": "2026-12-17T12:15:43+00:00",
+      "updated": "2026-12-17T12:21:16+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -87858,7 +88357,7 @@
       "group": "vessel-external-pressure",
       "slug": "v-3101-head-external-pressure",
       "guidance": "Use this for a dished head with pressure on its convex side to ASME VIII-1: it converts an ellipsoidal or torispherical head into an equivalent sphere, gives factor A for the material chart and the allowable external pressure.",
-      "updated": "2026-12-17T12:15:43+00:00",
+      "updated": "2026-12-17T12:21:16+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -88365,7 +88864,7 @@
       "group": "vessel-external-pressure",
       "slug": "v-3301-axial-compression-allowable",
       "guidance": "Use this to get the allowable compressive stress for a shell or skirt under weight and bending to ASME VIII-1: the smaller of the tensile allowable and factor B, which you read from the material chart at the factor A given here.",
-      "updated": "2026-12-17T12:15:43+00:00",
+      "updated": "2026-12-17T12:21:16+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -88668,6 +89167,295 @@
       "featured_case": "V-3305-V1"
     },
     {
+      "id": "mechanical/V-4001",
+      "name": "Openings exempt from reinforcement calculation (UG-36(c)(3), GB/T 150.3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks whether a small opening needs a reinforcement calculation by ASME VIII-1 UG-36(c)(3) or GB/T 150.3 clause 6.1.3: size limit, nozzle wall, pressure limit and spacing to a neighbouring opening.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "code",
+          "description": "ASME VIII-1 or GB/T 150.3.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "asme_viii_1",
+            "gb_150_3"
+          ]
+        },
+        {
+          "name": "opening_diameter",
+          "description": "Finished opening diameter (ASME) or nozzle outside diameter (GB).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "connection",
+          "description": "Welded, brazed or flued connection, or threaded, studded or expanded (ASME).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "welded",
+            "threaded_studded_or_expanded"
+          ],
+          "default": {
+            "value": "welded",
+            "reason": "most nozzles are welded"
+          }
+        },
+        {
+          "name": "shell_required_thickness",
+          "description": "Required minimum thickness of the shell or head (ASME, welded connections).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "design_pressure",
+          "description": "Design pressure (GB).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "nozzle_wall_thickness",
+          "description": "Nozzle wall thickness (GB).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_nt",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{nt}"
+        },
+        {
+          "name": "neighbour_diameter",
+          "description": "Diameter of the neighbouring opening (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{2}"
+        },
+        {
+          "name": "centre_distance",
+          "description": "Distance between the two centres, along the surface (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "grouping",
+          "description": "Two isolated openings, or part of a cluster of three or more.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "isolated_pair",
+            "cluster_of_three_or_more"
+          ],
+          "default": {
+            "value": "isolated_pair",
+            "reason": "two openings with no third one nearby"
+          }
+        },
+        {
+          "name": "surface",
+          "description": "Cylinder or cone, or doubly curved head or sphere (ASME clusters).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "cylinder_or_cone",
+            "head_or_sphere"
+          ],
+          "default": {
+            "value": "cylinder_or_cone",
+            "reason": "most nozzle clusters are on the cylindrical shell"
+          }
+        },
+        {
+          "name": "angle_to_axis",
+          "description": "Angle between the line of centres and the longitudinal axis (ASME clusters on cylinders).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "openings in line along the axis, the most demanding direction",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "exempt",
+          "description": "1 when no reinforcement calculation is needed, 0 otherwise.",
+          "unit": "1",
+          "symbol": "exempt",
+          "symbol_latex": "\\text{exempt}"
+        },
+        {
+          "name": "diameter_ratio",
+          "description": "Opening diameter over the limit.",
+          "unit": "1",
+          "symbol": "d/d_lim",
+          "symbol_latex": "d/d_{lim}"
+        },
+        {
+          "name": "diameter_limit",
+          "description": "Largest exempt diameter.",
+          "unit": "mm",
+          "symbol": "d_lim",
+          "symbol_latex": "d_{lim}"
+        },
+        {
+          "name": "minimum_spacing",
+          "description": "Smallest allowed centre distance.",
+          "unit": "mm",
+          "symbol": "L_min",
+          "symbol_latex": "L_{min}"
+        },
+        {
+          "name": "spacing_ratio",
+          "description": "Centre distance over the minimum.",
+          "unit": "1",
+          "symbol": "L/L_min",
+          "symbol_latex": "L/L_{min}"
+        },
+        {
+          "name": "minimum_nozzle_wall",
+          "description": "Minimum nozzle wall (GB).",
+          "unit": "mm",
+          "symbol": "δ_min",
+          "symbol_latex": "\\delta_{min}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ASME: d_lim = 89 mm for t_r ≤ 10 mm, otherwise 60 mm; 60 mm for threaded, studded or expanded",
+          "latex": "d_{lim} = 89\\ \\text{mm}\\ (t_r \\le 10\\ \\text{mm}),\\qquad d_{lim} = 60\\ \\text{mm}\\ \\text{otherwise}"
+        },
+        {
+          "text": "ASME: L_min = d + d_2 for a pair; (1 + 1.5·cos θ)·(d + d_2) or 2.5·(d + d_2) in a cluster",
+          "latex": "L_{min} = d + d_2,\\qquad L_{min} = (1 + 1.5\\cos\\theta)(d + d_2)\\ \\text{or}\\ 2.5\\,(d + d_2)\\ \\text{in a cluster}"
+        },
+        {
+          "text": "GB: p ≤ 2.5 MPa, d ≤ 89 mm, L_min = d + d_2 for a pair, 2.5·(d + d_2) in a group",
+          "latex": "p \\le 2.5\\ \\text{MPa},\\qquad d \\le 89\\ \\text{mm},\\qquad L_{min} = d + d_2\\ \\text{or}\\ 2.5\\,(d + d_2)"
+        }
+      ],
+      "assumptions": [
+        "The vessel is not subject to rapid pressure fluctuations.",
+        "The opening is clear of main welds (GB) and of other discontinuities."
+      ],
+      "limitations": [
+        "Openings that fail the check need the area-replacement calculation; this result does not size it.",
+        "Nozzle neck thickness (UG-45) and attachment welds are separate checks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII, Division 1, UG-36(c)(3): openings not requiring reinforcement calculations",
+          "license_status": "method_cited",
+          "note": "In vessels not subject to rapid pressure fluctuations a single opening needs no reinforcement beyond that inherent in the construction when: a welded, brazed or flued connection has a finished opening of at most 89 mm (3.5 in) in a shell or head with a required minimum thickness of 10 mm (3/8 in) or less, or at most 60 mm (2 3/8 in) in a thicker shell or head; a threaded, studded or expanded connection has a hole of at most 60 mm; two isolated openings have centres no closer than the sum of their diameters; and in a cluster of three or more no two centres are closer than (1 + 1.5·cos θ)·(d_1 + d_2) on cylinders and cones (θ between the line of centres and the longitudinal axis) or 2.5·(d_1 + d_2) on doubly curved shells and heads. The code text was not read; the rule is restated from memory."
+        },
+        {
+          "title": "GB/T 150.3-2011 Pressure vessels, Part 3: Design, clause 6.1.3 (openings without additional reinforcement)",
+          "license_status": "method_cited",
+          "note": "No additional reinforcement is needed when the design pressure is at most 2.5 MPa, the nozzle outside diameter is at most 89 mm, the nozzle wall is at least the tabulated minimum (3.5 mm for 25, 32 and 38 mm outside diameter; 4.0 mm for 45 and 48; 5.0 mm for 57 and 65; 6.0 mm for 76 and 89), two adjacent openings have centres no closer than the sum of their diameters (measured along the surface), in a group of three or more any two centres are no closer than 2.5 times that sum, and the opening is not on a category A or B weld. No public copy of the clause was found; it is restated from memory and the 2024 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-4006",
+        "mechanical/V-2002",
+        "mechanical/V-1004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-4001.yaml"
+      },
+      "name_zh": "免补强开孔判定（UG-36(c)(3)、GB/T 150.3）",
+      "keywords": [
+        "exempt opening",
+        "UG-36",
+        "no reinforcement required",
+        "small opening",
+        "opening spacing",
+        "免补强开孔",
+        "不另行补强",
+        "开孔间距"
+      ],
+      "group": "vessel-openings",
+      "slug": "v-4001-exempt-openings",
+      "guidance": "Use this for a small nozzle to find out whether a reinforcement calculation is needed at all: it checks the opening size, nozzle wall, pressure limit and spacing to the next opening against ASME VIII-1 UG-36(c)(3) or GB/T 150.3.",
+      "updated": "2026-12-17T12:28:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-4001-V1"
+    },
+    {
       "id": "mechanical/V-4006",
       "name": "Minimum nozzle neck thickness (ASME VIII-1 UG-45)",
       "version": "1.0.0",
@@ -88915,7 +89703,7 @@
       "group": "vessel-openings",
       "slug": "v-4006-nozzle-neck-thickness",
       "guidance": "Use this to choose the wall thickness of a nozzle neck to ASME VIII-1: it applies the UG-45 rule that the neck must be at least as thick as the shell requires, capped at standard-weight pipe less 12.5 percent, and checks the pipe you picked.",
-      "updated": "2026-12-17T12:15:43+00:00",
+      "updated": "2026-12-17T12:21:16+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -91959,6 +92747,340 @@
       "featured_case": "V-6308-V1"
     },
     {
+      "id": "mechanical/V-6309",
+      "name": "Helical strakes for vortex shedding: size and length",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Size of helical strakes on a tall vessel or stack: radial height, pitch, covered length, length and mass of strake plate, and the increase of wind force on the straked length.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter over insulation at the top section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "height",
+          "description": "Total height of the vessel or stack.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "height_ratio",
+          "description": "Radial strake height over diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h/D",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.3,
+            "soft_min": 0.09,
+            "soft_max": 0.12,
+            "unit": "1",
+            "reason": "strakes between 0.09·D and 0.12·D are the tested proportions"
+          },
+          "default": {
+            "value": 0.1,
+            "reason": "Scruton proportion, 0.1·D",
+            "unit": "1"
+          },
+          "symbol_latex": "h/D"
+        },
+        {
+          "name": "pitch_ratio",
+          "description": "Helix pitch over diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p/D",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 4.5,
+            "soft_max": 15.0,
+            "unit": "1",
+            "reason": "pitches from about 5·D to 15·D have been used; 5·D is the tested value"
+          },
+          "default": {
+            "value": 5.0,
+            "reason": "Scruton proportion, 5·D",
+            "unit": "1"
+          },
+          "symbol_latex": "p/D"
+        },
+        {
+          "name": "covered_fraction",
+          "description": "Fraction of the height fitted with strakes, measured from the top.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3333333333333333,
+            "reason": "top third of the height",
+            "unit": "1"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "starts",
+          "description": "Number of strakes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 6.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 3,
+            "reason": "three-start helix at 120°",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "strake_thickness",
+          "description": "Strake plate thickness (optional, for the mass).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "strake_density",
+          "description": "Density of the strake plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 7850.0,
+            "reason": "carbon steel",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "straked_drag_coefficient",
+          "description": "Drag coefficient of the straked length on the bare diameter (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_Ds",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{Ds}"
+        },
+        {
+          "name": "bare_drag_coefficient",
+          "description": "Drag coefficient of the bare cylinder (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_D",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{D}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "strake_height",
+          "description": "Radial height of the strakes.",
+          "unit": "m",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "strake_pitch",
+          "description": "Helix pitch.",
+          "unit": "m",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "strake_length_total",
+          "description": "Total length of strake plate.",
+          "unit": "m",
+          "symbol": "L_tot",
+          "symbol_latex": "L_{tot}"
+        },
+        {
+          "name": "covered_length",
+          "description": "Length fitted with strakes.",
+          "unit": "m",
+          "symbol": "L_c",
+          "symbol_latex": "L_c"
+        },
+        {
+          "name": "strake_length_each",
+          "description": "Developed length of one strake.",
+          "unit": "m",
+          "symbol": "L_1",
+          "symbol_latex": "L_{1}"
+        },
+        {
+          "name": "turns",
+          "description": "Turns of each helix.",
+          "unit": "1",
+          "symbol": "N_t",
+          "symbol_latex": "N_t"
+        },
+        {
+          "name": "helix_angle",
+          "description": "Helix angle from the circumferential direction.",
+          "unit": "deg",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "strake_mass",
+          "description": "Mass of the strake plate.",
+          "unit": "kg",
+          "symbol": "m_s",
+          "symbol_latex": "m_s"
+        },
+        {
+          "name": "section_force_ratio",
+          "description": "Wind force on the straked length over that of the bare length.",
+          "unit": "1",
+          "symbol": "k_w",
+          "symbol_latex": "k_w"
+        },
+        {
+          "name": "equivalent_diameter",
+          "description": "Bare diameter giving the same wind force.",
+          "unit": "m",
+          "symbol": "D_e",
+          "symbol_latex": "D_e"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "h = (h/D)·D, p = (p/D)·D, L_c = f·H",
+          "latex": "h = \\left(\\frac{h}{D}\\right) D,\\qquad p = \\left(\\frac{p}{D}\\right) D,\\qquad L_c = f\\,H"
+        },
+        {
+          "text": "L_1 = (L_c/p)·√((π·D)² + p²), L_tot = n·L_1",
+          "latex": "L_1 = \\frac{L_c}{p}\\sqrt{(\\pi D)^2 + p^2},\\qquad L_{tot} = n\\,L_1"
+        },
+        {
+          "text": "m_s = L_tot·h·t·ρ",
+          "latex": "m_s = L_{tot}\\,h\\,t\\,\\rho"
+        },
+        {
+          "text": "k_w = C_Ds/C_D, D_e = k_w·D",
+          "latex": "k_w = \\frac{C_{Ds}}{C_D},\\qquad D_e = k_w\\,D"
+        }
+      ],
+      "assumptions": [
+        "The strakes are thin plates set radially on the outside surface; the developed length is measured at their root."
+      ],
+      "limitations": [
+        "Strakes lose effect when ladders, platforms or piping disturb them, and at very low damping (small Scruton number); a damper may then be needed.",
+        "Whether strakes are needed follows from the critical wind speed (V-6306) and the response check."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Scruton, C. and Walshe, D. E., A means for avoiding wind-excited oscillations of structures with circular or nearly circular cross-section (NPL, 1957); ASME STS-1 Steel Stacks, aerodynamic methods",
+          "license_status": "public_domain_theory",
+          "note": "Three rectangular strakes wound as helices at 120° with a radial height of about 0.1·D (0.09 to 0.12) and a pitch of about 5·D, fitted over the top third of the height, break up the coherence of vortex shedding. The straked length catches more wind: a drag coefficient of about 1.2 to 1.4 on the bare diameter is commonly used, against 0.6 to 0.7 for a smooth cylinder. Neither document was read; the proportions are restated from memory and the drag coefficient is an input. The lengths are geometry."
+        }
+      ],
+      "related": [
+        "mechanical/V-6306",
+        "mechanical/V-6304",
+        "mechanical/V-6305"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-6309.yaml"
+      },
+      "name_zh": "破风圈与螺旋扰流板尺寸",
+      "keywords": [
+        "helical strakes",
+        "vortex shedding",
+        "Scruton strakes",
+        "spoilers",
+        "stack",
+        "破风圈",
+        "螺旋扰流板",
+        "防涡激振动"
+      ],
+      "group": "vessel-supports",
+      "slug": "v-6309-helical-strakes-sizing",
+      "guidance": "Use this when a tall column or stack needs helical strakes against vortex shedding: it gives the strake height, pitch and covered length from the usual proportions, the length and mass of plate to order, and the extra wind force on the straked part.",
+      "updated": "2026-12-17T12:28:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-6309-V1"
+    },
+    {
       "id": "mechanical/V-6502",
       "name": "Vessel mass summary and centre of gravity",
       "version": "1.0.0",
@@ -94744,7 +95866,7 @@
             "unit": "1"
           },
           "whole_number": true,
-          "symbol_latex": "N_{t}"
+          "symbol_latex": "N_t"
         },
         {
           "name": "tube_length",
@@ -95104,7 +96226,7 @@
             "unit": "1"
           },
           "whole_number": true,
-          "symbol_latex": "N_{t}"
+          "symbol_latex": "N_t"
         },
         {
           "name": "shell_clearance",
@@ -95127,7 +96249,7 @@
           "description": "Number of tubes, rounded down when found from the bundle diameter.",
           "unit": "1",
           "symbol": "N_t",
-          "symbol_latex": "N_{t}"
+          "symbol_latex": "N_t"
         },
         {
           "name": "bundle_diameter",
@@ -100225,7 +101347,7 @@
             "unit": "1"
           },
           "whole_number": true,
-          "symbol_latex": "N_{t}"
+          "symbol_latex": "N_t"
         }
       ],
       "outputs": [
@@ -100241,7 +101363,7 @@
           "description": "Number of tubes, rounded up.",
           "unit": "1",
           "symbol": "N_t",
-          "symbol_latex": "N_{t}"
+          "symbol_latex": "N_t"
         },
         {
           "name": "tube_length_result",
@@ -101690,7 +102812,7 @@
             "unit": "1"
           },
           "whole_number": true,
-          "symbol_latex": "N_{t}"
+          "symbol_latex": "N_t"
         },
         {
           "name": "tube_passes",
@@ -101936,7 +103058,7 @@
             "unit": "1"
           },
           "whole_number": true,
-          "symbol_latex": "N_{t}"
+          "symbol_latex": "N_t"
         },
         {
           "name": "tube_passes",
@@ -102314,7 +103436,7 @@
             "unit": "1"
           },
           "whole_number": true,
-          "symbol_latex": "N_{t}"
+          "symbol_latex": "N_t"
         },
         {
           "name": "tube_passes",
@@ -103867,7 +104989,7 @@
             "unit": "1"
           },
           "whole_number": true,
-          "symbol_latex": "N_{t}"
+          "symbol_latex": "N_t"
         },
         {
           "name": "shell_baffle_clearance",
@@ -106831,6 +107953,316 @@
       "featured_case": "V-9306-P1"
     },
     {
+      "id": "mechanical/V-9309",
+      "name": "Falling-film evaporation: film coefficient and minimum wetting rate",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Film-side heat transfer coefficient of an evaporating falling film inside vertical tubes by the Chun-Seban correlations, with the wetting rate per unit perimeter and the Hartley-Murgatroyd minimum wetting rate at the bottom of the tubes.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass_flow",
+          "description": "Liquid fed to the top of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "tube_count",
+          "description": "Number of tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N"
+        },
+        {
+          "name": "tube_id",
+          "description": "Tube inside diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{i}"
+        },
+        {
+          "name": "density",
+          "description": "Liquid density.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "viscosity",
+          "description": "Liquid dynamic viscosity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "Pa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Pa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "conductivity",
+          "description": "Liquid thermal conductivity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Liquid specific heat.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_p",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_{p}"
+        },
+        {
+          "name": "evaporated_fraction",
+          "description": "Fraction of the feed evaporated by the bottom of the tubes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.99,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no evaporation counted; enter the fraction to check wetting at the bottom",
+            "unit": "1"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "surface_tension",
+          "description": "Surface tension (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ",
+          "unit": "N/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/m"
+          },
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "contact_angle",
+          "description": "Contact angle of the liquid on the tube wall (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 180.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "film_coefficient",
+          "description": "Film-side heat transfer coefficient.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "wetting_rate",
+          "description": "Feed per unit tube perimeter at the top.",
+          "unit": "kg/(m*s)",
+          "symbol": "Γ",
+          "symbol_latex": "Γ"
+        },
+        {
+          "name": "film_reynolds",
+          "description": "Film Reynolds number at the top.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "\\mathrm{Re}"
+        },
+        {
+          "name": "wetting_ratio",
+          "description": "Bottom wetting rate over the minimum.",
+          "unit": "1",
+          "symbol": "Γ_b/Γ_min",
+          "symbol_latex": "\\Gamma_b/\\Gamma_{min}"
+        },
+        {
+          "name": "minimum_wetting_rate",
+          "description": "Minimum wetting rate.",
+          "unit": "kg/(m*s)",
+          "symbol": "Γ_min",
+          "symbol_latex": "\\Gamma_{min}"
+        },
+        {
+          "name": "bottom_wetting_rate",
+          "description": "Wetting rate at the bottom.",
+          "unit": "kg/(m*s)",
+          "symbol": "Γ_b",
+          "symbol_latex": "\\Gamma_b"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "prandtl_number",
+          "description": "Liquid Prandtl number.",
+          "unit": "1",
+          "symbol": "Pr",
+          "symbol_latex": "Pr"
+        },
+        {
+          "name": "transition_reynolds",
+          "description": "Reynolds number of transition to turbulent.",
+          "unit": "1",
+          "symbol": "Re_t",
+          "symbol_latex": "Re_t"
+        },
+        {
+          "name": "nusselt_film_coefficient",
+          "description": "Smooth laminar film (Nusselt) for comparison.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h_Nu",
+          "symbol_latex": "h_{Nu}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Γ = m/(N·π·d_i), Re = 4·Γ/μ, Pr = c_p·μ/k",
+          "latex": "\\Gamma = \\frac{m}{N\\,\\pi\\,d_i},\\qquad Re = \\frac{4\\,\\Gamma}{\\mu},\\qquad Pr = \\frac{c_p\\,\\mu}{k}"
+        },
+        {
+          "text": "h = 0.822·Re^(-0.22)·k·(g/ν²)^(1/3) for Re < 5800·Pr^(-1.06)",
+          "latex": "h = 0.822\\,Re^{-0.22}\\,k\\left(\\frac{g}{\\nu^2}\\right)^{1/3}\\quad (Re < 5800\\,Pr^{-1.06})"
+        },
+        {
+          "text": "h = 0.0038·Re^0.4·Pr^0.65·k·(g/ν²)^(1/3) above",
+          "latex": "h = 0.0038\\,Re^{0.4}\\,Pr^{0.65}\\,k\\left(\\frac{g}{\\nu^2}\\right)^{1/3}"
+        },
+        {
+          "text": "Γ_min = 1.69·(μ·ρ/g)^(1/5)·[σ·(1 - cos θ)]^(3/5)",
+          "latex": "\\Gamma_{min} = 1.69\\left(\\frac{\\mu\\,\\rho}{g}\\right)^{1/5}\\left[\\sigma\\,(1 - \\cos\\theta)\\right]^{3/5}"
+        }
+      ],
+      "assumptions": [
+        "Evaporation takes place at the film surface without nucleate boiling; vapour shear is negligible.",
+        "The liquid is spread evenly over all tubes.",
+        "Properties are those of the liquid at saturation."
+      ],
+      "limitations": [
+        "The coefficient is evaluated at the top-of-tube flow; for large evaporated fractions evaluate sections separately.",
+        "The correlations were fitted to water on a vertical tube (Re up to about 21 000, Pr 1.8 to 5.7); viscous products fall outside.",
+        "The contact angle depends strongly on the surface condition; vendors often use fixed minimum wetting rates from experience instead."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Chun, K. R. and Seban, R. A., Heat transfer to evaporating liquid films, Journal of Heat Transfer 93 (1971); Nusselt film theory",
+          "license_status": "public_domain_theory",
+          "note": "With Re = 4Γ/μ and h* = h·(ν²/g)^(1/3)/k: smooth laminar film h* = 1.10·Re^(-1/3) (Nusselt); wavy-laminar h* = 0.822·Re^(-0.22); turbulent h* = 0.0038·Re^0.4·Pr^0.65; transition to turbulent at Re = 5800·Pr^(-1.06). The paper was not read. The turbulent expression and the definition of Re were checked against the quotation in Shmerler and Mudawar (1988, Purdue public copy); the wavy-laminar constants and the transition are from memory, and they are mutually consistent: the two expressions cross at Re = 5838·Pr^(-1.05)."
+        },
+        {
+          "title": "Hartley, D. E. and Murgatroyd, W., Criteria for the break-up of thin liquid layers flowing isothermally over solid surfaces, Int. J. Heat Mass Transfer 7 (1964)",
+          "license_status": "public_domain_theory",
+          "note": "Force-balance criterion for a stable dry patch: Γ_min = 1.69·(μ·ρ/g)^(1/5)·[σ·(1 - cos θ)]^(3/5). Restated from memory; the paper was not read. Evaporation thins the film down the tube, so the criterion is applied at the bottom, where the flow is smallest."
+        }
+      ],
+      "related": [
+        "mechanical/V-9301",
+        "mechanical/V-9304",
+        "mechanical/V-9008"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-9309.yaml"
+      },
+      "name_zh": "降膜蒸发（最小润湿率与膜系数）",
+      "keywords": [
+        "falling film evaporator",
+        "Chun-Seban",
+        "minimum wetting rate",
+        "film Reynolds number",
+        "film coefficient",
+        "降膜蒸发",
+        "最小润湿率",
+        "降膜蒸发器"
+      ],
+      "group": "exchanger-thermal",
+      "slug": "v-9309-falling-film-evaporation",
+      "guidance": "Use this for a falling-film evaporator with the liquid running down inside vertical tubes: it gives the film heat transfer coefficient by Chun and Seban, the wetting rate per tube perimeter, and whether the film at the bottom stays above the minimum wetting rate.",
+      "updated": "2026-12-17T12:28:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-9309-V1"
+    },
+    {
       "id": "mechanical/V-9310",
       "name": "Steam consumption and condensate flow of a steam heater",
       "version": "1.0.0",
@@ -107260,7 +108692,7 @@
           "description": "Number of tubes (not rounded).",
           "unit": "1",
           "symbol": "N_t",
-          "symbol_latex": "N_{t}"
+          "symbol_latex": "N_t"
         },
         {
           "name": "bundle_width",
