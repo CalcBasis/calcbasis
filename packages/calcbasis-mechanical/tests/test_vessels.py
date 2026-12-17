@@ -3761,3 +3761,62 @@ def test_vessels_batch_39_independent_checks():
     assert cap["head_thickness"] == pytest.approx(2000.0 / 599.0)
     assert cap["reinforced_thickness"] == pytest.approx(2.2 * cap["shell_thickness"])
     assert cap["minimum_reinforced_length"] ** 2 == pytest.approx(2.0 * 1200.0 * cap["reinforced_thickness"])
+
+
+def test_vessels_batch_40_independent_checks():
+    from calcbasis_mechanical.vessels.v2207_gb_conical_shell import knuckle_factors
+    from calcbasis_mechanical.vessels.v3106_gb_cone_external_pressure import equivalent_length
+
+    # V-2207: entries of tables 7-6 (K) and 7-7 (f) of GB/T 150.3-2024, as (angle, r/D_iL, value)
+    for angle, ratio, k in (
+        (10, 0.10, 0.6644),
+        (30, 0.10, 0.7544),
+        (60, 0.10, 1.3500),
+        (60, 0.20, 1.0000),
+        (45, 0.30, 0.6402),
+        (55, 0.40, 0.6028),
+        (35, 0.15, 0.7161),
+        (30, 0.50, 0.5000),
+    ):
+        assert knuckle_factors(math.radians(angle), ratio)[0] == pytest.approx(k, abs=1.5e-4)
+    for angle, ratio, f in ((30, 0.10, 0.5619), (45, 0.15, 0.6450), (60, 0.20, 0.8000), (20, 0.30, 0.5128)):
+        assert knuckle_factors(math.radians(angle), ratio)[1] == pytest.approx(f, abs=1.5e-4)
+    # the cone next to a knuckle is the plain cone formula at the diameter where the knuckle ends
+    common = dict(design_pressure="1.6 MPa", allowable_stress="170 MPa", joint_efficiency="0.85")
+    knuckled = _run(
+        "V-2207",
+        half_apex_angle="45 deg",
+        large_end_diameter="2000 mm",
+        large_end="knuckle",
+        large_knuckle_radius="300 mm",
+        **common,
+    )
+    reduced = 2000.0 - 2.0 * 300.0 * (1.0 - math.cos(math.radians(45.0)))
+    plain = _run("V-2207", half_apex_angle="45 deg", large_end_diameter=f"{reduced} mm", large_end="plain", **common)
+    assert knuckled["cone_thickness"] == pytest.approx(plain["cone_thickness"])
+    # a plain cone is the cylinder of V-2007 divided by cos α
+    assert plain["cone_thickness"] == pytest.approx(
+        1.6 * reduced / (2 * 170 * 0.85 - 1.6) / math.cos(math.radians(45.0))
+    )
+    # V-3106: knuckle terms add to the plain length; a cone with equal ends would be a cylinder of length L_x
+    alpha = math.radians(30.0)
+    base = equivalent_length(700.0, 2020.0, 1020.0, alpha)
+    assert base == pytest.approx(350.0 * (1.0 + 1020.0 / 2020.0))
+    both = equivalent_length(700.0, 2020.0, 1020.0, alpha, 200.0, 14.0, 60.0)
+    assert both - base == pytest.approx(214.0 * 0.5 + 60.0 * 1020.0 / 2020.0 * 0.5)
+    assert equivalent_length(700.0, 2020.0, 2020.0, alpha) == pytest.approx(700.0)
+    cone = _run(
+        "V-3106",
+        large_diameter="2020 mm",
+        small_diameter="1020 mm",
+        axial_length="866 mm",
+        half_apex_angle="30 deg",
+        nominal_thickness="12 mm",
+        thickness_allowance="2 mm",
+        factor_a="0.0012",
+        elastic_modulus="200000 MPa",
+    )
+    assert cone["effective_thickness"] == pytest.approx(10.0 * math.cos(alpha))
+    assert cone["allowable_external_pressure"] == pytest.approx(
+        2 * 0.0012 * 2.0e5 / 3 / (2020.0 / (10.0 * math.cos(alpha)))
+    )

@@ -1,0 +1,206 @@
+calculation: mechanical/V-2207
+cases:
+  - id: V-2207-V1
+    title: Plain 20 degree cone on a 2 m shell at 1 MPa
+    kind: hand_calculation
+    source: >-
+      Cone: 1.0 x 2000/(2 x 150 - 1.0)/cos 20 = 7.1182 mm. Whether the junction needs a thicker section is
+      left to figure 7-13, so the result carries a note.
+    inputs:
+      design_pressure: {value: 1.0, unit: MPa}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      half_apex_angle: {value: 20, unit: deg}
+      large_end_diameter: {value: 2000, unit: mm}
+      large_end: plain
+    expect:
+      warnings: [large_end_reinforcement_not_judged]
+      results:
+        cone_thickness: {value: 7.118246, unit: mm, rel_tol: 1.0e-6}
+        large_end_thickness: {value: 7.118246, unit: mm, rel_tol: 1.0e-6}
+        large_chart_abscissa: {value: 0.006666667, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2207-V2
+    title: 30 degree reducer 2000 to 800 mm with Q1 = 1.5 and Q2 = 2.0
+    kind: hand_calculation
+    source: >-
+      Cone: 1.0 x 2000/(2 x 150 - 1.0)/cos 30 = 7.7237 mm. Large end: cylinder d = 1.0 x 2000/(2 x 150 - 1.0)
+      = 6.689 mm, d/R = 0.006667; Q x d = 1.5 x 6.689 = 10.033 mm; not below the cone (7.7237) nor 0.15 % of
+      the diameter (3): 10.033 mm. Lengths sqrt(2 x 2000 x 10.033/cos 30) = 215.27 mm on the cone and 200.33
+      mm on the cylinder. Small end: cylinder d = 1.0 x 800/(2 x 150 - 1.0) = 2.6756 mm, d/R = 0.006667; Q x d
+      = 2.0 x 2.6756 = 5.3512 mm; not below the cone (7.7237) nor 0.15 % of the diameter (1.2): 7.7237 mm.
+      Lengths sqrt(2 x 800 x 7.7237/cos 30) = 119.46 mm on the cone and 111.17 mm on the cylinder. Q1 and Q2
+      are the reader's chart values.
+    inputs:
+      design_pressure: {value: 1.0, unit: MPa}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      half_apex_angle: {value: 30, unit: deg}
+      large_end_diameter: {value: 2000, unit: mm}
+      large_end: plain
+      factor_q1: {value: 1.5, unit: "1"}
+      small_end_diameter: {value: 800, unit: mm}
+      small_end: plain
+      factor_q2: {value: 2.0, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        cone_thickness: {value: 7.723749, unit: mm, rel_tol: 1.0e-6}
+        large_end_thickness: {value: 10.03344, unit: mm, rel_tol: 1.0e-6}
+        small_end_thickness: {value: 7.723749, unit: mm, rel_tol: 1.0e-6}
+        large_cone_length: {value: 215.2731, unit: mm, rel_tol: 1.0e-6}
+        large_cylinder_length: {value: 200.3342, unit: mm, rel_tol: 1.0e-6}
+        small_cone_length: {value: 119.4562, unit: mm, rel_tol: 1.0e-6}
+        small_cylinder_length: {value: 111.1665, unit: mm, rel_tol: 1.0e-6}
+        large_cylinder_thickness: {value: 6.688963, unit: mm, rel_tol: 1.0e-6}
+        small_cylinder_thickness: {value: 2.675585, unit: mm, rel_tol: 1.0e-6}
+        large_chart_abscissa: {value: 0.006666667, unit: "1", rel_tol: 1.0e-6}
+        small_chart_abscissa: {value: 0.006666667, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2207-V3
+    title: 45 degree cone with a 300 mm knuckle at the large end
+    kind: hand_calculation
+    source: >-
+      Knuckle r/DiL = 0.15: f = [1 - 2 x 0.15 x (1 - cos 45)]/(2 cos 45) = 0.6450, K = 0.6450 x [3 +
+      sqrt(0.6450/0.15)]/4 = 0.8181 (tables 7-7 and 7-6 give the same). Knuckle 0.8181 x 1.6 x 2000/(2 x 144.5
+      - 0.5 x 1.6) = 9.0835 mm; cone where the knuckle ends 0.6450 x 1.6 x 2000/(144.5 - 0.5 x 1.6) = 14.363
+      mm; the larger, not below 0.0015 x 2000 = 3 mm, governs: 14.363 mm.
+    inputs:
+      design_pressure: {value: 1.6, unit: MPa}
+      allowable_stress: {value: 170, unit: MPa}
+      joint_efficiency: {value: 0.85, unit: "1"}
+      half_apex_angle: {value: 45, unit: deg}
+      large_end_diameter: {value: 2000, unit: mm}
+      large_end: knuckle
+      large_knuckle_radius: {value: 300, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        cone_thickness: {value: 14.36269, unit: mm, rel_tol: 1.0e-6}
+        large_end_thickness: {value: 14.36269, unit: mm, rel_tol: 1.0e-6}
+        knuckle_thickness: {value: 9.083542, unit: mm, rel_tol: 1.0e-6}
+        adjoining_cone_thickness: {value: 14.36269, unit: mm, rel_tol: 1.0e-6}
+        knuckle_factor: {value: 0.8180865, unit: "1", rel_tol: 1.0e-6}
+        cone_factor: {value: 0.6449747, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2207-V4
+    title: 60 degree hopper cone with knuckles at both ends
+    kind: hand_calculation
+    source: >-
+      Knuckle r/DiL = 0.2: f = [1 - 2 x 0.2 x (1 - cos 60)]/(2 cos 60) = 0.8000, K = 0.8000 x [3 +
+      sqrt(0.8000/0.2)]/4 = 1.0000 (tables 7-7 and 7-6 give the same). Knuckle 1.0000 x 0.8 x 1500/(2 x 137 -
+      0.5 x 0.8) = 4.386 mm; cone where the knuckle ends 0.8000 x 0.8 x 1500/(137 - 0.5 x 0.8) = 7.0278 mm;
+      the larger, not below 0.0015 x 1500 = 2.25 mm, governs: 7.0278 mm. Small end: cylinder d = 0.8 x 600/(2
+      x 137 - 0.8) = 1.757 mm, d/R = 0.005839; Q x d = 3.5 x 1.757 = 6.1493 mm; not below the cone (7.0278)
+      nor 0.15 % of the diameter (0.9): 7.0278 mm. Lengths sqrt(1 x 600 x 7.0278/cos 60) = 91.833 mm on the
+      cone and 64.936 mm on the cylinder.
+    inputs:
+      design_pressure: {value: 0.8, unit: MPa}
+      allowable_stress: {value: 137, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      half_apex_angle: {value: 60, unit: deg}
+      large_end_diameter: {value: 1500, unit: mm}
+      large_end: knuckle
+      large_knuckle_radius: {value: 300, unit: mm}
+      small_end_diameter: {value: 600, unit: mm}
+      small_end: knuckle
+      factor_q2: {value: 3.5, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        cone_thickness: {value: 7.027818, unit: mm, rel_tol: 1.0e-6}
+        large_end_thickness: {value: 7.027818, unit: mm, rel_tol: 1.0e-6}
+        small_end_thickness: {value: 7.027818, unit: mm, rel_tol: 1.0e-6}
+        small_cone_length: {value: 91.83345, unit: mm, rel_tol: 1.0e-6}
+        small_cylinder_length: {value: 64.93605, unit: mm, rel_tol: 1.0e-6}
+        knuckle_thickness: {value: 4.385965, unit: mm, rel_tol: 1.0e-6}
+        adjoining_cone_thickness: {value: 7.027818, unit: mm, rel_tol: 1.0e-6}
+        knuckle_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        cone_factor: {value: 0.8, unit: "1", rel_tol: 1.0e-6}
+        small_cylinder_thickness: {value: 1.756955, unit: mm, rel_tol: 1.0e-6}
+        small_chart_abscissa: {value: 0.005839416, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2207-B1
+    title: Very thin 4 m shell, the 0.001 rule and the 0.15 % minimum
+    kind: boundary
+    source: >-
+      Cone: 0.1 x 4000/(2 x 150 - 0.1)/cos 25 = 1.4717 mm. Large end: cylinder d = 0.1 x 4000/(2 x 150 - 0.1)
+      = 1.3338 mm, d/R = 0.0006667; below 0.001, so 0.001 x 2.0 x 2000.7 = 4.0013 mm; not below the cone
+      (1.4717) nor 0.15 % of the diameter (6): 6 mm. Lengths sqrt(2 x 4000 x 6/cos 25) = 230.14 mm on the cone
+      and 219.09 mm on the cylinder.
+    inputs:
+      design_pressure: {value: 0.1, unit: MPa}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      half_apex_angle: {value: 25, unit: deg}
+      large_end_diameter: {value: 4000, unit: mm}
+      large_end: plain
+      factor_q1: {value: 2.0, unit: "1"}
+    expect:
+      warnings: [large_end_thin_shell_rule]
+      results:
+        cone_thickness: {value: 1.471661, unit: mm, rel_tol: 1.0e-6}
+        large_end_thickness: {value: 6, unit: mm, rel_tol: 1.0e-6}
+        large_cone_length: {value: 230.135, unit: mm, rel_tol: 1.0e-6}
+        large_cylinder_length: {value: 219.089, unit: mm, rel_tol: 1.0e-6}
+        large_cylinder_thickness: {value: 1.333778, unit: mm, rel_tol: 1.0e-6}
+        large_chart_abscissa: {value: 0.001, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2207-B2
+    title: Plain large end at 40 degrees without Q1
+    kind: boundary
+    source: >-
+      Cone: 1.0 x 2000/(2 x 150 - 1.0)/cos 40 = 8.7318 mm. Above 31.5 degrees the junction always needs a
+      thicker section and, between 30 and 45 degrees, a fully examined full-penetration weld, so the result
+      carries two notes.
+    inputs:
+      design_pressure: {value: 1.0, unit: MPa}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      half_apex_angle: {value: 40, unit: deg}
+      large_end_diameter: {value: 2000, unit: mm}
+      large_end: plain
+    expect:
+      warnings: [large_end_reinforcement_required, large_end_weld_requirements]
+      results:
+        cone_thickness: {value: 8.731821, unit: mm, rel_tol: 1.0e-6}
+        large_end_thickness: {value: 8.731821, unit: mm, rel_tol: 1.0e-6}
+        large_chart_abscissa: {value: 0.006666667, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2207-R1
+    title: Knuckle radius of 5 % of the diameter
+    kind: reject
+    source: >-
+      r/DiL = 0.05 is below 0.10, outside the tables of K and f.
+    inputs:
+      design_pressure: {value: 1.0, unit: MPa}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      half_apex_angle: {value: 45, unit: deg}
+      large_end_diameter: {value: 2000, unit: mm}
+      large_end: knuckle
+      large_knuckle_radius: {value: 100, unit: mm}
+    expect_error: out_of_scope
+  - id: V-2207-R2
+    title: Small end without its type
+    kind: reject
+    source: >-
+      With a small-end diameter the calculation needs to know whether that end is plain or has a knuckle.
+    inputs:
+      design_pressure: {value: 1.0, unit: MPa}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      half_apex_angle: {value: 30, unit: deg}
+      large_end_diameter: {value: 2000, unit: mm}
+      large_end: plain
+      factor_q1: {value: 1.5, unit: "1"}
+      small_end_diameter: {value: 800, unit: mm}
+    expect_error: missing_input
+  - id: V-2207-R3
+    title: Half apex angle of 65 degrees
+    kind: reject
+    source: >-
+      Cones above 60 degrees are outside the clause (designed as flat covers or by analysis).
+    inputs:
+      design_pressure: {value: 1.0, unit: MPa}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1.0, unit: "1"}
+      half_apex_angle: {value: 65, unit: deg}
+      large_end_diameter: {value: 2000, unit: mm}
+      large_end: knuckle
+      large_knuckle_radius: {value: 300, unit: mm}
+    expect_error: out_of_scope

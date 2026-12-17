@@ -1,0 +1,142 @@
+calculation: mechanical/V-3106
+cases:
+  - id: V-3106-V1
+    title: 30 degree cone 2020 to 1020 mm under full vacuum
+    kind: hand_calculation
+    source: >-
+      Le = 866.0/2 x (1 + 1020/2020) = 651.64 mm; dec = (12 - 2) cos 30 = 8.6603 mm; Le/DL = 0.3226, DL/dec =
+      233.25. With A = 0.0012 (the reader's chart value) 2AE/3 = 160 MPa; chart B = 110 MPa: [p] = 110/233.25
+      = 0.4716 MPa. pc/[p] = 0.212.
+    inputs:
+      large_diameter: {value: 2020, unit: mm}
+      small_diameter: {value: 1020, unit: mm}
+      axial_length: {value: 866.0, unit: mm}
+      half_apex_angle: {value: 30, unit: deg}
+      nominal_thickness: {value: 12, unit: mm}
+      thickness_allowance: {value: 2, unit: mm}
+      factor_a: {value: 0.0012, unit: "1"}
+      elastic_modulus: {value: 200000, unit: MPa}
+      factor_b: {value: 110, unit: MPa}
+      external_pressure: {value: 0.1, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        allowable_external_pressure: {value: 0.471598, unit: MPa, rel_tol: 1.0e-6}
+        equivalent_length: {value: 651.6436, unit: mm, rel_tol: 1.0e-6}
+        effective_thickness: {value: 8.660254, unit: mm, rel_tol: 1.0e-6}
+        length_ratio: {value: 0.3225958, unit: "1", rel_tol: 1.0e-6}
+        diameter_thickness_ratio: {value: 233.2495, unit: "1", rel_tol: 1.0e-6}
+        pressure_ratio: {value: 0.212045, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3106-V2
+    title: Cone with knuckles at both ends, elastic range
+    kind: hand_calculation
+    source: >-
+      Le = 700.0/2 x (1 + 1020/2020) = 526.73 mm + (200 + 14) sin 30 + 60 x 1020/2020 x sin 30 = 648.88 mm;
+      dec = (10 - 1.5) cos 30 = 7.3612 mm; Le/DL = 0.3212, DL/dec = 274.41. With A = 0.0005 (the reader's
+      chart value) 2AE/3 = 65 MPa; no chart B, elastic range: [p] = 65/274.41 = 0.23687 MPa. pc/[p] = 0.4222.
+    inputs:
+      large_diameter: {value: 2020, unit: mm}
+      small_diameter: {value: 1020, unit: mm}
+      axial_length: {value: 700.0, unit: mm}
+      half_apex_angle: {value: 30, unit: deg}
+      nominal_thickness: {value: 10, unit: mm}
+      thickness_allowance: {value: 1.5, unit: mm}
+      factor_a: {value: 0.0005, unit: "1"}
+      elastic_modulus: {value: 195000, unit: MPa}
+      external_pressure: {value: 0.1, unit: MPa}
+      large_knuckle_radius: {value: 200, unit: mm}
+      large_knuckle_thickness: {value: 14, unit: mm}
+      small_knuckle_radius: {value: 60, unit: mm}
+    expect:
+      warnings: [elastic_range_assumed]
+      results:
+        allowable_external_pressure: {value: 0.2368708, unit: MPa, rel_tol: 1.0e-6}
+        equivalent_length: {value: 648.8812, unit: mm, rel_tol: 1.0e-6}
+        effective_thickness: {value: 7.361216, unit: mm, rel_tol: 1.0e-6}
+        length_ratio: {value: 0.3212283, unit: "1", rel_tol: 1.0e-6}
+        diameter_thickness_ratio: {value: 274.4112, unit: "1", rel_tol: 1.0e-6}
+        pressure_ratio: {value: 0.4221711, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3106-V3
+    title: Shallow cone with a knuckle at the large end only
+    kind: hand_calculation
+    source: >-
+      Le = 1500.0/2 x (1 + 2400/3000) = 1350 mm + (300 + 16) sin 11.31 = 1412 mm; dec = (14 - 2) cos 11.31 =
+      11.767 mm; Le/DL = 0.4707, DL/dec = 254.95. With A = 0.0004 (the reader's chart value) 2AE/3 = 53.333
+      MPa; no chart B, elastic range: [p] = 53.333/254.95 = 0.20919 MPa.
+    inputs:
+      large_diameter: {value: 3000, unit: mm}
+      small_diameter: {value: 2400, unit: mm}
+      axial_length: {value: 1500.0, unit: mm}
+      half_apex_angle: {value: 11.31, unit: deg}
+      nominal_thickness: {value: 14, unit: mm}
+      thickness_allowance: {value: 2, unit: mm}
+      factor_a: {value: 0.0004, unit: "1"}
+      elastic_modulus: {value: 200000, unit: MPa}
+      large_knuckle_radius: {value: 300, unit: mm}
+      large_knuckle_thickness: {value: 16, unit: mm}
+    expect:
+      warnings: [elastic_range_assumed]
+      results:
+        allowable_external_pressure: {value: 0.2091905, unit: MPa, rel_tol: 1.0e-6}
+        equivalent_length: {value: 1411.973, unit: mm, rel_tol: 1.0e-6}
+        effective_thickness: {value: 11.76697, unit: mm, rel_tol: 1.0e-6}
+        length_ratio: {value: 0.4706577, unit: "1", rel_tol: 1.0e-6}
+        diameter_thickness_ratio: {value: 254.951, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3106-B1
+    title: Calculation pressure above the allowable
+    kind: boundary
+    source: >-
+      Le = 866.0/2 x (1 + 1020/2020) = 651.64 mm; dec = (8 - 2) cos 30 = 5.1962 mm; Le/DL = 0.3226, DL/dec =
+      388.75. With A = 0.0004 (the reader's chart value) 2AE/3 = 53.333 MPa; chart B = 50 MPa: [p] = 50/388.75
+      = 0.12862 MPa. pc/[p] = 1.166. The pressure is above [p], so the result carries a note.
+    inputs:
+      large_diameter: {value: 2020, unit: mm}
+      small_diameter: {value: 1020, unit: mm}
+      axial_length: {value: 866.0, unit: mm}
+      half_apex_angle: {value: 30, unit: deg}
+      nominal_thickness: {value: 8, unit: mm}
+      thickness_allowance: {value: 2, unit: mm}
+      factor_a: {value: 0.0004, unit: "1"}
+      elastic_modulus: {value: 200000, unit: MPa}
+      factor_b: {value: 50, unit: MPa}
+      external_pressure: {value: 0.15, unit: MPa}
+    expect:
+      warnings: [external_pressure_exceeds_allowable]
+      results:
+        allowable_external_pressure: {value: 0.1286176, unit: MPa, rel_tol: 1.0e-6}
+        equivalent_length: {value: 651.6436, unit: mm, rel_tol: 1.0e-6}
+        effective_thickness: {value: 5.196152, unit: mm, rel_tol: 1.0e-6}
+        length_ratio: {value: 0.3225958, unit: "1", rel_tol: 1.0e-6}
+        diameter_thickness_ratio: {value: 388.7492, unit: "1", rel_tol: 1.0e-6}
+        pressure_ratio: {value: 1.166248, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3106-R1
+    title: Thick small cone, DL/dec below 20
+    kind: reject
+    source: >-
+      dec = 28 cos 30 = 24.25 mm and DL/dec = 16.5: the rules for thick shells are not covered.
+    inputs:
+      large_diameter: {value: 400, unit: mm}
+      small_diameter: {value: 200, unit: mm}
+      axial_length: {value: 173.2, unit: mm}
+      half_apex_angle: {value: 30, unit: deg}
+      nominal_thickness: {value: 30, unit: mm}
+      thickness_allowance: {value: 2, unit: mm}
+      factor_a: {value: 0.01, unit: "1"}
+      elastic_modulus: {value: 200000, unit: MPa}
+    expect_error: out_of_scope
+  - id: V-3106-R2
+    title: Large-end knuckle without its thickness
+    kind: reject
+    source: >-
+      Formula (7-27) needs the knuckle thickness together with its radius.
+    inputs:
+      large_diameter: {value: 2020, unit: mm}
+      small_diameter: {value: 1020, unit: mm}
+      axial_length: {value: 700.0, unit: mm}
+      half_apex_angle: {value: 30, unit: deg}
+      nominal_thickness: {value: 10, unit: mm}
+      thickness_allowance: {value: 1.5, unit: mm}
+      factor_a: {value: 0.0005, unit: "1"}
+      elastic_modulus: {value: 195000, unit: MPa}
+      large_knuckle_radius: {value: 200, unit: mm}
+    expect_error: missing_input

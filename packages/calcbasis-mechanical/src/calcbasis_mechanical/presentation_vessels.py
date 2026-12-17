@@ -690,6 +690,29 @@ VESSEL_SYMBOLS = {
     "δ_r": r"\delta_r",
     "x_Q": r"x_Q",
     "R_i/D_i": r"R_i/D_i",
+    "δ_rL": r"\delta_{rL}",
+    "δ_rs": r"\delta_{rs}",
+    "L_1L": r"L_{1L}",
+    "L_L": r"L_L",
+    "L_1s": r"L_{1s}",
+    "δ_K": r"\delta_K",
+    "δ_f": r"\delta_f",
+    "δ_L": r"\delta_L",
+    "x_1": r"x_1",
+    "x_2": r"x_2",
+    "D_iL": r"D_{iL}",
+    "D_is": r"D_{is}",
+    "Q_1": r"Q_1",
+    "Q_2": r"Q_2",
+    "L_e": r"L_e",
+    "δ_ec": r"\delta_{ec}",
+    "L_e/D_L": r"L_e/D_L",
+    "D_L/δ_ec": r"D_L/\delta_{ec}",
+    "δ_nc": r"\delta_{nc}",
+    "r_s": r"r_s",
+    "D_L": r"D_L",
+    "D_s": r"D_s",
+    "L_x": r"L_x",
 }
 
 _PMAX = r"t = t_n - c"
@@ -1541,6 +1564,24 @@ VESSELS = {
             r"P_a = \frac{2\,S\,E\,t\cos\alpha}{D + 1.2\,t\cos\alpha}",
         ],
     },
+    "mechanical/V-2207": {
+        "group": "vessel-shells",
+        "slug": "v-2207-gb-conical-shell",
+        "guidance": (
+            "Use this to size a cone or reducer of a GB/T 150 vessel for internal pressure: the cone itself, "
+            "a large end with a knuckle, and the thicker sections at the large and small junctions once Q is "
+            "read from the standard."
+        ),
+        "formulas_latex": [
+            r"\delta_c = \dfrac{p_c D_{iL}}{2[\sigma]^t\phi - p_c}\cdot\dfrac{1}{\cos\alpha}",
+            r"\delta_r = Q\,\delta,\quad \delta = \dfrac{p_c D_i}{2[\sigma]^t\phi - p_c}",
+            r"\delta_r = \max\left[\dfrac{K p_c D_{iL}}{2[\sigma]^t\phi - 0.5 p_c},\ \dfrac{f p_c "
+            r"D_{iL}}{[\sigma]^t\phi - 0.5 p_c}\right]",
+            r"f = \dfrac{1 - \dfrac{2r}{D_{iL}}(1 - \cos\alpha)}{2\cos\alpha},\quad K = \dfrac{f}{4}\left(3 + "
+            r"\sqrt{\dfrac{f D_{iL}}{r}}\right)",
+            r"L_1 = \sqrt{\dfrac{2 D_i \delta_r}{\cos\alpha}},\quad L = \sqrt{2 D_i \delta_r}",
+        ],
+    },
     "mechanical/V-2212": {
         "group": "vessel-shells",
         "slug": "v-2212-cone-development-mass",
@@ -1779,6 +1820,22 @@ VESSELS = {
             r"spherical cap)};\quad R_o = D_o/2\ \text{(hemispherical)}",
             r"A = \dfrac{0.125}{R_o/\delta_e}",
             r"[p] = \dfrac{B}{R_o/\delta_e};\quad B = \dfrac{2 A E^t}{3}\ \text{to the left of the material line}",
+        ],
+    },
+    "mechanical/V-3106": {
+        "group": "vessel-external-pressure",
+        "slug": "v-3106-gb-cone-external-pressure",
+        "guidance": (
+            "Use this to check a cone of a GB/T 150 vessel under vacuum or jacket pressure: it gives the "
+            "equivalent length and thickness for reading factor A and the allowable external pressure from "
+            "factor B."
+        ),
+        "formulas_latex": [
+            r"L_e = \dfrac{L_x}{2}\left(1 + \dfrac{D_s}{D_L}\right) + (r + \delta_r)\sin\alpha + "
+            r"r_s\dfrac{D_s}{D_L}\sin\alpha",
+            r"\delta_{ec} = (\delta_{nc} - C)\cos\alpha",
+            r"[p] = \dfrac{B}{D_L/\delta_{ec}};\quad B = \dfrac{2 A E^t}{3}\ \text{to the left of the material"
+            r" line}",
         ],
     },
     "mechanical/V-3201": {

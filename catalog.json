@@ -149,7 +149,7 @@
     }
   },
   "counts": {
-    "available": 520,
+    "available": 522,
     "hosted": 46,
     "planned": 0
   },
@@ -19321,7 +19321,7 @@
           "description": "K · L (when the length is given).",
           "unit": "mm",
           "symbol": "L_e",
-          "symbol_latex": "L_{e}"
+          "symbol_latex": "L_e"
         },
         {
           "name": "euler_load",
@@ -40346,7 +40346,7 @@
           "description": "Equivalent length of straight pipe for all N fittings.",
           "unit": "m",
           "symbol": "L_e",
-          "symbol_latex": "L_{e}"
+          "symbol_latex": "L_e"
         }
       ],
       "intermediates": [
@@ -41042,7 +41042,7 @@
           "description": "Equivalent length of straight pipe.",
           "unit": "m",
           "symbol": "L_e",
-          "symbol_latex": "L_{e}"
+          "symbol_latex": "L_e"
         }
       ],
       "intermediates": [
@@ -43383,7 +43383,7 @@
           "description": "Length of a single pipe with the diameter and friction factor of the first row that has the same head loss at the total flow.",
           "unit": "m",
           "symbol": "L_e",
-          "symbol_latex": "L_{e}"
+          "symbol_latex": "L_e"
         },
         {
           "name": "highest_velocity",
@@ -45565,14 +45565,14 @@
           "description": "Flow at the start.",
           "unit": "m**3/h",
           "symbol": "Q_1",
-          "symbol_latex": "Q_{1}"
+          "symbol_latex": "Q_1"
         },
         {
           "name": "final_flow",
           "description": "Flow at the end.",
           "unit": "m**3/h",
           "symbol": "Q_2",
-          "symbol_latex": "Q_{2}"
+          "symbol_latex": "Q_2"
         }
       ],
       "intermediates": [
@@ -47325,7 +47325,7 @@
             "hard_min_exclusive": true,
             "unit": "m**3/h"
           },
-          "symbol_latex": "Q_{1}"
+          "symbol_latex": "Q_1"
         },
         {
           "name": "head_1",
@@ -47432,7 +47432,7 @@
           "description": "Flow at the corresponding new point.",
           "unit": "m**3/h",
           "symbol": "Q_2",
-          "symbol_latex": "Q_{2}"
+          "symbol_latex": "Q_2"
         },
         {
           "name": "head_2",
@@ -52537,7 +52537,7 @@
           "description": "Volumetric flow at upstream conditions (mechanical/P-401 converts to standard conditions).",
           "unit": "m**3/h",
           "symbol": "Q_1",
-          "symbol_latex": "Q_{1}"
+          "symbol_latex": "Q_1"
         }
       ],
       "formulas": [
@@ -79625,7 +79625,7 @@
           "description": "Cone: inner radius of the developed sector.",
           "unit": "mm",
           "symbol": "r_s",
-          "symbol_latex": "r_{s}"
+          "symbol_latex": "r_s"
         },
         {
           "name": "developed_sector_angle",
@@ -86618,7 +86618,7 @@
       "group": "vessel-shells",
       "slug": "v-2007-gb-shell-thickness",
       "guidance": "Use this for the calculated thickness of a cylinder or sphere under internal pressure to GB/T 150.3: it applies the chapter 3 formulas with the allowable stress and welded joint coefficient, and gives the maximum allowable working pressure of the plate you chose.",
-      "updated": "2026-12-17T19:38:04+00:00",
+      "updated": "2026-12-17T19:43:58+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -89883,7 +89883,7 @@
       "group": "vessel-shells",
       "slug": "v-2108-gb-formed-heads",
       "guidance": "Use this to size an ellipsoidal or torispherical head of a GB/T 150 vessel for internal pressure, including the 2024 edition's check whether a thin head may buckle in the knuckle.",
-      "updated": "2026-12-17T19:38:04+00:00",
+      "updated": "2026-12-17T19:43:58+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -90121,7 +90121,7 @@
       "group": "vessel-shells",
       "slug": "v-2109-gb-spherical-cap-head",
       "guidance": "Use this for a spherical cap head welded straight to the cylinder, as an end head or between two chambers, to get the cap thickness and the thickness and length of the reinforced edge once Q is read from the standard.",
-      "updated": "2026-12-17T19:38:04+00:00",
+      "updated": "2026-12-17T19:43:58+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -90379,6 +90379,368 @@
         }
       ],
       "featured_case": "V-2201-V1"
+    },
+    {
+      "id": "mechanical/V-2207",
+      "name": "Conical shell and its junctions under internal pressure (GB/T 150.3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Thickness of a conical shell by GB/T 150.3-2024 clause 7.6: the cone, a large end with a knuckle (factors K and f) or with a reinforced section Q_1·δ, and a small end with a reinforced section Q_2·δ, with the minimum lengths of the reinforced sections.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Calculation pressure p_c.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{c}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress [σ]^t at the design temperature (the lowest of cone, knuckle and cylinders).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]^t"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Welded joint efficiency φ.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "half_apex_angle",
+          "description": "Half apex angle α of the cone.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "large_end_diameter",
+          "description": "Inside diameter D_iL at the large end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_iL",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{iL}"
+        },
+        {
+          "name": "large_end",
+          "description": "Large end: plain (cone welded to the cylinder) or knuckle.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "plain",
+            "knuckle"
+          ]
+        },
+        {
+          "name": "large_knuckle_radius",
+          "description": "Inside radius r of the large-end knuckle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "factor_q1",
+          "description": "Q_1 read from figure 7-14, where the large-end junction needs it (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 7.0,
+            "unit": "1"
+          },
+          "symbol_latex": "Q_1"
+        },
+        {
+          "name": "small_end_diameter",
+          "description": "Inside diameter D_is at the small end (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_is",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{is}"
+        },
+        {
+          "name": "small_end",
+          "description": "Small end: plain or knuckle (needed with small_end_diameter).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "plain",
+            "knuckle"
+          ]
+        },
+        {
+          "name": "factor_q2",
+          "description": "Q_2 read from figure 7-16 or 7-17, where the small end needs it (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 7.0,
+            "unit": "1"
+          },
+          "symbol_latex": "Q_2"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cone_thickness",
+          "description": "Calculation thickness of the cone.",
+          "unit": "mm",
+          "symbol": "δ_c",
+          "symbol_latex": "\\delta_c"
+        },
+        {
+          "name": "large_end_thickness",
+          "description": "Calculation thickness of the large-end knuckle or section.",
+          "unit": "mm",
+          "symbol": "δ_rL",
+          "symbol_latex": "\\delta_{rL}"
+        },
+        {
+          "name": "small_end_thickness",
+          "description": "Calculation thickness of the small-end reinforced section.",
+          "unit": "mm",
+          "symbol": "δ_rs",
+          "symbol_latex": "\\delta_{rs}"
+        },
+        {
+          "name": "large_cone_length",
+          "description": "Minimum reinforced length on the cone, large end.",
+          "unit": "mm",
+          "symbol": "L_1L",
+          "symbol_latex": "L_{1L}"
+        },
+        {
+          "name": "large_cylinder_length",
+          "description": "Minimum reinforced length on the cylinder, large end.",
+          "unit": "mm",
+          "symbol": "L_L",
+          "symbol_latex": "L_L"
+        },
+        {
+          "name": "small_cone_length",
+          "description": "Minimum reinforced length on the cone, small end.",
+          "unit": "mm",
+          "symbol": "L_1s",
+          "symbol_latex": "L_{1s}"
+        },
+        {
+          "name": "small_cylinder_length",
+          "description": "Minimum reinforced length on the cylinder, small end.",
+          "unit": "mm",
+          "symbol": "L_s",
+          "symbol_latex": "L_s"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "knuckle_thickness",
+          "description": "Knuckle by formula (7-24).",
+          "unit": "mm",
+          "symbol": "δ_K",
+          "symbol_latex": "\\delta_K"
+        },
+        {
+          "name": "adjoining_cone_thickness",
+          "description": "Cone next to the knuckle, (7-25).",
+          "unit": "mm",
+          "symbol": "δ_f",
+          "symbol_latex": "\\delta_f"
+        },
+        {
+          "name": "knuckle_factor",
+          "description": "Factor K.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "cone_factor",
+          "description": "Factor f.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "large_cylinder_thickness",
+          "description": "Cylinder at the large end, (5-1).",
+          "unit": "mm",
+          "symbol": "δ_L",
+          "symbol_latex": "\\delta_L"
+        },
+        {
+          "name": "small_cylinder_thickness",
+          "description": "Cylinder at the small end, (5-1).",
+          "unit": "mm",
+          "symbol": "δ_s",
+          "symbol_latex": "\\delta_s"
+        },
+        {
+          "name": "large_chart_abscissa",
+          "description": "Abscissa for figures 7-13 and 7-14.",
+          "unit": "1",
+          "symbol": "x_1",
+          "symbol_latex": "x_1"
+        },
+        {
+          "name": "small_chart_abscissa",
+          "description": "Abscissa for figures 7-15 to 7-17.",
+          "unit": "1",
+          "symbol": "x_2",
+          "symbol_latex": "x_2"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "δ_c = p_c·D_iL / (2·[σ]^t·φ − p_c) / cos α",
+          "latex": "\\delta_c = \\dfrac{p_c D_{iL}}{2[\\sigma]^t\\phi - p_c}\\cdot\\dfrac{1}{\\cos\\alpha}"
+        },
+        {
+          "text": "δ_r = Q·δ, with δ = p_c·D_i / (2·[σ]^t·φ − p_c) of the cylinder at that end",
+          "latex": "\\delta_r = Q\\,\\delta,\\quad \\delta = \\dfrac{p_c D_i}{2[\\sigma]^t\\phi - p_c}"
+        },
+        {
+          "text": "knuckle: δ_r = max[ K·p_c·D_iL / (2·[σ]^t·φ − 0.5·p_c), f·p_c·D_iL / ([σ]^t·φ − 0.5·p_c) ]",
+          "latex": "\\delta_r = \\max\\left[\\dfrac{K p_c D_{iL}}{2[\\sigma]^t\\phi - 0.5 p_c},\\ \\dfrac{f p_c D_{iL}}{[\\sigma]^t\\phi - 0.5 p_c}\\right]"
+        },
+        {
+          "text": "f = [1 − 2·(r/D_iL)·(1 − cos α)] / (2·cos α), K = f·[3 + √(f·D_iL/r)] / 4",
+          "latex": "f = \\dfrac{1 - \\dfrac{2r}{D_{iL}}(1 - \\cos\\alpha)}{2\\cos\\alpha},\\quad K = \\dfrac{f}{4}\\left(3 + \\sqrt{\\dfrac{f D_{iL}}{r}}\\right)"
+        },
+        {
+          "text": "L_1 = √(2·D_i·δ_r / cos α), L = √(2·D_i·δ_r); with a small-end knuckle without the factor 2",
+          "latex": "L_1 = \\sqrt{\\dfrac{2 D_i \\delta_r}{\\cos\\alpha}},\\quad L = \\sqrt{2 D_i \\delta_r}"
+        }
+      ],
+      "assumptions": [
+        "Internal pressure only; no added axial force or moment at the junctions.",
+        "One allowable stress and joint efficiency for cone, knuckle and cylinders.",
+        "The mid-surface radius used for the δ/R < 0.001 rule is (D_i + δ)/2."
+      ],
+      "limitations": [
+        "Q_1 and Q_2, and the judgement whether a junction needs a thicker section, come from the figures of the standard, which are not included.",
+        "Half apex angles above 60° are outside the clause.",
+        "Thicknesses are calculation thicknesses: add corrosion allowance and tolerances."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024 Pressure vessels, Part 3: Design, clause 7.6 (conical heads), 7.6.1 to 7.6.5",
+          "license_status": "method_cited",
+          "note": "Read on 2026-12-17 in the 2024 edition and restated here in our own words. Cone: formula (7-14) with the inside diameter at the large end. Large end without a knuckle: whether the junction needs a thicker section is read from figure 7-13 (always above a half apex angle of 31.5°); if it does, cone and cylinder get δ_r = Q_1·δ, formula (7-15), over lengths of √(2·D_iL·δ_r/cos α) and √(2·D_iL·δ_r). Small end without a knuckle: figure 7-15 and δ_r = Q_2·δ, formula (7-16), with the same lengths on D_is. Where δ/R is below 0.001, δ_r = 0.001·Q·R with Q read at an abscissa of 0.001. Large end with a knuckle: the larger of formulas (7-24) and (7-25), the second being (7-14) at the cone diameter where the knuckle ends, which is then reported as the cone thickness; the factors K and f are tabulated in tables 7-6 and 7-7 and are computed here from f = [1 − 2·(r/D_iL)·(1 − cos α)]/(2·cos α) and K = f·[3 + √(f·D_iL/r)]/4, which reproduces every entry of both tables that was compared (eight of K, four of f) to four figures; the expression for K is our reading of the table, the standard prints only the table. Small end with a knuckle: formula (7-16) with Q_2 from figure 7-16 up to 45° and figure 7-17 above, over lengths of √(D_is·δ_r/cos α) and √(D_is·δ_r). Table 7-4: a knuckle is required at either end above 45°, cones above 60° are outside the clause, and between 30° and 45° a large end without a knuckle needs a ground, fully examined full-penetration weld. Clause 7.6.1.3: a knuckle or reinforced section is not thinner than the cone and not thinner than 0.15 % of the cylinder inside diameter. The figures are not reproduced: Q_1 and Q_2 are inputs with no default. The reinforcement by area under added axial loads (7.6.4.3) and external pressure (7.6.6) are not part of this calculation. The 2011 edition (clause 5.6) was not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-2201",
+        "mechanical/V-2007",
+        "mechanical/V-2108"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/V-2207.yaml"
+      },
+      "name_zh": "国标锥壳内压计算（大端、小端加强段与折边，GB/T 150.3-2024）",
+      "keywords": [
+        "conical shell",
+        "GB/T 150.3",
+        "GB 150 cone",
+        "toriconical",
+        "cone cylinder junction",
+        "reducer thickness",
+        "国标锥壳",
+        "锥形封头",
+        "折边锥壳",
+        "锥壳大端",
+        "锥壳小端",
+        "加强段"
+      ],
+      "group": "vessel-shells",
+      "slug": "v-2207-gb-conical-shell",
+      "guidance": "Use this to size a cone or reducer of a GB/T 150 vessel for internal pressure: the cone itself, a large end with a knuckle, and the thicker sections at the large and small junctions once Q is read from the standard.",
+      "updated": "2026-12-17T19:49:31+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 244,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/244"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-2207-V1"
     },
     {
       "id": "mechanical/V-2212",
@@ -92978,7 +93340,7 @@
       "group": "vessel-external-pressure",
       "slug": "v-3010-gb-sphere-external-pressure",
       "guidance": "Use this to check a spherical shell of a GB/T 150 vessel under vacuum or jacket pressure: it gives factor A to enter the material chart and the allowable external pressure from factor B.",
-      "updated": "2026-12-17T19:38:04+00:00",
+      "updated": "2026-12-17T19:43:58+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -93952,7 +94314,7 @@
       "group": "vessel-external-pressure",
       "slug": "v-3105-gb-head-external-pressure",
       "guidance": "Use this to check an ellipsoidal, torispherical, spherical cap or hemispherical head of a GB/T 150 vessel with pressure on the convex side, as an equivalent sphere under external pressure.",
-      "updated": "2026-12-17T19:38:04+00:00",
+      "updated": "2026-12-17T19:43:58+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -93969,6 +94331,330 @@
         }
       ],
       "featured_case": "V-3105-V1"
+    },
+    {
+      "id": "mechanical/V-3106",
+      "name": "Conical shell under external pressure (GB/T 150.3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Equivalent length and effective thickness of a conical shell under external pressure by GB/T 150.3-2024 clause 7.6.6, the two ratios for reading factor A, and the allowable external pressure from A and the chart factor B.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "large_diameter",
+          "description": "Outside diameter D_L of the cone section at its large end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_L"
+        },
+        {
+          "name": "small_diameter",
+          "description": "Outside diameter D_s of the cone section at its small end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_s"
+        },
+        {
+          "name": "axial_length",
+          "description": "Axial length L_x of the cone section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_x"
+        },
+        {
+          "name": "half_apex_angle",
+          "description": "Half apex angle α of the cone.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "nominal_thickness",
+          "description": "Nominal thickness δ_nc of the cone.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_nc",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{nc}"
+        },
+        {
+          "name": "thickness_allowance",
+          "description": "Thickness allowance C (corrosion plus negative tolerance).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "factor_a",
+          "description": "Factor A read from figure 6-2 at L_e/D_L and D_L/δ_ec; both ratios are in the result, so a first run with a trial value gives them.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.1,
+            "unit": "1"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity E^t at the design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 1000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E^t"
+        },
+        {
+          "name": "factor_b",
+          "description": "Factor B read from the chart of the material at A and the design temperature (optional; without it B = 2·A·E/3 is used).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "external_pressure",
+          "description": "Calculation external pressure p_c, for the check against [p] (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{c}"
+        },
+        {
+          "name": "large_knuckle_radius",
+          "description": "Inside radius r of a knuckle at the large end (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "large_knuckle_thickness",
+          "description": "Thickness δ_r of the large-end knuckle (with large_knuckle_radius).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_r"
+        },
+        {
+          "name": "small_knuckle_radius",
+          "description": "Radius r_s of a knuckle at the small end (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowable_external_pressure",
+          "description": "Allowable external pressure.",
+          "unit": "MPa",
+          "symbol": "[p]",
+          "symbol_latex": "[p]"
+        },
+        {
+          "name": "equivalent_length",
+          "description": "Equivalent length of the cone.",
+          "unit": "mm",
+          "symbol": "L_e",
+          "symbol_latex": "L_e"
+        },
+        {
+          "name": "effective_thickness",
+          "description": "Equivalent effective thickness of the cone.",
+          "unit": "mm",
+          "symbol": "δ_ec",
+          "symbol_latex": "\\delta_{ec}"
+        },
+        {
+          "name": "length_ratio",
+          "description": "L_e/D_L, for reading A.",
+          "unit": "1",
+          "symbol": "L_e/D_L",
+          "symbol_latex": "L_e/D_L"
+        },
+        {
+          "name": "diameter_thickness_ratio",
+          "description": "D_L/δ_ec, for reading A.",
+          "unit": "1",
+          "symbol": "D_L/δ_ec",
+          "symbol_latex": "D_L/\\delta_{ec}"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "p_c over [p]; not above 1.",
+          "unit": "1",
+          "symbol": "p_c/[p]",
+          "symbol_latex": "p_c/[p]"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "L_e = (L_x/2)·(1 + D_s/D_L) + (r + δ_r)·sin α + r_s·(D_s/D_L)·sin α (knuckle terms where present)",
+          "latex": "L_e = \\dfrac{L_x}{2}\\left(1 + \\dfrac{D_s}{D_L}\\right) + (r + \\delta_r)\\sin\\alpha + r_s\\dfrac{D_s}{D_L}\\sin\\alpha"
+        },
+        {
+          "text": "δ_ec = (δ_nc − C)·cos α",
+          "latex": "\\delta_{ec} = (\\delta_{nc} - C)\\cos\\alpha"
+        },
+        {
+          "text": "[p] = B / (D_L/δ_ec), with B = 2·A·E^t/3 in the elastic range",
+          "latex": "[p] = \\dfrac{B}{D_L/\\delta_{ec}};\\quad B = \\dfrac{2 A E^t}{3}\\ \\text{to the left of the material line}"
+        }
+      ],
+      "assumptions": [
+        "The cone section runs between two lines of support (junctions with cylinders or stiffening rings).",
+        "Uniform external pressure; no added axial load."
+      ],
+      "limitations": [
+        "Factor A and, outside the elastic range, factor B come from the charts of the standard, which are not included.",
+        "D_L/δ_ec below 20 is not covered.",
+        "The reinforcement of the junctions with the cylinders is not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024 Pressure vessels, Part 3: Design, clauses 7.6.6.1, 7.6.6.2 and 6.3.2",
+          "license_status": "method_cited",
+          "note": "Read on 2026-12-17 in the 2024 edition and restated here in our own words. The cone is checked as a cylinder (clause 6.3) with L_e/D_L in place of L/D_o and D_L/δ_ec in place of D_o/δ_e, where δ_ec = (δ_nc − C)·cos α. Equivalent length: formula (7-26) for a cone without knuckles or between two stiffening rings, (7-27) with a knuckle at the large end, (7-28) at the small end, (7-29) at both. Factor A is read from figure 6-2 (or its table) at those two ratios and is an input with no default; B is read from the chart of the material at A, or B = 2·A·E/3 to the left of the material line, formula (6-1), and [p] = B/(D_L/δ_ec), formula (6-2). Only D_L/δ_ec of at least 20 is covered; the rules for thicker cones (6.3.3) are not included. The reinforcement of the cone-to-cylinder junctions under external pressure (7.6.6.3 to 7.6.6.5) is not part of this calculation, and a cone under external pressure first has to meet the internal-pressure rules for its design conditions (7.6.1.3). The charts are not reproduced. The 2011 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-3010",
+        "mechanical/V-3105",
+        "mechanical/V-2207",
+        "mechanical/V-3001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-3106.yaml"
+      },
+      "name_zh": "国标外压锥壳（当量长度与当量厚度，GB/T 150.3-2024）",
+      "keywords": [
+        "cone external pressure",
+        "GB/T 150.3",
+        "conical shell vacuum",
+        "equivalent length of cone",
+        "factor A",
+        "factor B",
+        "国标外压锥壳",
+        "外压锥壳",
+        "锥壳当量长度",
+        "当量厚度",
+        "许用外压力"
+      ],
+      "group": "vessel-external-pressure",
+      "slug": "v-3106-gb-cone-external-pressure",
+      "guidance": "Use this to check a cone of a GB/T 150 vessel under vacuum or jacket pressure: it gives the equivalent length and thickness for reading factor A and the allowable external pressure from factor B.",
+      "updated": "2026-12-17T19:49:31+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 244,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/244"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-3106-V1"
     },
     {
       "id": "mechanical/V-3201",
@@ -94089,7 +94775,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "L_{e}"
+          "symbol_latex": "L_e"
         },
         {
           "name": "ring_spacing",
@@ -94140,7 +94826,7 @@
           "description": "Width of shell taken as acting with the ring.",
           "unit": "mm",
           "symbol": "L_e",
-          "symbol_latex": "L_{e}"
+          "symbol_latex": "L_e"
         }
       ],
       "intermediates": [
@@ -96315,7 +97001,7 @@
           "description": "L + 4H/3.",
           "unit": "m",
           "symbol": "L_e",
-          "symbol_latex": "L_{e}"
+          "symbol_latex": "L_e"
         }
       ],
       "formulas": [
@@ -104229,7 +104915,7 @@
           "description": "Bundle diameter plus clearance.",
           "unit": "mm",
           "symbol": "D_s",
-          "symbol_latex": "D_{s}"
+          "symbol_latex": "D_s"
         },
         {
           "name": "single_pass_limit",
@@ -112516,7 +113202,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "D_{s}"
+          "symbol_latex": "D_s"
         },
         {
           "name": "baffle_spacing",
@@ -112841,7 +113527,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "D_{s}"
+          "symbol_latex": "D_s"
         },
         {
           "name": "baffle_spacing",
@@ -113662,7 +114348,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "D_{s}"
+          "symbol_latex": "D_s"
         },
         {
           "name": "bundle_diameter",
@@ -114267,7 +114953,7 @@
           "description": "Shell-to-baffle share of the leakage area.",
           "unit": "1",
           "symbol": "r_s",
-          "symbol_latex": "r_{s}"
+          "symbol_latex": "r_s"
         }
       ],
       "formulas": [
