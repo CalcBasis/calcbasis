@@ -1,0 +1,121 @@
+calculation: mechanical/V-2101
+cases:
+  - id: V-2101-P1
+    title: Published formula, standard 2:1 head of 1000 mm bore
+    kind: published
+    source: >-
+      University of Washington ME 356 summary of the ASME VIII-1 rules, Table 9.3, read 2026-12-16, gives the
+      2:1 ellipsoidal head as t = P·D/(2·S·E − 0.2·P). With P = 2 MPa, D = 1000 mm, S = 138 MPa and E = 1 this
+      is 2000/275.6 = 7.25689 mm.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 7.25689, unit: mm, rel_tol: 1.0e-5}
+        stress_factor: {value: 1, unit: "1", rel_tol: 1.0e-12}
+  - id: V-2101-V1
+    title: 2:1 head with 3 mm corrosion allowance
+    kind: hand_calculation
+    source: >-
+      The standard head is entered without a depth, so the corroded shape is again taken as 2:1 and K = 1.
+      Corroded D = 1006 mm, t = 2 x 1006/275.6 = 7.30044 mm, with allowance 10.3004 mm.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 3, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 7.30044, unit: mm, rel_tol: 1.0e-5}
+        thickness_with_allowance: {value: 10.3004, unit: mm, rel_tol: 1.0e-5}
+  - id: V-2101-V2
+    title: Shallow head, D/2h = 2.5
+    kind: hand_calculation
+    source: >-
+      h = 200 mm on D = 1000 mm: D/2h = 2.5, K = (2 + 6.25)/6 = 1.375. t = 2 x 1000 x 1.375/275.6 =
+      9.97823 mm. A 10 mm head allows 2 x 138 x 10/(1375 + 2) = 2.00436 MPa.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      head_depth: {value: 200, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+      nominal_thickness: {value: 10, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 9.97823, unit: mm, rel_tol: 1.0e-5}
+        stress_factor: {value: 1.375, unit: "1", rel_tol: 1.0e-9}
+        depth_ratio: {value: 2.5, unit: "1", rel_tol: 1.0e-9}
+        maximum_allowable_pressure: {value: 2.00436, unit: MPa, rel_tol: 1.0e-5}
+  - id: V-2101-V3
+    title: Corroded 2400 mm head with its depth given
+    kind: hand_calculation
+    source: >-
+      Inside diameter 2400 mm, depth 600 mm, 3 mm corrosion allowance: D = 2406 mm, h = 603 mm,
+      D/2h = 1.995025, K = (2 + 3.980124)/6 = 0.996687. With P = 0.6 MPa and S = 137.892 MPa,
+      t = 0.6 x 2406 x 0.996687/(275.784 − 0.12) = 5.21946 mm. These are the inputs of an example on the
+      Industrial Monitor Direct knowledge base page on UG-32 against Appendix 1-4, whose own arithmetic mixes
+      units; the value here is recomputed from its formulas.
+    inputs:
+      design_pressure: {value: 0.6, unit: MPa}
+      inside_diameter: {value: 2400, unit: mm}
+      head_depth: {value: 600, unit: mm}
+      allowable_stress: {value: 137.892, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 3, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 5.21946, unit: mm, rel_tol: 1.0e-5}
+        stress_factor: {value: 0.996687, unit: "1", rel_tol: 1.0e-5}
+  - id: V-2101-V4
+    title: Outside diameter basis
+    kind: hand_calculation
+    source: K = 1. t = 2 x 1020/(276 + 2 x 2 x 0.9) = 2040/279.6 = 7.29614 mm.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      outside_diameter: {value: 1020, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 7.29614, unit: mm, rel_tol: 1.0e-5}
+  - id: V-2101-B1
+    title: Large low-pressure head, t/L below 0.002
+    kind: boundary
+    source: >-
+      t = 0.1 x 4000/(276 − 0.02) = 1.44938 mm. The crown radius of the 2:1 ellipse is 4000 mm, so
+      t/L = 0.00036: the knuckle may buckle and the additional check of the code applies.
+    inputs:
+      design_pressure: {value: 0.1, unit: MPa}
+      inside_diameter: {value: 4000, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      warnings: [thin_head]
+      results:
+        required_thickness: {value: 1.44938, unit: mm, rel_tol: 1.0e-5}
+  - id: V-2101-R1
+    title: Head shallower than the code covers
+    kind: reject
+    source: h = 100 mm on D = 1000 mm gives D/2h = 5, outside 1.0 to 3.0.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      head_depth: {value: 100, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect_error: out_of_scope

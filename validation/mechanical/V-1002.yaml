@@ -1,0 +1,55 @@
+calculation: mechanical/V-1002
+cases:
+  - id: V-1002-V1
+    title: Ten metres of water under 1 MPa
+    kind: hand_calculation
+    source: >-
+      P_s = 1000 x 9.80665 x 10 = 98,066.5 Pa = 0.0980665 MPa; P_c = 1 + 0.0980665 = 1.0980665 MPa. This is
+      the textbook figure of about 0.1 bar per metre of water.
+    inputs:
+      top_pressure: {value: 1, unit: MPa}
+      liquid_density: {value: 1000, unit: kg/m**3}
+      liquid_height: {value: 10, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        static_head: {value: 0.0980665, unit: MPa, rel_tol: 1.0e-5}
+        component_pressure: {value: 1.0980665, unit: MPa, rel_tol: 1.0e-5}
+  - id: V-1002-V2
+    title: Sulphuric acid column, 12.5 m
+    kind: hand_calculation
+    source: >-
+      P_s = 1840 x 9.80665 x 12.5 = 225,553 Pa = 0.225553 MPa; P_c = 0.6 + 0.225553 = 0.825553 MPa.
+    inputs:
+      top_pressure: {value: 0.6, unit: MPa}
+      liquid_density: {value: 1840, unit: kg/m**3}
+      liquid_height: {value: 12500, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        static_head: {value: 0.225553, unit: MPa, rel_tol: 1.0e-5}
+        component_pressure: {value: 0.825553, unit: MPa, rel_tol: 1.0e-5}
+  - id: V-1002-B1
+    title: Component at the liquid surface, vessel at atmospheric pressure
+    kind: boundary
+    source: >-
+      With no liquid above the component and no gauge pressure at the top, both results are zero.
+    inputs:
+      top_pressure: {value: 0, unit: MPa}
+      liquid_density: {value: 1000, unit: kg/m**3}
+      liquid_height: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        static_head: {value: 0, unit: MPa, rel_tol: 1.0e-5}
+        component_pressure: {value: 0, unit: MPa, rel_tol: 1.0e-5}
+  - id: V-1002-R1
+    title: Negative density
+    kind: reject
+    source: >-
+      A density must be above zero.
+    inputs:
+      top_pressure: {value: 1, unit: MPa}
+      liquid_density: {value: -5, unit: kg/m**3}
+      liquid_height: {value: 10, unit: m}
+    expect_error: out_of_scope

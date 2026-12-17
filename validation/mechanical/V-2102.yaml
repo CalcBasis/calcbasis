@@ -1,0 +1,91 @@
+calculation: mechanical/V-2102
+cases:
+  - id: V-2102-P1
+    title: Published calculation, 1.36 m head with a 10 % knuckle
+    kind: published
+    source: >-
+      D. Shuman, Lawrence Berkeley National Laboratory, torispherical head thickness by Division 1 against
+      Division 2 (www-eng.lbl.gov, read 2026-12-16): P = 1.561 MPa, S = 137.9 MPa, E = 1, crown radius 1.36 m,
+      knuckle radius 0.136 m; the document gets M = 1.541 and t = 11.871 mm. Recomputed:
+      M = (3 + √10)/4 = 1.540569, t = 1.561 x 1360 x 1.540569/(275.8 − 0.3122) = 11.8719 mm.
+    inputs:
+      design_pressure: {value: 1.561, unit: MPa}
+      crown_radius: {value: 1360, unit: mm}
+      knuckle_radius: {value: 136, unit: mm}
+      allowable_stress: {value: 137.9, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 11.871, unit: mm, rel_tol: 1.0e-4}
+        stress_factor: {value: 1.541, unit: "1", rel_tol: 5.0e-4}
+  - id: V-2102-V1
+    title: Standard flanged and dished head, knuckle 6 % of the crown radius
+    kind: hand_calculation
+    source: >-
+      L = 1000 mm, r = 60 mm: M = (3 + √16.6667)/4 = 1.770621 (the code's 1.77). t = 2 x 1000 x 1.770621/275.6
+      = 12.8492 mm. A 12 mm head allows 2 x 138 x 12/(1770.621 + 2.4) = 1.86800 MPa and is too thin.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      crown_radius: {value: 1000, unit: mm}
+      knuckle_radius: {value: 60, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+      nominal_thickness: {value: 12, unit: mm}
+      skirt_outside_diameter: {value: 1000, unit: mm}
+    expect:
+      warnings: [thickness_insufficient]
+      results:
+        required_thickness: {value: 12.8492, unit: mm, rel_tol: 1.0e-5}
+        stress_factor: {value: 1.770621, unit: "1", rel_tol: 1.0e-6}
+        maximum_allowable_pressure: {value: 1.86800, unit: MPa, rel_tol: 1.0e-5}
+  - id: V-2102-V2
+    title: The same head with 3 mm corrosion allowance
+    kind: hand_calculation
+    source: >-
+      Corroded L = 1003 mm, r = 63 mm: M = (3 + √15.92063)/4 = 1.747517, t = 2 x 1003 x 1.747517/275.6 =
+      12.7196 mm, with allowance 15.7196 mm.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      crown_radius: {value: 1000, unit: mm}
+      knuckle_radius: {value: 60, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 3, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 12.7196, unit: mm, rel_tol: 1.0e-5}
+        thickness_with_allowance: {value: 15.7196, unit: mm, rel_tol: 1.0e-5}
+  - id: V-2102-B1
+    title: Knuckle sharper than the code allows
+    kind: boundary
+    source: >-
+      r = 40 mm is 4 % of L = 1000 mm, below 6 %. M = (3 + 5)/4 = 2, t = 2 x 1000 x 2/275.6 = 14.5138 mm,
+      returned with a warning.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      crown_radius: {value: 1000, unit: mm}
+      knuckle_radius: {value: 40, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      warnings: [small_knuckle, small_knuckle_for_thickness]
+      results:
+        required_thickness: {value: 14.5138, unit: mm, rel_tol: 1.0e-5}
+        stress_factor: {value: 2, unit: "1", rel_tol: 1.0e-12}
+  - id: V-2102-R1
+    title: Radii exchanged
+    kind: reject
+    source: A knuckle radius larger than the crown radius is not a torispherical head.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      crown_radius: {value: 60, unit: mm}
+      knuckle_radius: {value: 1000, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect_error: invalid_value

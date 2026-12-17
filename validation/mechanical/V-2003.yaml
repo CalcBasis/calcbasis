@@ -1,0 +1,77 @@
+calculation: mechanical/V-2003
+cases:
+  - id: V-2003-V1
+    title: 10 m sphere at 2 MPa with 3 mm corrosion allowance
+    kind: hand_calculation
+    source: >-
+      S·E = 117.3 MPa, R = 5003 mm. t = 2 x 5003/(234.6 − 0.4) = 10 006/234.2 = 42.7242 mm. A 28 mm plate
+      leaves 25 mm and allows 2 x 117.3 x 25/(5003 + 5) = 5865/5008 = 1.17113 MPa, so it is too thin.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      inside_diameter: {value: 10000, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 0.85, unit: "1"}
+      corrosion_allowance: {value: 3, unit: mm}
+      nominal_thickness: {value: 28, unit: mm}
+    expect:
+      warnings: [thickness_insufficient]
+      results:
+        required_thickness: {value: 42.7242, unit: mm, rel_tol: 1.0e-5}
+        thickness_with_allowance: {value: 45.7242, unit: mm, rel_tol: 1.0e-5}
+        maximum_allowable_pressure: {value: 1.17113, unit: MPa, rel_tol: 1.0e-5}
+  - id: V-2003-P1
+    title: Published formula, sphere of 1000 mm bore
+    kind: published
+    source: >-
+      University of Washington ME 356 summary of the ASME VIII-1 rules, Table 9.3, read 2026-12-16, gives the
+      spherical shell and hemispherical head as t = P·R/(2·S·E − 0.2·P). With P = 2 MPa, R = 500 mm,
+      S = 138 MPa and E = 1 this is 1000/275.6 = 3.62845 mm.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 3.62845, unit: mm, rel_tol: 1.0e-5}
+  - id: V-2003-V2
+    title: Outside diameter basis
+    kind: hand_calculation
+    source: t = 2 x 5025/(234.6 + 1.6) = 10 050/236.2 = 42.5487 mm.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      outside_diameter: {value: 10050, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 0.85, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 42.5487, unit: mm, rel_tol: 1.0e-5}
+  - id: V-2003-B1
+    title: At the limit P = 0.665·S·E the wall is 0.356 times the inside radius
+    kind: boundary
+    source: t = 66.5 x 500/(200 − 13.3) = 33 250/186.7 = 178.093 mm = 0.3562 x 500 mm.
+    inputs:
+      design_pressure: {value: 66.5, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      allowable_stress: {value: 100, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 178.093, unit: mm, rel_tol: 1.0e-5}
+  - id: V-2003-R1
+    title: Pressure above the thin-shell range
+    kind: reject
+    source: P = 70 MPa is above 0.665 x 100 = 66.5 MPa; the thick-shell formula applies.
+    inputs:
+      design_pressure: {value: 70, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      allowable_stress: {value: 100, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect_error: out_of_scope

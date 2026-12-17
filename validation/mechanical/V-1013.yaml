@@ -1,0 +1,138 @@
+calculation: mechanical/V-1013
+cases:
+  - id: V-1013-P1
+    title: Published example, ellipsoidal bottom (Jones)
+    kind: published
+    source: >-
+      Example of D. Jones, Calculating Tank Volume, as reproduced in the documentation of
+      fluids.geometry.V_vertical_ellipsoidal (read 2026-12-16; the paper itself was not read). D = 132 in,
+      bottom depth 33 in, level 24 in gives 783.35817 US gal = 2.965333 m³. The shell length does not enter at
+      this level.
+    inputs:
+      inside_diameter: {value: 132, unit: in}
+      tangent_length: {value: 100, unit: in}
+      bottom_head: ellipsoidal
+      top_head: flat
+      head_depth: {value: 33, unit: in}
+      liquid_level: {value: 24, unit: in}
+    expect:
+      no_warnings: true
+      results:
+        liquid_volume_result: {value: 2.965333, unit: m**3, rel_tol: 1.0e-5}
+  - id: V-1013-P2
+    title: Published example, torispherical bottom (Jones)
+    kind: published
+    source: >-
+      Same source, fluids.geometry.V_vertical_torispherical. D = 132 in, crown radius 132 in (f = 1), knuckle
+      7.92 in (k = 0.06), level 24 in gives 904.06883 US gal = 3.422273 m³.
+    inputs:
+      inside_diameter: {value: 132, unit: in}
+      tangent_length: {value: 100, unit: in}
+      bottom_head: torispherical
+      top_head: flat
+      crown_radius: {value: 132, unit: in}
+      knuckle_radius: {value: 7.92, unit: in}
+      liquid_level: {value: 24, unit: in}
+    expect:
+      no_warnings: true
+      results:
+        liquid_volume_result: {value: 3.422273, unit: m**3, rel_tol: 1.0e-5}
+  - id: V-1013-P3
+    title: Published example, conical bottom (Jones)
+    kind: published
+    source: >-
+      Same source, fluids.geometry.V_vertical_conical(132, 33, 24). A cone 33 in deep on a 132 in shell has a
+      half apex angle of atan(66/33) = 63.43494882°. Level 24 in gives 250.67461 US gal = 0.9489066 m³.
+    inputs:
+      inside_diameter: {value: 132, unit: in}
+      tangent_length: {value: 100, unit: in}
+      bottom_head: conical
+      top_head: flat
+      half_apex_angle: {value: 63.43494882, unit: deg}
+      liquid_level: {value: 24, unit: in}
+    expect:
+      no_warnings: true
+      results:
+        liquid_volume_result: {value: 0.9489066, unit: m**3, rel_tol: 1.0e-5}
+  - id: V-1013-V1
+    title: Level in the shell, 2:1 heads
+    kind: hand_calculation
+    source: >-
+      Bottom head (2/3)·π·1000²·500 = 1.047198 m³; shell to 2500 mm is π·1000²·2000 = 6.283185 m³; total
+      7.330383 m³. The vessel holds 2 x 1.047198 + 12.566371 = 14.66077 m³, so it is exactly half full at mid
+      height.
+    inputs:
+      inside_diameter: {value: 2000, unit: mm}
+      tangent_length: {value: 4000, unit: mm}
+      bottom_head: ellipsoidal
+      top_head: ellipsoidal
+      liquid_level: {value: 2500, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        liquid_volume_result: {value: 7.330383, unit: m**3, rel_tol: 1.0e-5}
+        total_volume: {value: 14.66077, unit: m**3, rel_tol: 1.0e-5}
+        fill_fraction: {value: 0.5, unit: "1", rel_tol: 1.0e-5}
+  - id: V-1013-V2
+    title: Truncated cone bottom, level inside the cone
+    kind: hand_calculation
+    source: >-
+      R_d = 100 mm, ρ = 100 + 1000·tan 30° = 677.350 mm. V = π x 1000/3 x (100² + 100 x 677.350 + 677.350²) =
+      1047.198 x 536,538 = 0.5618617 m³.
+    inputs:
+      inside_diameter: {value: 2000, unit: mm}
+      tangent_length: {value: 4000, unit: mm}
+      bottom_head: conical
+      top_head: flat
+      half_apex_angle: {value: 30, unit: deg}
+      small_diameter: {value: 200, unit: mm}
+      liquid_level: {value: 1000, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        liquid_volume_result: {value: 0.5618617, unit: m**3, rel_tol: 1.0e-5}
+  - id: V-1013-V3
+    title: Volume to level, cone bottom
+    kind: hand_calculation
+    source: >-
+      Cone to the apex is 1732.051 mm deep and holds π·1000²·1732.051/3 = 1.813799 m³. The remaining 8.186201
+      m³ fills 8.186201e9/(π·1000²) = 2605.749 mm of shell, so the level is 4337.799 mm.
+    inputs:
+      inside_diameter: {value: 2000, unit: mm}
+      tangent_length: {value: 4000, unit: mm}
+      bottom_head: conical
+      top_head: flat
+      half_apex_angle: {value: 30, unit: deg}
+      liquid_volume: {value: 10, unit: m**3}
+    expect:
+      no_warnings: true
+      results:
+        liquid_level_result: {value: 4337.799, unit: mm, rel_tol: 1.0e-5}
+  - id: V-1013-B1
+    title: Vessel full to the top of the top head
+    kind: boundary
+    source: >-
+      At the highest point the volume equals the total, 14.66077 m³, and the fill fraction is 1.
+    inputs:
+      inside_diameter: {value: 2000, unit: mm}
+      tangent_length: {value: 4000, unit: mm}
+      bottom_head: ellipsoidal
+      top_head: ellipsoidal
+      liquid_level: {value: 5000, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        liquid_volume_result: {value: 14.66077, unit: m**3, rel_tol: 1.0e-5}
+        fill_fraction: {value: 1, unit: "1", rel_tol: 1.0e-5}
+  - id: V-1013-R1
+    title: Level above the top of an open tank
+    kind: reject
+    source: >-
+      A flat-bottomed tank 4000 mm high cannot hold a level of 4500 mm.
+    inputs:
+      inside_diameter: {value: 2000, unit: mm}
+      tangent_length: {value: 4000, unit: mm}
+      bottom_head: flat
+      top_head: flat
+      liquid_level: {value: 4500, unit: mm}
+    expect_error: invalid_value

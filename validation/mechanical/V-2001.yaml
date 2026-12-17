@@ -1,0 +1,103 @@
+calculation: mechanical/V-2001
+cases:
+  - id: V-2001-P1
+    title: Published example, 96 in cylinder at 100 psi
+    kind: published
+    source: >-
+      Jawad, Stress in ASME Pressure Vessels, Boilers and Nuclear Components (Wiley), example 1.5(a), read in
+      the published excerpt 2026-12-16: D = 96 in, P = 100 psi, allowable 20 ksi; N_θ = P·R = 4800 lb/in and
+      t = 0.24 in. With t = 0.24 in the hoop stress is 4800/0.24 = 20 000 psi and the longitudinal stress
+      half of it.
+    inputs:
+      shape: cylinder
+      pressure: {value: 100, unit: psi}
+      thickness: {value: 0.24, unit: inch}
+      radius: {value: 48, unit: inch}
+    expect:
+      no_warnings: true
+      results:
+        circumferential_stress: {value: 20000, unit: psi, rel_tol: 1.0e-9}
+        meridional_stress: {value: 10000, unit: psi, rel_tol: 1.0e-9}
+  - id: V-2001-P2
+    title: Published example, crown of a 2:1 ellipsoidal head
+    kind: published
+    source: >-
+      Jawad, example 1.4 (same excerpt): 2:1 ellipsoidal head, a = 30 in, b = 15 in, P = 500 psi, allowable
+      20 000 psi, t = 0.75 in. At the crown both radii of curvature are a²/b = 60 in, so both stresses are
+      500 x 60/(2 x 0.75) = 20 000 psi.
+    inputs:
+      shape: general
+      pressure: {value: 500, unit: psi}
+      thickness: {value: 0.75, unit: inch}
+      circumferential_radius: {value: 60, unit: inch}
+      meridional_radius: {value: 60, unit: inch}
+    expect:
+      no_warnings: true
+      results:
+        circumferential_stress: {value: 20000, unit: psi, rel_tol: 1.0e-9}
+        meridional_stress: {value: 20000, unit: psi, rel_tol: 1.0e-9}
+        stress_intensity: {value: 20000, unit: psi, rel_tol: 1.0e-9}
+  - id: V-2001-V1
+    title: Cylinder in SI units with the equivalent stresses
+    kind: hand_calculation
+    source: >-
+      σ_θ = 2 x 1000/20 = 100 MPa, σ_φ = 50 MPa. von Mises √(100² − 100 x 50 + 50²) = √7500 = 86.6025 MPa;
+      Tresca 100 MPa.
+    inputs:
+      shape: cylinder
+      pressure: {value: 2, unit: MPa}
+      thickness: {value: 20, unit: mm}
+      radius: {value: 1000, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        circumferential_stress: {value: 100, unit: MPa, rel_tol: 1.0e-12}
+        meridional_stress: {value: 50, unit: MPa, rel_tol: 1.0e-12}
+        equivalent_stress: {value: 86.6025, unit: MPa, rel_tol: 1.0e-6}
+        stress_intensity: {value: 100, unit: MPa, rel_tol: 1.0e-12}
+  - id: V-2001-V2
+    title: Cone with a 30° half apex angle
+    kind: hand_calculation
+    source: >-
+      r_θ = 500/cos 30° = 577.350 mm. σ_θ = 1 x 577.350/10 = 57.7350 MPa, σ_φ = 28.8675 MPa.
+    inputs:
+      shape: cone
+      pressure: {value: 1, unit: MPa}
+      thickness: {value: 10, unit: mm}
+      radius: {value: 500, unit: mm}
+      half_apex_angle: {value: 30, unit: deg}
+    expect:
+      no_warnings: true
+      results:
+        circumferential_stress: {value: 57.7350, unit: MPa, rel_tol: 1.0e-6}
+        meridional_stress: {value: 28.8675, unit: MPa, rel_tol: 1.0e-6}
+        circumferential_radius_used: {value: 577.350, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2001-B1
+    title: Equator of a 2:1 ellipsoidal head, compressive hoop stress
+    kind: boundary
+    source: >-
+      Semi-axes a = 1000 mm, b = 500 mm. At the equator r_θ = a = 1000 mm and r_φ = b²/a = 250 mm.
+      σ_φ = 1 x 1000/20 = 50 MPa; σ_θ = (1 x 1000/10) x (1 − 1000/500) = −100 MPa. The hoop stress is
+      compressive, which is why thin ellipsoidal heads can wrinkle near the knuckle.
+    inputs:
+      shape: general
+      pressure: {value: 1, unit: MPa}
+      thickness: {value: 10, unit: mm}
+      circumferential_radius: {value: 1000, unit: mm}
+      meridional_radius: {value: 250, unit: mm}
+    expect:
+      warnings: [compressive_hoop_stress]
+      results:
+        circumferential_stress: {value: -100, unit: MPa, rel_tol: 1.0e-12}
+        meridional_stress: {value: 50, unit: MPa, rel_tol: 1.0e-12}
+        stress_intensity: {value: 150, unit: MPa, rel_tol: 1.0e-12}
+  - id: V-2001-R1
+    title: Cone without its angle
+    kind: reject
+    source: The circumferential radius of a cone depends on the half apex angle.
+    inputs:
+      shape: cone
+      pressure: {value: 1, unit: MPa}
+      thickness: {value: 10, unit: mm}
+      radius: {value: 500, unit: mm}
+    expect_error: missing_input

@@ -1,0 +1,64 @@
+calculation: mechanical/V-2103
+cases:
+  - id: V-2103-P1
+    title: Published formula, hemispherical head on a 1000 mm shell
+    kind: published
+    source: >-
+      University of Washington ME 356 summary of the ASME VIII-1 rules, Table 9.3, read 2026-12-16, gives the
+      hemispherical head as t = P·R/(2·S·E − 0.2·P). With P = 2 MPa, R = 500 mm, S = 138 MPa and E = 1 this
+      is 1000/275.6 = 3.62845 mm, half of the 2:1 ellipsoidal head of the same diameter (7.25689 mm). A 5 mm
+      head allows 2 x 138 x 5/(500 + 1) = 2.75449 MPa.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+      nominal_thickness: {value: 5, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 3.62845, unit: mm, rel_tol: 1.0e-5}
+        maximum_allowable_pressure: {value: 2.75449, unit: MPa, rel_tol: 1.0e-5}
+  - id: V-2103-V1
+    title: Corroded head with spot radiography
+    kind: hand_calculation
+    source: S·E = 117.3 MPa, L = 5003 mm. t = 2 x 5003/(234.6 − 0.4) = 42.7242 mm; with 3 mm allowance 45.7242 mm.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      inside_diameter: {value: 10000, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 0.85, unit: "1"}
+      corrosion_allowance: {value: 3, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 42.7242, unit: mm, rel_tol: 1.0e-5}
+        thickness_with_allowance: {value: 45.7242, unit: mm, rel_tol: 1.0e-5}
+  - id: V-2103-B1
+    title: Nominal thickness beyond the thin-head range
+    kind: boundary
+    source: >-
+      t = 1 x 500/(200 − 0.2) = 2.5025 mm. The 200 mm head given is thicker than 0.356 x 500 = 178 mm, so no
+      allowable pressure is returned.
+    inputs:
+      design_pressure: {value: 1, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      allowable_stress: {value: 100, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+      nominal_thickness: {value: 200, unit: mm}
+    expect:
+      warnings: [thick_wall]
+      results:
+        required_thickness: {value: 2.5025, unit: mm, rel_tol: 1.0e-5}
+  - id: V-2103-R1
+    title: Neither diameter given
+    kind: reject
+    source: The head needs its inside or outside diameter.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect_error: missing_input
