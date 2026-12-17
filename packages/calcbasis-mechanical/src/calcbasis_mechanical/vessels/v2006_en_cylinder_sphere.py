@@ -18,7 +18,7 @@ CALC_ID = "mechanical/V-2006"
 SOURCE = Source(
     title="EN 13445-3 Unfired pressure vessels, Part 3: Design, clauses 7.4.2 (cylindrical shells) and 7.4.3 (spherical shells)",
     license_status="method_cited",
-    note="Cylinder: e = P·D_i/(2·f·z − P) or P·D_e/(2·f·z + P), P_max = 2·f·z·e_a/D_m. Sphere: e = P·D_i/(4·f·z − P) or P·D_e/(4·f·z + P), P_max = 4·f·z·e_a/D_m. Valid for e/D_e not above 0.16. The standard was not read; the formulas are restated from memory.",
+    note="Cylinder: e = P·D_i/(2·f·z − P) or P·D_e/(2·f·z + P), P_max = 2·f·z·e_a/D_m. Sphere: e = P·D_i/(4·f·z − P) or P·D_e/(4·f·z + P), P_max = 4·f·z·e_a/D_m. Valid for e/D_e not above 0.16. The standard was not read. Equations 7.4-1 to 7.4-6 and the 0.16 limit were checked against a public calculation worksheet for EN 13445-3 clause 7.4 from a CERN engineering course (indico.cern.ch event 633791), whose worked numbers are reproduced in the verification cases.",
 )
 
 STRESS = Param(

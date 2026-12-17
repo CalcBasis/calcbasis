@@ -18,7 +18,7 @@ CALC_ID = "mechanical/V-2009"
 SOURCE = Source(
     title="PD 5500 Specification for unfired fusion welded pressure vessels, 3.5.1 (cylindrical and spherical shells)",
     license_status="method_cited",
-    note="Cylinder: e = p·D_i/(2·f − p) or p·D_o/(2·f + p). Sphere: e = p·D_i/(4·f − 1.2·p) or p·D_o/(4·f + 0.8·p). PD 5500 has no joint factor in these formulas (the construction category sets the testing instead), so the factor is 1 unless entered. The specification was not read; the formulas are restated from memory.",
+    note="Cylinder: e = p·D_i/(2·f − p) or p·D_o/(2·f + p). Sphere: e = p·D_i/(4·f − 1.2·p) or p·D_o/(4·f + 0.8·p). PD 5500 has no joint factor in these formulas (the construction category sets the testing instead), so the factor is 1 unless entered. The specification was not read. The two cylinder forms were checked against an Eng-Tips forum thread quoting PD 5500, and the sphere denominator 4·f − 1.2·p against the notes of a public PD 5500 calculator (checalc.com); the outside-diameter sphere form follows by algebra with D_o = D_i + 2·e.",
 )
 
 STRESS = Param(

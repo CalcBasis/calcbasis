@@ -145,3 +145,47 @@ cases:
       joint_efficiency: 1
       corrosion_allowance: {value: 0, unit: mm}
     expect_error: out_of_scope
+  - id: V-2006-P1
+    title: Published worksheet, 25 mm bore tube at 4 MPa
+    kind: published
+    source: >-
+      CERN engineering course worksheet for EN 13445-3 clause 7.4 (indico.cern.ch event 633791): P = 4 MPa,
+      D_i = 25 mm, f z = 154 MPa give e = 0.329 mm; with e_a = 1.82 mm and D_m = 26.82 mm, P_max = 20.901 MPa.
+    inputs:
+      shape: cylinder
+      design_pressure: {value: 4, unit: MPa}
+      inside_diameter: {value: 25, unit: mm}
+      allowable_stress: {value: 154, unit: MPa}
+      joint_efficiency: 1
+      corrosion_allowance: {value: 0, unit: mm}
+      nominal_thickness: {value: 1.82, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 0.3289474, unit: mm, rel_tol: 1.0e-6}
+        thickness_with_allowance: {value: 0.3289474, unit: mm, rel_tol: 1.0e-6}
+        maximum_allowable_pressure: {value: 20.90082, unit: MPa, rel_tol: 1.0e-6}
+        pressure_ratio: {value: 0.19138, unit: "1", rel_tol: 1.0e-6}
+        wall_ratio: {value: 1.026316, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2006-P2
+    title: Published worksheet, 45 mm bore sphere at 4 MPa
+    kind: published
+    source: >-
+      Same worksheet: P = 4 MPa, D_i = 45 mm, f z = 154 MPa give e = 0.294 mm; with e_a = 0.445 mm and D_m =
+      45.445 mm, P_max = 6.032 MPa.
+    inputs:
+      shape: sphere
+      design_pressure: {value: 4, unit: MPa}
+      inside_diameter: {value: 45, unit: mm}
+      allowable_stress: {value: 154, unit: MPa}
+      joint_efficiency: 1
+      corrosion_allowance: {value: 0, unit: mm}
+      nominal_thickness: {value: 0.445, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 0.2941176, unit: mm, rel_tol: 1.0e-6}
+        thickness_with_allowance: {value: 0.2941176, unit: mm, rel_tol: 1.0e-6}
+        maximum_allowable_pressure: {value: 6.031907, unit: MPa, rel_tol: 1.0e-6}
+        pressure_ratio: {value: 0.6631402, unit: "1", rel_tol: 1.0e-6}
+        wall_ratio: {value: 1.013072, unit: "1", rel_tol: 1.0e-6}

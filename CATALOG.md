@@ -380,7 +380,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/V-2003`](#mechanicalv-2003) | Spherical shell thickness under internal pressure (ASME VIII-1) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/V-2004`](#mechanicalv-2004) | Thick cylindrical and spherical shells under internal pressure (ASME VIII-1) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/V-2005`](#mechanicalv-2005) | Cylindrical and spherical shells under internal pressure (ASME VIII-2) | `open` | available | 1.0.0 | 7 |
-| [`mechanical/V-2006`](#mechanicalv-2006) | Cylindrical and spherical shells under internal pressure (EN 13445-3) | `open` | available | 1.0.0 | 8 |
+| [`mechanical/V-2006`](#mechanicalv-2006) | Cylindrical and spherical shells under internal pressure (EN 13445-3) | `open` | available | 1.0.0 | 10 |
 | [`mechanical/V-2007`](#mechanicalv-2007) | Cylindrical and spherical shells under internal pressure (GB/T 150.3) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/V-2008`](#mechanicalv-2008) | Cylindrical and spherical shells under internal pressure (AD 2000 B 1) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/V-2009`](#mechanicalv-2009) | Cylindrical and spherical shells under internal pressure (PD 5500) | `open` | available | 1.0.0 | 7 |
@@ -22270,7 +22270,7 @@ When to use: Use this for the wall thickness of a cylinder or sphere under inter
 
 **Methods and sources**
 
-- ASME Boiler and Pressure Vessel Code, Section VIII, Division 2, Part 4, 4.3.3 (cylindrical shells) and 4.3.5 (spherical shells). Status: method_cited. Cylinder: t = (D/2)·(exp(P/(S·E)) − 1); sphere: t = (D/2)·(exp(0.5·P/(S·E)) − 1), D being the inside diameter. They are the limit-pressure solutions of a thick shell with the Tresca criterion, P = S·E·ln(D_o/D) and P = 2·S·E·ln(D_o/D), so they hold for any wall ratio; the outside-diameter forms used here follow from D_o = D + 2·t. The code text was not read; the formulas are restated from memory.
+- ASME Boiler and Pressure Vessel Code, Section VIII, Division 2, Part 4, 4.3.3 (cylindrical shells) and 4.3.5 (spherical shells). Status: method_cited. Cylinder: t = (D/2)·(exp(P/(S·E)) − 1); sphere: t = (D/2)·(exp(0.5·P/(S·E)) − 1), D being the inside diameter. They are the limit-pressure solutions of a thick shell with the Tresca criterion, P = S·E·ln(D_o/D) and P = 2·S·E·ln(D_o/D), so they hold for any wall ratio; the outside-diameter forms used here follow from D_o = D + 2·t. The code text was not read. Both thickness formulas were checked against transcriptions of 4.3.3.1 and 4.3.5.1 posted by engineers on the CR4 and Eng-Tips forums, which agree with the forms above; no published worked example was found.
 
 **Verification**: 7 cases (1 boundary, 1 cross_check, 4 hand_calculation, 1 reject), in [`validation/mechanical/V-2005.yaml`](validation/mechanical/V-2005.yaml).
 
@@ -22330,9 +22330,9 @@ When to use: Use this for the wall thickness of a cylinder or sphere under inter
 
 **Methods and sources**
 
-- EN 13445-3 Unfired pressure vessels, Part 3: Design, clauses 7.4.2 (cylindrical shells) and 7.4.3 (spherical shells). Status: method_cited. Cylinder: e = P·D_i/(2·f·z − P) or P·D_e/(2·f·z + P), P_max = 2·f·z·e_a/D_m. Sphere: e = P·D_i/(4·f·z − P) or P·D_e/(4·f·z + P), P_max = 4·f·z·e_a/D_m. Valid for e/D_e not above 0.16. The standard was not read; the formulas are restated from memory.
+- EN 13445-3 Unfired pressure vessels, Part 3: Design, clauses 7.4.2 (cylindrical shells) and 7.4.3 (spherical shells). Status: method_cited. Cylinder: e = P·D_i/(2·f·z − P) or P·D_e/(2·f·z + P), P_max = 2·f·z·e_a/D_m. Sphere: e = P·D_i/(4·f·z − P) or P·D_e/(4·f·z + P), P_max = 4·f·z·e_a/D_m. Valid for e/D_e not above 0.16. The standard was not read. Equations 7.4-1 to 7.4-6 and the 0.16 limit were checked against a public calculation worksheet for EN 13445-3 clause 7.4 from a CERN engineering course (indico.cern.ch event 633791), whose worked numbers are reproduced in the verification cases.
 
-**Verification**: 8 cases (1 boundary, 1 cross_check, 4 hand_calculation, 2 reject), in [`validation/mechanical/V-2006.yaml`](validation/mechanical/V-2006.yaml).
+**Verification**: 10 cases (1 boundary, 1 cross_check, 4 hand_calculation, 2 published, 2 reject), in [`validation/mechanical/V-2006.yaml`](validation/mechanical/V-2006.yaml).
 
 Related: `mechanical/V-2002`, `mechanical/V-2005`, `mechanical/V-1304`, `mechanical/V-2007`
 
@@ -22390,7 +22390,7 @@ When to use: Use this for the calculated thickness of a cylinder or sphere under
 
 **Methods and sources**
 
-- GB/T 150.3-2011 Pressure vessels, Part 3: Design, chapter 3 (cylindrical and spherical shells under internal pressure). Status: method_cited. Cylinder: δ = p_c·D_i/(2·[σ]^t·φ − p_c) or p_c·D_o/(2·[σ]^t·φ + p_c), valid for p_c not above 0.4·[σ]^t·φ; stress check σ^t = p_c·(D_i + δ_e)/(2·δ_e) ≤ [σ]^t·φ, [p_w] = 2·δ_e·[σ]^t·φ/(D_i + δ_e). Sphere: δ = p_c·D_i/(4·[σ]^t·φ − p_c) or p_c·D_o/(4·[σ]^t·φ + p_c), valid for p_c not above 0.6·[σ]^t·φ; [p_w] = 4·δ_e·[σ]^t·φ/(D_i + δ_e). No public copy of Part 3 was found; the formulas are restated from memory and the 2024 edition was not read.
+- GB/T 150.3-2011 Pressure vessels, Part 3: Design, chapter 3 (cylindrical and spherical shells under internal pressure). Status: method_cited. Cylinder: δ = p_c·D_i/(2·[σ]^t·φ − p_c) or p_c·D_o/(2·[σ]^t·φ + p_c), valid for p_c not above 0.4·[σ]^t·φ; stress check σ^t = p_c·(D_i + δ_e)/(2·δ_e) ≤ [σ]^t·φ, [p_w] = 2·δ_e·[σ]^t·φ/(D_i + δ_e). Sphere: δ = p_c·D_i/(4·[σ]^t·φ − p_c) or p_c·D_o/(4·[σ]^t·φ + p_c), valid for p_c not above 0.6·[σ]^t·φ; [p_w] = 4·δ_e·[σ]^t·φ/(D_i + δ_e). No public copy of Part 3 was read, and the 2024 edition was not read. The inside-diameter thickness formulas were checked against a design article quoting GB/T 150.3 (pvdar.com), and the 0.4 and 0.6 limits and the stress conditions against the textbook chapter on internal-pressure cylinders and spheres of a GB 150 design guide; the outside-diameter forms and [p_w] follow from them by algebra with D_o = D_i + 2·δ.
 
 **Verification**: 8 cases (1 boundary, 1 cross_check, 4 hand_calculation, 2 reject), in [`validation/mechanical/V-2007.yaml`](validation/mechanical/V-2007.yaml).
 
@@ -22445,12 +22445,12 @@ When to use: Use this for the wall thickness of a cylinder or sphere under inter
 
 **Limitations**
 
-- Valid for D_a/D_i not above 1.2 (1.7 for pipes up to 200 mm outside diameter).
+- Valid for D_a/D_i not above 1.2.
 - The allowances c_1 (under-tolerance) and c_2 (wear) are added outside; here the corrosion allowance stands for c_2.
 
 **Methods and sources**
 
-- AD 2000-Merkblatt B 1: cylindrical and spherical shells subjected to internal overpressure. Status: method_cited. With p in bar and K in N/mm²: cylinder s = D_a·p/(20·(K/S)·v + p) + c_1 + c_2; sphere s = D_a·p/(40·(K/S)·v + p) + c_1 + c_2, valid for D_a/D_i not above 1.2 (1.7 for pipes up to 200 mm outside diameter). In MPa these are D_a·p/(2·(K/S)·v + p) and D_a·p/(4·(K/S)·v + p); the inside-diameter forms follow from D_a = D_i + 2·s. The Merkblatt was not read; the formulas are restated from memory. The allowable stress entered here is K/S (design strength over safety factor, S = 1.5 for rolled and forged steel at design temperature).
+- AD 2000-Merkblatt B 1: cylindrical and spherical shells subjected to internal overpressure. Status: method_cited. With p in bar and K in N/mm²: cylinder s = D_a·p/(20·(K/S)·v + p) + c_1 + c_2; sphere s = D_a·p/(40·(K/S)·v + p) + c_1 + c_2, valid for D_a/D_i not above 1.2. In MPa these are D_a·p/(2·(K/S)·v + p) and D_a·p/(4·(K/S)·v + p); the inside-diameter forms follow from D_a = D_i + 2·s. The Merkblatt was not read. The cylinder formula, the factor 40 for spheres, the D_a/D_i limit of 1.2, S = 1.5 and the weld factors were checked against German public summaries (a vessel manufacturer's Kesselformel page and university Apparatebau lecture notes). An extension of the limit to 1.7 for small pipes is remembered but could not be checked, so it is not applied. The allowable stress entered here is K/S (design strength over safety factor, S = 1.5 for rolled and forged steel at design temperature).
 
 **Verification**: 8 cases (1 boundary, 1 cross_check, 4 hand_calculation, 2 reject), in [`validation/mechanical/V-2008.yaml`](validation/mechanical/V-2008.yaml).
 
@@ -22510,7 +22510,7 @@ When to use: Use this for the wall thickness of a cylinder or sphere under inter
 
 **Methods and sources**
 
-- PD 5500 Specification for unfired fusion welded pressure vessels, 3.5.1 (cylindrical and spherical shells). Status: method_cited. Cylinder: e = p·D_i/(2·f − p) or p·D_o/(2·f + p). Sphere: e = p·D_i/(4·f − 1.2·p) or p·D_o/(4·f + 0.8·p). PD 5500 has no joint factor in these formulas (the construction category sets the testing instead), so the factor is 1 unless entered. The specification was not read; the formulas are restated from memory.
+- PD 5500 Specification for unfired fusion welded pressure vessels, 3.5.1 (cylindrical and spherical shells). Status: method_cited. Cylinder: e = p·D_i/(2·f − p) or p·D_o/(2·f + p). Sphere: e = p·D_i/(4·f − 1.2·p) or p·D_o/(4·f + 0.8·p). PD 5500 has no joint factor in these formulas (the construction category sets the testing instead), so the factor is 1 unless entered. The specification was not read. The two cylinder forms were checked against an Eng-Tips forum thread quoting PD 5500, and the sphere denominator 4·f − 1.2·p against the notes of a public PD 5500 calculator (checalc.com); the outside-diameter sphere form follows by algebra with D_o = D_i + 2·e.
 
 **Verification**: 7 cases (1 boundary, 1 cross_check, 4 hand_calculation, 1 reject), in [`validation/mechanical/V-2009.yaml`](validation/mechanical/V-2009.yaml).
 

@@ -18,7 +18,7 @@ CALC_ID = "mechanical/V-2007"
 SOURCE = Source(
     title="GB/T 150.3-2011 Pressure vessels, Part 3: Design, chapter 3 (cylindrical and spherical shells under internal pressure)",
     license_status="method_cited",
-    note="Cylinder: δ = p_c·D_i/(2·[σ]^t·φ − p_c) or p_c·D_o/(2·[σ]^t·φ + p_c), valid for p_c not above 0.4·[σ]^t·φ; stress check σ^t = p_c·(D_i + δ_e)/(2·δ_e) ≤ [σ]^t·φ, [p_w] = 2·δ_e·[σ]^t·φ/(D_i + δ_e). Sphere: δ = p_c·D_i/(4·[σ]^t·φ − p_c) or p_c·D_o/(4·[σ]^t·φ + p_c), valid for p_c not above 0.6·[σ]^t·φ; [p_w] = 4·δ_e·[σ]^t·φ/(D_i + δ_e). No public copy of Part 3 was found; the formulas are restated from memory and the 2024 edition was not read.",
+    note="Cylinder: δ = p_c·D_i/(2·[σ]^t·φ − p_c) or p_c·D_o/(2·[σ]^t·φ + p_c), valid for p_c not above 0.4·[σ]^t·φ; stress check σ^t = p_c·(D_i + δ_e)/(2·δ_e) ≤ [σ]^t·φ, [p_w] = 2·δ_e·[σ]^t·φ/(D_i + δ_e). Sphere: δ = p_c·D_i/(4·[σ]^t·φ − p_c) or p_c·D_o/(4·[σ]^t·φ + p_c), valid for p_c not above 0.6·[σ]^t·φ; [p_w] = 4·δ_e·[σ]^t·φ/(D_i + δ_e). No public copy of Part 3 was read, and the 2024 edition was not read. The inside-diameter thickness formulas were checked against a design article quoting GB/T 150.3 (pvdar.com), and the 0.4 and 0.6 limits and the stress conditions against the textbook chapter on internal-pressure cylinders and spheres of a GB 150 design guide; the outside-diameter forms and [p_w] follow from them by algebra with D_o = D_i + 2·δ.",
 )
 
 STRESS = Param(

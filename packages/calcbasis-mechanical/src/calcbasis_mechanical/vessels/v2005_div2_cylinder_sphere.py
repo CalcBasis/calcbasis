@@ -88,7 +88,9 @@ PART_4 = Source(
     note="Cylinder: t = (D/2)·(exp(P/(S·E)) − 1); sphere: t = (D/2)·(exp(0.5·P/(S·E)) − 1), D being the inside "
     "diameter. They are the limit-pressure solutions of a thick shell with the Tresca criterion, "
     "P = S·E·ln(D_o/D) and P = 2·S·E·ln(D_o/D), so they hold for any wall ratio; the outside-diameter forms "
-    "used here follow from D_o = D + 2·t. The code text was not read; the formulas are restated from memory.",
+    "used here follow from D_o = D + 2·t. The code text was not read. Both thickness formulas were checked against "
+    "transcriptions of 4.3.3.1 and 4.3.5.1 posted by engineers on the CR4 and Eng-Tips forums, which agree with "
+    "the forms above; no published worked example was found.",
 )
 
 ALLOWABLE_D2 = Param(

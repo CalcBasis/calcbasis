@@ -18,7 +18,7 @@ CALC_ID = "mechanical/V-2008"
 SOURCE = Source(
     title="AD 2000-Merkblatt B 1: cylindrical and spherical shells subjected to internal overpressure",
     license_status="method_cited",
-    note="With p in bar and K in N/mm²: cylinder s = D_a·p/(20·(K/S)·v + p) + c_1 + c_2; sphere s = D_a·p/(40·(K/S)·v + p) + c_1 + c_2, valid for D_a/D_i not above 1.2 (1.7 for pipes up to 200 mm outside diameter). In MPa these are D_a·p/(2·(K/S)·v + p) and D_a·p/(4·(K/S)·v + p); the inside-diameter forms follow from D_a = D_i + 2·s. The Merkblatt was not read; the formulas are restated from memory. The allowable stress entered here is K/S (design strength over safety factor, S = 1.5 for rolled and forged steel at design temperature).",
+    note="With p in bar and K in N/mm²: cylinder s = D_a·p/(20·(K/S)·v + p) + c_1 + c_2; sphere s = D_a·p/(40·(K/S)·v + p) + c_1 + c_2, valid for D_a/D_i not above 1.2. In MPa these are D_a·p/(2·(K/S)·v + p) and D_a·p/(4·(K/S)·v + p); the inside-diameter forms follow from D_a = D_i + 2·s. The Merkblatt was not read. The cylinder formula, the factor 40 for spheres, the D_a/D_i limit of 1.2, S = 1.5 and the weld factors were checked against German public summaries (a vessel manufacturer's Kesselformel page and university Apparatebau lecture notes). An extension of the limit to 1.7 for small pipes is remembered but could not be checked, so it is not applied. The allowable stress entered here is K/S (design strength over safety factor, S = 1.5 for rolled and forged steel at design temperature).",
 )
 
 STRESS = Param(
@@ -50,10 +50,10 @@ def _formula(v, ctx):
     required = linear_thickness(p, f, d, inside, m, a, CALC_ID)
     outer = d + 2.0 * required if inside else d
     ratio = outer / (outer - 2.0 * required)
-    if ratio > 1.7 + 1.0e-12 or (ratio > 1.2 + 1.0e-12 and outer > 200.0):
+    if ratio > 1.2 + 1.0e-12:
         raise CalcError(
             "out_of_scope",
-            f"{CALC_ID}: D_a/D_i = {ratio:.3f} is above the limit of B 1 (1.2; 1.7 for pipes up to 200 mm).",
+            f"{CALC_ID}: D_a/D_i = {ratio:.3f} is above the B 1 limit of 1.2.",
             hint="Thick-walled cylinders follow AD 2000 B 10.",
         )
     return finish({}, ctx, v, CALC_ID, required, d, inside, lambda t: linear_pressure(t, f, d, inside, m, a))
@@ -88,7 +88,7 @@ register(
             "Internal pressure only; with the inside diameter given, the corrosion allowance is added to the bore.",
         ),
         limitations=(
-            "Valid for D_a/D_i not above 1.2 (1.7 for pipes up to 200 mm outside diameter).",
+            "Valid for D_a/D_i not above 1.2.",
             "The allowances c_1 (under-tolerance) and c_2 (wear) are added outside; here the corrosion allowance stands for c_2.",
         ),
         sources=(SOURCE,),
