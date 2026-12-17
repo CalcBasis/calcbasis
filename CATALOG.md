@@ -22588,7 +22588,7 @@ Related: `mechanical/V-2002`, `mechanical/V-2005`, `mechanical/V-2006`, `mechani
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#234](https://github.com/CalcBasis/calcbasis/pull/234))
 
 ## mechanical/V-2011
 
