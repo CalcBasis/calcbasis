@@ -1,0 +1,82 @@
+calculation: mechanical/V-6010
+cases:
+  - id: V-6010-V1
+    title: 200 kN on a steel slide surface, 180 K rise
+    kind: hand_calculation
+    source: >-
+      F = 0.4 x 200 = 80 kN. Movement 12e-6 x 6000 x 180 = 12.96 mm. Moment on each saddle 80 x 1.2 = 96 kN m.
+      Two M24 bolts (353 mm2 each) take 40 kN each, 113.3 MPa, above the 100 MPa allowed.
+    inputs:
+      sliding_saddle_load: {value: 200, unit: kN}
+      friction_coefficient: 0.4
+      expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      saddle_spacing: {value: 6000, unit: mm}
+      temperature_change: {value: 180, unit: delta_degC}
+      saddle_height: {value: 1200, unit: mm}
+      bolt_count: 2
+      bolt_shear_area: {value: 353, unit: mm**2}
+      allowable_shear_stress: {value: 100, unit: MPa}
+    expect:
+      warnings: [bolts_overstressed]
+      results:
+        friction_force: {value: 80, unit: kN, rel_tol: 1.0e-6}
+        thermal_movement: {value: 12.96, unit: mm, rel_tol: 1.0e-6}
+        saddle_moment: {value: 96, unit: kN*m, rel_tol: 1.0e-6}
+        shear_per_bolt: {value: 40, unit: kN, rel_tol: 1.0e-6}
+        bolt_shear_stress: {value: 113.3144, unit: MPa, rel_tol: 1.0e-6}
+        bolt_utilisation: {value: 1.133144, unit: "1", rel_tol: 1.0e-6}
+  - id: V-6010-V2
+    title: Same vessel on PTFE slide plates
+    kind: hand_calculation
+    source: >-
+      With a friction coefficient of 0.08 the force is 16 kN, 8 kN per bolt, 22.66 MPa, utilisation 0.227.
+    inputs:
+      sliding_saddle_load: {value: 200, unit: kN}
+      friction_coefficient: 0.08
+      bolt_count: 2
+      bolt_shear_area: {value: 353, unit: mm**2}
+      allowable_shear_stress: {value: 100, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        friction_force: {value: 16, unit: kN, rel_tol: 1.0e-6}
+        shear_per_bolt: {value: 8, unit: kN, rel_tol: 1.0e-6}
+        bolt_shear_stress: {value: 22.66289, unit: MPa, rel_tol: 1.0e-6}
+        bolt_utilisation: {value: 0.2266289, unit: "1", rel_tol: 1.0e-6}
+  - id: V-6010-B1
+    title: Cold service, force only
+    kind: boundary
+    source: >-
+      A temperature change of -150 K gives the same size of movement as a rise: 16e-6 x 8000 x 150 = 19.2 mm;
+      the force is 0.3 x 120 = 36 kN.
+    inputs:
+      sliding_saddle_load: {value: 120, unit: kN}
+      friction_coefficient: 0.3
+      expansion_coefficient: {value: 16.0e-6, unit: 1/K}
+      saddle_spacing: {value: 8000, unit: mm}
+      temperature_change: -150 delta_degC
+    expect:
+      no_warnings: true
+      results:
+        friction_force: {value: 36, unit: kN, rel_tol: 1.0e-6}
+        thermal_movement: {value: 19.2, unit: mm, rel_tol: 1.0e-6}
+  - id: V-6010-R1
+    title: Expansion data incomplete
+    kind: reject
+    source: >-
+      The movement needs the coefficient, the spacing and the temperature change together.
+    inputs:
+      sliding_saddle_load: {value: 120, unit: kN}
+      friction_coefficient: 0.3
+      saddle_spacing: {value: 8000, unit: mm}
+    expect_error: missing_input
+  - id: V-6010-R2
+    title: Bolt area without bolt count
+    kind: reject
+    source: >-
+      The bolt check needs the number of bolts.
+    inputs:
+      sliding_saddle_load: {value: 120, unit: kN}
+      friction_coefficient: 0.3
+      bolt_shear_area: {value: 353, unit: mm**2}
+    expect_error: missing_input
