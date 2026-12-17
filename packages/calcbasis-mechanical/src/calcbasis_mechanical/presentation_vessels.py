@@ -194,6 +194,42 @@ VESSEL_SYMBOLS = {
     "u_p": r"u_p",
     "D_p": r"D_p",
     "N_p": r"N_p",
+    "σ_max/S": r"\sigma_{max}/S",
+    "w_max": r"w_{max}",
+    "σ_e": r"\sigma_e",
+    "σ_a": r"\sigma_a",
+    "a/b": r"a/b",
+    "m_e": r"m_e",
+    "m_f": r"m_f",
+    "m_s": r"m_s",
+    "m_t": r"m_t",
+    "m_x": r"m_x",
+    "V_t": r"V_t",
+    "V_s": r"V_s",
+    "ρ_s": r"\rho_s",
+    "ρ_t": r"\rho_t",
+    "ρ_w": r"\rho_w",
+    "t_t": r"t_t",
+    "F·h_l": r"F h_l",
+    "S·h_nb": r"S h_{nb}",
+    "X_tt": r"X_{tt}",
+    "Re_l": r"Re_l",
+    "ΔP_sat": r"\Delta P_{sat}",
+    "μ_v": r"\mu_v",
+    "V_f": r"V_f",
+    "d_r": r"d_r",
+    "h_f": r"h_f",
+    "t_f": r"t_f",
+    "p_f": r"p_f",
+    "P_t": r"P_t",
+    "P_l": r"P_l",
+    "k_f": r"k_f",
+    "h_o": r"h_o",
+    "η_f": r"\eta_f",
+    "A/A_o": r"A/A_o",
+    "N_r": r"N_r",
+    "K_f": r"K_f",
+    "K_a": r"K_a",
 }
 
 _PMAX = r"t = t_n - c"
@@ -629,6 +665,22 @@ VESSELS = {
             r"\sigma_T \le 0.9\,\varphi\,R_{eL}\ \text{(liquid)},\quad \sigma_T \le 0.8\,\varphi\,R_{eL}\ \text{(gas)}",
         ],
     },
+    "mechanical/V-2312": {
+        "group": "vessel-flat-covers",
+        "slug": "v-2312-rectangular-plate-bending",
+        "guidance": (
+            "Use this for a flat rectangular panel under pressure: the wall or cover of a rectangular tank or "
+            "duct, an access cover, a panel between stiffeners. Pick the edge condition that fits; when in "
+            "doubt take the stress from the clamped case at the edge and the simply supported case at the "
+            "centre."
+        ),
+        "formulas_latex": [
+            r"\sigma_{max} = \beta\,\frac{q\,b^2}{t^2}",
+            r"w_{max} = \alpha\,\frac{q\,b^4}{E\,t^3}",
+            r"w = \frac{16\,q}{\pi^6 D}\sum_{m,n\ \mathrm{odd}}\frac{\sin(m\pi x/a)\,\sin(n\pi "
+            r"y/b)}{m\,n\left(m^2/a^2 + n^2/b^2\right)^2},\qquad D = \frac{E\,t^3}{12\,(1-\nu^2)}",
+        ],
+    },
     "mechanical/V-2601": {
         "group": "vessel-shells",
         "slug": "v-2601-thick-cylinder-burst",
@@ -965,6 +1017,21 @@ VESSELS = {
             r"d_i = d_o - 2s,\qquad A_i = \frac{\pi d_i^2}{4},\qquad A_m = \frac{\pi\,(d_o^2 - d_i^2)}{4}",
             r"a_o = \pi d_o,\qquad a_i = \pi d_i,\qquad m' = \rho_m\,A_m",
             r"I = \frac{\pi\,(d_o^4 - d_i^4)}{64},\qquad r = \sqrt{I/A_m}",
+        ],
+    },
+    "mechanical/V-8319": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8319-exchanger-mass-estimate",
+        "guidance": (
+            "Use this early in a project to estimate what a shell-and-tube exchanger weighs empty and full of "
+            "water, for the layout, the crane and the foundation, and to get the tube-side and shell-side "
+            "volumes. Add an allowance for heads, tubesheets, baffles and nozzles."
+        ),
+        "formulas_latex": [
+            r"m_s = \frac{\pi\,(D_o^2 - D_i^2)}{4}\,L\,\rho_s,\qquad m_t = N\,\frac{\pi\,(d_o^2 - "
+            r"d_i^2)}{4}\,l\,\rho_t",
+            r"V_t = N\,\frac{\pi\,d_i^2}{4}\,l,\qquad V_s = \frac{\pi\,D_i^2}{4}\,L - N\,\frac{\pi\,d_o^2}{4}\,l",
+            r"m_e = m_s + m_t + m_x,\qquad m_f = m_e + (V_t + V_s)\,\rho_w",
         ],
     },
     "mechanical/V-8401": {
@@ -1419,6 +1486,25 @@ VESSELS = {
             r"\psi_b = \frac{D_b}{N\,D_o},\qquad \phi_b = \min(3.1\,\psi_b,\ 1),\qquad q_b = \phi_b\,q_{max}",
         ],
     },
+    "mechanical/V-9306": {
+        "group": "exchanger-thermal",
+        "slug": "v-9306-flow-boiling-chen",
+        "guidance": (
+            "Use this for liquid boiling as it flows up a tube, as in thermosiphon reboilers and evaporators: "
+            "it adds the convective part, raised by the vapour, to the nucleate boiling part, held back by "
+            "the flow. Evaluate it at several vapour fractions along the tube."
+        ),
+        "formulas_latex": [
+            r"h = S\,h_{nb} + F\,h_l",
+            r"h_l = 0.023\,Re_l^{0.8}\,Pr_l^{0.4}\,\frac{k_l}{D},\qquad Re_l = \frac{G\,(1-x)\,D}{\mu_l}",
+            r"X_{tt} = "
+            r"\left(\frac{1-x}{x}\right)^{0.9}\left(\frac{\rho_v}{\rho_l}\right)^{0.5}\left(\frac{\mu_l}{\mu_v}\right)^{0.1},\qquad"
+            r" F = \left(1 + X_{tt}^{-0.5}\right)^{1.78}",
+            r"h_{nb} = \frac{0.00122\,k_l^{0.79}\,c_p^{0.45}\,\rho_l^{0.49}\,\Delta T_e^{0.24}\,\Delta "
+            r"P_{sat}^{0.75}}{\sigma^{0.5}\,\mu_l^{0.29}\,h_{fg}^{0.24}\,\rho_v^{0.24}}",
+            r"S = 0.9622 - 0.5822\,\arctan\!\left(\frac{Re_l\,F^{1.25}}{61\,800}\right)",
+        ],
+    },
     "mechanical/V-9310": {
         "group": "exchanger-thermal",
         "slug": "v-9310-steam-consumption-condensate",
@@ -1450,6 +1536,39 @@ VESSELS = {
             r"X = m\,r_i\,\varphi,\quad \varphi = \left(\frac{r_{oc}}{r_i}-1\right)"
             r"\left[1 + 0.35\ln\frac{r_{oc}}{r_i}\right]\quad\text{(annular fin)}",
             r"\eta_o = 1 - \frac{A_f}{A}\,(1-\eta_f)",
+        ],
+    },
+    "mechanical/V-9403": {
+        "group": "exchanger-thermal",
+        "slug": "v-9403-air-side-coefficient",
+        "guidance": (
+            "Use this for the air side of an air-cooled heat exchanger or any bank of round tubes with high "
+            "circular fins: give the face velocity and the fin and tube dimensions. With the fin conductivity "
+            "it also returns the coefficient on the bare tube surface, ready for the overall coefficient."
+        ),
+        "formulas_latex": [
+            r"V_{max} = \frac{V_f\,P_t}{\min\left[P_t - d_r - \frac{2 h_f t_f}{p_f},\ \ 2\left(\sqrt{P_l^2 + "
+            r"P_t^2/4} - d_r - \frac{2 h_f t_f}{p_f}\right)\right]}",
+            r"Nu = "
+            r"0.134\,Re^{0.681}\,Pr^{1/3}\left(\frac{s}{h_f}\right)^{0.2}\left(\frac{s}{t_f}\right)^{0.1134},\qquad"
+            r" s = p_f - t_f",
+            r"h = \frac{Nu\,k}{d_r}",
+            r"h_o = h\,\frac{\eta_f A_f + A_r}{A_o}",
+        ],
+    },
+    "mechanical/V-9404": {
+        "group": "exchanger-thermal",
+        "slug": "v-9404-air-side-pressure-drop",
+        "guidance": (
+            "Use this to find the static pressure the fan of an air-cooled heat exchanger must overcome "
+            "across the finned tube bundle, from the face velocity, the fin and tube dimensions and the "
+            "number of rows. Add the losses of the plenum, fan ring and any louvres."
+        ),
+        "formulas_latex": [
+            r"K_f = "
+            r"4.567\,Re^{-0.242}\left(\frac{A}{A_o}\right)^{0.504}\left(\frac{P_t}{d_r}\right)^{-0.376}\left(\frac{P_l}{d_r}\right)^{-0.546}",
+            r"K_a = 1 + \sigma^2",
+            r"\Delta p = \left(K_a + N_r K_f\right)\frac{\rho\,V_{max}^2}{2}",
         ],
     },
     "mechanical/V-9501": {

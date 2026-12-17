@@ -2019,3 +2019,132 @@ def test_plate_exchanger_correlation_and_geometry():
     )
     twice = _run("V-9502", port_length="1.0 m", pass_count=2, **common)
     assert twice["channel_pressure_drop"] == pytest.approx(2 * drop["channel_pressure_drop"])
+
+
+def test_rectangular_plate_series_and_table():
+    from calcbasis_mechanical.vessels.v2312_rectangular_plate import clamped_coefficients, navier_centre
+
+    # Timoshenko and Woinowsky-Krieger, table for simply supported plates, ν = 0.3.
+    w, m_short, m_long = navier_centre(1.0, 0.3)
+    assert w == pytest.approx(0.00406, rel=2e-3)
+    assert m_short == pytest.approx(0.0479, rel=2e-3) and m_long == pytest.approx(m_short)
+    w, m_short, m_long = navier_centre(2.0, 0.3)
+    assert w == pytest.approx(0.01013, rel=1e-3)
+    assert m_short == pytest.approx(0.1017, rel=1e-3) and m_long == pytest.approx(0.0464, rel=2e-3)
+    # A very long plate is a simply supported beam strip: w = 5·q·b⁴/(384·D), M = q·b²/8.
+    w, m_short, _ = navier_centre(8.0, 0.3)
+    assert w == pytest.approx(5 / 384, rel=1e-3) and m_short == pytest.approx(1 / 8, rel=2e-3)
+    # Clamped: square plate M_edge = 0.0513·q·a² and w = 0.00126·q·a⁴/D; long strip q·b²/12 and q·b⁴/(384·D).
+    edge, centre, alpha = clamped_coefficients(1.0)
+    assert edge == pytest.approx(6 * 0.0513, rel=1e-3) and centre == pytest.approx(6 * 0.0231, rel=2e-3)
+    assert alpha == pytest.approx(0.00126 * 12 * 0.91, rel=5e-3)
+    edge, centre, alpha = clamped_coefficients(5.0)
+    assert edge == pytest.approx(0.5) and centre == pytest.approx(0.25)
+    assert alpha == pytest.approx(12 * 0.91 / 384, rel=2e-3)
+    values = [clamped_coefficients(r)[0] for r in (1.0, 1.1, 1.3, 1.5, 1.7, 1.9, 2.0, 2.5)]
+    assert values == sorted(values)
+    # Clamping the edges lowers the deflection by a factor of about 3 to 5.
+    common = dict(
+        long_side="900 mm", short_side="600 mm", thickness="8 mm", pressure="20 kPa", elastic_modulus="200 GPa"
+    )
+    free = _run("V-2312", edges="simply_supported", **common)
+    held = _run("V-2312", edges="clamped", **common)
+    assert 3.0 < free["maximum_deflection"] / held["maximum_deflection"] < 5.0
+    assert held["centre_stress_short_span"] < free["centre_stress_short_span"]
+
+
+def test_exchanger_mass_adds_up():
+    out = _run(
+        "V-8319",
+        shell_outside_diameter="500 mm",
+        shell_thickness="8 mm",
+        shell_length="4 m",
+        tube_outside_diameter="25 mm",
+        tube_wall_thickness="2 mm",
+        tube_count=100,
+        tube_length="4 m",
+        shell_density="7850 kg/m**3",
+        tube_density="8900 kg/m**3",
+        other_parts_mass="500 kg",
+    )
+    assert out["empty_mass"] == pytest.approx(out["shell_mass"] + out["tube_mass"] + 500)
+    assert out["tube_mass"] == pytest.approx(100 * math.pi / 4 * (0.025**2 - 0.021**2) * 4 * 8900)
+    assert out["tube_side_volume"] + out["shell_side_volume"] + out["tube_mass"] / 8900 == pytest.approx(
+        math.pi / 4 * 0.484**2 * 4
+    )
+    assert out["flooded_mass"] - out["empty_mass"] == pytest.approx(
+        1000 * (out["tube_side_volume"] + out["shell_side_volume"])
+    )
+    assert out["heat_transfer_area"] == pytest.approx(100 * math.pi * 0.025 * 4)
+
+
+def test_flow_boiling_parts_and_trends():
+    base = dict(
+        mass_flow="0.1 kg/s",
+        tube_inside_diameter="20 mm",
+        liquid_density="800 kg/m**3",
+        vapour_density="5 kg/m**3",
+        liquid_viscosity="0.3 mPa*s",
+        vapour_viscosity="0.01 mPa*s",
+        liquid_conductivity="0.12 W/(m*K)",
+        liquid_specific_heat="2400 J/(kg*K)",
+        latent_heat="350 kJ/kg",
+        surface_tension="18 mN/m",
+        saturation_pressure_difference="30 kPa",
+        wall_superheat="6 delta_degC",
+    )
+    for variant in ("chen_edelstein", "chen_bennett"):
+        out = _run("V-9306", variant=variant, vapour_quality=0.1, **base)
+        assert out["heat_transfer_coefficient"] == pytest.approx(out["convective_part"] + out["nucleate_part"])
+        assert 0.0 < out["suppression_factor"] < 1.0 and out["two_phase_factor"] > 1.0
+        assert out["heat_flux"] * 1e3 == pytest.approx(out["heat_transfer_coefficient"] * 6.0)
+        # More vapour: the Martinelli parameter falls, the convective factor rises, nucleate boiling is suppressed more.
+        more = _run("V-9306", variant=variant, vapour_quality=0.4, **base)
+        assert more["martinelli_parameter"] < out["martinelli_parameter"]
+        assert more["two_phase_factor"] > out["two_phase_factor"]
+        assert more["suppression_factor"] < out["suppression_factor"]
+    x, expected = 0.1, (0.9 / 0.1) ** 0.9 * (5 / 800) ** 0.5 * (0.3 / 0.01) ** 0.1
+    assert _run("V-9306", variant="chen_edelstein", vapour_quality=x, **base)["martinelli_parameter"] == pytest.approx(
+        expected
+    )
+
+
+def test_air_side_geometry_and_scaling():
+    geo = dict(
+        root_diameter="25.4 mm",
+        fin_height="15.9 mm",
+        fin_thickness="0.406 mm",
+        fin_pitch="2.309 mm",
+        transverse_pitch="60.33 mm",
+        longitudinal_pitch="52.07 mm",
+        air_density="1.161 kg/m**3",
+        air_viscosity="0.0185 mPa*s",
+    )
+    heat = _run(
+        "V-9403",
+        face_velocity="3 m/s",
+        air_conductivity="0.0263 W/(m*K)",
+        air_specific_heat="1007 J/(kg*K)",
+        fin_conductivity="205 W/(m*K)",
+        **geo,
+    )
+    # Surface ratio of the same bundle from the fluids library class AirCooledExchanger: 23.6135.
+    assert heat["area_ratio"] == pytest.approx(23.613511660977412, rel=1e-9)
+    assert heat["maximum_velocity"] == pytest.approx(3 / ((60.33 - 25.4 - 2 * 15.9 * 0.406 / 2.309) / 60.33))
+    assert 0.0 < heat["fin_efficiency"] < 1.0
+    assert heat["bare_tube_coefficient"] < heat["heat_transfer_coefficient"] * heat["area_ratio"]
+    fast = _run(
+        "V-9403", face_velocity="6 m/s", air_conductivity="0.0263 W/(m*K)", air_specific_heat="1007 J/(kg*K)", **geo
+    )
+    assert fast["heat_transfer_coefficient"] / heat["heat_transfer_coefficient"] == pytest.approx(2**0.681)
+    four = _run("V-9404", face_velocity="3 m/s", tube_rows=4, **geo)
+    eight = _run("V-9404", face_velocity="3 m/s", tube_rows=8, **geo)
+    head = 1.161 * four["maximum_velocity"] ** 2 / 2
+    assert eight["pressure_drop"] - four["pressure_drop"] == pytest.approx(4 * four["row_loss_coefficient"] * head)
+    assert four["contraction_ratio"] == pytest.approx(3 / four["maximum_velocity"])
+    # A close row pitch makes the diagonal gaps the smallest flow area.
+    wide = dict(geo, transverse_pitch="100 mm", longitudinal_pitch="30 mm")
+    tight = _run("V-9404", face_velocity="3 m/s", tube_rows=4, **wide)
+    blocked = 25.4 + 2 * 15.9 * 0.406 / 2.309
+    assert tight["maximum_velocity"] == pytest.approx(3 * 100 / (2 * (math.hypot(30, 50) - blocked)))
+    assert tight["maximum_velocity"] > 3 * 100 / (100 - blocked)

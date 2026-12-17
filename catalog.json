@@ -144,7 +144,7 @@
     }
   },
   "counts": {
-    "available": 419,
+    "available": 424,
     "hosted": 46,
     "planned": 0
   },
@@ -6870,7 +6870,7 @@
             "reason": "No fillers.",
             "unit": "1"
           },
-          "symbol_latex": "h_{f}"
+          "symbol_latex": "h_f"
         },
         {
           "name": "tension_force",
@@ -15666,7 +15666,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{f}"
+          "symbol_latex": "t_f"
         },
         {
           "name": "web_thickness",
@@ -18609,7 +18609,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{f}"
+          "symbol_latex": "t_f"
         }
       ],
       "outputs": [
@@ -19525,7 +19525,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "h_{o}"
+          "symbol_latex": "h_o"
         },
         {
           "name": "unbraced_length",
@@ -28387,7 +28387,7 @@
           "description": "Enthalpy of saturated liquid.",
           "unit": "kJ/kg",
           "symbol": "h_f",
-          "symbol_latex": "h_{f}"
+          "symbol_latex": "h_f"
         },
         {
           "name": "vapour_enthalpy",
@@ -39169,7 +39169,7 @@
           "description": "Friction head loss in metres of the flowing fluid.",
           "unit": "m",
           "symbol": "h_f",
-          "symbol_latex": "h_{f}"
+          "symbol_latex": "h_f"
         },
         {
           "name": "velocity",
@@ -39902,7 +39902,7 @@
           "description": "Friction head loss in metres of water.",
           "unit": "m",
           "symbol": "h_f",
-          "symbol_latex": "h_{f}"
+          "symbol_latex": "h_f"
         },
         {
           "name": "pressure_drop",
@@ -43623,7 +43623,7 @@
           "description": "Friction head at the given flow.",
           "unit": "m",
           "symbol": "h_f",
-          "symbol_latex": "h_{f}"
+          "symbol_latex": "h_f"
         }
       ],
       "intermediates": [
@@ -44560,7 +44560,7 @@
             "hard_min_exclusive": true,
             "unit": "kg/m**3"
           },
-          "symbol_latex": "\\rho_{s}"
+          "symbol_latex": "\\rho_s"
         },
         {
           "name": "liquid_density",
@@ -45814,7 +45814,7 @@
           "description": "Pressure drop as head of the flowing fluid.",
           "unit": "m",
           "symbol": "h_f",
-          "symbol_latex": "h_{f}"
+          "symbol_latex": "h_f"
         },
         {
           "name": "friction_factor",
@@ -46984,7 +46984,7 @@
           "description": "Suction line loss as head, h_f = Δp_f/(ρ·g).",
           "unit": "m",
           "symbol": "h_f",
-          "symbol_latex": "h_{f}"
+          "symbol_latex": "h_f"
         }
       ],
       "formulas": [
@@ -47936,7 +47936,7 @@
           "description": "Friction part of the system head at the operating point.",
           "unit": "m",
           "symbol": "h_f",
-          "symbol_latex": "h_{f}"
+          "symbol_latex": "h_f"
         },
         {
           "name": "hydraulic_power",
@@ -65119,7 +65119,7 @@
           "description": "Axial stress in the pipe wall next to a single support carrying the whole weight: compressive above a support at the bottom, tensile below one at the top.",
           "unit": "MPa",
           "symbol": "σ_a",
-          "symbol_latex": "\\sigma_{a}"
+          "symbol_latex": "\\sigma_a"
         }
       ],
       "intermediates": [],
@@ -67184,7 +67184,7 @@
             "reason": "fresh groundwater; use about 1025 kg/m³ for seawater and more for drilling mud or liquefied soil",
             "unit": "kg/m**3"
           },
-          "symbol_latex": "\\rho_{w}"
+          "symbol_latex": "\\rho_w"
         },
         {
           "name": "required_safety_factor",
@@ -77980,7 +77980,7 @@
           "description": "Volume of the full vessel.",
           "unit": "m**3",
           "symbol": "V_t",
-          "symbol_latex": "V_{t}"
+          "symbol_latex": "V_t"
         },
         {
           "name": "fill_fraction",
@@ -78263,7 +78263,7 @@
           "description": "Volume of the full vessel.",
           "unit": "m**3",
           "symbol": "V_t",
-          "symbol_latex": "V_{t}"
+          "symbol_latex": "V_t"
         },
         {
           "name": "fill_fraction",
@@ -78433,7 +78433,7 @@
           "description": "Volume of the full vessel.",
           "unit": "m**3",
           "symbol": "V_t",
-          "symbol_latex": "V_{t}"
+          "symbol_latex": "V_t"
         },
         {
           "name": "fill_fraction",
@@ -79181,7 +79181,7 @@
           "description": "Minimum hydrostatic test pressure.",
           "unit": "MPa",
           "symbol": "P_t",
-          "symbol_latex": "P_{t}"
+          "symbol_latex": "P_t"
         },
         {
           "name": "pressure_by_stress_ratio",
@@ -83780,6 +83780,287 @@
       "featured_case": "V-2311-V1"
     },
     {
+      "id": "mechanical/V-2312",
+      "name": "Rectangular flat plate under uniform pressure",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest bending stress and deflection of a rectangular flat plate under uniform pressure with all four edges simply supported (Navier series) or all four clamped (tabulated coefficients), by small-deflection plate theory.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "edges",
+          "description": "simply_supported (all four edges free to rotate) or clamped (all four held against rotation). No default: the two differ by a factor of up to 3 in deflection.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "simply_supported",
+            "clamped"
+          ]
+        },
+        {
+          "name": "long_side",
+          "description": "Longer side of the plate, between supports.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "short_side",
+          "description": "Shorter side of the plate, between supports.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "thickness",
+          "description": "Plate thickness (corroded).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "pressure",
+          "description": "Uniform pressure on the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Young's modulus of the pipe wall at temperature: about 200 GPa for steel, 195 for austenitic stainless steel, 170 for ductile iron (mechanical/P-110). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.49,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "steel; the clamped coefficients are tabulated for 0.3",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable bending stress (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "maximum_stress",
+          "description": "Largest bending stress in the plate.",
+          "unit": "MPa",
+          "symbol": "σ_max",
+          "symbol_latex": "\\sigma_{\\max}"
+        },
+        {
+          "name": "maximum_deflection",
+          "description": "Deflection at the centre.",
+          "unit": "mm",
+          "symbol": "w_max",
+          "symbol_latex": "w_{max}"
+        },
+        {
+          "name": "edge_stress",
+          "description": "Stress at the middle of the long edges (clamped).",
+          "unit": "MPa",
+          "symbol": "σ_e",
+          "symbol_latex": "\\sigma_e"
+        },
+        {
+          "name": "centre_stress_short_span",
+          "description": "Stress at the centre across the short span.",
+          "unit": "MPa",
+          "symbol": "σ_b",
+          "symbol_latex": "\\sigma_b"
+        },
+        {
+          "name": "centre_stress_long_span",
+          "description": "Stress at the centre along the long span (simply supported).",
+          "unit": "MPa",
+          "symbol": "σ_a",
+          "symbol_latex": "\\sigma_a"
+        },
+        {
+          "name": "utilisation",
+          "description": "Largest stress over allowable.",
+          "unit": "1",
+          "symbol": "σ_max/S",
+          "symbol_latex": "\\sigma_{max}/S"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stress_coefficient",
+          "description": "β in σ_max = β·q·b²/t².",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "deflection_coefficient",
+          "description": "α in w_max = α·q·b⁴/(E·t³).",
+          "unit": "1",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "aspect_ratio",
+          "description": "a/b.",
+          "unit": "1",
+          "symbol": "a/b",
+          "symbol_latex": "a/b"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "σ_max = β·q·b²/t²",
+          "latex": "\\sigma_{max} = \\beta\\,\\frac{q\\,b^2}{t^2}"
+        },
+        {
+          "text": "w_max = α·q·b⁴/(E·t³)",
+          "latex": "w_{max} = \\alpha\\,\\frac{q\\,b^4}{E\\,t^3}"
+        },
+        {
+          "text": "simply supported: w = (16·q/(π⁶·D))·Σ sin(mπx/a)·sin(nπy/b)/(m·n·(m²/a² + n²/b²)²);  D = E·t³/(12·(1 − ν²))",
+          "latex": "w = \\frac{16\\,q}{\\pi^6 D}\\sum_{m,n\\ \\mathrm{odd}}\\frac{\\sin(m\\pi x/a)\\,\\sin(n\\pi y/b)}{m\\,n\\left(m^2/a^2 + n^2/b^2\\right)^2},\\qquad D = \\frac{E\\,t^3}{12\\,(1-\\nu^2)}"
+        }
+      ],
+      "assumptions": [
+        "Thin flat plate of uniform thickness, elastic, with deflection small against the thickness.",
+        "All four edges alike: either simply supported with the corners held down, or fully clamped."
+      ],
+      "limitations": [
+        "Mixed edge conditions, free edges, concentrated or varying loads and stiffened plates are not covered.",
+        "No code rule is applied: for non-circular flat covers of pressure vessels see ASME VIII-1 UG-34 (mechanical/V-2301) and its factor Z.",
+        "The clamped coefficients are written from memory and verified numerically within 1 %."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Navier's double series for a simply supported rectangular plate under uniform load (Timoshenko and Woinowsky-Krieger, Theory of Plates and Shells, 2nd ed., McGraw-Hill, 1959, article 28)",
+          "license_status": "public_domain",
+          "note": "w = (16·q/(π⁶·D))·Σ sin(mπx/a)·sin(nπy/b)/(m·n·(m²/a² + n²/b²)²) over odd m and n, with D = E·t³/(12·(1 − ν²)); the moments follow by differentiation. The series is summed here to m, n = 399. It reproduces the textbook values for ν = 0.3 (square plate: w = 0.00406·q·a⁴/D, M = 0.0479·q·a²; sides 2 to 1: 0.01013, 0.1017 and 0.0464), which are quoted from memory and used in the unit tests."
+        },
+        {
+          "title": "Rectangular plate with all edges clamped under uniform load: coefficients as tabulated in Roark's Formulas for Stress and Strain (Young and Budynas, table 11.4 case 8), after Timoshenko and Woinowsky-Krieger, article 44",
+          "license_status": "method_cited",
+          "note": "Stress at the middle of the long edges σ = β_1·q·b²/t², at the centre β_2·q·b²/t², deflection α·q·b⁴/(E·t³), for ν = 0.3 and a/b = 1, 1.2, 1.4, 1.6, 1.8, 2 and beyond. The coefficients are written from memory, not copied from the book, and were checked on 2026-12-17 against a finite-difference solution of the plate equation (80 intervals on the short side, extrapolated): all agree within 1 %. Values between the ratios are interpolated linearly; beyond a/b = 2 the long-strip values are used. The deflection coefficient is scaled by (1 − ν²)/0.91 for other Poisson's ratios; the edge stress does not depend on ν, the centre stress is for ν = 0.3."
+        }
+      ],
+      "related": [
+        "mechanical/V-2311",
+        "mechanical/V-2301",
+        "mechanical/V-2302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-2312.yaml"
+      },
+      "name_zh": "矩形平板（均布压力，四边简支或四边固支）",
+      "keywords": [
+        "rectangular plate",
+        "flat plate bending",
+        "plate under uniform pressure",
+        "clamped plate",
+        "simply supported plate",
+        "Roark plate",
+        "rectangular cover",
+        "矩形平板",
+        "矩形板应力",
+        "平板挠度",
+        "四边简支",
+        "四边固支",
+        "矩形盖板"
+      ],
+      "group": "vessel-flat-covers",
+      "slug": "v-2312-rectangular-plate-bending",
+      "guidance": "Use this for a flat rectangular panel under pressure: the wall or cover of a rectangular tank or duct, an access cover, a panel between stiffeners. Pick the edge condition that fits; when in doubt take the stress from the clamped case at the edge and the simply supported case at the centre.",
+      "updated": "2026-12-17T09:25:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 219,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/219"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-2312-V1"
+    },
+    {
       "id": "mechanical/V-2601",
       "name": "Yield, full-plastic and burst pressure of a thick cylinder",
       "version": "1.0.0",
@@ -85362,7 +85643,7 @@
       "group": "vessel-supports",
       "slug": "v-6010-saddle-friction-force",
       "guidance": "Use this for a horizontal vessel or exchanger that runs hot or cold: it gives the force the sliding saddle puts on both saddles when the shell expands, how far the sliding end moves (for the slotted holes), and the shear on the anchor bolts of the fixed saddle. Try a PTFE slide plate if the force is too large.",
-      "updated": "2026-12-17T09:04:24+00:00",
+      "updated": "2026-12-17T09:13:42+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -87143,7 +87424,7 @@
       "group": "vessel-supports",
       "slug": "v-6502-mass-centre-gravity",
       "guidance": "Use this to add up the parts of a vessel or column for one load case and find where its centre of gravity is: needed for seismic forces, for lifting and transport, and for the moment that platforms, piping or a reboiler hung on one side put on the support.",
-      "updated": "2026-12-17T09:04:24+00:00",
+      "updated": "2026-12-17T09:13:42+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -87420,7 +87701,7 @@
       "group": "vessel-supports",
       "slug": "v-6603-lifting-bending-stress",
       "guidance": "Use this when a vessel or column is lifted or transported lying down on two points: it gives the load in each sling and the bending stress in the shell, so you can choose where to put the lifting lugs or transport saddles. Overhangs of about a fifth of the length give the smallest stress.",
-      "updated": "2026-12-17T09:04:24+00:00",
+      "updated": "2026-12-17T09:13:42+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -88268,7 +88549,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{t}"
+          "symbol_latex": "t_t"
         },
         {
           "name": "tube_count",
@@ -88588,7 +88869,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "P_{t}"
+          "symbol_latex": "P_t"
         },
         {
           "name": "tube_layout",
@@ -88694,7 +88975,7 @@
           "description": "Tubes across the bundle diameter, D_b/P_t.",
           "unit": "1",
           "symbol": "N_r",
-          "symbol_latex": "N_{r}"
+          "symbol_latex": "N_r"
         }
       ],
       "intermediates": [
@@ -89035,6 +89316,313 @@
       "featured_case": "V-8314-V1"
     },
     {
+      "id": "mechanical/V-8319",
+      "name": "Shell-and-tube exchanger mass estimate",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mass of the shell cylinder and of the tube bundle of a shell-and-tube heat exchanger, the volumes of the tube side and the shell side, and the empty and water-filled mass with an allowance for the other parts.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shell_outside_diameter",
+          "description": "Outside diameter of the shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "shell_thickness",
+          "description": "Shell thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "shell_length",
+          "description": "Length of the shell cylinder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "tube_outside_diameter",
+          "description": "Outside diameter of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "tube_wall_thickness",
+          "description": "Tube wall thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_t"
+        },
+        {
+          "name": "tube_count",
+          "description": "Number of tubes; count each leg of a U-tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N"
+        },
+        {
+          "name": "tube_length",
+          "description": "Length of one tube (one leg of a U-tube).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "shell_density",
+          "description": "Density of the shell material: steel about 7850, austenitic stainless about 7900 to 8000 kg/m³. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_s",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_s"
+        },
+        {
+          "name": "tube_density",
+          "description": "Density of the tube material: steel 7850, stainless about 7950, copper alloys 8400 to 8900, titanium 4510 kg/m³. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_t",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_t"
+        },
+        {
+          "name": "other_parts_mass",
+          "description": "Allowance for heads, channels, tubesheets, baffles, nozzles, flanges and supports. No default; give 0 to leave them out.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_x",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg"
+          },
+          "symbol_latex": "m_x"
+        },
+        {
+          "name": "fill_density",
+          "description": "Density of the liquid filling both sides.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_w",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1000.0,
+            "reason": "water, for the hydrostatic test",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "empty_mass",
+          "description": "Shell, tubes and the allowance for other parts.",
+          "unit": "kg",
+          "symbol": "m_e",
+          "symbol_latex": "m_e"
+        },
+        {
+          "name": "flooded_mass",
+          "description": "Empty mass plus both sides full of liquid.",
+          "unit": "kg",
+          "symbol": "m_f",
+          "symbol_latex": "m_f"
+        },
+        {
+          "name": "shell_mass",
+          "description": "Mass of the shell cylinder.",
+          "unit": "kg",
+          "symbol": "m_s",
+          "symbol_latex": "m_s"
+        },
+        {
+          "name": "tube_mass",
+          "description": "Mass of the tubes.",
+          "unit": "kg",
+          "symbol": "m_t",
+          "symbol_latex": "m_t"
+        },
+        {
+          "name": "tube_side_volume",
+          "description": "Volume inside the tubes.",
+          "unit": "m**3",
+          "symbol": "V_t",
+          "symbol_latex": "V_t"
+        },
+        {
+          "name": "shell_side_volume",
+          "description": "Volume of the shell around the tubes.",
+          "unit": "m**3",
+          "symbol": "V_s",
+          "symbol_latex": "V_s"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "heat_transfer_area",
+          "description": "Outside surface of the tubes.",
+          "unit": "m**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "m_s = π·(D_o² − D_i²)/4·L·ρ_s;  m_t = N·π·(d_o² − d_i²)/4·l·ρ_t",
+          "latex": "m_s = \\frac{\\pi\\,(D_o^2 - D_i^2)}{4}\\,L\\,\\rho_s,\\qquad m_t = N\\,\\frac{\\pi\\,(d_o^2 - d_i^2)}{4}\\,l\\,\\rho_t"
+        },
+        {
+          "text": "V_t = N·π·d_i²/4·l;  V_s = π·D_i²/4·L − N·π·d_o²/4·l",
+          "latex": "V_t = N\\,\\frac{\\pi\\,d_i^2}{4}\\,l,\\qquad V_s = \\frac{\\pi\\,D_i^2}{4}\\,L - N\\,\\frac{\\pi\\,d_o^2}{4}\\,l"
+        },
+        {
+          "text": "m_e = m_s + m_t + m_x;  m_f = m_e + (V_t + V_s)·ρ_w",
+          "latex": "m_e = m_s + m_t + m_x,\\qquad m_f = m_e + (V_t + V_s)\\,\\rho_w"
+        }
+      ],
+      "assumptions": [
+        "Straight cylinder and straight tubes; volumes of channels and heads are not included.",
+        "Baffles and tubesheets displace no liquid in the volume estimate."
+      ],
+      "limitations": [
+        "An estimate for layout, lifting and foundation loads before detailed drawings exist; the fabricator's weights govern.",
+        "The other parts are an input, not a calculation."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Mass from volume and density (geometry)",
+          "license_status": "public_domain",
+          "note": "Shell cylinder π·(D_o² − D_i²)/4·L·ρ; tubes N·π·(d_o² − d_i²)/4·l·ρ_t; tube-side volume N·π·d_i²/4·l; shell-side volume π·D_i²/4·L less the outside volume of the tubes. Heads, channels, tubesheets, baffles, nozzles, flanges and supports are not computed: they are entered as one allowance, since their mass depends on the TEMA type and the design pressure."
+        }
+      ],
+      "related": [
+        "mechanical/V-8112",
+        "mechanical/V-1015",
+        "mechanical/V-6502"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-8319.yaml"
+      },
+      "name_zh": "换热器质量估算（壳体、管束、充水）",
+      "keywords": [
+        "heat exchanger weight",
+        "exchanger mass",
+        "bundle weight",
+        "tube bundle mass",
+        "flooded weight",
+        "shell side volume",
+        "tube side volume",
+        "换热器质量",
+        "换热器重量估算",
+        "管束质量",
+        "充水质量",
+        "壳程容积",
+        "管程容积"
+      ],
+      "group": "exchanger-mechanical",
+      "slug": "v-8319-exchanger-mass-estimate",
+      "guidance": "Use this early in a project to estimate what a shell-and-tube exchanger weighs empty and full of water, for the layout, the crane and the foundation, and to get the tube-side and shell-side volumes. Add an allowance for heads, tubesheets, baffles and nozzles.",
+      "updated": "2026-12-17T09:25:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 219,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/219"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-8319-V1"
+    },
+    {
       "id": "mechanical/V-8401",
       "name": "Natural frequency of a heat exchanger tube span",
       "version": "1.0.0",
@@ -89196,7 +89784,7 @@
           "description": "Tube, contents and added mass per metre.",
           "unit": "kg/m",
           "symbol": "m_e",
-          "symbol_latex": "m_{e}"
+          "symbol_latex": "m_e"
         }
       ],
       "intermediates": [
@@ -89337,7 +89925,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "d_{r}"
+          "symbol_latex": "d_r"
         },
         {
           "name": "fin_outside_diameter",
@@ -89528,7 +90116,7 @@
           "description": "Height of the fins.",
           "unit": "mm",
           "symbol": "h_f",
-          "symbol_latex": "h_{f}"
+          "symbol_latex": "h_f"
         },
         {
           "name": "fin_spacing",
@@ -91092,7 +91680,7 @@
             "unit": "W/(m**2*K)",
             "reason": "gases in natural convection give about 5, condensing steam up to about 20 000 W/(m²·K); check the unit."
           },
-          "symbol_latex": "h_{o}"
+          "symbol_latex": "h_o"
         },
         {
           "name": "inside_coefficient",
@@ -91603,7 +92191,7 @@
             "unit": "W/(m**2*K)",
             "reason": "gases in natural convection give about 5, condensing steam up to about 20 000 W/(m²·K); check the unit."
           },
-          "symbol_latex": "h_{o}"
+          "symbol_latex": "h_o"
         },
         {
           "name": "inside_coefficient",
@@ -93894,7 +94482,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "P_{t}"
+          "symbol_latex": "P_t"
         },
         {
           "name": "tube_layout",
@@ -93972,7 +94560,7 @@
           "description": "Shell-side film coefficient.",
           "unit": "W/(m**2*K)",
           "symbol": "h_o",
-          "symbol_latex": "h_{o}"
+          "symbol_latex": "h_o"
         },
         {
           "name": "nusselt_number",
@@ -94234,7 +94822,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "P_{t}"
+          "symbol_latex": "P_t"
         },
         {
           "name": "tube_layout",
@@ -95331,7 +95919,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9302-condensation-inside-tubes",
       "guidance": "Use this for vapour condensing inside tubes, as in air-cooled condensers, tube-side condensers and refrigerant condensers: give the flow in one tube, the vapour fraction and the liquid properties. The value is local, so evaluate it at several vapour fractions along the tube and average.",
-      "updated": "2026-12-17T09:04:24+00:00",
+      "updated": "2026-12-17T09:13:42+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -96073,6 +96661,368 @@
       "featured_case": "V-9305-V1"
     },
     {
+      "id": "mechanical/V-9306",
+      "name": "Flow boiling inside tubes (Chen)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Local heat transfer coefficient of a saturated liquid boiling while it flows inside a tube, by Chen's superposition of forced convection (enhanced by the vapour) and nucleate boiling (suppressed by the flow), at a given vapour quality and wall superheat.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "variant",
+          "description": "chen_edelstein (Chen's graphs as fitted by Edelstein and others) or chen_bennett (Bennett and Chen's later factors). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "chen_edelstein",
+            "chen_bennett"
+          ]
+        },
+        {
+          "name": "mass_flow",
+          "description": "Total mass flow (liquid plus vapour) in one tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ṁ",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "tube_inside_diameter",
+          "description": "Inside diameter of the tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "vapour_quality",
+          "description": "Mass fraction of vapour at the point considered.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.999,
+            "unit": "1"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the saturated liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{l}"
+        },
+        {
+          "name": "vapour_density",
+          "description": "Density of the saturated vapour.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_v",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{v}"
+        },
+        {
+          "name": "liquid_viscosity",
+          "description": "Dynamic viscosity of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_l",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{l}"
+        },
+        {
+          "name": "vapour_viscosity",
+          "description": "Dynamic viscosity of the vapour.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_v",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_v"
+        },
+        {
+          "name": "liquid_conductivity",
+          "description": "Thermal conductivity of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_l",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_{l}"
+        },
+        {
+          "name": "liquid_specific_heat",
+          "description": "Specific heat of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_p",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_{p}"
+        },
+        {
+          "name": "latent_heat",
+          "description": "Latent heat of vaporisation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_fg",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "h_{fg}"
+        },
+        {
+          "name": "surface_tension",
+          "description": "Surface tension.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ",
+          "unit": "mN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mN/m"
+          },
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "wall_superheat",
+          "description": "Wall temperature minus saturation temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ΔT_e",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta T_e"
+        },
+        {
+          "name": "saturation_pressure_difference",
+          "description": "Vapour pressure at the wall temperature minus vapour pressure at the saturation temperature (from the vapour pressure curve of the fluid).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ΔP_sat",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "\\Delta P_{sat}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat_transfer_coefficient",
+          "description": "Local boiling coefficient.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "heat_flux",
+          "description": "Heat flux h·ΔT_e.",
+          "unit": "kW/m**2",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "convective_part",
+          "description": "Convective contribution F·h_l.",
+          "unit": "W/(m**2*K)",
+          "symbol": "F·h_l",
+          "symbol_latex": "F h_l"
+        },
+        {
+          "name": "nucleate_part",
+          "description": "Nucleate boiling contribution S·h_nb.",
+          "unit": "W/(m**2*K)",
+          "symbol": "S·h_nb",
+          "symbol_latex": "S h_{nb}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "two_phase_factor",
+          "description": "Two-phase convection factor.",
+          "unit": "1",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "suppression_factor",
+          "description": "Nucleate boiling suppression factor.",
+          "unit": "1",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "martinelli_parameter",
+          "description": "Lockhart-Martinelli parameter.",
+          "unit": "1",
+          "symbol": "X_tt",
+          "symbol_latex": "X_{tt}"
+        },
+        {
+          "name": "liquid_reynolds_number",
+          "description": "Reynolds number of the liquid fraction.",
+          "unit": "1",
+          "symbol": "Re_l",
+          "symbol_latex": "Re_l"
+        },
+        {
+          "name": "mass_velocity",
+          "description": "Mass velocity in the tube.",
+          "unit": "kg/(m**2*s)",
+          "symbol": "G",
+          "symbol_latex": "G"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "h = S·h_nb + F·h_l",
+          "latex": "h = S\\,h_{nb} + F\\,h_l"
+        },
+        {
+          "text": "h_l = 0.023·Re_l^0.8·Pr_l^0.4·k_l/D;  Re_l = G·(1 − x)·D/μ_l",
+          "latex": "h_l = 0.023\\,Re_l^{0.8}\\,Pr_l^{0.4}\\,\\frac{k_l}{D},\\qquad Re_l = \\frac{G\\,(1-x)\\,D}{\\mu_l}"
+        },
+        {
+          "text": "X_tt = ((1 − x)/x)^0.9·(ρ_v/ρ_l)^0.5·(μ_l/μ_v)^0.1;  F = (1 + X_tt^(−0.5))^1.78",
+          "latex": "X_{tt} = \\left(\\frac{1-x}{x}\\right)^{0.9}\\left(\\frac{\\rho_v}{\\rho_l}\\right)^{0.5}\\left(\\frac{\\mu_l}{\\mu_v}\\right)^{0.1},\\qquad F = \\left(1 + X_{tt}^{-0.5}\\right)^{1.78}"
+        },
+        {
+          "text": "h_nb = 0.00122·k_l^0.79·c_p^0.45·ρ_l^0.49·ΔT_e^0.24·ΔP_sat^0.75/(σ^0.5·μ_l^0.29·h_fg^0.24·ρ_v^0.24)",
+          "latex": "h_{nb} = \\frac{0.00122\\,k_l^{0.79}\\,c_p^{0.45}\\,\\rho_l^{0.49}\\,\\Delta T_e^{0.24}\\,\\Delta P_{sat}^{0.75}}{\\sigma^{0.5}\\,\\mu_l^{0.29}\\,h_{fg}^{0.24}\\,\\rho_v^{0.24}}"
+        },
+        {
+          "text": "S = 0.9622 − 0.5822·atan(Re_l·F^1.25/61 800)",
+          "latex": "S = 0.9622 - 0.5822\\,\\arctan\\!\\left(\\frac{Re_l\\,F^{1.25}}{61\\,800}\\right)"
+        }
+      ],
+      "assumptions": [
+        "Saturated boiling of a pure liquid in a vertical tube with a wetted wall (bubbly to annular flow).",
+        "Properties at the saturation temperature; the value is local."
+      ],
+      "limitations": [
+        "Not past dry-out, for subcooled boiling, for mixtures (boiling range effects lower the coefficient) or for horizontal tubes with stratified flow.",
+        "The wall superheat is an input: when the heat flux is known instead, iterate on the superheat.",
+        "No check against the critical heat flux."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Chen, J. C., Correlation for boiling heat transfer to saturated fluids in convective flow, Industrial and Engineering Chemistry Process Design and Development 5 (1966), 322-329; with the Forster-Zuber nucleate boiling equation and the Dittus-Boelter equation",
+          "license_status": "method_cited",
+          "note": "h = S·h_nb + F·h_l: the liquid-alone convective coefficient h_l (Dittus-Boelter with the liquid fraction of the flow) raised by the two-phase factor F, plus the Forster-Zuber pool boiling coefficient h_nb = 0.00122·k_l^0.79·c_p^0.45·ρ_l^0.49·ΔT^0.24·ΔP_sat^0.75/(σ^0.5·μ_l^0.29·h_fg^0.24·ρ_v^0.24) reduced by the suppression factor S. Chen gave F and S as graphs. Variant chen_edelstein uses the fits F = (1 + X_tt^(−0.5))^1.78 and S = 0.9622 − 0.5822·atan(Re_l·F^1.25/61 800) (Edelstein, Pérez and Chen, AIChE Journal 30 (1984), 840); variant chen_bennett uses F multiplied by ((Pr_l + 1)/2)^0.444 and S = (1 − e^(−z))/z with z = F·h_l·X_0/k_l, X_0 = 0.041·√(σ/(g·(ρ_l − ρ_v))) (Bennett and Chen, AIChE Journal 26 (1980), 454). None of the papers was read; the equations are as coded in the open-source ht library (C. Bell), whose documented examples (3289.06 and 4938.28 W/(m²·K)) are reproduced as verification cases."
+        }
+      ],
+      "related": [
+        "mechanical/V-9304",
+        "mechanical/V-9305",
+        "mechanical/V-9302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-9306.yaml"
+      },
+      "name_zh": "管内流动沸腾传热系数（Chen 法）",
+      "keywords": [
+        "flow boiling",
+        "convective boiling",
+        "Chen correlation",
+        "boiling inside tubes",
+        "thermosiphon reboiler",
+        "evaporator tube",
+        "two-phase heat transfer",
+        "管内流动沸腾",
+        "流动沸腾",
+        "对流沸腾",
+        "管内沸腾传热系数",
+        "热虹吸再沸器"
+      ],
+      "group": "exchanger-thermal",
+      "slug": "v-9306-flow-boiling-chen",
+      "guidance": "Use this for liquid boiling as it flows up a tube, as in thermosiphon reboilers and evaporators: it adds the convective part, raised by the vapour, to the nucleate boiling part, held back by the flow. Evaluate it at several vapour fractions along the tube.",
+      "updated": "2026-12-17T09:25:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 219,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/219"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-9306-P1"
+    },
+    {
       "id": "mechanical/V-9310",
       "name": "Steam consumption and condensate flow of a steam heater",
       "version": "1.0.0",
@@ -96146,7 +97096,7 @@
           "description": "Steam consumption, equal to the condensate mass flow.",
           "unit": "kg/h",
           "symbol": "m_s",
-          "symbol_latex": "m_{s}"
+          "symbol_latex": "m_s"
         },
         {
           "name": "condensate_volume_flow",
@@ -96410,7 +97360,7 @@
           "description": "Heat transferred by the fin over that of a fin entirely at base temperature.",
           "unit": "1",
           "symbol": "η_f",
-          "symbol_latex": "η_{f}"
+          "symbol_latex": "\\eta_f"
         },
         {
           "name": "surface_efficiency",
@@ -96530,6 +97480,618 @@
         }
       ],
       "featured_case": "V-9402-V1"
+    },
+    {
+      "id": "mechanical/V-9403",
+      "name": "Air-side film coefficient of high-fin tube banks (Briggs-Young)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Air-side heat transfer coefficient of a staggered bank of round tubes with high circular fins, as in air-cooled heat exchangers, by the Briggs-Young correlation, with the surface ratio and, when the fin conductivity is given, the fin efficiency and the coefficient referred to the bare tube surface.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "face_velocity",
+          "description": "Air velocity approaching the bundle, on the face area (typically 2.5 to 4 m/s for air coolers).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_f",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "V_f"
+        },
+        {
+          "name": "root_diameter",
+          "description": "Outside diameter of the tube at the root of the fins.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_r"
+        },
+        {
+          "name": "fin_height",
+          "description": "Height of the fins above the root.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_f"
+        },
+        {
+          "name": "fin_thickness",
+          "description": "Mean thickness of a fin.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "fin_pitch",
+          "description": "Distance from fin to fin (25.4 mm over the fins per inch).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p_f"
+        },
+        {
+          "name": "transverse_pitch",
+          "description": "Tube pitch across the air flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "P_t"
+        },
+        {
+          "name": "longitudinal_pitch",
+          "description": "Distance between tube rows along the air flow (0.866 of the transverse pitch for an equilateral triangular layout).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "P_l"
+        },
+        {
+          "name": "air_density",
+          "description": "Density of the air at its mean temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "air_viscosity",
+          "description": "Dynamic viscosity of the air (about 0.0185 mPa·s at 30 °C).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "air_conductivity",
+          "description": "Thermal conductivity of the air (about 0.026 W/(m·K)).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "air_specific_heat",
+          "description": "Specific heat of the air (about 1007 J/(kg·K)).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_p",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_{p}"
+        },
+        {
+          "name": "fin_conductivity",
+          "description": "Thermal conductivity of the fins (optional; aluminium about 200 W/(m·K)). Gives the fin efficiency and the coefficient on the bare tube surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_f",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_f"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat_transfer_coefficient",
+          "description": "Air film coefficient on the finned surface.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "bare_tube_coefficient",
+          "description": "Effective coefficient referred to the bare tube surface, with fin efficiency.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h_o",
+          "symbol_latex": "h_o"
+        },
+        {
+          "name": "fin_efficiency",
+          "description": "Fin efficiency (Schmidt).",
+          "unit": "1",
+          "symbol": "η_f",
+          "symbol_latex": "\\eta_f"
+        },
+        {
+          "name": "area_ratio",
+          "description": "Finned surface over bare tube surface.",
+          "unit": "1",
+          "symbol": "A/A_o",
+          "symbol_latex": "A/A_o"
+        },
+        {
+          "name": "maximum_velocity",
+          "description": "Air velocity in the smallest flow area.",
+          "unit": "m/s",
+          "symbol": "V_max",
+          "symbol_latex": "V_{max}"
+        },
+        {
+          "name": "reynolds_number",
+          "description": "Reynolds number ρ·V_max·d_r/μ.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "\\mathrm{Re}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "nusselt_number",
+          "description": "Nusselt number h·d_r/k.",
+          "unit": "1",
+          "symbol": "Nu",
+          "symbol_latex": "Nu"
+        },
+        {
+          "name": "prandtl_number",
+          "description": "Prandtl number of the air.",
+          "unit": "1",
+          "symbol": "Pr",
+          "symbol_latex": "Pr"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V_max = V_f·P_t/min[P_t − d_r − 2·h_f·t_f/p_f,  2·(√(P_l² + P_t²/4) − d_r − 2·h_f·t_f/p_f)]",
+          "latex": "V_{max} = \\frac{V_f\\,P_t}{\\min\\left[P_t - d_r - \\frac{2 h_f t_f}{p_f},\\ \\ 2\\left(\\sqrt{P_l^2 + P_t^2/4} - d_r - \\frac{2 h_f t_f}{p_f}\\right)\\right]}"
+        },
+        {
+          "text": "Nu = 0.134·Re^0.681·Pr^(1/3)·(s/h_f)^0.2·(s/t_f)^0.1134;  s = p_f − t_f",
+          "latex": "Nu = 0.134\\,Re^{0.681}\\,Pr^{1/3}\\left(\\frac{s}{h_f}\\right)^{0.2}\\left(\\frac{s}{t_f}\\right)^{0.1134},\\qquad s = p_f - t_f"
+        },
+        {
+          "text": "h = Nu·k/d_r",
+          "latex": "h = \\frac{Nu\\,k}{d_r}"
+        },
+        {
+          "text": "h_o = h·(η_f·A_f + A_r)/A_o",
+          "latex": "h_o = h\\,\\frac{\\eta_f A_f + A_r}{A_o}"
+        }
+      ],
+      "assumptions": [
+        "Staggered (triangular) bank of round tubes with plain circular fins, four or more rows deep.",
+        "Air properties at the mean air temperature; perfect contact between fin and tube."
+      ],
+      "limitations": [
+        "Not for in-line banks, serrated or plate fins, or fewer than about four rows (the coefficient is then lower).",
+        "Bond resistance between fin and tube, which matters for tension-wound fins at high temperature, is not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Briggs, D. E., and Young, E. H., Convection heat transfer and pressure drop of air flowing across triangular pitch banks of finned tubes, Chemical Engineering Progress Symposium Series 59(41) (1963), 1-10",
+          "license_status": "method_cited",
+          "note": "Nu = 0.134·Re^0.681·Pr^(1/3)·(s/h_f)^0.2·(s/t_f)^0.1134, with Nu and Re on the root diameter of the tube, the velocity in the smallest flow area, the gap s between fins, the fin height h_f and the fin thickness t_f. The paper was not read; the equation is as coded in the open-source ht library (C. Bell, h_Briggs_Young), which states the range 1000 < Re < 8000 (other texts quote up to 18 000). The geometry (surface per bare tube surface, smallest flow area through the transverse or the diagonal gaps, with the fins as blockage) follows the definitions of the fluids library class AirCooledExchanger. With ht's documented example bundle (25.4 mm tubes, 15.9 mm fins of 0.406 mm at 2.309 mm pitch, 60.33 mm transverse pitch, aluminium fins) this calculation gives a bare-tube-basis coefficient within 3 % of ht's 1422.9 W/(m²·K); the difference is the fin efficiency, here by Schmidt's approximation (mechanical/V-9402), there by Bessel functions."
+        }
+      ],
+      "related": [
+        "mechanical/V-9404",
+        "mechanical/V-9402",
+        "mechanical/V-8504"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-9403.yaml"
+      },
+      "name_zh": "空冷器高翅片管束空气侧膜系数（Briggs-Young）",
+      "keywords": [
+        "air cooler",
+        "air cooled heat exchanger",
+        "finned tube bank",
+        "air side coefficient",
+        "Briggs Young",
+        "high fin tubes",
+        "fin fan cooler",
+        "空冷器",
+        "空气侧膜系数",
+        "翅片管束",
+        "高翅片管",
+        "空冷器传热系数"
+      ],
+      "group": "exchanger-thermal",
+      "slug": "v-9403-air-side-coefficient",
+      "guidance": "Use this for the air side of an air-cooled heat exchanger or any bank of round tubes with high circular fins: give the face velocity and the fin and tube dimensions. With the fin conductivity it also returns the coefficient on the bare tube surface, ready for the overall coefficient.",
+      "updated": "2026-12-17T09:25:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 219,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/219"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-9403-V1"
+    },
+    {
+      "id": "mechanical/V-9404",
+      "name": "Air-side pressure drop of high-fin tube banks (ESDU)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Static pressure drop of air across a staggered bank of high-fin tubes, as in air-cooled heat exchangers, by the ESDU method: a loss per tube row plus the entry and exit loss, on the velocity in the smallest flow area.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "face_velocity",
+          "description": "Air velocity approaching the bundle, on the face area (typically 2.5 to 4 m/s for air coolers).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_f",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "V_f"
+        },
+        {
+          "name": "root_diameter",
+          "description": "Outside diameter of the tube at the root of the fins.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_r"
+        },
+        {
+          "name": "fin_height",
+          "description": "Height of the fins above the root.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_f"
+        },
+        {
+          "name": "fin_thickness",
+          "description": "Mean thickness of a fin.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "fin_pitch",
+          "description": "Distance from fin to fin (25.4 mm over the fins per inch).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p_f"
+        },
+        {
+          "name": "transverse_pitch",
+          "description": "Tube pitch across the air flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "P_t"
+        },
+        {
+          "name": "longitudinal_pitch",
+          "description": "Distance between tube rows along the air flow (0.866 of the transverse pitch for an equilateral triangular layout).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "P_l"
+        },
+        {
+          "name": "air_density",
+          "description": "Density of the air at its mean temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "air_viscosity",
+          "description": "Dynamic viscosity of the air (about 0.0185 mPa·s at 30 °C).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "tube_rows",
+          "description": "Number of tube rows the air crosses.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure_drop",
+          "description": "Static pressure drop of the air across the bundle.",
+          "unit": "Pa",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "maximum_velocity",
+          "description": "Air velocity in the smallest flow area.",
+          "unit": "m/s",
+          "symbol": "V_max",
+          "symbol_latex": "V_{max}"
+        },
+        {
+          "name": "reynolds_number",
+          "description": "Reynolds number ρ·V_max·d_r/μ.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "\\mathrm{Re}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "row_loss_coefficient",
+          "description": "Loss coefficient per row.",
+          "unit": "1",
+          "symbol": "K_f",
+          "symbol_latex": "K_f"
+        },
+        {
+          "name": "entry_exit_coefficient",
+          "description": "Entry and exit loss coefficient.",
+          "unit": "1",
+          "symbol": "K_a",
+          "symbol_latex": "K_a"
+        },
+        {
+          "name": "area_ratio",
+          "description": "Finned surface over bare tube surface.",
+          "unit": "1",
+          "symbol": "A/A_o",
+          "symbol_latex": "A/A_o"
+        },
+        {
+          "name": "contraction_ratio",
+          "description": "Smallest flow area over face area.",
+          "unit": "1",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "K_f = 4.567·Re^(−0.242)·(A/A_o)^0.504·(P_t/d_r)^(−0.376)·(P_l/d_r)^(−0.546)",
+          "latex": "K_f = 4.567\\,Re^{-0.242}\\left(\\frac{A}{A_o}\\right)^{0.504}\\left(\\frac{P_t}{d_r}\\right)^{-0.376}\\left(\\frac{P_l}{d_r}\\right)^{-0.546}"
+        },
+        {
+          "text": "K_a = 1 + σ²",
+          "latex": "K_a = 1 + \\sigma^2"
+        },
+        {
+          "text": "Δp = (K_a + N_r·K_f)·ρ·V_max²/2",
+          "latex": "\\Delta p = \\left(K_a + N_r K_f\\right)\\frac{\\rho\\,V_{max}^2}{2}"
+        }
+      ],
+      "assumptions": [
+        "Staggered bank of round tubes with plain circular fins; air density constant across the bundle.",
+        "Uniform approach velocity over the face."
+      ],
+      "limitations": [
+        "The bundle only: fan ring, plenum, louvres, steam coils and screens add to the fan static pressure.",
+        "Not for in-line banks or low-fin tubes."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ESDU 86022, High-fin staggered tube banks: heat transfer and pressure drop for turbulent single phase gas flow (1986), as described in Hewitt, Shires and Bott, Process Heat Transfer, CRC Press, 1994",
+          "license_status": "method_cited",
+          "note": "Δp = (K_a + N_r·K_f)·ρ·V_max²/2, with the loss per row K_f = 4.567·Re^(−0.242)·(A/A_o)^0.504·(P_t/d_r)^(−0.376)·(P_l/d_r)^(−0.546) and the entry and exit loss K_a = 1 + σ², σ being the smallest flow area over the face area. Neither document was read; the equation is as coded in the open-source ht library (C. Bell, dP_ESDU_high_fin), which gives the data range as Reynolds numbers of 5000 to 50 000, 4 to 11 fins per inch and tubes of 3/8 to 2 inches. For ht's documented example (485.63 Pa) this calculation gives a value within 0.6 %: ht's face area includes half a pitch of side clearance, which changes σ slightly. The Robinson-Briggs equation named in older texts is not used because no readable source for its constants was found."
+        }
+      ],
+      "related": [
+        "mechanical/V-9403",
+        "mechanical/V-9203",
+        "mechanical/V-8504"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-9404.yaml"
+      },
+      "name_zh": "空冷器高翅片管束空气侧压降（ESDU 法）",
+      "keywords": [
+        "air cooler pressure drop",
+        "air side pressure drop",
+        "finned tube bank pressure drop",
+        "fan static pressure",
+        "high fin tubes",
+        "ESDU 86022",
+        "空冷器压降",
+        "空气侧压降",
+        "翅片管束阻力",
+        "风机静压",
+        "空冷器风阻"
+      ],
+      "group": "exchanger-thermal",
+      "slug": "v-9404-air-side-pressure-drop",
+      "guidance": "Use this to find the static pressure the fan of an air-cooled heat exchanger must overcome across the finned tube bundle, from the face velocity, the fin and tube dimensions and the number of rows. Add the losses of the plenum, fan ring and any louvres.",
+      "updated": "2026-12-17T09:25:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 219,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/219"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-9404-V1"
     },
     {
       "id": "mechanical/V-9501",
@@ -96848,7 +98410,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9501-plate-exchanger-coefficient",
       "guidance": "Use this to estimate the film coefficient on one side of a chevron plate heat exchanger, to check a supplier's rating or to size a unit roughly. Run it once for each stream and combine the two with the plate wall and fouling in the overall coefficient.",
-      "updated": "2026-12-17T09:04:24+00:00",
+      "updated": "2026-12-17T09:13:42+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -97193,7 +98755,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9502-plate-exchanger-pressure-drop",
       "guidance": "Use this to estimate the pressure drop of one stream through a chevron plate heat exchanger: friction in the channels plus the loss in the ports. Use it to check a quotation or to see how the chevron angle and the number of channels trade pressure drop against heat transfer.",
-      "updated": "2026-12-17T09:04:24+00:00",
+      "updated": "2026-12-17T09:13:42+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -97424,7 +98986,7 @@
           "description": "Film coefficient of the annulus on the outside surface of the inner pipe.",
           "unit": "W/(m**2*K)",
           "symbol": "h_o",
-          "symbol_latex": "h_{o}"
+          "symbol_latex": "h_o"
         },
         {
           "name": "pressure_drop",
@@ -102143,7 +103705,7 @@
             "hard_max": 100.0,
             "unit": "mm"
           },
-          "symbol_latex": "h_{f}"
+          "symbol_latex": "h_f"
         },
         {
           "name": "effective_length",

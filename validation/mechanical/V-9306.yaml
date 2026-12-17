@@ -1,0 +1,175 @@
+calculation: mechanical/V-9306
+cases:
+  - id: V-9306-P1
+    title: Chen with the Edelstein fits
+    kind: published
+    source: >-
+      Documentation of the ht library, function Chen_Edelstein (m = 0.106 kg/s, x = 0.2, D = 0.0212 m, rhol =
+      567, rhog = 18.09, mul = 156e-6, mug = 7.11e-6, kl = 0.086, Cpl = 2730, Hvap = 2e5, sigma = 0.02, dPsat
+      = 1e5, Te = 3) gives 3289.059 W/(m2 K). Read 2026-12-17.
+    inputs:
+      mass_flow: {value: 0.106, unit: kg/s}
+      vapour_quality: 0.2
+      tube_inside_diameter: {value: 21.2, unit: mm}
+      liquid_density: {value: 567, unit: kg/m**3}
+      vapour_density: {value: 18.09, unit: kg/m**3}
+      liquid_viscosity: {value: 0.156, unit: mPa*s}
+      vapour_viscosity: {value: 0.00711, unit: mPa*s}
+      liquid_conductivity: {value: 0.086, unit: W/(m*K)}
+      liquid_specific_heat: {value: 2730, unit: J/(kg*K)}
+      latent_heat: {value: 200, unit: kJ/kg}
+      surface_tension: {value: 20, unit: mN/m}
+      saturation_pressure_difference: {value: 100, unit: kPa}
+      wall_superheat: {value: 3, unit: delta_degC}
+      variant: chen_edelstein
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 3289.059, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        heat_flux: {value: 9.867176, unit: kW/m**2, rel_tol: 1.0e-6}
+        convective_part: {value: 2675.855, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        nucleate_part: {value: 613.2041, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        two_phase_factor: {value: 3.703226, unit: "1", rel_tol: 1.0e-6}
+        suppression_factor: {value: 0.2532253, unit: "1", rel_tol: 1.0e-6}
+        martinelli_parameter: {value: 0.8470465, unit: "1", rel_tol: 1.0e-6}
+        liquid_reynolds_number: {value: 32647.17, unit: "1", rel_tol: 1.0e-6}
+        mass_velocity: {value: 300.2923, unit: kg/(m**2*s), rel_tol: 1.0e-6}
+  - id: V-9306-P2
+    title: Chen with the Bennett factors
+    kind: published
+    source: >-
+      Documentation of the ht library, function Chen_Bennett, same inputs, gives 4938.275 W/(m2 K). Read
+      2026-12-17.
+    inputs:
+      mass_flow: {value: 0.106, unit: kg/s}
+      vapour_quality: 0.2
+      tube_inside_diameter: {value: 21.2, unit: mm}
+      liquid_density: {value: 567, unit: kg/m**3}
+      vapour_density: {value: 18.09, unit: kg/m**3}
+      liquid_viscosity: {value: 0.156, unit: mPa*s}
+      vapour_viscosity: {value: 0.00711, unit: mPa*s}
+      liquid_conductivity: {value: 0.086, unit: W/(m*K)}
+      liquid_specific_heat: {value: 2730, unit: J/(kg*K)}
+      latent_heat: {value: 200, unit: kJ/kg}
+      surface_tension: {value: 20, unit: mN/m}
+      saturation_pressure_difference: {value: 100, unit: kPa}
+      wall_superheat: {value: 3, unit: delta_degC}
+      variant: chen_bennett
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 4938.275, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        heat_flux: {value: 14.81483, unit: kW/m**2, rel_tol: 1.0e-6}
+        convective_part: {value: 4342.687, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        nucleate_part: {value: 595.5882, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        two_phase_factor: {value: 6.010024, unit: "1", rel_tol: 1.0e-6}
+        suppression_factor: {value: 0.2459507, unit: "1", rel_tol: 1.0e-6}
+        martinelli_parameter: {value: 0.8470465, unit: "1", rel_tol: 1.0e-6}
+        liquid_reynolds_number: {value: 32647.17, unit: "1", rel_tol: 1.0e-6}
+        mass_velocity: {value: 300.2923, unit: kg/(m**2*s), rel_tol: 1.0e-6}
+  - id: V-9306-B1
+    title: High vapour quality
+    kind: boundary
+    source: >-
+      At x = 0.8 the liquid film is thin and may dry out; the value is returned with a note.
+    inputs:
+      mass_flow: {value: 0.106, unit: kg/s}
+      vapour_quality: 0.8
+      tube_inside_diameter: {value: 21.2, unit: mm}
+      liquid_density: {value: 567, unit: kg/m**3}
+      vapour_density: {value: 18.09, unit: kg/m**3}
+      liquid_viscosity: {value: 0.156, unit: mPa*s}
+      vapour_viscosity: {value: 0.00711, unit: mPa*s}
+      liquid_conductivity: {value: 0.086, unit: W/(m*K)}
+      liquid_specific_heat: {value: 2730, unit: J/(kg*K)}
+      latent_heat: {value: 200, unit: kJ/kg}
+      surface_tension: {value: 20, unit: mN/m}
+      saturation_pressure_difference: {value: 100, unit: kPa}
+      wall_superheat: {value: 3, unit: delta_degC}
+      variant: chen_edelstein
+    expect:
+      warnings: [high_quality]
+      results:
+        heat_transfer_coefficient: {value: 4303.143, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        heat_flux: {value: 12.90943, unit: kW/m**2, rel_tol: 1.0e-6}
+        convective_part: {value: 3865.371, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        nucleate_part: {value: 437.7719, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        two_phase_factor: {value: 16.21649, unit: "1", rel_tol: 1.0e-6}
+        suppression_factor: {value: 0.1807798, unit: "1", rel_tol: 1.0e-6}
+        martinelli_parameter: {value: 0.06985528, unit: "1", rel_tol: 1.0e-6}
+        liquid_reynolds_number: {value: 8161.792, unit: "1", rel_tol: 1.0e-6}
+        mass_velocity: {value: 300.2923, unit: kg/(m**2*s), rel_tol: 1.0e-6}
+  - id: V-9306-B2
+    title: Low flow, liquid not turbulent
+    kind: boundary
+    source: >-
+      0.005 kg/s gives a liquid Reynolds number of about 1540, below turbulent flow.
+    inputs:
+      mass_flow: {value: 0.005, unit: kg/s}
+      vapour_quality: 0.2
+      tube_inside_diameter: {value: 21.2, unit: mm}
+      liquid_density: {value: 567, unit: kg/m**3}
+      vapour_density: {value: 18.09, unit: kg/m**3}
+      liquid_viscosity: {value: 0.156, unit: mPa*s}
+      vapour_viscosity: {value: 0.00711, unit: mPa*s}
+      liquid_conductivity: {value: 0.086, unit: W/(m*K)}
+      liquid_specific_heat: {value: 2730, unit: J/(kg*K)}
+      latent_heat: {value: 200, unit: kJ/kg}
+      surface_tension: {value: 20, unit: mN/m}
+      saturation_pressure_difference: {value: 100, unit: kPa}
+      wall_superheat: {value: 3, unit: delta_degC}
+      variant: chen_edelstein
+    expect:
+      warnings: [liquid_not_turbulent]
+      results:
+        heat_transfer_coefficient: {value: 2383.026, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        heat_flux: {value: 7.149077, unit: kW/m**2, rel_tol: 1.0e-6}
+        convective_part: {value: 232.4844, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        nucleate_part: {value: 2150.541, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        two_phase_factor: {value: 3.703226, unit: "1", rel_tol: 1.0e-6}
+        suppression_factor: {value: 0.8880753, unit: "1", rel_tol: 1.0e-6}
+        martinelli_parameter: {value: 0.8470465, unit: "1", rel_tol: 1.0e-6}
+        liquid_reynolds_number: {value: 1539.961, unit: "1", rel_tol: 1.0e-6}
+        mass_velocity: {value: 14.16473, unit: kg/(m**2*s), rel_tol: 1.0e-6}
+  - id: V-9306-R1
+    title: Quality of zero
+    kind: reject
+    source: >-
+      The Martinelli parameter is infinite for pure liquid; the input is outside the hard range.
+    inputs:
+      mass_flow: {value: 0.106, unit: kg/s}
+      vapour_quality: 0
+      tube_inside_diameter: {value: 21.2, unit: mm}
+      liquid_density: {value: 567, unit: kg/m**3}
+      vapour_density: {value: 18.09, unit: kg/m**3}
+      liquid_viscosity: {value: 0.156, unit: mPa*s}
+      vapour_viscosity: {value: 0.00711, unit: mPa*s}
+      liquid_conductivity: {value: 0.086, unit: W/(m*K)}
+      liquid_specific_heat: {value: 2730, unit: J/(kg*K)}
+      latent_heat: {value: 200, unit: kJ/kg}
+      surface_tension: {value: 20, unit: mN/m}
+      saturation_pressure_difference: {value: 100, unit: kPa}
+      wall_superheat: {value: 3, unit: delta_degC}
+      variant: chen_edelstein
+    expect_error: out_of_scope
+  - id: V-9306-R2
+    title: Densities interchanged
+    kind: reject
+    source: >-
+      The vapour must be lighter than the liquid.
+    inputs:
+      mass_flow: {value: 0.106, unit: kg/s}
+      vapour_quality: 0.2
+      tube_inside_diameter: {value: 21.2, unit: mm}
+      liquid_density: {value: 18.09, unit: kg/m**3}
+      vapour_density: {value: 567, unit: kg/m**3}
+      liquid_viscosity: {value: 0.156, unit: mPa*s}
+      vapour_viscosity: {value: 0.00711, unit: mPa*s}
+      liquid_conductivity: {value: 0.086, unit: W/(m*K)}
+      liquid_specific_heat: {value: 2730, unit: J/(kg*K)}
+      latent_heat: {value: 200, unit: kJ/kg}
+      surface_tension: {value: 20, unit: mN/m}
+      saturation_pressure_difference: {value: 100, unit: kPa}
+      wall_superheat: {value: 3, unit: delta_degC}
+      variant: chen_bennett
+    expect_error: invalid_value

@@ -1,0 +1,136 @@
+calculation: mechanical/V-2312
+cases:
+  - id: V-2312-V1
+    title: Simply supported square panel 500 mm, 10 mm, 50 kPa
+    kind: hand_calculation
+    source: >-
+      Textbook coefficients for a square simply supported plate with nu = 0.3 are beta = 0.2874 and alpha =
+      0.0444 (M = 0.0479 q a2, w = 0.00406 q a4/D). Stress 0.2874 x 0.05 x 500^2/10^2 = 35.93 MPa; deflection
+      0.0444 x 0.05 x 500^4/(200 000 x 10^3) = 0.693 mm.
+    inputs:
+      elastic_modulus: {value: 200, unit: GPa}
+      edges: simply_supported
+      long_side: {value: 500, unit: mm}
+      short_side: {value: 500, unit: mm}
+      thickness: {value: 10, unit: mm}
+      pressure: {value: 50, unit: kPa}
+    expect:
+      warnings: [corners_must_be_held]
+      results:
+        maximum_stress: {value: 35.91478, unit: MPa, rel_tol: 2.0e-3}
+        maximum_deflection: {value: 0.6931389, unit: mm, rel_tol: 2.0e-3}
+        centre_stress_short_span: {value: 35.91478, unit: MPa, rel_tol: 2.0e-3}
+        centre_stress_long_span: {value: 35.91478, unit: MPa, rel_tol: 2.0e-3}
+        stress_coefficient: {value: 0.2873183, unit: "1", rel_tol: 2.0e-3}
+        deflection_coefficient: {value: 0.04436089, unit: "1", rel_tol: 2.0e-3}
+        aspect_ratio: {value: 1, unit: "1", rel_tol: 2.0e-3}
+  - id: V-2312-V2
+    title: Simply supported panel 1000 x 500 mm
+    kind: hand_calculation
+    source: >-
+      For a/b = 2 the textbook moments are 0.1017 q b2 across the short span and 0.0464 q b2 along the long
+      span, and w = 0.01013 q b4/D. Stresses 6 x 0.1017 x 0.05 x 2500 = 76.3 MPa and 34.8 MPa; deflection
+      0.01013 x 10.92 x 0.05 x 500^4/(200 000 x 1000) = 1.728 mm.
+    inputs:
+      elastic_modulus: {value: 200, unit: GPa}
+      edges: simply_supported
+      long_side: {value: 1000, unit: mm}
+      short_side: {value: 500, unit: mm}
+      thickness: {value: 10, unit: mm}
+      pressure: {value: 50, unit: kPa}
+    expect:
+      warnings: [corners_must_be_held]
+      results:
+        maximum_stress: {value: 76.26231, unit: MPa, rel_tol: 1.0e-3}
+        maximum_deflection: {value: 1.728203, unit: mm, rel_tol: 1.0e-3}
+        centre_stress_short_span: {value: 76.26231, unit: MPa, rel_tol: 1.0e-3}
+        centre_stress_long_span: {value: 34.76272, unit: MPa, rel_tol: 1.0e-3}
+        stress_coefficient: {value: 0.6100985, unit: "1", rel_tol: 1.0e-3}
+        deflection_coefficient: {value: 0.110605, unit: "1", rel_tol: 1.0e-3}
+        aspect_ratio: {value: 2, unit: "1", rel_tol: 1.0e-3}
+  - id: V-2312-V3
+    title: Clamped panel 1000 x 500 mm
+    kind: hand_calculation
+    source: >-
+      a/b = 2: beta1 = 0.4974 at the middle of the long edges, beta2 = 0.2472 at the centre, alpha = 0.0277.
+      Stress 0.4974 x 0.05 x 2500 = 62.18 MPa at the edge, 30.9 MPa at the centre; deflection 0.0277 x 0.05 x
+      500^4/(200 000 x 1000) = 0.433 mm. Utilisation against 120 MPa is 0.518.
+    inputs:
+      elastic_modulus: {value: 200, unit: GPa}
+      edges: clamped
+      long_side: {value: 1000, unit: mm}
+      short_side: {value: 500, unit: mm}
+      thickness: {value: 10, unit: mm}
+      pressure: {value: 50, unit: kPa}
+      allowable_stress: {value: 120, unit: MPa}
+    expect:
+      warnings: [stress_at_edge]
+      results:
+        maximum_stress: {value: 62.175, unit: MPa, rel_tol: 1.0e-6}
+        maximum_deflection: {value: 0.4328125, unit: mm, rel_tol: 1.0e-6}
+        edge_stress: {value: 62.175, unit: MPa, rel_tol: 1.0e-6}
+        centre_stress_short_span: {value: 30.9, unit: MPa, rel_tol: 1.0e-6}
+        utilisation: {value: 0.518125, unit: "1", rel_tol: 1.0e-6}
+        stress_coefficient: {value: 0.4974, unit: "1", rel_tol: 1.0e-6}
+        deflection_coefficient: {value: 0.0277, unit: "1", rel_tol: 1.0e-6}
+        aspect_ratio: {value: 2, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2312-V4
+    title: Clamped panel 750 x 500 mm, between tabulated ratios
+    kind: hand_calculation
+    source: >-
+      a/b = 1.5 lies midway between 1.4 and 1.6: beta1 = (0.4356 + 0.4680)/2 = 0.4518, alpha = (0.0226 +
+      0.0251)/2 = 0.02385. Stress 0.4518 x 0.05 x 2500 = 56.48 MPa, deflection 0.3727 mm.
+    inputs:
+      elastic_modulus: {value: 200, unit: GPa}
+      edges: clamped
+      long_side: {value: 750, unit: mm}
+      short_side: {value: 500, unit: mm}
+      thickness: {value: 10, unit: mm}
+      pressure: {value: 50, unit: kPa}
+    expect:
+      warnings: [stress_at_edge]
+      results:
+        maximum_stress: {value: 56.475, unit: MPa, rel_tol: 1.0e-6}
+        maximum_deflection: {value: 0.3726563, unit: mm, rel_tol: 1.0e-6}
+        edge_stress: {value: 56.475, unit: MPa, rel_tol: 1.0e-6}
+        centre_stress_short_span: {value: 27.375, unit: MPa, rel_tol: 1.0e-6}
+        stress_coefficient: {value: 0.4518, unit: "1", rel_tol: 1.0e-6}
+        deflection_coefficient: {value: 0.02385, unit: "1", rel_tol: 1.0e-6}
+        aspect_ratio: {value: 1.5, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2312-B1
+    title: Long thin clamped strip
+    kind: boundary
+    source: >-
+      a/b = 4 uses the long-strip values beta1 = 0.5 and alpha = 0.0284 (a clamped beam strip, q b2/12 at the
+      edge). A 3 mm plate deflects 16 mm, more than half its thickness, so the note on large deflection
+      appears.
+    inputs:
+      elastic_modulus: {value: 200, unit: GPa}
+      edges: clamped
+      long_side: {value: 2000, unit: mm}
+      short_side: {value: 500, unit: mm}
+      thickness: {value: 3, unit: mm}
+      pressure: {value: 50, unit: kPa}
+    expect:
+      warnings: [stress_at_edge, large_deflection]
+      results:
+        maximum_stress: {value: 694.4444, unit: MPa, rel_tol: 1.0e-6}
+        maximum_deflection: {value: 16.43519, unit: mm, rel_tol: 1.0e-6}
+        edge_stress: {value: 694.4444, unit: MPa, rel_tol: 1.0e-6}
+        centre_stress_short_span: {value: 347.2222, unit: MPa, rel_tol: 1.0e-6}
+        stress_coefficient: {value: 0.5, unit: "1", rel_tol: 1.0e-6}
+        deflection_coefficient: {value: 0.0284, unit: "1", rel_tol: 1.0e-6}
+        aspect_ratio: {value: 4, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2312-R1
+    title: Sides interchanged
+    kind: reject
+    source: >-
+      The long side must not be shorter than the short side.
+    inputs:
+      elastic_modulus: {value: 200, unit: GPa}
+      edges: clamped
+      long_side: {value: 400, unit: mm}
+      short_side: {value: 500, unit: mm}
+      thickness: {value: 10, unit: mm}
+      pressure: {value: 50, unit: kPa}
+    expect_error: invalid_value

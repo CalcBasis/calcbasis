@@ -1,0 +1,131 @@
+calculation: mechanical/V-9403
+cases:
+  - id: V-9403-V1
+    title: 25.4 mm tubes with 15.9 mm aluminium fins, 3 m/s face velocity
+    kind: hand_calculation
+    source: >-
+      Blocked width 25.4 + 2 x 15.9 x 0.406/2.309 = 30.99 mm, so the open fraction is (60.33 - 30.99)/60.33 =
+      0.4863 (the diagonal gaps are wider) and Vmax = 3/0.4863 = 6.169 m/s; Re = 1.161 x 6.169 x
+      0.0254/1.85e-5 = 9833. Fin gap s = 1.903 mm. Nu = 0.134 x 9833^0.681 x 0.7083^(1/3) x (1.903/15.9)^0.2 x
+      (1.903/0.406)^0.1134 = 48.7, h = 48.7 x 0.0263/0.0254 = 50.5 W/(m2 K). Surface ratio 23.61; with 205
+      W/(m K) fins the Schmidt efficiency is about 0.86 and the bare-tube-basis coefficient about 1030 W/(m2
+      K).
+    inputs:
+      root_diameter: {value: 25.4, unit: mm}
+      fin_height: {value: 15.9, unit: mm}
+      fin_thickness: {value: 0.406, unit: mm}
+      fin_pitch: {value: 2.309, unit: mm}
+      transverse_pitch: {value: 60.33, unit: mm}
+      longitudinal_pitch: {value: 52.07, unit: mm}
+      air_density: {value: 1.161, unit: kg/m**3}
+      air_viscosity: {value: 0.0185, unit: mPa*s}
+      air_conductivity: {value: 0.0263, unit: W/(m*K)}
+      air_specific_heat: {value: 1007, unit: J/(kg*K)}
+      face_velocity: {value: 3, unit: m/s}
+      fin_conductivity: {value: 205, unit: W/(m*K)}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 50.47016, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        bare_tube_coefficient: {value: 1030.481, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        fin_efficiency: {value: 0.8597641, unit: "1", rel_tol: 1.0e-6}
+        area_ratio: {value: 23.61351, unit: "1", rel_tol: 1.0e-6}
+        maximum_velocity: {value: 6.169029, unit: m/s, rel_tol: 1.0e-6}
+        reynolds_number: {value: 9833.566, unit: "1", rel_tol: 1.0e-6}
+        nusselt_number: {value: 48.74305, unit: "1", rel_tol: 1.0e-6}
+        prandtl_number: {value: 0.708346, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9403-V2
+    title: Same bundle at the air flow of the ht example
+    kind: hand_calculation
+    source: >-
+      A face velocity of 5.1302 m/s gives Vmax = 10.549 m/s and Re = 16 816, the state of the documented
+      example of ht's h_Briggs_Young (21.56 kg/s through 1.7603 m2). Nu = 70.24, h = 72.73 W/(m2 K); with the
+      Schmidt fin efficiency 0.8118 the bare-tube-basis value is 1405 W/(m2 K), 1.2 % below ht's 1422.9, which
+      uses the exact fin efficiency.
+    inputs:
+      root_diameter: {value: 25.4, unit: mm}
+      fin_height: {value: 15.9, unit: mm}
+      fin_thickness: {value: 0.406, unit: mm}
+      fin_pitch: {value: 2.309, unit: mm}
+      transverse_pitch: {value: 60.33, unit: mm}
+      longitudinal_pitch: {value: 52.07, unit: mm}
+      air_density: {value: 1.161, unit: kg/m**3}
+      air_viscosity: {value: 0.0185, unit: mPa*s}
+      air_conductivity: {value: 0.0263, unit: W/(m*K)}
+      air_specific_heat: {value: 1007, unit: J/(kg*K)}
+      face_velocity: {value: 5.130179, unit: m/s}
+      fin_conductivity: {value: 205, unit: W/(m*K)}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 72.7303, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        bare_tube_coefficient: {value: 1405.484, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        fin_efficiency: {value: 0.8118019, unit: "1", rel_tol: 1.0e-6}
+        area_ratio: {value: 23.61351, unit: "1", rel_tol: 1.0e-6}
+        maximum_velocity: {value: 10.54941, unit: m/s, rel_tol: 1.0e-6}
+        reynolds_number: {value: 16815.99, unit: "1", rel_tol: 1.0e-6}
+        nusselt_number: {value: 70.24143, unit: "1", rel_tol: 1.0e-6}
+        prandtl_number: {value: 0.708346, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9403-B1
+    title: Very low air velocity
+    kind: boundary
+    source: >-
+      0.2 m/s on the face gives Re about 656, below the range of the data; no fin conductivity, so only the
+      film coefficient is returned.
+    inputs:
+      root_diameter: {value: 25.4, unit: mm}
+      fin_height: {value: 15.9, unit: mm}
+      fin_thickness: {value: 0.406, unit: mm}
+      fin_pitch: {value: 2.309, unit: mm}
+      transverse_pitch: {value: 60.33, unit: mm}
+      longitudinal_pitch: {value: 52.07, unit: mm}
+      air_density: {value: 1.161, unit: kg/m**3}
+      air_viscosity: {value: 0.0185, unit: mPa*s}
+      air_conductivity: {value: 0.0263, unit: W/(m*K)}
+      air_specific_heat: {value: 1007, unit: J/(kg*K)}
+      face_velocity: {value: 0.2, unit: m/s}
+    expect:
+      warnings: [outside_correlation_range]
+      results:
+        heat_transfer_coefficient: {value: 7.982089, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        area_ratio: {value: 23.61351, unit: "1", rel_tol: 1.0e-6}
+        maximum_velocity: {value: 0.4112686, unit: m/s, rel_tol: 1.0e-6}
+        reynolds_number: {value: 655.5711, unit: "1", rel_tol: 1.0e-6}
+        nusselt_number: {value: 7.708938, unit: "1", rel_tol: 1.0e-6}
+        prandtl_number: {value: 0.708346, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9403-R1
+    title: Fin thickness not below the fin pitch
+    kind: reject
+    source: >-
+      Fins 3 mm thick at 2.309 mm pitch overlap.
+    inputs:
+      root_diameter: {value: 25.4, unit: mm}
+      fin_height: {value: 15.9, unit: mm}
+      fin_thickness: {value: 3, unit: mm}
+      fin_pitch: {value: 2.309, unit: mm}
+      transverse_pitch: {value: 60.33, unit: mm}
+      longitudinal_pitch: {value: 52.07, unit: mm}
+      air_density: {value: 1.161, unit: kg/m**3}
+      air_viscosity: {value: 0.0185, unit: mPa*s}
+      air_conductivity: {value: 0.0263, unit: W/(m*K)}
+      air_specific_heat: {value: 1007, unit: J/(kg*K)}
+      face_velocity: {value: 3, unit: m/s}
+    expect_error: invalid_value
+  - id: V-9403-R2
+    title: Pitch does not clear the fins
+    kind: reject
+    source: >-
+      Fin diameter 57.2 mm on a transverse pitch of 50 mm.
+    inputs:
+      root_diameter: {value: 25.4, unit: mm}
+      fin_height: {value: 15.9, unit: mm}
+      fin_thickness: {value: 0.406, unit: mm}
+      fin_pitch: {value: 2.309, unit: mm}
+      transverse_pitch: {value: 50, unit: mm}
+      longitudinal_pitch: {value: 52.07, unit: mm}
+      air_density: {value: 1.161, unit: kg/m**3}
+      air_viscosity: {value: 0.0185, unit: mPa*s}
+      air_conductivity: {value: 0.0263, unit: W/(m*K)}
+      air_specific_heat: {value: 1007, unit: J/(kg*K)}
+      face_velocity: {value: 3, unit: m/s}
+    expect_error: invalid_value
