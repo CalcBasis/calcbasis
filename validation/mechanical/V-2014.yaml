@@ -1,0 +1,167 @@
+calculation: mechanical/V-2014
+cases:
+  - id: V-2014-V1
+    title: Cylinder and hemispherical head of equal thickness
+    kind: hand_calculation
+    source: >-
+      P = 2 MPa, R = 1000 mm, t = 10 mm, nu = 0.3. beta = (3 x 0.91)^0.25/sqrt(1000 x 10) = 0.0128541 per mm,
+      decay length pi/beta = 244.4 mm. The free radial growths differ by P R^2/(2 E t) = 0.5 mm and each shell
+      takes half, so the edge shear is P/(8 beta) = 19.449 N/mm with no edge moment. The largest bending
+      moment 0.3224 Q/beta gives a bending stress of 29.27 MPa on the membrane 100 MPa, 1.293 times P R/(2 t);
+      the largest hoop stress is 1.031 times P R/t = 206.3 MPa, about 144 mm from the junction. These are
+      Timoshenko's classical factors 1.293 and 1.032.
+    inputs:
+      pressure: {value: 2, unit: MPa}
+      mean_radius: {value: 1000, unit: mm}
+      thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      junction: hemispherical_head
+    expect:
+      warnings: [stress_locations]
+      results:
+        meridional_stress_shell: {value: 129.2685, unit: MPa, rel_tol: 2.0e-6}
+        circumferential_stress_shell: {value: 206.2836, unit: MPa, rel_tol: 2.0e-6}
+        meridional_stress_adjoining: {value: 129.2685, unit: MPa, rel_tol: 2.0e-6}
+        circumferential_stress_adjoining: {value: 150, unit: MPa, rel_tol: 2.0e-6}
+        meridional_stress_factor: {value: 1.292685, unit: "1", rel_tol: 2.0e-6}
+        circumferential_stress_factor: {value: 1.031418, unit: "1", rel_tol: 2.0e-6}
+        decay_length: {value: 244.4045, unit: mm, rel_tol: 2.0e-6}
+        edge_shear: {value: 19.44909, unit: N/mm, rel_tol: 2.0e-6}
+        edge_moment: {value: 0, unit: N, abs_tol: 1.0e-9}
+        junction_displacement: {value: 0.6, unit: mm, rel_tol: 2.0e-6}
+        attenuation_parameter: {value: 0.01285407, unit: 1/mm, rel_tol: 2.0e-6}
+  - id: V-2014-V2
+    title: Step from 10 mm to 20 mm wall
+    kind: cross_check
+    source: >-
+      Same cylinder joined to a 20 mm course. Solved independently with the edge coefficients of a semi-
+      infinite cylinder, w = (Q + beta M)/(2 beta^3 D) and theta = (Q + 2 beta M)/(2 beta^2 D), written for
+      both sides with delta_1 - delta_2 = 0.85 - 0.425 = 0.425 mm: Q = 29.665 N/mm and M = 735.43 N mm/mm, the
+      values returned. The moment at the junction gives 6 x 735.43/10^2 = 44.13 MPa of bending in the thin
+      course, 144.1 MPa in total.
+    inputs:
+      pressure: {value: 2, unit: MPa}
+      mean_radius: {value: 1000, unit: mm}
+      thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      junction: thickness_change
+      adjoining_thickness: {value: 20, unit: mm}
+    expect:
+      warnings: [stress_locations]
+      results:
+        meridional_stress_shell: {value: 144.1261, unit: MPa, rel_tol: 2.0e-6}
+        circumferential_stress_shell: {value: 204.6545, unit: MPa, rel_tol: 2.0e-6}
+        meridional_stress_adjoining: {value: 73.58639, unit: MPa, rel_tol: 2.0e-6}
+        circumferential_stress_adjoining: {value: 136.3485, unit: MPa, rel_tol: 2.0e-6}
+        meridional_stress_factor: {value: 1.441261, unit: "1", rel_tol: 2.0e-6}
+        circumferential_stress_factor: {value: 1.023273, unit: "1", rel_tol: 2.0e-6}
+        decay_length: {value: 244.4045, unit: mm, rel_tol: 2.0e-6}
+        edge_shear: {value: 29.66522, unit: N/mm, rel_tol: 2.0e-6}
+        edge_moment: {value: 735.4346, unit: N, rel_tol: 2.0e-6}
+        junction_displacement: {value: 0.590195, unit: mm, rel_tol: 2.0e-6}
+        attenuation_parameter: {value: 0.01285407, unit: 1/mm, rel_tol: 2.0e-6}
+  - id: V-2014-B1
+    title: Head of half the cylinder thickness
+    kind: boundary
+    source: >-
+      A hemispherical head of 5 mm on the 10 mm cylinder has the same membrane stress level as the hoop stress
+      of the cylinder (200 MPa); the growths differ by 0.85 - 0.70 = 0.15 mm only, and the largest stress
+      moves into the thin head.
+    inputs:
+      pressure: {value: 2, unit: MPa}
+      mean_radius: {value: 1000, unit: mm}
+      thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      junction: hemispherical_head
+      adjoining_thickness: {value: 5, unit: mm}
+    expect:
+      warnings: [stress_locations]
+      results:
+        meridional_stress_shell: {value: 108.3246, unit: MPa, rel_tol: 2.0e-6}
+        circumferential_stress_shell: {value: 201.7872, unit: MPa, rel_tol: 2.0e-6}
+        meridional_stress_adjoining: {value: 215.5739, unit: MPa, rel_tol: 2.0e-6}
+        circumferential_stress_adjoining: {value: 223.0114, unit: MPa, rel_tol: 2.0e-6}
+        meridional_stress_factor: {value: 1.083246, unit: "1", rel_tol: 2.0e-6}
+        circumferential_stress_factor: {value: 1.008936, unit: "1", rel_tol: 2.0e-6}
+        decay_length: {value: 244.4045, unit: mm, rel_tol: 2.0e-6}
+        edge_shear: {value: 3.701731, unit: N/mm, rel_tol: 2.0e-6}
+        edge_moment: {value: 64.89129, unit: N, rel_tol: 2.0e-6}
+        junction_displacement: {value: 0.7916959, unit: mm, rel_tol: 2.0e-6}
+        attenuation_parameter: {value: 0.01285407, unit: 1/mm, rel_tol: 2.0e-6}
+  - id: V-2014-B2
+    title: No change of thickness
+    kind: boundary
+    source: >-
+      Two cylinders of the same thickness have no discontinuity: edge shear and moment are zero and both
+      factors are 1.
+    inputs:
+      pressure: {value: 2, unit: MPa}
+      mean_radius: {value: 1000, unit: mm}
+      thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      junction: thickness_change
+      adjoining_thickness: {value: 10, unit: mm}
+    expect:
+      warnings: [stress_locations]
+      results:
+        meridional_stress_shell: {value: 100, unit: MPa, rel_tol: 1.0e-6}
+        circumferential_stress_shell: {value: 200, unit: MPa, rel_tol: 1.0e-6}
+        meridional_stress_adjoining: {value: 100, unit: MPa, rel_tol: 1.0e-6}
+        circumferential_stress_adjoining: {value: 200, unit: MPa, rel_tol: 1.0e-6}
+        meridional_stress_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        circumferential_stress_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        decay_length: {value: 244.4045, unit: mm, rel_tol: 1.0e-6}
+        edge_shear: {value: 0, unit: N/mm, abs_tol: 1.0e-9}
+        edge_moment: {value: 0, unit: N, abs_tol: 1.0e-9}
+        junction_displacement: {value: 0.85, unit: mm, rel_tol: 1.0e-6}
+        attenuation_parameter: {value: 0.01285407, unit: 1/mm, rel_tol: 1.0e-6}
+  - id: V-2014-B3
+    title: Radius over thickness of 8
+    kind: boundary
+    source: >-
+      R = 80 mm, t = 10 mm: the factors are the same 1.293 and 1.031 (they do not depend on R/t), returned
+      with a warning that thin-shell theory is approximate below R/t = 10.
+    inputs:
+      pressure: {value: 2, unit: MPa}
+      mean_radius: {value: 80, unit: mm}
+      thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      junction: hemispherical_head
+    expect:
+      warnings: [moderately_thick_shell, stress_locations]
+      results:
+        meridional_stress_shell: {value: 10.34148, unit: MPa, rel_tol: 2.0e-6}
+        circumferential_stress_shell: {value: 16.50268, unit: MPa, rel_tol: 2.0e-6}
+        meridional_stress_adjoining: {value: 10.34148, unit: MPa, rel_tol: 2.0e-6}
+        circumferential_stress_adjoining: {value: 12, unit: MPa, rel_tol: 2.0e-6}
+        meridional_stress_factor: {value: 1.292685, unit: "1", rel_tol: 2.0e-6}
+        circumferential_stress_factor: {value: 1.031418, unit: "1", rel_tol: 2.0e-6}
+        decay_length: {value: 69.12803, unit: mm, rel_tol: 2.0e-6}
+        edge_shear: {value: 5.501034, unit: N/mm, rel_tol: 2.0e-6}
+        edge_moment: {value: 0, unit: N, abs_tol: 1.0e-9}
+        junction_displacement: {value: 0.00384, unit: mm, rel_tol: 2.0e-6}
+        attenuation_parameter: {value: 0.045446, unit: 1/mm, rel_tol: 2.0e-6}
+  - id: V-2014-R1
+    title: Thickness change without the second thickness
+    kind: reject
+    source: >-
+      The thickness of the second cylinder is needed.
+    inputs:
+      pressure: {value: 2, unit: MPa}
+      mean_radius: {value: 1000, unit: mm}
+      thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      junction: thickness_change
+    expect_error: missing_input
+  - id: V-2014-R2
+    title: Thick wall
+    kind: reject
+    source: >-
+      R/t = 4 is outside thin-shell bending theory.
+    inputs:
+      pressure: {value: 2, unit: MPa}
+      mean_radius: {value: 40, unit: mm}
+      thickness: {value: 10, unit: mm}
+      elastic_modulus: {value: 200, unit: GPa}
+      junction: hemispherical_head
+    expect_error: out_of_scope

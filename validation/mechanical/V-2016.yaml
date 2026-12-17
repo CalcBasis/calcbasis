@@ -1,0 +1,110 @@
+calculation: mechanical/V-2016
+cases:
+  - id: V-2016-V1
+    title: Roark benchmark cylinder, radii 1 in and 2 in
+    kind: published
+    source: >-
+      Roark's Formulas for Stress and Strain, 5th edition, section 15.6 case 16, as published in the Autodesk
+      Fusion verification manual: bore radius 1 in, outside radius 2 in, 10 degF across the wall, E = 30e6
+      psi, alpha = 6e-6 per degF (10.8e-6 per K), nu = 0.3. Published hoop stresses 1574 psi at the bore and
+      998 psi at the outside (10.85 and 6.88 MPa). With the bore hotter the bore is in compression, -1573.7
+      psi, and the outside in tension, +997.8 psi.
+    inputs:
+      shape: cylinder
+      inside_diameter: {value: 2, unit: in}
+      thickness: {value: 1, unit: in}
+      inside_temperature: {value: 10, unit: degF}
+      outside_temperature: {value: 0, unit: degF}
+      elastic_modulus: {value: 30000000, unit: psi}
+      expansion_coefficient: {value: 10.8e-6, unit: 1/K}
+    expect:
+      warnings: [very_thick_wall]
+      results:
+        inside_surface_stress: {value: -10.85013, unit: MPa, rel_tol: 1.0e-6}
+        outside_surface_stress: {value: 6.879249, unit: MPa, rel_tol: 1.0e-6}
+        maximum_tensile_stress: {value: 6.879249, unit: MPa, rel_tol: 1.0e-6}
+        thin_wall_stress: {value: 8.864688, unit: MPa, rel_tol: 1.0e-6}
+        diameter_ratio: {value: 2, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2016-V2
+    title: Sphere, 100 mm wall, 50 K across it
+    kind: hand_calculation
+    source: >-
+      Inside diameter 1000 mm, t = 100 mm, K = 1.2, 200 degC inside and 150 degC outside. Thin-wall value 200
+      000 x 12e-6 x 50/(2 x 0.7) = 85.714 MPa. Inside -85.714 x 1.2 x 0.2 x 3.4/0.728 = -96.075 MPa, outside
+      85.714 x 0.2 x 3.2/0.728 = 75.353 MPa.
+    inputs:
+      elastic_modulus: {value: 200, unit: GPa}
+      expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      shape: sphere
+      inside_diameter: {value: 1000, unit: mm}
+      thickness: {value: 100, unit: mm}
+      inside_temperature: {value: 200, unit: degC}
+      outside_temperature: {value: 150, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        inside_surface_stress: {value: -96.07535, unit: MPa, rel_tol: 1.0e-6}
+        outside_surface_stress: {value: 75.35322, unit: MPa, rel_tol: 1.0e-6}
+        maximum_tensile_stress: {value: 75.35322, unit: MPa, rel_tol: 1.0e-6}
+        thin_wall_stress: {value: 85.71429, unit: MPa, rel_tol: 1.0e-6}
+        diameter_ratio: {value: 1.2, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2016-V3
+    title: Cryogenic line, cold bore
+    kind: hand_calculation
+    source: >-
+      Austenitic pipe 100 mm bore, 10 mm wall, K = 1.2, -160 degC inside and 20 degC outside, E = 195 GPa,
+      alpha = 15e-6 per K. Thin-wall value 195 000 x 15e-6 x (-180)/1.4 = -376.07 MPa. ln K = 0.182322; inside
+      factor (1 - 2 x 1.44 x 0.182322/0.44)/0.182322 = -1.06064, outside factor (1 - 2 x
+      0.182322/0.44)/0.182322 = 0.93936. Inside +398.88 MPa (tension at the cold bore), outside -353.27 MPa.
+    inputs:
+      shape: cylinder
+      inside_diameter: {value: 100, unit: mm}
+      thickness: {value: 10, unit: mm}
+      inside_temperature: -160 degC
+      outside_temperature: {value: 20, unit: degC}
+      elastic_modulus: {value: 195, unit: GPa}
+      expansion_coefficient: {value: 15.0e-6, unit: 1/K}
+    expect:
+      no_warnings: true
+      results:
+        inside_surface_stress: {value: 398.8762, unit: MPa, rel_tol: 1.0e-6}
+        outside_surface_stress: {value: -353.2666, unit: MPa, rel_tol: 1.0e-6}
+        maximum_tensile_stress: {value: 398.8762, unit: MPa, rel_tol: 1.0e-6}
+        thin_wall_stress: {value: 376.0714, unit: MPa, rel_tol: 1.0e-6}
+        diameter_ratio: {value: 1.2, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2016-B1
+    title: Very thin wall
+    kind: boundary
+    source: >-
+      With a 1 mm wall on 1000 mm the two surface stresses approach minus and plus the thin-wall value 85.714
+      MPa (-85.771 and 85.657 MPa).
+    inputs:
+      elastic_modulus: {value: 200, unit: GPa}
+      expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      shape: cylinder
+      inside_diameter: {value: 1000, unit: mm}
+      thickness: {value: 1, unit: mm}
+      inside_temperature: {value: 200, unit: degC}
+      outside_temperature: {value: 150, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        inside_surface_stress: {value: -85.77137, unit: MPa, rel_tol: 1.0e-6}
+        outside_surface_stress: {value: 85.6572, unit: MPa, rel_tol: 1.0e-6}
+        maximum_tensile_stress: {value: 85.6572, unit: MPa, rel_tol: 1.0e-6}
+        thin_wall_stress: {value: 85.71429, unit: MPa, rel_tol: 1.0e-6}
+        diameter_ratio: {value: 1.002, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2016-R1
+    title: No temperature difference
+    kind: reject
+    source: >-
+      Equal surface temperatures give no thermal stress; the request is refused.
+    inputs:
+      elastic_modulus: {value: 200, unit: GPa}
+      expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      shape: sphere
+      inside_diameter: {value: 1000, unit: mm}
+      thickness: {value: 100, unit: mm}
+      inside_temperature: {value: 150, unit: degC}
+      outside_temperature: {value: 150, unit: degC}
+    expect_error: invalid_value
