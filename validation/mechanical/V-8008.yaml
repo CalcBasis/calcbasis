@@ -1,0 +1,148 @@
+calculation: mechanical/V-8008
+cases:
+  - id: V-8008-V1
+    title: Carbon steel, tubes 70 K hotter than the shell
+    kind: hand_calculation
+    source: >-
+      A_s = pi (620^2 - 600^2)/4 = 19 163.72 mm2; A_t = 300 x pi (19.05^2 - 14.83^2)/4 = 33 687.36 mm2. Free
+      strains: tubes 12e-6 x 130 = 0.00156, shell 12e-6 x 60 = 0.00072, difference 0.00084 (5.04 mm on 6 m). F
+      = 0.00084/[1/(2e5 x 19 163.72) + 1/(2e5 x 33 687.36)] = 2 052 117 N. Shell +107.08 MPa, tubes -60.92
+      MPa, 6.840 kN per tube.
+    inputs:
+      shell_outside_diameter: {value: 620, unit: mm}
+      shell_thickness: {value: 10, unit: mm}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      tube_count: 300
+      tube_length: {value: 6, unit: m}
+      assembly_temperature: {value: 20, unit: degC}
+      shell_modulus: {value: 200000, unit: MPa}
+      tube_modulus: {value: 200000, unit: MPa}
+      shell_temperature: {value: 80, unit: degC}
+      tube_temperature: {value: 150, unit: degC}
+      shell_expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      tube_expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+    expect:
+      warnings: [tubes_in_compression]
+      results:
+        axial_force: {value: 2052.117, unit: kN, rel_tol: 1.0e-6}
+        shell_stress: {value: 107.0835, unit: MPa, rel_tol: 1.0e-6}
+        tube_stress: {value: -60.91653, unit: MPa, rel_tol: 1.0e-6}
+        force_per_tube: {value: 6.84039, unit: kN, rel_tol: 1.0e-6}
+        free_differential_expansion: {value: 5.04, unit: mm, rel_tol: 1.0e-6}
+        common_elongation: {value: 7.532504, unit: mm, rel_tol: 1.0e-6}
+        shell_metal_area: {value: 19163.72, unit: mm**2, rel_tol: 1.0e-6}
+        tube_metal_area: {value: 33687.36, unit: mm**2, rel_tol: 1.0e-6}
+  - id: V-8008-V2
+    title: Stainless tubes in a hot carbon steel shell
+    kind: hand_calculation
+    source: >-
+      Shell at 150 degC (12e-6 /K), tubes at 60 degC (16.5e-6 /K, E = 193 GPa): strain difference 16.5e-6 x 40
+      - 12e-6 x 130 = -0.0009; F = -0.0009/[1/(2e5 x 19 163.72) + 1/(1.93e5 x 33 687.36)] = -2 170 157 N: the
+      shell is compressed to 113.24 MPa and the tubes are pulled to 64.42 MPa.
+    inputs:
+      shell_outside_diameter: {value: 620, unit: mm}
+      shell_thickness: {value: 10, unit: mm}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      tube_count: 300
+      tube_length: {value: 6, unit: m}
+      assembly_temperature: {value: 20, unit: degC}
+      shell_modulus: {value: 200000, unit: MPa}
+      tube_modulus: {value: 193000, unit: MPa}
+      shell_temperature: {value: 150, unit: degC}
+      tube_temperature: {value: 60, unit: degC}
+      shell_expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      tube_expansion_coefficient: {value: 16.5e-6, unit: 1/K}
+    expect:
+      no_warnings: true
+      results:
+        axial_force: {value: -2170.157, unit: kN, rel_tol: 1.0e-6}
+        shell_stress: {value: -113.243, unit: MPa, rel_tol: 1.0e-6}
+        tube_stress: {value: 64.4205, unit: MPa, rel_tol: 1.0e-6}
+        force_per_tube: {value: 7.233856, unit: kN, rel_tol: 1.0e-6}
+        free_differential_expansion: {value: -5.4, unit: mm, rel_tol: 1.0e-6}
+        common_elongation: {value: 5.96271, unit: mm, rel_tol: 1.0e-6}
+        shell_metal_area: {value: 19163.72, unit: mm**2, rel_tol: 1.0e-6}
+        tube_metal_area: {value: 33687.36, unit: mm**2, rel_tol: 1.0e-6}
+  - id: V-8008-V3
+    title: Equal temperature, different materials
+    kind: hand_calculation
+    source: >-
+      Both at 120 degC, tubes 17e-6 /K against 12e-6 /K for the shell: difference 5e-6 x 100 = 0.0005 (3.0
+      mm); F = 0.0005 x 2e5/(1/19 163.72 + 1/33 687.36) = 1 221 498 N.
+    inputs:
+      shell_outside_diameter: {value: 620, unit: mm}
+      shell_thickness: {value: 10, unit: mm}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      tube_count: 300
+      tube_length: {value: 6, unit: m}
+      assembly_temperature: {value: 20, unit: degC}
+      shell_modulus: {value: 200000, unit: MPa}
+      tube_modulus: {value: 200000, unit: MPa}
+      shell_temperature: {value: 120, unit: degC}
+      tube_temperature: {value: 120, unit: degC}
+      shell_expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      tube_expansion_coefficient: {value: 17.0e-6, unit: 1/K}
+    expect:
+      warnings: [tubes_in_compression]
+      results:
+        axial_force: {value: 1221.498, unit: kN, rel_tol: 1.0e-6}
+        shell_stress: {value: 63.74016, unit: MPa, rel_tol: 1.0e-6}
+        tube_stress: {value: -36.25984, unit: MPa, rel_tol: 1.0e-6}
+        force_per_tube: {value: 4.071661, unit: kN, rel_tol: 1.0e-6}
+        free_differential_expansion: {value: 3, unit: mm, rel_tol: 1.0e-6}
+        common_elongation: {value: 9.112205, unit: mm, rel_tol: 1.0e-6}
+        shell_metal_area: {value: 19163.72, unit: mm**2, rel_tol: 1.0e-6}
+        tube_metal_area: {value: 33687.36, unit: mm**2, rel_tol: 1.0e-6}
+  - id: V-8008-B1
+    title: Same material and temperature
+    kind: boundary
+    source: >-
+      Shell and tubes of the same steel at the same temperature grow together (5.76 mm) without any force.
+    inputs:
+      shell_outside_diameter: {value: 620, unit: mm}
+      shell_thickness: {value: 10, unit: mm}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      tube_count: 300
+      tube_length: {value: 6, unit: m}
+      assembly_temperature: {value: 20, unit: degC}
+      shell_modulus: {value: 200000, unit: MPa}
+      tube_modulus: {value: 200000, unit: MPa}
+      shell_temperature: {value: 100, unit: degC}
+      tube_temperature: {value: 100, unit: degC}
+      shell_expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      tube_expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+    expect:
+      no_warnings: true
+      results:
+        axial_force: {value: 0, unit: kN, abs_tol: 1.0e-9}
+        shell_stress: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+        tube_stress: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+        force_per_tube: {value: 0, unit: kN, abs_tol: 1.0e-9}
+        free_differential_expansion: {value: 0, unit: mm, abs_tol: 1.0e-9}
+        common_elongation: {value: 5.76, unit: mm, rel_tol: 1.0e-6}
+        shell_metal_area: {value: 19163.72, unit: mm**2, rel_tol: 1.0e-6}
+        tube_metal_area: {value: 33687.36, unit: mm**2, rel_tol: 1.0e-6}
+  - id: V-8008-R1
+    title: Shell wall thicker than its radius
+    kind: reject
+    source: >-
+      A wall of 400 mm does not fit a shell of 620 mm outside diameter.
+    inputs:
+      shell_outside_diameter: {value: 620, unit: mm}
+      shell_thickness: {value: 400, unit: mm}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      tube_count: 300
+      tube_length: {value: 6, unit: m}
+      assembly_temperature: {value: 20, unit: degC}
+      shell_modulus: {value: 200000, unit: MPa}
+      tube_modulus: {value: 200000, unit: MPa}
+      shell_temperature: {value: 100, unit: degC}
+      tube_temperature: {value: 100, unit: degC}
+      shell_expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      tube_expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+    expect_error: invalid_value

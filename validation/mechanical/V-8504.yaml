@@ -1,0 +1,106 @@
+calculation: mechanical/V-8504
+cases:
+  - id: V-8504-V1
+    title: One inch tube with 10 fins per inch, bundle of 160 tubes
+    kind: hand_calculation
+    source: >-
+      d_r = 25.4, d_f = 57.15, t = 0.4 mm, 394 fins/m. One fin: sides pi (0.05715^2 - 0.0254^2)/2 =
+      0.004116998 m2, tip pi x 0.05715 x 0.0004 = 0.0000718168 m2; A_f = 394 x 0.004188815 = 1.650393 m2/m.
+      A_r = pi x 0.0254 x (1 - 0.1576) = 0.0672205 m2/m. A = 1.717614 m2/m, ratio to the bare tube
+      1.717614/0.0797965 = 21.5249; to the inside surface (20.6 mm) 26.5405. With S_T = 63.5 mm: free-flow
+      fraction (63.5 - 25.4 - 0.1576 x 31.75)/63.5 = 0.5212. Bundle of 4 rows x 40 tubes x 9 m: 1.717614 x
+      1440 = 2473.36 m2; face 40 x 0.0635 x 9 = 22.86 m2.
+    inputs:
+      root_diameter: {value: 25.4, unit: mm}
+      fin_outside_diameter: {value: 57.15, unit: mm}
+      fin_thickness: {value: 0.4, unit: mm}
+      fins_per_metre: {value: 394, unit: 1/m}
+      tube_inside_diameter: {value: 20.6, unit: mm}
+      transverse_pitch: {value: 63.5, unit: mm}
+      tube_length: {value: 9, unit: m}
+      tubes_per_row: 40
+      tube_rows: 4
+    expect:
+      no_warnings: true
+      results:
+        total_area_per_length: {value: 1.717614, unit: m**2/m, rel_tol: 1.0e-6}
+        fin_area_per_length: {value: 1.650393, unit: m**2/m, rel_tol: 1.0e-6}
+        root_area_per_length: {value: 0.06722053, unit: m**2/m, rel_tol: 1.0e-6}
+        area_ratio: {value: 21.52494, unit: "1", rel_tol: 1.0e-6}
+        fin_area_fraction: {value: 0.960864, unit: "1", rel_tol: 1.0e-6}
+        outside_to_inside_area_ratio: {value: 26.54046, unit: "1", rel_tol: 1.0e-6}
+        bundle_area: {value: 2473.364, unit: m**2, rel_tol: 1.0e-6}
+        face_area: {value: 22.86, unit: m**2, rel_tol: 1.0e-6}
+        free_flow_fraction: {value: 0.5212, unit: "1", rel_tol: 1.0e-6}
+        fin_height: {value: 15.875, unit: mm, rel_tol: 1.0e-6}
+        fin_spacing: {value: 2.138071, unit: mm, rel_tol: 1.0e-6}
+        bare_area_per_length: {value: 0.07979645, unit: m**2/m, rel_tol: 1.0e-6}
+  - id: V-8504-V2
+    title: Per metre only
+    kind: hand_calculation
+    source: >-
+      The same tube without bundle data: A = 1.717614 m2/m, fin share 1.650393/1.717614 = 0.960864, fin height
+      (57.15 - 25.4)/2 = 15.875 mm, clear gap 1000/394 - 0.4 = 2.138 mm.
+    inputs:
+      root_diameter: {value: 25.4, unit: mm}
+      fin_outside_diameter: {value: 57.15, unit: mm}
+      fin_thickness: {value: 0.4, unit: mm}
+      fins_per_metre: {value: 394, unit: 1/m}
+    expect:
+      no_warnings: true
+      results:
+        total_area_per_length: {value: 1.717614, unit: m**2/m, rel_tol: 1.0e-6}
+        fin_area_per_length: {value: 1.650393, unit: m**2/m, rel_tol: 1.0e-6}
+        root_area_per_length: {value: 0.06722053, unit: m**2/m, rel_tol: 1.0e-6}
+        area_ratio: {value: 21.52494, unit: "1", rel_tol: 1.0e-6}
+        fin_area_fraction: {value: 0.960864, unit: "1", rel_tol: 1.0e-6}
+        fin_height: {value: 15.875, unit: mm, rel_tol: 1.0e-6}
+        fin_spacing: {value: 2.138071, unit: mm, rel_tol: 1.0e-6}
+        bare_area_per_length: {value: 0.07979645, unit: m**2/m, rel_tol: 1.0e-6}
+  - id: V-8504-B1
+    title: Pitch smaller than the fin diameter
+    kind: boundary
+    source: >-
+      A transverse pitch of 50 mm is less than the fin diameter of 57.15 mm; the free-flow fraction (50 - 25.4
+      - 0.1576 x 31.75)/50 = 0.391924 is returned with a warning that the fins would overlap.
+    inputs:
+      root_diameter: {value: 25.4, unit: mm}
+      fin_outside_diameter: {value: 57.15, unit: mm}
+      fin_thickness: {value: 0.4, unit: mm}
+      fins_per_metre: {value: 394, unit: 1/m}
+      transverse_pitch: {value: 50, unit: mm}
+    expect:
+      warnings: [fins_interlock]
+      results:
+        total_area_per_length: {value: 1.717614, unit: m**2/m, rel_tol: 1.0e-6}
+        fin_area_per_length: {value: 1.650393, unit: m**2/m, rel_tol: 1.0e-6}
+        root_area_per_length: {value: 0.06722053, unit: m**2/m, rel_tol: 1.0e-6}
+        area_ratio: {value: 21.52494, unit: "1", rel_tol: 1.0e-6}
+        fin_area_fraction: {value: 0.960864, unit: "1", rel_tol: 1.0e-6}
+        free_flow_fraction: {value: 0.391924, unit: "1", rel_tol: 1.0e-6}
+        fin_height: {value: 15.875, unit: mm, rel_tol: 1.0e-6}
+        fin_spacing: {value: 2.138071, unit: mm, rel_tol: 1.0e-6}
+        bare_area_per_length: {value: 0.07979645, unit: m**2/m, rel_tol: 1.0e-6}
+  - id: V-8504-R1
+    title: Fin diameter below the root diameter
+    kind: reject
+    source: >-
+      A fin diameter of 20 mm is less than the root diameter of 25.4 mm.
+    inputs:
+      root_diameter: {value: 25.4, unit: mm}
+      fin_outside_diameter: {value: 20, unit: mm}
+      fin_thickness: {value: 0.4, unit: mm}
+      fins_per_metre: {value: 394, unit: 1/m}
+    expect_error: invalid_value
+  - id: V-8504-R2
+    title: Bundle data incomplete
+    kind: reject
+    source: >-
+      A tube length alone does not define the bundle; tubes per row, rows and pitch are needed with it.
+    inputs:
+      root_diameter: {value: 25.4, unit: mm}
+      fin_outside_diameter: {value: 57.15, unit: mm}
+      fin_thickness: {value: 0.4, unit: mm}
+      fins_per_metre: {value: 394, unit: 1/m}
+      tube_length: {value: 9, unit: m}
+    expect_error: missing_input

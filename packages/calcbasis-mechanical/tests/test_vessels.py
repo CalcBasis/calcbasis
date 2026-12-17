@@ -929,3 +929,173 @@ def test_tube_bank_row_factor_and_velocity():
     deep = _run("V-9203", arrangement="staggered", tube_rows=20, **air)
     few = _run("V-9203", arrangement="staggered", tube_rows=3, **air)
     assert few["heat_transfer_coefficient"] == pytest.approx(0.84 * deep["heat_transfer_coefficient"])
+
+
+def test_stiffening_ring_bar_equals_section():
+    shell = {"shell_outside_diameter": "2000 mm", "shell_thickness": "12 mm"}
+    bar = _run("V-3201", ring_height="120 mm", ring_thickness="16 mm", **shell)
+    section = _run(
+        "V-3201",
+        ring_area="1920 mm**2",
+        ring_moment_of_inertia="2304000 mm**4",
+        ring_centroid_distance="60 mm",
+        **shell,
+    )
+    for key in ("combined_moment_of_inertia", "combined_area", "neutral_axis_offset"):
+        assert section[key] == pytest.approx(bar[key])
+    # Parallel-axis sum written out independently.
+    width = 1.10 * math.sqrt(2000 * 12)
+    a_s, a_r = width * 12, 1920.0
+    y = a_r * 66 / (a_s + a_r)
+    inertia = width * 12**3 / 12 + a_s * y**2 + 2304000 + a_r * (66 - y) ** 2
+    assert bar["effective_width_used"] == pytest.approx(width)
+    assert bar["combined_moment_of_inertia"] == pytest.approx(inertia)
+
+
+def test_saddle_statics_match_zick_closed_forms():
+    from calcbasis_mechanical.vessels.v6001_saddle_moments import moments
+
+    for length, a, r, h in [
+        (10.0, 1.5, 1.25, 0.625),
+        (6.0, 0.4, 1.0, 1.0),
+        (20.0, 3.0, 1.5, 0.0),
+        (8.0, 0.0, 0.9, 0.45),
+    ]:
+        q = 1000.0
+        got = moments(q, length, a, r, h)
+        end = 1 + 4 * h / (3 * length)
+        m2 = q * length / 4 * ((1 + 2 * (r * r - h * h) / length**2) / end - 4 * a / length)
+        assert got["midspan"] == pytest.approx(m2)
+        assert got["shear"] == pytest.approx(q * (length - 2 * a) / (length + 4 * h / 3))
+        if a > 0:
+            m1 = q * a * (1 - (1 - a / length + (r * r - h * h) / (2 * a * length)) / end)
+            assert got["saddle"] == pytest.approx(m1)
+    case = _run(
+        "V-6001",
+        total_mass="60000 kg",
+        tangent_length="10 m",
+        shell_diameter="2500 mm",
+        saddle_distance="1.5 m",
+        head_depth="625 mm",
+    )
+    assert case["saddle_reaction"] == pytest.approx(60000 * 9.80665 / 2 / 1000)
+    assert "midspan_bending_stress" not in case
+
+
+def _stepped_cantilever_omega(sections, modulus, guess):
+    """Exact Euler-Bernoulli frequency of a stepped cantilever by Krylov-function transfer of (y, y', M, V)."""
+
+    def residual(omega):
+        states = [[0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]]
+        for length, d_o, t, mass in sections:
+            ei = modulus * math.pi / 64 * (d_o**4 - (d_o - 2 * t) ** 4)
+            beta = (mass / length * omega**2 / ei) ** 0.25
+            x = beta * length
+            s, tt = (math.cosh(x) + math.cos(x)) / 2, (math.sinh(x) + math.sin(x)) / 2
+            u, v = (math.cosh(x) - math.cos(x)) / 2, (math.sinh(x) - math.sin(x)) / 2
+            new = []
+            for y0, y1, m0, v0 in states:
+                y2, y3 = m0 / ei, v0 / ei
+                new.append(
+                    [
+                        y0 * s + y1 * tt / beta + y2 * u / beta**2 + y3 * v / beta**3,
+                        y0 * beta * v + y1 * s + y2 * tt / beta + y3 * u / beta**2,
+                        ei * (y0 * beta**2 * u + y1 * beta * v + y2 * s + y3 * tt / beta),
+                        ei * (y0 * beta**3 * tt + y1 * beta**2 * u + y2 * beta * v + y3 * s),
+                    ]
+                )
+            states = new
+        return states[0][2] * states[1][3] - states[0][3] * states[1][2]
+
+    # No root below the bracket, one inside it.
+    signs = {residual(guess * k / 20) > 0 for k in range(1, 19)}
+    assert len(signs) == 1
+    low, high = 0.9 * guess, 1.1 * guess
+    assert residual(low) * residual(high) < 0
+    for _ in range(80):
+        mid = (low + high) / 2
+        if residual(low) * residual(mid) <= 0:
+            high = mid
+        else:
+            low = mid
+    return (low + high) / 2
+
+
+def test_vessel_period_against_exact_beam_solutions():
+    from calcbasis_mechanical.vessels.v6305_natural_period import fundamental_frequency
+
+    modulus = 195e9
+    uniform = [(30.0, 2.0, 0.012, 60000.0)]
+    omega, height = fundamental_frequency(uniform, modulus)
+    ei = modulus * math.pi / 64 * (2.0**4 - 1.976**4)
+    assert height == 30.0
+    assert omega == pytest.approx(3.516015 * math.sqrt(ei / (2000.0 * 30.0**4)), rel=2e-5)
+    # Splitting a uniform column into sections changes nothing.
+    split, _ = fundamental_frequency([(10.0, 2.0, 0.012, 20000.0), (20.0, 2.0, 0.012, 40000.0)], modulus)
+    assert split == pytest.approx(omega, rel=1e-5)
+    stepped = [(5.0, 3.0, 0.016, 12000.0), (15.0, 2.4, 0.012, 45000.0), (12.0, 1.6, 0.008, 18000.0)]
+    omega, _ = fundamental_frequency(stepped, modulus)
+    exact = _stepped_cantilever_omega(stepped, modulus, omega)
+    assert omega == pytest.approx(exact, rel=1e-4)
+    case = _run(
+        "V-6305",
+        sections=[
+            {"length": "5 m", "outside_diameter": "3000 mm", "thickness": "16 mm", "mass": "12000 kg"},
+            {"length": "15 m", "outside_diameter": "2400 mm", "thickness": "12 mm", "mass": "45000 kg"},
+            {"length": "12 m", "outside_diameter": "1600 mm", "thickness": "8 mm", "mass": "18000 kg"},
+        ],
+        elastic_modulus="195000 MPa",
+    )
+    assert case["natural_period"] == pytest.approx(2 * math.pi / exact, rel=1e-4)
+
+
+EXPANSION = {
+    "shell_outside_diameter": "620 mm",
+    "shell_thickness": "10 mm",
+    "tube_outside_diameter": "19.05 mm",
+    "tube_wall_thickness": "2.11 mm",
+    "tube_count": 300,
+    "tube_length": "6 m",
+    "assembly_temperature": "20 degC",
+    "shell_modulus": "200000 MPa",
+    "tube_modulus": "190000 MPa",
+    "shell_temperature": "80 degC",
+    "tube_temperature": "150 degC",
+    "shell_expansion_coefficient": "12e-6 1/K",
+    "tube_expansion_coefficient": "17e-6 1/K",
+}
+
+
+def test_differential_expansion_equilibrium_and_compatibility():
+    r = _run("V-8008", **EXPANSION)
+    # Equal and opposite forces.
+    assert r["shell_stress"] * r["shell_metal_area"] == pytest.approx(-r["tube_stress"] * r["tube_metal_area"])
+    assert r["force_per_tube"] == pytest.approx(abs(r["tube_stress"]) * r["tube_metal_area"] / 300 / 1000)
+    # Both parts end up with the same length.
+    shell = 12e-6 * 60 + r["shell_stress"] / 200000
+    tubes = 17e-6 * 130 + r["tube_stress"] / 190000
+    assert shell == pytest.approx(tubes)
+    assert r["common_elongation"] == pytest.approx(shell * 6000)
+    assert r["shell_stress"] > 0 > r["tube_stress"]
+    # Same free expansion on both sides: no force.
+    none = _run("V-8008", **{**EXPANSION, "tube_temperature": "80 degC", "tube_expansion_coefficient": "12e-6 1/K"})
+    assert none["shell_stress"] == pytest.approx(0, abs=1e-9)
+
+
+def test_finned_tube_geometry_feeds_fin_efficiency():
+    g = _run(
+        "V-8504",
+        root_diameter="25.4 mm",
+        fin_outside_diameter="57.15 mm",
+        fin_thickness="0.4 mm",
+        fins_per_metre="394 1/m",
+    )
+    fins = 394 * (math.pi / 2 * (0.05715**2 - 0.0254**2) + math.pi * 0.05715 * 0.0004)
+    root = math.pi * 0.0254 * (1 - 394 * 0.0004)
+    assert g["fin_area_per_length"] == pytest.approx(fins)
+    assert g["root_area_per_length"] == pytest.approx(root)
+    assert g["total_area_per_length"] == pytest.approx(fins + root)
+    assert g["area_ratio"] == pytest.approx((fins + root) / (math.pi * 0.0254))
+    assert g["fin_area_fraction"] == pytest.approx(fins / (fins + root))
+    assert g["fin_height"] == pytest.approx(15.875)
+    assert "bundle_area" not in g

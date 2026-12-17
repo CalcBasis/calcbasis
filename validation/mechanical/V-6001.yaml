@@ -1,0 +1,104 @@
+calculation: mechanical/V-6001
+cases:
+  - id: V-6001-V1
+    title: 60 t vessel with 2:1 ellipsoidal heads
+    kind: hand_calculation
+    source: >-
+      Q = 60000 x 9.80665/2 = 294 199.5 N. L = 10 m, A = 1.5 m, R = 1.25 m, H = 0.625 m: w = 2Q/(L + 4H/3) =
+      588 399/10.83333 = 54 313.75 N/m. Statics: M_1 = w (2HA/3 + H^2/4 + A^2/2 - R^2/4) = 54 313.75 x (0.625
+      + 0.0976563 + 1.125 - 0.390625) = 79 136.8 N m; the closed form gives the same. M_2 = (Q L/4) [(1 + 2
+      (R^2 - H^2)/L^2)/(1 + 4H/(3L)) - 4A/L] = 253 534.9 N m. Shear Q (L - 2A)/(L + 4H/3) = 190 098.1 N. Mid-
+      span stress 253 534.9/(pi x 1.25^2 x 0.012) = 4.304 MPa.
+    inputs:
+      total_mass: {value: 60000, unit: kg}
+      tangent_length: {value: 10, unit: m}
+      shell_diameter: {value: 2500, unit: mm}
+      saddle_distance: {value: 1.5, unit: m}
+      head_depth: {value: 625, unit: mm}
+      shell_thickness: {value: 12, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        saddle_reaction: {value: 294.1995, unit: kN, rel_tol: 1.0e-6}
+        moment_at_saddle: {value: 79.13684, unit: kN*m, rel_tol: 1.0e-6}
+        moment_at_midspan: {value: 253.5349, unit: kN*m, rel_tol: 1.0e-6}
+        shear_at_saddle: {value: 190.0981, unit: kN, rel_tol: 1.0e-6}
+        midspan_bending_stress: {value: 4.304142, unit: MPa, rel_tol: 1.0e-6}
+        equivalent_load: {value: 54.31375, unit: kN/m, rel_tol: 1.0e-6}
+        equivalent_length: {value: 10.83333, unit: m, rel_tol: 1.0e-6}
+  - id: V-6001-V2
+    title: Flat ends, saddles at the ends
+    kind: hand_calculation
+    source: >-
+      H = 0, A = 0: a simply supported beam with w = 58 839.9 N/m. Mid-span w L^2/8 = 735 498.8 N m plus the
+      end couple w R^2/4 = 22 984.3 N m of the liquid pressure on the flat ends: 758 483.1 N m; at the support
+      the moment is -22 984.3 N m.
+    inputs:
+      total_mass: {value: 60000, unit: kg}
+      tangent_length: {value: 10, unit: m}
+      shell_diameter: {value: 2500, unit: mm}
+      saddle_distance: {value: 0, unit: m}
+      head_depth: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        saddle_reaction: {value: 294.1995, unit: kN, rel_tol: 1.0e-6}
+        moment_at_saddle: {value: -22.98434, unit: kN*m, rel_tol: 1.0e-6}
+        moment_at_midspan: {value: 758.4831, unit: kN*m, rel_tol: 1.0e-6}
+        shear_at_saddle: {value: 294.1995, unit: kN, rel_tol: 1.0e-6}
+        equivalent_load: {value: 58.8399, unit: kN/m, rel_tol: 1.0e-6}
+        equivalent_length: {value: 10, unit: m, rel_tol: 1.0e-6}
+  - id: V-6001-B1
+    title: Saddles far in, mid-span hogging
+    kind: boundary
+    source: >-
+      A = 3.5 m is 0.35 L: the cantilevers are so long that the moment at mid-span becomes negative (-334.9 kN
+      m) and the moment over the saddles is 396.0 kN m; two warnings.
+    inputs:
+      total_mass: {value: 60000, unit: kg}
+      tangent_length: {value: 10, unit: m}
+      shell_diameter: {value: 2500, unit: mm}
+      saddle_distance: {value: 3.5, unit: m}
+      head_depth: {value: 625, unit: mm}
+    expect:
+      warnings: [midspan_hogging, saddles_far_from_heads]
+      results:
+        saddle_reaction: {value: 294.1995, unit: kN, rel_tol: 1.0e-6}
+        moment_at_saddle: {value: 395.9671, unit: kN*m, rel_tol: 1.0e-6}
+        moment_at_midspan: {value: -334.8641, unit: kN*m, rel_tol: 1.0e-6}
+        shear_at_saddle: {value: 81.47063, unit: kN, rel_tol: 1.0e-6}
+        equivalent_load: {value: 54.31375, unit: kN/m, rel_tol: 1.0e-6}
+        equivalent_length: {value: 10.83333, unit: m, rel_tol: 1.0e-6}
+  - id: V-6001-B2
+    title: Flat ends with saddles just beyond 0.2 L
+    kind: boundary
+    source: >-
+      H = 0, A = 2.07 m: M_1 = w A^2/2 - w R^2/4 = 58 839.9 x (2.14245 - 0.390625) = 103 077.2 N m; M_2 = Q (5
+      - A) - w x 12.5 + w R^2/4 = 149 490.1 N m. A/L = 0.207 is above 0.2, with a warning.
+    inputs:
+      total_mass: {value: 60000, unit: kg}
+      tangent_length: {value: 10, unit: m}
+      shell_diameter: {value: 2500, unit: mm}
+      saddle_distance: {value: 2.07, unit: m}
+      head_depth: {value: 0, unit: mm}
+    expect:
+      warnings: [saddles_far_from_heads]
+      results:
+        saddle_reaction: {value: 294.1995, unit: kN, rel_tol: 1.0e-6}
+        moment_at_saddle: {value: 103.0772, unit: kN*m, rel_tol: 1.0e-6}
+        moment_at_midspan: {value: 149.4901, unit: kN*m, rel_tol: 1.0e-6}
+        shear_at_saddle: {value: 172.4009, unit: kN, rel_tol: 1.0e-6}
+        equivalent_load: {value: 58.8399, unit: kN/m, rel_tol: 1.0e-6}
+        equivalent_length: {value: 10, unit: m, rel_tol: 1.0e-6}
+  - id: V-6001-R1
+    title: Saddles at mid-length
+    kind: reject
+    source: >-
+      A saddle distance of half the tangent length puts both saddles at the same place.
+    inputs:
+      total_mass: {value: 60000, unit: kg}
+      tangent_length: {value: 10, unit: m}
+      shell_diameter: {value: 2500, unit: mm}
+      saddle_distance: {value: 5, unit: m}
+      head_depth: {value: 625, unit: mm}
+    expect_error: invalid_value

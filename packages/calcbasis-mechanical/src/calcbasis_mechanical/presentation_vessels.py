@@ -25,11 +25,29 @@ VESSEL_GROUPS = {
         "description": "Thickness of welded and bolted flat heads and covers by the pressure vessel codes, and "
         "the plate theory for circular plates under pressure or a central force.",
     },
+    "vessel-external-pressure": {
+        "name": "External pressure and stiffening rings",
+        "name_zh": "外压与加强圈",
+        "description": "Vessels under vacuum or external pressure: the section properties of stiffening rings "
+        "acting with the shell.",
+    },
+    "vessel-supports": {
+        "name": "Vessel supports, wind and seismic loads",
+        "name_zh": "容器支座、风载与地震",
+        "description": "Loads and moments from the supports of horizontal vessels on saddles, and the natural "
+        "period of vertical vessels and columns needed for wind and seismic loads.",
+    },
     "vessel-stress": {
         "name": "Stress analysis of vessels",
         "name_zh": "容器应力分析",
         "description": "Equivalent stress by von Mises and Tresca and the principal stresses at a point, as used "
         "by the design-by-analysis rules of the pressure vessel codes.",
+    },
+    "exchanger-mechanical": {
+        "name": "Heat exchanger mechanical design",
+        "name_zh": "换热器机械设计",
+        "description": "Mechanical side of tubular exchangers: the force between shell and tubes from "
+        "differential thermal expansion and the surface geometry of finned tubes.",
     },
     "exchanger-thermal": {
         "name": "Heat exchanger thermal basics",
@@ -83,6 +101,11 @@ VESSEL_SYMBOLS = {
     "Re_max": r"Re_{max}",
     "V_max": r"V_{max}",
     "Pr_w": r"Pr_w",
+    "ȳ": r"\bar{y}",
+    "I_c/I_r": r"I_c/I_r",
+    "A/A_i": r"A/A_i",
+    "H/D": r"H/D",
+    "Δ": r"\Delta",
 }
 
 _PMAX = r"t = t_n - c"
@@ -448,6 +471,55 @@ VESSELS = {
             r"\sigma_T \le 0.9\,\varphi\,R_{eL}\ \text{(liquid)},\quad \sigma_T \le 0.8\,\varphi\,R_{eL}\ \text{(gas)}",
         ],
     },
+    "mechanical/V-3201": {
+        "group": "vessel-external-pressure",
+        "slug": "v-3201-stiffening-ring-section",
+        "guidance": (
+            "Use this when sizing a stiffening ring for a vessel under vacuum or external pressure: it gives "
+            "the moment of inertia of the ring together with the strip of shell that acts with it, which "
+            "the codes compare with the required moment of inertia. Enter a flat bar by its height and "
+            "thickness, or any rolled section by its area, moment of inertia and centroid."
+        ),
+        "formulas_latex": [
+            r"L_e = 1.10\sqrt{D_o\,t}",
+            r"e = c + \frac{t}{2},\qquad \bar{y} = \frac{A_r\,e}{A_r + L_e\,t}",
+            r"I_c = I_r + A_r\,(e-\bar{y})^2 + \frac{L_e\,t^3}{12} + L_e\,t\,\bar{y}^2",
+            r"A_r = b\,h,\qquad I_r = \frac{b\,h^3}{12},\qquad c = \frac{h}{2}\quad\text{(flat bar)}",
+        ],
+    },
+    "mechanical/V-6001": {
+        "group": "vessel-supports",
+        "slug": "v-6001-saddle-reactions-moments",
+        "guidance": (
+            "Use this for a horizontal vessel or tank on two saddles: the load on each saddle and the "
+            "bending moments in the shell over the saddles and at mid-span, to place the saddles and to "
+            "check the longitudinal stress. Run it for the operating weight and for the vessel full of "
+            "water. The local stresses at the saddle need the full Zick analysis."
+        ),
+        "formulas_latex": [
+            r"Q = \frac{m\,g}{2},\qquad w = \frac{2Q}{L + 4H/3}",
+            r"M_1 = Q\,A\left[1 - \frac{1 - \dfrac{A}{L} + \dfrac{R^2 - H^2}{2AL}}{1 + \dfrac{4H}{3L}}\right]",
+            r"M_2 = \frac{Q\,L}{4}\left[\frac{1 + \dfrac{2\,(R^2 - H^2)}{L^2}}{1 + \dfrac{4H}{3L}} - \frac{4A}{L}\right]",
+            r"V = Q\,\frac{L - 2A}{L + 4H/3}",
+        ],
+    },
+    "mechanical/V-6305": {
+        "group": "vessel-supports",
+        "slug": "v-6305-vertical-vessel-period",
+        "guidance": (
+            "Use this for the fundamental period of a tower, column, vertical vessel on a skirt or a steel "
+            "stack, which the wind (gust and vortex shedding) and seismic calculations need. List the "
+            "sections from the base upwards with the mass each carries; one row is enough for a uniform "
+            "vessel."
+        ),
+        "formulas_latex": [
+            r"T_1 = \frac{2\pi}{\omega},\qquad f_1 = \frac{1}{T_1}",
+            r"\omega = 3.5160\sqrt{\frac{E\,I}{m'\,H^4}}\quad\text{(uniform section, } m' = m/H\text{)}",
+            r"I = \frac{\pi\,(D_o^4 - D_i^4)}{64}",
+            r"E\,I\,y'' = M(x),\quad \omega^2 \text{ from the inertia load } m'\omega^2 y "
+            r"\text{ by successive approximation}\quad\text{(stepped section)}",
+        ],
+    },
     "mechanical/V-7103": {
         "group": "vessel-stress",
         "slug": "v-7103-equivalent-stress-von-mises",
@@ -462,6 +534,39 @@ VESSELS = {
             r"- \sigma_z\sigma_x + 3\,(\tau_{xy}^2 + \tau_{yz}^2 + \tau_{zx}^2)}",
             r"\sigma_1 \ge \sigma_2 \ge \sigma_3:\ \text{eigenvalues of the stress tensor}",
             r"S = \sigma_1 - \sigma_3,\qquad \tau_{max} = \frac{S}{2}",
+        ],
+    },
+    "mechanical/V-8008": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8008-differential-expansion-force",
+        "guidance": (
+            "Use this for a fixed-tubesheet exchanger to see how large the thermal load between shell and "
+            "tubes is when they run at different metal temperatures or are made of different materials, "
+            "and so whether an expansion joint, a floating head or U-tubes should be considered. It treats "
+            "the tubesheets as rigid and leaves the pressure loads out."
+        ),
+        "formulas_latex": [
+            r"F = \frac{\alpha_t\,(T_t - T_0) - \alpha_s\,(T_s - T_0)}{\dfrac{1}{E_s A_s} + \dfrac{1}{E_t A_t}}",
+            r"\sigma_s = \frac{F}{A_s},\qquad \sigma_t = -\frac{F}{A_t}",
+            r"A_s = \frac{\pi}{4}\left[D_o^2 - (D_o - 2t_s)^2\right],\qquad "
+            r"A_t = N_t\,\frac{\pi}{4}\left[d_o^2 - (d_o - 2t_t)^2\right]",
+            r"\Delta = \left[\alpha_t\,(T_t - T_0) - \alpha_s\,(T_s - T_0)\right] L",
+        ],
+    },
+    "mechanical/V-8504": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8504-finned-tube-geometry",
+        "guidance": (
+            "Use this for finned tubes of air coolers, economisers and gas heaters: the outside surface per "
+            "metre, the finned-area ratio and the share of fin area needed for the fin efficiency, and for "
+            "a bundle the total surface, the face area and the free-flow fraction for the air velocity."
+        ),
+        "formulas_latex": [
+            r"A_f = n\left[\frac{\pi\,(d_f^2 - d_r^2)}{2} + \pi\,d_f\,t\right]",
+            r"A_r = \pi\,d_r\,(1 - n\,t),\qquad A = A_f + A_r",
+            r"\beta = \frac{A}{\pi\,d_r}",
+            r"\sigma = \frac{S_T - d_r - n\,t\,(d_f - d_r)}{S_T}",
+            r"A_b = A\,L\,N_w\,N_L,\qquad A_{fr} = N_w\,S_T\,L",
         ],
     },
     "mechanical/V-9001": {
