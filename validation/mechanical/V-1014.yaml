@@ -1,0 +1,69 @@
+calculation: mechanical/V-1014
+cases:
+  - id: V-1014-P1
+    title: Published spherical cap volume
+    kind: published
+    source: >-
+      Documentation of fluids.geometry.V_partial_sphere (formula from MathWorld, Spherical Cap), read
+      2026-12-17, V_partial_sphere(D=1, h=0.7) = 0.4105014400690663 m³. By hand π x 0.7² x (1.5 − 0.7)/3 =
+      0.410501 m³.
+    inputs:
+      inside_diameter: {value: 1, unit: m}
+      liquid_level: {value: 0.7, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        liquid_volume_result: {value: 0.4105014, unit: m**3, rel_tol: 1.0e-5}
+        fill_fraction: {value: 0.784, unit: "1", rel_tol: 1.0e-5}
+  - id: V-1014-V1
+    title: Half-full 12.3 m storage sphere
+    kind: hand_calculation
+    source: >-
+      Full volume (4/3)·π·6.15³ = 974.3477 m³; at mid height half of it, 487.1738 m³. Wetted area
+      2·π·6.15·6.15 = 237.6458 m².
+    inputs:
+      inside_diameter: {value: 12300, unit: mm}
+      liquid_level: {value: 6150, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        liquid_volume_result: {value: 487.1738, unit: m**3, rel_tol: 1.0e-5}
+        total_volume: {value: 974.3477, unit: m**3, rel_tol: 1.0e-5}
+        fill_fraction: {value: 0.5, unit: "1", rel_tol: 1.0e-5}
+        wetted_area: {value: 237.6458, unit: m**2, rel_tol: 1.0e-5}
+  - id: V-1014-V2
+    title: Volume to level
+    kind: hand_calculation
+    source: >-
+      Inverse of the cap formula. At h = 8.983122 m, π x 8.983122² x (18.45 − 8.983122)/3 = 800.000 m³.
+    inputs:
+      inside_diameter: {value: 12300, unit: mm}
+      liquid_volume: {value: 800, unit: m**3}
+    expect:
+      no_warnings: true
+      results:
+        liquid_level_result: {value: 8983.122, unit: mm, rel_tol: 1.0e-5}
+  - id: V-1014-B1
+    title: Sphere full
+    kind: boundary
+    source: >-
+      At h = D the cap is the whole sphere, 974.3477 m³, and the wetted area the whole surface π·12.3² =
+      475.2916 m².
+    inputs:
+      inside_diameter: {value: 12300, unit: mm}
+      liquid_level: {value: 12300, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        liquid_volume_result: {value: 974.3477, unit: m**3, rel_tol: 1.0e-5}
+        fill_fraction: {value: 1, unit: "1", rel_tol: 1.0e-5}
+        wetted_area: {value: 475.2916, unit: m**2, rel_tol: 1.0e-5}
+  - id: V-1014-R1
+    title: Level above the top
+    kind: reject
+    source: >-
+      A level of 13 m does not exist in a 12.3 m sphere.
+    inputs:
+      inside_diameter: {value: 12300, unit: mm}
+      liquid_level: {value: 13000, unit: mm}
+    expect_error: invalid_value

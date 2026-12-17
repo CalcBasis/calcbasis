@@ -1,0 +1,123 @@
+calculation: mechanical/V-1309
+cases:
+  - id: V-1309-V1
+    title: Cylinder, 2 mm corroded, 0.05 MPa liquid head
+    kind: hand_calculation
+    source: >-
+      t = 8 mm, R = 502 mm. P_a = 138 x 8/(502 + 4.8) = 2.178374 MPa; less the head, 2.128374 MPa. The formula
+      is UG-27 solved for pressure, as in mechanical/V-2002.
+    inputs:
+      component: cylinder
+      inside_diameter: {value: 1000, unit: mm}
+      nominal_thickness: {value: 10, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 2, unit: mm}
+      static_head: {value: 0.05, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        allowable_pressure: {value: 2.178374, unit: MPa, rel_tol: 1.0e-5}
+        maximum_allowable_working_pressure: {value: 2.128374, unit: MPa, rel_tol: 1.0e-5}
+  - id: V-1309-V2
+    title: 2:1 ellipsoidal head, corroded
+    kind: hand_calculation
+    source: >-
+      Corroded D = 1004 mm, depth 251 mm, K = 1. P_a = 2 x 138 x 8/(1004 + 1.6) = 2.195704 MPa; less the head,
+      2.145704 MPa.
+    inputs:
+      component: ellipsoidal_head
+      inside_diameter: {value: 1000, unit: mm}
+      nominal_thickness: {value: 10, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 2, unit: mm}
+      static_head: {value: 0.05, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        allowable_pressure: {value: 2.195704, unit: MPa, rel_tol: 1.0e-5}
+        maximum_allowable_working_pressure: {value: 2.145704, unit: MPa, rel_tol: 1.0e-5}
+  - id: V-1309-V3
+    title: Torispherical head, corroded
+    kind: hand_calculation
+    source: >-
+      Corroded L = 1002, r = 102 mm. M = (3 + √(1002/102))/4 = 1.533563. P_a = 2208/(1002 x 1.533563 + 1.6) =
+      1.435416 MPa; less the head, 1.385416 MPa.
+    inputs:
+      component: torispherical_head
+      inside_diameter: {value: 1000, unit: mm}
+      nominal_thickness: {value: 10, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 2, unit: mm}
+      static_head: {value: 0.05, unit: MPa}
+      crown_radius: {value: 1000, unit: mm}
+      knuckle_radius: {value: 100, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        allowable_pressure: {value: 1.435416, unit: MPa, rel_tol: 1.0e-5}
+        maximum_allowable_working_pressure: {value: 1.385416, unit: MPa, rel_tol: 1.0e-5}
+        shape_factor: {value: 1.533563, unit: "1", rel_tol: 1.0e-5}
+  - id: V-1309-V4
+    title: Sphere and cone
+    kind: hand_calculation
+    source: >-
+      Sphere, corroded R = 502 mm, 2 x 138 x 8/(502 + 1.6) = 4.384432 MPa, less 0.05 MPa is 4.334432 MPa.
+    inputs:
+      component: sphere
+      inside_diameter: {value: 1000, unit: mm}
+      nominal_thickness: {value: 10, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 2, unit: mm}
+      static_head: {value: 0.05, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        maximum_allowable_working_pressure: {value: 4.334432, unit: MPa, rel_tol: 1.0e-5}
+  - id: V-1309-B1
+    title: Wall beyond the thin-shell range
+    kind: boundary
+    source: >-
+      t = 300 mm is above R/2 = 250 mm. The formula value 138 x 300/(500 + 180) = 60.88235 MPa is returned
+      with a warning that it is not a code value.
+    inputs:
+      component: cylinder
+      inside_diameter: {value: 1000, unit: mm}
+      nominal_thickness: {value: 300, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      warnings: [thick_wall]
+      results:
+        allowable_pressure: {value: 60.88235, unit: MPa, rel_tol: 1.0e-5}
+  - id: V-1309-R1
+    title: Cone steeper than 30°
+    kind: reject
+    source: >-
+      The cone formula holds to a half apex angle of 30°.
+    inputs:
+      component: conical_shell
+      inside_diameter: {value: 1000, unit: mm}
+      nominal_thickness: {value: 10, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+      half_apex_angle: {value: 45, unit: deg}
+    expect_error: out_of_scope
+  - id: V-1309-R2
+    title: Corrosion allowance equal to the thickness
+    kind: reject
+    source: >-
+      Nothing is left of a 10 mm wall after 10 mm of corrosion.
+    inputs:
+      component: cylinder
+      inside_diameter: {value: 1000, unit: mm}
+      nominal_thickness: {value: 10, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 10, unit: mm}
+    expect_error: invalid_value

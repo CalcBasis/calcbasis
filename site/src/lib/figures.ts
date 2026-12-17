@@ -11,7 +11,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
-  | 'vessel-head' | 'vessel-cone' | 'vessel-level';
+  | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'flat-cover';
 export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
 
 const SN = 'The resistance curve of a welded detail on logarithmic axes. ';
@@ -871,5 +871,20 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'vessel-cone', title: 'Conical section between two shells',
     labels: { D: 'D', Do: 'D_o', alpha: 'α', t: 't', P: 'P' },
     caption: 'Section along the vessel axis. The thickness is found at the large end, where the cone is widest; α is half the apex angle, measured from the axis.',
+  },
+  'mechanical/V-2301': {
+    figure: 'flat-cover', title: 'Section through the flat head',
+    labels: { d: 'd', t: 't', P: 'P' },
+    caption: 'The head is a circular plate of diameter d bent by the pressure. How its edge is held by the shell sets the factor C; the diameter d is defined with each attachment sketch of the code.',
+  },
+  'mechanical/V-2302': {
+    figure: 'flat-cover', title: 'Section through the bolted cover',
+    labels: { d: 'd', t: 't', P: 'P', hG: 'h_G' },
+    caption: 'The bolts pull the rim of the cover down outside the gasket, which adds an edge moment of the bolt load times the arm h_G to the bending by the pressure.',
+  },
+  'mechanical/V-2311': {
+    figure: 'flat-cover', title: 'Section through the circular plate',
+    labels: { a: 'a', t: 't', P: 'q', W: 'W' },
+    caption: 'A plate of radius a under uniform pressure q or a central force W. The edge is either free to rotate (simply supported, as drawn) or fixed (clamped).',
   },
 };

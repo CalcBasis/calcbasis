@@ -1,0 +1,84 @@
+calculation: mechanical/V-2302
+cases:
+  - id: V-2302-V1
+    title: 600 mm cover, operating condition governs
+    kind: hand_calculation
+    source: >-
+      Operating, 0.3 x 1/118 = 0.00254237 and 1.9 x 400000 x 40/(118 x 600³) = 0.00119272, sum 0.00373509, t_o
+      = 600 x √0.00373509 = 36.6692 mm. Seating, 1.9 x 900000 x 40/(138 x 600³) = 0.00229469, t_g = 600 x
+      √0.00229469 = 28.7417 mm. Required 36.6692 mm, with 3 mm allowance 39.6692 mm.
+    inputs:
+      design_pressure: {value: 1, unit: MPa}
+      gasket_reaction_diameter: {value: 600, unit: mm}
+      gasket_moment_arm: {value: 40, unit: mm}
+      bolt_load_operating: {value: 400000, unit: N}
+      bolt_load_seating: {value: 900000, unit: N}
+      allowable_stress: {value: 118, unit: MPa}
+      allowable_stress_ambient: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 3, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 36.66923, unit: mm, rel_tol: 1.0e-5}
+        thickness_operating: {value: 36.66923, unit: mm, rel_tol: 1.0e-5}
+        thickness_seating: {value: 28.74173, unit: mm, rel_tol: 1.0e-5}
+        thickness_with_allowance: {value: 39.66923, unit: mm, rel_tol: 1.0e-5}
+  - id: V-2302-V2
+    title: Seating condition governs
+    kind: hand_calculation
+    source: >-
+      With a seating bolt load of 2,000,000 N, 1.9 x 2e6 x 40/(138 x 2.16e8) = 0.00509930, t_g = 600 x
+      0.0714094 = 42.8456 mm, above the 36.6692 mm of the operating condition.
+    inputs:
+      design_pressure: {value: 1, unit: MPa}
+      gasket_reaction_diameter: {value: 600, unit: mm}
+      gasket_moment_arm: {value: 40, unit: mm}
+      bolt_load_operating: {value: 400000, unit: N}
+      bolt_load_seating: {value: 2000000, unit: N}
+      allowable_stress: {value: 118, unit: MPa}
+      allowable_stress_ambient: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 3, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 42.84564, unit: mm, rel_tol: 1.0e-5}
+        thickness_operating: {value: 36.66923, unit: mm, rel_tol: 1.0e-5}
+  - id: V-2302-B1
+    title: No bolt moment
+    kind: boundary
+    source: >-
+      With the gasket reaction on the bolt circle (h_G = 0) the bolt terms vanish and the cover is the plain
+      flat head with C = 0.3, 600 x √(0.3/118) = 30.2532 mm; the seating thickness is zero.
+    inputs:
+      design_pressure: {value: 1, unit: MPa}
+      gasket_reaction_diameter: {value: 600, unit: mm}
+      gasket_moment_arm: {value: 0, unit: mm}
+      bolt_load_operating: {value: 400000, unit: N}
+      bolt_load_seating: {value: 900000, unit: N}
+      allowable_stress: {value: 118, unit: MPa}
+      allowable_stress_ambient: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 3, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 30.25317, unit: mm, rel_tol: 1.0e-5}
+        thickness_seating: {value: 0, unit: mm, rel_tol: 1.0e-5}
+  - id: V-2302-R1
+    title: Zero diameter
+    kind: reject
+    source: >-
+      The gasket reaction diameter must be above zero.
+    inputs:
+      design_pressure: {value: 1, unit: MPa}
+      gasket_reaction_diameter: {value: 0, unit: mm}
+      gasket_moment_arm: {value: 40, unit: mm}
+      bolt_load_operating: {value: 400000, unit: N}
+      bolt_load_seating: {value: 900000, unit: N}
+      allowable_stress: {value: 118, unit: MPa}
+      allowable_stress_ambient: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 3, unit: mm}
+    expect_error: out_of_scope
