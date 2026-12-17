@@ -1,0 +1,79 @@
+calculation: mechanical/V-9013
+cases:
+  - id: V-9013-V1
+    title: Number of tubes for a chosen length
+    kind: hand_calculation
+    source: >-
+      A = 1 500 000/(600 x 45) = 55.5556 m2. One tube of 19.05 mm x 4.88 m has pi x 0.01905 x 4.88 = 0.292055
+      m2, so 55.5556/0.292055 = 190.22, rounded up to 191 tubes with 55.7825 m2, 0.41 % above the requirement.
+    inputs:
+      heat_duty: {value: 1500, unit: kW}
+      overall_coefficient: {value: 600, unit: W/(m**2*K)}
+      mean_temperature_difference: {value: 45, unit: delta_degC}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_length: {value: 4.88, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        required_area: {value: 55.55556, unit: m**2, rel_tol: 1.0e-5}
+        tube_count_result: {value: 191, unit: "1", rel_tol: 1.0e-5}
+        tube_length_result: {value: 4.88, unit: m, rel_tol: 1.0e-5}
+        installed_area: {value: 55.78251, unit: m**2, rel_tol: 1.0e-5}
+        area_margin: {value: 0.004085157, unit: "1", rel_tol: 1.0e-5}
+        area_per_tube: {value: 0.292055, unit: m**2, rel_tol: 1.0e-5}
+        length_to_diameter: {value: 256.168, unit: "1", rel_tol: 1.0e-5}
+  - id: V-9013-V2
+    title: Length for a chosen number of tubes
+    kind: hand_calculation
+    source: >-
+      With 250 tubes: L = 55.5556/(250 x pi x 0.01905) = 3.71315 m; the installed area equals the required
+      area.
+    inputs:
+      heat_duty: {value: 1500, unit: kW}
+      overall_coefficient: {value: 600, unit: W/(m**2*K)}
+      mean_temperature_difference: {value: 45, unit: delta_degC}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_count: 250
+    expect:
+      no_warnings: true
+      results:
+        required_area: {value: 55.55556, unit: m**2, rel_tol: 1.0e-5}
+        tube_count_result: {value: 250, unit: "1", rel_tol: 1.0e-5}
+        tube_length_result: {value: 3.713151, unit: m, rel_tol: 1.0e-5}
+        installed_area: {value: 55.55556, unit: m**2, rel_tol: 1.0e-5}
+        area_margin: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        area_per_tube: {value: 0.2222222, unit: m**2, rel_tol: 1.0e-5}
+        length_to_diameter: {value: 194.9161, unit: "1", rel_tol: 1.0e-5}
+  - id: V-9013-B1
+    title: Too few tubes give very long tubes
+    kind: boundary
+    source: >-
+      With 60 tubes L = 55.5556/(60 x 0.0598473) = 15.4715 m, beyond practical straight tube lengths; a
+      warning is given.
+    inputs:
+      heat_duty: {value: 1500, unit: kW}
+      overall_coefficient: {value: 600, unit: W/(m**2*K)}
+      mean_temperature_difference: {value: 45, unit: delta_degC}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_count: 60
+    expect:
+      warnings: [long_tubes]
+      results:
+        required_area: {value: 55.55556, unit: m**2, rel_tol: 1.0e-5}
+        tube_count_result: {value: 60, unit: "1", rel_tol: 1.0e-5}
+        tube_length_result: {value: 15.47146, unit: m, rel_tol: 1.0e-5}
+        installed_area: {value: 55.55556, unit: m**2, rel_tol: 1.0e-5}
+        area_margin: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        area_per_tube: {value: 0.9259259, unit: m**2, rel_tol: 1.0e-5}
+        length_to_diameter: {value: 812.1503, unit: "1", rel_tol: 1.0e-5}
+  - id: V-9013-R1
+    title: Neither length nor number of tubes
+    kind: reject
+    source: >-
+      One of tube length and number of tubes must be given.
+    inputs:
+      heat_duty: {value: 1500, unit: kW}
+      overall_coefficient: {value: 600, unit: W/(m**2*K)}
+      mean_temperature_difference: {value: 45, unit: delta_degC}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+    expect_error: missing_input

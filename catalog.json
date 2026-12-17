@@ -80,7 +80,7 @@
     "vessel-basics": {
       "name": "Vessel design data, geometry and testing",
       "name_zh": "容器设计基础、几何与试验",
-      "description": "The pressure each component sees with the liquid head, the volume and surface of heads, the liquid volume of a partly filled vessel or sphere, the mass of shells and heads, the chain from required to nominal thickness, the hydrostatic and pneumatic test pressures by ASME VIII and GB/T 150 and the pressure rating of a component."
+      "description": "The pressure each component sees with the liquid head, the volume and surface of heads, the liquid volume of a partly filled vessel or sphere, the mass of shells and heads, the chain from required to nominal thickness, the hydrostatic and pneumatic test pressures by ASME VIII, the European rules and GB/T 150 and the pressure rating of a component."
     },
     "vessel-shells": {
       "name": "Pressure vessel shells and heads",
@@ -95,11 +95,11 @@
     "exchanger-thermal": {
       "name": "Heat exchanger thermal basics",
       "name_zh": "换热器传热基础",
-      "description": "The heat balance of the two streams, the log mean temperature difference and its correction factor for multi-pass exchangers, the effectiveness-NTU method, the overall heat transfer coefficient from films, fouling and tube wall, and the fouling allowance as excess area."
+      "description": "The heat balance of the two streams, the log mean temperature difference and its correction factor for multi-pass exchangers, the effectiveness-NTU method, the overall heat transfer coefficient from films, fouling and tube wall, the tube wall temperature, the fouling allowance as excess area and a first estimate of area and number of tubes."
     }
   },
   "counts": {
-    "available": 352,
+    "available": 357,
     "hosted": 46,
     "planned": 0
   },
@@ -75685,6 +75685,177 @@
       "featured_case": "V-1302-V1"
     },
     {
+      "id": "mechanical/V-1304",
+      "name": "Hydrostatic test pressure (PED and EN 13445-5)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Minimum hydrostatic test pressure of a pressure vessel under the European Pressure Equipment Directive, as written in EN 13445-5: the greater of 1.25·PS·f_a/f_t and 1.43·PS, with f_a and f_t the nominal design stresses at test and design temperature.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "maximum_allowable_pressure",
+          "description": "Maximum allowable pressure PS of the vessel (the design pressure P_d of the chamber).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "PS",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\mathrm{PS}"
+        },
+        {
+          "name": "design_stress_test",
+          "description": "Nominal design stress f_a at the test temperature of the material that gives the highest ratio.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_a",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{a}"
+        },
+        {
+          "name": "design_stress_design",
+          "description": "Nominal design stress f_t at the maximum allowable (design) temperature of the same material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{t}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "test_pressure",
+          "description": "Minimum hydrostatic test pressure.",
+          "unit": "MPa",
+          "symbol": "P_t",
+          "symbol_latex": "P_{t}"
+        },
+        {
+          "name": "pressure_by_stress_ratio",
+          "description": "Value (a): 1.25·PS·f_a/f_t.",
+          "unit": "MPa",
+          "symbol": "P_t,a",
+          "symbol_latex": "P_{t,a}"
+        },
+        {
+          "name": "pressure_by_factor",
+          "description": "Value (b): 1.43·PS.",
+          "unit": "MPa",
+          "symbol": "P_t,b",
+          "symbol_latex": "P_{t,b}"
+        },
+        {
+          "name": "stress_ratio",
+          "description": "Ratio of the design stresses at test and design temperature.",
+          "unit": "1",
+          "symbol": "f_a/f_t",
+          "symbol_latex": "f_a/f_t"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stress_ratio_governs",
+          "description": "1 when value (a) governs, 0 when value (b) governs.",
+          "unit": "1",
+          "symbol": "k_a",
+          "symbol_latex": "k_{a}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P_t = max(1.25·PS·f_a/f_t, 1.43·PS)",
+          "latex": "P_t = \\max\\left(1.25\\,PS\\,\\frac{f_a}{f_t},\\ 1.43\\,PS\\right)"
+        },
+        {
+          "text": "value (a) governs when f_a/f_t > 1.43/1.25 = 1.144",
+          "latex": "\\frac{f_a}{f_t} > \\frac{1.43}{1.25} = 1.144"
+        }
+      ],
+      "assumptions": [
+        "The maximum loading in service is the design pressure at the design temperature, so that requirement (a) becomes the stress ratio; other loadings are not considered.",
+        "The material entered is the one of the main pressure-bearing parts with the highest ratio the standard asks for."
+      ],
+      "limitations": [
+        "The static head of the test liquid, the limit of the standard on the stress in each part during the test, testing group 4 vessels and vessels in the creep range are not covered.",
+        "A pneumatic or combined test, allowed only where a hydrostatic test is harmful or impractical, is not covered.",
+        "The directive sets essential requirements; the manufacturer's chosen code may ask for more."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Directive 2014/68/EU (Pressure Equipment Directive), Annex I, sections 3.2.2 and 7.4",
+          "license_status": "public_domain",
+          "url": "https://legislation.gov.uk/eudr/2014/68/annexes?view=plain",
+          "note": "Section 7.4: for pressure vessels the hydrostatic test pressure of section 3.2.2 is no less than the greater of (a) the maximum loading to which the equipment may be subject in service, taking into account its maximum allowable pressure and its maximum allowable temperature, multiplied by 1,25, and (b) the maximum allowable pressure multiplied by 1,43. Read on 2026-12-17 in the consolidated text linked here. The directive is European Union law and free to reuse."
+        },
+        {
+          "title": "EN 13445-5 Unfired pressure vessels, Part 5: Inspection and testing, clause 10.2.3 (standard hydrostatic test)",
+          "license_status": "method_cited",
+          "note": "The harmonised standard writes requirement (a) of the directive as 1.25·P_d·f_a/f_t, with f_a the nominal design stress at the test temperature and f_t at the design temperature: the test at ambient temperature must load the vessel as the design pressure does at the design temperature. Restated from general knowledge of the standard, which was not read; its further rules (testing groups, static head, limit on the stress during the test) are not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/V-1301",
+        "mechanical/V-1305",
+        "mechanical/V-1002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-1304.yaml"
+      },
+      "name_zh": "液压试验压力（PED 与 EN 13445-5）",
+      "keywords": [
+        "hydrostatic test pressure",
+        "PED test pressure",
+        "EN 13445 test pressure",
+        "1.43 PS",
+        "1.25 stress ratio",
+        "proof test",
+        "Pressure Equipment Directive",
+        "欧标水压试验压力",
+        "耐压试验",
+        "液压试验压力",
+        "试验压力",
+        "承压设备指令"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1304-en-hydrostatic-test-pressure",
+      "guidance": "Use this for the minimum hydrostatic test pressure of a vessel under the European Pressure Equipment Directive, designed for example to EN 13445. Give the maximum allowable pressure and the nominal design stresses at test and design temperature. The factor 1.43 governs unless the design stress falls by more than about 13 % at the design temperature.",
+      "updated": "2026-12-17T05:15:03+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-1304-V1"
+    },
+    {
       "id": "mechanical/V-1305",
       "name": "Pressure test of a vessel (GB/T 150.1): test pressure and stress check",
       "version": "1.0.0",
@@ -75934,7 +76105,7 @@
       "group": "vessel-basics",
       "slug": "v-1305-gb-pressure-test",
       "guidance": "Use this for the minimum hydraulic, pneumatic or combined test pressure of a vessel built to GB/T 150, and to check that the shell is not overstressed at that pressure. Give the design pressure and the allowable stresses of the governing material at test and design temperature. Add the shell diameter, effective thickness, yield strength and joint coefficient to get the stress check.",
-      "updated": "2026-12-17T04:55:45+00:00",
+      "updated": "2026-12-17T05:05:26+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -79367,7 +79538,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9001-stream-heat-duty",
       "guidance": "Use this first when sizing or checking a heat exchanger: the heat one stream takes up or gives off from its flow, specific heat and temperatures, or the outlet temperature it reaches for a known duty. Run it for the hot and the cold side; the two duties must agree. For a stream that condenses or boils add the latent heat and the fraction that changes phase.",
-      "updated": "2026-12-17T04:55:45+00:00",
+      "updated": "2026-12-17T05:05:26+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -79567,7 +79738,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9002-log-mean-temperature-difference",
       "guidance": "Use this for the driving temperature difference of a heat exchanger when all four inlet and outlet temperatures are known. Counterflow gives the largest value for given temperatures. For shell-and-tube exchangers with several tube passes, multiply the counterflow value by the correction factor F.",
-      "updated": "2026-12-17T04:55:45+00:00",
+      "updated": "2026-12-17T05:05:26+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -79790,7 +79961,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9003-lmtd-correction-factor",
       "guidance": "Use this for a shell-and-tube exchanger with two or more tube passes: it gives the factor F that reduces the counterflow log mean temperature difference, in place of reading the F chart. Start with one shell pass; if F is below about 0.75 to 0.8, or no result is possible, raise the number of shells in series.",
-      "updated": "2026-12-17T04:55:45+00:00",
+      "updated": "2026-12-17T05:05:26+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -79807,6 +79978,447 @@
         }
       ],
       "featured_case": "V-9003-V4"
+    },
+    {
+      "id": "mechanical/V-9004",
+      "name": "LMTD correction factor F for crossflow (mixed and unmixed)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Correction factor F on the counterflow log mean temperature difference for a single-pass crossflow heat exchanger, such as an air cooler row, a finned coil or a plate-fin core, with both fluids unmixed, one mixed or both mixed, from the four terminal temperatures.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "hot_inlet_temperature",
+          "description": "Inlet temperature of the hot stream.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_h1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{h1}"
+        },
+        {
+          "name": "hot_outlet_temperature",
+          "description": "Outlet temperature of the hot stream.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_h2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{h2}"
+        },
+        {
+          "name": "cold_inlet_temperature",
+          "description": "Inlet temperature of the cold stream.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_c1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{c1}"
+        },
+        {
+          "name": "cold_outlet_temperature",
+          "description": "Outlet temperature of the cold stream.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_c2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{c2}"
+        },
+        {
+          "name": "mixing",
+          "description": "Which fluid mixes across the flow passage: both_unmixed (e.g. plate-fin core, tubes with continuous fins), hot_mixed or cold_mixed (that fluid flows freely across bare tubes while the other is in the tubes), or both_mixed.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "both_unmixed",
+            "hot_mixed",
+            "cold_mixed",
+            "both_mixed"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "correction_factor",
+          "description": "Correction factor on the counterflow LMTD.",
+          "unit": "1",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "corrected_temperature_difference",
+          "description": "Effective mean temperature difference of the exchanger, F·ΔT_lm.",
+          "unit": "delta_degC",
+          "symbol": "ΔT_m",
+          "symbol_latex": "\\Delta T_m"
+        },
+        {
+          "name": "counterflow_lmtd",
+          "description": "Log mean temperature difference for pure counterflow.",
+          "unit": "delta_degC",
+          "symbol": "ΔT_lm",
+          "symbol_latex": "\\Delta T_{lm}"
+        },
+        {
+          "name": "temperature_effectiveness",
+          "description": "Temperature rise of the cold stream over the inlet difference.",
+          "unit": "1",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "capacity_rate_ratio",
+          "description": "Temperature drop of the hot stream over the rise of the cold stream.",
+          "unit": "1",
+          "symbol": "R",
+          "symbol_latex": "R"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P = (T_c2 − T_c1)/(T_h1 − T_c1), R = (T_h1 − T_h2)/(T_c2 − T_c1)",
+          "latex": "P = \\frac{T_{c2} - T_{c1}}{T_{h1} - T_{c1}},\\quad R = \\frac{T_{h1} - T_{h2}}{T_{c2} - T_{c1}}"
+        },
+        {
+          "text": "F = NTU_cf/NTU_x, NTU_cf = ln[(1 − P·R)/(1 − P)]/(1 − R); NTU_cf = P/(1 − P) for R = 1",
+          "latex": "F = \\frac{NTU_{cf}}{NTU_x},\\quad NTU_{cf} = \\frac{1}{1 - R}\\ln\\frac{1 - P\\,R}{1 - P};\\qquad NTU_{cf} = \\frac{P}{1 - P}\\ \\ (R = 1)"
+        },
+        {
+          "text": "NTU_x: the NTU at which the crossflow relation ε(NTU_x, C_r) gives the same P",
+          "latex": "\\varepsilon(NTU_x,\\,C_r) = P\\ \\ \\text{(the stream with the smaller heat capacity rate)}"
+        },
+        {
+          "text": "ε = [1/(C_r·NTU)]·Σ_k [1 − e^(−NTU)·Σ_{j≤k} NTU^j/j!]·[1 − e^(−C_r·NTU)·Σ_{j≤k} (C_r·NTU)^j/j!]   (both unmixed)",
+          "latex": "\\varepsilon = \\frac{1}{C_r\\,NTU}\\sum_{k=0}^{\\infty}\\left[1 - e^{-NTU}\\sum_{j=0}^{k}\\frac{NTU^j}{j!}\\right]\\left[1 - e^{-C_r NTU}\\sum_{j=0}^{k}\\frac{(C_r\\,NTU)^j}{j!}\\right]"
+        },
+        {
+          "text": "ε = (1/C_r)·{1 − exp[−C_r·(1 − e^(−NTU))]}   (C_max mixed); ε = 1 − exp{−(1/C_r)·[1 − e^(−C_r·NTU)]}   (C_min mixed)",
+          "latex": "\\varepsilon = \\frac{1}{C_r}\\left\\{1 - \\exp\\left[-C_r\\left(1 - e^{-NTU}\\right)\\right]\\right\\};\\qquad \\varepsilon = 1 - \\exp\\left[-\\frac{1}{C_r}\\left(1 - e^{-C_r\\,NTU}\\right)\\right]"
+        },
+        {
+          "text": "1/ε = 1/(1 − e^(−NTU)) + C_r/(1 − e^(−C_r·NTU)) − 1/NTU   (both mixed)",
+          "latex": "\\frac{1}{\\varepsilon} = \\frac{1}{1 - e^{-NTU}} + \\frac{C_r}{1 - e^{-C_r\\,NTU}} - \\frac{1}{NTU}"
+        },
+        {
+          "text": "ΔT_m = F·ΔT_lm",
+          "latex": "\\Delta T_m = F\\,\\Delta T_{lm}"
+        }
+      ],
+      "assumptions": [
+        "One crossflow pass; uniform flow and inlet temperature over each face.",
+        "A mixed fluid has one temperature across each section normal to its flow; an unmixed fluid keeps the temperature differences between its parallel channels.",
+        "Constant specific heats and overall coefficient; with one stream isothermal F = 1.",
+        "The crossflow NTU is found numerically from the relations above."
+      ],
+      "limitations": [
+        "Multi-pass crossflow (several tube rows in series, cross-counterflow) has higher factors that approach counterflow; they are not covered.",
+        "With both fluids mixed the effectiveness has a maximum; the smaller of the two possible exchangers is used."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Bowman, R. A., Mueller, A. C., Nagle, W. M., Mean temperature difference in design, Transactions of the ASME 62 (1940), 283-294; effectiveness relations for single-pass crossflow as given in Kays and London, Compact Heat Exchangers, and Shah and Sekulić, Fundamentals of Heat Exchanger Design",
+          "license_status": "method_cited",
+          "url": "https://ht.readthedocs.io/en/release/ht.hx.html",
+          "note": "The factor F of a crossflow exchanger is the number of transfer units a counterflow exchanger needs for the same terminal temperatures divided by the number the crossflow exchanger needs. The crossflow relations used: both fluids unmixed, the series of Mason, ε = [1/(C_r·NTU)]·Σ_k [1 − e^(−NTU)·Σ_{j≤k} NTU^j/j!]·[1 − e^(−C_r·NTU)·Σ_{j≤k} (C_r·NTU)^j/j!]; one fluid mixed, the two closed forms; both mixed, 1/ε = 1/(1 − e^(−NTU)) + C_r/(1 − e^(−C_r·NTU)) − 1/NTU. The papers and books were not read for this entry. Checked on 2026-12-17 against the open-source ht library: its exact crossflow effectiveness (0.844482180 at NTU = 5, C_r = 0.7) and its mixed relations are reproduced by the functions used here, and the F values agree with those found from its NTU_from_effectiveness."
+        }
+      ],
+      "related": [
+        "mechanical/V-9003",
+        "mechanical/V-9002",
+        "mechanical/V-9006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 4,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-9004.yaml"
+      },
+      "name_zh": "错流的温差修正系数（混合与非混合）",
+      "keywords": [
+        "crossflow correction factor",
+        "LMTD correction factor",
+        "F factor crossflow",
+        "cross flow mixed unmixed",
+        "air cooler",
+        "finned coil",
+        "错流",
+        "叉流",
+        "温差修正系数",
+        "混合与非混合",
+        "空冷器",
+        "翅片管换热器"
+      ],
+      "group": "exchanger-thermal",
+      "slug": "v-9004-crossflow-correction-factor",
+      "guidance": "Use this for the mean temperature difference of a single-pass crossflow exchanger: an air cooler or finned coil with one tube row or pass, or a plate-fin core. Choose whether each fluid is mixed: a fluid inside separate tubes or fin channels is unmixed; a fluid flowing freely across bare tubes is mixed.",
+      "updated": "2026-12-17T05:15:03+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-9004-V1"
+    },
+    {
+      "id": "mechanical/V-9005",
+      "name": "Temperature cross and number of shells in series",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks a shell-and-tube duty for a temperature cross and finds the smallest number of shell passes (shells in series, each with an even number of tube passes) for which the LMTD correction factor F reaches a required minimum.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "hot_inlet_temperature",
+          "description": "Inlet temperature of the hot stream.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_h1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{h1}"
+        },
+        {
+          "name": "hot_outlet_temperature",
+          "description": "Outlet temperature of the hot stream.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_h2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{h2}"
+        },
+        {
+          "name": "cold_inlet_temperature",
+          "description": "Inlet temperature of the cold stream.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_c1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{c1}"
+        },
+        {
+          "name": "cold_outlet_temperature",
+          "description": "Outlet temperature of the cold stream.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_c2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{c2}"
+        },
+        {
+          "name": "minimum_correction_factor",
+          "description": "Lowest acceptable correction factor F. Common practice is 0.75 to 0.8; no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_min",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.99,
+            "soft_min": 0.7,
+            "soft_max": 0.9,
+            "unit": "1",
+            "reason": "below about 0.75 F falls steeply; above 0.9 the number of shells grows quickly."
+          },
+          "symbol_latex": "F_{\\min}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shell_passes_required",
+          "description": "Smallest number of shells in series with F ≥ F_min.",
+          "unit": "1",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "correction_factor",
+          "description": "Correction factor with that number of shells.",
+          "unit": "1",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "corrected_temperature_difference",
+          "description": "Effective mean temperature difference with that number of shells.",
+          "unit": "delta_degC",
+          "symbol": "ΔT_m",
+          "symbol_latex": "\\Delta T_m"
+        },
+        {
+          "name": "temperature_cross",
+          "description": "Cold outlet minus hot outlet temperature; positive is a temperature cross.",
+          "unit": "delta_degC",
+          "symbol": "ΔT_x",
+          "symbol_latex": "\\Delta T_x"
+        },
+        {
+          "name": "correction_factor_one_shell",
+          "description": "Correction factor of a single shell (not returned when one shell cannot do the duty).",
+          "unit": "1",
+          "symbol": "F_1",
+          "symbol_latex": "F_{1}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "temperature_effectiveness",
+          "description": "Temperature rise of the cold stream over the inlet difference.",
+          "unit": "1",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "capacity_rate_ratio",
+          "description": "Temperature drop of the hot stream over the rise of the cold stream.",
+          "unit": "1",
+          "symbol": "R",
+          "symbol_latex": "R"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ΔT_x = T_c2 − T_h2",
+          "latex": "\\Delta T_x = T_{c2} - T_{h2}"
+        },
+        {
+          "text": "N = smallest number of shell passes with F(P, R, N) ≥ F_min, F from mechanical/V-9003",
+          "latex": "N = \\min\\{n : F(P, R, n) \\ge F_{min}\\}"
+        },
+        {
+          "text": "ΔT_m = F·ΔT_lm",
+          "latex": "\\Delta T_m = F\\,\\Delta T_{lm}"
+        }
+      ],
+      "assumptions": [
+        "Identical shells in series, each with one shell pass and an even number of tube passes, in overall counterflow.",
+        "The assumptions of the correction factor (mechanical/V-9003) hold in every shell."
+      ],
+      "limitations": [
+        "At most 20 shells are tried.",
+        "More shells cost more; a two-pass shell (TEMA F) or a pure counterflow unit may be the better answer and is not evaluated here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Bowman, R. A., Mueller, A. C., Nagle, W. M., Mean temperature difference in design, Transactions of the ASME 62 (1940), 283-294",
+          "license_status": "method_cited",
+          "url": "https://ht.readthedocs.io/en/release/ht.core.html",
+          "note": "Correction factor F on the counterflow log mean temperature difference for one shell pass and an even number of tube passes, in terms of P = (T_c2 − T_c1)/(T_h1 − T_c1) and R = (T_h1 − T_h2)/(T_c2 − T_c1), and its extension to N shells in series by reducing P to the value of one shell. The paper was not read; the closed form is the one given in heat transfer texts (Kern; Incropera; Shah and Sekulić) and behind the F charts of the TEMA standards. Checked on 2026-12-17 against the open-source ht library: its documented example (15→85 °C against 130→110 °C, one shell) gives F = 0.94384, and its function F_LMTD_Fakheri, a different closed form of the same result, agrees with this calculation to nine digits for one to six shells."
+        },
+        {
+          "title": "Kern, D. Q., Process Heat Transfer (1950), chapter 8: temperature cross and shells in series",
+          "license_status": "method_cited",
+          "note": "Design practice for 1-2 exchangers: where the cold stream must leave hotter than the hot stream leaves (a temperature cross), or where the correction factor of one shell falls below about 0.75 to 0.8, shells are added in series until the factor is acceptable. The book was not read for this entry; the limit of 0.75 to 0.8 is the commonly quoted rule and is an input here, not a fixed value. The factor itself is that of mechanical/V-9003."
+        }
+      ],
+      "related": [
+        "mechanical/V-9003",
+        "mechanical/V-9002",
+        "mechanical/V-9006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-9005.yaml"
+      },
+      "name_zh": "温度交叉判定与所需壳程数",
+      "keywords": [
+        "temperature cross",
+        "shells in series",
+        "number of shells",
+        "minimum F factor",
+        "temperature approach",
+        "multiple shells",
+        "温度交叉",
+        "所需壳程数",
+        "串联壳体数",
+        "壳程数",
+        "温差修正系数"
+      ],
+      "group": "exchanger-thermal",
+      "slug": "v-9005-temperature-cross-shells",
+      "guidance": "Use this at the start of a shell-and-tube design to see whether the outlet temperatures cross and how many shells in series the duty needs. Give the four terminal temperatures and the lowest correction factor you accept, usually 0.75 to 0.8.",
+      "updated": "2026-12-17T05:15:03+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-9005-V1"
     },
     {
       "id": "mechanical/V-9006",
@@ -80093,7 +80705,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9006-effectiveness-ntu-method",
       "guidance": "Use this when the outlet temperatures are not known: give the UA of an existing exchanger and the heat capacity rates of the two streams to get its effectiveness, the duty and both outlet temperatures. Or give the effectiveness you need and get the NTU and UA to provide. The heat capacity rate is mass flow times specific heat.",
-      "updated": "2026-12-17T04:55:45+00:00",
+      "updated": "2026-12-17T05:05:26+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -80352,7 +80964,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9008-overall-heat-transfer-coefficient",
       "guidance": "Use this to combine the film coefficients on the two sides of a tube, the fouling resistances and the tube wall into the overall coefficient U used in Q = U·A·ΔT. The result is on the outside tube surface, the usual basis for shell-and-tube exchangers. It also shows which resistance controls.",
-      "updated": "2026-12-17T04:55:45+00:00",
+      "updated": "2026-12-17T05:05:26+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -80574,7 +81186,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9011-fouling-allowance-excess-area",
       "guidance": "Use this to compare fouling allowances stated in different ways. Give the clean overall coefficient and one of: fouling resistance, fouled coefficient, cleanliness factor or percent excess area; the other three are returned. Excess area is the fairest measure: the same fouling resistance costs far more area on a high coefficient than on a low one.",
-      "updated": "2026-12-17T04:55:45+00:00",
+      "updated": "2026-12-17T05:05:26+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -80591,6 +81203,535 @@
         }
       ],
       "featured_case": "V-9011-V1"
+    },
+    {
+      "id": "mechanical/V-9012",
+      "name": "Tube wall and film temperatures",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Temperatures of the outside and inside surfaces of a heat exchanger tube, the mean metal temperature and the film temperatures on both sides, from the bulk temperatures of the two fluids, the film coefficients, the fouling resistances and the tube wall.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_fluid_temperature",
+          "description": "Bulk temperature of the fluid outside the tube at the section considered.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_o",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{o}"
+        },
+        {
+          "name": "inside_fluid_temperature",
+          "description": "Bulk temperature of the fluid inside the tube at the section considered.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_i",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{i}"
+        },
+        {
+          "name": "outside_coefficient",
+          "description": "Film heat transfer coefficient on the outside (shell side) of the tube. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_o",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 5.0,
+            "soft_max": 100000.0,
+            "unit": "W/(m**2*K)",
+            "reason": "gases in natural convection give about 5, condensing steam up to about 20 000 W/(m²·K); check the unit."
+          },
+          "symbol_latex": "h_{o}"
+        },
+        {
+          "name": "inside_coefficient",
+          "description": "Film heat transfer coefficient on the inside (tube side) of the tube. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_i",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 5.0,
+            "soft_max": 100000.0,
+            "unit": "W/(m**2*K)",
+            "reason": "gases in natural convection give about 5, condensing steam up to about 20 000 W/(m²·K); check the unit."
+          },
+          "symbol_latex": "h_{i}"
+        },
+        {
+          "name": "tube_outside_diameter",
+          "description": "Outside diameter of the tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "tube_wall_thickness",
+          "description": "Wall thickness of the tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "wall_conductivity",
+          "description": "Thermal conductivity of the tube material. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "outside_fouling_resistance",
+          "description": "Fouling resistance on the outside surface, referred to that surface; 0 for a clean tube. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_fo",
+          "unit": "m**2*K/W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 0.002,
+            "unit": "m**2*K/W",
+            "reason": "design fouling resistances are mostly between 0.0001 and 0.001 m²·K/W; check the unit."
+          },
+          "symbol_latex": "R_{\\mathrm{fo}}"
+        },
+        {
+          "name": "inside_fouling_resistance",
+          "description": "Fouling resistance on the inside surface, referred to that surface; 0 for a clean tube. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_fi",
+          "unit": "m**2*K/W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 0.002,
+            "unit": "m**2*K/W",
+            "reason": "design fouling resistances are mostly between 0.0001 and 0.001 m²·K/W; check the unit."
+          },
+          "symbol_latex": "R_{\\mathrm{fi}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outside_wall_temperature",
+          "description": "Temperature of the outside metal surface.",
+          "unit": "degC",
+          "symbol": "T_wo",
+          "symbol_latex": "T_{\\mathrm{wo}}"
+        },
+        {
+          "name": "inside_wall_temperature",
+          "description": "Temperature of the inside metal surface.",
+          "unit": "degC",
+          "symbol": "T_wi",
+          "symbol_latex": "T_{\\mathrm{wi}}"
+        },
+        {
+          "name": "mean_wall_temperature",
+          "description": "Mean of the two metal surface temperatures.",
+          "unit": "degC",
+          "symbol": "T_wm",
+          "symbol_latex": "T_{\\mathrm{wm}}"
+        },
+        {
+          "name": "outside_film_temperature",
+          "description": "Mean of the outside bulk temperature and the surface the outside fluid touches.",
+          "unit": "degC",
+          "symbol": "T_fo",
+          "symbol_latex": "T_{\\mathrm{fo}}"
+        },
+        {
+          "name": "inside_film_temperature",
+          "description": "Mean of the inside bulk temperature and the surface the inside fluid touches.",
+          "unit": "degC",
+          "symbol": "T_fi",
+          "symbol_latex": "T_{\\mathrm{fi}}"
+        },
+        {
+          "name": "heat_flux",
+          "description": "Heat flux on the outside surface, positive from the outside fluid to the inside fluid.",
+          "unit": "W/m**2",
+          "symbol": "q_o",
+          "symbol_latex": "q_{o}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "outside_deposit_temperature",
+          "description": "Temperature of the surface the outside fluid touches (the deposit when fouled).",
+          "unit": "degC",
+          "symbol": "T_so",
+          "symbol_latex": "T_{\\mathrm{so}}"
+        },
+        {
+          "name": "inside_deposit_temperature",
+          "description": "Temperature of the surface the inside fluid touches (the deposit when fouled).",
+          "unit": "degC",
+          "symbol": "T_si",
+          "symbol_latex": "T_{\\mathrm{si}}"
+        },
+        {
+          "name": "overall_coefficient",
+          "description": "Overall coefficient on the outside surface.",
+          "unit": "W/(m**2*K)",
+          "symbol": "U_o",
+          "symbol_latex": "U_{o}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "q_o = U_o·(T_o − T_i), 1/U_o = 1/h_o + R_fo + d_o·ln(d_o/d_i)/(2·k) + (d_o/d_i)·(R_fi + 1/h_i)",
+          "latex": "q_o = U_o\\,(T_o - T_i),\\quad \\frac{1}{U_o} = \\frac{1}{h_o} + R_{fo} + \\frac{d_o\\ln(d_o/d_i)}{2\\,k} + \\frac{d_o}{d_i}\\left(R_{fi} + \\frac{1}{h_i}\\right)"
+        },
+        {
+          "text": "T_so = T_o − q_o/h_o, T_wo = T_so − q_o·R_fo",
+          "latex": "T_{so} = T_o - \\frac{q_o}{h_o},\\quad T_{wo} = T_{so} - q_o\\,R_{fo}"
+        },
+        {
+          "text": "T_wi = T_wo − q_o·d_o·ln(d_o/d_i)/(2·k), T_si = T_wi − q_o·(d_o/d_i)·R_fi",
+          "latex": "T_{wi} = T_{wo} - q_o\\,\\frac{d_o\\ln(d_o/d_i)}{2\\,k},\\quad T_{si} = T_{wi} - q_o\\,\\frac{d_o}{d_i}\\,R_{fi}"
+        },
+        {
+          "text": "T_fo = (T_o + T_so)/2, T_fi = (T_i + T_si)/2, T_wm = (T_wo + T_wi)/2",
+          "latex": "T_{fo} = \\frac{T_o + T_{so}}{2},\\quad T_{fi} = \\frac{T_i + T_{si}}{2},\\quad T_{wm} = \\frac{T_{wo} + T_{wi}}{2}"
+        }
+      ],
+      "assumptions": [
+        "Steady state at one section of the exchanger; plain round tube, radial heat flow.",
+        "The film coefficients are those at this section."
+      ],
+      "limitations": [
+        "The temperatures change along the exchanger: for the mean metal temperature used in the mechanical design, evaluate the sections that matter or use mean fluid temperatures.",
+        "The clean condition (no fouling) and the fouled condition give different wall temperatures; run both when the wall temperature matters, e.g. for boiling, coking, freezing or corrosion.",
+        "Finned tubes are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Temperature drop across thermal resistances in series (standard heat transfer theory)",
+          "license_status": "own_derivation",
+          "note": "The same heat flows through the outside film, the outside deposit, the tube wall, the inside deposit and the inside film, so the temperature drop across each is the heat flux times its resistance, all referred to the outside surface: q_o = U_o·(T_hot − T_cold), and each surface temperature follows by subtracting the drops in turn. Own derivation from the definition of the resistances; the same procedure is described in heat exchanger texts and in the TEMA standards (metal temperatures), which were not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-9008",
+        "mechanical/P-813",
+        "mechanical/V-9011"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-9012.yaml"
+      },
+      "name_zh": "管壁温度与膜温",
+      "keywords": [
+        "tube wall temperature",
+        "metal temperature",
+        "film temperature",
+        "skin temperature",
+        "surface temperature",
+        "heat flux",
+        "壁温",
+        "管壁温度",
+        "膜温",
+        "金属温度",
+        "热流密度"
+      ],
+      "group": "exchanger-thermal",
+      "slug": "v-9012-tube-wall-temperature",
+      "guidance": "Use this for the metal temperature of a tube for the mechanical design, or for the surface temperature a fluid sees, to judge boiling, freezing, coking or the viscosity at the wall. Give the bulk temperatures of both fluids at the section of interest. The wall lies closer to the fluid with the higher film coefficient.",
+      "updated": "2026-12-17T05:15:03+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-9012-V1"
+    },
+    {
+      "id": "mechanical/V-9013",
+      "name": "Preliminary exchanger sizing: area, number of tubes and tube length",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "First estimate of a tubular heat exchanger: the heat transfer area from the duty, an assumed overall coefficient and the mean temperature difference, A = Q/(U·ΔT_m), and the number of plain tubes of a chosen length, or the length for a chosen number of tubes.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "heat_duty",
+          "description": "Heat to be transferred.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "overall_coefficient",
+          "description": "Overall heat transfer coefficient on the outside tube surface: assumed from experience for a first estimate, or calculated (mechanical/V-9008). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 5.0,
+            "soft_max": 6000.0,
+            "unit": "W/(m**2*K)",
+            "reason": "tubular exchangers run from about 10 (gas to gas) to about 5000 W/(m²·K) (condensing steam to water); check the unit."
+          },
+          "symbol_latex": "U"
+        },
+        {
+          "name": "mean_temperature_difference",
+          "description": "Effective mean temperature difference: the log mean difference times the correction factor F (mechanical/V-9002, V-9003).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ΔT_m",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta T_m"
+        },
+        {
+          "name": "tube_outside_diameter",
+          "description": "Outside diameter of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 6.0,
+            "soft_max": 60.0,
+            "unit": "mm",
+            "reason": "exchanger tubes are mostly 12 to 51 mm."
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "tube_length",
+          "description": "Heated length of one straight tube, between the tubesheets. Give this or tube_count, not both.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "tube_count",
+          "description": "Number of tubes (for U-tubes count each leg). Give this or tube_length, not both.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_{t}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_area",
+          "description": "Heat transfer area required, on the outside tube surface.",
+          "unit": "m**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "tube_count_result",
+          "description": "Number of tubes, rounded up.",
+          "unit": "1",
+          "symbol": "N_t",
+          "symbol_latex": "N_{t}"
+        },
+        {
+          "name": "tube_length_result",
+          "description": "Length of one tube.",
+          "unit": "m",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "installed_area",
+          "description": "Area of that number of tubes of that length.",
+          "unit": "m**2",
+          "symbol": "A_inst",
+          "symbol_latex": "A_{\\mathrm{inst}}"
+        },
+        {
+          "name": "area_margin",
+          "description": "Installed over required area, less one.",
+          "unit": "1",
+          "symbol": "m_A",
+          "symbol_latex": "m_{A}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "area_per_tube",
+          "description": "Outside surface of one tube.",
+          "unit": "m**2",
+          "symbol": "a_t",
+          "symbol_latex": "a_{t}"
+        },
+        {
+          "name": "length_to_diameter",
+          "description": "Tube length over tube outside diameter.",
+          "unit": "1",
+          "symbol": "L/d_o",
+          "symbol_latex": "L/d_o"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = Q/(U·ΔT_m)",
+          "latex": "A = \\frac{Q}{U\\,\\Delta T_m}"
+        },
+        {
+          "text": "N_t = A/(π·d_o·L), rounded up; or L = A/(N_t·π·d_o)",
+          "latex": "N_t = \\frac{A}{\\pi\\,d_o\\,L}\\quad\\text{or}\\quad L = \\frac{A}{N_t\\,\\pi\\,d_o}"
+        },
+        {
+          "text": "A_inst = N_t·π·d_o·L",
+          "latex": "A_{inst} = N_t\\,\\pi\\,d_o\\,L"
+        }
+      ],
+      "assumptions": [
+        "Plain tubes; the whole length between the tubesheets transfers heat.",
+        "U is on the outside tube surface and already includes the fouling allowance wanted."
+      ],
+      "limitations": [
+        "A first estimate only: the overall coefficient depends on the velocities that follow from the layout, so the estimate is repeated once the film coefficients are calculated.",
+        "Shell diameter, tube pitch, number of passes, velocities and pressure drops are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat exchanger rate equation Q = U·A·ΔT_m and the surface of plain tubes (standard heat transfer theory; the first step of the design procedure in Kern, Process Heat Transfer, and in Coulson and Richardson's Chemical Engineering, volume 6, chapter 12)",
+          "license_status": "public_domain",
+          "note": "A = Q/(U·ΔT_m) with an assumed overall coefficient, and A = N_t·π·d_o·L for N_t plain tubes of outside diameter d_o and length L. The books were not read for this entry; the two equations are definitions."
+        }
+      ],
+      "related": [
+        "mechanical/V-9008",
+        "mechanical/V-9002",
+        "mechanical/V-9003",
+        "mechanical/V-9011",
+        "mechanical/V-9001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-9013.yaml"
+      },
+      "name_zh": "换热器初步选型（所需面积、管数与管长）",
+      "keywords": [
+        "heat exchanger sizing",
+        "required heat transfer area",
+        "number of tubes",
+        "tube length",
+        "preliminary design",
+        "Q = U A dT",
+        "换热面积",
+        "所需面积",
+        "换热管数量",
+        "管数",
+        "管长",
+        "换热器初步选型"
+      ],
+      "group": "exchanger-thermal",
+      "slug": "v-9013-preliminary-exchanger-sizing",
+      "guidance": "Use this for a first estimate of the size of a tubular exchanger: the area from the duty, an assumed overall coefficient and the mean temperature difference, then the number of tubes of a chosen length. Repeat it once the film coefficients, and with them the real overall coefficient, are known.",
+      "updated": "2026-12-17T05:15:03+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-9013-V1"
     },
     {
       "id": "mechanical/W-01",

@@ -546,3 +546,110 @@ def test_heat_duty_balances_between_the_two_sides():
     )
     assert partial["latent_duty"] == pytest.approx(902.8)
     assert partial["outlet_temperature_result"] == pytest.approx(100 + 97.2e3 / 4200)
+
+
+def test_en_test_pressure_switches_at_the_stress_ratio():
+    low = _run(
+        "V-1304", maximum_allowable_pressure="1 MPa", design_stress_test="114 MPa", design_stress_design="100 MPa"
+    )
+    high = _run(
+        "V-1304", maximum_allowable_pressure="1 MPa", design_stress_test="115 MPa", design_stress_design="100 MPa"
+    )
+    assert low["test_pressure"] == pytest.approx(1.43) and low["stress_ratio_governs"] == 0
+    assert high["test_pressure"] == pytest.approx(1.25 * 1.15) and high["stress_ratio_governs"] == 1
+
+
+@pytest.mark.parametrize("mixing", ["both_unmixed", "hot_mixed", "cold_mixed", "both_mixed"])
+def test_crossflow_factor_agrees_with_the_effectiveness_relations(mixing):
+    """UA from Q/(F·ΔT_lm) put into the crossflow ε-NTU relation must return the same outlet temperatures."""
+    from calcbasis_mechanical.vessels.v9004_crossflow_correction import crossflow_effectiveness
+
+    for th1, th2, tc1, tc2 in [(150, 95, 30, 80), (150, 110, 30, 90), (120, 120, 20, 80)]:
+        temps = {
+            "hot_inlet_temperature": f"{th1} degC",
+            "hot_outlet_temperature": f"{th2} degC",
+            "cold_inlet_temperature": f"{tc1} degC",
+            "cold_outlet_temperature": f"{tc2} degC",
+        }
+        f = _run("V-9004", mixing=mixing, **temps)
+        assert 0.0 < f["correction_factor"] <= 1.0
+        c_cold = 1000.0
+        duty = c_cold * (tc2 - tc1)
+        c_hot = duty / (th1 - th2) if th1 > th2 else 1e15
+        ua = duty / f["corrected_temperature_difference"]
+        c_min, c_max = min(c_hot, c_cold), max(c_hot, c_cold)
+        cmax_mixed = (mixing == "hot_mixed") == (c_hot >= c_cold)
+        e = crossflow_effectiveness(mixing, ua / c_min, c_min / c_max, cmax_mixed)
+        assert e * c_min * (th1 - tc1) == pytest.approx(duty, rel=1e-8)
+
+
+def test_crossflow_one_fluid_mixed_matches_v9006_and_ranks_between_the_others():
+    temps = {**TEMPS}
+    unmixed = _run("V-9004", mixing="both_unmixed", **temps)["correction_factor"]
+    hot = _run("V-9004", mixing="hot_mixed", **temps)["correction_factor"]
+    cold = _run("V-9004", mixing="cold_mixed", **temps)["correction_factor"]
+    mixed = _run("V-9004", mixing="both_mixed", **temps)["correction_factor"]
+    assert mixed < min(hot, cold) and max(hot, cold) < unmixed < 1.0
+    lmtd = _run("V-9002", flow_arrangement="counterflow", **temps)["log_mean_temperature_difference"]
+    rated = _run(
+        "V-9006",
+        flow_arrangement="crossflow_hot_mixed",
+        hot_capacity_rate="1000 W/K",
+        cold_capacity_rate="1100 W/K",
+        overall_conductance=f"{55000.0 / (hot * lmtd)} W/K",
+        hot_inlet_temperature="150 degC",
+        cold_inlet_temperature="30 degC",
+    )
+    assert rated["hot_outlet_temperature"] == pytest.approx(95.0, rel=1e-8)
+
+
+def test_shells_required_is_the_first_count_that_meets_the_minimum():
+    temps = {
+        "hot_inlet_temperature": "180 degC",
+        "hot_outlet_temperature": "70 degC",
+        "cold_inlet_temperature": "40 degC",
+        "cold_outlet_temperature": "130 degC",
+    }
+    need = _run("V-9005", minimum_correction_factor=0.8, **temps)
+    n = int(need["shell_passes_required"])
+    assert n > 1
+    assert _run("V-9003", shell_passes=n, **temps)["correction_factor"] == pytest.approx(need["correction_factor"])
+    fewer = api.run_calculation("mechanical/V-9003", {"shell_passes": n - 1, **temps})
+    assert fewer["status"] == "error" or fewer["results"]["correction_factor"]["value"] < 0.8
+
+
+def test_wall_temperatures_are_consistent_with_the_overall_coefficient():
+    tube = {
+        "outside_coefficient": "800 W/(m**2*K)",
+        "inside_coefficient": "5000 W/(m**2*K)",
+        "tube_outside_diameter": "25 mm",
+        "tube_wall_thickness": "2.5 mm",
+        "wall_conductivity": "16 W/(m*K)",
+        "outside_fouling_resistance": "0.0002 m**2*K/W",
+        "inside_fouling_resistance": "0.0001 m**2*K/W",
+    }
+    w = _run("V-9012", outside_fluid_temperature="200 degC", inside_fluid_temperature="60 degC", **tube)
+    u = _run("V-9008", **tube)
+    assert w["overall_coefficient"] == pytest.approx(u["overall_coefficient"])
+    assert w["heat_flux"] == pytest.approx(u["overall_coefficient"] * 140.0)
+    # The inside film carries the same heat on the smaller inside surface.
+    assert 5000.0 * (w["inside_deposit_temperature"] - 60.0) * 20.0 == pytest.approx(w["heat_flux"] * 25.0)
+    order = [200.0, w["outside_deposit_temperature"], w["outside_wall_temperature"]]
+    order += [w["inside_wall_temperature"], w["inside_deposit_temperature"], 60.0]
+    assert order == sorted(order, reverse=True)
+
+
+def test_preliminary_sizing_round_trip():
+    common = {
+        "heat_duty": "800 kW",
+        "overall_coefficient": "450 W/(m**2*K)",
+        "mean_temperature_difference": "38 delta_degC",
+        "tube_outside_diameter": "25 mm",
+    }
+    by_length = _run("V-9013", tube_length="6 m", **common)
+    assert by_length["required_area"] == pytest.approx(800e3 / (450 * 38))
+    assert by_length["tube_count_result"] == math.ceil(by_length["required_area"] / (math.pi * 0.025 * 6))
+    assert by_length["area_margin"] >= 0.0
+    by_count = _run("V-9013", tube_count=by_length["tube_count_result"], **common)
+    assert by_count["tube_length_result"] <= 6.0
+    assert by_count["installed_area"] == pytest.approx(by_length["required_area"])

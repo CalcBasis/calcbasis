@@ -1,0 +1,105 @@
+calculation: mechanical/V-9005
+cases:
+  - id: V-9005-V1
+    title: One shell is enough
+    kind: hand_calculation
+    source: >-
+      130 to 110 degC against 15 to 85 degC: one shell gives F = 0.943836 (mechanical/V-9003 case V1, the
+      documented example of the ht library), above the required 0.8, so N = 1. Corrected difference 0.943836 x
+      66.91520 = 63.15697 K. No cross: 85 - 110 = -25 K.
+    inputs:
+      hot_inlet_temperature: {value: 130, unit: degC}
+      hot_outlet_temperature: {value: 110, unit: degC}
+      cold_inlet_temperature: {value: 15, unit: degC}
+      cold_outlet_temperature: {value: 85, unit: degC}
+      minimum_correction_factor: 0.8
+    expect:
+      no_warnings: true
+      results:
+        shell_passes_required: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        correction_factor: {value: 0.9438359, unit: "1", rel_tol: 1.0e-6}
+        corrected_temperature_difference: {value: 63.15697, unit: delta_degC, rel_tol: 1.0e-6}
+        temperature_cross: {value: -25, unit: delta_degC, rel_tol: 1.0e-6}
+        correction_factor_one_shell: {value: 0.9438359, unit: "1", rel_tol: 1.0e-6}
+        temperature_effectiveness: {value: 0.6086957, unit: "1", rel_tol: 1.0e-6}
+        capacity_rate_ratio: {value: 0.2857143, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9005-V2
+    title: Temperature cross needing two shells
+    kind: cross_check
+    source: >-
+      150 to 80 degC against 30 to 100 degC: cross of 20 K. One shell gives F = 0.374396, two shells 0.912180
+      (ht F_LMTD_Fakheri with shells=1 and 2, run on 2026-12-17), so N = 2 for F >= 0.8. LMTD = 50 K.
+    inputs:
+      hot_inlet_temperature: {value: 150, unit: degC}
+      hot_outlet_temperature: {value: 80, unit: degC}
+      cold_inlet_temperature: {value: 30, unit: degC}
+      cold_outlet_temperature: {value: 100, unit: degC}
+      minimum_correction_factor: 0.8
+    expect:
+      warnings: [temperature_cross]
+      results:
+        shell_passes_required: {value: 2, unit: "1", rel_tol: 1.0e-5}
+        correction_factor: {value: 0.9121805, unit: "1", rel_tol: 1.0e-5}
+        corrected_temperature_difference: {value: 45.60902, unit: delta_degC, rel_tol: 1.0e-5}
+        temperature_cross: {value: 20, unit: delta_degC, rel_tol: 1.0e-5}
+        correction_factor_one_shell: {value: 0.3743965, unit: "1", rel_tol: 1.0e-5}
+        temperature_effectiveness: {value: 0.5833333, unit: "1", rel_tol: 1.0e-5}
+        capacity_rate_ratio: {value: 1, unit: "1", rel_tol: 1.0e-5}
+  - id: V-9005-V3
+    title: Duty that one shell cannot do at all
+    kind: cross_check
+    source: >-
+      150 to 75 degC against 30 to 105 degC: P = 0.625, R = 1, beyond the limit 0.585786 of one shell, so no
+      one-shell factor is returned. Two shells give F = 0.871003 (ht F_LMTD_Fakheri, shells=2, run on
+      2026-12-17), above 0.75. LMTD = 45 K.
+    inputs:
+      hot_inlet_temperature: {value: 150, unit: degC}
+      hot_outlet_temperature: {value: 75, unit: degC}
+      cold_inlet_temperature: {value: 30, unit: degC}
+      cold_outlet_temperature: {value: 105, unit: degC}
+      minimum_correction_factor: 0.75
+    expect:
+      warnings: [temperature_cross]
+      results:
+        shell_passes_required: {value: 2, unit: "1", rel_tol: 1.0e-5}
+        correction_factor: {value: 0.8710035, unit: "1", rel_tol: 1.0e-5}
+        corrected_temperature_difference: {value: 39.19516, unit: delta_degC, rel_tol: 1.0e-5}
+        temperature_cross: {value: 30, unit: delta_degC, rel_tol: 1.0e-5}
+        temperature_effectiveness: {value: 0.625, unit: "1", rel_tol: 1.0e-5}
+        capacity_rate_ratio: {value: 1, unit: "1", rel_tol: 1.0e-5}
+  - id: V-9005-B1
+    title: A stricter minimum adds a shell
+    kind: boundary
+    source: >-
+      Same duty as V2 but F >= 0.95: two shells give 0.912180, short of it, and three give 0.962585 (ht
+      F_LMTD_Fakheri, shells=3, run on 2026-12-17), so N = 3. A minimum above 0.9 is outside the usual range
+      and is flagged.
+    inputs:
+      hot_inlet_temperature: {value: 150, unit: degC}
+      hot_outlet_temperature: {value: 80, unit: degC}
+      cold_inlet_temperature: {value: 30, unit: degC}
+      cold_outlet_temperature: {value: 100, unit: degC}
+      minimum_correction_factor: 0.95
+    expect:
+      warnings: [outside_recommended_range, temperature_cross]
+      results:
+        shell_passes_required: {value: 3, unit: "1", rel_tol: 1.0e-5}
+        correction_factor: {value: 0.962585, unit: "1", rel_tol: 1.0e-5}
+        corrected_temperature_difference: {value: 48.12925, unit: delta_degC, rel_tol: 1.0e-5}
+        temperature_cross: {value: 20, unit: delta_degC, rel_tol: 1.0e-5}
+        correction_factor_one_shell: {value: 0.3743965, unit: "1", rel_tol: 1.0e-5}
+        temperature_effectiveness: {value: 0.5833333, unit: "1", rel_tol: 1.0e-5}
+        capacity_rate_ratio: {value: 1, unit: "1", rel_tol: 1.0e-5}
+  - id: V-9005-R1
+    title: Outlet temperatures too close for multi-pass shells
+    kind: reject
+    source: >-
+      150 to 31 degC against 30 to 149 degC: P = 0.991667 at R = 1 would need far more than 20 shells in
+      series for F = 0.8.
+    inputs:
+      hot_inlet_temperature: {value: 150, unit: degC}
+      hot_outlet_temperature: {value: 31, unit: degC}
+      cold_inlet_temperature: {value: 30, unit: degC}
+      cold_outlet_temperature: {value: 149, unit: degC}
+      minimum_correction_factor: 0.8
+    expect_error: out_of_scope
