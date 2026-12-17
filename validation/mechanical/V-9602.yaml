@@ -1,0 +1,131 @@
+calculation: mechanical/V-9602
+cases:
+  - id: V-9602-V1
+    title: Heating with condensing steam
+    kind: hand_calculation
+    source: >-
+      5000 kg of water from 20 to 80 degC, steam at 120 degC, UA = 5000 W/K: time constant 5000 x 4180/5000 =
+      4180 s; t = 4180 x ln(100/40) = 4180 x 0.9162907 = 3830.095 s = 1.063915 h. Heat 5000 x 4180 x 60 J =
+      348.3333 kWh; rate 5000 x 100 = 500 kW at the start and 5000 x 40 = 200 kW at the end.
+    inputs:
+      batch_mass: {value: 5000, unit: kg}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      overall_coefficient: {value: 500, unit: W/(m**2*K)}
+      area: {value: 10, unit: m**2}
+      initial_temperature: {value: 20, unit: degC}
+      final_temperature: {value: 80, unit: degC}
+      medium_temperature: {value: 120, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        time: {value: 1.063915, unit: h, rel_tol: 1.0e-6}
+        heat_transferred: {value: 348.3333, unit: kW*h, rel_tol: 1.0e-6}
+        initial_heat_rate: {value: 500, unit: kW, rel_tol: 1.0e-6}
+        final_heat_rate: {value: 200, unit: kW, rel_tol: 1.0e-6}
+        time_constant: {value: 1.161111, unit: h, rel_tol: 1.0e-6}
+        medium_effectiveness: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9602-V2
+    title: Heating with hot water through a coil
+    kind: hand_calculation
+    source: >-
+      Same batch, medium entering at 120 degC with C_m = 10000 W/K: K = exp(0.5) = 1.648721, effectiveness 1 -
+      1/K = 0.3934693; t = 20.9e6 x 1.648721/(10000 x 0.648721) x 0.9162907 = 4867.08 s = 1.351967 h. Initial
+      rate 10000 x 0.3934693 x 100 = 393.4693 kW, medium leaves at 120 - 39.34693 = 80.65307 degC.
+    inputs:
+      batch_mass: {value: 5000, unit: kg}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      overall_coefficient: {value: 500, unit: W/(m**2*K)}
+      area: {value: 10, unit: m**2}
+      initial_temperature: {value: 20, unit: degC}
+      final_temperature: {value: 80, unit: degC}
+      medium_temperature: {value: 120, unit: degC}
+      medium_capacity_rate: {value: 10000, unit: W/K}
+    expect:
+      no_warnings: true
+      results:
+        time: {value: 1.351967, unit: h, rel_tol: 1.0e-6}
+        heat_transferred: {value: 348.3333, unit: kW*h, rel_tol: 1.0e-6}
+        initial_heat_rate: {value: 393.4693, unit: kW, rel_tol: 1.0e-6}
+        final_heat_rate: {value: 157.3877, unit: kW, rel_tol: 1.0e-6}
+        medium_outlet_initial: {value: 80.65307, unit: degC, rel_tol: 1.0e-6}
+        medium_outlet_final: {value: 104.2612, unit: degC, rel_tol: 1.0e-6}
+        time_constant: {value: 1.475479, unit: h, rel_tol: 1.0e-6}
+        medium_effectiveness: {value: 0.3934693, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9602-V3
+    title: Cooling with cooling water
+    kind: hand_calculation
+    source: >-
+      From 90 to 40 degC with water entering at 25 degC, C_m = 8000 W/K: effectiveness 1 - exp(-0.625) =
+      0.4647386; time constant 20.9e6/(8000 x 0.4647386) = 5621.44 s; t = 5621.44 x ln(65/15) = 5621.44 x
+      1.466337 = 8242.93 s = 2.289702 h. Heat removed 5000 x 4180 x 50 J = 290.2778 kWh.
+    inputs:
+      batch_mass: {value: 5000, unit: kg}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      overall_coefficient: {value: 500, unit: W/(m**2*K)}
+      area: {value: 10, unit: m**2}
+      initial_temperature: {value: 90, unit: degC}
+      final_temperature: {value: 40, unit: degC}
+      medium_temperature: {value: 25, unit: degC}
+      medium_capacity_rate: {value: 8000, unit: W/K}
+    expect:
+      no_warnings: true
+      results:
+        time: {value: 2.289702, unit: h, rel_tol: 1.0e-6}
+        heat_transferred: {value: 290.2778, unit: kW*h, rel_tol: 1.0e-6}
+        initial_heat_rate: {value: 241.6641, unit: kW, rel_tol: 1.0e-6}
+        final_heat_rate: {value: 55.76863, unit: kW, rel_tol: 1.0e-6}
+        medium_outlet_initial: {value: 55.20801, unit: degC, rel_tol: 1.0e-6}
+        medium_outlet_final: {value: 31.97108, unit: degC, rel_tol: 1.0e-6}
+        time_constant: {value: 1.561511, unit: h, rel_tol: 1.0e-6}
+        medium_effectiveness: {value: 0.4647386, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9602-B1
+    title: Final temperature close to the medium
+    kind: boundary
+    source: >-
+      Heating to 118 degC with steam at 120 degC: t = 4180 x ln(100/2) = 4180 x 3.912023 = 16352.26 s =
+      4.542293 h; the last 2 % of the temperature difference take long, and a warning says so.
+    inputs:
+      batch_mass: {value: 5000, unit: kg}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      overall_coefficient: {value: 500, unit: W/(m**2*K)}
+      area: {value: 10, unit: m**2}
+      initial_temperature: {value: 20, unit: degC}
+      final_temperature: {value: 118, unit: degC}
+      medium_temperature: {value: 120, unit: degC}
+    expect:
+      warnings: [close_approach]
+      results:
+        time: {value: 4.542293, unit: h, rel_tol: 1.0e-6}
+        heat_transferred: {value: 568.9444, unit: kW*h, rel_tol: 1.0e-6}
+        initial_heat_rate: {value: 500, unit: kW, rel_tol: 1.0e-6}
+        final_heat_rate: {value: 10, unit: kW, rel_tol: 1.0e-6}
+        time_constant: {value: 1.161111, unit: h, rel_tol: 1.0e-6}
+        medium_effectiveness: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9602-R1
+    title: Target above the medium temperature
+    kind: reject
+    source: >-
+      A medium at 120 degC cannot heat the batch to 130 degC.
+    inputs:
+      batch_mass: {value: 5000, unit: kg}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      overall_coefficient: {value: 500, unit: W/(m**2*K)}
+      area: {value: 10, unit: m**2}
+      initial_temperature: {value: 20, unit: degC}
+      final_temperature: {value: 130, unit: degC}
+      medium_temperature: {value: 120, unit: degC}
+    expect_error: out_of_scope
+  - id: V-9602-R2
+    title: No temperature change asked for
+    kind: reject
+    source: >-
+      Initial and final temperature are equal.
+    inputs:
+      batch_mass: {value: 5000, unit: kg}
+      specific_heat: {value: 4180, unit: J/(kg*K)}
+      overall_coefficient: {value: 500, unit: W/(m**2*K)}
+      area: {value: 10, unit: m**2}
+      initial_temperature: {value: 20, unit: degC}
+      final_temperature: {value: 20, unit: degC}
+      medium_temperature: {value: 120, unit: degC}
+    expect_error: out_of_scope

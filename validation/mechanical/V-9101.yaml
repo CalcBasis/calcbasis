@@ -1,0 +1,139 @@
+calculation: mechanical/V-9101
+cases:
+  - id: V-9101-V1
+    title: Water in 200 tubes, two passes
+    kind: hand_calculation
+    source: >-
+      Bore 19.05 - 2 x 2.11 = 14.83 mm, area per tube pi/4 x 14.83^2 = 172.7318 mm2, 100 tubes per pass give
+      17273.18 mm2. G = 30/0.01727318 = 1736.797 kg/(m2 s), v = 1736.797/995 = 1.745525 m/s, Re = 1736.797 x
+      0.01483/0.0008 = 32195.9. One pass would give 0.8728 m/s, below the target of 1.5 m/s, so two passes are
+      needed.
+    inputs:
+      mass_flow: {value: 30, unit: kg/s}
+      density: {value: 995, unit: kg/m**3}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      tube_count: 200
+      tube_passes: 2
+      dynamic_viscosity: {value: 0.8, unit: mPa*s}
+      target_velocity: {value: 1.5, unit: m/s}
+    expect:
+      no_warnings: true
+      results:
+        velocity: {value: 1.745525, unit: m/s, rel_tol: 1.0e-6}
+        mass_velocity: {value: 1736.797, unit: kg/(m**2*s), rel_tol: 1.0e-6}
+        reynolds_number: {value: 32195.88, unit: "1", rel_tol: 1.0e-6}
+        passes_for_target: {value: 2, unit: "1", rel_tol: 1.0e-6}
+        flow_area_per_pass: {value: 17273.18, unit: mm**2, rel_tol: 1.0e-6}
+        tubes_per_pass: {value: 100, unit: "1", rel_tol: 1.0e-6}
+        inside_diameter: {value: 14.83, unit: mm, rel_tol: 1.0e-6}
+  - id: V-9101-V2
+    title: Same bundle in one pass
+    kind: hand_calculation
+    source: >-
+      All 200 tubes in parallel: 34546.35 mm2, G = 868.3985 kg/(m2 s), v = 0.8727623 m/s, half the two-pass
+      value and below the 0.9 m/s at which a warning is given for liquids.
+    inputs:
+      mass_flow: {value: 30, unit: kg/s}
+      density: {value: 995, unit: kg/m**3}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      tube_count: 200
+      tube_passes: 1
+    expect:
+      warnings: [low_velocity]
+      results:
+        velocity: {value: 0.8727623, unit: m/s, rel_tol: 1.0e-6}
+        mass_velocity: {value: 868.3985, unit: kg/(m**2*s), rel_tol: 1.0e-6}
+        flow_area_per_pass: {value: 34546.35, unit: mm**2, rel_tol: 1.0e-6}
+        tubes_per_pass: {value: 200, unit: "1", rel_tol: 1.0e-6}
+        inside_diameter: {value: 14.83, unit: mm, rel_tol: 1.0e-6}
+  - id: V-9101-V3
+    title: Viscous oil, laminar
+    kind: hand_calculation
+    source: >-
+      2 kg/s of oil (850 kg/m3, 15 mPa s) in 60 tubes 25.4 x 2.77 mm, two passes: bore 19.86 mm, 30 tubes give
+      9293.293 mm2, G = 215.209 kg/(m2 s), v = 0.253187 m/s, Re = 215.209 x 0.01986/0.015 = 284.94.
+    inputs:
+      mass_flow: {value: 2, unit: kg/s}
+      density: {value: 850, unit: kg/m**3}
+      tube_outside_diameter: {value: 25.4, unit: mm}
+      tube_wall_thickness: {value: 2.77, unit: mm}
+      tube_count: 60
+      tube_passes: 2
+      dynamic_viscosity: {value: 15, unit: mPa*s}
+    expect:
+      warnings: [low_velocity, not_fully_turbulent]
+      results:
+        velocity: {value: 0.253187, unit: m/s, rel_tol: 1.0e-6}
+        mass_velocity: {value: 215.209, unit: kg/(m**2*s), rel_tol: 1.0e-6}
+        reynolds_number: {value: 284.9367, unit: "1", rel_tol: 1.0e-6}
+        flow_area_per_pass: {value: 9293.293, unit: mm**2, rel_tol: 1.0e-6}
+        tubes_per_pass: {value: 30, unit: "1", rel_tol: 1.0e-6}
+        inside_diameter: {value: 19.86, unit: mm, rel_tol: 1.0e-6}
+  - id: V-9101-B1
+    title: Eight passes, high velocity
+    kind: boundary
+    source: >-
+      25 tubes per pass: four times the two-pass velocity, 6.982 m/s, above the 3 m/s warning level.
+    inputs:
+      mass_flow: {value: 30, unit: kg/s}
+      density: {value: 995, unit: kg/m**3}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      tube_count: 200
+      tube_passes: 8
+    expect:
+      warnings: [high_velocity]
+      results:
+        velocity: {value: 6.982099, unit: m/s, rel_tol: 1.0e-6}
+        mass_velocity: {value: 6947.188, unit: kg/(m**2*s), rel_tol: 1.0e-6}
+        flow_area_per_pass: {value: 4318.294, unit: mm**2, rel_tol: 1.0e-6}
+        tubes_per_pass: {value: 25, unit: "1", rel_tol: 1.0e-6}
+        inside_diameter: {value: 14.83, unit: mm, rel_tol: 1.0e-6}
+  - id: V-9101-B2
+    title: Tube count not divisible by the passes
+    kind: boundary
+    source: >-
+      201 tubes in two passes: the mean of 100.5 tubes per pass is used and a warning is given.
+    inputs:
+      mass_flow: {value: 30, unit: kg/s}
+      density: {value: 995, unit: kg/m**3}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      tube_count: 201
+      tube_passes: 2
+    expect:
+      warnings: [uneven_passes]
+      results:
+        velocity: {value: 1.73684, unit: m/s, rel_tol: 1.0e-6}
+        mass_velocity: {value: 1728.156, unit: kg/(m**2*s), rel_tol: 1.0e-6}
+        flow_area_per_pass: {value: 17359.54, unit: mm**2, rel_tol: 1.0e-6}
+        tubes_per_pass: {value: 100.5, unit: "1", rel_tol: 1.0e-6}
+        inside_diameter: {value: 14.83, unit: mm, rel_tol: 1.0e-6}
+  - id: V-9101-R1
+    title: More passes than tubes
+    kind: reject
+    source: >-
+      Four passes cannot be made from three tubes.
+    inputs:
+      mass_flow: {value: 30, unit: kg/s}
+      density: {value: 995, unit: kg/m**3}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      tube_count: 3
+      tube_passes: 4
+    expect_error: invalid_value
+  - id: V-9101-R2
+    title: Wall thickness leaves no bore
+    kind: reject
+    source: >-
+      Twice 9.6 mm is more than the outside diameter of 19.05 mm.
+    inputs:
+      mass_flow: {value: 30, unit: kg/s}
+      density: {value: 995, unit: kg/m**3}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 9.6, unit: mm}
+      tube_count: 200
+      tube_passes: 2
+    expect_error: invalid_value

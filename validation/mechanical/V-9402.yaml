@@ -1,0 +1,107 @@
+calculation: mechanical/V-9402
+cases:
+  - id: V-9402-V1
+    title: Straight aluminium fin with the surface efficiency
+    kind: hand_calculation
+    source: >-
+      h = 50, k = 200, t = 2 mm, L = 30 mm: m = sqrt(2 x 50/(200 x 0.002)) = 15.81139 1/m, L_c = 0.031 m, X =
+      0.490153, tanh X = 0.4543379, efficiency 0.9269307. With 90 % of the area on the fins: 1 - 0.9 x (1 -
+      0.9269307) = 0.9342376.
+    inputs:
+      fin_type: straight
+      heat_transfer_coefficient: {value: 50, unit: W/(m**2*K)}
+      fin_conductivity: {value: 200, unit: W/(m*K)}
+      fin_thickness: {value: 2, unit: mm}
+      fin_height: {value: 30, unit: mm}
+      fin_area_fraction: 0.9
+    expect:
+      no_warnings: true
+      results:
+        fin_efficiency: {value: 0.9269307, unit: "1", rel_tol: 1.0e-6}
+        surface_efficiency: {value: 0.9342376, unit: "1", rel_tol: 1.0e-6}
+        fin_parameter: {value: 15.81139, unit: 1/m, rel_tol: 1.0e-6}
+        fin_number: {value: 0.490153, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9402-V2
+    title: Annular fin on a tube, Schmidt by hand
+    kind: hand_calculation
+    source: >-
+      Aluminium fin 0.4 mm thick, 57 mm over the tips on a 25.4 mm tube, h = 50: m = sqrt(100/(200 x 0.0004))
+      = 35.35534 1/m; r_oc/r_i = 28.7/12.7 = 2.259843; phi = 1.259843 x (1 + 0.35 x ln 2.259843) = 1.619343; X
+      = 35.35534 x 0.0127 x 1.619343 = 0.7271056; efficiency tanh(X)/X = 0.6212914/0.7271056 = 0.854472. The
+      exact Bessel solution of the ht library (fin_efficiency_Kern_Kraus, run on 2026-12-17) gives 0.866900,
+      1.4 % higher.
+    inputs:
+      fin_type: annular
+      heat_transfer_coefficient: {value: 50, unit: W/(m**2*K)}
+      fin_conductivity: {value: 200, unit: W/(m*K)}
+      fin_thickness: {value: 0.4, unit: mm}
+      tube_outside_diameter: {value: 25.4, unit: mm}
+      fin_outside_diameter: {value: 57, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        fin_efficiency: {value: 0.854472, unit: "1", rel_tol: 1.0e-6}
+        fin_parameter: {value: 35.35534, unit: 1/m, rel_tol: 1.0e-6}
+        fin_number: {value: 0.7271056, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9402-B1
+    title: Long stainless pin, low efficiency
+    kind: boundary
+    source: >-
+      h = 100, k = 15, d = 5 mm, L = 40 mm: m = sqrt(400/(15 x 0.005)) = 73.02967 1/m, L_c = 0.04125 m, X =
+      3.012474, tanh X = 0.9951763, efficiency 0.3303518, below 0.6.
+    inputs:
+      fin_type: pin
+      heat_transfer_coefficient: {value: 100, unit: W/(m**2*K)}
+      fin_conductivity: {value: 15, unit: W/(m*K)}
+      pin_diameter: {value: 5, unit: mm}
+      fin_height: {value: 40, unit: mm}
+    expect:
+      warnings: [low_fin_efficiency]
+      results:
+        fin_efficiency: {value: 0.3303518, unit: "1", rel_tol: 1.0e-6}
+        fin_parameter: {value: 73.02967, unit: 1/m, rel_tol: 1.0e-6}
+        fin_number: {value: 3.012474, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9402-B2
+    title: Tall steel annular fin outside the checked range
+    kind: boundary
+    source: >-
+      Steel fin 0.5 mm thick, 70 mm over the tips on a 20 mm tube, h = 60: radius ratio 3.525, above 3, and an
+      efficiency of 0.3727 below 0.5. The exact solution of the ht library gives 0.3609, so the approximation
+      is 3.3 % high here; a warning says so.
+    inputs:
+      fin_type: annular
+      heat_transfer_coefficient: {value: 60, unit: W/(m**2*K)}
+      fin_conductivity: {value: 45, unit: W/(m*K)}
+      fin_thickness: {value: 0.5, unit: mm}
+      tube_outside_diameter: {value: 20, unit: mm}
+      fin_outside_diameter: {value: 70, unit: mm}
+    expect:
+      warnings: [approximation_range, low_fin_efficiency]
+      results:
+        fin_efficiency: {value: 0.3726607, unit: "1", rel_tol: 1.0e-6}
+        fin_parameter: {value: 73.02967, unit: 1/m, rel_tol: 1.0e-6}
+        fin_number: {value: 2.657126, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9402-R1
+    title: Fin diameter below the tube diameter
+    kind: reject
+    source: >-
+      The two diameters are exchanged.
+    inputs:
+      fin_type: annular
+      heat_transfer_coefficient: {value: 50, unit: W/(m**2*K)}
+      fin_conductivity: {value: 200, unit: W/(m*K)}
+      fin_thickness: {value: 0.4, unit: mm}
+      tube_outside_diameter: {value: 57, unit: mm}
+      fin_outside_diameter: {value: 25.4, unit: mm}
+    expect_error: invalid_value
+  - id: V-9402-R2
+    title: Pin without its diameter
+    kind: reject
+    source: >-
+      A pin fin needs pin_diameter.
+    inputs:
+      fin_type: pin
+      heat_transfer_coefficient: {value: 50, unit: W/(m**2*K)}
+      fin_conductivity: {value: 200, unit: W/(m*K)}
+      fin_height: {value: 40, unit: mm}
+    expect_error: missing_input

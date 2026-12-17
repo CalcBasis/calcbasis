@@ -25,13 +25,20 @@ VESSEL_GROUPS = {
         "description": "Thickness of welded and bolted flat heads and covers by the pressure vessel codes, and "
         "the plate theory for circular plates under pressure or a central force.",
     },
+    "vessel-stress": {
+        "name": "Stress analysis of vessels",
+        "name_zh": "容器应力分析",
+        "description": "Equivalent stress by von Mises and Tresca and the principal stresses at a point, as used "
+        "by the design-by-analysis rules of the pressure vessel codes.",
+    },
     "exchanger-thermal": {
         "name": "Heat exchanger thermal basics",
         "name_zh": "换热器传热基础",
         "description": "The heat balance of the two streams, the log mean temperature difference and its "
         "correction factor for multi-pass exchangers, the effectiveness-NTU method, the overall heat transfer "
         "coefficient from films, fouling and tube wall, the tube wall temperature, the fouling allowance as excess "
-        "area and a first estimate of area and number of tubes.",
+        "area, a first estimate of area and number of tubes, the velocity in the tubes, film condensation, fin "
+        "efficiency and the time to heat or cool a batch.",
     },
 }
 
@@ -53,6 +60,17 @@ VESSEL_SYMBOLS = {
     "f_a/f_t": r"f_a/f_t",
     "ΔT_x": r"\Delta T_x",
     "L/d_o": r"L/d_o",
+    "A_f/A": r"A_f/A",
+    "h'_fg": r"h'_{fg}",
+    "N_p,t": r"N_{p,t}",
+    "T_m,out1": r"T_{m,out1}",
+    "T_m,out2": r"T_{m,out2}",
+    "Re_f": r"Re_f",
+    "τ_max": r"\tau_{max}",
+    "τ_xy": r"\tau_{xy}",
+    "τ_yz": r"\tau_{yz}",
+    "τ_zx": r"\tau_{zx}",
+    "ε_m": r"\varepsilon_m",
 }
 
 _PMAX = r"t = t_n - c"
@@ -418,6 +436,22 @@ VESSELS = {
             r"\sigma_T \le 0.9\,\varphi\,R_{eL}\ \text{(liquid)},\quad \sigma_T \le 0.8\,\varphi\,R_{eL}\ \text{(gas)}",
         ],
     },
+    "mechanical/V-7103": {
+        "group": "vessel-stress",
+        "slug": "v-7103-equivalent-stress-von-mises",
+        "guidance": (
+            "Use this to turn the stress components at a point into one value to compare with an allowable "
+            "or yield stress: von Mises for the European and current ASME design-by-analysis rules, Tresca "
+            "(stress intensity) for the older ASME rules and GB/T 4732. For a shell under pressure enter the "
+            "hoop, axial and radial stresses; leave the shear stresses out when the axes are principal axes."
+        ),
+        "formulas_latex": [
+            r"\sigma_e = \sqrt{\sigma_x^2 + \sigma_y^2 + \sigma_z^2 - \sigma_x\sigma_y - \sigma_y\sigma_z "
+            r"- \sigma_z\sigma_x + 3\,(\tau_{xy}^2 + \tau_{yz}^2 + \tau_{zx}^2)}",
+            r"\sigma_1 \ge \sigma_2 \ge \sigma_3:\ \text{eigenvalues of the stress tensor}",
+            r"S = \sigma_1 - \sigma_3,\qquad \tau_{max} = \frac{S}{2}",
+        ],
+    },
     "mechanical/V-9001": {
         "group": "exchanger-thermal",
         "slug": "v-9001-stream-heat-duty",
@@ -607,6 +641,73 @@ VESSELS = {
             r"A = \frac{Q}{U\,\Delta T_m}",
             r"N_t = \frac{A}{\pi\,d_o\,L}\quad\text{or}\quad L = \frac{A}{N_t\,\pi\,d_o}",
             r"A_{inst} = N_t\,\pi\,d_o\,L",
+        ],
+    },
+    "mechanical/V-9101": {
+        "group": "exchanger-thermal",
+        "slug": "v-9101-tube-side-velocity-passes",
+        "guidance": (
+            "Use this to check the velocity in the tubes of a shell-and-tube exchanger for a chosen number "
+            "of tubes and tube passes, or to find how many passes bring the velocity up to a target. Liquids "
+            "in steel tubes usually run at about 1 to 2.5 m/s; the Reynolds number tells whether the flow "
+            "is turbulent, which the usual film coefficient correlations need."
+        ),
+        "formulas_latex": [
+            r"a_p = \frac{N_t}{N_p}\,\frac{\pi\,d_i^2}{4},\qquad d_i = d_o - 2s",
+            r"G = \frac{\dot m}{a_p},\qquad v = \frac{G}{\rho}",
+            r"Re = \frac{G\,d_i}{\mu}",
+        ],
+    },
+    "mechanical/V-9301": {
+        "group": "exchanger-thermal",
+        "slug": "v-9301-film-condensation-nusselt",
+        "guidance": (
+            "Use this for the condensing film coefficient of a pure vapour on a vertical wall or tube, or on "
+            "the outside of horizontal tubes in a bundle, for a first design of a condenser. It is the "
+            "laminar film theory; it does not cover vapour with non-condensable gas, high vapour velocity "
+            "or condensation inside horizontal tubes."
+        ),
+        "formulas_latex": [
+            r"h = 0.943\left[\frac{\rho_l(\rho_l-\rho_v)\,g\,h_{fg}\,k_l^3}{\mu_l\,(T_{sat}-T_w)\,L}\right]^{1/4}"
+            r"\quad\text{(vertical)}",
+            r"h_1 = 0.729\left[\frac{\rho_l(\rho_l-\rho_v)\,g\,h_{fg}\,k_l^3}{\mu_l\,(T_{sat}-T_w)\,d_o}\right]^{1/4},"
+            r"\quad h = h_1\,N^{-1/6}\quad\text{(horizontal tubes)}",
+            r"h'_{fg} = h_{fg} + 0.68\,c_p\,(T_{sat}-T_w)",
+            r"\Gamma = \frac{q\,L}{h_{fg}},\qquad Re_f = \frac{4\,\Gamma}{\mu_l}\quad\text{(vertical)}",
+        ],
+    },
+    "mechanical/V-9402": {
+        "group": "exchanger-thermal",
+        "slug": "v-9402-fin-efficiency",
+        "guidance": (
+            "Use this for finned tubes, air coolers and other extended surfaces: the fin efficiency of a "
+            "straight fin, a pin or an annular fin on a tube, and with the share of fin area the efficiency "
+            "of the whole finned surface that goes into the overall coefficient. The annular fin uses "
+            "Schmidt's approximation, good to a few percent."
+        ),
+        "formulas_latex": [
+            r"\eta_f = \frac{\tanh X}{X}",
+            r"X = m\left(L + \frac{t}{2}\right),\quad m = \sqrt{\frac{2h}{k\,t}}\quad\text{(straight fin)}",
+            r"X = m\left(L + \frac{d}{4}\right),\quad m = \sqrt{\frac{4h}{k\,d}}\quad\text{(pin fin)}",
+            r"X = m\,r_i\,\varphi,\quad \varphi = \left(\frac{r_{oc}}{r_i}-1\right)"
+            r"\left[1 + 0.35\ln\frac{r_{oc}}{r_i}\right]\quad\text{(annular fin)}",
+            r"\eta_o = 1 - \frac{A_f}{A}\,(1-\eta_f)",
+        ],
+    },
+    "mechanical/V-9602": {
+        "group": "exchanger-thermal",
+        "slug": "v-9602-batch-heating-cooling-time",
+        "guidance": (
+            "Use this for the time to heat or cool the contents of a stirred vessel through a jacket or "
+            "coil: with condensing steam or another medium at constant temperature, or with a medium that "
+            "flows through and changes temperature (give its heat capacity rate). It also gives the heat "
+            "rate at the start and the end, which sets the peak demand on the utility."
+        ),
+        "formulas_latex": [
+            r"t = \frac{M\,c_p}{U\,A}\,\ln\frac{T_m - T_1}{T_m - T_2}\quad\text{(isothermal medium)}",
+            r"t = \frac{M\,c_p\,K}{C_m\,(K-1)}\,\ln\frac{T_m - T_1}{T_m - T_2},\quad "
+            r"K = e^{U A/C_m}\quad\text{(medium with flow)}",
+            r"Q = M\,c_p\,|T_2 - T_1|",
         ],
     },
 }

@@ -109,6 +109,7 @@ def test_schema_2_fields_for_the_website():
         "vessel-shells",
         "vessel-flat-covers",
         "exchanger-thermal",
+        "vessel-stress",
     }
     entries = {e["id"]: e for e in built["calculations"]}
     slugs = [e["slug"] for e in entries.values()]
@@ -529,6 +530,11 @@ def test_published_slugs_never_change():
         "mechanical/V-9011": "v-9011-fouling-allowance-excess-area",
         "mechanical/V-9012": "v-9012-tube-wall-temperature",
         "mechanical/V-9013": "v-9013-preliminary-exchanger-sizing",
+        "mechanical/V-7103": "v-7103-equivalent-stress-von-mises",
+        "mechanical/V-9101": "v-9101-tube-side-velocity-passes",
+        "mechanical/V-9301": "v-9301-film-condensation-nusselt",
+        "mechanical/V-9402": "v-9402-fin-efficiency",
+        "mechanical/V-9602": "v-9602-batch-heating-cooling-time",
     }
     slugs = {e["id"]: e["slug"] for e in _catalog()["calculations"]}
     for calc_id, slug in frozen.items():

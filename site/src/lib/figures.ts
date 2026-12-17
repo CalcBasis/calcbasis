@@ -937,6 +937,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { D: 'd_o', t: 's' },
     caption: 'The overall coefficient is referred to the outside surface of the tube. The film and fouling on the inside act on the smaller inside surface, so their resistances are multiplied by the ratio of the diameters.',
   },
+  'mechanical/V-9101': {
+    figure: 'pipe-section', title: 'Tube cross section',
+    labels: { D: 'd_o', t: 's' },
+    caption: 'The flow area of one tube is that of its bore, the outside diameter less twice the wall thickness. The tubes of one pass are in parallel; each further pass sends the same flow through fewer tubes.',
+  },
   'mechanical/V-9012': {
     figure: 'pipe-section', title: 'Tube cross section',
     labels: { D: 'd_o', t: 's' },

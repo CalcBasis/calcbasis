@@ -92,14 +92,19 @@
       "name_zh": "平盖与平板",
       "description": "Thickness of welded and bolted flat heads and covers by the pressure vessel codes, and the plate theory for circular plates under pressure or a central force."
     },
+    "vessel-stress": {
+      "name": "Stress analysis of vessels",
+      "name_zh": "容器应力分析",
+      "description": "Equivalent stress by von Mises and Tresca and the principal stresses at a point, as used by the design-by-analysis rules of the pressure vessel codes."
+    },
     "exchanger-thermal": {
       "name": "Heat exchanger thermal basics",
       "name_zh": "换热器传热基础",
-      "description": "The heat balance of the two streams, the log mean temperature difference and its correction factor for multi-pass exchangers, the effectiveness-NTU method, the overall heat transfer coefficient from films, fouling and tube wall, the tube wall temperature, the fouling allowance as excess area and a first estimate of area and number of tubes."
+      "description": "The heat balance of the two streams, the log mean temperature difference and its correction factor for multi-pass exchangers, the effectiveness-NTU method, the overall heat transfer coefficient from films, fouling and tube wall, the tube wall temperature, the fouling allowance as excess area, a first estimate of area and number of tubes, the velocity in the tubes, film condensation, fin efficiency and the time to heat or cool a batch."
     }
   },
   "counts": {
-    "available": 357,
+    "available": 362,
     "hosted": 46,
     "planned": 0
   },
@@ -14489,7 +14494,7 @@
           "description": "Peak shear stress at the neutral axis of a solid round section, 4/3 of the average.",
           "unit": "MPa",
           "symbol": "τ_max",
-          "symbol_latex": "\\tau_{\\max}"
+          "symbol_latex": "\\tau_{max}"
         },
         {
           "name": "bending_moment",
@@ -75843,7 +75848,7 @@
       "group": "vessel-basics",
       "slug": "v-1304-en-hydrostatic-test-pressure",
       "guidance": "Use this for the minimum hydrostatic test pressure of a vessel under the European Pressure Equipment Directive, designed for example to EN 13445. Give the maximum allowable pressure and the nominal design stresses at test and design temperature. The factor 1.43 governs unless the design stress falls by more than about 13 % at the design temperature.",
-      "updated": "2026-12-17T05:19:58+00:00",
+      "updated": "2026-12-17T05:28:49+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -79310,6 +79315,202 @@
       "featured_case": "V-2311-V1"
     },
     {
+      "id": "mechanical/V-7103",
+      "name": "Equivalent stress (von Mises, Tresca) and principal stresses",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Von Mises equivalent stress, Tresca equivalent stress (stress intensity), the three principal stresses and the largest shear stress of a stress state given by its normal and shear components, as used in design by analysis of pressure vessels.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "stress_x",
+          "description": "Normal stress in the x direction (tension positive). For a shell: x hoop, y axial, z radial.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_x",
+          "unit": "MPa",
+          "symbol_latex": "\\sigma_{x}"
+        },
+        {
+          "name": "stress_y",
+          "description": "Normal stress in the y direction (tension positive). For a shell: x hoop, y axial, z radial.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_y",
+          "unit": "MPa",
+          "symbol_latex": "\\sigma_{y}"
+        },
+        {
+          "name": "stress_z",
+          "description": "Normal stress in the z direction (tension positive). For a shell: x hoop, y axial, z radial.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_z",
+          "unit": "MPa",
+          "symbol_latex": "\\sigma_z"
+        },
+        {
+          "name": "shear_xy",
+          "description": "Shear stress in the xy plane (optional; taken as zero when not given).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_xy",
+          "unit": "MPa",
+          "symbol_latex": "\\tau_{xy}"
+        },
+        {
+          "name": "shear_yz",
+          "description": "Shear stress in the yz plane (optional; taken as zero when not given).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_yz",
+          "unit": "MPa",
+          "symbol_latex": "\\tau_{yz}"
+        },
+        {
+          "name": "shear_zx",
+          "description": "Shear stress in the zx plane (optional; taken as zero when not given).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_zx",
+          "unit": "MPa",
+          "symbol_latex": "\\tau_{zx}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "von_mises_stress",
+          "description": "Von Mises equivalent stress.",
+          "unit": "MPa",
+          "symbol": "σ_e",
+          "symbol_latex": "\\sigma_e"
+        },
+        {
+          "name": "tresca_stress",
+          "description": "Tresca equivalent stress (stress intensity), σ_1 − σ_3.",
+          "unit": "MPa",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "principal_stress_1",
+          "description": "Largest principal stress.",
+          "unit": "MPa",
+          "symbol": "σ_1",
+          "symbol_latex": "\\sigma_{1}"
+        },
+        {
+          "name": "principal_stress_2",
+          "description": "Middle principal stress.",
+          "unit": "MPa",
+          "symbol": "σ_2",
+          "symbol_latex": "\\sigma_{2}"
+        },
+        {
+          "name": "principal_stress_3",
+          "description": "Smallest principal stress.",
+          "unit": "MPa",
+          "symbol": "σ_3",
+          "symbol_latex": "\\sigma_{3}"
+        },
+        {
+          "name": "maximum_shear_stress",
+          "description": "Largest shear stress, (σ_1 − σ_3)/2.",
+          "unit": "MPa",
+          "symbol": "τ_max",
+          "symbol_latex": "\\tau_{max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "mean_stress",
+          "description": "Mean (hydrostatic) stress.",
+          "unit": "MPa",
+          "symbol": "σ_m",
+          "symbol_latex": "\\sigma_{m}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "σ_e = √[σ_x² + σ_y² + σ_z² − σ_x·σ_y − σ_y·σ_z − σ_z·σ_x + 3·(τ_xy² + τ_yz² + τ_zx²)]",
+          "latex": "\\sigma_e = \\sqrt{\\sigma_x^2 + \\sigma_y^2 + \\sigma_z^2 - \\sigma_x\\sigma_y - \\sigma_y\\sigma_z - \\sigma_z\\sigma_x + 3\\,(\\tau_{xy}^2 + \\tau_{yz}^2 + \\tau_{zx}^2)}"
+        },
+        {
+          "text": "σ_1 ≥ σ_2 ≥ σ_3: eigenvalues of the stress tensor",
+          "latex": "\\sigma_1 \\ge \\sigma_2 \\ge \\sigma_3:\\ \\text{eigenvalues of the stress tensor}"
+        },
+        {
+          "text": "S = σ_1 − σ_3, τ_max = S/2",
+          "latex": "S = \\sigma_1 - \\sigma_3,\\qquad \\tau_{max} = \\frac{S}{2}"
+        }
+      ],
+      "assumptions": [
+        "The six components belong to one point and one load case, in one right-handed set of axes.",
+        "For a thin shell under internal pressure the radial stress is about −P/2 on average (−P at the inside surface, 0 outside)."
+      ],
+      "limitations": [
+        "Which stresses to combine (membrane, bending, peak), over which section they are linearised and the limit each category is compared with are set by the design code and are not covered.",
+        "The von Mises value is never larger than the Tresca value and at most 13.4 % below it."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Principal stresses and equivalent stresses of a three-dimensional stress state (theory of elasticity and plasticity)",
+          "license_status": "public_domain",
+          "note": "The principal stresses are the eigenvalues of the symmetric stress tensor. The von Mises equivalent stress is σ_e = √{½[(σ_1 − σ_2)² + (σ_2 − σ_3)² + (σ_3 − σ_1)²]}, equally √[σ_x² + σ_y² + σ_z² − σ_xσ_y − σ_yσ_z − σ_zσ_x + 3(τ_xy² + τ_yz² + τ_zx²)]; the Tresca equivalent stress (stress intensity) is σ_1 − σ_3, twice the largest shear stress. In every text on strength of materials. ASME VIII-2 Part 5 and EN 13445-3 Annex C use the von Mises form, the older ASME rules and GB/T 4732 (earlier editions) the stress intensity; those documents were not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-2001",
+        "mechanical/V-2004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 3,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-7103.yaml"
+      },
+      "name_zh": "当量应力（von Mises、Tresca）与主应力",
+      "keywords": [
+        "von Mises stress",
+        "equivalent stress",
+        "Tresca",
+        "stress intensity",
+        "principal stresses",
+        "maximum shear stress",
+        "design by analysis",
+        "当量应力",
+        "等效应力",
+        "应力强度",
+        "主应力",
+        "第三强度理论",
+        "第四强度理论",
+        "最大剪应力"
+      ],
+      "group": "vessel-stress",
+      "slug": "v-7103-equivalent-stress-von-mises",
+      "guidance": "Use this to turn the stress components at a point into one value to compare with an allowable or yield stress: von Mises for the European and current ASME design-by-analysis rules, Tresca (stress intensity) for the older ASME rules and GB/T 4732. For a shell under pressure enter the hoop, axial and radial stresses; leave the shear stresses out when the axes are principal axes.",
+      "updated": "2026-12-17T05:40:58+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-7103-V1"
+    },
+    {
       "id": "mechanical/V-9001",
       "name": "Heat duty of a stream (sensible and latent heat, outlet temperature)",
       "version": "1.0.0",
@@ -80190,7 +80391,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9004-crossflow-correction-factor",
       "guidance": "Use this for the mean temperature difference of a single-pass crossflow exchanger: an air cooler or finned coil with one tube row or pass, or a plate-fin core. Choose whether each fluid is mixed: a fluid inside separate tubes or fin channels is unmixed; a fluid flowing freely across bare tubes is mixed.",
-      "updated": "2026-12-17T05:19:58+00:00",
+      "updated": "2026-12-17T05:28:49+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -80420,7 +80621,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9005-temperature-cross-shells",
       "guidance": "Use this at the start of a shell-and-tube design to see whether the outlet temperatures cross and how many shells in series the duty needs. Give the four terminal temperatures and the lowest correction factor you accept, usually 0.75 to 0.8.",
-      "updated": "2026-12-17T05:19:58+00:00",
+      "updated": "2026-12-17T05:28:49+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -81506,7 +81707,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9012-tube-wall-temperature",
       "guidance": "Use this for the metal temperature of a tube for the mechanical design, or for the surface temperature a fluid sees, to judge boiling, freezing, coking or the viscosity at the wall. Give the bulk temperatures of both fluids at the section of interest. The wall lies closer to the fluid with the higher film coefficient.",
-      "updated": "2026-12-17T05:19:58+00:00",
+      "updated": "2026-12-17T05:28:49+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -81745,7 +81946,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9013-preliminary-exchanger-sizing",
       "guidance": "Use this for a first estimate of the size of a tubular exchanger: the area from the duty, an assumed overall coefficient and the mean temperature difference, then the number of tubes of a chosen length. Repeat it once the film coefficients, and with them the real overall coefficient, are known.",
-      "updated": "2026-12-17T05:19:58+00:00",
+      "updated": "2026-12-17T05:28:49+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -81762,6 +81963,1092 @@
         }
       ],
       "featured_case": "V-9013-V1"
+    },
+    {
+      "id": "mechanical/V-9101",
+      "name": "Tube-side velocity and number of tube passes",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Velocity, mass velocity and Reynolds number in the tubes of a shell-and-tube exchanger from the flow, the tube size, the number of tubes and the number of tube passes; and the number of passes that brings the velocity closest to a target.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass_flow",
+          "description": "Mass flow on the tube side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ṁ",
+          "unit": "kg/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/s"
+          },
+          "symbol_latex": "\\dot{m}"
+        },
+        {
+          "name": "density",
+          "description": "Density of the tube-side fluid at its mean temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "tube_outside_diameter",
+          "description": "Outside diameter of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "tube_wall_thickness",
+          "description": "Wall thickness of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "tube_count",
+          "description": "Total number of tubes in the bundle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_{t}"
+        },
+        {
+          "name": "tube_passes",
+          "description": "Number of tube passes (1, 2, 4, 6 ...). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 16.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_{p}"
+        },
+        {
+          "name": "dynamic_viscosity",
+          "description": "Dynamic viscosity of the tube-side fluid (optional; gives the Reynolds number).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "target_velocity",
+          "description": "Velocity aimed at (optional; gives the number of passes that comes closest).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_t",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_{t}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "velocity",
+          "description": "Mean velocity in the tubes.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "mass_velocity",
+          "description": "Mass flow per unit flow area.",
+          "unit": "kg/(m**2*s)",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "reynolds_number",
+          "description": "Reynolds number in the tubes (with the viscosity).",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "\\mathrm{Re}"
+        },
+        {
+          "name": "passes_for_target",
+          "description": "Number of passes (1 or an even number) closest to the target velocity.",
+          "unit": "1",
+          "symbol": "N_p,t",
+          "symbol_latex": "N_{p,t}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "flow_area_per_pass",
+          "description": "Flow area of one pass.",
+          "unit": "mm**2",
+          "symbol": "a_p",
+          "symbol_latex": "a_{p}"
+        },
+        {
+          "name": "tubes_per_pass",
+          "description": "Tubes in one pass.",
+          "unit": "1",
+          "symbol": "n_p",
+          "symbol_latex": "n_{p}"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the tubes.",
+          "unit": "mm",
+          "symbol": "d_i",
+          "symbol_latex": "d_{i}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "a_p = (N_t/N_p)·π·d_i²/4, d_i = d_o − 2·s",
+          "latex": "a_p = \\frac{N_t}{N_p}\\,\\frac{\\pi\\,d_i^2}{4},\\qquad d_i = d_o - 2s"
+        },
+        {
+          "text": "G = ṁ/a_p, v = G/ρ",
+          "latex": "G = \\frac{\\dot m}{a_p},\\qquad v = \\frac{G}{\\rho}"
+        },
+        {
+          "text": "Re = G·d_i/μ",
+          "latex": "Re = \\frac{G\\,d_i}{\\mu}"
+        }
+      ],
+      "assumptions": [
+        "The flow divides equally over the tubes of a pass and the passes have equal numbers of tubes.",
+        "Fluid properties at the mean tube-side temperature."
+      ],
+      "limitations": [
+        "The velocity warnings are for liquids (density above 400 kg/m³); gases and vapours are sized by pressure drop, typically at 10 to 30 m/s near atmospheric pressure.",
+        "More passes raise the pressure drop roughly with the cube of the number of passes and lower the LMTD correction factor only slightly; the pressure drop is not calculated here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Continuity equation for the tube side of a multi-pass exchanger; velocity guidance of the heat exchanger design texts (Kern, Process Heat Transfer; Coulson and Richardson's Chemical Engineering, volume 6, chapter 12)",
+          "license_status": "public_domain",
+          "note": "v = ṁ/(ρ·a_p) with the flow area of one pass a_p = (N_t/N_p)·π·d_i²/4. The commonly quoted tube-side liquid velocities are about 1 to 2.5 m/s, up to about 4 m/s to reduce fouling, and not much below 1 m/s; they are rules of experience that differ between sources and tube materials, restated from general knowledge; the books were not read for this entry."
+        }
+      ],
+      "related": [
+        "mechanical/V-9013",
+        "mechanical/P-813",
+        "mechanical/V-9008"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-9101.yaml"
+      },
+      "name_zh": "管程流速与管程数",
+      "keywords": [
+        "tube side velocity",
+        "tube passes",
+        "number of passes",
+        "mass velocity",
+        "tube Reynolds number",
+        "heat exchanger tube velocity",
+        "管程流速",
+        "管程数",
+        "管内流速",
+        "质量流速",
+        "换热管流速"
+      ],
+      "group": "exchanger-thermal",
+      "slug": "v-9101-tube-side-velocity-passes",
+      "guidance": "Use this to check the velocity in the tubes of a shell-and-tube exchanger for a chosen number of tubes and tube passes, or to find how many passes bring the velocity up to a target. Liquids in steel tubes usually run at about 1 to 2.5 m/s; the Reynolds number tells whether the flow is turbulent, which the usual film coefficient correlations need.",
+      "updated": "2026-12-17T05:40:58+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-9101-V1"
+    },
+    {
+      "id": "mechanical/V-9301",
+      "name": "Film condensation (Nusselt): vertical surfaces and horizontal tubes",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mean heat transfer coefficient of laminar film condensation of a pure saturated vapour by Nusselt's theory, on a vertical plate or tube and on a horizontal tube or a column of horizontal tubes, with the heat flux and the condensate rate.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "geometry",
+          "description": "vertical (plate, or tube with condensation inside or outside) or horizontal_tube (condensation on the outside).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "vertical",
+            "horizontal_tube"
+          ]
+        },
+        {
+          "name": "saturation_temperature",
+          "description": "Saturation temperature of the vapour at its pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_sat",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{\\mathrm{sat}}"
+        },
+        {
+          "name": "wall_temperature",
+          "description": "Temperature of the surface the vapour condenses on.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_w",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{w}"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the condensate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{l}"
+        },
+        {
+          "name": "vapour_density",
+          "description": "Density of the vapour.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_v",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{v}"
+        },
+        {
+          "name": "liquid_conductivity",
+          "description": "Thermal conductivity of the condensate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_l",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_{l}"
+        },
+        {
+          "name": "liquid_viscosity",
+          "description": "Dynamic viscosity of the condensate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_l",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{l}"
+        },
+        {
+          "name": "latent_heat",
+          "description": "Latent heat of condensation at the saturation temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_fg",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "h_{fg}"
+        },
+        {
+          "name": "height",
+          "description": "Cooled height of the vertical surface (vertical only).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "tube_outside_diameter",
+          "description": "Outside diameter of the horizontal tube (horizontal_tube only).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "tube_rows",
+          "description": "Number of horizontal tubes above one another in a vertical column (optional; 1 when not given). For a circular bundle about two thirds of the tubes on the centre line.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N"
+        },
+        {
+          "name": "liquid_specific_heat",
+          "description": "Specific heat of the condensate (optional; adds the subcooling of the film to the latent heat).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_p",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_{p}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat_transfer_coefficient",
+          "description": "Mean condensing coefficient.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "heat_flux",
+          "description": "Mean heat flux, h·(T_sat − T_w).",
+          "unit": "W/m**2",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "condensate_rate",
+          "description": "Condensate leaving the bottom, per metre of width (vertical) or per metre of tube length (horizontal, whole column).",
+          "unit": "kg/(m*s)",
+          "symbol": "Γ",
+          "symbol_latex": "Γ"
+        },
+        {
+          "name": "film_reynolds_number",
+          "description": "Film Reynolds number at the bottom.",
+          "unit": "1",
+          "symbol": "Re_f",
+          "symbol_latex": "Re_f"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "single_tube_coefficient",
+          "description": "Coefficient of the top tube alone, or of the vertical surface.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h_1",
+          "symbol_latex": "h_{1}"
+        },
+        {
+          "name": "effective_latent_heat",
+          "description": "Latent heat used, with the subcooling term.",
+          "unit": "kJ/kg",
+          "symbol": "h'_fg",
+          "symbol_latex": "h'_{fg}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "h = 0.943·[ρ_l·(ρ_l − ρ_v)·g·h_fg·k_l³/(μ_l·(T_sat − T_w)·L)]^(1/4)   (vertical)",
+          "latex": "h = 0.943\\left[\\frac{\\rho_l(\\rho_l-\\rho_v)\\,g\\,h_{fg}\\,k_l^3}{\\mu_l\\,(T_{sat}-T_w)\\,L}\\right]^{1/4}\\quad\\text{(vertical)}"
+        },
+        {
+          "text": "h_1 = 0.729·[ρ_l·(ρ_l − ρ_v)·g·h_fg·k_l³/(μ_l·(T_sat − T_w)·d_o)]^(1/4), h = h_1·N^(−1/6)   (horizontal tubes)",
+          "latex": "h_1 = 0.729\\left[\\frac{\\rho_l(\\rho_l-\\rho_v)\\,g\\,h_{fg}\\,k_l^3}{\\mu_l\\,(T_{sat}-T_w)\\,d_o}\\right]^{1/4},\\quad h = h_1\\,N^{-1/6}\\quad\\text{(horizontal tubes)}"
+        },
+        {
+          "text": "h'_fg = h_fg + 0.68·c_p·(T_sat − T_w)",
+          "latex": "h'_{fg} = h_{fg} + 0.68\\,c_p\\,(T_{sat}-T_w)"
+        },
+        {
+          "text": "Γ = q·L/h_fg, Re_f = 4·Γ/μ_l   (vertical)",
+          "latex": "\\Gamma = \\frac{q\\,L}{h_{fg}},\\qquad Re_f = \\frac{4\\,\\Gamma}{\\mu_l}\\quad\\text{(vertical)}"
+        }
+      ],
+      "assumptions": [
+        "Pure saturated vapour at rest, no non-condensable gas, laminar smooth film, linear temperature profile across the film.",
+        "Condensate properties at the film temperature, about T_w + (T_sat − T_w)/4 to the mean of the two.",
+        "The wall temperature is uniform; it depends on the coolant side and usually needs iteration (mechanical/V-9012)."
+      ],
+      "limitations": [
+        "Even a little air or other non-condensable gas lowers the coefficient severely.",
+        "Vapour shear (high vapour velocity), condensation inside horizontal tubes, dropwise condensation and mixtures are not covered.",
+        "Low-finned and enhanced tubes are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Nusselt, W., Die Oberflächenkondensation des Wasserdampfes, Zeitschrift des VDI 60 (1916), 541-546 and 569-575; as given in heat transfer texts (Incropera and DeWitt, chapter 10; Kern, chapter 12)",
+          "license_status": "method_cited",
+          "url": "https://ht.readthedocs.io/en/release/ht.condensation.html",
+          "note": "Mean coefficient of laminar film condensation of a pure saturated vapour: h = C·[ρ_l·(ρ_l − ρ_v)·g·h_fg·k_l³/(μ_l·ΔT·X)]^(1/4), with C = 2√2/3 = 0.943 and X the height for a vertical plate or tube, and C = 0.729 and X the outside diameter for a horizontal tube (0.725 in Nusselt's paper and older texts). For N tubes above one another Nusselt's idealised result divides by N^(1/4); Kern's N^(1/6) fits practice better and is used here. The optional correction of the latent heat for subcooling of the film, h'_fg = h_fg + 0.68·c_p·ΔT, is Rohsenow's. The paper and books were not read for this entry. Checked on 2026-12-17 against the documented example of the open-source ht library (Nusselt_laminar: 1482.2064 W/(m²·K), from Hewitt, Shires and Bott, Process Heat Transfer)."
+        }
+      ],
+      "related": [
+        "mechanical/V-9012",
+        "mechanical/V-9008",
+        "mechanical/V-9001",
+        "mechanical/P-123"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-9301.yaml"
+      },
+      "name_zh": "膜状冷凝（竖壁、竖管、水平管与管束）",
+      "keywords": [
+        "film condensation",
+        "Nusselt condensation",
+        "condensing coefficient",
+        "condenser heat transfer",
+        "horizontal tube condensation",
+        "vertical tube condensation",
+        "膜状冷凝",
+        "冷凝传热系数",
+        "努塞尔特",
+        "冷凝器",
+        "水平管冷凝",
+        "竖管冷凝"
+      ],
+      "group": "exchanger-thermal",
+      "slug": "v-9301-film-condensation-nusselt",
+      "guidance": "Use this for the condensing film coefficient of a pure vapour on a vertical wall or tube, or on the outside of horizontal tubes in a bundle, for a first design of a condenser. It is the laminar film theory; it does not cover vapour with non-condensable gas, high vapour velocity or condensation inside horizontal tubes.",
+      "updated": "2026-12-17T05:40:58+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-9301-V2"
+    },
+    {
+      "id": "mechanical/V-9402",
+      "name": "Fin efficiency (straight, pin and annular fins)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Efficiency of a fin of uniform thickness: a straight rectangular fin, a cylindrical pin, or an annular fin on a tube (Schmidt's approximation), from the film coefficient, the fin conductivity and the fin dimensions; and the efficiency of the whole finned surface.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "fin_type",
+          "description": "Shape of the fin.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "straight",
+            "pin",
+            "annular"
+          ]
+        },
+        {
+          "name": "heat_transfer_coefficient",
+          "description": "Film coefficient on the fin surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "fin_conductivity",
+          "description": "Thermal conductivity of the fin material (aluminium about 200, carbon steel about 50, copper about 380 W/(m·K)). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "fin_thickness",
+          "description": "Thickness of the fin (straight and annular).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "fin_height",
+          "description": "Height of the fin from base to tip (straight and pin).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "pin_diameter",
+          "description": "Diameter of the pin (pin).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "tube_outside_diameter",
+          "description": "Diameter at the base of the fin, the tube outside diameter (annular).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "fin_outside_diameter",
+          "description": "Diameter over the fin tips (annular).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{f}"
+        },
+        {
+          "name": "fin_area_fraction",
+          "description": "Fin area over total outside area, fins plus bare tube between them (optional; gives the surface efficiency).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_f/A",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "A_f/A"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "fin_efficiency",
+          "description": "Heat transferred by the fin over that of a fin entirely at base temperature.",
+          "unit": "1",
+          "symbol": "η_f",
+          "symbol_latex": "η_{f}"
+        },
+        {
+          "name": "surface_efficiency",
+          "description": "Efficiency of the whole finned surface (with fin_area_fraction).",
+          "unit": "1",
+          "symbol": "η_o",
+          "symbol_latex": "η_{o}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "fin_parameter",
+          "description": "Fin parameter m.",
+          "unit": "1/m",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "fin_number",
+          "description": "Argument of the hyperbolic tangent, m·L_c or m·r_i·φ.",
+          "unit": "1",
+          "symbol": "X",
+          "symbol_latex": "X"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "η_f = tanh(X)/X",
+          "latex": "\\eta_f = \\frac{\\tanh X}{X}"
+        },
+        {
+          "text": "X = m·(L + t/2), m = √[2·h/(k·t)]   (straight fin)",
+          "latex": "X = m\\left(L + \\frac{t}{2}\\right),\\quad m = \\sqrt{\\frac{2h}{k\\,t}}\\quad\\text{(straight fin)}"
+        },
+        {
+          "text": "X = m·(L + d/4), m = √[4·h/(k·d)]   (pin fin)",
+          "latex": "X = m\\left(L + \\frac{d}{4}\\right),\\quad m = \\sqrt{\\frac{4h}{k\\,d}}\\quad\\text{(pin fin)}"
+        },
+        {
+          "text": "X = m·r_i·φ, φ = (r_oc/r_i − 1)·[1 + 0.35·ln(r_oc/r_i)], r_oc = d_f/2 + t/2, r_i = d_o/2   (annular fin)",
+          "latex": "X = m\\,r_i\\,\\varphi,\\quad \\varphi = \\left(\\frac{r_{oc}}{r_i}-1\\right)\\left[1 + 0.35\\ln\\frac{r_{oc}}{r_i}\\right]\\quad\\text{(annular fin)}"
+        },
+        {
+          "text": "η_o = 1 − (A_f/A)·(1 − η_f)",
+          "latex": "\\eta_o = 1 - \\frac{A_f}{A}\\,(1-\\eta_f)"
+        }
+      ],
+      "assumptions": [
+        "One-dimensional conduction along the fin, uniform film coefficient and fluid temperature, constant conductivity, perfect contact at the base.",
+        "The heat loss from the tip is allowed for by the corrected length."
+      ],
+      "limitations": [
+        "Tapered, triangular and parabolic profiles, plate fins around several tubes, and wet fins (dehumidifying coils) are not covered.",
+        "A contact resistance between a wrapped or tension-wound fin and the tube lowers the performance further and is not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Fin efficiency of fins of uniform thickness (standard heat transfer theory, e.g. Incropera and DeWitt, chapter 3); Schmidt, Th. E., Heat transfer calculations for extended surfaces, Refrigerating Engineering 57 (1949), 351-357, for the annular fin",
+          "license_status": "method_cited",
+          "url": "https://ht.readthedocs.io/en/release/ht.air_cooler.html",
+          "note": "Straight fin of rectangular profile and pin fin with the tip allowed for by a corrected length: η = tanh(m·L_c)/(m·L_c), with m = √(2h/(k·t)) and L_c = L + t/2 for the straight fin, m = √(4h/(k·d)) and L_c = L + d/4 for the pin. Annular (circular) fin: Schmidt's approximation η = tanh(m·r_i·φ)/(m·r_i·φ) with φ = (r_oc/r_i − 1)·[1 + 0.35·ln(r_oc/r_i)] and r_oc = r_o + t/2, in place of the exact solution in Bessel functions. The books and the paper were not read for this entry. Checked on 2026-12-17 against the exact annular-fin solution of the open-source ht library (fin_efficiency_Kern_Kraus): the approximation differed by 1.4 to 2.7 % in five fins with efficiencies above 0.5 and radius ratios up to 3."
+        }
+      ],
+      "related": [
+        "mechanical/V-9008",
+        "mechanical/V-9004",
+        "mechanical/V-9012"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-9402.yaml"
+      },
+      "name_zh": "翅片效率（直肋、针肋、环形翅片）",
+      "keywords": [
+        "fin efficiency",
+        "extended surface",
+        "annular fin",
+        "circular fin",
+        "pin fin",
+        "straight fin",
+        "finned tube",
+        "surface efficiency",
+        "翅片效率",
+        "肋效率",
+        "环形翅片",
+        "直肋",
+        "针肋",
+        "翅片管",
+        "肋片"
+      ],
+      "group": "exchanger-thermal",
+      "slug": "v-9402-fin-efficiency",
+      "guidance": "Use this for finned tubes, air coolers and other extended surfaces: the fin efficiency of a straight fin, a pin or an annular fin on a tube, and with the share of fin area the efficiency of the whole finned surface that goes into the overall coefficient. The annular fin uses Schmidt's approximation, good to a few percent.",
+      "updated": "2026-12-17T05:40:58+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-9402-V1"
+    },
+    {
+      "id": "mechanical/V-9602",
+      "name": "Batch heating and cooling time (coil or jacket)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Time to heat or cool a well-mixed batch in a vessel through a coil or jacket: with an isothermal medium such as condensing steam, or with a medium that changes temperature such as hot oil or cooling water with a given flow.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "batch_mass",
+          "description": "Mass of the batch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat capacity of the fluid at constant pressure (water about 4180 J/(kg·K), light oils about 2000, air about 1005). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_p",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 100.0,
+            "soft_max": 15000.0,
+            "unit": "J/(kg*K)",
+            "reason": "fluids lie between about 400 and 14 300 J/(kg·K) (hydrogen); check the unit."
+          },
+          "symbol_latex": "c_{p}"
+        },
+        {
+          "name": "initial_temperature",
+          "description": "Temperature of the batch at the start.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{1}"
+        },
+        {
+          "name": "final_temperature",
+          "description": "Temperature of the batch at the end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{2}"
+        },
+        {
+          "name": "medium_temperature",
+          "description": "Temperature of the heating or cooling medium: its constant temperature when isothermal, its inlet temperature otherwise.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_m",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{m}"
+        },
+        {
+          "name": "overall_coefficient",
+          "description": "Overall heat transfer coefficient between medium and batch. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U"
+        },
+        {
+          "name": "area",
+          "description": "Heat transfer area of the coil or of the wetted jacket.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "medium_capacity_rate",
+          "description": "Mass flow times specific heat of the medium (optional). Leave out for an isothermal medium such as condensing steam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_m",
+          "unit": "W/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/K"
+          },
+          "symbol_latex": "C_{m}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "time",
+          "description": "Time to go from the initial to the final temperature.",
+          "unit": "h",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "heat_transferred",
+          "description": "Heat taken up or given off by the batch.",
+          "unit": "kW*h",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "initial_heat_rate",
+          "description": "Heat flow at the start.",
+          "unit": "kW",
+          "symbol": "q_1",
+          "symbol_latex": "q_{1}"
+        },
+        {
+          "name": "final_heat_rate",
+          "description": "Heat flow at the end.",
+          "unit": "kW",
+          "symbol": "q_2",
+          "symbol_latex": "q_{2}"
+        },
+        {
+          "name": "medium_outlet_initial",
+          "description": "Outlet temperature of the medium at the start.",
+          "unit": "degC",
+          "symbol": "T_m,out1",
+          "symbol_latex": "T_{m,out1}"
+        },
+        {
+          "name": "medium_outlet_final",
+          "description": "Outlet temperature of the medium at the end.",
+          "unit": "degC",
+          "symbol": "T_m,out2",
+          "symbol_latex": "T_{m,out2}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "time_constant",
+          "description": "Time in which the temperature difference falls to 1/e.",
+          "unit": "h",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "medium_effectiveness",
+          "description": "Share of the available temperature difference the medium gives up, (K − 1)/K; 1 when isothermal.",
+          "unit": "1",
+          "symbol": "ε_m",
+          "symbol_latex": "\\varepsilon_m"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "t = [M·c_p/(U·A)]·ln[(T_m − T_1)/(T_m − T_2)]   (isothermal medium)",
+          "latex": "t = \\frac{M\\,c_p}{U\\,A}\\,\\ln\\frac{T_m - T_1}{T_m - T_2}\\quad\\text{(isothermal medium)}"
+        },
+        {
+          "text": "t = [M·c_p·K/(C_m·(K − 1))]·ln[(T_m − T_1)/(T_m − T_2)], K = exp(U·A/C_m)   (medium with flow)",
+          "latex": "t = \\frac{M\\,c_p\\,K}{C_m\\,(K-1)}\\,\\ln\\frac{T_m - T_1}{T_m - T_2},\\quad K = e^{U A/C_m}\\quad\\text{(medium with flow)}"
+        },
+        {
+          "text": "Q = M·c_p·|T_2 − T_1|",
+          "latex": "Q = M\\,c_p\\,|T_2 - T_1|"
+        }
+      ],
+      "assumptions": [
+        "The batch is well mixed: one temperature at any time. No heat loss, no heat of reaction or agitator heat, no evaporation; constant U, area, specific heats and medium flow.",
+        "The heat capacity of the vessel wall and internals is neglected or included in the batch mass."
+      ],
+      "limitations": [
+        "An external exchanger with a pumped loop, and a batch that is being filled or drained, follow different equations and are not covered.",
+        "U usually changes as the viscosity of the batch changes with temperature; use a conservative mean or split the range into steps."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Energy balance on a well-mixed batch heated or cooled through a coil or jacket; the cases of Kern, D. Q., Process Heat Transfer (1950), chapter 18 (batch and unsteady-state processes)",
+          "license_status": "own_derivation",
+          "note": "Isothermal medium (condensing steam, boiling refrigerant) at T_m: M·c·dT/dt = U·A·(T_m − T), so ln[(T_m − T_1)/(T_m − T_2)] = U·A·t/(M·c). Non-isothermal medium entering at T_m with heat capacity rate C_m = ṁ_m·c_m: the medium leaves at T + (T_m − T)·exp(−U·A/C_m), so M·c·dT/dt = C_m·(1 − 1/K)·(T_m − T) with K = exp(U·A/C_m), and ln[(T_m − T_1)/(T_m − T_2)] = C_m·(K − 1)·t/(K·M·c). Derived here from the energy balance; the results are those of Kern's chapter, which was not read for this entry."
+        }
+      ],
+      "related": [
+        "mechanical/V-9001",
+        "mechanical/V-9008",
+        "mechanical/V-9006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-9602.yaml"
+      },
+      "name_zh": "间歇加热与冷却时间（盘管或夹套）",
+      "keywords": [
+        "batch heating time",
+        "batch cooling time",
+        "jacketed vessel",
+        "coil heating",
+        "unsteady state heat transfer",
+        "heat up time",
+        "cool down time",
+        "间歇加热时间",
+        "间歇冷却时间",
+        "夹套加热",
+        "盘管加热",
+        "釜升温时间",
+        "反应釜降温"
+      ],
+      "group": "exchanger-thermal",
+      "slug": "v-9602-batch-heating-cooling-time",
+      "guidance": "Use this for the time to heat or cool the contents of a stirred vessel through a jacket or coil: with condensing steam or another medium at constant temperature, or with a medium that flows through and changes temperature (give its heat capacity rate). It also gives the heat rate at the start and the end, which sets the peak demand on the utility.",
+      "updated": "2026-12-17T05:40:58+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-9602-V1"
     },
     {
       "id": "mechanical/W-01",

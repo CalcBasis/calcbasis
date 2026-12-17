@@ -1,0 +1,164 @@
+calculation: mechanical/V-9301
+cases:
+  - id: V-9301-V1
+    title: Documented example of the ht library
+    kind: published
+    source: >-
+      The documentation of the open-source ht library gives for Nusselt_laminar(Tsat=370, Tw=350, rhog=7,
+      rhol=585, kl=0.091, mul=158.9E-6, Hvap=776900, L=0.1) the value 1482.206403453679 W/(m2 K), and names
+      Hewitt, Shires and Bott, Process Heat Transfer (1994), p. 578 as the origin of the example; the book was
+      not read. Read in the ht documentation on 2026-12-17. The film Reynolds number of 96 is above 30, so the
+      wavy-film note appears.
+    inputs:
+      geometry: vertical
+      saturation_temperature: {value: 96.85, unit: degC}
+      wall_temperature: {value: 76.85, unit: degC}
+      liquid_density: {value: 585, unit: kg/m**3}
+      vapour_density: {value: 7, unit: kg/m**3}
+      liquid_conductivity: {value: 0.091, unit: W/(m*K)}
+      liquid_viscosity: {value: 0.1589, unit: mPa*s}
+      latent_heat: {value: 776.9, unit: kJ/kg}
+      height: {value: 0.1, unit: m}
+    expect:
+      warnings: [wavy_film]
+      results:
+        heat_transfer_coefficient: {value: 1482.206, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        heat_flux: {value: 29644.13, unit: W/m**2, rel_tol: 1.0e-6}
+        condensate_rate: {value: 0.003815694, unit: kg/(m*s), rel_tol: 1.0e-6}
+        film_reynolds_number: {value: 96.05272, unit: "1", rel_tol: 1.0e-6}
+        single_tube_coefficient: {value: 1482.206, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        effective_latent_heat: {value: 776.9, unit: kJ/kg, rel_tol: 1.0e-6}
+  - id: V-9301-V2
+    title: Steam on one horizontal tube, by hand
+    kind: hand_calculation
+    source: >-
+      Steam at 100 degC on a 25 mm tube at 90 degC. Bracket: 960 x 959.4 x 9.80665 x 2257000 x 0.68^3/(0.0003
+      x 10 x 0.025) = 8.546507e16; fourth root 17098.07; h = 0.729 x 17098.07 = 12464.50 W/(m2 K), q = 124645
+      W/m2.
+    inputs:
+      geometry: horizontal_tube
+      saturation_temperature: {value: 100, unit: degC}
+      wall_temperature: {value: 90, unit: degC}
+      liquid_density: {value: 960, unit: kg/m**3}
+      vapour_density: {value: 0.6, unit: kg/m**3}
+      liquid_conductivity: {value: 0.68, unit: W/(m*K)}
+      liquid_viscosity: {value: 0.30, unit: mPa*s}
+      latent_heat: {value: 2257, unit: kJ/kg}
+      tube_outside_diameter: {value: 25, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 12464.5, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        heat_flux: {value: 124645, unit: W/m**2, rel_tol: 1.0e-6}
+        condensate_rate: {value: 0.004337435, unit: kg/(m*s), rel_tol: 1.0e-6}
+        film_reynolds_number: {value: 28.91624, unit: "1", rel_tol: 1.0e-6}
+        single_tube_coefficient: {value: 12464.5, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        effective_latent_heat: {value: 2257, unit: kJ/kg, rel_tol: 1.0e-6}
+  - id: V-9301-V3
+    title: Bundle of ten rows with subcooling correction
+    kind: hand_calculation
+    source: >-
+      As before with h'fg = 2257 + 0.68 x 4.2 x 10 = 2285.56 kJ/kg: h_1 = 12464.50 x (2285.56/2257)^0.25 =
+      12503.74 W/(m2 K); ten rows above one another: 10^(-1/6) = 0.681292, h = 8518.70 W/(m2 K).
+    inputs:
+      geometry: horizontal_tube
+      saturation_temperature: {value: 100, unit: degC}
+      wall_temperature: {value: 90, unit: degC}
+      liquid_density: {value: 960, unit: kg/m**3}
+      vapour_density: {value: 0.6, unit: kg/m**3}
+      liquid_conductivity: {value: 0.68, unit: W/(m*K)}
+      liquid_viscosity: {value: 0.30, unit: mPa*s}
+      latent_heat: {value: 2257, unit: kJ/kg}
+      tube_outside_diameter: {value: 25, unit: mm}
+      tube_rows: 10
+      liquid_specific_heat: {value: 4200, unit: J/(kg*K)}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 8518.699, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        heat_flux: {value: 85186.99, unit: W/m**2, rel_tol: 1.0e-6}
+        condensate_rate: {value: 0.02927322, unit: kg/(m*s), rel_tol: 1.0e-6}
+        film_reynolds_number: {value: 195.1548, unit: "1", rel_tol: 1.0e-6}
+        single_tube_coefficient: {value: 12503.74, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        effective_latent_heat: {value: 2285.56, unit: kJ/kg, rel_tol: 1.0e-6}
+  - id: V-9301-V4
+    title: Steam on a short vertical plate against ht
+    kind: cross_check
+    source: >-
+      Same steam on a vertical surface 0.05 m high. ht Nusselt_laminar(Tsat=373.15, Tw=363.15, rhog=0.6,
+      rhol=960, kl=0.68, mul=0.30e-3, Hvap=2257e3, L=0.05) = 13555.433288 W/(m2 K) (run on 2026-12-17).
+    inputs:
+      geometry: vertical
+      saturation_temperature: {value: 100, unit: degC}
+      wall_temperature: {value: 90, unit: degC}
+      liquid_density: {value: 960, unit: kg/m**3}
+      vapour_density: {value: 0.6, unit: kg/m**3}
+      liquid_conductivity: {value: 0.68, unit: W/(m*K)}
+      liquid_viscosity: {value: 0.30, unit: mPa*s}
+      latent_heat: {value: 2257, unit: kJ/kg}
+      height: {value: 0.05, unit: m}
+    expect:
+      warnings: [wavy_film]
+      results:
+        heat_transfer_coefficient: {value: 13555.43, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        heat_flux: {value: 135554.3, unit: W/m**2, rel_tol: 1.0e-6}
+        condensate_rate: {value: 0.003002976, unit: kg/(m*s), rel_tol: 1.0e-6}
+        film_reynolds_number: {value: 40.03968, unit: "1", rel_tol: 1.0e-6}
+        single_tube_coefficient: {value: 13555.43, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        effective_latent_heat: {value: 2257, unit: kJ/kg, rel_tol: 1.0e-6}
+  - id: V-9301-B1
+    title: Tall surface, turbulent film
+    kind: boundary
+    source: >-
+      6 m height and 40 K difference: the film Reynolds number at the bottom is about 4100, above 1800; the
+      laminar value is returned with a warning that it is too low.
+    inputs:
+      geometry: vertical
+      saturation_temperature: {value: 100, unit: degC}
+      wall_temperature: {value: 60, unit: degC}
+      liquid_density: {value: 960, unit: kg/m**3}
+      vapour_density: {value: 0.6, unit: kg/m**3}
+      liquid_conductivity: {value: 0.68, unit: W/(m*K)}
+      liquid_viscosity: {value: 0.30, unit: mPa*s}
+      latent_heat: {value: 2257, unit: kJ/kg}
+      height: {value: 6, unit: m}
+    expect:
+      warnings: [turbulent_film]
+      results:
+        heat_transfer_coefficient: {value: 2896.03, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        heat_flux: {value: 115841.2, unit: W/m**2, rel_tol: 1.0e-6}
+        condensate_rate: {value: 0.3079518, unit: kg/(m*s), rel_tol: 1.0e-6}
+        film_reynolds_number: {value: 4106.024, unit: "1", rel_tol: 1.0e-6}
+        single_tube_coefficient: {value: 2896.03, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        effective_latent_heat: {value: 2257, unit: kJ/kg, rel_tol: 1.0e-6}
+  - id: V-9301-R1
+    title: Wall at saturation temperature
+    kind: reject
+    source: >-
+      Without a temperature difference nothing condenses.
+    inputs:
+      geometry: vertical
+      saturation_temperature: {value: 100, unit: degC}
+      wall_temperature: {value: 100, unit: degC}
+      liquid_density: {value: 960, unit: kg/m**3}
+      vapour_density: {value: 0.6, unit: kg/m**3}
+      liquid_conductivity: {value: 0.68, unit: W/(m*K)}
+      liquid_viscosity: {value: 0.30, unit: mPa*s}
+      latent_heat: {value: 2257, unit: kJ/kg}
+      height: {value: 1, unit: m}
+    expect_error: out_of_scope
+  - id: V-9301-R2
+    title: Vertical surface without height
+    kind: reject
+    source: >-
+      The vertical case needs the cooled height.
+    inputs:
+      geometry: vertical
+      saturation_temperature: {value: 100, unit: degC}
+      wall_temperature: {value: 90, unit: degC}
+      liquid_density: {value: 960, unit: kg/m**3}
+      vapour_density: {value: 0.6, unit: kg/m**3}
+      liquid_conductivity: {value: 0.68, unit: W/(m*K)}
+      liquid_viscosity: {value: 0.30, unit: mPa*s}
+      latent_heat: {value: 2257, unit: kJ/kg}
+    expect_error: missing_input
