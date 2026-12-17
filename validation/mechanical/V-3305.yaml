@@ -1,0 +1,126 @@
+calculation: mechanical/V-3305
+cases:
+  - id: V-3305-V1
+    title: Axial compression, r/t = 100
+    kind: hand_calculation
+    source: >-
+      sigma_cl = 200 000 x 10/(1000 x sqrt(3 x 0.91)) = 2000/1.65227 = 1210.5 MPa. phi = sqrt(100)/16 = 0.625,
+      gamma = 1 - 0.901 x (1 - exp(-0.625)) = 1 - 0.901 x 0.464739 = 0.58127. Buckling stress 703.6 MPa, force
+      2 pi x 1000 x 10 x 703.6 = 44 209 kN.
+    inputs:
+      elastic_modulus: {value: 200, unit: GPa}
+      load_case: axial_compression
+      mean_radius: {value: 1000, unit: mm}
+      thickness: {value: 10, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        buckling_stress: {value: 703.6019, unit: MPa, rel_tol: 1.0e-6}
+        classical_stress: {value: 1210.455, unit: MPa, rel_tol: 1.0e-6}
+        knockdown_factor: {value: 0.5812705, unit: "1", rel_tol: 1.0e-6}
+        buckling_force: {value: 44208.61, unit: kN, rel_tol: 1.0e-6}
+        imperfection_parameter: {value: 0.625, unit: "1", rel_tol: 1.0e-6}
+        radius_to_thickness: {value: 100, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3305-V2
+    title: Bending, r/t = 500
+    kind: hand_calculation
+    source: >-
+      sigma_cl = 200 000 x 2/(1000 x 1.65227) = 242.09 MPa. phi = sqrt(500)/16 = 1.39754, gamma = 1 - 0.731 x
+      (1 - exp(-1.39754)) = 0.44971. Buckling stress 108.87 MPa, moment pi x 1000^2 x 2 x 108.87 = 684.05 kN
+      m.
+    inputs:
+      elastic_modulus: {value: 200, unit: GPa}
+      load_case: bending
+      mean_radius: {value: 1000, unit: mm}
+      thickness: {value: 2, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        buckling_stress: {value: 108.8698, unit: MPa, rel_tol: 1.0e-6}
+        classical_stress: {value: 242.091, unit: MPa, rel_tol: 1.0e-6}
+        knockdown_factor: {value: 0.4497059, unit: "1", rel_tol: 1.0e-6}
+        buckling_moment: {value: 684.0489, unit: kN*m, rel_tol: 1.0e-6}
+        imperfection_parameter: {value: 1.397542, unit: "1", rel_tol: 1.0e-6}
+        radius_to_thickness: {value: 500, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3305-V3
+    title: Column shell 4 m diameter, 6 mm, with applied stress
+    kind: hand_calculation
+    source: >-
+      r/t = 333.3, phi = 1.14109, gamma = 1 - 0.901 x (1 - 0.319470) = 0.38684; sigma_cl = 200 000 x 6/(2000 x
+      1.65227) = 363.14 MPa; buckling stress 140.48 MPa, below half of the 345 MPa yield. Applied 40 MPa gives
+      0.285. L/r = 3 and Z = 6000^2 x sqrt(0.91)/(2000 x 6) = 2861.8, so neither length note applies.
+    inputs:
+      elastic_modulus: {value: 200, unit: GPa}
+      load_case: axial_compression
+      mean_radius: {value: 2000, unit: mm}
+      thickness: {value: 6, unit: mm}
+      length: {value: 6000, unit: mm}
+      yield_strength: {value: 345, unit: MPa}
+      applied_stress: {value: 40, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        buckling_stress: {value: 140.477, unit: MPa, rel_tol: 1.0e-6}
+        classical_stress: {value: 363.1365, unit: MPa, rel_tol: 1.0e-6}
+        knockdown_factor: {value: 0.3868434, unit: "1", rel_tol: 1.0e-6}
+        buckling_force: {value: 10591.71, unit: kN, rel_tol: 1.0e-6}
+        utilisation: {value: 0.2847442, unit: "1", rel_tol: 1.0e-6}
+        imperfection_parameter: {value: 1.141089, unit: "1", rel_tol: 1.0e-6}
+        radius_to_thickness: {value: 333.3333, unit: "1", rel_tol: 1.0e-6}
+        curvature_parameter: {value: 2861.818, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3305-B1
+    title: Short ring-stiffened bay
+    kind: boundary
+    source: >-
+      L = 100 mm on r = 1000, t = 10 mm: Z = 0.954 and gamma Z = 0.55 is below 2.85, so the long-cylinder
+      value is returned with a note that a short cylinder is stronger.
+    inputs:
+      elastic_modulus: {value: 200, unit: GPa}
+      load_case: axial_compression
+      mean_radius: {value: 1000, unit: mm}
+      thickness: {value: 10, unit: mm}
+      length: {value: 100, unit: mm}
+    expect:
+      warnings: [short_cylinder]
+      results:
+        buckling_stress: {value: 703.6019, unit: MPa, rel_tol: 1.0e-6}
+        classical_stress: {value: 1210.455, unit: MPa, rel_tol: 1.0e-6}
+        knockdown_factor: {value: 0.5812705, unit: "1", rel_tol: 1.0e-6}
+        buckling_force: {value: 44208.61, unit: kN, rel_tol: 1.0e-6}
+        imperfection_parameter: {value: 0.625, unit: "1", rel_tol: 1.0e-6}
+        radius_to_thickness: {value: 100, unit: "1", rel_tol: 1.0e-6}
+        curvature_parameter: {value: 0.9539392, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3305-B2
+    title: Thick pipe, long, stress above yield range
+    kind: boundary
+    source: >-
+      r/t = 10 with L/r = 60 and 250 MPa yield: the elastic shell value (gamma = 0.8384, 10 149 MPa) is
+      returned with notes that the shell is thick, long and far outside the elastic range.
+    inputs:
+      elastic_modulus: {value: 200, unit: GPa}
+      load_case: axial_compression
+      mean_radius: {value: 100, unit: mm}
+      thickness: {value: 10, unit: mm}
+      length: {value: 6000, unit: mm}
+      yield_strength: {value: 250, unit: MPa}
+    expect:
+      warnings: [thick_shell, long_cylinder, inelastic_range]
+      results:
+        buckling_stress: {value: 10148.67, unit: MPa, rel_tol: 1.0e-6}
+        classical_stress: {value: 12104.55, unit: MPa, rel_tol: 1.0e-6}
+        knockdown_factor: {value: 0.8384176, unit: "1", rel_tol: 1.0e-6}
+        buckling_force: {value: 63765.97, unit: kN, rel_tol: 1.0e-6}
+        imperfection_parameter: {value: 0.1976424, unit: "1", rel_tol: 1.0e-6}
+        radius_to_thickness: {value: 10, unit: "1", rel_tol: 1.0e-6}
+        curvature_parameter: {value: 34341.81, unit: "1", rel_tol: 1.0e-6}
+  - id: V-3305-R1
+    title: r/t of 2000
+    kind: reject
+    source: >-
+      The SP-8007 correlation is stated for r/t below 1500.
+    inputs:
+      elastic_modulus: {value: 200, unit: GPa}
+      load_case: axial_compression
+      mean_radius: {value: 2000, unit: mm}
+      thickness: {value: 1, unit: mm}
+    expect_error: out_of_scope

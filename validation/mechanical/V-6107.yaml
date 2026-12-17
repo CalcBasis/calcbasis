@@ -1,0 +1,91 @@
+calculation: mechanical/V-6107
+cases:
+  - id: V-6107-V1
+    title: 50 t column with 800 kN m, uplift on one side
+    kind: hand_calculation
+    source: >-
+      A = pi x (2400^2 - 2000^2)/4 = 1 382 301 mm2; Z = pi x (2400^4 - 2000^4)/(32 x 2400) = 7.0267e8 mm3. W =
+      50 000 x 9.80665 = 490 333 N, W/A = 0.35472 MPa, M/Z = 8e8/7.0267e8 = 1.13852 MPa. Largest 1.4932 MPa,
+      smallest -0.7838 MPa (uplift). Against 5 MPa the utilisation is 0.299; a 100 mm projection with 140 MPa
+      needs 100 x sqrt(3 x 1.4932/140) = 17.89 mm.
+    inputs:
+      ring_outside_diameter: {value: 2400, unit: mm}
+      ring_inside_diameter: {value: 2000, unit: mm}
+      mass: {value: 50000, unit: kg}
+      overturning_moment: {value: 800, unit: kN*m}
+      allowable_bearing_stress: {value: 5, unit: MPa}
+      cantilever_projection: {value: 100, unit: mm}
+      allowable_plate_stress: {value: 140, unit: MPa}
+    expect:
+      warnings: [uplift_side]
+      results:
+        bearing_stress: {value: 1.493237, unit: MPa, rel_tol: 1.0e-6}
+        minimum_pressure: {value: -0.7837932, unit: MPa, rel_tol: 1.0e-6}
+        utilisation: {value: 0.2986474, unit: "1", rel_tol: 1.0e-6}
+        base_ring_thickness: {value: 17.88797, unit: mm, rel_tol: 1.0e-6}
+        weight_pressure: {value: 0.354722, unit: MPa, rel_tol: 1.0e-6}
+        moment_pressure: {value: 1.138515, unit: MPa, rel_tol: 1.0e-6}
+        bearing_area: {value: 1382301, unit: mm**2, rel_tol: 1.0e-6}
+        section_modulus: {value: 0.7026696, unit: m**3, rel_tol: 1.0e-6}
+  - id: V-6107-V2
+    title: 120 t full of water with 300 kN m
+    kind: hand_calculation
+    source: >-
+      W = 1 176 798 N, W/A = 0.85133 MPa, M/Z = 3e8/7.0267e8 = 0.42694 MPa: 1.2783 MPa and 0.4244 MPa, the
+      ring stays in contact all round.
+    inputs:
+      ring_outside_diameter: {value: 2400, unit: mm}
+      ring_inside_diameter: {value: 2000, unit: mm}
+      mass: {value: 120000, unit: kg}
+      overturning_moment: {value: 300, unit: kN*m}
+    expect:
+      no_warnings: true
+      results:
+        bearing_stress: {value: 1.278276, unit: MPa, rel_tol: 1.0e-6}
+        minimum_pressure: {value: 0.4243896, unit: MPa, rel_tol: 1.0e-6}
+        weight_pressure: {value: 0.8513328, unit: MPa, rel_tol: 1.0e-6}
+        moment_pressure: {value: 0.4269432, unit: MPa, rel_tol: 1.0e-6}
+        bearing_area: {value: 1382301, unit: mm**2, rel_tol: 1.0e-6}
+        section_modulus: {value: 0.7026696, unit: m**3, rel_tol: 1.0e-6}
+  - id: V-6107-B1
+    title: No moment
+    kind: boundary
+    source: >-
+      Without a moment the pressure is uniform, W/A = 0.35472 MPa on both sides.
+    inputs:
+      ring_outside_diameter: {value: 2400, unit: mm}
+      ring_inside_diameter: {value: 2000, unit: mm}
+      mass: {value: 50000, unit: kg}
+      overturning_moment: {value: 0, unit: kN*m}
+    expect:
+      no_warnings: true
+      results:
+        bearing_stress: {value: 0.354722, unit: MPa, rel_tol: 1.0e-6}
+        minimum_pressure: {value: 0.354722, unit: MPa, rel_tol: 1.0e-6}
+        weight_pressure: {value: 0.354722, unit: MPa, rel_tol: 1.0e-6}
+        moment_pressure: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+        bearing_area: {value: 1382301, unit: mm**2, rel_tol: 1.0e-6}
+        section_modulus: {value: 0.7026696, unit: m**3, rel_tol: 1.0e-6}
+  - id: V-6107-R1
+    title: Inside diameter larger than outside
+    kind: reject
+    source: >-
+      The ring has no area.
+    inputs:
+      mass: {value: 50000, unit: kg}
+      overturning_moment: {value: 100, unit: kN*m}
+      ring_outside_diameter: {value: 2000, unit: mm}
+      ring_inside_diameter: {value: 2400, unit: mm}
+    expect_error: invalid_value
+  - id: V-6107-R2
+    title: Projection without plate stress
+    kind: reject
+    source: >-
+      The thickness needs both the projection and the allowable plate stress.
+    inputs:
+      ring_outside_diameter: {value: 2400, unit: mm}
+      ring_inside_diameter: {value: 2000, unit: mm}
+      mass: {value: 50000, unit: kg}
+      overturning_moment: {value: 100, unit: kN*m}
+      cantilever_projection: {value: 100, unit: mm}
+    expect_error: missing_input

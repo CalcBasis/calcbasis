@@ -1,0 +1,85 @@
+calculation: mechanical/V-6201
+cases:
+  - id: V-6201-V1
+    title: Four legs, 20 kN at 3 m
+    kind: hand_calculation
+    source: >-
+      M = 20 x 3 = 60 kN m. W/N = 8000 x 9.80665/4 = 19.613 kN; 4 M/(N D) = 4 x 60/(4 x 2) = 30 kN. Largest
+      compression 49.613 kN, least loaded leg -10.387 kN (uplift). Shear 5 kN per leg, bending 20 x 1.5/4 =
+      7.5 kN m.
+    inputs:
+      mass: {value: 8000, unit: kg}
+      leg_count: 4
+      leg_circle_diameter: {value: 2000, unit: mm}
+      lateral_force: {value: 20, unit: kN}
+      force_height: {value: 3000, unit: mm}
+      leg_length: {value: 1500, unit: mm}
+    expect:
+      warnings: [leg_uplift]
+      results:
+        maximum_leg_load: {value: 49.6133, unit: kN, rel_tol: 1.0e-6}
+        minimum_leg_load: {value: -10.3867, unit: kN, rel_tol: 1.0e-6}
+        shear_per_leg: {value: 5, unit: kN, rel_tol: 1.0e-6}
+        leg_bending_moment: {value: 7.5, unit: kN*m, rel_tol: 1.0e-6}
+        moment_load_per_leg: {value: 30, unit: kN, rel_tol: 1.0e-6}
+        weight_per_leg: {value: 19.6133, unit: kN, rel_tol: 1.0e-6}
+        overturning_moment_used: {value: 60, unit: kN*m, rel_tol: 1.0e-6}
+  - id: V-6201-V2
+    title: Three legs, moment given
+    kind: hand_calculation
+    source: >-
+      W/N = 5000 x 9.80665/3 = 16.344 kN; 4 x 10/(3 x 1.5) = 8.889 kN. Legs carry between 7.455 and 25.233 kN.
+    inputs:
+      mass: {value: 5000, unit: kg}
+      leg_count: 3
+      leg_circle_diameter: {value: 1500, unit: mm}
+      overturning_moment: {value: 10, unit: kN*m}
+    expect:
+      no_warnings: true
+      results:
+        maximum_leg_load: {value: 25.23331, unit: kN, rel_tol: 1.0e-6}
+        minimum_leg_load: {value: 7.455528, unit: kN, rel_tol: 1.0e-6}
+        moment_load_per_leg: {value: 8.888889, unit: kN, rel_tol: 1.0e-6}
+        weight_per_leg: {value: 16.34442, unit: kN, rel_tol: 1.0e-6}
+        overturning_moment_used: {value: 10, unit: kN*m, rel_tol: 1.0e-6}
+  - id: V-6201-B1
+    title: No moment
+    kind: boundary
+    source: >-
+      Every leg carries W/N = 19.613 kN.
+    inputs:
+      mass: {value: 8000, unit: kg}
+      leg_count: 4
+      leg_circle_diameter: {value: 2000, unit: mm}
+      overturning_moment: {value: 0, unit: kN*m}
+    expect:
+      no_warnings: true
+      results:
+        maximum_leg_load: {value: 19.6133, unit: kN, rel_tol: 1.0e-6}
+        minimum_leg_load: {value: 19.6133, unit: kN, rel_tol: 1.0e-6}
+        moment_load_per_leg: {value: 0, unit: kN, abs_tol: 1.0e-9}
+        weight_per_leg: {value: 19.6133, unit: kN, rel_tol: 1.0e-6}
+        overturning_moment_used: {value: 0, unit: kN*m, abs_tol: 1.0e-9}
+  - id: V-6201-R1
+    title: Moment and force height together
+    kind: reject
+    source: >-
+      The moment would be defined twice.
+    inputs:
+      mass: {value: 8000, unit: kg}
+      leg_count: 4
+      leg_circle_diameter: {value: 2000, unit: mm}
+      overturning_moment: {value: 60, unit: kN*m}
+      lateral_force: {value: 20, unit: kN}
+      force_height: {value: 3000, unit: mm}
+    expect_error: invalid_value
+  - id: V-6201-R2
+    title: No moment and no force
+    kind: reject
+    source: >-
+      Without a moment or a force with its height there is nothing to distribute.
+    inputs:
+      mass: {value: 8000, unit: kg}
+      leg_count: 4
+      leg_circle_diameter: {value: 2000, unit: mm}
+    expect_error: missing_input

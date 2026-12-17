@@ -144,7 +144,7 @@
     }
   },
   "counts": {
-    "available": 408,
+    "available": 413,
     "hosted": 46,
     "planned": 0
   },
@@ -17906,7 +17906,7 @@
           "description": "Critical stress.",
           "unit": "MPa",
           "symbol": "F_cr",
-          "symbol_latex": "F_{\\mathrm{cr}}"
+          "symbol_latex": "F_{cr}"
         },
         {
           "name": "elastic_buckling_stress",
@@ -19658,7 +19658,7 @@
           "description": "Elastic lateral-torsional buckling stress (when L_b > L_r).",
           "unit": "MPa",
           "symbol": "F_cr",
-          "symbol_latex": "F_{\\mathrm{cr}}"
+          "symbol_latex": "F_{cr}"
         }
       ],
       "formulas": [
@@ -20424,7 +20424,7 @@
             "hard_min_exclusive": true,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{\\mathrm{cr}}"
+          "symbol_latex": "M_{cr}"
         },
         {
           "name": "buckling_curve",
@@ -20657,7 +20657,7 @@
             "hard_min_exclusive": true,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{\\mathrm{cr}}"
+          "symbol_latex": "M_{cr}"
         },
         {
           "name": "buckling_curve",
@@ -21652,7 +21652,7 @@
           "description": "Factor to use: φ_b, or φ_b' when φ_b > 0.6.",
           "unit": "1",
           "symbol": "φ_b",
-          "symbol_latex": "\\varphi_{b}"
+          "symbol_latex": "\\phi_b"
         },
         {
           "name": "stability_factor_elastic",
@@ -22407,7 +22407,7 @@
           "required": true,
           "symbol": "σ_x",
           "unit": "MPa",
-          "symbol_latex": "\\sigma_{x}"
+          "symbol_latex": "\\sigma_x"
         },
         {
           "name": "yield_strength",
@@ -24114,7 +24114,7 @@
           "description": "Basic velocity pressure ½ρ v_b².",
           "unit": "Pa",
           "symbol": "q_b",
-          "symbol_latex": "q_{b}"
+          "symbol_latex": "q_b"
         },
         {
           "name": "height_used",
@@ -33249,7 +33249,7 @@
           "description": "Pressure design thickness of the branch.",
           "unit": "mm",
           "symbol": "t_b",
-          "symbol_latex": "t_{b}"
+          "symbol_latex": "t_b"
         }
       ],
       "intermediates": [
@@ -45351,7 +45351,7 @@
           "description": "Largest self-venting flow of the given line.",
           "unit": "m**3/h",
           "symbol": "Q_max",
-          "symbol_latex": "Q_{\\max}"
+          "symbol_latex": "Q_{max}"
         }
       ],
       "intermediates": [
@@ -48402,7 +48402,7 @@
           "description": "Flow that keeps the rise at the allowable value.",
           "unit": "m**3/h",
           "symbol": "Q_min",
-          "symbol_latex": "Q_{\\min}"
+          "symbol_latex": "Q_{min}"
         }
       ],
       "intermediates": [],
@@ -81199,7 +81199,7 @@
           "description": "Largest axial surface stress in the cylinder: membrane plus bending.",
           "unit": "MPa",
           "symbol": "σ_x",
-          "symbol_latex": "\\sigma_{x}"
+          "symbol_latex": "\\sigma_x"
         },
         {
           "name": "circumferential_stress_shell",
@@ -81595,7 +81595,7 @@
       "group": "vessel-shells",
       "slug": "v-2015-radial-growth-volume",
       "guidance": "Use this to find how much a shell grows under pressure: for clearances to platforms, insulation and internals, for comparing a strain gauge or a diameter measurement during a pressure test with the expected value, and for the extra liquid the shell takes up when pressurised.",
-      "updated": "2026-12-17T08:21:31+00:00",
+      "updated": "2026-12-17T08:25:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -83060,7 +83060,7 @@
       "group": "vessel-shells",
       "slug": "v-2212-cone-development-mass",
       "guidance": "Use this to lay out the plate for a conical head, a hopper bottom or a reducer between two shell diameters: it gives the two radii and the angle of the flat sector, the width of plate it needs, and the mass. Work with mid-thickness diameters.",
-      "updated": "2026-12-17T08:21:31+00:00",
+      "updated": "2026-12-17T08:25:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -84588,6 +84588,290 @@
       "featured_case": "V-3201-V1"
     },
     {
+      "id": "mechanical/V-3305",
+      "name": "Axial buckling of a thin cylinder: classical stress and knockdown factor",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Classical elastic buckling stress of a thin unstiffened cylinder under axial compression or bending, the NASA SP-8007 lower-bound knockdown factor for imperfections, and the resulting buckling stress, axial force or bending moment, without a safety factor.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load_case",
+          "description": "axial_compression (uniform compression around the circumference) or bending (compression on one side only, which imperfections affect less).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "axial_compression",
+            "bending"
+          ]
+        },
+        {
+          "name": "mean_radius",
+          "description": "Radius of the middle surface of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "thickness",
+          "description": "Wall thickness (corroded, less mill tolerance).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Young's modulus of the pipe wall at temperature: about 200 GPa for steel, 195 for austenitic stainless steel, 170 for ductile iron (mechanical/P-110). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.49,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "steel",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "length",
+          "description": "Unsupported length between rings or ends (optional; used to flag short and long cylinders).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength at temperature (optional; used to flag buckling outside the elastic range).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_e",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{e}"
+        },
+        {
+          "name": "applied_stress",
+          "description": "Largest axial compressive membrane stress in the wall from the loads (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_x",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_x"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "buckling_stress",
+          "description": "Buckling stress with the knockdown factor, no safety factor.",
+          "unit": "MPa",
+          "symbol": "σ_cr",
+          "symbol_latex": "\\sigma_{cr}"
+        },
+        {
+          "name": "classical_stress",
+          "description": "Classical buckling stress of the perfect cylinder.",
+          "unit": "MPa",
+          "symbol": "σ_cl",
+          "symbol_latex": "\\sigma_{cl}"
+        },
+        {
+          "name": "knockdown_factor",
+          "description": "Knockdown (correlation) factor.",
+          "unit": "1",
+          "symbol": "γ",
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "buckling_force",
+          "description": "Axial force at buckling (axial compression).",
+          "unit": "kN",
+          "symbol": "F_cr",
+          "symbol_latex": "F_{cr}"
+        },
+        {
+          "name": "buckling_moment",
+          "description": "Bending moment at buckling (bending).",
+          "unit": "kN*m",
+          "symbol": "M_cr",
+          "symbol_latex": "M_{cr}"
+        },
+        {
+          "name": "utilisation",
+          "description": "Applied stress over buckling stress.",
+          "unit": "1",
+          "symbol": "σ_x/σ_cr",
+          "symbol_latex": "\\sigma_x/\\sigma_{cr}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "imperfection_parameter",
+          "description": "φ = √(r/t)/16.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "radius_to_thickness",
+          "description": "r/t.",
+          "unit": "1",
+          "symbol": "r/t",
+          "symbol_latex": "\\mathrm{r/t}"
+        },
+        {
+          "name": "curvature_parameter",
+          "description": "Z = L²·√(1 − ν²)/(r·t).",
+          "unit": "1",
+          "symbol": "Z",
+          "symbol_latex": "Z"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "σ_cl = E·t/(r·√(3·(1 − ν²)))",
+          "latex": "\\sigma_{cl} = \\frac{E\\,t}{r\\sqrt{3\\,(1-\\nu^2)}}"
+        },
+        {
+          "text": "φ = √(r/t)/16;  γ = 1 − 0.901·(1 − e^(−φ)) in axial compression, 1 − 0.731·(1 − e^(−φ)) in bending",
+          "latex": "\\phi = \\frac{1}{16}\\sqrt{\\frac{r}{t}},\\qquad \\gamma = 1 - 0.901\\left(1 - e^{-\\phi}\\right)\\ \\text{(axial)},\\quad 1 - 0.731\\left(1 - e^{-\\phi}\\right)\\ \\text{(bending)}"
+        },
+        {
+          "text": "σ_cr = γ·σ_cl",
+          "latex": "\\sigma_{cr} = \\gamma\\,\\sigma_{cl}"
+        },
+        {
+          "text": "F_cr = 2·π·r·t·σ_cr;  M_cr = π·r²·t·σ_cr",
+          "latex": "F_{cr} = 2\\pi\\,r\\,t\\,\\sigma_{cr},\\qquad M_{cr} = \\pi\\,r^2\\,t\\,\\sigma_{cr}"
+        }
+      ],
+      "assumptions": [
+        "Unstiffened isotropic cylinder of constant thickness, elastic at buckling, moderately long, with ends held circular.",
+        "No internal pressure (which raises the knockdown factor) and no external pressure or shear (which lower the capacity and need an interaction check)."
+      ],
+      "limitations": [
+        "No safety factor is applied and no pressure vessel code check is made: ASME VIII-1 UG-23(b), EN 13445-3 clause 16.14 and GB/T 150 have their own allowable compressive stresses.",
+        "Not for stiffened, sandwich or composite cylinders, for r/t of 1500 or more, or for buckling beyond the elastic range.",
+        "The bending knockdown formula is written from memory."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Classical buckling stress of a thin circular cylinder under axial compression (Lorenz 1908, Timoshenko 1910, Southwell 1914; Timoshenko and Gere, Theory of Elastic Stability, chapter 11)",
+          "license_status": "public_domain",
+          "note": "σ_cl = E·t/(r·√(3·(1 − ν²))), about 0.605·E·t/r for ν = 0.3, for a perfect, moderately long, simply supported elastic cylinder. Real cylinders buckle far below it because of shape imperfections."
+        },
+        {
+          "title": "NASA SP-8007, Buckling of Thin-Walled Circular Cylinders (1965, revised 1968; revision 2 of 2020 as NASA/SP-8007-2020/REV 2), section 4.1",
+          "license_status": "public_domain",
+          "note": "Lower-bound correlation (knockdown) factor for unstiffened isotropic cylinders: γ = 1 − 0.901·(1 − e^(−φ)) in axial compression with φ = (1/16)·√(r/t), for r/t below 1500, to be used with caution for L/r above 5; the classical stress is multiplied by γ. These statements were read on 2026-12-17 in the 2020 revision on the NASA Technical Reports Server (equations 7 to 10). The bending factor γ = 1 − 0.731·(1 − e^(−φ)) is written from memory; the bending section was not read. The short-cylinder buckling coefficient (curvature parameter γ·Z below 2.85) is not implemented."
+        }
+      ],
+      "related": [
+        "mechanical/V-3013",
+        "mechanical/V-6101",
+        "mechanical/P-220"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-3305.yaml"
+      },
+      "name_zh": "圆筒轴压与弯曲屈曲：经典屈曲应力与折减系数（NASA SP-8007）",
+      "keywords": [
+        "axial buckling",
+        "cylinder buckling",
+        "knockdown factor",
+        "classical buckling stress",
+        "SP-8007",
+        "shell buckling axial compression",
+        "bending buckling",
+        "轴压屈曲",
+        "轴向压缩失稳",
+        "折减系数",
+        "经典屈曲应力",
+        "圆筒轴压稳定"
+      ],
+      "group": "vessel-external-pressure",
+      "slug": "v-3305-axial-buckling-knockdown",
+      "guidance": "Use this to see how close a thin cylinder is to buckling under axial load or bending: a tall column under wind, a skirt, a silo or tank wall, or a duct. It gives the textbook buckling stress and the much lower value that allows for imperfect shape. Apply your code's safety factor to the result.",
+      "updated": "2026-12-17T08:43:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 217,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/217"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-3305-V1"
+    },
+    {
       "id": "mechanical/V-6001",
       "name": "Horizontal vessel on two saddles: reactions and bending moments",
       "version": "1.0.0",
@@ -85296,6 +85580,502 @@
       "featured_case": "V-6104-V1"
     },
     {
+      "id": "mechanical/V-6107",
+      "name": "Concrete bearing stress under a skirt base ring",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest and smallest bearing pressure on the foundation under the annular base ring of a vertical vessel from its weight and overturning moment, the utilisation against the allowable bearing stress of the concrete, and the thickness of a base ring without gussets.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass",
+          "description": "Mass of the vessel for the load case: usually operating or full of test water, since the bearing is largest with the largest weight.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "overturning_moment",
+          "description": "Overturning moment at the base from wind or earthquake for the same load case.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "ring_outside_diameter",
+          "description": "Outside diameter of the base ring.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "ring_inside_diameter",
+          "description": "Inside diameter of the base ring.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{i}"
+        },
+        {
+          "name": "allowable_bearing_stress",
+          "description": "Allowable bearing stress of the concrete or grout (optional). No default: it depends on the concrete grade and the design code of the foundation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_c,all",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{c,all}"
+        },
+        {
+          "name": "cantilever_projection",
+          "description": "Width of base ring projecting beyond the skirt wall, the larger of the outer and inner projections (optional, with the next input).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "allowable_plate_stress",
+          "description": "Allowable bending stress of the base ring plate (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bearing_stress",
+          "description": "Largest bearing pressure, on the compression side.",
+          "unit": "MPa",
+          "symbol": "f_c",
+          "symbol_latex": "f_{c}"
+        },
+        {
+          "name": "minimum_pressure",
+          "description": "Pressure on the opposite side; negative means uplift.",
+          "unit": "MPa",
+          "symbol": "f_min",
+          "symbol_latex": "f_{min}"
+        },
+        {
+          "name": "utilisation",
+          "description": "Bearing stress over allowable.",
+          "unit": "1",
+          "symbol": "f_c/f_c,all",
+          "symbol_latex": "f_c/f_{c,all}"
+        },
+        {
+          "name": "base_ring_thickness",
+          "description": "Thickness of a base ring without gussets.",
+          "unit": "mm",
+          "symbol": "t_b",
+          "symbol_latex": "t_b"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "weight_pressure",
+          "description": "Uniform pressure from the weight, W/A.",
+          "unit": "MPa",
+          "symbol": "W/A",
+          "symbol_latex": "\\mathrm{W/A}"
+        },
+        {
+          "name": "moment_pressure",
+          "description": "Pressure amplitude from the moment, M/Z.",
+          "unit": "MPa",
+          "symbol": "M/Z",
+          "symbol_latex": "\\mathrm{M/Z}"
+        },
+        {
+          "name": "bearing_area",
+          "description": "Area of the base ring.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Section modulus of the base ring.",
+          "unit": "m**3",
+          "symbol": "Z",
+          "symbol_latex": "Z"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = π·(D_o² − D_i²)/4;  Z = π·(D_o⁴ − D_i⁴)/(32·D_o)",
+          "latex": "A = \\frac{\\pi\\,(D_o^2 - D_i^2)}{4},\\qquad Z = \\frac{\\pi\\,(D_o^4 - D_i^4)}{32\\,D_o}"
+        },
+        {
+          "text": "f_c = W/A + M/Z;  f_min = W/A − M/Z, with W = m·g",
+          "latex": "f_c = \\frac{W}{A} + \\frac{M}{Z},\\qquad f_{min} = \\frac{W}{A} - \\frac{M}{Z},\\qquad W = m\\,g"
+        },
+        {
+          "text": "t_b = l·√(3·f_c/S)",
+          "latex": "t_b = l\\,\\sqrt{\\frac{3\\,f_c}{S}}"
+        }
+      ],
+      "assumptions": [
+        "The base ring is rigid and stays in full contact, so the pressure varies linearly across it.",
+        "The base ring without gussets bends as a cantilever under the largest bearing pressure, taken as uniform over the projection."
+      ],
+      "limitations": [
+        "With uplift on the tension side the linear distribution over the whole ring is only an approximation; the neutral-axis method is not implemented.",
+        "Gusseted base rings, compression rings and anchor chairs are not covered, and no check of the concrete to a building code is made."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Bearing pressure under an annular base ring from weight and overturning moment (simplified method): Brownell, L. E., and Young, E. H., Process Equipment Design, Wiley, 1959, chapter 10; also in Moss, Pressure Vessel Design Manual, and NB/T 47041",
+          "license_status": "method_cited",
+          "note": "The ring is treated as the cross-section of a beam: bearing pressure W/A ± M/Z with the area A = π·(D_o² − D_i²)/4 and the section modulus Z = π·(D_o⁴ − D_i⁴)/(32·D_o). A base ring without gussets is a cantilever strip of length l loaded by the bearing pressure, which gives the thickness t = l·√(3·f_c/S). Both follow from statics and beam theory and are restated from memory; the books and the standard were not read. When the pressure on the tension side becomes negative the concrete cannot pull: the anchor bolts take the tension and the neutral axis shifts (Brownell and Young's full method), which this calculation does not do."
+        }
+      ],
+      "related": [
+        "mechanical/V-6104",
+        "mechanical/V-6101",
+        "mechanical/V-6304"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-6107.yaml"
+      },
+      "name_zh": "裙座基础环下混凝土承压应力与基础环厚度",
+      "keywords": [
+        "concrete bearing stress",
+        "base ring",
+        "base plate",
+        "skirt base",
+        "bearing pressure",
+        "foundation pressure",
+        "base ring thickness",
+        "混凝土承压应力",
+        "基础环",
+        "基础承压",
+        "裙座基础环厚度",
+        "底板"
+      ],
+      "group": "vessel-supports",
+      "slug": "v-6107-base-ring-bearing",
+      "guidance": "Use this to size the base ring of a skirt: it gives the largest pressure on the concrete from the weight and the wind or earthquake moment, to compare with the allowable bearing stress, and the plate thickness a base ring without gussets needs. Run it with the heaviest load case.",
+      "updated": "2026-12-17T08:43:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 217,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/217"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-6107-V1"
+    },
+    {
+      "id": "mechanical/V-6201",
+      "name": "Leg loads of a leg-supported vessel",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest compression and smallest load (or uplift) in the legs of a vessel on equally spaced legs under weight and an overturning moment from wind or earthquake, with the shear and the bending moment per leg from the horizontal force.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass",
+          "description": "Mass of the vessel for the load case: operating for the largest compression, empty for the largest uplift.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "leg_count",
+          "description": "Number of legs, equally spaced.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 3.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N"
+        },
+        {
+          "name": "leg_circle_diameter",
+          "description": "Diameter of the circle through the leg centroids.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "overturning_moment",
+          "description": "Overturning moment at the leg base plates (give this, or the force and its height).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "lateral_force",
+          "description": "Horizontal force from wind or earthquake (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "force_height",
+          "description": "Height of the horizontal force above the leg base plates: the centre of wind area, or the centre of gravity for earthquake (optional, with the force, instead of the moment).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "leg_length",
+          "description": "Free length of a leg from the base plate to its attachment (optional, with the force).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "maximum_leg_load",
+          "description": "Largest compression in a leg.",
+          "unit": "kN",
+          "symbol": "Q_max",
+          "symbol_latex": "Q_{max}"
+        },
+        {
+          "name": "minimum_leg_load",
+          "description": "Load in the least loaded leg; negative means uplift.",
+          "unit": "kN",
+          "symbol": "Q_min",
+          "symbol_latex": "Q_{min}"
+        },
+        {
+          "name": "shear_per_leg",
+          "description": "Horizontal force per leg.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "leg_bending_moment",
+          "description": "Bending moment at the top of a leg pinned at its base.",
+          "unit": "kN*m",
+          "symbol": "M_leg",
+          "symbol_latex": "M_{leg}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "moment_load_per_leg",
+          "description": "Leg load from the moment alone, 4·M/(N·D).",
+          "unit": "kN",
+          "symbol": "Q_M",
+          "symbol_latex": "Q_M"
+        },
+        {
+          "name": "weight_per_leg",
+          "description": "Share of the weight, W/N.",
+          "unit": "kN",
+          "symbol": "W/N",
+          "symbol_latex": "\\mathrm{W/N}"
+        },
+        {
+          "name": "overturning_moment_used",
+          "description": "Overturning moment used.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M = F·H when the moment is not given",
+          "latex": "M = F\\,H"
+        },
+        {
+          "text": "Q_max = W/N + 4·M/(N·D);  Q_min = W/N − 4·M/(N·D), with W = m·g",
+          "latex": "Q_{max} = \\frac{W}{N} + \\frac{4\\,M}{N\\,D},\\qquad Q_{min} = \\frac{W}{N} - \\frac{4\\,M}{N\\,D},\\qquad W = m\\,g"
+        },
+        {
+          "text": "V = F/N;  M_leg = F·L/N",
+          "latex": "V = \\frac{F}{N},\\qquad M_{leg} = \\frac{F\\,L}{N}"
+        }
+      ],
+      "assumptions": [
+        "Three or more identical legs equally spaced on a circle; the vessel is rigid against the legs.",
+        "The horizontal force is shared equally; legs pinned at the base and held against rotation by the vessel. A fixed base halves the bending moment."
+      ],
+      "limitations": [
+        "Legs with a strong and a weak axis share the horizontal force by stiffness, not equally; braced legs carry it in the bracing.",
+        "Local stresses in the shell at the leg attachment, the leg as a beam-column and the base plate are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Distribution of weight and overturning moment to equally spaced supports on a circle (statics); the usual treatment of leg-supported vessels, for example Moss, Pressure Vessel Design Manual, procedure for unbraced legs",
+          "license_status": "method_cited",
+          "note": "N equally spaced legs on a circle of diameter D have the second moment N·D²/8 about any axis through the centre (N of 3 or more), so the leg furthest from the axis carries 4·M/(N·D) from the moment, added to or taken from its share W/N of the weight. The value is the largest over all directions of the moment. The horizontal force is shared equally when the legs are alike in the direction of the force; a leg held against rotation at the vessel and pinned at the base then bends with F·L/N at its top, half of that with a fixed base. Statics restated from memory; the book was not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-6104",
+        "mechanical/V-6304",
+        "mechanical/V-6107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-6201.yaml"
+      },
+      "name_zh": "支腿载荷分配：风与地震下单腿最大压力与拉力",
+      "keywords": [
+        "leg supports",
+        "vessel legs",
+        "leg load",
+        "support legs",
+        "uplift",
+        "overturning moment",
+        "unbraced legs",
+        "支腿",
+        "支腿载荷",
+        "腿式支座",
+        "单腿最大压力",
+        "支腿拉力"
+      ],
+      "group": "vessel-supports",
+      "slug": "v-6201-leg-support-loads",
+      "guidance": "Use this for a small vertical vessel on legs: it shares the weight and the wind or earthquake moment among the legs and returns the largest compression, the uplift on the opposite leg, and the shear and bending moment each leg takes. Check compression with the operating mass and uplift with the empty mass.",
+      "updated": "2026-12-17T08:43:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 217,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/217"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-6201-V1"
+    },
+    {
       "id": "mechanical/V-6304",
       "name": "Wind force and overturning moment of a vertical vessel by sections",
       "version": "1.0.0",
@@ -85902,7 +86682,7 @@
       "group": "vessel-supports",
       "slug": "v-6308-tower-top-deflection",
       "guidance": "Use this to check how far the top of a column sways under the design wind, against the limit in the project specification, and to see how much a thicker lower course or skirt helps. Take the load per metre of each section from the wind calculation.",
-      "updated": "2026-12-17T08:21:31+00:00",
+      "updated": "2026-12-17T08:25:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -86139,7 +86919,7 @@
       "group": "vessel-stress",
       "slug": "v-7015-thermal-shock-stress",
       "guidance": "Use this to screen a sudden temperature change, such as cold liquid entering a hot vessel, quenching, or steam admitted to a cold line: it gives the largest surface stress, first as the upper bound and then reduced for the real heat transfer coefficient. Use the result in a fatigue or brittle fracture assessment.",
-      "updated": "2026-12-17T08:21:31+00:00",
+      "updated": "2026-12-17T08:25:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -86173,7 +86953,7 @@
           "required": true,
           "symbol": "σ_x",
           "unit": "MPa",
-          "symbol_latex": "\\sigma_{x}"
+          "symbol_latex": "\\sigma_x"
         },
         {
           "name": "stress_y",
@@ -87694,7 +88474,7 @@
           "description": "Euler buckling load of the span.",
           "unit": "kN",
           "symbol": "F_cr",
-          "symbol_latex": "F_{\\mathrm{cr}}"
+          "symbol_latex": "F_{cr}"
         },
         {
           "name": "moment_of_inertia",
@@ -93520,6 +94300,729 @@
       "featured_case": "V-9301-V2"
     },
     {
+      "id": "mechanical/V-9304",
+      "name": "Nucleate pool boiling coefficient (Rohsenow, Mostinski, Cooper)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat transfer coefficient of saturated nucleate pool boiling on a single surface by the Rohsenow, Mostinski or Cooper correlation, from the wall superheat or from the heat flux, returning the other of the two.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "method",
+          "description": "rohsenow (liquid properties and a surface-liquid constant), mostinski (reduced pressure only) or cooper (reduced pressure, molar mass and roughness). No default: the three can differ by a factor of two or more.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rohsenow",
+            "mostinski",
+            "cooper"
+          ]
+        },
+        {
+          "name": "wall_superheat",
+          "description": "Wall temperature minus saturation temperature (give this or the heat flux).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΔT_e",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 50.0,
+            "unit": "delta_degC",
+            "reason": "Nucleate boiling of common liquids ends at a superheat of some tens of kelvin."
+          },
+          "symbol_latex": "\\Delta T_e"
+        },
+        {
+          "name": "heat_flux",
+          "description": "Heat flux at the surface (give this or the wall superheat).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "kW/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW/m**2"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "pressure",
+          "description": "Absolute pressure (mostinski, cooper).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "critical_pressure",
+          "description": "Critical pressure of the fluid (mostinski, cooper).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_c",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{c}"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the fluid (cooper).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "surface_roughness",
+          "description": "Roughness R_p of the surface (cooper).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_p",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.1,
+            "soft_max": 10.0,
+            "unit": "um",
+            "reason": "Cooper's correlation covers ordinary technical surfaces."
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Cooper's value for a surface of unknown finish",
+            "unit": "um"
+          },
+          "symbol_latex": "R_{p}"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the saturated liquid (rohsenow).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{l}"
+        },
+        {
+          "name": "vapour_density",
+          "description": "Density of the saturated vapour (rohsenow).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_v",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{v}"
+        },
+        {
+          "name": "liquid_viscosity",
+          "description": "Dynamic viscosity of the liquid (rohsenow).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_l",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_{l}"
+        },
+        {
+          "name": "liquid_conductivity",
+          "description": "Thermal conductivity of the liquid (rohsenow).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_l",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_{l}"
+        },
+        {
+          "name": "liquid_specific_heat",
+          "description": "Specific heat of the liquid (rohsenow).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_p",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_{p}"
+        },
+        {
+          "name": "latent_heat",
+          "description": "Latent heat of vaporisation (rohsenow).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_fg",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "h_{fg}"
+        },
+        {
+          "name": "surface_tension",
+          "description": "Surface tension (rohsenow).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ",
+          "unit": "mN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mN/m"
+          },
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "surface_fluid_coefficient",
+          "description": "Rohsenow's constant C_sf for the liquid and the surface, about 0.006 to 0.015 (0.013 is often quoted for water on polished copper or stainless steel). No default.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_sf",
+          "unit": "",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.002,
+            "soft_max": 0.03,
+            "unit": "",
+            "reason": "Published values of C_sf lie between about 0.0025 and 0.015."
+          },
+          "symbol_latex": "C_{sf}"
+        },
+        {
+          "name": "prandtl_exponent",
+          "description": "Exponent n of the liquid Prandtl number: 1.0 for water, 1.7 for other liquids. No default.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": ""
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat_transfer_coefficient",
+          "description": "Boiling heat transfer coefficient.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "heat_flux",
+          "description": "Heat flux.",
+          "unit": "kW/m**2",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "wall_superheat_result",
+          "description": "Wall superheat.",
+          "unit": "delta_degC",
+          "symbol": "ΔT_e",
+          "symbol_latex": "\\Delta T_e"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "reduced_pressure",
+          "description": "P/P_c.",
+          "unit": "1",
+          "symbol": "P_r",
+          "symbol_latex": "P_{r}"
+        },
+        {
+          "name": "liquid_prandtl_number",
+          "description": "Prandtl number of the liquid.",
+          "unit": "1",
+          "symbol": "Pr_l",
+          "symbol_latex": "Pr_l"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Rohsenow: q = μ_l·h_fg·√(g·(ρ_l − ρ_v)/σ)·[c_p·ΔT_e/(C_sf·h_fg·Pr_l^n)]³",
+          "latex": "\\text{Rohsenow: } q = \\mu_l\\,h_{fg}\\sqrt{\\frac{g\\,(\\rho_l-\\rho_v)}{\\sigma}}\\left[\\frac{c_p\\,\\Delta T_e}{C_{sf}\\,h_{fg}\\,Pr_l^{\\,n}}\\right]^3"
+        },
+        {
+          "text": "Mostinski: h = 0.00417·P_c^0.69·q^0.7·(1.8·P_r^0.17 + 4·P_r^1.2 + 10·P_r^10), P_c in kPa",
+          "latex": "\\text{Mostinski: } h = 0.00417\\,P_c^{0.69}\\,q^{0.7}\\left(1.8\\,P_r^{0.17} + 4\\,P_r^{1.2} + 10\\,P_r^{10}\\right)"
+        },
+        {
+          "text": "Cooper: h = 55·P_r^(0.12 − 0.2·log10 R_p)·(−log10 P_r)^(−0.55)·M^(−0.5)·q^0.67",
+          "latex": "\\text{Cooper: } h = 55\\,P_r^{\\,0.12 - 0.2\\log_{10} R_p}\\left(-\\log_{10} P_r\\right)^{-0.55} M^{-0.5}\\,q^{0.67}"
+        },
+        {
+          "text": "h = q/ΔT_e",
+          "latex": "h = \\frac{q}{\\Delta T_e}"
+        }
+      ],
+      "assumptions": [
+        "Saturated pool boiling of a pure liquid on a single clean surface, in the nucleate regime.",
+        "Properties at the saturation temperature."
+      ],
+      "limitations": [
+        "Not for mixtures (the coefficient is lower), for tube bundles (convection in the bundle raises it), for flow boiling inside tubes or for subcooled liquid.",
+        "No check that the heat flux is below the critical heat flux; use mechanical/V-9305.",
+        "The scatter of pool boiling data is large; surface finish, ageing and fouling change the result."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Rohsenow, W. M., A method of correlating heat transfer data for surface boiling of liquids, Transactions of the ASME 74 (1952), 969-976",
+          "license_status": "method_cited",
+          "note": "q = μ_l·h_fg·√(g·(ρ_l − ρ_v)/σ)·[c_p·ΔT/(C_sf·h_fg·Pr_l^n)]³, with the constant C_sf of the liquid-surface pair (about 0.006 to 0.015) and n = 1 for water, 1.7 for other liquids. The paper was not read; the equation is as coded in the open-source ht library (C. Bell), whose documented example (water at 1 atm on oxidised aluminium, ΔT = 4.9 K, C_sf = 0.011, n = 1.26: h = 3723.66 W/(m²·K)) is reproduced as a verification case. Because the heat flux goes with the cube of ΔT/C_sf, an uncertain C_sf changes the result several-fold; no default is given."
+        },
+        {
+          "title": "Mostinski, I. L., Application of the rule of corresponding states for calculation of heat transfer and critical heat flux, Teploenergetika 4 (1963), 66",
+          "license_status": "method_cited",
+          "note": "h = 0.00417·P_c^0.69·q^0.7·F_P with P_c in kPa, q in W/m² and F_P = 1.8·P_r^0.17 + 4·P_r^1.2 + 10·P_r^10. The paper was not read; the equation is as coded in ht, whose example (water at 1 atm, ΔT = 4.3 K: 1185.05 W/(m²·K)) is reproduced as a verification case."
+        },
+        {
+          "title": "Cooper, M. G., Saturation nucleate pool boiling: a simple correlation, Institution of Chemical Engineers Symposium Series 86 (1984), 785-793",
+          "license_status": "method_cited",
+          "note": "h = 55·P_r^(0.12 − 0.2·log10 R_p)·(−log10 P_r)^(−0.55)·M^(−0.5)·q^0.67 with q in W/m², the roughness R_p in micrometres and the molar mass M in g/mol. The paper was not read; the equation is as coded in ht, whose example (water at 1 atm, ΔT = 4.3 K, R_p = 1 μm: 1558.14 W/(m²·K)) is reproduced as a verification case. Cooper's factor 1.7 for horizontal copper cylinders is not applied."
+        }
+      ],
+      "related": [
+        "mechanical/V-9305",
+        "mechanical/V-9301",
+        "mechanical/V-9008"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/V-9304.yaml"
+      },
+      "name_zh": "核态池沸腾传热系数（Rohsenow、Mostinski、Cooper）",
+      "keywords": [
+        "nucleate boiling",
+        "pool boiling",
+        "boiling heat transfer coefficient",
+        "Rohsenow",
+        "Mostinski",
+        "Cooper",
+        "kettle reboiler",
+        "wall superheat",
+        "核态沸腾",
+        "池沸腾",
+        "沸腾传热系数",
+        "沸腾换热",
+        "再沸器"
+      ],
+      "group": "exchanger-thermal",
+      "slug": "v-9304-nucleate-pool-boiling",
+      "guidance": "Use this to estimate the boiling coefficient on the outside of a tube or a heated surface in a kettle reboiler, evaporator or boiler: give the wall superheat or the heat flux and one of three correlations. Compare two methods, since they scatter widely, and check the heat flux against the critical value.",
+      "updated": "2026-12-17T08:43:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 217,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/217"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-9304-V1"
+    },
+    {
+      "id": "mechanical/V-9305",
+      "name": "Critical heat flux of pool boiling: plate, tube and tube bundle",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Critical (peak nucleate) heat flux of saturated pool boiling by the hydrodynamic formula with a chosen constant, for a horizontal tube with the constant from its diameter, or from the reduced pressure alone (Mostinski), with Palen's reduction for a tube bundle and the ratio of an operating heat flux to the limit.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "method",
+          "description": "zuber (hydrodynamic formula with a constant you choose), horizontal_tube (constant from the tube diameter) or mostinski (from the reduced pressure alone).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "zuber",
+            "horizontal_tube",
+            "mostinski"
+          ]
+        },
+        {
+          "name": "latent_heat",
+          "description": "Latent heat of vaporisation (zuber, horizontal_tube).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_fg",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "h_{fg}"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the saturated liquid (zuber, horizontal_tube).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{l}"
+        },
+        {
+          "name": "vapour_density",
+          "description": "Density of the saturated vapour (zuber, horizontal_tube).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_v",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{v}"
+        },
+        {
+          "name": "surface_tension",
+          "description": "Surface tension (zuber, horizontal_tube).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ",
+          "unit": "mN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mN/m"
+          },
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "zuber_constant",
+          "description": "Constant K of the hydrodynamic formula (zuber): 0.131 Zuber, 0.149 Lienhard and Dhir for a large flat plate, 0.18 Rohsenow. No default.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.1,
+            "soft_max": 0.2,
+            "unit": "",
+            "reason": "Published constants lie between about 0.11 and 0.18."
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "tube_outside_diameter",
+          "description": "Outside diameter of the tube (horizontal_tube, and for the bundle correction).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "pressure",
+          "description": "Absolute pressure (mostinski).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "critical_pressure",
+          "description": "Critical pressure of the fluid (mostinski).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_c",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{c}"
+        },
+        {
+          "name": "bundle_diameter",
+          "description": "Diameter of the tube bundle (optional; with the tube count gives the bundle correction).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{b}"
+        },
+        {
+          "name": "tube_count",
+          "description": "Number of tubes in the bundle; count each leg of a U-tube (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N"
+        },
+        {
+          "name": "heat_flux",
+          "description": "Operating heat flux on the tube surface (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "kW/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW/m**2"
+          },
+          "symbol_latex": "q"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "critical_heat_flux",
+          "description": "Critical heat flux of the single surface.",
+          "unit": "kW/m**2",
+          "symbol": "q_max",
+          "symbol_latex": "q_{max}"
+        },
+        {
+          "name": "bundle_critical_heat_flux",
+          "description": "Critical heat flux of the bundle, on tube surface.",
+          "unit": "kW/m**2",
+          "symbol": "q_b",
+          "symbol_latex": "q_b"
+        },
+        {
+          "name": "bundle_factor",
+          "description": "Bundle correction factor.",
+          "unit": "1",
+          "symbol": "φ_b",
+          "symbol_latex": "\\phi_b"
+        },
+        {
+          "name": "flux_ratio",
+          "description": "Operating heat flux over the limit (bundle value when given).",
+          "unit": "1",
+          "symbol": "q/q_max",
+          "symbol_latex": "q/q_{max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "flux_constant",
+          "description": "Constant K used.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "dimensionless_radius",
+          "description": "R' = R·√(g·(ρ_l − ρ_v)/σ).",
+          "unit": "1",
+          "symbol": "R'",
+          "symbol_latex": "R'"
+        },
+        {
+          "name": "reduced_pressure",
+          "description": "P/P_c.",
+          "unit": "1",
+          "symbol": "P_r",
+          "symbol_latex": "P_{r}"
+        },
+        {
+          "name": "bundle_geometry_factor",
+          "description": "ψ_b = D_b/(N·D_o).",
+          "unit": "1",
+          "symbol": "ψ_b",
+          "symbol_latex": "\\psi_b"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "q_max = K·h_fg·√ρ_v·[σ·g·(ρ_l − ρ_v)]^(1/4)",
+          "latex": "q_{max} = K\\,h_{fg}\\sqrt{\\rho_v}\\left[\\sigma\\,g\\,(\\rho_l-\\rho_v)\\right]^{1/4}"
+        },
+        {
+          "text": "horizontal tube: R' = (D_o/2)·√(g·(ρ_l − ρ_v)/σ);  K = 0.118 for R' > 1.17, else 0.123·R'^(−1/4)",
+          "latex": "R' = \\frac{D_o}{2}\\sqrt{\\frac{g\\,(\\rho_l-\\rho_v)}{\\sigma}},\\qquad K = 0.118\\ (R' > 1.17),\\quad 0.123\\,R'^{-1/4}\\ \\text{otherwise}"
+        },
+        {
+          "text": "Mostinski: q_max = 367·P_c·P_r^0.35·(1 − P_r)^0.9, in W/m² with P_c in kPa",
+          "latex": "\\text{Mostinski: } q_{max} = 367\\,P_c\\,P_r^{0.35}\\,(1-P_r)^{0.9}"
+        },
+        {
+          "text": "bundle: ψ_b = D_b/(N·D_o);  φ_b = min(3.1·ψ_b, 1);  q_b = φ_b·q_max",
+          "latex": "\\psi_b = \\frac{D_b}{N\\,D_o},\\qquad \\phi_b = \\min(3.1\\,\\psi_b,\\ 1),\\qquad q_b = \\phi_b\\,q_{max}"
+        }
+      ],
+      "assumptions": [
+        "Saturated pool boiling of a pure liquid on a clean, well wetted surface facing up or on a horizontal tube.",
+        "Properties at the saturation temperature."
+      ],
+      "limitations": [
+        "Not for flow boiling in tubes, subcooled liquid, liquid metals or poorly wetted surfaces.",
+        "Mixtures, and bundles with unusual layouts, need the specialised methods; the bundle factor is written from memory.",
+        "The constants scatter by about ±20 %; keep a margin."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Zuber, N., On the stability of boiling heat transfer, Transactions of the ASME 80 (1958), 711-720; Lienhard, J. H., and Dhir, V. K., Extended hydrodynamic theory of the peak and minimum pool boiling heat fluxes, NASA CR-2270 (1973)",
+          "license_status": "method_cited",
+          "note": "q_max = K·h_fg·√ρ_v·[σ·g·(ρ_l − ρ_v)]^(1/4). Zuber derived K = π/24 = 0.131; Lienhard and Dhir found 0.149 for a large flat plate; 0.18 (Rohsenow, Kutateladze 0.16) is also used. For a horizontal cylinder of radius R, with R' = R·√(g·(ρ_l − ρ_v)/σ): K = 0.118 for R' above 1.17 and K = 0.123·R'^(−1/4) for R' from 0.12 to 1.17 (Sun and Lienhard, as given by Serth, Process Heat Transfer). The papers were not read. The plate formula and the large-cylinder constant are as coded in the open-source ht library (C. Bell), whose examples (444 307 W/m² with K = 0.149; 351 867 W/m² for a 12.7 mm tube) are reproduced as verification cases; for small cylinders ht's code has 0.125 where its own documentation and this calculation have 0.123."
+        },
+        {
+          "title": "Mostinski, I. L., Teploenergetika 4 (1963), 66, in the form of the Heat Exchanger Design Handbook (Schlünder, ed., Hemisphere, 1987)",
+          "license_status": "method_cited",
+          "note": "q_max = 367·P_c·P_r^0.35·(1 − P_r)^0.9 in W/m² with P_c in kPa: an estimate from the pressure alone. Neither was read; the equation is as coded in ht, whose example (310.3 kPa, P_c = 2550 kPa: 398 406 W/m²) is reproduced as a verification case."
+        },
+        {
+          "title": "Palen, J. W., and Small, W. M., A new way to design kettle and internal reboilers, Hydrocarbon Processing 43(11) (1964), 199-208; as given in the Heat Exchanger Design Handbook and by Serth",
+          "license_status": "method_cited",
+          "note": "The critical heat flux of a horizontal bundle, based on the tube surface, is the single-tube value times φ_b = 3.1·ψ_b, not above 1, with ψ_b = D_b/(N·D_o), the ratio of the bundle envelope surface π·D_b·L to the tube surface N·π·D_o·L: vapour from the lower tubes blankets the upper ones in large bundles. Written from memory; no source for it was read."
+        }
+      ],
+      "related": [
+        "mechanical/V-9304",
+        "mechanical/V-9301",
+        "mechanical/V-8112"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/V-9305.yaml"
+      },
+      "name_zh": "池沸腾临界热流密度（平板、单管与管束）",
+      "keywords": [
+        "critical heat flux",
+        "CHF",
+        "burnout",
+        "peak heat flux",
+        "Zuber",
+        "departure from nucleate boiling",
+        "kettle reboiler maximum heat flux",
+        "film boiling",
+        "临界热流密度",
+        "临界热负荷",
+        "烧毁",
+        "膜态沸腾",
+        "再沸器最大热流密度"
+      ],
+      "group": "exchanger-thermal",
+      "slug": "v-9305-critical-heat-flux",
+      "guidance": "Use this to find the heat flux at which nucleate boiling breaks down and a vapour film covers the surface, for a plate, a single horizontal tube or a kettle reboiler bundle. Keep the design heat flux well below it; the calculation returns the ratio when you give the operating heat flux.",
+      "updated": "2026-12-17T08:43:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 217,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/217"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-9305-V1"
+    },
+    {
       "id": "mechanical/V-9310",
       "name": "Steam consumption and condensate flow of a steam heater",
       "version": "1.0.0",
@@ -93699,7 +95202,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9310-steam-consumption-condensate",
       "guidance": "Use this to size the steam supply, control valve and steam trap of a heater, reboiler, jacket or coil: give the heat duty and the pressure in the steam space and it returns the steam flow and the condensate flow. Use the pressure after the control valve, where the latent heat is larger than at boiler pressure.",
-      "updated": "2026-12-17T08:21:31+00:00",
+      "updated": "2026-12-17T08:25:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -95367,7 +96870,7 @@
           "description": "Largest force per unit weld length, f_max · a.",
           "unit": "N/mm",
           "symbol": "q_max",
-          "symbol_latex": "q_{\\max}"
+          "symbol_latex": "q_{max}"
         },
         {
           "name": "utilization",
@@ -96390,7 +97893,7 @@
           "description": "Largest force per unit weld length in the group.",
           "unit": "N/mm",
           "symbol": "q_max",
-          "symbol_latex": "q_{\\max}"
+          "symbol_latex": "q_{max}"
         },
         {
           "name": "location_x",
