@@ -1,0 +1,110 @@
+calculation: mechanical/G-3406
+cases:
+- id: G-3406-P1
+  title: IPE 400 in S355
+  kind: published
+  source: 'Section tables give A_v,z = 42.69 cm² for IPE 400 and design tables list V_pl,Rd = 875 kN in S355 (quoted
+    from memory, not re-read). By hand: 4269 x 355/sqrt(3) = 875.0 kN.'
+  inputs:
+    shear_area:
+      value: 4269
+      unit: mm**2
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_resistance:
+        value: 875
+        unit: kN
+        rel_tol: 0.001
+- id: G-3406-V1
+  title: The same section with a design shear of 300 kN
+  kind: hand_calculation
+  source: '300/875.0 = 0.343, below half: no reduction of the bending resistance.'
+  inputs:
+    shear_area:
+      value: 4269
+      unit: mm**2
+    yield_strength:
+      value: 355
+      unit: MPa
+    design_shear:
+      value: 300
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      shear_resistance:
+        value: 874.971
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.342868
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-3406-V2
+  title: High shear, 600 kN
+  kind: hand_calculation
+  source: '600/875.0 = 0.686, above 0.5: the check passes with the high-shear warning.'
+  inputs:
+    shear_area:
+      value: 4269
+      unit: mm**2
+    yield_strength:
+      value: 355
+      unit: MPa
+    design_shear:
+      value: 600
+      unit: kN
+  expect:
+    warnings:
+    - high_shear
+    results:
+      shear_resistance:
+        value: 874.971
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.685737
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-3406-B1
+  title: Shear just below half the resistance with γ_M0 = 1.1
+  kind: boundary
+  source: V_pl,Rd = 875.0/1.1 = 795.4 kN. A shear of 397 kN is 0.499 of it, just below half, so there is no high-shear
+    warning.
+  inputs:
+    shear_area:
+      value: 4269
+      unit: mm**2
+    yield_strength:
+      value: 355
+      unit: MPa
+    gamma_m0: 1.1
+    design_shear:
+      value: 397.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      shear_resistance:
+        value: 795.429
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.499102
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-3406-R1
+  title: Zero shear area
+  kind: reject
+  inputs:
+    shear_area:
+      value: 0
+      unit: mm**2
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect_error: out_of_scope

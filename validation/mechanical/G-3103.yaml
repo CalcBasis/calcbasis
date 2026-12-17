@@ -1,0 +1,162 @@
+calculation: mechanical/G-3103
+cases:
+- id: G-3103-V1
+  title: IPE 400 in S355 with V_Ed = 700 kN
+  kind: hand_calculation
+  source: 'V_Ed/V_pl,Rd = 0.8: ρ = (1.6 - 1)² = 0.36. A_w = 373 x 8.6 = 3207.8 mm²; ρ·A_w²/(4·t_w) = 0.36 x 3207.8²/34.4
+    = 107,686 mm³. M_y,V,Rd = (1,307,000 - 107,686) x 355 = 425.8 kN·m, against 464.0 kN·m without shear.'
+  inputs:
+    design_shear:
+      value: 700
+      unit: kN
+    shear_resistance:
+      value: 875.0
+      unit: kN
+    plastic_modulus:
+      value: 1307000
+      unit: mm**3
+    web_depth:
+      value: 373
+      unit: mm
+    web_thickness:
+      value: 8.6
+      unit: mm
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      bending_resistance:
+        value: 425.757
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rho:
+        value: 0.36
+        unit: '1'
+        rel_tol: 1.0e-05
+      unreduced_resistance:
+        value: 463.985
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-3103-V2
+  title: Low shear, no reduction
+  kind: hand_calculation
+  source: 'V_Ed = 300 kN is 0.343 of V_pl,Rd: ρ = 0 and M_y,V,Rd = M_y,c,Rd = 463.985 kN·m. M_Ed = 400 kN·m gives
+    0.862.'
+  inputs:
+    design_shear:
+      value: 300
+      unit: kN
+    design_moment:
+      value: 400
+      unit: kN*m
+    shear_resistance:
+      value: 875.0
+      unit: kN
+    plastic_modulus:
+      value: 1307000
+      unit: mm**3
+    web_depth:
+      value: 373
+      unit: mm
+    web_thickness:
+      value: 8.6
+      unit: mm
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      bending_resistance:
+        value: 463.985
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rho:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      utilization:
+        value: 0.862097
+        unit: '1'
+        rel_tol: 1.0e-05
+      unreduced_resistance:
+        value: 463.985
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.342857
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-3103-B1
+  title: Shear equal to the shear resistance
+  kind: boundary
+  source: 'ρ = 1: the web contributes nothing. M = (1,307,000 - 3207.8²/34.4) x 355 = (1,307,000 - 299,127) x 355
+    = 357.8 kN·m.'
+  inputs:
+    design_shear:
+      value: 875.0
+      unit: kN
+    shear_resistance:
+      value: 875.0
+      unit: kN
+    plastic_modulus:
+      value: 1307000
+      unit: mm**3
+    web_depth:
+      value: 373
+      unit: mm
+    web_thickness:
+      value: 8.6
+      unit: mm
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      bending_resistance:
+        value: 357.795
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rho:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      unreduced_resistance:
+        value: 463.985
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-3103-R1
+  title: Shear above the shear resistance
+  kind: reject
+  source: The section fails in shear, so no reduced moment is returned.
+  inputs:
+    design_shear:
+      value: 900
+      unit: kN
+    shear_resistance:
+      value: 875.0
+      unit: kN
+    plastic_modulus:
+      value: 1307000
+      unit: mm**3
+    web_depth:
+      value: 373
+      unit: mm
+    web_thickness:
+      value: 8.6
+      unit: mm
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect_error: out_of_scope

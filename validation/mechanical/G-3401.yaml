@@ -1,0 +1,226 @@
+calculation: mechanical/G-3401
+cases:
+- id: G-3401-P1
+  title: W18x50 in ASTM A992, LRFD
+  kind: published
+  source: 'AISC Manual table 3-2 lists φ_v V_nx = 192 kips for W18x50 (quoted from memory, not re-read). By hand:
+    A_w = 18.0 x 0.355 = 6.39 in², V_n = 0.6 x 50 x 6.39 = 191.7 kips; h/t_w = 45.2 is below 2.24 x sqrt(29,000/50)
+    = 53.9, so C_v1 = 1.0 and φ_v = 1.00.'
+  inputs:
+    section: rolled_i
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    depth:
+      value: 18.0
+      unit: in
+    web_thickness:
+      value: 0.355
+      unit: in
+    web_slenderness: 45.2
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 852.724
+        unit: kN
+        rel_tol: 1.0e-05
+      cv1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      kv:
+        value: 5.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_area:
+        value: 4122.57
+        unit: mm**2
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 192
+        unit: kip
+        rel_tol: 0.002
+- id: G-3401-V1
+  title: The same beam, ASD
+  kind: hand_calculation
+  source: V_n/Ω_v = 191.7/1.50 = 127.8 kips.
+  inputs:
+    section: rolled_i
+    design_basis: ASD
+    yield_strength:
+      value: 50
+      unit: ksi
+    depth:
+      value: 18.0
+      unit: in
+    web_thickness:
+      value: 0.355
+      unit: in
+    web_slenderness: 45.2
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 852.724
+        unit: kN
+        rel_tol: 1.0e-05
+      cv1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      kv:
+        value: 5.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_area:
+        value: 4122.57
+        unit: mm**2
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 127.8
+        unit: kip
+        rel_tol: 0.001
+- id: G-3401-V2
+  title: Built-up girder web, h/t_w = 120, unstiffened
+  kind: hand_calculation
+  source: 'k_v = 5.34: 1.10 x sqrt(5.34 x 29,000/50) = 61.22. C_v1 = 61.22/120 = 0.510. A_w = 1250 x 10 = 12,500
+    mm²; V_n = 0.6 x 344.74 x 12,500 x 0.510 = 1319 kN; φ_v V_n = 0.90 x 1319 = 1187 kN.'
+  inputs:
+    section: other
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    depth:
+      value: 1250
+      unit: mm
+    web_thickness:
+      value: 10
+      unit: mm
+    web_slenderness: 120
+  expect:
+    warnings:
+    - web_shear_buckling
+    results:
+      available_strength:
+        value: 1187.1
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1319.0
+        unit: kN
+        rel_tol: 1.0e-05
+      cv1:
+        value: 0.510148
+        unit: '1'
+        rel_tol: 1.0e-05
+      kv:
+        value: 5.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_area:
+        value: 12500.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+- id: G-3401-V3
+  title: The same web with stiffeners at a/h = 1
+  kind: hand_calculation
+  source: 'k_v = 5 + 5/1² = 10: 1.10 x sqrt(10 x 29,000/50) = 83.77; C_v1 = 83.77/120 = 0.698.'
+  inputs:
+    section: other
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    depth:
+      value: 1250
+      unit: mm
+    web_thickness:
+      value: 10
+      unit: mm
+    web_slenderness: 120
+    stiffener_spacing_ratio: 1.0
+  expect:
+    warnings:
+    - web_shear_buckling
+    results:
+      available_strength:
+        value: 1624.49
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1804.99
+        unit: kN
+        rel_tol: 1.0e-05
+      cv1:
+        value: 0.698113
+        unit: '1'
+        rel_tol: 1.0e-05
+      kv:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_area:
+        value: 12500.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+- id: G-3401-B1
+  title: Rolled shape just above the 2.24 limit
+  kind: boundary
+  source: 'h/t_w = 54.0 is above 53.9, so the general rule applies: still below 61.2, so C_v1 = 1.0, but φ_v drops
+    to 0.90: 0.90 x 191.7 = 172.5 kips.'
+  inputs:
+    section: rolled_i
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    depth:
+      value: 18.0
+      unit: in
+    web_thickness:
+      value: 0.355
+      unit: in
+    web_slenderness: 54.0
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 852.724
+        unit: kN
+        rel_tol: 1.0e-05
+      cv1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      kv:
+        value: 5.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_area:
+        value: 4122.57
+        unit: mm**2
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 172.5
+        unit: kip
+        rel_tol: 0.001
+- id: G-3401-R1
+  title: Unknown design basis
+  kind: reject
+  inputs:
+    section: rolled_i
+    design_basis: LSD
+    yield_strength:
+      value: 50
+      unit: ksi
+    depth:
+      value: 18.0
+      unit: in
+    web_thickness:
+      value: 0.355
+      unit: in
+    web_slenderness: 45.2
+  expect_error: invalid_value
