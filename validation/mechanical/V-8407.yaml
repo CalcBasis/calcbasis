@@ -1,0 +1,143 @@
+calculation: mechanical/V-8407
+cases:
+  - id: V-8407-V1
+    title: Air at 20 degC across a 1 m shell, 20 mm tubes on 25 mm triangular pitch, shedding at 150 Hz
+    kind: hand_calculation
+    source: >-
+      Solidity 0.9069 x 0.8^2 = 0.5804; c_e = 343/sqrt(1 + 0.5804) = 272.8 m/s. f_a1 = 272.8/(2 x 1) = 136.4
+      Hz, then 272.8 and 409.3 Hz. 150/136.4 = 1.100, inside the 20 % band: resonance possible.
+    inputs:
+      shell_diameter: {value: 1000, unit: mm}
+      tube_od: {value: 20, unit: mm}
+      tube_pitch: {value: 25, unit: mm}
+      layout: triangular
+      speed_of_sound: {value: 343, unit: m/s}
+      excitation_frequency: {value: 150, unit: Hz}
+    expect:
+      warnings: [acoustic_resonance_possible]
+      results:
+        acoustic_frequency_1: {value: 136.4201, unit: Hz, rel_tol: 1.0e-6}
+        acoustic_frequency_2: {value: 272.8403, unit: Hz, rel_tol: 1.0e-6}
+        acoustic_frequency_3: {value: 409.2604, unit: Hz, rel_tol: 1.0e-6}
+        frequency_ratio: {value: 1.099545, unit: "1", rel_tol: 1.0e-6}
+        effective_speed_of_sound: {value: 272.8403, unit: m/s, rel_tol: 1.0e-6}
+        nearest_mode: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        speed_of_sound_used: {value: 343, unit: m/s, rel_tol: 1.0e-6}
+        solidity: {value: 0.5804158, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8407-V2
+    title: Process gas at 20 bar, speed of sound from the gas properties, square pitch
+    kind: hand_calculation
+    source: >-
+      c = sqrt(1.3 x 2.0e6/12) = 465.5 m/s. Solidity 0.7854 x 0.75^2 = 0.4418; c_e = 387.7 m/s. Across 1.5 m:
+      129.2, 258.4 and 387.7 Hz. A shedding frequency of 60 Hz is 0.464 of the first: outside the band.
+    inputs:
+      shell_diameter: {value: 1500, unit: mm}
+      tube_od: {value: 19.05, unit: mm}
+      tube_pitch: {value: 25.4, unit: mm}
+      layout: square
+      specific_heat_ratio: 1.3
+      pressure: {value: 2000, unit: kPa}
+      density: {value: 12, unit: kg/m**3}
+      excitation_frequency: {value: 60, unit: Hz}
+    expect:
+      no_warnings: true
+      results:
+        acoustic_frequency_1: {value: 129.2184, unit: Hz, rel_tol: 1.0e-6}
+        acoustic_frequency_2: {value: 258.4368, unit: Hz, rel_tol: 1.0e-6}
+        acoustic_frequency_3: {value: 387.6552, unit: Hz, rel_tol: 1.0e-6}
+        frequency_ratio: {value: 0.4643302, unit: "1", rel_tol: 1.0e-6}
+        effective_speed_of_sound: {value: 387.6552, unit: m/s, rel_tol: 1.0e-6}
+        nearest_mode: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        speed_of_sound_used: {value: 465.4747, unit: m/s, rel_tol: 1.0e-6}
+        solidity: {value: 0.4417865, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8407-V3
+    title: Frequencies only
+    kind: hand_calculation
+    source: >-
+      Without an excitation frequency only the three acoustic frequencies are returned: 170.5, 341.1, 511.6 Hz
+      for 0.8 m.
+    inputs:
+      shell_diameter: {value: 800, unit: mm}
+      tube_od: {value: 20, unit: mm}
+      tube_pitch: {value: 25, unit: mm}
+      layout: triangular
+      speed_of_sound: {value: 343, unit: m/s}
+    expect:
+      no_warnings: true
+      results:
+        acoustic_frequency_1: {value: 170.5252, unit: Hz, rel_tol: 1.0e-6}
+        acoustic_frequency_2: {value: 341.0503, unit: Hz, rel_tol: 1.0e-6}
+        acoustic_frequency_3: {value: 511.5755, unit: Hz, rel_tol: 1.0e-6}
+        effective_speed_of_sound: {value: 272.8403, unit: m/s, rel_tol: 1.0e-6}
+        speed_of_sound_used: {value: 343, unit: m/s, rel_tol: 1.0e-6}
+        solidity: {value: 0.5804158, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8407-V4
+    title: Excitation near the second mode
+    kind: hand_calculation
+    source: >-
+      300 Hz is nearest the second mode (272.8 Hz): ratio 1.100, within 20 %.
+    inputs:
+      shell_diameter: {value: 1000, unit: mm}
+      tube_od: {value: 20, unit: mm}
+      tube_pitch: {value: 25, unit: mm}
+      layout: triangular
+      speed_of_sound: {value: 343, unit: m/s}
+      excitation_frequency: {value: 300, unit: Hz}
+    expect:
+      warnings: [acoustic_resonance_possible]
+      results:
+        acoustic_frequency_1: {value: 136.4201, unit: Hz, rel_tol: 1.0e-6}
+        acoustic_frequency_2: {value: 272.8403, unit: Hz, rel_tol: 1.0e-6}
+        acoustic_frequency_3: {value: 409.2604, unit: Hz, rel_tol: 1.0e-6}
+        frequency_ratio: {value: 1.099545, unit: "1", rel_tol: 1.0e-6}
+        effective_speed_of_sound: {value: 272.8403, unit: m/s, rel_tol: 1.0e-6}
+        nearest_mode: {value: 2, unit: "1", rel_tol: 1.0e-6}
+        speed_of_sound_used: {value: 343, unit: m/s, rel_tol: 1.0e-6}
+        solidity: {value: 0.5804158, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8407-B1
+    title: Excitation exactly 20 % above the first mode
+    kind: boundary
+    source: >-
+      1.2 x 136.4201 = 163.7042 Hz is on the edge of the band and counts as possible resonance.
+    inputs:
+      shell_diameter: {value: 1000, unit: mm}
+      tube_od: {value: 20, unit: mm}
+      tube_pitch: {value: 25, unit: mm}
+      layout: triangular
+      speed_of_sound: {value: 343, unit: m/s}
+      excitation_frequency: {value: 163.704150114, unit: Hz}
+    expect:
+      warnings: [acoustic_resonance_possible]
+      results:
+        acoustic_frequency_1: {value: 136.4201, unit: Hz, rel_tol: 1.0e-6}
+        acoustic_frequency_2: {value: 272.8403, unit: Hz, rel_tol: 1.0e-6}
+        acoustic_frequency_3: {value: 409.2604, unit: Hz, rel_tol: 1.0e-6}
+        frequency_ratio: {value: 1.2, unit: "1", rel_tol: 1.0e-6}
+        effective_speed_of_sound: {value: 272.8403, unit: m/s, rel_tol: 1.0e-6}
+        nearest_mode: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        speed_of_sound_used: {value: 343, unit: m/s, rel_tol: 1.0e-6}
+        solidity: {value: 0.5804158, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8407-R1
+    title: Pitch not larger than the tube
+    kind: reject
+    source: >-
+      Tubes of 25 mm cannot sit on a 20 mm pitch.
+    inputs:
+      shell_diameter: {value: 1000, unit: mm}
+      tube_od: {value: 25, unit: mm}
+      tube_pitch: {value: 20, unit: mm}
+      layout: triangular
+      speed_of_sound: {value: 343, unit: m/s}
+    expect_error: out_of_scope
+  - id: V-8407-R2
+    title: No speed of sound and incomplete gas data
+    kind: reject
+    source: >-
+      Either the speed of sound or all three gas properties are needed.
+    inputs:
+      shell_diameter: {value: 1000, unit: mm}
+      tube_od: {value: 20, unit: mm}
+      tube_pitch: {value: 25, unit: mm}
+      layout: triangular
+      specific_heat_ratio: 1.4
+    expect_error: missing_input

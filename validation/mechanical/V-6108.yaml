@@ -1,0 +1,127 @@
+calculation: mechanical/V-6108
+cases:
+  - id: V-6108-V1
+    title: 3 m section of a 10 degree skirt, 800 kN and 2500 kN.m, 14 mm
+    kind: hand_calculation
+    source: >-
+      Weight per length 800000/(pi x 3000) = 84.88 N/mm; moment 4 x 2.5e9/(pi x 3000^2) = 353.68 N/mm.
+      Meridional force (84.88 + 353.68)/cos 10 = 445.3 N/mm, stress 31.81 MPa compression; windward (353.68 -
+      84.88)/cos 10/14 = 19.50 MPa tension. For 90 MPa: 4.95 mm. Thrust 438.56 x tan 10 = 77.33 N/mm; ring
+      force x 1500 mm = 116.0 kN.
+    inputs:
+      weight: {value: 800, unit: kN}
+      moment: {value: 2500, unit: kN*m}
+      mean_diameter: {value: 3000, unit: mm}
+      thickness: {value: 14, unit: mm}
+      half_apex_angle: {value: 10, unit: deg}
+      allowable_compressive_stress: {value: 90, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        compressive_stress: {value: 31.80898, unit: MPa, rel_tol: 1.0e-6}
+        tensile_stress: {value: 19.49583, unit: MPa, rel_tol: 1.0e-6}
+        required_thickness: {value: 4.948064, unit: mm, rel_tol: 1.0e-6}
+        utilisation: {value: 0.3534332, unit: "1", rel_tol: 1.0e-6}
+        radial_thrust: {value: 77.33001, unit: N/mm, rel_tol: 1.0e-6}
+        ring_force: {value: 115.995, unit: kN, rel_tol: 1.0e-6}
+        meridional_force: {value: 445.3258, unit: N/mm, rel_tol: 1.0e-6}
+        cone_factor: {value: 1.015427, unit: "1", rel_tol: 1.0e-6}
+  - id: V-6108-V2
+    title: Heavy vessel with a small moment, section stays in compression
+    kind: hand_calculation
+    source: >-
+      Weight 238.73 N/mm, moment 95.49 N/mm: the weight is larger, so the windward side stays in compression
+      (-12.05 MPa) and a note says so. Leeward 28.13 MPa.
+    inputs:
+      weight: {value: 1500, unit: kN}
+      moment: {value: 300, unit: kN*m}
+      mean_diameter: {value: 2000, unit: mm}
+      thickness: {value: 12, unit: mm}
+      half_apex_angle: {value: 8, unit: deg}
+    expect:
+      warnings: [no_net_tension]
+      results:
+        compressive_stress: {value: 28.12583, unit: MPa, rel_tol: 1.0e-6}
+        tensile_stress: {value: -12.05393, unit: MPa, rel_tol: 1.0e-6}
+        radial_thrust: {value: 46.97231, unit: N/mm, rel_tol: 1.0e-6}
+        ring_force: {value: 46.97231, unit: kN, rel_tol: 1.0e-6}
+        meridional_force: {value: 337.51, unit: N/mm, rel_tol: 1.0e-6}
+        cone_factor: {value: 1.009828, unit: "1", rel_tol: 1.0e-6}
+  - id: V-6108-V3
+    title: Thin skirt above the allowable compressive stress
+    kind: hand_calculation
+    source: >-
+      Same loads as the first case on 4 mm: 111.3 MPa is above the allowable 90 MPa, utilisation 1.237; the
+      note gives the 4.95 mm needed.
+    inputs:
+      weight: {value: 800, unit: kN}
+      moment: {value: 2500, unit: kN*m}
+      mean_diameter: {value: 3000, unit: mm}
+      thickness: {value: 4, unit: mm}
+      half_apex_angle: {value: 10, unit: deg}
+      allowable_compressive_stress: {value: 90, unit: MPa}
+    expect:
+      warnings: [compression_above_allowable]
+      results:
+        compressive_stress: {value: 111.3314, unit: MPa, rel_tol: 1.0e-6}
+        tensile_stress: {value: 68.2354, unit: MPa, rel_tol: 1.0e-6}
+        required_thickness: {value: 4.948064, unit: mm, rel_tol: 1.0e-6}
+        utilisation: {value: 1.237016, unit: "1", rel_tol: 1.0e-6}
+        radial_thrust: {value: 77.33001, unit: N/mm, rel_tol: 1.0e-6}
+        ring_force: {value: 115.995, unit: kN, rel_tol: 1.0e-6}
+        meridional_force: {value: 445.3258, unit: N/mm, rel_tol: 1.0e-6}
+        cone_factor: {value: 1.015427, unit: "1", rel_tol: 1.0e-6}
+  - id: V-6108-V4
+    title: Steep 20 degree cone
+    kind: hand_calculation
+    source: >-
+      At 20 degrees the factor 1/cos is 1.0642 and the thrust is tan 20 = 0.3640 of the vertical force; the
+      angle is above the usual 15 degrees, so the range note appears.
+    inputs:
+      weight: {value: 800, unit: kN}
+      moment: {value: 2500, unit: kN*m}
+      mean_diameter: {value: 3000, unit: mm}
+      thickness: {value: 14, unit: mm}
+      half_apex_angle: {value: 20, unit: deg}
+    expect:
+      warnings: [outside_recommended_range]
+      results:
+        compressive_stress: {value: 33.33615, unit: MPa, rel_tol: 1.0e-6}
+        tensile_stress: {value: 20.43183, unit: MPa, rel_tol: 1.0e-6}
+        radial_thrust: {value: 159.6229, unit: N/mm, rel_tol: 1.0e-6}
+        ring_force: {value: 239.4343, unit: kN, rel_tol: 1.0e-6}
+        meridional_force: {value: 466.7061, unit: N/mm, rel_tol: 1.0e-6}
+        cone_factor: {value: 1.064178, unit: "1", rel_tol: 1.0e-6}
+  - id: V-6108-B1
+    title: Cylindrical skirt, zero angle
+    kind: boundary
+    source: >-
+      With alpha = 0 the result is that of a cylindrical skirt: (84.88 + 353.68)/14 = 31.33 MPa, and there is
+      no thrust.
+    inputs:
+      weight: {value: 800, unit: kN}
+      moment: {value: 2500, unit: kN*m}
+      mean_diameter: {value: 3000, unit: mm}
+      thickness: {value: 14, unit: mm}
+      half_apex_angle: {value: 0, unit: deg}
+    expect:
+      no_warnings: true
+      results:
+        compressive_stress: {value: 31.32573, unit: MPa, rel_tol: 1.0e-6}
+        tensile_stress: {value: 19.19964, unit: MPa, rel_tol: 1.0e-6}
+        radial_thrust: {value: 0, unit: N/mm, abs_tol: 1.0e-9}
+        ring_force: {value: 0, unit: kN, abs_tol: 1.0e-9}
+        meridional_force: {value: 438.5603, unit: N/mm, rel_tol: 1.0e-6}
+        cone_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-6108-R1
+    title: Angle above 45 degrees
+    kind: reject
+    source: >-
+      A 60 degree cone is not a skirt.
+    inputs:
+      weight: {value: 800, unit: kN}
+      moment: {value: 2500, unit: kN*m}
+      mean_diameter: {value: 3000, unit: mm}
+      thickness: {value: 14, unit: mm}
+      half_apex_angle: {value: 60, unit: deg}
+    expect_error: out_of_scope
