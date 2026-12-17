@@ -1,0 +1,108 @@
+calculation: mechanical/V-6101
+cases:
+  - id: V-6101-V1
+    title: Required skirt thickness, empty column in wind
+    kind: hand_calculation
+    source: >-
+      Skirt 2424 mm outside, M = 1800 kN m, empty mass 40 t (W = 392.266 kN), S_t E = 140 x 0.55 = 77 MPa, S_c
+      = 90 MPa. With D = 2424 - 4.925 = 2419.075 mm: n_M = 4 x 1.8e9/(pi x 2419.075^2) = 391.637 N/mm, n_W =
+      392 266/(pi x 2419.075) = 51.616 N/mm. Tension (391.637 - 51.616)/77 = 4.416 mm, compression (391.637 +
+      51.616)/90 = 4.925 mm; the compression side governs, t_r = 4.925 mm (the mean diameter was iterated).
+    inputs:
+      skirt_outside_diameter: {value: 2424, unit: mm}
+      overturning_moment: {value: 1800, unit: kN*m}
+      allowable_tensile_stress: {value: 140, unit: MPa}
+      joint_efficiency: 0.55
+      allowable_compressive_stress: {value: 90, unit: MPa}
+      mass: {value: 40000, unit: kg}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 4.925032, unit: mm, rel_tol: 1.0e-6}
+        axial_load_per_length: {value: 51.61566, unit: N/mm, rel_tol: 1.0e-6}
+        bending_load_per_length: {value: 391.6372, unit: N/mm, rel_tol: 1.0e-6}
+        weight: {value: 392.266, unit: kN, rel_tol: 1.0e-6}
+  - id: V-6101-V2
+    title: Stresses in a 12 mm skirt, operating weight
+    kind: hand_calculation
+    source: >-
+      Mass 120 t (W = 1176.80 kN), t = 12 mm, D = 2412 mm. Bending 4 x 1.8e9/(pi x 2412^2 x 12) = 32.828 MPa,
+      axial 1 176 798/(pi x 2412 x 12) = 12.942 MPa. Tension 19.886 MPa (utilisation 19.886/77 = 0.258),
+      compression 45.770 MPa (45.770/90 = 0.509).
+    inputs:
+      skirt_outside_diameter: {value: 2424, unit: mm}
+      overturning_moment: {value: 1800, unit: kN*m}
+      allowable_tensile_stress: {value: 140, unit: MPa}
+      joint_efficiency: 0.55
+      allowable_compressive_stress: {value: 90, unit: MPa}
+      mass: {value: 120000, unit: kg}
+      skirt_thickness: {value: 12, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 6.077014, unit: mm, rel_tol: 1.0e-6}
+        tensile_stress: {value: 19.88641, unit: MPa, rel_tol: 1.0e-6}
+        compressive_stress: {value: 45.76994, unit: MPa, rel_tol: 1.0e-6}
+        tension_utilisation: {value: 0.2582651, unit: "1", rel_tol: 1.0e-6}
+        compression_utilisation: {value: 0.5085549, unit: "1", rel_tol: 1.0e-6}
+        axial_load_per_length: {value: 154.9207, unit: N/mm, rel_tol: 1.0e-6}
+        bending_load_per_length: {value: 392.0105, unit: N/mm, rel_tol: 1.0e-6}
+        weight: {value: 1176.798, unit: kN, rel_tol: 1.0e-6}
+  - id: V-6101-B1
+    title: Heavy vessel with a small moment stays in compression
+    kind: boundary
+    source: >-
+      400 t with 100 kN m: n_W = 516.4 N/mm exceeds n_M = 21.8 N/mm, so there is no tension anywhere; t_r =
+      (21.78 + 516.38)/90 = 5.980 mm, with a note.
+    inputs:
+      skirt_outside_diameter: {value: 2424, unit: mm}
+      overturning_moment: {value: 100, unit: kN*m}
+      allowable_tensile_stress: {value: 140, unit: MPa}
+      joint_efficiency: 0.55
+      allowable_compressive_stress: {value: 90, unit: MPa}
+      mass: {value: 400000, unit: kg}
+    expect:
+      warnings: [no_tension]
+      results:
+        required_thickness: {value: 5.979536, unit: mm, rel_tol: 2.0e-6}
+        axial_load_per_length: {value: 516.3817, unit: N/mm, rel_tol: 2.0e-6}
+        bending_load_per_length: {value: 21.77661, unit: N/mm, rel_tol: 2.0e-6}
+        weight: {value: 3922.66, unit: kN, rel_tol: 2.0e-6}
+  - id: V-6101-B2
+    title: Skirt too thin for the loads
+    kind: boundary
+    source: >-
+      A 3 mm skirt under the loads of case V1: compression (391.2 + 51.6)/3 = about 147.6 MPa against 90 MPa;
+      the stresses are returned with an overstress warning.
+    inputs:
+      skirt_outside_diameter: {value: 2424, unit: mm}
+      overturning_moment: {value: 1800, unit: kN*m}
+      allowable_tensile_stress: {value: 140, unit: MPa}
+      joint_efficiency: 0.55
+      allowable_compressive_stress: {value: 90, unit: MPa}
+      mass: {value: 40000, unit: kg}
+      skirt_thickness: {value: 3, unit: mm}
+    expect:
+      warnings: [skirt_overstressed]
+      results:
+        required_thickness: {value: 4.925032, unit: mm, rel_tol: 2.0e-6}
+        tensile_stress: {value: 113.1467, unit: MPa, rel_tol: 2.0e-6}
+        compressive_stress: {value: 147.5298, unit: MPa, rel_tol: 2.0e-6}
+        tension_utilisation: {value: 1.469437, unit: "1", rel_tol: 2.0e-6}
+        compression_utilisation: {value: 1.63922, unit: "1", rel_tol: 2.0e-6}
+        axial_load_per_length: {value: 51.61566, unit: N/mm, rel_tol: 2.0e-6}
+        bending_load_per_length: {value: 391.6372, unit: N/mm, rel_tol: 2.0e-6}
+        weight: {value: 392.266, unit: kN, rel_tol: 2.0e-6}
+  - id: V-6101-R1
+    title: Loads far beyond a thin shell
+    kind: reject
+    source: >-
+      A moment of 5e7 kN m on a 2424 mm skirt would need a wall thicker than the radius.
+    inputs:
+      skirt_outside_diameter: {value: 2424, unit: mm}
+      overturning_moment: {value: 50000000, unit: kN*m}
+      allowable_tensile_stress: {value: 140, unit: MPa}
+      joint_efficiency: 0.55
+      allowable_compressive_stress: {value: 90, unit: MPa}
+      mass: {value: 40000, unit: kg}
+    expect_error: out_of_scope

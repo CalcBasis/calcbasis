@@ -1,0 +1,166 @@
+calculation: mechanical/V-9017
+cases:
+  - id: V-9017-V1
+    title: Small body at 400 K in surroundings of 305 K
+    kind: hand_calculation
+    source: >-
+      q = 5.670374419e-8 x 0.85 x (400^4 - 305^4) = 5.670374419e-8 x 0.85 x 1.694649e10 = 816.783 W/m2 (the ht
+      library documents 816.782 for q_rad(0.85, 400, 305) with a slightly older constant). h_r =
+      5.670374419e-8 x 0.85 x (400^2 + 305^2) x 705 = 8.59772 W/(m2 K).
+    inputs:
+      configuration: small_body
+      surface_1_temperature: {value: 126.85, unit: degC}
+      surface_2_temperature: {value: 31.85, unit: degC}
+      emissivity_1: 0.85
+      area_1: {value: 1, unit: m**2}
+    expect:
+      no_warnings: true
+      results:
+        heat_flow: {value: 816.7832, unit: W, rel_tol: 1.0e-6}
+        heat_flux: {value: 816.7832, unit: W/m**2, rel_tol: 1.0e-6}
+        radiation_coefficient: {value: 8.597718, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        exchange_factor: {value: 0.85, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9017-V2
+    title: Large parallel plates at 800 K and 500 K
+    kind: hand_calculation
+    source: >-
+      Emissivities 0.2 and 0.7: 1/F = 1/0.2 + 1/0.7 - 1 = 5.428571, F = 0.184211. q = 5.670374419e-8 x (800^4
+      - 500^4)/5.428571 = 5.670374419e-8 x 3.471e11/5.428571 = 3625.61 W/m2.
+    inputs:
+      configuration: parallel_plates
+      surface_1_temperature: {value: 526.85, unit: degC}
+      surface_2_temperature: {value: 226.85, unit: degC}
+      emissivity_1: 0.2
+      area_1: {value: 1, unit: m**2}
+      emissivity_2: 0.7
+    expect:
+      no_warnings: true
+      results:
+        heat_flow: {value: 3625.608, unit: W, rel_tol: 1.0e-6}
+        heat_flux: {value: 3625.608, unit: W/m**2, rel_tol: 1.0e-6}
+        radiation_coefficient: {value: 12.08536, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        exchange_factor: {value: 0.1842105, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9017-V3
+    title: Body of 2 m2 enclosed by a surface of 5 m2
+    kind: hand_calculation
+    source: >-
+      100 degC inside 20 degC, emissivities 0.8 and 0.3: 1/F = 0.2/0.8 + 1 + (2/5) x 0.7/0.3 = 2.183333. T_1^4
+      - T_2^4 = 373.15^4 - 293.15^4 = 1.200288e10 K4; q = 5.670374419e-8 x 1.200288e10/2.183333 = 311.729 W/m2
+      and Q = 623.458 W.
+    inputs:
+      configuration: enclosed_body
+      surface_1_temperature: {value: 100, unit: degC}
+      surface_2_temperature: {value: 20, unit: degC}
+      emissivity_1: 0.8
+      area_1: {value: 2, unit: m**2}
+      emissivity_2: 0.3
+      area_2: {value: 5, unit: m**2}
+    expect:
+      no_warnings: true
+      results:
+        heat_flow: {value: 623.4579, unit: W, rel_tol: 1.0e-6}
+        heat_flux: {value: 311.729, unit: W/m**2, rel_tol: 1.0e-6}
+        radiation_coefficient: {value: 3.896612, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        exchange_factor: {value: 0.4580153, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9017-V4
+    title: Two surfaces with a view factor of 0.6
+    kind: hand_calculation
+    source: >-
+      As case V3 but with F_12 = 0.6: 1/F = 0.25 + 1/0.6 + 0.4 x 2.333333 = 2.85; q = 5.670374419e-8 x
+      1.200288e10/2.85 = 238.810 W/m2, Q = 477.620 W.
+    inputs:
+      configuration: view_factor
+      surface_1_temperature: {value: 100, unit: degC}
+      surface_2_temperature: {value: 20, unit: degC}
+      emissivity_1: 0.8
+      area_1: {value: 2, unit: m**2}
+      emissivity_2: 0.3
+      area_2: {value: 5, unit: m**2}
+      view_factor: 0.6
+    expect:
+      no_warnings: true
+      results:
+        heat_flow: {value: 477.6198, unit: W, rel_tol: 1.0e-6}
+        heat_flux: {value: 238.8099, unit: W/m**2, rel_tol: 1.0e-6}
+        radiation_coefficient: {value: 2.985124, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        exchange_factor: {value: 0.3508772, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9017-B1
+    title: Equal temperatures
+    kind: boundary
+    source: >-
+      Both surfaces at 50 degC: no net heat flow. The radiation coefficient keeps its limit 4 x sigma x F x
+      T^3 = 4 x 5.670374419e-8 x 0.85 x 323.15^3 = 6.50584 W/(m2 K).
+    inputs:
+      configuration: small_body
+      surface_1_temperature: {value: 50, unit: degC}
+      surface_2_temperature: {value: 50, unit: degC}
+      emissivity_1: 0.85
+      area_1: {value: 1, unit: m**2}
+    expect:
+      no_warnings: true
+      results:
+        heat_flow: {value: 0, unit: W, abs_tol: 1.0e-9}
+        heat_flux: {value: 0, unit: W/m**2, abs_tol: 1.0e-9}
+        radiation_coefficient: {value: 6.505836, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        exchange_factor: {value: 0.85, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9017-B2
+    title: Small-body formula with surroundings that are not large
+    kind: boundary
+    source: >-
+      area_2 = 5 m2 is given with small_body and A_1/A_2 = 0.4: the small-body result is returned with a
+      warning to use enclosed_body.
+    inputs:
+      configuration: small_body
+      surface_1_temperature: {value: 100, unit: degC}
+      surface_2_temperature: {value: 20, unit: degC}
+      emissivity_1: 0.8
+      area_1: {value: 2, unit: m**2}
+      area_2: {value: 5, unit: m**2}
+    expect:
+      warnings: [surroundings_not_large]
+      results:
+        heat_flow: {value: 1088.973, unit: W, rel_tol: 1.0e-6}
+        heat_flux: {value: 544.4866, unit: W/m**2, rel_tol: 1.0e-6}
+        radiation_coefficient: {value: 6.806082, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        exchange_factor: {value: 0.8, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9017-R1
+    title: Enclosing surface smaller than the enclosed one
+    kind: reject
+    source: >-
+      Surface 2 must enclose surface 1.
+    inputs:
+      configuration: enclosed_body
+      surface_1_temperature: {value: 100, unit: degC}
+      surface_2_temperature: {value: 20, unit: degC}
+      emissivity_1: 0.8
+      area_1: {value: 5, unit: m**2}
+      emissivity_2: 0.3
+      area_2: {value: 2, unit: m**2}
+    expect_error: invalid_value
+  - id: V-9017-R2
+    title: Parallel plates without the second emissivity
+    kind: reject
+    source: >-
+      Both emissivities are needed for parallel plates.
+    inputs:
+      configuration: parallel_plates
+      surface_1_temperature: {value: 100, unit: degC}
+      surface_2_temperature: {value: 20, unit: degC}
+      emissivity_1: 0.8
+      area_1: {value: 1, unit: m**2}
+    expect_error: missing_input
+  - id: V-9017-R3
+    title: View factor that violates reciprocity
+    kind: reject
+    source: >-
+      F_12 = 0.9 with A_1 = 5 m2 and A_2 = 2 m2 would need F_21 = 2.25.
+    inputs:
+      configuration: view_factor
+      surface_1_temperature: {value: 100, unit: degC}
+      surface_2_temperature: {value: 20, unit: degC}
+      emissivity_1: 0.8
+      area_1: {value: 5, unit: m**2}
+      emissivity_2: 0.3
+      area_2: {value: 2, unit: m**2}
+      view_factor: 0.9
+    expect_error: invalid_value

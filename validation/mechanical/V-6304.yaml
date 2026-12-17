@@ -1,0 +1,74 @@
+calculation: mechanical/V-6304
+cases:
+  - id: V-6304-V1
+    title: Tower of 30 m in three sections
+    kind: hand_calculation
+    source: >-
+      Forces 800 x 3 x 10 = 24.0 kN, 1000 x 3 x 10 = 30.0 kN, 1150 x 2.6 x 10 = 29.9 kN at 5, 15 and 25 m.
+      Base shear 83.9 kN; base moment 24 x 5 + 30 x 15 + 29.9 x 25 = 1317.5 kN m; resultant at 1317.5/83.9 =
+      15.703 m.
+    inputs:
+      sections:
+        - {height: "10 m", effective_diameter: "3000 mm", wind_pressure: "800 Pa"}
+        - {height: "10 m", effective_diameter: "3000 mm", wind_pressure: "1000 Pa"}
+        - {height: "10 m", effective_diameter: "2600 mm", wind_pressure: "1150 Pa"}
+    expect:
+      warnings: [section_forces]
+      results:
+        moment: {value: 1317.5, unit: kN*m, rel_tol: 1.0e-6}
+        shear: {value: 83.9, unit: kN, rel_tol: 1.0e-6}
+        base_moment: {value: 1317.5, unit: kN*m, rel_tol: 1.0e-6}
+        base_shear: {value: 83.9, unit: kN, rel_tol: 1.0e-6}
+        total_height: {value: 30, unit: m, rel_tol: 1.0e-6}
+        force_height: {value: 15.70322, unit: m, rel_tol: 1.0e-6}
+  - id: V-6304-V2
+    title: Shear and moment at 15 m
+    kind: hand_calculation
+    source: >-
+      Above 15 m: the upper half of section 2, 1000 x 3 x 5 = 15.0 kN at 2.5 m above the cut, and section 3,
+      29.9 kN at 10 m above it. Shear 44.9 kN, moment 15 x 2.5 + 29.9 x 10 = 336.5 kN m.
+    inputs:
+      sections:
+        - {height: "10 m", effective_diameter: "3000 mm", wind_pressure: "800 Pa"}
+        - {height: "10 m", effective_diameter: "3000 mm", wind_pressure: "1000 Pa"}
+        - {height: "10 m", effective_diameter: "2600 mm", wind_pressure: "1150 Pa"}
+      elevation: {value: 15, unit: m}
+    expect:
+      warnings: [section_forces]
+      results:
+        moment: {value: 336.5, unit: kN*m, rel_tol: 1.0e-6}
+        shear: {value: 44.9, unit: kN, rel_tol: 1.0e-6}
+        base_moment: {value: 1317.5, unit: kN*m, rel_tol: 1.0e-6}
+        base_shear: {value: 83.9, unit: kN, rel_tol: 1.0e-6}
+        total_height: {value: 30, unit: m, rel_tol: 1.0e-6}
+        force_height: {value: 15.70322, unit: m, rel_tol: 1.0e-6}
+  - id: V-6304-B1
+    title: One section, uniform pressure
+    kind: boundary
+    source: >-
+      A single section of 20 m, 2 m wide, 1000 Pa: force 40 kN at 10 m, base moment 400 kN m, as for a
+      uniformly loaded cantilever p D H^2/2.
+    inputs:
+      sections:
+        - {height: "20 m", effective_diameter: "2000 mm", wind_pressure: "1000 Pa"}
+    expect:
+      no_warnings: true
+      results:
+        moment: {value: 400, unit: kN*m, rel_tol: 1.0e-6}
+        shear: {value: 40, unit: kN, rel_tol: 1.0e-6}
+        base_moment: {value: 400, unit: kN*m, rel_tol: 1.0e-6}
+        base_shear: {value: 40, unit: kN, rel_tol: 1.0e-6}
+        total_height: {value: 20, unit: m, rel_tol: 1.0e-6}
+        force_height: {value: 10, unit: m, rel_tol: 1.0e-6}
+  - id: V-6304-R1
+    title: Elevation at the top
+    kind: reject
+    source: >-
+      Shear and moment are asked for at 30 m, the top of the tower; there is nothing above it.
+    inputs:
+      sections:
+        - {height: "10 m", effective_diameter: "3000 mm", wind_pressure: "800 Pa"}
+        - {height: "10 m", effective_diameter: "3000 mm", wind_pressure: "1000 Pa"}
+        - {height: "10 m", effective_diameter: "2600 mm", wind_pressure: "1150 Pa"}
+      elevation: {value: 30, unit: m}
+    expect_error: invalid_value

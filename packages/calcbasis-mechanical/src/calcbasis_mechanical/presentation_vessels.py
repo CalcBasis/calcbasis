@@ -34,8 +34,9 @@ VESSEL_GROUPS = {
     "vessel-supports": {
         "name": "Vessel supports, wind and seismic loads",
         "name_zh": "容器支座、风载与地震",
-        "description": "Loads and moments from the supports of horizontal vessels on saddles, and the natural "
-        "period of vertical vessels and columns needed for wind and seismic loads.",
+        "description": "Loads and moments from the supports of horizontal vessels on saddles; for vertical "
+        "vessels and columns the natural period, the wind force and moment by sections, the skirt shell and the "
+        "anchor bolts.",
     },
     "vessel-stress": {
         "name": "Stress analysis of vessels",
@@ -46,8 +47,9 @@ VESSEL_GROUPS = {
     "exchanger-mechanical": {
         "name": "Heat exchanger mechanical design",
         "name_zh": "换热器机械设计",
-        "description": "Mechanical side of tubular exchangers: the force between shell and tubes from "
-        "differential thermal expansion and the surface geometry of finned tubes.",
+        "description": "Mechanical side of tubular exchangers: tube count and bundle diameter, tube "
+        "characteristics, the natural frequency of tube spans, the force between shell and tubes from differential "
+        "thermal expansion and the surface geometry of finned tubes.",
     },
     "exchanger-thermal": {
         "name": "Heat exchanger thermal basics",
@@ -106,6 +108,18 @@ VESSEL_SYMBOLS = {
     "A/A_i": r"A/A_i",
     "H/D": r"H/D",
     "Δ": r"\Delta",
+    "ΔP": r"\Delta P",
+    "ΔT_w": r"\Delta T_w",
+    "ΔT_min": r"\Delta T_{min}",
+    "ℱ": r"\mathcal{F}",
+    "P_t/d_o": r"P_t/d_o",
+    "N_max": r"N_{max}",
+    "σ_t/(S_t·E)": r"\sigma_t/(S_t E)",
+    "σ_c/S_c": r"\sigma_c/S_c",
+    "σ_b/S_b": r"\sigma_b/S_b",
+    "d_o/d_i": r"d_o/d_i",
+    "m'": r"m'",
+    "λ²": r"\lambda^2",
 }
 
 _PMAX = r"t = t_n - c"
@@ -503,6 +517,49 @@ VESSELS = {
             r"V = Q\,\frac{L - 2A}{L + 4H/3}",
         ],
     },
+    "mechanical/V-6101": {
+        "group": "vessel-supports",
+        "slug": "v-6101-skirt-shell-thickness",
+        "guidance": (
+            "Use this for the skirt of a column or vertical vessel once the weight and the wind or seismic "
+            "moment at the base are known. Run it twice: with the smallest weight for the tension side and "
+            "with the largest for the compression side. The allowable stresses come from your design code."
+        ),
+        "formulas_latex": [
+            r"\sigma_t = \frac{4M}{\pi D^2 t} - \frac{W}{\pi D t},\qquad \sigma_c = \frac{4M}{\pi D^2 t} + "
+            r"\frac{W}{\pi D t},\qquad D = D_o - t,\quad W = m\,g",
+            r"t_r = \max\left[\frac{n_M - n_W}{S_t E},\ \frac{n_M + n_W}{S_c}\right],\qquad "
+            r"n_M = \frac{4M}{\pi D^2},\quad n_W = \frac{W}{\pi D}",
+        ],
+    },
+    "mechanical/V-6104": {
+        "group": "vessel-supports",
+        "slug": "v-6104-anchor-bolts-simplified",
+        "guidance": (
+            "Use this for a first sizing of the anchor bolts of a tower, column or vertical vessel: the "
+            "largest bolt tension from the overturning moment less the relief from the weight. Use the "
+            "smallest weight that can occur together with the moment. The base ring and the concrete need "
+            "the full method."
+        ),
+        "formulas_latex": [
+            r"T = \frac{4M}{N\,D_b} - \frac{W}{N},\qquad W = m\,g\quad (T \ge 0)",
+            r"A_{req} = \frac{T}{S_b},\qquad \sigma_b = \frac{T}{A_b}",
+        ],
+    },
+    "mechanical/V-6304": {
+        "group": "vessel-supports",
+        "slug": "v-6304-wind-force-sections",
+        "guidance": (
+            "Use this to turn the design wind pressures of your wind code into the shear and overturning "
+            "moment of a tower: list the height sections with their pressure and their effective diameter, "
+            "which includes insulation, ladders, platforms and piping. Ask for any elevation to design the "
+            "shell at that level."
+        ),
+        "formulas_latex": [
+            r"F_i = p_i\,D_{e,i}\,h_i\quad\text{at the mid-height of section } i",
+            r"V(z) = \sum F_i,\qquad M(z) = \sum F_i\,(z_i - z)\quad\text{(sections above } z\text{)}",
+        ],
+    },
     "mechanical/V-6305": {
         "group": "vessel-supports",
         "slug": "v-6305-vertical-vessel-period",
@@ -551,6 +608,52 @@ VESSELS = {
             r"A_s = \frac{\pi}{4}\left[D_o^2 - (D_o - 2t_s)^2\right],\qquad "
             r"A_t = N_t\,\frac{\pi}{4}\left[d_o^2 - (d_o - 2t_t)^2\right]",
             r"\Delta = \left[\alpha_t\,(T_t - T_0) - \alpha_s\,(T_s - T_0)\right] L",
+        ],
+    },
+    "mechanical/V-8112": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8112-tube-count-layout",
+        "guidance": (
+            "Use this at the start of an exchanger design to see how many tubes a shell holds, or how large "
+            "the bundle and shell must be for the tubes the heat transfer needs. It covers triangular and "
+            "square layouts with up to eight tube passes. The final count comes from the tube layout drawing."
+        ),
+        "formulas_latex": [
+            r"N_t = K_1\left(\frac{D_b}{d_o}\right)^{n_1}\left(\frac{1.25\,d_o}{P_t}\right)^2,\qquad "
+            r"D_b = d_o\left[\frac{N_t}{K_1\,(1.25\,d_o/P_t)^2}\right]^{1/n_1}",
+            r"N_{max} = \frac{0.78\,(D_b - d_o)^2}{C_1\,P_t^2},\qquad C_1 = 0.866 \text{ (triangular) or } 1 "
+            r"\text{ (square)}",
+            r"N_r = \frac{D_b}{P_t},\qquad D_s = D_b + c",
+        ],
+    },
+    "mechanical/V-8314": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8314-tube-characteristics",
+        "guidance": (
+            "Use this in place of a tube data table: enter the outside diameter and the wall thickness or "
+            "BWG gauge and read the bore, flow area, surface per metre, mass per metre and the section "
+            "properties needed for velocity, area and vibration calculations."
+        ),
+        "formulas_latex": [
+            r"d_i = d_o - 2s,\qquad A_i = \frac{\pi d_i^2}{4},\qquad A_m = \frac{\pi\,(d_o^2 - d_i^2)}{4}",
+            r"a_o = \pi d_o,\qquad a_i = \pi d_i,\qquad m' = \rho_m\,A_m",
+            r"I = \frac{\pi\,(d_o^4 - d_i^4)}{64},\qquad r = \sqrt{I/A_m}",
+        ],
+    },
+    "mechanical/V-8401": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8401-tube-natural-frequency",
+        "guidance": (
+            "Use this as the first step of a tube vibration check: the natural frequency of the longest "
+            "unsupported span, usually in the inlet, outlet or window region. Compare it with the vortex "
+            "shedding and buffeting frequencies and use it for the critical velocity of fluid-elastic "
+            "instability."
+        ),
+        "formulas_latex": [
+            r"f_0 = \frac{\lambda^2}{2\pi L^2}\sqrt{\frac{E\,I}{m_e}},\qquad \lambda^2 = 9.870,\ 15.42,\ 22.37",
+            r"m_e = \rho_m\frac{\pi\,(d_o^2 - d_i^2)}{4} + \rho_i\frac{\pi d_i^2}{4} + C_m\,\rho_o\frac{\pi d_o^2}{4}",
+            r"f_n = f_0\sqrt{1 + \frac{F}{F_{cr}}},\qquad F_{cr} = \frac{K^2 E\,I}{L^2},\quad K = \pi,\ 4.493,\ 2\pi",
+            r"I = \frac{\pi\,(d_o^4 - d_i^4)}{64}",
         ],
     },
     "mechanical/V-8504": {
@@ -760,6 +863,62 @@ VESSELS = {
             r"A_{inst} = N_t\,\pi\,d_o\,L",
         ],
     },
+    "mechanical/V-9014": {
+        "group": "exchanger-thermal",
+        "slug": "v-9014-weighted-temperature-difference",
+        "guidance": (
+            "Use this for a condenser with desuperheating or subcooling, a vaporiser with preheating, or any "
+            "exchanger whose temperature curve has a kink, where one log mean temperature difference over "
+            "the end temperatures is wrong. Split the duty at the kinks, enter each zone as a row, and read "
+            "the surface of each zone, the total and the weighted temperature difference."
+        ),
+        "formulas_latex": [
+            r"\Delta T_i = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)}\quad\text{for each zone, "
+            r"counterflow}",
+            r"A = \sum_i \frac{Q_i}{U_i\,\Delta T_i}",
+            r"\Delta T_w = \frac{Q}{\sum_i Q_i/\Delta T_i},\qquad Q = \sum_i Q_i",
+            r"U_m = \frac{Q}{A\,\Delta T_w}",
+        ],
+    },
+    "mechanical/V-9016": {
+        "group": "exchanger-thermal",
+        "slug": "v-9016-natural-convection-coefficient",
+        "guidance": (
+            "Use this for the heat loss or gain of a surface in still air or liquid: tank and vessel walls, "
+            "roofs and bottoms, bare pipes and ducts, heating coils and immersed bodies. Take the fluid "
+            "properties at the mean of surface and fluid temperature. In air, add the radiation coefficient."
+        ),
+        "formulas_latex": [
+            r"Ra = Gr\,Pr,\qquad Gr = \frac{g\,\beta\,|T_s - T_f|\,L^3}{\nu^2},\qquad \nu = \frac{\mu}{\rho},"
+            r"\qquad Pr = \frac{c_p\,\mu}{k}",
+            r"Nu = \left\{0.825 + \frac{0.387\,Ra^{1/6}}{\left[1 + (0.492/Pr)^{9/16}\right]^{8/27}}\right\}^2"
+            r"\quad\text{(vertical plate)}",
+            r"Nu = \left\{0.60 + \frac{0.387\,Ra^{1/6}}{\left[1 + (0.559/Pr)^{9/16}\right]^{8/27}}\right\}^2"
+            r"\quad\text{(horizontal cylinder)}",
+            r"Nu = 2 + \frac{0.589\,Ra^{1/4}}{\psi^{4/9}}\left[1 + \frac{7.44\times10^{-8}\,Ra}{\psi^{16/9}}"
+            r"\right]^{1/12},\quad \psi = 1 + (0.469/Pr)^{9/16}\quad\text{(sphere)}",
+            r"Nu = 0.54\,Ra^{1/4}\ (Ra \le 10^7)\ \text{or}\ 0.15\,Ra^{1/3}\quad\text{(horizontal plate, layer "
+            r"free to leave)};\qquad Nu = 0.27\,Ra^{1/4}\quad\text{(layer trapped)}",
+            r"h = \frac{Nu\,k}{L}",
+        ],
+    },
+    "mechanical/V-9017": {
+        "group": "exchanger-thermal",
+        "slug": "v-9017-radiation-two-surfaces",
+        "guidance": (
+            "Use this for the radiant heat flow between two surfaces: a hot vessel or pipe and the room, two "
+            "facing walls, an inner and an outer shell, or any pair with a known view factor. The radiation "
+            "coefficient it returns can be added to the convection coefficient of the same surface."
+        ),
+        "formulas_latex": [
+            r"Q = A_1\,\mathcal{F}\,\sigma\,(T_1^4 - T_2^4),\quad T \text{ in K}",
+            r"\frac{1}{\mathcal{F}} = \frac{1-\varepsilon_1}{\varepsilon_1} + \frac{1}{F_{12}} + "
+            r"\frac{A_1}{A_2}\,\frac{1-\varepsilon_2}{\varepsilon_2}",
+            r"\text{parallel plates: } F_{12} = 1,\ A_1 = A_2;\quad \text{enclosed body: } F_{12} = 1;\quad "
+            r"\text{small body: } \mathcal{F} = \varepsilon_1",
+            r"h_r = \mathcal{F}\,\sigma\,(T_1^2 + T_2^2)(T_1 + T_2)",
+        ],
+    },
     "mechanical/V-9101": {
         "group": "exchanger-thermal",
         "slug": "v-9101-tube-side-velocity-passes",
@@ -893,6 +1052,27 @@ VESSELS = {
             r"X = m\,r_i\,\varphi,\quad \varphi = \left(\frac{r_{oc}}{r_i}-1\right)"
             r"\left[1 + 0.35\ln\frac{r_{oc}}{r_i}\right]\quad\text{(annular fin)}",
             r"\eta_o = 1 - \frac{A_f}{A}\,(1-\eta_f)",
+        ],
+    },
+    "mechanical/V-9601": {
+        "group": "exchanger-thermal",
+        "slug": "v-9601-double-pipe-annulus",
+        "guidance": (
+            "Use this for the annulus stream of a double-pipe or hairpin exchanger: its film coefficient on "
+            "the inner pipe and its pressure drop through hairpins in series or in parallel banks. The "
+            "stream in the inner pipe is calculated as a plain tube. Choose the equivalent diameter for "
+            "heat transfer deliberately; the two conventions differ by a factor of two and more."
+        ),
+        "formulas_latex": [
+            r"A_a = \frac{\pi\,(D_2^2 - D_1^2)}{4},\qquad G = \frac{\dot m}{n\,A_a},\qquad v = \frac{G}{\rho}",
+            r"D_e = \frac{D_2^2 - D_1^2}{D_1}\ \text{(heated perimeter) or}\ D_2 - D_1\ \text{(hydraulic)},"
+            r"\qquad D_h = D_2 - D_1",
+            r"Re = \frac{G\,D_e}{\mu},\qquad Nu \text{ by Gnielinski } (Re \ge 2300) \text{ or Hausen, with } "
+            r"\left(\frac{\mu}{\mu_w}\right)^{0.14},\qquad h_o = \frac{Nu\,k}{D_e}",
+            r"\Delta P_f = f\,\frac{2\,L\,N_h/n}{D_h}\,\frac{\rho v^2}{2}\left(\frac{\mu}{\mu_w}\right)^{-m},"
+            r"\quad f = f\!\left(\frac{G\,D_h}{\mu},\frac{\varepsilon}{D_h}\right),\quad m = 0.14\ (0.25 "
+            r"\text{ laminar})",
+            r"\Delta P_r = K_r\,\frac{N_h}{n}\,\frac{\rho v^2}{2},\qquad \Delta P = \Delta P_f + \Delta P_r",
         ],
     },
     "mechanical/V-9602": {
